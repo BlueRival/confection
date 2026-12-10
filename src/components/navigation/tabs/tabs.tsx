@@ -1,5 +1,6 @@
 // Implements components/tabs/spec.md, spec version 0.1.0. Renders the css-elements tabs inside its shadow root.
-import { Component, Element, Listen, Prop, State, forceUpdate, h } from '@stencil/core';
+import { Component, Element, Event, Listen, Prop, State, forceUpdate, h } from '@stencil/core';
+import type { EventEmitter } from '@stencil/core';
 import { isTabsPanel } from './tabs.helpers';
 import type { TabsPanelElement } from './tabs.types';
 
@@ -33,6 +34,8 @@ export class BxTabs {
   @State() _panels: TabsPanelElement[] = [];
   @State() _fadeStart = false;
   @State() _fadeEnd = false;
+  /** When the user selects a tab. `detail.index` is the zero-based index of the new tab. */
+  @Event({ eventName: 'bx-tab-change', bubbles: true, composed: true, cancelable: false }) bxTabChange!: EventEmitter<{ index: number }>;
 
   private readonly resize = new ResizeObserver(() => this.updateFades());
   // What the last drawing saw, to find what changed since then.
@@ -129,7 +132,7 @@ export class BxTabs {
       else this.tabs()[index]?.focus({ preventScroll: true });
     }
     if (changed) {
-      this.host.dispatchEvent(new CustomEvent('bx-tab-change', { detail: { index }, bubbles: true, composed: true }));
+      this.bxTabChange.emit({ index });
     }
   }
 

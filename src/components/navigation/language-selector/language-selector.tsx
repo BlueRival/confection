@@ -1,6 +1,7 @@
 // Implements components/language-selector/spec.md, spec version 0.1.0. Renders the css-elements select inside its
 // shadow root.
-import { Component, Element, Prop, h } from '@stencil/core';
+import { Component, Element, Event, Prop, h } from '@stencil/core';
+import type { EventEmitter } from '@stencil/core';
 import { applyDefaults } from '../../../shared/defaults';
 import { Icon } from '../../../shared/icon';
 import { isStored, storedOrNull } from '../theme-toggle/theme-toggle.helpers';
@@ -41,6 +42,8 @@ export class BxLanguageSelector {
   @Prop({ reflect: true }) compact = false;
   /** The key under which the choice is kept in the browser. An empty key keeps nothing. */
   @Prop() storageKey = '';
+  /** The language changed. `detail.code` is the language code and `detail.label` is its name. */
+  @Event({ eventName: 'bx-language-change', bubbles: true, composed: true, cancelable: false }) bxLanguageChange!: EventEmitter<{ code: string; label: string }>;
 
   componentWillRender(): void {
     applyDefaults<BxLanguageSelector>(this, DEFAULTS);
@@ -64,7 +67,7 @@ export class BxLanguageSelector {
     this.value = code;
     document.documentElement.lang = code;
     if (this.storageKey) isStored(this.storageKey, code);
-    this.host.dispatchEvent(new CustomEvent('bx-language-change', { detail: { code, label: language?.label ?? code }, bubbles: true, composed: true }));
+    this.bxLanguageChange.emit({ code, label: language?.label ?? code });
   };
 
   render() {

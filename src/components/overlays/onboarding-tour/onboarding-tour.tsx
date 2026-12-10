@@ -1,6 +1,7 @@
 // Implements components/onboarding-tour/spec.md, spec version 0.1.0. Renders the css-elements onboarding tour inside
 // its shadow root: a ring over the target and a fixed panel beside it.
-import { Component, Element, Method, Prop, State, h } from '@stencil/core';
+import { Component, Element, Event, Method, Prop, State, h } from '@stencil/core';
+import type { EventEmitter } from '@stencil/core';
 import { applyDefaults } from '../../../shared/defaults';
 import { deepActiveElement, toPixels } from './onboarding-tour.helpers';
 import type { TourStep } from './onboarding-tour.types';
@@ -57,6 +58,12 @@ export class BxOnboardingTour {
   @Prop({ mutable: true }) index = 0;
 
   @State() _centered = false;
+  /** When a step is shown. `detail` has `index`, `previousIndex` (-1 for the first step), `count`, and `step`. */
+  @Event({ eventName: 'bx-step-change', bubbles: true, composed: true, cancelable: false }) bxStepChange!: EventEmitter<{ index: number; previousIndex: number; count: number; step: TourStep | undefined }>;
+  /** When the user chooses Done on the last step. */
+  @Event({ eventName: 'bx-complete', bubbles: true, composed: true, cancelable: false }) bxComplete!: EventEmitter<{ count: number }>;
+  /** When the user ends the tour early. `detail.reason` is `button` or `escape`, and `detail.index` is the step shown. */
+  @Event({ eventName: 'bx-skip', bubbles: true, composed: true, cancelable: false }) bxSkip!: EventEmitter<{ reason: string; index: number }>;
 
   private readonly uid = `bx-onboarding-tour-${++nextId}`;
   private previous = -1;
@@ -174,13 +181,13 @@ export class BxOnboardingTour {
 
   private finishTour(): void {
     this.open = false;
-    this.host.dispatchEvent(new CustomEvent('bx-complete', { bubbles: true, composed: true, detail: { count: this.steps.length } }));
+    this.bxComplete.emit({ count: this.steps.length });
   }
 
   private skipFor(reason: string): void {
     const index = this.index;
     this.open = false;
-    this.host.dispatchEvent(new CustomEvent('bx-skip', { bubbles: true, composed: true, detail: { reason, index } }));
+    this.bxSkip.emit({ reason, index });
   }
 
   // Resolves the step's target in the page. A missing or hidden target gives null and the step is centered.
@@ -215,11 +222,7 @@ export class BxOnboardingTour {
     this.targetElement?.scrollIntoView({ block: 'center', inline: 'nearest' });
     this.place();
     this.panel()?.focus({ preventScroll: true });
-    this.host.dispatchEvent(new CustomEvent('bx-step-change', {
-      bubbles: true,
-      composed: true,
-      detail: { index: this.index, previousIndex: this.previous, count: this.steps.length, step: this.step() },
-    }));
+    this.bxStepChange.emit({ index: this.index, previousIndex: this.previous, count: this.steps.length, step: this.step() });
   }
 
   private hideTour(): void {

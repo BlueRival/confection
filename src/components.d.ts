@@ -10639,6 +10639,10 @@ export interface BxAlertBannerCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLBxAlertBannerElement;
 }
+export interface BxAppHeaderCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLBxAppHeaderElement;
+}
 export interface BxAreaChartCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLBxAreaChartElement;
@@ -10687,6 +10691,14 @@ export interface BxComboboxCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLBxComboboxElement;
 }
+export interface BxConfirmationDialogCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLBxConfirmationDialogElement;
+}
+export interface BxContextMenuCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLBxContextMenuElement;
+}
 export interface BxCopyToClipboardCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLBxCopyToClipboardElement;
@@ -10703,9 +10715,17 @@ export interface BxDonutChartCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLBxDonutChartElement;
 }
+export interface BxDrawerCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLBxDrawerElement;
+}
 export interface BxDrillDownCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLBxDrillDownElement;
+}
+export interface BxDropdownMenuCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLBxDropdownMenuElement;
 }
 export interface BxErrorStateCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -10759,6 +10779,10 @@ export interface BxIconButtonCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLBxIconButtonElement;
 }
+export interface BxInPageNavigationCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLBxInPageNavigationElement;
+}
 export interface BxInlineEditCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLBxInlineEditElement;
@@ -10766,6 +10790,10 @@ export interface BxInlineEditCustomEvent<T> extends CustomEvent<T> {
 export interface BxInteractiveLegendCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLBxInteractiveLegendElement;
+}
+export interface BxLanguageSelectorCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLBxLanguageSelectorElement;
 }
 export interface BxLineChartCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -10779,9 +10807,17 @@ export interface BxMatrixGridCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLBxMatrixGridElement;
 }
+export interface BxMenuButtonCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLBxMenuButtonElement;
+}
 export interface BxMeterAndProgressChartCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLBxMeterAndProgressChartElement;
+}
+export interface BxModalDialogCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLBxModalDialogElement;
 }
 export interface BxMultiselectCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -10790,6 +10826,14 @@ export interface BxMultiselectCustomEvent<T> extends CustomEvent<T> {
 export interface BxNoResultsStateCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLBxNoResultsStateElement;
+}
+export interface BxOnboardingTourCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLBxOnboardingTourElement;
+}
+export interface BxPaginationCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLBxPaginationElement;
 }
 export interface BxPeriodPickerCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -10802,6 +10846,10 @@ export interface BxPeriodSelectionCustomEvent<T> extends CustomEvent<T> {
 export interface BxPieChartCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLBxPieChartElement;
+}
+export interface BxPopoverCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLBxPopoverElement;
 }
 export interface BxPrintThisPageCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -10823,9 +10871,21 @@ export interface BxScatterPlotCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLBxScatterPlotElement;
 }
+export interface BxSearchInputCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLBxSearchInputElement;
+}
 export interface BxSelectableTableCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLBxSelectableTableElement;
+}
+export interface BxSideNavigationCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLBxSideNavigationElement;
+}
+export interface BxSignInPageCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLBxSignInPageElement;
 }
 export interface BxSplitButtonCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -10847,9 +10907,17 @@ export interface BxStatusStripCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLBxStatusStripElement;
 }
+export interface BxTabsCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLBxTabsElement;
+}
 export interface BxTaskListCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLBxTaskListElement;
+}
+export interface BxThemeToggleCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLBxThemeToggleElement;
 }
 export interface BxThroughputChartCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -10870,6 +10938,10 @@ export interface BxTreeViewCustomEvent<T> extends CustomEvent<T> {
 export interface BxTreemapCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLBxTreemapElement;
+}
+export interface BxUserMenuCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLBxUserMenuElement;
 }
 export interface BxWaterfallChartCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -11002,12 +11074,23 @@ declare global {
         prototype: HTMLBxAppFooterElement;
         new (): HTMLBxAppFooterElement;
     };
+    interface HTMLBxAppHeaderElementEventMap {
+        "bx-toggle": { open: boolean };
+    }
     /**
      * The top of an application: the brand band, the account and service name, navigation, search, and actions.
      * Below the wide range the navigation opens from a menu button as a full-width panel under the bar.
      * @fires bx-toggle - When the navigation panel opens or closes. The detail holds `open`.
      */
     interface HTMLBxAppHeaderElement extends Components.BxAppHeader, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLBxAppHeaderElementEventMap>(type: K, listener: (this: HTMLBxAppHeaderElement, ev: BxAppHeaderCustomEvent<HTMLBxAppHeaderElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLBxAppHeaderElementEventMap>(type: K, listener: (this: HTMLBxAppHeaderElement, ev: BxAppHeaderCustomEvent<HTMLBxAppHeaderElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLBxAppHeaderElement: {
         prototype: HTMLBxAppHeaderElement;
@@ -11597,6 +11680,10 @@ declare global {
         prototype: HTMLBxConfidentialLabelElement;
         new (): HTMLBxConfidentialLabelElement;
     };
+    interface HTMLBxConfirmationDialogElementEventMap {
+        "bx-confirm": void;
+        "bx-cancel": void;
+    }
     /**
      * A dialog that asks the user to confirm an action. `confirmDialog(options)` opens one and returns a Promise of true
      * or false.
@@ -11605,6 +11692,14 @@ declare global {
      * @fires bx-close - When the dialog has closed. Comes from the modal dialog inside.
      */
     interface HTMLBxConfirmationDialogElement extends Components.BxConfirmationDialog, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLBxConfirmationDialogElementEventMap>(type: K, listener: (this: HTMLBxConfirmationDialogElement, ev: BxConfirmationDialogCustomEvent<HTMLBxConfirmationDialogElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLBxConfirmationDialogElementEventMap>(type: K, listener: (this: HTMLBxConfirmationDialogElement, ev: BxConfirmationDialogCustomEvent<HTMLBxConfirmationDialogElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLBxConfirmationDialogElement: {
         prototype: HTMLBxConfirmationDialogElement;
@@ -11634,6 +11729,10 @@ declare global {
         prototype: HTMLBxContactCardElement;
         new (): HTMLBxContactCardElement;
     };
+    interface HTMLBxContextMenuElementEventMap {
+        "bx-context-open": { context: string };
+        "bx-select": { value: string; context: string };
+    }
     /**
      * A menu of actions that opens on a row or item by right click, Shift+F10, or the Menu key. It is a shortcut: every
      * action must also be available from a visible control.
@@ -11643,6 +11742,14 @@ declare global {
      * @fires bx-select - The user chose an item. `detail.value` is the item's value and `detail.context` is the context.
      */
     interface HTMLBxContextMenuElement extends Components.BxContextMenu, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLBxContextMenuElementEventMap>(type: K, listener: (this: HTMLBxContextMenuElement, ev: BxContextMenuCustomEvent<HTMLBxContextMenuElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLBxContextMenuElementEventMap>(type: K, listener: (this: HTMLBxContextMenuElement, ev: BxContextMenuCustomEvent<HTMLBxContextMenuElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLBxContextMenuElement: {
         prototype: HTMLBxContextMenuElement;
@@ -11888,6 +11995,10 @@ declare global {
         prototype: HTMLBxDraftMarkerElement;
         new (): HTMLBxDraftMarkerElement;
     };
+    interface HTMLBxDrawerElementEventMap {
+        "bx-open": void;
+        "bx-close": { reason: string };
+    }
     /**
      * A side panel that slides in from the start or end edge and blocks the page until it closes. It uses the native
      * dialog element and `showModal()`.
@@ -11895,6 +12006,14 @@ declare global {
      * @fires bx-close - When the drawer has closed. `detail.reason` is `escape`, `close-button`, `backdrop`, or `method`.
      */
     interface HTMLBxDrawerElement extends Components.BxDrawer, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLBxDrawerElementEventMap>(type: K, listener: (this: HTMLBxDrawerElement, ev: BxDrawerCustomEvent<HTMLBxDrawerElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLBxDrawerElementEventMap>(type: K, listener: (this: HTMLBxDrawerElement, ev: BxDrawerCustomEvent<HTMLBxDrawerElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLBxDrawerElement: {
         prototype: HTMLBxDrawerElement;
@@ -11930,6 +12049,9 @@ declare global {
         prototype: HTMLBxDrillDownElement;
         new (): HTMLBxDrillDownElement;
     };
+    interface HTMLBxDropdownMenuElementEventMap {
+        "bx-select": { value: string };
+    }
     /**
      * A button that opens a list of actions. Follows the Menu Button pattern of the WAI-ARIA Authoring Practices.
      * Each entry of `items` is `{ label, value, icon, href, warning, disabled, divider }`. `divider: true` draws a line
@@ -11938,6 +12060,14 @@ declare global {
      * no value.
      */
     interface HTMLBxDropdownMenuElement extends Components.BxDropdownMenu, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLBxDropdownMenuElementEventMap>(type: K, listener: (this: HTMLBxDropdownMenuElement, ev: BxDropdownMenuCustomEvent<HTMLBxDropdownMenuElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLBxDropdownMenuElementEventMap>(type: K, listener: (this: HTMLBxDropdownMenuElement, ev: BxDropdownMenuCustomEvent<HTMLBxDropdownMenuElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLBxDropdownMenuElement: {
         prototype: HTMLBxDropdownMenuElement;
@@ -12492,6 +12622,9 @@ declare global {
         prototype: HTMLBxImageElement;
         new (): HTMLBxImageElement;
     };
+    interface HTMLBxInPageNavigationElementEventMap {
+        "bx-section-change": { id: string };
+    }
     /**
      * A list titled "On this page" that links to the sections of the page and marks the section in view.
      * `items` is an array of `{ id, label, level }`. `id` is the id of the section heading. `level` is 2 (default) or 3.
@@ -12499,6 +12632,14 @@ declare global {
      * @fires bx-section-change - The section in view changed. `detail.id` is the id of the section.
      */
     interface HTMLBxInPageNavigationElement extends Components.BxInPageNavigation, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLBxInPageNavigationElementEventMap>(type: K, listener: (this: HTMLBxInPageNavigationElement, ev: BxInPageNavigationCustomEvent<HTMLBxInPageNavigationElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLBxInPageNavigationElementEventMap>(type: K, listener: (this: HTMLBxInPageNavigationElement, ev: BxInPageNavigationCustomEvent<HTMLBxInPageNavigationElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLBxInPageNavigationElement: {
         prototype: HTMLBxInPageNavigationElement;
@@ -12633,6 +12774,9 @@ declare global {
         prototype: HTMLBxKpiStripElement;
         new (): HTMLBxKpiStripElement;
     };
+    interface HTMLBxLanguageSelectorElementEventMap {
+        "bx-language-change": { code: string; label: string };
+    }
     /**
      * A control that lists languages by their own names and sets the language of the page. It sets `lang` on the `html`
      * element and fires `bx-language-change`. It does not translate text.
@@ -12640,6 +12784,14 @@ declare global {
      * @fires bx-language-change - The language changed. `detail.code` is the language code and `detail.label` is its name.
      */
     interface HTMLBxLanguageSelectorElement extends Components.BxLanguageSelector, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLBxLanguageSelectorElementEventMap>(type: K, listener: (this: HTMLBxLanguageSelectorElement, ev: BxLanguageSelectorCustomEvent<HTMLBxLanguageSelectorElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLBxLanguageSelectorElementEventMap>(type: K, listener: (this: HTMLBxLanguageSelectorElement, ev: BxLanguageSelectorCustomEvent<HTMLBxLanguageSelectorElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLBxLanguageSelectorElement: {
         prototype: HTMLBxLanguageSelectorElement;
@@ -12818,6 +12970,9 @@ declare global {
         prototype: HTMLBxMatrixGridElement;
         new (): HTMLBxMatrixGridElement;
     };
+    interface HTMLBxMenuButtonElementEventMap {
+        "bx-select": { value: string };
+    }
     /**
      * A button that opens a menu, with a leading icon. It follows the Menu Button pattern of the WAI-ARIA Authoring
      * Practices and works like `bx-dropdown-menu`. Use it for the menu of a narrow header. Use `bx-dropdown-menu` for a group
@@ -12826,6 +12981,14 @@ declare global {
      * @fires bx-select - When the user chooses an item. `detail.value` is the item's `value`, or its `label`.
      */
     interface HTMLBxMenuButtonElement extends Components.BxMenuButton, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLBxMenuButtonElementEventMap>(type: K, listener: (this: HTMLBxMenuButtonElement, ev: BxMenuButtonCustomEvent<HTMLBxMenuButtonElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLBxMenuButtonElementEventMap>(type: K, listener: (this: HTMLBxMenuButtonElement, ev: BxMenuButtonCustomEvent<HTMLBxMenuButtonElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLBxMenuButtonElement: {
         prototype: HTMLBxMenuButtonElement;
@@ -12886,12 +13049,24 @@ declare global {
         prototype: HTMLBxMiniBarsElement;
         new (): HTMLBxMiniBarsElement;
     };
+    interface HTMLBxModalDialogElementEventMap {
+        "bx-open": void;
+        "bx-close": { reason: string };
+    }
     /**
      * A window that blocks the page until the user responds. It uses the native dialog element and `showModal()`.
      * @fires bx-open - When the dialog has opened and focus has moved inside.
      * @fires bx-close - When the dialog has closed. `detail.reason` is `escape`, `close-button`, `backdrop`, or `method`.
      */
     interface HTMLBxModalDialogElement extends Components.BxModalDialog, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLBxModalDialogElementEventMap>(type: K, listener: (this: HTMLBxModalDialogElement, ev: BxModalDialogCustomEvent<HTMLBxModalDialogElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLBxModalDialogElementEventMap>(type: K, listener: (this: HTMLBxModalDialogElement, ev: BxModalDialogCustomEvent<HTMLBxModalDialogElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLBxModalDialogElement: {
         prototype: HTMLBxModalDialogElement;
@@ -12997,6 +13172,11 @@ declare global {
         prototype: HTMLBxOfficialBannerElement;
         new (): HTMLBxOfficialBannerElement;
     };
+    interface HTMLBxOnboardingTourElementEventMap {
+        "bx-step-change": { index: number; previousIndex: number; count: number; step: TourStep | undefined };
+        "bx-complete": { count: number };
+        "bx-skip": { reason: string; index: number };
+    }
     /**
      * A sequence of tips anchored to elements on the page. Use it rarely: it must be started by the user ("Take a tour"),
      * or on a first visit with a dismissal that the consumer stores. Each step is
@@ -13009,6 +13189,14 @@ declare global {
      * step shown.
      */
     interface HTMLBxOnboardingTourElement extends Components.BxOnboardingTour, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLBxOnboardingTourElementEventMap>(type: K, listener: (this: HTMLBxOnboardingTourElement, ev: BxOnboardingTourCustomEvent<HTMLBxOnboardingTourElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLBxOnboardingTourElementEventMap>(type: K, listener: (this: HTMLBxOnboardingTourElement, ev: BxOnboardingTourCustomEvent<HTMLBxOnboardingTourElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLBxOnboardingTourElement: {
         prototype: HTMLBxOnboardingTourElement;
@@ -13060,6 +13248,10 @@ declare global {
         prototype: HTMLBxPageHeaderBlockElement;
         new (): HTMLBxPageHeaderBlockElement;
     };
+    interface HTMLBxPaginationElementEventMap {
+        "bx-page-change": { page: number };
+        "bx-page-size-change": { pageSize: number; page: number };
+    }
     /**
      * Controls that move between pages of a long list. With `href-template` the controls are links. Without it they are
      * buttons, and the component fires `bx-page-change`.
@@ -13068,6 +13260,14 @@ declare global {
      * is the page that keeps the first visible item in view.
      */
     interface HTMLBxPaginationElement extends Components.BxPagination, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLBxPaginationElementEventMap>(type: K, listener: (this: HTMLBxPaginationElement, ev: BxPaginationCustomEvent<HTMLBxPaginationElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLBxPaginationElementEventMap>(type: K, listener: (this: HTMLBxPaginationElement, ev: BxPaginationCustomEvent<HTMLBxPaginationElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLBxPaginationElement: {
         prototype: HTMLBxPaginationElement;
@@ -13176,6 +13376,10 @@ declare global {
         prototype: HTMLBxPieChartElement;
         new (): HTMLBxPieChartElement;
     };
+    interface HTMLBxPopoverElementEventMap {
+        "bx-open": void;
+        "bx-close": { reason: string };
+    }
     /**
      * A floating panel anchored to a trigger. It holds interactive content, does not trap focus, and closes on Escape, on
      * a click outside, and when focus leaves. Follows the Dialog (Non-Modal) pattern of the WAI-ARIA Authoring Practices.
@@ -13184,6 +13388,14 @@ declare global {
      * `trigger`, or `method`.
      */
     interface HTMLBxPopoverElement extends Components.BxPopover, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLBxPopoverElementEventMap>(type: K, listener: (this: HTMLBxPopoverElement, ev: BxPopoverCustomEvent<HTMLBxPopoverElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLBxPopoverElementEventMap>(type: K, listener: (this: HTMLBxPopoverElement, ev: BxPopoverCustomEvent<HTMLBxPopoverElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLBxPopoverElement: {
         prototype: HTMLBxPopoverElement;
@@ -13432,6 +13644,10 @@ declare global {
         prototype: HTMLBxScrollWrapperElement;
         new (): HTMLBxScrollWrapperElement;
     };
+    interface HTMLBxSearchInputElementEventMap {
+        "bx-search": { value: string };
+        "bx-clear": void;
+    }
     /**
      * A single-line field for a search query, with a search icon and a button that clears the text. Enter runs the search.
      * @fires input - Native input event, on each change to the text. Use it to filter as the user types.
@@ -13440,6 +13656,14 @@ declare global {
      * @fires bx-clear - When the user clears the field with the clear button or Escape.
      */
     interface HTMLBxSearchInputElement extends Components.BxSearchInput, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLBxSearchInputElementEventMap>(type: K, listener: (this: HTMLBxSearchInputElement, ev: BxSearchInputCustomEvent<HTMLBxSearchInputElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLBxSearchInputElementEventMap>(type: K, listener: (this: HTMLBxSearchInputElement, ev: BxSearchInputCustomEvent<HTMLBxSearchInputElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLBxSearchInputElement: {
         prototype: HTMLBxSearchInputElement;
@@ -13619,6 +13843,9 @@ declare global {
         prototype: HTMLBxSettingsSectionElement;
         new (): HTMLBxSettingsSectionElement;
     };
+    interface HTMLBxSideNavigationElementEventMap {
+        "bx-toggle": { open: boolean; label?: string };
+    }
     /**
      * The links for the pages of one section of an application. At the wide range it is a list of fixed width, or a rail
      * of icons when `collapsed` is set. Below the wide range it is one button, "In this section", that opens the list.
@@ -13626,11 +13853,22 @@ declare global {
      * @fires bx-toggle - When a group or the narrow list opens or closes. The detail holds `open` and, for a group, `label`.
      */
     interface HTMLBxSideNavigationElement extends Components.BxSideNavigation, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLBxSideNavigationElementEventMap>(type: K, listener: (this: HTMLBxSideNavigationElement, ev: BxSideNavigationCustomEvent<HTMLBxSideNavigationElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLBxSideNavigationElementEventMap>(type: K, listener: (this: HTMLBxSideNavigationElement, ev: BxSideNavigationCustomEvent<HTMLBxSideNavigationElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLBxSideNavigationElement: {
         prototype: HTMLBxSideNavigationElement;
         new (): HTMLBxSideNavigationElement;
     };
+    interface HTMLBxSignInPageElementEventMap {
+        "bx-sign-in": void;
+    }
     /**
      * The sign-in page sends the user to the identity provider. It is a whole page: the card with the sign-in button sits
      * in the center of the brand canvas. The title, the label of the button, and the state of the button are attributes.
@@ -13643,6 +13881,14 @@ declare global {
      * browser goes to the identity provider.
      */
     interface HTMLBxSignInPageElement extends Components.BxSignInPage, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLBxSignInPageElementEventMap>(type: K, listener: (this: HTMLBxSignInPageElement, ev: BxSignInPageCustomEvent<HTMLBxSignInPageElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLBxSignInPageElementEventMap>(type: K, listener: (this: HTMLBxSignInPageElement, ev: BxSignInPageCustomEvent<HTMLBxSignInPageElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLBxSignInPageElement: {
         prototype: HTMLBxSignInPageElement;
@@ -14000,11 +14246,22 @@ declare global {
         prototype: HTMLBxTableElement;
         new (): HTMLBxTableElement;
     };
+    interface HTMLBxTabsElementEventMap {
+        "bx-tab-change": { index: number };
+    }
     /**
      * A set of tabs that switch between panels of related content. Put one `bx-tabs-panel` for each tab inside it.
      * @fires bx-tab-change - When the user selects a tab. `detail.index` is the zero-based index of the new tab.
      */
     interface HTMLBxTabsElement extends Components.BxTabs, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLBxTabsElementEventMap>(type: K, listener: (this: HTMLBxTabsElement, ev: BxTabsCustomEvent<HTMLBxTabsElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLBxTabsElementEventMap>(type: K, listener: (this: HTMLBxTabsElement, ev: BxTabsCustomEvent<HTMLBxTabsElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLBxTabsElement: {
         prototype: HTMLBxTabsElement;
@@ -14078,6 +14335,9 @@ declare global {
         prototype: HTMLBxTextareaElement;
         new (): HTMLBxTextareaElement;
     };
+    interface HTMLBxThemeToggleElementEventMap {
+        "bx-theme-change": { value: string; resolved: string };
+    }
     /**
      * A group of 3 choices that sets the page theme: light, dark, or the setting of the device. It sets `data-theme` on
      * the `html` element (and removes it for "System") and saves the choice in `localStorage`.
@@ -14085,6 +14345,14 @@ declare global {
      * `light` or `dark`, the theme in effect.
      */
     interface HTMLBxThemeToggleElement extends Components.BxThemeToggle, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLBxThemeToggleElementEventMap>(type: K, listener: (this: HTMLBxThemeToggleElement, ev: BxThemeToggleCustomEvent<HTMLBxThemeToggleElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLBxThemeToggleElementEventMap>(type: K, listener: (this: HTMLBxThemeToggleElement, ev: BxThemeToggleCustomEvent<HTMLBxThemeToggleElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLBxThemeToggleElement: {
         prototype: HTMLBxThemeToggleElement;
@@ -14242,12 +14510,23 @@ declare global {
         prototype: HTMLBxUnorderedListElement;
         new (): HTMLBxUnorderedListElement;
     };
+    interface HTMLBxUserMenuElementEventMap {
+        "bx-select": { value: string };
+    }
     /**
      * The account button of the app header. It opens a menu with the name and account of the signed-in person and their
      * account actions. It extends `bx-dropdown-menu` and follows the Menu Button pattern of the WAI-ARIA Authoring Practices.
      * @fires bx-select - When the user chooses an item. `detail.value` is the item's `value`. "Sign out" is `sign-out`.
      */
     interface HTMLBxUserMenuElement extends Components.BxUserMenu, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLBxUserMenuElementEventMap>(type: K, listener: (this: HTMLBxUserMenuElement, ev: BxUserMenuCustomEvent<HTMLBxUserMenuElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLBxUserMenuElementEventMap>(type: K, listener: (this: HTMLBxUserMenuElement, ev: BxUserMenuCustomEvent<HTMLBxUserMenuElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLBxUserMenuElement: {
         prototype: HTMLBxUserMenuElement;
@@ -14787,6 +15066,10 @@ declare namespace LocalJSX {
           * @default false
          */
         "menuOpen"?: boolean;
+        /**
+          * When the navigation panel opens or closes. The detail holds `open`.
+         */
+        "onBx-toggle"?: (event: BxAppHeaderCustomEvent<{ open: boolean }>) => void;
         /**
           * The name of the service.
           * @default ''
@@ -16675,6 +16958,14 @@ declare namespace LocalJSX {
          */
         "message"?: string;
         /**
+          * When the user cancels with the cancel button, Escape, the close button, or the backdrop.
+         */
+        "onBx-cancel"?: (event: BxConfirmationDialogCustomEvent<void>) => void;
+        /**
+          * When the user presses the confirm button.
+         */
+        "onBx-confirm"?: (event: BxConfirmationDialogCustomEvent<void>) => void;
+        /**
           * Whether the dialog is open.
           * @default false
          */
@@ -16800,6 +17091,14 @@ declare namespace LocalJSX {
           * @default 'Actions'
          */
         "label"?: string;
+        /**
+          * Before the menu opens. Cancelable. `detail.context` is the `data-context` value of the target.
+         */
+        "onBx-context-open"?: (event: BxContextMenuCustomEvent<{ context: string }>) => void;
+        /**
+          * The user chose an item. `detail.value` is the item's value and `detail.context` is the context.
+         */
+        "onBx-select"?: (event: BxContextMenuCustomEvent<{ value: string; context: string }>) => void;
         /**
           * Whether the menu is open.
           * @default false
@@ -17740,6 +18039,14 @@ declare namespace LocalJSX {
          */
         "heading"?: string;
         /**
+          * When the drawer has closed. `detail.reason` is `escape`, `close-button`, `backdrop`, or `method`.
+         */
+        "onBx-close"?: (event: BxDrawerCustomEvent<{ reason: string }>) => void;
+        /**
+          * When the drawer has opened and focus has moved inside.
+         */
+        "onBx-open"?: (event: BxDrawerCustomEvent<void>) => void;
+        /**
           * Whether the drawer is open.
           * @default false
          */
@@ -17862,6 +18169,10 @@ declare namespace LocalJSX {
           * @default 'Actions'
          */
         "label"?: string;
+        /**
+          * When the user chooses an item. `detail.value` is the item's `value`, or its `label` when it has no value.
+         */
+        "onBx-select"?: (event: BxDropdownMenuCustomEvent<{ value: string }>) => void;
         /**
           * Whether the menu is open.
           * @default false
@@ -19391,6 +19702,10 @@ declare namespace LocalJSX {
          */
         "label"?: string;
         /**
+          * The section in view changed. `detail.id` is the id of the section.
+         */
+        "onBx-section-change"?: (event: BxInPageNavigationCustomEvent<{ id: string }>) => void;
+        /**
           * Keeps the list at the top of its column while the page scrolls.
           * @default false
          */
@@ -19705,6 +20020,10 @@ declare namespace LocalJSX {
           * @default structuredClone(DEFAULTS.languages)
          */
         "languages"?: Language[];
+        /**
+          * The language changed. `detail.code` is the language code and `detail.label` is its name.
+         */
+        "onBx-language-change"?: (event: BxLanguageSelectorCustomEvent<{ code: string; label: string }>) => void;
         /**
           * The key under which the choice is kept in the browser. An empty key keeps nothing.
           * @default ''
@@ -20237,6 +20556,10 @@ declare namespace LocalJSX {
          */
         "leadingIcon"?: IconName;
         /**
+          * When the user chooses an item. `detail.value` is the item's `value`, or its `label` when it has no value.
+         */
+        "onBx-select"?: (event: BxMenuButtonCustomEvent<{ value: string }>) => void;
+        /**
           * Whether the menu is open.
           * @default false
          */
@@ -20475,6 +20798,14 @@ declare namespace LocalJSX {
           * @default ''
          */
         "heading"?: string;
+        /**
+          * When the dialog has closed. `detail.reason` is `escape`, `close-button`, `backdrop`, or `method`.
+         */
+        "onBx-close"?: (event: BxModalDialogCustomEvent<{ reason: string }>) => void;
+        /**
+          * When the dialog has opened and focus has moved inside.
+         */
+        "onBx-open"?: (event: BxModalDialogCustomEvent<void>) => void;
         /**
           * Whether the dialog is open.
           * @default false
@@ -20920,6 +21251,18 @@ declare namespace LocalJSX {
          */
         "index"?: number;
         /**
+          * When the user chooses Done on the last step.
+         */
+        "onBx-complete"?: (event: BxOnboardingTourCustomEvent<{ count: number }>) => void;
+        /**
+          * When the user ends the tour early. `detail.reason` is `button` or `escape`, and `detail.index` is the step shown.
+         */
+        "onBx-skip"?: (event: BxOnboardingTourCustomEvent<{ reason: string; index: number }>) => void;
+        /**
+          * When a step is shown. `detail` has `index`, `previousIndex` (-1 for the first step), `count`, and `step`.
+         */
+        "onBx-step-change"?: (event: BxOnboardingTourCustomEvent<{ index: number; previousIndex: number; count: number; step: TourStep | undefined }>) => void;
+        /**
           * Whether the tour is showing.
           * @default false
          */
@@ -21057,6 +21400,14 @@ declare namespace LocalJSX {
           * @default 'results'
          */
         "noun"?: string;
+        /**
+          * When the user selects a page in button mode. `detail.page` is the new page, starting at 1.
+         */
+        "onBx-page-change"?: (event: BxPaginationCustomEvent<{ page: number }>) => void;
+        /**
+          * When the user picks a page size. `detail.pageSize` is the new size and `detail.page` is the page that keeps the first visible item in view.
+         */
+        "onBx-page-size-change"?: (event: BxPaginationCustomEvent<{ pageSize: number; page: number }>) => void;
         /**
           * The current page, starting at 1.
           * @default 1
@@ -21462,6 +21813,14 @@ declare namespace LocalJSX {
           * @default ''
          */
         "label"?: string;
+        /**
+          * When the popover has closed. `detail.reason` is `escape`, `close-button`, `outside`, `focus-out`, `trigger`, or `method`.
+         */
+        "onBx-close"?: (event: BxPopoverCustomEvent<{ reason: string }>) => void;
+        /**
+          * When the popover has opened and focus has moved inside.
+         */
+        "onBx-open"?: (event: BxPopoverCustomEvent<void>) => void;
         /**
           * Whether the popover is open.
           * @default false
@@ -22287,6 +22646,14 @@ declare namespace LocalJSX {
          */
         "name"?: string;
         /**
+          * When the user clears the field with the clear button or Escape.
+         */
+        "onBx-clear"?: (event: BxSearchInputCustomEvent<void>) => void;
+        /**
+          * When the user presses Enter. The detail is `{ value }`. Cancel it to stop the form submitting.
+         */
+        "onBx-search"?: (event: BxSearchInputCustomEvent<{ value: string }>) => void;
+        /**
           * Adds "(optional)" to the label.
           * @default false
          */
@@ -22891,6 +23258,10 @@ declare namespace LocalJSX {
          */
         "label"?: string;
         /**
+          * When a group or the narrow list opens or closes. The detail holds `open` and, for a group, `label`.
+         */
+        "onBx-toggle"?: (event: BxSideNavigationCustomEvent<{ open: boolean; label?: string }>) => void;
+        /**
           * Whether the list is open in the narrow range.
           * @default false
          */
@@ -22933,6 +23304,10 @@ declare namespace LocalJSX {
           * @default []
          */
         "help"?: SignInHelpLink[];
+        /**
+          * The user selected the sign-in button. The page that holds this tag sets `redirecting` while the browser goes to the identity provider.
+         */
+        "onBx-sign-in"?: (event: BxSignInPageCustomEvent<void>) => void;
         /**
           * Shows that the reader is being sent to the sign-in service.
           * @default false
@@ -24132,6 +24507,10 @@ declare namespace LocalJSX {
          */
         "label"?: string;
         /**
+          * When the user selects a tab. `detail.index` is the zero-based index of the new tab.
+         */
+        "onBx-tab-change"?: (event: BxTabsCustomEvent<{ index: number }>) => void;
+        /**
           * The position of the selected tab, counted from 0.
           * @default 0
          */
@@ -24445,6 +24824,10 @@ declare namespace LocalJSX {
           * @default 'Theme'
          */
         "label"?: string;
+        /**
+          * The theme changed. `detail.value` is `light`, `dark`, or `system`. `detail.resolved` is `light` or `dark`, the theme in effect.
+         */
+        "onBx-theme-change"?: (event: BxThemeToggleCustomEvent<{ value: string; resolved: string }>) => void;
         /**
           * The key under which the choice is kept in the browser.
           * @default 'bx-theme'
@@ -24906,6 +25289,10 @@ declare namespace LocalJSX {
           * @default ''
          */
         "name"?: string;
+        /**
+          * When the user chooses an item. `detail.value` is the item's `value`, or its `label` when it has no value.
+         */
+        "onBx-select"?: (event: BxUserMenuCustomEvent<{ value: string }>) => void;
         /**
           * Whether the menu is open.
           * @default false

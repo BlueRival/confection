@@ -1,6 +1,7 @@
 // Implements components/side-navigation/spec.md, spec version 0.1.0. Renders the css-elements side navigation inside
 // its shadow root.
-import { Component, Element, Prop, State, Watch, h } from '@stencil/core';
+import { Component, Element, Event, Prop, State, Watch, h } from '@stencil/core';
+import type { EventEmitter } from '@stencil/core';
 import { applyDefaults } from '../../../shared/defaults';
 import { Icon } from '../../../shared/icon';
 import type { SideNavigationItem } from './side-navigation.types';
@@ -45,6 +46,8 @@ export class BxSideNavigation {
   @Prop({ reflect: true, mutable: true }) open = false;
 
   @State() openGroups = new Set<number>();
+  /** When a group or the narrow list opens or closes. The detail holds `open` and, for a group, `label`. */
+  @Event({ eventName: 'bx-toggle', bubbles: true, composed: true, cancelable: false }) bxToggle!: EventEmitter<{ open: boolean; label?: string }>;
 
   // The group that holds the current page starts open.
   @Watch('items')
@@ -68,7 +71,7 @@ export class BxSideNavigation {
   private setOpen(open: boolean): void {
     if (open === this.open) return;
     this.open = open;
-    this.host.dispatchEvent(new CustomEvent('bx-toggle', { bubbles: true, composed: true, detail: { open } }));
+    this.bxToggle.emit({ open });
   }
 
   private toggleGroup(index: number): void {
@@ -76,9 +79,7 @@ export class BxSideNavigation {
     const opening = !open.has(index);
     if (opening) open.add(index); else open.delete(index);
     this.openGroups = open;
-    this.host.dispatchEvent(new CustomEvent('bx-toggle', {
-      bubbles: true, composed: true, detail: { open: opening, label: this.items[index]?.label },
-    }));
+    this.bxToggle.emit({ open: opening, label: this.items[index]?.label });
   }
 
   private readonly handleKeydown = (event: KeyboardEvent): void => {

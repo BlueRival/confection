@@ -1,5 +1,6 @@
 // A single-line field for a search query. It renders the form field, text input, and search input inside its shadow root.
-import { AttachInternals, Component, Element, Prop, h } from '@stencil/core';
+import { AttachInternals, Component, Element, Event, Prop, h } from '@stencil/core';
+import type { EventEmitter } from '@stencil/core';
 import { BxFormControl } from '../../../shared/form-control';
 import { Icon } from '../../../shared/icon';
 import { liveValue } from '../../../shared/live';
@@ -39,6 +40,10 @@ export class BxSearchInput extends BxFormControl {
   @Prop() clearLabel = 'Clear search';
   /** The height of the input: sm or md. */
   @Prop() size = 'md';
+  /** When the user presses Enter. The detail is `{ value }`. Cancel it to stop the form submitting. */
+  @Event({ eventName: 'bx-search', bubbles: true, composed: true, cancelable: true }) bxSearch!: EventEmitter<{ value: string }>;
+  /** When the user clears the field with the clear button or Escape. */
+  @Event({ eventName: 'bx-clear', bubbles: true, composed: true, cancelable: false }) bxClear!: EventEmitter<void>;
 
   // Set by clear, so the input takes focus once the cleared value has rendered.
   private focusAfterRender = false;
@@ -56,8 +61,7 @@ export class BxSearchInput extends BxFormControl {
     if (event.key === 'Enter') {
       event.preventDefault();
       this.internals.setFormValue(this.formValue);
-      const run = new CustomEvent('bx-search', { bubbles: true, composed: true, cancelable: true, detail: { value: this.value } });
-      if (this.host.dispatchEvent(run) && this.form) this.form.requestSubmit();
+      if (!this.bxSearch.emit({ value: this.value }).defaultPrevented && this.form) this.form.requestSubmit();
     } else if (event.key === 'Escape' && this.value) {
       event.preventDefault();
       this.clear();
@@ -67,8 +71,8 @@ export class BxSearchInput extends BxFormControl {
   private readonly clear = (): void => {
     this.value = '';
     this.internals.setFormValue(this.formValue);
-    this.host.dispatchEvent(new Event('input', { bubbles: true, composed: true }));
-    this.host.dispatchEvent(new CustomEvent('bx-clear', { bubbles: true, composed: true }));
+    this.host.dispatchEvent(new globalThis.Event('input', { bubbles: true, composed: true }));
+    this.bxClear.emit();
     this.focusAfterRender = true;
   };
 

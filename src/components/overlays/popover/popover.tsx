@@ -1,5 +1,6 @@
 // Implements components/popover/spec.md, spec version 0.1.0. Renders the css-elements popover inside its shadow root.
-import { Component, Element, Listen, Method, Prop, State, h } from '@stencil/core';
+import { Component, Element, Event, Listen, Method, Prop, State, h } from '@stencil/core';
+import type { EventEmitter } from '@stencil/core';
 import { Icon } from '../../../shared/icon';
 import { whenDrawn } from '../../../shared/drawn';
 import { canFocus, hasBox } from '../../../shared/focus';
@@ -50,6 +51,10 @@ export class BxPopover {
 
   @State() _above = false;
   @State() _hasFooter = false;
+  /** When the popover has opened and focus has moved inside. */
+  @Event({ eventName: 'bx-open', bubbles: true, composed: true, cancelable: false }) bxOpen!: EventEmitter<void>;
+  /** When the popover has closed. `detail.reason` is `escape`, `close-button`, `outside`, `focus-out`, `trigger`, or `method`. */
+  @Event({ eventName: 'bx-close', bubbles: true, composed: true, cancelable: false }) bxClose!: EventEmitter<{ reason: string }>;
 
   private readonly uid = `bx-popover-${++nextId}`;
   private reason = '';
@@ -155,7 +160,7 @@ export class BxPopover {
     const trigger = this.trigger();
     if (this.restoreFocus && trigger instanceof HTMLElement) trigger.focus();
     this.restoreFocus = false;
-    this.host.dispatchEvent(new CustomEvent('bx-close', { bubbles: true, composed: true, detail: { reason } }));
+    this.bxClose.emit({ reason });
   }
 
   // Chooses above or below, caps the panel to the room available, and shifts it sideways until it fits the window.
@@ -208,7 +213,7 @@ export class BxPopover {
     const target = candidates.find(canFocus);
     if (target) await whenDrawn(target);
     (target ?? panel).focus();
-    this.host.dispatchEvent(new CustomEvent('bx-open', { bubbles: true, composed: true }));
+    this.bxOpen.emit();
   }
 
   @Listen('keydown')
