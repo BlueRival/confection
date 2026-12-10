@@ -8,5 +8,8 @@
   },
   "devDependencies": {
     "@stencil/core": "4.45.6"
+  },
+  "scripts": {
+    "build": "stencil build"
   }
 }
