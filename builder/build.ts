@@ -6,7 +6,7 @@ import { configSchema } from './config/schema.ts';
 import type { Config } from './config/schema.ts';
 import { buildTokens } from './builders/tokens/build-tokens.ts';
 import { generateTokens } from './lib/engines/index.ts';
-import { registryOf } from './lib/engines/registry.mjs';
+import { registryOf } from './lib/engines/registry.ts';
 import { STOCK_FOLDER } from './pipeline/stock-folder.ts';
 import { parseTokenRoles, tokenOf } from './pipeline/token-roles.ts';
 import { removeInside } from './pipeline/remove-tree.ts';

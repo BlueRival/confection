@@ -5,7 +5,7 @@ import { z } from 'zod';
 import { filled } from '../../boundaries/filled.ts';
 import { parsed } from '../../pipeline/schemas.ts';
 import type { BandStyle, NormalizedConfig } from './config.ts';
-import type { Registry } from './registry.mjs';
+import type { Registry } from './registry.ts';
 import { stockFileName } from '../../pipeline/stock-folder.ts';
 
 const FILE = 'token-descriptions.json';

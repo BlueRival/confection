@@ -3,23 +3,23 @@
 import { z } from 'zod';
 import { normalizeConfig, configContextSchema } from './config.ts';
 import type { NormalizedConfig } from './config.ts';
-import type { Registry } from './registry.mjs';
-import { toJson } from './json.mjs';
+import type { Registry } from './registry.ts';
+import { toJson } from './json.ts';
 import { buildRamps, rampsFile, brandFile } from './color-files.ts';
-import { makePalette } from './palette.mjs';
+import { makePalette } from './palette.ts';
 import { buildSemanticColor } from './semantic-color.ts';
 import { shapeFile, shadowFile, elevationDarkFile } from './shape.ts';
-import { fontFile, typeFile, untestedReport, weightReport } from './fonts.mjs';
-import { checkContrast, describeFailure } from './contrast.mjs';
-import { buildData } from './data.mjs';
-import { deriveExplicit, fillFamilies } from './derive.mjs';
+import { fontFile, typeFile, untestedReport, weightReport } from './fonts.ts';
+import { checkContrast, describeFailure } from './contrast.ts';
+import { buildData } from './data.ts';
+import { deriveExplicit, fillFamilies } from './derive.ts';
 import { TOKENS_FOLDER } from '../../boundaries/work-project.ts';
 import { tokenTreeSchema } from '../../boundaries/token-tree.ts';
 import type { Config } from '../../config/schema.ts';
 import { functionOf } from '../../pipeline/schemas.ts';
 import { tokenRolesSchema } from '../../pipeline/token-roles.ts';
 
-export { checkContrast } from './contrast.mjs';
+export { checkContrast } from './contrast.ts';
 
 /** The readers of a stock folder, as `registryOf` makes them. */
 const registrySchema = z

@@ -1,6 +1,6 @@
 // The icon sets of a registry: the file icon-sets.json of its stock, checked once for each registry, as a registry reads it once.
 import { parseIconSets, type IconSets } from '../../config/icon-styles.ts';
-import type { Registry } from './registry.mjs';
+import type { Registry } from './registry.ts';
 
 const checked = new WeakMap<Registry, IconSets>();
 

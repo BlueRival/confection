@@ -2,13 +2,13 @@
 // The table names a role and a grade for every token. This module picks the brand-dependent variants and chooses
 // the text color on every fill by contrast, so a fill never gets white text by assumption.
 import { z } from 'zod';
-import type { Registry } from './registry.mjs';
+import type { Registry } from './registry.ts';
 import { stockFileName } from '../../pipeline/stock-folder.ts';
-import { contrast, dtcgColor } from './color.mjs';
+import { contrast, dtcgColor } from './color.ts';
 import { stopLead } from './descriptions.ts';
 import { normalizedConfigSchema } from './config.ts';
 import type { NormalizedConfig } from './config.ts';
-import { isAlias, setPath } from './tokens.mjs';
+import { isAlias, setPath } from './tokens.ts';
 import { functionOf, parsed } from '../../pipeline/schemas.ts';
 import { tokenOf, tokenRolesSchema } from '../../pipeline/token-roles.ts';
 import type { TokenRoleName } from '../../pipeline/token-roles.ts';

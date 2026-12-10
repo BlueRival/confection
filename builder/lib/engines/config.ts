@@ -7,8 +7,8 @@ import { iconSetOf } from '../../config/icon-styles.ts';
 import { iconSetsOf } from './icon-sets.ts';
 import type { Config } from '../../config/schema.ts';
 import { parsed } from '../../pipeline/schemas.ts';
-import { hexToRgb } from './color.mjs';
-import type { Registry } from './registry.mjs';
+import { hexToRgb } from './color.ts';
+import type { Registry } from './registry.ts';
 import { stockFileName } from '../../pipeline/stock-folder.ts';
 
 /** A brand color, or a color kept as a record, in the normalized config: its name and hex, and the words it gives. */

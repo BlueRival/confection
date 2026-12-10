@@ -1,12 +1,12 @@
 // Writes the primitive color files: the ramps and the brand colors.
 import { z } from 'zod';
-import { dtcgColor } from './color.mjs';
-import { GRADES, TARGET_Y, colorRamp, neutralRamp } from './ramps.mjs';
+import { dtcgColor } from './color.ts';
+import { GRADES, TARGET_Y, colorRamp, neutralRamp } from './ramps.ts';
 import { brandColorExtensions } from '../brand-color-words.ts';
 import type { Token, TokenTree } from '../../boundaries/token-tree.ts';
 import type { NormalizedConfig } from './config.ts';
 import { descriptions, stopLead } from './descriptions.ts';
-import type { Registry } from './registry.mjs';
+import type { Registry } from './registry.ts';
 import { filled } from '../../boundaries/filled.ts';
 
 /** The ramps of the families: the hex of each grade, by grade, for each family by its name. */

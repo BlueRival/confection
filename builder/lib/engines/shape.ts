@@ -1,8 +1,8 @@
 // Writes the shape and elevation token files: semantic radii, the primitive shadows, and the dark elevations.
 import { z } from 'zod';
-import { dtcgColor } from './color.mjs';
+import { dtcgColor } from './color.ts';
 import { descriptions } from './descriptions.ts';
-import type { Registry } from './registry.mjs';
+import type { Registry } from './registry.ts';
 import { stockFileName } from '../../pipeline/stock-folder.ts';
 import { parsed } from '../../pipeline/schemas.ts';
 import type { Token, TokenTree } from '../../boundaries/token-tree.ts';
