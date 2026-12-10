@@ -5,6 +5,7 @@
  * It contains typing information for all components that exist in this project.
  */
 import { HTMLStencilElement, JSXBase } from "@stencil/core/internal";
+import { AddressErrors, AddressValues } from "./components/inputs/address-entry/address-entry.types";
 import { FooterLink, FooterSection } from "./components/navigation/app-footer/app-footer.types";
 import { ApprovalEvent } from "./components/page/approval-flow/approval-flow.types";
 import { ChartRow } from "./shared/chart.helpers";
@@ -26,6 +27,7 @@ import { ConfirmationLink } from "./components/page/confirmation-page/confirmati
 import { DropdownMenuItem } from "./components/navigation/dropdown-menu/dropdown-menu.types";
 import { DataColumn, DataRow, SelectedIds } from "./components/data-display/data-table/data-table.types";
 import { DrillFilter, DrillLevel } from "./components/data-display/drill-down/drill-down.types";
+import { EchartTable, OptionObject } from "./components/data-visualization/echart/echart.types";
 import { ErrorCalloutEntry } from "./components/callouts/error-callout/error-callout.types";
 import { MenuItem } from "./components/actions/split-button/split-button.types";
 import { ExportFormat } from "./components/actions/export-button/export-button.types";
@@ -34,6 +36,7 @@ import { GanttPhase, GanttTask } from "./components/data-visualization/gantt-cha
 import { GaugeBand } from "./components/data-visualization/gauge/gauge.types";
 import { SearchSuggestion } from "./components/navigation/global-search/global-search.types";
 import { BarSeries } from "./components/data-visualization/grouped-bar-chart/grouped-bar-chart.types";
+import { HeatLine } from "./components/data-visualization/heatmap/heatmap.types";
 import { HomeNewsItem, HomeTask } from "./components/page/home-page/home-page.types";
 import { InPageItem } from "./components/navigation/in-page-navigation/in-page-navigation.types";
 import { AffectedService, IncidentUpdate } from "./components/status/incident-communication/incident-communication.types";
@@ -51,6 +54,7 @@ import { TourStep } from "./components/overlays/onboarding-tour/onboarding-tour.
 import { FooterGroup } from "./components/page/page-footer-block/page-footer-block.types";
 import { HeaderLink } from "./components/page/page-header-block/page-header-block.types";
 import { SparkValue } from "./components/data-visualization/sparkline/sparkline.types";
+import { PeriodPreset } from "./components/inputs/period-selection/period-selection.types";
 import { PrimaryNavigationItem } from "./components/navigation/primary-navigation/primary-navigation.types";
 import { ProcessListStep } from "./components/content/process-list/process-list.types";
 import { RadarSeries } from "./components/data-visualization/radar-chart/radar-chart.types";
@@ -70,6 +74,8 @@ import { StepperStep } from "./components/navigation/stepper/stepper.types";
 import { SummaryRow } from "./components/cards/summary-card/summary-card.types";
 import { TableCell, TableColumn } from "./components/data-display/table/table.types";
 import { TaskSection } from "./components/data-display/task-list/task-list.types";
+import { TreeNode } from "./components/data-display/tree-view/tree-view.types";
+export { AddressErrors, AddressValues } from "./components/inputs/address-entry/address-entry.types";
 export { FooterLink, FooterSection } from "./components/navigation/app-footer/app-footer.types";
 export { ApprovalEvent } from "./components/page/approval-flow/approval-flow.types";
 export { ChartRow } from "./shared/chart.helpers";
@@ -91,6 +97,7 @@ export { ConfirmationLink } from "./components/page/confirmation-page/confirmati
 export { DropdownMenuItem } from "./components/navigation/dropdown-menu/dropdown-menu.types";
 export { DataColumn, DataRow, SelectedIds } from "./components/data-display/data-table/data-table.types";
 export { DrillFilter, DrillLevel } from "./components/data-display/drill-down/drill-down.types";
+export { EchartTable, OptionObject } from "./components/data-visualization/echart/echart.types";
 export { ErrorCalloutEntry } from "./components/callouts/error-callout/error-callout.types";
 export { MenuItem } from "./components/actions/split-button/split-button.types";
 export { ExportFormat } from "./components/actions/export-button/export-button.types";
@@ -99,6 +106,7 @@ export { GanttPhase, GanttTask } from "./components/data-visualization/gantt-cha
 export { GaugeBand } from "./components/data-visualization/gauge/gauge.types";
 export { SearchSuggestion } from "./components/navigation/global-search/global-search.types";
 export { BarSeries } from "./components/data-visualization/grouped-bar-chart/grouped-bar-chart.types";
+export { HeatLine } from "./components/data-visualization/heatmap/heatmap.types";
 export { HomeNewsItem, HomeTask } from "./components/page/home-page/home-page.types";
 export { InPageItem } from "./components/navigation/in-page-navigation/in-page-navigation.types";
 export { AffectedService, IncidentUpdate } from "./components/status/incident-communication/incident-communication.types";
@@ -116,6 +124,7 @@ export { TourStep } from "./components/overlays/onboarding-tour/onboarding-tour.
 export { FooterGroup } from "./components/page/page-footer-block/page-footer-block.types";
 export { HeaderLink } from "./components/page/page-header-block/page-header-block.types";
 export { SparkValue } from "./components/data-visualization/sparkline/sparkline.types";
+export { PeriodPreset } from "./components/inputs/period-selection/period-selection.types";
 export { PrimaryNavigationItem } from "./components/navigation/primary-navigation/primary-navigation.types";
 export { ProcessListStep } from "./components/content/process-list/process-list.types";
 export { RadarSeries } from "./components/data-visualization/radar-chart/radar-chart.types";
@@ -135,6 +144,7 @@ export { StepperStep } from "./components/navigation/stepper/stepper.types";
 export { SummaryRow } from "./components/cards/summary-card/summary-card.types";
 export { TableCell, TableColumn } from "./components/data-display/table/table.types";
 export { TaskSection } from "./components/data-display/task-list/task-list.types";
+export { TreeNode } from "./components/data-display/tree-view/tree-view.types";
 export namespace Components {
     /**
      * An access explainer page tells a reader who can use a system, what each level allows, and how to ask for access. The
@@ -244,6 +254,54 @@ export namespace Components {
           * @default ''
          */
         "time": string;
+    }
+    /**
+     * The fields that collect one United States postal address: street, unit, city, state, and ZIP code, in a group named
+     * by the legend. The element checks the fields when its form is submitted. When a field has a problem, it stops the
+     * submit event, shows an error summary and a message at each field, and moves focus to the summary. The `submit` event
+     * of the form reaches the page only for a valid address. The user's text is not changed, and a form submits the five
+     * values, trimmed, under the field names (`street`, `unit`, `city`, `state`, `zip`), each with the `name` attribute
+     * and a hyphen in front when `name` is set.
+     * @fires input - Native input event, on each change to the text of a field.
+     * @fires change - When the user commits a change to a field.
+     * @fires bx-address-invalid - When the form is submitted and the address has problems. The submit is stopped. Detail:
+     * `{ errors }`, the messages by field name.
+     */
+    interface BxAddressEntry {
+        /**
+          * Turns the item off: it cannot be used and the keyboard skips it.
+          * @default false
+         */
+        "disabled": boolean;
+        /**
+          * The problems to show, as messages by field name.
+          * @default {}
+         */
+        "errors": AddressErrors;
+        /**
+          * The text of the legend of the group.
+          * @default 'Mailing address'
+         */
+        "legend": string;
+        /**
+          * The name the value is sent under with a form.
+          * @default ''
+         */
+        "name": string;
+        /**
+          * Lets the address stay empty. An address the user has not started has no errors.
+          * @default false
+         */
+        "optionalAddress": boolean;
+        /**
+          * Checks the five fields and shows the problems. Resolves to true when the address is fine.
+         */
+        "validate": () => Promise<boolean>;
+        /**
+          * The values of the address fields: street, unit, city, state, and zip.
+          * @default {}
+         */
+        "values": AddressValues;
     }
     /**
      * A message for a whole page or service, full width at the top of the content.
@@ -1759,6 +1817,63 @@ export namespace Components {
           * @default []
          */
         "value": string[];
+    }
+    /**
+     * A tile map of the 50 US states: one equal square tile for each state, placed on a grid that approximates its
+     * position, and colored by value on a sequential scale. `data` is [{ state, value }] with the state's full name. A
+     * state with no entry or a `null` value shows as "No data". It is not a boundary map.
+     * @fires bx-point-focus - When a state becomes the active reading, by pointer or keyboard. detail: { index, state, value }.
+     */
+    interface BxChoroplethMap {
+        /**
+          * The data to draw, as a list of rows.
+          * @default []
+         */
+        "data": ChartRow[];
+        /**
+          * How a value is written: as a number, a percent, or an amount of money.
+          * @default 'number'
+         */
+        "format": string;
+        /**
+          * Leaves out the table of the data under the chart.
+          * @default false
+         */
+        "hideTable": boolean;
+        /**
+          * The accessible name of the item, read by a screen reader.
+          * @default ''
+         */
+        "label": string;
+        /**
+          * The height of the chart: sm, md, or lg.
+          * @default 'md'
+         */
+        "size": string;
+        /**
+          * Sets the flag of this component. `skeleton(true)` is this component alone, with the parts it draws itself. `skeleton(true, { cascade: true })` is also every component placed inside it. `skeleton(false, { cascade: true })` says this component and what is placed inside it are loaded, whatever is above. `skeleton(false)` removes the flag of this component, and it follows what is above again.
+         */
+        "skeleton": (on: boolean, options?: { cascade?: boolean; }) => Promise<void>;
+        /**
+          * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
+          * @default false
+         */
+        "skeletonActive": boolean;
+        /**
+          * One sentence that says what the content shows.
+          * @default ''
+         */
+        "summary": string;
+        /**
+          * The unit written after a value.
+          * @default ''
+         */
+        "unit": string;
+        /**
+          * The name of the value column in the table of the data.
+          * @default 'Value'
+         */
+        "valueLabel": string;
     }
     /**
      * A code block shows code or a command as text that scrolls inside itself, with a header that names the file and the
@@ -3384,6 +3499,51 @@ export namespace Components {
         "variant": string;
     }
     /**
+     * A chart drawn with Apache ECharts for large zoomable data, flows (Sankey), calendar heatmaps, and graphs. The
+     * engineer sets `option`, the ECharts option object, and never sets color or font. Series take the 8 categorical
+     * chart colors in their fixed order, starting at `color-start`. Colors, fonts, and sizes come from the design tokens
+     * and are applied again, on the same chart, when the page theme changes. A new `option` or `color-start` is drawn on the
+     * same chart too. `table` is `{ columns: string[], rows: (string | number)[][] }` and fills the data table under the chart. To change the data, set a new `table`: the data table is built again only when
+     * `table` or `heading` is a new value, so a table that is edited in place is not drawn again.
+     */
+    interface BxEchart {
+        /**
+          * The categorical color the series start at, from 1 to 8.
+          * @default 1
+         */
+        "colorStart": number;
+        /**
+          * One sentence that says what the chart shows. It is part of the accessible name.
+          * @default ''
+         */
+        "description": string;
+        /**
+          * The heading of the chart. It names the chart and the data table.
+          * @default ''
+         */
+        "heading": string;
+        /**
+          * The height of the chart: sm, md, or lg.
+          * @default 'md'
+         */
+        "height": string;
+        /**
+          * Leaves out the heading. It stays in the accessible name.
+          * @default false
+         */
+        "hideHeading": boolean;
+        /**
+          * The chart to draw, as an ECharts option. The element sets the colors and the fonts.
+          * @default null
+         */
+        "option": OptionObject | null;
+        /**
+          * The table of the data under the chart: its columns and its rows.
+          * @default null
+         */
+        "table": EchartTable | null;
+    }
+    /**
      * An empty state tells the user why a list, table, or page has nothing to show and what to do next. The title is an
      * attribute. The text is the content between the tags. The buttons go in the `actions` slot.
      */
@@ -3629,6 +3789,42 @@ export namespace Components {
           * @default 'secondary'
          */
         "variant": string;
+    }
+    /**
+     * Asks "Was this page helpful?" with Yes and No buttons, then collects an optional comment. It fires `bx-feedback` and
+     * shows a thank-you message. It does not send anything itself.
+     * @fires bx-feedback - When the user sends feedback. `detail` is `{ helpful: boolean, comment: string }`.
+     */
+    interface BxFeedbackWidget {
+        /**
+          * The answer that was chosen: yes or no.
+          * @default ''
+         */
+        "answer": string;
+        /**
+          * Which answers lead to a comment field: no, both, or none.
+          * @default 'no'
+         */
+        "commentOn": string;
+        /**
+          * The most characters the comment accepts.
+          * @default 500
+         */
+        "maxlength": number;
+        /**
+          * The question the widget asks.
+          * @default 'Was this page helpful?'
+         */
+        "question": string;
+        /**
+          * Returns the widget to its first state, for a new page.
+         */
+        "reset": () => Promise<void>;
+        /**
+          * The step of the widget: initial, comment, or sent.
+          * @default 'initial'
+         */
+        "state": string;
     }
     /**
      * A fieldset groups the fields that answer one question or belong together under one legend. The legend, hint, and
@@ -4320,6 +4516,102 @@ export namespace Components {
           * @default []
          */
         "series": BarSeries[];
+        /**
+          * The height of the chart: sm, md, or lg.
+          * @default 'md'
+         */
+        "size": string;
+        /**
+          * Sets the flag of this component. `skeleton(true)` is this component alone, with the parts it draws itself. `skeleton(true, { cascade: true })` is also every component placed inside it. `skeleton(false, { cascade: true })` says this component and what is placed inside it are loaded, whatever is above. `skeleton(false)` removes the flag of this component, and it follows what is above again.
+         */
+        "skeleton": (on: boolean, options?: { cascade?: boolean; }) => Promise<void>;
+        /**
+          * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
+          * @default false
+         */
+        "skeletonActive": boolean;
+        /**
+          * One sentence that says what the content shows.
+          * @default ''
+         */
+        "summary": string;
+        /**
+          * The unit written after a value.
+          * @default ''
+         */
+        "unit": string;
+        /**
+          * The name of the value column in the table of the data.
+          * @default 'Value'
+         */
+        "valueLabel": string;
+    }
+    /**
+     * A grid whose cells are tinted by value, such as spend for each account in each month. `rows` and `columns` are
+     * [{ key, label, short }]. `data` is [{ row, column, value }] by key; a pair with no item is an empty cell. The color
+     * comes from a 9-step sequential scale (`scale`: blue, the scale of the info color, or red). The value shows in a cell when it fits, in the
+     * tooltip, in the keyboard reading, and in the data table.
+     * @fires bx-point-focus - When a cell becomes the active reading, by pointer or keyboard. detail: { index, row, column, value }.
+     */
+    interface BxHeatmap {
+        /**
+          * The columns to show, as a list of { key, label, short }.
+          * @default []
+         */
+        "columns": HeatLine[];
+        /**
+          * The data to draw, as a list of rows.
+          * @default []
+         */
+        "data": ChartRow[];
+        /**
+          * The heading shown when there is nothing to show.
+          * @default 'No data for this period'
+         */
+        "emptyHeading": string;
+        /**
+          * The text shown when there is nothing to show.
+          * @default ''
+         */
+        "emptyText": string;
+        /**
+          * How a value is written: as a number, a percent, or an amount of money.
+          * @default 'number'
+         */
+        "format": string;
+        /**
+          * Leaves out the table of the data under the chart.
+          * @default false
+         */
+        "hideTable": boolean;
+        /**
+          * The accessible name of the item, read by a screen reader.
+          * @default ''
+         */
+        "label": string;
+        /**
+          * The highest value.
+         */
+        "max"?: number;
+        /**
+          * The lowest value.
+         */
+        "min"?: number;
+        /**
+          * The name of the row column in the table of the data.
+          * @default 'Row'
+         */
+        "rowLabel": string;
+        /**
+          * The rows to show, as a list of { key, label, short }.
+          * @default []
+         */
+        "rows": HeatLine[];
+        /**
+          * The color scale: blue, the scale of the info color, or red.
+          * @default 'blue'
+         */
+        "scale": string;
         /**
           * The height of the chart: sm, md, or lg.
           * @default 'md'
@@ -6558,6 +6850,58 @@ export namespace Components {
           * @default ''
          */
         "unit": string;
+    }
+    /**
+     * Period selection lets a user choose the time period a page reports on, and states that period in words above the
+     * data. The user picks a preset, or "Custom range" and types two dates. The data is the content between the tags. The
+     * element does not know the data: it fires `bx-period-change` with the new range, and the page puts the matching
+     * numbers between the tags. Today is the current date in the time zone of `time-zone` (an IANA name such as "Europe/Paris"), or in the
+     * reader's time zone when `time-zone` is not set, unless `today` is set.
+     * @fires bx-period-change - When the shown period changes, and once when the element first shows a period. Detail:
+     * `{ start, end, label, period }`. `start` and `end` are ISO dates, `label` is the period in words, and `period` is
+     * the preset or `custom`.
+     */
+    interface BxPeriodSelection {
+        /**
+          * The start of a custom range, as typed text such as 07/01/2026.
+          * @default ''
+         */
+        "from": string;
+        /**
+          * The level of the heading, from 1 to 6, that fits the outline of the page.
+          * @default 2
+         */
+        "headingLevel": number;
+        /**
+          * The accessible name of the period controls.
+          * @default 'Reporting period'
+         */
+        "label": string;
+        /**
+          * The chosen period: a preset value or custom.
+          * @default 'last30'
+         */
+        "period": string;
+        /**
+          * The choices of the period field, each with a value and a label.
+          * @default [   { value: 'last7', label: 'Last 7 days' },   { value: 'last30', label: 'Last 30 days' },   { value: 'month', label: 'This month' },   { value: 'last-month', label: 'Last month' },   { value: 'fiscal', label: 'This fiscal year' },   { value: 'custom', label: 'Custom range' }, ]
+         */
+        "presets": PeriodPreset[];
+        /**
+          * The time zone that decides which day is today, as an IANA name.
+          * @default ''
+         */
+        "timeZone": string;
+        /**
+          * The end of a custom range, as typed text such as 10/30/2026.
+          * @default ''
+         */
+        "to": string;
+        /**
+          * The date treated as today, as year-month-day. The default is the current date.
+          * @default ''
+         */
+        "today": string;
     }
     /**
      * A chart that shows parts of a whole as wedges of a circle, with the share printed on each wedge that has room and a
@@ -9914,6 +10258,35 @@ export namespace Components {
         "text": string;
     }
     /**
+     * A nested list that expands and collapses to browse a hierarchy, such as the folders and projects of the service
+     * organization. It follows the Tree View pattern of the WAI-ARIA Authoring Practices, with single selection.
+     * `nodes` is an array of `{ id, label, detail, icon, children }`. `expanded` is the array of expanded node ids.
+     * @fires bx-select - The user selected a node. `detail.id` is its id and `detail.node` is the node.
+     * @fires bx-toggle - The user expanded or collapsed a branch. `detail.id` is its id and `detail.expanded` is the new state.
+     */
+    interface BxTreeView {
+        /**
+          * The ids of the branches that are open.
+          * @default [...DEFAULTS.expanded]
+         */
+        "expanded": string[];
+        /**
+          * The accessible name of the tree.
+          * @default 'Hierarchy'
+         */
+        "label": string;
+        /**
+          * The tree, as nodes with an id, a label, and children.
+          * @default [...DEFAULTS.nodes]
+         */
+        "nodes": TreeNode[];
+        /**
+          * The id of the selected node.
+          * @default ''
+         */
+        "selected": string;
+    }
+    /**
      * A chart that shows parts of a whole as nested rectangles, with area in proportion to value. `data` is a list of
      * groups, [{ label, children: [{ label, value }] }], or a flat list of [{ label, value }]. Each group has one color and
      * a legend entry. More than 8 groups are combined: the 7 largest stay and the rest become "Other".
@@ -10214,6 +10587,24 @@ declare global {
     var HTMLBxActivityItemElement: {
         prototype: HTMLBxActivityItemElement;
         new (): HTMLBxActivityItemElement;
+    };
+    /**
+     * The fields that collect one United States postal address: street, unit, city, state, and ZIP code, in a group named
+     * by the legend. The element checks the fields when its form is submitted. When a field has a problem, it stops the
+     * submit event, shows an error summary and a message at each field, and moves focus to the summary. The `submit` event
+     * of the form reaches the page only for a valid address. The user's text is not changed, and a form submits the five
+     * values, trimmed, under the field names (`street`, `unit`, `city`, `state`, `zip`), each with the `name` attribute
+     * and a hyphen in front when `name` is set.
+     * @fires input - Native input event, on each change to the text of a field.
+     * @fires change - When the user commits a change to a field.
+     * @fires bx-address-invalid - When the form is submitted and the address has problems. The submit is stopped. Detail:
+     * `{ errors }`, the messages by field name.
+     */
+    interface HTMLBxAddressEntryElement extends Components.BxAddressEntry, HTMLStencilElement {
+    }
+    var HTMLBxAddressEntryElement: {
+        prototype: HTMLBxAddressEntryElement;
+        new (): HTMLBxAddressEntryElement;
     };
     /**
      * A message for a whole page or service, full width at the top of the content.
@@ -10599,6 +10990,18 @@ declare global {
         new (): HTMLBxCheckboxGroupElement;
     };
     /**
+     * A tile map of the 50 US states: one equal square tile for each state, placed on a grid that approximates its
+     * position, and colored by value on a sequential scale. `data` is [{ state, value }] with the state's full name. A
+     * state with no entry or a `null` value shows as "No data". It is not a boundary map.
+     * @fires bx-point-focus - When a state becomes the active reading, by pointer or keyboard. detail: { index, state, value }.
+     */
+    interface HTMLBxChoroplethMapElement extends Components.BxChoroplethMap, HTMLStencilElement {
+    }
+    var HTMLBxChoroplethMapElement: {
+        prototype: HTMLBxChoroplethMapElement;
+        new (): HTMLBxChoroplethMapElement;
+    };
+    /**
      * A code block shows code or a command as text that scrolls inside itself, with a header that names the file and the
      * language and a button that copies the code. The code is the text between the tags. The file name, the language (the
      * word shown), and the syntax (what colors the code) are attributes. With no syntax the code has no color.
@@ -10976,6 +11379,20 @@ declare global {
         new (): HTMLBxDropdownMenuElement;
     };
     /**
+     * A chart drawn with Apache ECharts for large zoomable data, flows (Sankey), calendar heatmaps, and graphs. The
+     * engineer sets `option`, the ECharts option object, and never sets color or font. Series take the 8 categorical
+     * chart colors in their fixed order, starting at `color-start`. Colors, fonts, and sizes come from the design tokens
+     * and are applied again, on the same chart, when the page theme changes. A new `option` or `color-start` is drawn on the
+     * same chart too. `table` is `{ columns: string[], rows: (string | number)[][] }` and fills the data table under the chart. To change the data, set a new `table`: the data table is built again only when
+     * `table` or `heading` is a new value, so a table that is edited in place is not drawn again.
+     */
+    interface HTMLBxEchartElement extends Components.BxEchart, HTMLStencilElement {
+    }
+    var HTMLBxEchartElement: {
+        prototype: HTMLBxEchartElement;
+        new (): HTMLBxEchartElement;
+    };
+    /**
      * An empty state tells the user why a list, table, or page has nothing to show and what to do next. The title is an
      * attribute. The text is the content between the tags. The buttons go in the `actions` slot.
      */
@@ -11068,6 +11485,17 @@ declare global {
     var HTMLBxExportButtonElement: {
         prototype: HTMLBxExportButtonElement;
         new (): HTMLBxExportButtonElement;
+    };
+    /**
+     * Asks "Was this page helpful?" with Yes and No buttons, then collects an optional comment. It fires `bx-feedback` and
+     * shows a thank-you message. It does not send anything itself.
+     * @fires bx-feedback - When the user sends feedback. `detail` is `{ helpful: boolean, comment: string }`.
+     */
+    interface HTMLBxFeedbackWidgetElement extends Components.BxFeedbackWidget, HTMLStencilElement {
+    }
+    var HTMLBxFeedbackWidgetElement: {
+        prototype: HTMLBxFeedbackWidgetElement;
+        new (): HTMLBxFeedbackWidgetElement;
     };
     /**
      * A fieldset groups the fields that answer one question or belong together under one legend. The legend, hint, and
@@ -11279,6 +11707,19 @@ declare global {
     var HTMLBxGroupedBarChartElement: {
         prototype: HTMLBxGroupedBarChartElement;
         new (): HTMLBxGroupedBarChartElement;
+    };
+    /**
+     * A grid whose cells are tinted by value, such as spend for each account in each month. `rows` and `columns` are
+     * [{ key, label, short }]. `data` is [{ row, column, value }] by key; a pair with no item is an empty cell. The color
+     * comes from a 9-step sequential scale (`scale`: blue, the scale of the info color, or red). The value shows in a cell when it fits, in the
+     * tooltip, in the keyboard reading, and in the data table.
+     * @fires bx-point-focus - When a cell becomes the active reading, by pointer or keyboard. detail: { index, row, column, value }.
+     */
+    interface HTMLBxHeatmapElement extends Components.BxHeatmap, HTMLStencilElement {
+    }
+    var HTMLBxHeatmapElement: {
+        prototype: HTMLBxHeatmapElement;
+        new (): HTMLBxHeatmapElement;
     };
     /**
      * A chart that shows how many values fall into each range. `data` is an array of numbers. The chart picks clean bin
@@ -11855,6 +12296,22 @@ declare global {
     var HTMLBxPercentSparklineElement: {
         prototype: HTMLBxPercentSparklineElement;
         new (): HTMLBxPercentSparklineElement;
+    };
+    /**
+     * Period selection lets a user choose the time period a page reports on, and states that period in words above the
+     * data. The user picks a preset, or "Custom range" and types two dates. The data is the content between the tags. The
+     * element does not know the data: it fires `bx-period-change` with the new range, and the page puts the matching
+     * numbers between the tags. Today is the current date in the time zone of `time-zone` (an IANA name such as "Europe/Paris"), or in the
+     * reader's time zone when `time-zone` is not set, unless `today` is set.
+     * @fires bx-period-change - When the shown period changes, and once when the element first shows a period. Detail:
+     * `{ start, end, label, period }`. `start` and `end` are ISO dates, `label` is the period in words, and `period` is
+     * the preset or `custom`.
+     */
+    interface HTMLBxPeriodSelectionElement extends Components.BxPeriodSelection, HTMLStencilElement {
+    }
+    var HTMLBxPeriodSelectionElement: {
+        prototype: HTMLBxPeriodSelectionElement;
+        new (): HTMLBxPeriodSelectionElement;
     };
     /**
      * A chart that shows parts of a whole as wedges of a circle, with the share printed on each wedge that has room and a
@@ -12710,6 +13167,19 @@ declare global {
         new (): HTMLBxTooltipElement;
     };
     /**
+     * A nested list that expands and collapses to browse a hierarchy, such as the folders and projects of the service
+     * organization. It follows the Tree View pattern of the WAI-ARIA Authoring Practices, with single selection.
+     * `nodes` is an array of `{ id, label, detail, icon, children }`. `expanded` is the array of expanded node ids.
+     * @fires bx-select - The user selected a node. `detail.id` is its id and `detail.node` is the node.
+     * @fires bx-toggle - The user expanded or collapsed a branch. `detail.id` is its id and `detail.expanded` is the new state.
+     */
+    interface HTMLBxTreeViewElement extends Components.BxTreeView, HTMLStencilElement {
+    }
+    var HTMLBxTreeViewElement: {
+        prototype: HTMLBxTreeViewElement;
+        new (): HTMLBxTreeViewElement;
+    };
+    /**
      * A chart that shows parts of a whole as nested rectangles, with area in proportion to value. `data` is a list of
      * groups, [{ label, children: [{ label, value }] }], or a flat list of [{ label, value }]. Each group has one color and
      * a legend entry. More than 8 groups are combined: the 7 largest stay and the rest become "Other".
@@ -12781,6 +13251,7 @@ declare global {
         "bx-accordion": HTMLBxAccordionElement;
         "bx-accordion-item": HTMLBxAccordionItemElement;
         "bx-activity-item": HTMLBxActivityItemElement;
+        "bx-address-entry": HTMLBxAddressEntryElement;
         "bx-alert-banner": HTMLBxAlertBannerElement;
         "bx-app-footer": HTMLBxAppFooterElement;
         "bx-app-header": HTMLBxAppHeaderElement;
@@ -12815,6 +13286,7 @@ declare global {
         "bx-check-your-answers-section": HTMLBxCheckYourAnswersSectionElement;
         "bx-checkbox": HTMLBxCheckboxElement;
         "bx-checkbox-group": HTMLBxCheckboxGroupElement;
+        "bx-choropleth-map": HTMLBxChoroplethMapElement;
         "bx-code-block": HTMLBxCodeBlockElement;
         "bx-column-chart": HTMLBxColumnChartElement;
         "bx-column-chooser": HTMLBxColumnChooserElement;
@@ -12845,6 +13317,7 @@ declare global {
         "bx-drawer": HTMLBxDrawerElement;
         "bx-drill-down": HTMLBxDrillDownElement;
         "bx-dropdown-menu": HTMLBxDropdownMenuElement;
+        "bx-echart": HTMLBxEchartElement;
         "bx-empty-state": HTMLBxEmptyStateElement;
         "bx-error-callout": HTMLBxErrorCalloutElement;
         "bx-error-page": HTMLBxErrorPageElement;
@@ -12853,6 +13326,7 @@ declare global {
         "bx-error-summary": HTMLBxErrorSummaryElement;
         "bx-exit-this-page": HTMLBxExitThisPageElement;
         "bx-export-button": HTMLBxExportButtonElement;
+        "bx-feedback-widget": HTMLBxFeedbackWidgetElement;
         "bx-fieldset": HTMLBxFieldsetElement;
         "bx-figure-and-caption": HTMLBxFigureAndCaptionElement;
         "bx-file-upload": HTMLBxFileUploadElement;
@@ -12870,6 +13344,7 @@ declare global {
         "bx-gauge": HTMLBxGaugeElement;
         "bx-global-search": HTMLBxGlobalSearchElement;
         "bx-grouped-bar-chart": HTMLBxGroupedBarChartElement;
+        "bx-heatmap": HTMLBxHeatmapElement;
         "bx-histogram": HTMLBxHistogramElement;
         "bx-home-page": HTMLBxHomePageElement;
         "bx-horizontal-bar-chart": HTMLBxHorizontalBarChartElement;
@@ -12918,6 +13393,7 @@ declare global {
         "bx-pagination": HTMLBxPaginationElement;
         "bx-password-input": HTMLBxPasswordInputElement;
         "bx-percent-sparkline": HTMLBxPercentSparklineElement;
+        "bx-period-selection": HTMLBxPeriodSelectionElement;
         "bx-pie-chart": HTMLBxPieChartElement;
         "bx-popover": HTMLBxPopoverElement;
         "bx-previous-and-next-pager": HTMLBxPreviousAndNextPagerElement;
@@ -12991,6 +13467,7 @@ declare global {
         "bx-toast": HTMLBxToastElement;
         "bx-toast-region": HTMLBxToastRegionElement;
         "bx-tooltip": HTMLBxTooltipElement;
+        "bx-tree-view": HTMLBxTreeViewElement;
         "bx-treemap": HTMLBxTreemapElement;
         "bx-unordered-list": HTMLBxUnorderedListElement;
         "bx-user-menu": HTMLBxUserMenuElement;
@@ -13104,6 +13581,54 @@ declare namespace LocalJSX {
           * @default ''
          */
         "time"?: string;
+    }
+    /**
+     * The fields that collect one United States postal address: street, unit, city, state, and ZIP code, in a group named
+     * by the legend. The element checks the fields when its form is submitted. When a field has a problem, it stops the
+     * submit event, shows an error summary and a message at each field, and moves focus to the summary. The `submit` event
+     * of the form reaches the page only for a valid address. The user's text is not changed, and a form submits the five
+     * values, trimmed, under the field names (`street`, `unit`, `city`, `state`, `zip`), each with the `name` attribute
+     * and a hyphen in front when `name` is set.
+     * @fires input - Native input event, on each change to the text of a field.
+     * @fires change - When the user commits a change to a field.
+     * @fires bx-address-invalid - When the form is submitted and the address has problems. The submit is stopped. Detail:
+     * `{ errors }`, the messages by field name.
+     */
+    interface BxAddressEntry {
+        /**
+          * Turns the item off: it cannot be used and the keyboard skips it.
+          * @default false
+         */
+        "disabled"?: boolean;
+        /**
+          * The problems to show, as messages by field name.
+          * @default {}
+         */
+        "errors"?: AddressErrors;
+        /**
+          * The `id` of a `<form>` element to associate this element with.
+         */
+        "form"?: string;
+        /**
+          * The text of the legend of the group.
+          * @default 'Mailing address'
+         */
+        "legend"?: string;
+        /**
+          * The name the value is sent under with a form.
+          * @default ''
+         */
+        "name"?: string;
+        /**
+          * Lets the address stay empty. An address the user has not started has no errors.
+          * @default false
+         */
+        "optionalAddress"?: boolean;
+        /**
+          * The values of the address fields: street, unit, city, state, and zip.
+          * @default {}
+         */
+        "values"?: AddressValues;
     }
     /**
      * A message for a whole page or service, full width at the top of the content.
@@ -14595,6 +15120,59 @@ declare namespace LocalJSX {
           * @default []
          */
         "value"?: string[];
+    }
+    /**
+     * A tile map of the 50 US states: one equal square tile for each state, placed on a grid that approximates its
+     * position, and colored by value on a sequential scale. `data` is [{ state, value }] with the state's full name. A
+     * state with no entry or a `null` value shows as "No data". It is not a boundary map.
+     * @fires bx-point-focus - When a state becomes the active reading, by pointer or keyboard. detail: { index, state, value }.
+     */
+    interface BxChoroplethMap {
+        /**
+          * The data to draw, as a list of rows.
+          * @default []
+         */
+        "data"?: ChartRow[];
+        /**
+          * How a value is written: as a number, a percent, or an amount of money.
+          * @default 'number'
+         */
+        "format"?: string;
+        /**
+          * Leaves out the table of the data under the chart.
+          * @default false
+         */
+        "hideTable"?: boolean;
+        /**
+          * The accessible name of the item, read by a screen reader.
+          * @default ''
+         */
+        "label"?: string;
+        /**
+          * The height of the chart: sm, md, or lg.
+          * @default 'md'
+         */
+        "size"?: string;
+        /**
+          * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
+          * @default false
+         */
+        "skeletonActive"?: boolean;
+        /**
+          * One sentence that says what the content shows.
+          * @default ''
+         */
+        "summary"?: string;
+        /**
+          * The unit written after a value.
+          * @default ''
+         */
+        "unit"?: string;
+        /**
+          * The name of the value column in the table of the data.
+          * @default 'Value'
+         */
+        "valueLabel"?: string;
     }
     /**
      * A code block shows code or a command as text that scrolls inside itself, with a header that names the file and the
@@ -16160,6 +16738,51 @@ declare namespace LocalJSX {
         "variant"?: string;
     }
     /**
+     * A chart drawn with Apache ECharts for large zoomable data, flows (Sankey), calendar heatmaps, and graphs. The
+     * engineer sets `option`, the ECharts option object, and never sets color or font. Series take the 8 categorical
+     * chart colors in their fixed order, starting at `color-start`. Colors, fonts, and sizes come from the design tokens
+     * and are applied again, on the same chart, when the page theme changes. A new `option` or `color-start` is drawn on the
+     * same chart too. `table` is `{ columns: string[], rows: (string | number)[][] }` and fills the data table under the chart. To change the data, set a new `table`: the data table is built again only when
+     * `table` or `heading` is a new value, so a table that is edited in place is not drawn again.
+     */
+    interface BxEchart {
+        /**
+          * The categorical color the series start at, from 1 to 8.
+          * @default 1
+         */
+        "colorStart"?: number;
+        /**
+          * One sentence that says what the chart shows. It is part of the accessible name.
+          * @default ''
+         */
+        "description"?: string;
+        /**
+          * The heading of the chart. It names the chart and the data table.
+          * @default ''
+         */
+        "heading"?: string;
+        /**
+          * The height of the chart: sm, md, or lg.
+          * @default 'md'
+         */
+        "height"?: string;
+        /**
+          * Leaves out the heading. It stays in the accessible name.
+          * @default false
+         */
+        "hideHeading"?: boolean;
+        /**
+          * The chart to draw, as an ECharts option. The element sets the colors and the fonts.
+          * @default null
+         */
+        "option"?: OptionObject | null;
+        /**
+          * The table of the data under the chart: its columns and its rows.
+          * @default null
+         */
+        "table"?: EchartTable | null;
+    }
+    /**
      * An empty state tells the user why a list, table, or page has nothing to show and what to do next. The title is an
      * attribute. The text is the content between the tags. The buttons go in the `actions` slot.
      */
@@ -16400,6 +17023,38 @@ declare namespace LocalJSX {
           * @default 'secondary'
          */
         "variant"?: string;
+    }
+    /**
+     * Asks "Was this page helpful?" with Yes and No buttons, then collects an optional comment. It fires `bx-feedback` and
+     * shows a thank-you message. It does not send anything itself.
+     * @fires bx-feedback - When the user sends feedback. `detail` is `{ helpful: boolean, comment: string }`.
+     */
+    interface BxFeedbackWidget {
+        /**
+          * The answer that was chosen: yes or no.
+          * @default ''
+         */
+        "answer"?: string;
+        /**
+          * Which answers lead to a comment field: no, both, or none.
+          * @default 'no'
+         */
+        "commentOn"?: string;
+        /**
+          * The most characters the comment accepts.
+          * @default 500
+         */
+        "maxlength"?: number;
+        /**
+          * The question the widget asks.
+          * @default 'Was this page helpful?'
+         */
+        "question"?: string;
+        /**
+          * The step of the widget: initial, comment, or sent.
+          * @default 'initial'
+         */
+        "state"?: string;
     }
     /**
      * A fieldset groups the fields that answer one question or belong together under one legend. The legend, hint, and
@@ -17075,6 +17730,98 @@ declare namespace LocalJSX {
           * @default []
          */
         "series"?: BarSeries[];
+        /**
+          * The height of the chart: sm, md, or lg.
+          * @default 'md'
+         */
+        "size"?: string;
+        /**
+          * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
+          * @default false
+         */
+        "skeletonActive"?: boolean;
+        /**
+          * One sentence that says what the content shows.
+          * @default ''
+         */
+        "summary"?: string;
+        /**
+          * The unit written after a value.
+          * @default ''
+         */
+        "unit"?: string;
+        /**
+          * The name of the value column in the table of the data.
+          * @default 'Value'
+         */
+        "valueLabel"?: string;
+    }
+    /**
+     * A grid whose cells are tinted by value, such as spend for each account in each month. `rows` and `columns` are
+     * [{ key, label, short }]. `data` is [{ row, column, value }] by key; a pair with no item is an empty cell. The color
+     * comes from a 9-step sequential scale (`scale`: blue, the scale of the info color, or red). The value shows in a cell when it fits, in the
+     * tooltip, in the keyboard reading, and in the data table.
+     * @fires bx-point-focus - When a cell becomes the active reading, by pointer or keyboard. detail: { index, row, column, value }.
+     */
+    interface BxHeatmap {
+        /**
+          * The columns to show, as a list of { key, label, short }.
+          * @default []
+         */
+        "columns"?: HeatLine[];
+        /**
+          * The data to draw, as a list of rows.
+          * @default []
+         */
+        "data"?: ChartRow[];
+        /**
+          * The heading shown when there is nothing to show.
+          * @default 'No data for this period'
+         */
+        "emptyHeading"?: string;
+        /**
+          * The text shown when there is nothing to show.
+          * @default ''
+         */
+        "emptyText"?: string;
+        /**
+          * How a value is written: as a number, a percent, or an amount of money.
+          * @default 'number'
+         */
+        "format"?: string;
+        /**
+          * Leaves out the table of the data under the chart.
+          * @default false
+         */
+        "hideTable"?: boolean;
+        /**
+          * The accessible name of the item, read by a screen reader.
+          * @default ''
+         */
+        "label"?: string;
+        /**
+          * The highest value.
+         */
+        "max"?: number;
+        /**
+          * The lowest value.
+         */
+        "min"?: number;
+        /**
+          * The name of the row column in the table of the data.
+          * @default 'Row'
+         */
+        "rowLabel"?: string;
+        /**
+          * The rows to show, as a list of { key, label, short }.
+          * @default []
+         */
+        "rows"?: HeatLine[];
+        /**
+          * The color scale: blue, the scale of the info color, or red.
+          * @default 'blue'
+         */
+        "scale"?: string;
         /**
           * The height of the chart: sm, md, or lg.
           * @default 'md'
@@ -19233,6 +19980,58 @@ declare namespace LocalJSX {
           * @default ''
          */
         "unit"?: string;
+    }
+    /**
+     * Period selection lets a user choose the time period a page reports on, and states that period in words above the
+     * data. The user picks a preset, or "Custom range" and types two dates. The data is the content between the tags. The
+     * element does not know the data: it fires `bx-period-change` with the new range, and the page puts the matching
+     * numbers between the tags. Today is the current date in the time zone of `time-zone` (an IANA name such as "Europe/Paris"), or in the
+     * reader's time zone when `time-zone` is not set, unless `today` is set.
+     * @fires bx-period-change - When the shown period changes, and once when the element first shows a period. Detail:
+     * `{ start, end, label, period }`. `start` and `end` are ISO dates, `label` is the period in words, and `period` is
+     * the preset or `custom`.
+     */
+    interface BxPeriodSelection {
+        /**
+          * The start of a custom range, as typed text such as 07/01/2026.
+          * @default ''
+         */
+        "from"?: string;
+        /**
+          * The level of the heading, from 1 to 6, that fits the outline of the page.
+          * @default 2
+         */
+        "headingLevel"?: number;
+        /**
+          * The accessible name of the period controls.
+          * @default 'Reporting period'
+         */
+        "label"?: string;
+        /**
+          * The chosen period: a preset value or custom.
+          * @default 'last30'
+         */
+        "period"?: string;
+        /**
+          * The choices of the period field, each with a value and a label.
+          * @default [   { value: 'last7', label: 'Last 7 days' },   { value: 'last30', label: 'Last 30 days' },   { value: 'month', label: 'This month' },   { value: 'last-month', label: 'Last month' },   { value: 'fiscal', label: 'This fiscal year' },   { value: 'custom', label: 'Custom range' }, ]
+         */
+        "presets"?: PeriodPreset[];
+        /**
+          * The time zone that decides which day is today, as an IANA name.
+          * @default ''
+         */
+        "timeZone"?: string;
+        /**
+          * The end of a custom range, as typed text such as 10/30/2026.
+          * @default ''
+         */
+        "to"?: string;
+        /**
+          * The date treated as today, as year-month-day. The default is the current date.
+          * @default ''
+         */
+        "today"?: string;
     }
     /**
      * A chart that shows parts of a whole as wedges of a circle, with the share printed on each wedge that has room and a
@@ -22533,6 +23332,35 @@ declare namespace LocalJSX {
         "text"?: string;
     }
     /**
+     * A nested list that expands and collapses to browse a hierarchy, such as the folders and projects of the service
+     * organization. It follows the Tree View pattern of the WAI-ARIA Authoring Practices, with single selection.
+     * `nodes` is an array of `{ id, label, detail, icon, children }`. `expanded` is the array of expanded node ids.
+     * @fires bx-select - The user selected a node. `detail.id` is its id and `detail.node` is the node.
+     * @fires bx-toggle - The user expanded or collapsed a branch. `detail.id` is its id and `detail.expanded` is the new state.
+     */
+    interface BxTreeView {
+        /**
+          * The ids of the branches that are open.
+          * @default [...DEFAULTS.expanded]
+         */
+        "expanded"?: string[];
+        /**
+          * The accessible name of the tree.
+          * @default 'Hierarchy'
+         */
+        "label"?: string;
+        /**
+          * The tree, as nodes with an id, a label, and children.
+          * @default [...DEFAULTS.nodes]
+         */
+        "nodes"?: TreeNode[];
+        /**
+          * The id of the selected node.
+          * @default ''
+         */
+        "selected"?: string;
+    }
+    /**
      * A chart that shows parts of a whole as nested rectangles, with area in proportion to value. `data` is a list of
      * groups, [{ label, children: [{ label, value }] }], or a flat list of [{ label, value }]. Each group has one color and
      * a legend entry. More than 8 groups are combined: the 7 largest stay and the rest become "Other".
@@ -22793,6 +23621,12 @@ declare namespace LocalJSX {
     }
     interface BxActivityItemAttributes {
         "time": string;
+    }
+    interface BxAddressEntryAttributes {
+        "legend": string;
+        "optionalAddress": boolean;
+        "name": string;
+        "disabled": boolean;
     }
     interface BxAlertBannerAttributes {
         "variant": string;
@@ -23089,6 +23923,16 @@ declare namespace LocalJSX {
         "selectAll": boolean;
         "selectAllLabel": string;
     }
+    interface BxChoroplethMapAttributes {
+        "skeletonActive": boolean;
+        "label": string;
+        "summary": string;
+        "format": string;
+        "unit": string;
+        "size": string;
+        "hideTable": boolean;
+        "valueLabel": string;
+    }
     interface BxCodeBlockAttributes {
         "fileName": string;
         "language": string;
@@ -23383,6 +24227,13 @@ declare namespace LocalJSX {
         "disabled": boolean;
         "open": boolean;
     }
+    interface BxEchartAttributes {
+        "heading": string;
+        "description": string;
+        "colorStart": number;
+        "height": string;
+        "hideHeading": boolean;
+    }
     interface BxEmptyStateAttributes {
         "heading": string;
         "headingLevel": number;
@@ -23430,6 +24281,13 @@ declare namespace LocalJSX {
         "open": boolean;
         "variant": string;
         "label": string;
+    }
+    interface BxFeedbackWidgetAttributes {
+        "question": string;
+        "commentOn": string;
+        "maxlength": number;
+        "state": string;
+        "answer": string;
     }
     interface BxFieldsetAttributes {
         "legend": string;
@@ -23563,6 +24421,22 @@ declare namespace LocalJSX {
         "labels": string;
         "categoryLabel": string;
         "valueLabel": string;
+    }
+    interface BxHeatmapAttributes {
+        "skeletonActive": boolean;
+        "label": string;
+        "summary": string;
+        "format": string;
+        "unit": string;
+        "size": string;
+        "hideTable": boolean;
+        "scale": string;
+        "min": number;
+        "max": number;
+        "valueLabel": string;
+        "rowLabel": string;
+        "emptyHeading": string;
+        "emptyText": string;
     }
     interface BxHistogramAttributes {
         "skeletonActive": boolean;
@@ -23971,6 +24845,15 @@ declare namespace LocalJSX {
         "format": string;
         "target": number;
         "size": string;
+    }
+    interface BxPeriodSelectionAttributes {
+        "period": string;
+        "today": string;
+        "timeZone": string;
+        "from": string;
+        "to": string;
+        "label": string;
+        "headingLevel": number;
     }
     interface BxPieChartAttributes {
         "skeletonActive": boolean;
@@ -24610,6 +25493,10 @@ declare namespace LocalJSX {
         "decorative": boolean;
         "open": boolean;
     }
+    interface BxTreeViewAttributes {
+        "selected": string;
+        "label": string;
+    }
     interface BxTreemapAttributes {
         "skeletonActive": boolean;
         "label": string;
@@ -24665,6 +25552,7 @@ declare namespace LocalJSX {
         "bx-accordion": Omit<BxAccordion, keyof BxAccordionAttributes> & { [K in keyof BxAccordion & keyof BxAccordionAttributes]?: BxAccordion[K] } & { [K in keyof BxAccordion & keyof BxAccordionAttributes as `attr:${K}`]?: BxAccordionAttributes[K] } & { [K in keyof BxAccordion & keyof BxAccordionAttributes as `prop:${K}`]?: BxAccordion[K] };
         "bx-accordion-item": Omit<BxAccordionItem, keyof BxAccordionItemAttributes> & { [K in keyof BxAccordionItem & keyof BxAccordionItemAttributes]?: BxAccordionItem[K] } & { [K in keyof BxAccordionItem & keyof BxAccordionItemAttributes as `attr:${K}`]?: BxAccordionItemAttributes[K] } & { [K in keyof BxAccordionItem & keyof BxAccordionItemAttributes as `prop:${K}`]?: BxAccordionItem[K] };
         "bx-activity-item": Omit<BxActivityItem, keyof BxActivityItemAttributes> & { [K in keyof BxActivityItem & keyof BxActivityItemAttributes]?: BxActivityItem[K] } & { [K in keyof BxActivityItem & keyof BxActivityItemAttributes as `attr:${K}`]?: BxActivityItemAttributes[K] } & { [K in keyof BxActivityItem & keyof BxActivityItemAttributes as `prop:${K}`]?: BxActivityItem[K] };
+        "bx-address-entry": Omit<BxAddressEntry, keyof BxAddressEntryAttributes> & { [K in keyof BxAddressEntry & keyof BxAddressEntryAttributes]?: BxAddressEntry[K] } & { [K in keyof BxAddressEntry & keyof BxAddressEntryAttributes as `attr:${K}`]?: BxAddressEntryAttributes[K] } & { [K in keyof BxAddressEntry & keyof BxAddressEntryAttributes as `prop:${K}`]?: BxAddressEntry[K] };
         "bx-alert-banner": Omit<BxAlertBanner, keyof BxAlertBannerAttributes> & { [K in keyof BxAlertBanner & keyof BxAlertBannerAttributes]?: BxAlertBanner[K] } & { [K in keyof BxAlertBanner & keyof BxAlertBannerAttributes as `attr:${K}`]?: BxAlertBannerAttributes[K] } & { [K in keyof BxAlertBanner & keyof BxAlertBannerAttributes as `prop:${K}`]?: BxAlertBanner[K] };
         "bx-app-footer": Omit<BxAppFooter, keyof BxAppFooterAttributes> & { [K in keyof BxAppFooter & keyof BxAppFooterAttributes]?: BxAppFooter[K] } & { [K in keyof BxAppFooter & keyof BxAppFooterAttributes as `attr:${K}`]?: BxAppFooterAttributes[K] } & { [K in keyof BxAppFooter & keyof BxAppFooterAttributes as `prop:${K}`]?: BxAppFooter[K] };
         "bx-app-header": Omit<BxAppHeader, keyof BxAppHeaderAttributes> & { [K in keyof BxAppHeader & keyof BxAppHeaderAttributes]?: BxAppHeader[K] } & { [K in keyof BxAppHeader & keyof BxAppHeaderAttributes as `attr:${K}`]?: BxAppHeaderAttributes[K] } & { [K in keyof BxAppHeader & keyof BxAppHeaderAttributes as `prop:${K}`]?: BxAppHeader[K] };
@@ -24699,6 +25587,7 @@ declare namespace LocalJSX {
         "bx-check-your-answers-section": Omit<BxCheckYourAnswersSection, keyof BxCheckYourAnswersSectionAttributes> & { [K in keyof BxCheckYourAnswersSection & keyof BxCheckYourAnswersSectionAttributes]?: BxCheckYourAnswersSection[K] } & { [K in keyof BxCheckYourAnswersSection & keyof BxCheckYourAnswersSectionAttributes as `attr:${K}`]?: BxCheckYourAnswersSectionAttributes[K] } & { [K in keyof BxCheckYourAnswersSection & keyof BxCheckYourAnswersSectionAttributes as `prop:${K}`]?: BxCheckYourAnswersSection[K] };
         "bx-checkbox": Omit<BxCheckbox, keyof BxCheckboxAttributes> & { [K in keyof BxCheckbox & keyof BxCheckboxAttributes]?: BxCheckbox[K] } & { [K in keyof BxCheckbox & keyof BxCheckboxAttributes as `attr:${K}`]?: BxCheckboxAttributes[K] } & { [K in keyof BxCheckbox & keyof BxCheckboxAttributes as `prop:${K}`]?: BxCheckbox[K] };
         "bx-checkbox-group": Omit<BxCheckboxGroup, keyof BxCheckboxGroupAttributes> & { [K in keyof BxCheckboxGroup & keyof BxCheckboxGroupAttributes]?: BxCheckboxGroup[K] } & { [K in keyof BxCheckboxGroup & keyof BxCheckboxGroupAttributes as `attr:${K}`]?: BxCheckboxGroupAttributes[K] } & { [K in keyof BxCheckboxGroup & keyof BxCheckboxGroupAttributes as `prop:${K}`]?: BxCheckboxGroup[K] };
+        "bx-choropleth-map": Omit<BxChoroplethMap, keyof BxChoroplethMapAttributes> & { [K in keyof BxChoroplethMap & keyof BxChoroplethMapAttributes]?: BxChoroplethMap[K] } & { [K in keyof BxChoroplethMap & keyof BxChoroplethMapAttributes as `attr:${K}`]?: BxChoroplethMapAttributes[K] } & { [K in keyof BxChoroplethMap & keyof BxChoroplethMapAttributes as `prop:${K}`]?: BxChoroplethMap[K] };
         "bx-code-block": Omit<BxCodeBlock, keyof BxCodeBlockAttributes> & { [K in keyof BxCodeBlock & keyof BxCodeBlockAttributes]?: BxCodeBlock[K] } & { [K in keyof BxCodeBlock & keyof BxCodeBlockAttributes as `attr:${K}`]?: BxCodeBlockAttributes[K] } & { [K in keyof BxCodeBlock & keyof BxCodeBlockAttributes as `prop:${K}`]?: BxCodeBlock[K] };
         "bx-column-chart": Omit<BxColumnChart, keyof BxColumnChartAttributes> & { [K in keyof BxColumnChart & keyof BxColumnChartAttributes]?: BxColumnChart[K] } & { [K in keyof BxColumnChart & keyof BxColumnChartAttributes as `attr:${K}`]?: BxColumnChartAttributes[K] } & { [K in keyof BxColumnChart & keyof BxColumnChartAttributes as `prop:${K}`]?: BxColumnChart[K] };
         "bx-column-chooser": Omit<BxColumnChooser, keyof BxColumnChooserAttributes> & { [K in keyof BxColumnChooser & keyof BxColumnChooserAttributes]?: BxColumnChooser[K] } & { [K in keyof BxColumnChooser & keyof BxColumnChooserAttributes as `attr:${K}`]?: BxColumnChooserAttributes[K] } & { [K in keyof BxColumnChooser & keyof BxColumnChooserAttributes as `prop:${K}`]?: BxColumnChooser[K] };
@@ -24729,6 +25618,7 @@ declare namespace LocalJSX {
         "bx-drawer": Omit<BxDrawer, keyof BxDrawerAttributes> & { [K in keyof BxDrawer & keyof BxDrawerAttributes]?: BxDrawer[K] } & { [K in keyof BxDrawer & keyof BxDrawerAttributes as `attr:${K}`]?: BxDrawerAttributes[K] } & { [K in keyof BxDrawer & keyof BxDrawerAttributes as `prop:${K}`]?: BxDrawer[K] };
         "bx-drill-down": Omit<BxDrillDown, keyof BxDrillDownAttributes> & { [K in keyof BxDrillDown & keyof BxDrillDownAttributes]?: BxDrillDown[K] } & { [K in keyof BxDrillDown & keyof BxDrillDownAttributes as `attr:${K}`]?: BxDrillDownAttributes[K] } & { [K in keyof BxDrillDown & keyof BxDrillDownAttributes as `prop:${K}`]?: BxDrillDown[K] };
         "bx-dropdown-menu": Omit<BxDropdownMenu, keyof BxDropdownMenuAttributes> & { [K in keyof BxDropdownMenu & keyof BxDropdownMenuAttributes]?: BxDropdownMenu[K] } & { [K in keyof BxDropdownMenu & keyof BxDropdownMenuAttributes as `attr:${K}`]?: BxDropdownMenuAttributes[K] } & { [K in keyof BxDropdownMenu & keyof BxDropdownMenuAttributes as `prop:${K}`]?: BxDropdownMenu[K] };
+        "bx-echart": Omit<BxEchart, keyof BxEchartAttributes> & { [K in keyof BxEchart & keyof BxEchartAttributes]?: BxEchart[K] } & { [K in keyof BxEchart & keyof BxEchartAttributes as `attr:${K}`]?: BxEchartAttributes[K] } & { [K in keyof BxEchart & keyof BxEchartAttributes as `prop:${K}`]?: BxEchart[K] };
         "bx-empty-state": Omit<BxEmptyState, keyof BxEmptyStateAttributes> & { [K in keyof BxEmptyState & keyof BxEmptyStateAttributes]?: BxEmptyState[K] } & { [K in keyof BxEmptyState & keyof BxEmptyStateAttributes as `attr:${K}`]?: BxEmptyStateAttributes[K] } & { [K in keyof BxEmptyState & keyof BxEmptyStateAttributes as `prop:${K}`]?: BxEmptyState[K] };
         "bx-error-callout": Omit<BxErrorCallout, keyof BxErrorCalloutAttributes> & { [K in keyof BxErrorCallout & keyof BxErrorCalloutAttributes]?: BxErrorCallout[K] } & { [K in keyof BxErrorCallout & keyof BxErrorCalloutAttributes as `attr:${K}`]?: BxErrorCalloutAttributes[K] } & { [K in keyof BxErrorCallout & keyof BxErrorCalloutAttributes as `prop:${K}`]?: BxErrorCallout[K] };
         "bx-error-page": Omit<BxErrorPage, keyof BxErrorPageAttributes> & { [K in keyof BxErrorPage & keyof BxErrorPageAttributes]?: BxErrorPage[K] } & { [K in keyof BxErrorPage & keyof BxErrorPageAttributes as `attr:${K}`]?: BxErrorPageAttributes[K] } & { [K in keyof BxErrorPage & keyof BxErrorPageAttributes as `prop:${K}`]?: BxErrorPage[K] };
@@ -24737,6 +25627,7 @@ declare namespace LocalJSX {
         "bx-error-summary": Omit<BxErrorSummary, keyof BxErrorSummaryAttributes> & { [K in keyof BxErrorSummary & keyof BxErrorSummaryAttributes]?: BxErrorSummary[K] } & { [K in keyof BxErrorSummary & keyof BxErrorSummaryAttributes as `attr:${K}`]?: BxErrorSummaryAttributes[K] } & { [K in keyof BxErrorSummary & keyof BxErrorSummaryAttributes as `prop:${K}`]?: BxErrorSummary[K] };
         "bx-exit-this-page": Omit<BxExitThisPage, keyof BxExitThisPageAttributes> & { [K in keyof BxExitThisPage & keyof BxExitThisPageAttributes]?: BxExitThisPage[K] } & { [K in keyof BxExitThisPage & keyof BxExitThisPageAttributes as `attr:${K}`]?: BxExitThisPageAttributes[K] } & { [K in keyof BxExitThisPage & keyof BxExitThisPageAttributes as `prop:${K}`]?: BxExitThisPage[K] };
         "bx-export-button": Omit<BxExportButton, keyof BxExportButtonAttributes> & { [K in keyof BxExportButton & keyof BxExportButtonAttributes]?: BxExportButton[K] } & { [K in keyof BxExportButton & keyof BxExportButtonAttributes as `attr:${K}`]?: BxExportButtonAttributes[K] } & { [K in keyof BxExportButton & keyof BxExportButtonAttributes as `prop:${K}`]?: BxExportButton[K] };
+        "bx-feedback-widget": Omit<BxFeedbackWidget, keyof BxFeedbackWidgetAttributes> & { [K in keyof BxFeedbackWidget & keyof BxFeedbackWidgetAttributes]?: BxFeedbackWidget[K] } & { [K in keyof BxFeedbackWidget & keyof BxFeedbackWidgetAttributes as `attr:${K}`]?: BxFeedbackWidgetAttributes[K] } & { [K in keyof BxFeedbackWidget & keyof BxFeedbackWidgetAttributes as `prop:${K}`]?: BxFeedbackWidget[K] };
         "bx-fieldset": Omit<BxFieldset, keyof BxFieldsetAttributes> & { [K in keyof BxFieldset & keyof BxFieldsetAttributes]?: BxFieldset[K] } & { [K in keyof BxFieldset & keyof BxFieldsetAttributes as `attr:${K}`]?: BxFieldsetAttributes[K] } & { [K in keyof BxFieldset & keyof BxFieldsetAttributes as `prop:${K}`]?: BxFieldset[K] };
         "bx-figure-and-caption": Omit<BxFigureAndCaption, keyof BxFigureAndCaptionAttributes> & { [K in keyof BxFigureAndCaption & keyof BxFigureAndCaptionAttributes]?: BxFigureAndCaption[K] } & { [K in keyof BxFigureAndCaption & keyof BxFigureAndCaptionAttributes as `attr:${K}`]?: BxFigureAndCaptionAttributes[K] } & { [K in keyof BxFigureAndCaption & keyof BxFigureAndCaptionAttributes as `prop:${K}`]?: BxFigureAndCaption[K] };
         "bx-file-upload": Omit<BxFileUpload, keyof BxFileUploadAttributes> & { [K in keyof BxFileUpload & keyof BxFileUploadAttributes]?: BxFileUpload[K] } & { [K in keyof BxFileUpload & keyof BxFileUploadAttributes as `attr:${K}`]?: BxFileUploadAttributes[K] } & { [K in keyof BxFileUpload & keyof BxFileUploadAttributes as `prop:${K}`]?: BxFileUpload[K] };
@@ -24754,6 +25645,7 @@ declare namespace LocalJSX {
         "bx-gauge": Omit<BxGauge, keyof BxGaugeAttributes> & { [K in keyof BxGauge & keyof BxGaugeAttributes]?: BxGauge[K] } & { [K in keyof BxGauge & keyof BxGaugeAttributes as `attr:${K}`]?: BxGaugeAttributes[K] } & { [K in keyof BxGauge & keyof BxGaugeAttributes as `prop:${K}`]?: BxGauge[K] };
         "bx-global-search": Omit<BxGlobalSearch, keyof BxGlobalSearchAttributes> & { [K in keyof BxGlobalSearch & keyof BxGlobalSearchAttributes]?: BxGlobalSearch[K] } & { [K in keyof BxGlobalSearch & keyof BxGlobalSearchAttributes as `attr:${K}`]?: BxGlobalSearchAttributes[K] } & { [K in keyof BxGlobalSearch & keyof BxGlobalSearchAttributes as `prop:${K}`]?: BxGlobalSearch[K] };
         "bx-grouped-bar-chart": Omit<BxGroupedBarChart, keyof BxGroupedBarChartAttributes> & { [K in keyof BxGroupedBarChart & keyof BxGroupedBarChartAttributes]?: BxGroupedBarChart[K] } & { [K in keyof BxGroupedBarChart & keyof BxGroupedBarChartAttributes as `attr:${K}`]?: BxGroupedBarChartAttributes[K] } & { [K in keyof BxGroupedBarChart & keyof BxGroupedBarChartAttributes as `prop:${K}`]?: BxGroupedBarChart[K] };
+        "bx-heatmap": Omit<BxHeatmap, keyof BxHeatmapAttributes> & { [K in keyof BxHeatmap & keyof BxHeatmapAttributes]?: BxHeatmap[K] } & { [K in keyof BxHeatmap & keyof BxHeatmapAttributes as `attr:${K}`]?: BxHeatmapAttributes[K] } & { [K in keyof BxHeatmap & keyof BxHeatmapAttributes as `prop:${K}`]?: BxHeatmap[K] };
         "bx-histogram": Omit<BxHistogram, keyof BxHistogramAttributes> & { [K in keyof BxHistogram & keyof BxHistogramAttributes]?: BxHistogram[K] } & { [K in keyof BxHistogram & keyof BxHistogramAttributes as `attr:${K}`]?: BxHistogramAttributes[K] } & { [K in keyof BxHistogram & keyof BxHistogramAttributes as `prop:${K}`]?: BxHistogram[K] };
         "bx-home-page": Omit<BxHomePage, keyof BxHomePageAttributes> & { [K in keyof BxHomePage & keyof BxHomePageAttributes]?: BxHomePage[K] } & { [K in keyof BxHomePage & keyof BxHomePageAttributes as `attr:${K}`]?: BxHomePageAttributes[K] } & { [K in keyof BxHomePage & keyof BxHomePageAttributes as `prop:${K}`]?: BxHomePage[K] };
         "bx-horizontal-bar-chart": Omit<BxHorizontalBarChart, keyof BxHorizontalBarChartAttributes> & { [K in keyof BxHorizontalBarChart & keyof BxHorizontalBarChartAttributes]?: BxHorizontalBarChart[K] } & { [K in keyof BxHorizontalBarChart & keyof BxHorizontalBarChartAttributes as `attr:${K}`]?: BxHorizontalBarChartAttributes[K] } & { [K in keyof BxHorizontalBarChart & keyof BxHorizontalBarChartAttributes as `prop:${K}`]?: BxHorizontalBarChart[K] };
@@ -24802,6 +25694,7 @@ declare namespace LocalJSX {
         "bx-pagination": Omit<BxPagination, keyof BxPaginationAttributes> & { [K in keyof BxPagination & keyof BxPaginationAttributes]?: BxPagination[K] } & { [K in keyof BxPagination & keyof BxPaginationAttributes as `attr:${K}`]?: BxPaginationAttributes[K] } & { [K in keyof BxPagination & keyof BxPaginationAttributes as `prop:${K}`]?: BxPagination[K] };
         "bx-password-input": Omit<BxPasswordInput, keyof BxPasswordInputAttributes> & { [K in keyof BxPasswordInput & keyof BxPasswordInputAttributes]?: BxPasswordInput[K] } & { [K in keyof BxPasswordInput & keyof BxPasswordInputAttributes as `attr:${K}`]?: BxPasswordInputAttributes[K] } & { [K in keyof BxPasswordInput & keyof BxPasswordInputAttributes as `prop:${K}`]?: BxPasswordInput[K] };
         "bx-percent-sparkline": Omit<BxPercentSparkline, keyof BxPercentSparklineAttributes> & { [K in keyof BxPercentSparkline & keyof BxPercentSparklineAttributes]?: BxPercentSparkline[K] } & { [K in keyof BxPercentSparkline & keyof BxPercentSparklineAttributes as `attr:${K}`]?: BxPercentSparklineAttributes[K] } & { [K in keyof BxPercentSparkline & keyof BxPercentSparklineAttributes as `prop:${K}`]?: BxPercentSparkline[K] };
+        "bx-period-selection": Omit<BxPeriodSelection, keyof BxPeriodSelectionAttributes> & { [K in keyof BxPeriodSelection & keyof BxPeriodSelectionAttributes]?: BxPeriodSelection[K] } & { [K in keyof BxPeriodSelection & keyof BxPeriodSelectionAttributes as `attr:${K}`]?: BxPeriodSelectionAttributes[K] } & { [K in keyof BxPeriodSelection & keyof BxPeriodSelectionAttributes as `prop:${K}`]?: BxPeriodSelection[K] };
         "bx-pie-chart": Omit<BxPieChart, keyof BxPieChartAttributes> & { [K in keyof BxPieChart & keyof BxPieChartAttributes]?: BxPieChart[K] } & { [K in keyof BxPieChart & keyof BxPieChartAttributes as `attr:${K}`]?: BxPieChartAttributes[K] } & { [K in keyof BxPieChart & keyof BxPieChartAttributes as `prop:${K}`]?: BxPieChart[K] };
         "bx-popover": Omit<BxPopover, keyof BxPopoverAttributes> & { [K in keyof BxPopover & keyof BxPopoverAttributes]?: BxPopover[K] } & { [K in keyof BxPopover & keyof BxPopoverAttributes as `attr:${K}`]?: BxPopoverAttributes[K] } & { [K in keyof BxPopover & keyof BxPopoverAttributes as `prop:${K}`]?: BxPopover[K] };
         "bx-previous-and-next-pager": Omit<BxPreviousAndNextPager, keyof BxPreviousAndNextPagerAttributes> & { [K in keyof BxPreviousAndNextPager & keyof BxPreviousAndNextPagerAttributes]?: BxPreviousAndNextPager[K] } & { [K in keyof BxPreviousAndNextPager & keyof BxPreviousAndNextPagerAttributes as `attr:${K}`]?: BxPreviousAndNextPagerAttributes[K] } & { [K in keyof BxPreviousAndNextPager & keyof BxPreviousAndNextPagerAttributes as `prop:${K}`]?: BxPreviousAndNextPager[K] };
@@ -24875,6 +25768,7 @@ declare namespace LocalJSX {
         "bx-toast": Omit<BxToast, keyof BxToastAttributes> & { [K in keyof BxToast & keyof BxToastAttributes]?: BxToast[K] } & { [K in keyof BxToast & keyof BxToastAttributes as `attr:${K}`]?: BxToastAttributes[K] } & { [K in keyof BxToast & keyof BxToastAttributes as `prop:${K}`]?: BxToast[K] };
         "bx-toast-region": BxToastRegion;
         "bx-tooltip": Omit<BxTooltip, keyof BxTooltipAttributes> & { [K in keyof BxTooltip & keyof BxTooltipAttributes]?: BxTooltip[K] } & { [K in keyof BxTooltip & keyof BxTooltipAttributes as `attr:${K}`]?: BxTooltipAttributes[K] } & { [K in keyof BxTooltip & keyof BxTooltipAttributes as `prop:${K}`]?: BxTooltip[K] };
+        "bx-tree-view": Omit<BxTreeView, keyof BxTreeViewAttributes> & { [K in keyof BxTreeView & keyof BxTreeViewAttributes]?: BxTreeView[K] } & { [K in keyof BxTreeView & keyof BxTreeViewAttributes as `attr:${K}`]?: BxTreeViewAttributes[K] } & { [K in keyof BxTreeView & keyof BxTreeViewAttributes as `prop:${K}`]?: BxTreeView[K] };
         "bx-treemap": Omit<BxTreemap, keyof BxTreemapAttributes> & { [K in keyof BxTreemap & keyof BxTreemapAttributes]?: BxTreemap[K] } & { [K in keyof BxTreemap & keyof BxTreemapAttributes as `attr:${K}`]?: BxTreemapAttributes[K] } & { [K in keyof BxTreemap & keyof BxTreemapAttributes as `prop:${K}`]?: BxTreemap[K] };
         "bx-unordered-list": Omit<BxUnorderedList, keyof BxUnorderedListAttributes> & { [K in keyof BxUnorderedList & keyof BxUnorderedListAttributes]?: BxUnorderedList[K] } & { [K in keyof BxUnorderedList & keyof BxUnorderedListAttributes as `attr:${K}`]?: BxUnorderedListAttributes[K] } & { [K in keyof BxUnorderedList & keyof BxUnorderedListAttributes as `prop:${K}`]?: BxUnorderedList[K] };
         "bx-user-menu": Omit<BxUserMenu, keyof BxUserMenuAttributes> & { [K in keyof BxUserMenu & keyof BxUserMenuAttributes]?: BxUserMenu[K] } & { [K in keyof BxUserMenu & keyof BxUserMenuAttributes as `attr:${K}`]?: BxUserMenuAttributes[K] } & { [K in keyof BxUserMenu & keyof BxUserMenuAttributes as `prop:${K}`]?: BxUserMenu[K] };
@@ -24917,6 +25811,19 @@ declare module "@stencil/core" {
              * `time` is when it happened, and the content between the tags says what happened. List the newest entry first.
              */
             "bx-activity-item": LocalJSX.IntrinsicElements["bx-activity-item"] & JSXBase.HTMLAttributes<HTMLBxActivityItemElement>;
+            /**
+             * The fields that collect one United States postal address: street, unit, city, state, and ZIP code, in a group named
+             * by the legend. The element checks the fields when its form is submitted. When a field has a problem, it stops the
+             * submit event, shows an error summary and a message at each field, and moves focus to the summary. The `submit` event
+             * of the form reaches the page only for a valid address. The user's text is not changed, and a form submits the five
+             * values, trimmed, under the field names (`street`, `unit`, `city`, `state`, `zip`), each with the `name` attribute
+             * and a hyphen in front when `name` is set.
+             * @fires input - Native input event, on each change to the text of a field.
+             * @fires change - When the user commits a change to a field.
+             * @fires bx-address-invalid - When the form is submitted and the address has problems. The submit is stopped. Detail:
+             * `{ errors }`, the messages by field name.
+             */
+            "bx-address-entry": LocalJSX.IntrinsicElements["bx-address-entry"] & JSXBase.HTMLAttributes<HTMLBxAddressEntryElement>;
             /**
              * A message for a whole page or service, full width at the top of the content.
              * @fires bx-close - When the user dismisses the banner. Cancelable. `detail.reason` is `close-button`.
@@ -25130,6 +26037,13 @@ declare module "@stencil/core" {
              * @fires change - When the user checks or unchecks an option.
              */
             "bx-checkbox-group": LocalJSX.IntrinsicElements["bx-checkbox-group"] & JSXBase.HTMLAttributes<HTMLBxCheckboxGroupElement>;
+            /**
+             * A tile map of the 50 US states: one equal square tile for each state, placed on a grid that approximates its
+             * position, and colored by value on a sequential scale. `data` is [{ state, value }] with the state's full name. A
+             * state with no entry or a `null` value shows as "No data". It is not a boundary map.
+             * @fires bx-point-focus - When a state becomes the active reading, by pointer or keyboard. detail: { index, state, value }.
+             */
+            "bx-choropleth-map": LocalJSX.IntrinsicElements["bx-choropleth-map"] & JSXBase.HTMLAttributes<HTMLBxChoroplethMapElement>;
             /**
              * A code block shows code or a command as text that scrolls inside itself, with a header that names the file and the
              * language and a button that copies the code. The code is the text between the tags. The file name, the language (the
@@ -25358,6 +26272,15 @@ declare module "@stencil/core" {
              */
             "bx-dropdown-menu": LocalJSX.IntrinsicElements["bx-dropdown-menu"] & JSXBase.HTMLAttributes<HTMLBxDropdownMenuElement>;
             /**
+             * A chart drawn with Apache ECharts for large zoomable data, flows (Sankey), calendar heatmaps, and graphs. The
+             * engineer sets `option`, the ECharts option object, and never sets color or font. Series take the 8 categorical
+             * chart colors in their fixed order, starting at `color-start`. Colors, fonts, and sizes come from the design tokens
+             * and are applied again, on the same chart, when the page theme changes. A new `option` or `color-start` is drawn on the
+             * same chart too. `table` is `{ columns: string[], rows: (string | number)[][] }` and fills the data table under the chart. To change the data, set a new `table`: the data table is built again only when
+             * `table` or `heading` is a new value, so a table that is edited in place is not drawn again.
+             */
+            "bx-echart": LocalJSX.IntrinsicElements["bx-echart"] & JSXBase.HTMLAttributes<HTMLBxEchartElement>;
+            /**
              * An empty state tells the user why a list, table, or page has nothing to show and what to do next. The title is an
              * attribute. The text is the content between the tags. The buttons go in the `actions` slot.
              */
@@ -25411,6 +26334,12 @@ declare module "@stencil/core" {
              * @fires bx-export - When the user chooses a format. `detail.format` is the format, such as `csv`.
              */
             "bx-export-button": LocalJSX.IntrinsicElements["bx-export-button"] & JSXBase.HTMLAttributes<HTMLBxExportButtonElement>;
+            /**
+             * Asks "Was this page helpful?" with Yes and No buttons, then collects an optional comment. It fires `bx-feedback` and
+             * shows a thank-you message. It does not send anything itself.
+             * @fires bx-feedback - When the user sends feedback. `detail` is `{ helpful: boolean, comment: string }`.
+             */
+            "bx-feedback-widget": LocalJSX.IntrinsicElements["bx-feedback-widget"] & JSXBase.HTMLAttributes<HTMLBxFeedbackWidgetElement>;
             /**
              * A fieldset groups the fields that answer one question or belong together under one legend. The legend, hint, and
              * error are attributes. The fields are the content between the tags. A native `fieldset` in a shadow root does not
@@ -25537,6 +26466,14 @@ declare module "@stencil/core" {
              * @fires bx-point-focus - When a group becomes the active reading, by pointer or keyboard. detail: { index, label, values }.
              */
             "bx-grouped-bar-chart": LocalJSX.IntrinsicElements["bx-grouped-bar-chart"] & JSXBase.HTMLAttributes<HTMLBxGroupedBarChartElement>;
+            /**
+             * A grid whose cells are tinted by value, such as spend for each account in each month. `rows` and `columns` are
+             * [{ key, label, short }]. `data` is [{ row, column, value }] by key; a pair with no item is an empty cell. The color
+             * comes from a 9-step sequential scale (`scale`: blue, the scale of the info color, or red). The value shows in a cell when it fits, in the
+             * tooltip, in the keyboard reading, and in the data table.
+             * @fires bx-point-focus - When a cell becomes the active reading, by pointer or keyboard. detail: { index, row, column, value }.
+             */
+            "bx-heatmap": LocalJSX.IntrinsicElements["bx-heatmap"] & JSXBase.HTMLAttributes<HTMLBxHeatmapElement>;
             /**
              * A chart that shows how many values fall into each range. `data` is an array of numbers. The chart picks clean bin
              * edges, or uses `bin-width` or `bin-count`. `format` and `unit` describe the measured values, and the vertical axis
@@ -25873,6 +26810,17 @@ declare module "@stencil/core" {
              * `bx-sparkline`: the height is 1.5em and the width is 6em unless the container sets it. The large size is 3em by 12em.
              */
             "bx-percent-sparkline": LocalJSX.IntrinsicElements["bx-percent-sparkline"] & JSXBase.HTMLAttributes<HTMLBxPercentSparklineElement>;
+            /**
+             * Period selection lets a user choose the time period a page reports on, and states that period in words above the
+             * data. The user picks a preset, or "Custom range" and types two dates. The data is the content between the tags. The
+             * element does not know the data: it fires `bx-period-change` with the new range, and the page puts the matching
+             * numbers between the tags. Today is the current date in the time zone of `time-zone` (an IANA name such as "Europe/Paris"), or in the
+             * reader's time zone when `time-zone` is not set, unless `today` is set.
+             * @fires bx-period-change - When the shown period changes, and once when the element first shows a period. Detail:
+             * `{ start, end, label, period }`. `start` and `end` are ISO dates, `label` is the period in words, and `period` is
+             * the preset or `custom`.
+             */
+            "bx-period-selection": LocalJSX.IntrinsicElements["bx-period-selection"] & JSXBase.HTMLAttributes<HTMLBxPeriodSelectionElement>;
             /**
              * A chart that shows parts of a whole as wedges of a circle, with the share printed on each wedge that has room and a
              * legend that lists each part's name, value, and share. It holds at most 5 parts: the smallest fold into "Other".
@@ -26361,6 +27309,14 @@ declare module "@stencil/core" {
              * Set `decorative` when the text repeats the trigger's accessible name.
              */
             "bx-tooltip": LocalJSX.IntrinsicElements["bx-tooltip"] & JSXBase.HTMLAttributes<HTMLBxTooltipElement>;
+            /**
+             * A nested list that expands and collapses to browse a hierarchy, such as the folders and projects of the service
+             * organization. It follows the Tree View pattern of the WAI-ARIA Authoring Practices, with single selection.
+             * `nodes` is an array of `{ id, label, detail, icon, children }`. `expanded` is the array of expanded node ids.
+             * @fires bx-select - The user selected a node. `detail.id` is its id and `detail.node` is the node.
+             * @fires bx-toggle - The user expanded or collapsed a branch. `detail.id` is its id and `detail.expanded` is the new state.
+             */
+            "bx-tree-view": LocalJSX.IntrinsicElements["bx-tree-view"] & JSXBase.HTMLAttributes<HTMLBxTreeViewElement>;
             /**
              * A chart that shows parts of a whole as nested rectangles, with area in proportion to value. `data` is a list of
              * groups, [{ label, children: [{ label, value }] }], or a flat list of [{ label, value }]. Each group has one color and

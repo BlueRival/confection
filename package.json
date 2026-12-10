@@ -7,7 +7,10 @@
     "node": ">=26"
   },
   "devDependencies": {
-    "@stencil/core": "4.45.6"
+    "@stencil/angular-output-target": "1.6.0",
+    "@stencil/core": "4.45.6",
+    "@stencil/react-output-target": "1.9.0",
+    "@stencil/vue-output-target": "0.15.2"
   },
   "scripts": {
     "generate": "node builder/build.ts",
