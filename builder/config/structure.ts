@@ -44,12 +44,6 @@ export function list<Item extends z.ZodType>(item: Item, { min, max }: Size = {}
   return schema;
 }
 
-/** A map whose keys the person chooses. `keyHint` says what a key is, for the message. Every value is of the one kind. */
-export const dict = <Value extends z.ZodType>(value: Value, keyHint: string) => z.record(z.string(), value, { error: wrongKind(`a map of ${keyHint} to values`) });
-
-/** A value the builder passes on and does not read. It may be left out. */
-export const provisional = () => z.unknown().optional();
-
 const KINDS = ['text', 'map', 'list'] as const;
 const kindSchema = z.enum(KINDS);
 type Kind = z.infer<typeof kindSchema>;
