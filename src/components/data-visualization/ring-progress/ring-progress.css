@@ -1,0 +1,98 @@
+/* Implements components/ring-progress/spec.md, spec version 0.1.0. */
+@layer bx.elements {
+  .bx-ring-progress {
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--bx-space-100);
+    max-inline-size: 100%;
+    text-align: center;
+  }
+
+  .bx-ring-progress__ring {
+    position: relative;
+    display: grid;
+    place-items: center;
+    line-height: 0;
+  }
+
+  .bx-ring-progress__svg {
+    display: block;
+    grid-area: 1 / 1;
+  }
+
+  /* The track is a lighter step of the arc's own color, so the unfilled part still reads as part of the same measure. */
+  .bx-ring-progress__track {
+    fill: none;
+    stroke: color-mix(in srgb, var(--bx-color-dataviz-categorical-1) 18%, transparent);
+  }
+
+  .bx-ring-progress__track--s2 { stroke: color-mix(in srgb, var(--bx-color-dataviz-categorical-2) 18%, transparent); }
+  .bx-ring-progress__track--s3 { stroke: color-mix(in srgb, var(--bx-color-dataviz-categorical-3) 18%, transparent); }
+  .bx-ring-progress__track--s4 { stroke: color-mix(in srgb, var(--bx-color-dataviz-categorical-4) 18%, transparent); }
+  .bx-ring-progress__track--s5 { stroke: color-mix(in srgb, var(--bx-color-dataviz-categorical-5) 18%, transparent); }
+  .bx-ring-progress__track--s6 { stroke: color-mix(in srgb, var(--bx-color-dataviz-categorical-6) 18%, transparent); }
+  .bx-ring-progress__track--s7 { stroke: color-mix(in srgb, var(--bx-color-dataviz-categorical-7) 18%, transparent); }
+  .bx-ring-progress__track--s8 { stroke: color-mix(in srgb, var(--bx-color-dataviz-categorical-8) 18%, transparent); }
+
+  .bx-ring-progress__arc {
+    fill: none;
+    stroke: var(--bx-color-dataviz-categorical-1);
+    stroke-linecap: round;
+  }
+
+  .bx-ring-progress__arc--s2 { stroke: var(--bx-color-dataviz-categorical-2); }
+  .bx-ring-progress__arc--s3 { stroke: var(--bx-color-dataviz-categorical-3); }
+  .bx-ring-progress__arc--s4 { stroke: var(--bx-color-dataviz-categorical-4); }
+  .bx-ring-progress__arc--s5 { stroke: var(--bx-color-dataviz-categorical-5); }
+  .bx-ring-progress__arc--s6 { stroke: var(--bx-color-dataviz-categorical-6); }
+  .bx-ring-progress__arc--s7 { stroke: var(--bx-color-dataviz-categorical-7); }
+  .bx-ring-progress__arc--s8 { stroke: var(--bx-color-dataviz-categorical-8); }
+
+  .bx-ring-progress__value {
+    grid-area: 1 / 1;
+    color: var(--bx-color-text-primary);
+    font-family: var(--bx-type-label-lg-font-family);
+    font-weight: var(--bx-font-weight-bold);
+    font-size: var(--bx-type-label-md-font-size);
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .bx-ring-progress--md .bx-ring-progress__value {
+    font-size: var(--bx-font-size-400);
+  }
+
+  .bx-ring-progress--lg .bx-ring-progress__value {
+    font-family: var(--bx-type-kpi-md-font-family);
+    font-size: var(--bx-font-size-600);
+  }
+
+  .bx-ring-progress__label {
+    margin: 0;
+    color: var(--bx-color-text-primary);
+    font-family: var(--bx-type-label-md-font-family);
+    font-weight: var(--bx-type-label-md-font-weight);
+    font-size: var(--bx-type-label-md-font-size);
+    line-height: var(--bx-type-label-md-line-height);
+  }
+
+  .bx-ring-progress__caption {
+    margin: 0;
+    color: var(--bx-color-text-secondary);
+    font-family: var(--bx-type-body-sm-font-family);
+    font-size: var(--bx-type-body-sm-font-size);
+    line-height: var(--bx-type-body-sm-line-height);
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (forced-colors: active) {
+    .bx-ring-progress__track {
+      stroke: GrayText;
+    }
+
+    .bx-ring-progress__arc {
+      stroke: Highlight;
+    }
+  }
+}
