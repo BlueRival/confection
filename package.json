@@ -11,7 +11,7 @@
   },
   "scripts": {
     "generate": "node builder/build.ts",
-    "build": "node builder/build.ts && stencil build",
+    "build": "node builder/build.ts && stencil build && node builder/after-build.ts",
     "check": "tsc -p builder"
   },
   "dependencies": {
@@ -27,6 +27,10 @@
     ".": {
       "types": "./dist/components/index.d.ts",
       "import": "./dist/components/index.js"
+    },
+    "./define-all": {
+      "types": "./dist/components/define-all.d.ts",
+      "import": "./dist/components/define-all.js"
     },
     "./tokens.css": "./dist/components/tokens.css",
     "./custom-media.css": "./dist/components/custom-media.css",
