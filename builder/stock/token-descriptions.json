@@ -1,0 +1,28 @@
+{
+  "white": "Pure white, used for canvas and for text on dark fills.",
+  "black": "Pure black, used for the darkest surface in dark mode.",
+  "ink": "Near-black of brand surfaces such as the header and the footer.",
+  "rampGrade": "{{family}} ramp grade {{grade}}, solved to relative luminance {{luminance}}.",
+  "brandColor": "Brand color {{name}}.",
+  "official": "Published value of {{name}}, kept as a record.",
+  "derived": {
+    "anchor": "{{name}}, key color {{seed}} of the brand, the anchor of the {{role}} ramp.",
+    "brandOnly": "{{name}}, key color {{seed}} of the brand, kept as a brand color without a ramp.",
+    "moved": "{{description}} Moved to ramp grade {{grade}} of its own ramp.",
+    "source": "Source value of {{name}} from the brand input, kept as a record. The brand color is moved to ramp grade {{grade}}.",
+    "functional": "Functional {{name}}, generated for the {{role}} role because no key color serves it.",
+    "functionalAccent": "Functional {{name}}, generated for the {{role}} role by the {{harmony}} harmony because no key color serves it.",
+    "filled": "Functional {{name}}, generated for the {{role}} role because the config gives no brand color and no anchor for it.",
+    "filledAccent": "Functional {{name}}, generated for the {{role}} role by the {{harmony}} harmony because the config gives no brand color and no anchor for it."
+  },
+  "bandStop": {
+    "verb": { "gradient": "Stop", "stripes": "Stripe" },
+    "lead": "{{verb}} {{place}} of {{count}} in the {{band}}"
+  },
+  "radius": {
+    "control": "Buttons, inputs, and other controls.",
+    "container": "Cards, panels, and dialogs.",
+    "badge": "Badges and tags."
+  },
+  "levels": ["Flat elements with no shadow.", "Cards resting on a surface.", "Raised controls and hovered cards.", "Menus and popovers.", "Dialogs."]
+}

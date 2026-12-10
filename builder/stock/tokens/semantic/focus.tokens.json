@@ -1,0 +1,21 @@
+{
+  "focus": {
+    "ring": {
+      "width": {
+        "$type": "dimension",
+        "$value": "{border.width.thick}",
+        "$description": "Outline thickness of the element that has keyboard focus."
+      },
+      "offset": {
+        "$type": "dimension",
+        "$value": "{space.025}",
+        "$description": "The gap between a focused element and its outline."
+      },
+      "color": {
+        "$type": "color",
+        "$value": "{color.border.focus}",
+        "$description": "Outline color of the element that has keyboard focus."
+      }
+    }
+  }
+}

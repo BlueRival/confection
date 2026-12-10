@@ -1,0 +1,313 @@
+{
+  "type": {
+    "display": {
+      "lg": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.display}",
+          "fontWeight": "{font.weight.bold}",
+          "fontSize": "{font.size.1100}",
+          "letterSpacing": "{font.letter-spacing.tight}",
+          "lineHeight": "{font.line-height.tight}"
+        },
+        "$description": "Largest display text, for covers and hero sections.",
+        "$extensions": {
+          "bx": {
+            "fluid": {
+              "min": "{font.size.800}",
+              "max": "{font.size.1100}",
+              "minViewport": "320px",
+              "maxViewport": "1440px"
+            }
+          }
+        }
+      },
+      "md": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.display}",
+          "fontWeight": "{font.weight.bold}",
+          "fontSize": "{font.size.1000}",
+          "letterSpacing": "{font.letter-spacing.tight}",
+          "lineHeight": "{font.line-height.tight}"
+        },
+        "$description": "Medium display text, for page heroes.",
+        "$extensions": {
+          "bx": {
+            "fluid": {
+              "min": "{font.size.700}",
+              "max": "{font.size.1000}",
+              "minViewport": "320px",
+              "maxViewport": "1440px"
+            }
+          }
+        }
+      },
+      "sm": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.display}",
+          "fontWeight": "{font.weight.bold}",
+          "fontSize": "{font.size.900}",
+          "letterSpacing": "{font.letter-spacing.tight}",
+          "lineHeight": "{font.line-height.tight}"
+        },
+        "$description": "Small display text, for section heroes.",
+        "$extensions": {
+          "bx": {
+            "fluid": {
+              "min": "{font.size.600}",
+              "max": "{font.size.900}",
+              "minViewport": "320px",
+              "maxViewport": "1440px"
+            }
+          }
+        }
+      }
+    },
+    "headline": {
+      "lg": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.display}",
+          "fontWeight": "{font.weight.semibold}",
+          "fontSize": "{font.size.800}",
+          "letterSpacing": "{font.letter-spacing.tight}",
+          "lineHeight": "{font.line-height.tight}"
+        },
+        "$description": "Large headline, for page titles.",
+        "$extensions": {
+          "bx": {
+            "fluid": {
+              "min": "{font.size.600}",
+              "max": "{font.size.800}",
+              "minViewport": "320px",
+              "maxViewport": "1440px"
+            }
+          }
+        }
+      },
+      "md": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.display}",
+          "fontWeight": "{font.weight.semibold}",
+          "fontSize": "{font.size.700}",
+          "letterSpacing": "{font.letter-spacing.tight}",
+          "lineHeight": "{font.line-height.tight}"
+        },
+        "$description": "Medium headline, for section titles.",
+        "$extensions": {
+          "bx": {
+            "fluid": {
+              "min": "{font.size.500}",
+              "max": "{font.size.700}",
+              "minViewport": "320px",
+              "maxViewport": "1440px"
+            }
+          }
+        }
+      },
+      "sm": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.display}",
+          "fontWeight": "{font.weight.semibold}",
+          "fontSize": "{font.size.600}",
+          "letterSpacing": "{font.letter-spacing.tight}",
+          "lineHeight": "{font.line-height.tight}"
+        },
+        "$description": "Small headline, for subsection titles.",
+        "$extensions": {
+          "bx": {
+            "fluid": {
+              "min": "{font.size.400}",
+              "max": "{font.size.600}",
+              "minViewport": "320px",
+              "maxViewport": "1440px"
+            }
+          }
+        }
+      }
+    },
+    "title": {
+      "lg": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.text}",
+          "fontWeight": "{font.weight.semibold}",
+          "fontSize": "{font.size.500}",
+          "letterSpacing": "{font.letter-spacing.normal}",
+          "lineHeight": "{font.line-height.snug}"
+        },
+        "$description": "Large title, for card and dialog titles."
+      },
+      "md": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.text}",
+          "fontWeight": "{font.weight.semibold}",
+          "fontSize": "{font.size.400}",
+          "letterSpacing": "{font.letter-spacing.normal}",
+          "lineHeight": "{font.line-height.snug}"
+        },
+        "$description": "Medium title, for card headings."
+      },
+      "sm": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.text}",
+          "fontWeight": "{font.weight.semibold}",
+          "fontSize": "{font.size.300}",
+          "letterSpacing": "{font.letter-spacing.normal}",
+          "lineHeight": "{font.line-height.snug}"
+        },
+        "$description": "Small title, for list and panel headings."
+      }
+    },
+    "body": {
+      "lg": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.text}",
+          "fontWeight": "{font.weight.regular}",
+          "fontSize": "{font.size.300}",
+          "letterSpacing": "{font.letter-spacing.normal}",
+          "lineHeight": "{font.line-height.normal}"
+        },
+        "$description": "Large body text, for introductions and lead paragraphs."
+      },
+      "md": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.text}",
+          "fontWeight": "{font.weight.regular}",
+          "fontSize": "{font.size.200}",
+          "letterSpacing": "{font.letter-spacing.normal}",
+          "lineHeight": "{font.line-height.normal}"
+        },
+        "$description": "Default body text for paragraphs."
+      },
+      "sm": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.text}",
+          "fontWeight": "{font.weight.regular}",
+          "fontSize": "{font.size.100}",
+          "letterSpacing": "{font.letter-spacing.normal}",
+          "lineHeight": "{font.line-height.normal}"
+        },
+        "$description": "Small body text, for dense layouts and tables."
+      }
+    },
+    "label": {
+      "lg": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.text}",
+          "fontWeight": "{font.weight.semibold}",
+          "fontSize": "{font.size.200}",
+          "letterSpacing": "{font.letter-spacing.normal}",
+          "lineHeight": "{font.line-height.snug}"
+        },
+        "$description": "Large label, for buttons and form field labels."
+      },
+      "md": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.text}",
+          "fontWeight": "{font.weight.semibold}",
+          "fontSize": "{font.size.100}",
+          "letterSpacing": "{font.letter-spacing.normal}",
+          "lineHeight": "{font.line-height.snug}"
+        },
+        "$description": "Medium label, for compact buttons and tabs."
+      },
+      "sm": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.text}",
+          "fontWeight": "{font.weight.semibold}",
+          "fontSize": "{font.size.075}",
+          "letterSpacing": "{font.letter-spacing.normal}",
+          "lineHeight": "{font.line-height.snug}"
+        },
+        "$description": "Small label, for badges and tags."
+      }
+    },
+    "caption": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.text}",
+        "fontWeight": "{font.weight.regular}",
+        "fontSize": "{font.size.075}",
+        "letterSpacing": "{font.letter-spacing.normal}",
+        "lineHeight": "{font.line-height.snug}"
+      },
+      "$description": "Caption text for figures, footnotes, and helper text."
+    },
+    "eyebrow": {
+      "$type": "typography",
+      "$value": {
+        "fontFamily": "{font.family.text}",
+        "fontWeight": "{font.weight.bold}",
+        "fontSize": "{font.size.075}",
+        "letterSpacing": "{font.letter-spacing.wide}",
+        "lineHeight": "{font.line-height.snug}"
+      },
+      "$description": "Short uppercase label above a heading.",
+      "$extensions": {
+        "bx": {
+          "textTransform": "uppercase"
+        }
+      }
+    },
+    "kpi": {
+      "lg": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.display}",
+          "fontWeight": "{font.weight.bold}",
+          "fontSize": "{font.size.900}",
+          "letterSpacing": "{font.letter-spacing.tight}",
+          "lineHeight": "{font.line-height.tight}"
+        },
+        "$description": "Large key figure in a statistic block.",
+        "$extensions": {
+          "bx": {
+            "fontVariantNumeric": "tabular-nums"
+          }
+        }
+      },
+      "md": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.display}",
+          "fontWeight": "{font.weight.bold}",
+          "fontSize": "{font.size.700}",
+          "letterSpacing": "{font.letter-spacing.tight}",
+          "lineHeight": "{font.line-height.tight}"
+        },
+        "$description": "Medium key figure in a statistic block.",
+        "$extensions": {
+          "bx": {
+            "fontVariantNumeric": "tabular-nums"
+          }
+        }
+      }
+    },
+    "code": {
+      "md": {
+        "$type": "typography",
+        "$value": {
+          "fontFamily": "{font.family.mono}",
+          "fontWeight": "{font.weight.regular}",
+          "fontSize": "{font.size.100}",
+          "letterSpacing": "{font.letter-spacing.normal}",
+          "lineHeight": "{font.line-height.normal}"
+        },
+        "$description": "Inline and block code text."
+      }
+    }
+  }
+}
