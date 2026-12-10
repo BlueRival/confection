@@ -1,0 +1,26 @@
+/* Implements components/inline-validation-message/spec.md, spec version 0.1.0. */
+@layer bx.elements {
+  .bx-inline-validation-message {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--bx-space-100);
+    max-inline-size: 60ch;
+    margin: 0;
+    color: var(--bx-color-text-error);
+    font-family: var(--bx-type-body-sm-font-family);
+    font-weight: var(--bx-font-weight-semibold);
+    font-size: var(--bx-type-body-sm-font-size);
+    line-height: var(--bx-type-body-sm-line-height);
+  }
+
+  .bx-inline-validation-message--success {
+    color: var(--bx-color-text-success);
+  }
+
+  .bx-inline-validation-message__icon {
+    flex: none;
+    inline-size: 1.25em;
+    block-size: 1.25em;
+    margin-block-start: 0.05em;
+  }
+}

@@ -73,6 +73,111 @@ export namespace Components {
          */
         "variant": ButtonVariant;
     }
+    /**
+     * A single-line field for typed text, with its label, hint, and error message.
+     */
+    interface BxTextInput {
+        /**
+          * What the browser may fill in, as an autocomplete token.
+         */
+        "autocomplete"?: string;
+        /**
+          * Blocks the field.
+          * @default false
+         */
+        "disabled": boolean;
+        /**
+          * States the problem and the fix. Makes the field invalid.
+          * @default ''
+         */
+        "error": string;
+        /**
+          * Hides the label visually. It stays available to screen readers.
+          * @default false
+         */
+        "hideLabel": boolean;
+        /**
+          * Help text under the label.
+          * @default ''
+         */
+        "hint": string;
+        /**
+          * Which on-screen keyboard the field asks for, as an inputmode value.
+         */
+        "inputmode"?: string;
+        /**
+          * The text of the label.
+          * @default ''
+         */
+        "label": string;
+        /**
+          * The most characters accepted.
+         */
+        "maxlength"?: number;
+        /**
+          * The fewest characters accepted.
+         */
+        "minlength"?: number;
+        /**
+          * The name the value is sent under with a form.
+          * @default ''
+         */
+        "name": string;
+        /**
+          * Adds "(optional)" to the label.
+          * @default false
+         */
+        "optional": boolean;
+        /**
+          * A regular expression the value must match.
+         */
+        "pattern"?: string;
+        /**
+          * Example text shown while the field is empty.
+         */
+        "placeholder"?: string;
+        /**
+          * Short text shown before the value, such as a currency sign.
+         */
+        "prefix"?: string;
+        /**
+          * Shows the value and blocks changes to it.
+          * @default false
+         */
+        "readonly": boolean;
+        /**
+          * Marks the field as one that must be answered.
+          * @default false
+         */
+        "required": boolean;
+        /**
+          * The height of the input: sm or md.
+          * @default 'md'
+         */
+        "size": string;
+        /**
+          * Whether the browser checks spelling in the field.
+         */
+        "spellcheck"?: string;
+        /**
+          * Short text shown after the value, such as a unit.
+         */
+        "suffix"?: string;
+        /**
+          * The type of the native input, such as text, email, or tel.
+          * @default 'text'
+         */
+        "type": string;
+        /**
+          * The current value, sent with the form under the name.
+          * @default ''
+         */
+        "value": string;
+        /**
+          * The width of the input, as a number of characters the design system supports.
+         */
+        "width"?: string;
+    }
 }
 declare global {
     /**
@@ -84,8 +189,18 @@ declare global {
         prototype: HTMLBxButtonElement;
         new (): HTMLBxButtonElement;
     };
+    /**
+     * A single-line field for typed text, with its label, hint, and error message.
+     */
+    interface HTMLBxTextInputElement extends Components.BxTextInput, HTMLStencilElement {
+    }
+    var HTMLBxTextInputElement: {
+        prototype: HTMLBxTextInputElement;
+        new (): HTMLBxTextInputElement;
+    };
     interface HTMLElementTagNameMap {
         "bx-button": HTMLBxButtonElement;
+        "bx-text-input": HTMLBxTextInputElement;
     }
 }
 declare namespace LocalJSX {
@@ -156,6 +271,115 @@ declare namespace LocalJSX {
          */
         "variant"?: ButtonVariant;
     }
+    /**
+     * A single-line field for typed text, with its label, hint, and error message.
+     */
+    interface BxTextInput {
+        /**
+          * What the browser may fill in, as an autocomplete token.
+         */
+        "autocomplete"?: string;
+        /**
+          * Blocks the field.
+          * @default false
+         */
+        "disabled"?: boolean;
+        /**
+          * States the problem and the fix. Makes the field invalid.
+          * @default ''
+         */
+        "error"?: string;
+        /**
+          * The `id` of a `<form>` element to associate this element with.
+         */
+        "form"?: string;
+        /**
+          * Hides the label visually. It stays available to screen readers.
+          * @default false
+         */
+        "hideLabel"?: boolean;
+        /**
+          * Help text under the label.
+          * @default ''
+         */
+        "hint"?: string;
+        /**
+          * Which on-screen keyboard the field asks for, as an inputmode value.
+         */
+        "inputmode"?: string;
+        /**
+          * The text of the label.
+          * @default ''
+         */
+        "label"?: string;
+        /**
+          * The most characters accepted.
+         */
+        "maxlength"?: number;
+        /**
+          * The fewest characters accepted.
+         */
+        "minlength"?: number;
+        /**
+          * The name the value is sent under with a form.
+          * @default ''
+         */
+        "name"?: string;
+        /**
+          * Adds "(optional)" to the label.
+          * @default false
+         */
+        "optional"?: boolean;
+        /**
+          * A regular expression the value must match.
+         */
+        "pattern"?: string;
+        /**
+          * Example text shown while the field is empty.
+         */
+        "placeholder"?: string;
+        /**
+          * Short text shown before the value, such as a currency sign.
+         */
+        "prefix"?: string;
+        /**
+          * Shows the value and blocks changes to it.
+          * @default false
+         */
+        "readonly"?: boolean;
+        /**
+          * Marks the field as one that must be answered.
+          * @default false
+         */
+        "required"?: boolean;
+        /**
+          * The height of the input: sm or md.
+          * @default 'md'
+         */
+        "size"?: string;
+        /**
+          * Whether the browser checks spelling in the field.
+         */
+        "spellcheck"?: string;
+        /**
+          * Short text shown after the value, such as a unit.
+         */
+        "suffix"?: string;
+        /**
+          * The type of the native input, such as text, email, or tel.
+          * @default 'text'
+         */
+        "type"?: string;
+        /**
+          * The current value, sent with the form under the name.
+          * @default ''
+         */
+        "value"?: string;
+        /**
+          * The width of the input, as a number of characters the design system supports.
+         */
+        "width"?: string;
+    }
 
     interface BxButtonAttributes {
         "variant": ButtonVariant;
@@ -172,9 +396,34 @@ declare namespace LocalJSX {
         "name": string;
         "value": string;
     }
+    interface BxTextInputAttributes {
+        "label": string;
+        "hint": string;
+        "error": string;
+        "name": string;
+        "value": string;
+        "required": boolean;
+        "disabled": boolean;
+        "optional": boolean;
+        "hideLabel": boolean;
+        "type": string;
+        "placeholder": string;
+        "autocomplete": string;
+        "inputmode": string;
+        "maxlength": number;
+        "minlength": number;
+        "pattern": string;
+        "readonly": boolean;
+        "prefix": string;
+        "suffix": string;
+        "width": string;
+        "size": string;
+        "spellcheck": string;
+    }
 
     interface IntrinsicElements {
         "bx-button": Omit<BxButton, keyof BxButtonAttributes> & { [K in keyof BxButton & keyof BxButtonAttributes]?: BxButton[K] } & { [K in keyof BxButton & keyof BxButtonAttributes as `attr:${K}`]?: BxButtonAttributes[K] } & { [K in keyof BxButton & keyof BxButtonAttributes as `prop:${K}`]?: BxButton[K] };
+        "bx-text-input": Omit<BxTextInput, keyof BxTextInputAttributes> & { [K in keyof BxTextInput & keyof BxTextInputAttributes]?: BxTextInput[K] } & { [K in keyof BxTextInput & keyof BxTextInputAttributes as `attr:${K}`]?: BxTextInputAttributes[K] } & { [K in keyof BxTextInput & keyof BxTextInputAttributes as `prop:${K}`]?: BxTextInput[K] };
     }
 }
 export { LocalJSX as JSX };
@@ -185,6 +434,10 @@ declare module "@stencil/core" {
              * A button starts an action. With `href` it renders a link that looks like a button.
              */
             "bx-button": LocalJSX.IntrinsicElements["bx-button"] & JSXBase.HTMLAttributes<HTMLBxButtonElement>;
+            /**
+             * A single-line field for typed text, with its label, hint, and error message.
+             */
+            "bx-text-input": LocalJSX.IntrinsicElements["bx-text-input"] & JSXBase.HTMLAttributes<HTMLBxTextInputElement>;
         }
     }
 }

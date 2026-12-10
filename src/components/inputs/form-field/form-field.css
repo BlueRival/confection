@@ -1,0 +1,49 @@
+/* Implements components/form-field/spec.md, spec version 0.1.0. */
+@layer bx.elements {
+  .bx-form-field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bx-space-100);
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .bx-form-field--error {
+    padding-inline-start: var(--bx-space-200);
+    border-inline-start: var(--bx-border-width-heavy) solid var(--bx-color-border-error);
+  }
+
+  .bx-form-field__label {
+    padding: 0;
+    color: var(--bx-color-text-primary);
+    font-family: var(--bx-type-label-lg-font-family);
+    font-weight: var(--bx-type-label-lg-font-weight);
+    font-size: var(--bx-type-label-lg-font-size);
+    line-height: var(--bx-type-label-lg-line-height);
+    letter-spacing: var(--bx-type-label-lg-letter-spacing);
+  }
+
+  .bx-form-field__optional {
+    margin-inline-start: var(--bx-space-050);
+    color: var(--bx-color-text-secondary);
+    font-weight: var(--bx-font-weight-regular);
+  }
+
+  .bx-form-field__hint {
+    max-inline-size: 60ch;
+    color: var(--bx-color-text-secondary);
+    font-family: var(--bx-type-body-sm-font-family);
+    font-weight: var(--bx-type-body-sm-font-weight);
+    font-size: var(--bx-type-body-sm-font-size);
+    line-height: var(--bx-type-body-sm-line-height);
+  }
+
+  .bx-form-field__control {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bx-space-150);
+    min-inline-size: 0;
+  }
+}
