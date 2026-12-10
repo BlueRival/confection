@@ -1,0 +1,11 @@
+/* Implements components/success-callout/spec.md, spec version 0.2.0. */
+@layer bx.elements {
+  /* Structure comes from callout.css. This block sets the success tone: the surface, the borders, and the
+     color that the icon and the title inherit. */
+  .bx-success-callout {
+    background: var(--bx-color-status-success-background);
+    border-color: var(--bx-color-status-success-border);
+    border-inline-start-color: var(--bx-color-status-success-icon);
+    color: var(--bx-color-status-success-text);
+  }
+}

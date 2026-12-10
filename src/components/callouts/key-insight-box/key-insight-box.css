@@ -1,0 +1,116 @@
+/* Implements components/key-insight-box/spec.md, spec version 0.2.0. */
+@layer bx.elements {
+  .bx-key-insight-box {
+    container-type: inline-size;
+    display: flex;
+    flex-direction: column;
+    gap: var(--bx-space-150);
+    min-width: 0;
+    padding: var(--bx-space-250);
+    background: var(--bx-color-background-brand-subtle);
+    border: var(--bx-border-width-thin) solid var(--bx-color-border-subtle);
+    border-inline-start: var(--bx-border-width-heavy) solid var(--bx-color-border-brand);
+    border-start-end-radius: var(--bx-radius-container);
+    border-end-end-radius: var(--bx-radius-container);
+    color: var(--bx-color-text-primary);
+  }
+
+  .bx-key-insight-box__label {
+    color: var(--bx-color-text-brand);
+    font-family: var(--bx-type-eyebrow-font-family);
+    font-weight: var(--bx-type-eyebrow-font-weight);
+    font-size: var(--bx-type-eyebrow-font-size);
+    line-height: var(--bx-type-eyebrow-line-height);
+    letter-spacing: var(--bx-type-eyebrow-letter-spacing);
+    text-transform: var(--bx-type-eyebrow-text-transform);
+  }
+
+  .bx-key-insight-box__main {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bx-space-150);
+    min-width: 0;
+  }
+
+  .bx-key-insight-box__figure {
+    color: var(--bx-color-text-brand);
+    font-family: var(--bx-type-kpi-lg-font-family);
+    font-weight: var(--bx-type-kpi-lg-font-weight);
+    font-size: var(--bx-type-kpi-lg-font-size);
+    line-height: var(--bx-type-kpi-lg-line-height);
+    letter-spacing: var(--bx-type-kpi-lg-letter-spacing);
+    font-variant-numeric: var(--bx-type-kpi-lg-font-variant-numeric);
+  }
+
+  .bx-key-insight-box__text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bx-space-100);
+    min-width: 0;
+  }
+
+  .bx-key-insight-box__title {
+    color: var(--bx-color-text-primary);
+    font-family: var(--bx-type-headline-sm-font-family);
+    font-weight: var(--bx-type-headline-sm-font-weight);
+    font-size: var(--bx-type-headline-sm-size-fluid);
+    line-height: var(--bx-type-headline-sm-line-height);
+    letter-spacing: var(--bx-type-headline-sm-letter-spacing);
+    text-wrap: balance;
+  }
+
+  .bx-key-insight-box__body {
+    max-inline-size: 60ch;
+    color: var(--bx-color-text-secondary);
+    font-family: var(--bx-type-body-md-font-family);
+    font-weight: var(--bx-type-body-md-font-weight);
+    font-size: var(--bx-type-body-md-font-size);
+    line-height: var(--bx-type-body-md-line-height);
+    text-wrap: pretty;
+  }
+
+  .bx-key-insight-box__source {
+    margin-block-start: var(--bx-space-050);
+    color: var(--bx-color-text-secondary);
+    font-family: var(--bx-type-caption-font-family);
+    font-weight: var(--bx-type-caption-font-weight);
+    font-size: var(--bx-type-caption-font-size);
+    line-height: var(--bx-type-caption-line-height);
+  }
+
+  /* Strong: the filled brand surface, for the one finding that a report leads with. */
+  .bx-key-insight-box--strong {
+    background: var(--bx-color-background-brand);
+    border-color: var(--bx-color-background-brand);
+    border-inline-start-color: var(--bx-color-border-strong);
+    color: var(--bx-color-text-on-brand);
+  }
+
+  .bx-key-insight-box--strong .bx-key-insight-box__label,
+  .bx-key-insight-box--strong .bx-key-insight-box__figure,
+  .bx-key-insight-box--strong .bx-key-insight-box__title,
+  .bx-key-insight-box--strong .bx-key-insight-box__body,
+  .bx-key-insight-box--strong .bx-key-insight-box__source {
+    color: var(--bx-color-text-on-brand);
+  }
+
+  @container (min-width: 480px) {
+    .bx-key-insight-box {
+      padding: var(--bx-space-300) var(--bx-space-400);
+    }
+  }
+
+  @container (min-width: 800px) {
+    .bx-key-insight-box__main--with-figure {
+      flex-direction: row;
+      align-items: center;
+      gap: var(--bx-space-400);
+    }
+
+    .bx-key-insight-box__main--with-figure .bx-key-insight-box__figure {
+      flex: none;
+      padding-inline-end: var(--bx-space-400);
+      border-inline-end: var(--bx-border-width-thin) solid var(--bx-color-border-brand);
+    }
+  }
+}
