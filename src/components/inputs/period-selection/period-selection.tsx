@@ -1,0 +1,194 @@
+// Implements components/period-selection/spec.md, spec version 0.2.0. Renders the css-elements period selection inside its
+// shadow root.
+import { Component, Element, Prop, State, Watch, h } from '@stencil/core';
+import { formatLong, todayOf } from '../../../shared/dates';
+import { headingTag } from '../../../shared/heading';
+import { SlotWatcher } from '../../../shared/slots';
+import { spaced } from '../../../shared/words';
+import { values } from '../../../generated/values';
+import { PRESETS, appliedFor, checkRange, words } from './period-selection.helpers';
+import type { AppliedPeriod, PeriodPreset, RangeError } from './period-selection.types';
+
+const DEFAULT_PERIOD = 'last30';
+
+/**
+ * Period selection lets a user choose the time period a page reports on, and states that period in words above the
+ * data. The user picks a preset, or "Custom range" and types two dates. The data is the content between the tags. The
+ * element does not know the data: it fires `bx-period-change` with the new range, and the page puts the matching
+ * numbers between the tags. Today is the current date in the time zone of `time-zone` (an IANA name such as "Europe/Paris"), or in the
+ * reader's time zone when `time-zone` is not set, unless `today` is set.
+ *
+ * @slot - The data under the controls: the numbers, chart, or table that the period controls.
+ * @fires bx-period-change - When the shown period changes, and once when the element first shows a period. Detail:
+ *   `{ start, end, label, period }`. `start` and `end` are ISO dates, `label` is the period in words, and `period` is
+ *   the preset or `custom`.
+ * @part base - The outer container.
+ * @part controls - The panel that holds the select, the date fields, and the button.
+ * @part error-summary - The summary of the problems in a custom range.
+ * @part select - The period select.
+ * @part range-fields - The From and To fields and the Apply period button.
+ * @part apply - The Apply period button.
+ * @part statement - The period in words, as a heading.
+ * @part data - The region that holds the data.
+ * @part status - The live region that announces the new period.
+ */
+@Component({
+  tag: 'bx-period-selection',
+  styleUrls: [
+    '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../../layout-primitives/stack/stack.css',
+    'period-selection.css', 'period-selection.host.css',
+  ],
+  shadow: true,
+})
+export class BxPeriodSelection {
+  @Element() host!: HTMLElement;
+
+  /** The chosen period: a preset value or custom. */
+  @Prop({ mutable: true, reflect: true }) period = DEFAULT_PERIOD;
+  /** The date treated as today, as year-month-day. The default is the current date. */
+  @Prop() today = '';
+  /** The time zone that decides which day is today, as an IANA name. */
+  @Prop() timeZone = '';
+  /** The start of a custom range, as typed text such as 07/01/2026. */
+  @Prop({ mutable: true }) from = '';
+  /** The end of a custom range, as typed text such as 10/30/2026. */
+  @Prop({ mutable: true }) to = '';
+  /** The accessible name of the period controls. */
+  @Prop() label = 'Reporting period';
+  /** The level of the heading, from 1 to 6, that fits the outline of the page. */
+  @Prop({ reflect: true }) headingLevel = 2;
+  /** The choices of the period field, each with a value and a label. */
+  @Prop() presets: PeriodPreset[] = PRESETS;
+
+  @State() applied: AppliedPeriod = { start: '', end: '', note: '', preset: DEFAULT_PERIOD };
+  @State() errors: RangeError[] = [];
+  @State() announcement = '';
+
+  private fired = '';
+  private readonly slots = new SlotWatcher(() => this.host);
+
+  private todayDate(): string {
+    return todayOf(this.today, this.timeZone);
+  }
+
+  // The period in words, with the name of the preset in parentheses.
+  private statement(): string {
+    const { start, end, note } = this.applied;
+    return `${words(start, end)}${note ? ` (${note})` : ''}`;
+  }
+
+  connectedCallback(): void {
+    this.slots.connect();
+  }
+
+  disconnectedCallback(): void {
+    this.slots.disconnect();
+  }
+
+  componentWillLoad(): void {
+    this.applied = appliedFor(DEFAULT_PERIOD, this.todayDate());
+    // A custom range that is set in the markup is checked at once, so an invalid one shows its errors.
+    if (this.period === 'custom' && (this.from || this.to)) this.submit();
+    this.recompute();
+  }
+
+  @Watch('period')
+  @Watch('today')
+  @Watch('timeZone')
+  recompute(): void {
+    if (this.period === 'custom') return;
+    this.applied = appliedFor(this.period, this.todayDate());
+    this.errors = [];
+  }
+
+  // Tells the page about a new range, once for each range.
+  componentDidRender(): void {
+    const { start, end, preset } = this.applied;
+    if (this.fired === `${start}|${end}`) return;
+    this.fired = `${start}|${end}`;
+    this.host.dispatchEvent(new CustomEvent('bx-period-change', {
+      detail: { start, end, label: this.statement(), period: preset }, bubbles: true, composed: true,
+    }));
+  }
+
+  // Applies the custom range, or keeps the previous period and lists the problems. Returns true when it applied.
+  private submit(): boolean {
+    const { errors, start, end } = checkRange(this.from, this.to, this.todayDate());
+    this.errors = errors;
+    if (errors.length) return false;
+    this.applied = { start, end, note: '', preset: 'custom' };
+    return true;
+  }
+
+  private readonly handleSubmit = (event: Event): void => {
+    event.preventDefault();
+    if (this.submit()) this.announcement = `Showing ${this.statement()}`;
+  };
+
+  // A preset applies at once and clears the custom dates. "Custom range" keeps the previous period until Apply.
+  private readonly handlePeriod = (event: Event): void => {
+    this.period = (event.target as HTMLInputElement).value;
+    this.errors = [];
+    if (this.period === 'custom') return;
+    this.from = '';
+    this.to = '';
+    this.announcement = `Showing ${this.statement()}`;
+  };
+
+  private fieldError(id: string): string {
+    return this.errors.find((error) => error.id === id)?.message ?? '';
+  }
+
+  private renderRange() {
+    return (
+      <div part="range-fields" class="bx-period-selection__range">
+        <div class="bx-period-selection__field">
+          <bx-text-input id="period-from" label="From" hint="For example, 07/01/2026" width="20" inputmode="numeric"
+            autocomplete="off" value={this.from} error={this.fieldError('from')}
+            onInput={(event: Event) => { this.from = (event.target as HTMLInputElement).value; }}></bx-text-input>
+        </div>
+        <div class="bx-period-selection__field">
+          <bx-text-input id="period-to" label="To" hint="For example, 10/30/2026" width="20" inputmode="numeric"
+            autocomplete="off" value={this.to} error={this.fieldError('to')}
+            onInput={(event: Event) => { this.to = (event.target as HTMLInputElement).value; }}></bx-text-input>
+        </div>
+        <div class="bx-period-selection__actions"><bx-button part="apply" type="submit">Apply period</bx-button></div>
+      </div>
+    );
+  }
+
+  private renderControls() {
+    const problems = this.errors.length;
+    const hint = spaced('The', values.brand.adjective, 'fiscal year starts', `${values.fiscal.startMonth}\u00a01.`);
+    return (
+      <form part="controls" class="bx-period-selection" noValidate aria-label={this.label} onSubmit={this.handleSubmit}>
+        {problems ? <bx-error-summary part="error-summary"
+          heading={`Fix ${problems} ${problems === 1 ? 'problem' : 'problems'} before you apply the period`}
+          errors={this.errors}></bx-error-summary> : null}
+        <div class="bx-period-selection__controls">
+          <div class="bx-period-selection__field bx-period-selection__field--select">
+            <bx-select part="select" id="period-select" label="Period" hint={hint}
+              options={this.presets} value={this.period} onChange={this.handlePeriod}></bx-select>
+          </div>
+          {this.period === 'custom' ? this.renderRange() : null}
+        </div>
+      </form>
+    );
+  }
+
+  render() {
+    const { start, end, note } = this.applied;
+    const Heading = headingTag(this.headingLevel, 2);
+    return (
+      <div part="base" class="bx-stack">
+        {this.renderControls()}
+        <div class="bx-stack bx-stack--tight">
+          <Heading part="statement" class="bx-period-selection__statement" id="statement">{words(start, end)}{note
+            ? [' ', <span class="bx-period-selection__detail">({note})</span>] : null}</Heading>
+          {this.slots.has() ? <div part="data" class="bx-period-selection__data"><slot></slot></div> : null}
+        </div>
+        <p part="status" class="bx-visually-hidden-text" role="status">{this.announcement}</p>
+      </div>
+    );
+  }
+}

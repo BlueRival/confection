@@ -1,0 +1,185 @@
+// Implements components/address-entry/spec.md, spec version 0.2.0. Renders the css-elements address entry inside its
+// shadow root.
+import { AttachInternals, Component, Element, Method, Prop, State, Watch, h } from '@stencil/core';
+import { DEFAULT_STATE, FIELDS, STATES } from './address-entry.helpers';
+import type { AddressErrors, AddressField, AddressValues } from './address-entry.types';
+
+/**
+ * The fields that collect one United States postal address: street, unit, city, state, and ZIP code, in a group named
+ * by the legend. The element checks the fields when its form is submitted. When a field has a problem, it stops the
+ * submit event, shows an error summary and a message at each field, and moves focus to the summary. The `submit` event
+ * of the form reaches the page only for a valid address. The user's text is not changed, and a form submits the five
+ * values, trimmed, under the field names (`street`, `unit`, `city`, `state`, `zip`), each with the `name` attribute
+ * and a hyphen in front when `name` is set.
+ *
+ * @fires input - Native input event, on each change to the text of a field.
+ * @fires change - When the user commits a change to a field.
+ * @fires bx-address-invalid - When the form is submitted and the address has problems. The submit is stopped. Detail:
+ *   `{ errors }`, the messages by field name.
+ * @part base - The outer container.
+ * @part error-summary - The summary of the problems.
+ * @part group - The fieldset that groups the fields.
+ * @part legend - The legend of the group.
+ * @part street - The street address field.
+ * @part unit - The apartment, suite, or unit field.
+ * @part city - The city field.
+ * @part state - The state select.
+ * @part zip - The ZIP code field.
+ */
+@Component({
+  tag: 'bx-address-entry',
+  styleUrls: [
+    '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../form-field/form-field.css',
+    'address-entry.css', 'address-entry.host.css',
+  ],
+  shadow: true,
+  formAssociated: true,
+})
+export class BxAddressEntry {
+  @Element() host!: HTMLElement;
+  @AttachInternals() internals!: ElementInternals;
+
+  /** The text of the legend of the group. */
+  @Prop() legend = 'Mailing address';
+  /** Lets the address stay empty. An address the user has not started has no errors. */
+  @Prop({ reflect: true }) optionalAddress = false;
+  /** The name the value is sent under with a form. */
+  @Prop({ reflect: true }) name = '';
+  /** Turns the item off: it cannot be used and the keyboard skips it. */
+  @Prop({ reflect: true, mutable: true }) disabled = false;
+  /** The values of the address fields: street, unit, city, state, and zip. */
+  @Prop({ mutable: true }) values: AddressValues = {};
+  /** The problems to show, as messages by field name. */
+  @Prop() errors: AddressErrors = {};
+
+  @State() shownErrors: AddressErrors = {};
+  @State() summary: Array<{ href: string; message: string }> = [];
+
+  private scope: Node | null = null;
+
+  // The values with the default state filled in, so a page may set only the fields it knows.
+  private current(): AddressValues {
+    return { state: DEFAULT_STATE, ...this.values };
+  }
+
+  // The values the form submits.
+  private formData(): FormData {
+    const data = new FormData();
+    const current = this.current();
+    for (const field of FIELDS) data.append(this.name ? `${this.name}-${field.name}` : field.name, String(current[field.name] ?? '').trim());
+    return data;
+  }
+
+  connectedCallback(): void {
+    // The capture listener sits on the tree that holds the form, so it runs before any listener on the form itself.
+    this.scope = this.host.getRootNode();
+    this.scope.addEventListener('submit', this.handleSubmit, true);
+  }
+
+  disconnectedCallback(): void {
+    this.scope?.removeEventListener('submit', this.handleSubmit, true);
+  }
+
+  componentWillLoad(): void {
+    this.show({ ...this.errors });
+  }
+
+  @Watch('errors')
+  errorsChanged(): void {
+    this.show({ ...this.errors });
+  }
+
+  componentDidRender(): void {
+    this.internals.setFormValue(this.formData());
+  }
+
+  formResetCallback(): void {
+    this.values = {};
+    this.show({});
+  }
+
+  formDisabledCallback(disabled: boolean): void {
+    this.disabled = disabled;
+  }
+
+  // Shows these messages at the fields and lists them in the summary. A new list takes focus.
+  private show(errors: AddressErrors): void {
+    this.shownErrors = errors;
+    this.summary = FIELDS.filter((field) => errors[field.name]).map((field) => ({ href: `#f-${field.name}`, message: errors[field.name] ?? '' }));
+  }
+
+  // Checks the five fields. With `optional-address`, an address that the user has not started has no errors. Returns
+  // true when the address is fine.
+  private check(): boolean {
+    const errors: AddressErrors = {};
+    const current = this.current();
+    const started = FIELDS.some((field) => field.name !== 'state' && String(current[field.name] ?? '').trim());
+    if (started || !this.optionalAddress) {
+      for (const field of FIELDS) {
+        const message = field.check(String(current[field.name] ?? ''));
+        if (message) errors[field.name] = message;
+      }
+    }
+    this.show(errors);
+    return Object.keys(errors).length === 0;
+  }
+
+  /** Checks the five fields and shows the problems. Resolves to true when the address is fine. */
+  @Method()
+  async validate(): Promise<boolean> {
+    return this.check();
+  }
+
+  private readonly handleSubmit = (event: Event): void => {
+    const form = this.internals.form;
+    if (!form || event.target !== form || this.check()) return;
+    event.preventDefault();
+    event.stopPropagation();
+    this.host.dispatchEvent(new CustomEvent('bx-address-invalid', { detail: { errors: { ...this.shownErrors } }, bubbles: true, composed: true }));
+  };
+
+  // A field that shows an error is checked again as the user types. The summary clears when every error is fixed, and
+  // keeps its list until then, so focus is not taken from the field.
+  private readonly handleField = (event: Event): void => {
+    const target = event.target as HTMLInputElement;
+    const field = FIELDS.find((candidate) => candidate.name === target.name);
+    if (!field) return;
+    this.values = { ...this.current(), [field.name]: target.value };
+    if (!this.shownErrors[field.name]) return;
+    this.shownErrors = { ...this.shownErrors, [field.name]: field.check(target.value) };
+    if (!FIELDS.some((candidate) => this.shownErrors[candidate.name])) this.summary = [];
+  };
+
+  // The change event of a field stays inside the shadow root, so the element fires its own.
+  private readonly handleChange = (event: Event): void => {
+    this.handleField(event);
+    this.host.dispatchEvent(new Event('change', { bubbles: true }));
+  };
+
+  private renderField(field: AddressField) {
+    const value = this.current()[field.name] ?? '';
+    const error = this.shownErrors[field.name] ?? '';
+    const classes = error ? 'bx-address-entry__field--error' : '';
+    return field.control === 'select'
+      ? <bx-select part={field.name} class={classes} id={`f-${field.name}`} name={field.name} label={field.label} error={error}
+          autocomplete={field.autocomplete} options={STATES} value={value} disabled={this.disabled}></bx-select>
+      : <bx-text-input part={field.name} class={classes} id={`f-${field.name}`} name={field.name} label={field.label} error={error}
+          optional={Boolean(field.optional)} autocomplete={field.autocomplete} inputmode={field.inputmode ?? ''} width={field.width ?? ''}
+          value={value} disabled={this.disabled}></bx-text-input>;
+  }
+
+  render() {
+    return (
+      <div part="base" class="bx-address-entry">
+        <bx-error-summary part="error-summary" errors={this.summary}></bx-error-summary>
+        <fieldset part="group" class="bx-form-field" disabled={this.disabled} onInput={this.handleField} onChange={this.handleChange}>
+          <legend part="legend" class="bx-form-field__label bx-address-entry__legend">{this.legend}{this.optionalAddress
+            ? <span class="bx-form-field__optional">(optional)</span> : null}</legend>
+          <div class="bx-address-entry__fields">
+            {FIELDS.map((field) => this.renderField(field))}
+          </div>
+        </fieldset>
+      </div>
+    );
+  }
+}
