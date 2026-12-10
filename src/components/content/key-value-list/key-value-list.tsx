@@ -1,0 +1,102 @@
+// Implements components/key-value-list/spec.md, spec version 0.2.0. Renders the css-elements key-value list inside its shadow root.
+import { Component, Element, Prop, h } from '@stencil/core';
+import type { VNode } from '@stencil/core';
+import { applyDefaults } from '../../../shared/defaults';
+import { BxSkeletonElement, DEFAULT_SKELETON_ROWS, lineShape } from '../../../shared/skeleton';
+import type { SkeletonKind } from '../../../shared/skeleton';
+import { ChildItems, itemText } from '../../../shared/slots';
+import { isIdentifier, marked } from '../../../shared/text-kinds';
+import type { KeyValueRow } from './key-value-list.types';
+
+// The defaults of the settings that hold a list: a setting that is not given takes its default (shared/defaults.ts).
+const DEFAULTS = {
+  /** Plain text pairs, `[{ label, value }]`, drawn before the rows between the tags. */
+  rows: [] as KeyValueRow[],
+};
+
+/**
+ * A key-value list shows pairs of a label and a value, such as the facts about a project. Each pair is a
+ * `bx-key-value-list-row` between the tags, with the label as an attribute and the value as its content. A list of plain
+ * text pairs can also be set with the `rows` property. The list is a `dl` element, so assistive technology announces
+ * the terms and their descriptions.
+ *
+ * @slot - The rows: `bx-key-value-list-row` elements.
+ * @part base - The list, a `dl` element.
+ * @part row - One pair of a label and a value.
+ * @part key - The label of a pair, a `dt` element.
+ * @part value - The value, a `dd` element.
+ */
+@Component({
+  tag: 'bx-key-value-list',
+  styleUrls: [
+    '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'key-value-list.css',
+    '../../media/skeleton-shape/skeleton-shape.css', '../../feedback/skeleton-loader/skeleton-loader.css', 'key-value-list.host.css',
+  ],
+  shadow: true,
+})
+export class BxKeyValueList extends BxSkeletonElement {
+  @Element() host!: HTMLElement;
+
+  /** The look of the list: default, bordered, or inline. */
+  @Prop({ reflect: true }) variant = 'default';
+  /** The rows to show, as a list. */
+  @Prop({ mutable: true }) rows: KeyValueRow[] = [];
+  /** The number of rows that the skeleton draws while it is a skeleton. The default is 5. */
+  @Prop() override skeletonRows = DEFAULT_SKELETON_ROWS;
+
+  protected override skeletonKind: SkeletonKind = 'rows';
+
+  private readonly items = new ChildItems(() => this.host, 'bx-key-value-list-row', 'row');
+
+  override connectedCallback(): void {
+    super.connectedCallback();
+    this.items.connect();
+  }
+
+  override disconnectedCallback(): void {
+    super.disconnectedCallback();
+    this.items.disconnect();
+  }
+
+  componentWillRender(): void {
+    applyDefaults<BxKeyValueList>(this, DEFAULTS);
+  }
+
+  private listClasses(): Record<string, boolean> {
+    return { 'bx-key-value-list': true, [`bx-key-value-list--${this.variant}`]: this.variant !== 'default' };
+  }
+
+  // The skeleton keeps the list of the loaded form: the same classes and rows, with a shape for each key and each value.
+  override renderSkeleton(rows: number): VNode {
+    return (
+      <dl part="skeleton" class={this.listClasses()} aria-hidden="true" inert>
+        {Array.from({ length: rows }, () => (
+          <div class="bx-key-value-list__row" data-skeleton-row>
+            <dt class="bx-key-value-list__key">{lineShape('short')}</dt>
+            <dd class="bx-key-value-list__value">{lineShape()}</dd>
+          </div>
+        ))}
+      </dl>
+    );
+  }
+
+  // A value that is one identifier keeps one line and ends with an ellipsis when it is too narrow, and its full text is its title.
+  private renderRow(key: string, value: unknown, text: string): VNode {
+    const whole = isIdentifier(text);
+    return (
+      <div part="row" class="bx-key-value-list__row">
+        <dt part="key" class="bx-key-value-list__key">{key}</dt>
+        <dd part="value" class="bx-key-value-list__value" data-whole={whole} title={whole ? text : undefined}>{value}</dd>
+      </div>
+    );
+  }
+
+  override renderLoaded(): VNode {
+    return (
+      <dl part="base" class={this.listClasses()}>
+        {this.rows.map(({ label, value }) => this.renderRow(label, marked(value), String(value)))}
+        {this.items.elements.map((item, i) => this.renderRow(itemText(item, 'label'), <slot name={this.items.slotName(i)}></slot>, (item.textContent ?? '').trim()))}
+      </dl>
+    );
+  }
+}

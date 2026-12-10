@@ -1,0 +1,87 @@
+/* Implements components/key-value-list/spec.md, spec version 0.2.0. */
+@layer bx.elements {
+  /* The list is a container, so each row responds to the width of the list. */
+  .bx-key-value-list {
+    container-type: inline-size;
+    display: flex;
+    flex-direction: column;
+    gap: var(--bx-space-150);
+    min-width: 0;
+  }
+
+  .bx-key-value-list__row {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--bx-space-050);
+    min-width: 0;
+  }
+
+  .bx-key-value-list__key {
+    color: var(--bx-color-text-secondary);
+    font-family: var(--bx-type-label-md-font-family);
+    font-weight: var(--bx-type-label-md-font-weight);
+    font-size: var(--bx-type-label-md-font-size);
+    line-height: var(--bx-type-label-md-line-height);
+    letter-spacing: var(--bx-type-label-md-letter-spacing);
+  }
+
+  .bx-key-value-list__value {
+    min-width: 0;
+    margin: 0;
+    color: var(--bx-color-text-primary);
+    font-family: var(--bx-type-body-md-font-family);
+    font-weight: var(--bx-type-body-md-font-weight);
+    font-size: var(--bx-type-body-md-font-size);
+    line-height: var(--bx-type-body-md-line-height);
+    letter-spacing: var(--bx-type-body-md-letter-spacing);
+    overflow-wrap: anywhere;
+  }
+
+  /* A value that is one identifier keeps one line and ends with an ellipsis when it is too narrow. Its full text is its title. */
+  .bx-key-value-list__value[data-whole] {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .bx-key-value-list--bordered {
+    gap: 0;
+    border-block-start: var(--bx-border-width-thin) solid var(--bx-color-border-default);
+  }
+
+  .bx-key-value-list--bordered .bx-key-value-list__row {
+    padding-block: var(--bx-space-150);
+    border-block-end: var(--bx-border-width-thin) solid var(--bx-color-border-default);
+  }
+
+  .bx-key-value-list--inline {
+    flex-flow: row wrap;
+    gap: var(--bx-space-150) var(--bx-space-400);
+  }
+
+  .bx-key-value-list--inline .bx-key-value-list__row {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bx-space-025);
+  }
+
+  @container (min-width: 480px) {
+    .bx-key-value-list {
+      gap: var(--bx-space-100);
+    }
+
+    .bx-key-value-list__row {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 2fr);
+      align-items: baseline;
+      column-gap: var(--bx-space-200);
+    }
+
+    .bx-key-value-list--bordered {
+      gap: 0;
+    }
+
+    .bx-key-value-list--inline {
+      gap: var(--bx-space-150) var(--bx-space-400);
+    }
+  }
+}

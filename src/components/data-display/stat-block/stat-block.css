@@ -1,0 +1,125 @@
+/* Implements components/stat-block/spec.md, spec version 0.1.0. */
+@layer bx.elements {
+  .bx-stat-block {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bx-space-050);
+    min-width: 0;
+  }
+
+  .bx-stat-block--centered {
+    align-items: center;
+    text-align: center;
+  }
+
+  .bx-stat-block__label {
+    color: var(--bx-color-text-secondary);
+    font-family: var(--bx-type-label-md-font-family);
+    font-weight: var(--bx-type-label-md-font-weight);
+    font-size: var(--bx-type-label-md-font-size);
+    line-height: var(--bx-type-label-md-line-height);
+    letter-spacing: var(--bx-type-label-md-letter-spacing);
+  }
+
+  .bx-stat-block__value {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--bx-space-100);
+    color: var(--bx-color-text-primary);
+    font-family: var(--bx-type-kpi-md-font-family);
+    font-weight: var(--bx-type-kpi-md-font-weight);
+    font-size: var(--bx-type-kpi-md-font-size);
+    line-height: var(--bx-type-kpi-md-line-height);
+    letter-spacing: var(--bx-type-kpi-md-letter-spacing);
+    font-variant-numeric: var(--bx-type-kpi-md-font-variant-numeric);
+    /* A value stays with its unit on one line. */
+    white-space: nowrap;
+  }
+
+  .bx-stat-block--centered .bx-stat-block__value,
+  .bx-stat-block--centered .bx-stat-block__footer {
+    justify-content: center;
+  }
+
+  .bx-stat-block__unit {
+    color: var(--bx-color-text-secondary);
+    font-family: var(--bx-type-title-sm-font-family);
+    font-weight: var(--bx-type-title-sm-font-weight);
+    font-size: var(--bx-type-title-sm-font-size);
+    line-height: var(--bx-type-title-sm-line-height);
+    letter-spacing: var(--bx-type-title-sm-letter-spacing);
+  }
+
+  .bx-stat-block__footer {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bx-space-050);
+  }
+
+  .bx-stat-block__delta {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--bx-space-050);
+    color: var(--bx-color-text-secondary);
+    font-family: var(--bx-type-label-md-font-family);
+    font-weight: var(--bx-type-label-md-font-weight);
+    font-size: var(--bx-type-label-md-font-size);
+    line-height: var(--bx-type-label-md-line-height);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* The direction mark: a triangle or bar drawn in the text color. */
+  .bx-stat-block__delta::before {
+    content: "";
+    flex: none;
+    inline-size: 0.75em;
+    block-size: 0.75em;
+    background: currentColor;
+  }
+
+  .bx-stat-block__delta--increase::before {
+    clip-path: polygon(50% 8%, 100% 92%, 0 92%);
+  }
+
+  .bx-stat-block__delta--decrease::before {
+    clip-path: polygon(0 8%, 100% 8%, 50% 92%);
+  }
+
+  .bx-stat-block__delta--none::before {
+    clip-path: polygon(0 38%, 100% 38%, 100% 62%, 0 62%);
+  }
+
+  .bx-stat-block__delta--positive {
+    color: var(--bx-color-text-success);
+  }
+
+  .bx-stat-block__delta--negative {
+    color: var(--bx-color-text-error);
+  }
+
+  .bx-stat-block__context {
+    color: var(--bx-color-text-tertiary);
+    font-family: var(--bx-type-body-sm-font-family);
+    font-weight: var(--bx-type-body-sm-font-weight);
+    font-size: var(--bx-type-body-sm-font-size);
+    line-height: var(--bx-type-body-sm-line-height);
+  }
+
+  @container (min-width: 480px) {
+    .bx-stat-block__footer {
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-items: baseline;
+      gap: var(--bx-space-100);
+    }
+
+    .bx-stat-block--large .bx-stat-block__value {
+      font-family: var(--bx-type-kpi-lg-font-family);
+      font-weight: var(--bx-type-kpi-lg-font-weight);
+      font-size: var(--bx-type-kpi-lg-font-size);
+      line-height: var(--bx-type-kpi-lg-line-height);
+      letter-spacing: var(--bx-type-kpi-lg-letter-spacing);
+    }
+  }
+}
