@@ -7,12 +7,18 @@
 import { HTMLStencilElement, JSXBase } from "@stencil/core/internal";
 import { ButtonSize, ButtonType, ButtonVariant } from "./components/actions/button/button";
 import { IconName } from "./shared/icon-paths";
+import { CheckboxGroupOption } from "./components/inputs/checkbox-group/checkbox-group.types";
+import { ComboEntry, ComboFilter } from "./components/inputs/combobox/combobox.types";
 import { RadioOption } from "./components/inputs/radio-group/radio-group";
 import { ReviewCheck } from "./components/inputs/review-decision/review-decision.types";
+import { SelectItem } from "./components/inputs/select/select.types";
 export { ButtonSize, ButtonType, ButtonVariant } from "./components/actions/button/button";
 export { IconName } from "./shared/icon-paths";
+export { CheckboxGroupOption } from "./components/inputs/checkbox-group/checkbox-group.types";
+export { ComboEntry, ComboFilter } from "./components/inputs/combobox/combobox.types";
 export { RadioOption } from "./components/inputs/radio-group/radio-group";
 export { ReviewCheck } from "./components/inputs/review-decision/review-decision.types";
+export { SelectItem } from "./components/inputs/select/select.types";
 export namespace Components {
     /**
      * A button starts an action. With `href` it renders a link that looks like a button.
@@ -153,6 +159,184 @@ export namespace Components {
           * @default 'on'
          */
         "value": string;
+    }
+    /**
+     * A group of options of which any number are chosen. The group is a fieldset with a legend, each option is a native
+     * checkbox, and the group submits every chosen value under its one `name`.
+     * @fires input - Native input event, when an option is checked or unchecked.
+     * @fires change - When the user checks or unchecks an option.
+     */
+    interface BxCheckboxGroup {
+        /**
+          * Blocks the field.
+          * @default false
+         */
+        "disabled": boolean;
+        /**
+          * States the problem and the fix. Makes the field invalid.
+          * @default ''
+         */
+        "error": string;
+        /**
+          * Hides the label visually. It stays available to screen readers.
+          * @default false
+         */
+        "hideLabel": boolean;
+        /**
+          * Help text under the label.
+          * @default ''
+         */
+        "hint": string;
+        /**
+          * Lays the options out in one row. It applies to short lists without select all.
+          * @default false
+         */
+        "inline": boolean;
+        /**
+          * The text of the label.
+          * @default ''
+         */
+        "label": string;
+        /**
+          * The name the value is sent under with a form.
+          * @default ''
+         */
+        "name": string;
+        /**
+          * Adds "(optional)" to the label.
+          * @default false
+         */
+        "optional": boolean;
+        /**
+          * The checkboxes, each with a value, a label, and optionally a hint and a disabled flag.
+          * @default []
+         */
+        "options": CheckboxGroupOption[];
+        /**
+          * Marks the field as one that must be answered.
+          * @default false
+         */
+        "required": boolean;
+        /**
+          * Adds a checkbox that checks every enabled option, and unchecks them all when they are all checked.
+          * @default false
+         */
+        "selectAll": boolean;
+        /**
+          * The label of the checkbox that selects all.
+          * @default 'Select all'
+         */
+        "selectAllLabel": string;
+        /**
+          * The values of the checked options. The attribute is a comma-separated list.
+          * @default []
+         */
+        "value": string[];
+    }
+    /**
+     * An editable combobox with a list of suggestions. The user types, the list narrows to the matching options, and the
+     * user chooses one. The control submits the value of the chosen option. Follows the Editable Combobox With List
+     * Autocomplete pattern of the WAI-ARIA Authoring Practices.
+     * `options` is a list of `{ value, label, hint, group, disabled }`. `filter` is an optional function that takes the
+     * typed text and returns the options, or a Promise of them, for a list that lives on a server. While the Promise is
+     * pending the list shows a loading message. When the function throws or the Promise rejects, the popup shows
+     * `filter-error-text` and no list, the status region announces it, the element fires `bx-filter-error`, and the error is
+     * written to the console. The next key tries again. A value that is not in `options` shows `value-label` until the user chooses another.
+     * @fires input - When the chosen option changes.
+     * @fires change - When the user chooses an option, or clears the field.
+     * @fires bx-filter-error - When the `filter` function fails. `detail.text` is the failure message and `detail.error` is the error.
+     */
+    interface BxCombobox {
+        /**
+          * How long to wait after typing before searching, in milliseconds.
+          * @default 250
+         */
+        "debounce": number;
+        /**
+          * Blocks the field.
+          * @default false
+         */
+        "disabled": boolean;
+        /**
+          * States the problem and the fix. Makes the field invalid.
+          * @default ''
+         */
+        "error": string;
+        /**
+          * A function that gets the typed text and returns the choices, in place of matching in the list.
+          * @default null
+         */
+        "filter": ComboFilter | null;
+        /**
+          * The text shown when the filter function fails.
+          * @default 'Results could not be loaded. Try again.'
+         */
+        "filterErrorText": string;
+        /**
+          * Hides the label visually. It stays available to screen readers.
+          * @default false
+         */
+        "hideLabel": boolean;
+        /**
+          * Help text under the label.
+          * @default ''
+         */
+        "hint": string;
+        /**
+          * The text of the label.
+          * @default ''
+         */
+        "label": string;
+        /**
+          * The text shown while results load.
+          * @default 'Loading results'
+         */
+        "loadingText": string;
+        /**
+          * The name the value is sent under with a form.
+          * @default ''
+         */
+        "name": string;
+        /**
+          * The text shown when a search finds nothing.
+          * @default 'No results found'
+         */
+        "noResultsText": string;
+        /**
+          * Whether the item is open.
+          * @default false
+         */
+        "open": boolean;
+        /**
+          * Adds "(optional)" to the label.
+          * @default false
+         */
+        "optional": boolean;
+        /**
+          * The choices, as a list.
+          * @default []
+         */
+        "options": ComboEntry[];
+        /**
+          * Text shown in the empty field.
+          * @default ''
+         */
+        "placeholder": string;
+        /**
+          * Marks the field as one that must be answered.
+          * @default false
+         */
+        "required": boolean;
+        /**
+          * The current value, sent with the form under the name.
+          * @default ''
+         */
+        "value": string;
+        /**
+          * The name of the value column in the table of the data.
+          * @default ''
+         */
+        "valueLabel": string;
     }
     /**
      * Three fields for a date the user already knows, such as a birth date or a renewal date: month, day, and year.
@@ -417,6 +601,117 @@ export namespace Components {
           * @default 'table-cell'
          */
         "variant": string;
+    }
+    /**
+     * A combobox that chooses several options. The chosen options show as removable tags inside the field. The list stays
+     * open while the user chooses, and each option shows a check box. The control submits one entry for each chosen value
+     * under its `name`.
+     * `values` is the list of chosen values. `options` and `filter` work as they do in `bx-combobox`. The `value` attribute
+     * takes the same values as a comma separated list, for use without JavaScript.
+     * @fires input - When the chosen options change.
+     * @fires change - When the user adds or removes an option.
+     */
+    interface BxMultiselect {
+        /**
+          * How long to wait after typing before searching, in milliseconds.
+          * @default 250
+         */
+        "debounce": number;
+        /**
+          * Blocks the field.
+          * @default false
+         */
+        "disabled": boolean;
+        /**
+          * States the problem and the fix. Makes the field invalid.
+          * @default ''
+         */
+        "error": string;
+        /**
+          * A function that gets the typed text and returns the choices, in place of matching in the list.
+          * @default null
+         */
+        "filter": ComboFilter | null;
+        /**
+          * The text shown when the filter function fails.
+          * @default 'Results could not be loaded. Try again.'
+         */
+        "filterErrorText": string;
+        /**
+          * Hides the label visually. It stays available to screen readers.
+          * @default false
+         */
+        "hideLabel": boolean;
+        /**
+          * Help text under the label.
+          * @default ''
+         */
+        "hint": string;
+        /**
+          * The text of the label.
+          * @default ''
+         */
+        "label": string;
+        /**
+          * The text shown while results load.
+          * @default 'Loading results'
+         */
+        "loadingText": string;
+        /**
+          * The name the value is sent under with a form.
+          * @default ''
+         */
+        "name": string;
+        /**
+          * The text shown when a search finds nothing.
+          * @default 'No results found'
+         */
+        "noResultsText": string;
+        /**
+          * A word for the chosen options, such as "files". The visible count then reads "3 files selected".
+          * @default ''
+         */
+        "noun": string;
+        /**
+          * Whether the item is open.
+          * @default false
+         */
+        "open": boolean;
+        /**
+          * Adds "(optional)" to the label.
+          * @default false
+         */
+        "optional": boolean;
+        /**
+          * The choices, as a list.
+          * @default []
+         */
+        "options": ComboEntry[];
+        /**
+          * Text shown in the empty field.
+          * @default ''
+         */
+        "placeholder": string;
+        /**
+          * Marks the field as one that must be answered.
+          * @default false
+         */
+        "required": boolean;
+        /**
+          * The current value, sent with the form under the name.
+          * @default ''
+         */
+        "value": string;
+        /**
+          * The name of the value column in the table of the data.
+          * @default ''
+         */
+        "valueLabel": string;
+        /**
+          * The values of the chosen options.
+          * @default []
+         */
+        "values": string[];
     }
     /**
      * A single-line field for a number, with an optional prefix and suffix. It is a text field with a numeric keyboard
@@ -768,6 +1063,87 @@ export namespace Components {
         "value": string;
     }
     /**
+     * A control that picks one value from a list of options, with its label, hint, and error message. It shows the chosen
+     * option and a chevron, and a press anywhere on it opens the list. The list opens under the control, as wide as the control,
+     * in the top layer of the page, so no parent clips it. Follows the Select-Only Combobox pattern of the WAI-ARIA Authoring
+     * Practices.
+     * `options` is a list of `{ value, label, disabled }` or `{ group, options }`. The element gives its value to the form it
+     * stands in, as the native control does.
+     * @fires input - When the user chooses another option.
+     * @fires change - When the user chooses another option, after `input`.
+     */
+    interface BxSelect {
+        /**
+          * What the browser may fill in, as an autocomplete token.
+         */
+        "autocomplete"?: string;
+        /**
+          * Blocks the field.
+          * @default false
+         */
+        "disabled": boolean;
+        /**
+          * States the problem and the fix. Makes the field invalid.
+          * @default ''
+         */
+        "error": string;
+        /**
+          * Hides the label visually. It stays available to screen readers.
+          * @default false
+         */
+        "hideLabel": boolean;
+        /**
+          * Help text under the label.
+          * @default ''
+         */
+        "hint": string;
+        /**
+          * The text of the label.
+          * @default ''
+         */
+        "label": string;
+        /**
+          * The name the value is sent under with a form.
+          * @default ''
+         */
+        "name": string;
+        /**
+          * Whether the item is open.
+          * @default false
+         */
+        "open": boolean;
+        /**
+          * Adds "(optional)" to the label.
+          * @default false
+         */
+        "optional": boolean;
+        /**
+          * The choices, each as `{ value, label, disabled }`, or as `{ group, options }` for a group.
+          * @default []
+         */
+        "options": SelectItem[];
+        /**
+          * Text shown while no option is chosen. The list then starts with this entry.
+          * @default ''
+         */
+        "placeholder": string;
+        /**
+          * Marks the field as one that must be answered.
+          * @default false
+         */
+        "required": boolean;
+        /**
+          * The height of the control: sm or md.
+          * @default 'md'
+         */
+        "size": string;
+        /**
+          * The current value, sent with the form under the name.
+          * @default ''
+         */
+        "value": string;
+    }
+    /**
      * A control that picks a number on a track between a lowest and a highest value. It shows the chosen value and can
      * show a number field beside the track for an exact entry.
      * @fires input - Native input event, while the user moves the thumb.
@@ -1101,6 +1477,131 @@ export namespace Components {
          */
         "value": string;
     }
+    /**
+     * A text field for a time of day, with a list of times every 15, 30, or 60 minutes. The user types a time such as
+     * "9:30 a.m." or picks one from the list. The element has no time zone unless it is given one: `zone` is the short label shown in the
+     * field, such as "UTC", and `zone-name` is the long name, such as "Central European Time". The hint says that all times are in the zone
+     * it is given. The control submits a 24-hour time, such as `09:30`. Follows the Editable Combobox pattern of the WAI-ARIA Authoring Practices, with a list that does not narrow.
+     * @fires input - When the time changes.
+     * @fires change - When the user commits a time, by choosing one or by leaving the field.
+     */
+    interface BxTimePicker {
+        /**
+          * How long to wait after typing before searching, in milliseconds.
+          * @default 250
+         */
+        "debounce": number;
+        /**
+          * Blocks the field.
+          * @default false
+         */
+        "disabled": boolean;
+        /**
+          * States the problem and the fix. Makes the field invalid.
+          * @default ''
+         */
+        "error": string;
+        /**
+          * A function that gets the typed text and returns the choices, in place of matching in the list.
+          * @default null
+         */
+        "filter": ComboFilter | null;
+        /**
+          * The text shown when the filter function fails.
+          * @default 'Results could not be loaded. Try again.'
+         */
+        "filterErrorText": string;
+        /**
+          * Hides the label visually. It stays available to screen readers.
+          * @default false
+         */
+        "hideLabel": boolean;
+        /**
+          * Help text under the label.
+          * @default ''
+         */
+        "hint": string;
+        /**
+          * The text of the label.
+          * @default ''
+         */
+        "label": string;
+        /**
+          * The text shown while results load.
+          * @default 'Loading results'
+         */
+        "loadingText": string;
+        /**
+          * The latest time in the list, as hh:mm in 24 hours.
+          * @default '23:59'
+         */
+        "max": string;
+        /**
+          * The earliest time in the list, as hh:mm in 24 hours.
+          * @default '00:00'
+         */
+        "min": string;
+        /**
+          * The name the value is sent under with a form.
+          * @default ''
+         */
+        "name": string;
+        /**
+          * The text shown when a search finds nothing.
+          * @default 'No results found'
+         */
+        "noResultsText": string;
+        /**
+          * Whether the item is open.
+          * @default false
+         */
+        "open": boolean;
+        /**
+          * Adds "(optional)" to the label.
+          * @default false
+         */
+        "optional": boolean;
+        /**
+          * The choices, as a list.
+          * @default []
+         */
+        "options": ComboEntry[];
+        /**
+          * Text shown in the empty field.
+          * @default ''
+         */
+        "placeholder": string;
+        /**
+          * Marks the field as one that must be answered.
+          * @default false
+         */
+        "required": boolean;
+        /**
+          * The minutes between the times in the list: 15, 30, or 60.
+          * @default 30
+         */
+        "step": number;
+        /**
+          * The current value, sent with the form under the name.
+          * @default ''
+         */
+        "value": string;
+        /**
+          * The name of the value column in the table of the data.
+          * @default ''
+         */
+        "valueLabel": string;
+        /**
+          * The short label of the time zone, shown in the field, such as "UTC".
+          * @default ''
+         */
+        "zone": string;
+        /**
+          * The long name of the time zone, such as "Central European Time".
+          * @default ''
+         */
+        "zoneName": string;
+    }
 }
 declare global {
     /**
@@ -1133,6 +1634,37 @@ declare global {
     var HTMLBxCheckboxElement: {
         prototype: HTMLBxCheckboxElement;
         new (): HTMLBxCheckboxElement;
+    };
+    /**
+     * A group of options of which any number are chosen. The group is a fieldset with a legend, each option is a native
+     * checkbox, and the group submits every chosen value under its one `name`.
+     * @fires input - Native input event, when an option is checked or unchecked.
+     * @fires change - When the user checks or unchecks an option.
+     */
+    interface HTMLBxCheckboxGroupElement extends Components.BxCheckboxGroup, HTMLStencilElement {
+    }
+    var HTMLBxCheckboxGroupElement: {
+        prototype: HTMLBxCheckboxGroupElement;
+        new (): HTMLBxCheckboxGroupElement;
+    };
+    /**
+     * An editable combobox with a list of suggestions. The user types, the list narrows to the matching options, and the
+     * user chooses one. The control submits the value of the chosen option. Follows the Editable Combobox With List
+     * Autocomplete pattern of the WAI-ARIA Authoring Practices.
+     * `options` is a list of `{ value, label, hint, group, disabled }`. `filter` is an optional function that takes the
+     * typed text and returns the options, or a Promise of them, for a list that lives on a server. While the Promise is
+     * pending the list shows a loading message. When the function throws or the Promise rejects, the popup shows
+     * `filter-error-text` and no list, the status region announces it, the element fires `bx-filter-error`, and the error is
+     * written to the console. The next key tries again. A value that is not in `options` shows `value-label` until the user chooses another.
+     * @fires input - When the chosen option changes.
+     * @fires change - When the user chooses an option, or clears the field.
+     * @fires bx-filter-error - When the `filter` function fails. `detail.text` is the failure message and `detail.error` is the error.
+     */
+    interface HTMLBxComboboxElement extends Components.BxCombobox, HTMLStencilElement {
+    }
+    var HTMLBxComboboxElement: {
+        prototype: HTMLBxComboboxElement;
+        new (): HTMLBxComboboxElement;
     };
     /**
      * Three fields for a date the user already knows, such as a birth date or a renewal date: month, day, and year.
@@ -1217,6 +1749,21 @@ declare global {
         new (): HTMLBxInlineEditElement;
     };
     /**
+     * A combobox that chooses several options. The chosen options show as removable tags inside the field. The list stays
+     * open while the user chooses, and each option shows a check box. The control submits one entry for each chosen value
+     * under its `name`.
+     * `values` is the list of chosen values. `options` and `filter` work as they do in `bx-combobox`. The `value` attribute
+     * takes the same values as a comma separated list, for use without JavaScript.
+     * @fires input - When the chosen options change.
+     * @fires change - When the user adds or removes an option.
+     */
+    interface HTMLBxMultiselectElement extends Components.BxMultiselect, HTMLStencilElement {
+    }
+    var HTMLBxMultiselectElement: {
+        prototype: HTMLBxMultiselectElement;
+        new (): HTMLBxMultiselectElement;
+    };
+    /**
      * A single-line field for a number, with an optional prefix and suffix. It is a text field with a numeric keyboard
      * and checks the number when the user leaves the field.
      * @fires input - Native input event, on each change to the text.
@@ -1277,6 +1824,22 @@ declare global {
         new (): HTMLBxSearchInputElement;
     };
     /**
+     * A control that picks one value from a list of options, with its label, hint, and error message. It shows the chosen
+     * option and a chevron, and a press anywhere on it opens the list. The list opens under the control, as wide as the control,
+     * in the top layer of the page, so no parent clips it. Follows the Select-Only Combobox pattern of the WAI-ARIA Authoring
+     * Practices.
+     * `options` is a list of `{ value, label, disabled }` or `{ group, options }`. The element gives its value to the form it
+     * stands in, as the native control does.
+     * @fires input - When the user chooses another option.
+     * @fires change - When the user chooses another option, after `input`.
+     */
+    interface HTMLBxSelectElement extends Components.BxSelect, HTMLStencilElement {
+    }
+    var HTMLBxSelectElement: {
+        prototype: HTMLBxSelectElement;
+        new (): HTMLBxSelectElement;
+    };
+    /**
      * A control that picks a number on a track between a lowest and a highest value. It shows the chosen value and can
      * show a number field beside the track for an exact entry.
      * @fires input - Native input event, while the user moves the thumb.
@@ -1320,25 +1883,44 @@ declare global {
         prototype: HTMLBxTextareaElement;
         new (): HTMLBxTextareaElement;
     };
+    /**
+     * A text field for a time of day, with a list of times every 15, 30, or 60 minutes. The user types a time such as
+     * "9:30 a.m." or picks one from the list. The element has no time zone unless it is given one: `zone` is the short label shown in the
+     * field, such as "UTC", and `zone-name` is the long name, such as "Central European Time". The hint says that all times are in the zone
+     * it is given. The control submits a 24-hour time, such as `09:30`. Follows the Editable Combobox pattern of the WAI-ARIA Authoring Practices, with a list that does not narrow.
+     * @fires input - When the time changes.
+     * @fires change - When the user commits a time, by choosing one or by leaving the field.
+     */
+    interface HTMLBxTimePickerElement extends Components.BxTimePicker, HTMLStencilElement {
+    }
+    var HTMLBxTimePickerElement: {
+        prototype: HTMLBxTimePickerElement;
+        new (): HTMLBxTimePickerElement;
+    };
     interface HTMLElementTagNameMap {
         "bx-button": HTMLBxButtonElement;
         "bx-character-count": HTMLBxCharacterCountElement;
         "bx-checkbox": HTMLBxCheckboxElement;
+        "bx-checkbox-group": HTMLBxCheckboxGroupElement;
+        "bx-combobox": HTMLBxComboboxElement;
         "bx-date-input": HTMLBxDateInputElement;
         "bx-error-summary": HTMLBxErrorSummaryElement;
         "bx-fieldset": HTMLBxFieldsetElement;
         "bx-filter-bar": HTMLBxFilterBarElement;
         "bx-form-field": HTMLBxFormFieldElement;
         "bx-inline-edit": HTMLBxInlineEditElement;
+        "bx-multiselect": HTMLBxMultiselectElement;
         "bx-number-input": HTMLBxNumberInputElement;
         "bx-password-input": HTMLBxPasswordInputElement;
         "bx-radio-group": HTMLBxRadioGroupElement;
         "bx-review-decision": HTMLBxReviewDecisionElement;
         "bx-search-input": HTMLBxSearchInputElement;
+        "bx-select": HTMLBxSelectElement;
         "bx-slider": HTMLBxSliderElement;
         "bx-switch": HTMLBxSwitchElement;
         "bx-text-input": HTMLBxTextInputElement;
         "bx-textarea": HTMLBxTextareaElement;
+        "bx-time-picker": HTMLBxTimePickerElement;
     }
 }
 declare namespace LocalJSX {
@@ -1489,6 +2071,192 @@ declare namespace LocalJSX {
           * @default 'on'
          */
         "value"?: string;
+    }
+    /**
+     * A group of options of which any number are chosen. The group is a fieldset with a legend, each option is a native
+     * checkbox, and the group submits every chosen value under its one `name`.
+     * @fires input - Native input event, when an option is checked or unchecked.
+     * @fires change - When the user checks or unchecks an option.
+     */
+    interface BxCheckboxGroup {
+        /**
+          * Blocks the field.
+          * @default false
+         */
+        "disabled"?: boolean;
+        /**
+          * States the problem and the fix. Makes the field invalid.
+          * @default ''
+         */
+        "error"?: string;
+        /**
+          * The `id` of a `<form>` element to associate this element with.
+         */
+        "form"?: string;
+        /**
+          * Hides the label visually. It stays available to screen readers.
+          * @default false
+         */
+        "hideLabel"?: boolean;
+        /**
+          * Help text under the label.
+          * @default ''
+         */
+        "hint"?: string;
+        /**
+          * Lays the options out in one row. It applies to short lists without select all.
+          * @default false
+         */
+        "inline"?: boolean;
+        /**
+          * The text of the label.
+          * @default ''
+         */
+        "label"?: string;
+        /**
+          * The name the value is sent under with a form.
+          * @default ''
+         */
+        "name"?: string;
+        /**
+          * Adds "(optional)" to the label.
+          * @default false
+         */
+        "optional"?: boolean;
+        /**
+          * The checkboxes, each with a value, a label, and optionally a hint and a disabled flag.
+          * @default []
+         */
+        "options"?: CheckboxGroupOption[];
+        /**
+          * Marks the field as one that must be answered.
+          * @default false
+         */
+        "required"?: boolean;
+        /**
+          * Adds a checkbox that checks every enabled option, and unchecks them all when they are all checked.
+          * @default false
+         */
+        "selectAll"?: boolean;
+        /**
+          * The label of the checkbox that selects all.
+          * @default 'Select all'
+         */
+        "selectAllLabel"?: string;
+        /**
+          * The values of the checked options. The attribute is a comma-separated list.
+          * @default []
+         */
+        "value"?: string[];
+    }
+    /**
+     * An editable combobox with a list of suggestions. The user types, the list narrows to the matching options, and the
+     * user chooses one. The control submits the value of the chosen option. Follows the Editable Combobox With List
+     * Autocomplete pattern of the WAI-ARIA Authoring Practices.
+     * `options` is a list of `{ value, label, hint, group, disabled }`. `filter` is an optional function that takes the
+     * typed text and returns the options, or a Promise of them, for a list that lives on a server. While the Promise is
+     * pending the list shows a loading message. When the function throws or the Promise rejects, the popup shows
+     * `filter-error-text` and no list, the status region announces it, the element fires `bx-filter-error`, and the error is
+     * written to the console. The next key tries again. A value that is not in `options` shows `value-label` until the user chooses another.
+     * @fires input - When the chosen option changes.
+     * @fires change - When the user chooses an option, or clears the field.
+     * @fires bx-filter-error - When the `filter` function fails. `detail.text` is the failure message and `detail.error` is the error.
+     */
+    interface BxCombobox {
+        /**
+          * How long to wait after typing before searching, in milliseconds.
+          * @default 250
+         */
+        "debounce"?: number;
+        /**
+          * Blocks the field.
+          * @default false
+         */
+        "disabled"?: boolean;
+        /**
+          * States the problem and the fix. Makes the field invalid.
+          * @default ''
+         */
+        "error"?: string;
+        /**
+          * A function that gets the typed text and returns the choices, in place of matching in the list.
+          * @default null
+         */
+        "filter"?: ComboFilter | null;
+        /**
+          * The text shown when the filter function fails.
+          * @default 'Results could not be loaded. Try again.'
+         */
+        "filterErrorText"?: string;
+        /**
+          * The `id` of a `<form>` element to associate this element with.
+         */
+        "form"?: string;
+        /**
+          * Hides the label visually. It stays available to screen readers.
+          * @default false
+         */
+        "hideLabel"?: boolean;
+        /**
+          * Help text under the label.
+          * @default ''
+         */
+        "hint"?: string;
+        /**
+          * The text of the label.
+          * @default ''
+         */
+        "label"?: string;
+        /**
+          * The text shown while results load.
+          * @default 'Loading results'
+         */
+        "loadingText"?: string;
+        /**
+          * The name the value is sent under with a form.
+          * @default ''
+         */
+        "name"?: string;
+        /**
+          * The text shown when a search finds nothing.
+          * @default 'No results found'
+         */
+        "noResultsText"?: string;
+        /**
+          * Whether the item is open.
+          * @default false
+         */
+        "open"?: boolean;
+        /**
+          * Adds "(optional)" to the label.
+          * @default false
+         */
+        "optional"?: boolean;
+        /**
+          * The choices, as a list.
+          * @default []
+         */
+        "options"?: ComboEntry[];
+        /**
+          * Text shown in the empty field.
+          * @default ''
+         */
+        "placeholder"?: string;
+        /**
+          * Marks the field as one that must be answered.
+          * @default false
+         */
+        "required"?: boolean;
+        /**
+          * The current value, sent with the form under the name.
+          * @default ''
+         */
+        "value"?: string;
+        /**
+          * The name of the value column in the table of the data.
+          * @default ''
+         */
+        "valueLabel"?: string;
     }
     /**
      * Three fields for a date the user already knows, such as a birth date or a renewal date: month, day, and year.
@@ -1744,6 +2512,121 @@ declare namespace LocalJSX {
           * @default 'table-cell'
          */
         "variant"?: string;
+    }
+    /**
+     * A combobox that chooses several options. The chosen options show as removable tags inside the field. The list stays
+     * open while the user chooses, and each option shows a check box. The control submits one entry for each chosen value
+     * under its `name`.
+     * `values` is the list of chosen values. `options` and `filter` work as they do in `bx-combobox`. The `value` attribute
+     * takes the same values as a comma separated list, for use without JavaScript.
+     * @fires input - When the chosen options change.
+     * @fires change - When the user adds or removes an option.
+     */
+    interface BxMultiselect {
+        /**
+          * How long to wait after typing before searching, in milliseconds.
+          * @default 250
+         */
+        "debounce"?: number;
+        /**
+          * Blocks the field.
+          * @default false
+         */
+        "disabled"?: boolean;
+        /**
+          * States the problem and the fix. Makes the field invalid.
+          * @default ''
+         */
+        "error"?: string;
+        /**
+          * A function that gets the typed text and returns the choices, in place of matching in the list.
+          * @default null
+         */
+        "filter"?: ComboFilter | null;
+        /**
+          * The text shown when the filter function fails.
+          * @default 'Results could not be loaded. Try again.'
+         */
+        "filterErrorText"?: string;
+        /**
+          * The `id` of a `<form>` element to associate this element with.
+         */
+        "form"?: string;
+        /**
+          * Hides the label visually. It stays available to screen readers.
+          * @default false
+         */
+        "hideLabel"?: boolean;
+        /**
+          * Help text under the label.
+          * @default ''
+         */
+        "hint"?: string;
+        /**
+          * The text of the label.
+          * @default ''
+         */
+        "label"?: string;
+        /**
+          * The text shown while results load.
+          * @default 'Loading results'
+         */
+        "loadingText"?: string;
+        /**
+          * The name the value is sent under with a form.
+          * @default ''
+         */
+        "name"?: string;
+        /**
+          * The text shown when a search finds nothing.
+          * @default 'No results found'
+         */
+        "noResultsText"?: string;
+        /**
+          * A word for the chosen options, such as "files". The visible count then reads "3 files selected".
+          * @default ''
+         */
+        "noun"?: string;
+        /**
+          * Whether the item is open.
+          * @default false
+         */
+        "open"?: boolean;
+        /**
+          * Adds "(optional)" to the label.
+          * @default false
+         */
+        "optional"?: boolean;
+        /**
+          * The choices, as a list.
+          * @default []
+         */
+        "options"?: ComboEntry[];
+        /**
+          * Text shown in the empty field.
+          * @default ''
+         */
+        "placeholder"?: string;
+        /**
+          * Marks the field as one that must be answered.
+          * @default false
+         */
+        "required"?: boolean;
+        /**
+          * The current value, sent with the form under the name.
+          * @default ''
+         */
+        "value"?: string;
+        /**
+          * The name of the value column in the table of the data.
+          * @default ''
+         */
+        "valueLabel"?: string;
+        /**
+          * The values of the chosen options.
+          * @default []
+         */
+        "values"?: string[];
     }
     /**
      * A single-line field for a number, with an optional prefix and suffix. It is a text field with a numeric keyboard
@@ -2111,6 +2994,91 @@ declare namespace LocalJSX {
         "value"?: string;
     }
     /**
+     * A control that picks one value from a list of options, with its label, hint, and error message. It shows the chosen
+     * option and a chevron, and a press anywhere on it opens the list. The list opens under the control, as wide as the control,
+     * in the top layer of the page, so no parent clips it. Follows the Select-Only Combobox pattern of the WAI-ARIA Authoring
+     * Practices.
+     * `options` is a list of `{ value, label, disabled }` or `{ group, options }`. The element gives its value to the form it
+     * stands in, as the native control does.
+     * @fires input - When the user chooses another option.
+     * @fires change - When the user chooses another option, after `input`.
+     */
+    interface BxSelect {
+        /**
+          * What the browser may fill in, as an autocomplete token.
+         */
+        "autocomplete"?: string;
+        /**
+          * Blocks the field.
+          * @default false
+         */
+        "disabled"?: boolean;
+        /**
+          * States the problem and the fix. Makes the field invalid.
+          * @default ''
+         */
+        "error"?: string;
+        /**
+          * The `id` of a `<form>` element to associate this element with.
+         */
+        "form"?: string;
+        /**
+          * Hides the label visually. It stays available to screen readers.
+          * @default false
+         */
+        "hideLabel"?: boolean;
+        /**
+          * Help text under the label.
+          * @default ''
+         */
+        "hint"?: string;
+        /**
+          * The text of the label.
+          * @default ''
+         */
+        "label"?: string;
+        /**
+          * The name the value is sent under with a form.
+          * @default ''
+         */
+        "name"?: string;
+        /**
+          * Whether the item is open.
+          * @default false
+         */
+        "open"?: boolean;
+        /**
+          * Adds "(optional)" to the label.
+          * @default false
+         */
+        "optional"?: boolean;
+        /**
+          * The choices, each as `{ value, label, disabled }`, or as `{ group, options }` for a group.
+          * @default []
+         */
+        "options"?: SelectItem[];
+        /**
+          * Text shown while no option is chosen. The list then starts with this entry.
+          * @default ''
+         */
+        "placeholder"?: string;
+        /**
+          * Marks the field as one that must be answered.
+          * @default false
+         */
+        "required"?: boolean;
+        /**
+          * The height of the control: sm or md.
+          * @default 'md'
+         */
+        "size"?: string;
+        /**
+          * The current value, sent with the form under the name.
+          * @default ''
+         */
+        "value"?: string;
+    }
+    /**
      * A control that picks a number on a track between a lowest and a highest value. It shows the chosen value and can
      * show a number field beside the track for an exact entry.
      * @fires input - Native input event, while the user moves the thumb.
@@ -2460,6 +3428,135 @@ declare namespace LocalJSX {
          */
         "value"?: string;
     }
+    /**
+     * A text field for a time of day, with a list of times every 15, 30, or 60 minutes. The user types a time such as
+     * "9:30 a.m." or picks one from the list. The element has no time zone unless it is given one: `zone` is the short label shown in the
+     * field, such as "UTC", and `zone-name` is the long name, such as "Central European Time". The hint says that all times are in the zone
+     * it is given. The control submits a 24-hour time, such as `09:30`. Follows the Editable Combobox pattern of the WAI-ARIA Authoring Practices, with a list that does not narrow.
+     * @fires input - When the time changes.
+     * @fires change - When the user commits a time, by choosing one or by leaving the field.
+     */
+    interface BxTimePicker {
+        /**
+          * How long to wait after typing before searching, in milliseconds.
+          * @default 250
+         */
+        "debounce"?: number;
+        /**
+          * Blocks the field.
+          * @default false
+         */
+        "disabled"?: boolean;
+        /**
+          * States the problem and the fix. Makes the field invalid.
+          * @default ''
+         */
+        "error"?: string;
+        /**
+          * A function that gets the typed text and returns the choices, in place of matching in the list.
+          * @default null
+         */
+        "filter"?: ComboFilter | null;
+        /**
+          * The text shown when the filter function fails.
+          * @default 'Results could not be loaded. Try again.'
+         */
+        "filterErrorText"?: string;
+        /**
+          * The `id` of a `<form>` element to associate this element with.
+         */
+        "form"?: string;
+        /**
+          * Hides the label visually. It stays available to screen readers.
+          * @default false
+         */
+        "hideLabel"?: boolean;
+        /**
+          * Help text under the label.
+          * @default ''
+         */
+        "hint"?: string;
+        /**
+          * The text of the label.
+          * @default ''
+         */
+        "label"?: string;
+        /**
+          * The text shown while results load.
+          * @default 'Loading results'
+         */
+        "loadingText"?: string;
+        /**
+          * The latest time in the list, as hh:mm in 24 hours.
+          * @default '23:59'
+         */
+        "max"?: string;
+        /**
+          * The earliest time in the list, as hh:mm in 24 hours.
+          * @default '00:00'
+         */
+        "min"?: string;
+        /**
+          * The name the value is sent under with a form.
+          * @default ''
+         */
+        "name"?: string;
+        /**
+          * The text shown when a search finds nothing.
+          * @default 'No results found'
+         */
+        "noResultsText"?: string;
+        /**
+          * Whether the item is open.
+          * @default false
+         */
+        "open"?: boolean;
+        /**
+          * Adds "(optional)" to the label.
+          * @default false
+         */
+        "optional"?: boolean;
+        /**
+          * The choices, as a list.
+          * @default []
+         */
+        "options"?: ComboEntry[];
+        /**
+          * Text shown in the empty field.
+          * @default ''
+         */
+        "placeholder"?: string;
+        /**
+          * Marks the field as one that must be answered.
+          * @default false
+         */
+        "required"?: boolean;
+        /**
+          * The minutes between the times in the list: 15, 30, or 60.
+          * @default 30
+         */
+        "step"?: number;
+        /**
+          * The current value, sent with the form under the name.
+          * @default ''
+         */
+        "value"?: string;
+        /**
+          * The name of the value column in the table of the data.
+          * @default ''
+         */
+        "valueLabel"?: string;
+        /**
+          * The short label of the time zone, shown in the field, such as "UTC".
+          * @default ''
+         */
+        "zone"?: string;
+        /**
+          * The long name of the time zone, such as "Central European Time".
+          * @default ''
+         */
+        "zoneName"?: string;
+    }
 
     interface BxButtonAttributes {
         "variant": ButtonVariant;
@@ -2492,6 +3589,38 @@ declare namespace LocalJSX {
         "value": string;
         "checked": boolean;
         "indeterminate": boolean;
+    }
+    interface BxCheckboxGroupAttributes {
+        "label": string;
+        "hint": string;
+        "error": string;
+        "name": string;
+        "required": boolean;
+        "disabled": boolean;
+        "optional": boolean;
+        "hideLabel": boolean;
+        "value": string;
+        "inline": boolean;
+        "selectAll": boolean;
+        "selectAllLabel": string;
+    }
+    interface BxComboboxAttributes {
+        "label": string;
+        "hint": string;
+        "error": string;
+        "name": string;
+        "required": boolean;
+        "disabled": boolean;
+        "optional": boolean;
+        "hideLabel": boolean;
+        "value": string;
+        "placeholder": string;
+        "noResultsText": string;
+        "loadingText": string;
+        "filterErrorText": string;
+        "valueLabel": string;
+        "debounce": number;
+        "open": boolean;
     }
     interface BxDateInputAttributes {
         "label": string;
@@ -2542,6 +3671,25 @@ declare namespace LocalJSX {
         "headingLevel": number;
         "error": string;
         "saving": boolean;
+    }
+    interface BxMultiselectAttributes {
+        "label": string;
+        "hint": string;
+        "error": string;
+        "name": string;
+        "required": boolean;
+        "disabled": boolean;
+        "optional": boolean;
+        "hideLabel": boolean;
+        "value": string;
+        "placeholder": string;
+        "noResultsText": string;
+        "loadingText": string;
+        "filterErrorText": string;
+        "valueLabel": string;
+        "debounce": number;
+        "open": boolean;
+        "noun": string;
     }
     interface BxNumberInputAttributes {
         "label": string;
@@ -2615,6 +3763,21 @@ declare namespace LocalJSX {
         "clearLabel": string;
         "size": string;
     }
+    interface BxSelectAttributes {
+        "label": string;
+        "hint": string;
+        "error": string;
+        "name": string;
+        "required": boolean;
+        "disabled": boolean;
+        "optional": boolean;
+        "hideLabel": boolean;
+        "value": string;
+        "placeholder": string;
+        "size": string;
+        "autocomplete": string;
+        "open": boolean;
+    }
     interface BxSliderAttributes {
         "label": string;
         "hint": string;
@@ -2687,26 +3850,54 @@ declare namespace LocalJSX {
         "spellcheck": string;
         "readonly": boolean;
     }
+    interface BxTimePickerAttributes {
+        "label": string;
+        "hint": string;
+        "error": string;
+        "name": string;
+        "required": boolean;
+        "disabled": boolean;
+        "optional": boolean;
+        "hideLabel": boolean;
+        "value": string;
+        "placeholder": string;
+        "noResultsText": string;
+        "loadingText": string;
+        "filterErrorText": string;
+        "valueLabel": string;
+        "debounce": number;
+        "open": boolean;
+        "step": number;
+        "min": string;
+        "max": string;
+        "zone": string;
+        "zoneName": string;
+    }
 
     interface IntrinsicElements {
         "bx-button": Omit<BxButton, keyof BxButtonAttributes> & { [K in keyof BxButton & keyof BxButtonAttributes]?: BxButton[K] } & { [K in keyof BxButton & keyof BxButtonAttributes as `attr:${K}`]?: BxButtonAttributes[K] } & { [K in keyof BxButton & keyof BxButtonAttributes as `prop:${K}`]?: BxButton[K] };
         "bx-character-count": Omit<BxCharacterCount, keyof BxCharacterCountAttributes> & { [K in keyof BxCharacterCount & keyof BxCharacterCountAttributes]?: BxCharacterCount[K] } & { [K in keyof BxCharacterCount & keyof BxCharacterCountAttributes as `attr:${K}`]?: BxCharacterCountAttributes[K] } & { [K in keyof BxCharacterCount & keyof BxCharacterCountAttributes as `prop:${K}`]?: BxCharacterCount[K] };
         "bx-checkbox": Omit<BxCheckbox, keyof BxCheckboxAttributes> & { [K in keyof BxCheckbox & keyof BxCheckboxAttributes]?: BxCheckbox[K] } & { [K in keyof BxCheckbox & keyof BxCheckboxAttributes as `attr:${K}`]?: BxCheckboxAttributes[K] } & { [K in keyof BxCheckbox & keyof BxCheckboxAttributes as `prop:${K}`]?: BxCheckbox[K] };
+        "bx-checkbox-group": Omit<BxCheckboxGroup, keyof BxCheckboxGroupAttributes> & { [K in keyof BxCheckboxGroup & keyof BxCheckboxGroupAttributes]?: BxCheckboxGroup[K] } & { [K in keyof BxCheckboxGroup & keyof BxCheckboxGroupAttributes as `attr:${K}`]?: BxCheckboxGroupAttributes[K] } & { [K in keyof BxCheckboxGroup & keyof BxCheckboxGroupAttributes as `prop:${K}`]?: BxCheckboxGroup[K] };
+        "bx-combobox": Omit<BxCombobox, keyof BxComboboxAttributes> & { [K in keyof BxCombobox & keyof BxComboboxAttributes]?: BxCombobox[K] } & { [K in keyof BxCombobox & keyof BxComboboxAttributes as `attr:${K}`]?: BxComboboxAttributes[K] } & { [K in keyof BxCombobox & keyof BxComboboxAttributes as `prop:${K}`]?: BxCombobox[K] };
         "bx-date-input": Omit<BxDateInput, keyof BxDateInputAttributes> & { [K in keyof BxDateInput & keyof BxDateInputAttributes]?: BxDateInput[K] } & { [K in keyof BxDateInput & keyof BxDateInputAttributes as `attr:${K}`]?: BxDateInputAttributes[K] } & { [K in keyof BxDateInput & keyof BxDateInputAttributes as `prop:${K}`]?: BxDateInput[K] };
         "bx-error-summary": Omit<BxErrorSummary, keyof BxErrorSummaryAttributes> & { [K in keyof BxErrorSummary & keyof BxErrorSummaryAttributes]?: BxErrorSummary[K] } & { [K in keyof BxErrorSummary & keyof BxErrorSummaryAttributes as `attr:${K}`]?: BxErrorSummaryAttributes[K] } & { [K in keyof BxErrorSummary & keyof BxErrorSummaryAttributes as `prop:${K}`]?: BxErrorSummary[K] };
         "bx-fieldset": Omit<BxFieldset, keyof BxFieldsetAttributes> & { [K in keyof BxFieldset & keyof BxFieldsetAttributes]?: BxFieldset[K] } & { [K in keyof BxFieldset & keyof BxFieldsetAttributes as `attr:${K}`]?: BxFieldsetAttributes[K] } & { [K in keyof BxFieldset & keyof BxFieldsetAttributes as `prop:${K}`]?: BxFieldset[K] };
         "bx-filter-bar": Omit<BxFilterBar, keyof BxFilterBarAttributes> & { [K in keyof BxFilterBar & keyof BxFilterBarAttributes]?: BxFilterBar[K] } & { [K in keyof BxFilterBar & keyof BxFilterBarAttributes as `attr:${K}`]?: BxFilterBarAttributes[K] } & { [K in keyof BxFilterBar & keyof BxFilterBarAttributes as `prop:${K}`]?: BxFilterBar[K] };
         "bx-form-field": Omit<BxFormField, keyof BxFormFieldAttributes> & { [K in keyof BxFormField & keyof BxFormFieldAttributes]?: BxFormField[K] } & { [K in keyof BxFormField & keyof BxFormFieldAttributes as `attr:${K}`]?: BxFormFieldAttributes[K] } & { [K in keyof BxFormField & keyof BxFormFieldAttributes as `prop:${K}`]?: BxFormField[K] };
         "bx-inline-edit": Omit<BxInlineEdit, keyof BxInlineEditAttributes> & { [K in keyof BxInlineEdit & keyof BxInlineEditAttributes]?: BxInlineEdit[K] } & { [K in keyof BxInlineEdit & keyof BxInlineEditAttributes as `attr:${K}`]?: BxInlineEditAttributes[K] } & { [K in keyof BxInlineEdit & keyof BxInlineEditAttributes as `prop:${K}`]?: BxInlineEdit[K] };
+        "bx-multiselect": Omit<BxMultiselect, keyof BxMultiselectAttributes> & { [K in keyof BxMultiselect & keyof BxMultiselectAttributes]?: BxMultiselect[K] } & { [K in keyof BxMultiselect & keyof BxMultiselectAttributes as `attr:${K}`]?: BxMultiselectAttributes[K] } & { [K in keyof BxMultiselect & keyof BxMultiselectAttributes as `prop:${K}`]?: BxMultiselect[K] };
         "bx-number-input": Omit<BxNumberInput, keyof BxNumberInputAttributes> & { [K in keyof BxNumberInput & keyof BxNumberInputAttributes]?: BxNumberInput[K] } & { [K in keyof BxNumberInput & keyof BxNumberInputAttributes as `attr:${K}`]?: BxNumberInputAttributes[K] } & { [K in keyof BxNumberInput & keyof BxNumberInputAttributes as `prop:${K}`]?: BxNumberInput[K] };
         "bx-password-input": Omit<BxPasswordInput, keyof BxPasswordInputAttributes> & { [K in keyof BxPasswordInput & keyof BxPasswordInputAttributes]?: BxPasswordInput[K] } & { [K in keyof BxPasswordInput & keyof BxPasswordInputAttributes as `attr:${K}`]?: BxPasswordInputAttributes[K] } & { [K in keyof BxPasswordInput & keyof BxPasswordInputAttributes as `prop:${K}`]?: BxPasswordInput[K] };
         "bx-radio-group": Omit<BxRadioGroup, keyof BxRadioGroupAttributes> & { [K in keyof BxRadioGroup & keyof BxRadioGroupAttributes]?: BxRadioGroup[K] } & { [K in keyof BxRadioGroup & keyof BxRadioGroupAttributes as `attr:${K}`]?: BxRadioGroupAttributes[K] } & { [K in keyof BxRadioGroup & keyof BxRadioGroupAttributes as `prop:${K}`]?: BxRadioGroup[K] };
         "bx-review-decision": Omit<BxReviewDecision, keyof BxReviewDecisionAttributes> & { [K in keyof BxReviewDecision & keyof BxReviewDecisionAttributes]?: BxReviewDecision[K] } & { [K in keyof BxReviewDecision & keyof BxReviewDecisionAttributes as `attr:${K}`]?: BxReviewDecisionAttributes[K] } & { [K in keyof BxReviewDecision & keyof BxReviewDecisionAttributes as `prop:${K}`]?: BxReviewDecision[K] };
         "bx-search-input": Omit<BxSearchInput, keyof BxSearchInputAttributes> & { [K in keyof BxSearchInput & keyof BxSearchInputAttributes]?: BxSearchInput[K] } & { [K in keyof BxSearchInput & keyof BxSearchInputAttributes as `attr:${K}`]?: BxSearchInputAttributes[K] } & { [K in keyof BxSearchInput & keyof BxSearchInputAttributes as `prop:${K}`]?: BxSearchInput[K] };
+        "bx-select": Omit<BxSelect, keyof BxSelectAttributes> & { [K in keyof BxSelect & keyof BxSelectAttributes]?: BxSelect[K] } & { [K in keyof BxSelect & keyof BxSelectAttributes as `attr:${K}`]?: BxSelectAttributes[K] } & { [K in keyof BxSelect & keyof BxSelectAttributes as `prop:${K}`]?: BxSelect[K] };
         "bx-slider": Omit<BxSlider, keyof BxSliderAttributes> & { [K in keyof BxSlider & keyof BxSliderAttributes]?: BxSlider[K] } & { [K in keyof BxSlider & keyof BxSliderAttributes as `attr:${K}`]?: BxSliderAttributes[K] } & { [K in keyof BxSlider & keyof BxSliderAttributes as `prop:${K}`]?: BxSlider[K] };
         "bx-switch": Omit<BxSwitch, keyof BxSwitchAttributes> & { [K in keyof BxSwitch & keyof BxSwitchAttributes]?: BxSwitch[K] } & { [K in keyof BxSwitch & keyof BxSwitchAttributes as `attr:${K}`]?: BxSwitchAttributes[K] } & { [K in keyof BxSwitch & keyof BxSwitchAttributes as `prop:${K}`]?: BxSwitch[K] };
         "bx-text-input": Omit<BxTextInput, keyof BxTextInputAttributes> & { [K in keyof BxTextInput & keyof BxTextInputAttributes]?: BxTextInput[K] } & { [K in keyof BxTextInput & keyof BxTextInputAttributes as `attr:${K}`]?: BxTextInputAttributes[K] } & { [K in keyof BxTextInput & keyof BxTextInputAttributes as `prop:${K}`]?: BxTextInput[K] };
         "bx-textarea": Omit<BxTextarea, keyof BxTextareaAttributes> & { [K in keyof BxTextarea & keyof BxTextareaAttributes]?: BxTextarea[K] } & { [K in keyof BxTextarea & keyof BxTextareaAttributes as `attr:${K}`]?: BxTextareaAttributes[K] } & { [K in keyof BxTextarea & keyof BxTextareaAttributes as `prop:${K}`]?: BxTextarea[K] };
+        "bx-time-picker": Omit<BxTimePicker, keyof BxTimePickerAttributes> & { [K in keyof BxTimePicker & keyof BxTimePickerAttributes]?: BxTimePicker[K] } & { [K in keyof BxTimePicker & keyof BxTimePickerAttributes as `attr:${K}`]?: BxTimePickerAttributes[K] } & { [K in keyof BxTimePicker & keyof BxTimePickerAttributes as `prop:${K}`]?: BxTimePicker[K] };
     }
 }
 export { LocalJSX as JSX };
@@ -2729,6 +3920,27 @@ declare module "@stencil/core" {
              * @fires change - When the user checks or unchecks the box.
              */
             "bx-checkbox": LocalJSX.IntrinsicElements["bx-checkbox"] & JSXBase.HTMLAttributes<HTMLBxCheckboxElement>;
+            /**
+             * A group of options of which any number are chosen. The group is a fieldset with a legend, each option is a native
+             * checkbox, and the group submits every chosen value under its one `name`.
+             * @fires input - Native input event, when an option is checked or unchecked.
+             * @fires change - When the user checks or unchecks an option.
+             */
+            "bx-checkbox-group": LocalJSX.IntrinsicElements["bx-checkbox-group"] & JSXBase.HTMLAttributes<HTMLBxCheckboxGroupElement>;
+            /**
+             * An editable combobox with a list of suggestions. The user types, the list narrows to the matching options, and the
+             * user chooses one. The control submits the value of the chosen option. Follows the Editable Combobox With List
+             * Autocomplete pattern of the WAI-ARIA Authoring Practices.
+             * `options` is a list of `{ value, label, hint, group, disabled }`. `filter` is an optional function that takes the
+             * typed text and returns the options, or a Promise of them, for a list that lives on a server. While the Promise is
+             * pending the list shows a loading message. When the function throws or the Promise rejects, the popup shows
+             * `filter-error-text` and no list, the status region announces it, the element fires `bx-filter-error`, and the error is
+             * written to the console. The next key tries again. A value that is not in `options` shows `value-label` until the user chooses another.
+             * @fires input - When the chosen option changes.
+             * @fires change - When the user chooses an option, or clears the field.
+             * @fires bx-filter-error - When the `filter` function fails. `detail.text` is the failure message and `detail.error` is the error.
+             */
+            "bx-combobox": LocalJSX.IntrinsicElements["bx-combobox"] & JSXBase.HTMLAttributes<HTMLBxComboboxElement>;
             /**
              * Three fields for a date the user already knows, such as a birth date or a renewal date: month, day, and year.
              * The fields sit in one fieldset with one legend. The control submits an ISO date, such as `1984-04-27`, or nothing
@@ -2782,6 +3994,16 @@ declare module "@stencil/core" {
              */
             "bx-inline-edit": LocalJSX.IntrinsicElements["bx-inline-edit"] & JSXBase.HTMLAttributes<HTMLBxInlineEditElement>;
             /**
+             * A combobox that chooses several options. The chosen options show as removable tags inside the field. The list stays
+             * open while the user chooses, and each option shows a check box. The control submits one entry for each chosen value
+             * under its `name`.
+             * `values` is the list of chosen values. `options` and `filter` work as they do in `bx-combobox`. The `value` attribute
+             * takes the same values as a comma separated list, for use without JavaScript.
+             * @fires input - When the chosen options change.
+             * @fires change - When the user adds or removes an option.
+             */
+            "bx-multiselect": LocalJSX.IntrinsicElements["bx-multiselect"] & JSXBase.HTMLAttributes<HTMLBxMultiselectElement>;
+            /**
              * A single-line field for a number, with an optional prefix and suffix. It is a text field with a numeric keyboard
              * and checks the number when the user leaves the field.
              * @fires input - Native input event, on each change to the text.
@@ -2817,6 +4039,17 @@ declare module "@stencil/core" {
              */
             "bx-search-input": LocalJSX.IntrinsicElements["bx-search-input"] & JSXBase.HTMLAttributes<HTMLBxSearchInputElement>;
             /**
+             * A control that picks one value from a list of options, with its label, hint, and error message. It shows the chosen
+             * option and a chevron, and a press anywhere on it opens the list. The list opens under the control, as wide as the control,
+             * in the top layer of the page, so no parent clips it. Follows the Select-Only Combobox pattern of the WAI-ARIA Authoring
+             * Practices.
+             * `options` is a list of `{ value, label, disabled }` or `{ group, options }`. The element gives its value to the form it
+             * stands in, as the native control does.
+             * @fires input - When the user chooses another option.
+             * @fires change - When the user chooses another option, after `input`.
+             */
+            "bx-select": LocalJSX.IntrinsicElements["bx-select"] & JSXBase.HTMLAttributes<HTMLBxSelectElement>;
+            /**
              * A control that picks a number on a track between a lowest and a highest value. It shows the chosen value and can
              * show a number field beside the track for an exact entry.
              * @fires input - Native input event, while the user moves the thumb.
@@ -2840,6 +4073,15 @@ declare module "@stencil/core" {
              * @fires change - When the user commits a change.
              */
             "bx-textarea": LocalJSX.IntrinsicElements["bx-textarea"] & JSXBase.HTMLAttributes<HTMLBxTextareaElement>;
+            /**
+             * A text field for a time of day, with a list of times every 15, 30, or 60 minutes. The user types a time such as
+             * "9:30 a.m." or picks one from the list. The element has no time zone unless it is given one: `zone` is the short label shown in the
+             * field, such as "UTC", and `zone-name` is the long name, such as "Central European Time". The hint says that all times are in the zone
+             * it is given. The control submits a 24-hour time, such as `09:30`. Follows the Editable Combobox pattern of the WAI-ARIA Authoring Practices, with a list that does not narrow.
+             * @fires input - When the time changes.
+             * @fires change - When the user commits a time, by choosing one or by leaving the field.
+             */
+            "bx-time-picker": LocalJSX.IntrinsicElements["bx-time-picker"] & JSXBase.HTMLAttributes<HTMLBxTimePickerElement>;
         }
     }
 }

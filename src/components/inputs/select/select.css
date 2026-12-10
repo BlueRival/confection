@@ -1,0 +1,242 @@
+:host {
+  display: block;
+}
+
+/* Implements components/select/spec.md, spec version 0.2.0. The control is a native `select` in plain HTML, or a `div` with the
+   role combobox that the custom element draws (`--custom`); both take the same looks. The element's list is a popover, which
+   the browser puts in the top layer, so it is placed by the element in window coordinates. */
+@layer bx.elements {
+  .bx-select {
+    --_gap: var(--bx-space-050);
+    --_edge: var(--bx-space-200);
+    position: relative;
+    display: block;
+    min-inline-size: 0;
+  }
+
+  .bx-select__control {
+    display: block;
+    inline-size: 100%;
+    min-inline-size: 0;
+    min-block-size: var(--bx-size-control-md);
+    margin: 0;
+    padding-block: 0;
+    padding-inline: var(--bx-space-150) var(--bx-space-500);
+    border: var(--bx-border-width-thin) solid var(--bx-color-control-border);
+    border-radius: var(--bx-radius-control);
+    background: var(--bx-color-control-background);
+    color: var(--bx-color-text-primary);
+    font-family: var(--bx-type-body-md-font-family);
+    font-weight: var(--bx-type-body-md-font-weight);
+    font-size: var(--bx-type-body-md-font-size);
+    line-height: var(--bx-type-body-md-line-height);
+    text-overflow: ellipsis;
+    cursor: pointer;
+    appearance: none;
+    transition:
+      border-color var(--bx-motion-duration-fast) var(--bx-motion-easing-standard),
+      box-shadow var(--bx-motion-duration-fast) var(--bx-motion-easing-standard);
+  }
+
+  .bx-select__control:hover {
+    border-color: var(--bx-color-control-border-hover);
+  }
+
+  .bx-select__control:focus-visible {
+    border-color: var(--bx-color-border-focus);
+    outline: var(--bx-focus-ring-width) solid var(--bx-focus-ring-color);
+    outline-offset: 0;
+  }
+
+  .bx-select__control[aria-invalid="true"] {
+    border-color: var(--bx-color-border-error);
+    box-shadow: inset 0 0 0 1px var(--bx-color-border-error);
+  }
+
+  /* The open list keeps the border of the focus. */
+  .bx-select--open .bx-select__control {
+    border-color: var(--bx-color-border-focus);
+  }
+
+  .bx-select__control[disabled],
+  .bx-select__control[aria-disabled="true"] {
+    cursor: not-allowed;
+    border-color: var(--bx-color-control-border-disabled);
+    background: var(--bx-color-control-background-disabled);
+    color: var(--bx-color-text-disabled);
+  }
+
+  /* The placeholder option is showing: the text reads as a prompt, not as an answer. */
+  .bx-select__control--empty {
+    color: var(--bx-color-control-placeholder);
+  }
+
+  .bx-select__option {
+    background: var(--bx-color-control-background);
+    color: var(--bx-color-text-primary);
+  }
+
+  /* The control of the custom element: a box that centers the chosen option's text, which is cut with an ellipsis. */
+  .bx-select__control--custom {
+    display: flex;
+    align-items: center;
+  }
+
+  .bx-select__value {
+    min-inline-size: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .bx-select__control--sm {
+    min-block-size: var(--bx-size-control-sm);
+    padding-inline: var(--bx-space-100) var(--bx-space-400);
+    font-size: var(--bx-type-body-sm-font-size);
+  }
+
+  /* The chevron replaces the native arrow. It sits over the control and passes clicks through. */
+  .bx-select__icon {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-end: var(--bx-space-150);
+    inline-size: 1.25em;
+    block-size: 100%;
+    color: var(--bx-color-text-secondary);
+    pointer-events: none;
+  }
+
+  .bx-select__control--sm ~ .bx-select__icon {
+    inset-inline-end: var(--bx-space-100);
+  }
+
+  .bx-select__control[disabled] ~ .bx-select__icon,
+  .bx-select__control[aria-disabled="true"] ~ .bx-select__icon {
+    color: var(--bx-color-text-disabled);
+  }
+
+  .bx-select__icon {
+    transition: transform var(--bx-motion-duration-fast) var(--bx-motion-easing-standard);
+  }
+
+  .bx-select--open .bx-select__icon {
+    transform: rotate(0.5turn);
+  }
+
+  /* The list of the custom element. The popover is fixed in the window; the element sets its top, left, width, and the room it
+     has. The width is the width of the control. */
+  .bx-select__list {
+    position: fixed;
+    inset: auto;
+    margin: 0;
+    padding: var(--bx-space-050) 0;
+    max-block-size: 22em;
+    overflow-y: auto;
+    border: var(--bx-border-width-thin) solid var(--bx-color-border-default);
+    border-radius: var(--bx-radius-container);
+    background: var(--bx-color-background-surface-raised);
+    color: var(--bx-color-text-primary);
+    box-shadow: var(--bx-elevation-3);
+  }
+
+  .bx-select__group {
+    padding: var(--bx-space-100) var(--bx-space-150) var(--bx-space-050);
+    color: var(--bx-color-text-secondary);
+    font-family: var(--bx-type-label-md-font-family);
+    font-weight: var(--bx-type-label-md-font-weight);
+    font-size: var(--bx-type-label-md-font-size);
+    line-height: var(--bx-type-label-md-line-height);
+    letter-spacing: var(--bx-type-label-md-letter-spacing);
+  }
+
+  .bx-select__item {
+    display: flex;
+    align-items: center;
+    gap: var(--bx-space-150);
+    min-block-size: var(--bx-size-control-md);
+    padding: var(--bx-space-050) var(--bx-space-150);
+    color: var(--bx-color-text-primary);
+    font-family: var(--bx-type-body-md-font-family);
+    font-weight: var(--bx-type-body-md-font-weight);
+    font-size: var(--bx-type-body-md-font-size);
+    line-height: var(--bx-type-body-md-line-height);
+    cursor: pointer;
+  }
+
+  .bx-select__list--sm .bx-select__item {
+    min-block-size: var(--bx-size-control-sm);
+    padding-inline: var(--bx-space-100);
+    font-size: var(--bx-type-body-sm-font-size);
+  }
+
+  .bx-select__list--sm .bx-select__group {
+    padding-inline: var(--bx-space-100);
+  }
+
+  .bx-select__item-label {
+    flex: 1;
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .bx-select__item--placeholder {
+    color: var(--bx-color-control-placeholder);
+  }
+
+  /* The option the keyboard or pointer is on takes a state layer and the focus ring. */
+  .bx-select__item--active {
+    background: color-mix(in srgb, currentColor calc(var(--bx-opacity-state-focus) * 100%), transparent);
+    outline: var(--bx-focus-ring-width) solid var(--bx-focus-ring-color);
+    outline-offset: calc(var(--bx-focus-ring-width) * -1);
+  }
+
+  .bx-select__item--selected {
+    background: var(--bx-color-state-selected);
+    font-weight: var(--bx-font-weight-semibold);
+  }
+
+  .bx-select__item--selected.bx-select__item--active {
+    background: color-mix(in srgb, var(--bx-color-state-selected), currentColor calc(var(--bx-opacity-state-focus) * 100%));
+  }
+
+  .bx-select__item[aria-disabled="true"] {
+    background: transparent;
+    color: var(--bx-color-text-disabled);
+    cursor: not-allowed;
+  }
+
+  /* The check that marks the chosen option. It has its room in every option, so the text does not move. */
+  .bx-select__check {
+    flex: none;
+    inline-size: 1.25em;
+    block-size: 1.25em;
+    color: var(--bx-color-text-brand);
+  }
+
+  .bx-select__check-icon {
+    inline-size: 100%;
+    block-size: 100%;
+  }
+
+  @media (forced-colors: active) {
+    .bx-select__control[aria-invalid="true"] {
+      border-style: double;
+    }
+
+    .bx-select__icon {
+      color: ButtonText;
+    }
+
+    .bx-select__list {
+      border-color: CanvasText;
+    }
+
+    .bx-select__item--active {
+      outline-color: Highlight;
+    }
+
+    .bx-select__item--selected {
+      border-inline-start: var(--bx-border-width-heavy) solid Highlight;
+    }
+  }
+}
