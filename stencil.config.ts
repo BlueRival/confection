@@ -45,7 +45,7 @@ export const config: Config = {
     { type: 'docs-json', file: 'dist/docs.json' },
     reactOutputTarget({ outDir: `${WRAPPERS}/react`, stencilPackageName: PACKAGE }),
     vueOutputTarget({ componentCorePackage: PACKAGE, proxiesFile: `${WRAPPERS}/vue/components.ts`, includeImportCustomElements: true, customElementsDir: 'dist/components' }),
-    angularOutputTarget({ componentCorePackage: PACKAGE, directivesProxyFile: `${WRAPPERS}/angular/components.ts`, outputType: 'standalone' }),
+    angularOutputTarget({ componentCorePackage: PACKAGE, directivesProxyFile: `${WRAPPERS}/angular/components.ts`, outputType: 'standalone', customElementsDir: 'dist/components' }),
   ],
   plugins: [minifyCss],
   extras: { additionalTagTransformers: true },
