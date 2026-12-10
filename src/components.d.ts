@@ -6,6 +6,9 @@
  */
 import { HTMLStencilElement, JSXBase } from "@stencil/core/internal";
 import { ApprovalEvent } from "./components/page/approval-flow/approval-flow.types";
+import { ChartRow } from "./shared/chart.helpers";
+import { ChartReference } from "./components/data-visualization/reference-line/reference-line.types";
+import { BarAnnotation } from "./components/data-visualization/bar-chart/bar-chart.types";
 import { BreadcrumbLevel } from "./components/navigation/breadcrumb/breadcrumb.types";
 import { ButtonSize, ButtonType, ButtonVariant } from "./components/actions/button/button";
 import { IconName } from "./shared/icon-paths";
@@ -26,6 +29,7 @@ import { AffectedService, IncidentUpdate } from "./components/status/incident-co
 import { KeyValueRow } from "./components/content/key-value-list/key-value-list.types";
 import { StatBlockData } from "./components/data-display/stat-block/stat-block.types";
 import { Language } from "./components/navigation/language-selector/language-selector.types";
+import { LineAnnotation, LineSeries } from "./components/data-visualization/line-chart/line-chart.types";
 import { LinkListLink } from "./components/content/link-list/link-list.types";
 import { Politeness } from "./components/feedback/live-region-announcer/live-region-announcer.types";
 import { StepError } from "./components/page/multi-step-form/multi-step-form.types";
@@ -45,6 +49,9 @@ import { SummaryRow } from "./components/cards/summary-card/summary-card.types";
 import { TableCell, TableColumn } from "./components/data-display/table/table.types";
 import { TaskSection } from "./components/data-display/task-list/task-list.types";
 export { ApprovalEvent } from "./components/page/approval-flow/approval-flow.types";
+export { ChartRow } from "./shared/chart.helpers";
+export { ChartReference } from "./components/data-visualization/reference-line/reference-line.types";
+export { BarAnnotation } from "./components/data-visualization/bar-chart/bar-chart.types";
 export { BreadcrumbLevel } from "./components/navigation/breadcrumb/breadcrumb.types";
 export { ButtonSize, ButtonType, ButtonVariant } from "./components/actions/button/button";
 export { IconName } from "./shared/icon-paths";
@@ -65,6 +72,7 @@ export { AffectedService, IncidentUpdate } from "./components/status/incident-co
 export { KeyValueRow } from "./components/content/key-value-list/key-value-list.types";
 export { StatBlockData } from "./components/data-display/stat-block/stat-block.types";
 export { Language } from "./components/navigation/language-selector/language-selector.types";
+export { LineAnnotation, LineSeries } from "./components/data-visualization/line-chart/line-chart.types";
 export { LinkListLink } from "./components/content/link-list/link-list.types";
 export { Politeness } from "./components/feedback/live-region-announcer/live-region-announcer.types";
 export { StepError } from "./components/page/multi-step-form/multi-step-form.types";
@@ -260,6 +268,87 @@ export namespace Components {
           * @default ''
          */
         "parent": string;
+    }
+    /**
+     * A chart that compares one value across categories as vertical bars. `references` is [{ value, label, variant }] and
+     * draws a reference line for each. `annotations` is [{ label, text }] and labels the bar of the category with that label.
+     * @fires bx-point-focus - When a bar becomes the active reading, by pointer or keyboard. detail: { index, label, value }.
+     */
+    interface BxBarChart {
+        /**
+          * Notes to place on the chart, each at a data point.
+          * @default []
+         */
+        "annotations": BarAnnotation[];
+        /**
+          * The name of the category column in the table of the data.
+          * @default 'Category'
+         */
+        "categoryLabel": string;
+        /**
+          * The categorical color of the bars, from 1 to 8.
+          * @default 1
+         */
+        "color": number;
+        /**
+          * The data to draw, as a list of rows.
+          * @default []
+         */
+        "data": ChartRow[];
+        /**
+          * How a value is written: as a number, a percent, or an amount of money.
+          * @default 'number'
+         */
+        "format": string;
+        /**
+          * Leaves out the table of the data under the chart.
+          * @default false
+         */
+        "hideTable": boolean;
+        /**
+          * The accessible name of the item, read by a screen reader.
+          * @default ''
+         */
+        "label": string;
+        /**
+          * Which value labels show over the bars: auto, all, or none.
+          * @default 'auto'
+         */
+        "labels": string;
+        /**
+          * Reference lines to draw across the chart, each with a value and a label.
+          * @default []
+         */
+        "references": ChartReference[];
+        /**
+          * The height of the chart: sm, md, or lg.
+          * @default 'md'
+         */
+        "size": string;
+        /**
+          * Sets the flag of this component. `skeleton(true)` is this component alone, with the parts it draws itself. `skeleton(true, { cascade: true })` is also every component placed inside it. `skeleton(false, { cascade: true })` says this component and what is placed inside it are loaded, whatever is above. `skeleton(false)` removes the flag of this component, and it follows what is above again.
+         */
+        "skeleton": (on: boolean, options?: { cascade?: boolean; }) => Promise<void>;
+        /**
+          * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
+          * @default false
+         */
+        "skeletonActive": boolean;
+        /**
+          * One sentence that says what the content shows.
+          * @default ''
+         */
+        "summary": string;
+        /**
+          * The unit written after a value.
+          * @default ''
+         */
+        "unit": string;
+        /**
+          * The name of the value column in the table of the data.
+          * @default 'Value'
+         */
+        "valueLabel": string;
     }
     /**
      * A block quote sets a passage from another source apart from the text around it. The quote is the content between
@@ -3301,6 +3390,103 @@ export namespace Components {
           * @default ''
          */
         "value": string;
+    }
+    /**
+     * A chart that shows one or more series over time as lines. `series` is [{ key, label }]. `data` is
+     * [{ date: '2026-10-01', values: { [key]: number } }], in date order. A series takes the categorical color of its
+     * position in `series`, or of its `slot` (1 to 8) when it has one, so a series keeps its color when others are removed.
+     * `references` is [{ value, label, variant }] and draws a reference line for each; `reference` is one of them. `annotations`
+     * is [{ date, series, text }] and labels the point of a series at a date. `min` and `max` fix the ends of the value axis, so several charts can share one scale.
+     * @fires bx-point-focus - When a date becomes the active reading, by pointer or keyboard. detail: { index, date, values }.
+     */
+    interface BxLineChart {
+        /**
+          * Notes to place on the chart, each at a data point.
+          * @default []
+         */
+        "annotations": LineAnnotation[];
+        /**
+          * Fills the area under the line.
+          * @default false
+         */
+        "area": boolean;
+        /**
+          * The data to draw, as a list of rows.
+          * @default []
+         */
+        "data": ChartRow[];
+        /**
+          * The name of the date column in the table of the data.
+          * @default 'Date'
+         */
+        "dateLabel": string;
+        /**
+          * How a value is written: as a number, a percent, or an amount of money.
+          * @default 'number'
+         */
+        "format": string;
+        /**
+          * Leaves out the legend.
+          * @default false
+         */
+        "hideLegend": boolean;
+        /**
+          * Leaves out the table of the data under the chart.
+          * @default false
+         */
+        "hideTable": boolean;
+        /**
+          * The accessible name of the item, read by a screen reader.
+          * @default ''
+         */
+        "label": string;
+        /**
+          * The highest value of the value axis.
+         */
+        "max"?: number;
+        /**
+          * The lowest value of the value axis.
+         */
+        "min"?: number;
+        /**
+          * One reference line, with a value and a label, such as a budget limit.
+          * @default null
+         */
+        "reference": ChartReference | null;
+        /**
+          * Reference lines to draw across the chart, each with a value and a label.
+          * @default []
+         */
+        "references": ChartReference[];
+        /**
+          * The series to draw, each with its name and values.
+          * @default []
+         */
+        "series": LineSeries[];
+        /**
+          * The height of the chart: sm, md, or lg.
+          * @default 'md'
+         */
+        "size": string;
+        /**
+          * Sets the flag of this component. `skeleton(true)` is this component alone, with the parts it draws itself. `skeleton(true, { cascade: true })` is also every component placed inside it. `skeleton(false, { cascade: true })` says this component and what is placed inside it are loaded, whatever is above. `skeleton(false)` removes the flag of this component, and it follows what is above again.
+         */
+        "skeleton": (on: boolean, options?: { cascade?: boolean; }) => Promise<void>;
+        /**
+          * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
+          * @default false
+         */
+        "skeletonActive": boolean;
+        /**
+          * One sentence that says what the content shows.
+          * @default ''
+         */
+        "summary": string;
+        /**
+          * The unit written after a value.
+          * @default ''
+         */
+        "unit": string;
     }
     /**
      * A link goes to another place. The link text is the content between the tags. The tag sits inside a sentence like
@@ -6796,6 +6982,17 @@ declare global {
         new (): HTMLBxBackLinkElement;
     };
     /**
+     * A chart that compares one value across categories as vertical bars. `references` is [{ value, label, variant }] and
+     * draws a reference line for each. `annotations` is [{ label, text }] and labels the bar of the category with that label.
+     * @fires bx-point-focus - When a bar becomes the active reading, by pointer or keyboard. detail: { index, label, value }.
+     */
+    interface HTMLBxBarChartElement extends Components.BxBarChart, HTMLStencilElement {
+    }
+    var HTMLBxBarChartElement: {
+        prototype: HTMLBxBarChartElement;
+        new (): HTMLBxBarChartElement;
+    };
+    /**
      * A block quote sets a passage from another source apart from the text around it. The quote is the content between
      * the tags. The name, the detail, and the source label are attributes. A quote with no `name` has no attribution.
      */
@@ -7670,6 +7867,20 @@ declare global {
     var HTMLBxLanguageSelectorElement: {
         prototype: HTMLBxLanguageSelectorElement;
         new (): HTMLBxLanguageSelectorElement;
+    };
+    /**
+     * A chart that shows one or more series over time as lines. `series` is [{ key, label }]. `data` is
+     * [{ date: '2026-10-01', values: { [key]: number } }], in date order. A series takes the categorical color of its
+     * position in `series`, or of its `slot` (1 to 8) when it has one, so a series keeps its color when others are removed.
+     * `references` is [{ value, label, variant }] and draws a reference line for each; `reference` is one of them. `annotations`
+     * is [{ date, series, text }] and labels the point of a series at a date. `min` and `max` fix the ends of the value axis, so several charts can share one scale.
+     * @fires bx-point-focus - When a date becomes the active reading, by pointer or keyboard. detail: { index, date, values }.
+     */
+    interface HTMLBxLineChartElement extends Components.BxLineChart, HTMLStencilElement {
+    }
+    var HTMLBxLineChartElement: {
+        prototype: HTMLBxLineChartElement;
+        new (): HTMLBxLineChartElement;
     };
     /**
      * A link goes to another place. The link text is the content between the tags. The tag sits inside a sentence like
@@ -8625,6 +8836,7 @@ declare global {
         "bx-approval-flow": HTMLBxApprovalFlowElement;
         "bx-approval-stage": HTMLBxApprovalStageElement;
         "bx-back-link": HTMLBxBackLinkElement;
+        "bx-bar-chart": HTMLBxBarChartElement;
         "bx-block-quote": HTMLBxBlockQuoteElement;
         "bx-breadcrumb": HTMLBxBreadcrumbElement;
         "bx-breadcrumb-item": HTMLBxBreadcrumbItemElement;
@@ -8698,6 +8910,7 @@ declare global {
         "bx-key-value-list-row": HTMLBxKeyValueListRowElement;
         "bx-kpi-strip": HTMLBxKpiStripElement;
         "bx-language-selector": HTMLBxLanguageSelectorElement;
+        "bx-line-chart": HTMLBxLineChartElement;
         "bx-link": HTMLBxLinkElement;
         "bx-link-card": HTMLBxLinkCardElement;
         "bx-link-list": HTMLBxLinkListElement;
@@ -8954,6 +9167,83 @@ declare namespace LocalJSX {
           * @default ''
          */
         "parent"?: string;
+    }
+    /**
+     * A chart that compares one value across categories as vertical bars. `references` is [{ value, label, variant }] and
+     * draws a reference line for each. `annotations` is [{ label, text }] and labels the bar of the category with that label.
+     * @fires bx-point-focus - When a bar becomes the active reading, by pointer or keyboard. detail: { index, label, value }.
+     */
+    interface BxBarChart {
+        /**
+          * Notes to place on the chart, each at a data point.
+          * @default []
+         */
+        "annotations"?: BarAnnotation[];
+        /**
+          * The name of the category column in the table of the data.
+          * @default 'Category'
+         */
+        "categoryLabel"?: string;
+        /**
+          * The categorical color of the bars, from 1 to 8.
+          * @default 1
+         */
+        "color"?: number;
+        /**
+          * The data to draw, as a list of rows.
+          * @default []
+         */
+        "data"?: ChartRow[];
+        /**
+          * How a value is written: as a number, a percent, or an amount of money.
+          * @default 'number'
+         */
+        "format"?: string;
+        /**
+          * Leaves out the table of the data under the chart.
+          * @default false
+         */
+        "hideTable"?: boolean;
+        /**
+          * The accessible name of the item, read by a screen reader.
+          * @default ''
+         */
+        "label"?: string;
+        /**
+          * Which value labels show over the bars: auto, all, or none.
+          * @default 'auto'
+         */
+        "labels"?: string;
+        /**
+          * Reference lines to draw across the chart, each with a value and a label.
+          * @default []
+         */
+        "references"?: ChartReference[];
+        /**
+          * The height of the chart: sm, md, or lg.
+          * @default 'md'
+         */
+        "size"?: string;
+        /**
+          * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
+          * @default false
+         */
+        "skeletonActive"?: boolean;
+        /**
+          * One sentence that says what the content shows.
+          * @default ''
+         */
+        "summary"?: string;
+        /**
+          * The unit written after a value.
+          * @default ''
+         */
+        "unit"?: string;
+        /**
+          * The name of the value column in the table of the data.
+          * @default 'Value'
+         */
+        "valueLabel"?: string;
     }
     /**
      * A block quote sets a passage from another source apart from the text around it. The quote is the content between
@@ -11922,6 +12212,99 @@ declare namespace LocalJSX {
           * @default ''
          */
         "value"?: string;
+    }
+    /**
+     * A chart that shows one or more series over time as lines. `series` is [{ key, label }]. `data` is
+     * [{ date: '2026-10-01', values: { [key]: number } }], in date order. A series takes the categorical color of its
+     * position in `series`, or of its `slot` (1 to 8) when it has one, so a series keeps its color when others are removed.
+     * `references` is [{ value, label, variant }] and draws a reference line for each; `reference` is one of them. `annotations`
+     * is [{ date, series, text }] and labels the point of a series at a date. `min` and `max` fix the ends of the value axis, so several charts can share one scale.
+     * @fires bx-point-focus - When a date becomes the active reading, by pointer or keyboard. detail: { index, date, values }.
+     */
+    interface BxLineChart {
+        /**
+          * Notes to place on the chart, each at a data point.
+          * @default []
+         */
+        "annotations"?: LineAnnotation[];
+        /**
+          * Fills the area under the line.
+          * @default false
+         */
+        "area"?: boolean;
+        /**
+          * The data to draw, as a list of rows.
+          * @default []
+         */
+        "data"?: ChartRow[];
+        /**
+          * The name of the date column in the table of the data.
+          * @default 'Date'
+         */
+        "dateLabel"?: string;
+        /**
+          * How a value is written: as a number, a percent, or an amount of money.
+          * @default 'number'
+         */
+        "format"?: string;
+        /**
+          * Leaves out the legend.
+          * @default false
+         */
+        "hideLegend"?: boolean;
+        /**
+          * Leaves out the table of the data under the chart.
+          * @default false
+         */
+        "hideTable"?: boolean;
+        /**
+          * The accessible name of the item, read by a screen reader.
+          * @default ''
+         */
+        "label"?: string;
+        /**
+          * The highest value of the value axis.
+         */
+        "max"?: number;
+        /**
+          * The lowest value of the value axis.
+         */
+        "min"?: number;
+        /**
+          * One reference line, with a value and a label, such as a budget limit.
+          * @default null
+         */
+        "reference"?: ChartReference | null;
+        /**
+          * Reference lines to draw across the chart, each with a value and a label.
+          * @default []
+         */
+        "references"?: ChartReference[];
+        /**
+          * The series to draw, each with its name and values.
+          * @default []
+         */
+        "series"?: LineSeries[];
+        /**
+          * The height of the chart: sm, md, or lg.
+          * @default 'md'
+         */
+        "size"?: string;
+        /**
+          * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
+          * @default false
+         */
+        "skeletonActive"?: boolean;
+        /**
+          * One sentence that says what the content shows.
+          * @default ''
+         */
+        "summary"?: string;
+        /**
+          * The unit written after a value.
+          * @default ''
+         */
+        "unit"?: string;
     }
     /**
      * A link goes to another place. The link text is the content between the tags. The tag sits inside a sentence like
@@ -15331,6 +15714,19 @@ declare namespace LocalJSX {
         "parent": string;
         "href": string;
     }
+    interface BxBarChartAttributes {
+        "skeletonActive": boolean;
+        "label": string;
+        "summary": string;
+        "format": string;
+        "unit": string;
+        "size": string;
+        "hideTable": boolean;
+        "color": number;
+        "labels": string;
+        "categoryLabel": string;
+        "valueLabel": string;
+    }
     interface BxBlockQuoteAttributes {
         "name": string;
         "detail": string;
@@ -15917,6 +16313,20 @@ declare namespace LocalJSX {
         "label": string;
         "compact": boolean;
         "storageKey": string;
+    }
+    interface BxLineChartAttributes {
+        "skeletonActive": boolean;
+        "label": string;
+        "summary": string;
+        "format": string;
+        "unit": string;
+        "size": string;
+        "hideTable": boolean;
+        "area": boolean;
+        "min": number;
+        "max": number;
+        "hideLegend": boolean;
+        "dateLabel": string;
     }
     interface BxLinkAttributes {
         "href": string;
@@ -16599,6 +17009,7 @@ declare namespace LocalJSX {
         "bx-approval-flow": Omit<BxApprovalFlow, keyof BxApprovalFlowAttributes> & { [K in keyof BxApprovalFlow & keyof BxApprovalFlowAttributes]?: BxApprovalFlow[K] } & { [K in keyof BxApprovalFlow & keyof BxApprovalFlowAttributes as `attr:${K}`]?: BxApprovalFlowAttributes[K] } & { [K in keyof BxApprovalFlow & keyof BxApprovalFlowAttributes as `prop:${K}`]?: BxApprovalFlow[K] };
         "bx-approval-stage": Omit<BxApprovalStage, keyof BxApprovalStageAttributes> & { [K in keyof BxApprovalStage & keyof BxApprovalStageAttributes]?: BxApprovalStage[K] } & { [K in keyof BxApprovalStage & keyof BxApprovalStageAttributes as `attr:${K}`]?: BxApprovalStageAttributes[K] } & { [K in keyof BxApprovalStage & keyof BxApprovalStageAttributes as `prop:${K}`]?: BxApprovalStage[K] };
         "bx-back-link": Omit<BxBackLink, keyof BxBackLinkAttributes> & { [K in keyof BxBackLink & keyof BxBackLinkAttributes]?: BxBackLink[K] } & { [K in keyof BxBackLink & keyof BxBackLinkAttributes as `attr:${K}`]?: BxBackLinkAttributes[K] } & { [K in keyof BxBackLink & keyof BxBackLinkAttributes as `prop:${K}`]?: BxBackLink[K] };
+        "bx-bar-chart": Omit<BxBarChart, keyof BxBarChartAttributes> & { [K in keyof BxBarChart & keyof BxBarChartAttributes]?: BxBarChart[K] } & { [K in keyof BxBarChart & keyof BxBarChartAttributes as `attr:${K}`]?: BxBarChartAttributes[K] } & { [K in keyof BxBarChart & keyof BxBarChartAttributes as `prop:${K}`]?: BxBarChart[K] };
         "bx-block-quote": Omit<BxBlockQuote, keyof BxBlockQuoteAttributes> & { [K in keyof BxBlockQuote & keyof BxBlockQuoteAttributes]?: BxBlockQuote[K] } & { [K in keyof BxBlockQuote & keyof BxBlockQuoteAttributes as `attr:${K}`]?: BxBlockQuoteAttributes[K] } & { [K in keyof BxBlockQuote & keyof BxBlockQuoteAttributes as `prop:${K}`]?: BxBlockQuote[K] };
         "bx-breadcrumb": Omit<BxBreadcrumb, keyof BxBreadcrumbAttributes> & { [K in keyof BxBreadcrumb & keyof BxBreadcrumbAttributes]?: BxBreadcrumb[K] } & { [K in keyof BxBreadcrumb & keyof BxBreadcrumbAttributes as `attr:${K}`]?: BxBreadcrumbAttributes[K] } & { [K in keyof BxBreadcrumb & keyof BxBreadcrumbAttributes as `prop:${K}`]?: BxBreadcrumb[K] };
         "bx-breadcrumb-item": Omit<BxBreadcrumbItem, keyof BxBreadcrumbItemAttributes> & { [K in keyof BxBreadcrumbItem & keyof BxBreadcrumbItemAttributes]?: BxBreadcrumbItem[K] } & { [K in keyof BxBreadcrumbItem & keyof BxBreadcrumbItemAttributes as `attr:${K}`]?: BxBreadcrumbItemAttributes[K] } & { [K in keyof BxBreadcrumbItem & keyof BxBreadcrumbItemAttributes as `prop:${K}`]?: BxBreadcrumbItem[K] };
@@ -16672,6 +17083,7 @@ declare namespace LocalJSX {
         "bx-key-value-list-row": Omit<BxKeyValueListRow, keyof BxKeyValueListRowAttributes> & { [K in keyof BxKeyValueListRow & keyof BxKeyValueListRowAttributes]?: BxKeyValueListRow[K] } & { [K in keyof BxKeyValueListRow & keyof BxKeyValueListRowAttributes as `attr:${K}`]?: BxKeyValueListRowAttributes[K] } & { [K in keyof BxKeyValueListRow & keyof BxKeyValueListRowAttributes as `prop:${K}`]?: BxKeyValueListRow[K] };
         "bx-kpi-strip": Omit<BxKpiStrip, keyof BxKpiStripAttributes> & { [K in keyof BxKpiStrip & keyof BxKpiStripAttributes]?: BxKpiStrip[K] } & { [K in keyof BxKpiStrip & keyof BxKpiStripAttributes as `attr:${K}`]?: BxKpiStripAttributes[K] } & { [K in keyof BxKpiStrip & keyof BxKpiStripAttributes as `prop:${K}`]?: BxKpiStrip[K] };
         "bx-language-selector": Omit<BxLanguageSelector, keyof BxLanguageSelectorAttributes> & { [K in keyof BxLanguageSelector & keyof BxLanguageSelectorAttributes]?: BxLanguageSelector[K] } & { [K in keyof BxLanguageSelector & keyof BxLanguageSelectorAttributes as `attr:${K}`]?: BxLanguageSelectorAttributes[K] } & { [K in keyof BxLanguageSelector & keyof BxLanguageSelectorAttributes as `prop:${K}`]?: BxLanguageSelector[K] };
+        "bx-line-chart": Omit<BxLineChart, keyof BxLineChartAttributes> & { [K in keyof BxLineChart & keyof BxLineChartAttributes]?: BxLineChart[K] } & { [K in keyof BxLineChart & keyof BxLineChartAttributes as `attr:${K}`]?: BxLineChartAttributes[K] } & { [K in keyof BxLineChart & keyof BxLineChartAttributes as `prop:${K}`]?: BxLineChart[K] };
         "bx-link": Omit<BxLink, keyof BxLinkAttributes> & { [K in keyof BxLink & keyof BxLinkAttributes]?: BxLink[K] } & { [K in keyof BxLink & keyof BxLinkAttributes as `attr:${K}`]?: BxLinkAttributes[K] } & { [K in keyof BxLink & keyof BxLinkAttributes as `prop:${K}`]?: BxLink[K] };
         "bx-link-card": Omit<BxLinkCard, keyof BxLinkCardAttributes> & { [K in keyof BxLinkCard & keyof BxLinkCardAttributes]?: BxLinkCard[K] } & { [K in keyof BxLinkCard & keyof BxLinkCardAttributes as `attr:${K}`]?: BxLinkCardAttributes[K] } & { [K in keyof BxLinkCard & keyof BxLinkCardAttributes as `prop:${K}`]?: BxLinkCard[K] };
         "bx-link-list": Omit<BxLinkList, keyof BxLinkListAttributes> & { [K in keyof BxLinkList & keyof BxLinkListAttributes]?: BxLinkList[K] } & { [K in keyof BxLinkList & keyof BxLinkListAttributes as `attr:${K}`]?: BxLinkListAttributes[K] } & { [K in keyof BxLinkList & keyof BxLinkListAttributes as `prop:${K}`]?: BxLinkList[K] };
@@ -16805,6 +17217,12 @@ declare module "@stencil/core" {
              * it goes.
              */
             "bx-back-link": LocalJSX.IntrinsicElements["bx-back-link"] & JSXBase.HTMLAttributes<HTMLBxBackLinkElement>;
+            /**
+             * A chart that compares one value across categories as vertical bars. `references` is [{ value, label, variant }] and
+             * draws a reference line for each. `annotations` is [{ label, text }] and labels the bar of the category with that label.
+             * @fires bx-point-focus - When a bar becomes the active reading, by pointer or keyboard. detail: { index, label, value }.
+             */
+            "bx-bar-chart": LocalJSX.IntrinsicElements["bx-bar-chart"] & JSXBase.HTMLAttributes<HTMLBxBarChartElement>;
             /**
              * A block quote sets a passage from another source apart from the text around it. The quote is the content between
              * the tags. The name, the detail, and the source label are attributes. A quote with no `name` has no attribution.
@@ -17316,6 +17734,15 @@ declare module "@stencil/core" {
              * @fires bx-language-change - The language changed. `detail.code` is the language code and `detail.label` is its name.
              */
             "bx-language-selector": LocalJSX.IntrinsicElements["bx-language-selector"] & JSXBase.HTMLAttributes<HTMLBxLanguageSelectorElement>;
+            /**
+             * A chart that shows one or more series over time as lines. `series` is [{ key, label }]. `data` is
+             * [{ date: '2026-10-01', values: { [key]: number } }], in date order. A series takes the categorical color of its
+             * position in `series`, or of its `slot` (1 to 8) when it has one, so a series keeps its color when others are removed.
+             * `references` is [{ value, label, variant }] and draws a reference line for each; `reference` is one of them. `annotations`
+             * is [{ date, series, text }] and labels the point of a series at a date. `min` and `max` fix the ends of the value axis, so several charts can share one scale.
+             * @fires bx-point-focus - When a date becomes the active reading, by pointer or keyboard. detail: { index, date, values }.
+             */
+            "bx-line-chart": LocalJSX.IntrinsicElements["bx-line-chart"] & JSXBase.HTMLAttributes<HTMLBxLineChartElement>;
             /**
              * A link goes to another place. The link text is the content between the tags. The tag sits inside a sentence like
              * a native link. An `external` link opens a new tab, shows the external-site icon, and names that in hidden text.
