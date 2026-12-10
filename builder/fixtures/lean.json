@@ -1,0 +1,4 @@
+{ "schema": 1, "prefix": "lnx", "name": "Lean Example", "theme": { "default": "light" },
+  "color": { "seeds": { "from": "keys", "keys": [{ "hex": "#2D6A4F" }] }, "fit": "keep", "harmony": "analogous", "neutral": { "tint": "none" }, "roles": { "brandSurface": "ink", "darkCanvas": "neutral", "primaryAction": "solid" } },
+  "type": { "display": { "family": "System UI" }, "text": { "family": "System UI" }, "mono": { "family": "System Mono" } },
+  "shape": { "corners": 8, "containers": "same", "badges": "same", "elevation": "flat", "shadowColor": "neutral" } }
