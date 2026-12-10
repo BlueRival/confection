@@ -1,0 +1,59 @@
+/* Implements layouts/title-slide/spec.md, spec version 0.1.0. */
+@layer bx.elements {
+  /* The top row holds the logo slot at the left and the status tag at the right. Its side padding matches the frame. */
+  .bx-title-slide__top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: flex-end;
+    gap: var(--bx-space-200);
+    padding: var(--bx-space-300) var(--bx-space-300) 0;
+  }
+
+  /* The logo slot is 360 by 144 px on the 1920 px canvas, 18.75 percent of the width. The consumer supplies the img. */
+  .bx-title-slide__logo {
+    flex: 0 1 18.75%;
+    margin-inline-end: auto;
+    min-inline-size: 0;
+    min-block-size: var(--bx-space-800);
+    max-block-size: var(--bx-space-1000);
+  }
+
+  .bx-title-slide__logo:empty {
+    display: none;
+  }
+
+  .bx-title-slide__logo img {
+    display: block;
+    max-inline-size: 100%;
+    max-block-size: 100%;
+    inline-size: auto;
+    block-size: auto;
+    object-fit: contain;
+    object-position: left top;
+  }
+
+  .bx-title-slide__meta {
+    margin: 0;
+    padding: 0 var(--bx-space-300) var(--bx-space-300);
+    color: var(--bx-color-text-secondary);
+    font-family: var(--bx-type-body-lg-font-family);
+    font-weight: var(--bx-type-body-lg-font-weight);
+    font-size: var(--bx-type-body-lg-font-size);
+    line-height: var(--bx-type-body-lg-line-height);
+    letter-spacing: var(--bx-type-body-lg-letter-spacing);
+  }
+
+  .bx-title-slide--brand .bx-title-slide__meta {
+    color: var(--bx-color-text-on-brand);
+  }
+
+  @container (min-width: 480px) {
+    .bx-title-slide__top {
+      padding: var(--bx-space-400) var(--bx-space-600) 0;
+    }
+
+    .bx-title-slide__meta {
+      padding: 0 var(--bx-space-600) var(--bx-space-400);
+    }
+  }
+}

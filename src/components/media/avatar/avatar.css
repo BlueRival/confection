@@ -1,0 +1,78 @@
+/* Implements components/avatar/spec.md, spec version 0.1.0. */
+@layer bx.elements {
+  .bx-avatar {
+    --_size: var(--bx-size-control-md);
+
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    inline-size: var(--_size);
+    block-size: var(--_size);
+    overflow: hidden;
+    border: var(--bx-border-width-thin) solid var(--bx-color-border-brand);
+    border-radius: var(--bx-radius-pill);
+    background: var(--bx-color-background-brand-subtle);
+    color: var(--bx-color-text-brand);
+    font-family: var(--bx-type-label-md-font-family);
+    font-weight: var(--bx-type-label-md-font-weight);
+    font-size: var(--bx-type-label-md-font-size);
+    line-height: 1;
+    letter-spacing: var(--bx-type-label-md-letter-spacing);
+    text-transform: uppercase;
+    user-select: none;
+    vertical-align: middle;
+  }
+
+  .bx-avatar--sm {
+    --_size: var(--bx-size-control-sm);
+
+    font-size: var(--bx-type-label-sm-font-size);
+  }
+
+  .bx-avatar--lg {
+    --_size: var(--bx-space-800);
+
+    font-family: var(--bx-type-title-md-font-family);
+    font-weight: var(--bx-type-title-md-font-weight);
+    font-size: var(--bx-type-title-md-font-size);
+  }
+
+  /* An account with no known name shows a person icon on a neutral circle. */
+  .bx-avatar--neutral {
+    border-color: var(--bx-color-border-default);
+    background: var(--bx-color-background-surface-subtle);
+    color: var(--bx-color-text-secondary);
+  }
+
+  /* A palette color. The data-color attribute picks the colors; no attribute keeps the default look. */
+  .bx-avatar[data-color] {
+    border-color: var(--bx-palette-border, var(--bx-color-border-brand));
+    background: var(--bx-palette-background, var(--bx-color-background-brand-subtle));
+    color: var(--bx-palette-foreground, var(--bx-color-text-brand));
+  }
+
+  .bx-avatar__initials {
+    display: block;
+    white-space: nowrap;
+  }
+
+  .bx-avatar__icon {
+    inline-size: 55%;
+    block-size: 55%;
+  }
+
+  /* A picture the consumer supplies. It fills the circle. */
+  .bx-avatar__image {
+    display: block;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: cover;
+  }
+
+  @media (forced-colors: active) {
+    .bx-avatar {
+      border-color: CanvasText;
+    }
+  }
+}

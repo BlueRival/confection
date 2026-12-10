@@ -1,0 +1,52 @@
+/* Implements components/tag/spec.md, spec version 0.1.0. */
+@layer bx.elements {
+  .bx-tag {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--bx-space-050);
+    max-inline-size: 100%;
+    padding: var(--bx-space-025) var(--bx-space-100);
+    border: var(--bx-border-width-thin) solid var(--bx-color-border-default);
+    border-radius: var(--bx-radius-control);
+    background: transparent;
+    color: var(--bx-color-text-primary);
+    font-family: var(--bx-type-label-md-font-family);
+    font-weight: var(--bx-font-weight-medium);
+    font-size: var(--bx-type-label-md-font-size);
+    line-height: var(--bx-type-label-md-line-height);
+    letter-spacing: var(--bx-type-label-md-letter-spacing);
+  }
+
+  .bx-tag--brand {
+    border-color: var(--bx-color-border-brand);
+    background: var(--bx-color-background-brand-subtle);
+    color: var(--bx-color-text-brand);
+  }
+
+  /* A palette color. The data-color attribute picks the colors; no attribute keeps the default look. */
+  .bx-tag[data-color] {
+    border-color: var(--bx-palette-border, var(--bx-color-border-default));
+    background: var(--bx-palette-background, transparent);
+    color: var(--bx-palette-foreground, var(--bx-color-text-primary));
+  }
+
+  .bx-tag__icon {
+    flex: none;
+    inline-size: 1.125em;
+    block-size: 1.125em;
+    color: var(--bx-color-text-secondary);
+  }
+
+  .bx-tag--brand .bx-tag__icon {
+    color: currentColor;
+  }
+
+  .bx-tag[data-color] .bx-tag__icon {
+    color: var(--bx-palette-icon, var(--bx-color-text-secondary));
+  }
+
+  .bx-tag__label {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+}

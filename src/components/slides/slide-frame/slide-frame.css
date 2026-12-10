@@ -1,0 +1,178 @@
+/* Implements components/slide-frame/spec.md, spec version 0.1.0. */
+@layer bx.elements {
+  /* The frame is the container for the slide. It keeps 16:9 as its minimum shape and grows when the content is taller. */
+  .bx-slide-frame {
+    /* A slide is a fixed canvas that does not scroll, so a drawing on it scales to fit. */
+    --drawing-min-inline-size: 0;
+    container-type: inline-size;
+    display: flex;
+    flex-direction: column;
+    inline-size: 100%;
+    min-width: 0;
+    aspect-ratio: 16 / 9;
+    background: var(--bx-color-background-surface);
+    border: var(--bx-border-width-thin) solid var(--bx-color-border-subtle);
+    box-shadow: var(--bx-elevation-2);
+    color: var(--bx-color-text-primary);
+    font-family: var(--bx-type-body-lg-font-family);
+    font-weight: var(--bx-type-body-lg-font-weight);
+    font-size: var(--bx-type-body-lg-font-size);
+    line-height: var(--bx-type-body-lg-line-height);
+    letter-spacing: var(--bx-type-body-lg-letter-spacing);
+  }
+
+  .bx-slide-frame--brand {
+    background: var(--bx-color-background-brand);
+    border-color: transparent;
+    color: var(--bx-color-text-on-brand);
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .bx-slide-frame__header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bx-space-100);
+    flex: none;
+    padding: var(--bx-space-300) var(--bx-space-300) 0;
+  }
+
+  /* The centered header takes the height between the band and the footer and centers its content in it. */
+  .bx-slide-frame__header--centered {
+    flex: 1;
+    justify-content: center;
+    gap: var(--bx-space-150);
+    padding-block: var(--bx-space-300);
+  }
+
+  .bx-slide-frame__title {
+    max-inline-size: 36ch;
+    margin: 0;
+    color: var(--bx-color-text-primary);
+    font-family: var(--bx-type-headline-lg-font-family);
+    font-weight: var(--bx-type-headline-lg-font-weight);
+    font-size: var(--bx-type-headline-lg-size-fluid);
+    line-height: var(--bx-type-headline-lg-line-height);
+    letter-spacing: var(--bx-type-headline-lg-letter-spacing);
+    text-wrap: balance;
+  }
+
+  /* The display sizes are for the title and section slides. */
+  .bx-slide-frame__title--display-md {
+    max-inline-size: 22ch;
+    font-family: var(--bx-type-display-md-font-family);
+    font-weight: var(--bx-type-display-md-font-weight);
+    font-size: var(--bx-type-display-md-size-fluid);
+    line-height: var(--bx-type-display-md-line-height);
+    letter-spacing: var(--bx-type-display-md-letter-spacing);
+  }
+
+  .bx-slide-frame__title--display-sm {
+    max-inline-size: 28ch;
+    font-family: var(--bx-type-display-sm-font-family);
+    font-weight: var(--bx-type-display-sm-font-weight);
+    font-size: var(--bx-type-display-sm-size-fluid);
+    line-height: var(--bx-type-display-sm-line-height);
+    letter-spacing: var(--bx-type-display-sm-letter-spacing);
+  }
+
+  .bx-slide-frame--brand .bx-slide-frame__title,
+  .bx-slide-frame--brand .bx-slide-frame__lead {
+    color: var(--bx-color-text-on-brand);
+  }
+
+  .bx-slide-frame__lead {
+    max-inline-size: 64ch;
+    margin: 0;
+    color: var(--bx-color-text-secondary);
+    font-family: var(--bx-type-title-lg-font-family);
+    font-weight: var(--bx-type-title-lg-font-weight);
+    font-size: var(--bx-type-title-lg-font-size);
+    line-height: var(--bx-type-title-lg-line-height);
+    letter-spacing: var(--bx-type-title-lg-letter-spacing);
+    text-wrap: pretty;
+  }
+
+  .bx-slide-frame__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: var(--bx-space-200);
+    min-width: 0;
+    padding: var(--bx-space-250) var(--bx-space-300);
+  }
+
+  .bx-slide-frame__source {
+    flex: none;
+    padding: 0 var(--bx-space-300);
+  }
+
+  @container (min-width: 480px) {
+    .bx-slide-frame__header {
+      padding: var(--bx-space-400) var(--bx-space-600) 0;
+    }
+
+    .bx-slide-frame__header--centered {
+      padding-block: var(--bx-space-400);
+    }
+
+    .bx-slide-frame__title {
+      font-size: var(--bx-type-headline-lg-font-size);
+    }
+
+    .bx-slide-frame__title--display-md {
+      font-size: var(--bx-type-display-md-font-size);
+    }
+
+    .bx-slide-frame__title--display-sm {
+      font-size: var(--bx-type-display-sm-font-size);
+    }
+
+    .bx-slide-frame__body {
+      padding: var(--bx-space-300) var(--bx-space-600);
+    }
+
+    .bx-slide-frame__source {
+      padding: 0 var(--bx-space-600);
+    }
+  }
+
+  /* On the wide canvas every size steps up one level, so that the slide reads from the back of a room. */
+  @container (min-width: 800px) {
+    .bx-slide-frame__title {
+      font-size: var(--bx-type-display-sm-font-size);
+    }
+
+    .bx-slide-frame__title--display-md {
+      font-size: var(--bx-type-display-lg-font-size);
+    }
+
+    .bx-slide-frame__title--display-sm {
+      font-size: var(--bx-type-display-md-font-size);
+    }
+
+    .bx-slide-frame__lead {
+      font-size: var(--bx-type-headline-sm-font-size);
+    }
+
+    .bx-slide-frame__body {
+      font-size: var(--bx-type-title-md-font-size);
+    }
+  }
+
+  @media print {
+    @page {
+      size: landscape;
+      margin: 0;
+    }
+
+    .bx-slide-frame {
+      border: 0;
+      box-shadow: none;
+      break-after: page;
+      break-inside: avoid;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+  }
+}

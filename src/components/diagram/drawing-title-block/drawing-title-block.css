@@ -1,0 +1,108 @@
+/* Implements components/drawing-title-block/spec.md, spec version 0.1.0. */
+@layer bx.elements {
+  .bx-drawing-title-block {
+    container-type: inline-size;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    border: var(--bx-border-width-thin) solid var(--bx-color-border-default);
+    background: var(--bx-color-background-surface-subtle);
+  }
+
+  .bx-drawing-title-block__header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bx-space-150);
+    padding: var(--bx-space-200) var(--bx-space-300);
+  }
+
+  /* The logo slot holds an img that the consumer supplies. It is empty until the logo is available. */
+  .bx-drawing-title-block__logo {
+    display: flex;
+    align-items: center;
+    min-block-size: var(--bx-size-control-lg);
+  }
+
+  .bx-drawing-title-block__logo img {
+    display: block;
+    block-size: var(--bx-size-control-lg);
+    inline-size: auto;
+  }
+
+  .bx-drawing-title-block__title {
+    margin: 0;
+    color: var(--bx-color-text-primary);
+    font-family: var(--bx-type-title-md-font-family);
+    font-weight: var(--bx-type-title-md-font-weight);
+    font-size: var(--bx-type-title-md-font-size);
+    line-height: var(--bx-type-title-md-line-height);
+    letter-spacing: var(--bx-type-title-md-letter-spacing);
+    overflow-wrap: anywhere;
+  }
+
+  .bx-drawing-title-block__fields {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin: 0;
+    border-block-start: var(--bx-border-width-thin) solid var(--bx-color-border-default);
+  }
+
+  .bx-drawing-title-block__field {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bx-space-025);
+    min-width: 0;
+    padding: var(--bx-space-150) var(--bx-space-300);
+    border-block-end: var(--bx-border-width-thin) solid var(--bx-color-border-default);
+  }
+
+  .bx-drawing-title-block__field-label {
+    margin: 0;
+    color: var(--bx-color-text-secondary);
+    font-family: var(--bx-type-eyebrow-font-family);
+    font-weight: var(--bx-type-eyebrow-font-weight);
+    font-size: var(--bx-type-eyebrow-font-size);
+    line-height: var(--bx-type-eyebrow-line-height);
+    letter-spacing: var(--bx-type-eyebrow-letter-spacing);
+    text-transform: var(--bx-type-eyebrow-text-transform);
+  }
+
+  .bx-drawing-title-block__field-value {
+    margin: 0;
+    color: var(--bx-color-text-primary);
+    font-family: var(--bx-type-label-md-font-family);
+    font-weight: var(--bx-type-label-md-font-weight);
+    font-size: var(--bx-type-label-md-font-size);
+    line-height: var(--bx-type-label-md-line-height);
+    letter-spacing: var(--bx-type-label-md-letter-spacing);
+    font-variant-numeric: tabular-nums;
+    overflow-wrap: anywhere;
+  }
+
+  @container (min-width: 480px) {
+    .bx-drawing-title-block__fields {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  @container (min-width: 800px) {
+    .bx-drawing-title-block__header {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--bx-space-400);
+    }
+
+    .bx-drawing-title-block__fields {
+      grid-template-columns: repeat(6, minmax(0, 1fr));
+    }
+
+    .bx-drawing-title-block__field + .bx-drawing-title-block__field {
+      border-inline-start: var(--bx-border-width-thin) solid var(--bx-color-border-default);
+    }
+
+    .bx-drawing-title-block__field {
+      border-block-end: 0;
+    }
+  }
+}

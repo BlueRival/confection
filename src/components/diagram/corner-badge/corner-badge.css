@@ -1,0 +1,51 @@
+/* Implements components/corner-badge/spec.md, spec version 0.1.0. */
+@layer bx.elements {
+  .bx-corner-badge {
+    color: var(--bx-color-text-primary);
+  }
+
+  .bx-corner-badge__plate {
+    fill: var(--bx-color-background-surface);
+    stroke: var(--bx-color-border-strong);
+    stroke-width: var(--bx-border-width-thin);
+  }
+
+  .bx-corner-badge--new .bx-corner-badge__plate {
+    fill: var(--bx-color-background-brand-subtle);
+    stroke: var(--bx-color-border-brand);
+  }
+
+  .bx-corner-badge--new .bx-corner-badge__text {
+    fill: var(--bx-color-text-brand);
+  }
+
+  .bx-corner-badge--attention .bx-corner-badge__plate {
+    fill: var(--bx-color-background-inverse);
+    stroke: var(--bx-color-background-inverse);
+  }
+
+  .bx-corner-badge--attention .bx-corner-badge__text {
+    fill: var(--bx-color-text-inverse);
+  }
+
+  .bx-corner-badge__text {
+    font-family: var(--bx-type-label-sm-font-family);
+    font-weight: var(--bx-type-label-sm-font-weight);
+    font-size: var(--bx-type-label-sm-font-size);
+    line-height: var(--bx-type-label-sm-line-height);
+    letter-spacing: var(--bx-type-label-sm-letter-spacing);
+    fill: var(--bx-color-text-primary);
+    text-anchor: middle;
+    dominant-baseline: central;
+  }
+
+  /* A drawing keeps a readable size. A narrow figure scrolls it sideways, and a wide figure stops it from growing. */
+  .bx-corner-badge__canvas {
+    display: block;
+    inline-size: 100%;
+    min-inline-size: 40em;
+    max-inline-size: 64em;
+    margin-inline: auto;
+    block-size: auto;
+  }
+}

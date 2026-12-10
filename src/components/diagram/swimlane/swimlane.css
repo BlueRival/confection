@@ -1,0 +1,56 @@
+/* Implements components/swimlane/spec.md, spec version 0.1.0. */
+@layer bx.elements {
+  .bx-swimlane {
+    color: var(--bx-color-text-secondary);
+  }
+
+  .bx-swimlane__band {
+    fill: var(--bx-color-background-surface);
+    stroke: var(--bx-color-border-default);
+    stroke-width: var(--bx-border-width-thin);
+  }
+
+  .bx-swimlane__header {
+    fill: var(--bx-color-background-surface-subtle);
+    stroke: var(--bx-color-border-default);
+    stroke-width: var(--bx-border-width-thin);
+  }
+
+  .bx-swimlane--alternate .bx-swimlane__band {
+    fill: var(--bx-color-background-surface-subtle);
+  }
+
+  .bx-swimlane--alternate .bx-swimlane__header {
+    fill: var(--bx-color-background-surface-sunken);
+  }
+
+  .bx-swimlane__title {
+    font-family: var(--bx-type-label-sm-font-family);
+    font-weight: var(--bx-type-label-sm-font-weight);
+    font-size: var(--bx-type-label-sm-font-size);
+    line-height: var(--bx-type-label-sm-line-height);
+    letter-spacing: var(--bx-type-label-sm-letter-spacing);
+    fill: var(--bx-color-text-primary);
+    text-anchor: middle;
+    dominant-baseline: central;
+  }
+
+  .bx-swimlane__detail {
+    font-family: var(--bx-type-caption-font-family);
+    font-weight: var(--bx-type-caption-font-weight);
+    font-size: var(--bx-type-caption-font-size);
+    line-height: var(--bx-type-caption-line-height);
+    letter-spacing: var(--bx-type-caption-letter-spacing);
+    fill: var(--bx-color-text-secondary);
+    text-anchor: middle;
+    dominant-baseline: central;
+  }
+
+  /* The drawing is wider than a phone. It keeps its size and the figure around it scrolls. */
+  .bx-swimlane__canvas {
+    display: block;
+    inline-size: 100%;
+    min-inline-size: 60em;
+    block-size: auto;
+  }
+}

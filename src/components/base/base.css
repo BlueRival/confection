@@ -1,0 +1,73 @@
+/* Document defaults that every item relies on. Spec: governance/standards/accessibility.md. */
+@layer bx.base {
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  :where(html) {
+    color-scheme: light dark;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+  }
+
+  :where(body) {
+    margin: 0;
+    background: var(--bx-color-background-canvas);
+    color: var(--bx-color-text-primary);
+    font-family: var(--bx-type-body-md-font-family);
+    font-weight: var(--bx-type-body-md-font-weight);
+    font-size: var(--bx-type-body-md-font-size);
+    line-height: var(--bx-type-body-md-line-height);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  :where(h1, h2, h3, h4, h5, h6, p, figure, blockquote, dl, dd, ol, ul) {
+    margin: 0;
+  }
+
+  /* Density: an app sets data-density="compact" on html or on a region, and every control in it is 1 step shorter.
+     Use compact for internal tools with dense data. Public services keep the default. */
+  :where([data-density="compact"]) {
+    --bx-size-control-sm: var(--bx-size-control-compact-sm);
+    --bx-size-control-md: var(--bx-size-control-compact-md);
+    --bx-size-control-lg: var(--bx-size-control-compact-lg);
+  }
+
+  /* A time with its zone, an identifier, and each piece of an email address never break inside themselves: an element of the class bx-whole is on one line. */
+  :where(.bx-whole) {
+    white-space: nowrap;
+  }
+
+  :where(img, svg, video) {
+    display: block;
+    max-width: 100%;
+    height: auto;
+  }
+
+  :where(a) {
+    color: var(--bx-color-text-link);
+    text-underline-offset: 0.2em;
+  }
+
+  :where(a:hover) {
+    color: var(--bx-color-text-link-hover);
+  }
+
+  :where(:focus-visible) {
+    outline: var(--bx-focus-ring-width) solid var(--bx-focus-ring-color);
+    outline-offset: var(--bx-focus-ring-offset);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0s !important;
+      transition-duration: 0s !important;
+    }
+  }
+}

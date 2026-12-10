@@ -1,0 +1,96 @@
+/* Implements components/recommendation-block/spec.md, spec version 0.1.0. */
+@layer bx.elements {
+  .bx-recommendation-block {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bx-space-100);
+    min-width: 0;
+    padding: var(--bx-space-200);
+    border-inline-start: var(--bx-border-width-heavy) solid var(--bx-color-border-brand);
+    break-inside: avoid;
+  }
+
+  /* Single: one recommendation at the end of a section, on a tinted surface. */
+  .bx-recommendation-block--single {
+    background: var(--bx-color-background-brand-subtle);
+    border-start-end-radius: var(--bx-radius-container);
+    border-end-end-radius: var(--bx-radius-container);
+  }
+
+  /* List: 2 or more in a row, with no surface. */
+  .bx-recommendation-block--list {
+    padding-block: var(--bx-space-050);
+  }
+
+  .bx-recommendation-block__eyebrow {
+    color: var(--bx-color-text-brand);
+    font-family: var(--bx-type-eyebrow-font-family);
+    font-weight: var(--bx-type-eyebrow-font-weight);
+    font-size: var(--bx-type-eyebrow-font-size);
+    line-height: var(--bx-type-eyebrow-line-height);
+    letter-spacing: var(--bx-type-eyebrow-letter-spacing);
+    text-transform: var(--bx-type-eyebrow-text-transform);
+  }
+
+  .bx-recommendation-block__action {
+    color: var(--bx-color-text-primary);
+    font-family: var(--bx-type-title-md-font-family);
+    font-weight: var(--bx-type-title-md-font-weight);
+    font-size: var(--bx-type-title-md-font-size);
+    line-height: var(--bx-type-title-md-line-height);
+    letter-spacing: var(--bx-type-title-md-letter-spacing);
+    text-wrap: balance;
+  }
+
+  .bx-recommendation-block__reason {
+    color: var(--bx-color-text-primary);
+    text-wrap: pretty;
+  }
+
+  .bx-recommendation-block__facts {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) minmax(0, 1.4fr);
+    gap: var(--bx-space-100) var(--bx-space-300);
+    margin-block-start: var(--bx-space-050);
+  }
+
+  .bx-recommendation-block__fact {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .bx-recommendation-block__label {
+    color: var(--bx-color-text-secondary);
+    font-family: var(--bx-type-label-sm-font-family);
+    font-weight: var(--bx-type-label-sm-font-weight);
+    font-size: var(--bx-type-label-sm-font-size);
+    line-height: var(--bx-type-label-sm-line-height);
+    letter-spacing: var(--bx-type-label-sm-letter-spacing);
+  }
+
+  .bx-recommendation-block__value {
+    margin: 0;
+    color: var(--bx-color-text-primary);
+  }
+
+  .bx-recommendation-block__reference {
+    color: var(--bx-color-text-secondary);
+    font-family: var(--bx-type-caption-font-family);
+    font-weight: var(--bx-type-caption-font-weight);
+    font-size: var(--bx-type-caption-font-size);
+    line-height: var(--bx-type-caption-line-height);
+    letter-spacing: var(--bx-type-caption-letter-spacing);
+  }
+
+  /* The list holds the blocks of a row. */
+  .bx-recommendation-block__list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bx-space-300);
+    min-width: 0;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+}

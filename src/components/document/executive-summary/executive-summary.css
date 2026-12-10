@@ -1,0 +1,67 @@
+/* Implements layouts/executive-summary/spec.md, spec version 0.1.0. */
+@layer bx.elements {
+  /* The summary fills one page. The meta line sits at the bottom of the text area. */
+  .bx-executive-summary {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: var(--bx-space-300);
+    min-width: 0;
+  }
+
+  .bx-executive-summary__heading {
+    padding-block-end: var(--bx-space-100);
+    border-block-end: var(--bx-border-width-thin) solid var(--bx-color-border-default);
+    color: var(--bx-color-text-primary);
+    font-family: var(--bx-type-headline-md-font-family);
+    font-weight: var(--bx-type-headline-md-font-weight);
+    font-size: var(--bx-type-headline-md-font-size);
+    line-height: var(--bx-type-headline-md-line-height);
+    letter-spacing: var(--bx-type-headline-md-letter-spacing);
+  }
+
+  .bx-executive-summary__conclusion {
+    color: var(--bx-color-text-primary);
+    font-family: var(--bx-type-body-lg-font-family);
+    font-weight: var(--bx-type-body-lg-font-weight);
+    font-size: var(--bx-type-body-lg-font-size);
+    line-height: var(--bx-type-body-lg-line-height);
+    letter-spacing: var(--bx-type-body-lg-letter-spacing);
+    text-wrap: pretty;
+  }
+
+  .bx-executive-summary__figures {
+    min-width: 0;
+  }
+
+  .bx-executive-summary__points {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bx-space-100);
+    margin: 0;
+    padding-inline-start: var(--bx-space-300);
+    list-style-type: square;
+  }
+
+  .bx-executive-summary__point::marker {
+    color: var(--bx-color-text-brand);
+    font-size: 1.25em;
+  }
+
+  .bx-executive-summary__decision,
+  .bx-executive-summary__callout {
+    min-width: 0;
+  }
+
+  .bx-executive-summary__meta {
+    margin-block-start: auto;
+    padding-block-start: var(--bx-space-100);
+    border-block-start: var(--bx-border-width-thin) solid var(--bx-color-border-subtle);
+    color: var(--bx-color-text-secondary);
+    font-family: var(--bx-type-caption-font-family);
+    font-weight: var(--bx-type-caption-font-weight);
+    font-size: var(--bx-type-caption-font-size);
+    line-height: var(--bx-type-caption-line-height);
+    letter-spacing: var(--bx-type-caption-letter-spacing);
+  }
+}

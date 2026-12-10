@@ -1,0 +1,40 @@
+/* Implements components/paragraph/spec.md, spec version 0.1.0. */
+@layer bx.elements {
+  .bx-paragraph + .bx-paragraph {
+    margin-block-start: var(--bx-space-200);
+  }
+
+  .bx-paragraph a {
+    color: var(--bx-color-text-link);
+    text-decoration-thickness: 0.07em;
+    text-underline-offset: 0.2em;
+  }
+
+  .bx-paragraph a:visited {
+    color: var(--bx-color-text-link-visited);
+  }
+
+  .bx-paragraph a:hover {
+    color: var(--bx-color-text-link-hover);
+    text-decoration-thickness: 0.14em;
+  }
+
+  .bx-paragraph code {
+    padding: 0.1em var(--bx-space-050);
+    border: var(--bx-border-width-thin) solid var(--bx-color-border-subtle);
+    border-radius: var(--bx-radius-sm);
+    background: var(--bx-color-background-surface-subtle);
+    color: var(--bx-color-text-primary);
+    font-family: var(--bx-type-code-md-font-family);
+    font-weight: var(--bx-type-code-md-font-weight);
+    font-size: var(--bx-type-code-md-font-size);
+    letter-spacing: var(--bx-type-code-md-letter-spacing);
+    overflow-wrap: anywhere;
+    box-decoration-break: clone;
+  }
+
+  .bx-paragraph strong {
+    color: var(--bx-color-text-primary);
+    font-weight: var(--bx-font-weight-semibold);
+  }
+}

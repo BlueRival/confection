@@ -1,0 +1,31 @@
+/* Implements components/horizontal-bar-chart/spec.md, spec version 0.1.0. */
+@layer bx.elements {
+  .bx-horizontal-bar-chart__bar {
+    fill: var(--bx-color-dataviz-categorical-1);
+    transition: opacity var(--bx-motion-duration-fast) var(--bx-motion-easing-standard);
+  }
+
+  .bx-horizontal-bar-chart__bar--s2 { fill: var(--bx-color-dataviz-categorical-2); }
+  .bx-horizontal-bar-chart__bar--s3 { fill: var(--bx-color-dataviz-categorical-3); }
+  .bx-horizontal-bar-chart__bar--s4 { fill: var(--bx-color-dataviz-categorical-4); }
+  .bx-horizontal-bar-chart__bar--s5 { fill: var(--bx-color-dataviz-categorical-5); }
+  .bx-horizontal-bar-chart__bar--s6 { fill: var(--bx-color-dataviz-categorical-6); }
+  .bx-horizontal-bar-chart__bar--s7 { fill: var(--bx-color-dataviz-categorical-7); }
+  .bx-horizontal-bar-chart__bar--s8 { fill: var(--bx-color-dataviz-categorical-8); }
+
+  .bx-horizontal-bar-chart__bar--active {
+    opacity: 0.8;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bx-horizontal-bar-chart__bar {
+      transition: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .bx-horizontal-bar-chart__bar {
+      fill: CanvasText;
+    }
+  }
+}

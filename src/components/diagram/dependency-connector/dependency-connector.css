@@ -1,0 +1,33 @@
+/* Implements components/dependency-connector/spec.md, spec version 0.1.0. */
+@layer bx.elements {
+  .bx-dependency-connector {
+    fill: none;
+  }
+
+  .bx-dependency-connector__line {
+    fill: none;
+    stroke: var(--bx-color-text-secondary);
+    stroke-width: var(--bx-border-width-thick);
+    stroke-linejoin: round;
+    stroke-linecap: round;
+    stroke-dasharray: 0 6;
+  }
+
+  .bx-dependency-connector__arrowhead {
+    fill: none;
+    stroke: var(--bx-color-text-secondary);
+    stroke-width: 1.5;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  /* A drawing keeps a readable size. A narrow figure scrolls it sideways, and a wide figure stops it from growing. */
+  .bx-dependency-connector__canvas {
+    display: block;
+    inline-size: 100%;
+    min-inline-size: 40em;
+    max-inline-size: 64em;
+    margin-inline: auto;
+    block-size: auto;
+  }
+}

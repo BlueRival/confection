@@ -1,0 +1,39 @@
+/* Implements layouts/table-slide/spec.md, spec version 0.1.0. */
+@layer bx.elements {
+  /* The table sets its own type size, so the slide sizes are restated here. This file sorts after the table file. */
+  .bx-table-slide__table {
+    font-size: var(--bx-type-body-lg-font-size);
+    line-height: var(--bx-type-body-lg-line-height);
+  }
+
+  /* The focus row is the row the title discusses. It has a heavier border and the word Focus in its first cell. */
+  .bx-table-slide__row--focus {
+    background: var(--bx-color-background-brand-subtle);
+    outline: var(--bx-border-width-thick) solid var(--bx-color-border-brand);
+    outline-offset: calc(-1 * var(--bx-border-width-thick));
+  }
+
+  .bx-table-slide__focus-tag {
+    margin-inline-end: var(--bx-space-100);
+    padding: var(--bx-space-025) var(--bx-space-100);
+    background: var(--bx-color-background-brand);
+    border-radius: var(--bx-radius-sm);
+    color: var(--bx-color-text-on-brand);
+    font-family: var(--bx-type-label-md-font-family);
+    font-weight: var(--bx-type-label-md-font-weight);
+    font-size: var(--bx-type-label-md-font-size);
+    line-height: var(--bx-type-label-md-line-height);
+    letter-spacing: var(--bx-type-label-md-letter-spacing);
+  }
+
+  .bx-table-slide__note {
+    margin: auto 0 0;
+    text-wrap: pretty;
+  }
+
+  @container (min-width: 800px) {
+    .bx-table-slide__table {
+      font-size: var(--bx-type-title-md-font-size);
+    }
+  }
+}

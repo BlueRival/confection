@@ -1,0 +1,19 @@
+/* Implements components/section-number/spec.md, spec version 0.1.0. */
+@layer bx.elements {
+  /* The number takes the family and size of the heading or clause that holds it. */
+  .bx-section-number {
+    margin-inline-end: 0.4em;
+    color: var(--bx-color-text-brand);
+    font-family: inherit;
+    font-size: inherit;
+    font-weight: var(--bx-font-weight-semibold);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  /* The aligned variant gives every number the same width, so titles start at one edge. */
+  .bx-section-number--aligned {
+    display: inline-block;
+    min-inline-size: 3ch;
+  }
+}

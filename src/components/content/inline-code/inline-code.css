@@ -1,0 +1,17 @@
+/* Implements components/inline-code/spec.md, spec version 0.1.0. */
+@layer bx.elements {
+  .bx-inline-code {
+    padding: 0.1em var(--bx-space-050);
+    background: var(--bx-color-background-surface-subtle);
+    border: var(--bx-border-width-thin) solid var(--bx-color-border-subtle);
+    border-radius: var(--bx-radius-sm);
+    color: var(--bx-color-text-primary);
+    font-family: var(--bx-type-code-md-font-family);
+    font-weight: var(--bx-type-code-md-font-weight);
+    font-size: var(--bx-type-code-md-font-size);
+    letter-spacing: var(--bx-type-code-md-letter-spacing);
+    overflow-wrap: anywhere;
+    box-decoration-break: clone;
+    -webkit-box-decoration-break: clone;
+  }
+}

@@ -1,0 +1,55 @@
+/* Implements components/address-block/spec.md, spec version 0.1.0. */
+@layer bx.elements {
+  .bx-address-block {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    margin: 0;
+    color: var(--bx-color-text-primary);
+    font-style: normal;
+    font-family: var(--bx-type-body-md-font-family);
+    font-weight: var(--bx-type-body-md-font-weight);
+    font-size: var(--bx-type-body-md-font-size);
+    line-height: var(--bx-type-body-md-line-height);
+    letter-spacing: var(--bx-type-body-md-letter-spacing);
+    break-inside: avoid;
+  }
+
+  .bx-address-block__label {
+    margin: 0 0 var(--bx-space-050);
+    color: var(--bx-color-text-secondary);
+    font-family: var(--bx-type-label-md-font-family);
+    font-weight: var(--bx-type-label-md-font-weight);
+    font-size: var(--bx-type-label-md-font-size);
+    line-height: var(--bx-type-label-md-line-height);
+    letter-spacing: var(--bx-type-label-md-letter-spacing);
+  }
+
+  .bx-address-block__name,
+  .bx-address-block__line {
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+
+  /* The window variant is 252 pt wide and 4 lines tall, which fits the window of a #10 double-window envelope. */
+  .bx-address-block--window {
+    inline-size: 100%;
+    max-inline-size: 36ch;
+    min-block-size: 6em;
+  }
+
+  /* The compact variant is for the sender in a letterhead and for contact details in a footer. */
+  .bx-address-block--compact {
+    color: var(--bx-color-text-secondary);
+    font-family: var(--bx-type-caption-font-family);
+    font-weight: var(--bx-type-caption-font-weight);
+    font-size: var(--bx-type-caption-font-size);
+    line-height: var(--bx-type-caption-line-height);
+    letter-spacing: var(--bx-type-caption-letter-spacing);
+  }
+
+  .bx-address-block--compact .bx-address-block__name {
+    color: var(--bx-color-text-primary);
+    font-weight: var(--bx-font-weight-semibold);
+  }
+}

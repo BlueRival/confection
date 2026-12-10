@@ -1,0 +1,153 @@
+/* Implements layouts/policy-document/spec.md, spec version 0.1.0. */
+@layer bx.elements {
+  /* Numbers come from the list counters of nested ordered lists. A page that continues the policy starts its list of
+     sections at the next number, so section and clause numbers continue from page to page. */
+  .bx-policy-document__sections {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bx-space-300);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* Page 1 starts the logo 30 pt from the top, 4.902 percent of the sheet width. */
+  .bx-policy-document__body {
+    gap: var(--bx-space-200);
+  }
+
+  .bx-policy-document__body--first {
+    padding-block-start: 4.902%;
+  }
+
+  .bx-policy-document__logo {
+    flex: none;
+    inline-size: 34.6154%;
+    aspect-ratio: 3 / 1;
+    position: relative;
+  }
+
+  /* The image fills the slot and is placed inside it, so a square logo cannot make the slot taller than 3 to 1. */
+  .bx-policy-document__logo img {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    object-fit: contain;
+    object-position: left center;
+  }
+
+  .bx-policy-document__logo:empty {
+    border: var(--bx-border-width-thin) dashed var(--bx-color-border-default);
+  }
+
+  .bx-policy-document__title-block {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bx-space-150);
+    margin-block-start: var(--bx-space-300);
+  }
+
+  .bx-policy-document__eyebrow {
+    color: var(--bx-color-text-brand);
+    font-family: var(--bx-type-eyebrow-font-family);
+    font-weight: var(--bx-type-eyebrow-font-weight);
+    font-size: var(--bx-type-eyebrow-font-size);
+    line-height: var(--bx-type-eyebrow-line-height);
+    letter-spacing: var(--bx-type-eyebrow-letter-spacing);
+    text-transform: var(--bx-type-eyebrow-text-transform);
+  }
+
+  .bx-policy-document__title {
+    color: var(--bx-color-text-primary);
+    font-family: var(--bx-type-headline-lg-font-family);
+    font-weight: var(--bx-type-headline-lg-font-weight);
+    font-size: var(--bx-type-headline-lg-font-size);
+    line-height: var(--bx-type-headline-lg-line-height);
+    letter-spacing: var(--bx-type-headline-lg-letter-spacing);
+    text-wrap: balance;
+  }
+
+  .bx-policy-document__control-facts {
+    min-width: 0;
+  }
+
+  /* A section. Its number comes from a counter and is drawn before the heading. */
+  /* A section stays a list item so that it counts. */
+  .bx-policy-document__section {
+    display: list-item;
+    min-width: 0;
+  }
+
+  .bx-policy-document__heading {
+    display: flex;
+    gap: var(--bx-space-150);
+    color: var(--bx-color-text-primary);
+    font-family: var(--bx-type-headline-md-font-family);
+    font-weight: var(--bx-type-headline-md-font-weight);
+    font-size: var(--bx-type-headline-md-font-size);
+    line-height: var(--bx-type-headline-md-line-height);
+    letter-spacing: var(--bx-type-headline-md-letter-spacing);
+    margin-block-end: var(--bx-space-150);
+    break-after: avoid;
+  }
+
+  .bx-policy-document__heading::before {
+    content: counter(list-item);
+    flex: none;
+    min-inline-size: var(--bx-space-600);
+    color: var(--bx-color-text-brand);
+  }
+
+  .bx-policy-document__clauses {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bx-space-150);
+    margin: 0;
+    padding: 0 0 0 var(--bx-space-600);
+    list-style: none;
+  }
+
+  /* A clause has a hanging indent: the number at 36 pt and the text at 72 pt from the start of the section. */
+  .bx-policy-document__clause {
+    position: relative;
+    padding-inline-start: var(--bx-space-600);
+    break-inside: avoid;
+  }
+
+  .bx-policy-document__clause::before {
+    content: counters(list-item, ".");
+    position: absolute;
+    inset-inline-start: 0;
+    color: var(--bx-color-text-brand);
+    font-weight: var(--bx-font-weight-semibold);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .bx-policy-document__subclauses {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bx-space-100);
+    margin: var(--bx-space-100) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .bx-policy-document__subclause {
+    position: relative;
+    padding-inline-start: var(--bx-space-600);
+  }
+
+  .bx-policy-document__subclause::before {
+    content: counters(list-item, ".");
+    position: absolute;
+    inset-inline-start: 0;
+    color: var(--bx-color-text-brand);
+    font-weight: var(--bx-font-weight-semibold);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .bx-policy-document__term {
+    font-weight: var(--bx-font-weight-semibold);
+  }
+}

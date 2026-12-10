@@ -15,6 +15,7 @@ import { IconName } from "./shared/icon-paths";
 import { DateDisabled } from "./components/inputs/calendar/calendar.types";
 import { CollectionCard, SortOption } from "./components/data-display/card-collection/card-collection.types";
 import { CheckboxGroupOption } from "./components/inputs/checkbox-group/checkbox-group.types";
+import { ColumnAnnotation } from "./components/data-visualization/column-chart/column-chart.types";
 import { ChooserColumn } from "./components/data-display/column-chooser/column-chooser.types";
 import { ComboEntry, ComboFilter } from "./components/inputs/combobox/combobox.types";
 import { DropdownMenuItem } from "./components/navigation/dropdown-menu/dropdown-menu.types";
@@ -24,6 +25,7 @@ import { ErrorCalloutEntry } from "./components/callouts/error-callout/error-cal
 import { MenuItem } from "./components/actions/split-button/split-button.types";
 import { ExportFormat } from "./components/actions/export-button/export-button.types";
 import { AppliedFilter } from "./components/inputs/filtering-and-search/filtering-and-search.types";
+import { GaugeBand } from "./components/data-visualization/gauge/gauge.types";
 import { InPageItem } from "./components/navigation/in-page-navigation/in-page-navigation.types";
 import { AffectedService, IncidentUpdate } from "./components/status/incident-communication/incident-communication.types";
 import { KeyValueRow } from "./components/content/key-value-list/key-value-list.types";
@@ -32,10 +34,12 @@ import { Language } from "./components/navigation/language-selector/language-sel
 import { LineAnnotation, LineSeries } from "./components/data-visualization/line-chart/line-chart.types";
 import { LinkListLink } from "./components/content/link-list/link-list.types";
 import { Politeness } from "./components/feedback/live-region-announcer/live-region-announcer.types";
+import { MatrixLine, MatrixStatus } from "./components/data-visualization/matrix-grid/matrix-grid.types";
 import { StepError } from "./components/page/multi-step-form/multi-step-form.types";
 import { TourStep } from "./components/overlays/onboarding-tour/onboarding-tour.types";
 import { PrimaryNavigationItem } from "./components/navigation/primary-navigation/primary-navigation.types";
 import { ProcessListStep } from "./components/content/process-list/process-list.types";
+import { RadarSeries } from "./components/data-visualization/radar-chart/radar-chart.types";
 import { RadioOption } from "./components/inputs/radio-group/radio-group";
 import { RankedBarItem } from "./components/data-display/ranked-bar-list/ranked-bar-list.types";
 import { ReviewCheck } from "./components/inputs/review-decision/review-decision.types";
@@ -58,6 +62,7 @@ export { IconName } from "./shared/icon-paths";
 export { DateDisabled } from "./components/inputs/calendar/calendar.types";
 export { CollectionCard, SortOption } from "./components/data-display/card-collection/card-collection.types";
 export { CheckboxGroupOption } from "./components/inputs/checkbox-group/checkbox-group.types";
+export { ColumnAnnotation } from "./components/data-visualization/column-chart/column-chart.types";
 export { ChooserColumn } from "./components/data-display/column-chooser/column-chooser.types";
 export { ComboEntry, ComboFilter } from "./components/inputs/combobox/combobox.types";
 export { DropdownMenuItem } from "./components/navigation/dropdown-menu/dropdown-menu.types";
@@ -67,6 +72,7 @@ export { ErrorCalloutEntry } from "./components/callouts/error-callout/error-cal
 export { MenuItem } from "./components/actions/split-button/split-button.types";
 export { ExportFormat } from "./components/actions/export-button/export-button.types";
 export { AppliedFilter } from "./components/inputs/filtering-and-search/filtering-and-search.types";
+export { GaugeBand } from "./components/data-visualization/gauge/gauge.types";
 export { InPageItem } from "./components/navigation/in-page-navigation/in-page-navigation.types";
 export { AffectedService, IncidentUpdate } from "./components/status/incident-communication/incident-communication.types";
 export { KeyValueRow } from "./components/content/key-value-list/key-value-list.types";
@@ -75,10 +81,12 @@ export { Language } from "./components/navigation/language-selector/language-sel
 export { LineAnnotation, LineSeries } from "./components/data-visualization/line-chart/line-chart.types";
 export { LinkListLink } from "./components/content/link-list/link-list.types";
 export { Politeness } from "./components/feedback/live-region-announcer/live-region-announcer.types";
+export { MatrixLine, MatrixStatus } from "./components/data-visualization/matrix-grid/matrix-grid.types";
 export { StepError } from "./components/page/multi-step-form/multi-step-form.types";
 export { TourStep } from "./components/overlays/onboarding-tour/onboarding-tour.types";
 export { PrimaryNavigationItem } from "./components/navigation/primary-navigation/primary-navigation.types";
 export { ProcessListStep } from "./components/content/process-list/process-list.types";
+export { RadarSeries } from "./components/data-visualization/radar-chart/radar-chart.types";
 export { RadioOption } from "./components/inputs/radio-group/radio-group";
 export { RankedBarItem } from "./components/data-display/ranked-bar-list/ranked-bar-list.types";
 export { ReviewCheck } from "./components/inputs/review-decision/review-decision.types";
@@ -1166,6 +1174,83 @@ export namespace Components {
         "syntax": string;
     }
     /**
+     * A chart that shows one value for each date or period as vertical columns. It holds many columns, such as 30 days.
+     * `references` is [{ value, label, variant }] and draws a reference line for each. `annotations` is [{ label, text }] and
+     * labels the column whose data label equals `label`.
+     * @fires bx-point-focus - When a column becomes the active reading, by pointer or keyboard. detail: { index, label, value }.
+     */
+    interface BxColumnChart {
+        /**
+          * Notes to place on the chart, each at a data point.
+          * @default []
+         */
+        "annotations": ColumnAnnotation[];
+        /**
+          * The name of the category column in the table of the data.
+          * @default 'Date'
+         */
+        "categoryLabel": string;
+        /**
+          * The categorical color of the columns, from 1 to 8.
+          * @default 1
+         */
+        "color": number;
+        /**
+          * The data to draw, as a list of rows.
+          * @default []
+         */
+        "data": ChartRow[];
+        /**
+          * How a value is written: as a number, a percent, or an amount of money.
+          * @default 'number'
+         */
+        "format": string;
+        /**
+          * Leaves out the table of the data under the chart.
+          * @default false
+         */
+        "hideTable": boolean;
+        /**
+          * The accessible name of the item, read by a screen reader.
+          * @default ''
+         */
+        "label": string;
+        /**
+          * Reference lines to draw across the chart, each with a value and a label.
+          * @default []
+         */
+        "references": ChartReference[];
+        /**
+          * The height of the chart: sm, md, or lg.
+          * @default 'md'
+         */
+        "size": string;
+        /**
+          * Sets the flag of this component. `skeleton(true)` is this component alone, with the parts it draws itself. `skeleton(true, { cascade: true })` is also every component placed inside it. `skeleton(false, { cascade: true })` says this component and what is placed inside it are loaded, whatever is above. `skeleton(false)` removes the flag of this component, and it follows what is above again.
+         */
+        "skeleton": (on: boolean, options?: { cascade?: boolean; }) => Promise<void>;
+        /**
+          * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
+          * @default false
+         */
+        "skeletonActive": boolean;
+        /**
+          * One sentence that says what the content shows.
+          * @default ''
+         */
+        "summary": string;
+        /**
+          * The unit written after a value.
+          * @default ''
+         */
+        "unit": string;
+        /**
+          * The name of the value column in the table of the data.
+          * @default 'Value'
+         */
+        "valueLabel": string;
+    }
+    /**
      * A button that opens a list of checkboxes that show and hide the columns of a data table. It does not change the
      * table: the page passes the visible columns to the table's `columns`.
      * `columns` is an array of `{ key, label, locked }`. `hidden` is the array of hidden column keys.
@@ -2166,6 +2251,82 @@ export namespace Components {
         "summary": string;
     }
     /**
+     * A chart that compares a change across categories as horizontal bars that run right (increase) or left (decrease) from
+     * a zero line. `data` is [{ label, value }].
+     * @fires bx-point-focus - When a bar becomes the active reading, by pointer or keyboard. detail: { index, label, value }.
+     */
+    interface BxDivergingBarChart {
+        /**
+          * The name of the category column in the table of the data.
+          * @default 'Category'
+         */
+        "categoryLabel": string;
+        /**
+          * The data to draw, as a list of rows.
+          * @default []
+         */
+        "data": ChartRow[];
+        /**
+          * How a value is written: as a number, a percent, or an amount of money.
+          * @default 'percent'
+         */
+        "format": string;
+        /**
+          * Leaves out the table of the data under the chart.
+          * @default false
+         */
+        "hideTable": boolean;
+        /**
+          * The accessible name of the item, read by a screen reader.
+          * @default ''
+         */
+        "label": string;
+        /**
+          * The name of the bars below zero.
+          * @default 'Decrease'
+         */
+        "negativeLabel": string;
+        /**
+          * The name of the bars above zero.
+          * @default 'Increase'
+         */
+        "positiveLabel": string;
+        /**
+          * The height of the chart: sm, md, or lg.
+          * @default 'md'
+         */
+        "size": string;
+        /**
+          * Sets the flag of this component. `skeleton(true)` is this component alone, with the parts it draws itself. `skeleton(true, { cascade: true })` is also every component placed inside it. `skeleton(false, { cascade: true })` says this component and what is placed inside it are loaded, whatever is above. `skeleton(false)` removes the flag of this component, and it follows what is above again.
+         */
+        "skeleton": (on: boolean, options?: { cascade?: boolean; }) => Promise<void>;
+        /**
+          * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
+          * @default false
+         */
+        "skeletonActive": boolean;
+        /**
+          * The order of the bars: value (largest increase first) or none (the order of the data).
+          * @default 'value'
+         */
+        "sort": string;
+        /**
+          * One sentence that says what the content shows.
+          * @default ''
+         */
+        "summary": string;
+        /**
+          * The unit written after a value.
+          * @default ''
+         */
+        "unit": string;
+        /**
+          * The name of the value column in the table of the data.
+          * @default 'Change'
+         */
+        "valueLabel": string;
+    }
+    /**
      * A draft marker states that a page, a document, or a slide is not approved. The label and the detail are
      * attributes. The `variant` attribute is `label` (inline), `banner` (the full width of its container), or `lg`
      * (larger type for a cover).
@@ -2976,6 +3137,233 @@ export namespace Components {
         "time": string;
     }
     /**
+     * A semicircular dial that shows one value against ranges. `value` is the number, `min` and `max` set the ends of the
+     * dial, and `bands` is [{ from, to, label, tone }] where `tone` is good, caution, bad, or neutral. The bands should cover
+     * the whole range from `min` to `max`.
+     * @fires bx-point-focus - When the value or a band becomes the active reading, by pointer or keyboard. detail: { index, label, value }.
+     */
+    interface BxGauge {
+        /**
+          * The named ranges of the dial, each with a start, an end, a label, and a tone.
+          * @default []
+         */
+        "bands": GaugeBand[];
+        /**
+          * The data to draw, as a list of rows.
+          * @default []
+         */
+        "data": ChartRow[];
+        /**
+          * How a value is written: as a number, a percent, or an amount of money.
+          * @default 'number'
+         */
+        "format": string;
+        /**
+          * Leaves out the table of the data under the chart.
+          * @default false
+         */
+        "hideTable": boolean;
+        /**
+          * The accessible name of the item, read by a screen reader.
+          * @default ''
+         */
+        "label": string;
+        /**
+          * The highest value, the end of the dial.
+          * @default 100
+         */
+        "max": number;
+        /**
+          * The lowest value, the start of the dial.
+          * @default 0
+         */
+        "min": number;
+        /**
+          * The height of the chart: sm, md, or lg.
+          * @default 'md'
+         */
+        "size": string;
+        /**
+          * Sets the flag of this component. `skeleton(true)` is this component alone, with the parts it draws itself. `skeleton(true, { cascade: true })` is also every component placed inside it. `skeleton(false, { cascade: true })` says this component and what is placed inside it are loaded, whatever is above. `skeleton(false)` removes the flag of this component, and it follows what is above again.
+         */
+        "skeleton": (on: boolean, options?: { cascade?: boolean; }) => Promise<void>;
+        /**
+          * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
+          * @default false
+         */
+        "skeletonActive": boolean;
+        /**
+          * One sentence that says what the content shows.
+          * @default ''
+         */
+        "summary": string;
+        /**
+          * The unit written after a value.
+          * @default ''
+         */
+        "unit": string;
+        /**
+          * The number the dial shows, between the lowest and the highest value.
+          * @default 0
+         */
+        "value": number;
+    }
+    /**
+     * A chart that shows how many values fall into each range. `data` is an array of numbers. The chart picks clean bin
+     * edges, or uses `bin-width` or `bin-count`. `format` and `unit` describe the measured values, and the vertical axis
+     * counts them.
+     * @fires bx-point-focus - When a bin becomes the active reading, by pointer or keyboard. detail: { index, from, to, count }.
+     */
+    interface BxHistogram {
+        /**
+          * The number of bins. 0 lets the chart choose.
+          * @default 0
+         */
+        "binCount": number;
+        /**
+          * The width of a bin, in the unit of the data. 0 lets the chart choose.
+          * @default 0
+         */
+        "binWidth": number;
+        /**
+          * The categorical color of the bars, from 1 to 8.
+          * @default 1
+         */
+        "color": number;
+        /**
+          * The name of the count column in the table of the data.
+          * @default 'Count'
+         */
+        "countLabel": string;
+        /**
+          * The data to draw, as a list of rows.
+          * @default []
+         */
+        "data": ChartRow[];
+        /**
+          * How a value is written: as a number, a percent, or an amount of money.
+          * @default 'number'
+         */
+        "format": string;
+        /**
+          * Leaves out the table of the data under the chart.
+          * @default false
+         */
+        "hideTable": boolean;
+        /**
+          * The accessible name of the item, read by a screen reader.
+          * @default ''
+         */
+        "label": string;
+        /**
+          * The highest value, the end of the last bin. Left out, the highest value of the data.
+         */
+        "max"?: number;
+        /**
+          * The lowest value, the start of the first bin. Left out, the lowest value of the data.
+         */
+        "min"?: number;
+        /**
+          * The name of the range column in the table of the data.
+          * @default 'Range'
+         */
+        "rangeLabel": string;
+        /**
+          * The height of the chart: sm, md, or lg.
+          * @default 'md'
+         */
+        "size": string;
+        /**
+          * Sets the flag of this component. `skeleton(true)` is this component alone, with the parts it draws itself. `skeleton(true, { cascade: true })` is also every component placed inside it. `skeleton(false, { cascade: true })` says this component and what is placed inside it are loaded, whatever is above. `skeleton(false)` removes the flag of this component, and it follows what is above again.
+         */
+        "skeleton": (on: boolean, options?: { cascade?: boolean; }) => Promise<void>;
+        /**
+          * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
+          * @default false
+         */
+        "skeletonActive": boolean;
+        /**
+          * One sentence that says what the content shows.
+          * @default ''
+         */
+        "summary": string;
+        /**
+          * The unit written after a value.
+          * @default ''
+         */
+        "unit": string;
+    }
+    /**
+     * A chart that compares one value across categories as horizontal bars, with the category names at the left.
+     * @fires bx-point-focus - When a bar becomes the active reading, by pointer or keyboard. detail: { index, label, value }.
+     */
+    interface BxHorizontalBarChart {
+        /**
+          * The name of the category column in the table of the data.
+          * @default 'Category'
+         */
+        "categoryLabel": string;
+        /**
+          * The categorical color of the bars, from 1 to 8.
+          * @default 1
+         */
+        "color": number;
+        /**
+          * The data to draw, as a list of rows.
+          * @default []
+         */
+        "data": ChartRow[];
+        /**
+          * How a value is written: as a number, a percent, or an amount of money.
+          * @default 'number'
+         */
+        "format": string;
+        /**
+          * Leaves out the table of the data under the chart.
+          * @default false
+         */
+        "hideTable": boolean;
+        /**
+          * The accessible name of the item, read by a screen reader.
+          * @default ''
+         */
+        "label": string;
+        /**
+          * The height of the chart: sm, md, or lg.
+          * @default 'md'
+         */
+        "size": string;
+        /**
+          * Sets the flag of this component. `skeleton(true)` is this component alone, with the parts it draws itself. `skeleton(true, { cascade: true })` is also every component placed inside it. `skeleton(false, { cascade: true })` says this component and what is placed inside it are loaded, whatever is above. `skeleton(false)` removes the flag of this component, and it follows what is above again.
+         */
+        "skeleton": (on: boolean, options?: { cascade?: boolean; }) => Promise<void>;
+        /**
+          * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
+          * @default false
+         */
+        "skeletonActive": boolean;
+        /**
+          * The order of the bars: value (largest first) or none (the order of the data).
+          * @default 'value'
+         */
+        "sort": string;
+        /**
+          * One sentence that says what the content shows.
+          * @default ''
+         */
+        "summary": string;
+        /**
+          * The unit written after a value.
+          * @default ''
+         */
+        "unit": string;
+        /**
+          * The name of the value column in the table of the data.
+          * @default 'Value'
+         */
+        "valueLabel": string;
+    }
+    /**
      * A button that shows only an icon. It needs a `label`: the label is the accessible name and the text of the tooltip
      * that shows on hover and keyboard focus. With `toggle` it keeps an on and off state in `pressed`. With `href` it
      * renders a link that looks like a button.
@@ -3758,6 +4146,89 @@ export namespace Components {
         "shape": string;
     }
     /**
+     * A grid of rows and columns with a symbol and a status name in each cell, such as the state of each compliance control
+     * in each project. `rows` and `columns` are [{ key, label }]. `data` is [{ row, column, status, note }] by key.
+     * `statuses` is [{ key, label, short, tone, shape }]; the default is Implemented, Partly implemented, Not implemented,
+     * and Not applicable. Each status has a color and its own shape, and the cell shows its name when the column is wide enough.
+     * @fires bx-point-focus - When a cell becomes the active reading, by pointer or keyboard. detail: { index, row, column, status, note }.
+     */
+    interface BxMatrixGrid {
+        /**
+          * The columns to show, as a list of { key, label }.
+          * @default []
+         */
+        "columns": MatrixLine[];
+        /**
+          * The data to draw, as a list of rows.
+          * @default []
+         */
+        "data": ChartRow[];
+        /**
+          * The heading shown when there is nothing to show.
+          * @default 'Nothing to compare yet'
+         */
+        "emptyHeading": string;
+        /**
+          * The text shown when there is nothing to show.
+          * @default ''
+         */
+        "emptyText": string;
+        /**
+          * How a value is written: as a number, a percent, or an amount of money.
+          * @default 'number'
+         */
+        "format": string;
+        /**
+          * Leaves out the table of the data under the chart.
+          * @default false
+         */
+        "hideTable": boolean;
+        /**
+          * The accessible name of the item, read by a screen reader.
+          * @default ''
+         */
+        "label": string;
+        /**
+          * The name of the row column in the table of the data.
+          * @default 'Row'
+         */
+        "rowLabel": string;
+        /**
+          * The rows to show, as a list of { key, label }.
+          * @default []
+         */
+        "rows": MatrixLine[];
+        /**
+          * The height of the chart: sm, md, or lg.
+          * @default 'md'
+         */
+        "size": string;
+        /**
+          * Sets the flag of this component. `skeleton(true)` is this component alone, with the parts it draws itself. `skeleton(true, { cascade: true })` is also every component placed inside it. `skeleton(false, { cascade: true })` says this component and what is placed inside it are loaded, whatever is above. `skeleton(false)` removes the flag of this component, and it follows what is above again.
+         */
+        "skeleton": (on: boolean, options?: { cascade?: boolean; }) => Promise<void>;
+        /**
+          * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
+          * @default false
+         */
+        "skeletonActive": boolean;
+        /**
+          * The statuses a cell can have, each with a key, a label, a short form, a tone, and a shape.
+          * @default [...DEFAULT_STATUSES]
+         */
+        "statuses": MatrixStatus[];
+        /**
+          * One sentence that says what the content shows.
+          * @default ''
+         */
+        "summary": string;
+        /**
+          * The unit written after a value.
+          * @default ''
+         */
+        "unit": string;
+    }
+    /**
      * A button that opens a menu, with a leading icon. It follows the Menu Button pattern of the WAI-ARIA Authoring
      * Practices and works like `bx-dropdown-menu`. Use it for the menu of a narrow header. Use `bx-dropdown-menu` for a group
      * of actions on a page.
@@ -3810,6 +4281,78 @@ export namespace Components {
           * @default 'secondary'
          */
         "variant": string;
+    }
+    /**
+     * A chart that shows progress toward a target as a row for each measure: a track, a fill up to the value, and a tick at
+     * the target. `data` is [{ label, value, target, color? }]. The track runs from 0 to `max`, which defaults to the larger
+     * of the highest value and the highest target, rounded up to a clean number (100 when the format is percent).
+     * @fires bx-point-focus - When a row becomes the active reading, by pointer or keyboard. detail: { index, label, value, target }.
+     */
+    interface BxMeterAndProgressChart {
+        /**
+          * The name of the category column in the table of the data.
+          * @default 'Measure'
+         */
+        "categoryLabel": string;
+        /**
+          * The categorical color of the fills, from 1 to 8. A row may set its own.
+          * @default 1
+         */
+        "color": number;
+        /**
+          * The data to draw, as a list of rows.
+          * @default []
+         */
+        "data": ChartRow[];
+        /**
+          * How a value is written: as a number, a percent, or an amount of money.
+          * @default 'number'
+         */
+        "format": string;
+        /**
+          * Leaves out the table of the data under the chart.
+          * @default false
+         */
+        "hideTable": boolean;
+        /**
+          * The accessible name of the item, read by a screen reader.
+          * @default ''
+         */
+        "label": string;
+        /**
+          * The highest value, the end of the track. 0 lets the chart choose.
+          * @default 0
+         */
+        "max": number;
+        /**
+          * The height of the chart: sm, md, or lg.
+          * @default 'md'
+         */
+        "size": string;
+        /**
+          * Sets the flag of this component. `skeleton(true)` is this component alone, with the parts it draws itself. `skeleton(true, { cascade: true })` is also every component placed inside it. `skeleton(false, { cascade: true })` says this component and what is placed inside it are loaded, whatever is above. `skeleton(false)` removes the flag of this component, and it follows what is above again.
+         */
+        "skeleton": (on: boolean, options?: { cascade?: boolean; }) => Promise<void>;
+        /**
+          * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
+          * @default false
+         */
+        "skeletonActive": boolean;
+        /**
+          * One sentence that says what the content shows.
+          * @default ''
+         */
+        "summary": string;
+        /**
+          * The unit written after a value.
+          * @default ''
+         */
+        "unit": string;
+        /**
+          * The name of the value column in the table of the data.
+          * @default 'Value'
+         */
+        "valueLabel": string;
     }
     /**
      * A meter bar shows how much of a limit is used: a label, the figures in words, a bar, and, for a warning or an error,
@@ -4632,6 +5175,82 @@ export namespace Components {
         "variant": string;
     }
     /**
+     * One bar split into parts that add up to a whole. The thin form sits beside figures and prints no text. The tall form
+     * prints the share of each part that has room for it. More than 6 parts fold the smallest into "Other".
+     * @fires bx-point-focus - When a part becomes the active reading, by pointer or keyboard. detail: { index, label, value, share }.
+     */
+    interface BxProportionBar {
+        /**
+          * The name of the category column in the table of the data.
+          * @default 'Part'
+         */
+        "categoryLabel": string;
+        /**
+          * The data to draw, as a list of rows.
+          * @default []
+         */
+        "data": ChartRow[];
+        /**
+          * Makes the thin form thinner.
+          * @default false
+         */
+        "dense": boolean;
+        /**
+          * The form of the bar: tall (prints the share of each part) or thin (prints no text).
+          * @default 'tall'
+         */
+        "form": string;
+        /**
+          * How a value is written: as a number, a percent, or an amount of money.
+          * @default 'number'
+         */
+        "format": string;
+        /**
+          * Leaves out the legend.
+          * @default false
+         */
+        "hideLegend": boolean;
+        /**
+          * Leaves out the table of the data under the chart.
+          * @default false
+         */
+        "hideTable": boolean;
+        /**
+          * The accessible name of the item, read by a screen reader.
+          * @default ''
+         */
+        "label": string;
+        /**
+          * The height of the chart: sm, md, or lg.
+          * @default 'md'
+         */
+        "size": string;
+        /**
+          * Sets the flag of this component. `skeleton(true)` is this component alone, with the parts it draws itself. `skeleton(true, { cascade: true })` is also every component placed inside it. `skeleton(false, { cascade: true })` says this component and what is placed inside it are loaded, whatever is above. `skeleton(false)` removes the flag of this component, and it follows what is above again.
+         */
+        "skeleton": (on: boolean, options?: { cascade?: boolean; }) => Promise<void>;
+        /**
+          * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
+          * @default false
+         */
+        "skeletonActive": boolean;
+        /**
+          * One sentence that says what the content shows.
+          * @default ''
+         */
+        "summary": string;
+        /**
+          * The unit written after a value.
+          * @default ''
+         */
+        "unit": string;
+        /**
+          * The name of the value column in the table of the data.
+          * @default 'Value'
+         */
+        "valueLabel": string;
+    }
+    /**
      * A pull quote repeats a short excerpt of the page text in large type, to draw the eye. The excerpt is the content
      * between the tags. The name and the detail are attributes. The quote repeats text that is already on the page, so
      * assistive technology skips it.
@@ -4652,6 +5271,73 @@ export namespace Components {
           * @default ''
          */
         "name": string;
+    }
+    /**
+     * A chart that plots up to 2 series on up to 6 axes that share one scale, drawn as filled shapes around a center.
+     * `series` is [{ key, label }]. `data` is [{ label, values: { [key]: number } }], one row for each axis. `max` sets the
+     * outer ring (default: the next clean number above the highest value). A chart with more than 6 axes or 2 series draws
+     * a note that names the better form; its data table still lists every value.
+     * @fires bx-point-focus - When an axis becomes the active reading, by pointer or keyboard. detail: { index, label, values }.
+     */
+    interface BxRadarChart {
+        /**
+          * The name of the category column in the table of the data.
+          * @default 'Measure'
+         */
+        "categoryLabel": string;
+        /**
+          * The data to draw, as a list of rows.
+          * @default []
+         */
+        "data": ChartRow[];
+        /**
+          * How a value is written: as a number, a percent, or an amount of money.
+          * @default 'number'
+         */
+        "format": string;
+        /**
+          * Leaves out the table of the data under the chart.
+          * @default false
+         */
+        "hideTable": boolean;
+        /**
+          * The accessible name of the item, read by a screen reader.
+          * @default ''
+         */
+        "label": string;
+        /**
+          * The highest value, the outer ring. Left out, the next clean number above the highest value.
+         */
+        "max"?: number;
+        /**
+          * The series to draw, each with its name and the key of its values in each row.
+          * @default []
+         */
+        "series": RadarSeries[];
+        /**
+          * The height of the chart: sm, md, or lg.
+          * @default 'md'
+         */
+        "size": string;
+        /**
+          * Sets the flag of this component. `skeleton(true)` is this component alone, with the parts it draws itself. `skeleton(true, { cascade: true })` is also every component placed inside it. `skeleton(false, { cascade: true })` says this component and what is placed inside it are loaded, whatever is above. `skeleton(false)` removes the flag of this component, and it follows what is above again.
+         */
+        "skeleton": (on: boolean, options?: { cascade?: boolean; }) => Promise<void>;
+        /**
+          * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
+          * @default false
+         */
+        "skeletonActive": boolean;
+        /**
+          * One sentence that says what the content shows.
+          * @default ''
+         */
+        "summary": string;
+        /**
+          * The unit written after a value.
+          * @default ''
+         */
+        "unit": string;
     }
     /**
      * A group of options of which exactly one is chosen. The group is a fieldset with a legend, and each option is a
@@ -6061,6 +6747,68 @@ export namespace Components {
         "state": string;
     }
     /**
+     * A row of small blocks, one for each day, that shows the status of a service over time, such as 90 days of uptime.
+     * `data` is [{ date: '2026-08-03', status: 'operational' | 'degraded' | 'outage' | 'nodata', note }], in date order.
+     * Status shows as a block height and a color. A narrow container wraps the days into equal rows.
+     * @fires bx-point-focus - When a day becomes the active reading, by pointer or keyboard. detail: { index, date, status, note }.
+     */
+    interface BxStatusStrip {
+        /**
+          * The data to draw, as a list of rows.
+          * @default []
+         */
+        "data": ChartRow[];
+        /**
+          * The heading shown when there is nothing to show.
+          * @default 'No status history yet'
+         */
+        "emptyHeading": string;
+        /**
+          * The text shown when there is nothing to show.
+          * @default ''
+         */
+        "emptyText": string;
+        /**
+          * How a value is written: as a number, a percent, or an amount of money.
+          * @default 'number'
+         */
+        "format": string;
+        /**
+          * Leaves out the table of the data under the chart.
+          * @default false
+         */
+        "hideTable": boolean;
+        /**
+          * The accessible name of the item, read by a screen reader.
+          * @default ''
+         */
+        "label": string;
+        /**
+          * The height of the chart: sm, md, or lg.
+          * @default 'md'
+         */
+        "size": string;
+        /**
+          * Sets the flag of this component. `skeleton(true)` is this component alone, with the parts it draws itself. `skeleton(true, { cascade: true })` is also every component placed inside it. `skeleton(false, { cascade: true })` says this component and what is placed inside it are loaded, whatever is above. `skeleton(false)` removes the flag of this component, and it follows what is above again.
+         */
+        "skeleton": (on: boolean, options?: { cascade?: boolean; }) => Promise<void>;
+        /**
+          * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
+          * @default false
+         */
+        "skeletonActive": boolean;
+        /**
+          * One sentence that says what the content shows.
+          * @default ''
+         */
+        "summary": string;
+        /**
+          * The unit written after a value.
+          * @default ''
+         */
+        "unit": string;
+    }
+    /**
      * A stepper shows the steps of a process and where the user is. Each step is a `bx-stepper-step` between the tags. The
      * `current` attribute is the position of the current step: the steps before it are completed and the steps after it
      * have not started. A completed step with an `href` is a link back to it, unless `no-links` is set.
@@ -6835,6 +7583,68 @@ export namespace Components {
         "text": string;
     }
     /**
+     * A chart that shows parts of a whole as nested rectangles, with area in proportion to value. `data` is a list of
+     * groups, [{ label, children: [{ label, value }] }], or a flat list of [{ label, value }]. Each group has one color and
+     * a legend entry. More than 8 groups are combined: the 7 largest stay and the rest become "Other".
+     * @fires bx-point-focus - When a tile becomes the active reading, by pointer or keyboard. detail: { index, label, group, value, share }.
+     */
+    interface BxTreemap {
+        /**
+          * The data to draw, as a list of rows.
+          * @default []
+         */
+        "data": ChartRow[];
+        /**
+          * How a value is written: as a number, a percent, or an amount of money.
+          * @default 'number'
+         */
+        "format": string;
+        /**
+          * Leaves out the table of the data under the chart.
+          * @default false
+         */
+        "hideTable": boolean;
+        /**
+          * The name of the item column in the table of the data.
+          * @default 'Item'
+         */
+        "itemLabel": string;
+        /**
+          * The accessible name of the item, read by a screen reader.
+          * @default ''
+         */
+        "label": string;
+        /**
+          * The height of the chart: sm, md, or lg.
+          * @default 'md'
+         */
+        "size": string;
+        /**
+          * Sets the flag of this component. `skeleton(true)` is this component alone, with the parts it draws itself. `skeleton(true, { cascade: true })` is also every component placed inside it. `skeleton(false, { cascade: true })` says this component and what is placed inside it are loaded, whatever is above. `skeleton(false)` removes the flag of this component, and it follows what is above again.
+         */
+        "skeleton": (on: boolean, options?: { cascade?: boolean; }) => Promise<void>;
+        /**
+          * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
+          * @default false
+         */
+        "skeletonActive": boolean;
+        /**
+          * One sentence that says what the content shows.
+          * @default ''
+         */
+        "summary": string;
+        /**
+          * The unit written after a value.
+          * @default ''
+         */
+        "unit": string;
+        /**
+          * The name of the value column in the table of the data.
+          * @default 'Value'
+         */
+        "valueLabel": string;
+    }
+    /**
      * An unordered list shows items that have no sequence. The items are the `li` elements between the tags. A nested list is
      * another `bx-unordered-list` with `nested`, placed inside an item.
      */
@@ -6897,6 +7707,63 @@ export namespace Components {
           * @default ''
          */
         "heading": string;
+    }
+    /**
+     * A chart that shows how a starting value changes to an ending value through increases and decreases. `data` is
+     * [{ label, value, total }]. An item with `total: true` is a total drawn from zero (its `value` is the level, and when
+     * it is left out the running total is used). Every other item is a change that is added to the running total.
+     * @fires bx-point-focus - When a bar becomes the active reading, by pointer or keyboard. detail: { index, label, value, total }.
+     */
+    interface BxWaterfallChart {
+        /**
+          * The name of the category column in the table of the data.
+          * @default 'Step'
+         */
+        "categoryLabel": string;
+        /**
+          * The data to draw, as a list of rows.
+          * @default []
+         */
+        "data": ChartRow[];
+        /**
+          * How a value is written: as a number, a percent, or an amount of money.
+          * @default 'number'
+         */
+        "format": string;
+        /**
+          * Leaves out the table of the data under the chart.
+          * @default false
+         */
+        "hideTable": boolean;
+        /**
+          * The accessible name of the item, read by a screen reader.
+          * @default ''
+         */
+        "label": string;
+        /**
+          * The height of the chart: sm, md, or lg.
+          * @default 'md'
+         */
+        "size": string;
+        /**
+          * Sets the flag of this component. `skeleton(true)` is this component alone, with the parts it draws itself. `skeleton(true, { cascade: true })` is also every component placed inside it. `skeleton(false, { cascade: true })` says this component and what is placed inside it are loaded, whatever is above. `skeleton(false)` removes the flag of this component, and it follows what is above again.
+         */
+        "skeleton": (on: boolean, options?: { cascade?: boolean; }) => Promise<void>;
+        /**
+          * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
+          * @default false
+         */
+        "skeletonActive": boolean;
+        /**
+          * One sentence that says what the content shows.
+          * @default ''
+         */
+        "summary": string;
+        /**
+          * The unit written after a value.
+          * @default ''
+         */
+        "unit": string;
     }
 }
 declare global {
@@ -7217,6 +8084,18 @@ declare global {
         new (): HTMLBxCodeBlockElement;
     };
     /**
+     * A chart that shows one value for each date or period as vertical columns. It holds many columns, such as 30 days.
+     * `references` is [{ value, label, variant }] and draws a reference line for each. `annotations` is [{ label, text }] and
+     * labels the column whose data label equals `label`.
+     * @fires bx-point-focus - When a column becomes the active reading, by pointer or keyboard. detail: { index, label, value }.
+     */
+    interface HTMLBxColumnChartElement extends Components.BxColumnChart, HTMLStencilElement {
+    }
+    var HTMLBxColumnChartElement: {
+        prototype: HTMLBxColumnChartElement;
+        new (): HTMLBxColumnChartElement;
+    };
+    /**
      * A button that opens a list of checkboxes that show and hide the columns of a data table. It does not change the
      * table: the page passes the visible columns to the table's `columns`.
      * `columns` is an array of `{ key, label, locked }`. `hidden` is the array of hidden column keys.
@@ -7430,6 +8309,17 @@ declare global {
     var HTMLBxDisclosureElement: {
         prototype: HTMLBxDisclosureElement;
         new (): HTMLBxDisclosureElement;
+    };
+    /**
+     * A chart that compares a change across categories as horizontal bars that run right (increase) or left (decrease) from
+     * a zero line. `data` is [{ label, value }].
+     * @fires bx-point-focus - When a bar becomes the active reading, by pointer or keyboard. detail: { index, label, value }.
+     */
+    interface HTMLBxDivergingBarChartElement extends Components.BxDivergingBarChart, HTMLStencilElement {
+    }
+    var HTMLBxDivergingBarChartElement: {
+        prototype: HTMLBxDivergingBarChartElement;
+        new (): HTMLBxDivergingBarChartElement;
     };
     /**
      * A draft marker states that a page, a document, or a slide is not approved. The label and the detail are
@@ -7729,6 +8619,40 @@ declare global {
         new (): HTMLBxFreshnessTimestampElement;
     };
     /**
+     * A semicircular dial that shows one value against ranges. `value` is the number, `min` and `max` set the ends of the
+     * dial, and `bands` is [{ from, to, label, tone }] where `tone` is good, caution, bad, or neutral. The bands should cover
+     * the whole range from `min` to `max`.
+     * @fires bx-point-focus - When the value or a band becomes the active reading, by pointer or keyboard. detail: { index, label, value }.
+     */
+    interface HTMLBxGaugeElement extends Components.BxGauge, HTMLStencilElement {
+    }
+    var HTMLBxGaugeElement: {
+        prototype: HTMLBxGaugeElement;
+        new (): HTMLBxGaugeElement;
+    };
+    /**
+     * A chart that shows how many values fall into each range. `data` is an array of numbers. The chart picks clean bin
+     * edges, or uses `bin-width` or `bin-count`. `format` and `unit` describe the measured values, and the vertical axis
+     * counts them.
+     * @fires bx-point-focus - When a bin becomes the active reading, by pointer or keyboard. detail: { index, from, to, count }.
+     */
+    interface HTMLBxHistogramElement extends Components.BxHistogram, HTMLStencilElement {
+    }
+    var HTMLBxHistogramElement: {
+        prototype: HTMLBxHistogramElement;
+        new (): HTMLBxHistogramElement;
+    };
+    /**
+     * A chart that compares one value across categories as horizontal bars, with the category names at the left.
+     * @fires bx-point-focus - When a bar becomes the active reading, by pointer or keyboard. detail: { index, label, value }.
+     */
+    interface HTMLBxHorizontalBarChartElement extends Components.BxHorizontalBarChart, HTMLStencilElement {
+    }
+    var HTMLBxHorizontalBarChartElement: {
+        prototype: HTMLBxHorizontalBarChartElement;
+        new (): HTMLBxHorizontalBarChartElement;
+    };
+    /**
      * A button that shows only an icon. It needs a `label`: the label is the accessible name and the text of the tooltip
      * that shows on hover and keyboard focus. With `toggle` it keeps an on and off state in `pressed`. With `href` it
      * renders a link that looks like a button.
@@ -7984,6 +8908,19 @@ declare global {
         new (): HTMLBxLoadingStateElement;
     };
     /**
+     * A grid of rows and columns with a symbol and a status name in each cell, such as the state of each compliance control
+     * in each project. `rows` and `columns` are [{ key, label }]. `data` is [{ row, column, status, note }] by key.
+     * `statuses` is [{ key, label, short, tone, shape }]; the default is Implemented, Partly implemented, Not implemented,
+     * and Not applicable. Each status has a color and its own shape, and the cell shows its name when the column is wide enough.
+     * @fires bx-point-focus - When a cell becomes the active reading, by pointer or keyboard. detail: { index, row, column, status, note }.
+     */
+    interface HTMLBxMatrixGridElement extends Components.BxMatrixGrid, HTMLStencilElement {
+    }
+    var HTMLBxMatrixGridElement: {
+        prototype: HTMLBxMatrixGridElement;
+        new (): HTMLBxMatrixGridElement;
+    };
+    /**
      * A button that opens a menu, with a leading icon. It follows the Menu Button pattern of the WAI-ARIA Authoring
      * Practices and works like `bx-dropdown-menu`. Use it for the menu of a narrow header. Use `bx-dropdown-menu` for a group
      * of actions on a page.
@@ -7995,6 +8932,18 @@ declare global {
     var HTMLBxMenuButtonElement: {
         prototype: HTMLBxMenuButtonElement;
         new (): HTMLBxMenuButtonElement;
+    };
+    /**
+     * A chart that shows progress toward a target as a row for each measure: a track, a fill up to the value, and a tick at
+     * the target. `data` is [{ label, value, target, color? }]. The track runs from 0 to `max`, which defaults to the larger
+     * of the highest value and the highest target, rounded up to a clean number (100 when the format is percent).
+     * @fires bx-point-focus - When a row becomes the active reading, by pointer or keyboard. detail: { index, label, value, target }.
+     */
+    interface HTMLBxMeterAndProgressChartElement extends Components.BxMeterAndProgressChart, HTMLStencilElement {
+    }
+    var HTMLBxMeterAndProgressChartElement: {
+        prototype: HTMLBxMeterAndProgressChartElement;
+        new (): HTMLBxMeterAndProgressChartElement;
     };
     /**
      * A meter bar shows how much of a limit is used: a label, the figures in words, a bar, and, for a warning or an error,
@@ -8196,6 +9145,17 @@ declare global {
         new (): HTMLBxProgressBarElement;
     };
     /**
+     * One bar split into parts that add up to a whole. The thin form sits beside figures and prints no text. The tall form
+     * prints the share of each part that has room for it. More than 6 parts fold the smallest into "Other".
+     * @fires bx-point-focus - When a part becomes the active reading, by pointer or keyboard. detail: { index, label, value, share }.
+     */
+    interface HTMLBxProportionBarElement extends Components.BxProportionBar, HTMLStencilElement {
+    }
+    var HTMLBxProportionBarElement: {
+        prototype: HTMLBxProportionBarElement;
+        new (): HTMLBxProportionBarElement;
+    };
+    /**
      * A pull quote repeats a short excerpt of the page text in large type, to draw the eye. The excerpt is the content
      * between the tags. The name and the detail are attributes. The quote repeats text that is already on the page, so
      * assistive technology skips it.
@@ -8205,6 +9165,19 @@ declare global {
     var HTMLBxPullQuoteElement: {
         prototype: HTMLBxPullQuoteElement;
         new (): HTMLBxPullQuoteElement;
+    };
+    /**
+     * A chart that plots up to 2 series on up to 6 axes that share one scale, drawn as filled shapes around a center.
+     * `series` is [{ key, label }]. `data` is [{ label, values: { [key]: number } }], one row for each axis. `max` sets the
+     * outer ring (default: the next clean number above the highest value). A chart with more than 6 axes or 2 series draws
+     * a note that names the better form; its data table still lists every value.
+     * @fires bx-point-focus - When an axis becomes the active reading, by pointer or keyboard. detail: { index, label, values }.
+     */
+    interface HTMLBxRadarChartElement extends Components.BxRadarChart, HTMLStencilElement {
+    }
+    var HTMLBxRadarChartElement: {
+        prototype: HTMLBxRadarChartElement;
+        new (): HTMLBxRadarChartElement;
     };
     /**
      * A group of options of which exactly one is chosen. The group is a fieldset with a legend, and each option is a
@@ -8611,6 +9584,18 @@ declare global {
         new (): HTMLBxStatusServiceElement;
     };
     /**
+     * A row of small blocks, one for each day, that shows the status of a service over time, such as 90 days of uptime.
+     * `data` is [{ date: '2026-08-03', status: 'operational' | 'degraded' | 'outage' | 'nodata', note }], in date order.
+     * Status shows as a block height and a color. A narrow container wraps the days into equal rows.
+     * @fires bx-point-focus - When a day becomes the active reading, by pointer or keyboard. detail: { index, date, status, note }.
+     */
+    interface HTMLBxStatusStripElement extends Components.BxStatusStrip, HTMLStencilElement {
+    }
+    var HTMLBxStatusStripElement: {
+        prototype: HTMLBxStatusStripElement;
+        new (): HTMLBxStatusStripElement;
+    };
+    /**
      * A stepper shows the steps of a process and where the user is. Each step is a `bx-stepper-step` between the tags. The
      * `current` attribute is the position of the current step: the steps before it are completed and the steps after it
      * have not started. A completed step with an `href` is a link back to it, unless `no-links` is set.
@@ -8798,6 +9783,18 @@ declare global {
         new (): HTMLBxTooltipElement;
     };
     /**
+     * A chart that shows parts of a whole as nested rectangles, with area in proportion to value. `data` is a list of
+     * groups, [{ label, children: [{ label, value }] }], or a flat list of [{ label, value }]. Each group has one color and
+     * a legend entry. More than 8 groups are combined: the 7 largest stay and the rest become "Other".
+     * @fires bx-point-focus - When a tile becomes the active reading, by pointer or keyboard. detail: { index, label, group, value, share }.
+     */
+    interface HTMLBxTreemapElement extends Components.BxTreemap, HTMLStencilElement {
+    }
+    var HTMLBxTreemapElement: {
+        prototype: HTMLBxTreemapElement;
+        new (): HTMLBxTreemapElement;
+    };
+    /**
      * An unordered list shows items that have no sequence. The items are the `li` elements between the tags. A nested list is
      * another `bx-unordered-list` with `nested`, placed inside an item.
      */
@@ -8828,6 +9825,18 @@ declare global {
         prototype: HTMLBxWarningCalloutElement;
         new (): HTMLBxWarningCalloutElement;
     };
+    /**
+     * A chart that shows how a starting value changes to an ending value through increases and decreases. `data` is
+     * [{ label, value, total }]. An item with `total: true` is a total drawn from zero (its `value` is the level, and when
+     * it is left out the running total is used). Every other item is a change that is added to the running total.
+     * @fires bx-point-focus - When a bar becomes the active reading, by pointer or keyboard. detail: { index, label, value, total }.
+     */
+    interface HTMLBxWaterfallChartElement extends Components.BxWaterfallChart, HTMLStencilElement {
+    }
+    var HTMLBxWaterfallChartElement: {
+        prototype: HTMLBxWaterfallChartElement;
+        new (): HTMLBxWaterfallChartElement;
+    };
     interface HTMLElementTagNameMap {
         "bx-access-explainer-page": HTMLBxAccessExplainerPageElement;
         "bx-access-explainer-section": HTMLBxAccessExplainerSectionElement;
@@ -8857,6 +9866,7 @@ declare global {
         "bx-checkbox": HTMLBxCheckboxElement;
         "bx-checkbox-group": HTMLBxCheckboxGroupElement;
         "bx-code-block": HTMLBxCodeBlockElement;
+        "bx-column-chart": HTMLBxColumnChartElement;
         "bx-column-chooser": HTMLBxColumnChooserElement;
         "bx-combobox": HTMLBxComboboxElement;
         "bx-confidence-indicator": HTMLBxConfidenceIndicatorElement;
@@ -8874,6 +9884,7 @@ declare global {
         "bx-date-range-picker": HTMLBxDateRangePickerElement;
         "bx-delta-indicator": HTMLBxDeltaIndicatorElement;
         "bx-disclosure": HTMLBxDisclosureElement;
+        "bx-diverging-bar-chart": HTMLBxDivergingBarChartElement;
         "bx-draft-marker": HTMLBxDraftMarkerElement;
         "bx-drawer": HTMLBxDrawerElement;
         "bx-drill-down": HTMLBxDrillDownElement;
@@ -8898,6 +9909,9 @@ declare global {
         "bx-form-step": HTMLBxFormStepElement;
         "bx-freshness-banner": HTMLBxFreshnessBannerElement;
         "bx-freshness-timestamp": HTMLBxFreshnessTimestampElement;
+        "bx-gauge": HTMLBxGaugeElement;
+        "bx-histogram": HTMLBxHistogramElement;
+        "bx-horizontal-bar-chart": HTMLBxHorizontalBarChartElement;
         "bx-icon-button": HTMLBxIconButtonElement;
         "bx-image": HTMLBxImageElement;
         "bx-in-page-navigation": HTMLBxInPageNavigationElement;
@@ -8920,7 +9934,9 @@ declare global {
         "bx-list-page": HTMLBxListPageElement;
         "bx-live-region-announcer": HTMLBxLiveRegionAnnouncerElement;
         "bx-loading-state": HTMLBxLoadingStateElement;
+        "bx-matrix-grid": HTMLBxMatrixGridElement;
         "bx-menu-button": HTMLBxMenuButtonElement;
+        "bx-meter-and-progress-chart": HTMLBxMeterAndProgressChartElement;
         "bx-meter-bar": HTMLBxMeterBarElement;
         "bx-metric-card": HTMLBxMetricCardElement;
         "bx-modal-dialog": HTMLBxModalDialogElement;
@@ -8938,7 +9954,9 @@ declare global {
         "bx-process-list": HTMLBxProcessListElement;
         "bx-process-list-step": HTMLBxProcessListStepElement;
         "bx-progress-bar": HTMLBxProgressBarElement;
+        "bx-proportion-bar": HTMLBxProportionBarElement;
         "bx-pull-quote": HTMLBxPullQuoteElement;
+        "bx-radar-chart": HTMLBxRadarChartElement;
         "bx-radio-group": HTMLBxRadioGroupElement;
         "bx-ranked-bar-list": HTMLBxRankedBarListElement;
         "bx-restricted-access-notice": HTMLBxRestrictedAccessNoticeElement;
@@ -8973,6 +9991,7 @@ declare global {
         "bx-status-notice": HTMLBxStatusNoticeElement;
         "bx-status-page": HTMLBxStatusPageElement;
         "bx-status-service": HTMLBxStatusServiceElement;
+        "bx-status-strip": HTMLBxStatusStripElement;
         "bx-stepper": HTMLBxStepperElement;
         "bx-stepper-step": HTMLBxStepperStepElement;
         "bx-success-callout": HTMLBxSuccessCalloutElement;
@@ -8989,9 +10008,11 @@ declare global {
         "bx-toast": HTMLBxToastElement;
         "bx-toast-region": HTMLBxToastRegionElement;
         "bx-tooltip": HTMLBxTooltipElement;
+        "bx-treemap": HTMLBxTreemapElement;
         "bx-unordered-list": HTMLBxUnorderedListElement;
         "bx-video-embed": HTMLBxVideoEmbedElement;
         "bx-warning-callout": HTMLBxWarningCalloutElement;
+        "bx-waterfall-chart": HTMLBxWaterfallChartElement;
     }
 }
 declare namespace LocalJSX {
@@ -10053,6 +11074,79 @@ declare namespace LocalJSX {
         "syntax"?: string;
     }
     /**
+     * A chart that shows one value for each date or period as vertical columns. It holds many columns, such as 30 days.
+     * `references` is [{ value, label, variant }] and draws a reference line for each. `annotations` is [{ label, text }] and
+     * labels the column whose data label equals `label`.
+     * @fires bx-point-focus - When a column becomes the active reading, by pointer or keyboard. detail: { index, label, value }.
+     */
+    interface BxColumnChart {
+        /**
+          * Notes to place on the chart, each at a data point.
+          * @default []
+         */
+        "annotations"?: ColumnAnnotation[];
+        /**
+          * The name of the category column in the table of the data.
+          * @default 'Date'
+         */
+        "categoryLabel"?: string;
+        /**
+          * The categorical color of the columns, from 1 to 8.
+          * @default 1
+         */
+        "color"?: number;
+        /**
+          * The data to draw, as a list of rows.
+          * @default []
+         */
+        "data"?: ChartRow[];
+        /**
+          * How a value is written: as a number, a percent, or an amount of money.
+          * @default 'number'
+         */
+        "format"?: string;
+        /**
+          * Leaves out the table of the data under the chart.
+          * @default false
+         */
+        "hideTable"?: boolean;
+        /**
+          * The accessible name of the item, read by a screen reader.
+          * @default ''
+         */
+        "label"?: string;
+        /**
+          * Reference lines to draw across the chart, each with a value and a label.
+          * @default []
+         */
+        "references"?: ChartReference[];
+        /**
+          * The height of the chart: sm, md, or lg.
+          * @default 'md'
+         */
+        "size"?: string;
+        /**
+          * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
+          * @default false
+         */
+        "skeletonActive"?: boolean;
+        /**
+          * One sentence that says what the content shows.
+          * @default ''
+         */
+        "summary"?: string;
+        /**
+          * The unit written after a value.
+          * @default ''
+         */
+        "unit"?: string;
+        /**
+          * The name of the value column in the table of the data.
+          * @default 'Value'
+         */
+        "valueLabel"?: string;
+    }
+    /**
      * A button that opens a list of checkboxes that show and hide the columns of a data table. It does not change the
      * table: the page passes the visible columns to the table's `columns`.
      * `columns` is an array of `{ key, label, locked }`. `hidden` is the array of hidden column keys.
@@ -11021,6 +12115,78 @@ declare namespace LocalJSX {
         "summary"?: string;
     }
     /**
+     * A chart that compares a change across categories as horizontal bars that run right (increase) or left (decrease) from
+     * a zero line. `data` is [{ label, value }].
+     * @fires bx-point-focus - When a bar becomes the active reading, by pointer or keyboard. detail: { index, label, value }.
+     */
+    interface BxDivergingBarChart {
+        /**
+          * The name of the category column in the table of the data.
+          * @default 'Category'
+         */
+        "categoryLabel"?: string;
+        /**
+          * The data to draw, as a list of rows.
+          * @default []
+         */
+        "data"?: ChartRow[];
+        /**
+          * How a value is written: as a number, a percent, or an amount of money.
+          * @default 'percent'
+         */
+        "format"?: string;
+        /**
+          * Leaves out the table of the data under the chart.
+          * @default false
+         */
+        "hideTable"?: boolean;
+        /**
+          * The accessible name of the item, read by a screen reader.
+          * @default ''
+         */
+        "label"?: string;
+        /**
+          * The name of the bars below zero.
+          * @default 'Decrease'
+         */
+        "negativeLabel"?: string;
+        /**
+          * The name of the bars above zero.
+          * @default 'Increase'
+         */
+        "positiveLabel"?: string;
+        /**
+          * The height of the chart: sm, md, or lg.
+          * @default 'md'
+         */
+        "size"?: string;
+        /**
+          * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
+          * @default false
+         */
+        "skeletonActive"?: boolean;
+        /**
+          * The order of the bars: value (largest increase first) or none (the order of the data).
+          * @default 'value'
+         */
+        "sort"?: string;
+        /**
+          * One sentence that says what the content shows.
+          * @default ''
+         */
+        "summary"?: string;
+        /**
+          * The unit written after a value.
+          * @default ''
+         */
+        "unit"?: string;
+        /**
+          * The name of the value column in the table of the data.
+          * @default 'Change'
+         */
+        "valueLabel"?: string;
+    }
+    /**
      * A draft marker states that a page, a document, or a slide is not approved. The label and the detail are
      * attributes. The `variant` attribute is `label` (inline), `banner` (the full width of its container), or `lg`
      * (larger type for a cover).
@@ -11814,6 +12980,221 @@ declare namespace LocalJSX {
         "time"?: string;
     }
     /**
+     * A semicircular dial that shows one value against ranges. `value` is the number, `min` and `max` set the ends of the
+     * dial, and `bands` is [{ from, to, label, tone }] where `tone` is good, caution, bad, or neutral. The bands should cover
+     * the whole range from `min` to `max`.
+     * @fires bx-point-focus - When the value or a band becomes the active reading, by pointer or keyboard. detail: { index, label, value }.
+     */
+    interface BxGauge {
+        /**
+          * The named ranges of the dial, each with a start, an end, a label, and a tone.
+          * @default []
+         */
+        "bands"?: GaugeBand[];
+        /**
+          * The data to draw, as a list of rows.
+          * @default []
+         */
+        "data"?: ChartRow[];
+        /**
+          * How a value is written: as a number, a percent, or an amount of money.
+          * @default 'number'
+         */
+        "format"?: string;
+        /**
+          * Leaves out the table of the data under the chart.
+          * @default false
+         */
+        "hideTable"?: boolean;
+        /**
+          * The accessible name of the item, read by a screen reader.
+          * @default ''
+         */
+        "label"?: string;
+        /**
+          * The highest value, the end of the dial.
+          * @default 100
+         */
+        "max"?: number;
+        /**
+          * The lowest value, the start of the dial.
+          * @default 0
+         */
+        "min"?: number;
+        /**
+          * The height of the chart: sm, md, or lg.
+          * @default 'md'
+         */
+        "size"?: string;
+        /**
+          * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
+          * @default false
+         */
+        "skeletonActive"?: boolean;
+        /**
+          * One sentence that says what the content shows.
+          * @default ''
+         */
+        "summary"?: string;
+        /**
+          * The unit written after a value.
+          * @default ''
+         */
+        "unit"?: string;
+        /**
+          * The number the dial shows, between the lowest and the highest value.
+          * @default 0
+         */
+        "value"?: number;
+    }
+    /**
+     * A chart that shows how many values fall into each range. `data` is an array of numbers. The chart picks clean bin
+     * edges, or uses `bin-width` or `bin-count`. `format` and `unit` describe the measured values, and the vertical axis
+     * counts them.
+     * @fires bx-point-focus - When a bin becomes the active reading, by pointer or keyboard. detail: { index, from, to, count }.
+     */
+    interface BxHistogram {
+        /**
+          * The number of bins. 0 lets the chart choose.
+          * @default 0
+         */
+        "binCount"?: number;
+        /**
+          * The width of a bin, in the unit of the data. 0 lets the chart choose.
+          * @default 0
+         */
+        "binWidth"?: number;
+        /**
+          * The categorical color of the bars, from 1 to 8.
+          * @default 1
+         */
+        "color"?: number;
+        /**
+          * The name of the count column in the table of the data.
+          * @default 'Count'
+         */
+        "countLabel"?: string;
+        /**
+          * The data to draw, as a list of rows.
+          * @default []
+         */
+        "data"?: ChartRow[];
+        /**
+          * How a value is written: as a number, a percent, or an amount of money.
+          * @default 'number'
+         */
+        "format"?: string;
+        /**
+          * Leaves out the table of the data under the chart.
+          * @default false
+         */
+        "hideTable"?: boolean;
+        /**
+          * The accessible name of the item, read by a screen reader.
+          * @default ''
+         */
+        "label"?: string;
+        /**
+          * The highest value, the end of the last bin. Left out, the highest value of the data.
+         */
+        "max"?: number;
+        /**
+          * The lowest value, the start of the first bin. Left out, the lowest value of the data.
+         */
+        "min"?: number;
+        /**
+          * The name of the range column in the table of the data.
+          * @default 'Range'
+         */
+        "rangeLabel"?: string;
+        /**
+          * The height of the chart: sm, md, or lg.
+          * @default 'md'
+         */
+        "size"?: string;
+        /**
+          * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
+          * @default false
+         */
+        "skeletonActive"?: boolean;
+        /**
+          * One sentence that says what the content shows.
+          * @default ''
+         */
+        "summary"?: string;
+        /**
+          * The unit written after a value.
+          * @default ''
+         */
+        "unit"?: string;
+    }
+    /**
+     * A chart that compares one value across categories as horizontal bars, with the category names at the left.
+     * @fires bx-point-focus - When a bar becomes the active reading, by pointer or keyboard. detail: { index, label, value }.
+     */
+    interface BxHorizontalBarChart {
+        /**
+          * The name of the category column in the table of the data.
+          * @default 'Category'
+         */
+        "categoryLabel"?: string;
+        /**
+          * The categorical color of the bars, from 1 to 8.
+          * @default 1
+         */
+        "color"?: number;
+        /**
+          * The data to draw, as a list of rows.
+          * @default []
+         */
+        "data"?: ChartRow[];
+        /**
+          * How a value is written: as a number, a percent, or an amount of money.
+          * @default 'number'
+         */
+        "format"?: string;
+        /**
+          * Leaves out the table of the data under the chart.
+          * @default false
+         */
+        "hideTable"?: boolean;
+        /**
+          * The accessible name of the item, read by a screen reader.
+          * @default ''
+         */
+        "label"?: string;
+        /**
+          * The height of the chart: sm, md, or lg.
+          * @default 'md'
+         */
+        "size"?: string;
+        /**
+          * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
+          * @default false
+         */
+        "skeletonActive"?: boolean;
+        /**
+          * The order of the bars: value (largest first) or none (the order of the data).
+          * @default 'value'
+         */
+        "sort"?: string;
+        /**
+          * One sentence that says what the content shows.
+          * @default ''
+         */
+        "summary"?: string;
+        /**
+          * The unit written after a value.
+          * @default ''
+         */
+        "unit"?: string;
+        /**
+          * The name of the value column in the table of the data.
+          * @default 'Value'
+         */
+        "valueLabel"?: string;
+    }
+    /**
      * A button that shows only an icon. It needs a `label`: the label is the accessible name and the text of the tooltip
      * that shows on hover and keyboard focus. With `toggle` it keeps an on and off state in `pressed`. With `href` it
      * renders a link that looks like a button.
@@ -12572,6 +13953,85 @@ declare namespace LocalJSX {
         "shape"?: string;
     }
     /**
+     * A grid of rows and columns with a symbol and a status name in each cell, such as the state of each compliance control
+     * in each project. `rows` and `columns` are [{ key, label }]. `data` is [{ row, column, status, note }] by key.
+     * `statuses` is [{ key, label, short, tone, shape }]; the default is Implemented, Partly implemented, Not implemented,
+     * and Not applicable. Each status has a color and its own shape, and the cell shows its name when the column is wide enough.
+     * @fires bx-point-focus - When a cell becomes the active reading, by pointer or keyboard. detail: { index, row, column, status, note }.
+     */
+    interface BxMatrixGrid {
+        /**
+          * The columns to show, as a list of { key, label }.
+          * @default []
+         */
+        "columns"?: MatrixLine[];
+        /**
+          * The data to draw, as a list of rows.
+          * @default []
+         */
+        "data"?: ChartRow[];
+        /**
+          * The heading shown when there is nothing to show.
+          * @default 'Nothing to compare yet'
+         */
+        "emptyHeading"?: string;
+        /**
+          * The text shown when there is nothing to show.
+          * @default ''
+         */
+        "emptyText"?: string;
+        /**
+          * How a value is written: as a number, a percent, or an amount of money.
+          * @default 'number'
+         */
+        "format"?: string;
+        /**
+          * Leaves out the table of the data under the chart.
+          * @default false
+         */
+        "hideTable"?: boolean;
+        /**
+          * The accessible name of the item, read by a screen reader.
+          * @default ''
+         */
+        "label"?: string;
+        /**
+          * The name of the row column in the table of the data.
+          * @default 'Row'
+         */
+        "rowLabel"?: string;
+        /**
+          * The rows to show, as a list of { key, label }.
+          * @default []
+         */
+        "rows"?: MatrixLine[];
+        /**
+          * The height of the chart: sm, md, or lg.
+          * @default 'md'
+         */
+        "size"?: string;
+        /**
+          * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
+          * @default false
+         */
+        "skeletonActive"?: boolean;
+        /**
+          * The statuses a cell can have, each with a key, a label, a short form, a tone, and a shape.
+          * @default [...DEFAULT_STATUSES]
+         */
+        "statuses"?: MatrixStatus[];
+        /**
+          * One sentence that says what the content shows.
+          * @default ''
+         */
+        "summary"?: string;
+        /**
+          * The unit written after a value.
+          * @default ''
+         */
+        "unit"?: string;
+    }
+    /**
      * A button that opens a menu, with a leading icon. It follows the Menu Button pattern of the WAI-ARIA Authoring
      * Practices and works like `bx-dropdown-menu`. Use it for the menu of a narrow header. Use `bx-dropdown-menu` for a group
      * of actions on a page.
@@ -12624,6 +14084,74 @@ declare namespace LocalJSX {
           * @default 'secondary'
          */
         "variant"?: string;
+    }
+    /**
+     * A chart that shows progress toward a target as a row for each measure: a track, a fill up to the value, and a tick at
+     * the target. `data` is [{ label, value, target, color? }]. The track runs from 0 to `max`, which defaults to the larger
+     * of the highest value and the highest target, rounded up to a clean number (100 when the format is percent).
+     * @fires bx-point-focus - When a row becomes the active reading, by pointer or keyboard. detail: { index, label, value, target }.
+     */
+    interface BxMeterAndProgressChart {
+        /**
+          * The name of the category column in the table of the data.
+          * @default 'Measure'
+         */
+        "categoryLabel"?: string;
+        /**
+          * The categorical color of the fills, from 1 to 8. A row may set its own.
+          * @default 1
+         */
+        "color"?: number;
+        /**
+          * The data to draw, as a list of rows.
+          * @default []
+         */
+        "data"?: ChartRow[];
+        /**
+          * How a value is written: as a number, a percent, or an amount of money.
+          * @default 'number'
+         */
+        "format"?: string;
+        /**
+          * Leaves out the table of the data under the chart.
+          * @default false
+         */
+        "hideTable"?: boolean;
+        /**
+          * The accessible name of the item, read by a screen reader.
+          * @default ''
+         */
+        "label"?: string;
+        /**
+          * The highest value, the end of the track. 0 lets the chart choose.
+          * @default 0
+         */
+        "max"?: number;
+        /**
+          * The height of the chart: sm, md, or lg.
+          * @default 'md'
+         */
+        "size"?: string;
+        /**
+          * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
+          * @default false
+         */
+        "skeletonActive"?: boolean;
+        /**
+          * One sentence that says what the content shows.
+          * @default ''
+         */
+        "summary"?: string;
+        /**
+          * The unit written after a value.
+          * @default ''
+         */
+        "unit"?: string;
+        /**
+          * The name of the value column in the table of the data.
+          * @default 'Value'
+         */
+        "valueLabel"?: string;
     }
     /**
      * A meter bar shows how much of a limit is used: a label, the figures in words, a bar, and, for a warning or an error,
@@ -13414,6 +14942,78 @@ declare namespace LocalJSX {
         "variant"?: string;
     }
     /**
+     * One bar split into parts that add up to a whole. The thin form sits beside figures and prints no text. The tall form
+     * prints the share of each part that has room for it. More than 6 parts fold the smallest into "Other".
+     * @fires bx-point-focus - When a part becomes the active reading, by pointer or keyboard. detail: { index, label, value, share }.
+     */
+    interface BxProportionBar {
+        /**
+          * The name of the category column in the table of the data.
+          * @default 'Part'
+         */
+        "categoryLabel"?: string;
+        /**
+          * The data to draw, as a list of rows.
+          * @default []
+         */
+        "data"?: ChartRow[];
+        /**
+          * Makes the thin form thinner.
+          * @default false
+         */
+        "dense"?: boolean;
+        /**
+          * The form of the bar: tall (prints the share of each part) or thin (prints no text).
+          * @default 'tall'
+         */
+        "form"?: string;
+        /**
+          * How a value is written: as a number, a percent, or an amount of money.
+          * @default 'number'
+         */
+        "format"?: string;
+        /**
+          * Leaves out the legend.
+          * @default false
+         */
+        "hideLegend"?: boolean;
+        /**
+          * Leaves out the table of the data under the chart.
+          * @default false
+         */
+        "hideTable"?: boolean;
+        /**
+          * The accessible name of the item, read by a screen reader.
+          * @default ''
+         */
+        "label"?: string;
+        /**
+          * The height of the chart: sm, md, or lg.
+          * @default 'md'
+         */
+        "size"?: string;
+        /**
+          * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
+          * @default false
+         */
+        "skeletonActive"?: boolean;
+        /**
+          * One sentence that says what the content shows.
+          * @default ''
+         */
+        "summary"?: string;
+        /**
+          * The unit written after a value.
+          * @default ''
+         */
+        "unit"?: string;
+        /**
+          * The name of the value column in the table of the data.
+          * @default 'Value'
+         */
+        "valueLabel"?: string;
+    }
+    /**
      * A pull quote repeats a short excerpt of the page text in large type, to draw the eye. The excerpt is the content
      * between the tags. The name and the detail are attributes. The quote repeats text that is already on the page, so
      * assistive technology skips it.
@@ -13434,6 +15034,69 @@ declare namespace LocalJSX {
           * @default ''
          */
         "name"?: string;
+    }
+    /**
+     * A chart that plots up to 2 series on up to 6 axes that share one scale, drawn as filled shapes around a center.
+     * `series` is [{ key, label }]. `data` is [{ label, values: { [key]: number } }], one row for each axis. `max` sets the
+     * outer ring (default: the next clean number above the highest value). A chart with more than 6 axes or 2 series draws
+     * a note that names the better form; its data table still lists every value.
+     * @fires bx-point-focus - When an axis becomes the active reading, by pointer or keyboard. detail: { index, label, values }.
+     */
+    interface BxRadarChart {
+        /**
+          * The name of the category column in the table of the data.
+          * @default 'Measure'
+         */
+        "categoryLabel"?: string;
+        /**
+          * The data to draw, as a list of rows.
+          * @default []
+         */
+        "data"?: ChartRow[];
+        /**
+          * How a value is written: as a number, a percent, or an amount of money.
+          * @default 'number'
+         */
+        "format"?: string;
+        /**
+          * Leaves out the table of the data under the chart.
+          * @default false
+         */
+        "hideTable"?: boolean;
+        /**
+          * The accessible name of the item, read by a screen reader.
+          * @default ''
+         */
+        "label"?: string;
+        /**
+          * The highest value, the outer ring. Left out, the next clean number above the highest value.
+         */
+        "max"?: number;
+        /**
+          * The series to draw, each with its name and the key of its values in each row.
+          * @default []
+         */
+        "series"?: RadarSeries[];
+        /**
+          * The height of the chart: sm, md, or lg.
+          * @default 'md'
+         */
+        "size"?: string;
+        /**
+          * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
+          * @default false
+         */
+        "skeletonActive"?: boolean;
+        /**
+          * One sentence that says what the content shows.
+          * @default ''
+         */
+        "summary"?: string;
+        /**
+          * The unit written after a value.
+          * @default ''
+         */
+        "unit"?: string;
     }
     /**
      * A group of options of which exactly one is chosen. The group is a fieldset with a legend, and each option is a
@@ -14847,6 +16510,64 @@ declare namespace LocalJSX {
         "state"?: string;
     }
     /**
+     * A row of small blocks, one for each day, that shows the status of a service over time, such as 90 days of uptime.
+     * `data` is [{ date: '2026-08-03', status: 'operational' | 'degraded' | 'outage' | 'nodata', note }], in date order.
+     * Status shows as a block height and a color. A narrow container wraps the days into equal rows.
+     * @fires bx-point-focus - When a day becomes the active reading, by pointer or keyboard. detail: { index, date, status, note }.
+     */
+    interface BxStatusStrip {
+        /**
+          * The data to draw, as a list of rows.
+          * @default []
+         */
+        "data"?: ChartRow[];
+        /**
+          * The heading shown when there is nothing to show.
+          * @default 'No status history yet'
+         */
+        "emptyHeading"?: string;
+        /**
+          * The text shown when there is nothing to show.
+          * @default ''
+         */
+        "emptyText"?: string;
+        /**
+          * How a value is written: as a number, a percent, or an amount of money.
+          * @default 'number'
+         */
+        "format"?: string;
+        /**
+          * Leaves out the table of the data under the chart.
+          * @default false
+         */
+        "hideTable"?: boolean;
+        /**
+          * The accessible name of the item, read by a screen reader.
+          * @default ''
+         */
+        "label"?: string;
+        /**
+          * The height of the chart: sm, md, or lg.
+          * @default 'md'
+         */
+        "size"?: string;
+        /**
+          * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
+          * @default false
+         */
+        "skeletonActive"?: boolean;
+        /**
+          * One sentence that says what the content shows.
+          * @default ''
+         */
+        "summary"?: string;
+        /**
+          * The unit written after a value.
+          * @default ''
+         */
+        "unit"?: string;
+    }
+    /**
      * A stepper shows the steps of a process and where the user is. Each step is a `bx-stepper-step` between the tags. The
      * `current` attribute is the position of the current step: the steps before it are completed and the steps after it
      * have not started. A completed step with an `href` is a link back to it, unless `no-links` is set.
@@ -15613,6 +17334,64 @@ declare namespace LocalJSX {
         "text"?: string;
     }
     /**
+     * A chart that shows parts of a whole as nested rectangles, with area in proportion to value. `data` is a list of
+     * groups, [{ label, children: [{ label, value }] }], or a flat list of [{ label, value }]. Each group has one color and
+     * a legend entry. More than 8 groups are combined: the 7 largest stay and the rest become "Other".
+     * @fires bx-point-focus - When a tile becomes the active reading, by pointer or keyboard. detail: { index, label, group, value, share }.
+     */
+    interface BxTreemap {
+        /**
+          * The data to draw, as a list of rows.
+          * @default []
+         */
+        "data"?: ChartRow[];
+        /**
+          * How a value is written: as a number, a percent, or an amount of money.
+          * @default 'number'
+         */
+        "format"?: string;
+        /**
+          * Leaves out the table of the data under the chart.
+          * @default false
+         */
+        "hideTable"?: boolean;
+        /**
+          * The name of the item column in the table of the data.
+          * @default 'Item'
+         */
+        "itemLabel"?: string;
+        /**
+          * The accessible name of the item, read by a screen reader.
+          * @default ''
+         */
+        "label"?: string;
+        /**
+          * The height of the chart: sm, md, or lg.
+          * @default 'md'
+         */
+        "size"?: string;
+        /**
+          * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
+          * @default false
+         */
+        "skeletonActive"?: boolean;
+        /**
+          * One sentence that says what the content shows.
+          * @default ''
+         */
+        "summary"?: string;
+        /**
+          * The unit written after a value.
+          * @default ''
+         */
+        "unit"?: string;
+        /**
+          * The name of the value column in the table of the data.
+          * @default 'Value'
+         */
+        "valueLabel"?: string;
+    }
+    /**
      * An unordered list shows items that have no sequence. The items are the `li` elements between the tags. A nested list is
      * another `bx-unordered-list` with `nested`, placed inside an item.
      */
@@ -15675,6 +17454,59 @@ declare namespace LocalJSX {
           * @default ''
          */
         "heading"?: string;
+    }
+    /**
+     * A chart that shows how a starting value changes to an ending value through increases and decreases. `data` is
+     * [{ label, value, total }]. An item with `total: true` is a total drawn from zero (its `value` is the level, and when
+     * it is left out the running total is used). Every other item is a change that is added to the running total.
+     * @fires bx-point-focus - When a bar becomes the active reading, by pointer or keyboard. detail: { index, label, value, total }.
+     */
+    interface BxWaterfallChart {
+        /**
+          * The name of the category column in the table of the data.
+          * @default 'Step'
+         */
+        "categoryLabel"?: string;
+        /**
+          * The data to draw, as a list of rows.
+          * @default []
+         */
+        "data"?: ChartRow[];
+        /**
+          * How a value is written: as a number, a percent, or an amount of money.
+          * @default 'number'
+         */
+        "format"?: string;
+        /**
+          * Leaves out the table of the data under the chart.
+          * @default false
+         */
+        "hideTable"?: boolean;
+        /**
+          * The accessible name of the item, read by a screen reader.
+          * @default ''
+         */
+        "label"?: string;
+        /**
+          * The height of the chart: sm, md, or lg.
+          * @default 'md'
+         */
+        "size"?: string;
+        /**
+          * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
+          * @default false
+         */
+        "skeletonActive"?: boolean;
+        /**
+          * One sentence that says what the content shows.
+          * @default ''
+         */
+        "summary"?: string;
+        /**
+          * The unit written after a value.
+          * @default ''
+         */
+        "unit"?: string;
     }
 
     interface BxAccessExplainerPageAttributes {
@@ -15895,6 +17727,18 @@ declare namespace LocalJSX {
         "noCopy": boolean;
         "maxLines": number;
     }
+    interface BxColumnChartAttributes {
+        "skeletonActive": boolean;
+        "label": string;
+        "summary": string;
+        "format": string;
+        "unit": string;
+        "size": string;
+        "hideTable": boolean;
+        "color": number;
+        "categoryLabel": string;
+        "valueLabel": string;
+    }
     interface BxColumnChooserAttributes {
         "label": string;
         "align": string;
@@ -16077,6 +17921,20 @@ declare namespace LocalJSX {
         "boxed": boolean;
         "name": string;
     }
+    interface BxDivergingBarChartAttributes {
+        "skeletonActive": boolean;
+        "label": string;
+        "summary": string;
+        "unit": string;
+        "size": string;
+        "hideTable": boolean;
+        "format": string;
+        "sort": string;
+        "categoryLabel": string;
+        "valueLabel": string;
+        "positiveLabel": string;
+        "negativeLabel": string;
+    }
     interface BxDraftMarkerAttributes {
         "label": string;
         "detail": string;
@@ -16234,6 +18092,47 @@ declare namespace LocalJSX {
         "state": string;
         "note": string;
     }
+    interface BxGaugeAttributes {
+        "skeletonActive": boolean;
+        "label": string;
+        "summary": string;
+        "format": string;
+        "unit": string;
+        "size": string;
+        "hideTable": boolean;
+        "value": number;
+        "min": number;
+        "max": number;
+    }
+    interface BxHistogramAttributes {
+        "skeletonActive": boolean;
+        "label": string;
+        "summary": string;
+        "format": string;
+        "unit": string;
+        "size": string;
+        "hideTable": boolean;
+        "color": number;
+        "binWidth": number;
+        "binCount": number;
+        "min": number;
+        "max": number;
+        "countLabel": string;
+        "rangeLabel": string;
+    }
+    interface BxHorizontalBarChartAttributes {
+        "skeletonActive": boolean;
+        "label": string;
+        "summary": string;
+        "format": string;
+        "unit": string;
+        "size": string;
+        "hideTable": boolean;
+        "color": number;
+        "sort": string;
+        "categoryLabel": string;
+        "valueLabel": string;
+    }
     interface BxIconButtonAttributes {
         "icon": IconName;
         "label": string;
@@ -16383,6 +18282,18 @@ declare namespace LocalJSX {
         "loading": boolean;
         "label": string;
     }
+    interface BxMatrixGridAttributes {
+        "skeletonActive": boolean;
+        "label": string;
+        "summary": string;
+        "format": string;
+        "unit": string;
+        "size": string;
+        "hideTable": boolean;
+        "rowLabel": string;
+        "emptyHeading": string;
+        "emptyText": string;
+    }
     interface BxMenuButtonAttributes {
         "variant": string;
         "size": string;
@@ -16392,6 +18303,19 @@ declare namespace LocalJSX {
         "open": boolean;
         "label": string;
         "leadingIcon": IconName;
+    }
+    interface BxMeterAndProgressChartAttributes {
+        "skeletonActive": boolean;
+        "label": string;
+        "summary": string;
+        "format": string;
+        "unit": string;
+        "size": string;
+        "hideTable": boolean;
+        "max": number;
+        "color": number;
+        "categoryLabel": string;
+        "valueLabel": string;
     }
     interface BxMeterBarAttributes {
         "label": string;
@@ -16550,10 +18474,35 @@ declare namespace LocalJSX {
         "variant": string;
         "size": string;
     }
+    interface BxProportionBarAttributes {
+        "skeletonActive": boolean;
+        "label": string;
+        "summary": string;
+        "format": string;
+        "unit": string;
+        "size": string;
+        "hideTable": boolean;
+        "form": string;
+        "dense": boolean;
+        "hideLegend": boolean;
+        "categoryLabel": string;
+        "valueLabel": string;
+    }
     interface BxPullQuoteAttributes {
         "centered": boolean;
         "name": string;
         "detail": string;
+    }
+    interface BxRadarChartAttributes {
+        "skeletonActive": boolean;
+        "label": string;
+        "summary": string;
+        "format": string;
+        "unit": string;
+        "size": string;
+        "hideTable": boolean;
+        "max": number;
+        "categoryLabel": string;
     }
     interface BxRadioGroupAttributes {
         "label": string;
@@ -16835,6 +18784,17 @@ declare namespace LocalJSX {
         "description": string;
         "state": string;
     }
+    interface BxStatusStripAttributes {
+        "skeletonActive": boolean;
+        "label": string;
+        "summary": string;
+        "format": string;
+        "unit": string;
+        "size": string;
+        "hideTable": boolean;
+        "emptyHeading": string;
+        "emptyText": string;
+    }
     interface BxStepperAttributes {
         "label": string;
         "current": number;
@@ -16985,6 +18945,17 @@ declare namespace LocalJSX {
         "decorative": boolean;
         "open": boolean;
     }
+    interface BxTreemapAttributes {
+        "skeletonActive": boolean;
+        "label": string;
+        "summary": string;
+        "format": string;
+        "unit": string;
+        "size": string;
+        "hideTable": boolean;
+        "itemLabel": string;
+        "valueLabel": string;
+    }
     interface BxUnorderedListAttributes {
         "variant": string;
         "nested": boolean;
@@ -16999,6 +18970,16 @@ declare namespace LocalJSX {
     }
     interface BxWarningCalloutAttributes {
         "heading": string;
+    }
+    interface BxWaterfallChartAttributes {
+        "skeletonActive": boolean;
+        "label": string;
+        "summary": string;
+        "format": string;
+        "unit": string;
+        "size": string;
+        "hideTable": boolean;
+        "categoryLabel": string;
     }
 
     interface IntrinsicElements {
@@ -17030,6 +19011,7 @@ declare namespace LocalJSX {
         "bx-checkbox": Omit<BxCheckbox, keyof BxCheckboxAttributes> & { [K in keyof BxCheckbox & keyof BxCheckboxAttributes]?: BxCheckbox[K] } & { [K in keyof BxCheckbox & keyof BxCheckboxAttributes as `attr:${K}`]?: BxCheckboxAttributes[K] } & { [K in keyof BxCheckbox & keyof BxCheckboxAttributes as `prop:${K}`]?: BxCheckbox[K] };
         "bx-checkbox-group": Omit<BxCheckboxGroup, keyof BxCheckboxGroupAttributes> & { [K in keyof BxCheckboxGroup & keyof BxCheckboxGroupAttributes]?: BxCheckboxGroup[K] } & { [K in keyof BxCheckboxGroup & keyof BxCheckboxGroupAttributes as `attr:${K}`]?: BxCheckboxGroupAttributes[K] } & { [K in keyof BxCheckboxGroup & keyof BxCheckboxGroupAttributes as `prop:${K}`]?: BxCheckboxGroup[K] };
         "bx-code-block": Omit<BxCodeBlock, keyof BxCodeBlockAttributes> & { [K in keyof BxCodeBlock & keyof BxCodeBlockAttributes]?: BxCodeBlock[K] } & { [K in keyof BxCodeBlock & keyof BxCodeBlockAttributes as `attr:${K}`]?: BxCodeBlockAttributes[K] } & { [K in keyof BxCodeBlock & keyof BxCodeBlockAttributes as `prop:${K}`]?: BxCodeBlock[K] };
+        "bx-column-chart": Omit<BxColumnChart, keyof BxColumnChartAttributes> & { [K in keyof BxColumnChart & keyof BxColumnChartAttributes]?: BxColumnChart[K] } & { [K in keyof BxColumnChart & keyof BxColumnChartAttributes as `attr:${K}`]?: BxColumnChartAttributes[K] } & { [K in keyof BxColumnChart & keyof BxColumnChartAttributes as `prop:${K}`]?: BxColumnChart[K] };
         "bx-column-chooser": Omit<BxColumnChooser, keyof BxColumnChooserAttributes> & { [K in keyof BxColumnChooser & keyof BxColumnChooserAttributes]?: BxColumnChooser[K] } & { [K in keyof BxColumnChooser & keyof BxColumnChooserAttributes as `attr:${K}`]?: BxColumnChooserAttributes[K] } & { [K in keyof BxColumnChooser & keyof BxColumnChooserAttributes as `prop:${K}`]?: BxColumnChooser[K] };
         "bx-combobox": Omit<BxCombobox, keyof BxComboboxAttributes> & { [K in keyof BxCombobox & keyof BxComboboxAttributes]?: BxCombobox[K] } & { [K in keyof BxCombobox & keyof BxComboboxAttributes as `attr:${K}`]?: BxComboboxAttributes[K] } & { [K in keyof BxCombobox & keyof BxComboboxAttributes as `prop:${K}`]?: BxCombobox[K] };
         "bx-confidence-indicator": Omit<BxConfidenceIndicator, keyof BxConfidenceIndicatorAttributes> & { [K in keyof BxConfidenceIndicator & keyof BxConfidenceIndicatorAttributes]?: BxConfidenceIndicator[K] } & { [K in keyof BxConfidenceIndicator & keyof BxConfidenceIndicatorAttributes as `attr:${K}`]?: BxConfidenceIndicatorAttributes[K] } & { [K in keyof BxConfidenceIndicator & keyof BxConfidenceIndicatorAttributes as `prop:${K}`]?: BxConfidenceIndicator[K] };
@@ -17047,6 +19029,7 @@ declare namespace LocalJSX {
         "bx-date-range-picker": Omit<BxDateRangePicker, keyof BxDateRangePickerAttributes> & { [K in keyof BxDateRangePicker & keyof BxDateRangePickerAttributes]?: BxDateRangePicker[K] } & { [K in keyof BxDateRangePicker & keyof BxDateRangePickerAttributes as `attr:${K}`]?: BxDateRangePickerAttributes[K] } & { [K in keyof BxDateRangePicker & keyof BxDateRangePickerAttributes as `prop:${K}`]?: BxDateRangePicker[K] };
         "bx-delta-indicator": Omit<BxDeltaIndicator, keyof BxDeltaIndicatorAttributes> & { [K in keyof BxDeltaIndicator & keyof BxDeltaIndicatorAttributes]?: BxDeltaIndicator[K] } & { [K in keyof BxDeltaIndicator & keyof BxDeltaIndicatorAttributes as `attr:${K}`]?: BxDeltaIndicatorAttributes[K] } & { [K in keyof BxDeltaIndicator & keyof BxDeltaIndicatorAttributes as `prop:${K}`]?: BxDeltaIndicator[K] };
         "bx-disclosure": Omit<BxDisclosure, keyof BxDisclosureAttributes> & { [K in keyof BxDisclosure & keyof BxDisclosureAttributes]?: BxDisclosure[K] } & { [K in keyof BxDisclosure & keyof BxDisclosureAttributes as `attr:${K}`]?: BxDisclosureAttributes[K] } & { [K in keyof BxDisclosure & keyof BxDisclosureAttributes as `prop:${K}`]?: BxDisclosure[K] };
+        "bx-diverging-bar-chart": Omit<BxDivergingBarChart, keyof BxDivergingBarChartAttributes> & { [K in keyof BxDivergingBarChart & keyof BxDivergingBarChartAttributes]?: BxDivergingBarChart[K] } & { [K in keyof BxDivergingBarChart & keyof BxDivergingBarChartAttributes as `attr:${K}`]?: BxDivergingBarChartAttributes[K] } & { [K in keyof BxDivergingBarChart & keyof BxDivergingBarChartAttributes as `prop:${K}`]?: BxDivergingBarChart[K] };
         "bx-draft-marker": Omit<BxDraftMarker, keyof BxDraftMarkerAttributes> & { [K in keyof BxDraftMarker & keyof BxDraftMarkerAttributes]?: BxDraftMarker[K] } & { [K in keyof BxDraftMarker & keyof BxDraftMarkerAttributes as `attr:${K}`]?: BxDraftMarkerAttributes[K] } & { [K in keyof BxDraftMarker & keyof BxDraftMarkerAttributes as `prop:${K}`]?: BxDraftMarker[K] };
         "bx-drawer": Omit<BxDrawer, keyof BxDrawerAttributes> & { [K in keyof BxDrawer & keyof BxDrawerAttributes]?: BxDrawer[K] } & { [K in keyof BxDrawer & keyof BxDrawerAttributes as `attr:${K}`]?: BxDrawerAttributes[K] } & { [K in keyof BxDrawer & keyof BxDrawerAttributes as `prop:${K}`]?: BxDrawer[K] };
         "bx-drill-down": Omit<BxDrillDown, keyof BxDrillDownAttributes> & { [K in keyof BxDrillDown & keyof BxDrillDownAttributes]?: BxDrillDown[K] } & { [K in keyof BxDrillDown & keyof BxDrillDownAttributes as `attr:${K}`]?: BxDrillDownAttributes[K] } & { [K in keyof BxDrillDown & keyof BxDrillDownAttributes as `prop:${K}`]?: BxDrillDown[K] };
@@ -17071,6 +19054,9 @@ declare namespace LocalJSX {
         "bx-form-step": Omit<BxFormStep, keyof BxFormStepAttributes> & { [K in keyof BxFormStep & keyof BxFormStepAttributes]?: BxFormStep[K] } & { [K in keyof BxFormStep & keyof BxFormStepAttributes as `attr:${K}`]?: BxFormStepAttributes[K] } & { [K in keyof BxFormStep & keyof BxFormStepAttributes as `prop:${K}`]?: BxFormStep[K] };
         "bx-freshness-banner": Omit<BxFreshnessBanner, keyof BxFreshnessBannerAttributes> & { [K in keyof BxFreshnessBanner & keyof BxFreshnessBannerAttributes]?: BxFreshnessBanner[K] } & { [K in keyof BxFreshnessBanner & keyof BxFreshnessBannerAttributes as `attr:${K}`]?: BxFreshnessBannerAttributes[K] } & { [K in keyof BxFreshnessBanner & keyof BxFreshnessBannerAttributes as `prop:${K}`]?: BxFreshnessBanner[K] };
         "bx-freshness-timestamp": Omit<BxFreshnessTimestamp, keyof BxFreshnessTimestampAttributes> & { [K in keyof BxFreshnessTimestamp & keyof BxFreshnessTimestampAttributes]?: BxFreshnessTimestamp[K] } & { [K in keyof BxFreshnessTimestamp & keyof BxFreshnessTimestampAttributes as `attr:${K}`]?: BxFreshnessTimestampAttributes[K] } & { [K in keyof BxFreshnessTimestamp & keyof BxFreshnessTimestampAttributes as `prop:${K}`]?: BxFreshnessTimestamp[K] };
+        "bx-gauge": Omit<BxGauge, keyof BxGaugeAttributes> & { [K in keyof BxGauge & keyof BxGaugeAttributes]?: BxGauge[K] } & { [K in keyof BxGauge & keyof BxGaugeAttributes as `attr:${K}`]?: BxGaugeAttributes[K] } & { [K in keyof BxGauge & keyof BxGaugeAttributes as `prop:${K}`]?: BxGauge[K] };
+        "bx-histogram": Omit<BxHistogram, keyof BxHistogramAttributes> & { [K in keyof BxHistogram & keyof BxHistogramAttributes]?: BxHistogram[K] } & { [K in keyof BxHistogram & keyof BxHistogramAttributes as `attr:${K}`]?: BxHistogramAttributes[K] } & { [K in keyof BxHistogram & keyof BxHistogramAttributes as `prop:${K}`]?: BxHistogram[K] };
+        "bx-horizontal-bar-chart": Omit<BxHorizontalBarChart, keyof BxHorizontalBarChartAttributes> & { [K in keyof BxHorizontalBarChart & keyof BxHorizontalBarChartAttributes]?: BxHorizontalBarChart[K] } & { [K in keyof BxHorizontalBarChart & keyof BxHorizontalBarChartAttributes as `attr:${K}`]?: BxHorizontalBarChartAttributes[K] } & { [K in keyof BxHorizontalBarChart & keyof BxHorizontalBarChartAttributes as `prop:${K}`]?: BxHorizontalBarChart[K] };
         "bx-icon-button": Omit<BxIconButton, keyof BxIconButtonAttributes> & { [K in keyof BxIconButton & keyof BxIconButtonAttributes]?: BxIconButton[K] } & { [K in keyof BxIconButton & keyof BxIconButtonAttributes as `attr:${K}`]?: BxIconButtonAttributes[K] } & { [K in keyof BxIconButton & keyof BxIconButtonAttributes as `prop:${K}`]?: BxIconButton[K] };
         "bx-image": Omit<BxImage, keyof BxImageAttributes> & { [K in keyof BxImage & keyof BxImageAttributes]?: BxImage[K] } & { [K in keyof BxImage & keyof BxImageAttributes as `attr:${K}`]?: BxImageAttributes[K] } & { [K in keyof BxImage & keyof BxImageAttributes as `prop:${K}`]?: BxImage[K] };
         "bx-in-page-navigation": Omit<BxInPageNavigation, keyof BxInPageNavigationAttributes> & { [K in keyof BxInPageNavigation & keyof BxInPageNavigationAttributes]?: BxInPageNavigation[K] } & { [K in keyof BxInPageNavigation & keyof BxInPageNavigationAttributes as `attr:${K}`]?: BxInPageNavigationAttributes[K] } & { [K in keyof BxInPageNavigation & keyof BxInPageNavigationAttributes as `prop:${K}`]?: BxInPageNavigation[K] };
@@ -17093,7 +19079,9 @@ declare namespace LocalJSX {
         "bx-list-page": Omit<BxListPage, keyof BxListPageAttributes> & { [K in keyof BxListPage & keyof BxListPageAttributes]?: BxListPage[K] } & { [K in keyof BxListPage & keyof BxListPageAttributes as `attr:${K}`]?: BxListPageAttributes[K] } & { [K in keyof BxListPage & keyof BxListPageAttributes as `prop:${K}`]?: BxListPage[K] };
         "bx-live-region-announcer": BxLiveRegionAnnouncer;
         "bx-loading-state": Omit<BxLoadingState, keyof BxLoadingStateAttributes> & { [K in keyof BxLoadingState & keyof BxLoadingStateAttributes]?: BxLoadingState[K] } & { [K in keyof BxLoadingState & keyof BxLoadingStateAttributes as `attr:${K}`]?: BxLoadingStateAttributes[K] } & { [K in keyof BxLoadingState & keyof BxLoadingStateAttributes as `prop:${K}`]?: BxLoadingState[K] };
+        "bx-matrix-grid": Omit<BxMatrixGrid, keyof BxMatrixGridAttributes> & { [K in keyof BxMatrixGrid & keyof BxMatrixGridAttributes]?: BxMatrixGrid[K] } & { [K in keyof BxMatrixGrid & keyof BxMatrixGridAttributes as `attr:${K}`]?: BxMatrixGridAttributes[K] } & { [K in keyof BxMatrixGrid & keyof BxMatrixGridAttributes as `prop:${K}`]?: BxMatrixGrid[K] };
         "bx-menu-button": Omit<BxMenuButton, keyof BxMenuButtonAttributes> & { [K in keyof BxMenuButton & keyof BxMenuButtonAttributes]?: BxMenuButton[K] } & { [K in keyof BxMenuButton & keyof BxMenuButtonAttributes as `attr:${K}`]?: BxMenuButtonAttributes[K] } & { [K in keyof BxMenuButton & keyof BxMenuButtonAttributes as `prop:${K}`]?: BxMenuButton[K] };
+        "bx-meter-and-progress-chart": Omit<BxMeterAndProgressChart, keyof BxMeterAndProgressChartAttributes> & { [K in keyof BxMeterAndProgressChart & keyof BxMeterAndProgressChartAttributes]?: BxMeterAndProgressChart[K] } & { [K in keyof BxMeterAndProgressChart & keyof BxMeterAndProgressChartAttributes as `attr:${K}`]?: BxMeterAndProgressChartAttributes[K] } & { [K in keyof BxMeterAndProgressChart & keyof BxMeterAndProgressChartAttributes as `prop:${K}`]?: BxMeterAndProgressChart[K] };
         "bx-meter-bar": Omit<BxMeterBar, keyof BxMeterBarAttributes> & { [K in keyof BxMeterBar & keyof BxMeterBarAttributes]?: BxMeterBar[K] } & { [K in keyof BxMeterBar & keyof BxMeterBarAttributes as `attr:${K}`]?: BxMeterBarAttributes[K] } & { [K in keyof BxMeterBar & keyof BxMeterBarAttributes as `prop:${K}`]?: BxMeterBar[K] };
         "bx-metric-card": Omit<BxMetricCard, keyof BxMetricCardAttributes> & { [K in keyof BxMetricCard & keyof BxMetricCardAttributes]?: BxMetricCard[K] } & { [K in keyof BxMetricCard & keyof BxMetricCardAttributes as `attr:${K}`]?: BxMetricCardAttributes[K] } & { [K in keyof BxMetricCard & keyof BxMetricCardAttributes as `prop:${K}`]?: BxMetricCard[K] };
         "bx-modal-dialog": Omit<BxModalDialog, keyof BxModalDialogAttributes> & { [K in keyof BxModalDialog & keyof BxModalDialogAttributes]?: BxModalDialog[K] } & { [K in keyof BxModalDialog & keyof BxModalDialogAttributes as `attr:${K}`]?: BxModalDialogAttributes[K] } & { [K in keyof BxModalDialog & keyof BxModalDialogAttributes as `prop:${K}`]?: BxModalDialog[K] };
@@ -17111,7 +19099,9 @@ declare namespace LocalJSX {
         "bx-process-list": Omit<BxProcessList, keyof BxProcessListAttributes> & { [K in keyof BxProcessList & keyof BxProcessListAttributes]?: BxProcessList[K] } & { [K in keyof BxProcessList & keyof BxProcessListAttributes as `attr:${K}`]?: BxProcessListAttributes[K] } & { [K in keyof BxProcessList & keyof BxProcessListAttributes as `prop:${K}`]?: BxProcessList[K] };
         "bx-process-list-step": Omit<BxProcessListStep, keyof BxProcessListStepAttributes> & { [K in keyof BxProcessListStep & keyof BxProcessListStepAttributes]?: BxProcessListStep[K] } & { [K in keyof BxProcessListStep & keyof BxProcessListStepAttributes as `attr:${K}`]?: BxProcessListStepAttributes[K] } & { [K in keyof BxProcessListStep & keyof BxProcessListStepAttributes as `prop:${K}`]?: BxProcessListStep[K] };
         "bx-progress-bar": Omit<BxProgressBar, keyof BxProgressBarAttributes> & { [K in keyof BxProgressBar & keyof BxProgressBarAttributes]?: BxProgressBar[K] } & { [K in keyof BxProgressBar & keyof BxProgressBarAttributes as `attr:${K}`]?: BxProgressBarAttributes[K] } & { [K in keyof BxProgressBar & keyof BxProgressBarAttributes as `prop:${K}`]?: BxProgressBar[K] };
+        "bx-proportion-bar": Omit<BxProportionBar, keyof BxProportionBarAttributes> & { [K in keyof BxProportionBar & keyof BxProportionBarAttributes]?: BxProportionBar[K] } & { [K in keyof BxProportionBar & keyof BxProportionBarAttributes as `attr:${K}`]?: BxProportionBarAttributes[K] } & { [K in keyof BxProportionBar & keyof BxProportionBarAttributes as `prop:${K}`]?: BxProportionBar[K] };
         "bx-pull-quote": Omit<BxPullQuote, keyof BxPullQuoteAttributes> & { [K in keyof BxPullQuote & keyof BxPullQuoteAttributes]?: BxPullQuote[K] } & { [K in keyof BxPullQuote & keyof BxPullQuoteAttributes as `attr:${K}`]?: BxPullQuoteAttributes[K] } & { [K in keyof BxPullQuote & keyof BxPullQuoteAttributes as `prop:${K}`]?: BxPullQuote[K] };
+        "bx-radar-chart": Omit<BxRadarChart, keyof BxRadarChartAttributes> & { [K in keyof BxRadarChart & keyof BxRadarChartAttributes]?: BxRadarChart[K] } & { [K in keyof BxRadarChart & keyof BxRadarChartAttributes as `attr:${K}`]?: BxRadarChartAttributes[K] } & { [K in keyof BxRadarChart & keyof BxRadarChartAttributes as `prop:${K}`]?: BxRadarChart[K] };
         "bx-radio-group": Omit<BxRadioGroup, keyof BxRadioGroupAttributes> & { [K in keyof BxRadioGroup & keyof BxRadioGroupAttributes]?: BxRadioGroup[K] } & { [K in keyof BxRadioGroup & keyof BxRadioGroupAttributes as `attr:${K}`]?: BxRadioGroupAttributes[K] } & { [K in keyof BxRadioGroup & keyof BxRadioGroupAttributes as `prop:${K}`]?: BxRadioGroup[K] };
         "bx-ranked-bar-list": Omit<BxRankedBarList, keyof BxRankedBarListAttributes> & { [K in keyof BxRankedBarList & keyof BxRankedBarListAttributes]?: BxRankedBarList[K] } & { [K in keyof BxRankedBarList & keyof BxRankedBarListAttributes as `attr:${K}`]?: BxRankedBarListAttributes[K] } & { [K in keyof BxRankedBarList & keyof BxRankedBarListAttributes as `prop:${K}`]?: BxRankedBarList[K] };
         "bx-restricted-access-notice": Omit<BxRestrictedAccessNotice, keyof BxRestrictedAccessNoticeAttributes> & { [K in keyof BxRestrictedAccessNotice & keyof BxRestrictedAccessNoticeAttributes]?: BxRestrictedAccessNotice[K] } & { [K in keyof BxRestrictedAccessNotice & keyof BxRestrictedAccessNoticeAttributes as `attr:${K}`]?: BxRestrictedAccessNoticeAttributes[K] } & { [K in keyof BxRestrictedAccessNotice & keyof BxRestrictedAccessNoticeAttributes as `prop:${K}`]?: BxRestrictedAccessNotice[K] };
@@ -17146,6 +19136,7 @@ declare namespace LocalJSX {
         "bx-status-notice": Omit<BxStatusNotice, keyof BxStatusNoticeAttributes> & { [K in keyof BxStatusNotice & keyof BxStatusNoticeAttributes]?: BxStatusNotice[K] } & { [K in keyof BxStatusNotice & keyof BxStatusNoticeAttributes as `attr:${K}`]?: BxStatusNoticeAttributes[K] } & { [K in keyof BxStatusNotice & keyof BxStatusNoticeAttributes as `prop:${K}`]?: BxStatusNotice[K] };
         "bx-status-page": Omit<BxStatusPage, keyof BxStatusPageAttributes> & { [K in keyof BxStatusPage & keyof BxStatusPageAttributes]?: BxStatusPage[K] } & { [K in keyof BxStatusPage & keyof BxStatusPageAttributes as `attr:${K}`]?: BxStatusPageAttributes[K] } & { [K in keyof BxStatusPage & keyof BxStatusPageAttributes as `prop:${K}`]?: BxStatusPage[K] };
         "bx-status-service": Omit<BxStatusService, keyof BxStatusServiceAttributes> & { [K in keyof BxStatusService & keyof BxStatusServiceAttributes]?: BxStatusService[K] } & { [K in keyof BxStatusService & keyof BxStatusServiceAttributes as `attr:${K}`]?: BxStatusServiceAttributes[K] } & { [K in keyof BxStatusService & keyof BxStatusServiceAttributes as `prop:${K}`]?: BxStatusService[K] };
+        "bx-status-strip": Omit<BxStatusStrip, keyof BxStatusStripAttributes> & { [K in keyof BxStatusStrip & keyof BxStatusStripAttributes]?: BxStatusStrip[K] } & { [K in keyof BxStatusStrip & keyof BxStatusStripAttributes as `attr:${K}`]?: BxStatusStripAttributes[K] } & { [K in keyof BxStatusStrip & keyof BxStatusStripAttributes as `prop:${K}`]?: BxStatusStrip[K] };
         "bx-stepper": Omit<BxStepper, keyof BxStepperAttributes> & { [K in keyof BxStepper & keyof BxStepperAttributes]?: BxStepper[K] } & { [K in keyof BxStepper & keyof BxStepperAttributes as `attr:${K}`]?: BxStepperAttributes[K] } & { [K in keyof BxStepper & keyof BxStepperAttributes as `prop:${K}`]?: BxStepper[K] };
         "bx-stepper-step": Omit<BxStepperStep, keyof BxStepperStepAttributes> & { [K in keyof BxStepperStep & keyof BxStepperStepAttributes]?: BxStepperStep[K] } & { [K in keyof BxStepperStep & keyof BxStepperStepAttributes as `attr:${K}`]?: BxStepperStepAttributes[K] } & { [K in keyof BxStepperStep & keyof BxStepperStepAttributes as `prop:${K}`]?: BxStepperStep[K] };
         "bx-success-callout": Omit<BxSuccessCallout, keyof BxSuccessCalloutAttributes> & { [K in keyof BxSuccessCallout & keyof BxSuccessCalloutAttributes]?: BxSuccessCallout[K] } & { [K in keyof BxSuccessCallout & keyof BxSuccessCalloutAttributes as `attr:${K}`]?: BxSuccessCalloutAttributes[K] } & { [K in keyof BxSuccessCallout & keyof BxSuccessCalloutAttributes as `prop:${K}`]?: BxSuccessCallout[K] };
@@ -17162,9 +19153,11 @@ declare namespace LocalJSX {
         "bx-toast": Omit<BxToast, keyof BxToastAttributes> & { [K in keyof BxToast & keyof BxToastAttributes]?: BxToast[K] } & { [K in keyof BxToast & keyof BxToastAttributes as `attr:${K}`]?: BxToastAttributes[K] } & { [K in keyof BxToast & keyof BxToastAttributes as `prop:${K}`]?: BxToast[K] };
         "bx-toast-region": BxToastRegion;
         "bx-tooltip": Omit<BxTooltip, keyof BxTooltipAttributes> & { [K in keyof BxTooltip & keyof BxTooltipAttributes]?: BxTooltip[K] } & { [K in keyof BxTooltip & keyof BxTooltipAttributes as `attr:${K}`]?: BxTooltipAttributes[K] } & { [K in keyof BxTooltip & keyof BxTooltipAttributes as `prop:${K}`]?: BxTooltip[K] };
+        "bx-treemap": Omit<BxTreemap, keyof BxTreemapAttributes> & { [K in keyof BxTreemap & keyof BxTreemapAttributes]?: BxTreemap[K] } & { [K in keyof BxTreemap & keyof BxTreemapAttributes as `attr:${K}`]?: BxTreemapAttributes[K] } & { [K in keyof BxTreemap & keyof BxTreemapAttributes as `prop:${K}`]?: BxTreemap[K] };
         "bx-unordered-list": Omit<BxUnorderedList, keyof BxUnorderedListAttributes> & { [K in keyof BxUnorderedList & keyof BxUnorderedListAttributes]?: BxUnorderedList[K] } & { [K in keyof BxUnorderedList & keyof BxUnorderedListAttributes as `attr:${K}`]?: BxUnorderedListAttributes[K] } & { [K in keyof BxUnorderedList & keyof BxUnorderedListAttributes as `prop:${K}`]?: BxUnorderedList[K] };
         "bx-video-embed": Omit<BxVideoEmbed, keyof BxVideoEmbedAttributes> & { [K in keyof BxVideoEmbed & keyof BxVideoEmbedAttributes]?: BxVideoEmbed[K] } & { [K in keyof BxVideoEmbed & keyof BxVideoEmbedAttributes as `attr:${K}`]?: BxVideoEmbedAttributes[K] } & { [K in keyof BxVideoEmbed & keyof BxVideoEmbedAttributes as `prop:${K}`]?: BxVideoEmbed[K] };
         "bx-warning-callout": Omit<BxWarningCallout, keyof BxWarningCalloutAttributes> & { [K in keyof BxWarningCallout & keyof BxWarningCalloutAttributes]?: BxWarningCallout[K] } & { [K in keyof BxWarningCallout & keyof BxWarningCalloutAttributes as `attr:${K}`]?: BxWarningCalloutAttributes[K] } & { [K in keyof BxWarningCallout & keyof BxWarningCalloutAttributes as `prop:${K}`]?: BxWarningCallout[K] };
+        "bx-waterfall-chart": Omit<BxWaterfallChart, keyof BxWaterfallChartAttributes> & { [K in keyof BxWaterfallChart & keyof BxWaterfallChartAttributes]?: BxWaterfallChart[K] } & { [K in keyof BxWaterfallChart & keyof BxWaterfallChartAttributes as `attr:${K}`]?: BxWaterfallChartAttributes[K] } & { [K in keyof BxWaterfallChart & keyof BxWaterfallChartAttributes as `prop:${K}`]?: BxWaterfallChart[K] };
     }
 }
 export { LocalJSX as JSX };
@@ -17348,6 +19341,13 @@ declare module "@stencil/core" {
              */
             "bx-code-block": LocalJSX.IntrinsicElements["bx-code-block"] & JSXBase.HTMLAttributes<HTMLBxCodeBlockElement>;
             /**
+             * A chart that shows one value for each date or period as vertical columns. It holds many columns, such as 30 days.
+             * `references` is [{ value, label, variant }] and draws a reference line for each. `annotations` is [{ label, text }] and
+             * labels the column whose data label equals `label`.
+             * @fires bx-point-focus - When a column becomes the active reading, by pointer or keyboard. detail: { index, label, value }.
+             */
+            "bx-column-chart": LocalJSX.IntrinsicElements["bx-column-chart"] & JSXBase.HTMLAttributes<HTMLBxColumnChartElement>;
+            /**
              * A button that opens a list of checkboxes that show and hide the columns of a data table. It does not change the
              * table: the page passes the visible columns to the table's `columns`.
              * `columns` is an array of `{ key, label, locked }`. `hidden` is the array of hidden column keys.
@@ -17477,6 +19477,12 @@ declare module "@stencil/core" {
              * @fires toggle - The disclosure opened or closed. `detail.open` is the new state.
              */
             "bx-disclosure": LocalJSX.IntrinsicElements["bx-disclosure"] & JSXBase.HTMLAttributes<HTMLBxDisclosureElement>;
+            /**
+             * A chart that compares a change across categories as horizontal bars that run right (increase) or left (decrease) from
+             * a zero line. `data` is [{ label, value }].
+             * @fires bx-point-focus - When a bar becomes the active reading, by pointer or keyboard. detail: { index, label, value }.
+             */
+            "bx-diverging-bar-chart": LocalJSX.IntrinsicElements["bx-diverging-bar-chart"] & JSXBase.HTMLAttributes<HTMLBxDivergingBarChartElement>;
             /**
              * A draft marker states that a page, a document, or a slide is not approved. The label and the detail are
              * attributes. The `variant` attribute is `label` (inline), `banner` (the full width of its container), or `lg`
@@ -17655,6 +19661,25 @@ declare module "@stencil/core" {
              */
             "bx-freshness-timestamp": LocalJSX.IntrinsicElements["bx-freshness-timestamp"] & JSXBase.HTMLAttributes<HTMLBxFreshnessTimestampElement>;
             /**
+             * A semicircular dial that shows one value against ranges. `value` is the number, `min` and `max` set the ends of the
+             * dial, and `bands` is [{ from, to, label, tone }] where `tone` is good, caution, bad, or neutral. The bands should cover
+             * the whole range from `min` to `max`.
+             * @fires bx-point-focus - When the value or a band becomes the active reading, by pointer or keyboard. detail: { index, label, value }.
+             */
+            "bx-gauge": LocalJSX.IntrinsicElements["bx-gauge"] & JSXBase.HTMLAttributes<HTMLBxGaugeElement>;
+            /**
+             * A chart that shows how many values fall into each range. `data` is an array of numbers. The chart picks clean bin
+             * edges, or uses `bin-width` or `bin-count`. `format` and `unit` describe the measured values, and the vertical axis
+             * counts them.
+             * @fires bx-point-focus - When a bin becomes the active reading, by pointer or keyboard. detail: { index, from, to, count }.
+             */
+            "bx-histogram": LocalJSX.IntrinsicElements["bx-histogram"] & JSXBase.HTMLAttributes<HTMLBxHistogramElement>;
+            /**
+             * A chart that compares one value across categories as horizontal bars, with the category names at the left.
+             * @fires bx-point-focus - When a bar becomes the active reading, by pointer or keyboard. detail: { index, label, value }.
+             */
+            "bx-horizontal-bar-chart": LocalJSX.IntrinsicElements["bx-horizontal-bar-chart"] & JSXBase.HTMLAttributes<HTMLBxHorizontalBarChartElement>;
+            /**
              * A button that shows only an icon. It needs a `label`: the label is the accessible name and the text of the tooltip
              * that shows on hover and keyboard focus. With `toggle` it keeps an on and off state in `pressed`. With `href` it
              * renders a link that looks like a button.
@@ -17800,6 +19825,14 @@ declare module "@stencil/core" {
              */
             "bx-loading-state": LocalJSX.IntrinsicElements["bx-loading-state"] & JSXBase.HTMLAttributes<HTMLBxLoadingStateElement>;
             /**
+             * A grid of rows and columns with a symbol and a status name in each cell, such as the state of each compliance control
+             * in each project. `rows` and `columns` are [{ key, label }]. `data` is [{ row, column, status, note }] by key.
+             * `statuses` is [{ key, label, short, tone, shape }]; the default is Implemented, Partly implemented, Not implemented,
+             * and Not applicable. Each status has a color and its own shape, and the cell shows its name when the column is wide enough.
+             * @fires bx-point-focus - When a cell becomes the active reading, by pointer or keyboard. detail: { index, row, column, status, note }.
+             */
+            "bx-matrix-grid": LocalJSX.IntrinsicElements["bx-matrix-grid"] & JSXBase.HTMLAttributes<HTMLBxMatrixGridElement>;
+            /**
              * A button that opens a menu, with a leading icon. It follows the Menu Button pattern of the WAI-ARIA Authoring
              * Practices and works like `bx-dropdown-menu`. Use it for the menu of a narrow header. Use `bx-dropdown-menu` for a group
              * of actions on a page.
@@ -17807,6 +19840,13 @@ declare module "@stencil/core" {
              * @fires bx-select - When the user chooses an item. `detail.value` is the item's `value`, or its `label`.
              */
             "bx-menu-button": LocalJSX.IntrinsicElements["bx-menu-button"] & JSXBase.HTMLAttributes<HTMLBxMenuButtonElement>;
+            /**
+             * A chart that shows progress toward a target as a row for each measure: a track, a fill up to the value, and a tick at
+             * the target. `data` is [{ label, value, target, color? }]. The track runs from 0 to `max`, which defaults to the larger
+             * of the highest value and the highest target, rounded up to a clean number (100 when the format is percent).
+             * @fires bx-point-focus - When a row becomes the active reading, by pointer or keyboard. detail: { index, label, value, target }.
+             */
+            "bx-meter-and-progress-chart": LocalJSX.IntrinsicElements["bx-meter-and-progress-chart"] & JSXBase.HTMLAttributes<HTMLBxMeterAndProgressChartElement>;
             /**
              * A meter bar shows how much of a limit is used: a label, the figures in words, a bar, and, for a warning or an error,
              * a line that names the state. The consumer sets the state from its own thresholds.
@@ -17922,11 +19962,25 @@ declare module "@stencil/core" {
              */
             "bx-progress-bar": LocalJSX.IntrinsicElements["bx-progress-bar"] & JSXBase.HTMLAttributes<HTMLBxProgressBarElement>;
             /**
+             * One bar split into parts that add up to a whole. The thin form sits beside figures and prints no text. The tall form
+             * prints the share of each part that has room for it. More than 6 parts fold the smallest into "Other".
+             * @fires bx-point-focus - When a part becomes the active reading, by pointer or keyboard. detail: { index, label, value, share }.
+             */
+            "bx-proportion-bar": LocalJSX.IntrinsicElements["bx-proportion-bar"] & JSXBase.HTMLAttributes<HTMLBxProportionBarElement>;
+            /**
              * A pull quote repeats a short excerpt of the page text in large type, to draw the eye. The excerpt is the content
              * between the tags. The name and the detail are attributes. The quote repeats text that is already on the page, so
              * assistive technology skips it.
              */
             "bx-pull-quote": LocalJSX.IntrinsicElements["bx-pull-quote"] & JSXBase.HTMLAttributes<HTMLBxPullQuoteElement>;
+            /**
+             * A chart that plots up to 2 series on up to 6 axes that share one scale, drawn as filled shapes around a center.
+             * `series` is [{ key, label }]. `data` is [{ label, values: { [key]: number } }], one row for each axis. `max` sets the
+             * outer ring (default: the next clean number above the highest value). A chart with more than 6 axes or 2 series draws
+             * a note that names the better form; its data table still lists every value.
+             * @fires bx-point-focus - When an axis becomes the active reading, by pointer or keyboard. detail: { index, label, values }.
+             */
+            "bx-radar-chart": LocalJSX.IntrinsicElements["bx-radar-chart"] & JSXBase.HTMLAttributes<HTMLBxRadarChartElement>;
             /**
              * A group of options of which exactly one is chosen. The group is a fieldset with a legend, and each option is a
              * native radio button, so the arrow keys move and select as they do in any browser.
@@ -18162,6 +20216,13 @@ declare module "@stencil/core" {
              */
             "bx-status-service": LocalJSX.IntrinsicElements["bx-status-service"] & JSXBase.HTMLAttributes<HTMLBxStatusServiceElement>;
             /**
+             * A row of small blocks, one for each day, that shows the status of a service over time, such as 90 days of uptime.
+             * `data` is [{ date: '2026-08-03', status: 'operational' | 'degraded' | 'outage' | 'nodata', note }], in date order.
+             * Status shows as a block height and a color. A narrow container wraps the days into equal rows.
+             * @fires bx-point-focus - When a day becomes the active reading, by pointer or keyboard. detail: { index, date, status, note }.
+             */
+            "bx-status-strip": LocalJSX.IntrinsicElements["bx-status-strip"] & JSXBase.HTMLAttributes<HTMLBxStatusStripElement>;
+            /**
              * A stepper shows the steps of a process and where the user is. Each step is a `bx-stepper-step` between the tags. The
              * `current` attribute is the position of the current step: the steps before it are completed and the steps after it
              * have not started. A completed step with an `href` is a link back to it, unless `no-links` is set.
@@ -18269,6 +20330,13 @@ declare module "@stencil/core" {
              */
             "bx-tooltip": LocalJSX.IntrinsicElements["bx-tooltip"] & JSXBase.HTMLAttributes<HTMLBxTooltipElement>;
             /**
+             * A chart that shows parts of a whole as nested rectangles, with area in proportion to value. `data` is a list of
+             * groups, [{ label, children: [{ label, value }] }], or a flat list of [{ label, value }]. Each group has one color and
+             * a legend entry. More than 8 groups are combined: the 7 largest stay and the rest become "Other".
+             * @fires bx-point-focus - When a tile becomes the active reading, by pointer or keyboard. detail: { index, label, group, value, share }.
+             */
+            "bx-treemap": LocalJSX.IntrinsicElements["bx-treemap"] & JSXBase.HTMLAttributes<HTMLBxTreemapElement>;
+            /**
              * An unordered list shows items that have no sequence. The items are the `li` elements between the tags. A nested list is
              * another `bx-unordered-list` with `nested`, placed inside an item.
              */
@@ -18284,6 +20352,13 @@ declare module "@stencil/core" {
              * A warning callout tells the reader about a risk or a required action. The title is an attribute. The message is the content between the tags.
              */
             "bx-warning-callout": LocalJSX.IntrinsicElements["bx-warning-callout"] & JSXBase.HTMLAttributes<HTMLBxWarningCalloutElement>;
+            /**
+             * A chart that shows how a starting value changes to an ending value through increases and decreases. `data` is
+             * [{ label, value, total }]. An item with `total: true` is a total drawn from zero (its `value` is the level, and when
+             * it is left out the running total is used). Every other item is a change that is added to the running total.
+             * @fires bx-point-focus - When a bar becomes the active reading, by pointer or keyboard. detail: { index, label, value, total }.
+             */
+            "bx-waterfall-chart": LocalJSX.IntrinsicElements["bx-waterfall-chart"] & JSXBase.HTMLAttributes<HTMLBxWaterfallChartElement>;
         }
     }
 }

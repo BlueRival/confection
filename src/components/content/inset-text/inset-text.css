@@ -1,0 +1,31 @@
+/* Implements components/inset-text/spec.md, spec version 0.1.0. */
+@layer bx.elements {
+  .bx-inset-text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bx-space-150);
+    min-width: 0;
+    max-inline-size: 60ch;
+    margin-inline-start: var(--bx-space-100);
+    padding: var(--bx-space-150) 0 var(--bx-space-150) var(--bx-space-250);
+    border-inline-start: var(--bx-border-width-heavy) solid var(--bx-color-border-strong);
+    color: var(--bx-color-text-primary);
+    font-family: var(--bx-type-body-md-font-family);
+    font-weight: var(--bx-type-body-md-font-weight);
+    font-size: var(--bx-type-body-md-font-size);
+    line-height: var(--bx-type-body-md-line-height);
+    letter-spacing: var(--bx-type-body-md-letter-spacing);
+    text-wrap: pretty;
+  }
+
+  .bx-inset-text--brand {
+    border-inline-start-color: var(--bx-color-border-brand);
+  }
+
+  @container (min-width: 480px) {
+    .bx-inset-text {
+      margin-inline-start: var(--bx-space-200);
+      padding-inline-start: var(--bx-space-300);
+    }
+  }
+}

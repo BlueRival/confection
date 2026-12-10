@@ -1,0 +1,78 @@
+/* Implements components/radar-chart/spec.md, spec version 0.1.0. */
+@layer bx.elements {
+  .bx-radar-chart__ring {
+    fill: none;
+    stroke: var(--bx-color-border-subtle);
+    stroke-width: var(--bx-border-width-thin);
+  }
+
+  .bx-radar-chart__spoke {
+    stroke: var(--bx-color-border-subtle);
+    stroke-width: var(--bx-border-width-thin);
+    shape-rendering: crispEdges;
+  }
+
+  .bx-radar-chart__spoke--active {
+    stroke: var(--bx-color-border-strong);
+  }
+
+  /* Ring values sit inside their ring beside the top spoke, with a halo in the surface color so shapes do not strike them. */
+  .bx-radar-chart__tick {
+    fill: var(--bx-color-text-secondary);
+    font-family: var(--bx-type-label-sm-font-family);
+    font-size: var(--bx-type-label-sm-font-size);
+    font-variant-numeric: tabular-nums;
+    stroke: var(--bx-color-background-surface);
+    stroke-width: var(--bx-border-width-heavy);
+    stroke-linejoin: round;
+    paint-order: stroke;
+  }
+
+  .bx-radar-chart__area {
+    fill: var(--bx-color-dataviz-categorical-1);
+    fill-opacity: 0.1;
+    stroke: var(--bx-color-dataviz-categorical-1);
+    stroke-width: var(--bx-border-width-thick);
+    stroke-linejoin: round;
+  }
+
+  .bx-radar-chart__area--s2 {
+    fill: var(--bx-color-dataviz-categorical-2);
+    stroke: var(--bx-color-dataviz-categorical-2);
+  }
+
+  .bx-radar-chart__ring-dot {
+    fill: var(--bx-color-background-surface);
+  }
+
+  .bx-radar-chart__dot {
+    fill: var(--bx-color-dataviz-categorical-1);
+  }
+
+  .bx-radar-chart__dot--s2 { fill: var(--bx-color-dataviz-categorical-2); }
+
+  .bx-radar-chart__tooltip-row {
+    display: flex;
+    align-items: center;
+    gap: var(--bx-space-100);
+  }
+
+  .bx-radar-chart__key--s1 { background: var(--bx-color-dataviz-categorical-1); }
+  .bx-radar-chart__key--s2 { background: var(--bx-color-dataviz-categorical-2); }
+
+  .bx-radar-chart__note {
+    fill: var(--bx-color-text-secondary);
+    font-family: var(--bx-type-body-sm-font-family);
+    font-size: var(--bx-type-body-sm-font-size);
+  }
+
+  @media (forced-colors: active) {
+    .bx-radar-chart__area {
+      stroke: CanvasText;
+    }
+
+    .bx-radar-chart__dot {
+      fill: CanvasText;
+    }
+  }
+}

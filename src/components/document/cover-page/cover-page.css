@@ -1,0 +1,126 @@
+/* Implements layouts/cover-page/spec.md, spec version 0.1.0. */
+@layer bx.elements {
+  /* The cover body starts 48 pt from the top, which is 7.8431 percent of the sheet width, and ends 72 pt above the
+     bottom edge. */
+  .bx-cover-page__body {
+    --_body-top: 7.8431%;
+    --_body-bottom: 11.7647%;
+    gap: 0;
+  }
+
+  .bx-cover-page--brand {
+    --_surface: var(--bx-color-background-brand);
+    --_text: var(--bx-color-text-on-brand);
+  }
+
+  /* The logo slot is 216 by 72 pt, 46.15 percent of the 468 pt text width. The consumer supplies the logo. */
+  .bx-cover-page__logo {
+    flex: none;
+    inline-size: 46.1538%;
+    aspect-ratio: 3 / 1;
+    display: flex;
+    align-items: center;
+  }
+
+  .bx-cover-page__logo img {
+    max-inline-size: 100%;
+    max-block-size: 100%;
+    object-fit: contain;
+    object-position: left center;
+  }
+
+  /* An empty slot shows its outline on screen so a missing logo is visible. It does not print. */
+  .bx-cover-page__logo:empty {
+    border: var(--bx-border-width-thin) dashed var(--bx-color-border-default);
+  }
+
+  .bx-cover-page--brand .bx-cover-page__logo:empty {
+    border-color: var(--bx-color-text-on-brand);
+  }
+
+  /* The eyebrow starts 252 pt from the top: 132 pt below the logo slot, 21.5686 percent of the sheet width. */
+  .bx-cover-page__title-area {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bx-space-200);
+    margin-block-start: 21.5686%;
+  }
+
+  .bx-cover-page__eyebrow {
+    color: var(--bx-color-text-brand);
+    font-family: var(--bx-type-eyebrow-font-family);
+    font-weight: var(--bx-type-eyebrow-font-weight);
+    font-size: var(--bx-type-eyebrow-font-size);
+    line-height: var(--bx-type-eyebrow-line-height);
+    letter-spacing: var(--bx-type-eyebrow-letter-spacing);
+    text-transform: var(--bx-type-eyebrow-text-transform);
+  }
+
+  .bx-cover-page__title {
+    color: var(--bx-color-text-primary);
+    font-family: var(--bx-type-display-md-font-family);
+    font-weight: var(--bx-type-display-md-font-weight);
+    font-size: var(--bx-type-display-md-font-size);
+    line-height: var(--bx-type-display-md-line-height);
+    letter-spacing: var(--bx-type-display-md-letter-spacing);
+    text-wrap: balance;
+  }
+
+  .bx-cover-page__subtitle {
+    color: var(--bx-color-text-secondary);
+    font-family: var(--bx-type-title-lg-font-family);
+    font-weight: var(--bx-type-title-lg-font-weight);
+    font-size: var(--bx-type-title-lg-font-size);
+    line-height: var(--bx-type-title-lg-line-height);
+    letter-spacing: var(--bx-type-title-lg-letter-spacing);
+    text-wrap: pretty;
+  }
+
+  /* The facts sit at the bottom of the text area, under a rule, in 2 columns of 225 pt. */
+  .bx-cover-page__facts {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--bx-space-200) var(--bx-space-300);
+    margin-block-start: auto;
+    padding-block-start: var(--bx-space-300);
+    border-block-start: var(--bx-border-width-thin) solid var(--bx-color-border-default);
+  }
+
+  .bx-cover-page__fact {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .bx-cover-page__label {
+    color: var(--bx-color-text-secondary);
+    font-family: var(--bx-type-label-sm-font-family);
+    font-weight: var(--bx-type-label-sm-font-weight);
+    font-size: var(--bx-type-label-sm-font-size);
+    line-height: var(--bx-type-label-sm-line-height);
+    letter-spacing: var(--bx-type-label-sm-letter-spacing);
+  }
+
+  .bx-cover-page__value {
+    margin: 0;
+    color: var(--bx-color-text-primary);
+  }
+
+  .bx-cover-page--brand .bx-cover-page__eyebrow,
+  .bx-cover-page--brand .bx-cover-page__title,
+  .bx-cover-page--brand .bx-cover-page__subtitle,
+  .bx-cover-page--brand .bx-cover-page__label,
+  .bx-cover-page--brand .bx-cover-page__value {
+    color: var(--bx-color-text-on-brand);
+  }
+
+  .bx-cover-page--brand .bx-cover-page__facts {
+    border-block-start-color: var(--bx-color-text-on-brand);
+  }
+
+  @media print {
+    .bx-cover-page__logo:empty {
+      border-color: transparent;
+    }
+  }
+}

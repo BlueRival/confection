@@ -1,0 +1,54 @@
+/* Implements components/external-system-node/spec.md, spec version 0.1.0. */
+@layer bx.elements {
+  .bx-external-system-node {
+    color: var(--bx-color-text-primary);
+  }
+
+  .bx-external-system-node__shape {
+    fill: var(--bx-color-background-surface-subtle);
+    stroke: var(--bx-color-border-strong);
+    stroke-width: var(--bx-border-width-thick);
+    rx: var(--bx-radius-md);
+    ry: var(--bx-radius-md);
+  }
+
+  .bx-external-system-node__icon {
+    color: var(--bx-color-text-secondary);
+    font-size: var(--bx-type-label-md-font-size);
+    width: 1em;
+    height: 1em;
+    overflow: visible;
+  }
+
+  .bx-external-system-node__label {
+    font-family: var(--bx-type-label-md-font-family);
+    font-weight: var(--bx-type-label-md-font-weight);
+    font-size: var(--bx-type-label-md-font-size);
+    line-height: var(--bx-type-label-md-line-height);
+    letter-spacing: var(--bx-type-label-md-letter-spacing);
+    fill: var(--bx-color-text-primary);
+    text-anchor: middle;
+    dominant-baseline: central;
+  }
+
+  .bx-external-system-node__detail {
+    font-family: var(--bx-type-caption-font-family);
+    font-weight: var(--bx-type-caption-font-weight);
+    font-size: var(--bx-type-caption-font-size);
+    line-height: var(--bx-type-caption-line-height);
+    letter-spacing: var(--bx-type-caption-letter-spacing);
+    fill: var(--bx-color-text-secondary);
+    text-anchor: middle;
+    dominant-baseline: central;
+  }
+
+  /* A drawing keeps a readable size. A narrow figure scrolls it sideways, and a wide figure stops it from growing. */
+  .bx-external-system-node__canvas {
+    display: block;
+    inline-size: 100%;
+    min-inline-size: 40em;
+    max-inline-size: 64em;
+    margin-inline: auto;
+    block-size: auto;
+  }
+}

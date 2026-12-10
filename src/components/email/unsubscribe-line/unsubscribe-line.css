@@ -1,0 +1,29 @@
+/* Implements components/unsubscribe-line/spec.md, spec version 0.1.0. */
+@layer bx.elements {
+  /* An email cell. Only properties that mail clients support appear here. */
+  .bx-unsubscribe-line {
+    padding: var(--bx-space-200) var(--bx-space-400);
+    background-color: var(--bx-color-background-surface-subtle);
+    border-top: var(--bx-border-width-thin) solid var(--bx-color-border-default);
+    color: var(--bx-color-text-secondary);
+    font-family: var(--bx-type-caption-font-family);
+    font-weight: var(--bx-type-caption-font-weight);
+    font-size: var(--bx-type-caption-font-size);
+    line-height: var(--bx-type-caption-line-height);
+  }
+
+  .bx-unsubscribe-line__text {
+    margin: 0;
+  }
+
+  .bx-unsubscribe-line__link {
+    color: var(--bx-color-text-link);
+    font-weight: var(--bx-font-weight-semibold);
+    text-decoration: underline;
+  }
+
+  .bx-unsubscribe-line__separator {
+    padding: 0 var(--bx-space-100);
+    color: var(--bx-color-border-strong);
+  }
+}

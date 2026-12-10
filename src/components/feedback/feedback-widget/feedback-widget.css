@@ -1,0 +1,106 @@
+/* Implements components/feedback-widget/spec.md, spec version 0.1.0. */
+@layer bx.elements {
+  .bx-feedback-widget {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bx-space-200);
+    max-inline-size: 60ch;
+    min-inline-size: 0;
+    margin: 0;
+    padding: var(--bx-space-250) var(--bx-space-300);
+    border: var(--bx-border-width-thin) solid var(--bx-color-border-default);
+    border-radius: var(--bx-radius-container);
+    background: var(--bx-color-background-surface);
+    color: var(--bx-color-text-primary);
+  }
+
+  .bx-feedback-widget__question {
+    float: none;
+    margin-block-end: var(--bx-space-150);
+    padding: 0;
+    color: var(--bx-color-text-primary);
+    font-family: var(--bx-type-title-sm-font-family);
+    font-weight: var(--bx-type-title-sm-font-weight);
+    font-size: var(--bx-type-title-sm-font-size);
+    line-height: var(--bx-type-title-sm-line-height);
+    letter-spacing: var(--bx-type-title-sm-letter-spacing);
+  }
+
+  .bx-feedback-widget__group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bx-space-150);
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .bx-feedback-widget__choices {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--bx-space-150);
+  }
+
+  /* The chosen answer shows a check mark, a heavier border, and a selected fill, so color is not the only cue. */
+  .bx-feedback-widget__choice[aria-pressed="true"],
+  .bx-feedback-widget__choice[aria-pressed="true"]:hover {
+    border-color: var(--bx-color-state-selected-border);
+    box-shadow: inset 0 0 0 var(--bx-border-width-thin) var(--bx-color-state-selected-border);
+    background: var(--bx-color-state-selected);
+    color: var(--bx-color-text-primary);
+  }
+
+  .bx-feedback-widget__follow-up {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bx-space-200);
+    align-items: flex-start;
+    padding-block-start: var(--bx-space-200);
+    border-block-start: var(--bx-border-width-thin) solid var(--bx-color-border-subtle);
+  }
+
+  .bx-feedback-widget__field {
+    inline-size: 100%;
+  }
+
+  /* The status region stays in the page so the message is announced. While empty it takes no space. */
+  .bx-feedback-widget__status:empty {
+    margin-block-start: calc(var(--bx-space-200) * -1);
+  }
+
+  .bx-feedback-widget__thanks {
+    display: flex;
+    align-items: center;
+    gap: var(--bx-space-150);
+    margin: 0;
+    color: var(--bx-color-text-primary);
+    font-family: var(--bx-type-label-lg-font-family);
+    font-weight: var(--bx-type-label-lg-font-weight);
+    font-size: var(--bx-type-label-lg-font-size);
+    line-height: var(--bx-type-label-lg-line-height);
+  }
+
+  .bx-feedback-widget__thanks:focus-visible {
+    outline: var(--bx-focus-ring-width) solid var(--bx-focus-ring-color);
+    outline-offset: var(--bx-focus-ring-offset);
+  }
+
+  .bx-feedback-widget__thanks-icon {
+    inline-size: 1.5em;
+    block-size: 1.5em;
+    flex: none;
+    color: var(--bx-color-status-success-icon);
+  }
+
+  .bx-feedback-widget--sent {
+    background: var(--bx-color-status-success-background);
+    border-color: var(--bx-color-status-success-border);
+  }
+
+  @media (forced-colors: active) {
+    .bx-feedback-widget__choice[aria-pressed="true"] {
+      border-color: Highlight;
+    }
+  }
+}

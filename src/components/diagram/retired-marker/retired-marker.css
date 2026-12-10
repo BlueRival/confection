@@ -1,0 +1,56 @@
+/* Implements components/retired-marker/spec.md, spec version 0.1.0. */
+@layer bx.elements {
+  .bx-retired-marker {
+    color: var(--bx-color-text-secondary);
+  }
+
+  /* The hatch pattern lines are drawn over the node. The node label stays readable under them. */
+  .bx-retired-marker__hatch {
+    fill: none;
+    stroke: var(--bx-color-border-strong);
+    stroke-width: var(--bx-border-width-thin);
+  }
+
+  .bx-retired-marker__overlay {
+    stroke: none;
+    rx: var(--bx-radius-md);
+    ry: var(--bx-radius-md);
+  }
+
+  .bx-retired-marker__plate {
+    fill: var(--bx-color-background-surface-sunken);
+    stroke: var(--bx-color-border-strong);
+    stroke-width: var(--bx-border-width-thin);
+    rx: var(--bx-radius-sm);
+    ry: var(--bx-radius-sm);
+  }
+
+  .bx-retired-marker__icon {
+    color: var(--bx-color-text-secondary);
+    font-size: var(--bx-type-label-sm-font-size);
+    width: 1em;
+    height: 1em;
+    overflow: visible;
+  }
+
+  .bx-retired-marker__text {
+    font-family: var(--bx-type-label-sm-font-family);
+    font-weight: var(--bx-type-label-sm-font-weight);
+    font-size: var(--bx-type-label-sm-font-size);
+    line-height: var(--bx-type-label-sm-line-height);
+    letter-spacing: var(--bx-type-label-sm-letter-spacing);
+    fill: var(--bx-color-text-primary);
+    text-anchor: start;
+    dominant-baseline: central;
+  }
+
+  /* A drawing keeps a readable size. A narrow figure scrolls it sideways, and a wide figure stops it from growing. */
+  .bx-retired-marker__canvas {
+    display: block;
+    inline-size: 100%;
+    min-inline-size: 40em;
+    max-inline-size: 64em;
+    margin-inline: auto;
+    block-size: auto;
+  }
+}

@@ -1,0 +1,103 @@
+/* Implements components/findings-summary/spec.md, spec version 0.1.0. */
+@layer bx.elements {
+  .bx-findings-summary {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bx-space-300);
+    min-width: 0;
+  }
+
+  .bx-findings-summary__scope {
+    color: var(--bx-color-text-secondary);
+    font-family: var(--bx-type-caption-font-family);
+    font-weight: var(--bx-type-caption-font-weight);
+    font-size: var(--bx-type-caption-font-size);
+    line-height: var(--bx-type-caption-line-height);
+    letter-spacing: var(--bx-type-caption-letter-spacing);
+  }
+
+  .bx-findings-summary__total,
+  .bx-findings-summary__severity-table,
+  .bx-findings-summary__top-findings,
+  .bx-findings-summary__note {
+    min-width: 0;
+  }
+
+  .bx-findings-summary__total {
+    padding: var(--bx-space-200) var(--bx-space-250);
+    background: var(--bx-color-background-surface-subtle);
+    border: var(--bx-border-width-thin) solid var(--bx-color-border-subtle);
+    border-radius: var(--bx-radius-container);
+  }
+
+  /* An overdue count above 0 is semibold error text. The column name carries the word "overdue". */
+  .bx-findings-summary__overdue {
+    color: var(--bx-color-text-error);
+    font-weight: var(--bx-font-weight-semibold);
+  }
+
+  .bx-findings-summary__chart {
+    display: grid;
+    gap: var(--bx-space-150);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .bx-findings-summary__chart-item {
+    display: grid;
+    grid-template-columns: 11ch minmax(0, 1fr) 4ch;
+    align-items: center;
+    gap: var(--bx-space-150);
+  }
+
+  .bx-findings-summary__chart-label {
+    color: var(--bx-color-text-primary);
+    font-family: var(--bx-type-label-md-font-family);
+    font-weight: var(--bx-type-label-md-font-weight);
+    font-size: var(--bx-type-label-md-font-size);
+    line-height: var(--bx-type-label-md-line-height);
+  }
+
+  .bx-findings-summary__chart-bar {
+    block-size: var(--bx-space-200);
+    background: var(--bx-color-background-surface-subtle);
+    border-inline-start: var(--bx-border-width-thin) solid var(--bx-color-border-strong);
+  }
+
+  /* The fill width is a number from 0 to 100 in --findings-summary-value, set on the fill. The largest item is 100. */
+  .bx-findings-summary__chart-fill {
+    inline-size: min(100%, calc(var(--findings-summary-value, 0) * 1%));
+    block-size: 100%;
+    background: var(--bx-color-severity-critical);
+    border-start-end-radius: var(--bx-radius-sm);
+    border-end-end-radius: var(--bx-radius-sm);
+  }
+
+  /* The bars use the 4 severity colors in order, and each bar has its level written beside it. */
+  .bx-findings-summary__chart-fill--critical {
+    background: var(--bx-color-severity-critical);
+  }
+
+  .bx-findings-summary__chart-fill--high {
+    background: var(--bx-color-severity-high);
+  }
+
+  .bx-findings-summary__chart-fill--medium {
+    background: var(--bx-color-severity-medium);
+  }
+
+  .bx-findings-summary__chart-fill--low {
+    background: var(--bx-color-severity-low);
+  }
+
+  .bx-findings-summary__chart-value {
+    color: var(--bx-color-text-primary);
+    font-family: var(--bx-type-label-md-font-family);
+    font-weight: var(--bx-font-weight-bold);
+    font-size: var(--bx-type-label-md-font-size);
+    line-height: var(--bx-type-label-md-line-height);
+    font-variant-numeric: tabular-nums;
+    text-align: end;
+  }
+}
