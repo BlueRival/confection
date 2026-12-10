@@ -11,7 +11,11 @@
     "@stencil/core": "4.45.6",
     "@vitest/coverage-v8": "5.1.2",
     "happy-dom": "21.0.4",
-    "vitest": "5.1.2"
+    "playwright": "1.65.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "vitest": "5.1.2",
+    "vue": "3.5.47"
   },
   "scripts": {
     "generate": "node builder/build.ts",
@@ -19,7 +23,8 @@
     "check": "tsc -p builder",
     "test:builder": "vitest run",
     "test:coverage": "vitest run --coverage",
-    "test:package": "vitest run --config vitest.library.config.ts",
+    "test:packaging": "vitest run --config vitest.library.config.ts",
+    "test:frameworks": "vitest run --config vitest.frameworks.config.ts",
     "test:elements": "vitest run --config vitest.spec.config.ts",
     "install:angular-tools": "npm --prefix wrappers/angular ci",
     "build:all": "npm run -s build:before && stencil build --config stencil.hydrate.config.ts && npm run -s build:after",

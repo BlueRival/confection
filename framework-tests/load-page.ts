@@ -1,0 +1,91 @@
+// Loads one page of the contact sheet in a browser and reports what happened: every error of any kind, and what each thing on the sheet came to.
+// The page has an address of its own that no server answers: each request is answered here, from the folder of the page or from the built library.
+import fs from 'node:fs';
+import path from 'node:path';
+import type { Browser, Page, Route } from 'playwright';
+import { z } from 'zod';
+import { PACKAGE_PATH } from './pages.ts';
+
+const ORIGIN = 'http://sheet.test';
+const TYPES: Readonly<Record<string, string>> = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.woff2': 'font/woff2', '.json': 'application/json' };
+
+/** What a page came to. Each list names the things that failed, so an empty list is a pass. */
+export const pageReportSchema = z.object({
+  errors: z.array(z.string()),
+  counts: z.object({ token: z.number(), component: z.number(), class: z.number() }),
+  tokensWithNoValue: z.array(z.string()),
+  componentsNotDefined: z.array(z.string()),
+  componentsNotRendered: z.array(z.string()),
+  classesWithNoBox: z.array(z.string()),
+});
+export type PageReport = z.infer<typeof pageReportSchema>;
+
+// The file that an address names, inside the folder it belongs to, or null when the address leaves that folder or names no file.
+function fileOrNull(address: string, page: string, dist: string): string | null {
+  const name = decodeURIComponent(new URL(address).pathname);
+  const [base, rest] = name.startsWith(`${PACKAGE_PATH}/`) ? [dist, name.slice(PACKAGE_PATH.length + 1)] : [page, name === '/' ? 'index.html' : name.slice(1)];
+  const file = path.resolve(base, rest);
+  return file.startsWith(base + path.sep) && fs.existsSync(file) && fs.statSync(file).isFile() ? file : null;
+}
+
+const answer = (page: string, dist: string) => async (route: Route): Promise<void> => {
+  const file = fileOrNull(route.request().url(), fs.realpathSync(page), fs.realpathSync(dist));
+  if (file === null) return route.fulfill({ status: 404, body: 'Not found' });
+  return route.fulfill({ status: 200, contentType: TYPES[path.extname(file)] ?? 'application/octet-stream', body: fs.readFileSync(file) });
+};
+
+// Every error a page can have: an exception, a message of the console that is an error or a warning, a request that failed, an answer that is an error.
+function collectErrors(page: Page): string[] {
+  const errors: string[] = [];
+  page.on('pageerror', (error) => errors.push(`exception: ${error.message}`));
+  page.on('console', (message) => {
+    if (message.type() === 'error' || message.type() === 'warning') errors.push(`console ${message.type()}: ${message.text()}`);
+  });
+  page.on('requestfailed', (request) => errors.push(`request failed: ${request.url()}`));
+  page.on('response', (response) => {
+    if (response.status() >= 400) errors.push(`status ${response.status()}: ${response.url()}`);
+  });
+  return errors;
+}
+
+// Runs in the page, after its script has run. Resolves when every component on the sheet that is defined has rendered, which each marks with a
+// class on itself, then reads the sheet.
+async function readPage(): Promise<unknown> {
+  const all = (kind: string): HTMLElement[] => [...document.querySelectorAll<HTMLElement>(`[data-sheet="${kind}"]`)];
+  const defined = (one: HTMLElement): boolean => customElements.get(one.localName) !== undefined;
+  const pending = (): boolean => all('component').some((one) => defined(one) && !one.classList.contains('hydrated'));
+  if (pending()) {
+    await new Promise<void>((resolve) => {
+      const observer = new MutationObserver(() => {
+        if (pending()) return;
+        observer.disconnect();
+        resolve();
+      });
+      observer.observe(document.documentElement, { attributes: true, attributeFilter: ['class'], subtree: true });
+    });
+  }
+  await document.fonts.ready;
+  const hasBox = (one: HTMLElement): boolean => one.getClientRects().length > 0 || getComputedStyle(one).display === 'none' || getComputedStyle(one).display === 'contents';
+  return {
+    counts: { token: all('token').length, component: all('component').length, class: all('class').length },
+    tokensWithNoValue: all('token').filter((one) => getComputedStyle(one).getPropertyValue('--applied').trim() === '').map((one) => one.textContent ?? ''),
+    componentsNotDefined: all('component').filter((one) => !defined(one)).map((one) => one.localName),
+    componentsNotRendered: all('component').filter((one) => defined(one) && !one.classList.contains('hydrated')).map((one) => one.localName),
+    classesWithNoBox: all('class').filter((one) => !hasBox(one)).map((one) => one.className),
+  };
+}
+
+/** Loads the page in the folder `page` in a tab of its own, with the built library from the folder `dist`, and reports what it came to. */
+export async function loadPage(browser: Browser, at: { readonly page: string; readonly dist: string }): Promise<PageReport> {
+  const context = await browser.newContext();
+  try {
+    await context.route(`${ORIGIN}/**`, answer(at.page, at.dist));
+    const page = await context.newPage();
+    const errors = collectErrors(page);
+    await page.goto(`${ORIGIN}/`, { waitUntil: 'load' });
+    const read: unknown = await page.evaluate(readPage);
+    return pageReportSchema.parse({ ...Object(read), errors });
+  } finally {
+    await context.close();
+  }
+}
