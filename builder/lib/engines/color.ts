@@ -1,6 +1,6 @@
 // Color helpers. WCAG 2.x relative luminance and contrast on sRGB, and the DTCG color object.
 import type { z } from 'zod';
-import type { colorValueSchema } from '../../boundaries/token-tree.ts';
+import type { Token, colorValueSchema } from '../../boundaries/token-tree.ts';
 
 /** The red, green, and blue values (0 to 255) of a 6-digit hex such as #0052D8. A text that is not such a hex throws. */
 export function hexToRgb(hex: string): readonly [number, number, number] {
@@ -46,3 +46,9 @@ export function dtcgColor(hex: string, alpha?: number): z.infer<typeof colorValu
   if (alpha !== undefined && alpha !== 1) value.alpha = alpha;
   return value;
 }
+
+/** A color token with its description, and with its extensions when it has any. */
+export function colorToken(hex: string, description: string, extensions?: Token['$extensions']): Token {
+  return { $type: 'color', $value: dtcgColor(hex), $description: description, ...(extensions ? { $extensions: extensions } : {}) };
+}
+

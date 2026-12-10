@@ -1,11 +1,10 @@
-// Writes the primitive color files: the ramps and the brand colors.
+// Writes the token file of the color ramps: every grade of every color family.
 import { z } from 'zod';
-import { dtcgColor } from './color.ts';
+import { colorToken } from './color.ts';
 import { GRADES, TARGET_Y, colorRamp, neutralRamp } from './ramps.ts';
-import { brandColorExtensions } from '../brand-color-words.ts';
-import type { Token, TokenTree } from '../../boundaries/token-tree.ts';
+import type { TokenTree } from '../../boundaries/token-tree.ts';
 import type { NormalizedConfig } from './config.ts';
-import { descriptions, stopLead } from './descriptions.ts';
+import { descriptions } from './descriptions.ts';
 import type { Registry } from './registry.ts';
 import { filled } from '../../boundaries/filled.ts';
 
@@ -14,10 +13,6 @@ const rampsSchema = z.record(z.string(), z.record(z.string(), z.string()));
 type Ramps = z.infer<typeof rampsSchema>;
 
 const title = (s: string): string => s.charAt(0).toUpperCase() + s.slice(1);
-
-function colorToken(hex: string, description: string, extensions?: Token['$extensions']): Token {
-  return { $type: 'color', $value: dtcgColor(hex), $description: description, ...(extensions ? { $extensions: extensions } : {}) };
-}
 
 // Hex of the brand color of that name, or the anchor of the family of that name when there is none.
 function hueSource(cfg: NormalizedConfig, name: string | undefined): string {
@@ -63,32 +58,3 @@ export function rampsFile(cfg: NormalizedConfig, ramps: Ramps, registry: Registr
 
 // The hex stops of the band become brand tokens named by their position. A stop that points to a brand color
 // has no token of its own.
-function spectrumTokens(band: NormalizedConfig['band'], registry: Registry): TokenTree {
-  return Object.fromEntries(
-    band.stops.flatMap((stop, i) => {
-      if (stop.ref) return [];
-      const tail = band.description ? `, ${band.description}` : '';
-      return [[i + 1, colorToken(stop.hex, `${stopLead(band, i, registry)}${tail}.`)]];
-    }),
-  );
-}
-
-// The words a brand gives a color (title, role, summary) travel with its token, for the pages and the files that say what the color is for.
-function brandColorTokens(cfg: NormalizedConfig, registry: Registry): TokenTree {
-  return Object.fromEntries(cfg.brand.map((b) => [b.name, colorToken(b.hex, b.description ?? filled(descriptions(registry).brandColor, { name: b.name }), brandColorExtensions(cfg.prefix, b))]));
-}
-
-function inkTokens(cfg: NormalizedConfig, registry: Registry): TokenTree {
-  if (!cfg.ink || cfg.ink.inBrand) return {};
-  return { ink: colorToken(cfg.ink.hex, cfg.ink.description ?? descriptions(registry).ink) };
-}
-
-function officialTokens(cfg: NormalizedConfig, registry: Registry): TokenTree {
-  if (cfg.official.length === 0) return {};
-  return { official: Object.fromEntries(cfg.official.map((o) => [o.name, colorToken(o.hex, o.description ?? filled(descriptions(registry).official, { name: o.name }))])) };
-}
-
-export function brandFile(cfg: NormalizedConfig, registry: Registry): TokenTree {
-  const spectrum = spectrumTokens(cfg.band, registry);
-  return { color: { brand: { ...brandColorTokens(cfg, registry), ...inkTokens(cfg, registry), ...(Object.keys(spectrum).length > 0 ? { spectrum } : {}), ...officialTokens(cfg, registry) } } };
-}

@@ -1,15 +1,12 @@
-// Writes the shape and elevation token files: semantic radii, the primitive shadows, and the dark elevations.
+// Writes the token file of the shadows, and from the same recipes the elevations of the dark theme.
 import { z } from 'zod';
 import { dtcgColor } from './color.ts';
 import { descriptions } from './descriptions.ts';
 import type { Registry } from './registry.ts';
 import { stockFileName } from '../../pipeline/stock-folder.ts';
 import { parsed } from '../../pipeline/schemas.ts';
-import type { Token, TokenTree } from '../../boundaries/token-tree.ts';
+import type { TokenTree } from '../../boundaries/token-tree.ts';
 import { elevationNameSchema, type NormalizedConfig } from './config.ts';
-
-const CORNER_VALUES = [0, 2, 4, 8, 12];
-const RADIUS_STEPS = ['none', 'sm', 'md', 'lg', 'xl'];
 
 /** A shadow layer of a recipe: x, y, blur, spread, and alpha. */
 const layerSchema = z.tuple([z.number(), z.number(), z.number(), z.number(), z.number()]).readonly();
@@ -21,35 +18,6 @@ const elevationFileSchema = z.record(
   z.object({ darkOpacityFactor: z.number(), levels: z.record(z.string(), z.array(layerSchema).readonly()).readonly() }).readonly(),
 );
 type Recipe = z.infer<typeof elevationFileSchema>[z.infer<typeof elevationNameSchema>];
-
-function radiusToken(step: string, description: string): Token {
-  return { $type: 'dimension', $value: `{radius.${step}}`, $description: description };
-}
-
-function radiusStep(index: number): string {
-  const step = RADIUS_STEPS[index];
-  if (step === undefined) throw new Error(`shape.corners: there is no radius step at position ${index}`);
-  return step;
-}
-
-export function shapeFile(cfg: NormalizedConfig, notes: string[], registry: Registry): TokenTree {
-  const index = CORNER_VALUES.indexOf(cfg.shape.corners);
-  const control = radiusStep(index);
-  let container = control;
-  if (cfg.shape.containers === 'rounder') {
-    container = radiusStep(Math.min(index + 1, RADIUS_STEPS.length - 1));
-    if (container === control) notes.push(`shape.containers is "rounder", but corners ${cfg.shape.corners} is the largest radius step. Containers keep ${control}.`);
-  }
-  const badge = cfg.shape.badges === 'pill' ? 'pill' : control;
-  const words = descriptions(registry).radius;
-  return {
-    radius: {
-      control: radiusToken(control, words.control),
-      container: radiusToken(container, words.container),
-      badge: radiusToken(badge, words.badge),
-    },
-  };
-}
 
 const px = (value: number) => ({ value, unit: 'px' });
 
