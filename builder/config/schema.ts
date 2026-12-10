@@ -8,12 +8,6 @@ import { section, whenValid } from './structure.ts';
 import { compat, shape, theme } from './theme.ts';
 import { type } from './type.ts';
 
-/** The look a config gets for each section it leaves out. */
-export const DEFAULT_LOOK = {
-  theme: { default: 'light' },
-  color: { seeds: { from: 'keys', keys: [{ hex: '#2557D6', name: 'blue' }] } },
-  type: { display: { category: 'sans-humanist' }, text: { category: 'sans-humanist' }, mono: { category: 'mono' } },
-} as const;
 
 const keys = {
   schema: choice([1]).optional(),
@@ -21,12 +15,13 @@ const keys = {
   prefix: pattern(/^[a-z]{2,4}$/, '2 to 4 lower case letters').default('bx'),
   // The brand name, used in the words of the token descriptions.
   name: text().optional(),
-  theme: theme.default(DEFAULT_LOOK.theme),
-  color: color.default(DEFAULT_LOOK.color),
-  signature: signature.default({}),
+  theme: theme.prefault({ default: 'light' }),
+  // The default look: one blue key color, from which the engines derive the rest.
+  color: color.prefault({ seeds: { from: 'keys', keys: [{ hex: '#2557D6', name: 'blue' }] } }),
+  signature: signature.prefault({}),
   compat: compat.optional(),
-  type: type.default(DEFAULT_LOOK.type),
-  shape: shape.default({}),
+  type: type.prefault({ display: { category: 'sans-humanist' }, text: { category: 'sans-humanist' }, mono: { category: 'mono' } }),
+  shape: shape.prefault({}),
 };
 
 /** A band stop that names a brand color starts with this, then the name. */

@@ -11,11 +11,14 @@
   },
   "scripts": {
     "generate": "node builder/build.ts",
-    "build": "node builder/build.ts && stencil build"
+    "build": "node builder/build.ts && stencil build",
+    "check": "tsc -p builder"
   },
   "dependencies": {
+    "@types/node": "26.6.6",
     "culori": "4.0.2",
     "style-dictionary": "5.7.1",
+    "typescript": "7.0.2",
     "zod": "4.6.7"
   },
   "exports": {
