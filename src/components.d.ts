@@ -10625,6 +10625,126 @@ export namespace Components {
         "unit": string;
     }
 }
+export interface BxAccordionItemCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLBxAccordionItemElement;
+}
+export interface BxAlertBannerCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLBxAlertBannerElement;
+}
+export interface BxBarChartCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLBxBarChartElement;
+}
+export interface BxBurnDownChartCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLBxBurnDownChartElement;
+}
+export interface BxBurnUpChartCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLBxBurnUpChartElement;
+}
+export interface BxCardCollectionCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLBxCardCollectionElement;
+}
+export interface BxChoroplethMapCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLBxChoroplethMapElement;
+}
+export interface BxColumnChartCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLBxColumnChartElement;
+}
+export interface BxColumnChooserCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLBxColumnChooserElement;
+}
+export interface BxComboChartCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLBxComboChartElement;
+}
+export interface BxCopyToClipboardCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLBxCopyToClipboardElement;
+}
+export interface BxDataTableCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLBxDataTableElement;
+}
+export interface BxDivergingBarChartCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLBxDivergingBarChartElement;
+}
+export interface BxDonutChartCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLBxDonutChartElement;
+}
+export interface BxDrillDownCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLBxDrillDownElement;
+}
+export interface BxExitThisPageCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLBxExitThisPageElement;
+}
+export interface BxExportButtonCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLBxExportButtonElement;
+}
+export interface BxGanttChartCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLBxGanttChartElement;
+}
+export interface BxGaugeCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLBxGaugeElement;
+}
+export interface BxGroupedBarChartCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLBxGroupedBarChartElement;
+}
+export interface BxHeatmapCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLBxHeatmapElement;
+}
+export interface BxHistogramCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLBxHistogramElement;
+}
+export interface BxIconButtonCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLBxIconButtonElement;
+}
+export interface BxPieChartCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLBxPieChartElement;
+}
+export interface BxPrintThisPageCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLBxPrintThisPageElement;
+}
+export interface BxSelectableTableCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLBxSelectableTableElement;
+}
+export interface BxSplitButtonCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLBxSplitButtonElement;
+}
+export interface BxTaskListCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLBxTaskListElement;
+}
+export interface BxThroughputChartCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLBxThroughputChartElement;
+}
+export interface BxTreeViewCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLBxTreeViewElement;
+}
 declare global {
     /**
      * An access explainer page tells a reader who can use a system, what each level allows, and how to ask for access. The
@@ -10661,11 +10781,22 @@ declare global {
         prototype: HTMLBxAccordionElement;
         new (): HTMLBxAccordionElement;
     };
+    interface HTMLBxAccordionItemElementEventMap {
+        "bx-toggle": { open: boolean };
+    }
     /**
      * An accordion item is a heading that opens and closes one section of content. Use it inside `bx-accordion`.
      * @fires bx-toggle - The section opened or closed. `detail.open` is the new state.
      */
     interface HTMLBxAccordionItemElement extends Components.BxAccordionItem, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLBxAccordionItemElementEventMap>(type: K, listener: (this: HTMLBxAccordionItemElement, ev: BxAccordionItemCustomEvent<HTMLBxAccordionItemElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLBxAccordionItemElementEventMap>(type: K, listener: (this: HTMLBxAccordionItemElement, ev: BxAccordionItemCustomEvent<HTMLBxAccordionItemElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLBxAccordionItemElement: {
         prototype: HTMLBxAccordionItemElement;
@@ -10699,11 +10830,22 @@ declare global {
         prototype: HTMLBxAddressEntryElement;
         new (): HTMLBxAddressEntryElement;
     };
+    interface HTMLBxAlertBannerElementEventMap {
+        "bx-close": { reason: 'close-button' };
+    }
     /**
      * A message for a whole page or service, full width at the top of the content.
      * @fires bx-close - When the user dismisses the banner. Cancelable. `detail.reason` is `close-button`.
      */
     interface HTMLBxAlertBannerElement extends Components.BxAlertBanner, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLBxAlertBannerElementEventMap>(type: K, listener: (this: HTMLBxAlertBannerElement, ev: BxAlertBannerCustomEvent<HTMLBxAlertBannerElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLBxAlertBannerElementEventMap>(type: K, listener: (this: HTMLBxAlertBannerElement, ev: BxAlertBannerCustomEvent<HTMLBxAlertBannerElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLBxAlertBannerElement: {
         prototype: HTMLBxAlertBannerElement;
@@ -10802,12 +10944,23 @@ declare global {
         prototype: HTMLBxBackLinkElement;
         new (): HTMLBxBackLinkElement;
     };
+    interface HTMLBxBarChartElementEventMap {
+        "bx-point-focus": Record<string, unknown>;
+    }
     /**
      * A chart that compares one value across categories as vertical bars. `references` is [{ value, label, variant }] and
      * draws a reference line for each. `annotations` is [{ label, text }] and labels the bar of the category with that label.
      * @fires bx-point-focus - When a bar becomes the active reading, by pointer or keyboard. detail: { index, label, value }.
      */
     interface HTMLBxBarChartElement extends Components.BxBarChart, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLBxBarChartElementEventMap>(type: K, listener: (this: HTMLBxBarChartElement, ev: BxBarChartCustomEvent<HTMLBxBarChartElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLBxBarChartElementEventMap>(type: K, listener: (this: HTMLBxBarChartElement, ev: BxBarChartCustomEvent<HTMLBxBarChartElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLBxBarChartElement: {
         prototype: HTMLBxBarChartElement;
@@ -10856,6 +11009,9 @@ declare global {
         prototype: HTMLBxBubbleChartElement;
         new (): HTMLBxBubbleChartElement;
     };
+    interface HTMLBxBurnDownChartElementEventMap {
+        "bx-point-focus": { index: number; date: string | undefined; values: Record<string, number | null | undefined> };
+    }
     /**
      * A chart that shows the work remaining each day of a sprint or project against the ideal line. `data` is
      * [{ date: '2026-10-05', remaining }], one row for every calendar day from the start to the end, with `remaining` left
@@ -10863,11 +11019,22 @@ declare global {
      * @fires bx-point-focus - When a date becomes the active reading, by pointer or keyboard. detail: { index, date, values }.
      */
     interface HTMLBxBurnDownChartElement extends Components.BxBurnDownChart, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLBxBurnDownChartElementEventMap>(type: K, listener: (this: HTMLBxBurnDownChartElement, ev: BxBurnDownChartCustomEvent<HTMLBxBurnDownChartElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLBxBurnDownChartElementEventMap>(type: K, listener: (this: HTMLBxBurnDownChartElement, ev: BxBurnDownChartCustomEvent<HTMLBxBurnDownChartElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLBxBurnDownChartElement: {
         prototype: HTMLBxBurnDownChartElement;
         new (): HTMLBxBurnDownChartElement;
     };
+    interface HTMLBxBurnUpChartElementEventMap {
+        "bx-point-focus": { index: number; date: string | undefined; values: Record<string, number | null | undefined> };
+    }
     /**
      * A chart that shows the work completed each day against the total scope and the ideal line. `data` is
      * [{ date: '2026-10-05', done, scope }], one row for every calendar day from the start to the end. `done` is left out
@@ -10876,6 +11043,14 @@ declare global {
      * @fires bx-point-focus - When a date becomes the active reading, by pointer or keyboard. detail: { index, date, values }.
      */
     interface HTMLBxBurnUpChartElement extends Components.BxBurnUpChart, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLBxBurnUpChartElementEventMap>(type: K, listener: (this: HTMLBxBurnUpChartElement, ev: BxBurnUpChartCustomEvent<HTMLBxBurnUpChartElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLBxBurnUpChartElementEventMap>(type: K, listener: (this: HTMLBxBurnUpChartElement, ev: BxBurnUpChartCustomEvent<HTMLBxBurnUpChartElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLBxBurnUpChartElement: {
         prototype: HTMLBxBurnUpChartElement;
@@ -10939,6 +11114,9 @@ declare global {
         prototype: HTMLBxCardElement;
         new (): HTMLBxCardElement;
     };
+    interface HTMLBxCardCollectionElementEventMap {
+        "bx-sort": { value: string; key: string | undefined; direction: string | undefined };
+    }
     /**
      * A responsive grid of summary or link cards with a count and an optional sort.
      * `cards` is an array of `{ id, title, description, href, eyebrow, meta, status }`, where `status` is `{ label, tone }`.
@@ -10946,6 +11124,14 @@ declare global {
      * @fires bx-sort - The user chose a sort option. `detail` is `{ value, key, direction }`.
      */
     interface HTMLBxCardCollectionElement extends Components.BxCardCollection, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLBxCardCollectionElementEventMap>(type: K, listener: (this: HTMLBxCardCollectionElement, ev: BxCardCollectionCustomEvent<HTMLBxCardCollectionElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLBxCardCollectionElementEventMap>(type: K, listener: (this: HTMLBxCardCollectionElement, ev: BxCardCollectionCustomEvent<HTMLBxCardCollectionElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLBxCardCollectionElement: {
         prototype: HTMLBxCardCollectionElement;
@@ -11082,6 +11268,9 @@ declare global {
         prototype: HTMLBxCheckboxGroupElement;
         new (): HTMLBxCheckboxGroupElement;
     };
+    interface HTMLBxChoroplethMapElementEventMap {
+        "bx-point-focus": { index: number; state: string; value: number | null | undefined };
+    }
     /**
      * A tile map of the 50 US states: one equal square tile for each state, placed on a grid that approximates its
      * position, and colored by value on a sequential scale. `data` is [{ state, value }] with the state's full name. A
@@ -11089,6 +11278,14 @@ declare global {
      * @fires bx-point-focus - When a state becomes the active reading, by pointer or keyboard. detail: { index, state, value }.
      */
     interface HTMLBxChoroplethMapElement extends Components.BxChoroplethMap, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLBxChoroplethMapElementEventMap>(type: K, listener: (this: HTMLBxChoroplethMapElement, ev: BxChoroplethMapCustomEvent<HTMLBxChoroplethMapElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLBxChoroplethMapElementEventMap>(type: K, listener: (this: HTMLBxChoroplethMapElement, ev: BxChoroplethMapCustomEvent<HTMLBxChoroplethMapElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLBxChoroplethMapElement: {
         prototype: HTMLBxChoroplethMapElement;
@@ -11105,6 +11302,9 @@ declare global {
         prototype: HTMLBxCodeBlockElement;
         new (): HTMLBxCodeBlockElement;
     };
+    interface HTMLBxColumnChartElementEventMap {
+        "bx-point-focus": { index: number; label: string; value: number | null | undefined };
+    }
     /**
      * A chart that shows one value for each date or period as vertical columns. It holds many columns, such as 30 days.
      * `references` is [{ value, label, variant }] and draws a reference line for each. `annotations` is [{ label, text }] and
@@ -11112,11 +11312,22 @@ declare global {
      * @fires bx-point-focus - When a column becomes the active reading, by pointer or keyboard. detail: { index, label, value }.
      */
     interface HTMLBxColumnChartElement extends Components.BxColumnChart, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLBxColumnChartElementEventMap>(type: K, listener: (this: HTMLBxColumnChartElement, ev: BxColumnChartCustomEvent<HTMLBxColumnChartElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLBxColumnChartElementEventMap>(type: K, listener: (this: HTMLBxColumnChartElement, ev: BxColumnChartCustomEvent<HTMLBxColumnChartElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLBxColumnChartElement: {
         prototype: HTMLBxColumnChartElement;
         new (): HTMLBxColumnChartElement;
     };
+    interface HTMLBxColumnChooserElementEventMap {
+        "bx-columns-change": { hidden: string[]; visible: string[] };
+    }
     /**
      * A button that opens a list of checkboxes that show and hide the columns of a data table. It does not change the
      * table: the page passes the visible columns to the table's `columns`.
@@ -11124,11 +11335,22 @@ declare global {
      * @fires bx-columns-change - A column was shown or hidden. `detail.hidden` lists the hidden keys and `detail.visible` lists the shown keys, in table order.
      */
     interface HTMLBxColumnChooserElement extends Components.BxColumnChooser, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLBxColumnChooserElementEventMap>(type: K, listener: (this: HTMLBxColumnChooserElement, ev: BxColumnChooserCustomEvent<HTMLBxColumnChooserElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLBxColumnChooserElementEventMap>(type: K, listener: (this: HTMLBxColumnChooserElement, ev: BxColumnChooserCustomEvent<HTMLBxColumnChooserElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLBxColumnChooserElement: {
         prototype: HTMLBxColumnChooserElement;
         new (): HTMLBxColumnChooserElement;
     };
+    interface HTMLBxComboChartElementEventMap {
+        "bx-point-focus": { index: number; label: string | undefined; values: Readonly<Record<string, number | null | undefined>> | undefined };
+    }
     /**
      * A chart that shows bars and lines on one value scale, such as monthly spend as bars and the budget as a line. It has
      * one value axis and never a second one. `series` is [{ key, label, type: 'bar' | 'line', slot }]. `data` is
@@ -11136,6 +11358,14 @@ declare global {
      * @fires bx-point-focus - When a category becomes the active reading, by pointer or keyboard. detail: { index, label, values }.
      */
     interface HTMLBxComboChartElement extends Components.BxComboChart, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLBxComboChartElementEventMap>(type: K, listener: (this: HTMLBxComboChartElement, ev: BxComboChartCustomEvent<HTMLBxComboChartElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLBxComboChartElementEventMap>(type: K, listener: (this: HTMLBxComboChartElement, ev: BxComboChartCustomEvent<HTMLBxComboChartElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLBxComboChartElement: {
         prototype: HTMLBxComboChartElement;
@@ -11233,6 +11463,10 @@ declare global {
         prototype: HTMLBxContextMenuElement;
         new (): HTMLBxContextMenuElement;
     };
+    interface HTMLBxCopyToClipboardElementEventMap {
+        "bx-copy": { value: string };
+        "bx-copy-error": { value: string };
+    }
     /**
      * A button that copies a value to the clipboard and confirms it. The value comes from `value`, from the element that
      * `target` selects, or from the element's own text, in that order. The `inline` form shows the value next to the button.
@@ -11240,6 +11474,14 @@ declare global {
      * @fires bx-copy-error - When the copy fails. `detail.value` is the text that was not copied.
      */
     interface HTMLBxCopyToClipboardElement extends Components.BxCopyToClipboard, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLBxCopyToClipboardElementEventMap>(type: K, listener: (this: HTMLBxCopyToClipboardElement, ev: BxCopyToClipboardCustomEvent<HTMLBxCopyToClipboardElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLBxCopyToClipboardElementEventMap>(type: K, listener: (this: HTMLBxCopyToClipboardElement, ev: BxCopyToClipboardCustomEvent<HTMLBxCopyToClipboardElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLBxCopyToClipboardElement: {
         prototype: HTMLBxCopyToClipboardElement;
@@ -11294,6 +11536,10 @@ declare global {
         prototype: HTMLBxDashboardCardElement;
         new (): HTMLBxDashboardCardElement;
     };
+    interface HTMLBxDataTableElementEventMap {
+        "bx-selection-change": { ids: SelectedIds };
+        "bx-sort": { key: string; direction: string };
+    }
     /**
      * A data table shows rows of records in sortable columns, with optional row selection and bulk actions.
      * `columns` is an array of `{ key, label, sortable, align: 'start' | 'end', numeric, width, render }`. `render` is an
@@ -11303,6 +11549,14 @@ declare global {
      * @fires bx-selection-change - The selection changed. `detail.ids` lists the selected row ids.
      */
     interface HTMLBxDataTableElement extends Components.BxDataTable, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLBxDataTableElementEventMap>(type: K, listener: (this: HTMLBxDataTableElement, ev: BxDataTableCustomEvent<HTMLBxDataTableElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLBxDataTableElementEventMap>(type: K, listener: (this: HTMLBxDataTableElement, ev: BxDataTableCustomEvent<HTMLBxDataTableElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLBxDataTableElement: {
         prototype: HTMLBxDataTableElement;
@@ -11394,23 +11648,45 @@ declare global {
         prototype: HTMLBxDisclosureElement;
         new (): HTMLBxDisclosureElement;
     };
+    interface HTMLBxDivergingBarChartElementEventMap {
+        "bx-point-focus": { index: number; label: string; value: number | null | undefined };
+    }
     /**
      * A chart that compares a change across categories as horizontal bars that run right (increase) or left (decrease) from
      * a zero line. `data` is [{ label, value }].
      * @fires bx-point-focus - When a bar becomes the active reading, by pointer or keyboard. detail: { index, label, value }.
      */
     interface HTMLBxDivergingBarChartElement extends Components.BxDivergingBarChart, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLBxDivergingBarChartElementEventMap>(type: K, listener: (this: HTMLBxDivergingBarChartElement, ev: BxDivergingBarChartCustomEvent<HTMLBxDivergingBarChartElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLBxDivergingBarChartElementEventMap>(type: K, listener: (this: HTMLBxDivergingBarChartElement, ev: BxDivergingBarChartCustomEvent<HTMLBxDivergingBarChartElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLBxDivergingBarChartElement: {
         prototype: HTMLBxDivergingBarChartElement;
         new (): HTMLBxDivergingBarChartElement;
     };
+    interface HTMLBxDonutChartElementEventMap {
+        "bx-point-focus": { index: number; label: string | undefined; value: number | undefined; share: number | undefined };
+    }
     /**
      * A chart that shows parts of a whole as a ring, with the total at the center and a legend that lists each part's
      * name, value, and share. More than 6 parts fold the smallest into "Other".
      * @fires bx-point-focus - When a part becomes the active reading, by pointer or keyboard. detail: { index, label, value, share }.
      */
     interface HTMLBxDonutChartElement extends Components.BxDonutChart, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLBxDonutChartElementEventMap>(type: K, listener: (this: HTMLBxDonutChartElement, ev: BxDonutChartCustomEvent<HTMLBxDonutChartElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLBxDonutChartElementEventMap>(type: K, listener: (this: HTMLBxDonutChartElement, ev: BxDonutChartCustomEvent<HTMLBxDonutChartElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLBxDonutChartElement: {
         prototype: HTMLBxDonutChartElement;
@@ -11439,6 +11715,9 @@ declare global {
         prototype: HTMLBxDrawerElement;
         new (): HTMLBxDrawerElement;
     };
+    interface HTMLBxDrillDownElementEventMap {
+        "bx-filter-change": { filter: string };
+    }
     /**
      * A drill-down is the frame of a page that a figure opens: the breadcrumb of the levels passed through, the title of the
      * level, the line that states the carried period and filter, and the figures of the level between the tags. A link in the
@@ -11453,6 +11732,14 @@ declare global {
      * @fires bx-filter-change - The user changed the filter. detail: { filter }. The change applies to this level and below.
      */
     interface HTMLBxDrillDownElement extends Components.BxDrillDown, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLBxDrillDownElementEventMap>(type: K, listener: (this: HTMLBxDrillDownElement, ev: BxDrillDownCustomEvent<HTMLBxDrillDownElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLBxDrillDownElementEventMap>(type: K, listener: (this: HTMLBxDrillDownElement, ev: BxDrillDownCustomEvent<HTMLBxDrillDownElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLBxDrillDownElement: {
         prototype: HTMLBxDrillDownElement;
@@ -11554,6 +11841,9 @@ declare global {
         prototype: HTMLBxErrorSummaryElement;
         new (): HTMLBxErrorSummaryElement;
     };
+    interface HTMLBxExitThisPageElementEventMap {
+        "bx-exit": { reason: string };
+    }
     /**
      * A control fixed to the top of the viewport that leaves the site at once. A click, Enter, or 3 presses of Shift
      * within 1 second replace the page with the neutral site, so Back does not return to it. It does not clear the
@@ -11562,11 +11852,23 @@ declare global {
      * Clear client storage here.
      */
     interface HTMLBxExitThisPageElement extends Components.BxExitThisPage, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLBxExitThisPageElementEventMap>(type: K, listener: (this: HTMLBxExitThisPageElement, ev: BxExitThisPageCustomEvent<HTMLBxExitThisPageElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLBxExitThisPageElementEventMap>(type: K, listener: (this: HTMLBxExitThisPageElement, ev: BxExitThisPageCustomEvent<HTMLBxExitThisPageElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLBxExitThisPageElement: {
         prototype: HTMLBxExitThisPageElement;
         new (): HTMLBxExitThisPageElement;
     };
+    interface HTMLBxExportButtonElementEventMap {
+        "bx-select": { value: string };
+        "bx-export": { format: string | undefined };
+    }
     /**
      * A button that asks for the current view as a file. With several `formats` it opens a menu of formats; with one it is a
      * plain button. The component does not create the file: the consumer listens for `bx-export`, produces the file, and
@@ -11574,6 +11876,14 @@ declare global {
      * @fires bx-export - When the user chooses a format. `detail.format` is the format, such as `csv`.
      */
     interface HTMLBxExportButtonElement extends Components.BxExportButton, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLBxExportButtonElementEventMap>(type: K, listener: (this: HTMLBxExportButtonElement, ev: BxExportButtonCustomEvent<HTMLBxExportButtonElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLBxExportButtonElementEventMap>(type: K, listener: (this: HTMLBxExportButtonElement, ev: BxExportButtonCustomEvent<HTMLBxExportButtonElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLBxExportButtonElement: {
         prototype: HTMLBxExportButtonElement;
@@ -11751,6 +12061,9 @@ declare global {
         prototype: HTMLBxFreshnessTimestampElement;
         new (): HTMLBxFreshnessTimestampElement;
     };
+    interface HTMLBxGanttChartElementEventMap {
+        "bx-point-focus": { index: number } & Partial<GanttTask>;
+    }
     /**
      * A chart that shows tasks as horizontal bars on a date axis, grouped by phase, with today marked. `tasks` is
      * [{ id, label, phase, start, end, progress, dependsOn, milestone }], with dates as `YYYY-MM-DD`; a milestone has only a
@@ -11759,11 +12072,22 @@ declare global {
      * @fires bx-point-focus - When a task becomes the active reading, by pointer or keyboard. detail: { index, ...task }.
      */
     interface HTMLBxGanttChartElement extends Components.BxGanttChart, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLBxGanttChartElementEventMap>(type: K, listener: (this: HTMLBxGanttChartElement, ev: BxGanttChartCustomEvent<HTMLBxGanttChartElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLBxGanttChartElementEventMap>(type: K, listener: (this: HTMLBxGanttChartElement, ev: BxGanttChartCustomEvent<HTMLBxGanttChartElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLBxGanttChartElement: {
         prototype: HTMLBxGanttChartElement;
         new (): HTMLBxGanttChartElement;
     };
+    interface HTMLBxGaugeElementEventMap {
+        "bx-point-focus": { index: number; label: string | undefined; value: number | undefined };
+    }
     /**
      * A semicircular dial that shows one value against ranges. `value` is the number, `min` and `max` set the ends of the
      * dial, and `bands` is [{ from, to, label, tone }] where `tone` is good, caution, bad, or neutral. The bands should cover
@@ -11771,6 +12095,14 @@ declare global {
      * @fires bx-point-focus - When the value or a band becomes the active reading, by pointer or keyboard. detail: { index, label, value }.
      */
     interface HTMLBxGaugeElement extends Components.BxGauge, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLBxGaugeElementEventMap>(type: K, listener: (this: HTMLBxGaugeElement, ev: BxGaugeCustomEvent<HTMLBxGaugeElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLBxGaugeElementEventMap>(type: K, listener: (this: HTMLBxGaugeElement, ev: BxGaugeCustomEvent<HTMLBxGaugeElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLBxGaugeElement: {
         prototype: HTMLBxGaugeElement;
@@ -11790,17 +12122,31 @@ declare global {
         prototype: HTMLBxGlobalSearchElement;
         new (): HTMLBxGlobalSearchElement;
     };
+    interface HTMLBxGroupedBarChartElementEventMap {
+        "bx-point-focus": Record<string, unknown>;
+    }
     /**
      * A chart that compares several series across categories as vertical bars side by side. `series` is
      * [{ key, label, color? }]. `data` is [{ label, values: { [key]: number } }].
      * @fires bx-point-focus - When a group becomes the active reading, by pointer or keyboard. detail: { index, label, values }.
      */
     interface HTMLBxGroupedBarChartElement extends Components.BxGroupedBarChart, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLBxGroupedBarChartElementEventMap>(type: K, listener: (this: HTMLBxGroupedBarChartElement, ev: BxGroupedBarChartCustomEvent<HTMLBxGroupedBarChartElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLBxGroupedBarChartElementEventMap>(type: K, listener: (this: HTMLBxGroupedBarChartElement, ev: BxGroupedBarChartCustomEvent<HTMLBxGroupedBarChartElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLBxGroupedBarChartElement: {
         prototype: HTMLBxGroupedBarChartElement;
         new (): HTMLBxGroupedBarChartElement;
     };
+    interface HTMLBxHeatmapElementEventMap {
+        "bx-point-focus": { index: number; row: string; column: string; value: number | null | undefined };
+    }
     /**
      * A grid whose cells are tinted by value, such as spend for each account in each month. `rows` and `columns` are
      * [{ key, label, short }]. `data` is [{ row, column, value }] by key; a pair with no item is an empty cell. The color
@@ -11809,11 +12155,22 @@ declare global {
      * @fires bx-point-focus - When a cell becomes the active reading, by pointer or keyboard. detail: { index, row, column, value }.
      */
     interface HTMLBxHeatmapElement extends Components.BxHeatmap, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLBxHeatmapElementEventMap>(type: K, listener: (this: HTMLBxHeatmapElement, ev: BxHeatmapCustomEvent<HTMLBxHeatmapElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLBxHeatmapElementEventMap>(type: K, listener: (this: HTMLBxHeatmapElement, ev: BxHeatmapCustomEvent<HTMLBxHeatmapElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLBxHeatmapElement: {
         prototype: HTMLBxHeatmapElement;
         new (): HTMLBxHeatmapElement;
     };
+    interface HTMLBxHistogramElementEventMap {
+        "bx-point-focus": { index: number; from: number; to: number; count: number };
+    }
     /**
      * A chart that shows how many values fall into each range. `data` is an array of numbers. The chart picks clean bin
      * edges, or uses `bin-width` or `bin-count`. `format` and `unit` describe the measured values, and the vertical axis
@@ -11821,6 +12178,14 @@ declare global {
      * @fires bx-point-focus - When a bin becomes the active reading, by pointer or keyboard. detail: { index, from, to, count }.
      */
     interface HTMLBxHistogramElement extends Components.BxHistogram, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLBxHistogramElementEventMap>(type: K, listener: (this: HTMLBxHistogramElement, ev: BxHistogramCustomEvent<HTMLBxHistogramElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLBxHistogramElementEventMap>(type: K, listener: (this: HTMLBxHistogramElement, ev: BxHistogramCustomEvent<HTMLBxHistogramElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLBxHistogramElement: {
         prototype: HTMLBxHistogramElement;
@@ -11852,6 +12217,9 @@ declare global {
         prototype: HTMLBxHorizontalBarChartElement;
         new (): HTMLBxHorizontalBarChartElement;
     };
+    interface HTMLBxIconButtonElementEventMap {
+        "bx-toggle": { pressed: boolean };
+    }
     /**
      * A button that shows only an icon. It needs a `label`: the label is the accessible name and the text of the tooltip
      * that shows on hover and keyboard focus. With `toggle` it keeps an on and off state in `pressed`. With `href` it
@@ -11860,6 +12228,14 @@ declare global {
      * @fires bx-toggle - When the user changes a toggle button. `detail.pressed` is the new state.
      */
     interface HTMLBxIconButtonElement extends Components.BxIconButton, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLBxIconButtonElementEventMap>(type: K, listener: (this: HTMLBxIconButtonElement, ev: BxIconButtonCustomEvent<HTMLBxIconButtonElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLBxIconButtonElementEventMap>(type: K, listener: (this: HTMLBxIconButtonElement, ev: BxIconButtonCustomEvent<HTMLBxIconButtonElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLBxIconButtonElement: {
         prototype: HTMLBxIconButtonElement;
@@ -12424,6 +12800,9 @@ declare global {
         prototype: HTMLBxPeriodSelectionElement;
         new (): HTMLBxPeriodSelectionElement;
     };
+    interface HTMLBxPieChartElementEventMap {
+        "bx-point-focus": { index: number; label: string | undefined; value: number | undefined; share: number | undefined };
+    }
     /**
      * A chart that shows parts of a whole as wedges of a circle, with the share printed on each wedge that has room and a
      * legend that lists each part's name, value, and share. It holds at most 5 parts: the smallest fold into "Other".
@@ -12432,6 +12811,14 @@ declare global {
      * @fires bx-point-focus - When a part becomes the active reading, by pointer or keyboard. detail: { index, label, value, share }.
      */
     interface HTMLBxPieChartElement extends Components.BxPieChart, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLBxPieChartElementEventMap>(type: K, listener: (this: HTMLBxPieChartElement, ev: BxPieChartCustomEvent<HTMLBxPieChartElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLBxPieChartElementEventMap>(type: K, listener: (this: HTMLBxPieChartElement, ev: BxPieChartCustomEvent<HTMLBxPieChartElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLBxPieChartElement: {
         prototype: HTMLBxPieChartElement;
@@ -12470,11 +12857,22 @@ declare global {
         prototype: HTMLBxPrimaryNavigationElement;
         new (): HTMLBxPrimaryNavigationElement;
     };
+    interface HTMLBxPrintThisPageElementEventMap {
+        "bx-print": void;
+    }
     /**
      * A button that opens the browser print dialog. It does not print itself. The page needs a print stylesheet.
      * @fires bx-print - When the button is pressed, before the print dialog opens. Cancelable.
      */
     interface HTMLBxPrintThisPageElement extends Components.BxPrintThisPage, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLBxPrintThisPageElementEventMap>(type: K, listener: (this: HTMLBxPrintThisPageElement, ev: BxPrintThisPageCustomEvent<HTMLBxPrintThisPageElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLBxPrintThisPageElementEventMap>(type: K, listener: (this: HTMLBxPrintThisPageElement, ev: BxPrintThisPageCustomEvent<HTMLBxPrintThisPageElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLBxPrintThisPageElement: {
         prototype: HTMLBxPrintThisPageElement;
@@ -12755,6 +13153,10 @@ declare global {
         prototype: HTMLBxSelectElement;
         new (): HTMLBxSelectElement;
     };
+    interface HTMLBxSelectableTableElementEventMap {
+        "bx-selection-change": { ids: SelectedIds };
+        "bx-sort": { key: string; direction: string };
+    }
     /**
      * A data table with a checkbox on each row and a summary of how many rows are selected. It is a `bx-data-table` with row
      * selection already on, and has all of its properties, slots, events, and parts.
@@ -12762,6 +13164,14 @@ declare global {
      * @fires bx-sort - The user changed the sort. `detail.key` and `detail.direction`.
      */
     interface HTMLBxSelectableTableElement extends Components.BxSelectableTable, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLBxSelectableTableElementEventMap>(type: K, listener: (this: HTMLBxSelectableTableElement, ev: BxSelectableTableCustomEvent<HTMLBxSelectableTableElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLBxSelectableTableElementEventMap>(type: K, listener: (this: HTMLBxSelectableTableElement, ev: BxSelectableTableCustomEvent<HTMLBxSelectableTableElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLBxSelectableTableElement: {
         prototype: HTMLBxSelectableTableElement;
@@ -12905,6 +13315,9 @@ declare global {
         prototype: HTMLBxSpinnerElement;
         new (): HTMLBxSpinnerElement;
     };
+    interface HTMLBxSplitButtonElementEventMap {
+        "bx-select": { value: string };
+    }
     /**
      * A primary action joined to a menu of related actions. The main button fires the native `click` event on the host.
      * Each entry of `items` is `{ label, value, icon, href, warning, disabled, divider }`.
@@ -12913,6 +13326,14 @@ declare global {
      * @fires bx-select - When the user chooses a menu item. `detail.value` is the item's `value`, or its `label`.
      */
     interface HTMLBxSplitButtonElement extends Components.BxSplitButton, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLBxSplitButtonElementEventMap>(type: K, listener: (this: HTMLBxSplitButtonElement, ev: BxSplitButtonCustomEvent<HTMLBxSplitButtonElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLBxSplitButtonElementEventMap>(type: K, listener: (this: HTMLBxSplitButtonElement, ev: BxSplitButtonCustomEvent<HTMLBxSplitButtonElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLBxSplitButtonElement: {
         prototype: HTMLBxSplitButtonElement;
@@ -13169,6 +13590,10 @@ declare global {
         prototype: HTMLBxTagElement;
         new (): HTMLBxTagElement;
     };
+    interface HTMLBxTaskListElementEventMap {
+        "bx-task-open": { id: string };
+        "bx-task-submit": void;
+    }
     /**
      * A task list shows the tasks of one piece of work in numbered sections, with a status for each task, a count of the
      * completed tasks, and a submit section that opens when every task is complete. A task that waits on other tasks is
@@ -13180,6 +13605,14 @@ declare global {
      * @fires bx-task-submit - The user selected the submit button, which is enabled when every task is complete.
      */
     interface HTMLBxTaskListElement extends Components.BxTaskList, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLBxTaskListElementEventMap>(type: K, listener: (this: HTMLBxTaskListElement, ev: BxTaskListCustomEvent<HTMLBxTaskListElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLBxTaskListElementEventMap>(type: K, listener: (this: HTMLBxTaskListElement, ev: BxTaskListCustomEvent<HTMLBxTaskListElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLBxTaskListElement: {
         prototype: HTMLBxTaskListElement;
@@ -13217,6 +13650,9 @@ declare global {
         prototype: HTMLBxThemeToggleElement;
         new (): HTMLBxThemeToggleElement;
     };
+    interface HTMLBxThroughputChartElementEventMap {
+        "bx-point-focus": { index: number; label: string | undefined; values: Readonly<Record<string, number | null | undefined>> | undefined };
+    }
     /**
      * A chart that shows the items completed in each week as columns, with a rolling average line on the same scale.
      * `data` is [{ label, value }], one row for each week, in date order. A label of the form `2026-09-07` is read as the
@@ -13225,6 +13661,14 @@ declare global {
      * @fires bx-point-focus - When a week becomes the active reading, by pointer or keyboard. detail: { index, label, values }.
      */
     interface HTMLBxThroughputChartElement extends Components.BxThroughputChart, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLBxThroughputChartElementEventMap>(type: K, listener: (this: HTMLBxThroughputChartElement, ev: BxThroughputChartCustomEvent<HTMLBxThroughputChartElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLBxThroughputChartElementEventMap>(type: K, listener: (this: HTMLBxThroughputChartElement, ev: BxThroughputChartCustomEvent<HTMLBxThroughputChartElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLBxThroughputChartElement: {
         prototype: HTMLBxThroughputChartElement;
@@ -13277,6 +13721,10 @@ declare global {
         prototype: HTMLBxTooltipElement;
         new (): HTMLBxTooltipElement;
     };
+    interface HTMLBxTreeViewElementEventMap {
+        "bx-select": { id: string; node: TreeNode };
+        "bx-toggle": { id: string; expanded: boolean };
+    }
     /**
      * A nested list that expands and collapses to browse a hierarchy, such as the folders and projects of the service
      * organization. It follows the Tree View pattern of the WAI-ARIA Authoring Practices, with single selection.
@@ -13285,6 +13733,14 @@ declare global {
      * @fires bx-toggle - The user expanded or collapsed a branch. `detail.id` is its id and `detail.expanded` is the new state.
      */
     interface HTMLBxTreeViewElement extends Components.BxTreeView, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLBxTreeViewElementEventMap>(type: K, listener: (this: HTMLBxTreeViewElement, ev: BxTreeViewCustomEvent<HTMLBxTreeViewElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLBxTreeViewElementEventMap>(type: K, listener: (this: HTMLBxTreeViewElement, ev: BxTreeViewCustomEvent<HTMLBxTreeViewElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLBxTreeViewElement: {
         prototype: HTMLBxTreeViewElement;
@@ -13678,6 +14134,10 @@ declare namespace LocalJSX {
          */
         "heading"?: string;
         /**
+          * The section opened or closed. `detail.open` is the new state.
+         */
+        "onBx-toggle"?: (event: BxAccordionItemCustomEvent<{ open: boolean }>) => void;
+        /**
           * Whether the item is open.
           * @default false
          */
@@ -13762,6 +14222,10 @@ declare namespace LocalJSX {
           * @default false
          */
         "live"?: boolean;
+        /**
+          * When the user dismisses the banner. Cancelable.
+         */
+        "onBx-close"?: (event: BxAlertBannerCustomEvent<{ reason: 'close-button' }>) => void;
         /**
           * The kind of message: info, success, warning, error, or emergency.
           * @default 'info'
@@ -14118,6 +14582,10 @@ declare namespace LocalJSX {
          */
         "labels"?: string;
         /**
+          * When a bar becomes the active reading, by pointer or keyboard. detail: { index, label, value }.
+         */
+        "onBx-point-focus"?: (event: BxBarChartCustomEvent<Record<string, unknown>>) => void;
+        /**
           * Reference lines to draw across the chart, each with a value and a label.
           * @default []
          */
@@ -14358,6 +14826,10 @@ declare namespace LocalJSX {
          */
         "label"?: string;
         /**
+          * When a date becomes the active reading, by pointer or keyboard. detail: { index, date, values }.
+         */
+        "onBx-point-focus"?: (event: BxBurnDownChartCustomEvent<{ index: number; date: string | undefined; values: Record<string, number | null | undefined> }>) => void;
+        /**
           * The name of the series of remaining work.
           * @default 'Remaining'
          */
@@ -14425,6 +14897,10 @@ declare namespace LocalJSX {
           * @default ''
          */
         "label"?: string;
+        /**
+          * When a date becomes the active reading, by pointer or keyboard. detail: { index, date, values }.
+         */
+        "onBx-point-focus"?: (event: BxBurnUpChartCustomEvent<{ index: number; date: string | undefined; values: Record<string, number | null | undefined> }>) => void;
         /**
           * The height of the chart: sm, md, or lg.
           * @default 'md'
@@ -14703,6 +15179,10 @@ declare namespace LocalJSX {
           * @default ''
          */
         "nounSingular"?: string;
+        /**
+          * The user chose a sort option. `detail` is `{ value, key, direction }`.
+         */
+        "onBx-sort"?: (event: BxCardCollectionCustomEvent<{ value: string; key: string | undefined; direction: string | undefined }>) => void;
         /**
           * Leaves sorting and filtering to the server and only announces what the reader asked for.
           * @default false
@@ -15261,6 +15741,10 @@ declare namespace LocalJSX {
          */
         "label"?: string;
         /**
+          * When a state becomes the active reading, by pointer or keyboard. detail: { index, state, value }.
+         */
+        "onBx-point-focus"?: (event: BxChoroplethMapCustomEvent<{ index: number; state: string; value: number | null | undefined }>) => void;
+        /**
           * The height of the chart: sm, md, or lg.
           * @default 'md'
          */
@@ -15366,6 +15850,10 @@ declare namespace LocalJSX {
          */
         "label"?: string;
         /**
+          * When a column becomes the active reading, by pointer or keyboard. detail: { index, label, value }.
+         */
+        "onBx-point-focus"?: (event: BxColumnChartCustomEvent<{ index: number; label: string; value: number | null | undefined }>) => void;
+        /**
           * Reference lines to draw across the chart, each with a value and a label.
           * @default []
          */
@@ -15434,6 +15922,10 @@ declare namespace LocalJSX {
          */
         "label"?: string;
         /**
+          * A column was shown or hidden. `detail.hidden` lists the hidden keys and `detail.visible` lists the shown keys, in table order.
+         */
+        "onBx-columns-change"?: (event: BxColumnChooserCustomEvent<{ hidden: string[]; visible: string[] }>) => void;
+        /**
           * Whether the panel is open.
           * @default false
          */
@@ -15471,6 +15963,10 @@ declare namespace LocalJSX {
           * @default ''
          */
         "label"?: string;
+        /**
+          * When a category becomes the active reading, by pointer or keyboard. detail: { index, label, values }.
+         */
+        "onBx-point-focus"?: (event: BxComboChartCustomEvent<{ index: number; label: string | undefined; values: Readonly<Record<string, number | null | undefined>> | undefined }>) => void;
         /**
           * The series to draw, each with its name and values.
           * @default []
@@ -15838,6 +16334,14 @@ declare namespace LocalJSX {
          */
         "label"?: string;
         /**
+          * After the text reaches the clipboard. `detail.value` is the copied text.
+         */
+        "onBx-copy"?: (event: BxCopyToClipboardCustomEvent<{ value: string }>) => void;
+        /**
+          * When the copy fails. `detail.value` is the text that was not copied.
+         */
+        "onBx-copy-error"?: (event: BxCopyToClipboardCustomEvent<{ value: string }>) => void;
+        /**
           * The height of the button.
           * @default 'md'
          */
@@ -16070,6 +16574,14 @@ declare namespace LocalJSX {
           * @default false
          */
         "loading"?: boolean;
+        /**
+          * The selection changed. `detail.ids` lists the selected row ids.
+         */
+        "onBx-selection-change"?: (event: BxDataTableCustomEvent<{ ids: SelectedIds }>) => void;
+        /**
+          * The user changed the sort. `detail.key` is the column key and `detail.direction` is `ascending`, `descending`, or `none`. With `server-side`, the consumer replaces `rows`.
+         */
+        "onBx-sort"?: (event: BxDataTableCustomEvent<{ key: string; direction: string }>) => void;
         /**
           * The rows to show, as a list.
           * @default []
@@ -16583,6 +17095,10 @@ declare namespace LocalJSX {
          */
         "negativeLabel"?: string;
         /**
+          * When a bar becomes the active reading, by pointer or keyboard. detail: { index, label, value }.
+         */
+        "onBx-point-focus"?: (event: BxDivergingBarChartCustomEvent<{ index: number; label: string; value: number | null | undefined }>) => void;
+        /**
           * The name of the bars above zero.
           * @default 'Increase'
          */
@@ -16654,6 +17170,10 @@ declare namespace LocalJSX {
           * @default ''
          */
         "label"?: string;
+        /**
+          * When a part becomes the active reading, by pointer or keyboard. detail: { index, label, value, share }.
+         */
+        "onBx-point-focus"?: (event: BxDonutChartCustomEvent<{ index: number; label: string | undefined; value: number | undefined; share: number | undefined }>) => void;
         /**
           * The height of the chart: sm, md, or lg.
           * @default 'md'
@@ -16789,6 +17309,10 @@ declare namespace LocalJSX {
           * @default ''
          */
         "level"?: string;
+        /**
+          * The user changed the filter. detail: { filter }. The change applies to this level and below.
+         */
+        "onBx-filter-change"?: (event: BxDrillDownCustomEvent<{ filter: string }>) => void;
         /**
           * The period, shown at the start of the context line.
           * @default ''
@@ -17082,6 +17606,10 @@ declare namespace LocalJSX {
           * @default 'Exit this page'
          */
         "label"?: string;
+        /**
+          * Before the page is replaced. Cancelable. `detail.reason` is `click`, `keyboard`, or `method`.
+         */
+        "onBx-exit"?: (event: BxExitThisPageCustomEvent<{ reason: string }>) => void;
     }
     /**
      * A button that asks for the current view as a file. With several `formats` it opens a menu of formats; with one it is a
@@ -17120,6 +17648,14 @@ declare namespace LocalJSX {
           * @default false
          */
         "loading"?: boolean;
+        /**
+          * When the user chooses a format. `detail.format` is the format, such as `csv`.
+         */
+        "onBx-export"?: (event: BxExportButtonCustomEvent<{ format: string | undefined }>) => void;
+        /**
+          * When the user chooses a menu item. `detail.value` is the item's `value`, or its `label`.
+         */
+        "onBx-select"?: (event: BxExportButtonCustomEvent<{ value: string }>) => void;
         /**
           * Whether the menu is open.
           * @default false
@@ -17618,6 +18154,10 @@ declare namespace LocalJSX {
          */
         "label"?: string;
         /**
+          * When a task becomes the active reading, by pointer or keyboard. detail: { index, ...task }.
+         */
+        "onBx-point-focus"?: (event: BxGanttChartCustomEvent<{ index: number } & Partial<GanttTask>>) => void;
+        /**
           * The groups of tasks, each with a key, a label, and a categorical color.
           * @default []
          */
@@ -17695,6 +18235,10 @@ declare namespace LocalJSX {
           * @default 0
          */
         "min"?: number;
+        /**
+          * When the value or a band becomes the active reading, by pointer or keyboard. detail: { index, label, value }.
+         */
+        "onBx-point-focus"?: (event: BxGaugeCustomEvent<{ index: number; label: string | undefined; value: number | undefined }>) => void;
         /**
           * The height of the chart: sm, md, or lg.
           * @default 'md'
@@ -17833,6 +18377,10 @@ declare namespace LocalJSX {
          */
         "labels"?: string;
         /**
+          * When a bar becomes the active reading, by pointer or keyboard. detail: { index, label, value }.
+         */
+        "onBx-point-focus"?: (event: BxGroupedBarChartCustomEvent<Record<string, unknown>>) => void;
+        /**
           * Reference lines to draw across the chart, each with a value and a label.
           * @default []
          */
@@ -17919,6 +18467,10 @@ declare namespace LocalJSX {
           * The lowest value.
          */
         "min"?: number;
+        /**
+          * When a cell becomes the active reading, by pointer or keyboard. detail: { index, row, column, value }.
+         */
+        "onBx-point-focus"?: (event: BxHeatmapCustomEvent<{ index: number; row: string; column: string; value: number | null | undefined }>) => void;
         /**
           * The name of the row column in the table of the data.
           * @default 'Row'
@@ -18015,6 +18567,10 @@ declare namespace LocalJSX {
           * The lowest value, the start of the first bin. Left out, the lowest value of the data.
          */
         "min"?: number;
+        /**
+          * When a bin becomes the active reading, by pointer or keyboard. detail: { index, from, to, count }.
+         */
+        "onBx-point-focus"?: (event: BxHistogramCustomEvent<{ index: number; from: number; to: number; count: number }>) => void;
         /**
           * The name of the range column in the table of the data.
           * @default 'Range'
@@ -18221,6 +18777,10 @@ declare namespace LocalJSX {
           * @default false
          */
         "noTooltip"?: boolean;
+        /**
+          * When the user changes a toggle button. `detail.pressed` is the new state.
+         */
+        "onBx-toggle"?: (event: BxIconButtonCustomEvent<{ pressed: boolean }>) => void;
         /**
           * Whether a toggle button is on.
           * @default false
@@ -20277,6 +20837,10 @@ declare namespace LocalJSX {
          */
         "label"?: string;
         /**
+          * When a part becomes the active reading, by pointer or keyboard. detail: { index, label, value, share }.
+         */
+        "onBx-point-focus"?: (event: BxPieChartCustomEvent<{ index: number; label: string | undefined; value: number | undefined; share: number | undefined }>) => void;
+        /**
           * The height of the chart: sm, md, or lg.
           * @default 'md'
          */
@@ -20403,6 +20967,10 @@ declare namespace LocalJSX {
           * @default 'Print this page'
          */
         "label"?: string;
+        /**
+          * When the button is pressed, before the print dialog opens. Cancelable.
+         */
+        "onBx-print"?: (event: BxPrintThisPageCustomEvent<void>) => void;
     }
     /**
      * A process list shows the steps of a procedure in order. Each step is a `bx-process-list-step` between the tags, with
@@ -21543,6 +22111,14 @@ declare namespace LocalJSX {
          */
         "loading"?: boolean;
         /**
+          * The selection changed. `detail.ids` lists the selected row ids.
+         */
+        "onBx-selection-change"?: (event: BxSelectableTableCustomEvent<{ ids: SelectedIds }>) => void;
+        /**
+          * The user changed the sort. `detail.key` is the column key and `detail.direction` is `ascending`, `descending`, or `none`. With `server-side`, the consumer replaces `rows`.
+         */
+        "onBx-sort"?: (event: BxSelectableTableCustomEvent<{ key: string; direction: string }>) => void;
+        /**
           * The rows to show, as a list.
           * @default []
          */
@@ -22059,6 +22635,10 @@ declare namespace LocalJSX {
           * @default 'More actions'
          */
         "menuLabel"?: string;
+        /**
+          * When the user chooses a menu item. `detail.value` is the item's `value`, or its `label`.
+         */
+        "onBx-select"?: (event: BxSplitButtonCustomEvent<{ value: string }>) => void;
         /**
           * Whether the menu is open.
           * @default false
@@ -23024,6 +23604,14 @@ declare namespace LocalJSX {
          */
         "headingLevel"?: number;
         /**
+          * The user selected a task link. detail: { id }. The page shows the task.
+         */
+        "onBx-task-open"?: (event: BxTaskListCustomEvent<{ id: string }>) => void;
+        /**
+          * The user selected the submit button, which is enabled when every task is complete.
+         */
+        "onBx-task-submit"?: (event: BxTaskListCustomEvent<void>) => void;
+        /**
           * The numbered sections, each with a heading and its tasks.
           * @default []
          */
@@ -23307,6 +23895,10 @@ declare namespace LocalJSX {
          */
         "label"?: string;
         /**
+          * When a category becomes the active reading, by pointer or keyboard. detail: { index, label, values }.
+         */
+        "onBx-point-focus"?: (event: BxThroughputChartCustomEvent<{ index: number; label: string | undefined; values: Readonly<Record<string, number | null | undefined>> | undefined }>) => void;
+        /**
           * The series to draw, each with its name and values.
           * @default []
          */
@@ -23559,6 +24151,14 @@ declare namespace LocalJSX {
           * @default [...DEFAULTS.nodes]
          */
         "nodes"?: TreeNode[];
+        /**
+          * The user selected a node. `detail.id` is its id and `detail.node` is the node.
+         */
+        "onBx-select"?: (event: BxTreeViewCustomEvent<{ id: string; node: TreeNode }>) => void;
+        /**
+          * The user expanded or collapsed a branch. `detail.id` is its id and `detail.expanded` is the new state.
+         */
+        "onBx-toggle"?: (event: BxTreeViewCustomEvent<{ id: string; expanded: boolean }>) => void;
         /**
           * The id of the selected node.
           * @default ''

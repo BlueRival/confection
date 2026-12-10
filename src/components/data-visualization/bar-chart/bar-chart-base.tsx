@@ -1,7 +1,8 @@
 // What the bar chart and the charts built on it share. It is in a file of its own because Stencil reads the settings of a base class only
 // through an import. Renders the css-elements chart axis, tooltip, data
 // table, and bar classes inside its shadow root.
-import { Fragment, Prop, h } from '@stencil/core';
+import { Fragment, Prop, h, Event } from '@stencil/core';
+import type { EventEmitter } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { BxChart } from '../../../shared/chart';
 import { linearScale, formatValue, barPath } from '../../../shared/chart.helpers';
@@ -32,6 +33,9 @@ export abstract class BxBarChartBase extends BxChart {
   /** The name of the value column in the table of the data. */
   @Prop() valueLabel = 'Value';
 
+  /** When a bar becomes the active reading, by pointer or keyboard. detail: { index, label, value }. */
+  @Event({ eventName: 'bx-point-focus', bubbles: true, composed: true, cancelable: false }) bxPointFocus!: EventEmitter<Record<string, unknown>>;
+
   protected override kind = 'Bar chart';
 
   protected override get points(): ChartPoint[] { return (this.data ?? []).map((d) => ({ label: d.label ?? '', value: d.value })); }
@@ -41,7 +45,7 @@ export abstract class BxBarChartBase extends BxChart {
   override componentDidRender(): void {
     super.componentDidRender();
     if (this.activeChanged() && this.active >= 0) {
-      this.host.dispatchEvent(new CustomEvent('bx-point-focus', { bubbles: true, composed: true, detail: this.focusDetail(this.active) }));
+      this.bxPointFocus.emit(this.focusDetail(this.active));
     }
   }
 

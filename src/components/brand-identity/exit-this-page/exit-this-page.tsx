@@ -1,6 +1,7 @@
 // Implements components/exit-this-page/spec.md, spec version 0.1.0. Renders the css-elements exit this page bar
 // inside its shadow root.
-import { Component, Element, Method, Prop, State, h } from '@stencil/core';
+import { Component, Element, Method, Prop, State, h, Event } from '@stencil/core';
+import type { EventEmitter } from '@stencil/core';
 
 const PRESSES = 3;
 const WINDOW_MS = 1000;
@@ -36,6 +37,9 @@ export class BxExitThisPage {
   /** The hint under the label. */
   @Prop() hint = 'Press Shift 3 times';
 
+  /** Before the page is replaced. Cancelable. `detail.reason` is `click`, `keyboard`, or `method`. */
+  @Event({ eventName: 'bx-exit', bubbles: true, composed: true, cancelable: true }) bxExit!: EventEmitter<{ reason: string }>;
+
   @State() shown = '';
   @State() announcement = '';
 
@@ -64,7 +68,7 @@ export class BxExitThisPage {
 
   private leave(reason: string): boolean {
     clearTimeout(this.timer);
-    const proceed = this.host.dispatchEvent(new CustomEvent('bx-exit', { bubbles: true, composed: true, cancelable: true, detail: { reason } }));
+    const proceed = !this.bxExit.emit({ reason }).defaultPrevented;
     if (!proceed) {
       this.resetCount();
       return false;

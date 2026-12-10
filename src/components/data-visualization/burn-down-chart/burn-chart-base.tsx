@@ -2,7 +2,8 @@
 // of a base class only through an import. A subclass sets `prefix` (its CSS class prefix), `kind`, and `lines`: [{ key, label, type: 'actual' | 'ideal',
 // slot, values }], with `values` aligned to `data` and `null` where a date has no value yet. Renders the css-elements chart axis, tooltip, data table,
 // legend, and burn chart classes inside the shadow root.
-import { Fragment, Prop, h } from '@stencil/core';
+import { Fragment, Prop, h, Event } from '@stencil/core';
+import type { EventEmitter } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { BxChart } from '../../../shared/chart';
 import { GLYPH, formatValue, linearScale, niceTicks, tickFormat } from '../../../shared/chart.helpers';
@@ -15,6 +16,9 @@ import type { BurnFrame, BurnLine } from './burn-chart.types';
 export abstract class BxBurnChartBase extends BxChart {
   /** The name of the date column in the table of the data. */
   @Prop() dateLabel = 'Date';
+
+  /** When a date becomes the active reading, by pointer or keyboard. detail: { index, date, values }. */
+  @Event({ eventName: 'bx-point-focus', bubbles: true, composed: true, cancelable: false }) bxPointFocus!: EventEmitter<{ index: number; date: string | undefined; values: Record<string, number | null | undefined> }>;
 
   // The prefix of the CSS classes of the marks.
   protected get prefix(): string { return 'bx-burn-down-chart'; }
@@ -51,7 +55,7 @@ export abstract class BxBurnChartBase extends BxChart {
     if (this.activeChanged() && this.active >= 0) {
       const d = this.dates[this.active];
       const values = Object.fromEntries(this.lines.map((l) => [l.key, l.values[this.active]]));
-      this.host.dispatchEvent(new CustomEvent('bx-point-focus', { bubbles: true, composed: true, detail: { index: this.active, date: d?.date, values } }));
+      this.bxPointFocus.emit({ index: this.active, date: d?.date, values });
     }
   }
 

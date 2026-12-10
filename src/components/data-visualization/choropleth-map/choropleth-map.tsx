@@ -1,6 +1,7 @@
 // Implements components/choropleth-map/spec.md, spec version 0.2.0. Renders the css-elements chart axis, tooltip, data
 // table, legend, and choropleth map classes inside its shadow root.
-import { Component, Element, Fragment, Prop, h } from '@stencil/core';
+import { Component, Element, Fragment, Prop, h, Event } from '@stencil/core';
+import type { EventEmitter } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { BxChart } from '../../../shared/chart';
 import { formatValue, niceTicks } from '../../../shared/chart.helpers';
@@ -35,6 +36,9 @@ export class BxChoroplethMap extends BxChart {
 
   /** The name of the value column in the table of the data. */
   @Prop() valueLabel = 'Value';
+
+  /** When a state becomes the active reading, by pointer or keyboard. detail: { index, state, value }. */
+  @Event({ eventName: 'bx-point-focus', bubbles: true, composed: true, cancelable: false }) bxPointFocus!: EventEmitter<{ index: number; state: string; value: number | null | undefined }>;
 
   protected override kind = 'Tile map of US states';
 
@@ -117,7 +121,7 @@ export class BxChoroplethMap extends BxChart {
     if (this.activeChanged() && this.active >= 0) {
       const p = this.points[this.active];
       if (!p) return;
-      this.host.dispatchEvent(new CustomEvent('bx-point-focus', { bubbles: true, composed: true, detail: { index: this.active, state: p.state.name, value: p.value } }));
+      this.bxPointFocus.emit({ index: this.active, state: p.state.name, value: p.value });
     }
   }
 

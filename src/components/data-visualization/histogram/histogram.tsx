@@ -1,6 +1,7 @@
 // Implements components/histogram/spec.md, spec version 0.1.0. Renders the css-elements chart axis, tooltip, data
 // table, and histogram classes inside its shadow root.
-import { Component, Element, Fragment, Prop, h } from '@stencil/core';
+import { Component, Element, Fragment, Prop, h, Event } from '@stencil/core';
+import type { EventEmitter } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { BxChart } from '../../../shared/chart';
 import { niceTicks, linearScale, tickFormat, formatValue, barPath, GLYPH } from '../../../shared/chart.helpers';
@@ -66,6 +67,9 @@ export class BxHistogram extends BxChart {
   /** The name of the range column in the table of the data. */
   @Prop() rangeLabel = 'Range';
 
+  /** When a bin becomes the active reading, by pointer or keyboard. detail: { index, from, to, count }. */
+  @Event({ eventName: 'bx-point-focus', bubbles: true, composed: true, cancelable: false }) bxPointFocus!: EventEmitter<{ index: number; from: number; to: number; count: number }>;
+
   protected override kind = 'Histogram';
 
   // The bins from the data.
@@ -91,7 +95,7 @@ export class BxHistogram extends BxChart {
     super.componentDidRender();
     if (this.activeChanged() && this.active >= 0) {
       const p = this.points[this.active];
-      if (p) this.host.dispatchEvent(new CustomEvent('bx-point-focus', { bubbles: true, composed: true, detail: { index: this.active, from: p.from, to: p.to, count: p.value } }));
+      if (p) this.bxPointFocus.emit({ index: this.active, from: p.from, to: p.to, count: p.value });
     }
   }
 

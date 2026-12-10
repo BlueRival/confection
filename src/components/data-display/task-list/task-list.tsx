@@ -1,5 +1,6 @@
 // Implements components/task-list/spec.md, spec version 0.2.0. Renders the css-elements task list inside its shadow root.
-import { Component, Element, Method, Prop, h } from '@stencil/core';
+import { Component, Element, Method, Prop, h, Event } from '@stencil/core';
+import type { EventEmitter } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { applyDefaults } from '../../../shared/defaults';
 import { headingTag } from '../../../shared/heading';
@@ -59,6 +60,12 @@ export class BxTaskList {
   /** The numbered sections, each with a heading and its tasks. */
   @Prop({ mutable: true }) sections: TaskSection[] = [];
 
+  /** The user selected a task link. detail: { id }. The page shows the task. */
+  @Event({ eventName: 'bx-task-open', bubbles: true, composed: true, cancelable: false }) bxTaskOpen!: EventEmitter<{ id: string }>;
+
+  /** The user selected the submit button, which is enabled when every task is complete. */
+  @Event({ eventName: 'bx-task-submit', bubbles: true, composed: true, cancelable: false }) bxTaskSubmit!: EventEmitter<void>;
+
   componentWillRender(): void {
     applyDefaults<BxTaskList>(this, DEFAULTS);
   }
@@ -82,11 +89,11 @@ export class BxTaskList {
 
   private open(event: Event, id: string): void {
     event.preventDefault();
-    this.host.dispatchEvent(new CustomEvent('bx-task-open', { detail: { id }, bubbles: true, composed: true }));
+    this.bxTaskOpen.emit({ id });
   }
 
   private readonly handleSubmit = (): void => {
-    this.host.dispatchEvent(new CustomEvent('bx-task-submit', { bubbles: true, composed: true }));
+    this.bxTaskSubmit.emit();
   };
 
   private renderRow(task: TaskItem): VNode {

@@ -1,5 +1,6 @@
 // Implements components/accordion/spec.md, spec version 0.1.0. Renders the css-elements accordion item inside its shadow root.
-import { Component, Element, Method, Prop, h } from '@stencil/core';
+import { Component, Element, Method, Prop, h, Event } from '@stencil/core';
+import type { EventEmitter } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { Icon } from '../../../shared/icon';
 
@@ -30,6 +31,9 @@ export class BxAccordionItem {
   /** Whether the item is open. */
   @Prop({ mutable: true, reflect: true }) open = false;
 
+  /** The section opened or closed. `detail.open` is the new state. */
+  @Event({ eventName: 'bx-toggle', bubbles: true, composed: true, cancelable: false }) bxToggle!: EventEmitter<{ open: boolean }>;
+
   private readonly uid = ++nextId;
 
   /** Opens or closes the section. Pass `emit` to fire `bx-toggle`. */
@@ -41,7 +45,7 @@ export class BxAccordionItem {
   private applyOpen(open: boolean, emit: boolean): void {
     if (this.open === open) return;
     this.open = open;
-    if (emit) this.host.dispatchEvent(new CustomEvent('bx-toggle', { detail: { open }, bubbles: true, composed: true }));
+    if (emit) this.bxToggle.emit({ open });
   }
 
   // The heading level, read from the parent accordion.

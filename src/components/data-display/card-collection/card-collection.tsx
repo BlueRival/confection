@@ -1,6 +1,7 @@
 // Implements components/card-collection/spec.md, spec version 0.1.0. Renders the css-elements card collection, card,
 // select, and status pill inside its shadow root.
-import { Component, Element, Prop, h } from '@stencil/core';
+import { Component, Element, Prop, h, Event } from '@stencil/core';
+import type { EventEmitter } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { applyDefaults } from '../../../shared/defaults';
 import { Icon } from '../../../shared/icon';
@@ -68,6 +69,9 @@ export class BxCardCollection {
   /** The accessible name of the list of cards. */
   @Prop() label = '';
 
+  /** The user chose a sort option. `detail` is `{ value, key, direction }`. */
+  @Event({ eventName: 'bx-sort', bubbles: true, composed: true, cancelable: false }) bxSort!: EventEmitter<{ value: string; key: string | undefined; direction: string | undefined }>;
+
   componentWillRender(): void {
     applyDefaults<BxCardCollection>(this, DEFAULTS);
   }
@@ -90,9 +94,7 @@ export class BxCardCollection {
   private readonly handleSort = (event: Event): void => {
     this.sort = (event.target as HTMLSelectElement).value;
     const option = this.sortOptions.find((o) => o.value === this.sort);
-    this.host.dispatchEvent(new CustomEvent('bx-sort', {
-      detail: { value: this.sort, key: option?.key, direction: option?.direction }, bubbles: true, composed: true,
-    }));
+    this.bxSort.emit({ value: this.sort, key: option?.key, direction: option?.direction });
   };
 
   private renderFooter(card: CollectionCard): VNode | null {

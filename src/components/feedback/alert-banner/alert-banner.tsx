@@ -1,6 +1,7 @@
 // Implements components/alert-banner/spec.md, spec version 0.1.0. Renders the css-elements alert banner inside its
 // shadow root.
-import { Component, Element, Prop, State, h } from '@stencil/core';
+import { Component, Element, Event, Prop, State, h } from '@stencil/core';
+import type { EventEmitter } from '@stencil/core';
 import { Icon } from '../../../shared/icon';
 import type { IconName } from '../../../shared/icon-paths';
 import { marked } from '../../../shared/text-kinds';
@@ -49,9 +50,11 @@ export class BxAlertBanner {
     this.hasActions = slot.assignedNodes({ flatten: true }).length > 0;
   };
 
+  /** When the user dismisses the banner. Cancelable. */
+  @Event({ eventName: 'bx-close', bubbles: true, composed: true, cancelable: true }) bxClose!: EventEmitter<{ reason: 'close-button' }>;
+
   private readonly dismiss = (): void => {
-    const event = new CustomEvent('bx-close', { bubbles: true, composed: true, cancelable: true, detail: { reason: 'close-button' } });
-    if (this.host.dispatchEvent(event)) this.host.hidden = true;
+    if (!this.bxClose.emit({ reason: 'close-button' }).defaultPrevented) this.host.hidden = true;
   };
 
   private message(variant: Variant) {

@@ -1,5 +1,6 @@
 // A button that shows only an icon. It needs a `label`.
-import { Component, Element, Prop, h } from '@stencil/core';
+import { Component, Element, Prop, h, Event } from '@stencil/core';
+import type { EventEmitter } from '@stencil/core';
 import { Icon } from '../../../shared/icon';
 import type { IconName } from '../../../shared/icon-paths';
 
@@ -47,6 +48,9 @@ export class BxIconButton {
   /** Where the tooltip opens: top or bottom. */
   @Prop() tooltipPlacement = 'bottom';
 
+  /** When the user changes a toggle button. `detail.pressed` is the new state. */
+  @Event({ eventName: 'bx-toggle', bubbles: true, composed: true, cancelable: false }) bxToggle!: EventEmitter<{ pressed: boolean }>;
+
   private warned = false;
 
   componentWillRender(): void {
@@ -65,7 +69,7 @@ export class BxIconButton {
     }
     if (this.toggle && !this.href) {
       this.pressed = !this.pressed;
-      this.host.dispatchEvent(new CustomEvent('bx-toggle', { detail: { pressed: this.pressed }, bubbles: true, composed: true }));
+      this.bxToggle.emit({ pressed: this.pressed });
     }
   };
 

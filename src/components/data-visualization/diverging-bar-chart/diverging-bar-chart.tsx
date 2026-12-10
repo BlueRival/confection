@@ -1,6 +1,7 @@
 // Implements components/diverging-bar-chart/spec.md, spec version 0.1.0. Renders the css-elements chart axis,
 // tooltip, data table, legend, and diverging bar chart classes inside its shadow root.
-import { Component, Element, Fragment, Prop, h } from '@stencil/core';
+import { Component, Element, Fragment, Prop, h, Event } from '@stencil/core';
+import type { EventEmitter } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { BxChart } from '../../../shared/chart';
 import { linearScale, bandScale, tickFormat, wrapLabel, barPath, GLYPH } from '../../../shared/chart.helpers';
@@ -47,6 +48,9 @@ export class BxDivergingBarChart extends BxChart {
   /** The name of the bars below zero. */
   @Prop() negativeLabel = 'Decrease';
 
+  /** When a bar becomes the active reading, by pointer or keyboard. detail: { index, label, value }. */
+  @Event({ eventName: 'bx-point-focus', bubbles: true, composed: true, cancelable: false }) bxPointFocus!: EventEmitter<{ index: number; label: string; value: number | null | undefined }>;
+
   protected override kind = 'Diverging bar chart';
 
   // The bars in display order: largest increase first, largest decrease last, unless sort is "none".
@@ -72,7 +76,7 @@ export class BxDivergingBarChart extends BxChart {
     super.componentDidRender();
     if (this.activeChanged() && this.active >= 0) {
       const p = this.points[this.active];
-      if (p) this.host.dispatchEvent(new CustomEvent('bx-point-focus', { bubbles: true, composed: true, detail: { index: this.active, label: p.label, value: p.value } }));
+      if (p) this.bxPointFocus.emit({ index: this.active, label: p.label, value: p.value });
     }
   }
 

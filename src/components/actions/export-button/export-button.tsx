@@ -1,6 +1,7 @@
 // Implements components/export-button/spec.md, spec version 0.1.0. Renders the css-elements button and the split-button
 // menu inside its shadow root. The consumer produces the file.
-import { Component, Element, Prop, h } from '@stencil/core';
+import { Component, Element, Prop, h, Event } from '@stencil/core';
+import type { EventEmitter } from '@stencil/core';
 import { applyDefaults } from '../../../shared/defaults';
 import { Icon } from '../../../shared/icon';
 import { announce } from '../../feedback/live-region-announcer/live-region-announcer.helpers';
@@ -43,6 +44,9 @@ export class BxExportButton extends BxMenuButtonBase {
   /** The text of the button. */
   @Prop() label = 'Export';
 
+  /** When the user chooses a format. `detail.format` is the format, such as `csv`. */
+  @Event({ eventName: 'bx-export', bubbles: true, composed: true, cancelable: false }) bxExport!: EventEmitter<{ format: string | undefined }>;
+
   private wasLoading: boolean | null = null;
 
   override componentWillRender(): void {
@@ -63,7 +67,7 @@ export class BxExportButton extends BxMenuButtonBase {
   }
 
   protected override select(item: MenuItem): void {
-    this.host.dispatchEvent(new CustomEvent('bx-export', { detail: { format: item.value }, bubbles: true, composed: true }));
+    this.bxExport.emit({ format: item.value });
   }
 
   // With one format the button exports at once.
