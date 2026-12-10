@@ -8,12 +8,16 @@
   },
   "devDependencies": {
     "@stencil/angular-output-target": "1.6.0",
-    "@stencil/core": "4.45.6"
+    "@stencil/core": "4.45.6",
+    "@vitest/coverage-v8": "5.1.2",
+    "vitest": "5.1.2"
   },
   "scripts": {
     "generate": "node builder/build.ts",
     "build": "npm run -s build:before && stencil build && npm run -s build:after",
     "check": "tsc -p builder",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
     "install:angular-tools": "npm --prefix wrappers/angular ci",
     "build:all": "npm run -s build:before && stencil build --config stencil.hydrate.config.ts && npm run -s build:after",
     "build:before": "node builder/build.ts",
