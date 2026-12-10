@@ -1,0 +1,146 @@
+// The step before the Stencil build: from a config it makes the token files with the engines and writes what the components import, in src/generated,
+// the fonts and the types of the email module in the work folder, and, for a config whose names are not the names of the source, the copy of the
+// source that the Stencil build compiles. Every folder it writes is under the root given.
+import fs from 'node:fs';
+import path from 'node:path';
+import type { Config } from './config/schema.ts';
+import { elementsSheet } from './builders/elements/elements-sheet.ts';
+import { readItemSheets } from './builders/elements/read-item-sheets.ts';
+import { copySource } from './builders/prefix/copy-source.ts';
+import { hasTermRenames, renameTermPath, renameTerms } from './builders/prefix/rename-terms.ts';
+import type { Terms } from './builders/prefix/rename-terms.ts';
+import { leavesOut, leftOutOf } from './builders/prefix/left-out.ts';
+import type { LeftOutSource } from './builders/prefix/left-out.ts';
+import { renamePrefix } from './builders/prefix/rename.ts';
+import { hasRenames, renameFamilies, renamesOf } from './builders/prefix/rename-families.ts';
+import type { Renames } from './builders/prefix/rename-families.ts';
+import { CODE_COLOR_CHOICES_FILE, parseCodeColorChoices } from './boundaries/code-color-choices.ts';
+import { buildPalette, PALETTE_CHOICES_FILE } from './builders/palette/build-palette.ts';
+import type { PaletteOutput } from './builders/palette/build-palette.ts';
+import { codeColorsCss, surfaceTokenOf } from './builders/palette/code-colors.ts';
+import { buildTokens } from './builders/tokens/build-tokens.ts';
+import type { TokenOutputs } from './builders/tokens/build-tokens.ts';
+import { bandImageRule } from './builders/values/band-image.ts';
+import { INFO_SCALE_SHEET, infoScaleSheet } from './builders/values/scale-alias.ts';
+import { ICON_SHEET, iconSheet, readIconStyle } from './builders/icons/icon-sheet.ts';
+import { ICON_PATHS } from '../src/shared/icon-paths.ts';
+import { FONTS_FOLDER, fontFamiliesOf, writeFonts } from './builders/fonts/font-files.ts';
+import { buildValues, paletteModule, valuesModule } from './builders/values/build-values.ts';
+import { generateTokens } from './lib/engines/index.ts';
+import { registryOf } from './lib/engines/registry.ts';
+import type { Registry } from './lib/engines/registry.ts';
+import { STOCK_FOLDER } from './pipeline/stock-folder.ts';
+import { parseTokenRoles, tokenOf } from './pipeline/token-roles.ts';
+import { removeInside } from './pipeline/remove-tree.ts';
+import { transform } from 'esbuild';
+import { emailModuleTypes, emailTemplatesModule, layoutTemplates } from './builders/email/email-templates.ts';
+import type { TemplateFiles } from './builders/email/email-templates.ts';
+import { readEmailTemplates } from './builders/email/read-email-templates.ts';
+
+
+// The prefix the source of the library is written with.
+const SOURCE_PREFIX = 'bx';
+
+/** The folders and files of a build under the root of the library. */
+function foldersOf(root: string) {
+  const source = path.join(root, 'src');
+  const work = path.join(root, '.build');
+  const components = path.join(source, 'components');
+  return {
+    root,
+    source,
+    components,
+    // The token files of the last build, which Style Dictionary reads. Not part of the library.
+    work,
+    // What the components import.
+    generated: path.join(source, 'generated'),
+    // What a build delivers. Every build starts with none of it, so nothing of an earlier config is left in it.
+    dist: path.join(root, 'dist'),
+    // The types of the tags, which the Stencil build writes from the components. A copy of the source gets its own from its build, in its own names.
+    tagTypes: path.join(source, 'components.d.ts'),
+    // What tells the Stencil build which source to compile: the source itself, or its copy in the names of the config.
+    sourceChoice: path.join(work, 'source.json'),
+    // The stylesheet whose background is the surface that code stands on.
+    codeBlockSheet: path.join(components, 'content', 'code-block', 'code-block.css'),
+  } as const;
+}
+type Folders = ReturnType<typeof foldersOf>;
+
+/** The names of a config: its prefix, its color families, and its words. */
+interface Names {
+  readonly prefix: string;
+  readonly families: Renames;
+  readonly terms: Terms;
+}
+
+// The text of a source file or a stylesheet in the names of a config: its words, then its color families, then its prefix.
+const renamed = (text: string, names: Names): string => renamePrefix(renameFamilies(renameTerms(text, names.terms), names.families), SOURCE_PREFIX, names.prefix);
+
+// The source that the Stencil build compiles. A config with the prefix, the color families and the words of the source, and with every item, compiles
+// the source. Any other config compiles a copy of it, in the work folder, in its own names and without the items it leaves out, and with a tsconfig of
+// its own that takes the copy. The generated files are written in the names of the config, so they are copied as they are.
+function prepareSource(at: Folders, names: Names, brand: LeftOutSource): void {
+  if (names.prefix === SOURCE_PREFIX && !hasRenames(names.families) && !hasTermRenames(names.terms) && !leavesOut(brand)) return;
+  const copy = path.join(at.work, 'src');
+  const leftOut = leftOutOf(brand, at.components);
+  copySource(at.source, copy, { rename: (text) => renamed(text, names), renamePath: (relative) => renameTermPath(relative, names.terms), asIs: at.generated, isLeftOut: (file) => file === at.tagTypes || leftOut(file) });
+  fs.writeFileSync(path.join(at.work, 'tsconfig.json'), `${JSON.stringify({ extends: '../tsconfig.json', include: ['src'] }, null, 2)}\n`);
+  fs.writeFileSync(at.sourceChoice, `${JSON.stringify({ srcDir: path.relative(at.root, copy), tsconfig: path.relative(at.root, path.join(at.work, 'tsconfig.json')) })}\n`);
+}
+
+function writeAll(folder: string, files: ReadonlyMap<string, string>): string[] {
+  return [...files].map(([name, text]) => {
+    const file = path.join(folder, name);
+    fs.mkdirSync(path.dirname(file), { recursive: true });
+    fs.writeFileSync(file, text);
+    return file;
+  });
+}
+
+// The custom properties of a config as one minified stylesheet: the tokens, the picture of the band, the palette, and the colors of code.
+async function tokenSheet(at: Folders, config: Config, made: { readonly data: unknown; readonly outputs: TokenOutputs; readonly palette: PaletteOutput; readonly registry: Registry }): Promise<string> {
+  const { data, outputs, palette, registry } = made;
+  const codeColors = codeColorsCss({
+    prefix: config.prefix,
+    roles: { primary: palette.primary, neutral: palette.neutral },
+    surface: surfaceTokenOf(fs.readFileSync(at.codeBlockSheet, 'utf8'), SOURCE_PREFIX, Object.keys(outputs.light)),
+    light: outputs.light,
+    dark: outputs.dark,
+    choices: parseCodeColorChoices(registry.text(CODE_COLOR_CHOICES_FILE)),
+  });
+  return (await transform(outputs.css + bandImageRule(data, config.prefix) + palette.css + codeColors, { loader: 'css', minify: true })).code;
+}
+
+// The email layouts of a config: the templates of the source in its words, each with its shared parts put in.
+function emailLayouts(at: Folders, config: Config, bandCount: number): TemplateFiles {
+  const files = Object.entries(readEmailTemplates(path.join(at.source, 'email', 'templates'))).map(([name, text]) => [name, renameTerms(text, config.terms)]);
+  return layoutTemplates(Object.fromEntries(files), bandCount);
+}
+
+/** Builds what the Stencil build needs for the config, under the root of the library. Gives the lines that the engines report. */
+export async function buildLibrary(root: string, config: Config): Promise<readonly string[]> {
+  const at = foldersOf(root);
+  const registry = registryOf(STOCK_FOLDER);
+  const tokenRoles = parseTokenRoles(registry.text('token-roles.json'));
+  const tokens = generateTokens(config, { templatePrefix: SOURCE_PREFIX, registry, tokenRoles });
+  removeInside(at.root, at.work);
+  removeInside(at.root, at.dist);
+  const tokenFiles = writeAll(at.work, tokens.files).filter((file) => file.endsWith('.tokens.json'));
+  const outputs = await buildTokens(tokenFiles, { prefix: config.prefix, space: tokenOf(tokenRoles, 'tokens.space') });
+  removeInside(at.root, at.generated);
+  const values = buildValues(config, tokens.data);
+  const palette = buildPalette(tokens.data, { prefix: config.prefix, choicesText: registry.text(PALETTE_CHOICES_FILE) });
+  const css = await tokenSheet(at, config, { data: tokens.data, outputs, palette, registry });
+  const infoScale = infoScaleSheet(values, config.prefix);
+  const sheets = readItemSheets(at.components, leftOutOf(values.brand, at.components));
+  const names: Names = { prefix: config.prefix, families: renamesOf(tokens.data), terms: config.terms };
+  const inNames = (text: string): string => renamed(text, names);
+  const elements = (await transform(elementsSheet({ prefix: config.prefix, tokens: css, base: inNames(sheets.base), items: [...sheets.items.map(inNames), infoScale] }), { loader: 'css', minify: true })).code;
+  const emails = emailLayouts(at, config, values.band.count);
+  const icons = iconSheet(config.prefix, Object.entries(ICON_PATHS), readIconStyle(outputs.light));
+  writeAll(at.generated, new Map([['tokens.css', css], ['elements.css', elements], ['custom-media.css', outputs.customMedia], ['tokens.mjs', outputs.mjs], ['tokens.d.mts', outputs.dts], ['values.ts', valuesModule(values)], ['palette-shadow.css', palette.shadowCss], [INFO_SCALE_SHEET, infoScale], [ICON_SHEET, icons], ['palette.ts', paletteModule(palette.offered)], ['email-templates.ts', emailTemplatesModule(emails)]]));
+  writeAll(at.work, new Map([['email/index.d.ts', emailModuleTypes(emails)]]));
+  writeFonts(fontFamiliesOf(tokens.data), path.join(STOCK_FOLDER, 'fonts'), path.join(at.work, FONTS_FOLDER));
+  prepareSource(at, names, values.brand);
+  return tokens.report;
+}
