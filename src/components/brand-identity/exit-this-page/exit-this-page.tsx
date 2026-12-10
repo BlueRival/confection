@@ -1,0 +1,123 @@
+// Implements components/exit-this-page/spec.md, spec version 0.1.0. Renders the css-elements exit this page bar
+// inside its shadow root.
+import { Component, Element, Method, Prop, State, h } from '@stencil/core';
+
+const PRESSES = 3;
+const WINDOW_MS = 1000;
+const SAYS = ['', 'Shift', 'Shift, Shift'];
+
+/**
+ * A control fixed to the top of the viewport that leaves the site at once. A click, Enter, or 3 presses of Shift
+ * within 1 second replace the page with the neutral site, so Back does not return to it. It does not clear the
+ * browser history. See the spec for what else a service must do.
+ *
+ * @fires bx-exit - Before the page is replaced. Cancelable. `detail.reason` is `click`, `keyboard`, or `method`.
+ *   Clear client storage here.
+ * @part offset - The spacer in the page flow that keeps the page header clear of the bar.
+ * @part container - The fixed strip.
+ * @part bar - The area that takes pointer input.
+ * @part link - The link that carries the label and hint.
+ * @part label - The label text.
+ * @part hint - The hint text, which also shows the Shift count.
+ * @part status - The visually hidden live region.
+ */
+@Component({
+  tag: 'bx-exit-this-page',
+  styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'exit-this-page.css', 'exit-this-page.host.css'],
+  shadow: true,
+})
+export class BxExitThisPage {
+  @Element() host!: HTMLElement;
+
+  /** The address of the neutral site that replaces the page. */
+  @Prop() href = 'https://www.google.com';
+  /** The text of the control. */
+  @Prop() label = 'Exit this page';
+  /** The hint under the label. */
+  @Prop() hint = 'Press Shift 3 times';
+
+  @State() shown = '';
+  @State() announcement = '';
+
+  private presses = 0;
+  private timer: number | undefined;
+
+  connectedCallback(): void {
+    document.addEventListener('keydown', this.handleKey);
+  }
+
+  disconnectedCallback(): void {
+    document.removeEventListener('keydown', this.handleKey);
+    clearTimeout(this.timer);
+  }
+
+  /** Fires the cancelable bx-exit event, then replaces the page. Returns false when a listener canceled the exit. */
+  @Method()
+  async exit(reason = 'method'): Promise<boolean> {
+    return this.leave(reason);
+  }
+
+  // Replaces the current history entry.
+  private navigate(url: string): void {
+    window.location.replace(url);
+  }
+
+  private leave(reason: string): boolean {
+    clearTimeout(this.timer);
+    const proceed = this.host.dispatchEvent(new CustomEvent('bx-exit', { bubbles: true, composed: true, cancelable: true, detail: { reason } }));
+    if (!proceed) {
+      this.resetCount();
+      return false;
+    }
+    this.presses = 0;
+    this.shown = '';
+    this.announcement = 'Exiting';
+    this.navigate(this.href);
+    return true;
+  }
+
+  private resetCount(): void {
+    clearTimeout(this.timer);
+    this.presses = 0;
+    this.shown = '';
+    this.announcement = '';
+  }
+
+  private readonly handleKey = (event: KeyboardEvent): void => {
+    // Any other key resets the count, so typing capital letters does not exit.
+    if (event.key !== 'Shift') {
+      if (this.presses) this.resetCount();
+      return;
+    }
+    if (event.repeat) return;
+    this.presses += 1;
+    if (this.presses === 1) this.timer = window.setTimeout(() => this.resetCount(), WINDOW_MS);
+    if (this.presses >= PRESSES) {
+      this.leave('keyboard');
+      return;
+    }
+    this.shown = SAYS[this.presses] ?? '';
+    this.announcement = SAYS[this.presses] ?? '';
+  };
+
+  private readonly handleClick = (event: MouseEvent): void => {
+    if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    this.leave('click');
+  };
+
+  render() {
+    return [
+      <div part="offset" class="bx-exit-this-page__offset"></div>,
+      <div part="container" class="bx-exit-this-page">
+        <div part="bar" class="bx-exit-this-page__bar">
+          <a part="link" class="bx-exit-this-page__link" href={this.href} onClick={this.handleClick}>
+            <span part="label" class="bx-exit-this-page__label">{this.label}</span>
+            <span part="hint" class="bx-exit-this-page__hint" aria-hidden="true">{this.shown || this.hint}</span>
+          </a>
+        </div>
+        <p part="status" class="bx-exit-this-page__status" role="status">{this.announcement}</p>
+      </div>,
+    ];
+  }
+}

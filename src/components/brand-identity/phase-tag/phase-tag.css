@@ -1,0 +1,43 @@
+/* Implements components/phase-tag/spec.md, spec version 0.1.0. */
+@layer bx.elements {
+  /* The tag names the phase in words. The color only supports the word. The default phase is beta. */
+  .bx-phase-tag {
+    display: inline-block;
+    max-inline-size: 100%;
+    padding: var(--bx-space-025) var(--bx-space-100);
+    border-radius: var(--bx-radius-sm);
+    background: var(--bx-color-status-neutral-solid);
+    color: var(--bx-color-status-neutral-on-solid);
+    font-family: var(--bx-type-eyebrow-font-family);
+    font-weight: var(--bx-type-eyebrow-font-weight);
+    font-size: var(--bx-type-eyebrow-font-size);
+    line-height: var(--bx-type-eyebrow-line-height);
+    letter-spacing: var(--bx-type-eyebrow-letter-spacing);
+    text-transform: var(--bx-type-eyebrow-text-transform);
+    white-space: nowrap;
+    vertical-align: middle;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .bx-phase-tag--alpha {
+    background: var(--bx-color-background-brand);
+    color: var(--bx-color-text-on-brand);
+  }
+
+  .bx-phase-tag--beta {
+    background: var(--bx-color-status-neutral-solid);
+    color: var(--bx-color-status-neutral-on-solid);
+  }
+
+  .bx-phase-tag--pilot {
+    background: var(--bx-color-background-brand);
+    color: var(--bx-color-text-on-brand);
+  }
+
+  @media (forced-colors: active) {
+    .bx-phase-tag {
+      border: var(--bx-border-width-thin) solid CanvasText;
+    }
+  }
+}
