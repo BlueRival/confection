@@ -60,6 +60,8 @@ export class BxOfficialBanner {
   }
 
   render() {
+    // A brand without official sites has no banner: the element draws nothing.
+    if (!values.brand.officialSite) return null;
     return (
       <section part="banner" class="bx-official-banner" aria-label={spaced('Official', values.brand.formalName, 'website')}>
         <div class="bx-official-banner__inner">
