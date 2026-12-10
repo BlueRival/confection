@@ -1,0 +1,203 @@
+:host {
+  display: block;
+}
+
+/* Implements components/switch/spec.md, spec version 0.1.0. */
+@layer bx.elements {
+  /* Markup order: input, label, hint, state text, track, thumb, icon. The input is invisible and covers the whole
+     row, so the row is the click target. The track, thumb, and icon are drawn in the last column. */
+  .bx-switch {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr auto;
+    column-gap: var(--bx-space-200);
+    align-items: center;
+    min-block-size: var(--bx-size-target-min);
+    min-inline-size: 0;
+    max-inline-size: 60ch;
+    padding-block: var(--bx-space-050);
+  }
+
+  .bx-switch--has-state {
+    grid-template-columns: 1fr auto auto;
+  }
+
+  .bx-switch__label {
+    grid-area: 1 / 1;
+    color: var(--bx-color-text-primary);
+    font-family: var(--bx-type-body-md-font-family);
+    font-weight: var(--bx-type-body-md-font-weight);
+    font-size: var(--bx-type-body-md-font-size);
+    line-height: var(--bx-type-body-md-line-height);
+  }
+
+  .bx-switch__hint {
+    grid-area: 2 / 1;
+    margin: 0;
+    color: var(--bx-color-text-secondary);
+    font-family: var(--bx-type-body-sm-font-family);
+    font-weight: var(--bx-type-body-sm-font-weight);
+    font-size: var(--bx-type-body-sm-font-size);
+    line-height: var(--bx-type-body-sm-line-height);
+  }
+
+  .bx-switch__state {
+    grid-area: 1 / 2;
+    min-inline-size: 3ch;
+    color: var(--bx-color-text-secondary);
+    font-family: var(--bx-type-label-md-font-family);
+    font-weight: var(--bx-type-label-md-font-weight);
+    font-size: var(--bx-type-label-md-font-size);
+    line-height: var(--bx-type-label-md-line-height);
+    text-align: end;
+  }
+
+  .bx-switch__input {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  .bx-switch__input:disabled {
+    cursor: not-allowed;
+  }
+
+  .bx-switch__track {
+    grid-row: 1;
+    grid-column: -2;
+    inline-size: 2.75em;
+    block-size: 1.5em;
+    border: var(--bx-border-width-thick) solid var(--bx-color-control-border);
+    border-radius: var(--bx-radius-pill);
+    background: var(--bx-color-control-background);
+    transition:
+      background-color var(--bx-motion-duration-fast) var(--bx-motion-easing-standard),
+      border-color var(--bx-motion-duration-fast) var(--bx-motion-easing-standard);
+  }
+
+  .bx-switch__thumb,
+  .bx-switch__icon {
+    grid-row: 1;
+    grid-column: -2;
+    align-self: center;
+    justify-self: start;
+    inline-size: 1em;
+    block-size: 1em;
+    margin-inline-start: 0.25em;
+    transition:
+      translate var(--bx-motion-duration-fast) var(--bx-motion-easing-standard),
+      background-color var(--bx-motion-duration-fast) var(--bx-motion-easing-standard);
+    pointer-events: none;
+  }
+
+  .bx-switch__thumb {
+    border-radius: var(--bx-radius-pill);
+    background: var(--bx-color-control-border);
+  }
+
+  /* The check shows inside the thumb when the switch is on, so the state is not shown by color alone. */
+  .bx-switch__icon {
+    padding: 0.125em;
+    color: var(--bx-color-control-selected);
+    opacity: 0;
+    transition:
+      translate var(--bx-motion-duration-fast) var(--bx-motion-easing-standard),
+      opacity var(--bx-motion-duration-fast) var(--bx-motion-easing-standard);
+  }
+
+  /* Hover */
+  .bx-switch__input:hover ~ .bx-switch__track {
+    border-color: var(--bx-color-control-border-hover);
+  }
+
+  .bx-switch__input:hover ~ .bx-switch__thumb {
+    background: var(--bx-color-control-border-hover);
+  }
+
+  /* On */
+  .bx-switch__input:checked ~ .bx-switch__track {
+    border-color: var(--bx-color-control-selected);
+    background: var(--bx-color-control-selected);
+  }
+
+  .bx-switch__input:checked ~ .bx-switch__thumb {
+    background: var(--bx-color-control-on-selected);
+  }
+
+  .bx-switch__input:checked:hover ~ .bx-switch__track {
+    border-color: var(--bx-color-control-selected-hover);
+    background: var(--bx-color-control-selected-hover);
+  }
+
+  .bx-switch__input:checked ~ .bx-switch__thumb,
+  .bx-switch__input:checked ~ .bx-switch__icon {
+    translate: 1.25em 0;
+  }
+
+  .bx-switch__input:checked ~ .bx-switch__icon {
+    opacity: 1;
+  }
+
+  .bx-switch__thumb:dir(rtl),
+  .bx-switch__icon:dir(rtl) {
+    justify-self: end;
+  }
+
+  .bx-switch__input:checked ~ .bx-switch__thumb:dir(rtl),
+  .bx-switch__input:checked ~ .bx-switch__icon:dir(rtl) {
+    translate: -1.25em 0;
+  }
+
+  /* Focus */
+  .bx-switch__input:focus-visible ~ .bx-switch__track {
+    outline: var(--bx-focus-ring-width) solid var(--bx-focus-ring-color);
+    outline-offset: var(--bx-focus-ring-offset);
+  }
+
+  /* Disabled */
+  .bx-switch__input:disabled ~ .bx-switch__track {
+    border-color: var(--bx-color-control-border-disabled);
+    background: var(--bx-color-control-background-disabled);
+  }
+
+  .bx-switch__input:disabled:checked ~ .bx-switch__track {
+    background: var(--bx-color-control-border-disabled);
+  }
+
+  .bx-switch__input:disabled ~ .bx-switch__thumb {
+    background: var(--bx-color-control-border-disabled);
+  }
+
+  .bx-switch__input:disabled:checked ~ .bx-switch__thumb {
+    background: var(--bx-color-control-background-disabled);
+  }
+
+  .bx-switch__input:disabled ~ .bx-switch__icon {
+    color: var(--bx-color-control-border-disabled);
+  }
+
+  /* The label of a disabled switch uses the disabled color. Its hint and its On or Off word keep the tertiary color,
+     because they say why the switch is off and what state it is in. */
+  .bx-switch__input:disabled ~ .bx-switch__label {
+    color: var(--bx-color-text-disabled);
+  }
+
+  @media (forced-colors: active) {
+    .bx-switch__input:checked ~ .bx-switch__track {
+      background: Highlight;
+      border-color: Highlight;
+    }
+
+    .bx-switch__input:checked ~ .bx-switch__thumb {
+      background: HighlightText;
+    }
+
+    .bx-switch__thumb {
+      background: ButtonText;
+    }
+  }
+}

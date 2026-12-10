@@ -1,0 +1,154 @@
+:host {
+  display: block;
+}
+
+/* Implements components/checkbox/spec.md, spec version 0.1.0. */
+@layer bx.elements {
+  /* Markup order: input, box, check icon, minus icon, label, hint. The input is invisible and covers the whole row,
+     so the row is the click target. The box and icons are drawn in the first column. */
+  .bx-checkbox {
+    position: relative;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: var(--bx-space-150);
+    align-items: start;
+    min-block-size: var(--bx-size-target-min);
+    min-inline-size: 0;
+    padding-block: var(--bx-space-050);
+  }
+
+  .bx-checkbox__input {
+    position: absolute;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+
+  .bx-checkbox__input:disabled {
+    cursor: not-allowed;
+  }
+
+  .bx-checkbox__box {
+    grid-area: 1 / 1;
+    inline-size: 1.25em;
+    block-size: 1.25em;
+    margin-block-start: 0.125em;
+    border: var(--bx-border-width-thick) solid var(--bx-color-control-border);
+    border-radius: var(--bx-radius-sm);
+    background: var(--bx-color-control-background);
+    transition:
+      background-color var(--bx-motion-duration-fast) var(--bx-motion-easing-standard),
+      border-color var(--bx-motion-duration-fast) var(--bx-motion-easing-standard);
+  }
+
+  .bx-checkbox__icon {
+    grid-area: 1 / 1;
+    justify-self: center;
+    inline-size: 1em;
+    block-size: 1em;
+    margin-block-start: 0.25em;
+    color: var(--bx-color-control-on-selected);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity var(--bx-motion-duration-fast) var(--bx-motion-easing-standard);
+  }
+
+  .bx-checkbox__label {
+    grid-area: 1 / 2;
+    color: var(--bx-color-text-primary);
+    font-family: var(--bx-type-body-md-font-family);
+    font-weight: var(--bx-type-body-md-font-weight);
+    font-size: var(--bx-type-body-md-font-size);
+    line-height: var(--bx-type-body-md-line-height);
+  }
+
+  .bx-checkbox__hint {
+    grid-area: 2 / 2;
+    max-inline-size: 60ch;
+    margin: 0;
+    color: var(--bx-color-text-secondary);
+    font-family: var(--bx-type-body-sm-font-family);
+    font-weight: var(--bx-type-body-sm-font-weight);
+    font-size: var(--bx-type-body-sm-font-size);
+    line-height: var(--bx-type-body-sm-line-height);
+  }
+
+  .bx-checkbox__optional {
+    margin-inline-start: var(--bx-space-050);
+    color: var(--bx-color-text-secondary);
+  }
+
+  /* Hover */
+  .bx-checkbox__input:hover ~ .bx-checkbox__box {
+    border-color: var(--bx-color-control-border-hover);
+  }
+
+  /* Error */
+  .bx-checkbox__input[aria-invalid="true"] ~ .bx-checkbox__box {
+    border-color: var(--bx-color-border-error);
+  }
+
+  /* Selected and mixed */
+  .bx-checkbox__input:checked ~ .bx-checkbox__box,
+  .bx-checkbox__input:indeterminate ~ .bx-checkbox__box {
+    border-color: var(--bx-color-control-selected);
+    background: var(--bx-color-control-selected);
+  }
+
+  .bx-checkbox__input:checked:hover ~ .bx-checkbox__box,
+  .bx-checkbox__input:indeterminate:hover ~ .bx-checkbox__box {
+    border-color: var(--bx-color-control-selected-hover);
+    background: var(--bx-color-control-selected-hover);
+  }
+
+  .bx-checkbox__input:checked ~ .bx-checkbox__icon--check,
+  .bx-checkbox__input:indeterminate ~ .bx-checkbox__icon--minus {
+    opacity: 1;
+  }
+
+  .bx-checkbox__input:indeterminate ~ .bx-checkbox__icon--check {
+    opacity: 0;
+  }
+
+  /* Focus */
+  .bx-checkbox__input:focus-visible ~ .bx-checkbox__box {
+    outline: var(--bx-focus-ring-width) solid var(--bx-focus-ring-color);
+    outline-offset: var(--bx-focus-ring-offset);
+  }
+
+  /* Disabled */
+  .bx-checkbox__input:disabled ~ .bx-checkbox__box {
+    border-color: var(--bx-color-control-border-disabled);
+    background: var(--bx-color-control-background-disabled);
+  }
+
+  .bx-checkbox__input:disabled:checked ~ .bx-checkbox__box,
+  .bx-checkbox__input:disabled:indeterminate ~ .bx-checkbox__box {
+    background: var(--bx-color-control-border-disabled);
+  }
+
+  .bx-checkbox__input:disabled ~ .bx-checkbox__icon {
+    color: var(--bx-color-control-background-disabled);
+  }
+
+  /* The label of a disabled control uses the disabled color. Its hint keeps the tertiary color, because it often says why
+     the control is off. */
+  .bx-checkbox__input:disabled ~ .bx-checkbox__label {
+    color: var(--bx-color-text-disabled);
+  }
+
+  @media (forced-colors: active) {
+    .bx-checkbox__input:checked ~ .bx-checkbox__box,
+    .bx-checkbox__input:indeterminate ~ .bx-checkbox__box {
+      background: Highlight;
+      border-color: Highlight;
+    }
+
+    .bx-checkbox__icon {
+      color: HighlightText;
+    }
+  }
+}

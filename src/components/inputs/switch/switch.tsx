@@ -1,0 +1,95 @@
+// A setting that is on or off and takes effect at once. It renders the switch inside its shadow root.
+import { AttachInternals, Component, Element, Prop, h } from '@stencil/core';
+import { BxFormControl } from '../../../shared/form-control';
+import { Icon } from '../../../shared/icon';
+
+/**
+ * A setting that is on or off and takes effect at once. The label sits to the left of the track, with an optional
+ * "On" or "Off" word. It submits its value while it is on.
+ *
+ * @fires input - Native input event, when the state changes.
+ * @fires change - When the user turns the switch on or off.
+ * @part row - The row that holds the label, hint, state text, and track.
+ * @part input - The native checkbox with the switch role.
+ * @part label - The label.
+ * @part hint - The hint under the label.
+ * @part state - The "On" or "Off" text.
+ * @part track - The drawn track.
+ * @part thumb - The drawn thumb.
+ */
+@Component({
+  tag: 'bx-switch',
+  styleUrls: [
+    '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../form-field/form-field.css',
+    '../../feedback/inline-validation-message/inline-validation-message.css', 'switch.css',
+  ],
+  shadow: { delegatesFocus: true },
+  formAssociated: true,
+})
+export class BxSwitch extends BxFormControl {
+  @Element() host!: HTMLElement;
+  @AttachInternals() internals!: ElementInternals;
+
+  /** The value sent with the form while the switch is on. */
+  @Prop({ mutable: true }) override value = 'on';
+  /** Whether the switch is on. */
+  @Prop({ reflect: true, mutable: true }) checked = false;
+  /** Shows the word "On" or "Off" next to the track. */
+  @Prop({ reflect: true }) showState = false;
+
+  private defaultChecked = false;
+  private initialValue = 'on';
+
+  override connectedCallback(): void {
+    super.connectedCallback();
+    this.defaultChecked = this.host.hasAttribute('checked');
+    this.initialValue = this.host.getAttribute('value') ?? 'on';
+  }
+
+  // A switch submits its value only while it is on.
+  override get formValue(): string | null {
+    return this.checked ? this.value : null;
+  }
+
+  override formResetCallback(): void {
+    this.checked = this.defaultChecked;
+    this.value = this.initialValue;
+  }
+
+  override formStateRestoreCallback(state: string | null): void {
+    this.checked = state !== null && state !== undefined;
+  }
+
+  private readonly handleSwitchInput = (event: Event): void => {
+    this.checked = (event.target as HTMLInputElement).checked;
+  };
+
+  private readonly handleSwitchChange = (event: Event): void => {
+    this.checked = (event.target as HTMLInputElement).checked;
+    this.host.dispatchEvent(new Event('change', { bubbles: true }));
+  };
+
+  private describedByIds(): string | undefined {
+    return [this.hint ? 'hint' : '', this.error ? 'error' : ''].filter(Boolean).join(' ') || undefined;
+  }
+
+  render() {
+    return (
+      <div part="field" class={{ 'bx-form-field': true, 'bx-form-field--error': Boolean(this.shownError) }}>
+        {this.renderError()}
+        <div part="row" class={{ 'bx-switch': true, 'bx-switch--has-state': this.showState }}>
+          <input part="input" id="control" class="bx-switch__input" type="checkbox" role="switch"
+            checked={this.checked} disabled={this.disabled}
+            aria-invalid={this.shownError ? 'true' : undefined} aria-describedby={this.describedByIds()}
+            onInput={this.handleSwitchInput} onChange={this.handleSwitchChange} />
+          <label part="label" class={{ 'bx-switch__label': true, 'bx-visually-hidden-text': this.hideLabel }} htmlFor="control">{this.label}</label>
+          {this.hint ? <p part="hint" class="bx-switch__hint" id="hint">{this.hint}</p> : null}
+          {this.showState ? <span part="state" class="bx-switch__state" aria-hidden="true">{this.checked ? 'On' : 'Off'}</span> : null}
+          <span part="track" class="bx-switch__track" aria-hidden="true"></span>
+          <span part="thumb" class="bx-switch__thumb" aria-hidden="true"></span>
+          <Icon name="check" class="bx-switch__icon" />
+        </div>
+      </div>
+    );
+  }
+}
