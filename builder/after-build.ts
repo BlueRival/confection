@@ -4,6 +4,8 @@ import { build } from 'esbuild';
 import path from 'node:path';
 import { z } from 'zod';
 import { namedOutputs } from './builders/angular/outputs.ts';
+import { htmlElementTypes } from './builders/react/element-types.ts';
+import { elementInterface } from './builders/register/element-interface.ts';
 import { DEFINE_ALL_TYPES, defineAllModule, defineNames } from './builders/register/define-all.ts';
 
 const OUTPUT = path.resolve(import.meta.dirname, '..', 'dist', 'components');
@@ -14,7 +16,7 @@ fs.writeFileSync(path.join(OUTPUT, 'define-all.js'), defineAllModule(names));
 fs.writeFileSync(path.join(OUTPUT, 'define-all.d.ts'), DEFINE_ALL_TYPES);
 
 // The wrappers of the frameworks read the types of the settings of every tag from the entry of the library.
-const TAG_TYPES = "export type { Components, JSX } from '../types/components';\n";
+const TAG_TYPES = "export type * from '../types/components';\n";
 const entry = path.join(OUTPUT, 'index.d.ts');
 const entryText = fs.readFileSync(entry, 'utf8');
 if (!entryText.includes(TAG_TYPES)) fs.writeFileSync(entry, entryText + TAG_TYPES);
@@ -22,6 +24,16 @@ if (!entryText.includes(TAG_TYPES)) fs.writeFileSync(entry, entryText + TAG_TYPE
 // The Angular wrappers, before Angular's compiler reads them: every output is named after its event.
 const ANGULAR = path.resolve(import.meta.dirname, '..', '.build', 'wrappers', 'angular', 'components.ts');
 fs.writeFileSync(ANGULAR, namedOutputs(fs.readFileSync(ANGULAR, 'utf8')));
+
+// The types file of each tag: the settings of the tag come before the HTML properties of the same name.
+for (const file of fs.readdirSync(OUTPUT).filter((name) => /^[a-z]+-.*\.d\.ts$/.test(name))) {
+  const text = fs.readFileSync(path.join(OUTPUT, file), 'utf8');
+  fs.writeFileSync(path.join(OUTPUT, file), elementInterface(text));
+}
+
+// The React wrappers, before they are compiled: the element of every tag is typed as an HTML element.
+const REACT = path.resolve(import.meta.dirname, '..', '.build', 'wrappers', 'react', 'components.ts');
+fs.writeFileSync(REACT, htmlElementTypes(fs.readFileSync(REACT, 'utf8')));
 
 // The email module of the package: one file that needs no browser, with its types.
 const ROOT = path.resolve(import.meta.dirname, '..');

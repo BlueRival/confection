@@ -26,6 +26,7 @@ import { ComboEntry, ComboFilter } from "./components/inputs/combobox/combobox.t
 import { ConfirmationLink } from "./components/page/confirmation-page/confirmation-page.types";
 import { DropdownMenuItem } from "./components/navigation/dropdown-menu/dropdown-menu.types";
 import { DataColumn, DataRow, SelectedIds } from "./components/data-display/data-table/data-table.types";
+import { RangeEnd } from "./components/inputs/date-range-picker/date-range-picker.types";
 import { DrillChange, DrillFilter, DrillLevel } from "./components/data-display/drill-down/drill-down.types";
 import { EchartTable, OptionObject } from "./components/data-visualization/echart/echart.types";
 import { ErrorCalloutEntry } from "./components/callouts/error-callout/error-callout.types";
@@ -98,6 +99,7 @@ export { ComboEntry, ComboFilter } from "./components/inputs/combobox/combobox.t
 export { ConfirmationLink } from "./components/page/confirmation-page/confirmation-page.types";
 export { DropdownMenuItem } from "./components/navigation/dropdown-menu/dropdown-menu.types";
 export { DataColumn, DataRow, SelectedIds } from "./components/data-display/data-table/data-table.types";
+export { RangeEnd } from "./components/inputs/date-range-picker/date-range-picker.types";
 export { DrillChange, DrillFilter, DrillLevel } from "./components/data-display/drill-down/drill-down.types";
 export { EchartTable, OptionObject } from "./components/data-visualization/echart/echart.types";
 export { ErrorCalloutEntry } from "./components/callouts/error-callout/error-callout.types";
@@ -3053,7 +3055,7 @@ export namespace Components {
         /**
           * Opens the calendar from the Start or the End field and moves focus into it.
          */
-        "show": (which?: Which) => Promise<void>;
+        "show": (which?: RangeEnd) => Promise<void>;
         /**
           * The first date of the range, as an ISO date such as 2026-10-30.
           * @default ''

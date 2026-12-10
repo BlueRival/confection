@@ -7,7 +7,6 @@
     "declaration": true,
     "experimentalDecorators": true,
     "strict": true,
-    "noCheck": true,
     "skipLibCheck": true,
     "rootDir": "../../.build/wrappers/angular",
     "outDir": "../../dist/angular",
