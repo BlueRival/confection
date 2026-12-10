@@ -3,7 +3,7 @@
 import { Component, Element, Event, Prop, h } from '@stencil/core';
 import type { EventEmitter } from '@stencil/core';
 import { Icon } from '../../../shared/icon';
-import { THEME_OPTIONS, THEME_VALUES, applyTheme, isStored, storedOrNull } from './theme-toggle.helpers';
+import { THEME_OPTIONS, THEME_VALUES, applyTheme, isStored, storedOrNull } from '../../../shared/theme-toggle/theme-toggle.helpers';
 
 /**
  * A group of 3 choices that sets the page theme: light, dark, or the setting of the device. It sets `data-theme` on

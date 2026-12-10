@@ -3,12 +3,12 @@
 import { Component, Element, Fragment, Prop, h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { GLYPH, HEIGHTS, bandScale, barPath, colorClass, formatValue, linearScale, niceTicks, tickFormat } from '../../../shared/chart.helpers';
-import { tickColumn } from '../reference-line/chart-parts';
-import { nth } from '../reference-line/chart-parts.labels';
-import { long, short } from '../column-chart/column-chart.helpers';
-import { BxStackedBarChartBase } from '../stacked-bar-chart/stacked-bar-chart-base';
-import { GAP, spansOf } from '../stacked-bar-chart/stacked-bar-chart.helpers';
-import type { StackPoint, StackSpan } from '../stacked-bar-chart/stacked-bar-chart.types';
+import { tickColumn } from '../../../shared/chart-parts/chart-parts';
+import { nth } from '../../../shared/chart-parts/chart-parts.labels';
+import { long, short } from '../../../shared/column-chart/column-chart.helpers';
+import { BxStackedBarChartBase } from '../../../shared/stacked-bar-chart/stacked-bar-chart-base';
+import { GAP, spansOf } from '../../../shared/stacked-bar-chart/stacked-bar-chart.helpers';
+import type { StackPoint, StackSpan } from '../../../shared/stacked-bar-chart/stacked-bar-chart.types';
 import type { ColumnStack } from './stacked-column-chart.types';
 
 const FONT = 12;

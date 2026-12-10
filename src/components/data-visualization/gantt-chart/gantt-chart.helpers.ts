@@ -1,6 +1,6 @@
 import { GLYPH, formatValue } from '../../../shared/chart.helpers';
 import type { Box } from '../../../shared/label-boxes';
-import { SHORT, LONG, DAY, NAME_SHARE, clearSpans, labelBox, time, wrapOrCut } from '../reference-line/chart-parts';
+import { SHORT, LONG, DAY, NAME_SHARE, clearSpans, labelBox, time, wrapOrCut } from '../../../shared/chart-parts/chart-parts';
 import type { GanttLayout, GanttPhase, GanttPhaseSlot, GanttRow, GanttRowKind, GanttTask, GanttTimeline } from './gantt-chart.types';
 
 export const FONT = 13;

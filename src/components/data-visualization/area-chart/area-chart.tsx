@@ -1,7 +1,7 @@
 // Implements components/area-chart/spec.md, spec version 0.1.0. Extends the line chart: one series drawn as a line with
 // the area under it filled, on an axis that starts at zero.
 import { Component, Element, Prop } from '@stencil/core';
-import { BxLineChartBase } from '../line-chart/line-chart-base';
+import { BxLineChartBase } from '../../../shared/line-chart/line-chart-base';
 
 /**
  * A chart that shows the size of one series over time as a filled area. `series` is [{ key, label }] and holds one

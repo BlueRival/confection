@@ -7,9 +7,9 @@ import { BxChart } from '../../../shared/chart';
 import { niceTicks, formatValue } from '../../../shared/chart.helpers';
 import type { ChartPoint, ChartReading, ChartRow } from '../../../shared/chart.helpers';
 import { applyDefaults } from '../../../shared/defaults';
-import { wrapOrCut, labelBox, keepClear, AXIS_GLYPH } from '../reference-line/chart-parts';
-import { nth } from '../reference-line/chart-parts.labels';
-import type { Box } from '../reference-line/chart-parts.labels';
+import { wrapOrCut, labelBox, keepClear, AXIS_GLYPH } from '../../../shared/chart-parts/chart-parts';
+import { nth } from '../../../shared/chart-parts/chart-parts.labels';
+import type { Box } from '../../../shared/chart-parts/chart-parts.labels';
 import { HEIGHTS, MAX_AXES, MAX_SERIES, MIN_RADIUS, FONT, LINE } from './radar-chart.helpers';
 import type { RadarLabelPlace, RadarPlot, RadarSeries } from './radar-chart.types';
 

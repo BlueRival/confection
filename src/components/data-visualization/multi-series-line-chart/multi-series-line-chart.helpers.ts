@@ -1,5 +1,5 @@
 import type { ChartRow } from '../../../shared/chart.helpers';
-import type { LineSeries } from '../line-chart/line-chart.types';
+import type { LineSeries } from '../../../shared/line-chart/line-chart.types';
 
 export const MAX_SINGLE = 4;
 

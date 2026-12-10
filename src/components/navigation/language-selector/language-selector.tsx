@@ -4,7 +4,7 @@ import { Component, Element, Event, Prop, h } from '@stencil/core';
 import type { EventEmitter } from '@stencil/core';
 import { applyDefaults } from '../../../shared/defaults';
 import { Icon } from '../../../shared/icon';
-import { isStored, storedOrNull } from '../theme-toggle/theme-toggle.helpers';
+import { isStored, storedOrNull } from '../../../shared/theme-toggle/theme-toggle.helpers';
 import type { Language } from './language-selector.types';
 
 // The defaults of the settings that hold a list: a setting that is not given takes its default (shared/defaults.ts).

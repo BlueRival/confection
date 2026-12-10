@@ -2,8 +2,8 @@
 // data table, legend, and throughput chart classes inside its shadow root.
 import { Component, Element, Prop } from '@stencil/core';
 import type { FormatOptions } from '../../../shared/chart.helpers';
-import { BxBarLineChartBase } from '../combo-chart/bar-line-chart-base';
-import type { BarLinePart, BarLineRow } from '../combo-chart/combo-chart.types';
+import { BxBarLineChartBase } from '../../../shared/combo-chart/bar-line-chart-base';
+import type { BarLinePart, BarLineRow } from '../../../shared/combo-chart/combo-chart.types';
 import { axisText, longText, throughputRows, throughputSeries } from './throughput-chart.helpers';
 
 /**

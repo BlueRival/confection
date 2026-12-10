@@ -1,7 +1,7 @@
 // Implements components/stacked-bar-chart/spec.md, spec version 0.1.0. Renders the css-elements chart axis, tooltip,
 // data table, legend, and stacked bar chart classes inside its shadow root.
 import { Component, Element } from '@stencil/core';
-import { BxStackedBarChartBase } from './stacked-bar-chart-base';
+import { BxStackedBarChartBase } from '../../../shared/stacked-bar-chart/stacked-bar-chart-base';
 
 /**
  * A chart that compares totals across categories as horizontal bars split into labeled parts.

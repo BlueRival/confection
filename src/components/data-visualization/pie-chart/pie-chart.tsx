@@ -3,9 +3,9 @@
 import { Component, Element, Fragment, h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { GLYPH, formatValue } from '../../../shared/chart.helpers';
-import { BxDonutChartBase } from '../donut-chart/donut-chart-base';
-import { partsOf, point, spansOf } from '../donut-chart/donut-chart.helpers';
-import type { DonutPart, Span } from '../donut-chart/donut-chart.types';
+import { BxDonutChartBase } from '../../../shared/donut-chart/donut-chart-base';
+import { partsOf, point, spansOf } from '../../../shared/donut-chart/donut-chart.helpers';
+import type { DonutPart, Span } from '../../../shared/donut-chart/donut-chart.types';
 import { DARK_LABEL_SLOT, FONT, LABEL_AT, MAX_PARTS, fullWedge, wedge } from './pie-chart.helpers';
 
 /**

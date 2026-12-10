@@ -4,10 +4,10 @@ import { Component, Element, Fragment, h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { formatValue, linearScale, niceTicks, tickFormat } from '../../../shared/chart.helpers';
 import type { ChartReading, ChartRow } from '../../../shared/chart.helpers';
-import { AXIS_GLYPH, FONT as LABEL_FONT, LONG, NAME_SHARE, SHORT, dateAxisLabels, tickColumn, time, wrapOrCut } from '../reference-line/chart-parts';
-import { nth } from '../reference-line/chart-parts.labels';
-import { BxLineChartBase } from '../line-chart/line-chart-base';
-import type { LineSeries } from '../line-chart/line-chart.types';
+import { AXIS_GLYPH, FONT as LABEL_FONT, LONG, NAME_SHARE, SHORT, dateAxisLabels, tickColumn, time, wrapOrCut } from '../../../shared/chart-parts/chart-parts';
+import { nth } from '../../../shared/chart-parts/chart-parts.labels';
+import { BxLineChartBase } from '../../../shared/line-chart/line-chart-base';
+import type { LineSeries } from '../../../shared/line-chart/line-chart.types';
 import { bandName } from './stacked-area-chart.parts';
 import { NAME_LINE, spreadNames } from './stacked-area-chart.helpers';
 

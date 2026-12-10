@@ -1,5 +1,5 @@
 import type { ChartRow } from '../../../shared/chart.helpers';
-import type { BarLinePart, BarLineRow } from '../combo-chart/combo-chart.types';
+import type { BarLinePart, BarLineRow } from '../../../shared/combo-chart/combo-chart.types';
 
 const MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 const MONTHS_LONG = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];

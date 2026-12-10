@@ -1,4 +1,4 @@
-import { spreadLabels, valueRow } from '../reference-line/chart-parts';
+import { spreadLabels, valueRow } from '../../../shared/chart-parts/chart-parts';
 
 // The distance between the baselines of the 2 lines of the name at the end of a band, in px.
 export const NAME_LINE = 15.6;

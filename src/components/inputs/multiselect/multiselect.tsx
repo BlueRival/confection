@@ -3,8 +3,8 @@ import { AttachInternals, Component, Element, Prop, h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { applyDefaults } from '../../../shared/defaults';
 import { Icon } from '../../../shared/icon';
-import { BxComboboxBase } from '../combobox/combobox-base';
-import type { ComboOption } from '../combobox/combobox.types';
+import { BxComboboxBase } from '../../../shared/combobox/combobox-base';
+import type { ComboOption } from '../../../shared/combobox/combobox.types';
 
 // The defaults of the settings that hold a list: a setting that is not given takes its default (shared/defaults.ts).
 const DEFAULTS = { values: [] as string[] };

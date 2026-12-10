@@ -1,8 +1,8 @@
 // Implements components/burn-up-chart/spec.md, spec version 0.1.0. Renders the css-elements chart axis, tooltip, data
 // table, legend, and burn-up chart classes inside its shadow root.
 import { Component, Element, Prop } from '@stencil/core';
-import { BxBurnChartBase } from '../burn-down-chart/burn-chart-base';
-import type { BurnLine } from '../burn-down-chart/burn-chart.types';
+import { BxBurnChartBase } from '../../../shared/burn-down-chart/burn-chart-base';
+import type { BurnLine } from '../../../shared/burn-down-chart/burn-chart.types';
 
 /**
  * A chart that shows the work completed each day against the total scope and the ideal line. `data` is

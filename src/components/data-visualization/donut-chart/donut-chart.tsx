@@ -1,7 +1,7 @@
 // Implements components/donut-chart/spec.md, spec version 0.1.0. Renders the css-elements chart axis, tooltip, data
 // table, legend, and donut chart classes inside its shadow root.
 import { Component, Element } from '@stencil/core';
-import { BxDonutChartBase } from './donut-chart-base';
+import { BxDonutChartBase } from '../../../shared/donut-chart/donut-chart-base';
 
 /**
  * A chart that shows parts of a whole as a ring, with the total at the center and a legend that lists each part's

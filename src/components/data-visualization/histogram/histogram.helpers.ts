@@ -1,5 +1,5 @@
 import { niceTicks } from '../../../shared/chart.helpers';
-import { nth } from '../reference-line/chart-parts.labels';
+import { nth } from '../../../shared/chart-parts/chart-parts.labels';
 import type { HistogramBin } from './histogram.types';
 
 export const FONT = 12;

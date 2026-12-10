@@ -1,4 +1,4 @@
-import { point } from '../donut-chart/donut-chart.helpers';
+import { point } from '../../../shared/donut-chart/donut-chart.helpers';
 
 export const MAX_PARTS = 5;
 export const FONT = 13;

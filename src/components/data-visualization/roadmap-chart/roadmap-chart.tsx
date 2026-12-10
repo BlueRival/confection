@@ -5,7 +5,7 @@ import type { EventEmitter } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { BxChart } from '../../../shared/chart';
 import type { ChartPoint, ChartReading } from '../../../shared/chart.helpers';
-import { referenceLine } from '../reference-line/chart-parts';
+import { referenceLine } from '../../../shared/chart-parts/chart-parts';
 import {
   HEADER, STATUS, layoutOf, orderedOf, quarter, quarterLabel, rangeOf, textBoxes, todayX,
 } from './roadmap-chart.helpers';

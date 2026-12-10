@@ -5,11 +5,11 @@ import { Component, Element, Fragment, Prop, h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { GLYPH, barPath, formatValue, linearScale } from '../../../shared/chart.helpers';
 import type { ChartReading } from '../../../shared/chart.helpers';
-import { categoryText } from '../reference-line/chart-parts';
-import { nth } from '../reference-line/chart-parts.labels';
-import { BxBarChartBase } from '../bar-chart/bar-chart-base';
-import { barFrame } from '../bar-chart/bar-chart.helpers';
-import type { BarFrame } from '../bar-chart/bar-chart.helpers';
+import { categoryText } from '../../../shared/chart-parts/chart-parts';
+import { nth } from '../../../shared/chart-parts/chart-parts.labels';
+import { BxBarChartBase } from '../../../shared/bar-chart/bar-chart-base';
+import { barFrame } from '../../../shared/bar-chart/bar-chart.helpers';
+import type { BarFrame } from '../../../shared/bar-chart/bar-chart.helpers';
 import type { BarPart, BarSeries, GroupPoint } from './grouped-bar-chart.types';
 
 const FONT = 12;

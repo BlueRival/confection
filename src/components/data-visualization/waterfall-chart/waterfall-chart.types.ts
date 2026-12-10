@@ -1,5 +1,5 @@
 import type { BandScale } from '../../../shared/chart.helpers';
-import type { AxisNames } from '../reference-line/chart-parts.axis';
+import type { AxisNames } from '../../../shared/chart-parts/chart-parts.axis';
 
 // One bar of a waterfall: its start level, end level, and kind.
 export interface WaterfallStep {
