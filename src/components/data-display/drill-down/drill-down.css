@@ -1,0 +1,85 @@
+/* Implements components/drill-down/spec.md, spec version 0.1.0. */
+@layer bx.elements {
+  /* A linked stat block: the label is the link, and its pseudo element covers the whole item. */
+  .bx-drill-down__item {
+    position: relative;
+  }
+
+  .bx-drill-down__item:hover {
+    background: var(--bx-color-background-surface-subtle);
+  }
+
+  .bx-drill-down__link {
+    color: var(--bx-color-text-link);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .bx-drill-down__link:hover {
+    color: var(--bx-color-text-link-hover);
+  }
+
+  .bx-drill-down__link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+
+  .bx-drill-down__link:focus-visible {
+    outline: none;
+  }
+
+  .bx-drill-down__item:has(.bx-drill-down__link:focus-visible) {
+    outline: var(--bx-focus-ring-width) solid var(--bx-focus-ring-color);
+    outline-offset: calc(var(--bx-focus-ring-width) * -1);
+  }
+
+  /* The line under the page title that states the carried period and filters. */
+  .bx-drill-down__context {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bx-space-150);
+    padding: var(--bx-space-150) var(--bx-space-250);
+    background: var(--bx-color-background-surface);
+    border: var(--bx-border-width-thin) solid var(--bx-color-border-subtle);
+    border-radius: var(--bx-radius-container);
+  }
+
+  .bx-drill-down__context-text {
+    margin: 0;
+    color: var(--bx-color-text-secondary);
+    font-family: var(--bx-type-body-md-font-family);
+    font-weight: var(--bx-type-body-md-font-weight);
+    font-size: var(--bx-type-body-md-font-size);
+    line-height: var(--bx-type-body-md-line-height);
+  }
+
+  .bx-drill-down__filter {
+    min-width: 0;
+  }
+
+  @container (min-width: 480px) {
+    .bx-drill-down__context {
+      flex-direction: row;
+      align-items: flex-end;
+      justify-content: space-between;
+    }
+
+    .bx-drill-down__filter {
+      flex: 0 1 28ch;
+    }
+  }
+
+  /* The eyebrow and the title of the level. */
+  .bx-drill-down__header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bx-space-100);
+  }
+
+  .bx-drill-down__figures {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bx-space-300);
+  }
+}
