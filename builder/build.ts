@@ -6,6 +6,7 @@ import { configSchema } from './config/schema.ts';
 import type { Config } from './config/schema.ts';
 import { buildTokens } from './builders/tokens/build-tokens.ts';
 import { bandImageRule } from './builders/values/band-image.ts';
+import { infoScaleRule } from './builders/values/scale-alias.ts';
 import { buildValues, valuesModule } from './builders/values/build-values.ts';
 import { generateTokens } from './lib/engines/index.ts';
 import { registryOf } from './lib/engines/registry.ts';
@@ -47,8 +48,9 @@ async function main(): Promise<void> {
   const tokenFiles = writeAll(WORK, tokens.files).filter((file) => file.endsWith('.tokens.json'));
   const outputs = await buildTokens(tokenFiles, { prefix: config.prefix, space: tokenOf(tokenRoles, 'tokens.space') });
   removeInside(ROOT, GENERATED);
-  const css = (await transform(outputs.css + bandImageRule(tokens.data, config.prefix), { loader: 'css', minify: true })).code;
-  writeAll(GENERATED, new Map([['tokens.css', css], ['custom-media.css', outputs.customMedia], ['tokens.mjs', outputs.mjs], ['tokens.d.ts', outputs.dts], ['values.ts', valuesModule(buildValues(config, tokens.data))]]));
+  const values = buildValues(config, tokens.data);
+  const css = (await transform(outputs.css + bandImageRule(tokens.data, config.prefix) + infoScaleRule(values, config.prefix), { loader: 'css', minify: true })).code;
+  writeAll(GENERATED, new Map([['tokens.css', css], ['custom-media.css', outputs.customMedia], ['tokens.mjs', outputs.mjs], ['tokens.d.ts', outputs.dts], ['values.ts', valuesModule(values)]]));
   for (const line of tokens.report) console.log(line);
 }
 
