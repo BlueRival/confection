@@ -11,5 +11,8 @@
   },
   "scripts": {
     "build": "stencil build"
+  },
+  "dependencies": {
+    "zod": "4.6.7"
   }
 }
