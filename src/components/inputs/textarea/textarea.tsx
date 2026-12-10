@@ -1,6 +1,7 @@
 // A multi-line field for longer text. It renders the form field and textarea inside its shadow root.
 import { AttachInternals, Component, Element, Prop, State, h } from '@stencil/core';
 import { BxFormControl } from '../../../shared/form-control';
+import { liveValue } from '../../../shared/live';
 
 // A screen reader hears the remaining count only when this many characters or fewer remain.
 const ANNOUNCE_AT = 20;
@@ -89,7 +90,7 @@ export class BxTextarea extends BxFormControl {
         {this.renderHint()}
         {this.renderError()}
         <textarea part="textarea" id="control" class="bx-textarea" name={this.name || undefined}
-          value={this.value ?? ''} rows={this.rows}
+          value={this.value ?? ''} ref={liveValue(this.value ?? '')} rows={this.rows}
           placeholder={this.placeholder || undefined} autocomplete={this.autocomplete || undefined}
           spellcheck={this.spellcheck || undefined} maxLength={this.maxlength ?? undefined}
           required={this.required} disabled={this.disabled} readOnly={this.readonly}

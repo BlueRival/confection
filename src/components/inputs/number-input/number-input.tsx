@@ -2,6 +2,7 @@
 // inside its shadow root.
 import { AttachInternals, Component, Element, Listen, Prop, State, h } from '@stencil/core';
 import { BxFormControl } from '../../../shared/form-control';
+import { liveValue } from '../../../shared/live';
 
 // Digits with an optional minus sign, optional groups of thousands separated by commas, and an optional decimal part.
 const PLAIN = /^-?(\d+\.?\d*|\.\d+)$/;
@@ -139,7 +140,7 @@ export class BxNumberInput extends BxFormControl {
   private input() {
     return (
       <input part="input" id="control" class={this.classes()} type="text" inputMode={this.integer ? 'numeric' : 'decimal'}
-        name={this.name || undefined} value={this.value ?? ''}
+        name={this.name || undefined} value={this.value ?? ''} ref={liveValue(this.value ?? '')}
         placeholder={this.placeholder || undefined} autocomplete={this.autocomplete || 'off'}
         spellcheck={false} required={this.required} disabled={this.disabled} readOnly={this.readonly}
         aria-invalid={this.shownError ? 'true' : undefined} aria-describedby={this.describedBy}

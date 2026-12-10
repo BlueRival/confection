@@ -1,0 +1,81 @@
+/* Implements components/status-pill/spec.md, spec version 0.1.0. */
+@layer bx.elements {
+  .bx-status-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--bx-space-100);
+    padding: var(--bx-space-050) var(--bx-space-150);
+    border: var(--bx-border-width-thin) solid var(--bx-color-status-neutral-border);
+    border-radius: var(--bx-radius-pill);
+    background: var(--bx-color-status-neutral-background);
+    color: var(--bx-color-status-neutral-text);
+    font-family: var(--bx-type-label-md-font-family);
+    font-weight: var(--bx-type-label-md-font-weight);
+    font-size: var(--bx-type-label-md-font-size);
+    line-height: var(--bx-type-label-md-line-height);
+    letter-spacing: var(--bx-type-label-md-letter-spacing);
+    white-space: nowrap;
+  }
+
+  /* The leading shape. Each state has its own shape, so the state never depends on color. */
+  .bx-status-pill::before {
+    content: "";
+    flex: none;
+    inline-size: 0.625em;
+    block-size: 0.625em;
+    border-radius: var(--bx-radius-pill);
+    background: var(--bx-color-status-neutral-icon);
+    forced-color-adjust: none;
+  }
+
+  .bx-status-pill--success {
+    border-color: var(--bx-color-status-success-border);
+    background: var(--bx-color-status-success-background);
+    color: var(--bx-color-status-success-text);
+  }
+
+  .bx-status-pill--success::before {
+    background: var(--bx-color-status-success-icon);
+  }
+
+  .bx-status-pill--warning {
+    border-color: var(--bx-color-status-warning-border);
+    background: var(--bx-color-status-warning-background);
+    color: var(--bx-color-status-warning-text);
+  }
+
+  .bx-status-pill--warning::before {
+    inline-size: 0.875em;
+    block-size: 0.875em;
+    border-radius: 0;
+    background: var(--bx-color-status-warning-icon);
+    clip-path: polygon(50% 4%, 100% 94%, 0 94%);
+  }
+
+  .bx-status-pill--error {
+    border-color: var(--bx-color-status-error-border);
+    background: var(--bx-color-status-error-background);
+    color: var(--bx-color-status-error-text);
+  }
+
+  .bx-status-pill--error::before {
+    inline-size: 0.875em;
+    block-size: 0.875em;
+    border-radius: 0;
+    background: var(--bx-color-status-error-icon);
+    clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+  }
+
+  .bx-status-pill--info {
+    border-color: var(--bx-color-status-info-border);
+    background: var(--bx-color-status-info-background);
+    color: var(--bx-color-status-info-text);
+  }
+
+  .bx-status-pill--info::before {
+    inline-size: 0.75em;
+    block-size: 0.75em;
+    border: var(--bx-border-width-thick) solid var(--bx-color-status-info-icon);
+    background: none;
+  }
+}

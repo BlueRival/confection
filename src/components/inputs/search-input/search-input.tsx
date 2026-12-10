@@ -2,6 +2,7 @@
 import { AttachInternals, Component, Element, Prop, h } from '@stencil/core';
 import { BxFormControl } from '../../../shared/form-control';
 import { Icon } from '../../../shared/icon';
+import { liveValue } from '../../../shared/live';
 
 /**
  * A single-line field for a search query, with a search icon and a button that clears the text. Enter runs the search.
@@ -75,7 +76,7 @@ export class BxSearchInput extends BxFormControl {
     const classes = { 'bx-text-input': true, 'bx-search-input__input': true, 'bx-text-input--sm': this.size === 'sm' };
     return (
       <input part="input" id="control" class={classes} type="search" name={this.name || undefined}
-        value={this.value ?? ''} placeholder={this.placeholder || undefined}
+        value={this.value ?? ''} ref={liveValue(this.value ?? '')} placeholder={this.placeholder || undefined}
         autocomplete={this.autocomplete || 'off'} enterkeyhint="search" spellcheck={false}
         required={this.required} disabled={this.disabled}
         aria-invalid={this.shownError ? 'true' : undefined} aria-describedby={this.describedBy}

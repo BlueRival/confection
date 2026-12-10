@@ -1,6 +1,7 @@
 // A single-line field for typed text. It renders the form field and the text input inside its shadow root.
 import { AttachInternals, Component, Element, Prop, h } from '@stencil/core';
 import { BxFormControl } from '../../../shared/form-control';
+import { liveValue } from '../../../shared/live';
 
 /**
  * A single-line field for typed text, with its label, hint, and error message.
@@ -70,7 +71,7 @@ export class BxTextInput extends BxFormControl {
   private input() {
     return (
       <input part="input" id="control" class={this.classes()} type={this.type} name={this.name || undefined}
-        value={this.value ?? ''} placeholder={this.placeholder || undefined} autocomplete={this.autocomplete || undefined}
+        value={this.value ?? ''} ref={liveValue(this.value ?? '')} placeholder={this.placeholder || undefined} autocomplete={this.autocomplete || undefined}
         inputMode={this.inputmode || undefined} maxLength={this.maxlength} minLength={this.minlength}
         pattern={this.pattern || undefined} spellcheck={this.spellcheck || undefined}
         required={this.required} disabled={this.disabled} readOnly={this.readonly}
