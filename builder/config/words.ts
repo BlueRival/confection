@@ -18,7 +18,7 @@ export const brand = section({
   officialSite: flag().default(false),
   // The label of the legal link in a footer.
   footerLink: text().default('Terms'),
-});
+}).refine((value) => !value.officialSite || Boolean(value.site), { path: ['site'], message: 'a brand with officialSite needs the domain of its sites' });
 
 /** The place that address fields start with. */
 export const place = section({
