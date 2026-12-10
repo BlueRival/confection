@@ -7,6 +7,8 @@ import type { Config } from './config/schema.ts';
 import { elementsSheet } from './builders/elements/elements-sheet.ts';
 import { readItemSheets } from './builders/elements/read-item-sheets.ts';
 import { copySource } from './builders/prefix/copy-source.ts';
+import { hasTermRenames, renameTermPath, renameTerms } from './builders/prefix/rename-terms.ts';
+import type { Terms } from './builders/prefix/rename-terms.ts';
 import { leavesOut, leftOutOf } from './builders/prefix/left-out.ts';
 import type { LeftOutSource } from './builders/prefix/left-out.ts';
 import { renamePrefix } from './builders/prefix/rename.ts';
@@ -42,21 +44,31 @@ const DIST = path.join(ROOT, 'dist');
 const SOURCE_PREFIX = 'bx';
 const SOURCE = path.join(ROOT, 'src');
 const COMPONENTS = path.join(SOURCE, 'components');
+// The types of the tags, which the Stencil build writes from the components. A copy of the source gets its own from its build, in its own names.
+const TAG_TYPES = path.join(SOURCE, 'components.d.ts');
 // What tells the Stencil build which source to compile: the source itself, or its copy with the prefix of the config.
 const SOURCE_CHOICE = path.join(WORK, 'source.json');
 // The stylesheet whose background is the surface that code stands on.
 const CODE_BLOCK_SHEET = path.join(COMPONENTS, 'content', 'code-block', 'code-block.css');
 
 // The text of a source file or a stylesheet in the names of a config: its color families, then its prefix.
-const renamed = (text: string, prefix: string, families: Renames): string => renamePrefix(renameFamilies(text, families), SOURCE_PREFIX, prefix);
+/** The names of a config: its prefix, its color families, and its words. */
+interface Names {
+  readonly prefix: string;
+  readonly families: Renames;
+  readonly terms: Terms;
+}
+
+const renamed = (text: string, names: Names): string => renamePrefix(renameFamilies(renameTerms(text, names.terms), names.families), SOURCE_PREFIX, names.prefix);
 
 // The source that the Stencil build compiles. A config with the prefix and the color families of the source, and with every item, compiles the
 // source. Any other config compiles a copy of it, in the work folder, with both renamed and without the items it leaves out, and with a tsconfig of
 // its own that takes the copy. The generated files are written in the names of the config, so they are copied as they are.
-function prepareSource(prefix: string, families: Renames, brand: LeftOutSource): void {
-  if (prefix === SOURCE_PREFIX && !hasRenames(families) && !leavesOut(brand)) return;
+function prepareSource(names: Names, brand: LeftOutSource): void {
+  if (names.prefix === SOURCE_PREFIX && !hasRenames(names.families) && !hasTermRenames(names.terms) && !leavesOut(brand)) return;
   const copy = path.join(WORK, 'src');
-  copySource(SOURCE, copy, { rename: (text) => renamed(text, prefix, families), asIs: GENERATED, isLeftOut: leftOutOf(brand, COMPONENTS) });
+  const leftOut = leftOutOf(brand, COMPONENTS);
+  copySource(SOURCE, copy, { rename: (text) => renamed(text, names), renamePath: (relative) => renameTermPath(relative, names.terms), asIs: GENERATED, isLeftOut: (file) => file === TAG_TYPES || leftOut(file) });
   fs.writeFileSync(path.join(WORK, 'tsconfig.json'), `${JSON.stringify({ extends: '../tsconfig.json', include: ['src'] }, null, 2)}\n`);
   fs.writeFileSync(SOURCE_CHOICE, `${JSON.stringify({ srcDir: path.relative(ROOT, copy), tsconfig: path.relative(ROOT, path.join(WORK, 'tsconfig.json')) })}\n`);
 }
@@ -101,13 +113,15 @@ async function main(): Promise<void> {
   const infoScale = infoScaleSheet(values, config.prefix);
   const families = renamesOf(tokens.data);
   const sheets = readItemSheets(COMPONENTS, leftOutOf(values.brand, COMPONENTS));
-  const inNames = (text: string): string => renamed(text, config.prefix, families);
+  const names: Names = { prefix: config.prefix, families, terms: config.terms };
+  const inNames = (text: string): string => renamed(text, names);
   const elements = (await transform(elementsSheet({ prefix: config.prefix, tokens: css, base: inNames(sheets.base), items: [...sheets.items.map(inNames), infoScale] }), { loader: 'css', minify: true })).code;
-  const emails = layoutTemplates(readEmailTemplates(path.join(SOURCE, 'email', 'templates')), values.band.count);
+  const emailFiles = Object.entries(readEmailTemplates(path.join(SOURCE, 'email', 'templates'))).map(([name, text]) => [name, renameTerms(text, config.terms)]);
+  const emails = layoutTemplates(Object.fromEntries(emailFiles), values.band.count);
   writeAll(GENERATED, new Map([['tokens.css', css], ['elements.css', elements], ['custom-media.css', outputs.customMedia], ['tokens.mjs', outputs.mjs], ['tokens.d.mts', outputs.dts], ['values.ts', valuesModule(values)], ['palette-shadow.css', palette.shadowCss], [INFO_SCALE_SHEET, infoScale], [ICON_SHEET, iconSheet(config.prefix, Object.entries(ICON_PATHS), readIconStyle(outputs.light))], ['palette.ts', paletteModule(palette.offered)], ['email-templates.ts', emailTemplatesModule(emails)]]));
   writeAll(WORK, new Map([['email/index.d.ts', emailModuleTypes(emails)]]));
   writeFonts(fontFamiliesOf(tokens.data), path.join(STOCK_FOLDER, 'fonts'), path.join(WORK, FONTS_FOLDER));
-  prepareSource(config.prefix, families, values.brand);
+  prepareSource(names, values.brand);
   for (const line of tokens.report) console.log(line);
 }
 
