@@ -8,7 +8,11 @@ import { elementsSheet } from './builders/elements/elements-sheet.ts';
 import { readItemSheets } from './builders/elements/read-item-sheets.ts';
 import { copySource } from './builders/prefix/copy-source.ts';
 import { renamePrefix } from './builders/prefix/rename.ts';
+import { hasRenames, renameFamilies, renamesOf } from './builders/prefix/rename-families.ts';
+import type { Renames } from './builders/prefix/rename-families.ts';
+import { CODE_COLOR_CHOICES_FILE, parseCodeColorChoices } from './boundaries/code-color-choices.ts';
 import { buildPalette, PALETTE_CHOICES_FILE } from './builders/palette/build-palette.ts';
+import { codeColorsCss, surfaceTokenOf } from './builders/palette/code-colors.ts';
 import { buildTokens } from './builders/tokens/build-tokens.ts';
 import { bandImageRule } from './builders/values/band-image.ts';
 import { infoScaleRule } from './builders/values/scale-alias.ts';
@@ -32,13 +36,19 @@ const SOURCE_PREFIX = 'bx';
 const SOURCE = path.join(ROOT, 'src');
 // What tells the Stencil build which source to compile: the source itself, or its copy with the prefix of the config.
 const SOURCE_CHOICE = path.join(WORK, 'source.json');
+// The stylesheet whose background is the surface that code stands on.
+const CODE_BLOCK_SHEET = path.join(SOURCE, 'components', 'content', 'code-block', 'code-block.css');
 
-// The source that the Stencil build compiles. A config with the prefix of the source compiles the source. Any other prefix compiles a copy of it,
-// in the work folder, with the prefix renamed, and with a tsconfig of its own that takes the copy.
-function prepareSource(prefix: string): void {
-  if (prefix === SOURCE_PREFIX) return;
+// The text of a source file or a stylesheet in the names of a config: its color families, then its prefix.
+const renamed = (text: string, prefix: string, families: Renames): string => renamePrefix(renameFamilies(text, families), SOURCE_PREFIX, prefix);
+
+// The source that the Stencil build compiles. A config with the prefix and the color families of the source compiles the source. Any other config
+// compiles a copy of it, in the work folder, with both renamed, and with a tsconfig of its own that takes the copy. The generated files are written
+// in the names of the config, so they are copied as they are.
+function prepareSource(prefix: string, families: Renames): void {
+  if (prefix === SOURCE_PREFIX && !hasRenames(families)) return;
   const copy = path.join(WORK, 'src');
-  copySource(SOURCE, copy, { from: SOURCE_PREFIX, to: prefix });
+  copySource(SOURCE, copy, { rename: (text) => renamed(text, prefix, families), asIs: GENERATED });
   fs.writeFileSync(path.join(WORK, 'tsconfig.json'), `${JSON.stringify({ extends: '../tsconfig.json', include: ['src'] }, null, 2)}\n`);
   fs.writeFileSync(SOURCE_CHOICE, `${JSON.stringify({ srcDir: path.relative(ROOT, copy), tsconfig: path.relative(ROOT, path.join(WORK, 'tsconfig.json')) })}\n`);
 }
@@ -70,12 +80,23 @@ async function main(): Promise<void> {
   removeInside(ROOT, GENERATED);
   const values = buildValues(config, tokens.data);
   const palette = buildPalette(tokens.data, { prefix: config.prefix, choicesText: registry.text(PALETTE_CHOICES_FILE) });
-  const css = (await transform(outputs.css + bandImageRule(tokens.data, config.prefix) + infoScaleRule(values, config.prefix) + palette.css, { loader: 'css', minify: true })).code;
-  const elements = (await transform(renamePrefix(elementsSheet({ prefix: SOURCE_PREFIX, tokens: css, ...readItemSheets(path.join(SOURCE, 'components')) }), SOURCE_PREFIX, config.prefix), { loader: 'css', minify: true })).code;
+  const codeColors = codeColorsCss({
+    prefix: config.prefix,
+    roles: { primary: palette.primary, neutral: palette.neutral },
+    surface: surfaceTokenOf(fs.readFileSync(CODE_BLOCK_SHEET, 'utf8'), SOURCE_PREFIX, Object.keys(outputs.light)),
+    light: outputs.light,
+    dark: outputs.dark,
+    choices: parseCodeColorChoices(registry.text(CODE_COLOR_CHOICES_FILE)),
+  });
+  const css = (await transform(outputs.css + bandImageRule(tokens.data, config.prefix) + infoScaleRule(values, config.prefix) + palette.css + codeColors, { loader: 'css', minify: true })).code;
+  const families = renamesOf(tokens.data);
+  const sheets = readItemSheets(path.join(SOURCE, 'components'));
+  const inNames = (text: string): string => renamed(text, config.prefix, families);
+  const elements = (await transform(elementsSheet({ prefix: config.prefix, tokens: css, base: inNames(sheets.base), items: sheets.items.map(inNames) }), { loader: 'css', minify: true })).code;
   const emails = layoutTemplates(readEmailTemplates(path.join(SOURCE, 'email', 'templates')), values.band.count);
   writeAll(GENERATED, new Map([['tokens.css', css], ['elements.css', elements], ['custom-media.css', outputs.customMedia], ['tokens.mjs', outputs.mjs], ['tokens.d.mts', outputs.dts], ['values.ts', valuesModule(values)], ['palette-shadow.css', palette.shadowCss], ['palette.ts', paletteModule(palette.offered)], ['email-templates.ts', emailTemplatesModule(emails)]]));
   writeAll(WORK, new Map([['email/index.d.ts', emailModuleTypes(emails)]]));
-  prepareSource(config.prefix);
+  prepareSource(config.prefix, families);
   for (const line of tokens.report) console.log(line);
 }
 

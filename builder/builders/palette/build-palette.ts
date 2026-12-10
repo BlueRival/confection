@@ -49,11 +49,13 @@ const hexOfData = (data: EngineData): HexOf => (mode: Mode, tokenPath: string) =
   return found;
 };
 
-/** What the palette step makes: the rules for a page, the rules for a shadow root, and the names it offers. */
+/** What the palette step makes: the rules for a page, the rules for a shadow root, the names it offers, and the names of the primary and the neutral family. */
 export interface PaletteOutput {
   readonly css: string;
   readonly shadowCss: string;
   readonly offered: readonly string[];
+  readonly primary: string;
+  readonly neutral: string;
 }
 
 // Inside a shadow root the rules of the page do not match, and its custom properties do. One rule for each name maps them to the four properties that
@@ -67,7 +69,7 @@ export function buildPalette(data: unknown, { prefix, choicesText }: { readonly 
   const choices = parsePaletteChoices(choicesText);
   const hues = PALETTE_ROLES.map((role) => engine.fam[role].name);
   const palette = choosePalette(hues, { hexOf: hexOfData(engine), neutral: engine.fam.neutral.name, choices });
-  return { css: paletteCss(palette, { prefix, header: choices.header }), shadowCss: shadowRules(palette.offered, prefix), offered: palette.offered };
+  return { css: paletteCss(palette, { prefix, header: choices.header }), shadowCss: shadowRules(palette.offered, prefix), offered: palette.offered, primary: engine.fam.primary.name, neutral: engine.fam.neutral.name };
 }
 
 export { PALETTE_CHOICES_FILE };

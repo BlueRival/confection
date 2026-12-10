@@ -6,14 +6,15 @@ import { BuilderError, messageOf } from '../../pipeline/builder-error.ts';
 import { parsed } from '../../pipeline/schemas.ts';
 import { filesForMode } from '../../services/token-values.ts';
 import type { Mode } from '../../services/token-values.ts';
-import { customMediaCss, tokenSchema, tokensCss, tokensDts, tokensMjs } from './token-css.ts';
+import { tokenValuesSchema } from '../../boundaries/token-values.ts';
+import { customMediaCss, flatOf, tokenSchema, tokensCss, tokensDts, tokensMjs } from './token-css.ts';
 import type { Token, TokenNames } from './token-css.ts';
 
 // An alias that points at nothing, and every other fault in the files, is raised by Style Dictionary as an error, not a log line.
 const LOG = { verbosity: 'silent', warnings: 'error' } as const;
 
-/** What the token step gives the library: the custom properties of both themes, the custom media queries, and the token values as a module with its types. */
-export const tokenOutputsSchema = z.object({ css: z.string(), customMedia: z.string(), mjs: z.string(), dts: z.string() }).readonly();
+/** What the token step gives the library: the custom properties of both themes, the custom media queries, the token values as a module with its types, and the values of each theme by token name. */
+export const tokenOutputsSchema = z.object({ css: z.string(), customMedia: z.string(), mjs: z.string(), dts: z.string(), light: tokenValuesSchema, dark: tokenValuesSchema }).readonly();
 export type TokenOutputs = z.infer<typeof tokenOutputsSchema>;
 
 // All the tokens of one theme, after the transform that makes the names, in the order of the files.
@@ -28,7 +29,7 @@ export async function buildTokens(files: readonly string[], names: TokenNames): 
   try {
     const light = await loadMode('light', files);
     const dark = await loadMode('dark', files);
-    return { css: tokensCss(names, light, dark), customMedia: customMediaCss(names.prefix, light), mjs: tokensMjs(names, light, dark), dts: tokensDts(names, light) };
+    return { css: tokensCss(names, light, dark), customMedia: customMediaCss(names.prefix, light), mjs: tokensMjs(names, light, dark), dts: tokensDts(names, light), light: flatOf(names, light), dark: flatOf(names, dark) };
   } catch (error) {
     throw error instanceof BuilderError ? error : new BuilderError(`the token files failed: ${messageOf(error)}`);
   }
