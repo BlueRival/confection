@@ -21,6 +21,7 @@
     "generate": "node builder/build.ts",
     "build": "npm run -s build:before && stencil build && npm run -s build:after",
     "check": "tsc -p builder",
+    "test": "npm run -s test:builder && npm run -s test:elements && npm run -s build:all && npm run -s test:packaging && npm run -s test:frameworks",
     "test:builder": "vitest run",
     "test:coverage": "vitest run --coverage",
     "test:packaging": "vitest run --config vitest.library.config.ts",
