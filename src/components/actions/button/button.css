@@ -82,12 +82,13 @@
     --_button-text: var(--bx-color-action-warning-text);
   }
 
+  /* A system with no accent action has no accent tokens. Each value then falls back to the primary action, so the button looks like the primary button. */
   .bx-button--accent {
-    --_button-background: var(--bx-color-action-accent-background);
-    --_button-background-end: var(--_button-background);
-    --_button-background-hover: var(--bx-color-action-accent-background-hover);
-    --_button-background-pressed: var(--bx-color-action-accent-background-pressed);
-    --_button-text: var(--bx-color-action-accent-text);
+    --_button-background: var(--bx-color-action-accent-background, var(--bx-color-action-primary-background));
+    --_button-background-end: var(--bx-color-action-accent-background, var(--bx-color-action-primary-background-end, var(--bx-color-action-primary-background)));
+    --_button-background-hover: var(--bx-color-action-accent-background-hover, var(--bx-color-action-primary-background-hover));
+    --_button-background-pressed: var(--bx-color-action-accent-background-pressed, var(--bx-color-action-primary-background-pressed));
+    --_button-text: var(--bx-color-action-accent-text, var(--bx-color-action-primary-text));
   }
 
   .bx-button--sm {
