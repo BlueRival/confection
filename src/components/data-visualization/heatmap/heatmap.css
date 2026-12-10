@@ -23,16 +23,6 @@
   .bx-heatmap__cell--blue-8 { fill: var(--bx-color-dataviz-sequential-blue-8); }
   .bx-heatmap__cell--blue-9 { fill: var(--bx-color-dataviz-sequential-blue-9); }
 
-  .bx-heatmap__cell--info-1 { fill: var(--bx-color-dataviz-sequential-info-1); }
-  .bx-heatmap__cell--info-2 { fill: var(--bx-color-dataviz-sequential-info-2); }
-  .bx-heatmap__cell--info-3 { fill: var(--bx-color-dataviz-sequential-info-3); }
-  .bx-heatmap__cell--info-4 { fill: var(--bx-color-dataviz-sequential-info-4); }
-  .bx-heatmap__cell--info-5 { fill: var(--bx-color-dataviz-sequential-info-5); }
-  .bx-heatmap__cell--info-6 { fill: var(--bx-color-dataviz-sequential-info-6); }
-  .bx-heatmap__cell--info-7 { fill: var(--bx-color-dataviz-sequential-info-7); }
-  .bx-heatmap__cell--info-8 { fill: var(--bx-color-dataviz-sequential-info-8); }
-  .bx-heatmap__cell--info-9 { fill: var(--bx-color-dataviz-sequential-info-9); }
-
   .bx-heatmap__cell--red-1 { fill: var(--bx-color-dataviz-sequential-red-1); }
   .bx-heatmap__cell--red-2 { fill: var(--bx-color-dataviz-sequential-red-2); }
   .bx-heatmap__cell--red-3 { fill: var(--bx-color-dataviz-sequential-red-3); }

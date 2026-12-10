@@ -15,7 +15,7 @@ import { buildPalette, PALETTE_CHOICES_FILE } from './builders/palette/build-pal
 import { codeColorsCss, surfaceTokenOf } from './builders/palette/code-colors.ts';
 import { buildTokens } from './builders/tokens/build-tokens.ts';
 import { bandImageRule } from './builders/values/band-image.ts';
-import { infoScaleRule } from './builders/values/scale-alias.ts';
+import { INFO_SCALE_SHEET, infoScaleSheet } from './builders/values/scale-alias.ts';
 import { buildValues, paletteModule, valuesModule } from './builders/values/build-values.ts';
 import { generateTokens } from './lib/engines/index.ts';
 import { registryOf } from './lib/engines/registry.ts';
@@ -88,13 +88,14 @@ async function main(): Promise<void> {
     dark: outputs.dark,
     choices: parseCodeColorChoices(registry.text(CODE_COLOR_CHOICES_FILE)),
   });
-  const css = (await transform(outputs.css + bandImageRule(tokens.data, config.prefix) + infoScaleRule(values, config.prefix) + palette.css + codeColors, { loader: 'css', minify: true })).code;
+  const css = (await transform(outputs.css + bandImageRule(tokens.data, config.prefix) + palette.css + codeColors, { loader: 'css', minify: true })).code;
+  const infoScale = infoScaleSheet(values, config.prefix);
   const families = renamesOf(tokens.data);
   const sheets = readItemSheets(path.join(SOURCE, 'components'));
   const inNames = (text: string): string => renamed(text, config.prefix, families);
-  const elements = (await transform(elementsSheet({ prefix: config.prefix, tokens: css, base: inNames(sheets.base), items: sheets.items.map(inNames) }), { loader: 'css', minify: true })).code;
+  const elements = (await transform(elementsSheet({ prefix: config.prefix, tokens: css, base: inNames(sheets.base), items: [...sheets.items.map(inNames), infoScale] }), { loader: 'css', minify: true })).code;
   const emails = layoutTemplates(readEmailTemplates(path.join(SOURCE, 'email', 'templates')), values.band.count);
-  writeAll(GENERATED, new Map([['tokens.css', css], ['elements.css', elements], ['custom-media.css', outputs.customMedia], ['tokens.mjs', outputs.mjs], ['tokens.d.mts', outputs.dts], ['values.ts', valuesModule(values)], ['palette-shadow.css', palette.shadowCss], ['palette.ts', paletteModule(palette.offered)], ['email-templates.ts', emailTemplatesModule(emails)]]));
+  writeAll(GENERATED, new Map([['tokens.css', css], ['elements.css', elements], ['custom-media.css', outputs.customMedia], ['tokens.mjs', outputs.mjs], ['tokens.d.mts', outputs.dts], ['values.ts', valuesModule(values)], ['palette-shadow.css', palette.shadowCss], [INFO_SCALE_SHEET, infoScale], ['palette.ts', paletteModule(palette.offered)], ['email-templates.ts', emailTemplatesModule(emails)]]));
   writeAll(WORK, new Map([['email/index.d.ts', emailModuleTypes(emails)]]));
   prepareSource(config.prefix, families);
   for (const line of tokens.report) console.log(line);

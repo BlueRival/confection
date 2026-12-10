@@ -12,9 +12,6 @@ const SCALES = ['blue', values.scales.info, 'red'];
 // The scale that draws: the one `scale` names, or blue.
 export const scaleNameOf = (scale: string): string => (SCALES.includes(scale) ? scale : 'blue');
 
-// The word of the stylesheet class for a scale. The info scale has the fixed word `info`.
-export const scaleClassOf = (name: string): string => (name === 'blue' || name === 'red' ? name : 'info');
-
 // Step 1 to 9 of the scale for a value. A value outside the domain takes the nearest end step.
 export function stepOf(v: number, [lo, hi]: readonly [number, number]): number {
   const t = hi === lo ? 1 : (v - lo) / (hi - lo);
