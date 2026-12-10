@@ -1,0 +1,28 @@
+:host {
+  display: block;
+}
+
+/* Implements components/character-count/spec.md, spec version 0.1.0. The text matches the textarea count. */
+@layer bx.elements {
+  .bx-character-count {
+    margin: 0;
+    color: var(--bx-color-text-secondary);
+    font-family: var(--bx-type-body-sm-font-family);
+    font-weight: var(--bx-type-body-sm-font-weight);
+    font-size: var(--bx-type-body-sm-font-size);
+    line-height: var(--bx-type-body-sm-line-height);
+  }
+
+  .bx-character-count--over {
+    color: var(--bx-color-text-error);
+    font-weight: var(--bx-font-weight-semibold);
+  }
+
+  /* The wrapper stacks the field and its count. */
+  .bx-character-count__wrapper {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bx-space-100);
+    min-inline-size: 0;
+  }
+}
