@@ -1,0 +1,13 @@
+/* Implements components/lead-paragraph/spec.md, spec version 0.1.0. */
+@layer bx.elements {
+  .bx-lead-paragraph {
+    max-inline-size: 60ch;
+    color: var(--bx-color-text-secondary);
+    font-family: var(--bx-type-body-lg-font-family);
+    font-weight: var(--bx-type-body-lg-font-weight);
+    font-size: var(--bx-type-body-lg-font-size);
+    line-height: var(--bx-type-body-lg-line-height);
+    letter-spacing: var(--bx-type-body-lg-letter-spacing);
+    text-wrap: pretty;
+  }
+}

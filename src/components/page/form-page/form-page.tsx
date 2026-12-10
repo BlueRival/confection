@@ -1,0 +1,147 @@
+// Implements layouts/form-page/spec.md, spec version 0.2.0. Renders the css-elements form page inside its shadow root.
+import { Component, Element, Method, Prop, h } from '@stencil/core';
+import type { VNode } from '@stencil/core';
+import { headingTag } from '../../../shared/heading';
+import { SlotWatcher } from '../../../shared/slots';
+
+// The width of the page, in CSS pixels, below which the action buttons fill the width of the column.
+const NARROW = 480;
+
+/**
+ * A form page is the layout of a page that holds one form or one step of a form: a navigation line, an error summary,
+ * the heading group (eyebrow, progress, heading, and lead), the fields, the actions, and an optional aside. The eyebrow,
+ * heading, and lead are attributes. The fields are the content between the tags. The `form` element is the page's own:
+ * put the tag inside `<form novalidate>`, and the fields and the submit button between the tags join that form, so the
+ * browser submits it and the page validates on its `submit` event. Put the form in the main region of the page, for
+ * example inside a `bx-app-shell`.
+ *
+ * @slot - The fields: `bx-text-input`, `bx-select`, `bx-radio-group`, and the like.
+ * @slot nav - The line above the page: a `bx-breadcrumb`, or a Back button on a step of a longer form.
+ * @slot errors - The `bx-error-summary`. It is drawn above the heading.
+ * @slot progress - A `bx-progress-bar` between the eyebrow and the heading, for a step of a longer form.
+ * @slot status - A message about the last submit, such as a `bx-callout` that says the form was saved.
+ * @slot actions - The buttons of the form. The first is the submit button, with `type="submit"`.
+ * @slot aside - Help beside the form from the wide range, and under it below that: links and contact details.
+ * @part base - The page.
+ * @part body - The area that holds the navigation, the column, and the aside.
+ * @part nav - The region of the navigation line.
+ * @part column - The form column.
+ * @part heading-group - The group of the eyebrow, the progress bar, the heading, and the lead.
+ * @part eyebrow - The line above the heading.
+ * @part title - The heading.
+ * @part lead - The sentence that says why the questions are asked.
+ * @part form - The region that holds the fields and the actions.
+ * @part fields - The region of the fields.
+ * @part actions - The region of the buttons.
+ * @part aside - The help region, a complementary landmark.
+ * @part aside-title - The heading of the aside.
+ */
+@Component({
+  tag: 'bx-form-page',
+  styleUrls: [
+    '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'form-page.css',
+    '../../text-styles/eyebrow-label/eyebrow-label.css', '../../text-styles/page-title/page-title.css', 'form-page.host.css',
+  ],
+  shadow: true,
+})
+export class BxFormPage {
+  @Element() host!: HTMLElement;
+
+  /** A short line above the heading that names the category. */
+  @Prop() eyebrow = '';
+  /** The text of the heading. */
+  @Prop() heading = '';
+  /** The level of the heading, from 1 to 6, that fits the outline of the page. */
+  @Prop({ reflect: true }) headingLevel = 1;
+  /** The opening sentence under the title. */
+  @Prop() lead = '';
+  /** The heading of the side section. */
+  @Prop() asideHeading = 'Get help';
+
+  private readonly slots = new SlotWatcher(() => this.host);
+  // The action buttons that this page made full width, so it can take the attribute off again.
+  private readonly widened = new WeakSet<Element>();
+  private readonly resize = new ResizeObserver(() => this.fitActions());
+  private readonly onActionsChange = (): void => this.fitActions();
+
+  connectedCallback(): void {
+    this.slots.connect();
+    this.resize.observe(this.host);
+  }
+
+  disconnectedCallback(): void {
+    this.slots.disconnect();
+    this.resize.disconnect();
+  }
+
+  componentDidRender(): void {
+    this.fitActions();
+  }
+
+  // Below the default range each action button fills the width of the column. A button can only be made wide from
+  // outside its own shadow root through its `full-width` attribute.
+  private fitActions(): void {
+    const slot = this.host.shadowRoot?.querySelector('slot[name="actions"]');
+    if (!(slot instanceof HTMLSlotElement)) return;
+    const narrow = this.host.getBoundingClientRect().width < NARROW;
+    for (const button of slot.assignedElements({ flatten: true })) {
+      if (button.localName !== 'bx-button') continue;
+      if (narrow && !button.hasAttribute('full-width')) {
+        button.setAttribute('full-width', '');
+        this.widened.add(button);
+      } else if (!narrow && this.widened.has(button)) {
+        button.removeAttribute('full-width');
+        this.widened.delete(button);
+      }
+    }
+  }
+
+  /** Moves focus to the heading. A page that shows a new step calls this, so a screen reader starts at the new heading. */
+  @Method()
+  async focusHeading(): Promise<void> {
+    const title = this.host.shadowRoot?.querySelector('[part="title"]');
+    if (title instanceof HTMLElement) title.focus();
+  }
+
+  private renderHeadingGroup(): VNode {
+    const Title = headingTag(this.headingLevel, 1);
+    return (
+      <div part="heading-group" class="bx-form-page__heading-group">
+        {this.eyebrow ? <p part="eyebrow" class="bx-eyebrow-label">{this.eyebrow}</p> : null}
+        <slot name="progress"></slot>
+        <Title part="title" class="bx-page-title" tabindex="-1">{this.heading}</Title>
+        {this.lead ? <p part="lead" class="bx-form-page__lead">{this.lead}</p> : null}
+      </div>
+    );
+  }
+
+  private renderAside(): VNode {
+    return (
+      <aside part="aside" class="bx-form-page__aside" aria-labelledby={this.asideHeading ? 'aside-title' : undefined} aria-label={this.asideHeading ? undefined : 'Help'}>
+        {this.asideHeading ? <h2 part="aside-title" class="bx-form-page__aside-title" id="aside-title">{this.asideHeading}</h2> : null}
+        <slot name="aside"></slot>
+      </aside>
+    );
+  }
+
+  render(): VNode {
+    const hasAside = this.slots.has('aside');
+    return (
+      <div part="base" class={hasAside ? 'bx-form-page bx-form-page--with-aside' : 'bx-form-page'}>
+        <div part="body" class="bx-form-page__body">
+          {this.slots.has('nav') ? <div part="nav" class="bx-form-page__nav"><slot name="nav"></slot></div> : null}
+          <div part="column" class="bx-form-page__column">
+            <slot name="errors"></slot>
+            {this.renderHeadingGroup()}
+            <slot name="status"></slot>
+            <div part="form" class="bx-form-page__form">
+              <div part="fields" class="bx-form-page__fields"><slot></slot></div>
+              {this.slots.has('actions') ? <div part="actions" class="bx-form-page__actions"><slot name="actions" onSlotchange={this.onActionsChange}></slot></div> : null}
+            </div>
+          </div>
+          {hasAside ? this.renderAside() : null}
+        </div>
+      </div>
+    );
+  }
+}

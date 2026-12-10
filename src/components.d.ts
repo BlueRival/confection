@@ -5,6 +5,7 @@
  * It contains typing information for all components that exist in this project.
  */
 import { HTMLStencilElement, JSXBase } from "@stencil/core/internal";
+import { ApprovalEvent } from "./components/page/approval-flow/approval-flow.types";
 import { BreadcrumbLevel } from "./components/navigation/breadcrumb/breadcrumb.types";
 import { ButtonSize, ButtonType, ButtonVariant } from "./components/actions/button/button";
 import { IconName } from "./shared/icon-paths";
@@ -27,12 +28,15 @@ import { StatBlockData } from "./components/data-display/stat-block/stat-block.t
 import { Language } from "./components/navigation/language-selector/language-selector.types";
 import { LinkListLink } from "./components/content/link-list/link-list.types";
 import { Politeness } from "./components/feedback/live-region-announcer/live-region-announcer.types";
+import { StepError } from "./components/page/multi-step-form/multi-step-form.types";
 import { TourStep } from "./components/overlays/onboarding-tour/onboarding-tour.types";
 import { PrimaryNavigationItem } from "./components/navigation/primary-navigation/primary-navigation.types";
 import { ProcessListStep } from "./components/content/process-list/process-list.types";
 import { RadioOption } from "./components/inputs/radio-group/radio-group";
 import { RankedBarItem } from "./components/data-display/ranked-bar-list/ranked-bar-list.types";
 import { ReviewCheck } from "./components/inputs/review-decision/review-decision.types";
+import { SearchType } from "./components/page/search-results-page/search-results-page.types";
+import { LandingCard, LandingGroup } from "./components/page/section-landing-page/section-landing-page.types";
 import { SegmentOption } from "./components/actions/segmented-control/segmented-control.types";
 import { SelectItem } from "./components/inputs/select/select.types";
 import { SideNavigationItem } from "./components/navigation/side-navigation/side-navigation.types";
@@ -40,6 +44,7 @@ import { StepperStep } from "./components/navigation/stepper/stepper.types";
 import { SummaryRow } from "./components/cards/summary-card/summary-card.types";
 import { TableCell, TableColumn } from "./components/data-display/table/table.types";
 import { TaskSection } from "./components/data-display/task-list/task-list.types";
+export { ApprovalEvent } from "./components/page/approval-flow/approval-flow.types";
 export { BreadcrumbLevel } from "./components/navigation/breadcrumb/breadcrumb.types";
 export { ButtonSize, ButtonType, ButtonVariant } from "./components/actions/button/button";
 export { IconName } from "./shared/icon-paths";
@@ -62,12 +67,15 @@ export { StatBlockData } from "./components/data-display/stat-block/stat-block.t
 export { Language } from "./components/navigation/language-selector/language-selector.types";
 export { LinkListLink } from "./components/content/link-list/link-list.types";
 export { Politeness } from "./components/feedback/live-region-announcer/live-region-announcer.types";
+export { StepError } from "./components/page/multi-step-form/multi-step-form.types";
 export { TourStep } from "./components/overlays/onboarding-tour/onboarding-tour.types";
 export { PrimaryNavigationItem } from "./components/navigation/primary-navigation/primary-navigation.types";
 export { ProcessListStep } from "./components/content/process-list/process-list.types";
 export { RadioOption } from "./components/inputs/radio-group/radio-group";
 export { RankedBarItem } from "./components/data-display/ranked-bar-list/ranked-bar-list.types";
 export { ReviewCheck } from "./components/inputs/review-decision/review-decision.types";
+export { SearchType } from "./components/page/search-results-page/search-results-page.types";
+export { LandingCard, LandingGroup } from "./components/page/section-landing-page/section-landing-page.types";
 export { SegmentOption } from "./components/actions/segmented-control/segmented-control.types";
 export { SelectItem } from "./components/inputs/select/select.types";
 export { SideNavigationItem } from "./components/navigation/side-navigation/side-navigation.types";
@@ -76,6 +84,63 @@ export { SummaryRow } from "./components/cards/summary-card/summary-card.types";
 export { TableCell, TableColumn } from "./components/data-display/table/table.types";
 export { TaskSection } from "./components/data-display/task-list/task-list.types";
 export namespace Components {
+    /**
+     * An access explainer page tells a reader who can use a system, what each level allows, and how to ask for access. The
+     * eyebrow, the title, the summary, and the date the rules were last reviewed are attributes. The sections are
+     * `bx-access-explainer-section` tags between the tags: the page draws each one with its heading, and builds the "On this
+     * page" list from their headings when `show-contents` is set. The breadcrumb and the Request access button have their
+     * own slots. The title is the `h1` of the page unless `heading-level` says otherwise, and the section headings are one
+     * level below it. The page does not draw the frame of the portal. Put it in a `bx-app-shell`.
+     */
+    interface BxAccessExplainerPage {
+        /**
+          * A short line above the heading that names the category.
+          * @default ''
+         */
+        "eyebrow": string;
+        /**
+          * The text of the heading.
+          * @default ''
+         */
+        "heading": string;
+        /**
+          * The level of the heading, from 1 to 6, that fits the outline of the page.
+          * @default 1
+         */
+        "headingLevel": number;
+        /**
+          * The date the rules were last reviewed, as the text to show.
+          * @default ''
+         */
+        "reviewed": string;
+        /**
+          * Shows the list of links to the sections of the page.
+          * @default false
+         */
+        "showContents": boolean;
+        /**
+          * One or two sentences under the title that say who can get access.
+          * @default ''
+         */
+        "summary": string;
+    }
+    /**
+     * One section of a `bx-access-explainer-page`. It draws nothing itself: the page draws it with its heading. The
+     * heading is the `heading` attribute, and the body is the content between the tags: a table, a list, notices, or text.
+     * The body keeps to the reading measure. Set `wide` for a body that needs the full width of the column, such as a table.
+     */
+    interface BxAccessExplainerSection {
+        /**
+          * The text of the heading.
+          * @default ''
+         */
+        "heading": string;
+        /**
+          * Lets the section take the full width of the column, for a table.
+          * @default false
+         */
+        "wide": boolean;
+    }
     /**
      * An accordion is a stack of `bx-accordion-item` sections that each open to show content.
      * @fires bx-toggle - An item opened or closed. Bubbles from the item. `detail.open` is the new state.
@@ -116,6 +181,69 @@ export namespace Components {
           * Opens or closes the section. Pass `emit` to fire `bx-toggle`.
          */
         "setOpen": (open: boolean, emit?: boolean) => Promise<void>;
+    }
+    /**
+     * An approval flow shows a request moving from submission through review to a decision, with its status, who acts
+     * next, and by when. The element owns the state of the request: `state` sets the status pill, the marker of each stage,
+     * the next-step panel, and the actions of the requester. The stages are `bx-approval-stage` tags between the tags, with
+     * the stage name and the detail line as attributes. The request number, the next step, and the activity heading are
+     * attributes, and the activity list is the `events` property: [{ date, text }]. The content between the tags is a
+     * summary beside the flow, such as the request details.
+     * The element changes its own state when the requester acts, asks for confirmation before it withdraws a request,
+     * announces the new state in a polite status region, and tells the page what happened with events.
+     */
+    interface BxApprovalFlow {
+        /**
+          * The heading above the list of events.
+          * @default 'Activity'
+         */
+        "activityHeading": string;
+        /**
+          * The events of the request, newest first, each with a date and a text.
+          * @default []
+         */
+        "events": ApprovalEvent[];
+        /**
+          * The level of the heading, from 1 to 6, that fits the outline of the page.
+          * @default 2
+         */
+        "headingLevel": number;
+        /**
+          * When the next step happens.
+          * @default ''
+         */
+        "nextWhen": string;
+        /**
+          * Who acts next.
+          * @default ''
+         */
+        "nextWho": string;
+        /**
+          * The number of the request.
+          * @default ''
+         */
+        "number": string;
+        /**
+          * The status of the request: Draft, Submitted, In review, Approved, Returned, or Rejected.
+          * @default 'Draft'
+         */
+        "state": string;
+    }
+    /**
+     * One stage of a `bx-approval-flow`. It draws nothing itself: the flow draws it in the tracker, with the marker that
+     * the state of the flow gives it. The flow has 4 stages in this order: Request, Review, Decision, and Notification.
+     */
+    interface BxApprovalStage {
+        /**
+          * A line of detail under the name of the stage.
+          * @default ''
+         */
+        "detail": string;
+        /**
+          * The name of the stage.
+          * @default ''
+         */
+        "name": string;
     }
     /**
      * A back link returns to the parent page. The text is "Back to" and the `parent` attribute, so the link names where
@@ -591,6 +719,185 @@ export namespace Components {
           * The most characters allowed. It takes the place of the maxlength of the field.
          */
         "limit"?: number;
+    }
+    /**
+     * A chart page shows several charts of one subject under shared filters. The eyebrow, the title, and the lead text
+     * are attributes. The filters are the content of the `filters` slot, normally two or three `bx-select` tags. The
+     * `statement` says which period and scope the charts show, and the page announces it when it changes. The charts are
+     * `bx-chart-page-item` tags between the tags, each holding one `bx-chart-card`.
+     */
+    interface BxChartPage {
+        /**
+          * A short line above the heading that names the category.
+          * @default ''
+         */
+        "eyebrow": string;
+        /**
+          * The label of the filter.
+          * @default 'Filters'
+         */
+        "filterLabel": string;
+        /**
+          * The text of the heading.
+          * @default ''
+         */
+        "heading": string;
+        /**
+          * The level of the heading, from 1 to 6, that fits the outline of the page.
+          * @default 1
+         */
+        "headingLevel": number;
+        /**
+          * The opening sentence under the title.
+          * @default ''
+         */
+        "lead": string;
+        /**
+          * The heading under the title that states the period and the scope of the charts.
+          * @default ''
+         */
+        "statement": string;
+    }
+    /**
+     * One chart of a chart page. It holds one `bx-chart-card`. With `wide`, the chart spans every column from the wide range up.
+     */
+    interface BxChartPageItem {
+        /**
+          * Lets the chart span every column of the page from the wide range up.
+          * @default false
+         */
+        "wide": boolean;
+    }
+    /**
+     * Check your answers shows every answer the reader gave, grouped in sections, with a way to change each one before the
+     * reader submits. The sections are `bx-check-your-answers-section` tags between the tags, and each section holds
+     * `bx-check-your-answers-row` tags. The tag draws the heading, the Back button, the declaration with its error, and the
+     * Submit button. It owns the declaration: Submit without the box selected shows the error and fires nothing, and
+     * `bx-submit` fires only when the reader may submit.
+     */
+    interface BxCheckYourAnswers {
+        /**
+          * The text of the link that goes back.
+          * @default ''
+         */
+        "backLabel": string;
+        /**
+          * Shows that an action is running and blocks a second one.
+          * @default false
+         */
+        "busy": boolean;
+        /**
+          * The error shown when the request is submitted without the declaration.
+          * @default 'Select the box to confirm your request'
+         */
+        "declarationError": string;
+        /**
+          * The label of the declaration checkbox. Without it no declaration is shown.
+          * @default ''
+         */
+        "declarationLabel": string;
+        /**
+          * Whether the declaration is checked.
+          * @default false
+         */
+        "declared": boolean;
+        /**
+          * A short line above the heading that names the category.
+          * @default ''
+         */
+        "eyebrow": string;
+        /**
+          * Moves focus to the heading, for a page that shows this one after another page.
+         */
+        "focusHeading": () => Promise<void>;
+        /**
+          * The text of the heading.
+          * @default ''
+         */
+        "heading": string;
+        /**
+          * The level of the heading, from 1 to 6, that fits the outline of the page.
+          * @default 1
+         */
+        "headingLevel": number;
+        /**
+          * How much of the request is complete, as a percent from 0 to 100. A progress bar shows when it is above 0.
+          * @default 0
+         */
+        "progress": number;
+        /**
+          * The accessible name of the progress indicator.
+          * @default 'Progress'
+         */
+        "progressLabel": string;
+        /**
+          * Shows the error of the declaration.
+          * @default false
+         */
+        "showError": boolean;
+        /**
+          * The text of the button that submits the request.
+          * @default 'Submit request'
+         */
+        "submitLabel": string;
+    }
+    /**
+     * One question and its answer in a `bx-check-your-answers-section`. It draws nothing itself: the section draws it. The
+     * `label` is the question in 1 to 4 words, the `value` is the answer in the words the reader chose, and the `name` names
+     * the field that holds the answer, so the page can open it. An empty `value` shows "Not provided" and an Add link.
+     */
+    interface BxCheckYourAnswersRow {
+        /**
+          * The text of the link shown when the answer is empty.
+          * @default ''
+         */
+        "addLabel": string;
+        /**
+          * The address the link of the row opens.
+          * @default ''
+         */
+        "changeHref": string;
+        /**
+          * The text of the link that changes the answer.
+          * @default ''
+         */
+        "changeLabel": string;
+        /**
+          * The text shown when there is nothing to show.
+          * @default ''
+         */
+        "emptyText": string;
+        /**
+          * The question, in 1 to 4 words.
+          * @default ''
+         */
+        "label": string;
+        /**
+          * The name of the field that holds the answer.
+          * @default ''
+         */
+        "name": string;
+        /**
+          * The answer, in the reader's words. An empty answer shows "Not provided".
+          * @default ''
+         */
+        "value": string;
+    }
+    /**
+     * One group of answers in `bx-check-your-answers`, such as the answers of one step. It holds a heading and the
+     * `bx-check-your-answers-row` tags between the tags, and draws them as a list of terms and answers.
+     */
+    interface BxCheckYourAnswersSection {
+        /**
+          * The text of the heading.
+          * @default ''
+         */
+        "heading": string;
+        /**
+          * The level of the heading, from 1 to 6, that fits the outline of the page.
+          * @default 2
+         */
+        "headingLevel": number;
     }
     /**
      * One option that is turned on or off, with its label to the right and an optional hint under the label. It submits
@@ -1139,6 +1446,161 @@ export namespace Components {
           * @default 'neutral'
          */
         "tone": string;
+    }
+    /**
+     * A create resource flow takes the reader from the primary button of a list, through a form, to the new item in the
+     * list. The list is the content between the tags, normally a `bx-data-table`. The tag draws the page header with the
+     * create button, the count line, and the form. The form opens in a modal dialog (`form="modal"`, for 3 fields or fewer)
+     * or in its own page that replaces the list (`form="page"`). The element owns which of the two views shows, opens and
+     * closes the form, moves focus to the form and back to the create button, and tells the page what the reader did. The
+     * fields are the content of the `fields` slot. The page checks the answers when `bx-submit` fires, sets the errors on
+     * its fields and in the `errors` slot, and on success updates the list and calls `close()`.
+     */
+    interface BxCreateResourceFlow {
+        /**
+          * Shows the create button of the form in its loading state while the page sends the data.
+          * @default false
+         */
+        "busy": boolean;
+        /**
+          * The text of the button that cancels the form.
+          * @default 'Cancel'
+         */
+        "cancelLabel": string;
+        /**
+          * Closes the form, shows the list, and returns focus to the create button. It resolves when focus has moved.
+         */
+        "close": () => Promise<void>;
+        /**
+          * The text that states how many results there are.
+          * @default ''
+         */
+        "countText": string;
+        /**
+          * The text of the button that creates the item, and the title of the form.
+          * @default 'Create'
+         */
+        "createLabel": string;
+        /**
+          * A short line above the heading that names the category.
+          * @default ''
+         */
+        "eyebrow": string;
+        /**
+          * Where the form opens: modal or page.
+          * @default 'modal'
+         */
+        "form": string;
+        /**
+          * The text of the heading.
+          * @default ''
+         */
+        "heading": string;
+        /**
+          * The level of the heading, from 1 to 6, that fits the outline of the page.
+          * @default 1
+         */
+        "headingLevel": number;
+        /**
+          * The opening sentence under the title.
+          * @default ''
+         */
+        "lead": string;
+        /**
+          * The name of the list in the breadcrumb of the form page.
+          * @default ''
+         */
+        "listLabel": string;
+        /**
+          * Opens the form. A modal opens as a dialog, and a page form replaces the list and takes focus on its heading.
+         */
+        "open": () => Promise<void>;
+        /**
+          * A message announced to screen readers politely, such as "Budget alert created. The list has 4 budget alerts."
+          * @default ''
+         */
+        "status": string;
+        /**
+          * The levels of the breadcrumb before the list, each with a text and an address. The list and the form follow.
+          * @default []
+         */
+        "trail": BreadcrumbLevel[];
+        /**
+          * The view that is shown: list or form.
+          * @default 'list'
+         */
+        "view": string;
+    }
+    /**
+     * A dashboard shows the state of a service in one screen: a page header with its controls, a strip of key figures, and
+     * a grid of cards. The title and the eyebrow are attributes. The cards are `bx-dashboard-card` tags between the tags.
+     * The controls (such as a period filter) are the content of the `controls` slot, and the key figures are the content of
+     * the `kpi` slot, normally a `bx-kpi-strip`.
+     */
+    interface BxDashboard {
+        /**
+          * A short line above the heading that names the category.
+          * @default ''
+         */
+        "eyebrow": string;
+        /**
+          * The text of the heading.
+          * @default ''
+         */
+        "heading": string;
+        /**
+          * The level of the heading, from 1 to 6, that fits the outline of the page.
+          * @default 1
+         */
+        "headingLevel": number;
+    }
+    /**
+     * One card of a dashboard. It holds a title, a line that says how fresh the data is and where it comes from, the one
+     * message of the card (the conclusion to take from it), the body, and an optional link to the full report. The body is
+     * the content between the tags: a table, bars, stat blocks, or a chart. The `span` says how many of the 12 columns the
+     * card takes from the default range up.
+     */
+    interface BxDashboardCard {
+        /**
+          * How many columns of figures the card holds: 1 or 2.
+          * @default 1
+         */
+        "columns": number;
+        /**
+          * A line under the title that says when the data was updated and where it comes from.
+          * @default ''
+         */
+        "freshness": string;
+        /**
+          * The text of the heading.
+          * @default ''
+         */
+        "heading": string;
+        /**
+          * The level of the heading, from 1 to 6, that fits the outline of the page.
+          * @default 2
+         */
+        "headingLevel": number;
+        /**
+          * The address of the link to the full report.
+          * @default '#'
+         */
+        "linkHref": string;
+        /**
+          * The text of the link to the full report. Without it no link is shown.
+          * @default ''
+         */
+        "linkLabel": string;
+        /**
+          * The conclusion of the card in 1 sentence, with a figure.
+          * @default ''
+         */
+        "message": string;
+        /**
+          * How many of the 12 columns of the page the card spans: 4, 6, 8, or 12.
+          * @default '12'
+         */
+        "span": string;
     }
     /**
      * A data table shows rows of records in sortable columns, with optional row selection and bulk actions.
@@ -1840,6 +2302,61 @@ export namespace Components {
         "live": boolean;
     }
     /**
+     * An error page tells the user what went wrong at the level of a whole page and where to go next. The code, the title,
+     * the reference code, and the time are attributes. The explanation is the content between the tags. The button and the
+     * link that lead on are the content of the `actions` slot. The help block is drawn from `help-heading`, `help-text`,
+     * and the `bx-error-page-help-item` tags between the tags. The title is the `h1` of the page unless `heading-level`
+     * says otherwise. The page does not draw the frame of the portal. Put it in a `bx-app-shell`.
+     */
+    interface BxErrorPage {
+        /**
+          * A short line above the title, such as "Error 404".
+          * @default ''
+         */
+        "code": string;
+        /**
+          * The text of the heading.
+          * @default ''
+         */
+        "heading": string;
+        /**
+          * The level of the heading, from 1 to 6, that fits the outline of the page.
+          * @default 1
+         */
+        "headingLevel": number;
+        /**
+          * The heading of the help section.
+          * @default 'Get help'
+         */
+        "helpHeading": string;
+        /**
+          * The paragraph under the heading of the help section.
+          * @default ''
+         */
+        "helpText": string;
+        /**
+          * A reference the reader can quote, such as a request number.
+          * @default ''
+         */
+        "reference": string;
+        /**
+          * The time of the failure, as the text to show.
+          * @default ''
+         */
+        "time": string;
+    }
+    /**
+     * One way to get help on a `bx-error-page`. It draws nothing itself: the page draws it as a list item, with its icon
+     * and its content. The content is text or a link.
+     */
+    interface BxErrorPageHelpItem {
+        /**
+          * The icon before the content of the item.
+          * @default ''
+         */
+        "iconName": string;
+    }
+    /**
      * An error state tells the user that content failed to load, whether their data is safe, and how to try again or get
      * help. The title, the reference code, and the time are attributes. The text is the content between the tags. The tag
      * draws the Try again button and the Check service status link. A `region` error is announced as an alert. A `page`
@@ -2247,6 +2764,57 @@ export namespace Components {
           * @default false
          */
         "optional": boolean;
+    }
+    /**
+     * A form page is the layout of a page that holds one form or one step of a form: a navigation line, an error summary,
+     * the heading group (eyebrow, progress, heading, and lead), the fields, the actions, and an optional aside. The eyebrow,
+     * heading, and lead are attributes. The fields are the content between the tags. The `form` element is the page's own:
+     * put the tag inside `<form novalidate>`, and the fields and the submit button between the tags join that form, so the
+     * browser submits it and the page validates on its `submit` event. Put the form in the main region of the page, for
+     * example inside a `bx-app-shell`.
+     */
+    interface BxFormPage {
+        /**
+          * The heading of the side section.
+          * @default 'Get help'
+         */
+        "asideHeading": string;
+        /**
+          * A short line above the heading that names the category.
+          * @default ''
+         */
+        "eyebrow": string;
+        /**
+          * Moves focus to the heading. A page that shows a new step calls this, so a screen reader starts at the new heading.
+         */
+        "focusHeading": () => Promise<void>;
+        /**
+          * The text of the heading.
+          * @default ''
+         */
+        "heading": string;
+        /**
+          * The level of the heading, from 1 to 6, that fits the outline of the page.
+          * @default 1
+         */
+        "headingLevel": number;
+        /**
+          * The opening sentence under the title.
+          * @default ''
+         */
+        "lead": string;
+    }
+    /**
+     * One step of a `bx-multi-step-form`. It holds the fields of the step between the tags and draws nothing itself: the form
+     * draws the current step. A step asks 1 question or a few related questions, at most 5 fields. The `heading` is the
+     * question or the short noun phrase that names the step.
+     */
+    interface BxFormStep {
+        /**
+          * The text of the heading.
+          * @default ''
+         */
+        "heading": string;
     }
     /**
      * A freshness banner states when the data on a page was last updated, and warns the user when the data is later than
@@ -2851,6 +3419,126 @@ export namespace Components {
         "href": string;
     }
     /**
+     * A list and a detail side by side: a list of records on one side and the selected record on the other. Below the wide
+     * range only one of them shows, and a back button returns from the detail to the list. The records are
+     * `bx-list-and-detail-item` tags between the tags. The detail of the selected record is the content of the default slot,
+     * the status next to its title is the `status` slot, and its actions are the `actions` slot. The consumer puts in the
+     * detail of the record that `selected` names, and changes it when `bx-select` fires.
+     */
+    interface BxListAndDetail {
+        /**
+          * The text of the link that goes back.
+          * @default 'Back to the list'
+         */
+        "backLabel": string;
+        /**
+          * A short line above the heading of the detail pane.
+          * @default ''
+         */
+        "detailEyebrow": string;
+        /**
+          * The text shown when there is nothing to show.
+          * @default 'Select an item to see its details.'
+         */
+        "emptyText": string;
+        /**
+          * The text of the heading.
+          * @default ''
+         */
+        "heading": string;
+        /**
+          * The level of the heading, from 1 to 6, that fits the outline of the page.
+          * @default 2
+         */
+        "headingLevel": number;
+        /**
+          * The accessible name of the layout. The default is the heading.
+          * @default ''
+         */
+        "label": string;
+        /**
+          * The value of the selected item.
+          * @default ''
+         */
+        "selected": string;
+        /**
+          * A message announced to screen readers politely, such as the result of an action on a record.
+          * @default ''
+         */
+        "status": string;
+        /**
+          * The line above the list that states how many items there are.
+          * @default ''
+         */
+        "summary": string;
+        /**
+          * The pane shown below the wide range: list or detail.
+          * @default 'list'
+         */
+        "view": string;
+    }
+    /**
+     * One record of a `bx-list-and-detail`. It draws nothing itself: the layout draws it as an option of the list. The
+     * `value` names the record, the `heading` is its title, and the `meta` is one line of facts. The content between the
+     * tags goes at the end of the option, normally a status pill.
+     */
+    interface BxListAndDetailItem {
+        /**
+          * The text of the heading.
+          * @default ''
+         */
+        "heading": string;
+        /**
+          * A line of facts under the title of the item.
+          * @default ''
+         */
+        "meta": string;
+        /**
+          * The value of the item, which the layout matches with the selected one.
+          * @default ''
+         */
+        "value": string;
+    }
+    /**
+     * A list page shows a set of records the reader can filter, sort, and page through: a page header with the title and the
+     * count, the actions of the page, a row of filters, a live count line, and the results. The eyebrow, the title, and the
+     * total are attributes. The actions, the filters, and the results are the content of the slots. The page changes the
+     * content of the slots when the reader filters: the results are a `bx-data-table`, and the `empty` slot takes the place of
+     * the results when there is nothing to show. A region with nothing in it is not drawn.
+     */
+    interface BxListPage {
+        /**
+          * The text that states how many results there are.
+          * @default ''
+         */
+        "countText": string;
+        /**
+          * A short line above the heading that names the category.
+          * @default ''
+         */
+        "eyebrow": string;
+        /**
+          * The accessible name of the region that holds the filters.
+          * @default 'Filters'
+         */
+        "filtersLabel": string;
+        /**
+          * The text of the heading.
+          * @default ''
+         */
+        "heading": string;
+        /**
+          * The level of the heading, from 1 to 6, that fits the outline of the page.
+          * @default 1
+         */
+        "headingLevel": number;
+        /**
+          * The number of records in all. It shows in brackets after the title. Leave it out to show no count.
+          * @default null
+         */
+        "total": number | null;
+    }
+    /**
      * Announces short messages to screen readers through two visually hidden live regions. Place one on the page, near the
      * end of the body, or call the `announce` function of `live-region-announcer.helpers` and the first call places it.
      * @fires bx-announce - When a message is written to a region. `detail.message` and `detail.politeness`.
@@ -3064,6 +3752,82 @@ export namespace Components {
           * @default 'md'
          */
         "size": string;
+    }
+    /**
+     * A multi-step form splits a long request into short steps with a visible position, a way back, and a final review. The
+     * steps are `bx-form-step` tags between the tags, and each holds the fields of one step. The tag owns the position: it
+     * shows the current step with its Back button, the step indicator, the progress bar, and the Continue button, and it
+     * moves between the steps, the review page, and the saved page. The page keeps the answers and checks them: it listens
+     * for `bx-continue`, shows errors with the `errors` property, and cancels the event to stay on the step. The review page
+     * is a `bx-check-your-answers` in the `review` slot. The `view` says which page shows: `step`, `review`, `saved`, or
+     * `done`.
+     */
+    interface BxMultiStepForm {
+        /**
+          * The text of the link that goes back.
+          * @default 'Back'
+         */
+        "backLabel": string;
+        /**
+          * The text of the button that goes to the next step.
+          * @default 'Continue'
+         */
+        "continueLabel": string;
+        /**
+          * The problems to show, as a list: `[{ href, message }]`, for the error summary. The page sets them.
+          * @default []
+         */
+        "errors": StepError[];
+        /**
+          * The text of the heading.
+          * @default ''
+         */
+        "heading": string;
+        /**
+          * The level of the heading, from 1 to 6, that fits the outline of the page.
+          * @default 1
+         */
+        "headingLevel": number;
+        /**
+          * The accessible name of the progress indicator.
+          * @default 'Progress'
+         */
+        "progressLabel": string;
+        /**
+          * The text of the button on the saved page that returns to the form.
+          * @default 'Continue'
+         */
+        "resumeLabel": string;
+        /**
+          * Marks a reader who came to change one answer, so the next step is the review. The reader came from a Change link: Continue and Back return to the review page.
+          * @default false
+         */
+        "returning": boolean;
+        /**
+          * The text of the button that saves for later. Without it no such button is shown.
+          * @default ''
+         */
+        "saveLabel": string;
+        /**
+          * The heading of the saved page.
+          * @default 'Your request is saved'
+         */
+        "savedHeading": string;
+        /**
+          * The number of the current step, counted from 0.
+          * @default 0
+         */
+        "step": number;
+        /**
+          * The word before the position of the step, as in "Step 2 of 5".
+          * @default 'Step'
+         */
+        "stepLabel": string;
+        /**
+          * The page shown: step, review, saved, or done.
+          * @default 'step'
+         */
+        "view": string;
     }
     /**
      * A combobox that chooses several options. The chosen options show as removable tags inside the field. The list stays
@@ -3980,6 +4744,199 @@ export namespace Components {
         "value": string;
     }
     /**
+     * One result of a `bx-search-results-page`. It draws nothing itself: the page draws it as a list item, with its type
+     * as a tag, its title as a link, its path, and its snippet. The page marks the words of its query in the title and the
+     * snippet.
+     */
+    interface BxSearchResult {
+        /**
+          * The text of the heading.
+          * @default ''
+         */
+        "heading": string;
+        /**
+          * The address the link opens.
+          * @default ''
+         */
+        "href": string;
+        /**
+          * The path of the result, shown under the title.
+          * @default ''
+         */
+        "path": string;
+        /**
+          * An excerpt of the result, with the words of the search marked.
+          * @default ''
+         */
+        "snippet": string;
+        /**
+          * The type of the result, shown before the title.
+          * @default ''
+         */
+        "type": string;
+    }
+    /**
+     * The search results page shows the content that matches a query as a list of titled links with snippets, and lets the
+     * reader narrow the list by type. The eyebrow, the title, the label of the search field, the count line, and the
+     * selected type are attributes. The results are `bx-search-result` tags between the tags. The page owns the text in the
+     * search field and the type filter, and tells the page that holds it what the reader did with events. It marks the
+     * words of `query` in each title and snippet. The `types` property lists the filter options: [{ value, label }]. The
+     * filter is a select below the wide range and a radio group from it. The count is a polite status region. The title is
+     * the `h1` of the page unless `heading-level` says otherwise, and each result title is one level below it.
+     */
+    interface BxSearchResultsPage {
+        /**
+          * The text that states how many results there are.
+          * @default ''
+         */
+        "countText": string;
+        /**
+          * A short line above the heading that names the category.
+          * @default ''
+         */
+        "eyebrow": string;
+        /**
+          * The label of the filter.
+          * @default 'Filter by type'
+         */
+        "filterLabel": string;
+        /**
+          * The text of the heading.
+          * @default ''
+         */
+        "heading": string;
+        /**
+          * The level of the heading, from 1 to 6, that fits the outline of the page.
+          * @default 1
+         */
+        "headingLevel": number;
+        /**
+          * The heading shown when nothing matches.
+          * @default ''
+         */
+        "noResultsHeading": string;
+        /**
+          * The text shown when a search finds nothing.
+          * @default ''
+         */
+        "noResultsText": string;
+        /**
+          * The search, shown in the field and marked in the results.
+          * @default ''
+         */
+        "query": string;
+        /**
+          * The label of the search field.
+          * @default 'Search'
+         */
+        "searchLabel": string;
+        /**
+          * The label of the type field on a narrow page.
+          * @default 'Show'
+         */
+        "selectLabel": string;
+        /**
+          * The number of the first result in the list.
+          * @default 1
+         */
+        "start": number;
+        /**
+          * The chosen type filter. The default is all.
+          * @default 'all'
+         */
+        "type": string;
+        /**
+          * The choices of the type filter, each with a value and a label. Include the option for all types.
+          * @default []
+         */
+        "types": SearchType[];
+    }
+    /**
+     * One page of the section, as a card of a `bx-section-landing-page`. It draws nothing itself: the page draws it. The
+     * `heading` is the title of the linked page, the `href` is its address, the `description` is one sentence about it,
+     * and the `meta` is the line at the bottom, such as the number of pages inside.
+     */
+    interface BxSectionLandingCard {
+        /**
+          * One sentence about the linked page.
+          * @default ''
+         */
+        "description": string;
+        /**
+          * The text of the heading.
+          * @default ''
+         */
+        "heading": string;
+        /**
+          * The address the link opens.
+          * @default ''
+         */
+        "href": string;
+        /**
+          * A line at the end of the card, such as the number of pages inside.
+          * @default ''
+         */
+        "meta": string;
+    }
+    /**
+     * A set of cards under one heading, inside a `bx-section-landing-page`. The cards are `bx-section-landing-card` tags
+     * between the tags. It draws nothing itself: the page draws the group.
+     */
+    interface BxSectionLandingGroup {
+        /**
+          * The text of the heading.
+          * @default ''
+         */
+        "heading": string;
+    }
+    /**
+     * A section landing page introduces one section of a service and links to each of its pages from a grid of cards. The
+     * eyebrow, the section name, and the intro are attributes. The pages are `bx-section-landing-card` tags between the
+     * tags. For a section of 7 to 12 pages, put the cards inside `bx-section-landing-group` tags, one for each set. The
+     * cards and the groups can also be set with the `cards` property, `[{ heading, href, meta, description }]`, or the
+     * `groups` property, `[{ heading, cards }]`. The breadcrumb and the closing sentence are named slots. The `label`
+     * names the list of cards of a flat page for assistive technology. A region with no content is not drawn. The section name is the `h1` of the page, counted from `heading-level`. A group heading is the
+     * next level. A card title is the level after the group heading in a grouped page, and the next level after the page
+     * heading in a flat page.
+     */
+    interface BxSectionLandingPage {
+        /**
+          * The cards to show, as a list.
+          * @default []
+         */
+        "cards": LandingCard[];
+        /**
+          * A short line above the heading that names the category.
+          * @default ''
+         */
+        "eyebrow": string;
+        /**
+          * The sets of cards, each with a heading and its cards.
+          * @default []
+         */
+        "groups": LandingGroup[];
+        /**
+          * The text of the heading.
+          * @default ''
+         */
+        "heading": string;
+        /**
+          * The level of the heading, from 1 to 6, that fits the outline of the page.
+          * @default 1
+         */
+        "headingLevel": number;
+        /**
+          * The accessible name of the list of cards.
+          * @default 'Pages in this section'
+         */
+        "label": string;
+        /**
+          * The opening sentence under the title.
+          * @default ''
+         */
+        "lead": string;
+    }
+    /**
      * A set of mutually exclusive options shown as joined segments, for switching a view or a mode, such as List, Board, and
      * Calendar. Put one `bx-segmented-control-option` inside it for each option, or set `options`. Follows the Radio Group
      * pattern of the WAI-ARIA Authoring Practices: the arrow keys move focus and choose the option.
@@ -4236,6 +5193,114 @@ export namespace Components {
         "striped": boolean;
     }
     /**
+     * The actions row at the end of a settings form: the Save and Cancel buttons, and a status line that says whether the
+     * form has unsaved changes or was saved. The buttons are the content between the tags. The status is an attribute and
+     * is announced politely.
+     */
+    interface BxSettingsActions {
+        /**
+          * Shows that the changes were saved. With `saved`, the status shows the check mark and the success color.
+          * @default false
+         */
+        "saved": boolean;
+        /**
+          * The status line beside the buttons, such as "Unsaved changes".
+          * @default ''
+         */
+        "status": string;
+    }
+    /**
+     * A setting with a title, a description, and an action at its end, such as "Archive this project" with its button. The
+     * title and the description are attributes. The action is the content between the tags.
+     */
+    interface BxSettingsRow {
+        /**
+          * The description of the setting, under its title.
+          * @default ''
+         */
+        "description": string;
+        /**
+          * The text of the heading.
+          * @default ''
+         */
+        "heading": string;
+    }
+    /**
+     * A settings screen groups the settings of one subject into sections, with a navigation of the sections beside them.
+     * The sections are `bx-settings-section` tags between the tags. The navigation is made from them: each section adds one
+     * link, with its `heading` as the label and its `icon`. Choosing a link scrolls to the section and moves focus to its
+     * heading. `group` names the section that is current.
+     */
+    interface BxSettingsScreen {
+        /**
+          * Makes the section named `name` current, scrolls to it, and moves focus to its heading.
+         */
+        "goTo": (name: string) => Promise<void>;
+        /**
+          * The name of the section that is shown.
+          * @default ''
+         */
+        "group": string;
+        /**
+          * The accessible name of the navigation of sections.
+          * @default 'Settings groups'
+         */
+        "navLabel": string;
+    }
+    /**
+     * One section of a settings screen: a heading, a description, and the settings. The content between the tags is the
+     * settings: `bx-switch` tags (each saves at once), `bx-settings-row` tags (a setting with an action), or a `form` with
+     * its fields and a `bx-settings-actions` row at the end. The `name` is the id that the navigation links to. The
+     * `status` is a message announced politely, such as the result of a switch. An `irreversible` section marks the actions
+     * that cannot be undone with a warning border and a warning heading.
+     */
+    interface BxSettingsSection {
+        /**
+          * The paragraph under the heading of the section.
+          * @default ''
+         */
+        "description": string;
+        /**
+          * Moves focus to the heading of the section.
+         */
+        "focusHeading": () => Promise<void>;
+        /**
+          * The text of the heading.
+          * @default ''
+         */
+        "heading": string;
+        /**
+          * The level of the heading, from 1 to 6, that fits the outline of the page.
+          * @default 2
+         */
+        "headingLevel": number;
+        /**
+          * The icon of the section in the navigation.
+          * @default ''
+         */
+        "icon": string;
+        /**
+          * Marks a section of actions that cannot be undone.
+          * @default false
+         */
+        "irreversible": boolean;
+        /**
+          * The id of the section, which its link in the navigation points to.
+          * @default ''
+         */
+        "name": string;
+        /**
+          * Shows that the changes of the section were saved. With `saved`, the status shows the check mark and the success color.
+          * @default false
+         */
+        "saved": boolean;
+        /**
+          * The status line of the section, such as "Budget alerts saved.".
+          * @default ''
+         */
+        "status": string;
+    }
+    /**
      * The links for the pages of one section of an application. At the wide range it is a list of fixed width, or a rail
      * of icons when `collapsed` is set. Below the wide range it is one button, "In this section", that opens the list.
      * It responds to the width of the nearest container, so place it in a layout where that container spans the page.
@@ -4482,6 +5547,90 @@ export namespace Components {
         "variant": string;
     }
     /**
+     * A split panel screen shows a panel beside the main content, so a reader works in the main content while the panel
+     * stays in view. The main content is the content between the tags, normally a table. The panel body is the content of
+     * the `panel` slot, and the panel title is the `panel-heading` attribute. The reader resizes the panel with the divider,
+     * by dragging it or with the keyboard, between 20 and 50 percent of the width. Below the wide range the panel replaces
+     * the main content, and a back button returns to it. The consumer opens the panel by setting `open` and `panel-heading`
+     * when the reader chooses a record, and puts `aria-expanded` on the control that opened it. When the panel closes,
+     * focus returns to the control the reader last used in the main content.
+     */
+    interface BxSplitPanelScreen {
+        /**
+          * The text of the link that goes back.
+          * @default 'Back'
+         */
+        "backLabel": string;
+        /**
+          * The text of the button that closes the panel.
+          * @default 'Close panel'
+         */
+        "closeLabel": string;
+        /**
+          * The level of the heading, from 1 to 6, that fits the outline of the page.
+          * @default 2
+         */
+        "headingLevel": number;
+        /**
+          * The accessible name of the layout.
+          * @default ''
+         */
+        "label": string;
+        /**
+          * Shows that content is loading.
+          * @default false
+         */
+        "loading": boolean;
+        /**
+          * What is loading in the panel, as a message for screen readers.
+          * @default 'Loading the panel'
+         */
+        "loadingLabel": string;
+        /**
+          * Whether the panel is shown.
+          * @default false
+         */
+        "open": boolean;
+        /**
+          * The title of the panel.
+          * @default ''
+         */
+        "panelHeading": string;
+        /**
+          * The size of the panel, as a percent of the layout.
+          * @default 33
+         */
+        "size": number;
+        /**
+          * A message announced to screen readers politely, such as "Showing the details of the project".
+          * @default ''
+         */
+        "status": string;
+        /**
+          * Where the panel sits at the wide range: side or bottom.
+          * @default 'side'
+         */
+        "variant": string;
+    }
+    /**
+     * The control in the main content of a split panel screen that opens the panel, such as a project name in a table. It
+     * draws a button that looks like a link. Set `expanded` while the panel shows this record: the button then has
+     * `aria-expanded="true"`, a bar at its start edge, and a heavier weight. The `action` is spoken after the name, such as
+     * "Show details", and is not drawn.
+     */
+    interface BxSplitPanelTrigger {
+        /**
+          * The words read after the name of the trigger.
+          * @default 'Show details'
+         */
+        "action": string;
+        /**
+          * Marks the trigger whose record the panel shows.
+          * @default false
+         */
+        "expanded": boolean;
+    }
+    /**
      * A stat block shows one number with its label, and optionally its change and what the change is compared with. The
      * label, value, unit, change, and context are attributes. The direction says where the figure went. The sentiment says
      * whether that is good or bad. With `href`, the label is a link that covers the whole block.
@@ -4635,6 +5784,95 @@ export namespace Components {
           * @default 'unknown'
          */
         "status": string;
+    }
+    /**
+     * One notice of a `bx-status-page`: an active incident or a planned maintenance. It draws nothing itself: the page draws
+     * it in the section that its `kind` names. The `stage` is the word in the status pill, such as `Monitoring`. The `when`
+     * is the start time of an incident, or the time window of a maintenance, and `datetime` is its machine readable form.
+     */
+    interface BxStatusNotice {
+        /**
+          * The date and time in a form a program can read.
+          * @default ''
+         */
+        "datetime": string;
+        /**
+          * The text of the heading.
+          * @default ''
+         */
+        "heading": string;
+        /**
+          * The address the link opens.
+          * @default ''
+         */
+        "href": string;
+        /**
+          * The kind of notice: incident or maintenance.
+          * @default ''
+         */
+        "kind": string;
+        /**
+          * The word in the status of the notice, such as "Monitoring".
+          * @default ''
+         */
+        "stage": string;
+        /**
+          * The start of an incident or the window of a maintenance, as the text to show.
+          * @default ''
+         */
+        "when": string;
+    }
+    /**
+     * A status page is a public page for a service. It shows the overall status, the active incidents, the planned
+     * maintenance, the status of each service, and a history of the past 90 days. The overall status is computed from the
+     * `bx-status-service` tags: the most severe state of any service wins. The services are `bx-status-service` tags
+     * between the tags, and the incidents and the maintenance are `bx-status-notice` tags. The page sorts the notices
+     * into the two sections. The title is the `h1` of the page unless `heading-level` says otherwise. The sections are one
+     * level below it, and the notices two levels below it. The page does not draw the frame of the portal. Put it in a
+     * `bx-app-shell`.
+     */
+    interface BxStatusPage {
+        /**
+          * A short line above the heading that names the category.
+          * @default ''
+         */
+        "eyebrow": string;
+        /**
+          * The text of the heading.
+          * @default ''
+         */
+        "heading": string;
+        /**
+          * The level of the heading, from 1 to 6, that fits the outline of the page.
+          * @default 1
+         */
+        "headingLevel": number;
+        /**
+          * A line under the overall status.
+          * @default ''
+         */
+        "summary": string;
+    }
+    /**
+     * One service of a `bx-status-page`. It draws nothing itself: the page draws it as a list item with a status pill, and
+     * uses its state to compute the overall status. The state is `Operational`, `Degraded`, `Outage`, or `Maintenance`.
+     */
+    interface BxStatusService {
+        /**
+          * A short description of the service.
+          * @default ''
+         */
+        "description": string;
+        /**
+          * The name of the service.
+          * @default ''
+         */
+        "name": string;
+        /**
+          * The state of the service: Operational, Degraded, Outage, or Maintenance.
+          * @default ''
+         */
+        "state": string;
     }
     /**
      * A stepper shows the steps of a process and where the user is. Each step is a `bx-stepper-step` between the tags. The
@@ -5477,6 +6715,31 @@ export namespace Components {
 }
 declare global {
     /**
+     * An access explainer page tells a reader who can use a system, what each level allows, and how to ask for access. The
+     * eyebrow, the title, the summary, and the date the rules were last reviewed are attributes. The sections are
+     * `bx-access-explainer-section` tags between the tags: the page draws each one with its heading, and builds the "On this
+     * page" list from their headings when `show-contents` is set. The breadcrumb and the Request access button have their
+     * own slots. The title is the `h1` of the page unless `heading-level` says otherwise, and the section headings are one
+     * level below it. The page does not draw the frame of the portal. Put it in a `bx-app-shell`.
+     */
+    interface HTMLBxAccessExplainerPageElement extends Components.BxAccessExplainerPage, HTMLStencilElement {
+    }
+    var HTMLBxAccessExplainerPageElement: {
+        prototype: HTMLBxAccessExplainerPageElement;
+        new (): HTMLBxAccessExplainerPageElement;
+    };
+    /**
+     * One section of a `bx-access-explainer-page`. It draws nothing itself: the page draws it with its heading. The
+     * heading is the `heading` attribute, and the body is the content between the tags: a table, a list, notices, or text.
+     * The body keeps to the reading measure. Set `wide` for a body that needs the full width of the column, such as a table.
+     */
+    interface HTMLBxAccessExplainerSectionElement extends Components.BxAccessExplainerSection, HTMLStencilElement {
+    }
+    var HTMLBxAccessExplainerSectionElement: {
+        prototype: HTMLBxAccessExplainerSectionElement;
+        new (): HTMLBxAccessExplainerSectionElement;
+    };
+    /**
      * An accordion is a stack of `bx-accordion-item` sections that each open to show content.
      * @fires bx-toggle - An item opened or closed. Bubbles from the item. `detail.open` is the new state.
      */
@@ -5495,6 +6758,32 @@ declare global {
     var HTMLBxAccordionItemElement: {
         prototype: HTMLBxAccordionItemElement;
         new (): HTMLBxAccordionItemElement;
+    };
+    /**
+     * An approval flow shows a request moving from submission through review to a decision, with its status, who acts
+     * next, and by when. The element owns the state of the request: `state` sets the status pill, the marker of each stage,
+     * the next-step panel, and the actions of the requester. The stages are `bx-approval-stage` tags between the tags, with
+     * the stage name and the detail line as attributes. The request number, the next step, and the activity heading are
+     * attributes, and the activity list is the `events` property: [{ date, text }]. The content between the tags is a
+     * summary beside the flow, such as the request details.
+     * The element changes its own state when the requester acts, asks for confirmation before it withdraws a request,
+     * announces the new state in a polite status region, and tells the page what happened with events.
+     */
+    interface HTMLBxApprovalFlowElement extends Components.BxApprovalFlow, HTMLStencilElement {
+    }
+    var HTMLBxApprovalFlowElement: {
+        prototype: HTMLBxApprovalFlowElement;
+        new (): HTMLBxApprovalFlowElement;
+    };
+    /**
+     * One stage of a `bx-approval-flow`. It draws nothing itself: the flow draws it in the tracker, with the marker that
+     * the state of the flow gives it. The flow has 4 stages in this order: Request, Review, Decision, and Notification.
+     */
+    interface HTMLBxApprovalStageElement extends Components.BxApprovalStage, HTMLStencilElement {
+    }
+    var HTMLBxApprovalStageElement: {
+        prototype: HTMLBxApprovalStageElement;
+        new (): HTMLBxApprovalStageElement;
     };
     /**
      * A back link returns to the parent page. The text is "Back to" and the `parent` attribute, so the link names where
@@ -5641,6 +6930,61 @@ declare global {
         new (): HTMLBxCharacterCountElement;
     };
     /**
+     * A chart page shows several charts of one subject under shared filters. The eyebrow, the title, and the lead text
+     * are attributes. The filters are the content of the `filters` slot, normally two or three `bx-select` tags. The
+     * `statement` says which period and scope the charts show, and the page announces it when it changes. The charts are
+     * `bx-chart-page-item` tags between the tags, each holding one `bx-chart-card`.
+     */
+    interface HTMLBxChartPageElement extends Components.BxChartPage, HTMLStencilElement {
+    }
+    var HTMLBxChartPageElement: {
+        prototype: HTMLBxChartPageElement;
+        new (): HTMLBxChartPageElement;
+    };
+    /**
+     * One chart of a chart page. It holds one `bx-chart-card`. With `wide`, the chart spans every column from the wide range up.
+     */
+    interface HTMLBxChartPageItemElement extends Components.BxChartPageItem, HTMLStencilElement {
+    }
+    var HTMLBxChartPageItemElement: {
+        prototype: HTMLBxChartPageItemElement;
+        new (): HTMLBxChartPageItemElement;
+    };
+    /**
+     * Check your answers shows every answer the reader gave, grouped in sections, with a way to change each one before the
+     * reader submits. The sections are `bx-check-your-answers-section` tags between the tags, and each section holds
+     * `bx-check-your-answers-row` tags. The tag draws the heading, the Back button, the declaration with its error, and the
+     * Submit button. It owns the declaration: Submit without the box selected shows the error and fires nothing, and
+     * `bx-submit` fires only when the reader may submit.
+     */
+    interface HTMLBxCheckYourAnswersElement extends Components.BxCheckYourAnswers, HTMLStencilElement {
+    }
+    var HTMLBxCheckYourAnswersElement: {
+        prototype: HTMLBxCheckYourAnswersElement;
+        new (): HTMLBxCheckYourAnswersElement;
+    };
+    /**
+     * One question and its answer in a `bx-check-your-answers-section`. It draws nothing itself: the section draws it. The
+     * `label` is the question in 1 to 4 words, the `value` is the answer in the words the reader chose, and the `name` names
+     * the field that holds the answer, so the page can open it. An empty `value` shows "Not provided" and an Add link.
+     */
+    interface HTMLBxCheckYourAnswersRowElement extends Components.BxCheckYourAnswersRow, HTMLStencilElement {
+    }
+    var HTMLBxCheckYourAnswersRowElement: {
+        prototype: HTMLBxCheckYourAnswersRowElement;
+        new (): HTMLBxCheckYourAnswersRowElement;
+    };
+    /**
+     * One group of answers in `bx-check-your-answers`, such as the answers of one step. It holds a heading and the
+     * `bx-check-your-answers-row` tags between the tags, and draws them as a list of terms and answers.
+     */
+    interface HTMLBxCheckYourAnswersSectionElement extends Components.BxCheckYourAnswersSection, HTMLStencilElement {
+    }
+    var HTMLBxCheckYourAnswersSectionElement: {
+        prototype: HTMLBxCheckYourAnswersSectionElement;
+        new (): HTMLBxCheckYourAnswersSectionElement;
+    };
+    /**
      * One option that is turned on or off, with its label to the right and an optional hint under the label. It submits
      * its value when it is checked.
      * @fires input - Native input event, when the checked state changes.
@@ -5775,6 +7119,45 @@ declare global {
     var HTMLBxCountPillElement: {
         prototype: HTMLBxCountPillElement;
         new (): HTMLBxCountPillElement;
+    };
+    /**
+     * A create resource flow takes the reader from the primary button of a list, through a form, to the new item in the
+     * list. The list is the content between the tags, normally a `bx-data-table`. The tag draws the page header with the
+     * create button, the count line, and the form. The form opens in a modal dialog (`form="modal"`, for 3 fields or fewer)
+     * or in its own page that replaces the list (`form="page"`). The element owns which of the two views shows, opens and
+     * closes the form, moves focus to the form and back to the create button, and tells the page what the reader did. The
+     * fields are the content of the `fields` slot. The page checks the answers when `bx-submit` fires, sets the errors on
+     * its fields and in the `errors` slot, and on success updates the list and calls `close()`.
+     */
+    interface HTMLBxCreateResourceFlowElement extends Components.BxCreateResourceFlow, HTMLStencilElement {
+    }
+    var HTMLBxCreateResourceFlowElement: {
+        prototype: HTMLBxCreateResourceFlowElement;
+        new (): HTMLBxCreateResourceFlowElement;
+    };
+    /**
+     * A dashboard shows the state of a service in one screen: a page header with its controls, a strip of key figures, and
+     * a grid of cards. The title and the eyebrow are attributes. The cards are `bx-dashboard-card` tags between the tags.
+     * The controls (such as a period filter) are the content of the `controls` slot, and the key figures are the content of
+     * the `kpi` slot, normally a `bx-kpi-strip`.
+     */
+    interface HTMLBxDashboardElement extends Components.BxDashboard, HTMLStencilElement {
+    }
+    var HTMLBxDashboardElement: {
+        prototype: HTMLBxDashboardElement;
+        new (): HTMLBxDashboardElement;
+    };
+    /**
+     * One card of a dashboard. It holds a title, a line that says how fresh the data is and where it comes from, the one
+     * message of the card (the conclusion to take from it), the body, and an optional link to the full report. The body is
+     * the content between the tags: a table, bars, stat blocks, or a chart. The `span` says how many of the 12 columns the
+     * card takes from the default range up.
+     */
+    interface HTMLBxDashboardCardElement extends Components.BxDashboardCard, HTMLStencilElement {
+    }
+    var HTMLBxDashboardCardElement: {
+        prototype: HTMLBxDashboardCardElement;
+        new (): HTMLBxDashboardCardElement;
     };
     /**
      * A data table shows rows of records in sortable columns, with optional row selection and bulk actions.
@@ -5928,6 +7311,29 @@ declare global {
         new (): HTMLBxErrorCalloutElement;
     };
     /**
+     * An error page tells the user what went wrong at the level of a whole page and where to go next. The code, the title,
+     * the reference code, and the time are attributes. The explanation is the content between the tags. The button and the
+     * link that lead on are the content of the `actions` slot. The help block is drawn from `help-heading`, `help-text`,
+     * and the `bx-error-page-help-item` tags between the tags. The title is the `h1` of the page unless `heading-level`
+     * says otherwise. The page does not draw the frame of the portal. Put it in a `bx-app-shell`.
+     */
+    interface HTMLBxErrorPageElement extends Components.BxErrorPage, HTMLStencilElement {
+    }
+    var HTMLBxErrorPageElement: {
+        prototype: HTMLBxErrorPageElement;
+        new (): HTMLBxErrorPageElement;
+    };
+    /**
+     * One way to get help on a `bx-error-page`. It draws nothing itself: the page draws it as a list item, with its icon
+     * and its content. The content is text or a link.
+     */
+    interface HTMLBxErrorPageHelpItemElement extends Components.BxErrorPageHelpItem, HTMLStencilElement {
+    }
+    var HTMLBxErrorPageHelpItemElement: {
+        prototype: HTMLBxErrorPageHelpItemElement;
+        new (): HTMLBxErrorPageHelpItemElement;
+    };
+    /**
      * An error state tells the user that content failed to load, whether their data is safe, and how to try again or get
      * help. The title, the reference code, and the time are attributes. The text is the content between the tags. The tag
      * draws the Try again button and the Check service status link. A `region` error is announced as an alert. A `page`
@@ -6076,6 +7482,31 @@ declare global {
     var HTMLBxFormFieldElement: {
         prototype: HTMLBxFormFieldElement;
         new (): HTMLBxFormFieldElement;
+    };
+    /**
+     * A form page is the layout of a page that holds one form or one step of a form: a navigation line, an error summary,
+     * the heading group (eyebrow, progress, heading, and lead), the fields, the actions, and an optional aside. The eyebrow,
+     * heading, and lead are attributes. The fields are the content between the tags. The `form` element is the page's own:
+     * put the tag inside `<form novalidate>`, and the fields and the submit button between the tags join that form, so the
+     * browser submits it and the page validates on its `submit` event. Put the form in the main region of the page, for
+     * example inside a `bx-app-shell`.
+     */
+    interface HTMLBxFormPageElement extends Components.BxFormPage, HTMLStencilElement {
+    }
+    var HTMLBxFormPageElement: {
+        prototype: HTMLBxFormPageElement;
+        new (): HTMLBxFormPageElement;
+    };
+    /**
+     * One step of a `bx-multi-step-form`. It holds the fields of the step between the tags and draws nothing itself: the form
+     * draws the current step. A step asks 1 question or a few related questions, at most 5 fields. The `heading` is the
+     * question or the short noun phrase that names the step.
+     */
+    interface HTMLBxFormStepElement extends Components.BxFormStep, HTMLStencilElement {
+    }
+    var HTMLBxFormStepElement: {
+        prototype: HTMLBxFormStepElement;
+        new (): HTMLBxFormStepElement;
     };
     /**
      * A freshness banner states when the data on a page was last updated, and warns the user when the data is later than
@@ -6283,6 +7714,43 @@ declare global {
         new (): HTMLBxLinkListItemElement;
     };
     /**
+     * A list and a detail side by side: a list of records on one side and the selected record on the other. Below the wide
+     * range only one of them shows, and a back button returns from the detail to the list. The records are
+     * `bx-list-and-detail-item` tags between the tags. The detail of the selected record is the content of the default slot,
+     * the status next to its title is the `status` slot, and its actions are the `actions` slot. The consumer puts in the
+     * detail of the record that `selected` names, and changes it when `bx-select` fires.
+     */
+    interface HTMLBxListAndDetailElement extends Components.BxListAndDetail, HTMLStencilElement {
+    }
+    var HTMLBxListAndDetailElement: {
+        prototype: HTMLBxListAndDetailElement;
+        new (): HTMLBxListAndDetailElement;
+    };
+    /**
+     * One record of a `bx-list-and-detail`. It draws nothing itself: the layout draws it as an option of the list. The
+     * `value` names the record, the `heading` is its title, and the `meta` is one line of facts. The content between the
+     * tags goes at the end of the option, normally a status pill.
+     */
+    interface HTMLBxListAndDetailItemElement extends Components.BxListAndDetailItem, HTMLStencilElement {
+    }
+    var HTMLBxListAndDetailItemElement: {
+        prototype: HTMLBxListAndDetailItemElement;
+        new (): HTMLBxListAndDetailItemElement;
+    };
+    /**
+     * A list page shows a set of records the reader can filter, sort, and page through: a page header with the title and the
+     * count, the actions of the page, a row of filters, a live count line, and the results. The eyebrow, the title, and the
+     * total are attributes. The actions, the filters, and the results are the content of the slots. The page changes the
+     * content of the slots when the reader filters: the results are a `bx-data-table`, and the `empty` slot takes the place of
+     * the results when there is nothing to show. A region with nothing in it is not drawn.
+     */
+    interface HTMLBxListPageElement extends Components.BxListPage, HTMLStencilElement {
+    }
+    var HTMLBxListPageElement: {
+        prototype: HTMLBxListPageElement;
+        new (): HTMLBxListPageElement;
+    };
+    /**
      * Announces short messages to screen readers through two visually hidden live regions. Place one on the page, near the
      * end of the body, or call the `announce` function of `live-region-announcer.helpers` and the first call places it.
      * @fires bx-announce - When a message is written to a region. `detail.message` and `detail.politeness`.
@@ -6348,6 +7816,21 @@ declare global {
     var HTMLBxModalDialogElement: {
         prototype: HTMLBxModalDialogElement;
         new (): HTMLBxModalDialogElement;
+    };
+    /**
+     * A multi-step form splits a long request into short steps with a visible position, a way back, and a final review. The
+     * steps are `bx-form-step` tags between the tags, and each holds the fields of one step. The tag owns the position: it
+     * shows the current step with its Back button, the step indicator, the progress bar, and the Continue button, and it
+     * moves between the steps, the review page, and the saved page. The page keeps the answers and checks them: it listens
+     * for `bx-continue`, shows errors with the `errors` property, and cancels the event to stay on the step. The review page
+     * is a `bx-check-your-answers` in the `review` slot. The `view` says which page shows: `step`, `review`, `saved`, or
+     * `done`.
+     */
+    interface HTMLBxMultiStepFormElement extends Components.BxMultiStepForm, HTMLStencilElement {
+    }
+    var HTMLBxMultiStepFormElement: {
+        prototype: HTMLBxMultiStepFormElement;
+        new (): HTMLBxMultiStepFormElement;
     };
     /**
      * A combobox that chooses several options. The chosen options show as removable tags inside the field. The list stays
@@ -6585,6 +8068,69 @@ declare global {
         new (): HTMLBxSearchInputElement;
     };
     /**
+     * One result of a `bx-search-results-page`. It draws nothing itself: the page draws it as a list item, with its type
+     * as a tag, its title as a link, its path, and its snippet. The page marks the words of its query in the title and the
+     * snippet.
+     */
+    interface HTMLBxSearchResultElement extends Components.BxSearchResult, HTMLStencilElement {
+    }
+    var HTMLBxSearchResultElement: {
+        prototype: HTMLBxSearchResultElement;
+        new (): HTMLBxSearchResultElement;
+    };
+    /**
+     * The search results page shows the content that matches a query as a list of titled links with snippets, and lets the
+     * reader narrow the list by type. The eyebrow, the title, the label of the search field, the count line, and the
+     * selected type are attributes. The results are `bx-search-result` tags between the tags. The page owns the text in the
+     * search field and the type filter, and tells the page that holds it what the reader did with events. It marks the
+     * words of `query` in each title and snippet. The `types` property lists the filter options: [{ value, label }]. The
+     * filter is a select below the wide range and a radio group from it. The count is a polite status region. The title is
+     * the `h1` of the page unless `heading-level` says otherwise, and each result title is one level below it.
+     */
+    interface HTMLBxSearchResultsPageElement extends Components.BxSearchResultsPage, HTMLStencilElement {
+    }
+    var HTMLBxSearchResultsPageElement: {
+        prototype: HTMLBxSearchResultsPageElement;
+        new (): HTMLBxSearchResultsPageElement;
+    };
+    /**
+     * One page of the section, as a card of a `bx-section-landing-page`. It draws nothing itself: the page draws it. The
+     * `heading` is the title of the linked page, the `href` is its address, the `description` is one sentence about it,
+     * and the `meta` is the line at the bottom, such as the number of pages inside.
+     */
+    interface HTMLBxSectionLandingCardElement extends Components.BxSectionLandingCard, HTMLStencilElement {
+    }
+    var HTMLBxSectionLandingCardElement: {
+        prototype: HTMLBxSectionLandingCardElement;
+        new (): HTMLBxSectionLandingCardElement;
+    };
+    /**
+     * A set of cards under one heading, inside a `bx-section-landing-page`. The cards are `bx-section-landing-card` tags
+     * between the tags. It draws nothing itself: the page draws the group.
+     */
+    interface HTMLBxSectionLandingGroupElement extends Components.BxSectionLandingGroup, HTMLStencilElement {
+    }
+    var HTMLBxSectionLandingGroupElement: {
+        prototype: HTMLBxSectionLandingGroupElement;
+        new (): HTMLBxSectionLandingGroupElement;
+    };
+    /**
+     * A section landing page introduces one section of a service and links to each of its pages from a grid of cards. The
+     * eyebrow, the section name, and the intro are attributes. The pages are `bx-section-landing-card` tags between the
+     * tags. For a section of 7 to 12 pages, put the cards inside `bx-section-landing-group` tags, one for each set. The
+     * cards and the groups can also be set with the `cards` property, `[{ heading, href, meta, description }]`, or the
+     * `groups` property, `[{ heading, cards }]`. The breadcrumb and the closing sentence are named slots. The `label`
+     * names the list of cards of a flat page for assistive technology. A region with no content is not drawn. The section name is the `h1` of the page, counted from `heading-level`. A group heading is the
+     * next level. A card title is the level after the group heading in a grouped page, and the next level after the page
+     * heading in a flat page.
+     */
+    interface HTMLBxSectionLandingPageElement extends Components.BxSectionLandingPage, HTMLStencilElement {
+    }
+    var HTMLBxSectionLandingPageElement: {
+        prototype: HTMLBxSectionLandingPageElement;
+        new (): HTMLBxSectionLandingPageElement;
+    };
+    /**
      * A set of mutually exclusive options shown as joined segments, for switching a view or a mode, such as List, Board, and
      * Calendar. Put one `bx-segmented-control-option` inside it for each option, or set `options`. Follows the Radio Group
      * pattern of the WAI-ARIA Authoring Practices: the arrow keys move focus and choose the option.
@@ -6636,6 +8182,52 @@ declare global {
     var HTMLBxSelectableTableElement: {
         prototype: HTMLBxSelectableTableElement;
         new (): HTMLBxSelectableTableElement;
+    };
+    /**
+     * The actions row at the end of a settings form: the Save and Cancel buttons, and a status line that says whether the
+     * form has unsaved changes or was saved. The buttons are the content between the tags. The status is an attribute and
+     * is announced politely.
+     */
+    interface HTMLBxSettingsActionsElement extends Components.BxSettingsActions, HTMLStencilElement {
+    }
+    var HTMLBxSettingsActionsElement: {
+        prototype: HTMLBxSettingsActionsElement;
+        new (): HTMLBxSettingsActionsElement;
+    };
+    /**
+     * A setting with a title, a description, and an action at its end, such as "Archive this project" with its button. The
+     * title and the description are attributes. The action is the content between the tags.
+     */
+    interface HTMLBxSettingsRowElement extends Components.BxSettingsRow, HTMLStencilElement {
+    }
+    var HTMLBxSettingsRowElement: {
+        prototype: HTMLBxSettingsRowElement;
+        new (): HTMLBxSettingsRowElement;
+    };
+    /**
+     * A settings screen groups the settings of one subject into sections, with a navigation of the sections beside them.
+     * The sections are `bx-settings-section` tags between the tags. The navigation is made from them: each section adds one
+     * link, with its `heading` as the label and its `icon`. Choosing a link scrolls to the section and moves focus to its
+     * heading. `group` names the section that is current.
+     */
+    interface HTMLBxSettingsScreenElement extends Components.BxSettingsScreen, HTMLStencilElement {
+    }
+    var HTMLBxSettingsScreenElement: {
+        prototype: HTMLBxSettingsScreenElement;
+        new (): HTMLBxSettingsScreenElement;
+    };
+    /**
+     * One section of a settings screen: a heading, a description, and the settings. The content between the tags is the
+     * settings: `bx-switch` tags (each saves at once), `bx-settings-row` tags (a setting with an action), or a `form` with
+     * its fields and a `bx-settings-actions` row at the end. The `name` is the id that the navigation links to. The
+     * `status` is a message announced politely, such as the result of a switch. An `irreversible` section marks the actions
+     * that cannot be undone with a warning border and a warning heading.
+     */
+    interface HTMLBxSettingsSectionElement extends Components.BxSettingsSection, HTMLStencilElement {
+    }
+    var HTMLBxSettingsSectionElement: {
+        prototype: HTMLBxSettingsSectionElement;
+        new (): HTMLBxSettingsSectionElement;
     };
     /**
      * The links for the pages of one section of an application. At the wide range it is a list of fixed width, or a rail
@@ -6704,6 +8296,33 @@ declare global {
         new (): HTMLBxSplitButtonElement;
     };
     /**
+     * A split panel screen shows a panel beside the main content, so a reader works in the main content while the panel
+     * stays in view. The main content is the content between the tags, normally a table. The panel body is the content of
+     * the `panel` slot, and the panel title is the `panel-heading` attribute. The reader resizes the panel with the divider,
+     * by dragging it or with the keyboard, between 20 and 50 percent of the width. Below the wide range the panel replaces
+     * the main content, and a back button returns to it. The consumer opens the panel by setting `open` and `panel-heading`
+     * when the reader chooses a record, and puts `aria-expanded` on the control that opened it. When the panel closes,
+     * focus returns to the control the reader last used in the main content.
+     */
+    interface HTMLBxSplitPanelScreenElement extends Components.BxSplitPanelScreen, HTMLStencilElement {
+    }
+    var HTMLBxSplitPanelScreenElement: {
+        prototype: HTMLBxSplitPanelScreenElement;
+        new (): HTMLBxSplitPanelScreenElement;
+    };
+    /**
+     * The control in the main content of a split panel screen that opens the panel, such as a project name in a table. It
+     * draws a button that looks like a link. Set `expanded` while the panel shows this record: the button then has
+     * `aria-expanded="true"`, a bar at its start edge, and a heavier weight. The `action` is spoken after the name, such as
+     * "Show details", and is not drawn.
+     */
+    interface HTMLBxSplitPanelTriggerElement extends Components.BxSplitPanelTrigger, HTMLStencilElement {
+    }
+    var HTMLBxSplitPanelTriggerElement: {
+        prototype: HTMLBxSplitPanelTriggerElement;
+        new (): HTMLBxSplitPanelTriggerElement;
+    };
+    /**
      * A stat block shows one number with its label, and optionally its change and what the change is compared with. The
      * label, value, unit, change, and context are attributes. The direction says where the figure went. The sentiment says
      * whether that is good or bad. With `href`, the label is a link that covers the whole block.
@@ -6743,6 +8362,42 @@ declare global {
     var HTMLBxStatusIndicatorElement: {
         prototype: HTMLBxStatusIndicatorElement;
         new (): HTMLBxStatusIndicatorElement;
+    };
+    /**
+     * One notice of a `bx-status-page`: an active incident or a planned maintenance. It draws nothing itself: the page draws
+     * it in the section that its `kind` names. The `stage` is the word in the status pill, such as `Monitoring`. The `when`
+     * is the start time of an incident, or the time window of a maintenance, and `datetime` is its machine readable form.
+     */
+    interface HTMLBxStatusNoticeElement extends Components.BxStatusNotice, HTMLStencilElement {
+    }
+    var HTMLBxStatusNoticeElement: {
+        prototype: HTMLBxStatusNoticeElement;
+        new (): HTMLBxStatusNoticeElement;
+    };
+    /**
+     * A status page is a public page for a service. It shows the overall status, the active incidents, the planned
+     * maintenance, the status of each service, and a history of the past 90 days. The overall status is computed from the
+     * `bx-status-service` tags: the most severe state of any service wins. The services are `bx-status-service` tags
+     * between the tags, and the incidents and the maintenance are `bx-status-notice` tags. The page sorts the notices
+     * into the two sections. The title is the `h1` of the page unless `heading-level` says otherwise. The sections are one
+     * level below it, and the notices two levels below it. The page does not draw the frame of the portal. Put it in a
+     * `bx-app-shell`.
+     */
+    interface HTMLBxStatusPageElement extends Components.BxStatusPage, HTMLStencilElement {
+    }
+    var HTMLBxStatusPageElement: {
+        prototype: HTMLBxStatusPageElement;
+        new (): HTMLBxStatusPageElement;
+    };
+    /**
+     * One service of a `bx-status-page`. It draws nothing itself: the page draws it as a list item with a status pill, and
+     * uses its state to compute the overall status. The state is `Operational`, `Degraded`, `Outage`, or `Maintenance`.
+     */
+    interface HTMLBxStatusServiceElement extends Components.BxStatusService, HTMLStencilElement {
+    }
+    var HTMLBxStatusServiceElement: {
+        prototype: HTMLBxStatusServiceElement;
+        new (): HTMLBxStatusServiceElement;
     };
     /**
      * A stepper shows the steps of a process and where the user is. Each step is a `bx-stepper-step` between the tags. The
@@ -6963,8 +8618,12 @@ declare global {
         new (): HTMLBxWarningCalloutElement;
     };
     interface HTMLElementTagNameMap {
+        "bx-access-explainer-page": HTMLBxAccessExplainerPageElement;
+        "bx-access-explainer-section": HTMLBxAccessExplainerSectionElement;
         "bx-accordion": HTMLBxAccordionElement;
         "bx-accordion-item": HTMLBxAccordionItemElement;
+        "bx-approval-flow": HTMLBxApprovalFlowElement;
+        "bx-approval-stage": HTMLBxApprovalStageElement;
         "bx-back-link": HTMLBxBackLinkElement;
         "bx-block-quote": HTMLBxBlockQuoteElement;
         "bx-breadcrumb": HTMLBxBreadcrumbElement;
@@ -6978,6 +8637,11 @@ declare global {
         "bx-cell-grid": HTMLBxCellGridElement;
         "bx-cell-grid-cell": HTMLBxCellGridCellElement;
         "bx-character-count": HTMLBxCharacterCountElement;
+        "bx-chart-page": HTMLBxChartPageElement;
+        "bx-chart-page-item": HTMLBxChartPageItemElement;
+        "bx-check-your-answers": HTMLBxCheckYourAnswersElement;
+        "bx-check-your-answers-row": HTMLBxCheckYourAnswersRowElement;
+        "bx-check-your-answers-section": HTMLBxCheckYourAnswersSectionElement;
         "bx-checkbox": HTMLBxCheckboxElement;
         "bx-checkbox-group": HTMLBxCheckboxGroupElement;
         "bx-code-block": HTMLBxCodeBlockElement;
@@ -6989,6 +8653,9 @@ declare global {
         "bx-context-menu": HTMLBxContextMenuElement;
         "bx-copy-to-clipboard": HTMLBxCopyToClipboardElement;
         "bx-count-pill": HTMLBxCountPillElement;
+        "bx-create-resource-flow": HTMLBxCreateResourceFlowElement;
+        "bx-dashboard": HTMLBxDashboardElement;
+        "bx-dashboard-card": HTMLBxDashboardCardElement;
         "bx-data-table": HTMLBxDataTableElement;
         "bx-date-input": HTMLBxDateInputElement;
         "bx-date-picker": HTMLBxDatePickerElement;
@@ -7001,6 +8668,8 @@ declare global {
         "bx-dropdown-menu": HTMLBxDropdownMenuElement;
         "bx-empty-state": HTMLBxEmptyStateElement;
         "bx-error-callout": HTMLBxErrorCalloutElement;
+        "bx-error-page": HTMLBxErrorPageElement;
+        "bx-error-page-help-item": HTMLBxErrorPageHelpItemElement;
         "bx-error-state": HTMLBxErrorStateElement;
         "bx-error-summary": HTMLBxErrorSummaryElement;
         "bx-export-button": HTMLBxExportButtonElement;
@@ -7013,6 +8682,8 @@ declare global {
         "bx-footnote-item": HTMLBxFootnoteItemElement;
         "bx-footnote-ref": HTMLBxFootnoteRefElement;
         "bx-form-field": HTMLBxFormFieldElement;
+        "bx-form-page": HTMLBxFormPageElement;
+        "bx-form-step": HTMLBxFormStepElement;
         "bx-freshness-banner": HTMLBxFreshnessBannerElement;
         "bx-freshness-timestamp": HTMLBxFreshnessTimestampElement;
         "bx-icon-button": HTMLBxIconButtonElement;
@@ -7031,12 +8702,16 @@ declare global {
         "bx-link-card": HTMLBxLinkCardElement;
         "bx-link-list": HTMLBxLinkListElement;
         "bx-link-list-item": HTMLBxLinkListItemElement;
+        "bx-list-and-detail": HTMLBxListAndDetailElement;
+        "bx-list-and-detail-item": HTMLBxListAndDetailItemElement;
+        "bx-list-page": HTMLBxListPageElement;
         "bx-live-region-announcer": HTMLBxLiveRegionAnnouncerElement;
         "bx-loading-state": HTMLBxLoadingStateElement;
         "bx-menu-button": HTMLBxMenuButtonElement;
         "bx-meter-bar": HTMLBxMeterBarElement;
         "bx-metric-card": HTMLBxMetricCardElement;
         "bx-modal-dialog": HTMLBxModalDialogElement;
+        "bx-multi-step-form": HTMLBxMultiStepFormElement;
         "bx-multiselect": HTMLBxMultiselectElement;
         "bx-no-results-state": HTMLBxNoResultsStateElement;
         "bx-number-input": HTMLBxNumberInputElement;
@@ -7057,20 +8732,34 @@ declare global {
         "bx-review-decision": HTMLBxReviewDecisionElement;
         "bx-scroll-wrapper": HTMLBxScrollWrapperElement;
         "bx-search-input": HTMLBxSearchInputElement;
+        "bx-search-result": HTMLBxSearchResultElement;
+        "bx-search-results-page": HTMLBxSearchResultsPageElement;
+        "bx-section-landing-card": HTMLBxSectionLandingCardElement;
+        "bx-section-landing-group": HTMLBxSectionLandingGroupElement;
+        "bx-section-landing-page": HTMLBxSectionLandingPageElement;
         "bx-segmented-control": HTMLBxSegmentedControlElement;
         "bx-segmented-control-option": HTMLBxSegmentedControlOptionElement;
         "bx-select": HTMLBxSelectElement;
         "bx-selectable-table": HTMLBxSelectableTableElement;
+        "bx-settings-actions": HTMLBxSettingsActionsElement;
+        "bx-settings-row": HTMLBxSettingsRowElement;
+        "bx-settings-screen": HTMLBxSettingsScreenElement;
+        "bx-settings-section": HTMLBxSettingsSectionElement;
         "bx-side-navigation": HTMLBxSideNavigationElement;
         "bx-skeleton-loader": HTMLBxSkeletonLoaderElement;
         "bx-slider": HTMLBxSliderElement;
         "bx-source-reference-line": HTMLBxSourceReferenceLineElement;
         "bx-spinner": HTMLBxSpinnerElement;
         "bx-split-button": HTMLBxSplitButtonElement;
+        "bx-split-panel-screen": HTMLBxSplitPanelScreenElement;
+        "bx-split-panel-trigger": HTMLBxSplitPanelTriggerElement;
         "bx-stat-block": HTMLBxStatBlockElement;
         "bx-status-card": HTMLBxStatusCardElement;
         "bx-status-dot": HTMLBxStatusDotElement;
         "bx-status-indicator": HTMLBxStatusIndicatorElement;
+        "bx-status-notice": HTMLBxStatusNoticeElement;
+        "bx-status-page": HTMLBxStatusPageElement;
+        "bx-status-service": HTMLBxStatusServiceElement;
         "bx-stepper": HTMLBxStepperElement;
         "bx-stepper-step": HTMLBxStepperStepElement;
         "bx-success-callout": HTMLBxSuccessCalloutElement;
@@ -7093,6 +8782,63 @@ declare global {
     }
 }
 declare namespace LocalJSX {
+    /**
+     * An access explainer page tells a reader who can use a system, what each level allows, and how to ask for access. The
+     * eyebrow, the title, the summary, and the date the rules were last reviewed are attributes. The sections are
+     * `bx-access-explainer-section` tags between the tags: the page draws each one with its heading, and builds the "On this
+     * page" list from their headings when `show-contents` is set. The breadcrumb and the Request access button have their
+     * own slots. The title is the `h1` of the page unless `heading-level` says otherwise, and the section headings are one
+     * level below it. The page does not draw the frame of the portal. Put it in a `bx-app-shell`.
+     */
+    interface BxAccessExplainerPage {
+        /**
+          * A short line above the heading that names the category.
+          * @default ''
+         */
+        "eyebrow"?: string;
+        /**
+          * The text of the heading.
+          * @default ''
+         */
+        "heading"?: string;
+        /**
+          * The level of the heading, from 1 to 6, that fits the outline of the page.
+          * @default 1
+         */
+        "headingLevel"?: number;
+        /**
+          * The date the rules were last reviewed, as the text to show.
+          * @default ''
+         */
+        "reviewed"?: string;
+        /**
+          * Shows the list of links to the sections of the page.
+          * @default false
+         */
+        "showContents"?: boolean;
+        /**
+          * One or two sentences under the title that say who can get access.
+          * @default ''
+         */
+        "summary"?: string;
+    }
+    /**
+     * One section of a `bx-access-explainer-page`. It draws nothing itself: the page draws it with its heading. The
+     * heading is the `heading` attribute, and the body is the content between the tags: a table, a list, notices, or text.
+     * The body keeps to the reading measure. Set `wide` for a body that needs the full width of the column, such as a table.
+     */
+    interface BxAccessExplainerSection {
+        /**
+          * The text of the heading.
+          * @default ''
+         */
+        "heading"?: string;
+        /**
+          * Lets the section take the full width of the column, for a table.
+          * @default false
+         */
+        "wide"?: boolean;
+    }
     /**
      * An accordion is a stack of `bx-accordion-item` sections that each open to show content.
      * @fires bx-toggle - An item opened or closed. Bubbles from the item. `detail.open` is the new state.
@@ -7129,6 +8875,69 @@ declare namespace LocalJSX {
           * @default false
          */
         "open"?: boolean;
+    }
+    /**
+     * An approval flow shows a request moving from submission through review to a decision, with its status, who acts
+     * next, and by when. The element owns the state of the request: `state` sets the status pill, the marker of each stage,
+     * the next-step panel, and the actions of the requester. The stages are `bx-approval-stage` tags between the tags, with
+     * the stage name and the detail line as attributes. The request number, the next step, and the activity heading are
+     * attributes, and the activity list is the `events` property: [{ date, text }]. The content between the tags is a
+     * summary beside the flow, such as the request details.
+     * The element changes its own state when the requester acts, asks for confirmation before it withdraws a request,
+     * announces the new state in a polite status region, and tells the page what happened with events.
+     */
+    interface BxApprovalFlow {
+        /**
+          * The heading above the list of events.
+          * @default 'Activity'
+         */
+        "activityHeading"?: string;
+        /**
+          * The events of the request, newest first, each with a date and a text.
+          * @default []
+         */
+        "events"?: ApprovalEvent[];
+        /**
+          * The level of the heading, from 1 to 6, that fits the outline of the page.
+          * @default 2
+         */
+        "headingLevel"?: number;
+        /**
+          * When the next step happens.
+          * @default ''
+         */
+        "nextWhen"?: string;
+        /**
+          * Who acts next.
+          * @default ''
+         */
+        "nextWho"?: string;
+        /**
+          * The number of the request.
+          * @default ''
+         */
+        "number"?: string;
+        /**
+          * The status of the request: Draft, Submitted, In review, Approved, Returned, or Rejected.
+          * @default 'Draft'
+         */
+        "state"?: string;
+    }
+    /**
+     * One stage of a `bx-approval-flow`. It draws nothing itself: the flow draws it in the tracker, with the marker that
+     * the state of the flow gives it. The flow has 4 stages in this order: Request, Review, Decision, and Notification.
+     */
+    interface BxApprovalStage {
+        /**
+          * A line of detail under the name of the stage.
+          * @default ''
+         */
+        "detail"?: string;
+        /**
+          * The name of the stage.
+          * @default ''
+         */
+        "name"?: string;
     }
     /**
      * A back link returns to the parent page. The text is "Back to" and the `parent` attribute, so the link names where
@@ -7596,6 +9405,181 @@ declare namespace LocalJSX {
           * The most characters allowed. It takes the place of the maxlength of the field.
          */
         "limit"?: number;
+    }
+    /**
+     * A chart page shows several charts of one subject under shared filters. The eyebrow, the title, and the lead text
+     * are attributes. The filters are the content of the `filters` slot, normally two or three `bx-select` tags. The
+     * `statement` says which period and scope the charts show, and the page announces it when it changes. The charts are
+     * `bx-chart-page-item` tags between the tags, each holding one `bx-chart-card`.
+     */
+    interface BxChartPage {
+        /**
+          * A short line above the heading that names the category.
+          * @default ''
+         */
+        "eyebrow"?: string;
+        /**
+          * The label of the filter.
+          * @default 'Filters'
+         */
+        "filterLabel"?: string;
+        /**
+          * The text of the heading.
+          * @default ''
+         */
+        "heading"?: string;
+        /**
+          * The level of the heading, from 1 to 6, that fits the outline of the page.
+          * @default 1
+         */
+        "headingLevel"?: number;
+        /**
+          * The opening sentence under the title.
+          * @default ''
+         */
+        "lead"?: string;
+        /**
+          * The heading under the title that states the period and the scope of the charts.
+          * @default ''
+         */
+        "statement"?: string;
+    }
+    /**
+     * One chart of a chart page. It holds one `bx-chart-card`. With `wide`, the chart spans every column from the wide range up.
+     */
+    interface BxChartPageItem {
+        /**
+          * Lets the chart span every column of the page from the wide range up.
+          * @default false
+         */
+        "wide"?: boolean;
+    }
+    /**
+     * Check your answers shows every answer the reader gave, grouped in sections, with a way to change each one before the
+     * reader submits. The sections are `bx-check-your-answers-section` tags between the tags, and each section holds
+     * `bx-check-your-answers-row` tags. The tag draws the heading, the Back button, the declaration with its error, and the
+     * Submit button. It owns the declaration: Submit without the box selected shows the error and fires nothing, and
+     * `bx-submit` fires only when the reader may submit.
+     */
+    interface BxCheckYourAnswers {
+        /**
+          * The text of the link that goes back.
+          * @default ''
+         */
+        "backLabel"?: string;
+        /**
+          * Shows that an action is running and blocks a second one.
+          * @default false
+         */
+        "busy"?: boolean;
+        /**
+          * The error shown when the request is submitted without the declaration.
+          * @default 'Select the box to confirm your request'
+         */
+        "declarationError"?: string;
+        /**
+          * The label of the declaration checkbox. Without it no declaration is shown.
+          * @default ''
+         */
+        "declarationLabel"?: string;
+        /**
+          * Whether the declaration is checked.
+          * @default false
+         */
+        "declared"?: boolean;
+        /**
+          * A short line above the heading that names the category.
+          * @default ''
+         */
+        "eyebrow"?: string;
+        /**
+          * The text of the heading.
+          * @default ''
+         */
+        "heading"?: string;
+        /**
+          * The level of the heading, from 1 to 6, that fits the outline of the page.
+          * @default 1
+         */
+        "headingLevel"?: number;
+        /**
+          * How much of the request is complete, as a percent from 0 to 100. A progress bar shows when it is above 0.
+          * @default 0
+         */
+        "progress"?: number;
+        /**
+          * The accessible name of the progress indicator.
+          * @default 'Progress'
+         */
+        "progressLabel"?: string;
+        /**
+          * Shows the error of the declaration.
+          * @default false
+         */
+        "showError"?: boolean;
+        /**
+          * The text of the button that submits the request.
+          * @default 'Submit request'
+         */
+        "submitLabel"?: string;
+    }
+    /**
+     * One question and its answer in a `bx-check-your-answers-section`. It draws nothing itself: the section draws it. The
+     * `label` is the question in 1 to 4 words, the `value` is the answer in the words the reader chose, and the `name` names
+     * the field that holds the answer, so the page can open it. An empty `value` shows "Not provided" and an Add link.
+     */
+    interface BxCheckYourAnswersRow {
+        /**
+          * The text of the link shown when the answer is empty.
+          * @default ''
+         */
+        "addLabel"?: string;
+        /**
+          * The address the link of the row opens.
+          * @default ''
+         */
+        "changeHref"?: string;
+        /**
+          * The text of the link that changes the answer.
+          * @default ''
+         */
+        "changeLabel"?: string;
+        /**
+          * The text shown when there is nothing to show.
+          * @default ''
+         */
+        "emptyText"?: string;
+        /**
+          * The question, in 1 to 4 words.
+          * @default ''
+         */
+        "label"?: string;
+        /**
+          * The name of the field that holds the answer.
+          * @default ''
+         */
+        "name"?: string;
+        /**
+          * The answer, in the reader's words. An empty answer shows "Not provided".
+          * @default ''
+         */
+        "value"?: string;
+    }
+    /**
+     * One group of answers in `bx-check-your-answers`, such as the answers of one step. It holds a heading and the
+     * `bx-check-your-answers-row` tags between the tags, and draws them as a list of terms and answers.
+     */
+    interface BxCheckYourAnswersSection {
+        /**
+          * The text of the heading.
+          * @default ''
+         */
+        "heading"?: string;
+        /**
+          * The level of the heading, from 1 to 6, that fits the outline of the page.
+          * @default 2
+         */
+        "headingLevel"?: number;
     }
     /**
      * One option that is turned on or off, with its label to the right and an optional hint under the label. It submits
@@ -8140,6 +10124,153 @@ declare namespace LocalJSX {
           * @default 'neutral'
          */
         "tone"?: string;
+    }
+    /**
+     * A create resource flow takes the reader from the primary button of a list, through a form, to the new item in the
+     * list. The list is the content between the tags, normally a `bx-data-table`. The tag draws the page header with the
+     * create button, the count line, and the form. The form opens in a modal dialog (`form="modal"`, for 3 fields or fewer)
+     * or in its own page that replaces the list (`form="page"`). The element owns which of the two views shows, opens and
+     * closes the form, moves focus to the form and back to the create button, and tells the page what the reader did. The
+     * fields are the content of the `fields` slot. The page checks the answers when `bx-submit` fires, sets the errors on
+     * its fields and in the `errors` slot, and on success updates the list and calls `close()`.
+     */
+    interface BxCreateResourceFlow {
+        /**
+          * Shows the create button of the form in its loading state while the page sends the data.
+          * @default false
+         */
+        "busy"?: boolean;
+        /**
+          * The text of the button that cancels the form.
+          * @default 'Cancel'
+         */
+        "cancelLabel"?: string;
+        /**
+          * The text that states how many results there are.
+          * @default ''
+         */
+        "countText"?: string;
+        /**
+          * The text of the button that creates the item, and the title of the form.
+          * @default 'Create'
+         */
+        "createLabel"?: string;
+        /**
+          * A short line above the heading that names the category.
+          * @default ''
+         */
+        "eyebrow"?: string;
+        /**
+          * Where the form opens: modal or page.
+          * @default 'modal'
+         */
+        "form"?: string;
+        /**
+          * The text of the heading.
+          * @default ''
+         */
+        "heading"?: string;
+        /**
+          * The level of the heading, from 1 to 6, that fits the outline of the page.
+          * @default 1
+         */
+        "headingLevel"?: number;
+        /**
+          * The opening sentence under the title.
+          * @default ''
+         */
+        "lead"?: string;
+        /**
+          * The name of the list in the breadcrumb of the form page.
+          * @default ''
+         */
+        "listLabel"?: string;
+        /**
+          * A message announced to screen readers politely, such as "Budget alert created. The list has 4 budget alerts."
+          * @default ''
+         */
+        "status"?: string;
+        /**
+          * The levels of the breadcrumb before the list, each with a text and an address. The list and the form follow.
+          * @default []
+         */
+        "trail"?: BreadcrumbLevel[];
+        /**
+          * The view that is shown: list or form.
+          * @default 'list'
+         */
+        "view"?: string;
+    }
+    /**
+     * A dashboard shows the state of a service in one screen: a page header with its controls, a strip of key figures, and
+     * a grid of cards. The title and the eyebrow are attributes. The cards are `bx-dashboard-card` tags between the tags.
+     * The controls (such as a period filter) are the content of the `controls` slot, and the key figures are the content of
+     * the `kpi` slot, normally a `bx-kpi-strip`.
+     */
+    interface BxDashboard {
+        /**
+          * A short line above the heading that names the category.
+          * @default ''
+         */
+        "eyebrow"?: string;
+        /**
+          * The text of the heading.
+          * @default ''
+         */
+        "heading"?: string;
+        /**
+          * The level of the heading, from 1 to 6, that fits the outline of the page.
+          * @default 1
+         */
+        "headingLevel"?: number;
+    }
+    /**
+     * One card of a dashboard. It holds a title, a line that says how fresh the data is and where it comes from, the one
+     * message of the card (the conclusion to take from it), the body, and an optional link to the full report. The body is
+     * the content between the tags: a table, bars, stat blocks, or a chart. The `span` says how many of the 12 columns the
+     * card takes from the default range up.
+     */
+    interface BxDashboardCard {
+        /**
+          * How many columns of figures the card holds: 1 or 2.
+          * @default 1
+         */
+        "columns"?: number;
+        /**
+          * A line under the title that says when the data was updated and where it comes from.
+          * @default ''
+         */
+        "freshness"?: string;
+        /**
+          * The text of the heading.
+          * @default ''
+         */
+        "heading"?: string;
+        /**
+          * The level of the heading, from 1 to 6, that fits the outline of the page.
+          * @default 2
+         */
+        "headingLevel"?: number;
+        /**
+          * The address of the link to the full report.
+          * @default '#'
+         */
+        "linkHref"?: string;
+        /**
+          * The text of the link to the full report. Without it no link is shown.
+          * @default ''
+         */
+        "linkLabel"?: string;
+        /**
+          * The conclusion of the card in 1 sentence, with a figure.
+          * @default ''
+         */
+        "message"?: string;
+        /**
+          * How many of the 12 columns of the page the card spans: 4, 6, 8, or 12.
+          * @default '12'
+         */
+        "span"?: string;
     }
     /**
      * A data table shows rows of records in sortable columns, with optional row selection and bulk actions.
@@ -8817,6 +10948,61 @@ declare namespace LocalJSX {
         "live"?: boolean;
     }
     /**
+     * An error page tells the user what went wrong at the level of a whole page and where to go next. The code, the title,
+     * the reference code, and the time are attributes. The explanation is the content between the tags. The button and the
+     * link that lead on are the content of the `actions` slot. The help block is drawn from `help-heading`, `help-text`,
+     * and the `bx-error-page-help-item` tags between the tags. The title is the `h1` of the page unless `heading-level`
+     * says otherwise. The page does not draw the frame of the portal. Put it in a `bx-app-shell`.
+     */
+    interface BxErrorPage {
+        /**
+          * A short line above the title, such as "Error 404".
+          * @default ''
+         */
+        "code"?: string;
+        /**
+          * The text of the heading.
+          * @default ''
+         */
+        "heading"?: string;
+        /**
+          * The level of the heading, from 1 to 6, that fits the outline of the page.
+          * @default 1
+         */
+        "headingLevel"?: number;
+        /**
+          * The heading of the help section.
+          * @default 'Get help'
+         */
+        "helpHeading"?: string;
+        /**
+          * The paragraph under the heading of the help section.
+          * @default ''
+         */
+        "helpText"?: string;
+        /**
+          * A reference the reader can quote, such as a request number.
+          * @default ''
+         */
+        "reference"?: string;
+        /**
+          * The time of the failure, as the text to show.
+          * @default ''
+         */
+        "time"?: string;
+    }
+    /**
+     * One way to get help on a `bx-error-page`. It draws nothing itself: the page draws it as a list item, with its icon
+     * and its content. The content is text or a link.
+     */
+    interface BxErrorPageHelpItem {
+        /**
+          * The icon before the content of the item.
+          * @default ''
+         */
+        "iconName"?: string;
+    }
+    /**
      * An error state tells the user that content failed to load, whether their data is safe, and how to try again or get
      * help. The title, the reference code, and the time are attributes. The text is the content between the tags. The tag
      * draws the Try again button and the Check service status link. A `region` error is announced as an alert. A `page`
@@ -9219,6 +11405,53 @@ declare namespace LocalJSX {
           * @default false
          */
         "optional"?: boolean;
+    }
+    /**
+     * A form page is the layout of a page that holds one form or one step of a form: a navigation line, an error summary,
+     * the heading group (eyebrow, progress, heading, and lead), the fields, the actions, and an optional aside. The eyebrow,
+     * heading, and lead are attributes. The fields are the content between the tags. The `form` element is the page's own:
+     * put the tag inside `<form novalidate>`, and the fields and the submit button between the tags join that form, so the
+     * browser submits it and the page validates on its `submit` event. Put the form in the main region of the page, for
+     * example inside a `bx-app-shell`.
+     */
+    interface BxFormPage {
+        /**
+          * The heading of the side section.
+          * @default 'Get help'
+         */
+        "asideHeading"?: string;
+        /**
+          * A short line above the heading that names the category.
+          * @default ''
+         */
+        "eyebrow"?: string;
+        /**
+          * The text of the heading.
+          * @default ''
+         */
+        "heading"?: string;
+        /**
+          * The level of the heading, from 1 to 6, that fits the outline of the page.
+          * @default 1
+         */
+        "headingLevel"?: number;
+        /**
+          * The opening sentence under the title.
+          * @default ''
+         */
+        "lead"?: string;
+    }
+    /**
+     * One step of a `bx-multi-step-form`. It holds the fields of the step between the tags and draws nothing itself: the form
+     * draws the current step. A step asks 1 question or a few related questions, at most 5 fields. The `heading` is the
+     * question or the short noun phrase that names the step.
+     */
+    interface BxFormStep {
+        /**
+          * The text of the heading.
+          * @default ''
+         */
+        "heading"?: string;
     }
     /**
      * A freshness banner states when the data on a page was last updated, and warns the user when the data is later than
@@ -9807,6 +12040,126 @@ declare namespace LocalJSX {
         "href"?: string;
     }
     /**
+     * A list and a detail side by side: a list of records on one side and the selected record on the other. Below the wide
+     * range only one of them shows, and a back button returns from the detail to the list. The records are
+     * `bx-list-and-detail-item` tags between the tags. The detail of the selected record is the content of the default slot,
+     * the status next to its title is the `status` slot, and its actions are the `actions` slot. The consumer puts in the
+     * detail of the record that `selected` names, and changes it when `bx-select` fires.
+     */
+    interface BxListAndDetail {
+        /**
+          * The text of the link that goes back.
+          * @default 'Back to the list'
+         */
+        "backLabel"?: string;
+        /**
+          * A short line above the heading of the detail pane.
+          * @default ''
+         */
+        "detailEyebrow"?: string;
+        /**
+          * The text shown when there is nothing to show.
+          * @default 'Select an item to see its details.'
+         */
+        "emptyText"?: string;
+        /**
+          * The text of the heading.
+          * @default ''
+         */
+        "heading"?: string;
+        /**
+          * The level of the heading, from 1 to 6, that fits the outline of the page.
+          * @default 2
+         */
+        "headingLevel"?: number;
+        /**
+          * The accessible name of the layout. The default is the heading.
+          * @default ''
+         */
+        "label"?: string;
+        /**
+          * The value of the selected item.
+          * @default ''
+         */
+        "selected"?: string;
+        /**
+          * A message announced to screen readers politely, such as the result of an action on a record.
+          * @default ''
+         */
+        "status"?: string;
+        /**
+          * The line above the list that states how many items there are.
+          * @default ''
+         */
+        "summary"?: string;
+        /**
+          * The pane shown below the wide range: list or detail.
+          * @default 'list'
+         */
+        "view"?: string;
+    }
+    /**
+     * One record of a `bx-list-and-detail`. It draws nothing itself: the layout draws it as an option of the list. The
+     * `value` names the record, the `heading` is its title, and the `meta` is one line of facts. The content between the
+     * tags goes at the end of the option, normally a status pill.
+     */
+    interface BxListAndDetailItem {
+        /**
+          * The text of the heading.
+          * @default ''
+         */
+        "heading"?: string;
+        /**
+          * A line of facts under the title of the item.
+          * @default ''
+         */
+        "meta"?: string;
+        /**
+          * The value of the item, which the layout matches with the selected one.
+          * @default ''
+         */
+        "value"?: string;
+    }
+    /**
+     * A list page shows a set of records the reader can filter, sort, and page through: a page header with the title and the
+     * count, the actions of the page, a row of filters, a live count line, and the results. The eyebrow, the title, and the
+     * total are attributes. The actions, the filters, and the results are the content of the slots. The page changes the
+     * content of the slots when the reader filters: the results are a `bx-data-table`, and the `empty` slot takes the place of
+     * the results when there is nothing to show. A region with nothing in it is not drawn.
+     */
+    interface BxListPage {
+        /**
+          * The text that states how many results there are.
+          * @default ''
+         */
+        "countText"?: string;
+        /**
+          * A short line above the heading that names the category.
+          * @default ''
+         */
+        "eyebrow"?: string;
+        /**
+          * The accessible name of the region that holds the filters.
+          * @default 'Filters'
+         */
+        "filtersLabel"?: string;
+        /**
+          * The text of the heading.
+          * @default ''
+         */
+        "heading"?: string;
+        /**
+          * The level of the heading, from 1 to 6, that fits the outline of the page.
+          * @default 1
+         */
+        "headingLevel"?: number;
+        /**
+          * The number of records in all. It shows in brackets after the title. Leave it out to show no count.
+          * @default null
+         */
+        "total"?: number | null;
+    }
+    /**
      * Announces short messages to screen readers through two visually hidden live regions. Place one on the page, near the
      * end of the body, or call the `announce` function of `live-region-announcer.helpers` and the first call places it.
      * @fires bx-announce - When a message is written to a region. `detail.message` and `detail.politeness`.
@@ -10008,6 +12361,82 @@ declare namespace LocalJSX {
           * @default 'md'
          */
         "size"?: string;
+    }
+    /**
+     * A multi-step form splits a long request into short steps with a visible position, a way back, and a final review. The
+     * steps are `bx-form-step` tags between the tags, and each holds the fields of one step. The tag owns the position: it
+     * shows the current step with its Back button, the step indicator, the progress bar, and the Continue button, and it
+     * moves between the steps, the review page, and the saved page. The page keeps the answers and checks them: it listens
+     * for `bx-continue`, shows errors with the `errors` property, and cancels the event to stay on the step. The review page
+     * is a `bx-check-your-answers` in the `review` slot. The `view` says which page shows: `step`, `review`, `saved`, or
+     * `done`.
+     */
+    interface BxMultiStepForm {
+        /**
+          * The text of the link that goes back.
+          * @default 'Back'
+         */
+        "backLabel"?: string;
+        /**
+          * The text of the button that goes to the next step.
+          * @default 'Continue'
+         */
+        "continueLabel"?: string;
+        /**
+          * The problems to show, as a list: `[{ href, message }]`, for the error summary. The page sets them.
+          * @default []
+         */
+        "errors"?: StepError[];
+        /**
+          * The text of the heading.
+          * @default ''
+         */
+        "heading"?: string;
+        /**
+          * The level of the heading, from 1 to 6, that fits the outline of the page.
+          * @default 1
+         */
+        "headingLevel"?: number;
+        /**
+          * The accessible name of the progress indicator.
+          * @default 'Progress'
+         */
+        "progressLabel"?: string;
+        /**
+          * The text of the button on the saved page that returns to the form.
+          * @default 'Continue'
+         */
+        "resumeLabel"?: string;
+        /**
+          * Marks a reader who came to change one answer, so the next step is the review. The reader came from a Change link: Continue and Back return to the review page.
+          * @default false
+         */
+        "returning"?: boolean;
+        /**
+          * The text of the button that saves for later. Without it no such button is shown.
+          * @default ''
+         */
+        "saveLabel"?: string;
+        /**
+          * The heading of the saved page.
+          * @default 'Your request is saved'
+         */
+        "savedHeading"?: string;
+        /**
+          * The number of the current step, counted from 0.
+          * @default 0
+         */
+        "step"?: number;
+        /**
+          * The word before the position of the step, as in "Step 2 of 5".
+          * @default 'Step'
+         */
+        "stepLabel"?: string;
+        /**
+          * The page shown: step, review, saved, or done.
+          * @default 'step'
+         */
+        "view"?: string;
     }
     /**
      * A combobox that chooses several options. The chosen options show as removable tags inside the field. The list stays
@@ -10908,6 +13337,199 @@ declare namespace LocalJSX {
         "value"?: string;
     }
     /**
+     * One result of a `bx-search-results-page`. It draws nothing itself: the page draws it as a list item, with its type
+     * as a tag, its title as a link, its path, and its snippet. The page marks the words of its query in the title and the
+     * snippet.
+     */
+    interface BxSearchResult {
+        /**
+          * The text of the heading.
+          * @default ''
+         */
+        "heading"?: string;
+        /**
+          * The address the link opens.
+          * @default ''
+         */
+        "href"?: string;
+        /**
+          * The path of the result, shown under the title.
+          * @default ''
+         */
+        "path"?: string;
+        /**
+          * An excerpt of the result, with the words of the search marked.
+          * @default ''
+         */
+        "snippet"?: string;
+        /**
+          * The type of the result, shown before the title.
+          * @default ''
+         */
+        "type"?: string;
+    }
+    /**
+     * The search results page shows the content that matches a query as a list of titled links with snippets, and lets the
+     * reader narrow the list by type. The eyebrow, the title, the label of the search field, the count line, and the
+     * selected type are attributes. The results are `bx-search-result` tags between the tags. The page owns the text in the
+     * search field and the type filter, and tells the page that holds it what the reader did with events. It marks the
+     * words of `query` in each title and snippet. The `types` property lists the filter options: [{ value, label }]. The
+     * filter is a select below the wide range and a radio group from it. The count is a polite status region. The title is
+     * the `h1` of the page unless `heading-level` says otherwise, and each result title is one level below it.
+     */
+    interface BxSearchResultsPage {
+        /**
+          * The text that states how many results there are.
+          * @default ''
+         */
+        "countText"?: string;
+        /**
+          * A short line above the heading that names the category.
+          * @default ''
+         */
+        "eyebrow"?: string;
+        /**
+          * The label of the filter.
+          * @default 'Filter by type'
+         */
+        "filterLabel"?: string;
+        /**
+          * The text of the heading.
+          * @default ''
+         */
+        "heading"?: string;
+        /**
+          * The level of the heading, from 1 to 6, that fits the outline of the page.
+          * @default 1
+         */
+        "headingLevel"?: number;
+        /**
+          * The heading shown when nothing matches.
+          * @default ''
+         */
+        "noResultsHeading"?: string;
+        /**
+          * The text shown when a search finds nothing.
+          * @default ''
+         */
+        "noResultsText"?: string;
+        /**
+          * The search, shown in the field and marked in the results.
+          * @default ''
+         */
+        "query"?: string;
+        /**
+          * The label of the search field.
+          * @default 'Search'
+         */
+        "searchLabel"?: string;
+        /**
+          * The label of the type field on a narrow page.
+          * @default 'Show'
+         */
+        "selectLabel"?: string;
+        /**
+          * The number of the first result in the list.
+          * @default 1
+         */
+        "start"?: number;
+        /**
+          * The chosen type filter. The default is all.
+          * @default 'all'
+         */
+        "type"?: string;
+        /**
+          * The choices of the type filter, each with a value and a label. Include the option for all types.
+          * @default []
+         */
+        "types"?: SearchType[];
+    }
+    /**
+     * One page of the section, as a card of a `bx-section-landing-page`. It draws nothing itself: the page draws it. The
+     * `heading` is the title of the linked page, the `href` is its address, the `description` is one sentence about it,
+     * and the `meta` is the line at the bottom, such as the number of pages inside.
+     */
+    interface BxSectionLandingCard {
+        /**
+          * One sentence about the linked page.
+          * @default ''
+         */
+        "description"?: string;
+        /**
+          * The text of the heading.
+          * @default ''
+         */
+        "heading"?: string;
+        /**
+          * The address the link opens.
+          * @default ''
+         */
+        "href"?: string;
+        /**
+          * A line at the end of the card, such as the number of pages inside.
+          * @default ''
+         */
+        "meta"?: string;
+    }
+    /**
+     * A set of cards under one heading, inside a `bx-section-landing-page`. The cards are `bx-section-landing-card` tags
+     * between the tags. It draws nothing itself: the page draws the group.
+     */
+    interface BxSectionLandingGroup {
+        /**
+          * The text of the heading.
+          * @default ''
+         */
+        "heading"?: string;
+    }
+    /**
+     * A section landing page introduces one section of a service and links to each of its pages from a grid of cards. The
+     * eyebrow, the section name, and the intro are attributes. The pages are `bx-section-landing-card` tags between the
+     * tags. For a section of 7 to 12 pages, put the cards inside `bx-section-landing-group` tags, one for each set. The
+     * cards and the groups can also be set with the `cards` property, `[{ heading, href, meta, description }]`, or the
+     * `groups` property, `[{ heading, cards }]`. The breadcrumb and the closing sentence are named slots. The `label`
+     * names the list of cards of a flat page for assistive technology. A region with no content is not drawn. The section name is the `h1` of the page, counted from `heading-level`. A group heading is the
+     * next level. A card title is the level after the group heading in a grouped page, and the next level after the page
+     * heading in a flat page.
+     */
+    interface BxSectionLandingPage {
+        /**
+          * The cards to show, as a list.
+          * @default []
+         */
+        "cards"?: LandingCard[];
+        /**
+          * A short line above the heading that names the category.
+          * @default ''
+         */
+        "eyebrow"?: string;
+        /**
+          * The sets of cards, each with a heading and its cards.
+          * @default []
+         */
+        "groups"?: LandingGroup[];
+        /**
+          * The text of the heading.
+          * @default ''
+         */
+        "heading"?: string;
+        /**
+          * The level of the heading, from 1 to 6, that fits the outline of the page.
+          * @default 1
+         */
+        "headingLevel"?: number;
+        /**
+          * The accessible name of the list of cards.
+          * @default 'Pages in this section'
+         */
+        "label"?: string;
+        /**
+          * The opening sentence under the title.
+          * @default ''
+         */
+        "lead"?: string;
+    }
+    /**
      * A set of mutually exclusive options shown as joined segments, for switching a view or a mode, such as List, Board, and
      * Calendar. Put one `bx-segmented-control-option` inside it for each option, or set `options`. Follows the Radio Group
      * pattern of the WAI-ARIA Authoring Practices: the arrow keys move focus and choose the option.
@@ -11164,6 +13786,106 @@ declare namespace LocalJSX {
         "striped"?: boolean;
     }
     /**
+     * The actions row at the end of a settings form: the Save and Cancel buttons, and a status line that says whether the
+     * form has unsaved changes or was saved. The buttons are the content between the tags. The status is an attribute and
+     * is announced politely.
+     */
+    interface BxSettingsActions {
+        /**
+          * Shows that the changes were saved. With `saved`, the status shows the check mark and the success color.
+          * @default false
+         */
+        "saved"?: boolean;
+        /**
+          * The status line beside the buttons, such as "Unsaved changes".
+          * @default ''
+         */
+        "status"?: string;
+    }
+    /**
+     * A setting with a title, a description, and an action at its end, such as "Archive this project" with its button. The
+     * title and the description are attributes. The action is the content between the tags.
+     */
+    interface BxSettingsRow {
+        /**
+          * The description of the setting, under its title.
+          * @default ''
+         */
+        "description"?: string;
+        /**
+          * The text of the heading.
+          * @default ''
+         */
+        "heading"?: string;
+    }
+    /**
+     * A settings screen groups the settings of one subject into sections, with a navigation of the sections beside them.
+     * The sections are `bx-settings-section` tags between the tags. The navigation is made from them: each section adds one
+     * link, with its `heading` as the label and its `icon`. Choosing a link scrolls to the section and moves focus to its
+     * heading. `group` names the section that is current.
+     */
+    interface BxSettingsScreen {
+        /**
+          * The name of the section that is shown.
+          * @default ''
+         */
+        "group"?: string;
+        /**
+          * The accessible name of the navigation of sections.
+          * @default 'Settings groups'
+         */
+        "navLabel"?: string;
+    }
+    /**
+     * One section of a settings screen: a heading, a description, and the settings. The content between the tags is the
+     * settings: `bx-switch` tags (each saves at once), `bx-settings-row` tags (a setting with an action), or a `form` with
+     * its fields and a `bx-settings-actions` row at the end. The `name` is the id that the navigation links to. The
+     * `status` is a message announced politely, such as the result of a switch. An `irreversible` section marks the actions
+     * that cannot be undone with a warning border and a warning heading.
+     */
+    interface BxSettingsSection {
+        /**
+          * The paragraph under the heading of the section.
+          * @default ''
+         */
+        "description"?: string;
+        /**
+          * The text of the heading.
+          * @default ''
+         */
+        "heading"?: string;
+        /**
+          * The level of the heading, from 1 to 6, that fits the outline of the page.
+          * @default 2
+         */
+        "headingLevel"?: number;
+        /**
+          * The icon of the section in the navigation.
+          * @default ''
+         */
+        "icon"?: string;
+        /**
+          * Marks a section of actions that cannot be undone.
+          * @default false
+         */
+        "irreversible"?: boolean;
+        /**
+          * The id of the section, which its link in the navigation points to.
+          * @default ''
+         */
+        "name"?: string;
+        /**
+          * Shows that the changes of the section were saved. With `saved`, the status shows the check mark and the success color.
+          * @default false
+         */
+        "saved"?: boolean;
+        /**
+          * The status line of the section, such as "Budget alerts saved.".
+          * @default ''
+         */
+        "status"?: string;
+    }
+    /**
      * The links for the pages of one section of an application. At the wide range it is a list of fixed width, or a rail
      * of icons when `collapsed` is set. Below the wide range it is one button, "In this section", that opens the list.
      * It responds to the width of the nearest container, so place it in a layout where that container spans the page.
@@ -11414,6 +14136,90 @@ declare namespace LocalJSX {
         "variant"?: string;
     }
     /**
+     * A split panel screen shows a panel beside the main content, so a reader works in the main content while the panel
+     * stays in view. The main content is the content between the tags, normally a table. The panel body is the content of
+     * the `panel` slot, and the panel title is the `panel-heading` attribute. The reader resizes the panel with the divider,
+     * by dragging it or with the keyboard, between 20 and 50 percent of the width. Below the wide range the panel replaces
+     * the main content, and a back button returns to it. The consumer opens the panel by setting `open` and `panel-heading`
+     * when the reader chooses a record, and puts `aria-expanded` on the control that opened it. When the panel closes,
+     * focus returns to the control the reader last used in the main content.
+     */
+    interface BxSplitPanelScreen {
+        /**
+          * The text of the link that goes back.
+          * @default 'Back'
+         */
+        "backLabel"?: string;
+        /**
+          * The text of the button that closes the panel.
+          * @default 'Close panel'
+         */
+        "closeLabel"?: string;
+        /**
+          * The level of the heading, from 1 to 6, that fits the outline of the page.
+          * @default 2
+         */
+        "headingLevel"?: number;
+        /**
+          * The accessible name of the layout.
+          * @default ''
+         */
+        "label"?: string;
+        /**
+          * Shows that content is loading.
+          * @default false
+         */
+        "loading"?: boolean;
+        /**
+          * What is loading in the panel, as a message for screen readers.
+          * @default 'Loading the panel'
+         */
+        "loadingLabel"?: string;
+        /**
+          * Whether the panel is shown.
+          * @default false
+         */
+        "open"?: boolean;
+        /**
+          * The title of the panel.
+          * @default ''
+         */
+        "panelHeading"?: string;
+        /**
+          * The size of the panel, as a percent of the layout.
+          * @default 33
+         */
+        "size"?: number;
+        /**
+          * A message announced to screen readers politely, such as "Showing the details of the project".
+          * @default ''
+         */
+        "status"?: string;
+        /**
+          * Where the panel sits at the wide range: side or bottom.
+          * @default 'side'
+         */
+        "variant"?: string;
+    }
+    /**
+     * The control in the main content of a split panel screen that opens the panel, such as a project name in a table. It
+     * draws a button that looks like a link. Set `expanded` while the panel shows this record: the button then has
+     * `aria-expanded="true"`, a bar at its start edge, and a heavier weight. The `action` is spoken after the name, such as
+     * "Show details", and is not drawn.
+     */
+    interface BxSplitPanelTrigger {
+        /**
+          * The words read after the name of the trigger.
+          * @default 'Show details'
+         */
+        "action"?: string;
+        /**
+          * Marks the trigger whose record the panel shows.
+          * @default false
+         */
+        "expanded"?: boolean;
+    }
+    /**
      * A stat block shows one number with its label, and optionally its change and what the change is compared with. The
      * label, value, unit, change, and context are attributes. The direction says where the figure went. The sentiment says
      * whether that is good or bad. With `href`, the label is a link that covers the whole block.
@@ -11567,6 +14373,95 @@ declare namespace LocalJSX {
           * @default 'unknown'
          */
         "status"?: string;
+    }
+    /**
+     * One notice of a `bx-status-page`: an active incident or a planned maintenance. It draws nothing itself: the page draws
+     * it in the section that its `kind` names. The `stage` is the word in the status pill, such as `Monitoring`. The `when`
+     * is the start time of an incident, or the time window of a maintenance, and `datetime` is its machine readable form.
+     */
+    interface BxStatusNotice {
+        /**
+          * The date and time in a form a program can read.
+          * @default ''
+         */
+        "datetime"?: string;
+        /**
+          * The text of the heading.
+          * @default ''
+         */
+        "heading"?: string;
+        /**
+          * The address the link opens.
+          * @default ''
+         */
+        "href"?: string;
+        /**
+          * The kind of notice: incident or maintenance.
+          * @default ''
+         */
+        "kind"?: string;
+        /**
+          * The word in the status of the notice, such as "Monitoring".
+          * @default ''
+         */
+        "stage"?: string;
+        /**
+          * The start of an incident or the window of a maintenance, as the text to show.
+          * @default ''
+         */
+        "when"?: string;
+    }
+    /**
+     * A status page is a public page for a service. It shows the overall status, the active incidents, the planned
+     * maintenance, the status of each service, and a history of the past 90 days. The overall status is computed from the
+     * `bx-status-service` tags: the most severe state of any service wins. The services are `bx-status-service` tags
+     * between the tags, and the incidents and the maintenance are `bx-status-notice` tags. The page sorts the notices
+     * into the two sections. The title is the `h1` of the page unless `heading-level` says otherwise. The sections are one
+     * level below it, and the notices two levels below it. The page does not draw the frame of the portal. Put it in a
+     * `bx-app-shell`.
+     */
+    interface BxStatusPage {
+        /**
+          * A short line above the heading that names the category.
+          * @default ''
+         */
+        "eyebrow"?: string;
+        /**
+          * The text of the heading.
+          * @default ''
+         */
+        "heading"?: string;
+        /**
+          * The level of the heading, from 1 to 6, that fits the outline of the page.
+          * @default 1
+         */
+        "headingLevel"?: number;
+        /**
+          * A line under the overall status.
+          * @default ''
+         */
+        "summary"?: string;
+    }
+    /**
+     * One service of a `bx-status-page`. It draws nothing itself: the page draws it as a list item with a status pill, and
+     * uses its state to compute the overall status. The state is `Operational`, `Degraded`, `Outage`, or `Maintenance`.
+     */
+    interface BxStatusService {
+        /**
+          * A short description of the service.
+          * @default ''
+         */
+        "description"?: string;
+        /**
+          * The name of the service.
+          * @default ''
+         */
+        "name"?: string;
+        /**
+          * The state of the service: Operational, Degraded, Outage, or Maintenance.
+          * @default ''
+         */
+        "state"?: string;
     }
     /**
      * A stepper shows the steps of a process and where the user is. Each step is a `bx-stepper-step` between the tags. The
@@ -12399,6 +15294,18 @@ declare namespace LocalJSX {
         "heading"?: string;
     }
 
+    interface BxAccessExplainerPageAttributes {
+        "eyebrow": string;
+        "heading": string;
+        "headingLevel": number;
+        "summary": string;
+        "reviewed": string;
+        "showContents": boolean;
+    }
+    interface BxAccessExplainerSectionAttributes {
+        "heading": string;
+        "wide": boolean;
+    }
     interface BxAccordionAttributes {
         "headingLevel": number;
         "showAll": boolean;
@@ -12407,6 +15314,18 @@ declare namespace LocalJSX {
     interface BxAccordionItemAttributes {
         "heading": string;
         "open": boolean;
+    }
+    interface BxApprovalFlowAttributes {
+        "state": string;
+        "number": string;
+        "nextWho": string;
+        "nextWhen": string;
+        "activityHeading": string;
+        "headingLevel": number;
+    }
+    interface BxApprovalStageAttributes {
+        "name": string;
+        "detail": string;
     }
     interface BxBackLinkAttributes {
         "parent": string;
@@ -12506,6 +15425,44 @@ declare namespace LocalJSX {
     interface BxCharacterCountAttributes {
         "for": string;
         "limit": number;
+    }
+    interface BxChartPageAttributes {
+        "eyebrow": string;
+        "heading": string;
+        "headingLevel": number;
+        "lead": string;
+        "statement": string;
+        "filterLabel": string;
+    }
+    interface BxChartPageItemAttributes {
+        "wide": boolean;
+    }
+    interface BxCheckYourAnswersAttributes {
+        "eyebrow": string;
+        "heading": string;
+        "headingLevel": number;
+        "progress": number;
+        "progressLabel": string;
+        "backLabel": string;
+        "declarationLabel": string;
+        "declarationError": string;
+        "submitLabel": string;
+        "showError": boolean;
+        "declared": boolean;
+        "busy": boolean;
+    }
+    interface BxCheckYourAnswersRowAttributes {
+        "label": string;
+        "value": string;
+        "name": string;
+        "changeHref": string;
+        "changeLabel": string;
+        "addLabel": string;
+        "emptyText": string;
+    }
+    interface BxCheckYourAnswersSectionAttributes {
+        "heading": string;
+        "headingLevel": number;
     }
     interface BxCheckboxAttributes {
         "label": string;
@@ -12609,6 +15566,35 @@ declare namespace LocalJSX {
         "count": string;
         "tone": string;
         "counts": string;
+    }
+    interface BxCreateResourceFlowAttributes {
+        "form": string;
+        "heading": string;
+        "headingLevel": number;
+        "eyebrow": string;
+        "lead": string;
+        "createLabel": string;
+        "cancelLabel": string;
+        "listLabel": string;
+        "countText": string;
+        "view": string;
+        "busy": boolean;
+        "status": string;
+    }
+    interface BxDashboardAttributes {
+        "eyebrow": string;
+        "heading": string;
+        "headingLevel": number;
+    }
+    interface BxDashboardCardAttributes {
+        "span": string;
+        "heading": string;
+        "headingLevel": number;
+        "freshness": string;
+        "message": string;
+        "columns": number;
+        "linkLabel": string;
+        "linkHref": string;
     }
     interface BxDataTableAttributes {
         "skeletonActive": boolean;
@@ -12736,6 +15722,18 @@ declare namespace LocalJSX {
         "heading": string;
         "live": boolean;
     }
+    interface BxErrorPageAttributes {
+        "code": string;
+        "heading": string;
+        "headingLevel": number;
+        "reference": string;
+        "time": string;
+        "helpHeading": string;
+        "helpText": string;
+    }
+    interface BxErrorPageHelpItemAttributes {
+        "iconName": string;
+    }
     interface BxErrorStateAttributes {
         "variant": string;
         "heading": string;
@@ -12814,6 +15812,16 @@ declare namespace LocalJSX {
         "error": string;
         "optional": boolean;
         "group": boolean;
+    }
+    interface BxFormPageAttributes {
+        "eyebrow": string;
+        "heading": string;
+        "headingLevel": number;
+        "lead": string;
+        "asideHeading": string;
+    }
+    interface BxFormStepAttributes {
+        "heading": string;
     }
     interface BxFreshnessBannerAttributes {
         "stale": boolean;
@@ -12935,6 +15943,31 @@ declare namespace LocalJSX {
         "description": string;
         "external": boolean;
     }
+    interface BxListAndDetailAttributes {
+        "heading": string;
+        "headingLevel": number;
+        "summary": string;
+        "label": string;
+        "selected": string;
+        "view": string;
+        "backLabel": string;
+        "detailEyebrow": string;
+        "emptyText": string;
+        "status": string;
+    }
+    interface BxListAndDetailItemAttributes {
+        "value": string;
+        "heading": string;
+        "meta": string;
+    }
+    interface BxListPageAttributes {
+        "eyebrow": string;
+        "heading": string;
+        "headingLevel": number;
+        "total": number | null;
+        "countText": string;
+        "filtersLabel": string;
+    }
     interface BxLoadingStateAttributes {
         "shape": string;
         "loading": boolean;
@@ -12975,6 +16008,20 @@ declare namespace LocalJSX {
         "size": string;
         "persistent": boolean;
         "alert": boolean;
+    }
+    interface BxMultiStepFormAttributes {
+        "heading": string;
+        "headingLevel": number;
+        "step": number;
+        "view": string;
+        "returning": boolean;
+        "stepLabel": string;
+        "progressLabel": string;
+        "backLabel": string;
+        "continueLabel": string;
+        "saveLabel": string;
+        "resumeLabel": string;
+        "savedHeading": string;
     }
     interface BxMultiselectAttributes {
         "label": string;
@@ -13153,6 +16200,43 @@ declare namespace LocalJSX {
         "clearLabel": string;
         "size": string;
     }
+    interface BxSearchResultAttributes {
+        "type": string;
+        "heading": string;
+        "href": string;
+        "path": string;
+        "snippet": string;
+    }
+    interface BxSearchResultsPageAttributes {
+        "eyebrow": string;
+        "heading": string;
+        "headingLevel": number;
+        "query": string;
+        "searchLabel": string;
+        "type": string;
+        "selectLabel": string;
+        "filterLabel": string;
+        "countText": string;
+        "start": number;
+        "noResultsHeading": string;
+        "noResultsText": string;
+    }
+    interface BxSectionLandingCardAttributes {
+        "heading": string;
+        "href": string;
+        "meta": string;
+        "description": string;
+    }
+    interface BxSectionLandingGroupAttributes {
+        "heading": string;
+    }
+    interface BxSectionLandingPageAttributes {
+        "eyebrow": string;
+        "heading": string;
+        "headingLevel": number;
+        "lead": string;
+        "label": string;
+    }
     interface BxSegmentedControlAttributes {
         "value": string;
         "label": string;
@@ -13197,6 +16281,28 @@ declare namespace LocalJSX {
         "sortDirection": string;
         "selectable": boolean;
         "itemName": string;
+    }
+    interface BxSettingsActionsAttributes {
+        "status": string;
+        "saved": boolean;
+    }
+    interface BxSettingsRowAttributes {
+        "heading": string;
+        "description": string;
+    }
+    interface BxSettingsScreenAttributes {
+        "group": string;
+        "navLabel": string;
+    }
+    interface BxSettingsSectionAttributes {
+        "name": string;
+        "heading": string;
+        "headingLevel": number;
+        "description": string;
+        "icon": string;
+        "irreversible": boolean;
+        "status": string;
+        "saved": boolean;
     }
     interface BxSideNavigationAttributes {
         "label": string;
@@ -13249,6 +16355,23 @@ declare namespace LocalJSX {
         "iconStart": IconName;
         "menuLabel": string;
     }
+    interface BxSplitPanelScreenAttributes {
+        "variant": string;
+        "open": boolean;
+        "size": number;
+        "loading": boolean;
+        "panelHeading": string;
+        "headingLevel": number;
+        "closeLabel": string;
+        "backLabel": string;
+        "loadingLabel": string;
+        "label": string;
+        "status": string;
+    }
+    interface BxSplitPanelTriggerAttributes {
+        "expanded": boolean;
+        "action": string;
+    }
     interface BxStatBlockAttributes {
         "label": string;
         "value": string;
@@ -13282,6 +16405,25 @@ declare namespace LocalJSX {
         "name": string;
         "label": string;
         "detail": string;
+    }
+    interface BxStatusNoticeAttributes {
+        "kind": string;
+        "heading": string;
+        "stage": string;
+        "when": string;
+        "datetime": string;
+        "href": string;
+    }
+    interface BxStatusPageAttributes {
+        "eyebrow": string;
+        "heading": string;
+        "headingLevel": number;
+        "summary": string;
+    }
+    interface BxStatusServiceAttributes {
+        "name": string;
+        "description": string;
+        "state": string;
     }
     interface BxStepperAttributes {
         "label": string;
@@ -13450,8 +16592,12 @@ declare namespace LocalJSX {
     }
 
     interface IntrinsicElements {
+        "bx-access-explainer-page": Omit<BxAccessExplainerPage, keyof BxAccessExplainerPageAttributes> & { [K in keyof BxAccessExplainerPage & keyof BxAccessExplainerPageAttributes]?: BxAccessExplainerPage[K] } & { [K in keyof BxAccessExplainerPage & keyof BxAccessExplainerPageAttributes as `attr:${K}`]?: BxAccessExplainerPageAttributes[K] } & { [K in keyof BxAccessExplainerPage & keyof BxAccessExplainerPageAttributes as `prop:${K}`]?: BxAccessExplainerPage[K] };
+        "bx-access-explainer-section": Omit<BxAccessExplainerSection, keyof BxAccessExplainerSectionAttributes> & { [K in keyof BxAccessExplainerSection & keyof BxAccessExplainerSectionAttributes]?: BxAccessExplainerSection[K] } & { [K in keyof BxAccessExplainerSection & keyof BxAccessExplainerSectionAttributes as `attr:${K}`]?: BxAccessExplainerSectionAttributes[K] } & { [K in keyof BxAccessExplainerSection & keyof BxAccessExplainerSectionAttributes as `prop:${K}`]?: BxAccessExplainerSection[K] };
         "bx-accordion": Omit<BxAccordion, keyof BxAccordionAttributes> & { [K in keyof BxAccordion & keyof BxAccordionAttributes]?: BxAccordion[K] } & { [K in keyof BxAccordion & keyof BxAccordionAttributes as `attr:${K}`]?: BxAccordionAttributes[K] } & { [K in keyof BxAccordion & keyof BxAccordionAttributes as `prop:${K}`]?: BxAccordion[K] };
         "bx-accordion-item": Omit<BxAccordionItem, keyof BxAccordionItemAttributes> & { [K in keyof BxAccordionItem & keyof BxAccordionItemAttributes]?: BxAccordionItem[K] } & { [K in keyof BxAccordionItem & keyof BxAccordionItemAttributes as `attr:${K}`]?: BxAccordionItemAttributes[K] } & { [K in keyof BxAccordionItem & keyof BxAccordionItemAttributes as `prop:${K}`]?: BxAccordionItem[K] };
+        "bx-approval-flow": Omit<BxApprovalFlow, keyof BxApprovalFlowAttributes> & { [K in keyof BxApprovalFlow & keyof BxApprovalFlowAttributes]?: BxApprovalFlow[K] } & { [K in keyof BxApprovalFlow & keyof BxApprovalFlowAttributes as `attr:${K}`]?: BxApprovalFlowAttributes[K] } & { [K in keyof BxApprovalFlow & keyof BxApprovalFlowAttributes as `prop:${K}`]?: BxApprovalFlow[K] };
+        "bx-approval-stage": Omit<BxApprovalStage, keyof BxApprovalStageAttributes> & { [K in keyof BxApprovalStage & keyof BxApprovalStageAttributes]?: BxApprovalStage[K] } & { [K in keyof BxApprovalStage & keyof BxApprovalStageAttributes as `attr:${K}`]?: BxApprovalStageAttributes[K] } & { [K in keyof BxApprovalStage & keyof BxApprovalStageAttributes as `prop:${K}`]?: BxApprovalStage[K] };
         "bx-back-link": Omit<BxBackLink, keyof BxBackLinkAttributes> & { [K in keyof BxBackLink & keyof BxBackLinkAttributes]?: BxBackLink[K] } & { [K in keyof BxBackLink & keyof BxBackLinkAttributes as `attr:${K}`]?: BxBackLinkAttributes[K] } & { [K in keyof BxBackLink & keyof BxBackLinkAttributes as `prop:${K}`]?: BxBackLink[K] };
         "bx-block-quote": Omit<BxBlockQuote, keyof BxBlockQuoteAttributes> & { [K in keyof BxBlockQuote & keyof BxBlockQuoteAttributes]?: BxBlockQuote[K] } & { [K in keyof BxBlockQuote & keyof BxBlockQuoteAttributes as `attr:${K}`]?: BxBlockQuoteAttributes[K] } & { [K in keyof BxBlockQuote & keyof BxBlockQuoteAttributes as `prop:${K}`]?: BxBlockQuote[K] };
         "bx-breadcrumb": Omit<BxBreadcrumb, keyof BxBreadcrumbAttributes> & { [K in keyof BxBreadcrumb & keyof BxBreadcrumbAttributes]?: BxBreadcrumb[K] } & { [K in keyof BxBreadcrumb & keyof BxBreadcrumbAttributes as `attr:${K}`]?: BxBreadcrumbAttributes[K] } & { [K in keyof BxBreadcrumb & keyof BxBreadcrumbAttributes as `prop:${K}`]?: BxBreadcrumb[K] };
@@ -13465,6 +16611,11 @@ declare namespace LocalJSX {
         "bx-cell-grid": Omit<BxCellGrid, keyof BxCellGridAttributes> & { [K in keyof BxCellGrid & keyof BxCellGridAttributes]?: BxCellGrid[K] } & { [K in keyof BxCellGrid & keyof BxCellGridAttributes as `attr:${K}`]?: BxCellGridAttributes[K] } & { [K in keyof BxCellGrid & keyof BxCellGridAttributes as `prop:${K}`]?: BxCellGrid[K] };
         "bx-cell-grid-cell": Omit<BxCellGridCell, keyof BxCellGridCellAttributes> & { [K in keyof BxCellGridCell & keyof BxCellGridCellAttributes]?: BxCellGridCell[K] } & { [K in keyof BxCellGridCell & keyof BxCellGridCellAttributes as `attr:${K}`]?: BxCellGridCellAttributes[K] } & { [K in keyof BxCellGridCell & keyof BxCellGridCellAttributes as `prop:${K}`]?: BxCellGridCell[K] };
         "bx-character-count": Omit<BxCharacterCount, keyof BxCharacterCountAttributes> & { [K in keyof BxCharacterCount & keyof BxCharacterCountAttributes]?: BxCharacterCount[K] } & { [K in keyof BxCharacterCount & keyof BxCharacterCountAttributes as `attr:${K}`]?: BxCharacterCountAttributes[K] } & { [K in keyof BxCharacterCount & keyof BxCharacterCountAttributes as `prop:${K}`]?: BxCharacterCount[K] };
+        "bx-chart-page": Omit<BxChartPage, keyof BxChartPageAttributes> & { [K in keyof BxChartPage & keyof BxChartPageAttributes]?: BxChartPage[K] } & { [K in keyof BxChartPage & keyof BxChartPageAttributes as `attr:${K}`]?: BxChartPageAttributes[K] } & { [K in keyof BxChartPage & keyof BxChartPageAttributes as `prop:${K}`]?: BxChartPage[K] };
+        "bx-chart-page-item": Omit<BxChartPageItem, keyof BxChartPageItemAttributes> & { [K in keyof BxChartPageItem & keyof BxChartPageItemAttributes]?: BxChartPageItem[K] } & { [K in keyof BxChartPageItem & keyof BxChartPageItemAttributes as `attr:${K}`]?: BxChartPageItemAttributes[K] } & { [K in keyof BxChartPageItem & keyof BxChartPageItemAttributes as `prop:${K}`]?: BxChartPageItem[K] };
+        "bx-check-your-answers": Omit<BxCheckYourAnswers, keyof BxCheckYourAnswersAttributes> & { [K in keyof BxCheckYourAnswers & keyof BxCheckYourAnswersAttributes]?: BxCheckYourAnswers[K] } & { [K in keyof BxCheckYourAnswers & keyof BxCheckYourAnswersAttributes as `attr:${K}`]?: BxCheckYourAnswersAttributes[K] } & { [K in keyof BxCheckYourAnswers & keyof BxCheckYourAnswersAttributes as `prop:${K}`]?: BxCheckYourAnswers[K] };
+        "bx-check-your-answers-row": Omit<BxCheckYourAnswersRow, keyof BxCheckYourAnswersRowAttributes> & { [K in keyof BxCheckYourAnswersRow & keyof BxCheckYourAnswersRowAttributes]?: BxCheckYourAnswersRow[K] } & { [K in keyof BxCheckYourAnswersRow & keyof BxCheckYourAnswersRowAttributes as `attr:${K}`]?: BxCheckYourAnswersRowAttributes[K] } & { [K in keyof BxCheckYourAnswersRow & keyof BxCheckYourAnswersRowAttributes as `prop:${K}`]?: BxCheckYourAnswersRow[K] };
+        "bx-check-your-answers-section": Omit<BxCheckYourAnswersSection, keyof BxCheckYourAnswersSectionAttributes> & { [K in keyof BxCheckYourAnswersSection & keyof BxCheckYourAnswersSectionAttributes]?: BxCheckYourAnswersSection[K] } & { [K in keyof BxCheckYourAnswersSection & keyof BxCheckYourAnswersSectionAttributes as `attr:${K}`]?: BxCheckYourAnswersSectionAttributes[K] } & { [K in keyof BxCheckYourAnswersSection & keyof BxCheckYourAnswersSectionAttributes as `prop:${K}`]?: BxCheckYourAnswersSection[K] };
         "bx-checkbox": Omit<BxCheckbox, keyof BxCheckboxAttributes> & { [K in keyof BxCheckbox & keyof BxCheckboxAttributes]?: BxCheckbox[K] } & { [K in keyof BxCheckbox & keyof BxCheckboxAttributes as `attr:${K}`]?: BxCheckboxAttributes[K] } & { [K in keyof BxCheckbox & keyof BxCheckboxAttributes as `prop:${K}`]?: BxCheckbox[K] };
         "bx-checkbox-group": Omit<BxCheckboxGroup, keyof BxCheckboxGroupAttributes> & { [K in keyof BxCheckboxGroup & keyof BxCheckboxGroupAttributes]?: BxCheckboxGroup[K] } & { [K in keyof BxCheckboxGroup & keyof BxCheckboxGroupAttributes as `attr:${K}`]?: BxCheckboxGroupAttributes[K] } & { [K in keyof BxCheckboxGroup & keyof BxCheckboxGroupAttributes as `prop:${K}`]?: BxCheckboxGroup[K] };
         "bx-code-block": Omit<BxCodeBlock, keyof BxCodeBlockAttributes> & { [K in keyof BxCodeBlock & keyof BxCodeBlockAttributes]?: BxCodeBlock[K] } & { [K in keyof BxCodeBlock & keyof BxCodeBlockAttributes as `attr:${K}`]?: BxCodeBlockAttributes[K] } & { [K in keyof BxCodeBlock & keyof BxCodeBlockAttributes as `prop:${K}`]?: BxCodeBlock[K] };
@@ -13476,6 +16627,9 @@ declare namespace LocalJSX {
         "bx-context-menu": Omit<BxContextMenu, keyof BxContextMenuAttributes> & { [K in keyof BxContextMenu & keyof BxContextMenuAttributes]?: BxContextMenu[K] } & { [K in keyof BxContextMenu & keyof BxContextMenuAttributes as `attr:${K}`]?: BxContextMenuAttributes[K] } & { [K in keyof BxContextMenu & keyof BxContextMenuAttributes as `prop:${K}`]?: BxContextMenu[K] };
         "bx-copy-to-clipboard": Omit<BxCopyToClipboard, keyof BxCopyToClipboardAttributes> & { [K in keyof BxCopyToClipboard & keyof BxCopyToClipboardAttributes]?: BxCopyToClipboard[K] } & { [K in keyof BxCopyToClipboard & keyof BxCopyToClipboardAttributes as `attr:${K}`]?: BxCopyToClipboardAttributes[K] } & { [K in keyof BxCopyToClipboard & keyof BxCopyToClipboardAttributes as `prop:${K}`]?: BxCopyToClipboard[K] };
         "bx-count-pill": Omit<BxCountPill, keyof BxCountPillAttributes> & { [K in keyof BxCountPill & keyof BxCountPillAttributes]?: BxCountPill[K] } & { [K in keyof BxCountPill & keyof BxCountPillAttributes as `attr:${K}`]?: BxCountPillAttributes[K] } & { [K in keyof BxCountPill & keyof BxCountPillAttributes as `prop:${K}`]?: BxCountPill[K] };
+        "bx-create-resource-flow": Omit<BxCreateResourceFlow, keyof BxCreateResourceFlowAttributes> & { [K in keyof BxCreateResourceFlow & keyof BxCreateResourceFlowAttributes]?: BxCreateResourceFlow[K] } & { [K in keyof BxCreateResourceFlow & keyof BxCreateResourceFlowAttributes as `attr:${K}`]?: BxCreateResourceFlowAttributes[K] } & { [K in keyof BxCreateResourceFlow & keyof BxCreateResourceFlowAttributes as `prop:${K}`]?: BxCreateResourceFlow[K] };
+        "bx-dashboard": Omit<BxDashboard, keyof BxDashboardAttributes> & { [K in keyof BxDashboard & keyof BxDashboardAttributes]?: BxDashboard[K] } & { [K in keyof BxDashboard & keyof BxDashboardAttributes as `attr:${K}`]?: BxDashboardAttributes[K] } & { [K in keyof BxDashboard & keyof BxDashboardAttributes as `prop:${K}`]?: BxDashboard[K] };
+        "bx-dashboard-card": Omit<BxDashboardCard, keyof BxDashboardCardAttributes> & { [K in keyof BxDashboardCard & keyof BxDashboardCardAttributes]?: BxDashboardCard[K] } & { [K in keyof BxDashboardCard & keyof BxDashboardCardAttributes as `attr:${K}`]?: BxDashboardCardAttributes[K] } & { [K in keyof BxDashboardCard & keyof BxDashboardCardAttributes as `prop:${K}`]?: BxDashboardCard[K] };
         "bx-data-table": Omit<BxDataTable, keyof BxDataTableAttributes> & { [K in keyof BxDataTable & keyof BxDataTableAttributes]?: BxDataTable[K] } & { [K in keyof BxDataTable & keyof BxDataTableAttributes as `attr:${K}`]?: BxDataTableAttributes[K] } & { [K in keyof BxDataTable & keyof BxDataTableAttributes as `prop:${K}`]?: BxDataTable[K] };
         "bx-date-input": Omit<BxDateInput, keyof BxDateInputAttributes> & { [K in keyof BxDateInput & keyof BxDateInputAttributes]?: BxDateInput[K] } & { [K in keyof BxDateInput & keyof BxDateInputAttributes as `attr:${K}`]?: BxDateInputAttributes[K] } & { [K in keyof BxDateInput & keyof BxDateInputAttributes as `prop:${K}`]?: BxDateInput[K] };
         "bx-date-picker": Omit<BxDatePicker, keyof BxDatePickerAttributes> & { [K in keyof BxDatePicker & keyof BxDatePickerAttributes]?: BxDatePicker[K] } & { [K in keyof BxDatePicker & keyof BxDatePickerAttributes as `attr:${K}`]?: BxDatePickerAttributes[K] } & { [K in keyof BxDatePicker & keyof BxDatePickerAttributes as `prop:${K}`]?: BxDatePicker[K] };
@@ -13488,6 +16642,8 @@ declare namespace LocalJSX {
         "bx-dropdown-menu": Omit<BxDropdownMenu, keyof BxDropdownMenuAttributes> & { [K in keyof BxDropdownMenu & keyof BxDropdownMenuAttributes]?: BxDropdownMenu[K] } & { [K in keyof BxDropdownMenu & keyof BxDropdownMenuAttributes as `attr:${K}`]?: BxDropdownMenuAttributes[K] } & { [K in keyof BxDropdownMenu & keyof BxDropdownMenuAttributes as `prop:${K}`]?: BxDropdownMenu[K] };
         "bx-empty-state": Omit<BxEmptyState, keyof BxEmptyStateAttributes> & { [K in keyof BxEmptyState & keyof BxEmptyStateAttributes]?: BxEmptyState[K] } & { [K in keyof BxEmptyState & keyof BxEmptyStateAttributes as `attr:${K}`]?: BxEmptyStateAttributes[K] } & { [K in keyof BxEmptyState & keyof BxEmptyStateAttributes as `prop:${K}`]?: BxEmptyState[K] };
         "bx-error-callout": Omit<BxErrorCallout, keyof BxErrorCalloutAttributes> & { [K in keyof BxErrorCallout & keyof BxErrorCalloutAttributes]?: BxErrorCallout[K] } & { [K in keyof BxErrorCallout & keyof BxErrorCalloutAttributes as `attr:${K}`]?: BxErrorCalloutAttributes[K] } & { [K in keyof BxErrorCallout & keyof BxErrorCalloutAttributes as `prop:${K}`]?: BxErrorCallout[K] };
+        "bx-error-page": Omit<BxErrorPage, keyof BxErrorPageAttributes> & { [K in keyof BxErrorPage & keyof BxErrorPageAttributes]?: BxErrorPage[K] } & { [K in keyof BxErrorPage & keyof BxErrorPageAttributes as `attr:${K}`]?: BxErrorPageAttributes[K] } & { [K in keyof BxErrorPage & keyof BxErrorPageAttributes as `prop:${K}`]?: BxErrorPage[K] };
+        "bx-error-page-help-item": Omit<BxErrorPageHelpItem, keyof BxErrorPageHelpItemAttributes> & { [K in keyof BxErrorPageHelpItem & keyof BxErrorPageHelpItemAttributes]?: BxErrorPageHelpItem[K] } & { [K in keyof BxErrorPageHelpItem & keyof BxErrorPageHelpItemAttributes as `attr:${K}`]?: BxErrorPageHelpItemAttributes[K] } & { [K in keyof BxErrorPageHelpItem & keyof BxErrorPageHelpItemAttributes as `prop:${K}`]?: BxErrorPageHelpItem[K] };
         "bx-error-state": Omit<BxErrorState, keyof BxErrorStateAttributes> & { [K in keyof BxErrorState & keyof BxErrorStateAttributes]?: BxErrorState[K] } & { [K in keyof BxErrorState & keyof BxErrorStateAttributes as `attr:${K}`]?: BxErrorStateAttributes[K] } & { [K in keyof BxErrorState & keyof BxErrorStateAttributes as `prop:${K}`]?: BxErrorState[K] };
         "bx-error-summary": Omit<BxErrorSummary, keyof BxErrorSummaryAttributes> & { [K in keyof BxErrorSummary & keyof BxErrorSummaryAttributes]?: BxErrorSummary[K] } & { [K in keyof BxErrorSummary & keyof BxErrorSummaryAttributes as `attr:${K}`]?: BxErrorSummaryAttributes[K] } & { [K in keyof BxErrorSummary & keyof BxErrorSummaryAttributes as `prop:${K}`]?: BxErrorSummary[K] };
         "bx-export-button": Omit<BxExportButton, keyof BxExportButtonAttributes> & { [K in keyof BxExportButton & keyof BxExportButtonAttributes]?: BxExportButton[K] } & { [K in keyof BxExportButton & keyof BxExportButtonAttributes as `attr:${K}`]?: BxExportButtonAttributes[K] } & { [K in keyof BxExportButton & keyof BxExportButtonAttributes as `prop:${K}`]?: BxExportButton[K] };
@@ -13500,6 +16656,8 @@ declare namespace LocalJSX {
         "bx-footnote-item": Omit<BxFootnoteItem, keyof BxFootnoteItemAttributes> & { [K in keyof BxFootnoteItem & keyof BxFootnoteItemAttributes]?: BxFootnoteItem[K] } & { [K in keyof BxFootnoteItem & keyof BxFootnoteItemAttributes as `attr:${K}`]?: BxFootnoteItemAttributes[K] } & { [K in keyof BxFootnoteItem & keyof BxFootnoteItemAttributes as `prop:${K}`]?: BxFootnoteItem[K] };
         "bx-footnote-ref": Omit<BxFootnoteRef, keyof BxFootnoteRefAttributes> & { [K in keyof BxFootnoteRef & keyof BxFootnoteRefAttributes]?: BxFootnoteRef[K] } & { [K in keyof BxFootnoteRef & keyof BxFootnoteRefAttributes as `attr:${K}`]?: BxFootnoteRefAttributes[K] } & { [K in keyof BxFootnoteRef & keyof BxFootnoteRefAttributes as `prop:${K}`]?: BxFootnoteRef[K] };
         "bx-form-field": Omit<BxFormField, keyof BxFormFieldAttributes> & { [K in keyof BxFormField & keyof BxFormFieldAttributes]?: BxFormField[K] } & { [K in keyof BxFormField & keyof BxFormFieldAttributes as `attr:${K}`]?: BxFormFieldAttributes[K] } & { [K in keyof BxFormField & keyof BxFormFieldAttributes as `prop:${K}`]?: BxFormField[K] };
+        "bx-form-page": Omit<BxFormPage, keyof BxFormPageAttributes> & { [K in keyof BxFormPage & keyof BxFormPageAttributes]?: BxFormPage[K] } & { [K in keyof BxFormPage & keyof BxFormPageAttributes as `attr:${K}`]?: BxFormPageAttributes[K] } & { [K in keyof BxFormPage & keyof BxFormPageAttributes as `prop:${K}`]?: BxFormPage[K] };
+        "bx-form-step": Omit<BxFormStep, keyof BxFormStepAttributes> & { [K in keyof BxFormStep & keyof BxFormStepAttributes]?: BxFormStep[K] } & { [K in keyof BxFormStep & keyof BxFormStepAttributes as `attr:${K}`]?: BxFormStepAttributes[K] } & { [K in keyof BxFormStep & keyof BxFormStepAttributes as `prop:${K}`]?: BxFormStep[K] };
         "bx-freshness-banner": Omit<BxFreshnessBanner, keyof BxFreshnessBannerAttributes> & { [K in keyof BxFreshnessBanner & keyof BxFreshnessBannerAttributes]?: BxFreshnessBanner[K] } & { [K in keyof BxFreshnessBanner & keyof BxFreshnessBannerAttributes as `attr:${K}`]?: BxFreshnessBannerAttributes[K] } & { [K in keyof BxFreshnessBanner & keyof BxFreshnessBannerAttributes as `prop:${K}`]?: BxFreshnessBanner[K] };
         "bx-freshness-timestamp": Omit<BxFreshnessTimestamp, keyof BxFreshnessTimestampAttributes> & { [K in keyof BxFreshnessTimestamp & keyof BxFreshnessTimestampAttributes]?: BxFreshnessTimestamp[K] } & { [K in keyof BxFreshnessTimestamp & keyof BxFreshnessTimestampAttributes as `attr:${K}`]?: BxFreshnessTimestampAttributes[K] } & { [K in keyof BxFreshnessTimestamp & keyof BxFreshnessTimestampAttributes as `prop:${K}`]?: BxFreshnessTimestamp[K] };
         "bx-icon-button": Omit<BxIconButton, keyof BxIconButtonAttributes> & { [K in keyof BxIconButton & keyof BxIconButtonAttributes]?: BxIconButton[K] } & { [K in keyof BxIconButton & keyof BxIconButtonAttributes as `attr:${K}`]?: BxIconButtonAttributes[K] } & { [K in keyof BxIconButton & keyof BxIconButtonAttributes as `prop:${K}`]?: BxIconButton[K] };
@@ -13518,12 +16676,16 @@ declare namespace LocalJSX {
         "bx-link-card": Omit<BxLinkCard, keyof BxLinkCardAttributes> & { [K in keyof BxLinkCard & keyof BxLinkCardAttributes]?: BxLinkCard[K] } & { [K in keyof BxLinkCard & keyof BxLinkCardAttributes as `attr:${K}`]?: BxLinkCardAttributes[K] } & { [K in keyof BxLinkCard & keyof BxLinkCardAttributes as `prop:${K}`]?: BxLinkCard[K] };
         "bx-link-list": Omit<BxLinkList, keyof BxLinkListAttributes> & { [K in keyof BxLinkList & keyof BxLinkListAttributes]?: BxLinkList[K] } & { [K in keyof BxLinkList & keyof BxLinkListAttributes as `attr:${K}`]?: BxLinkListAttributes[K] } & { [K in keyof BxLinkList & keyof BxLinkListAttributes as `prop:${K}`]?: BxLinkList[K] };
         "bx-link-list-item": Omit<BxLinkListItem, keyof BxLinkListItemAttributes> & { [K in keyof BxLinkListItem & keyof BxLinkListItemAttributes]?: BxLinkListItem[K] } & { [K in keyof BxLinkListItem & keyof BxLinkListItemAttributes as `attr:${K}`]?: BxLinkListItemAttributes[K] } & { [K in keyof BxLinkListItem & keyof BxLinkListItemAttributes as `prop:${K}`]?: BxLinkListItem[K] };
+        "bx-list-and-detail": Omit<BxListAndDetail, keyof BxListAndDetailAttributes> & { [K in keyof BxListAndDetail & keyof BxListAndDetailAttributes]?: BxListAndDetail[K] } & { [K in keyof BxListAndDetail & keyof BxListAndDetailAttributes as `attr:${K}`]?: BxListAndDetailAttributes[K] } & { [K in keyof BxListAndDetail & keyof BxListAndDetailAttributes as `prop:${K}`]?: BxListAndDetail[K] };
+        "bx-list-and-detail-item": Omit<BxListAndDetailItem, keyof BxListAndDetailItemAttributes> & { [K in keyof BxListAndDetailItem & keyof BxListAndDetailItemAttributes]?: BxListAndDetailItem[K] } & { [K in keyof BxListAndDetailItem & keyof BxListAndDetailItemAttributes as `attr:${K}`]?: BxListAndDetailItemAttributes[K] } & { [K in keyof BxListAndDetailItem & keyof BxListAndDetailItemAttributes as `prop:${K}`]?: BxListAndDetailItem[K] };
+        "bx-list-page": Omit<BxListPage, keyof BxListPageAttributes> & { [K in keyof BxListPage & keyof BxListPageAttributes]?: BxListPage[K] } & { [K in keyof BxListPage & keyof BxListPageAttributes as `attr:${K}`]?: BxListPageAttributes[K] } & { [K in keyof BxListPage & keyof BxListPageAttributes as `prop:${K}`]?: BxListPage[K] };
         "bx-live-region-announcer": BxLiveRegionAnnouncer;
         "bx-loading-state": Omit<BxLoadingState, keyof BxLoadingStateAttributes> & { [K in keyof BxLoadingState & keyof BxLoadingStateAttributes]?: BxLoadingState[K] } & { [K in keyof BxLoadingState & keyof BxLoadingStateAttributes as `attr:${K}`]?: BxLoadingStateAttributes[K] } & { [K in keyof BxLoadingState & keyof BxLoadingStateAttributes as `prop:${K}`]?: BxLoadingState[K] };
         "bx-menu-button": Omit<BxMenuButton, keyof BxMenuButtonAttributes> & { [K in keyof BxMenuButton & keyof BxMenuButtonAttributes]?: BxMenuButton[K] } & { [K in keyof BxMenuButton & keyof BxMenuButtonAttributes as `attr:${K}`]?: BxMenuButtonAttributes[K] } & { [K in keyof BxMenuButton & keyof BxMenuButtonAttributes as `prop:${K}`]?: BxMenuButton[K] };
         "bx-meter-bar": Omit<BxMeterBar, keyof BxMeterBarAttributes> & { [K in keyof BxMeterBar & keyof BxMeterBarAttributes]?: BxMeterBar[K] } & { [K in keyof BxMeterBar & keyof BxMeterBarAttributes as `attr:${K}`]?: BxMeterBarAttributes[K] } & { [K in keyof BxMeterBar & keyof BxMeterBarAttributes as `prop:${K}`]?: BxMeterBar[K] };
         "bx-metric-card": Omit<BxMetricCard, keyof BxMetricCardAttributes> & { [K in keyof BxMetricCard & keyof BxMetricCardAttributes]?: BxMetricCard[K] } & { [K in keyof BxMetricCard & keyof BxMetricCardAttributes as `attr:${K}`]?: BxMetricCardAttributes[K] } & { [K in keyof BxMetricCard & keyof BxMetricCardAttributes as `prop:${K}`]?: BxMetricCard[K] };
         "bx-modal-dialog": Omit<BxModalDialog, keyof BxModalDialogAttributes> & { [K in keyof BxModalDialog & keyof BxModalDialogAttributes]?: BxModalDialog[K] } & { [K in keyof BxModalDialog & keyof BxModalDialogAttributes as `attr:${K}`]?: BxModalDialogAttributes[K] } & { [K in keyof BxModalDialog & keyof BxModalDialogAttributes as `prop:${K}`]?: BxModalDialog[K] };
+        "bx-multi-step-form": Omit<BxMultiStepForm, keyof BxMultiStepFormAttributes> & { [K in keyof BxMultiStepForm & keyof BxMultiStepFormAttributes]?: BxMultiStepForm[K] } & { [K in keyof BxMultiStepForm & keyof BxMultiStepFormAttributes as `attr:${K}`]?: BxMultiStepFormAttributes[K] } & { [K in keyof BxMultiStepForm & keyof BxMultiStepFormAttributes as `prop:${K}`]?: BxMultiStepForm[K] };
         "bx-multiselect": Omit<BxMultiselect, keyof BxMultiselectAttributes> & { [K in keyof BxMultiselect & keyof BxMultiselectAttributes]?: BxMultiselect[K] } & { [K in keyof BxMultiselect & keyof BxMultiselectAttributes as `attr:${K}`]?: BxMultiselectAttributes[K] } & { [K in keyof BxMultiselect & keyof BxMultiselectAttributes as `prop:${K}`]?: BxMultiselect[K] };
         "bx-no-results-state": Omit<BxNoResultsState, keyof BxNoResultsStateAttributes> & { [K in keyof BxNoResultsState & keyof BxNoResultsStateAttributes]?: BxNoResultsState[K] } & { [K in keyof BxNoResultsState & keyof BxNoResultsStateAttributes as `attr:${K}`]?: BxNoResultsStateAttributes[K] } & { [K in keyof BxNoResultsState & keyof BxNoResultsStateAttributes as `prop:${K}`]?: BxNoResultsState[K] };
         "bx-number-input": Omit<BxNumberInput, keyof BxNumberInputAttributes> & { [K in keyof BxNumberInput & keyof BxNumberInputAttributes]?: BxNumberInput[K] } & { [K in keyof BxNumberInput & keyof BxNumberInputAttributes as `attr:${K}`]?: BxNumberInputAttributes[K] } & { [K in keyof BxNumberInput & keyof BxNumberInputAttributes as `prop:${K}`]?: BxNumberInput[K] };
@@ -13544,20 +16706,34 @@ declare namespace LocalJSX {
         "bx-review-decision": Omit<BxReviewDecision, keyof BxReviewDecisionAttributes> & { [K in keyof BxReviewDecision & keyof BxReviewDecisionAttributes]?: BxReviewDecision[K] } & { [K in keyof BxReviewDecision & keyof BxReviewDecisionAttributes as `attr:${K}`]?: BxReviewDecisionAttributes[K] } & { [K in keyof BxReviewDecision & keyof BxReviewDecisionAttributes as `prop:${K}`]?: BxReviewDecision[K] };
         "bx-scroll-wrapper": Omit<BxScrollWrapper, keyof BxScrollWrapperAttributes> & { [K in keyof BxScrollWrapper & keyof BxScrollWrapperAttributes]?: BxScrollWrapper[K] } & { [K in keyof BxScrollWrapper & keyof BxScrollWrapperAttributes as `attr:${K}`]?: BxScrollWrapperAttributes[K] } & { [K in keyof BxScrollWrapper & keyof BxScrollWrapperAttributes as `prop:${K}`]?: BxScrollWrapper[K] };
         "bx-search-input": Omit<BxSearchInput, keyof BxSearchInputAttributes> & { [K in keyof BxSearchInput & keyof BxSearchInputAttributes]?: BxSearchInput[K] } & { [K in keyof BxSearchInput & keyof BxSearchInputAttributes as `attr:${K}`]?: BxSearchInputAttributes[K] } & { [K in keyof BxSearchInput & keyof BxSearchInputAttributes as `prop:${K}`]?: BxSearchInput[K] };
+        "bx-search-result": Omit<BxSearchResult, keyof BxSearchResultAttributes> & { [K in keyof BxSearchResult & keyof BxSearchResultAttributes]?: BxSearchResult[K] } & { [K in keyof BxSearchResult & keyof BxSearchResultAttributes as `attr:${K}`]?: BxSearchResultAttributes[K] } & { [K in keyof BxSearchResult & keyof BxSearchResultAttributes as `prop:${K}`]?: BxSearchResult[K] };
+        "bx-search-results-page": Omit<BxSearchResultsPage, keyof BxSearchResultsPageAttributes> & { [K in keyof BxSearchResultsPage & keyof BxSearchResultsPageAttributes]?: BxSearchResultsPage[K] } & { [K in keyof BxSearchResultsPage & keyof BxSearchResultsPageAttributes as `attr:${K}`]?: BxSearchResultsPageAttributes[K] } & { [K in keyof BxSearchResultsPage & keyof BxSearchResultsPageAttributes as `prop:${K}`]?: BxSearchResultsPage[K] };
+        "bx-section-landing-card": Omit<BxSectionLandingCard, keyof BxSectionLandingCardAttributes> & { [K in keyof BxSectionLandingCard & keyof BxSectionLandingCardAttributes]?: BxSectionLandingCard[K] } & { [K in keyof BxSectionLandingCard & keyof BxSectionLandingCardAttributes as `attr:${K}`]?: BxSectionLandingCardAttributes[K] } & { [K in keyof BxSectionLandingCard & keyof BxSectionLandingCardAttributes as `prop:${K}`]?: BxSectionLandingCard[K] };
+        "bx-section-landing-group": Omit<BxSectionLandingGroup, keyof BxSectionLandingGroupAttributes> & { [K in keyof BxSectionLandingGroup & keyof BxSectionLandingGroupAttributes]?: BxSectionLandingGroup[K] } & { [K in keyof BxSectionLandingGroup & keyof BxSectionLandingGroupAttributes as `attr:${K}`]?: BxSectionLandingGroupAttributes[K] } & { [K in keyof BxSectionLandingGroup & keyof BxSectionLandingGroupAttributes as `prop:${K}`]?: BxSectionLandingGroup[K] };
+        "bx-section-landing-page": Omit<BxSectionLandingPage, keyof BxSectionLandingPageAttributes> & { [K in keyof BxSectionLandingPage & keyof BxSectionLandingPageAttributes]?: BxSectionLandingPage[K] } & { [K in keyof BxSectionLandingPage & keyof BxSectionLandingPageAttributes as `attr:${K}`]?: BxSectionLandingPageAttributes[K] } & { [K in keyof BxSectionLandingPage & keyof BxSectionLandingPageAttributes as `prop:${K}`]?: BxSectionLandingPage[K] };
         "bx-segmented-control": Omit<BxSegmentedControl, keyof BxSegmentedControlAttributes> & { [K in keyof BxSegmentedControl & keyof BxSegmentedControlAttributes]?: BxSegmentedControl[K] } & { [K in keyof BxSegmentedControl & keyof BxSegmentedControlAttributes as `attr:${K}`]?: BxSegmentedControlAttributes[K] } & { [K in keyof BxSegmentedControl & keyof BxSegmentedControlAttributes as `prop:${K}`]?: BxSegmentedControl[K] };
         "bx-segmented-control-option": Omit<BxSegmentedControlOption, keyof BxSegmentedControlOptionAttributes> & { [K in keyof BxSegmentedControlOption & keyof BxSegmentedControlOptionAttributes]?: BxSegmentedControlOption[K] } & { [K in keyof BxSegmentedControlOption & keyof BxSegmentedControlOptionAttributes as `attr:${K}`]?: BxSegmentedControlOptionAttributes[K] } & { [K in keyof BxSegmentedControlOption & keyof BxSegmentedControlOptionAttributes as `prop:${K}`]?: BxSegmentedControlOption[K] };
         "bx-select": Omit<BxSelect, keyof BxSelectAttributes> & { [K in keyof BxSelect & keyof BxSelectAttributes]?: BxSelect[K] } & { [K in keyof BxSelect & keyof BxSelectAttributes as `attr:${K}`]?: BxSelectAttributes[K] } & { [K in keyof BxSelect & keyof BxSelectAttributes as `prop:${K}`]?: BxSelect[K] };
         "bx-selectable-table": Omit<BxSelectableTable, keyof BxSelectableTableAttributes> & { [K in keyof BxSelectableTable & keyof BxSelectableTableAttributes]?: BxSelectableTable[K] } & { [K in keyof BxSelectableTable & keyof BxSelectableTableAttributes as `attr:${K}`]?: BxSelectableTableAttributes[K] } & { [K in keyof BxSelectableTable & keyof BxSelectableTableAttributes as `prop:${K}`]?: BxSelectableTable[K] };
+        "bx-settings-actions": Omit<BxSettingsActions, keyof BxSettingsActionsAttributes> & { [K in keyof BxSettingsActions & keyof BxSettingsActionsAttributes]?: BxSettingsActions[K] } & { [K in keyof BxSettingsActions & keyof BxSettingsActionsAttributes as `attr:${K}`]?: BxSettingsActionsAttributes[K] } & { [K in keyof BxSettingsActions & keyof BxSettingsActionsAttributes as `prop:${K}`]?: BxSettingsActions[K] };
+        "bx-settings-row": Omit<BxSettingsRow, keyof BxSettingsRowAttributes> & { [K in keyof BxSettingsRow & keyof BxSettingsRowAttributes]?: BxSettingsRow[K] } & { [K in keyof BxSettingsRow & keyof BxSettingsRowAttributes as `attr:${K}`]?: BxSettingsRowAttributes[K] } & { [K in keyof BxSettingsRow & keyof BxSettingsRowAttributes as `prop:${K}`]?: BxSettingsRow[K] };
+        "bx-settings-screen": Omit<BxSettingsScreen, keyof BxSettingsScreenAttributes> & { [K in keyof BxSettingsScreen & keyof BxSettingsScreenAttributes]?: BxSettingsScreen[K] } & { [K in keyof BxSettingsScreen & keyof BxSettingsScreenAttributes as `attr:${K}`]?: BxSettingsScreenAttributes[K] } & { [K in keyof BxSettingsScreen & keyof BxSettingsScreenAttributes as `prop:${K}`]?: BxSettingsScreen[K] };
+        "bx-settings-section": Omit<BxSettingsSection, keyof BxSettingsSectionAttributes> & { [K in keyof BxSettingsSection & keyof BxSettingsSectionAttributes]?: BxSettingsSection[K] } & { [K in keyof BxSettingsSection & keyof BxSettingsSectionAttributes as `attr:${K}`]?: BxSettingsSectionAttributes[K] } & { [K in keyof BxSettingsSection & keyof BxSettingsSectionAttributes as `prop:${K}`]?: BxSettingsSection[K] };
         "bx-side-navigation": Omit<BxSideNavigation, keyof BxSideNavigationAttributes> & { [K in keyof BxSideNavigation & keyof BxSideNavigationAttributes]?: BxSideNavigation[K] } & { [K in keyof BxSideNavigation & keyof BxSideNavigationAttributes as `attr:${K}`]?: BxSideNavigationAttributes[K] } & { [K in keyof BxSideNavigation & keyof BxSideNavigationAttributes as `prop:${K}`]?: BxSideNavigation[K] };
         "bx-skeleton-loader": Omit<BxSkeletonLoader, keyof BxSkeletonLoaderAttributes> & { [K in keyof BxSkeletonLoader & keyof BxSkeletonLoaderAttributes]?: BxSkeletonLoader[K] } & { [K in keyof BxSkeletonLoader & keyof BxSkeletonLoaderAttributes as `attr:${K}`]?: BxSkeletonLoaderAttributes[K] } & { [K in keyof BxSkeletonLoader & keyof BxSkeletonLoaderAttributes as `prop:${K}`]?: BxSkeletonLoader[K] };
         "bx-slider": Omit<BxSlider, keyof BxSliderAttributes> & { [K in keyof BxSlider & keyof BxSliderAttributes]?: BxSlider[K] } & { [K in keyof BxSlider & keyof BxSliderAttributes as `attr:${K}`]?: BxSliderAttributes[K] } & { [K in keyof BxSlider & keyof BxSliderAttributes as `prop:${K}`]?: BxSlider[K] };
         "bx-source-reference-line": Omit<BxSourceReferenceLine, keyof BxSourceReferenceLineAttributes> & { [K in keyof BxSourceReferenceLine & keyof BxSourceReferenceLineAttributes]?: BxSourceReferenceLine[K] } & { [K in keyof BxSourceReferenceLine & keyof BxSourceReferenceLineAttributes as `attr:${K}`]?: BxSourceReferenceLineAttributes[K] } & { [K in keyof BxSourceReferenceLine & keyof BxSourceReferenceLineAttributes as `prop:${K}`]?: BxSourceReferenceLine[K] };
         "bx-spinner": Omit<BxSpinner, keyof BxSpinnerAttributes> & { [K in keyof BxSpinner & keyof BxSpinnerAttributes]?: BxSpinner[K] } & { [K in keyof BxSpinner & keyof BxSpinnerAttributes as `attr:${K}`]?: BxSpinnerAttributes[K] } & { [K in keyof BxSpinner & keyof BxSpinnerAttributes as `prop:${K}`]?: BxSpinner[K] };
         "bx-split-button": Omit<BxSplitButton, keyof BxSplitButtonAttributes> & { [K in keyof BxSplitButton & keyof BxSplitButtonAttributes]?: BxSplitButton[K] } & { [K in keyof BxSplitButton & keyof BxSplitButtonAttributes as `attr:${K}`]?: BxSplitButtonAttributes[K] } & { [K in keyof BxSplitButton & keyof BxSplitButtonAttributes as `prop:${K}`]?: BxSplitButton[K] };
+        "bx-split-panel-screen": Omit<BxSplitPanelScreen, keyof BxSplitPanelScreenAttributes> & { [K in keyof BxSplitPanelScreen & keyof BxSplitPanelScreenAttributes]?: BxSplitPanelScreen[K] } & { [K in keyof BxSplitPanelScreen & keyof BxSplitPanelScreenAttributes as `attr:${K}`]?: BxSplitPanelScreenAttributes[K] } & { [K in keyof BxSplitPanelScreen & keyof BxSplitPanelScreenAttributes as `prop:${K}`]?: BxSplitPanelScreen[K] };
+        "bx-split-panel-trigger": Omit<BxSplitPanelTrigger, keyof BxSplitPanelTriggerAttributes> & { [K in keyof BxSplitPanelTrigger & keyof BxSplitPanelTriggerAttributes]?: BxSplitPanelTrigger[K] } & { [K in keyof BxSplitPanelTrigger & keyof BxSplitPanelTriggerAttributes as `attr:${K}`]?: BxSplitPanelTriggerAttributes[K] } & { [K in keyof BxSplitPanelTrigger & keyof BxSplitPanelTriggerAttributes as `prop:${K}`]?: BxSplitPanelTrigger[K] };
         "bx-stat-block": Omit<BxStatBlock, keyof BxStatBlockAttributes> & { [K in keyof BxStatBlock & keyof BxStatBlockAttributes]?: BxStatBlock[K] } & { [K in keyof BxStatBlock & keyof BxStatBlockAttributes as `attr:${K}`]?: BxStatBlockAttributes[K] } & { [K in keyof BxStatBlock & keyof BxStatBlockAttributes as `prop:${K}`]?: BxStatBlock[K] };
         "bx-status-card": Omit<BxStatusCard, keyof BxStatusCardAttributes> & { [K in keyof BxStatusCard & keyof BxStatusCardAttributes]?: BxStatusCard[K] } & { [K in keyof BxStatusCard & keyof BxStatusCardAttributes as `attr:${K}`]?: BxStatusCardAttributes[K] } & { [K in keyof BxStatusCard & keyof BxStatusCardAttributes as `prop:${K}`]?: BxStatusCard[K] };
         "bx-status-dot": Omit<BxStatusDot, keyof BxStatusDotAttributes> & { [K in keyof BxStatusDot & keyof BxStatusDotAttributes]?: BxStatusDot[K] } & { [K in keyof BxStatusDot & keyof BxStatusDotAttributes as `attr:${K}`]?: BxStatusDotAttributes[K] } & { [K in keyof BxStatusDot & keyof BxStatusDotAttributes as `prop:${K}`]?: BxStatusDot[K] };
         "bx-status-indicator": Omit<BxStatusIndicator, keyof BxStatusIndicatorAttributes> & { [K in keyof BxStatusIndicator & keyof BxStatusIndicatorAttributes]?: BxStatusIndicator[K] } & { [K in keyof BxStatusIndicator & keyof BxStatusIndicatorAttributes as `attr:${K}`]?: BxStatusIndicatorAttributes[K] } & { [K in keyof BxStatusIndicator & keyof BxStatusIndicatorAttributes as `prop:${K}`]?: BxStatusIndicator[K] };
+        "bx-status-notice": Omit<BxStatusNotice, keyof BxStatusNoticeAttributes> & { [K in keyof BxStatusNotice & keyof BxStatusNoticeAttributes]?: BxStatusNotice[K] } & { [K in keyof BxStatusNotice & keyof BxStatusNoticeAttributes as `attr:${K}`]?: BxStatusNoticeAttributes[K] } & { [K in keyof BxStatusNotice & keyof BxStatusNoticeAttributes as `prop:${K}`]?: BxStatusNotice[K] };
+        "bx-status-page": Omit<BxStatusPage, keyof BxStatusPageAttributes> & { [K in keyof BxStatusPage & keyof BxStatusPageAttributes]?: BxStatusPage[K] } & { [K in keyof BxStatusPage & keyof BxStatusPageAttributes as `attr:${K}`]?: BxStatusPageAttributes[K] } & { [K in keyof BxStatusPage & keyof BxStatusPageAttributes as `prop:${K}`]?: BxStatusPage[K] };
+        "bx-status-service": Omit<BxStatusService, keyof BxStatusServiceAttributes> & { [K in keyof BxStatusService & keyof BxStatusServiceAttributes]?: BxStatusService[K] } & { [K in keyof BxStatusService & keyof BxStatusServiceAttributes as `attr:${K}`]?: BxStatusServiceAttributes[K] } & { [K in keyof BxStatusService & keyof BxStatusServiceAttributes as `prop:${K}`]?: BxStatusService[K] };
         "bx-stepper": Omit<BxStepper, keyof BxStepperAttributes> & { [K in keyof BxStepper & keyof BxStepperAttributes]?: BxStepper[K] } & { [K in keyof BxStepper & keyof BxStepperAttributes as `attr:${K}`]?: BxStepperAttributes[K] } & { [K in keyof BxStepper & keyof BxStepperAttributes as `prop:${K}`]?: BxStepper[K] };
         "bx-stepper-step": Omit<BxStepperStep, keyof BxStepperStepAttributes> & { [K in keyof BxStepperStep & keyof BxStepperStepAttributes]?: BxStepperStep[K] } & { [K in keyof BxStepperStep & keyof BxStepperStepAttributes as `attr:${K}`]?: BxStepperStepAttributes[K] } & { [K in keyof BxStepperStep & keyof BxStepperStepAttributes as `prop:${K}`]?: BxStepperStep[K] };
         "bx-success-callout": Omit<BxSuccessCallout, keyof BxSuccessCalloutAttributes> & { [K in keyof BxSuccessCallout & keyof BxSuccessCalloutAttributes]?: BxSuccessCallout[K] } & { [K in keyof BxSuccessCallout & keyof BxSuccessCalloutAttributes as `attr:${K}`]?: BxSuccessCalloutAttributes[K] } & { [K in keyof BxSuccessCallout & keyof BxSuccessCalloutAttributes as `prop:${K}`]?: BxSuccessCallout[K] };
@@ -13584,6 +16760,21 @@ declare module "@stencil/core" {
     export namespace JSX {
         interface IntrinsicElements {
             /**
+             * An access explainer page tells a reader who can use a system, what each level allows, and how to ask for access. The
+             * eyebrow, the title, the summary, and the date the rules were last reviewed are attributes. The sections are
+             * `bx-access-explainer-section` tags between the tags: the page draws each one with its heading, and builds the "On this
+             * page" list from their headings when `show-contents` is set. The breadcrumb and the Request access button have their
+             * own slots. The title is the `h1` of the page unless `heading-level` says otherwise, and the section headings are one
+             * level below it. The page does not draw the frame of the portal. Put it in a `bx-app-shell`.
+             */
+            "bx-access-explainer-page": LocalJSX.IntrinsicElements["bx-access-explainer-page"] & JSXBase.HTMLAttributes<HTMLBxAccessExplainerPageElement>;
+            /**
+             * One section of a `bx-access-explainer-page`. It draws nothing itself: the page draws it with its heading. The
+             * heading is the `heading` attribute, and the body is the content between the tags: a table, a list, notices, or text.
+             * The body keeps to the reading measure. Set `wide` for a body that needs the full width of the column, such as a table.
+             */
+            "bx-access-explainer-section": LocalJSX.IntrinsicElements["bx-access-explainer-section"] & JSXBase.HTMLAttributes<HTMLBxAccessExplainerSectionElement>;
+            /**
              * An accordion is a stack of `bx-accordion-item` sections that each open to show content.
              * @fires bx-toggle - An item opened or closed. Bubbles from the item. `detail.open` is the new state.
              */
@@ -13593,6 +16784,22 @@ declare module "@stencil/core" {
              * @fires bx-toggle - The section opened or closed. `detail.open` is the new state.
              */
             "bx-accordion-item": LocalJSX.IntrinsicElements["bx-accordion-item"] & JSXBase.HTMLAttributes<HTMLBxAccordionItemElement>;
+            /**
+             * An approval flow shows a request moving from submission through review to a decision, with its status, who acts
+             * next, and by when. The element owns the state of the request: `state` sets the status pill, the marker of each stage,
+             * the next-step panel, and the actions of the requester. The stages are `bx-approval-stage` tags between the tags, with
+             * the stage name and the detail line as attributes. The request number, the next step, and the activity heading are
+             * attributes, and the activity list is the `events` property: [{ date, text }]. The content between the tags is a
+             * summary beside the flow, such as the request details.
+             * The element changes its own state when the requester acts, asks for confirmation before it withdraws a request,
+             * announces the new state in a polite status region, and tells the page what happened with events.
+             */
+            "bx-approval-flow": LocalJSX.IntrinsicElements["bx-approval-flow"] & JSXBase.HTMLAttributes<HTMLBxApprovalFlowElement>;
+            /**
+             * One stage of a `bx-approval-flow`. It draws nothing itself: the flow draws it in the tracker, with the marker that
+             * the state of the flow gives it. The flow has 4 stages in this order: Request, Review, Decision, and Notification.
+             */
+            "bx-approval-stage": LocalJSX.IntrinsicElements["bx-approval-stage"] & JSXBase.HTMLAttributes<HTMLBxApprovalStageElement>;
             /**
              * A back link returns to the parent page. The text is "Back to" and the `parent` attribute, so the link names where
              * it goes.
@@ -13672,6 +16879,36 @@ declare module "@stencil/core" {
              * is the `limit` attribute, or else the `maxlength` of the field.
              */
             "bx-character-count": LocalJSX.IntrinsicElements["bx-character-count"] & JSXBase.HTMLAttributes<HTMLBxCharacterCountElement>;
+            /**
+             * A chart page shows several charts of one subject under shared filters. The eyebrow, the title, and the lead text
+             * are attributes. The filters are the content of the `filters` slot, normally two or three `bx-select` tags. The
+             * `statement` says which period and scope the charts show, and the page announces it when it changes. The charts are
+             * `bx-chart-page-item` tags between the tags, each holding one `bx-chart-card`.
+             */
+            "bx-chart-page": LocalJSX.IntrinsicElements["bx-chart-page"] & JSXBase.HTMLAttributes<HTMLBxChartPageElement>;
+            /**
+             * One chart of a chart page. It holds one `bx-chart-card`. With `wide`, the chart spans every column from the wide range up.
+             */
+            "bx-chart-page-item": LocalJSX.IntrinsicElements["bx-chart-page-item"] & JSXBase.HTMLAttributes<HTMLBxChartPageItemElement>;
+            /**
+             * Check your answers shows every answer the reader gave, grouped in sections, with a way to change each one before the
+             * reader submits. The sections are `bx-check-your-answers-section` tags between the tags, and each section holds
+             * `bx-check-your-answers-row` tags. The tag draws the heading, the Back button, the declaration with its error, and the
+             * Submit button. It owns the declaration: Submit without the box selected shows the error and fires nothing, and
+             * `bx-submit` fires only when the reader may submit.
+             */
+            "bx-check-your-answers": LocalJSX.IntrinsicElements["bx-check-your-answers"] & JSXBase.HTMLAttributes<HTMLBxCheckYourAnswersElement>;
+            /**
+             * One question and its answer in a `bx-check-your-answers-section`. It draws nothing itself: the section draws it. The
+             * `label` is the question in 1 to 4 words, the `value` is the answer in the words the reader chose, and the `name` names
+             * the field that holds the answer, so the page can open it. An empty `value` shows "Not provided" and an Add link.
+             */
+            "bx-check-your-answers-row": LocalJSX.IntrinsicElements["bx-check-your-answers-row"] & JSXBase.HTMLAttributes<HTMLBxCheckYourAnswersRowElement>;
+            /**
+             * One group of answers in `bx-check-your-answers`, such as the answers of one step. It holds a heading and the
+             * `bx-check-your-answers-row` tags between the tags, and draws them as a list of terms and answers.
+             */
+            "bx-check-your-answers-section": LocalJSX.IntrinsicElements["bx-check-your-answers-section"] & JSXBase.HTMLAttributes<HTMLBxCheckYourAnswersSectionElement>;
             /**
              * One option that is turned on or off, with its label to the right and an optional hint under the label. It submits
              * its value when it is checked.
@@ -13753,6 +16990,30 @@ declare module "@stencil/core" {
              * the words for what it counts are attributes. The `tone` attribute is `neutral`, `brand`, or `error`.
              */
             "bx-count-pill": LocalJSX.IntrinsicElements["bx-count-pill"] & JSXBase.HTMLAttributes<HTMLBxCountPillElement>;
+            /**
+             * A create resource flow takes the reader from the primary button of a list, through a form, to the new item in the
+             * list. The list is the content between the tags, normally a `bx-data-table`. The tag draws the page header with the
+             * create button, the count line, and the form. The form opens in a modal dialog (`form="modal"`, for 3 fields or fewer)
+             * or in its own page that replaces the list (`form="page"`). The element owns which of the two views shows, opens and
+             * closes the form, moves focus to the form and back to the create button, and tells the page what the reader did. The
+             * fields are the content of the `fields` slot. The page checks the answers when `bx-submit` fires, sets the errors on
+             * its fields and in the `errors` slot, and on success updates the list and calls `close()`.
+             */
+            "bx-create-resource-flow": LocalJSX.IntrinsicElements["bx-create-resource-flow"] & JSXBase.HTMLAttributes<HTMLBxCreateResourceFlowElement>;
+            /**
+             * A dashboard shows the state of a service in one screen: a page header with its controls, a strip of key figures, and
+             * a grid of cards. The title and the eyebrow are attributes. The cards are `bx-dashboard-card` tags between the tags.
+             * The controls (such as a period filter) are the content of the `controls` slot, and the key figures are the content of
+             * the `kpi` slot, normally a `bx-kpi-strip`.
+             */
+            "bx-dashboard": LocalJSX.IntrinsicElements["bx-dashboard"] & JSXBase.HTMLAttributes<HTMLBxDashboardElement>;
+            /**
+             * One card of a dashboard. It holds a title, a line that says how fresh the data is and where it comes from, the one
+             * message of the card (the conclusion to take from it), the body, and an optional link to the full report. The body is
+             * the content between the tags: a table, bars, stat blocks, or a chart. The `span` says how many of the 12 columns the
+             * card takes from the default range up.
+             */
+            "bx-dashboard-card": LocalJSX.IntrinsicElements["bx-dashboard-card"] & JSXBase.HTMLAttributes<HTMLBxDashboardCardElement>;
             /**
              * A data table shows rows of records in sortable columns, with optional row selection and bulk actions.
              * `columns` is an array of `{ key, label, sortable, align: 'start' | 'end', numeric, width, render }`. `render` is an
@@ -13845,6 +17106,19 @@ declare module "@stencil/core" {
              */
             "bx-error-callout": LocalJSX.IntrinsicElements["bx-error-callout"] & JSXBase.HTMLAttributes<HTMLBxErrorCalloutElement>;
             /**
+             * An error page tells the user what went wrong at the level of a whole page and where to go next. The code, the title,
+             * the reference code, and the time are attributes. The explanation is the content between the tags. The button and the
+             * link that lead on are the content of the `actions` slot. The help block is drawn from `help-heading`, `help-text`,
+             * and the `bx-error-page-help-item` tags between the tags. The title is the `h1` of the page unless `heading-level`
+             * says otherwise. The page does not draw the frame of the portal. Put it in a `bx-app-shell`.
+             */
+            "bx-error-page": LocalJSX.IntrinsicElements["bx-error-page"] & JSXBase.HTMLAttributes<HTMLBxErrorPageElement>;
+            /**
+             * One way to get help on a `bx-error-page`. It draws nothing itself: the page draws it as a list item, with its icon
+             * and its content. The content is text or a link.
+             */
+            "bx-error-page-help-item": LocalJSX.IntrinsicElements["bx-error-page-help-item"] & JSXBase.HTMLAttributes<HTMLBxErrorPageHelpItemElement>;
+            /**
              * An error state tells the user that content failed to load, whether their data is safe, and how to try again or get
              * help. The title, the reference code, and the time are attributes. The text is the content between the tags. The tag
              * draws the Try again button and the Check service status link. A `region` error is announced as an alert. A `page`
@@ -13934,6 +17208,21 @@ declare module "@stencil/core" {
              * holds several controls, such as checkboxes, under one question: it becomes a group named by the label.
              */
             "bx-form-field": LocalJSX.IntrinsicElements["bx-form-field"] & JSXBase.HTMLAttributes<HTMLBxFormFieldElement>;
+            /**
+             * A form page is the layout of a page that holds one form or one step of a form: a navigation line, an error summary,
+             * the heading group (eyebrow, progress, heading, and lead), the fields, the actions, and an optional aside. The eyebrow,
+             * heading, and lead are attributes. The fields are the content between the tags. The `form` element is the page's own:
+             * put the tag inside `<form novalidate>`, and the fields and the submit button between the tags join that form, so the
+             * browser submits it and the page validates on its `submit` event. Put the form in the main region of the page, for
+             * example inside a `bx-app-shell`.
+             */
+            "bx-form-page": LocalJSX.IntrinsicElements["bx-form-page"] & JSXBase.HTMLAttributes<HTMLBxFormPageElement>;
+            /**
+             * One step of a `bx-multi-step-form`. It holds the fields of the step between the tags and draws nothing itself: the form
+             * draws the current step. A step asks 1 question or a few related questions, at most 5 fields. The `heading` is the
+             * question or the short noun phrase that names the step.
+             */
+            "bx-form-step": LocalJSX.IntrinsicElements["bx-form-step"] & JSXBase.HTMLAttributes<HTMLBxFormStepElement>;
             /**
              * A freshness banner states when the data on a page was last updated, and warns the user when the data is later than
              * expected. The time, the interval, and the detail are attributes. The action, such as a Refresh now button or a link
@@ -14050,6 +17339,28 @@ declare module "@stencil/core" {
              */
             "bx-link-list-item": LocalJSX.IntrinsicElements["bx-link-list-item"] & JSXBase.HTMLAttributes<HTMLBxLinkListItemElement>;
             /**
+             * A list and a detail side by side: a list of records on one side and the selected record on the other. Below the wide
+             * range only one of them shows, and a back button returns from the detail to the list. The records are
+             * `bx-list-and-detail-item` tags between the tags. The detail of the selected record is the content of the default slot,
+             * the status next to its title is the `status` slot, and its actions are the `actions` slot. The consumer puts in the
+             * detail of the record that `selected` names, and changes it when `bx-select` fires.
+             */
+            "bx-list-and-detail": LocalJSX.IntrinsicElements["bx-list-and-detail"] & JSXBase.HTMLAttributes<HTMLBxListAndDetailElement>;
+            /**
+             * One record of a `bx-list-and-detail`. It draws nothing itself: the layout draws it as an option of the list. The
+             * `value` names the record, the `heading` is its title, and the `meta` is one line of facts. The content between the
+             * tags goes at the end of the option, normally a status pill.
+             */
+            "bx-list-and-detail-item": LocalJSX.IntrinsicElements["bx-list-and-detail-item"] & JSXBase.HTMLAttributes<HTMLBxListAndDetailItemElement>;
+            /**
+             * A list page shows a set of records the reader can filter, sort, and page through: a page header with the title and the
+             * count, the actions of the page, a row of filters, a live count line, and the results. The eyebrow, the title, and the
+             * total are attributes. The actions, the filters, and the results are the content of the slots. The page changes the
+             * content of the slots when the reader filters: the results are a `bx-data-table`, and the `empty` slot takes the place of
+             * the results when there is nothing to show. A region with nothing in it is not drawn.
+             */
+            "bx-list-page": LocalJSX.IntrinsicElements["bx-list-page"] & JSXBase.HTMLAttributes<HTMLBxListPageElement>;
+            /**
              * Announces short messages to screen readers through two visually hidden live regions. Place one on the page, near the
              * end of the body, or call the `announce` function of `live-region-announcer.helpers` and the first call places it.
              * @fires bx-announce - When a message is written to a region. `detail.message` and `detail.politeness`.
@@ -14086,6 +17397,16 @@ declare module "@stencil/core" {
              * @fires bx-close - When the dialog has closed. `detail.reason` is `escape`, `close-button`, `backdrop`, or `method`.
              */
             "bx-modal-dialog": LocalJSX.IntrinsicElements["bx-modal-dialog"] & JSXBase.HTMLAttributes<HTMLBxModalDialogElement>;
+            /**
+             * A multi-step form splits a long request into short steps with a visible position, a way back, and a final review. The
+             * steps are `bx-form-step` tags between the tags, and each holds the fields of one step. The tag owns the position: it
+             * shows the current step with its Back button, the step indicator, the progress bar, and the Continue button, and it
+             * moves between the steps, the review page, and the saved page. The page keeps the answers and checks them: it listens
+             * for `bx-continue`, shows errors with the `errors` property, and cancels the event to stay on the step. The review page
+             * is a `bx-check-your-answers` in the `review` slot. The `view` says which page shows: `step`, `review`, `saved`, or
+             * `done`.
+             */
+            "bx-multi-step-form": LocalJSX.IntrinsicElements["bx-multi-step-form"] & JSXBase.HTMLAttributes<HTMLBxMultiStepFormElement>;
             /**
              * A combobox that chooses several options. The chosen options show as removable tags inside the field. The list stays
              * open while the user chooses, and each option shows a check box. The control submits one entry for each chosen value
@@ -14222,6 +17543,44 @@ declare module "@stencil/core" {
              */
             "bx-search-input": LocalJSX.IntrinsicElements["bx-search-input"] & JSXBase.HTMLAttributes<HTMLBxSearchInputElement>;
             /**
+             * One result of a `bx-search-results-page`. It draws nothing itself: the page draws it as a list item, with its type
+             * as a tag, its title as a link, its path, and its snippet. The page marks the words of its query in the title and the
+             * snippet.
+             */
+            "bx-search-result": LocalJSX.IntrinsicElements["bx-search-result"] & JSXBase.HTMLAttributes<HTMLBxSearchResultElement>;
+            /**
+             * The search results page shows the content that matches a query as a list of titled links with snippets, and lets the
+             * reader narrow the list by type. The eyebrow, the title, the label of the search field, the count line, and the
+             * selected type are attributes. The results are `bx-search-result` tags between the tags. The page owns the text in the
+             * search field and the type filter, and tells the page that holds it what the reader did with events. It marks the
+             * words of `query` in each title and snippet. The `types` property lists the filter options: [{ value, label }]. The
+             * filter is a select below the wide range and a radio group from it. The count is a polite status region. The title is
+             * the `h1` of the page unless `heading-level` says otherwise, and each result title is one level below it.
+             */
+            "bx-search-results-page": LocalJSX.IntrinsicElements["bx-search-results-page"] & JSXBase.HTMLAttributes<HTMLBxSearchResultsPageElement>;
+            /**
+             * One page of the section, as a card of a `bx-section-landing-page`. It draws nothing itself: the page draws it. The
+             * `heading` is the title of the linked page, the `href` is its address, the `description` is one sentence about it,
+             * and the `meta` is the line at the bottom, such as the number of pages inside.
+             */
+            "bx-section-landing-card": LocalJSX.IntrinsicElements["bx-section-landing-card"] & JSXBase.HTMLAttributes<HTMLBxSectionLandingCardElement>;
+            /**
+             * A set of cards under one heading, inside a `bx-section-landing-page`. The cards are `bx-section-landing-card` tags
+             * between the tags. It draws nothing itself: the page draws the group.
+             */
+            "bx-section-landing-group": LocalJSX.IntrinsicElements["bx-section-landing-group"] & JSXBase.HTMLAttributes<HTMLBxSectionLandingGroupElement>;
+            /**
+             * A section landing page introduces one section of a service and links to each of its pages from a grid of cards. The
+             * eyebrow, the section name, and the intro are attributes. The pages are `bx-section-landing-card` tags between the
+             * tags. For a section of 7 to 12 pages, put the cards inside `bx-section-landing-group` tags, one for each set. The
+             * cards and the groups can also be set with the `cards` property, `[{ heading, href, meta, description }]`, or the
+             * `groups` property, `[{ heading, cards }]`. The breadcrumb and the closing sentence are named slots. The `label`
+             * names the list of cards of a flat page for assistive technology. A region with no content is not drawn. The section name is the `h1` of the page, counted from `heading-level`. A group heading is the
+             * next level. A card title is the level after the group heading in a grouped page, and the next level after the page
+             * heading in a flat page.
+             */
+            "bx-section-landing-page": LocalJSX.IntrinsicElements["bx-section-landing-page"] & JSXBase.HTMLAttributes<HTMLBxSectionLandingPageElement>;
+            /**
              * A set of mutually exclusive options shown as joined segments, for switching a view or a mode, such as List, Board, and
              * Calendar. Put one `bx-segmented-control-option` inside it for each option, or set `options`. Follows the Radio Group
              * pattern of the WAI-ARIA Authoring Practices: the arrow keys move focus and choose the option.
@@ -14254,6 +17613,32 @@ declare module "@stencil/core" {
              * @fires bx-sort - The user changed the sort. `detail.key` and `detail.direction`.
              */
             "bx-selectable-table": LocalJSX.IntrinsicElements["bx-selectable-table"] & JSXBase.HTMLAttributes<HTMLBxSelectableTableElement>;
+            /**
+             * The actions row at the end of a settings form: the Save and Cancel buttons, and a status line that says whether the
+             * form has unsaved changes or was saved. The buttons are the content between the tags. The status is an attribute and
+             * is announced politely.
+             */
+            "bx-settings-actions": LocalJSX.IntrinsicElements["bx-settings-actions"] & JSXBase.HTMLAttributes<HTMLBxSettingsActionsElement>;
+            /**
+             * A setting with a title, a description, and an action at its end, such as "Archive this project" with its button. The
+             * title and the description are attributes. The action is the content between the tags.
+             */
+            "bx-settings-row": LocalJSX.IntrinsicElements["bx-settings-row"] & JSXBase.HTMLAttributes<HTMLBxSettingsRowElement>;
+            /**
+             * A settings screen groups the settings of one subject into sections, with a navigation of the sections beside them.
+             * The sections are `bx-settings-section` tags between the tags. The navigation is made from them: each section adds one
+             * link, with its `heading` as the label and its `icon`. Choosing a link scrolls to the section and moves focus to its
+             * heading. `group` names the section that is current.
+             */
+            "bx-settings-screen": LocalJSX.IntrinsicElements["bx-settings-screen"] & JSXBase.HTMLAttributes<HTMLBxSettingsScreenElement>;
+            /**
+             * One section of a settings screen: a heading, a description, and the settings. The content between the tags is the
+             * settings: `bx-switch` tags (each saves at once), `bx-settings-row` tags (a setting with an action), or a `form` with
+             * its fields and a `bx-settings-actions` row at the end. The `name` is the id that the navigation links to. The
+             * `status` is a message announced politely, such as the result of a switch. An `irreversible` section marks the actions
+             * that cannot be undone with a warning border and a warning heading.
+             */
+            "bx-settings-section": LocalJSX.IntrinsicElements["bx-settings-section"] & JSXBase.HTMLAttributes<HTMLBxSettingsSectionElement>;
             /**
              * The links for the pages of one section of an application. At the wide range it is a list of fixed width, or a rail
              * of icons when `collapsed` is set. Below the wide range it is one button, "In this section", that opens the list.
@@ -14291,6 +17676,23 @@ declare module "@stencil/core" {
              */
             "bx-split-button": LocalJSX.IntrinsicElements["bx-split-button"] & JSXBase.HTMLAttributes<HTMLBxSplitButtonElement>;
             /**
+             * A split panel screen shows a panel beside the main content, so a reader works in the main content while the panel
+             * stays in view. The main content is the content between the tags, normally a table. The panel body is the content of
+             * the `panel` slot, and the panel title is the `panel-heading` attribute. The reader resizes the panel with the divider,
+             * by dragging it or with the keyboard, between 20 and 50 percent of the width. Below the wide range the panel replaces
+             * the main content, and a back button returns to it. The consumer opens the panel by setting `open` and `panel-heading`
+             * when the reader chooses a record, and puts `aria-expanded` on the control that opened it. When the panel closes,
+             * focus returns to the control the reader last used in the main content.
+             */
+            "bx-split-panel-screen": LocalJSX.IntrinsicElements["bx-split-panel-screen"] & JSXBase.HTMLAttributes<HTMLBxSplitPanelScreenElement>;
+            /**
+             * The control in the main content of a split panel screen that opens the panel, such as a project name in a table. It
+             * draws a button that looks like a link. Set `expanded` while the panel shows this record: the button then has
+             * `aria-expanded="true"`, a bar at its start edge, and a heavier weight. The `action` is spoken after the name, such as
+             * "Show details", and is not drawn.
+             */
+            "bx-split-panel-trigger": LocalJSX.IntrinsicElements["bx-split-panel-trigger"] & JSXBase.HTMLAttributes<HTMLBxSplitPanelTriggerElement>;
+            /**
              * A stat block shows one number with its label, and optionally its change and what the change is compared with. The
              * label, value, unit, change, and context are attributes. The direction says where the figure went. The sentiment says
              * whether that is good or bad. With `href`, the label is a link that covers the whole block.
@@ -14311,6 +17713,27 @@ declare module "@stencil/core" {
              * politely and pulses the glyph once.
              */
             "bx-status-indicator": LocalJSX.IntrinsicElements["bx-status-indicator"] & JSXBase.HTMLAttributes<HTMLBxStatusIndicatorElement>;
+            /**
+             * One notice of a `bx-status-page`: an active incident or a planned maintenance. It draws nothing itself: the page draws
+             * it in the section that its `kind` names. The `stage` is the word in the status pill, such as `Monitoring`. The `when`
+             * is the start time of an incident, or the time window of a maintenance, and `datetime` is its machine readable form.
+             */
+            "bx-status-notice": LocalJSX.IntrinsicElements["bx-status-notice"] & JSXBase.HTMLAttributes<HTMLBxStatusNoticeElement>;
+            /**
+             * A status page is a public page for a service. It shows the overall status, the active incidents, the planned
+             * maintenance, the status of each service, and a history of the past 90 days. The overall status is computed from the
+             * `bx-status-service` tags: the most severe state of any service wins. The services are `bx-status-service` tags
+             * between the tags, and the incidents and the maintenance are `bx-status-notice` tags. The page sorts the notices
+             * into the two sections. The title is the `h1` of the page unless `heading-level` says otherwise. The sections are one
+             * level below it, and the notices two levels below it. The page does not draw the frame of the portal. Put it in a
+             * `bx-app-shell`.
+             */
+            "bx-status-page": LocalJSX.IntrinsicElements["bx-status-page"] & JSXBase.HTMLAttributes<HTMLBxStatusPageElement>;
+            /**
+             * One service of a `bx-status-page`. It draws nothing itself: the page draws it as a list item with a status pill, and
+             * uses its state to compute the overall status. The state is `Operational`, `Degraded`, `Outage`, or `Maintenance`.
+             */
+            "bx-status-service": LocalJSX.IntrinsicElements["bx-status-service"] & JSXBase.HTMLAttributes<HTMLBxStatusServiceElement>;
             /**
              * A stepper shows the steps of a process and where the user is. Each step is a `bx-stepper-step` between the tags. The
              * `current` attribute is the position of the current step: the steps before it are completed and the steps after it
