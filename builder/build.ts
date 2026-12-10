@@ -18,6 +18,9 @@ import { codeColorsCss, surfaceTokenOf } from './builders/palette/code-colors.ts
 import { buildTokens } from './builders/tokens/build-tokens.ts';
 import { bandImageRule } from './builders/values/band-image.ts';
 import { INFO_SCALE_SHEET, infoScaleSheet } from './builders/values/scale-alias.ts';
+import { ICON_SHEET, iconSheet, readIconStyle } from './builders/icons/icon-sheet.ts';
+import { ICON_PATHS } from '../src/shared/icon-paths.ts';
+import { FONTS_FOLDER, fontFamiliesOf, writeFonts } from './builders/fonts/font-files.ts';
 import { buildValues, paletteModule, valuesModule } from './builders/values/build-values.ts';
 import { generateTokens } from './lib/engines/index.ts';
 import { registryOf } from './lib/engines/registry.ts';
@@ -101,8 +104,9 @@ async function main(): Promise<void> {
   const inNames = (text: string): string => renamed(text, config.prefix, families);
   const elements = (await transform(elementsSheet({ prefix: config.prefix, tokens: css, base: inNames(sheets.base), items: [...sheets.items.map(inNames), infoScale] }), { loader: 'css', minify: true })).code;
   const emails = layoutTemplates(readEmailTemplates(path.join(SOURCE, 'email', 'templates')), values.band.count);
-  writeAll(GENERATED, new Map([['tokens.css', css], ['elements.css', elements], ['custom-media.css', outputs.customMedia], ['tokens.mjs', outputs.mjs], ['tokens.d.mts', outputs.dts], ['values.ts', valuesModule(values)], ['palette-shadow.css', palette.shadowCss], [INFO_SCALE_SHEET, infoScale], ['palette.ts', paletteModule(palette.offered)], ['email-templates.ts', emailTemplatesModule(emails)]]));
+  writeAll(GENERATED, new Map([['tokens.css', css], ['elements.css', elements], ['custom-media.css', outputs.customMedia], ['tokens.mjs', outputs.mjs], ['tokens.d.mts', outputs.dts], ['values.ts', valuesModule(values)], ['palette-shadow.css', palette.shadowCss], [INFO_SCALE_SHEET, infoScale], [ICON_SHEET, iconSheet(config.prefix, Object.entries(ICON_PATHS), readIconStyle(outputs.light))], ['palette.ts', paletteModule(palette.offered)], ['email-templates.ts', emailTemplatesModule(emails)]]));
   writeAll(WORK, new Map([['email/index.d.ts', emailModuleTypes(emails)]]));
+  writeFonts(fontFamiliesOf(tokens.data), path.join(STOCK_FOLDER, 'fonts'), path.join(WORK, FONTS_FOLDER));
   prepareSource(config.prefix, families, values.brand);
   for (const line of tokens.report) console.log(line);
 }
