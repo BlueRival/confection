@@ -1,0 +1,41 @@
+/* Implements components/icon-button/spec.md, spec version 0.1.0. The button uses the button classes
+   (bx-button, bx-button--icon-only); this file styles the toggle state and the icon size. */
+@layer bx.elements {
+  .bx-icon-button {
+    flex: none;
+  }
+
+  /* A toggle in the pressed state shows a filled surface and a 2 px border, so the state is not color alone. */
+  .bx-icon-button[aria-pressed="true"]:not([aria-disabled="true"]) {
+    border-color: var(--bx-color-state-selected-border);
+    background: var(--bx-color-state-selected);
+    box-shadow: inset 0 0 0 var(--bx-border-width-thin) var(--bx-color-state-selected-border);
+    color: var(--bx-color-text-primary);
+  }
+
+  .bx-icon-button[aria-pressed="true"]:not([aria-disabled="true"]):hover {
+    background: color-mix(in srgb, var(--bx-color-state-selected-border) calc(var(--bx-opacity-state-selected) * 100%), var(--bx-color-state-selected));
+  }
+
+  .bx-icon-button[aria-pressed="true"]:not([aria-disabled="true"]):active {
+    background: color-mix(in srgb, var(--bx-color-state-selected-border) calc(var(--bx-opacity-state-pressed) * 200%), var(--bx-color-state-selected));
+  }
+
+  .bx-icon-button__icon--lg {
+    inline-size: 1.5em;
+    block-size: 1.5em;
+  }
+
+  /* A disabled toggle that is on keeps the heavier border, in the disabled border color. */
+  .bx-icon-button[aria-disabled="true"][aria-pressed="true"] {
+    box-shadow: inset 0 0 0 var(--bx-border-width-thin) var(--bx-color-control-border-disabled);
+  }
+
+  @media (forced-colors: active) {
+    .bx-icon-button[aria-pressed="true"]:not([aria-disabled="true"]) {
+      border-color: Highlight;
+      background: Highlight;
+      color: HighlightText;
+    }
+  }
+}

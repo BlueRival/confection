@@ -10,19 +10,25 @@ import { IconName } from "./shared/icon-paths";
 import { DateDisabled } from "./components/inputs/calendar/calendar.types";
 import { CheckboxGroupOption } from "./components/inputs/checkbox-group/checkbox-group.types";
 import { ComboEntry, ComboFilter } from "./components/inputs/combobox/combobox.types";
+import { ErrorCalloutEntry } from "./components/callouts/error-callout/error-callout.types";
 import { AppliedFilter } from "./components/inputs/filtering-and-search/filtering-and-search.types";
 import { RadioOption } from "./components/inputs/radio-group/radio-group";
 import { ReviewCheck } from "./components/inputs/review-decision/review-decision.types";
+import { SegmentOption } from "./components/actions/segmented-control/segmented-control.types";
 import { SelectItem } from "./components/inputs/select/select.types";
+import { MenuItem } from "./components/actions/split-button/split-button.types";
 export { ButtonSize, ButtonType, ButtonVariant } from "./components/actions/button/button";
 export { IconName } from "./shared/icon-paths";
 export { DateDisabled } from "./components/inputs/calendar/calendar.types";
 export { CheckboxGroupOption } from "./components/inputs/checkbox-group/checkbox-group.types";
 export { ComboEntry, ComboFilter } from "./components/inputs/combobox/combobox.types";
+export { ErrorCalloutEntry } from "./components/callouts/error-callout/error-callout.types";
 export { AppliedFilter } from "./components/inputs/filtering-and-search/filtering-and-search.types";
 export { RadioOption } from "./components/inputs/radio-group/radio-group";
 export { ReviewCheck } from "./components/inputs/review-decision/review-decision.types";
+export { SegmentOption } from "./components/actions/segmented-control/segmented-control.types";
 export { SelectItem } from "./components/inputs/select/select.types";
+export { MenuItem } from "./components/actions/split-button/split-button.types";
 export namespace Components {
     /**
      * A button starts an action. With `href` it renders a link that looks like a button.
@@ -86,6 +92,34 @@ export namespace Components {
           * @default 'primary'
          */
         "variant": ButtonVariant;
+    }
+    /**
+     * A set of related buttons shown as one unit. Put `bx-button`, `bx-icon-button`, or native buttons inside it. With
+     * `toolbar` the group is a toolbar: 1 Tab stop for the whole group, and the arrow keys move between the buttons.
+     * Follows the Toolbar pattern of the WAI-ARIA Authoring Practices. Without `toolbar` it is a labeled group and every
+     * button is a Tab stop.
+     */
+    interface BxButtonGroup {
+        /**
+          * The accessible name of the group.
+          * @default ''
+         */
+        "label": string;
+        /**
+          * The direction of the buttons: horizontal or vertical.
+          * @default 'horizontal'
+         */
+        "orientation": string;
+        /**
+          * Makes the group a toolbar: 1 Tab stop for the whole group, and the arrow keys move between the buttons.
+          * @default false
+         */
+        "toolbar": boolean;
+        /**
+          * How the buttons sit: attached or spaced.
+          * @default 'attached'
+         */
+        "variant": string;
     }
     /**
      * A month grid for choosing one date or a range of dates. Follows the Date Picker Dialog pattern of the WAI-ARIA
@@ -165,6 +199,22 @@ export namespace Components {
           * @default ''
          */
         "view": string;
+    }
+    /**
+     * A callout sets one message apart from the text around it. The title is an attribute. The message is the content
+     * between the tags.
+     */
+    interface BxCallout {
+        /**
+          * The title of the callout.
+          * @default ''
+         */
+        "heading": string;
+        /**
+          * The kind of message: info, success, neutral, or brand.
+          * @default 'info'
+         */
+        "variant": string;
     }
     /**
      * The remaining characters under a field. It counts the field it names with `for`, or the field it wraps. The limit
@@ -735,6 +785,28 @@ export namespace Components {
         "value": string;
     }
     /**
+     * An error callout reports a problem that blocks progress. The title is an attribute. The message is the content
+     * between the tags. The `errors` property lists the fields to correct, each as a link. Set `live` when the callout
+     * appears after a user action, so a screen reader announces it.
+     */
+    interface BxErrorCallout {
+        /**
+          * The problems to show, as a list. Each entry is `{ href, text }`.
+          * @default []
+         */
+        "errors": ErrorCalloutEntry[];
+        /**
+          * The title of the callout.
+          * @default ''
+         */
+        "heading": string;
+        /**
+          * Makes a screen reader announce the callout. Set it when the callout appears after a user action.
+          * @default false
+         */
+        "live": boolean;
+    }
+    /**
      * A box at the top of a form that lists every error, each as a link to its field. It takes focus when errors
      * appear, so a screen reader reads the problem first.
      * @fires bx-select-error - When the user activates an error link. Cancelable. Detail: `{ href, message }`. Cancel it to
@@ -986,6 +1058,68 @@ export namespace Components {
         "optional": boolean;
     }
     /**
+     * A button that shows only an icon. It needs a `label`: the label is the accessible name and the text of the tooltip
+     * that shows on hover and keyboard focus. With `toggle` it keeps an on and off state in `pressed`. With `href` it
+     * renders a link that looks like a button.
+     * @fires click - Native click. Not fired while disabled.
+     * @fires bx-toggle - When the user changes a toggle button. `detail.pressed` is the new state.
+     */
+    interface BxIconButton {
+        /**
+          * Blocks the button. It stays focusable, so a keyboard user can still read its label.
+          * @default false
+         */
+        "disabled": boolean;
+        /**
+          * Makes the button a link to this address.
+         */
+        "href"?: string;
+        /**
+          * The name of the icon to show.
+          * @default 'info'
+         */
+        "icon": IconName;
+        /**
+          * The accessible name of the button. It is also the text of the tooltip.
+          * @default ''
+         */
+        "label": string;
+        /**
+          * Hides the tooltip.
+          * @default false
+         */
+        "noTooltip": boolean;
+        /**
+          * Whether a toggle button is on.
+          * @default false
+         */
+        "pressed": boolean;
+        /**
+          * The size of the button.
+          * @default 'md'
+         */
+        "size": string;
+        /**
+          * Where the link opens, as the target of a link.
+         */
+        "target"?: string;
+        /**
+          * Makes the button keep an on and off state in `pressed`.
+          * @default false
+         */
+        "toggle": boolean;
+        /**
+          * Where the tooltip opens: top or bottom.
+          * @default 'bottom'
+         */
+        "tooltipPlacement": string;
+        /**
+          * How much the button stands out.
+          * @default 'secondary'
+         */
+        "variant": string;
+    }
+    /**
      * Inline edit shows one value and lets a user change it where it is shown. The value, the field name, and the row name
      * are attributes. The control that changes the value is the content of the `editor` slot. The element opens and closes
      * the editor, saves on Enter, cancels on Escape, and moves focus. The page applies the rule of the field: it listens
@@ -1054,6 +1188,69 @@ export namespace Components {
         /**
           * Where the value sits: table-cell, key-value-row, or heading.
           * @default 'table-cell'
+         */
+        "variant": string;
+    }
+    /**
+     * A key insight box states the main finding of a report or section as a large figure or a single sentence. The label,
+     * figure, finding, and source are attributes. The supporting text is the content between the tags.
+     */
+    interface BxKeyInsightBox {
+        /**
+          * The large figure.
+          * @default ''
+         */
+        "figure": string;
+        /**
+          * The finding, drawn as a heading.
+          * @default ''
+         */
+        "heading": string;
+        /**
+          * The level of the heading, from 1 to 6, that fits the outline of the page.
+          * @default 3
+         */
+        "headingLevel": number;
+        /**
+          * The short label above the finding.
+          * @default ''
+         */
+        "label": string;
+        /**
+          * The source of the finding.
+          * @default ''
+         */
+        "source": string;
+        /**
+          * Gives the box the stronger look.
+          * @default false
+         */
+        "strong": boolean;
+    }
+    /**
+     * A link goes to another place. The link text is the content between the tags. The tag sits inside a sentence like
+     * a native link. An `external` link opens a new tab, shows the external-site icon, and names that in hidden text.
+     * An `arrow` adds a trailing arrow. Without `href`, the native `a` is not a link, so set `href` on every link.
+     */
+    interface BxLink {
+        /**
+          * Adds a trailing arrow.
+          * @default false
+         */
+        "arrow": boolean;
+        /**
+          * Opens the address in a new tab, shows the external-site icon, and names that in hidden text.
+          * @default false
+         */
+        "external": boolean;
+        /**
+          * The address the link goes to.
+          * @default ''
+         */
+        "href": string;
+        /**
+          * How the link looks: default, standalone, subtle, or on-brand.
+          * @default 'default'
          */
         "variant": string;
     }
@@ -1398,6 +1595,49 @@ export namespace Components {
         "value": string;
     }
     /**
+     * A restricted access notice tells users that content has legal limits on who may see or use it, and what the user
+     * must do. The `variant` attribute sets the form: `page`, `section`, `export`, `document`, or `marker`. The short
+     * texts are attributes. The content between the tags is an extra region below the notice, such as the
+     * acknowledgment form of an export.
+     */
+    interface BxRestrictedAccessNotice {
+        /**
+          * Who answers questions about access.
+          * @default ''
+         */
+        "contact": string;
+        /**
+          * The short name of the restriction.
+          * @default ''
+         */
+        "label": string;
+        /**
+          * Adds the line that says how to ask for access.
+          * @default false
+         */
+        "request": boolean;
+        /**
+          * The address of the policy or training link.
+          * @default ''
+         */
+        "sourceHref": string;
+        /**
+          * The text of the link to the policy or training. Without it no source line is shown.
+          * @default ''
+         */
+        "sourceText": string;
+        /**
+          * Who may use the content and what they must not do.
+          * @default ''
+         */
+        "statement": string;
+        /**
+          * The form of the notice: page, section, export, document, or marker.
+          * @default 'page'
+         */
+        "variant": string;
+    }
+    /**
      * A review decision is the screen where a reviewer reads a request and its evidence, records one decision with a reason,
      * and submits it. The element lays the three parts out and draws the evidence list and the recorded result. The summary
      * and the decision panel are content between the tags, and the page owns the flow: the choice, the reason, the checks,
@@ -1516,6 +1756,70 @@ export namespace Components {
           * @default ''
          */
         "value": string;
+    }
+    /**
+     * A set of mutually exclusive options shown as joined segments, for switching a view or a mode, such as List, Board, and
+     * Calendar. Put one `bx-segmented-control-option` inside it for each option, or set `options`. Follows the Radio Group
+     * pattern of the WAI-ARIA Authoring Practices: the arrow keys move focus and choose the option.
+     * Each entry of `options` is `{ value, label, icon, disabled }`. `value` defaults to `label`.
+     * @fires change - When the user chooses an option. `detail.value` is the value of the new option. The `value` property
+     * already holds it.
+     * @fires input - When the user chooses an option, before `change`. `detail.value` is the new value.
+     */
+    interface BxSegmentedControl {
+        /**
+          * Blocks the whole control.
+          * @default false
+         */
+        "disabled": boolean;
+        /**
+          * Fills the width of its container.
+          * @default false
+         */
+        "fullWidth": boolean;
+        /**
+          * The accessible name of the group.
+          * @default ''
+         */
+        "label": string;
+        /**
+          * The name the value is sent under with a form.
+         */
+        "name"?: string;
+        /**
+          * The choices, as a list.
+          * @default []
+         */
+        "options": SegmentOption[];
+        /**
+          * The size of the control: sm, md, or lg.
+          * @default 'md'
+         */
+        "size": string;
+        /**
+          * The value of the chosen option.
+          * @default ''
+         */
+        "value": string;
+    }
+    /**
+     * One option of a `bx-segmented-control`. The text inside it is the label. It draws nothing itself: the segmented
+     * control reads its `value`, `icon`, `disabled`, and text.
+     */
+    interface BxSegmentedControlOption {
+        /**
+          * Turns the item off: it cannot be used and the keyboard skips it.
+          * @default false
+         */
+        "disabled": boolean;
+        /**
+          * The icon to show.
+         */
+        "icon"?: string;
+        /**
+          * The value of the option, which becomes the value of the control when chosen.
+         */
+        "value"?: string;
     }
     /**
      * A control that picks one value from a list of options, with its label, hint, and error message. It shows the chosen
@@ -1680,6 +1984,100 @@ export namespace Components {
           * @default ''
          */
         "value": string;
+    }
+    /**
+     * A source reference line names, on one line, the source or the rule behind the statement above it. The label and
+     * the reference are attributes. The reference is a link when `href` is set.
+     */
+    interface BxSourceReferenceLine {
+        /**
+          * The address the reference links to. Without it the reference is plain text.
+          * @default ''
+         */
+        "href": string;
+        /**
+          * Shows the document icon before the label.
+          * @default false
+         */
+        "icon": boolean;
+        /**
+          * The word that says what the reference is, such as "Source".
+          * @default ''
+         */
+        "label": string;
+        /**
+          * The source or the rule that is named.
+          * @default ''
+         */
+        "reference": string;
+        /**
+          * Draws a rule above the line.
+          * @default false
+         */
+        "ruled": boolean;
+    }
+    /**
+     * A primary action joined to a menu of related actions. The main button fires the native `click` event on the host.
+     * Each entry of `items` is `{ label, value, icon, href, warning, disabled, divider }`.
+     * @fires click - Native click on the main button. Not fired while disabled or loading. Clicks inside the menu button
+     * and the menu do not reach the host.
+     * @fires bx-select - When the user chooses a menu item. `detail.value` is the item's `value`, or its `label`.
+     */
+    interface BxSplitButton {
+        /**
+          * The edge of the trigger that the menu lines up with.
+          * @default 'start'
+         */
+        "align": string;
+        /**
+          * Blocks the button and the menu.
+          * @default false
+         */
+        "disabled": boolean;
+        /**
+          * The icon before the label of the main button.
+         */
+        "iconStart"?: IconName;
+        /**
+          * The entries to show, as a list.
+          * @default []
+         */
+        "items": MenuItem[];
+        /**
+          * Shows a spinner and blocks the button while an action runs.
+          * @default false
+         */
+        "loading": boolean;
+        /**
+          * The accessible name of the menu.
+          * @default 'More actions'
+         */
+        "menuLabel": string;
+        /**
+          * Whether the menu is open.
+          * @default false
+         */
+        "open": boolean;
+        /**
+          * The height of the button.
+          * @default 'md'
+         */
+        "size": string;
+        /**
+          * How much the button stands out.
+          * @default 'primary'
+         */
+        "variant": string;
+    }
+    /**
+     * A success callout confirms that an action has completed. The title is an attribute. The message is the content between the tags.
+     */
+    interface BxSuccessCallout {
+        /**
+          * The title of the callout.
+          * @default ''
+         */
+        "heading": string;
     }
     /**
      * A setting that is on or off and takes effect at once. The label sits to the left of the track, with an optional
@@ -2057,6 +2455,16 @@ export namespace Components {
          */
         "zoneName": string;
     }
+    /**
+     * A warning callout tells the reader about a risk or a required action. The title is an attribute. The message is the content between the tags.
+     */
+    interface BxWarningCallout {
+        /**
+          * The title of the callout.
+          * @default ''
+         */
+        "heading": string;
+    }
 }
 declare global {
     /**
@@ -2067,6 +2475,18 @@ declare global {
     var HTMLBxButtonElement: {
         prototype: HTMLBxButtonElement;
         new (): HTMLBxButtonElement;
+    };
+    /**
+     * A set of related buttons shown as one unit. Put `bx-button`, `bx-icon-button`, or native buttons inside it. With
+     * `toolbar` the group is a toolbar: 1 Tab stop for the whole group, and the arrow keys move between the buttons.
+     * Follows the Toolbar pattern of the WAI-ARIA Authoring Practices. Without `toolbar` it is a labeled group and every
+     * button is a Tab stop.
+     */
+    interface HTMLBxButtonGroupElement extends Components.BxButtonGroup, HTMLStencilElement {
+    }
+    var HTMLBxButtonGroupElement: {
+        prototype: HTMLBxButtonGroupElement;
+        new (): HTMLBxButtonGroupElement;
     };
     /**
      * A month grid for choosing one date or a range of dates. Follows the Date Picker Dialog pattern of the WAI-ARIA
@@ -2082,6 +2502,16 @@ declare global {
     var HTMLBxCalendarElement: {
         prototype: HTMLBxCalendarElement;
         new (): HTMLBxCalendarElement;
+    };
+    /**
+     * A callout sets one message apart from the text around it. The title is an attribute. The message is the content
+     * between the tags.
+     */
+    interface HTMLBxCalloutElement extends Components.BxCallout, HTMLStencilElement {
+    }
+    var HTMLBxCalloutElement: {
+        prototype: HTMLBxCalloutElement;
+        new (): HTMLBxCalloutElement;
     };
     /**
      * The remaining characters under a field. It counts the field it names with `for`, or the field it wraps. The limit
@@ -2177,6 +2607,17 @@ declare global {
         new (): HTMLBxDateRangePickerElement;
     };
     /**
+     * An error callout reports a problem that blocks progress. The title is an attribute. The message is the content
+     * between the tags. The `errors` property lists the fields to correct, each as a link. Set `live` when the callout
+     * appears after a user action, so a screen reader announces it.
+     */
+    interface HTMLBxErrorCalloutElement extends Components.BxErrorCallout, HTMLStencilElement {
+    }
+    var HTMLBxErrorCalloutElement: {
+        prototype: HTMLBxErrorCalloutElement;
+        new (): HTMLBxErrorCalloutElement;
+    };
+    /**
      * A box at the top of a form that lists every error, each as a link to its field. It takes focus when errors
      * appear, so a screen reader reads the problem first.
      * @fires bx-select-error - When the user activates an error link. Cancelable. Detail: `{ href, message }`. Cancel it to
@@ -2260,6 +2701,19 @@ declare global {
         new (): HTMLBxFormFieldElement;
     };
     /**
+     * A button that shows only an icon. It needs a `label`: the label is the accessible name and the text of the tooltip
+     * that shows on hover and keyboard focus. With `toggle` it keeps an on and off state in `pressed`. With `href` it
+     * renders a link that looks like a button.
+     * @fires click - Native click. Not fired while disabled.
+     * @fires bx-toggle - When the user changes a toggle button. `detail.pressed` is the new state.
+     */
+    interface HTMLBxIconButtonElement extends Components.BxIconButton, HTMLStencilElement {
+    }
+    var HTMLBxIconButtonElement: {
+        prototype: HTMLBxIconButtonElement;
+        new (): HTMLBxIconButtonElement;
+    };
+    /**
      * Inline edit shows one value and lets a user change it where it is shown. The value, the field name, and the row name
      * are attributes. The control that changes the value is the content of the `editor` slot. The element opens and closes
      * the editor, saves on Enter, cancels on Escape, and moves focus. The page applies the rule of the field: it listens
@@ -2272,6 +2726,27 @@ declare global {
     var HTMLBxInlineEditElement: {
         prototype: HTMLBxInlineEditElement;
         new (): HTMLBxInlineEditElement;
+    };
+    /**
+     * A key insight box states the main finding of a report or section as a large figure or a single sentence. The label,
+     * figure, finding, and source are attributes. The supporting text is the content between the tags.
+     */
+    interface HTMLBxKeyInsightBoxElement extends Components.BxKeyInsightBox, HTMLStencilElement {
+    }
+    var HTMLBxKeyInsightBoxElement: {
+        prototype: HTMLBxKeyInsightBoxElement;
+        new (): HTMLBxKeyInsightBoxElement;
+    };
+    /**
+     * A link goes to another place. The link text is the content between the tags. The tag sits inside a sentence like
+     * a native link. An `external` link opens a new tab, shows the external-site icon, and names that in hidden text.
+     * An `arrow` adds a trailing arrow. Without `href`, the native `a` is not a link, so set `href` on every link.
+     */
+    interface HTMLBxLinkElement extends Components.BxLink, HTMLStencilElement {
+    }
+    var HTMLBxLinkElement: {
+        prototype: HTMLBxLinkElement;
+        new (): HTMLBxLinkElement;
     };
     /**
      * A combobox that chooses several options. The chosen options show as removable tags inside the field. The list stays
@@ -2324,6 +2799,18 @@ declare global {
         new (): HTMLBxRadioGroupElement;
     };
     /**
+     * A restricted access notice tells users that content has legal limits on who may see or use it, and what the user
+     * must do. The `variant` attribute sets the form: `page`, `section`, `export`, `document`, or `marker`. The short
+     * texts are attributes. The content between the tags is an extra region below the notice, such as the
+     * acknowledgment form of an export.
+     */
+    interface HTMLBxRestrictedAccessNoticeElement extends Components.BxRestrictedAccessNotice, HTMLStencilElement {
+    }
+    var HTMLBxRestrictedAccessNoticeElement: {
+        prototype: HTMLBxRestrictedAccessNoticeElement;
+        new (): HTMLBxRestrictedAccessNoticeElement;
+    };
+    /**
      * A review decision is the screen where a reviewer reads a request and its evidence, records one decision with a reason,
      * and submits it. The element lays the three parts out and draws the evidence list and the recorded result. The summary
      * and the decision panel are content between the tags, and the page owns the flow: the choice, the reason, the checks,
@@ -2347,6 +2834,31 @@ declare global {
     var HTMLBxSearchInputElement: {
         prototype: HTMLBxSearchInputElement;
         new (): HTMLBxSearchInputElement;
+    };
+    /**
+     * A set of mutually exclusive options shown as joined segments, for switching a view or a mode, such as List, Board, and
+     * Calendar. Put one `bx-segmented-control-option` inside it for each option, or set `options`. Follows the Radio Group
+     * pattern of the WAI-ARIA Authoring Practices: the arrow keys move focus and choose the option.
+     * Each entry of `options` is `{ value, label, icon, disabled }`. `value` defaults to `label`.
+     * @fires change - When the user chooses an option. `detail.value` is the value of the new option. The `value` property
+     * already holds it.
+     * @fires input - When the user chooses an option, before `change`. `detail.value` is the new value.
+     */
+    interface HTMLBxSegmentedControlElement extends Components.BxSegmentedControl, HTMLStencilElement {
+    }
+    var HTMLBxSegmentedControlElement: {
+        prototype: HTMLBxSegmentedControlElement;
+        new (): HTMLBxSegmentedControlElement;
+    };
+    /**
+     * One option of a `bx-segmented-control`. The text inside it is the label. It draws nothing itself: the segmented
+     * control reads its `value`, `icon`, `disabled`, and text.
+     */
+    interface HTMLBxSegmentedControlOptionElement extends Components.BxSegmentedControlOption, HTMLStencilElement {
+    }
+    var HTMLBxSegmentedControlOptionElement: {
+        prototype: HTMLBxSegmentedControlOptionElement;
+        new (): HTMLBxSegmentedControlOptionElement;
     };
     /**
      * A control that picks one value from a list of options, with its label, hint, and error message. It shows the chosen
@@ -2375,6 +2887,38 @@ declare global {
     var HTMLBxSliderElement: {
         prototype: HTMLBxSliderElement;
         new (): HTMLBxSliderElement;
+    };
+    /**
+     * A source reference line names, on one line, the source or the rule behind the statement above it. The label and
+     * the reference are attributes. The reference is a link when `href` is set.
+     */
+    interface HTMLBxSourceReferenceLineElement extends Components.BxSourceReferenceLine, HTMLStencilElement {
+    }
+    var HTMLBxSourceReferenceLineElement: {
+        prototype: HTMLBxSourceReferenceLineElement;
+        new (): HTMLBxSourceReferenceLineElement;
+    };
+    /**
+     * A primary action joined to a menu of related actions. The main button fires the native `click` event on the host.
+     * Each entry of `items` is `{ label, value, icon, href, warning, disabled, divider }`.
+     * @fires click - Native click on the main button. Not fired while disabled or loading. Clicks inside the menu button
+     * and the menu do not reach the host.
+     * @fires bx-select - When the user chooses a menu item. `detail.value` is the item's `value`, or its `label`.
+     */
+    interface HTMLBxSplitButtonElement extends Components.BxSplitButton, HTMLStencilElement {
+    }
+    var HTMLBxSplitButtonElement: {
+        prototype: HTMLBxSplitButtonElement;
+        new (): HTMLBxSplitButtonElement;
+    };
+    /**
+     * A success callout confirms that an action has completed. The title is an attribute. The message is the content between the tags.
+     */
+    interface HTMLBxSuccessCalloutElement extends Components.BxSuccessCallout, HTMLStencilElement {
+    }
+    var HTMLBxSuccessCalloutElement: {
+        prototype: HTMLBxSuccessCalloutElement;
+        new (): HTMLBxSuccessCalloutElement;
     };
     /**
      * A setting that is on or off and takes effect at once. The label sits to the left of the track, with an optional
@@ -2422,9 +2966,20 @@ declare global {
         prototype: HTMLBxTimePickerElement;
         new (): HTMLBxTimePickerElement;
     };
+    /**
+     * A warning callout tells the reader about a risk or a required action. The title is an attribute. The message is the content between the tags.
+     */
+    interface HTMLBxWarningCalloutElement extends Components.BxWarningCallout, HTMLStencilElement {
+    }
+    var HTMLBxWarningCalloutElement: {
+        prototype: HTMLBxWarningCalloutElement;
+        new (): HTMLBxWarningCalloutElement;
+    };
     interface HTMLElementTagNameMap {
         "bx-button": HTMLBxButtonElement;
+        "bx-button-group": HTMLBxButtonGroupElement;
         "bx-calendar": HTMLBxCalendarElement;
+        "bx-callout": HTMLBxCalloutElement;
         "bx-character-count": HTMLBxCharacterCountElement;
         "bx-checkbox": HTMLBxCheckboxElement;
         "bx-checkbox-group": HTMLBxCheckboxGroupElement;
@@ -2432,25 +2987,36 @@ declare global {
         "bx-date-input": HTMLBxDateInputElement;
         "bx-date-picker": HTMLBxDatePickerElement;
         "bx-date-range-picker": HTMLBxDateRangePickerElement;
+        "bx-error-callout": HTMLBxErrorCalloutElement;
         "bx-error-summary": HTMLBxErrorSummaryElement;
         "bx-fieldset": HTMLBxFieldsetElement;
         "bx-file-upload": HTMLBxFileUploadElement;
         "bx-filter-bar": HTMLBxFilterBarElement;
         "bx-filtering-and-search": HTMLBxFilteringAndSearchElement;
         "bx-form-field": HTMLBxFormFieldElement;
+        "bx-icon-button": HTMLBxIconButtonElement;
         "bx-inline-edit": HTMLBxInlineEditElement;
+        "bx-key-insight-box": HTMLBxKeyInsightBoxElement;
+        "bx-link": HTMLBxLinkElement;
         "bx-multiselect": HTMLBxMultiselectElement;
         "bx-number-input": HTMLBxNumberInputElement;
         "bx-password-input": HTMLBxPasswordInputElement;
         "bx-radio-group": HTMLBxRadioGroupElement;
+        "bx-restricted-access-notice": HTMLBxRestrictedAccessNoticeElement;
         "bx-review-decision": HTMLBxReviewDecisionElement;
         "bx-search-input": HTMLBxSearchInputElement;
+        "bx-segmented-control": HTMLBxSegmentedControlElement;
+        "bx-segmented-control-option": HTMLBxSegmentedControlOptionElement;
         "bx-select": HTMLBxSelectElement;
         "bx-slider": HTMLBxSliderElement;
+        "bx-source-reference-line": HTMLBxSourceReferenceLineElement;
+        "bx-split-button": HTMLBxSplitButtonElement;
+        "bx-success-callout": HTMLBxSuccessCalloutElement;
         "bx-switch": HTMLBxSwitchElement;
         "bx-text-input": HTMLBxTextInputElement;
         "bx-textarea": HTMLBxTextareaElement;
         "bx-time-picker": HTMLBxTimePickerElement;
+        "bx-warning-callout": HTMLBxWarningCalloutElement;
     }
 }
 declare namespace LocalJSX {
@@ -2522,6 +3088,34 @@ declare namespace LocalJSX {
         "variant"?: ButtonVariant;
     }
     /**
+     * A set of related buttons shown as one unit. Put `bx-button`, `bx-icon-button`, or native buttons inside it. With
+     * `toolbar` the group is a toolbar: 1 Tab stop for the whole group, and the arrow keys move between the buttons.
+     * Follows the Toolbar pattern of the WAI-ARIA Authoring Practices. Without `toolbar` it is a labeled group and every
+     * button is a Tab stop.
+     */
+    interface BxButtonGroup {
+        /**
+          * The accessible name of the group.
+          * @default ''
+         */
+        "label"?: string;
+        /**
+          * The direction of the buttons: horizontal or vertical.
+          * @default 'horizontal'
+         */
+        "orientation"?: string;
+        /**
+          * Makes the group a toolbar: 1 Tab stop for the whole group, and the arrow keys move between the buttons.
+          * @default false
+         */
+        "toolbar"?: boolean;
+        /**
+          * How the buttons sit: attached or spaced.
+          * @default 'attached'
+         */
+        "variant"?: string;
+    }
+    /**
      * A month grid for choosing one date or a range of dates. Follows the Date Picker Dialog pattern of the WAI-ARIA
      * Authoring Practices: the grid is a `role="grid"` with one tab stop, and the arrow keys move by day.
      * `value` holds the chosen date in single mode. `start` and `end` hold the range when `range` is set. Dates are ISO
@@ -2591,6 +3185,22 @@ declare namespace LocalJSX {
           * @default ''
          */
         "view"?: string;
+    }
+    /**
+     * A callout sets one message apart from the text around it. The title is an attribute. The message is the content
+     * between the tags.
+     */
+    interface BxCallout {
+        /**
+          * The title of the callout.
+          * @default ''
+         */
+        "heading"?: string;
+        /**
+          * The kind of message: info, success, neutral, or brand.
+          * @default 'info'
+         */
+        "variant"?: string;
     }
     /**
      * The remaining characters under a field. It counts the field it names with `for`, or the field it wraps. The limit
@@ -3165,6 +3775,28 @@ declare namespace LocalJSX {
         "value"?: string;
     }
     /**
+     * An error callout reports a problem that blocks progress. The title is an attribute. The message is the content
+     * between the tags. The `errors` property lists the fields to correct, each as a link. Set `live` when the callout
+     * appears after a user action, so a screen reader announces it.
+     */
+    interface BxErrorCallout {
+        /**
+          * The problems to show, as a list. Each entry is `{ href, text }`.
+          * @default []
+         */
+        "errors"?: ErrorCalloutEntry[];
+        /**
+          * The title of the callout.
+          * @default ''
+         */
+        "heading"?: string;
+        /**
+          * Makes a screen reader announce the callout. Set it when the callout appears after a user action.
+          * @default false
+         */
+        "live"?: boolean;
+    }
+    /**
      * A box at the top of a form that lists every error, each as a link to its field. It takes focus when errors
      * appear, so a screen reader reads the problem first.
      * @fires bx-select-error - When the user activates an error link. Cancelable. Detail: `{ href, message }`. Cancel it to
@@ -3411,6 +4043,68 @@ declare namespace LocalJSX {
         "optional"?: boolean;
     }
     /**
+     * A button that shows only an icon. It needs a `label`: the label is the accessible name and the text of the tooltip
+     * that shows on hover and keyboard focus. With `toggle` it keeps an on and off state in `pressed`. With `href` it
+     * renders a link that looks like a button.
+     * @fires click - Native click. Not fired while disabled.
+     * @fires bx-toggle - When the user changes a toggle button. `detail.pressed` is the new state.
+     */
+    interface BxIconButton {
+        /**
+          * Blocks the button. It stays focusable, so a keyboard user can still read its label.
+          * @default false
+         */
+        "disabled"?: boolean;
+        /**
+          * Makes the button a link to this address.
+         */
+        "href"?: string;
+        /**
+          * The name of the icon to show.
+          * @default 'info'
+         */
+        "icon"?: IconName;
+        /**
+          * The accessible name of the button. It is also the text of the tooltip.
+          * @default ''
+         */
+        "label"?: string;
+        /**
+          * Hides the tooltip.
+          * @default false
+         */
+        "noTooltip"?: boolean;
+        /**
+          * Whether a toggle button is on.
+          * @default false
+         */
+        "pressed"?: boolean;
+        /**
+          * The size of the button.
+          * @default 'md'
+         */
+        "size"?: string;
+        /**
+          * Where the link opens, as the target of a link.
+         */
+        "target"?: string;
+        /**
+          * Makes the button keep an on and off state in `pressed`.
+          * @default false
+         */
+        "toggle"?: boolean;
+        /**
+          * Where the tooltip opens: top or bottom.
+          * @default 'bottom'
+         */
+        "tooltipPlacement"?: string;
+        /**
+          * How much the button stands out.
+          * @default 'secondary'
+         */
+        "variant"?: string;
+    }
+    /**
      * Inline edit shows one value and lets a user change it where it is shown. The value, the field name, and the row name
      * are attributes. The control that changes the value is the content of the `editor` slot. The element opens and closes
      * the editor, saves on Enter, cancels on Escape, and moves focus. The page applies the rule of the field: it listens
@@ -3467,6 +4161,69 @@ declare namespace LocalJSX {
         /**
           * Where the value sits: table-cell, key-value-row, or heading.
           * @default 'table-cell'
+         */
+        "variant"?: string;
+    }
+    /**
+     * A key insight box states the main finding of a report or section as a large figure or a single sentence. The label,
+     * figure, finding, and source are attributes. The supporting text is the content between the tags.
+     */
+    interface BxKeyInsightBox {
+        /**
+          * The large figure.
+          * @default ''
+         */
+        "figure"?: string;
+        /**
+          * The finding, drawn as a heading.
+          * @default ''
+         */
+        "heading"?: string;
+        /**
+          * The level of the heading, from 1 to 6, that fits the outline of the page.
+          * @default 3
+         */
+        "headingLevel"?: number;
+        /**
+          * The short label above the finding.
+          * @default ''
+         */
+        "label"?: string;
+        /**
+          * The source of the finding.
+          * @default ''
+         */
+        "source"?: string;
+        /**
+          * Gives the box the stronger look.
+          * @default false
+         */
+        "strong"?: boolean;
+    }
+    /**
+     * A link goes to another place. The link text is the content between the tags. The tag sits inside a sentence like
+     * a native link. An `external` link opens a new tab, shows the external-site icon, and names that in hidden text.
+     * An `arrow` adds a trailing arrow. Without `href`, the native `a` is not a link, so set `href` on every link.
+     */
+    interface BxLink {
+        /**
+          * Adds a trailing arrow.
+          * @default false
+         */
+        "arrow"?: boolean;
+        /**
+          * Opens the address in a new tab, shows the external-site icon, and names that in hidden text.
+          * @default false
+         */
+        "external"?: boolean;
+        /**
+          * The address the link goes to.
+          * @default ''
+         */
+        "href"?: string;
+        /**
+          * How the link looks: default, standalone, subtle, or on-brand.
+          * @default 'default'
          */
         "variant"?: string;
     }
@@ -3827,6 +4584,49 @@ declare namespace LocalJSX {
         "value"?: string;
     }
     /**
+     * A restricted access notice tells users that content has legal limits on who may see or use it, and what the user
+     * must do. The `variant` attribute sets the form: `page`, `section`, `export`, `document`, or `marker`. The short
+     * texts are attributes. The content between the tags is an extra region below the notice, such as the
+     * acknowledgment form of an export.
+     */
+    interface BxRestrictedAccessNotice {
+        /**
+          * Who answers questions about access.
+          * @default ''
+         */
+        "contact"?: string;
+        /**
+          * The short name of the restriction.
+          * @default ''
+         */
+        "label"?: string;
+        /**
+          * Adds the line that says how to ask for access.
+          * @default false
+         */
+        "request"?: boolean;
+        /**
+          * The address of the policy or training link.
+          * @default ''
+         */
+        "sourceHref"?: string;
+        /**
+          * The text of the link to the policy or training. Without it no source line is shown.
+          * @default ''
+         */
+        "sourceText"?: string;
+        /**
+          * Who may use the content and what they must not do.
+          * @default ''
+         */
+        "statement"?: string;
+        /**
+          * The form of the notice: page, section, export, document, or marker.
+          * @default 'page'
+         */
+        "variant"?: string;
+    }
+    /**
      * A review decision is the screen where a reviewer reads a request and its evidence, records one decision with a reason,
      * and submits it. The element lays the three parts out and draws the evidence list and the recorded result. The summary
      * and the decision panel are content between the tags, and the page owns the flow: the choice, the reason, the checks,
@@ -3947,6 +4747,74 @@ declare namespace LocalJSX {
         /**
           * The current value, sent with the form under the name.
           * @default ''
+         */
+        "value"?: string;
+    }
+    /**
+     * A set of mutually exclusive options shown as joined segments, for switching a view or a mode, such as List, Board, and
+     * Calendar. Put one `bx-segmented-control-option` inside it for each option, or set `options`. Follows the Radio Group
+     * pattern of the WAI-ARIA Authoring Practices: the arrow keys move focus and choose the option.
+     * Each entry of `options` is `{ value, label, icon, disabled }`. `value` defaults to `label`.
+     * @fires change - When the user chooses an option. `detail.value` is the value of the new option. The `value` property
+     * already holds it.
+     * @fires input - When the user chooses an option, before `change`. `detail.value` is the new value.
+     */
+    interface BxSegmentedControl {
+        /**
+          * Blocks the whole control.
+          * @default false
+         */
+        "disabled"?: boolean;
+        /**
+          * The `id` of a `<form>` element to associate this element with.
+         */
+        "form"?: string;
+        /**
+          * Fills the width of its container.
+          * @default false
+         */
+        "fullWidth"?: boolean;
+        /**
+          * The accessible name of the group.
+          * @default ''
+         */
+        "label"?: string;
+        /**
+          * The name the value is sent under with a form.
+         */
+        "name"?: string;
+        /**
+          * The choices, as a list.
+          * @default []
+         */
+        "options"?: SegmentOption[];
+        /**
+          * The size of the control: sm, md, or lg.
+          * @default 'md'
+         */
+        "size"?: string;
+        /**
+          * The value of the chosen option.
+          * @default ''
+         */
+        "value"?: string;
+    }
+    /**
+     * One option of a `bx-segmented-control`. The text inside it is the label. It draws nothing itself: the segmented
+     * control reads its `value`, `icon`, `disabled`, and text.
+     */
+    interface BxSegmentedControlOption {
+        /**
+          * Turns the item off: it cannot be used and the keyboard skips it.
+          * @default false
+         */
+        "disabled"?: boolean;
+        /**
+          * The icon to show.
+         */
+        "icon"?: string;
+        /**
+          * The value of the option, which becomes the value of the control when chosen.
          */
         "value"?: string;
     }
@@ -4121,6 +4989,100 @@ declare namespace LocalJSX {
           * @default ''
          */
         "value"?: string;
+    }
+    /**
+     * A source reference line names, on one line, the source or the rule behind the statement above it. The label and
+     * the reference are attributes. The reference is a link when `href` is set.
+     */
+    interface BxSourceReferenceLine {
+        /**
+          * The address the reference links to. Without it the reference is plain text.
+          * @default ''
+         */
+        "href"?: string;
+        /**
+          * Shows the document icon before the label.
+          * @default false
+         */
+        "icon"?: boolean;
+        /**
+          * The word that says what the reference is, such as "Source".
+          * @default ''
+         */
+        "label"?: string;
+        /**
+          * The source or the rule that is named.
+          * @default ''
+         */
+        "reference"?: string;
+        /**
+          * Draws a rule above the line.
+          * @default false
+         */
+        "ruled"?: boolean;
+    }
+    /**
+     * A primary action joined to a menu of related actions. The main button fires the native `click` event on the host.
+     * Each entry of `items` is `{ label, value, icon, href, warning, disabled, divider }`.
+     * @fires click - Native click on the main button. Not fired while disabled or loading. Clicks inside the menu button
+     * and the menu do not reach the host.
+     * @fires bx-select - When the user chooses a menu item. `detail.value` is the item's `value`, or its `label`.
+     */
+    interface BxSplitButton {
+        /**
+          * The edge of the trigger that the menu lines up with.
+          * @default 'start'
+         */
+        "align"?: string;
+        /**
+          * Blocks the button and the menu.
+          * @default false
+         */
+        "disabled"?: boolean;
+        /**
+          * The icon before the label of the main button.
+         */
+        "iconStart"?: IconName;
+        /**
+          * The entries to show, as a list.
+          * @default []
+         */
+        "items"?: MenuItem[];
+        /**
+          * Shows a spinner and blocks the button while an action runs.
+          * @default false
+         */
+        "loading"?: boolean;
+        /**
+          * The accessible name of the menu.
+          * @default 'More actions'
+         */
+        "menuLabel"?: string;
+        /**
+          * Whether the menu is open.
+          * @default false
+         */
+        "open"?: boolean;
+        /**
+          * The height of the button.
+          * @default 'md'
+         */
+        "size"?: string;
+        /**
+          * How much the button stands out.
+          * @default 'primary'
+         */
+        "variant"?: string;
+    }
+    /**
+     * A success callout confirms that an action has completed. The title is an attribute. The message is the content between the tags.
+     */
+    interface BxSuccessCallout {
+        /**
+          * The title of the callout.
+          * @default ''
+         */
+        "heading"?: string;
     }
     /**
      * A setting that is on or off and takes effect at once. The label sits to the left of the track, with an optional
@@ -4514,6 +5476,16 @@ declare namespace LocalJSX {
          */
         "zoneName"?: string;
     }
+    /**
+     * A warning callout tells the reader about a risk or a required action. The title is an attribute. The message is the content between the tags.
+     */
+    interface BxWarningCallout {
+        /**
+          * The title of the callout.
+          * @default ''
+         */
+        "heading"?: string;
+    }
 
     interface BxButtonAttributes {
         "variant": ButtonVariant;
@@ -4530,6 +5502,12 @@ declare namespace LocalJSX {
         "name": string;
         "value": string;
     }
+    interface BxButtonGroupAttributes {
+        "label": string;
+        "toolbar": boolean;
+        "orientation": string;
+        "variant": string;
+    }
     interface BxCalendarAttributes {
         "value": string;
         "start": string;
@@ -4542,6 +5520,10 @@ declare namespace LocalJSX {
         "timeZone": string;
         "view": string;
         "plain": boolean;
+    }
+    interface BxCalloutAttributes {
+        "variant": string;
+        "heading": string;
     }
     interface BxCharacterCountAttributes {
         "for": string;
@@ -4649,6 +5631,10 @@ declare namespace LocalJSX {
         "example": string;
         "open": boolean;
     }
+    interface BxErrorCalloutAttributes {
+        "heading": string;
+        "live": boolean;
+    }
     interface BxErrorSummaryAttributes {
         "heading": string;
     }
@@ -4695,6 +5681,19 @@ declare namespace LocalJSX {
         "optional": boolean;
         "group": boolean;
     }
+    interface BxIconButtonAttributes {
+        "icon": IconName;
+        "label": string;
+        "variant": string;
+        "size": string;
+        "toggle": boolean;
+        "pressed": boolean;
+        "href": string;
+        "target": string;
+        "disabled": boolean;
+        "noTooltip": boolean;
+        "tooltipPlacement": string;
+    }
     interface BxInlineEditAttributes {
         "variant": string;
         "fieldLabel": string;
@@ -4706,6 +5705,20 @@ declare namespace LocalJSX {
         "headingLevel": number;
         "error": string;
         "saving": boolean;
+    }
+    interface BxKeyInsightBoxAttributes {
+        "strong": boolean;
+        "label": string;
+        "figure": string;
+        "heading": string;
+        "headingLevel": number;
+        "source": string;
+    }
+    interface BxLinkAttributes {
+        "href": string;
+        "variant": string;
+        "external": boolean;
+        "arrow": boolean;
     }
     interface BxMultiselectAttributes {
         "label": string;
@@ -4774,6 +5787,15 @@ declare namespace LocalJSX {
         "value": string;
         "inline": boolean;
     }
+    interface BxRestrictedAccessNoticeAttributes {
+        "variant": string;
+        "label": string;
+        "statement": string;
+        "sourceText": string;
+        "sourceHref": string;
+        "contact": string;
+        "request": boolean;
+    }
     interface BxReviewDecisionAttributes {
         "summaryHeading": string;
         "evidenceHeading": string;
@@ -4797,6 +5819,19 @@ declare namespace LocalJSX {
         "autocomplete": string;
         "clearLabel": string;
         "size": string;
+    }
+    interface BxSegmentedControlAttributes {
+        "value": string;
+        "label": string;
+        "name": string;
+        "size": string;
+        "fullWidth": boolean;
+        "disabled": boolean;
+    }
+    interface BxSegmentedControlOptionAttributes {
+        "value": string;
+        "icon": string;
+        "disabled": boolean;
     }
     interface BxSelectAttributes {
         "label": string;
@@ -4829,6 +5864,26 @@ declare namespace LocalJSX {
         "unit": string;
         "showInput": boolean;
         "hideScale": boolean;
+    }
+    interface BxSourceReferenceLineAttributes {
+        "ruled": boolean;
+        "icon": boolean;
+        "label": string;
+        "reference": string;
+        "href": string;
+    }
+    interface BxSplitButtonAttributes {
+        "variant": string;
+        "size": string;
+        "align": string;
+        "disabled": boolean;
+        "loading": boolean;
+        "open": boolean;
+        "iconStart": IconName;
+        "menuLabel": string;
+    }
+    interface BxSuccessCalloutAttributes {
+        "heading": string;
     }
     interface BxSwitchAttributes {
         "label": string;
@@ -4908,10 +5963,15 @@ declare namespace LocalJSX {
         "zone": string;
         "zoneName": string;
     }
+    interface BxWarningCalloutAttributes {
+        "heading": string;
+    }
 
     interface IntrinsicElements {
         "bx-button": Omit<BxButton, keyof BxButtonAttributes> & { [K in keyof BxButton & keyof BxButtonAttributes]?: BxButton[K] } & { [K in keyof BxButton & keyof BxButtonAttributes as `attr:${K}`]?: BxButtonAttributes[K] } & { [K in keyof BxButton & keyof BxButtonAttributes as `prop:${K}`]?: BxButton[K] };
+        "bx-button-group": Omit<BxButtonGroup, keyof BxButtonGroupAttributes> & { [K in keyof BxButtonGroup & keyof BxButtonGroupAttributes]?: BxButtonGroup[K] } & { [K in keyof BxButtonGroup & keyof BxButtonGroupAttributes as `attr:${K}`]?: BxButtonGroupAttributes[K] } & { [K in keyof BxButtonGroup & keyof BxButtonGroupAttributes as `prop:${K}`]?: BxButtonGroup[K] };
         "bx-calendar": Omit<BxCalendar, keyof BxCalendarAttributes> & { [K in keyof BxCalendar & keyof BxCalendarAttributes]?: BxCalendar[K] } & { [K in keyof BxCalendar & keyof BxCalendarAttributes as `attr:${K}`]?: BxCalendarAttributes[K] } & { [K in keyof BxCalendar & keyof BxCalendarAttributes as `prop:${K}`]?: BxCalendar[K] };
+        "bx-callout": Omit<BxCallout, keyof BxCalloutAttributes> & { [K in keyof BxCallout & keyof BxCalloutAttributes]?: BxCallout[K] } & { [K in keyof BxCallout & keyof BxCalloutAttributes as `attr:${K}`]?: BxCalloutAttributes[K] } & { [K in keyof BxCallout & keyof BxCalloutAttributes as `prop:${K}`]?: BxCallout[K] };
         "bx-character-count": Omit<BxCharacterCount, keyof BxCharacterCountAttributes> & { [K in keyof BxCharacterCount & keyof BxCharacterCountAttributes]?: BxCharacterCount[K] } & { [K in keyof BxCharacterCount & keyof BxCharacterCountAttributes as `attr:${K}`]?: BxCharacterCountAttributes[K] } & { [K in keyof BxCharacterCount & keyof BxCharacterCountAttributes as `prop:${K}`]?: BxCharacterCount[K] };
         "bx-checkbox": Omit<BxCheckbox, keyof BxCheckboxAttributes> & { [K in keyof BxCheckbox & keyof BxCheckboxAttributes]?: BxCheckbox[K] } & { [K in keyof BxCheckbox & keyof BxCheckboxAttributes as `attr:${K}`]?: BxCheckboxAttributes[K] } & { [K in keyof BxCheckbox & keyof BxCheckboxAttributes as `prop:${K}`]?: BxCheckbox[K] };
         "bx-checkbox-group": Omit<BxCheckboxGroup, keyof BxCheckboxGroupAttributes> & { [K in keyof BxCheckboxGroup & keyof BxCheckboxGroupAttributes]?: BxCheckboxGroup[K] } & { [K in keyof BxCheckboxGroup & keyof BxCheckboxGroupAttributes as `attr:${K}`]?: BxCheckboxGroupAttributes[K] } & { [K in keyof BxCheckboxGroup & keyof BxCheckboxGroupAttributes as `prop:${K}`]?: BxCheckboxGroup[K] };
@@ -4919,25 +5979,36 @@ declare namespace LocalJSX {
         "bx-date-input": Omit<BxDateInput, keyof BxDateInputAttributes> & { [K in keyof BxDateInput & keyof BxDateInputAttributes]?: BxDateInput[K] } & { [K in keyof BxDateInput & keyof BxDateInputAttributes as `attr:${K}`]?: BxDateInputAttributes[K] } & { [K in keyof BxDateInput & keyof BxDateInputAttributes as `prop:${K}`]?: BxDateInput[K] };
         "bx-date-picker": Omit<BxDatePicker, keyof BxDatePickerAttributes> & { [K in keyof BxDatePicker & keyof BxDatePickerAttributes]?: BxDatePicker[K] } & { [K in keyof BxDatePicker & keyof BxDatePickerAttributes as `attr:${K}`]?: BxDatePickerAttributes[K] } & { [K in keyof BxDatePicker & keyof BxDatePickerAttributes as `prop:${K}`]?: BxDatePicker[K] };
         "bx-date-range-picker": Omit<BxDateRangePicker, keyof BxDateRangePickerAttributes> & { [K in keyof BxDateRangePicker & keyof BxDateRangePickerAttributes]?: BxDateRangePicker[K] } & { [K in keyof BxDateRangePicker & keyof BxDateRangePickerAttributes as `attr:${K}`]?: BxDateRangePickerAttributes[K] } & { [K in keyof BxDateRangePicker & keyof BxDateRangePickerAttributes as `prop:${K}`]?: BxDateRangePicker[K] };
+        "bx-error-callout": Omit<BxErrorCallout, keyof BxErrorCalloutAttributes> & { [K in keyof BxErrorCallout & keyof BxErrorCalloutAttributes]?: BxErrorCallout[K] } & { [K in keyof BxErrorCallout & keyof BxErrorCalloutAttributes as `attr:${K}`]?: BxErrorCalloutAttributes[K] } & { [K in keyof BxErrorCallout & keyof BxErrorCalloutAttributes as `prop:${K}`]?: BxErrorCallout[K] };
         "bx-error-summary": Omit<BxErrorSummary, keyof BxErrorSummaryAttributes> & { [K in keyof BxErrorSummary & keyof BxErrorSummaryAttributes]?: BxErrorSummary[K] } & { [K in keyof BxErrorSummary & keyof BxErrorSummaryAttributes as `attr:${K}`]?: BxErrorSummaryAttributes[K] } & { [K in keyof BxErrorSummary & keyof BxErrorSummaryAttributes as `prop:${K}`]?: BxErrorSummary[K] };
         "bx-fieldset": Omit<BxFieldset, keyof BxFieldsetAttributes> & { [K in keyof BxFieldset & keyof BxFieldsetAttributes]?: BxFieldset[K] } & { [K in keyof BxFieldset & keyof BxFieldsetAttributes as `attr:${K}`]?: BxFieldsetAttributes[K] } & { [K in keyof BxFieldset & keyof BxFieldsetAttributes as `prop:${K}`]?: BxFieldset[K] };
         "bx-file-upload": Omit<BxFileUpload, keyof BxFileUploadAttributes> & { [K in keyof BxFileUpload & keyof BxFileUploadAttributes]?: BxFileUpload[K] } & { [K in keyof BxFileUpload & keyof BxFileUploadAttributes as `attr:${K}`]?: BxFileUploadAttributes[K] } & { [K in keyof BxFileUpload & keyof BxFileUploadAttributes as `prop:${K}`]?: BxFileUpload[K] };
         "bx-filter-bar": Omit<BxFilterBar, keyof BxFilterBarAttributes> & { [K in keyof BxFilterBar & keyof BxFilterBarAttributes]?: BxFilterBar[K] } & { [K in keyof BxFilterBar & keyof BxFilterBarAttributes as `attr:${K}`]?: BxFilterBarAttributes[K] } & { [K in keyof BxFilterBar & keyof BxFilterBarAttributes as `prop:${K}`]?: BxFilterBar[K] };
         "bx-filtering-and-search": Omit<BxFilteringAndSearch, keyof BxFilteringAndSearchAttributes> & { [K in keyof BxFilteringAndSearch & keyof BxFilteringAndSearchAttributes]?: BxFilteringAndSearch[K] } & { [K in keyof BxFilteringAndSearch & keyof BxFilteringAndSearchAttributes as `attr:${K}`]?: BxFilteringAndSearchAttributes[K] } & { [K in keyof BxFilteringAndSearch & keyof BxFilteringAndSearchAttributes as `prop:${K}`]?: BxFilteringAndSearch[K] };
         "bx-form-field": Omit<BxFormField, keyof BxFormFieldAttributes> & { [K in keyof BxFormField & keyof BxFormFieldAttributes]?: BxFormField[K] } & { [K in keyof BxFormField & keyof BxFormFieldAttributes as `attr:${K}`]?: BxFormFieldAttributes[K] } & { [K in keyof BxFormField & keyof BxFormFieldAttributes as `prop:${K}`]?: BxFormField[K] };
+        "bx-icon-button": Omit<BxIconButton, keyof BxIconButtonAttributes> & { [K in keyof BxIconButton & keyof BxIconButtonAttributes]?: BxIconButton[K] } & { [K in keyof BxIconButton & keyof BxIconButtonAttributes as `attr:${K}`]?: BxIconButtonAttributes[K] } & { [K in keyof BxIconButton & keyof BxIconButtonAttributes as `prop:${K}`]?: BxIconButton[K] };
         "bx-inline-edit": Omit<BxInlineEdit, keyof BxInlineEditAttributes> & { [K in keyof BxInlineEdit & keyof BxInlineEditAttributes]?: BxInlineEdit[K] } & { [K in keyof BxInlineEdit & keyof BxInlineEditAttributes as `attr:${K}`]?: BxInlineEditAttributes[K] } & { [K in keyof BxInlineEdit & keyof BxInlineEditAttributes as `prop:${K}`]?: BxInlineEdit[K] };
+        "bx-key-insight-box": Omit<BxKeyInsightBox, keyof BxKeyInsightBoxAttributes> & { [K in keyof BxKeyInsightBox & keyof BxKeyInsightBoxAttributes]?: BxKeyInsightBox[K] } & { [K in keyof BxKeyInsightBox & keyof BxKeyInsightBoxAttributes as `attr:${K}`]?: BxKeyInsightBoxAttributes[K] } & { [K in keyof BxKeyInsightBox & keyof BxKeyInsightBoxAttributes as `prop:${K}`]?: BxKeyInsightBox[K] };
+        "bx-link": Omit<BxLink, keyof BxLinkAttributes> & { [K in keyof BxLink & keyof BxLinkAttributes]?: BxLink[K] } & { [K in keyof BxLink & keyof BxLinkAttributes as `attr:${K}`]?: BxLinkAttributes[K] } & { [K in keyof BxLink & keyof BxLinkAttributes as `prop:${K}`]?: BxLink[K] };
         "bx-multiselect": Omit<BxMultiselect, keyof BxMultiselectAttributes> & { [K in keyof BxMultiselect & keyof BxMultiselectAttributes]?: BxMultiselect[K] } & { [K in keyof BxMultiselect & keyof BxMultiselectAttributes as `attr:${K}`]?: BxMultiselectAttributes[K] } & { [K in keyof BxMultiselect & keyof BxMultiselectAttributes as `prop:${K}`]?: BxMultiselect[K] };
         "bx-number-input": Omit<BxNumberInput, keyof BxNumberInputAttributes> & { [K in keyof BxNumberInput & keyof BxNumberInputAttributes]?: BxNumberInput[K] } & { [K in keyof BxNumberInput & keyof BxNumberInputAttributes as `attr:${K}`]?: BxNumberInputAttributes[K] } & { [K in keyof BxNumberInput & keyof BxNumberInputAttributes as `prop:${K}`]?: BxNumberInput[K] };
         "bx-password-input": Omit<BxPasswordInput, keyof BxPasswordInputAttributes> & { [K in keyof BxPasswordInput & keyof BxPasswordInputAttributes]?: BxPasswordInput[K] } & { [K in keyof BxPasswordInput & keyof BxPasswordInputAttributes as `attr:${K}`]?: BxPasswordInputAttributes[K] } & { [K in keyof BxPasswordInput & keyof BxPasswordInputAttributes as `prop:${K}`]?: BxPasswordInput[K] };
         "bx-radio-group": Omit<BxRadioGroup, keyof BxRadioGroupAttributes> & { [K in keyof BxRadioGroup & keyof BxRadioGroupAttributes]?: BxRadioGroup[K] } & { [K in keyof BxRadioGroup & keyof BxRadioGroupAttributes as `attr:${K}`]?: BxRadioGroupAttributes[K] } & { [K in keyof BxRadioGroup & keyof BxRadioGroupAttributes as `prop:${K}`]?: BxRadioGroup[K] };
+        "bx-restricted-access-notice": Omit<BxRestrictedAccessNotice, keyof BxRestrictedAccessNoticeAttributes> & { [K in keyof BxRestrictedAccessNotice & keyof BxRestrictedAccessNoticeAttributes]?: BxRestrictedAccessNotice[K] } & { [K in keyof BxRestrictedAccessNotice & keyof BxRestrictedAccessNoticeAttributes as `attr:${K}`]?: BxRestrictedAccessNoticeAttributes[K] } & { [K in keyof BxRestrictedAccessNotice & keyof BxRestrictedAccessNoticeAttributes as `prop:${K}`]?: BxRestrictedAccessNotice[K] };
         "bx-review-decision": Omit<BxReviewDecision, keyof BxReviewDecisionAttributes> & { [K in keyof BxReviewDecision & keyof BxReviewDecisionAttributes]?: BxReviewDecision[K] } & { [K in keyof BxReviewDecision & keyof BxReviewDecisionAttributes as `attr:${K}`]?: BxReviewDecisionAttributes[K] } & { [K in keyof BxReviewDecision & keyof BxReviewDecisionAttributes as `prop:${K}`]?: BxReviewDecision[K] };
         "bx-search-input": Omit<BxSearchInput, keyof BxSearchInputAttributes> & { [K in keyof BxSearchInput & keyof BxSearchInputAttributes]?: BxSearchInput[K] } & { [K in keyof BxSearchInput & keyof BxSearchInputAttributes as `attr:${K}`]?: BxSearchInputAttributes[K] } & { [K in keyof BxSearchInput & keyof BxSearchInputAttributes as `prop:${K}`]?: BxSearchInput[K] };
+        "bx-segmented-control": Omit<BxSegmentedControl, keyof BxSegmentedControlAttributes> & { [K in keyof BxSegmentedControl & keyof BxSegmentedControlAttributes]?: BxSegmentedControl[K] } & { [K in keyof BxSegmentedControl & keyof BxSegmentedControlAttributes as `attr:${K}`]?: BxSegmentedControlAttributes[K] } & { [K in keyof BxSegmentedControl & keyof BxSegmentedControlAttributes as `prop:${K}`]?: BxSegmentedControl[K] };
+        "bx-segmented-control-option": Omit<BxSegmentedControlOption, keyof BxSegmentedControlOptionAttributes> & { [K in keyof BxSegmentedControlOption & keyof BxSegmentedControlOptionAttributes]?: BxSegmentedControlOption[K] } & { [K in keyof BxSegmentedControlOption & keyof BxSegmentedControlOptionAttributes as `attr:${K}`]?: BxSegmentedControlOptionAttributes[K] } & { [K in keyof BxSegmentedControlOption & keyof BxSegmentedControlOptionAttributes as `prop:${K}`]?: BxSegmentedControlOption[K] };
         "bx-select": Omit<BxSelect, keyof BxSelectAttributes> & { [K in keyof BxSelect & keyof BxSelectAttributes]?: BxSelect[K] } & { [K in keyof BxSelect & keyof BxSelectAttributes as `attr:${K}`]?: BxSelectAttributes[K] } & { [K in keyof BxSelect & keyof BxSelectAttributes as `prop:${K}`]?: BxSelect[K] };
         "bx-slider": Omit<BxSlider, keyof BxSliderAttributes> & { [K in keyof BxSlider & keyof BxSliderAttributes]?: BxSlider[K] } & { [K in keyof BxSlider & keyof BxSliderAttributes as `attr:${K}`]?: BxSliderAttributes[K] } & { [K in keyof BxSlider & keyof BxSliderAttributes as `prop:${K}`]?: BxSlider[K] };
+        "bx-source-reference-line": Omit<BxSourceReferenceLine, keyof BxSourceReferenceLineAttributes> & { [K in keyof BxSourceReferenceLine & keyof BxSourceReferenceLineAttributes]?: BxSourceReferenceLine[K] } & { [K in keyof BxSourceReferenceLine & keyof BxSourceReferenceLineAttributes as `attr:${K}`]?: BxSourceReferenceLineAttributes[K] } & { [K in keyof BxSourceReferenceLine & keyof BxSourceReferenceLineAttributes as `prop:${K}`]?: BxSourceReferenceLine[K] };
+        "bx-split-button": Omit<BxSplitButton, keyof BxSplitButtonAttributes> & { [K in keyof BxSplitButton & keyof BxSplitButtonAttributes]?: BxSplitButton[K] } & { [K in keyof BxSplitButton & keyof BxSplitButtonAttributes as `attr:${K}`]?: BxSplitButtonAttributes[K] } & { [K in keyof BxSplitButton & keyof BxSplitButtonAttributes as `prop:${K}`]?: BxSplitButton[K] };
+        "bx-success-callout": Omit<BxSuccessCallout, keyof BxSuccessCalloutAttributes> & { [K in keyof BxSuccessCallout & keyof BxSuccessCalloutAttributes]?: BxSuccessCallout[K] } & { [K in keyof BxSuccessCallout & keyof BxSuccessCalloutAttributes as `attr:${K}`]?: BxSuccessCalloutAttributes[K] } & { [K in keyof BxSuccessCallout & keyof BxSuccessCalloutAttributes as `prop:${K}`]?: BxSuccessCallout[K] };
         "bx-switch": Omit<BxSwitch, keyof BxSwitchAttributes> & { [K in keyof BxSwitch & keyof BxSwitchAttributes]?: BxSwitch[K] } & { [K in keyof BxSwitch & keyof BxSwitchAttributes as `attr:${K}`]?: BxSwitchAttributes[K] } & { [K in keyof BxSwitch & keyof BxSwitchAttributes as `prop:${K}`]?: BxSwitch[K] };
         "bx-text-input": Omit<BxTextInput, keyof BxTextInputAttributes> & { [K in keyof BxTextInput & keyof BxTextInputAttributes]?: BxTextInput[K] } & { [K in keyof BxTextInput & keyof BxTextInputAttributes as `attr:${K}`]?: BxTextInputAttributes[K] } & { [K in keyof BxTextInput & keyof BxTextInputAttributes as `prop:${K}`]?: BxTextInput[K] };
         "bx-textarea": Omit<BxTextarea, keyof BxTextareaAttributes> & { [K in keyof BxTextarea & keyof BxTextareaAttributes]?: BxTextarea[K] } & { [K in keyof BxTextarea & keyof BxTextareaAttributes as `attr:${K}`]?: BxTextareaAttributes[K] } & { [K in keyof BxTextarea & keyof BxTextareaAttributes as `prop:${K}`]?: BxTextarea[K] };
         "bx-time-picker": Omit<BxTimePicker, keyof BxTimePickerAttributes> & { [K in keyof BxTimePicker & keyof BxTimePickerAttributes]?: BxTimePicker[K] } & { [K in keyof BxTimePicker & keyof BxTimePickerAttributes as `attr:${K}`]?: BxTimePickerAttributes[K] } & { [K in keyof BxTimePicker & keyof BxTimePickerAttributes as `prop:${K}`]?: BxTimePicker[K] };
+        "bx-warning-callout": Omit<BxWarningCallout, keyof BxWarningCalloutAttributes> & { [K in keyof BxWarningCallout & keyof BxWarningCalloutAttributes]?: BxWarningCallout[K] } & { [K in keyof BxWarningCallout & keyof BxWarningCalloutAttributes as `attr:${K}`]?: BxWarningCalloutAttributes[K] } & { [K in keyof BxWarningCallout & keyof BxWarningCalloutAttributes as `prop:${K}`]?: BxWarningCallout[K] };
     }
 }
 export { LocalJSX as JSX };
@@ -4949,6 +6020,13 @@ declare module "@stencil/core" {
              */
             "bx-button": LocalJSX.IntrinsicElements["bx-button"] & JSXBase.HTMLAttributes<HTMLBxButtonElement>;
             /**
+             * A set of related buttons shown as one unit. Put `bx-button`, `bx-icon-button`, or native buttons inside it. With
+             * `toolbar` the group is a toolbar: 1 Tab stop for the whole group, and the arrow keys move between the buttons.
+             * Follows the Toolbar pattern of the WAI-ARIA Authoring Practices. Without `toolbar` it is a labeled group and every
+             * button is a Tab stop.
+             */
+            "bx-button-group": LocalJSX.IntrinsicElements["bx-button-group"] & JSXBase.HTMLAttributes<HTMLBxButtonGroupElement>;
+            /**
              * A month grid for choosing one date or a range of dates. Follows the Date Picker Dialog pattern of the WAI-ARIA
              * Authoring Practices: the grid is a `role="grid"` with one tab stop, and the arrow keys move by day.
              * `value` holds the chosen date in single mode. `start` and `end` hold the range when `range` is set. Dates are ISO
@@ -4958,6 +6036,11 @@ declare module "@stencil/core" {
              * range mode, where `end` is empty after the first click of a range.
              */
             "bx-calendar": LocalJSX.IntrinsicElements["bx-calendar"] & JSXBase.HTMLAttributes<HTMLBxCalendarElement>;
+            /**
+             * A callout sets one message apart from the text around it. The title is an attribute. The message is the content
+             * between the tags.
+             */
+            "bx-callout": LocalJSX.IntrinsicElements["bx-callout"] & JSXBase.HTMLAttributes<HTMLBxCalloutElement>;
             /**
              * The remaining characters under a field. It counts the field it names with `for`, or the field it wraps. The limit
              * is the `limit` attribute, or else the `maxlength` of the field.
@@ -5017,6 +6100,12 @@ declare module "@stencil/core" {
              */
             "bx-date-range-picker": LocalJSX.IntrinsicElements["bx-date-range-picker"] & JSXBase.HTMLAttributes<HTMLBxDateRangePickerElement>;
             /**
+             * An error callout reports a problem that blocks progress. The title is an attribute. The message is the content
+             * between the tags. The `errors` property lists the fields to correct, each as a link. Set `live` when the callout
+             * appears after a user action, so a screen reader announces it.
+             */
+            "bx-error-callout": LocalJSX.IntrinsicElements["bx-error-callout"] & JSXBase.HTMLAttributes<HTMLBxErrorCalloutElement>;
+            /**
              * A box at the top of a form that lists every error, each as a link to its field. It takes focus when errors
              * appear, so a screen reader reads the problem first.
              * @fires bx-select-error - When the user activates an error link. Cancelable. Detail: `{ href, message }`. Cancel it to
@@ -5070,6 +6159,14 @@ declare module "@stencil/core" {
              */
             "bx-form-field": LocalJSX.IntrinsicElements["bx-form-field"] & JSXBase.HTMLAttributes<HTMLBxFormFieldElement>;
             /**
+             * A button that shows only an icon. It needs a `label`: the label is the accessible name and the text of the tooltip
+             * that shows on hover and keyboard focus. With `toggle` it keeps an on and off state in `pressed`. With `href` it
+             * renders a link that looks like a button.
+             * @fires click - Native click. Not fired while disabled.
+             * @fires bx-toggle - When the user changes a toggle button. `detail.pressed` is the new state.
+             */
+            "bx-icon-button": LocalJSX.IntrinsicElements["bx-icon-button"] & JSXBase.HTMLAttributes<HTMLBxIconButtonElement>;
+            /**
              * Inline edit shows one value and lets a user change it where it is shown. The value, the field name, and the row name
              * are attributes. The control that changes the value is the content of the `editor` slot. The element opens and closes
              * the editor, saves on Enter, cancels on Escape, and moves focus. The page applies the rule of the field: it listens
@@ -5078,6 +6175,17 @@ declare module "@stencil/core" {
              * @fires bx-cancel - The user chose Cancel or pressed Escape. The element has closed the editor and restored the text.
              */
             "bx-inline-edit": LocalJSX.IntrinsicElements["bx-inline-edit"] & JSXBase.HTMLAttributes<HTMLBxInlineEditElement>;
+            /**
+             * A key insight box states the main finding of a report or section as a large figure or a single sentence. The label,
+             * figure, finding, and source are attributes. The supporting text is the content between the tags.
+             */
+            "bx-key-insight-box": LocalJSX.IntrinsicElements["bx-key-insight-box"] & JSXBase.HTMLAttributes<HTMLBxKeyInsightBoxElement>;
+            /**
+             * A link goes to another place. The link text is the content between the tags. The tag sits inside a sentence like
+             * a native link. An `external` link opens a new tab, shows the external-site icon, and names that in hidden text.
+             * An `arrow` adds a trailing arrow. Without `href`, the native `a` is not a link, so set `href` on every link.
+             */
+            "bx-link": LocalJSX.IntrinsicElements["bx-link"] & JSXBase.HTMLAttributes<HTMLBxLinkElement>;
             /**
              * A combobox that chooses several options. The chosen options show as removable tags inside the field. The list stays
              * open while the user chooses, and each option shows a check box. The control submits one entry for each chosen value
@@ -5109,6 +6217,13 @@ declare module "@stencil/core" {
              */
             "bx-radio-group": LocalJSX.IntrinsicElements["bx-radio-group"] & JSXBase.HTMLAttributes<HTMLBxRadioGroupElement>;
             /**
+             * A restricted access notice tells users that content has legal limits on who may see or use it, and what the user
+             * must do. The `variant` attribute sets the form: `page`, `section`, `export`, `document`, or `marker`. The short
+             * texts are attributes. The content between the tags is an extra region below the notice, such as the
+             * acknowledgment form of an export.
+             */
+            "bx-restricted-access-notice": LocalJSX.IntrinsicElements["bx-restricted-access-notice"] & JSXBase.HTMLAttributes<HTMLBxRestrictedAccessNoticeElement>;
+            /**
              * A review decision is the screen where a reviewer reads a request and its evidence, records one decision with a reason,
              * and submits it. The element lays the three parts out and draws the evidence list and the recorded result. The summary
              * and the decision panel are content between the tags, and the page owns the flow: the choice, the reason, the checks,
@@ -5123,6 +6238,21 @@ declare module "@stencil/core" {
              * @fires bx-clear - When the user clears the field with the clear button or Escape.
              */
             "bx-search-input": LocalJSX.IntrinsicElements["bx-search-input"] & JSXBase.HTMLAttributes<HTMLBxSearchInputElement>;
+            /**
+             * A set of mutually exclusive options shown as joined segments, for switching a view or a mode, such as List, Board, and
+             * Calendar. Put one `bx-segmented-control-option` inside it for each option, or set `options`. Follows the Radio Group
+             * pattern of the WAI-ARIA Authoring Practices: the arrow keys move focus and choose the option.
+             * Each entry of `options` is `{ value, label, icon, disabled }`. `value` defaults to `label`.
+             * @fires change - When the user chooses an option. `detail.value` is the value of the new option. The `value` property
+             * already holds it.
+             * @fires input - When the user chooses an option, before `change`. `detail.value` is the new value.
+             */
+            "bx-segmented-control": LocalJSX.IntrinsicElements["bx-segmented-control"] & JSXBase.HTMLAttributes<HTMLBxSegmentedControlElement>;
+            /**
+             * One option of a `bx-segmented-control`. The text inside it is the label. It draws nothing itself: the segmented
+             * control reads its `value`, `icon`, `disabled`, and text.
+             */
+            "bx-segmented-control-option": LocalJSX.IntrinsicElements["bx-segmented-control-option"] & JSXBase.HTMLAttributes<HTMLBxSegmentedControlOptionElement>;
             /**
              * A control that picks one value from a list of options, with its label, hint, and error message. It shows the chosen
              * option and a chevron, and a press anywhere on it opens the list. The list opens under the control, as wide as the control,
@@ -5141,6 +6271,23 @@ declare module "@stencil/core" {
              * @fires change - When the user commits a value.
              */
             "bx-slider": LocalJSX.IntrinsicElements["bx-slider"] & JSXBase.HTMLAttributes<HTMLBxSliderElement>;
+            /**
+             * A source reference line names, on one line, the source or the rule behind the statement above it. The label and
+             * the reference are attributes. The reference is a link when `href` is set.
+             */
+            "bx-source-reference-line": LocalJSX.IntrinsicElements["bx-source-reference-line"] & JSXBase.HTMLAttributes<HTMLBxSourceReferenceLineElement>;
+            /**
+             * A primary action joined to a menu of related actions. The main button fires the native `click` event on the host.
+             * Each entry of `items` is `{ label, value, icon, href, warning, disabled, divider }`.
+             * @fires click - Native click on the main button. Not fired while disabled or loading. Clicks inside the menu button
+             * and the menu do not reach the host.
+             * @fires bx-select - When the user chooses a menu item. `detail.value` is the item's `value`, or its `label`.
+             */
+            "bx-split-button": LocalJSX.IntrinsicElements["bx-split-button"] & JSXBase.HTMLAttributes<HTMLBxSplitButtonElement>;
+            /**
+             * A success callout confirms that an action has completed. The title is an attribute. The message is the content between the tags.
+             */
+            "bx-success-callout": LocalJSX.IntrinsicElements["bx-success-callout"] & JSXBase.HTMLAttributes<HTMLBxSuccessCalloutElement>;
             /**
              * A setting that is on or off and takes effect at once. The label sits to the left of the track, with an optional
              * "On" or "Off" word. It submits its value while it is on.
@@ -5167,6 +6314,10 @@ declare module "@stencil/core" {
              * @fires change - When the user commits a time, by choosing one or by leaving the field.
              */
             "bx-time-picker": LocalJSX.IntrinsicElements["bx-time-picker"] & JSXBase.HTMLAttributes<HTMLBxTimePickerElement>;
+            /**
+             * A warning callout tells the reader about a risk or a required action. The title is an attribute. The message is the content between the tags.
+             */
+            "bx-warning-callout": LocalJSX.IntrinsicElements["bx-warning-callout"] & JSXBase.HTMLAttributes<HTMLBxWarningCalloutElement>;
         }
     }
 }
