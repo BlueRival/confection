@@ -43,7 +43,7 @@ export class BxAppFooter {
   /** The columns of links, each with a heading. */
   @Prop({ mutable: true }) sections: FooterSection[] = [];
   /** The standard links in the identifier row, each with an address and a label. */
-  @Prop({ mutable: true }) metaLinks: FooterLink[] = [];
+  @Prop({ mutable: true }) metaLinks: FooterLink[] = structuredClone(DEFAULTS.metaLinks);
   /** The name of the account. */
   @Prop() accountName = '';
   /** The copyright line. */
