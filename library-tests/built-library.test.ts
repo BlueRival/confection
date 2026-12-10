@@ -1,0 +1,80 @@
+// The tests of the built library: what a build delivers in dist, read as an application reads it. They need a whole build (npm run build:all) and test
+// what it wrote, whatever config it was built for: the names come from the list of components that the build writes. The builder has its own tests.
+import fs from 'node:fs';
+import path from 'node:path';
+import { beforeAll, describe, expect, it } from 'vitest';
+import { z } from 'zod';
+
+const ROOT = path.resolve(import.meta.dirname, '..');
+const DIST = path.join(ROOT, 'dist');
+const COMPONENTS = path.join(DIST, 'components');
+
+/** The list of components that the build writes, as far as these tests read it. */
+const docsSchema = z.object({ components: z.array(z.object({ tag: z.string(), encapsulation: z.enum(['shadow', 'scoped', 'none']) })).min(1) });
+/** What the server rendering gives back, as far as these tests read it. */
+const renderedSchema = z.object({ html: z.string(), diagnostics: z.array(z.object({ level: z.string(), messageText: z.string() })), components: z.array(z.object({ tag: z.string() })) });
+const hydrateSchema = z.object({ renderToString: z.custom<(html: string, options: { fullDocument: boolean }) => Promise<unknown>>((value) => typeof value === 'function') });
+const packageSchema = z.object({ exports: z.record(z.string(), z.union([z.string(), z.record(z.string(), z.string())])) });
+
+const read = (file: string): string => fs.readFileSync(file, 'utf8');
+const pascal = (tag: string): string => tag.split('-').map((word) => word.charAt(0).toUpperCase() + word.slice(1)).join('');
+
+let tags: readonly string[] = [];
+let prefix = '';
+let render: (html: string) => Promise<z.infer<typeof renderedSchema>> = () => Promise.reject(new Error('The library is not loaded'));
+
+beforeAll(async () => {
+  if (!fs.existsSync(path.join(DIST, 'hydrate', 'index.mjs'))) throw new Error('There is no built library in dist. Build it first: npm run build:all');
+  const docs = docsSchema.parse(JSON.parse(read(path.join(DIST, 'docs.json'))));
+  tags = docs.components.map((component) => component.tag);
+  prefix = (tags[0] ?? '').split('-')[0] ?? '';
+  const hydrate = hydrateSchema.parse(await import(path.join(DIST, 'hydrate', 'index.mjs')));
+  render = async (html) => renderedSchema.parse(await hydrate.renderToString(html, { fullDocument: false }));
+});
+
+describe('the files of the package', () => {
+  it('has a script and a types file for every component', () => {
+    const missing = tags.flatMap((tag) => [`${tag}.js`, `${tag}.d.ts`]).filter((file) => !fs.existsSync(path.join(COMPONENTS, file)));
+    expect(missing).toEqual([]);
+  });
+
+  it('registers every component in the module that registers all, and no other', () => {
+    const calls = [...read(path.join(COMPONENTS, 'define-all.js')).matchAll(/^ {2}defineCustomElement(\w+)\(\);$/gm)].map((found) => found[1]);
+    expect(calls.sort()).toEqual(tags.map(pascal).sort());
+  });
+
+  it('has every file that the package offers to an application', () => {
+    const offered = Object.values(packageSchema.parse(JSON.parse(read(path.join(ROOT, 'package.json')))).exports).flatMap((entry) => (typeof entry === 'string' ? [entry] : Object.values(entry)));
+    const missing = offered.filter((file) => !file.includes('*') && !fs.existsSync(path.join(ROOT, file)));
+    expect(offered.length).toBeGreaterThan(0);
+    expect(missing).toEqual([]);
+  });
+
+  it('has the same prefix on every component', () => {
+    expect(tags.filter((tag) => !tag.startsWith(`${prefix}-`))).toEqual([]);
+  });
+});
+
+describe('the library rendered on a server', () => {
+  it('renders every component, with no error', async () => {
+    const rendered = await render(tags.map((tag) => `<${tag}></${tag}>`).join(''));
+    expect(rendered.diagnostics).toEqual([]);
+    expect(rendered.components.map((component) => component.tag).sort()).toEqual([...tags].sort());
+    expect(tags.filter((tag) => !new RegExp(`<${tag} [^>]*class="[^"]*hydrated`).test(rendered.html))).toEqual([]);
+  });
+
+  it('renders a component with its settings, its content, and its own styles inside it', async () => {
+    const { html } = await render(`<${prefix}-button variant="secondary">Save</${prefix}-button>`);
+    expect(html).toMatch(new RegExp(`<${prefix}-button [^>]*variant="secondary"[^>]*><template shadowrootmode="open"`));
+    const button = /<button [^>]*>/.exec(html)?.[0] ?? '';
+    expect(button).toContain(`class="${prefix}-button ${prefix}-button--secondary`);
+    expect(button).toContain('part="button"');
+    expect(html).toMatch(/<template shadowrootmode="open"[^>]*><style[^>]*>[^<]+<\/style>/);
+    expect(html).toMatch(new RegExp(`Save\\s*</${prefix}-button>`));
+  });
+
+  it('gives a setting that was left out its default', async () => {
+    const { html } = await render(`<${prefix}-button></${prefix}-button>`);
+    expect(html).toMatch(new RegExp(`<button [^>]*class="${prefix}-button ${prefix}-button--primary`));
+  });
+});
