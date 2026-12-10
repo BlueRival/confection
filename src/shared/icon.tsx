@@ -19,6 +19,9 @@ const shapes = (name: IconName) => (element?: SVGElement): void => {
   if (element && element.innerHTML !== ICON_PATHS[name]) element.innerHTML = ICON_PATHS[name];
 };
 
+/** The space between a text and the icon that follows it in the same line. Where an icon ends a link text, the link writes it before the icon. */
+export const ICON_SPACE = ' ';
+
 export const Icon: FunctionalComponent<IconProps> = ({ name, class: className = 'bx-icon', label = '' }) => (
   <svg class={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" style={STROKE}
     role={label ? 'img' : 'presentation'} aria-label={label || undefined} aria-hidden={label ? 'false' : 'true'}
