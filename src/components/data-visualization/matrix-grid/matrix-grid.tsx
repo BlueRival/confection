@@ -1,6 +1,7 @@
 // Implements components/matrix-grid/spec.md, spec version 0.1.0. Renders the css-elements chart axis, tooltip, data
 // table, legend, and matrix grid classes inside its shadow root.
-import { Component, Element, Fragment, Prop, h } from '@stencil/core';
+import { Component, Element, Fragment, Prop, h, Event } from '@stencil/core';
+import type { EventEmitter } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { BxChart } from '../../../shared/chart';
 import type { ChartReading, ChartRow } from '../../../shared/chart.helpers';
@@ -47,6 +48,8 @@ export class BxMatrixGrid extends BxChart {
   @Prop() emptyHeading = 'Nothing to compare yet';
   /** The text shown when there is nothing to show. */
   @Prop() emptyText = '';
+  /** When a cell becomes the active reading, by pointer or keyboard. detail: { index, row, column, status, note }. */
+  @Event({ eventName: 'bx-point-focus', bubbles: true, composed: true, cancelable: false }) bxPointFocus!: EventEmitter<{ index: number; row: string | undefined; column: string | undefined; status: unknown; note: unknown }>;
 
   protected override kind = 'Matrix grid';
 
@@ -107,8 +110,7 @@ export class BxMatrixGrid extends BxChart {
       const p = this.points[this.active];
       if (!p) return;
       const item = this.itemAt(p.r, p.c);
-      this.host.dispatchEvent(new CustomEvent('bx-point-focus', { bubbles: true, composed: true,
-        detail: { index: this.active, row: this.rowList[p.r]?.key, column: this.columnList[p.c]?.key, status: item?.status ?? null, note: item?.note ?? '' } }));
+      this.bxPointFocus.emit({ index: this.active, row: this.rowList[p.r]?.key, column: this.columnList[p.c]?.key, status: item?.status ?? null, note: item?.note ?? '' });
     }
   }
 

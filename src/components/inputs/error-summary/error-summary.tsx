@@ -1,5 +1,6 @@
 // A box at the top of a form that lists every error, each as a link to its field. It renders the error summary inside its shadow root.
-import { Component, Element, Method, Prop, Watch, h } from '@stencil/core';
+import { Component, Element, Method, Prop, Watch, Event, h } from '@stencil/core';
+import type { EventEmitter } from '@stencil/core';
 import { Icon } from '../../../shared/icon';
 
 /**
@@ -25,6 +26,8 @@ export class BxErrorSummary {
   @Prop() heading = 'There is a problem';
   /** The errors to list. Each has the href of its field and the message. Set as a property, not an attribute. */
   @Prop() errors: Array<{ href: string; message: string }> = [];
+  /** When the user activates an error link. Cancelable. Detail: `{ href, message }`. Cancel it to handle the move to the field yourself. */
+  @Event({ eventName: 'bx-select-error', bubbles: true, composed: true, cancelable: true }) bxSelectError!: EventEmitter<{ href: string; message: string }>;
 
   private focusWanted = false;
 
@@ -73,9 +76,7 @@ export class BxErrorSummary {
   }
 
   private handleClick(event: Event, error: { href: string; message: string }): void {
-    const proceed = this.host.dispatchEvent(new CustomEvent('bx-select-error', {
-      bubbles: true, composed: true, cancelable: true, detail: { href: error.href, message: error.message },
-    }));
+    const proceed = !this.bxSelectError.emit({ href: error.href, message: error.message }).defaultPrevented;
     event.preventDefault();
     if (!proceed) return;
     const target = this.findTarget(error.href);

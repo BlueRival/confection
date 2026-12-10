@@ -1,5 +1,6 @@
 // A month grid for choosing one date or a range of dates. It renders the calendar inside its shadow root.
-import { Component, Element, Method, Prop, State, Watch, forceUpdate, h } from '@stencil/core';
+import { Component, Element, Method, Prop, State, Watch, forceUpdate, Event, h } from '@stencil/core';
+import type { EventEmitter } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import {
   addDays, addMonths, blocked, compare, daysInMonth, endOfMonth, endOfWeek, formatFull, formatMonth, isValidISO,
@@ -75,6 +76,8 @@ export class BxCalendar {
   @State() _view = '';
   @State() _focus = '';
   @State() _hover = '';
+  /** When the user chooses a date. `detail.value` in single mode. `detail.start` and `detail.end` in range mode, where `end` is empty after the first click of a range. */
+  @Event({ eventName: 'bx-select', bubbles: true, composed: true, cancelable: false }) bxSelect!: EventEmitter<CalendarSelectDetail>;
 
   private readonly uid = nextUid('bx-calendar');
   private pendingFocus = '';
@@ -192,7 +195,7 @@ export class BxCalendar {
   }
 
   private emit(detail: CalendarSelectDetail): void {
-    this.host.dispatchEvent(new CustomEvent('bx-select', { detail, bubbles: true, composed: true }));
+    this.bxSelect.emit(detail);
   }
 
   private dateOf(event: Event): string | undefined {

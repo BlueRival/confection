@@ -1,6 +1,7 @@
 // Implements components/meter-and-progress-chart/spec.md, spec version 0.1.0. Renders the css-elements chart axis,
 // tooltip, data table, and meter and progress chart classes inside its shadow root.
-import { Component, Element, Fragment, Prop, h } from '@stencil/core';
+import { Component, Element, Fragment, Prop, h, Event } from '@stencil/core';
+import type { EventEmitter } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { BxChart } from '../../../shared/chart';
 import { niceTicks, wrapLabel, formatValue, barPath, GLYPH } from '../../../shared/chart.helpers';
@@ -41,6 +42,8 @@ export class BxMeterAndProgressChart extends BxChart {
   @Prop() categoryLabel = 'Measure';
   /** The name of the value column in the table of the data. */
   @Prop() valueLabel = 'Value';
+  /** When a row becomes the active reading, by pointer or keyboard. detail: { index, label, value, target }. */
+  @Event({ eventName: 'bx-point-focus', bubbles: true, composed: true, cancelable: false }) bxPointFocus!: EventEmitter<{ index: number; label: string; value: number; target: number }>;
 
   protected override kind = 'Progress chart';
 
@@ -92,7 +95,7 @@ export class BxMeterAndProgressChart extends BxChart {
     }
     if (this.activeChanged() && this.active >= 0) {
       const { label, value, target } = this.points[this.active] ?? { label: '', value: 0, target: 0 };
-      this.host.dispatchEvent(new CustomEvent('bx-point-focus', { bubbles: true, composed: true, detail: { index: this.active, label, value, target } }));
+      this.bxPointFocus.emit({ index: this.active, label, value, target });
     }
   }
 

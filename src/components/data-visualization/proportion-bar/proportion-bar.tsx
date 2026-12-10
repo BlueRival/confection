@@ -1,6 +1,7 @@
 // Implements components/proportion-bar/spec.md, spec version 0.1.0. Renders the css-elements chart axis, tooltip, data
 // table, legend, and proportion bar classes inside its shadow root.
-import { Component, Element, Fragment, Prop, h } from '@stencil/core';
+import { Component, Element, Fragment, Prop, h, Event } from '@stencil/core';
+import type { EventEmitter } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { BxChart } from '../../../shared/chart';
 import { colorClass, swatchClass, isSeverity, formatValue, GLYPH } from '../../../shared/chart.helpers';
@@ -42,6 +43,8 @@ export class BxProportionBar extends BxChart {
   @Prop() categoryLabel = 'Part';
   /** The name of the value column in the table of the data. */
   @Prop() valueLabel = 'Value';
+  /** When a part becomes the active reading, by pointer or keyboard. detail: { index, label, value, share }. */
+  @Event({ eventName: 'bx-point-focus', bubbles: true, composed: true, cancelable: false }) bxPointFocus!: EventEmitter<{ index: number; label: string; value: number; share: number }>;
 
   protected override kind = 'Proportion bar';
 
@@ -86,7 +89,7 @@ export class BxProportionBar extends BxChart {
     }
     if (this.activeChanged() && this.active >= 0) {
       const p = this.points[this.active];
-      if (p) this.host.dispatchEvent(new CustomEvent('bx-point-focus', { bubbles: true, composed: true, detail: { index: this.active, label: p.label, value: p.value, share: p.share } }));
+      if (p) this.bxPointFocus.emit({ index: this.active, label: p.label, value: p.value, share: p.share });
     }
   }
 

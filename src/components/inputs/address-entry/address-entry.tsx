@@ -1,6 +1,7 @@
 // Implements components/address-entry/spec.md, spec version 0.2.0. Renders the css-elements address entry inside its
 // shadow root.
-import { AttachInternals, Component, Element, Method, Prop, State, Watch, h } from '@stencil/core';
+import { AttachInternals, Component, Element, Method, Prop, State, Watch, Event, h } from '@stencil/core';
+import type { EventEmitter } from '@stencil/core';
 import { DEFAULT_STATE, FIELDS, STATES } from './address-entry.helpers';
 import type { AddressErrors, AddressField, AddressValues } from './address-entry.types';
 
@@ -54,6 +55,8 @@ export class BxAddressEntry {
 
   @State() shownErrors: AddressErrors = {};
   @State() summary: Array<{ href: string; message: string }> = [];
+  /** When the form is submitted and the address has problems. The submit is stopped. Detail: `{ errors }`, the messages by field name. */
+  @Event({ eventName: 'bx-address-invalid', bubbles: true, composed: true, cancelable: false }) bxAddressInvalid!: EventEmitter<{ errors: AddressErrors }>;
 
   private scope: Node | null = null;
 
@@ -135,7 +138,7 @@ export class BxAddressEntry {
     if (!form || event.target !== form || this.check()) return;
     event.preventDefault();
     event.stopPropagation();
-    this.host.dispatchEvent(new CustomEvent('bx-address-invalid', { detail: { errors: { ...this.shownErrors } }, bubbles: true, composed: true }));
+    this.bxAddressInvalid.emit({ errors: { ...this.shownErrors } });
   };
 
   // A field that shows an error is checked again as the user types. The summary clears when every error is fixed, and
@@ -153,7 +156,7 @@ export class BxAddressEntry {
   // The change event of a field stays inside the shadow root, so the element fires its own.
   private readonly handleChange = (event: Event): void => {
     this.handleField(event);
-    this.host.dispatchEvent(new Event('change', { bubbles: true }));
+    this.host.dispatchEvent(new globalThis.Event('change', { bubbles: true }));
   };
 
   private renderField(field: AddressField) {

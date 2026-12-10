@@ -1,6 +1,7 @@
 // What the line chart and the charts built on it share. It is in a file of its own because Stencil reads the settings of a base class only
 // through an import. Renders the chart axis, tooltip, data table, legend, and line chart classes inside the shadow root.
-import { Fragment, Prop, h } from '@stencil/core';
+import { Fragment, Prop, h, Event } from '@stencil/core';
+import type { EventEmitter } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { BxChart } from '../../../shared/chart';
 import { formatValue } from '../../../shared/chart.helpers';
@@ -56,6 +57,8 @@ export abstract class BxLineChartBase extends BxChart {
   @Prop() hideLegend = false;
   /** The name of the date column in the table of the data. */
   @Prop() dateLabel = 'Date';
+  /** When a date becomes the active reading, by pointer or keyboard. detail: { index, date, values }. */
+  @Event({ eventName: 'bx-point-focus', bubbles: true, composed: true, cancelable: false }) bxPointFocus!: EventEmitter<{ index: number; date: string | undefined; values: Readonly<Record<string, number | null | undefined>> | undefined }>;
 
   protected override kind = 'Line chart';
 
@@ -96,7 +99,7 @@ export abstract class BxLineChartBase extends BxChart {
     }
     if (this.activeChanged() && this.active >= 0) {
       const d = this.dates[this.active];
-      this.host.dispatchEvent(new CustomEvent('bx-point-focus', { bubbles: true, composed: true, detail: { index: this.active, date: d?.date, values: d?.values } }));
+      this.bxPointFocus.emit({ index: this.active, date: d?.date, values: d?.values });
     }
   }
 

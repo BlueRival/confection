@@ -1,6 +1,7 @@
 // What the stacked bar chart and the stacked column chart share. It is in a file of its own because Stencil reads the settings of a base class only
 // through an import. Renders the css-elements chart axis, tooltip, data table, legend, and stacked bar chart classes inside the shadow root.
-import { Fragment, Prop, h } from '@stencil/core';
+import { Fragment, Prop, h, Event } from '@stencil/core';
+import type { EventEmitter } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { BxChart } from '../../../shared/chart';
 import { GLYPH, VALUE_FONT, VALUE_GLYPH, bandScale, barPath, colorClass, formatValue, isSeverity, linearScale, swatchClass, tickFormat, wrapLabel } from '../../../shared/chart.helpers';
@@ -30,6 +31,8 @@ export abstract class BxStackedBarChartBase extends BxChart {
   @Prop() sort = 'total';
   /** The name of the category column in the table of the data. */
   @Prop() categoryLabel = 'Category';
+  /** When a bar becomes the active reading, by pointer or keyboard. detail: { index, label, value, values }. */
+  @Event({ eventName: 'bx-point-focus', bubbles: true, composed: true, cancelable: false }) bxPointFocus!: EventEmitter<{ index: number; label: string | undefined; value: number | null | undefined; values: Record<string, number | null | undefined> }>;
 
   protected override kind = 'Stacked bar chart';
 
@@ -59,7 +62,7 @@ export abstract class BxStackedBarChartBase extends BxChart {
     if (this.activeChanged() && this.active >= 0) {
       const p = this.points[this.active];
       const values = Object.fromEntries((p?.segments ?? []).map((s) => [s.key, s.value]));
-      this.host.dispatchEvent(new CustomEvent('bx-point-focus', { bubbles: true, composed: true, detail: { index: this.active, label: p?.label, value: p?.value, values } }));
+      this.bxPointFocus.emit({ index: this.active, label: p?.label, value: p?.value, values });
     }
   }
 

@@ -1,6 +1,7 @@
 // Implements components/waterfall-chart/spec.md, spec version 0.1.0. Renders the css-elements chart axis, tooltip, data
 // table, legend, and waterfall chart classes inside its shadow root.
-import { Component, Element, Fragment, Prop, h } from '@stencil/core';
+import { Component, Element, Fragment, Prop, h, Event } from '@stencil/core';
+import type { EventEmitter } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { BxChart } from '../../../shared/chart';
 import { niceTicks, linearScale, tickFormat, formatValue, barPath } from '../../../shared/chart.helpers';
@@ -37,6 +38,8 @@ export class BxWaterfallChart extends BxChart {
 
   /** The name of the category column in the table of the data. */
   @Prop() categoryLabel = 'Step';
+  /** When a bar becomes the active reading, by pointer or keyboard. detail: { index, label, value, total }. */
+  @Event({ eventName: 'bx-point-focus', bubbles: true, composed: true, cancelable: false }) bxPointFocus!: EventEmitter<{ index: number; label: string; value: number; total: number }>;
 
   protected override kind = 'Waterfall chart';
 
@@ -63,7 +66,7 @@ export class BxWaterfallChart extends BxChart {
     super.componentDidRender();
     if (this.activeChanged() && this.active >= 0) {
       const s = this.steps[this.active];
-      if (s) this.host.dispatchEvent(new CustomEvent('bx-point-focus', { bubbles: true, composed: true, detail: { index: this.active, label: s.label, value: s.change, total: s.end } }));
+      if (s) this.bxPointFocus.emit({ index: this.active, label: s.label, value: s.change, total: s.end });
     }
   }
 

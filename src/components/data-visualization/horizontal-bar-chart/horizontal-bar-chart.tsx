@@ -1,6 +1,7 @@
 // Implements components/horizontal-bar-chart/spec.md, spec version 0.1.0. Renders the css-elements chart axis,
 // tooltip, data table, and horizontal bar chart classes inside its shadow root.
-import { Component, Element, Fragment, Prop, h } from '@stencil/core';
+import { Component, Element, Fragment, Prop, h, Event } from '@stencil/core';
+import type { EventEmitter } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { BxChart } from '../../../shared/chart';
 import { linearScale, bandScale, tickFormat, formatValue, wrapLabel, barPath, GLYPH } from '../../../shared/chart.helpers';
@@ -40,6 +41,8 @@ export class BxHorizontalBarChart extends BxChart {
   @Prop() categoryLabel = 'Category';
   /** The name of the value column in the table of the data. */
   @Prop() valueLabel = 'Value';
+  /** When a bar becomes the active reading, by pointer or keyboard. detail: { index, label, value }. */
+  @Event({ eventName: 'bx-point-focus', bubbles: true, composed: true, cancelable: false }) bxPointFocus!: EventEmitter<{ index: number } & Partial<ChartPoint>>;
 
   protected override kind = 'Horizontal bar chart';
 
@@ -60,7 +63,7 @@ export class BxHorizontalBarChart extends BxChart {
     super.componentDidRender();
     if (this.activeChanged() && this.active >= 0) {
       const p = this.points[this.active];
-      this.host.dispatchEvent(new CustomEvent('bx-point-focus', { bubbles: true, composed: true, detail: { index: this.active, ...p } }));
+      this.bxPointFocus.emit({ index: this.active, ...p });
     }
   }
 

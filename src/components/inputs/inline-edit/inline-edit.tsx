@@ -1,5 +1,6 @@
 // Inline edit shows one value and lets a user change it where it is shown. It renders the inline edit inside its shadow root.
-import { Component, Element, Method, Prop, State, Watch, h } from '@stencil/core';
+import { Component, Element, Method, Prop, State, Watch, Event, h } from '@stencil/core';
+import type { EventEmitter } from '@stencil/core';
 import { headingTag } from '../../../shared/heading';
 
 const CLASS: Record<string, string> = { 'table-cell': 'cell', 'key-value-row': 'row', heading: 'heading' };
@@ -67,6 +68,10 @@ export class BxInlineEdit {
   @Prop({ reflect: true }) saving = false;
 
   @State() announcement = '';
+  /** The user chose Save or pressed Enter in the editor. `detail.value` is the text in the editor. */
+  @Event({ eventName: 'bx-save', bubbles: true, composed: true, cancelable: false }) bxSave!: EventEmitter<{ value: string }>;
+  /** The user chose Cancel or pressed Escape. The element has closed the editor and restored the text. */
+  @Event({ eventName: 'bx-cancel', bubbles: true, composed: true, cancelable: false }) bxCancel!: EventEmitter<void>;
 
   private original = '';
   private cancelled = false;
@@ -132,12 +137,12 @@ export class BxInlineEdit {
     if (this.editor) Reflect.set(this.editor, 'value', this.original);
     this.error = '';
     this.editing = false;
-    this.host.dispatchEvent(new CustomEvent('bx-cancel', { bubbles: true, composed: true }));
+    this.bxCancel.emit();
   }
 
   private saveEditor(): void {
     if (!this.editing || this.saving) return;
-    this.host.dispatchEvent(new CustomEvent('bx-save', { bubbles: true, composed: true, detail: { value: this.draft } }));
+    this.bxSave.emit({ value: this.draft });
   }
 
   // Enter saves and Escape cancels. The listener runs before the editor sees the key, so Enter never submits a form

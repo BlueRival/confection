@@ -1,5 +1,6 @@
 // Implements components/toast/spec.md, spec version 0.1.0. Renders the css-elements toast inside its shadow root.
-import { Component, Element, Method, Prop, Watch, h } from '@stencil/core';
+import { Component, Element, Method, Prop, Watch, Event, h } from '@stencil/core';
+import type { EventEmitter } from '@stencil/core';
 import { Icon } from '../../../shared/icon';
 import type { IconName } from '../../../shared/icon-paths';
 
@@ -38,6 +39,10 @@ export class BxToast {
   @Prop() onAction?: (event: MouseEvent) => void;
   /** Marks the toast as leaving, which starts its exit. */
   @Prop({ reflect: true, mutable: true }) leaving = false;
+  /** When the user presses the action button. */
+  @Event({ eventName: 'bx-action', bubbles: true, composed: true, cancelable: false }) bxAction!: EventEmitter<void>;
+  /** When the toast starts to leave. `detail.reason` is `timeout`, `close-button`, `action`, `limit`, or `method`. */
+  @Event({ eventName: 'bx-close', bubbles: true, composed: true, cancelable: false }) bxClose!: EventEmitter<{ reason: string }>;
 
   private remaining = 0;
   private timer = 0;
@@ -129,14 +134,14 @@ export class BxToast {
     const drawn = new Promise<void>((resolve) => { this.leavingDrawn = resolve; });
     this.leaving = true;
     clearTimeout(this.timer);
-    this.host.dispatchEvent(new CustomEvent('bx-close', { bubbles: true, composed: true, detail: { reason } }));
+    this.bxClose.emit({ reason });
     await drawn;
     await Promise.allSettled((this.host.shadowRoot?.querySelector('[part="container"]')?.getAnimations({ subtree: true }) ?? []).map((a) => a.finished));
     this.host.remove();
   }
 
   private readonly handleAction = (event: MouseEvent): void => {
-    this.host.dispatchEvent(new CustomEvent('bx-action', { bubbles: true, composed: true }));
+    this.bxAction.emit();
     this.onAction?.(event);
     void this.leave('action');
   };

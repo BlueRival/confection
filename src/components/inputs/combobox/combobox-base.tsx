@@ -1,6 +1,7 @@
 // What the combobox, the multiselect, and the time picker share. It is in a file of its own because Stencil reads the
 // settings of a base class only through an import. The three components extend it and add what is theirs.
-import { Prop, State, h } from '@stencil/core';
+import { Prop, State, Event, h } from '@stencil/core';
+import type { EventEmitter } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { BxFormControl } from '../../../shared/form-control';
 import { Icon } from '../../../shared/icon';
@@ -38,6 +39,8 @@ export abstract class BxComboboxBase extends BxFormControl {
   @State() _above = false;
   @State() _end = false;
   @State() _announce = '';
+  /** When the `filter` function fails. `detail.text` is the failure message and `detail.error` is the error. */
+  @Event({ eventName: 'bx-filter-error', bubbles: true, composed: true, cancelable: false }) bxFilterError!: EventEmitter<{ text: string; error: unknown }>;
 
   protected editing = false;
   protected chosen: ComboOption | null = null;
@@ -176,7 +179,7 @@ export abstract class BxComboboxBase extends BxFormControl {
     this._failed = true;
     this._active = -1;
     this._announce = this.filterErrorText;
-    this.host.dispatchEvent(new CustomEvent('bx-filter-error', { detail: { text: this.filterErrorText, error }, bubbles: true, composed: true }));
+    this.bxFilterError.emit({ text: this.filterErrorText, error });
   }
 
   // Runs after the list changed: highlights the first match while the user types, and announces the count.
@@ -228,8 +231,8 @@ export abstract class BxComboboxBase extends BxFormControl {
     if (value === this.value) return;
     this.value = value;
     this.internals.setFormValue(this.formValue);
-    this.host.dispatchEvent(new Event('input', { bubbles: true, composed: true }));
-    this.host.dispatchEvent(new Event('change', { bubbles: true }));
+    this.host.dispatchEvent(new globalThis.Event('input', { bubbles: true, composed: true }));
+    this.host.dispatchEvent(new globalThis.Event('change', { bubbles: true }));
   }
 
   // The user chose an option.
