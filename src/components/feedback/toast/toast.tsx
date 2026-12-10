@@ -1,0 +1,163 @@
+// Implements components/toast/spec.md, spec version 0.1.0. Renders the css-elements toast inside its shadow root.
+import { Component, Element, Method, Prop, Watch, h } from '@stencil/core';
+import { Icon } from '../../../shared/icon';
+import type { IconName } from '../../../shared/icon-paths';
+
+const ICONS: Readonly<Record<string, IconName>> = { info: 'info', success: 'success', warning: 'warning', error: 'error' };
+const LABELS: Readonly<Record<string, string>> = { info: 'Information', success: 'Success', warning: 'Warning', error: 'Error' };
+const DEFAULT_DURATION = 6000;
+
+/**
+ * A short message about an action that just happened. Create one with the `showToast` function of `toast.helpers`, or
+ * place `bx-toast` in a `bx-toast-region`.
+ *
+ * @slot - The message text.
+ * @fires bx-action - When the user presses the action button.
+ * @fires bx-close - When the toast starts to leave. `detail.reason` is `timeout`, `close-button`, `action`, `limit`, or `method`.
+ * @part container - The toast surface.
+ * @part icon - The variant icon.
+ * @part message - The message text.
+ * @part action - The action button.
+ * @part close - The close button.
+ */
+@Component({
+  tag: 'bx-toast',
+  styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'toast.css', 'toast.host.css'],
+  shadow: true,
+})
+export class BxToast {
+  @Element() host!: HTMLElement;
+
+  /** The kind of message: info, success, warning, or error. An error toast never closes by itself. */
+  @Prop({ reflect: true }) variant = 'info';
+  /** The text of the action button. Without it there is no action button. */
+  @Prop() actionLabel = '';
+  /** How long the toast stays, in milliseconds. 0 keeps it until the user closes it. */
+  @Prop() duration = DEFAULT_DURATION;
+  /** A function called when the action of the toast is chosen. */
+  @Prop() onAction?: (event: MouseEvent) => void;
+  /** Marks the toast as leaving, which starts its exit. */
+  @Prop({ reflect: true, mutable: true }) leaving = false;
+
+  private remaining = 0;
+  private timer = 0;
+  private startedAt = 0;
+  private hovered = false;
+  private focused = false;
+  // Set while a dismiss waits for the render that draws the leaving state.
+  private leavingDrawn: (() => void) | null = null;
+
+  private get autoDismiss(): boolean {
+    return this.variant !== 'error' && this.duration > 0;
+  }
+
+  connectedCallback(): void {
+    this.applyRole();
+    this.remaining = this.duration;
+    this.host.addEventListener('mouseenter', this.handleEnter);
+    this.host.addEventListener('mouseleave', this.handleLeave);
+    this.host.addEventListener('focusin', this.handleFocusIn);
+    this.host.addEventListener('focusout', this.handleFocusOut);
+    this.arm();
+  }
+
+  disconnectedCallback(): void {
+    clearTimeout(this.timer);
+    this.host.removeEventListener('mouseenter', this.handleEnter);
+    this.host.removeEventListener('mouseleave', this.handleLeave);
+    this.host.removeEventListener('focusin', this.handleFocusIn);
+    this.host.removeEventListener('focusout', this.handleFocusOut);
+  }
+
+  @Watch('variant')
+  onVariantChange(): void {
+    this.applyRole();
+  }
+
+  componentDidRender(): void {
+    if (!this.leaving || !this.leavingDrawn) return;
+    const done = this.leavingDrawn;
+    this.leavingDrawn = null;
+    done();
+  }
+
+  // The toast is its own live region: polite status, or an assertive alert for error.
+  private applyRole(): void {
+    if (this.variant === 'error') {
+      this.host.setAttribute('role', 'alert');
+      this.host.removeAttribute('aria-live');
+    } else {
+      this.host.setAttribute('role', 'status');
+      this.host.setAttribute('aria-live', 'polite');
+    }
+    this.host.setAttribute('aria-atomic', 'true');
+  }
+
+  private arm(): void {
+    clearTimeout(this.timer);
+    if (!this.autoDismiss || this.hovered || this.focused || this.leaving) return;
+    this.startedAt = Date.now();
+    this.timer = window.setTimeout(() => { void this.leave('timeout'); }, this.remaining);
+  }
+
+  private pause(): void {
+    if (!this.timer) return;
+    clearTimeout(this.timer);
+    this.timer = 0;
+    this.remaining = Math.max(0, this.remaining - (Date.now() - this.startedAt));
+  }
+
+  private readonly handleEnter = (): void => { this.hovered = true; this.pause(); };
+  private readonly handleLeave = (): void => { this.hovered = false; this.arm(); };
+  private readonly handleFocusIn = (): void => { this.focused = true; this.pause(); };
+  private readonly handleFocusOut = (): void => {
+    // The focused element has not changed yet when focusout fires, so check on the next turn.
+    setTimeout(() => {
+      this.focused = this.host.matches(':focus-within');
+      if (!this.focused) this.arm();
+    });
+  };
+
+  /** Plays the exit motion, then removes the toast. `reason` is reported in `bx-close`. */
+  @Method()
+  async dismiss(reason = 'method'): Promise<void> {
+    await this.leave(reason);
+  }
+
+  private async leave(reason: string): Promise<void> {
+    if (this.leaving) return;
+    const drawn = new Promise<void>((resolve) => { this.leavingDrawn = resolve; });
+    this.leaving = true;
+    clearTimeout(this.timer);
+    this.host.dispatchEvent(new CustomEvent('bx-close', { bubbles: true, composed: true, detail: { reason } }));
+    await drawn;
+    await Promise.allSettled((this.host.shadowRoot?.querySelector('[part="container"]')?.getAnimations({ subtree: true }) ?? []).map((a) => a.finished));
+    this.host.remove();
+  }
+
+  private readonly handleAction = (event: MouseEvent): void => {
+    this.host.dispatchEvent(new CustomEvent('bx-action', { bubbles: true, composed: true }));
+    this.onAction?.(event);
+    void this.leave('action');
+  };
+
+  private readonly handleClose = (): void => {
+    void this.leave('close-button');
+  };
+
+  render() {
+    const variant = ICONS[this.variant] ? this.variant : 'info';
+    return (
+      <div part="container" class={{ 'bx-toast': true, [`bx-toast--${variant}`]: variant !== 'info', 'bx-toast--leaving': this.leaving }}>
+        <Icon name={ICONS[variant] ?? 'info'} class="bx-toast__icon" />
+        <div class="bx-toast__body">
+          <p part="message" class="bx-toast__message"><span class="bx-visually-hidden-text">{`${LABELS[variant]}: `}</span><slot></slot></p>
+          {this.actionLabel ? <button part="action" class="bx-toast__action" type="button" onClick={this.handleAction}>{this.actionLabel}</button> : null}
+        </div>
+        <button part="close" class="bx-toast__close" type="button" aria-label="Close" onClick={this.handleClose}>
+          <Icon name="close" class="bx-toast__close-icon" />
+        </button>
+      </div>
+    );
+  }
+}

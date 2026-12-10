@@ -1,0 +1,82 @@
+// Implements components/loading-state/spec.md, spec version 0.2.0. Renders the css-elements loading state inside its shadow root.
+import { Component, Prop, h } from '@stencil/core';
+import type { VNode } from '@stencil/core';
+
+const bar = (modifier = ''): VNode => <span class={modifier ? `bx-skeleton-shape ${modifier}` : 'bx-skeleton-shape'}></span>;
+
+// A placeholder card with the layout of a summary card.
+const cardSkeleton = (): VNode => (
+  <div class="bx-loading-state__item">
+    {bar('bx-skeleton-shape--title')}
+    {bar('bx-skeleton-shape--value')}
+    {bar()}
+    {bar('bx-skeleton-shape--medium')}
+  </div>
+);
+
+// A placeholder row with the columns of a table. The middle column leaves in the narrow range.
+const rowSkeleton = (): VNode => (
+  <div class="bx-loading-state__row">
+    <div class="bx-loading-state__cell bx-loading-state__cell--wide">{bar('bx-skeleton-shape--medium')}</div>
+    <div class="bx-loading-state__cell bx-loading-state__cell--optional bx-loading-state__cell--wide">{bar()}</div>
+    <div class="bx-loading-state__cell">{bar('bx-skeleton-shape--short')}</div>
+  </div>
+);
+
+const detailSkeleton = (): VNode => (
+  <div class="bx-loading-state__item">
+    <div class="bx-loading-state__row">
+      {bar('bx-skeleton-shape--circle')}
+      <div class="bx-loading-state__cell">{bar('bx-skeleton-shape--title')}</div>
+    </div>
+    {bar()}{bar()}{bar('bx-skeleton-shape--medium')}
+    {bar('bx-skeleton-shape--panel')}
+  </div>
+);
+
+const cardsSkeleton = (): VNode => (
+  <div class="bx-loading-state__grid bx-loading-state__grid--three">{[1, 2, 3].map(() => cardSkeleton())}</div>
+);
+
+const SHAPES: Readonly<Record<string, () => VNode>> = {
+  cards: cardsSkeleton,
+  table: () => <div>{[1, 2, 3, 4, 5].map(() => rowSkeleton())}</div>,
+  detail: detailSkeleton,
+};
+
+/**
+ * A loading state shows placeholder shapes in the layout of the content while the content loads, and the content
+ * itself after that. Set `loading` while the request runs, and remove it when the content arrives. The region is marked
+ * busy while it loads, the shapes are hidden from assistive technology, and a hidden status message names what loads.
+ *
+ * @slot - The loaded content. It does not show while `loading` is set.
+ * @part base - The region that loads. It sets `aria-busy` while `loading` is set.
+ * @part skeleton - The placeholder shapes.
+ * @part status - The visually hidden status message.
+ */
+@Component({
+  tag: 'bx-loading-state',
+  styleUrls: [
+    '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../../layout-primitives/stack/stack.css',
+    '../../media/skeleton-shape/skeleton-shape.css', 'loading-state.css', 'loading-state.host.css',
+  ],
+  shadow: true,
+})
+export class BxLoadingState {
+  /** The layout of the placeholder shapes: cards, table, or detail. */
+  @Prop({ reflect: true }) shape = 'cards';
+  /** Shows the placeholder shapes in place of the content. Set it while the request runs. */
+  @Prop({ reflect: true }) loading = false;
+  /** What is loading, as a message for screen readers. */
+  @Prop() label = 'Loading content';
+
+  render() {
+    const placeholder = SHAPES[this.shape] ?? cardsSkeleton;
+    return (
+      <div part="base" class="bx-loading-state bx-stack" aria-busy={this.loading ? 'true' : 'false'}>
+        {this.loading ? <div part="skeleton" aria-hidden="true">{placeholder()}</div> : <slot></slot>}
+        <p part="status" class="bx-visually-hidden-text" role="status">{this.loading ? this.label : ''}</p>
+      </div>
+    );
+  }
+}

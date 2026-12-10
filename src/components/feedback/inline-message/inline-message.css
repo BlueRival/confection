@@ -1,0 +1,81 @@
+/* Implements components/inline-message/spec.md, spec version 0.1.0. */
+@layer bx.elements {
+  /* The tone (surface, border, icon color) sits in :where() so each variant replaces it at any source order. */
+  :where(.bx-inline-message) {
+    --_message-icon: var(--bx-color-status-info-icon);
+    background: var(--bx-color-status-info-background);
+    border-color: var(--bx-color-status-info-border);
+  }
+
+  .bx-inline-message {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: start;
+    column-gap: var(--bx-space-100);
+    row-gap: var(--bx-space-050);
+    min-inline-size: 0;
+    padding: var(--bx-space-100) var(--bx-space-150);
+    border-style: solid;
+    border-width: var(--bx-border-width-thin);
+    border-radius: var(--bx-radius-sm);
+    color: var(--bx-color-text-primary);
+    font-family: var(--bx-type-body-sm-font-family);
+    font-weight: var(--bx-type-body-sm-font-weight);
+    font-size: var(--bx-type-body-sm-font-size);
+    line-height: var(--bx-type-body-sm-line-height);
+  }
+
+  .bx-inline-message--success {
+    --_message-icon: var(--bx-color-status-success-icon);
+    background: var(--bx-color-status-success-background);
+    border-color: var(--bx-color-status-success-border);
+  }
+
+  .bx-inline-message--warning {
+    --_message-icon: var(--bx-color-status-warning-icon);
+    background: var(--bx-color-status-warning-background);
+    border-color: var(--bx-color-status-warning-border);
+  }
+
+  .bx-inline-message--error {
+    --_message-icon: var(--bx-color-status-error-icon);
+    background: var(--bx-color-status-error-background);
+    border-color: var(--bx-color-status-error-border);
+  }
+
+  .bx-inline-message__icon {
+    inline-size: 1.25em;
+    block-size: 1.25em;
+    margin-block-start: 0.05em;
+    color: var(--_message-icon);
+  }
+
+  .bx-inline-message__text {
+    min-inline-size: 0;
+    text-wrap: pretty;
+  }
+
+  /* The action sits under the text in the narrow range and after it from the default range. */
+  .bx-inline-message__action {
+    grid-column: 2;
+    font-weight: var(--bx-font-weight-semibold);
+  }
+
+  @container (min-width: 480px) {
+    .bx-inline-message {
+      grid-template-columns: auto minmax(0, 1fr) auto;
+      column-gap: var(--bx-space-150);
+    }
+
+    .bx-inline-message__action {
+      grid-column: 3;
+      grid-row: 1;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .bx-inline-message {
+      border-color: CanvasText;
+    }
+  }
+}
