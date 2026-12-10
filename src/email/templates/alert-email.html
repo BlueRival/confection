@@ -1,0 +1,30 @@
+{{>head}}
+{{>brand-band}}
+{{>header}}
+<tr><td class="px" bgcolor="var(--bx-color-background-surface)" style="background-color:var(--bx-color-background-surface);padding:var(--bx-space-400) var(--bx-space-400) var(--bx-space-200);">
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;margin:0 0 var(--bx-space-300);"><tr>
+<td bgcolor="var(--bx-color-status-{{tone}}-background)" style="background-color:var(--bx-color-status-{{tone}}-background);border-left:var(--bx-border-width-heavy) solid var(--bx-color-status-{{tone}}-icon);padding:var(--bx-space-150) var(--bx-space-200);color:var(--bx-color-status-{{tone}}-text);font-family:var(--bx-type-title-md-font-family);font-size:var(--bx-type-title-md-font-size);font-weight:var(--bx-type-title-md-font-weight);line-height:var(--bx-type-title-md-line-height);">{{status}}, {{timestamp}}</td>
+</tr></table>
+<h1 style="margin:0 0 var(--bx-space-200);color:var(--bx-color-text-primary);font-family:var(--bx-type-headline-sm-font-family);font-size:var(--bx-type-headline-sm-font-size);font-weight:var(--bx-type-headline-sm-font-weight);line-height:var(--bx-type-headline-sm-line-height);letter-spacing:var(--bx-type-headline-sm-letter-spacing);">{{title}}</h1>
+<p style="margin:0 0 var(--bx-space-300);color:var(--bx-color-text-primary);font-family:var(--bx-type-body-lg-font-family);font-size:var(--bx-type-body-lg-font-size);font-weight:var(--bx-type-body-lg-font-weight);line-height:var(--bx-type-body-lg-line-height);">{{impact}}</p>
+{{>facts}}
+<h2 style="margin:var(--bx-space-300) 0 var(--bx-space-100);color:var(--bx-color-text-primary);font-family:var(--bx-type-title-sm-font-family);font-size:var(--bx-type-title-sm-font-size);font-weight:var(--bx-type-title-sm-font-weight);line-height:var(--bx-type-title-sm-line-height);">What we are doing</h2>
+<p style="margin:0 0 var(--bx-space-200);color:var(--bx-color-text-primary);font-family:var(--bx-type-body-md-font-family);font-size:var(--bx-type-body-md-font-size);font-weight:var(--bx-type-body-md-font-weight);line-height:var(--bx-type-body-md-line-height);">{{response}}</p>
+<h2 style="margin:var(--bx-space-300) 0 var(--bx-space-100);color:var(--bx-color-text-primary);font-family:var(--bx-type-title-sm-font-family);font-size:var(--bx-type-title-sm-font-size);font-weight:var(--bx-type-title-sm-font-weight);line-height:var(--bx-type-title-sm-line-height);">What you need to do</h2>
+{{#if steps}}
+<ol style="margin:0 0 var(--bx-space-200);padding:0 0 0 var(--bx-space-300);color:var(--bx-color-text-primary);font-family:var(--bx-type-body-md-font-family);font-size:var(--bx-type-body-md-font-size);line-height:var(--bx-type-body-md-line-height);">
+{{#each steps}}
+<li style="margin:0 0 var(--bx-space-050);padding:0;">{{.}}</li>
+{{/each}}
+</ol>
+{{else}}
+<p style="margin:0 0 var(--bx-space-200);color:var(--bx-color-text-primary);font-family:var(--bx-type-body-md-font-family);font-size:var(--bx-type-body-md-font-size);font-weight:var(--bx-type-body-md-font-weight);line-height:var(--bx-type-body-md-line-height);">No action is required.</p>
+{{/if}}
+{{#if button}}
+{{>button}}
+{{/if}}
+<p style="margin:var(--bx-space-100) 0 0;color:var(--bx-color-text-secondary);font-family:var(--bx-type-body-sm-font-family);font-size:var(--bx-type-body-sm-font-size);line-height:var(--bx-type-body-sm-line-height);">{{contact.text}} <a href="mailto:{{contact.mailbox}}" style="color:var(--bx-color-text-link);text-decoration:underline;">{{contact.mailbox}}</a>{{#if contact.phone}}. For an urgent question, call {{contact.phone}}{{/if}}.</p>
+</td></tr>
+<tr><td height="32" bgcolor="var(--bx-color-background-surface)" style="height:32px;font-size:0;line-height:0;background-color:var(--bx-color-background-surface);">&nbsp;</td></tr>
+{{>footer}}
+{{>tail}}
