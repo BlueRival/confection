@@ -2,7 +2,22 @@
 // generated from, and the token stylesheet. The tokens are custom properties on the document root, which every shadow root inherits, so they are one
 // stylesheet that the page loads once and not a style of each component. builder/build.ts writes src/generated before this build runs.
 import type { Config } from '@stencil/core';
+import fs from 'node:fs';
 import { transform } from 'esbuild';
+
+// The builder names the source to compile when the config has a prefix other than the one the source is written with: a renamed copy and its
+// tsconfig. Without that file the source itself is compiled.
+const SOURCE_CHOICE = '.build/source.json';
+const textOrNothing = (file: string): string | undefined => (fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : undefined);
+function chosenSource(): { srcDir: string; tsconfig?: string } {
+  const text = textOrNothing(SOURCE_CHOICE);
+  if (text === undefined) return { srcDir: 'src' };
+  const choice: unknown = JSON.parse(text);
+  const srcDir: unknown = Reflect.get(Object(choice), 'srcDir');
+  const tsconfig: unknown = Reflect.get(Object(choice), 'tsconfig');
+  if (typeof srcDir !== 'string' || typeof tsconfig !== 'string') throw new Error(`${SOURCE_CHOICE} does not name a source folder and a tsconfig`);
+  return { srcDir, tsconfig };
+}
 
 // Stencil's own CSS parser fails without a word on an @media rule nested in an @layer, and then leaves the whole stylesheet as written. esbuild
 // minifies each stylesheet before Stencil reads it.
@@ -15,7 +30,7 @@ const minifyCss = {
 
 export const config: Config = {
   namespace: 'library',
-  srcDir: 'src',
+  ...chosenSource(),
   outputTargets: [
     { type: 'dist-custom-elements', customElementsExportBehavior: 'single-export-module', externalRuntime: false, generateTypeDeclarations: true,
       copy: [{ src: 'generated/tokens.css', dest: 'dist/components/tokens.css' }, { src: 'generated/custom-media.css', dest: 'dist/components/custom-media.css' },

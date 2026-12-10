@@ -6,6 +6,8 @@ import { configSchema } from './config/schema.ts';
 import type { Config } from './config/schema.ts';
 import { elementsSheet } from './builders/elements/elements-sheet.ts';
 import { readItemSheets } from './builders/elements/read-item-sheets.ts';
+import { copySource } from './builders/prefix/copy-source.ts';
+import { renamePrefix } from './builders/prefix/rename.ts';
 import { buildPalette, PALETTE_CHOICES_FILE } from './builders/palette/build-palette.ts';
 import { buildTokens } from './builders/tokens/build-tokens.ts';
 import { bandImageRule } from './builders/values/band-image.ts';
@@ -25,6 +27,19 @@ const WORK = path.join(ROOT, '.build');
 const GENERATED = path.join(ROOT, 'src', 'generated');
 // The prefix the source of the library is written with.
 const SOURCE_PREFIX = 'bx';
+const SOURCE = path.join(ROOT, 'src');
+// What tells the Stencil build which source to compile: the source itself, or its copy with the prefix of the config.
+const SOURCE_CHOICE = path.join(WORK, 'source.json');
+
+// The source that the Stencil build compiles. A config with the prefix of the source compiles the source. Any other prefix compiles a copy of it,
+// in the work folder, with the prefix renamed, and with a tsconfig of its own that takes the copy.
+function prepareSource(prefix: string): void {
+  if (prefix === SOURCE_PREFIX) return;
+  const copy = path.join(WORK, 'src');
+  copySource(SOURCE, copy, { from: SOURCE_PREFIX, to: prefix });
+  fs.writeFileSync(path.join(WORK, 'tsconfig.json'), `${JSON.stringify({ extends: '../tsconfig.json', include: ['src'] }, null, 2)}\n`);
+  fs.writeFileSync(SOURCE_CHOICE, `${JSON.stringify({ srcDir: path.relative(ROOT, copy), tsconfig: path.relative(ROOT, path.join(WORK, 'tsconfig.json')) })}\n`);
+}
 
 function readConfig(file: string | undefined): Config {
   const raw: unknown = file === undefined ? {} : JSON.parse(fs.readFileSync(file, 'utf8'));
@@ -54,8 +69,9 @@ async function main(): Promise<void> {
   const values = buildValues(config, tokens.data);
   const palette = buildPalette(tokens.data, { prefix: config.prefix, choicesText: registry.text(PALETTE_CHOICES_FILE) });
   const css = (await transform(outputs.css + bandImageRule(tokens.data, config.prefix) + infoScaleRule(values, config.prefix) + palette.css, { loader: 'css', minify: true })).code;
-  const elements = (await transform(elementsSheet({ prefix: SOURCE_PREFIX, tokens: css, ...readItemSheets(path.join(ROOT, 'src', 'components')) }), { loader: 'css', minify: true })).code;
+  const elements = (await transform(renamePrefix(elementsSheet({ prefix: SOURCE_PREFIX, tokens: css, ...readItemSheets(path.join(SOURCE, 'components')) }), SOURCE_PREFIX, config.prefix), { loader: 'css', minify: true })).code;
   writeAll(GENERATED, new Map([['tokens.css', css], ['elements.css', elements], ['custom-media.css', outputs.customMedia], ['tokens.mjs', outputs.mjs], ['tokens.d.ts', outputs.dts], ['values.ts', valuesModule(values)], ['palette-shadow.css', palette.shadowCss], ['palette.ts', paletteModule(palette.offered)]]));
+  prepareSource(config.prefix);
   for (const line of tokens.report) console.log(line);
 }
 
