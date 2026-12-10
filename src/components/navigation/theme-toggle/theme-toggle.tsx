@@ -1,6 +1,7 @@
 // Implements components/theme-toggle/spec.md, spec version 0.1.0. Renders the css-elements theme toggle inside its
 // shadow root.
-import { Component, Element, Prop, h } from '@stencil/core';
+import { Component, Element, Event, Prop, h } from '@stencil/core';
+import type { EventEmitter } from '@stencil/core';
 import { Icon } from '../../../shared/icon';
 import { THEME_OPTIONS, THEME_VALUES, applyTheme, isStored, storedOrNull } from './theme-toggle.helpers';
 
@@ -31,6 +32,8 @@ export class BxThemeToggle {
   @Prop({ reflect: true }) compact = false;
   /** The key under which the choice is kept in the browser. */
   @Prop() storageKey = 'bx-theme';
+  /** The theme changed. `detail.value` is `light`, `dark`, or `system`. `detail.resolved` is `light` or `dark`, the theme in effect. */
+  @Event({ eventName: 'bx-theme-change', bubbles: true, composed: true, cancelable: false }) bxThemeChange!: EventEmitter<{ value: string; resolved: string }>;
 
   private readonly uid = `bx-theme-toggle-${Math.random().toString(36).slice(2, 8)}`;
 
@@ -55,7 +58,7 @@ export class BxThemeToggle {
     this.value = value;
     applyTheme(value);
     isStored(this.storageKey, value);
-    this.host.dispatchEvent(new CustomEvent('bx-theme-change', { detail: { value, resolved: this.resolved() }, bubbles: true, composed: true }));
+    this.bxThemeChange.emit({ value, resolved: this.resolved() });
   }
 
   private renderOption([value, text]: readonly [string, string]) {

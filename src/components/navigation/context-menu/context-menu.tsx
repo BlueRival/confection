@@ -1,6 +1,7 @@
 // Implements components/context-menu/spec.md, spec version 0.1.0. Renders the css-elements dropdown menu classes
 // inside its shadow root and opens the menu at the pointer or the focused item.
-import { Component, Element, Prop, h } from '@stencil/core';
+import { Component, Element, Event, Prop, h } from '@stencil/core';
+import type { EventEmitter } from '@stencil/core';
 import { applyDefaults } from '../../../shared/defaults';
 import { Icon } from '../../../shared/icon';
 import { TYPEAHEAD_MS, typeahead } from '../../../shared/typeahead';
@@ -43,6 +44,10 @@ export class BxContextMenu {
   @Prop() label = 'Actions';
   /** Whether the menu is open. */
   @Prop({ reflect: true, mutable: true }) open = false;
+  /** Before the menu opens. Cancelable. `detail.context` is the `data-context` value of the target. */
+  @Event({ eventName: 'bx-context-open', bubbles: true, composed: true, cancelable: true }) bxContextOpen!: EventEmitter<{ context: string }>;
+  /** The user chose an item. `detail.value` is the item's value and `detail.context` is the context. */
+  @Event({ eventName: 'bx-select', bubbles: true, composed: true, cancelable: false }) bxSelect!: EventEmitter<{ value: string; context: string }>;
 
   private readonly uid = `bx-context-menu-${++nextId}`;
   private origin: DomElement | null = null;
@@ -126,10 +131,7 @@ export class BxContextMenu {
   private show(target: DomElement, clientX: number, clientY: number): void {
     this.origin = target;
     this.context = this.contextOf(target);
-    const proceed = this.host.dispatchEvent(new CustomEvent('bx-context-open', {
-      detail: { context: this.context }, bubbles: true, composed: true, cancelable: true,
-    }));
-    if (!proceed) return;
+    if (this.bxContextOpen.emit({ context: this.context }).defaultPrevented) return;
     this.pending = { clientX, clientY };
     this.open = true;
   }
@@ -177,7 +179,7 @@ export class BxContextMenu {
 
   private choose(item: DropdownMenuItem): void {
     if (item.disabled) return;
-    this.host.dispatchEvent(new CustomEvent('bx-select', { detail: { value: item.value ?? item.label, context: this.context }, bubbles: true, composed: true }));
+    this.bxSelect.emit({ value: item.value ?? item.label, context: this.context });
     this.close(true);
   }
 

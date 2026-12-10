@@ -1,6 +1,6 @@
 // Implements layouts/sign-in-page/spec.md, spec version 0.2.0. Renders the css-elements sign-in page inside its shadow root.
-import { Component, Element, Prop, h } from '@stencil/core';
-import type { VNode } from '@stencil/core';
+import { Component, Element, Event, Prop, h } from '@stencil/core';
+import type { EventEmitter, VNode } from '@stencil/core';
 import { applyDefaults } from '../../../shared/defaults';
 import { headingTag } from '../../../shared/heading';
 import { Icon } from '../../../shared/icon';
@@ -66,6 +66,8 @@ export class BxSignInPage {
   @Prop() skipLabel = 'Skip to main content';
   /** The help links under the button, each with a label and an address. */
   @Prop({ mutable: true }) help: SignInHelpLink[] = [];
+  /** The user selected the sign-in button. The page that holds this tag sets `redirecting` while the browser goes to the identity provider. */
+  @Event({ eventName: 'bx-sign-in', bubbles: true, composed: true, cancelable: false }) bxSignIn!: EventEmitter<void>;
 
   private readonly slots = new SlotWatcher(() => this.host);
 
@@ -82,7 +84,7 @@ export class BxSignInPage {
   }
 
   private readonly signIn = (): void => {
-    this.host.dispatchEvent(new CustomEvent('bx-sign-in', { bubbles: true, composed: true }));
+    this.bxSignIn.emit();
   };
 
   // The skip link names a region inside the shadow root, which a fragment link cannot reach, so it moves focus itself.

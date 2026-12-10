@@ -1,6 +1,7 @@
 // Implements components/drawer/spec.md, spec version 0.1.0. Renders the css-elements drawer inside its shadow root,
 // on the native dialog element.
-import { Component, Element, Method, Prop, State, h } from '@stencil/core';
+import { Component, Element, Event, Method, Prop, State, h } from '@stencil/core';
+import type { EventEmitter } from '@stencil/core';
 import { Icon } from '../../../shared/icon';
 import { whenDrawn } from '../../../shared/drawn';
 import { canFocus, deepActiveElement } from '../../../shared/focus';
@@ -43,6 +44,10 @@ export class BxDrawer {
 
   @State() hasFooter = false;
   @State() scrolls = false;
+  /** When the drawer has opened and focus has moved inside. */
+  @Event({ eventName: 'bx-open', bubbles: true, composed: true, cancelable: false }) bxOpen!: EventEmitter<void>;
+  /** When the drawer has closed. `detail.reason` is `escape`, `close-button`, `backdrop`, or `method`. */
+  @Event({ eventName: 'bx-close', bubbles: true, composed: true, cancelable: false }) bxClose!: EventEmitter<{ reason: string }>;
 
   private seenOpen: boolean | null = null;
   private shown = false;
@@ -118,7 +123,7 @@ export class BxDrawer {
     }
     this.measure();
     await this.moveFocusIn();
-    this.host.dispatchEvent(new CustomEvent('bx-open', { bubbles: true, composed: true }));
+    this.bxOpen.emit();
   }
 
   // Focus goes to the first focusable element in the body, or to the heading when the body has none.
@@ -191,7 +196,7 @@ export class BxDrawer {
     const opener = this.opener;
     this.opener = null;
     if (opener?.isConnected && opener instanceof HTMLElement) opener.focus();
-    this.host.dispatchEvent(new CustomEvent('bx-close', { bubbles: true, composed: true, detail: { reason } }));
+    this.bxClose.emit({ reason });
   }
 
   private readonly handlePointerDown = (event: PointerEvent): void => {

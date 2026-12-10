@@ -1,6 +1,7 @@
 // Implements components/app-header/spec.md, spec version 0.1.0. Renders the css-elements app header and brand band
 // inside its shadow root.
-import { Component, Element, Prop, h } from '@stencil/core';
+import { Component, Element, Event, Prop, h } from '@stencil/core';
+import type { EventEmitter } from '@stencil/core';
 import { Icon } from '../../../shared/icon';
 import { SlotWatcher } from '../../../shared/slots';
 
@@ -45,6 +46,8 @@ export class BxAppHeader {
   @Prop() menuLabel = 'Menu';
   /** Whether the navigation panel is open. */
   @Prop({ reflect: true, mutable: true }) menuOpen = false;
+  /** When the navigation panel opens or closes. The detail holds `open`. */
+  @Event({ eventName: 'bx-toggle', bubbles: true, composed: true, cancelable: false }) bxToggle!: EventEmitter<{ open: boolean }>;
 
   private readonly slots = new SlotWatcher(() => this.host);
 
@@ -82,7 +85,7 @@ export class BxAppHeader {
   private setMenu(open: boolean): void {
     if (open === this.menuOpen) return;
     this.menuOpen = open;
-    this.host.dispatchEvent(new CustomEvent('bx-toggle', { bubbles: true, composed: true, detail: { open } }));
+    this.bxToggle.emit({ open });
   }
 
   // A click on a link in the panel closes it, for single-page applications that do not reload.

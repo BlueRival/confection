@@ -1,7 +1,7 @@
 // What the dropdown menu and the menu button share. It is in a file of its own because Stencil reads the settings of a
 // base class only through an import. The two components extend it; the menu button changes only the trigger.
-import { Fragment, Prop, State, h } from '@stencil/core';
-import type { VNode } from '@stencil/core';
+import { Event, Fragment, Prop, State, h } from '@stencil/core';
+import type { EventEmitter, VNode } from '@stencil/core';
 import { applyDefaults } from '../../../shared/defaults';
 import { Icon } from '../../../shared/icon';
 import { TYPEAHEAD_MS, typeahead } from '../../../shared/typeahead';
@@ -36,6 +36,8 @@ export abstract class BxDropdownMenuBase {
 
   @State() _above = false;
   @State() _end = false;
+  /** When the user chooses an item. `detail.value` is the item's `value`, or its `label` when it has no value. */
+  @Event({ eventName: 'bx-select', bubbles: true, composed: true, cancelable: false }) bxSelect!: EventEmitter<{ value: string }>;
 
   protected readonly uid = `bx-dropdown-menu-${++nextId}`;
   private typed = '';
@@ -177,7 +179,7 @@ export abstract class BxDropdownMenuBase {
       event.preventDefault();
       return;
     }
-    this.host.dispatchEvent(new CustomEvent('bx-select', { detail: { value: item.value ?? item.label }, bubbles: true, composed: true }));
+    this.bxSelect.emit({ value: item.value ?? item.label });
     this.close(true);
   }
 

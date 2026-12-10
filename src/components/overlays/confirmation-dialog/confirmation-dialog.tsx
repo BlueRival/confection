@@ -1,6 +1,7 @@
 // Implements components/confirmation-dialog/spec.md, spec version 0.1.0. Renders the css-elements confirmation dialog
 // inside its shadow root, on bx-modal-dialog.
-import { Component, Element, Method, Prop, State, h } from '@stencil/core';
+import { Component, Element, Event, Method, Prop, State, h } from '@stencil/core';
+import type { EventEmitter } from '@stencil/core';
 import { whenDrawn } from '../../../shared/drawn';
 import { Icon } from '../../../shared/icon';
 
@@ -41,6 +42,10 @@ export class BxConfirmationDialog {
   @Prop() requireText = '';
 
   @State() typed = '';
+  /** When the user presses the confirm button. */
+  @Event({ eventName: 'bx-confirm', bubbles: true, composed: true, cancelable: false }) bxConfirm!: EventEmitter<void>;
+  /** When the user cancels with the cancel button, Escape, the close button, or the backdrop. */
+  @Event({ eventName: 'bx-cancel', bubbles: true, composed: true, cancelable: false }) bxCancel!: EventEmitter<void>;
 
   private decided = false;
 
@@ -69,7 +74,7 @@ export class BxConfirmationDialog {
   private readonly handleConfirm = (): void => {
     if (!this.canConfirm()) return;
     this.decided = true;
-    this.host.dispatchEvent(new CustomEvent('bx-confirm', { bubbles: true, composed: true }));
+    this.bxConfirm.emit();
     this.closeModal();
   };
 
@@ -86,7 +91,7 @@ export class BxConfirmationDialog {
 
   private readonly handleClose = (): void => {
     this.open = false;
-    if (!this.decided) this.host.dispatchEvent(new CustomEvent('bx-cancel', { bubbles: true, composed: true }));
+    if (!this.decided) this.bxCancel.emit();
     this.decided = false;
     this.typed = '';
   };

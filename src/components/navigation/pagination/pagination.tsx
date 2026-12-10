@@ -1,6 +1,7 @@
 // Implements components/pagination/spec.md, spec version 0.1.0. Renders the css-elements pagination inside its shadow
 // root.
-import { Component, Element, Prop, h } from '@stencil/core';
+import { Component, Element, Event, Prop, h } from '@stencil/core';
+import type { EventEmitter } from '@stencil/core';
 import { Icon } from '../../../shared/icon';
 import { pageEntries, pageSizeList } from './pagination.helpers';
 import type { PageEntry } from './pagination.helpers';
@@ -52,6 +53,10 @@ export class BxPagination {
   @Prop({ mutable: true }) pages = 1;
   /** The current page, kept inside 1 and the number of pages. Kept up to date by the component. */
   @Prop({ mutable: true }) current = 1;
+  /** When the user selects a page in button mode. `detail.page` is the new page, starting at 1. */
+  @Event({ eventName: 'bx-page-change', bubbles: true, composed: true, cancelable: false }) bxPageChange!: EventEmitter<{ page: number }>;
+  /** When the user picks a page size. `detail.pageSize` is the new size and `detail.page` is the page that keeps the first visible item in view. */
+  @Event({ eventName: 'bx-page-size-change', bubbles: true, composed: true, cancelable: false }) bxPageSizeChange!: EventEmitter<{ pageSize: number; page: number }>;
 
   private readonly uid = `bx-pagination-${++nextId}`;
   private restoreKey = '';
@@ -92,7 +97,7 @@ export class BxPagination {
     if (page < 1 || page > this.pageCount() || page === this.currentPage()) return;
     this.restoreKey = key;
     this.page = page;
-    this.host.dispatchEvent(new CustomEvent('bx-page-change', { detail: { page }, bubbles: true, composed: true }));
+    this.bxPageChange.emit({ page });
   }
 
   private readonly handleSize = (event: Event): void => {
@@ -100,7 +105,7 @@ export class BxPagination {
     const first = (this.currentPage() - 1) * (this.pageSize ?? 0) + 1;
     this.pageSize = size;
     this.page = Math.floor((first - 1) / size) + 1;
-    this.host.dispatchEvent(new CustomEvent('bx-page-size-change', { detail: { pageSize: size, page: this.page }, bubbles: true, composed: true }));
+    this.bxPageSizeChange.emit({ pageSize: size, page: this.page });
   };
 
   private renderControl(kind: 'previous' | 'next', targetPage: number) {

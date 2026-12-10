@@ -1,6 +1,7 @@
 // Implements components/in-page-navigation/spec.md, spec version 0.1.0. Renders the css-elements in-page navigation
 // inside its shadow root.
-import { Component, Element, Prop, Watch, h } from '@stencil/core';
+import { Component, Element, Event, Prop, Watch, h } from '@stencil/core';
+import type { EventEmitter } from '@stencil/core';
 import { applyDefaults } from '../../../shared/defaults';
 import type { InPageItem } from './in-page-navigation.types';
 
@@ -38,6 +39,8 @@ export class BxInPageNavigation {
   @Prop({ reflect: true }) sticky = false;
   /** The id of the section that is in view. */
   @Prop({ reflect: true, mutable: true }) current = '';
+  /** The section in view changed. `detail.id` is the id of the section. */
+  @Event({ eventName: 'bx-section-change', bubbles: true, composed: true, cancelable: false }) bxSectionChange!: EventEmitter<{ id: string }>;
 
   private readonly visible = new Set<string>();
   private observer: IntersectionObserver | null = null;
@@ -102,7 +105,7 @@ export class BxInPageNavigation {
   private setCurrent(id: string): void {
     if (id === this.current) return;
     this.current = id;
-    this.host.dispatchEvent(new CustomEvent('bx-section-change', { detail: { id }, bubbles: true, composed: true }));
+    this.bxSectionChange.emit({ id });
   }
 
   private go(event: Event, item: InPageItem): void {
