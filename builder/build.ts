@@ -5,6 +5,7 @@ import path from 'node:path';
 import { configSchema } from './config/schema.ts';
 import type { Config } from './config/schema.ts';
 import { buildTokens } from './builders/tokens/build-tokens.ts';
+import { buildValues, valuesModule } from './builders/values/build-values.ts';
 import { generateTokens } from './lib/engines/index.ts';
 import { registryOf } from './lib/engines/registry.ts';
 import { STOCK_FOLDER } from './pipeline/stock-folder.ts';
@@ -46,7 +47,7 @@ async function main(): Promise<void> {
   const outputs = await buildTokens(tokenFiles, { prefix: config.prefix, space: tokenOf(tokenRoles, 'tokens.space') });
   removeInside(ROOT, GENERATED);
   const css = (await transform(outputs.css, { loader: 'css', minify: true })).code;
-  writeAll(GENERATED, new Map([['tokens.css', css], ['custom-media.css', outputs.customMedia], ['tokens.mjs', outputs.mjs], ['tokens.d.ts', outputs.dts]]));
+  writeAll(GENERATED, new Map([['tokens.css', css], ['custom-media.css', outputs.customMedia], ['tokens.mjs', outputs.mjs], ['tokens.d.ts', outputs.dts], ['values.ts', valuesModule(buildValues(config, tokens.data))]]));
   for (const line of tokens.report) console.log(line);
 }
 
