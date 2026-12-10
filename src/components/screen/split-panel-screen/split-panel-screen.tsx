@@ -71,6 +71,8 @@ export class BxSplitPanelScreen {
   private opener: HTMLElement | SVGElement | null = null;
   // True when the panel has just opened: focus moves to its title after the draw.
   private opened = false;
+  // Set when the panel has just closed: the control that gets focus back after the draw.
+  private returnTo: HTMLElement | SVGElement | null = null;
 
   @Watch('open')
   openChanged(next: boolean, previous: boolean): void {
@@ -81,9 +83,14 @@ export class BxSplitPanelScreen {
     // The panel size is a custom property that the styles read, as a percent of the body.
     this.body()?.style.setProperty('--_panel-size', `${this.size}%`);
     // Opening the panel moves focus to its title.
-    if (!this.opened) return;
-    this.opened = false;
-    setTimeout(() => this.focusTitle(), 30);
+    if (this.opened) {
+      this.opened = false;
+      this.focusTitle();
+    }
+    // Closing the panel gives focus back to the control that opened it, once the main content is drawn again.
+    const opener = this.returnTo;
+    this.returnTo = null;
+    if (opener?.isConnected) opener.focus();
   }
 
   private get horizontal(): boolean {
@@ -115,8 +122,7 @@ export class BxSplitPanelScreen {
     this.open = false;
     this.loading = false;
     this.bxClose.emit();
-    const opener = this.opener;
-    setTimeout(() => { if (opener?.isConnected) opener.focus(); }, 30);
+    this.returnTo = this.opener;
   };
 
   private setSize(size: number): void {

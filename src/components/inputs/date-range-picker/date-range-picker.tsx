@@ -10,7 +10,7 @@ import { liveValue } from '../../../shared/live';
 import { placePopup } from '../../../shared/popup';
 import type { CalendarElement, CalendarSelectDetail, DateDisabled } from '../calendar/calendar.types';
 
-type Which = 'start' | 'end';
+import type { RangeEnd } from './date-range-picker.types';
 
 interface Problems {
   start: string;
@@ -87,8 +87,8 @@ export class BxDateRangePicker extends BxField {
   @State() _above = false;
   @State() _end = false;
 
-  private synced: Record<Which, string | undefined> = { start: undefined, end: undefined };
-  private opener: Which = 'start';
+  private synced: Record<RangeEnd, string | undefined> = { start: undefined, end: undefined };
+  private opener: RangeEnd = 'start';
   private snapshot: { start: string; end: string } | null = null;
   private defaults = { start: '', end: '' };
   private placeWanted = false;
@@ -121,20 +121,20 @@ export class BxDateRangePicker extends BxField {
     return this.host.shadowRoot?.querySelector<HTMLInputElement>('#start') ?? null;
   }
 
-  private text(which: Which): string {
+  private text(which: RangeEnd): string {
     return which === 'start' ? this._startText : this._endText;
   }
 
-  private setText(which: Which, text: string): void {
+  private setText(which: RangeEnd, text: string): void {
     if (which === 'start') this._startText = text;
     else this._endText = text;
   }
 
-  private date(which: Which): string {
+  private date(which: RangeEnd): string {
     return which === 'start' ? this.start : this.end;
   }
 
-  private setDate(which: Which, value: string): void {
+  private setDate(which: RangeEnd, value: string): void {
     if (which === 'start') this.start = value;
     else this.end = value;
   }
@@ -210,7 +210,7 @@ export class BxDateRangePicker extends BxField {
 
   /** Opens the calendar from the Start or the End field and moves focus into it. */
   @Method()
-  async show(which: Which = 'start'): Promise<void> {
+  async show(which: RangeEnd = 'start'): Promise<void> {
     await this.showPopup(which);
   }
 
@@ -224,7 +224,7 @@ export class BxDateRangePicker extends BxField {
     return ['hint', this.error ? 'error' : ''].filter(Boolean).join(' ');
   }
 
-  private fieldDescribedBy(which: Which): string {
+  private fieldDescribedBy(which: RangeEnd): string {
     return [this.describedBy, this.shown[which] ? `${which}-error` : ''].filter(Boolean).join(' ');
   }
 
@@ -290,7 +290,7 @@ export class BxDateRangePicker extends BxField {
     }
   }
 
-  private async showPopup(which: Which): Promise<void> {
+  private async showPopup(which: RangeEnd): Promise<void> {
     if (this.disabled || this.open) return;
     this.opener = which;
     this.snapshot = { start: this.start, end: this.end };
@@ -317,7 +317,7 @@ export class BxDateRangePicker extends BxField {
     this.internals.setFormValue(this.formValue);
   }
 
-  private typeIn(event: Event, which: Which): void {
+  private typeIn(event: Event, which: RangeEnd): void {
     const text = (event.target as HTMLInputElement).value;
     this.setText(which, text);
     const { value } = checkText(text, this.limits);
@@ -330,7 +330,7 @@ export class BxDateRangePicker extends BxField {
     this.host.dispatchEvent(new Event('change', { bubbles: true }));
   };
 
-  private inputKeydown(event: KeyboardEvent, which: Which): void {
+  private inputKeydown(event: KeyboardEvent, which: RangeEnd): void {
     if (event.key === 'ArrowDown' && event.altKey) {
       event.preventDefault();
       void this.showPopup(which);
@@ -373,7 +373,7 @@ export class BxDateRangePicker extends BxField {
     this.closePopup({ restoreFocus: true });
   };
 
-  private renderField(which: Which, label: string): VNode {
+  private renderField(which: RangeEnd, label: string): VNode {
     const error = this.shown[which];
     return (
       <div part={which} class={`bx-date-range-picker__item bx-date-range-picker__item--${which}`}>
