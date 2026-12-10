@@ -1,0 +1,157 @@
+/* Implements layouts/form-page/spec.md, spec version 0.2.0. */
+@layer bx.elements {
+  /* The main region is the container, so the layout responds to the width of the page it sits in. */
+  .bx-form-page {
+    container-type: inline-size;
+    display: block;
+    min-inline-size: 0;
+    background: var(--bx-color-background-canvas);
+    color: var(--bx-color-text-primary);
+  }
+
+  .bx-form-page__body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+    gap: var(--bx-space-400);
+    max-inline-size: var(--bx-content-max-width);
+    margin-inline: auto;
+    padding: var(--bx-space-200) var(--bx-grid-margin-compact) var(--bx-space-600);
+  }
+
+  .bx-form-page__nav {
+    min-inline-size: 0;
+  }
+
+  /* The form column is 62ch, about 640 px at the base body size. It starts at the left edge of the page content. */
+  .bx-form-page__column {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bx-space-400);
+    min-inline-size: 0;
+    max-inline-size: 62ch;
+  }
+
+  /* The page keeps an empty live region for the message about the last submit. While it is empty it takes back its gap. */
+  ::slotted([slot="status"]:empty) {
+    margin-block-start: calc(var(--bx-space-400) * -1);
+  }
+
+  .bx-form-page__heading-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bx-space-100);
+  }
+
+  .bx-form-page__lead {
+    max-inline-size: 60ch;
+    color: var(--bx-color-text-secondary);
+    font-family: var(--bx-type-body-lg-font-family);
+    font-weight: var(--bx-type-body-lg-font-weight);
+    font-size: var(--bx-type-body-lg-font-size);
+    line-height: var(--bx-type-body-lg-line-height);
+  }
+
+  .bx-form-page__form {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bx-space-300);
+    min-inline-size: 0;
+  }
+
+  .bx-form-page__fields {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bx-space-300);
+    min-inline-size: 0;
+  }
+
+  .bx-form-page__actions {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bx-space-150);
+    margin-block-start: var(--bx-space-100);
+  }
+
+  /* On narrow, an action button fills the width of the column. In class markup, put this class on each action. The
+     bx-form-page tag does the same for the buttons in its actions slot. */
+  .bx-form-page__action {
+    display: flex;
+  }
+
+  .bx-form-page__action::part(button) {
+    inline-size: 100%;
+  }
+
+  .bx-form-page__aside {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bx-space-150);
+    min-inline-size: 0;
+    padding: var(--bx-space-250);
+    border: var(--bx-border-width-thin) solid var(--bx-color-border-subtle);
+    border-radius: var(--bx-radius-container);
+    background: var(--bx-color-background-surface-subtle);
+  }
+
+  .bx-form-page__aside-title {
+    color: var(--bx-color-text-primary);
+    font-family: var(--bx-type-title-md-font-family);
+    font-weight: var(--bx-type-title-md-font-weight);
+    font-size: var(--bx-type-title-md-font-size);
+    line-height: var(--bx-type-title-md-line-height);
+  }
+
+  .bx-form-page__aside-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bx-space-100);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @container (min-width: 480px) {
+    .bx-form-page__body {
+      padding-block-start: var(--bx-space-300);
+      padding-inline: var(--bx-grid-margin-medium);
+    }
+
+    .bx-form-page__actions {
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--bx-space-150) var(--bx-space-200);
+    }
+
+    .bx-form-page__action {
+      display: inline-flex;
+    }
+
+    .bx-form-page__action::part(button) {
+      inline-size: auto;
+    }
+  }
+
+  @container (min-width: 800px) {
+    .bx-form-page__body {
+      padding-block: var(--bx-space-300) var(--bx-space-800);
+      padding-inline: var(--bx-grid-margin-expanded);
+    }
+
+    .bx-form-page--with-aside .bx-form-page__body {
+      grid-template-columns: minmax(0, 62ch) minmax(0, 30ch);
+      column-gap: var(--bx-space-800);
+    }
+
+    /* The breadcrumb spans both columns. The aside sits beside the form column. */
+    .bx-form-page--with-aside .bx-form-page__nav {
+      grid-column: 1 / -1;
+    }
+
+    .bx-form-page--with-aside .bx-form-page__aside {
+      position: sticky;
+      inset-block-start: var(--bx-space-300);
+    }
+  }
+}

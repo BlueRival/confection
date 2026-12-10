@@ -1,0 +1,113 @@
+/* Implements layouts/dashboard/spec.md, spec version 0.2.0. */
+@layer bx.elements {
+  /* The dashboard is a container, so the grid follows the width of the main region. */
+  .bx-dashboard {
+    container-type: inline-size;
+    display: flex;
+    flex-direction: column;
+    gap: var(--bx-space-400);
+  }
+
+  .bx-dashboard__controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: var(--bx-space-150);
+  }
+
+  /* The card grid: 1 column on narrow, 12 columns from default. */
+  .bx-dashboard__grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--bx-space-300);
+  }
+
+  /* The cards are the tags in the grid. The card tag is the grid item and its surface fills it. */
+  .bx-dashboard__grid ::slotted(bx-dashboard-card) {
+    grid-column: 1 / -1;
+    min-width: 0;
+  }
+
+  .bx-dashboard__card {
+    container-type: inline-size;
+    flex: 1 1 0;
+    min-width: 0;
+  }
+
+  .bx-dashboard__content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: var(--bx-space-200);
+    padding: var(--bx-space-250);
+  }
+
+  .bx-dashboard__card-header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bx-space-025);
+  }
+
+  /* The one message of the card: the conclusion the reader should take from it. */
+  .bx-dashboard__message {
+    color: var(--bx-color-text-primary);
+    font-family: var(--bx-type-body-md-font-family);
+    font-weight: var(--bx-font-weight-semibold);
+    font-size: var(--bx-type-body-md-font-size);
+    line-height: var(--bx-type-body-md-line-height);
+    text-wrap: pretty;
+  }
+
+  .bx-dashboard__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: var(--bx-space-150);
+    min-width: 0;
+  }
+
+  .bx-dashboard__card-footer {
+    margin-block-start: auto;
+  }
+
+  /* The body of a card with columns lays its children out in that many columns, kept at any card width. */
+  .bx-dashboard__body[data-columns="2"] {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--bx-space-200) var(--bx-space-300);
+  }
+
+  @container (min-width: 480px) {
+    .bx-dashboard__grid {
+      grid-template-columns: repeat(12, minmax(0, 1fr));
+    }
+
+    .bx-dashboard__grid ::slotted(bx-dashboard-card[span="4"]),
+    .bx-dashboard__grid ::slotted(bx-dashboard-card[span="6"]) {
+      grid-column: span 6;
+    }
+
+    .bx-dashboard__grid ::slotted(bx-dashboard-card[span="8"]),
+    .bx-dashboard__grid ::slotted(bx-dashboard-card[span="12"]) {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @container (min-width: 800px) {
+    .bx-dashboard__grid {
+      gap: var(--bx-space-300);
+    }
+
+    .bx-dashboard__grid ::slotted(bx-dashboard-card[span="4"]) {
+      grid-column: span 4;
+    }
+
+    .bx-dashboard__grid ::slotted(bx-dashboard-card[span="6"]) {
+      grid-column: span 6;
+    }
+
+    .bx-dashboard__grid ::slotted(bx-dashboard-card[span="8"]) {
+      grid-column: span 8;
+    }
+  }
+}

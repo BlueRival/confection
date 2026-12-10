@@ -1,0 +1,99 @@
+/* Implements layouts/list-page/spec.md, spec version 0.2.0. */
+@layer bx.elements {
+  /* The page is a container, so the filters follow the width of the main region. */
+  .bx-list-page {
+    container-type: inline-size;
+    display: flex;
+    flex-direction: column;
+    gap: var(--bx-space-300);
+  }
+
+  .bx-list-page__count {
+    color: var(--bx-color-text-secondary);
+    font-weight: var(--bx-font-weight-regular);
+  }
+
+  /* The filters: fields in a wrapping row on a subtle surface, with Clear filters at the end. */
+  .bx-list-page__filters {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    gap: var(--bx-space-200);
+    padding: var(--bx-space-200);
+    border: var(--bx-border-width-thin) solid var(--bx-color-border-subtle);
+    border-radius: var(--bx-radius-container);
+    background: var(--bx-color-background-surface-subtle);
+  }
+
+  .bx-list-page__filter {
+    flex: 1 1 calc(var(--bx-space-1200) * 2);
+    min-width: 0;
+  }
+
+  .bx-list-page__filter--search {
+    flex-grow: 2;
+  }
+
+  /* The custom element holds the controls of the filters as the content of its slot. Each control is a filter, a search
+     field grows more, and a button keeps its own width. */
+  .bx-list-page__filters ::slotted(*) {
+    flex: 1 1 calc(var(--bx-space-1200) * 2);
+    min-width: 0;
+  }
+
+  .bx-list-page__filters ::slotted([type="search"]) {
+    flex-grow: 2;
+  }
+
+  .bx-list-page__filters ::slotted(bx-button) {
+    flex: 0 0 auto;
+  }
+
+  /* The actions of the page, in the actions region of the page header. */
+  .bx-list-page__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--bx-space-100);
+  }
+
+  .bx-list-page__results {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bx-space-150);
+    min-width: 0;
+  }
+
+  .bx-list-page__summary {
+    color: var(--bx-color-text-secondary);
+    font-family: var(--bx-type-body-md-font-family);
+    font-size: var(--bx-type-body-md-font-size);
+    line-height: var(--bx-type-body-md-line-height);
+  }
+
+  @container (min-width: 800px) {
+    .bx-list-page__filters {
+      padding: var(--bx-space-250);
+    }
+
+    .bx-list-page__filter {
+      flex-basis: calc(var(--bx-space-1200) * 1.5);
+    }
+
+    .bx-list-page__filter--search {
+      flex-basis: calc(var(--bx-space-1200) * 2.5);
+    }
+
+    .bx-list-page__filters ::slotted(*) {
+      flex-basis: calc(var(--bx-space-1200) * 1.5);
+    }
+
+    .bx-list-page__filters ::slotted([type="search"]) {
+      flex-basis: calc(var(--bx-space-1200) * 2.5);
+    }
+
+    .bx-list-page__filters ::slotted(bx-button) {
+      flex-basis: auto;
+    }
+  }
+}
