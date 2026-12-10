@@ -18,7 +18,8 @@ export const config: Config = {
   srcDir: 'src',
   outputTargets: [
     { type: 'dist-custom-elements', customElementsExportBehavior: 'single-export-module', externalRuntime: false, generateTypeDeclarations: true,
-      copy: [{ src: 'generated/tokens.css', dest: 'dist/components/tokens.css' }, { src: 'generated/custom-media.css', dest: 'dist/components/custom-media.css' }] },
+      copy: [{ src: 'generated/tokens.css', dest: 'dist/components/tokens.css' }, { src: 'generated/custom-media.css', dest: 'dist/components/custom-media.css' },
+        { src: 'generated/elements.css', dest: 'dist/components/elements.css' }] },
     { type: 'docs-json', file: 'dist/docs.json' },
   ],
   plugins: [minifyCss],

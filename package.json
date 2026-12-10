@@ -28,6 +28,7 @@
       "import": "./dist/components/index.js"
     },
     "./tokens.css": "./dist/components/tokens.css",
-    "./custom-media.css": "./dist/components/custom-media.css"
+    "./custom-media.css": "./dist/components/custom-media.css",
+    "./elements.css": "./dist/components/elements.css"
   }
 }
