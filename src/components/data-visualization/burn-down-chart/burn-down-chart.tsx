@@ -1,0 +1,49 @@
+// Implements components/burn-down-chart/spec.md, spec version 0.1.0. Renders the css-elements chart axis, tooltip,
+// data table, legend, and burn-down chart classes inside its shadow root.
+import { Component, Element, Prop } from '@stencil/core';
+import { BxBurnChartBase } from './burn-chart-base';
+import type { BurnLine } from './burn-chart.types';
+
+/**
+ * A chart that shows the work remaining each day of a sprint or project against the ideal line. `data` is
+ * [{ date: '2026-10-05', remaining }], one row for every calendar day from the start to the end, with `remaining` left
+ * out (or `null`) for days that have not happened. `total` is the work at the start, and defaults to the first value.
+ *
+ * @fires bx-point-focus - When a date becomes the active reading, by pointer or keyboard. detail: { index, date, values }.
+ * @part figure - The figure that holds the legend, the plot, the summary, and the data table.
+ * @part legend - The key to the remaining line and the ideal line.
+ * @part plot - The focusable plot area.
+ * @part tooltip - The tooltip.
+ * @part table - The data table disclosure.
+ */
+@Component({
+  tag: 'bx-burn-down-chart',
+  styleUrls: [
+    '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../../data-display/table/table.css', '../../data-display/legend/legend.css',
+    '../chart-axis/chart-axis.css', '../chart-tooltip/chart-tooltip.css', '../chart-data-table/chart-data-table.css',
+    'burn-down-chart.css',
+    '../../media/skeleton-shape/skeleton-shape.css', '../../feedback/skeleton-loader/skeleton-loader.css', 'burn-down-chart.host.css',
+  ],
+  shadow: true,
+})
+export class BxBurnDownChart extends BxBurnChartBase {
+  @Element() host!: HTMLElement;
+
+  /** The work that remains at the start. The default is the first value. */
+  @Prop() total?: number;
+  /** The name of the series of remaining work. */
+  @Prop() remainingLabel = 'Remaining';
+
+  protected override kind = 'Burn-down chart';
+
+  protected override get prefix(): string { return 'bx-burn-down-chart'; }
+
+  protected override get lines(): BurnLine[] {
+    const values = this.dates.map((d) => (typeof d.remaining === 'number' ? d.remaining : null));
+    const start = this.total ?? values.find((v) => v !== null) ?? 0;
+    return [
+      { key: 'remaining', label: this.remainingLabel, type: 'actual', slot: 1, values },
+      { key: 'ideal', label: 'Ideal', type: 'ideal', slot: 0, values: this.ideal(start, 0) },
+    ];
+  }
+}

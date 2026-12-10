@@ -1,0 +1,28 @@
+/* Implements components/percent-sparkline/spec.md, spec version 0.1.0. The line, area, and dot use the sparkline classes. */
+@layer bx.elements {
+  /* The large size gives the fixed scale room to show a change of a few points. */
+  .bx-percent-sparkline--lg {
+    inline-size: 12em;
+    block-size: 3em;
+  }
+
+  /* The 0 and 100 lines mark the ends of the scale, so the height of the line reads as the real percentage. */
+  .bx-percent-sparkline__scale {
+    stroke: var(--bx-color-border-subtle);
+    stroke-width: var(--bx-border-width-thin);
+    shape-rendering: crispEdges;
+  }
+
+  .bx-percent-sparkline__target {
+    stroke: var(--bx-color-border-strong);
+    stroke-width: var(--bx-border-width-thin);
+    shape-rendering: crispEdges;
+  }
+
+  @media (forced-colors: active) {
+    .bx-percent-sparkline__scale,
+    .bx-percent-sparkline__target {
+      stroke: GrayText;
+    }
+  }
+}

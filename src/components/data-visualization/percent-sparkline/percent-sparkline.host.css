@@ -1,0 +1,8 @@
+:host {
+  display: inline-block;
+}
+
+:host([size="lg"]) {
+  inline-size: 12em;
+  block-size: 3em;
+}
