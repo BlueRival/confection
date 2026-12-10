@@ -1,6 +1,6 @@
 // Implements layouts/split-panel-screen/spec.md, spec version 0.2.0. Renders the css-elements split panel screen inside its shadow root.
-import { Component, Element, Prop, State, Watch, h } from '@stencil/core';
-import type { VNode } from '@stencil/core';
+import { Component, Element, Event, Prop, State, Watch, h } from '@stencil/core';
+import type { EventEmitter, VNode } from '@stencil/core';
 import { headingTag } from '../../../shared/heading';
 import { Icon } from '../../../shared/icon';
 import { DEFAULT, MAX, MIN, clamp, openerOf, tokenPx } from './split-panel-screen.helpers';
@@ -16,6 +16,8 @@ import { DEFAULT, MAX, MIN, clamp, openerOf, tokenPx } from './split-panel-scree
  *
  * @slot - The main content, normally a table of records.
  * @slot panel - The body of the panel. Not drawn while `loading` is set.
+ * @fires bx-close - The reader closed the panel, with the close button, the back button, or Escape.
+ * @fires bx-resize - The panel size changed. The detail holds `size`, in percent.
  * @part base - The screen.
  * @part body - The grid that holds the main content, the divider, and the panel.
  * @part main - The region of the main content.
@@ -34,6 +36,11 @@ import { DEFAULT, MAX, MIN, clamp, openerOf, tokenPx } from './split-panel-scree
 })
 export class BxSplitPanelScreen {
   @Element() host!: HTMLElement;
+
+  /** The reader closed the panel, with the close button, the back button, or Escape. */
+  @Event({ eventName: 'bx-close', bubbles: true, composed: true, cancelable: false }) bxClose!: EventEmitter<void>;
+  /** The panel size changed. The detail holds `size`, in percent. */
+  @Event({ eventName: 'bx-resize', bubbles: true, composed: true, cancelable: false }) bxResize!: EventEmitter<{ size: number }>;
 
   /** Where the panel sits at the wide range: side or bottom. */
   @Prop({ reflect: true }) variant = 'side';
@@ -107,7 +114,7 @@ export class BxSplitPanelScreen {
   private readonly handleClose = (): void => {
     this.open = false;
     this.loading = false;
-    this.host.dispatchEvent(new CustomEvent('bx-close', { bubbles: true, composed: true }));
+    this.bxClose.emit();
     const opener = this.opener;
     setTimeout(() => { if (opener?.isConnected) opener.focus(); }, 30);
   };
@@ -116,7 +123,7 @@ export class BxSplitPanelScreen {
     const next = clamp(size);
     if (next === this.size) return;
     this.size = next;
-    this.host.dispatchEvent(new CustomEvent('bx-resize', { bubbles: true, composed: true, detail: { size: next } }));
+    this.bxResize.emit({ size: next });
   }
 
   private readonly handlePointerDown = (event: PointerEvent): void => {

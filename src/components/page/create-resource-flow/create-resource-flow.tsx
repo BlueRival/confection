@@ -1,6 +1,6 @@
 // Implements layouts/create-resource-flow/spec.md, spec version 0.2.0. Renders the css-elements create resource flow inside its shadow root.
-import { Component, Element, Method, Prop, forceUpdate, h } from '@stencil/core';
-import type { VNode } from '@stencil/core';
+import { Component, Element, Event, forceUpdate, Method, Prop, h } from '@stencil/core';
+import type { EventEmitter, VNode } from '@stencil/core';
 import { whenDrawn } from '../../../shared/drawn';
 import { headingTag } from '../../../shared/heading';
 import { SlotWatcher } from '../../../shared/slots';
@@ -23,6 +23,12 @@ const ERRORS_SLOT = { class: 'bx-create-resource-flow__errors' };
  * @slot - The list of existing items, normally a `bx-data-table`. It shows in the `list` view.
  * @slot fields - The fields of the form: `bx-text-input`, `bx-select`, `bx-textarea`, or `bx-radio-group` tags.
  * @slot errors - The `bx-error-summary` and the failure `bx-alert-banner`, shown above the fields.
+ * @fires bx-open - The form opened, because the reader pressed the create button or the page called `open()`.
+ * @fires bx-close - The form closed, because the reader cancelled or the page called `close()`.
+ * @fires bx-cancel - The reader pressed Cancel, the close button of the modal, Escape, or the list level of the
+ *   breadcrumb. Cancelable. Cancel it to keep the form open, for example to ask "Discard this service account?", and
+ *   call `close()` when the reader agrees.
+ * @fires bx-submit - The reader pressed the create button or pressed Enter in a field. The page reads its fields.
  * @part base - The flow.
  * @part header - The page header of the list view.
  * @part primary-button - The button that opens the form, at the end of the page header.
@@ -47,6 +53,15 @@ const ERRORS_SLOT = { class: 'bx-create-resource-flow__errors' };
 })
 export class BxCreateResourceFlow {
   @Element() host!: HTMLElement;
+
+  /** The form opened, because the reader pressed the create button or the page called `open()`. */
+  @Event({ eventName: 'bx-open', bubbles: true, composed: true, cancelable: false }) bxOpen!: EventEmitter<void>;
+  /** The form closed, because the reader cancelled or the page called `close()`. */
+  @Event({ eventName: 'bx-close', bubbles: true, composed: true, cancelable: false }) bxClose!: EventEmitter<void>;
+  /** The reader pressed Cancel, the close button of the modal, Escape, or the list level of the breadcrumb. Cancelable. Cancel it to keep the form open, for example to ask "Discard this service account?", and call `close()` when the reader agrees. */
+  @Event({ eventName: 'bx-cancel', bubbles: true, composed: true, cancelable: true }) bxCancel!: EventEmitter<void>;
+  /** The reader pressed the create button or pressed Enter in a field. The page reads its fields. */
+  @Event({ eventName: 'bx-submit', bubbles: true, composed: true, cancelable: false }) bxSubmit!: EventEmitter<void>;
 
   /** Where the form opens: modal or page. */
   @Prop({ reflect: true }) form = 'modal';
@@ -116,14 +131,14 @@ export class BxCreateResourceFlow {
   private openForm(): void {
     if (this.view === 'form') return;
     this.view = 'form';
-    this.host.dispatchEvent(new CustomEvent('bx-open', { bubbles: true, composed: true }));
+    this.bxOpen.emit();
     if (this.form === 'page') void this.focusFormHeading();
   }
 
   private async closeForm(): Promise<void> {
     if (this.view !== 'form') return;
     this.view = 'list';
-    this.host.dispatchEvent(new CustomEvent('bx-close', { bubbles: true, composed: true }));
+    this.bxClose.emit();
     await this.nextDraw();
     const button = this.host.shadowRoot?.querySelector('[part="primary-button"]');
     if (button instanceof HTMLElement) button.focus();
@@ -141,14 +156,14 @@ export class BxCreateResourceFlow {
 
   // The page may cancel this event to keep the form open. A modal that the reader already closed opens again.
   private requestCancel(fromDialog = false): void {
-    const proceed = this.host.dispatchEvent(new CustomEvent('bx-cancel', { bubbles: true, composed: true, cancelable: true }));
+    const proceed = !this.bxCancel.emit().defaultPrevented;
     if (proceed) void this.closeForm();
     else if (fromDialog) callMethod(this.host.shadowRoot?.querySelector('[part="dialog"]'), 'show');
   }
 
   private submit(): void {
     if (this.busy) return;
-    this.host.dispatchEvent(new CustomEvent('bx-submit', { bubbles: true, composed: true }));
+    this.bxSubmit.emit();
   }
 
   private readonly handleOpen = (): void => this.openForm();

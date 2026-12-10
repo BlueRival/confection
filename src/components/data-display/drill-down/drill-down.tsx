@@ -4,7 +4,7 @@ import type { EventEmitter } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { applyDefaults } from '../../../shared/defaults';
 import { headingTag } from '../../../shared/heading';
-import type { DrillFilter, DrillLevel } from './drill-down.types';
+import type { DrillChange, DrillFilter, DrillLevel } from './drill-down.types';
 
 // The defaults of the settings that hold a list: a setting that is not given takes its default (shared/defaults.ts).
 const DEFAULTS = {
@@ -67,6 +67,10 @@ export class BxDrillDown {
   /** The levels above the one shown, each with an id and a title. */
   @Prop({ mutable: true }) trail: DrillLevel[] = [];
 
+  /** A link in the figures opened a level. detail: { level, title, trail, filter }. */
+  @Event({ eventName: 'bx-drill-open', bubbles: true, composed: true, cancelable: false }) bxDrillOpen!: EventEmitter<DrillChange>;
+  /** The user returned to a level above. detail: { level, title, trail, filter }. */
+  @Event({ eventName: 'bx-drill-back', bubbles: true, composed: true, cancelable: false }) bxDrillBack!: EventEmitter<DrillChange>;
   /** The user changed the filter. detail: { filter }. The change applies to this level and below. */
   @Event({ eventName: 'bx-filter-change', bubbles: true, composed: true, cancelable: false }) bxFilterChange!: EventEmitter<{ filter: string }>;
 
@@ -115,10 +119,8 @@ export class BxDrillDown {
     this.open((link.getAttribute('href') ?? '').slice(1), (link.textContent ?? '').trim());
   }
 
-  private announce(name: string): void {
-    this.host.dispatchEvent(new CustomEvent(name, {
-      detail: { level: this.level, title: this.heading, trail: this.trail, filter: this.filter }, bubbles: true, composed: true,
-    }));
+  private get levelDetail(): DrillChange {
+    return { level: this.level, title: this.heading, trail: this.trail, filter: this.filter };
   }
 
   private open(level: string, title: string): void {
@@ -128,7 +130,7 @@ export class BxDrillDown {
     this.focusTitle = true;
     this.scrollTo = 0;
     history.pushState({ depth: this.trail.length }, '');
-    this.announce('bx-drill-open');
+    this.bxDrillOpen.emit(this.levelDetail);
   }
 
   private back(index: number, push = true): void {
@@ -141,7 +143,7 @@ export class BxDrillDown {
     this.focusTitle = true;
     this.scrollTo = target.scroll ?? 0;
     if (push) history.pushState({ depth: this.trail.length }, '');
-    this.announce('bx-drill-back');
+    this.bxDrillBack.emit(this.levelDetail);
   }
 
   private readonly handleCrumbClick = (event: Event): void => {

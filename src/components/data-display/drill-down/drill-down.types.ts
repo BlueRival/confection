@@ -12,3 +12,11 @@ export interface DrillFilter {
   readonly label: string;
   readonly text?: string;
 }
+
+/** The detail of `bx-drill-open` and `bx-drill-back`: the level now shown, the levels above it, and the filter. */
+export interface DrillChange {
+  readonly level: string;
+  readonly title: string;
+  readonly trail: DrillLevel[];
+  readonly filter: string;
+}

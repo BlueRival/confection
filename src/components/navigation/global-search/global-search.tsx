@@ -1,6 +1,7 @@
 // Implements components/global-search/spec.md, spec version 0.1.0. Renders the css-elements global search and the
 // button inside its shadow root.
-import { Component, Element, Prop, State, Watch, h } from '@stencil/core';
+import { Component, Element, Event, Prop, State, Watch, h } from '@stencil/core';
+import type { EventEmitter } from '@stencil/core';
 import { Icon } from '../../../shared/icon';
 import { values } from '../../../generated/values';
 import { spaced } from '../../../shared/words';
@@ -34,6 +35,13 @@ let nextId = 0;
 })
 export class BxGlobalSearch {
   @Element() host!: HTMLElement;
+
+  /** The query changed. `detail.query` is the text. */
+  @Event({ eventName: 'bx-search-input', bubbles: true, composed: true, cancelable: false }) bxSearchInput!: EventEmitter<{ query: string }>;
+  /** The user chose a suggestion. Cancelable. `detail` is `{ label, type, href }`. Unless canceled, the page goes to `href`. */
+  @Event({ eventName: 'bx-search-select', bubbles: true, composed: true, cancelable: true }) bxSearchSelect!: EventEmitter<{ label: string; type: string; href: string }>;
+  /** The user sent the query. Cancelable. `detail.query` is the text. Unless canceled, the page goes to `action` with the query. */
+  @Event({ eventName: 'bx-search', bubbles: true, composed: true, cancelable: true }) bxSearch!: EventEmitter<{ query: string }>;
 
   /** Suggestions to show, as a list. */
   @Prop() suggestions: SearchSuggestion[] = [];
@@ -82,12 +90,6 @@ export class BxGlobalSearch {
     return this.value.trim().length >= this.minChars;
   }
 
-  private fire(name: string, detail: object, cancelable = false): boolean {
-    const event = new CustomEvent(name, { detail, bubbles: true, composed: true, cancelable });
-    this.host.dispatchEvent(event);
-    return !event.defaultPrevented;
-  }
-
   private announce(): void {
     if (!this.open) {
       this._status = '';
@@ -121,7 +123,7 @@ export class BxGlobalSearch {
   private choose(option: SearchOption): void {
     this.open = false;
     this._active = -1;
-    const proceed = this.fire('bx-search-select', { label: option.label, type: option.type ?? '', href: option.href ?? '' }, true);
+    const proceed = !this.bxSearchSelect.emit({ label: option.label, type: option.type ?? '', href: option.href ?? '' }).defaultPrevented;
     if (proceed && option.href) window.location.assign(option.href);
   }
 
@@ -130,7 +132,7 @@ export class BxGlobalSearch {
     if (!query) return;
     this.open = false;
     this._active = -1;
-    const proceed = this.fire('bx-search', { query }, true);
+    const proceed = !this.bxSearch.emit({ query }).defaultPrevented;
     if (proceed && this.action) {
       const url = new URL(this.action, window.location.href);
       url.searchParams.set(this.name, query);
@@ -143,7 +145,7 @@ export class BxGlobalSearch {
     this._active = -1;
     this.open = this.canOpen;
     this.announce();
-    this.fire('bx-search-input', { query: this.value });
+    this.bxSearchInput.emit({ query: this.value });
   };
 
   private pressEnter(): void {
@@ -158,7 +160,7 @@ export class BxGlobalSearch {
       this._active = -1;
     } else if (this.value) {
       this.value = '';
-      this.fire('bx-search-input', { query: '' });
+      this.bxSearchInput.emit({ query: '' });
     }
   }
 

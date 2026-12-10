@@ -1,6 +1,6 @@
 // Implements layouts/multi-step-form/spec.md, spec version 0.2.0. Renders the css-elements multi-step form inside its shadow root.
-import { Component, Element, Prop, Watch, h } from '@stencil/core';
-import type { VNode } from '@stencil/core';
+import { Component, Element, Event, Prop, Watch, h } from '@stencil/core';
+import type { EventEmitter, VNode } from '@stencil/core';
 import { whenDrawn } from '../../../shared/drawn';
 import { ChildItems, itemText } from '../../../shared/slots';
 import { callMethod, changedName, focusIn, submitsOnEnter } from './multi-step-form.helpers';
@@ -19,6 +19,9 @@ import type { StepError } from './multi-step-form.types';
  * @slot review - The review page, a `bx-check-your-answers`, shown when `view` is `review`.
  * @slot saved - The text of the saved page: where the request is saved and who can open it.
  * @slot done - The page shown after the reader submits, such as a confirmation, when `view` is `done`.
+ * @fires bx-continue - The reader chose Continue. Cancelable: the page checks the answers of the step and cancels the event to stay. The detail holds `step`.
+ * @fires bx-save - The reader chose the save button. Cancelable. The detail holds `step`.
+ * @fires bx-step-change - The tag moved to another step or page. The detail holds `step`, `view`, and `returning`.
  * @part page - The form page that holds the current step.
  */
 @Component({
@@ -28,6 +31,13 @@ import type { StepError } from './multi-step-form.types';
 })
 export class BxMultiStepForm {
   @Element() host!: HTMLElement;
+
+  /** The reader chose Continue. Cancelable: the page checks the answers of the step and cancels the event to stay. The detail holds `step`. */
+  @Event({ eventName: 'bx-continue', bubbles: true, composed: true, cancelable: true }) bxContinue!: EventEmitter<{ step: number }>;
+  /** The reader chose the save button. Cancelable. The detail holds `step`. */
+  @Event({ eventName: 'bx-save', bubbles: true, composed: true, cancelable: true }) bxSave!: EventEmitter<{ step: number }>;
+  /** The tag moved to another step or page. The detail holds `step`, `view`, and `returning`. */
+  @Event({ eventName: 'bx-step-change', bubbles: true, composed: true, cancelable: false }) bxStepChange!: EventEmitter<{ step: number; view: string; returning: boolean }>;
 
   /** The text of the heading. */
   @Prop() heading = '';
@@ -87,7 +97,7 @@ export class BxMultiStepForm {
     this.errors = [];
     this.view = view;
     this.step = step;
-    this.host.dispatchEvent(new CustomEvent('bx-step-change', { bubbles: true, composed: true, detail: { step, view, returning: this.returning } }));
+    this.bxStepChange.emit({ step, view, returning: this.returning });
   }
 
   private get stepCount(): number {
@@ -118,7 +128,7 @@ export class BxMultiStepForm {
 
   private readonly handleContinue = (event: Event): void => {
     event.preventDefault();
-    const proceed = this.host.dispatchEvent(new CustomEvent('bx-continue', { bubbles: true, composed: true, cancelable: true, detail: { step: this.step } }));
+    const proceed = !this.bxContinue.emit({ step: this.step }).defaultPrevented;
     if (!proceed) return;
     if (this.returning || this.step >= this.stepCount - 1) {
       this.returning = false;
@@ -137,7 +147,7 @@ export class BxMultiStepForm {
   };
 
   private readonly handleSave = (): void => {
-    const proceed = this.host.dispatchEvent(new CustomEvent('bx-save', { bubbles: true, composed: true, cancelable: true, detail: { step: this.step } }));
+    const proceed = !this.bxSave.emit({ step: this.step }).defaultPrevented;
     if (proceed) this.show('saved');
   };
 

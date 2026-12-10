@@ -1,6 +1,6 @@
 // Implements layouts/approval-flow/spec.md, spec version 0.2.0. Renders the css-elements approval flow inside its shadow root.
-import { Component, Element, Prop, State, h } from '@stencil/core';
-import type { VNode } from '@stencil/core';
+import { Component, Element, Event, Prop, State, h } from '@stencil/core';
+import type { EventEmitter, VNode } from '@stencil/core';
 import { applyDefaults } from '../../../shared/defaults';
 import { headingTag } from '../../../shared/heading';
 import { Icon } from '../../../shared/icon';
@@ -27,6 +27,8 @@ const DEFAULTS = {
  * announces the new state in a polite status region, and tells the page what happened with events.
  *
  * @slot - The summary beside the flow, such as a card with the request details. Add the stages as `bx-approval-stage` tags.
+ * @fires bx-action - The requester selected an action. `detail.action` is `submit`, `delete`, `withdraw`, `resubmit`, or `restart`.
+ * @fires bx-state-change - The element changed its own state after an action. `detail` is `{ state, previous, action }`.
  * @part base - The layout that holds the flow, the activity, and the summary.
  * @part card - The card around the flow.
  * @part flow - The flow: the header, the tracker, the next step, and the actions.
@@ -61,6 +63,11 @@ const DEFAULTS = {
 })
 export class BxApprovalFlow {
   @Element() host!: HTMLElement;
+
+  /** The requester selected an action. `detail.action` is `submit`, `delete`, `withdraw`, `resubmit`, or `restart`. */
+  @Event({ eventName: 'bx-action', bubbles: true, composed: true, cancelable: false }) bxAction!: EventEmitter<{ action: string }>;
+  /** The element changed its own state after an action. `detail` is `{ state, previous, action }`. */
+  @Event({ eventName: 'bx-state-change', bubbles: true, composed: true, cancelable: false }) bxStateChange!: EventEmitter<{ state: string; previous: string; action: string }>;
 
   /** The status of the request: Draft, Submitted, In review, Approved, Returned, or Rejected. */
   @Prop({ reflect: true, mutable: true }) state = 'Draft';
@@ -98,7 +105,7 @@ export class BxApprovalFlow {
 
   // The requester selected an action. The page hears it first. Then the element changes its own state.
   private async act(action: string): Promise<void> {
-    this.host.dispatchEvent(new CustomEvent('bx-action', { detail: { action }, bubbles: true, composed: true }));
+    this.bxAction.emit({ action });
     if (action === 'withdraw') {
       const confirmed = await confirmDialog({
         heading: 'Withdraw this request?',
@@ -118,7 +125,7 @@ export class BxApprovalFlow {
     const previous = this.state;
     this.state = state;
     this.announcement = `Request status: ${state}.`;
-    this.host.dispatchEvent(new CustomEvent('bx-state-change', { detail: { state, previous, action }, bubbles: true, composed: true }));
+    this.bxStateChange.emit({ state, previous, action });
   }
 
   private renderStage(stage: Element, index: number, mark: StageMark): VNode {

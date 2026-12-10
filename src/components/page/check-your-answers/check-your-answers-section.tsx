@@ -1,5 +1,5 @@
-import { Component, Element, Prop, h } from '@stencil/core';
-import type { VNode } from '@stencil/core';
+import { Component, Element, Event, Prop, h } from '@stencil/core';
+import type { EventEmitter, VNode } from '@stencil/core';
 import { headingTag } from '../../../shared/heading';
 import { ChildItems, itemText } from '../../../shared/slots';
 
@@ -8,6 +8,7 @@ import { ChildItems, itemText } from '../../../shared/slots';
  * `bx-check-your-answers-row` tags between the tags, and draws them as a list of terms and answers.
  *
  * @slot - The rows, as `bx-check-your-answers-row` tags.
+ * @fires bx-change - The reader chose a Change or Add link. The detail holds `name` and `href` of the row.
  * @part base - The section.
  * @part title - The heading of the section.
  * @part list - The list of answers, a `dl` element.
@@ -26,6 +27,9 @@ import { ChildItems, itemText } from '../../../shared/slots';
 export class BxCheckYourAnswersSection {
   @Element() host!: HTMLElement;
 
+  /** The reader chose a Change or Add link. The detail holds `name` and `href` of the row. */
+  @Event({ eventName: 'bx-change', bubbles: true, composed: true, cancelable: false }) bxChange!: EventEmitter<{ name: string; href: string }>;
+
   /** The text of the heading. */
   @Prop() heading = '';
   /** The level of the heading, from 1 to 6, that fits the outline of the page. */
@@ -43,9 +47,7 @@ export class BxCheckYourAnswersSection {
 
   private change(event: Event, row: Element): void {
     event.preventDefault();
-    this.host.dispatchEvent(new CustomEvent('bx-change', {
-      bubbles: true, composed: true, detail: { name: itemText(row, 'name'), href: itemText(row, 'change-href') },
-    }));
+    this.bxChange.emit({ name: itemText(row, 'name'), href: itemText(row, 'change-href') });
   }
 
   private renderRow(row: Element): VNode {

@@ -1,6 +1,6 @@
 // Filtering and search narrows a list. It renders the filtering and search bar inside its shadow root.
-import { Component, Element, Method, Prop, Watch, h } from '@stencil/core';
-import type { VNode } from '@stencil/core';
+import { Component, Element, Event, Method, Prop, Watch, h } from '@stencil/core';
+import type { EventEmitter, VNode } from '@stencil/core';
 import { Icon } from '../../../shared/icon';
 import { SlotWatcher } from '../../../shared/slots';
 import type { AppliedFilter } from './filtering-and-search.types';
@@ -49,6 +49,13 @@ interface PendingFocus {
 export class BxFilteringAndSearch {
   @Element() host!: HTMLElement;
 
+  /** On each change of the search text. `detail.value` is the text. */
+  @Event({ eventName: 'bx-search-change', bubbles: true, composed: true, cancelable: false }) bxSearchChange!: EventEmitter<{ value: string }>;
+  /** When the user removes an applied tag. `detail.key` is the key of the tag. */
+  @Event({ eventName: 'bx-filter-remove', bubbles: true, composed: true, cancelable: false }) bxFilterRemove!: EventEmitter<{ key: string }>;
+  /** When the user chooses Clear all. */
+  @Event({ eventName: 'bx-clear-all', bubbles: true, composed: true, cancelable: false }) bxClearAll!: EventEmitter<Record<string, never>>;
+
   /** The search text. */
   @Prop({ mutable: true }) q = '';
   /** The label of the search field. */
@@ -83,13 +90,9 @@ export class BxFilteringAndSearch {
     this.host.shadowRoot?.querySelector<HTMLElement>('[part="search"] bx-text-input')?.focus();
   }
 
-  private fire(name: string, detail: object): void {
-    this.host.dispatchEvent(new CustomEvent(name, { detail, bubbles: true, composed: true }));
-  }
-
   private readonly handleSearch = (event: Event): void => {
     this.q = (event.target as HTMLInputElement).value;
-    this.fire('bx-search-change', { value: this.q });
+    this.bxSearchChange.emit({ value: this.q });
   };
 
   @Watch('applied')
@@ -99,19 +102,19 @@ export class BxFilteringAndSearch {
 
   // Focus moves when the page has replaced `applied`: componentDidRender does it. The event is sent first, so a page that
   // replaces `applied` in its handler has already done it. The request is dropped when the page did not change the tags.
-  private fireAndExpect(name: string, detail: object, target: PendingFocus): void {
+  private fireAndExpect(emit: () => void, target: PendingFocus): void {
     this.appliedChanged = false;
     this.pendingFocus = null;
-    this.fire(name, detail);
+    emit();
     if (this.appliedChanged) this.pendingFocus = target;
   }
 
   private removeTag(key: string, index: number): void {
-    this.fireAndExpect('bx-filter-remove', { key }, { index });
+    this.fireAndExpect(() => this.bxFilterRemove.emit({ key }), { index });
   }
 
   private readonly handleClearAll = (): void => {
-    this.fireAndExpect('bx-clear-all', {}, { search: true });
+    this.fireAndExpect(() => this.bxClearAll.emit({}), { search: true });
   };
 
   private readonly handleToggle = (): void => {
