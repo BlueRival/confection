@@ -130,7 +130,7 @@ export abstract class BxBarChartBase extends BxChart {
       <Fragment>
         <rect class={`bx-chart-axis__hit ${active ? 'bx-chart-axis__hit--active' : ''}`} x={x.start(i)} y={top - 4} width={x.band} height={plotH - bottom - top + 8}
           rx="4" onPointerEnter={() => { this.active = i; }}></rect>
-        <path class={`bx-bar-chart__bar bx-bar-chart__bar--s${this.color} ${active ? 'bx-bar-chart__bar--active' : ''}`}
+        <path class={`bx-bar-chart__bar bx-bar-chart__bar--s${this.color || 0} ${active ? 'bx-bar-chart__bar--active' : ''}`}
           d={barPath(boxX, top, x.mark, height, { down: v < 0 })} pointer-events="none"></path>
         {showValue ? <text class="bx-chart-axis__value" x={keepInside(x.center(i), text, [left, w])} y={v >= 0 ? top - 6 : top + height + 14} text-anchor="middle" pointer-events="none">{text}</text> : null}
         {categoryText({ lines: names.lines[i] ?? null, x: nth(names.xs, i), y: plotH - bottom + (negative ? 38 : 22), active, turned: names.turned })}

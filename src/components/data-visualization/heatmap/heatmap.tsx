@@ -6,7 +6,7 @@ import type { VNode } from '@stencil/core';
 import { BxChart } from '../../../shared/chart';
 import { formatValue, wrapLabel, GLYPH } from '../../../shared/chart.helpers';
 import { gridIndex, textWidth, thinEvery, LABEL_GAP, AXIS_GLYPH } from '../reference-line/chart-parts';
-import { FONT, GAP, HEADER, ROW, scaleClassOf, scaleNameOf, stepOf } from './heatmap.helpers';
+import { FONT, GAP, HEADER, ROW, scaleNameOf, stepOf } from './heatmap.helpers';
 import type { HeatLayout, HeatLine, HeatPoint } from './heatmap.types';
 
 /**
@@ -27,7 +27,7 @@ import type { HeatLayout, HeatLine, HeatPoint } from './heatmap.types';
   styleUrls: [
     '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../../data-display/table/table.css',
     '../chart-axis/chart-axis.css', '../chart-tooltip/chart-tooltip.css', '../chart-data-table/chart-data-table.css',
-    'heatmap.css',
+    'heatmap.css', '../../../generated/heatmap-info-scale.css',
     '../../media/skeleton-shape/skeleton-shape.css', '../../feedback/skeleton-loader/skeleton-loader.css', 'heatmap.host.css',
   ],
   shadow: true,
@@ -121,7 +121,7 @@ export class BxHeatmap extends BxChart {
   }
 
   private scaleClass(): string {
-    return scaleClassOf(scaleNameOf(this.scale));
+    return scaleNameOf(this.scale);
   }
 
   protected override renderLegend(): VNode | null {

@@ -1,12 +1,16 @@
-// The sequential scale of the info color under a name that is the same for every config, so a stylesheet can use it without knowing which color family
-// the config gave the info role.
+// The rules of the heatmap for the sequential scale of the info color. A config gives the info role to a color family of its own, and the class of a
+// cell names that family (`<prefix>-heatmap__cell--<family>-<step>`), so these rules are made for each config. The rules of the two scales that
+// every config has, blue and red, are in the stylesheet of the heatmap.
 import type { LibraryValues } from '../../boundaries/library-values.ts';
 
 const STEPS = 9;
 
-/** The rule that sets `--<prefix>-color-dataviz-sequential-info-1` to `-9`. */
-export function infoScaleRule(values: LibraryValues, prefix: string): string {
-  const base = `--${prefix}-color-dataviz-sequential`;
-  const lines = Array.from({ length: STEPS }, (_, index) => `${base}-info-${index + 1}:var(${base}-${values.scales.info}-${index + 1})`);
-  return `:root{${lines.join(';')}}`;
+/** The name of the stylesheet among the generated files. */
+export const INFO_SCALE_SHEET = 'heatmap-info-scale.css';
+
+/** The nine rules, in the elements layer. */
+export function infoScaleSheet(values: LibraryValues, prefix: string): string {
+  const name = values.scales.info;
+  const rules = Array.from({ length: STEPS }, (_, index) => `  .${prefix}-heatmap__cell--${name}-${index + 1} { fill: var(--${prefix}-color-dataviz-sequential-${name}-${index + 1}); }`);
+  return [`@layer ${prefix}.elements {`, ...rules, '}', ''].join('\n');
 }
