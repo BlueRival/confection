@@ -1,7 +1,3 @@
-:host {
-  display: block;
-}
-
 /* Implements components/time-picker/spec.md, spec version 0.1.0. The field and the list are the combobox; this file
    adds the time zone inside the field. */
 @layer bx.elements {

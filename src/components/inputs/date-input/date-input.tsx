@@ -29,7 +29,7 @@ const digits = (text: string | null | undefined): string => String(text ?? '').r
   tag: 'bx-date-input',
   styleUrls: [
     '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../form-field/form-field.css',
-    '../../feedback/inline-validation-message/inline-validation-message.css', '../text-input/text-input.css', 'date-input.css',
+    '../../feedback/inline-validation-message/inline-validation-message.css', '../text-input/text-input.css', 'date-input.css', 'date-input.host.css',
   ],
   shadow: { delegatesFocus: true },
   formAssociated: true,

@@ -1,7 +1,3 @@
-:host {
-  display: block;
-}
-
 /* Implements components/date-input/spec.md, spec version 0.1.0. The fields are text inputs; the fieldset, legend,
    hint, and error come from form-field and inline-validation-message. */
 @layer bx.elements {

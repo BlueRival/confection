@@ -13,7 +13,7 @@ import { liveValue } from '../../../shared/live';
   tag: 'bx-text-input',
   styleUrls: [
     '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../form-field/form-field.css',
-    '../../feedback/inline-validation-message/inline-validation-message.css', 'text-input.css',
+    '../../feedback/inline-validation-message/inline-validation-message.css', 'text-input.css', 'text-input.host.css',
   ],
   shadow: { delegatesFocus: true },
   formAssociated: true,

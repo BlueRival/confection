@@ -1,0 +1,167 @@
+/* Implements components/filtering-and-search/spec.md, spec version 0.1.0. */
+@layer bx.elements {
+  /* The block is the container. Below the wide range the filters sit in a panel that the Filters button opens. */
+  .bx-filtering-and-search {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bx-space-150);
+    container-type: inline-size;
+  }
+
+  .bx-filtering-and-search__bar {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bx-space-150);
+  }
+
+  .bx-filtering-and-search__search {
+    display: flex;
+    align-items: flex-end;
+    gap: var(--bx-space-100);
+  }
+
+  .bx-filtering-and-search__search-field {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .bx-filtering-and-search__filters-button {
+    flex: none;
+  }
+
+  .bx-filtering-and-search__panel {
+    display: none;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--bx-space-200);
+    padding: var(--bx-space-200);
+    border: var(--bx-border-width-thin) solid var(--bx-color-border-subtle);
+    border-radius: var(--bx-radius-container);
+    background: var(--bx-color-background-surface-subtle);
+  }
+
+  .bx-filtering-and-search--open .bx-filtering-and-search__panel {
+    display: grid;
+  }
+
+  .bx-filtering-and-search__panel-done {
+    justify-self: start;
+  }
+
+  /* Applied tags, Clear all, and the count */
+  .bx-filtering-and-search__applied {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--bx-space-100);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .bx-filtering-and-search__tag {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--bx-space-050);
+    min-block-size: var(--bx-size-control-compact-md);
+    padding-block: 0;
+    padding-inline: var(--bx-space-100) var(--bx-space-050);
+    border: var(--bx-border-width-thin) solid var(--bx-color-border-brand);
+    border-radius: var(--bx-radius-control);
+    background: var(--bx-color-background-brand-subtle);
+    color: var(--bx-color-text-brand);
+    font-family: var(--bx-type-label-md-font-family);
+    font-weight: var(--bx-font-weight-medium);
+    font-size: var(--bx-type-label-md-font-size);
+    line-height: var(--bx-type-label-md-line-height);
+    text-align: start;
+    cursor: pointer;
+    transition: background-color var(--bx-motion-duration-fast) var(--bx-motion-easing-standard);
+  }
+
+  .bx-filtering-and-search__tag:hover {
+    background: color-mix(in srgb, currentColor calc(var(--bx-opacity-state-hover) * 100%), var(--bx-color-background-brand-subtle));
+  }
+
+  .bx-filtering-and-search__tag:active {
+    background: color-mix(in srgb, currentColor calc(var(--bx-opacity-state-pressed) * 100%), var(--bx-color-background-brand-subtle));
+  }
+
+  .bx-filtering-and-search__tag-label {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .bx-filtering-and-search__tag-icon {
+    flex: none;
+    inline-size: 1.125em;
+    block-size: 1.125em;
+  }
+
+  .bx-filtering-and-search__count {
+    margin: 0;
+    color: var(--bx-color-text-secondary);
+    font-family: var(--bx-type-body-md-font-family);
+    font-size: var(--bx-type-body-md-font-size);
+    line-height: var(--bx-type-body-md-line-height);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* The results are the consumer's table or list, with its own empty-state button below it. */
+  .bx-filtering-and-search__results {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bx-space-150);
+    min-width: 0;
+  }
+
+  @container (min-width: 480px) {
+    .bx-filtering-and-search__panel {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .bx-filtering-and-search__panel-done {
+      grid-column: 1 / -1;
+    }
+  }
+
+  @container (min-width: 800px) {
+    .bx-filtering-and-search__bar {
+      flex-direction: row;
+      align-items: flex-end;
+      gap: var(--bx-space-200);
+    }
+
+    .bx-filtering-and-search__search {
+      flex: 1 1 30%;
+      min-width: 0;
+    }
+
+    .bx-filtering-and-search .bx-filtering-and-search__filters-button,
+    .bx-filtering-and-search .bx-filtering-and-search__panel-done {
+      display: none;
+    }
+
+    .bx-filtering-and-search__panel,
+    .bx-filtering-and-search--open .bx-filtering-and-search__panel {
+      display: flex;
+      flex: 2 1 60%;
+      min-width: 0;
+      padding: 0;
+      border: 0;
+      background: none;
+    }
+
+    /* The filters are the consumer's controls in the filters slot. */
+    .bx-filtering-and-search__filter,
+    .bx-filtering-and-search__filters::slotted(*) {
+      flex: 1 1 0;
+      min-width: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bx-filtering-and-search__tag {
+      transition: none;
+    }
+  }
+}

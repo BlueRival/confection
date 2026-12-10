@@ -74,7 +74,7 @@ const textOf = (control: Element, name: string): string => {
  */
 @Component({
   tag: 'bx-filter-bar',
-  styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../../actions/button/button.css', 'filter-bar.css'],
+  styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../../actions/button/button.css', 'filter-bar.css', 'filter-bar.host.css'],
   shadow: true,
 })
 export class BxFilterBar {

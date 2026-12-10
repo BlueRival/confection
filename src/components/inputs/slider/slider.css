@@ -1,7 +1,3 @@
-:host {
-  display: block;
-}
-
 /* Implements components/slider/spec.md, spec version 0.1.0. The number field uses the text input classes. */
 @layer bx.elements {
   .bx-slider {

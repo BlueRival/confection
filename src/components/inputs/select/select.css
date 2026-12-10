@@ -1,7 +1,3 @@
-:host {
-  display: block;
-}
-
 /* Implements components/select/spec.md, spec version 0.2.0. The control is a native `select` in plain HTML, or a `div` with the
    role combobox that the custom element draws (`--custom`); both take the same looks. The element's list is a popover, which
    the browser puts in the top layer, so it is placed by the element in window coordinates. */

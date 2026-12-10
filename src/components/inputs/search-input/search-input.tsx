@@ -22,7 +22,7 @@ import { liveValue } from '../../../shared/live';
   styleUrls: [
     '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../form-field/form-field.css',
     '../../feedback/inline-validation-message/inline-validation-message.css', '../text-input/text-input.css',
-    '../../actions/button/button.css', 'search-input.css',
+    '../../actions/button/button.css', 'search-input.css', 'search-input.host.css',
   ],
   shadow: { delegatesFocus: true },
   formAssociated: true,

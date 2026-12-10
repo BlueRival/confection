@@ -1,7 +1,3 @@
-:host {
-  display: block;
-}
-
 /* Implements components/filter-bar/spec.md, spec version 0.1.0. The row of filters above a list: the search, the
    filters, the applied filter tags, Clear all, and the result count. */
 @layer bx.elements {

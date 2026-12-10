@@ -1,7 +1,3 @@
-:host {
-  display: block;
-}
-
 /* Implements components/textarea/spec.md, spec version 0.1.0. */
 @layer bx.elements {
   .bx-textarea {

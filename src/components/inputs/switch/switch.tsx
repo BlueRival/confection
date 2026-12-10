@@ -21,7 +21,7 @@ import { Icon } from '../../../shared/icon';
   tag: 'bx-switch',
   styleUrls: [
     '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../form-field/form-field.css',
-    '../../feedback/inline-validation-message/inline-validation-message.css', 'switch.css',
+    '../../feedback/inline-validation-message/inline-validation-message.css', 'switch.css', 'switch.host.css',
   ],
   shadow: { delegatesFocus: true },
   formAssociated: true,

@@ -23,7 +23,7 @@ const format = (n: number): string => n.toLocaleString('en-US', { maximumFractio
   tag: 'bx-number-input',
   styleUrls: [
     '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../form-field/form-field.css',
-    '../../feedback/inline-validation-message/inline-validation-message.css', '../text-input/text-input.css', 'number-input.css',
+    '../../feedback/inline-validation-message/inline-validation-message.css', '../text-input/text-input.css', 'number-input.css', 'number-input.host.css',
   ],
   shadow: { delegatesFocus: true },
   formAssociated: true,

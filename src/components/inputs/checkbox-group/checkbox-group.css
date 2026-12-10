@@ -1,7 +1,3 @@
-:host {
-  display: block;
-}
-
 /* Implements components/checkbox-group/spec.md, spec version 0.1.0. The options use the checkbox classes. */
 @layer bx.elements {
   .bx-checkbox-group {
