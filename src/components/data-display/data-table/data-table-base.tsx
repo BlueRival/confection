@@ -8,7 +8,7 @@ import { Icon } from '../../../shared/icon';
 import { BxSkeletonElement, DEFAULT_SKELETON_ROWS, lineShape, skeletonColumns, skeletonLabel } from '../../../shared/skeleton';
 import type { SkeletonKind } from '../../../shared/skeleton';
 import { marked } from '../../../shared/text-kinds';
-import { cellClasses, dataTableCheckbox, sortRows } from './data-table.helpers';
+import { cellClasses, dataTableCheckbox, sortRows, drawnCell } from './data-table.helpers';
 import type { DataColumn, DataRow, SelectedIds, SkeletonColumn } from './data-table.types';
 
 const SKELETON_WIDTHS = ['', 'medium', 'short'];
@@ -268,7 +268,7 @@ export abstract class BxDataTableBase extends BxSkeletonElement {
         {this.renderSelectCell(row, name, selected)}
         {this.columns.map((column, index) => {
           const value = row[column.key];
-          const content = column.render ? column.render(value, row) : marked(value ?? '');
+          const content = column.render ? drawnCell(column.render(value, row)) : marked(value ?? '');
           const classes = cellClasses(column, {
             'bx-table__cell--row-header': index === 0,
             'bx-data-table__cell--first': index === 0,
