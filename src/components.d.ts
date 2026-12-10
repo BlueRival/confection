@@ -7,8 +7,10 @@
 import { HTMLStencilElement, JSXBase } from "@stencil/core/internal";
 import { ButtonSize, ButtonType, ButtonVariant } from "./components/actions/button/button";
 import { IconName } from "./shared/icon-paths";
+import { RadioOption } from "./components/inputs/radio-group/radio-group";
 export { ButtonSize, ButtonType, ButtonVariant } from "./components/actions/button/button";
 export { IconName } from "./shared/icon-paths";
+export { RadioOption } from "./components/inputs/radio-group/radio-group";
 export namespace Components {
     /**
      * A button starts an action. With `href` it renders a link that looks like a button.
@@ -72,6 +74,337 @@ export namespace Components {
           * @default 'primary'
          */
         "variant": ButtonVariant;
+    }
+    /**
+     * One option that is turned on or off, with its label to the right and an optional hint under the label. It submits
+     * its value when it is checked.
+     * @fires input - Native input event, when the checked state changes.
+     * @fires change - When the user checks or unchecks the box.
+     */
+    interface BxCheckbox {
+        /**
+          * Whether the box is checked.
+          * @default false
+         */
+        "checked": boolean;
+        /**
+          * Blocks the field.
+          * @default false
+         */
+        "disabled": boolean;
+        /**
+          * States the problem and the fix. Makes the field invalid.
+          * @default ''
+         */
+        "error": string;
+        /**
+          * Hides the label visually. It stays available to screen readers.
+          * @default false
+         */
+        "hideLabel": boolean;
+        /**
+          * Help text under the label.
+          * @default ''
+         */
+        "hint": string;
+        /**
+          * Shows the mixed state, for a box that stands for a group that is partly checked.
+          * @default false
+         */
+        "indeterminate": boolean;
+        /**
+          * The text of the label.
+          * @default ''
+         */
+        "label": string;
+        /**
+          * The name the value is sent under with a form.
+          * @default ''
+         */
+        "name": string;
+        /**
+          * Adds "(optional)" to the label.
+          * @default false
+         */
+        "optional": boolean;
+        /**
+          * Marks the field as one that must be answered.
+          * @default false
+         */
+        "required": boolean;
+        /**
+          * The value sent with the form while the box is checked.
+          * @default 'on'
+         */
+        "value": string;
+    }
+    /**
+     * A single-line field for a password. It hides the typed characters, and a Show button reveals them.
+     * @fires input - Native input event, on each change to the text.
+     * @fires change - When the user commits a change.
+     */
+    interface BxPasswordInput {
+        /**
+          * What the browser may fill in, as an autocomplete token.
+          * @default 'current-password'
+         */
+        "autocomplete"?: string;
+        /**
+          * Blocks the field.
+          * @default false
+         */
+        "disabled": boolean;
+        /**
+          * States the problem and the fix. Makes the field invalid.
+          * @default ''
+         */
+        "error": string;
+        /**
+          * Hides the label visually. It stays available to screen readers.
+          * @default false
+         */
+        "hideLabel": boolean;
+        /**
+          * Help text under the label.
+          * @default ''
+         */
+        "hint": string;
+        /**
+          * The text of the label.
+          * @default ''
+         */
+        "label": string;
+        /**
+          * The most characters accepted.
+         */
+        "maxlength"?: number;
+        /**
+          * The fewest characters accepted.
+         */
+        "minlength"?: number;
+        /**
+          * The name the value is sent under with a form.
+          * @default ''
+         */
+        "name": string;
+        /**
+          * Adds "(optional)" to the label.
+          * @default false
+         */
+        "optional": boolean;
+        /**
+          * Marks the field as one that must be answered.
+          * @default false
+         */
+        "required": boolean;
+        /**
+          * Shows the typed characters as text.
+          * @default false
+         */
+        "shown": boolean;
+        /**
+          * The current value, sent with the form under the name.
+          * @default ''
+         */
+        "value": string;
+    }
+    /**
+     * A group of options of which exactly one is chosen. The group is a fieldset with a legend, and each option is a
+     * native radio button, so the arrow keys move and select as they do in any browser.
+     * @fires input - Native input event, when the selected option changes.
+     * @fires change - When the user chooses an option.
+     */
+    interface BxRadioGroup {
+        /**
+          * Blocks the field.
+          * @default false
+         */
+        "disabled": boolean;
+        /**
+          * States the problem and the fix. Makes the field invalid.
+          * @default ''
+         */
+        "error": string;
+        /**
+          * Hides the label visually. It stays available to screen readers.
+          * @default false
+         */
+        "hideLabel": boolean;
+        /**
+          * Help text under the label.
+          * @default ''
+         */
+        "hint": string;
+        /**
+          * Lays the options out in one row. It applies to short lists only.
+          * @default false
+         */
+        "inline": boolean;
+        /**
+          * The text of the label.
+          * @default ''
+         */
+        "label": string;
+        /**
+          * The name the value is sent under with a form.
+          * @default ''
+         */
+        "name": string;
+        /**
+          * Adds "(optional)" to the label.
+          * @default false
+         */
+        "optional": boolean;
+        /**
+          * The choices, each with a value, a label, and optionally a hint and a disabled flag.
+          * @default []
+         */
+        "options": RadioOption[];
+        /**
+          * Marks the field as one that must be answered.
+          * @default false
+         */
+        "required": boolean;
+        /**
+          * The current value, sent with the form under the name.
+          * @default ''
+         */
+        "value": string;
+    }
+    /**
+     * A single-line field for a search query, with a search icon and a button that clears the text. Enter runs the search.
+     * @fires input - Native input event, on each change to the text. Use it to filter as the user types.
+     * @fires change - When the user commits a change.
+     * @fires bx-search - When the user presses Enter. The detail is `{ value }`. Cancel it to stop the form submitting.
+     * @fires bx-clear - When the user clears the field with the clear button or Escape.
+     */
+    interface BxSearchInput {
+        /**
+          * What the browser may fill in, as an autocomplete token.
+         */
+        "autocomplete"?: string;
+        /**
+          * The accessible name of the button that clears the text.
+          * @default 'Clear search'
+         */
+        "clearLabel": string;
+        /**
+          * Blocks the field.
+          * @default false
+         */
+        "disabled": boolean;
+        /**
+          * States the problem and the fix. Makes the field invalid.
+          * @default ''
+         */
+        "error": string;
+        /**
+          * Hides the label visually. It stays available to screen readers.
+          * @default false
+         */
+        "hideLabel": boolean;
+        /**
+          * Help text under the label.
+          * @default ''
+         */
+        "hint": string;
+        /**
+          * The text of the label.
+          * @default ''
+         */
+        "label": string;
+        /**
+          * The name the value is sent under with a form.
+          * @default ''
+         */
+        "name": string;
+        /**
+          * Adds "(optional)" to the label.
+          * @default false
+         */
+        "optional": boolean;
+        /**
+          * Example text shown while the field is empty.
+         */
+        "placeholder"?: string;
+        /**
+          * Marks the field as one that must be answered.
+          * @default false
+         */
+        "required": boolean;
+        /**
+          * The height of the input: sm or md.
+          * @default 'md'
+         */
+        "size": string;
+        /**
+          * The current value, sent with the form under the name.
+          * @default ''
+         */
+        "value": string;
+    }
+    /**
+     * A setting that is on or off and takes effect at once. The label sits to the left of the track, with an optional
+     * "On" or "Off" word. It submits its value while it is on.
+     * @fires input - Native input event, when the state changes.
+     * @fires change - When the user turns the switch on or off.
+     */
+    interface BxSwitch {
+        /**
+          * Whether the switch is on.
+          * @default false
+         */
+        "checked": boolean;
+        /**
+          * Blocks the field.
+          * @default false
+         */
+        "disabled": boolean;
+        /**
+          * States the problem and the fix. Makes the field invalid.
+          * @default ''
+         */
+        "error": string;
+        /**
+          * Hides the label visually. It stays available to screen readers.
+          * @default false
+         */
+        "hideLabel": boolean;
+        /**
+          * Help text under the label.
+          * @default ''
+         */
+        "hint": string;
+        /**
+          * The text of the label.
+          * @default ''
+         */
+        "label": string;
+        /**
+          * The name the value is sent under with a form.
+          * @default ''
+         */
+        "name": string;
+        /**
+          * Adds "(optional)" to the label.
+          * @default false
+         */
+        "optional": boolean;
+        /**
+          * Marks the field as one that must be answered.
+          * @default false
+         */
+        "required": boolean;
+        /**
+          * Shows the word "On" or "Off" next to the track.
+          * @default false
+         */
+        "showState": boolean;
+        /**
+          * The value sent with the form while the switch is on.
+          * @default 'on'
+         */
+        "value": string;
     }
     /**
      * A single-line field for typed text, with its label, hint, and error message.
@@ -178,6 +511,89 @@ export namespace Components {
          */
         "width"?: string;
     }
+    /**
+     * A multi-line field for longer text, with its label, hint, error message, and an optional character count.
+     * @fires input - Native input event, on each change to the text.
+     * @fires change - When the user commits a change.
+     */
+    interface BxTextarea {
+        /**
+          * What the browser may fill in, as an autocomplete token.
+         */
+        "autocomplete"?: string;
+        /**
+          * Shows how many characters remain. It needs a maximum length.
+          * @default false
+         */
+        "characterCount": boolean;
+        /**
+          * Blocks the field.
+          * @default false
+         */
+        "disabled": boolean;
+        /**
+          * States the problem and the fix. Makes the field invalid.
+          * @default ''
+         */
+        "error": string;
+        /**
+          * Hides the label visually. It stays available to screen readers.
+          * @default false
+         */
+        "hideLabel": boolean;
+        /**
+          * Help text under the label.
+          * @default ''
+         */
+        "hint": string;
+        /**
+          * The text of the label.
+          * @default ''
+         */
+        "label": string;
+        /**
+          * The most characters accepted.
+         */
+        "maxlength"?: number;
+        /**
+          * The name the value is sent under with a form.
+          * @default ''
+         */
+        "name": string;
+        /**
+          * Adds "(optional)" to the label.
+          * @default false
+         */
+        "optional": boolean;
+        /**
+          * Example text shown while the field is empty.
+         */
+        "placeholder"?: string;
+        /**
+          * Shows the value and blocks changes to it.
+          * @default false
+         */
+        "readonly": boolean;
+        /**
+          * Marks the field as one that must be answered.
+          * @default false
+         */
+        "required": boolean;
+        /**
+          * The number of visible text lines.
+          * @default 5
+         */
+        "rows": number;
+        /**
+          * Whether the browser checks spelling in the field.
+         */
+        "spellcheck"?: string;
+        /**
+          * The current value, sent with the form under the name.
+          * @default ''
+         */
+        "value": string;
+    }
 }
 declare global {
     /**
@@ -190,6 +606,66 @@ declare global {
         new (): HTMLBxButtonElement;
     };
     /**
+     * One option that is turned on or off, with its label to the right and an optional hint under the label. It submits
+     * its value when it is checked.
+     * @fires input - Native input event, when the checked state changes.
+     * @fires change - When the user checks or unchecks the box.
+     */
+    interface HTMLBxCheckboxElement extends Components.BxCheckbox, HTMLStencilElement {
+    }
+    var HTMLBxCheckboxElement: {
+        prototype: HTMLBxCheckboxElement;
+        new (): HTMLBxCheckboxElement;
+    };
+    /**
+     * A single-line field for a password. It hides the typed characters, and a Show button reveals them.
+     * @fires input - Native input event, on each change to the text.
+     * @fires change - When the user commits a change.
+     */
+    interface HTMLBxPasswordInputElement extends Components.BxPasswordInput, HTMLStencilElement {
+    }
+    var HTMLBxPasswordInputElement: {
+        prototype: HTMLBxPasswordInputElement;
+        new (): HTMLBxPasswordInputElement;
+    };
+    /**
+     * A group of options of which exactly one is chosen. The group is a fieldset with a legend, and each option is a
+     * native radio button, so the arrow keys move and select as they do in any browser.
+     * @fires input - Native input event, when the selected option changes.
+     * @fires change - When the user chooses an option.
+     */
+    interface HTMLBxRadioGroupElement extends Components.BxRadioGroup, HTMLStencilElement {
+    }
+    var HTMLBxRadioGroupElement: {
+        prototype: HTMLBxRadioGroupElement;
+        new (): HTMLBxRadioGroupElement;
+    };
+    /**
+     * A single-line field for a search query, with a search icon and a button that clears the text. Enter runs the search.
+     * @fires input - Native input event, on each change to the text. Use it to filter as the user types.
+     * @fires change - When the user commits a change.
+     * @fires bx-search - When the user presses Enter. The detail is `{ value }`. Cancel it to stop the form submitting.
+     * @fires bx-clear - When the user clears the field with the clear button or Escape.
+     */
+    interface HTMLBxSearchInputElement extends Components.BxSearchInput, HTMLStencilElement {
+    }
+    var HTMLBxSearchInputElement: {
+        prototype: HTMLBxSearchInputElement;
+        new (): HTMLBxSearchInputElement;
+    };
+    /**
+     * A setting that is on or off and takes effect at once. The label sits to the left of the track, with an optional
+     * "On" or "Off" word. It submits its value while it is on.
+     * @fires input - Native input event, when the state changes.
+     * @fires change - When the user turns the switch on or off.
+     */
+    interface HTMLBxSwitchElement extends Components.BxSwitch, HTMLStencilElement {
+    }
+    var HTMLBxSwitchElement: {
+        prototype: HTMLBxSwitchElement;
+        new (): HTMLBxSwitchElement;
+    };
+    /**
      * A single-line field for typed text, with its label, hint, and error message.
      */
     interface HTMLBxTextInputElement extends Components.BxTextInput, HTMLStencilElement {
@@ -198,9 +674,26 @@ declare global {
         prototype: HTMLBxTextInputElement;
         new (): HTMLBxTextInputElement;
     };
+    /**
+     * A multi-line field for longer text, with its label, hint, error message, and an optional character count.
+     * @fires input - Native input event, on each change to the text.
+     * @fires change - When the user commits a change.
+     */
+    interface HTMLBxTextareaElement extends Components.BxTextarea, HTMLStencilElement {
+    }
+    var HTMLBxTextareaElement: {
+        prototype: HTMLBxTextareaElement;
+        new (): HTMLBxTextareaElement;
+    };
     interface HTMLElementTagNameMap {
         "bx-button": HTMLBxButtonElement;
+        "bx-checkbox": HTMLBxCheckboxElement;
+        "bx-password-input": HTMLBxPasswordInputElement;
+        "bx-radio-group": HTMLBxRadioGroupElement;
+        "bx-search-input": HTMLBxSearchInputElement;
+        "bx-switch": HTMLBxSwitchElement;
         "bx-text-input": HTMLBxTextInputElement;
+        "bx-textarea": HTMLBxTextareaElement;
     }
 }
 declare namespace LocalJSX {
@@ -270,6 +763,357 @@ declare namespace LocalJSX {
           * @default 'primary'
          */
         "variant"?: ButtonVariant;
+    }
+    /**
+     * One option that is turned on or off, with its label to the right and an optional hint under the label. It submits
+     * its value when it is checked.
+     * @fires input - Native input event, when the checked state changes.
+     * @fires change - When the user checks or unchecks the box.
+     */
+    interface BxCheckbox {
+        /**
+          * Whether the box is checked.
+          * @default false
+         */
+        "checked"?: boolean;
+        /**
+          * Blocks the field.
+          * @default false
+         */
+        "disabled"?: boolean;
+        /**
+          * States the problem and the fix. Makes the field invalid.
+          * @default ''
+         */
+        "error"?: string;
+        /**
+          * The `id` of a `<form>` element to associate this element with.
+         */
+        "form"?: string;
+        /**
+          * Hides the label visually. It stays available to screen readers.
+          * @default false
+         */
+        "hideLabel"?: boolean;
+        /**
+          * Help text under the label.
+          * @default ''
+         */
+        "hint"?: string;
+        /**
+          * Shows the mixed state, for a box that stands for a group that is partly checked.
+          * @default false
+         */
+        "indeterminate"?: boolean;
+        /**
+          * The text of the label.
+          * @default ''
+         */
+        "label"?: string;
+        /**
+          * The name the value is sent under with a form.
+          * @default ''
+         */
+        "name"?: string;
+        /**
+          * Adds "(optional)" to the label.
+          * @default false
+         */
+        "optional"?: boolean;
+        /**
+          * Marks the field as one that must be answered.
+          * @default false
+         */
+        "required"?: boolean;
+        /**
+          * The value sent with the form while the box is checked.
+          * @default 'on'
+         */
+        "value"?: string;
+    }
+    /**
+     * A single-line field for a password. It hides the typed characters, and a Show button reveals them.
+     * @fires input - Native input event, on each change to the text.
+     * @fires change - When the user commits a change.
+     */
+    interface BxPasswordInput {
+        /**
+          * What the browser may fill in, as an autocomplete token.
+          * @default 'current-password'
+         */
+        "autocomplete"?: string;
+        /**
+          * Blocks the field.
+          * @default false
+         */
+        "disabled"?: boolean;
+        /**
+          * States the problem and the fix. Makes the field invalid.
+          * @default ''
+         */
+        "error"?: string;
+        /**
+          * The `id` of a `<form>` element to associate this element with.
+         */
+        "form"?: string;
+        /**
+          * Hides the label visually. It stays available to screen readers.
+          * @default false
+         */
+        "hideLabel"?: boolean;
+        /**
+          * Help text under the label.
+          * @default ''
+         */
+        "hint"?: string;
+        /**
+          * The text of the label.
+          * @default ''
+         */
+        "label"?: string;
+        /**
+          * The most characters accepted.
+         */
+        "maxlength"?: number;
+        /**
+          * The fewest characters accepted.
+         */
+        "minlength"?: number;
+        /**
+          * The name the value is sent under with a form.
+          * @default ''
+         */
+        "name"?: string;
+        /**
+          * Adds "(optional)" to the label.
+          * @default false
+         */
+        "optional"?: boolean;
+        /**
+          * Marks the field as one that must be answered.
+          * @default false
+         */
+        "required"?: boolean;
+        /**
+          * Shows the typed characters as text.
+          * @default false
+         */
+        "shown"?: boolean;
+        /**
+          * The current value, sent with the form under the name.
+          * @default ''
+         */
+        "value"?: string;
+    }
+    /**
+     * A group of options of which exactly one is chosen. The group is a fieldset with a legend, and each option is a
+     * native radio button, so the arrow keys move and select as they do in any browser.
+     * @fires input - Native input event, when the selected option changes.
+     * @fires change - When the user chooses an option.
+     */
+    interface BxRadioGroup {
+        /**
+          * Blocks the field.
+          * @default false
+         */
+        "disabled"?: boolean;
+        /**
+          * States the problem and the fix. Makes the field invalid.
+          * @default ''
+         */
+        "error"?: string;
+        /**
+          * The `id` of a `<form>` element to associate this element with.
+         */
+        "form"?: string;
+        /**
+          * Hides the label visually. It stays available to screen readers.
+          * @default false
+         */
+        "hideLabel"?: boolean;
+        /**
+          * Help text under the label.
+          * @default ''
+         */
+        "hint"?: string;
+        /**
+          * Lays the options out in one row. It applies to short lists only.
+          * @default false
+         */
+        "inline"?: boolean;
+        /**
+          * The text of the label.
+          * @default ''
+         */
+        "label"?: string;
+        /**
+          * The name the value is sent under with a form.
+          * @default ''
+         */
+        "name"?: string;
+        /**
+          * Adds "(optional)" to the label.
+          * @default false
+         */
+        "optional"?: boolean;
+        /**
+          * The choices, each with a value, a label, and optionally a hint and a disabled flag.
+          * @default []
+         */
+        "options"?: RadioOption[];
+        /**
+          * Marks the field as one that must be answered.
+          * @default false
+         */
+        "required"?: boolean;
+        /**
+          * The current value, sent with the form under the name.
+          * @default ''
+         */
+        "value"?: string;
+    }
+    /**
+     * A single-line field for a search query, with a search icon and a button that clears the text. Enter runs the search.
+     * @fires input - Native input event, on each change to the text. Use it to filter as the user types.
+     * @fires change - When the user commits a change.
+     * @fires bx-search - When the user presses Enter. The detail is `{ value }`. Cancel it to stop the form submitting.
+     * @fires bx-clear - When the user clears the field with the clear button or Escape.
+     */
+    interface BxSearchInput {
+        /**
+          * What the browser may fill in, as an autocomplete token.
+         */
+        "autocomplete"?: string;
+        /**
+          * The accessible name of the button that clears the text.
+          * @default 'Clear search'
+         */
+        "clearLabel"?: string;
+        /**
+          * Blocks the field.
+          * @default false
+         */
+        "disabled"?: boolean;
+        /**
+          * States the problem and the fix. Makes the field invalid.
+          * @default ''
+         */
+        "error"?: string;
+        /**
+          * The `id` of a `<form>` element to associate this element with.
+         */
+        "form"?: string;
+        /**
+          * Hides the label visually. It stays available to screen readers.
+          * @default false
+         */
+        "hideLabel"?: boolean;
+        /**
+          * Help text under the label.
+          * @default ''
+         */
+        "hint"?: string;
+        /**
+          * The text of the label.
+          * @default ''
+         */
+        "label"?: string;
+        /**
+          * The name the value is sent under with a form.
+          * @default ''
+         */
+        "name"?: string;
+        /**
+          * Adds "(optional)" to the label.
+          * @default false
+         */
+        "optional"?: boolean;
+        /**
+          * Example text shown while the field is empty.
+         */
+        "placeholder"?: string;
+        /**
+          * Marks the field as one that must be answered.
+          * @default false
+         */
+        "required"?: boolean;
+        /**
+          * The height of the input: sm or md.
+          * @default 'md'
+         */
+        "size"?: string;
+        /**
+          * The current value, sent with the form under the name.
+          * @default ''
+         */
+        "value"?: string;
+    }
+    /**
+     * A setting that is on or off and takes effect at once. The label sits to the left of the track, with an optional
+     * "On" or "Off" word. It submits its value while it is on.
+     * @fires input - Native input event, when the state changes.
+     * @fires change - When the user turns the switch on or off.
+     */
+    interface BxSwitch {
+        /**
+          * Whether the switch is on.
+          * @default false
+         */
+        "checked"?: boolean;
+        /**
+          * Blocks the field.
+          * @default false
+         */
+        "disabled"?: boolean;
+        /**
+          * States the problem and the fix. Makes the field invalid.
+          * @default ''
+         */
+        "error"?: string;
+        /**
+          * The `id` of a `<form>` element to associate this element with.
+         */
+        "form"?: string;
+        /**
+          * Hides the label visually. It stays available to screen readers.
+          * @default false
+         */
+        "hideLabel"?: boolean;
+        /**
+          * Help text under the label.
+          * @default ''
+         */
+        "hint"?: string;
+        /**
+          * The text of the label.
+          * @default ''
+         */
+        "label"?: string;
+        /**
+          * The name the value is sent under with a form.
+          * @default ''
+         */
+        "name"?: string;
+        /**
+          * Adds "(optional)" to the label.
+          * @default false
+         */
+        "optional"?: boolean;
+        /**
+          * Marks the field as one that must be answered.
+          * @default false
+         */
+        "required"?: boolean;
+        /**
+          * Shows the word "On" or "Off" next to the track.
+          * @default false
+         */
+        "showState"?: boolean;
+        /**
+          * The value sent with the form while the switch is on.
+          * @default 'on'
+         */
+        "value"?: string;
     }
     /**
      * A single-line field for typed text, with its label, hint, and error message.
@@ -380,6 +1224,93 @@ declare namespace LocalJSX {
          */
         "width"?: string;
     }
+    /**
+     * A multi-line field for longer text, with its label, hint, error message, and an optional character count.
+     * @fires input - Native input event, on each change to the text.
+     * @fires change - When the user commits a change.
+     */
+    interface BxTextarea {
+        /**
+          * What the browser may fill in, as an autocomplete token.
+         */
+        "autocomplete"?: string;
+        /**
+          * Shows how many characters remain. It needs a maximum length.
+          * @default false
+         */
+        "characterCount"?: boolean;
+        /**
+          * Blocks the field.
+          * @default false
+         */
+        "disabled"?: boolean;
+        /**
+          * States the problem and the fix. Makes the field invalid.
+          * @default ''
+         */
+        "error"?: string;
+        /**
+          * The `id` of a `<form>` element to associate this element with.
+         */
+        "form"?: string;
+        /**
+          * Hides the label visually. It stays available to screen readers.
+          * @default false
+         */
+        "hideLabel"?: boolean;
+        /**
+          * Help text under the label.
+          * @default ''
+         */
+        "hint"?: string;
+        /**
+          * The text of the label.
+          * @default ''
+         */
+        "label"?: string;
+        /**
+          * The most characters accepted.
+         */
+        "maxlength"?: number;
+        /**
+          * The name the value is sent under with a form.
+          * @default ''
+         */
+        "name"?: string;
+        /**
+          * Adds "(optional)" to the label.
+          * @default false
+         */
+        "optional"?: boolean;
+        /**
+          * Example text shown while the field is empty.
+         */
+        "placeholder"?: string;
+        /**
+          * Shows the value and blocks changes to it.
+          * @default false
+         */
+        "readonly"?: boolean;
+        /**
+          * Marks the field as one that must be answered.
+          * @default false
+         */
+        "required"?: boolean;
+        /**
+          * The number of visible text lines.
+          * @default 5
+         */
+        "rows"?: number;
+        /**
+          * Whether the browser checks spelling in the field.
+         */
+        "spellcheck"?: string;
+        /**
+          * The current value, sent with the form under the name.
+          * @default ''
+         */
+        "value"?: string;
+    }
 
     interface BxButtonAttributes {
         "variant": ButtonVariant;
@@ -395,6 +1326,74 @@ declare namespace LocalJSX {
         "label": string;
         "name": string;
         "value": string;
+    }
+    interface BxCheckboxAttributes {
+        "label": string;
+        "hint": string;
+        "error": string;
+        "name": string;
+        "required": boolean;
+        "disabled": boolean;
+        "optional": boolean;
+        "hideLabel": boolean;
+        "value": string;
+        "checked": boolean;
+        "indeterminate": boolean;
+    }
+    interface BxPasswordInputAttributes {
+        "label": string;
+        "hint": string;
+        "error": string;
+        "name": string;
+        "value": string;
+        "required": boolean;
+        "disabled": boolean;
+        "optional": boolean;
+        "hideLabel": boolean;
+        "autocomplete": string;
+        "minlength": number;
+        "maxlength": number;
+        "shown": boolean;
+    }
+    interface BxRadioGroupAttributes {
+        "label": string;
+        "hint": string;
+        "error": string;
+        "name": string;
+        "value": string;
+        "required": boolean;
+        "disabled": boolean;
+        "optional": boolean;
+        "hideLabel": boolean;
+        "inline": boolean;
+    }
+    interface BxSearchInputAttributes {
+        "label": string;
+        "hint": string;
+        "error": string;
+        "name": string;
+        "value": string;
+        "required": boolean;
+        "disabled": boolean;
+        "optional": boolean;
+        "hideLabel": boolean;
+        "placeholder": string;
+        "autocomplete": string;
+        "clearLabel": string;
+        "size": string;
+    }
+    interface BxSwitchAttributes {
+        "label": string;
+        "hint": string;
+        "error": string;
+        "name": string;
+        "required": boolean;
+        "disabled": boolean;
+        "optional": boolean;
+        "hideLabel": boolean;
+        "value": string;
+        "checked": boolean;
+        "showState": boolean;
     }
     interface BxTextInputAttributes {
         "label": string;
@@ -420,10 +1419,34 @@ declare namespace LocalJSX {
         "size": string;
         "spellcheck": string;
     }
+    interface BxTextareaAttributes {
+        "label": string;
+        "hint": string;
+        "error": string;
+        "name": string;
+        "value": string;
+        "required": boolean;
+        "disabled": boolean;
+        "optional": boolean;
+        "hideLabel": boolean;
+        "rows": number;
+        "maxlength": number;
+        "characterCount": boolean;
+        "placeholder": string;
+        "autocomplete": string;
+        "spellcheck": string;
+        "readonly": boolean;
+    }
 
     interface IntrinsicElements {
         "bx-button": Omit<BxButton, keyof BxButtonAttributes> & { [K in keyof BxButton & keyof BxButtonAttributes]?: BxButton[K] } & { [K in keyof BxButton & keyof BxButtonAttributes as `attr:${K}`]?: BxButtonAttributes[K] } & { [K in keyof BxButton & keyof BxButtonAttributes as `prop:${K}`]?: BxButton[K] };
+        "bx-checkbox": Omit<BxCheckbox, keyof BxCheckboxAttributes> & { [K in keyof BxCheckbox & keyof BxCheckboxAttributes]?: BxCheckbox[K] } & { [K in keyof BxCheckbox & keyof BxCheckboxAttributes as `attr:${K}`]?: BxCheckboxAttributes[K] } & { [K in keyof BxCheckbox & keyof BxCheckboxAttributes as `prop:${K}`]?: BxCheckbox[K] };
+        "bx-password-input": Omit<BxPasswordInput, keyof BxPasswordInputAttributes> & { [K in keyof BxPasswordInput & keyof BxPasswordInputAttributes]?: BxPasswordInput[K] } & { [K in keyof BxPasswordInput & keyof BxPasswordInputAttributes as `attr:${K}`]?: BxPasswordInputAttributes[K] } & { [K in keyof BxPasswordInput & keyof BxPasswordInputAttributes as `prop:${K}`]?: BxPasswordInput[K] };
+        "bx-radio-group": Omit<BxRadioGroup, keyof BxRadioGroupAttributes> & { [K in keyof BxRadioGroup & keyof BxRadioGroupAttributes]?: BxRadioGroup[K] } & { [K in keyof BxRadioGroup & keyof BxRadioGroupAttributes as `attr:${K}`]?: BxRadioGroupAttributes[K] } & { [K in keyof BxRadioGroup & keyof BxRadioGroupAttributes as `prop:${K}`]?: BxRadioGroup[K] };
+        "bx-search-input": Omit<BxSearchInput, keyof BxSearchInputAttributes> & { [K in keyof BxSearchInput & keyof BxSearchInputAttributes]?: BxSearchInput[K] } & { [K in keyof BxSearchInput & keyof BxSearchInputAttributes as `attr:${K}`]?: BxSearchInputAttributes[K] } & { [K in keyof BxSearchInput & keyof BxSearchInputAttributes as `prop:${K}`]?: BxSearchInput[K] };
+        "bx-switch": Omit<BxSwitch, keyof BxSwitchAttributes> & { [K in keyof BxSwitch & keyof BxSwitchAttributes]?: BxSwitch[K] } & { [K in keyof BxSwitch & keyof BxSwitchAttributes as `attr:${K}`]?: BxSwitchAttributes[K] } & { [K in keyof BxSwitch & keyof BxSwitchAttributes as `prop:${K}`]?: BxSwitch[K] };
         "bx-text-input": Omit<BxTextInput, keyof BxTextInputAttributes> & { [K in keyof BxTextInput & keyof BxTextInputAttributes]?: BxTextInput[K] } & { [K in keyof BxTextInput & keyof BxTextInputAttributes as `attr:${K}`]?: BxTextInputAttributes[K] } & { [K in keyof BxTextInput & keyof BxTextInputAttributes as `prop:${K}`]?: BxTextInput[K] };
+        "bx-textarea": Omit<BxTextarea, keyof BxTextareaAttributes> & { [K in keyof BxTextarea & keyof BxTextareaAttributes]?: BxTextarea[K] } & { [K in keyof BxTextarea & keyof BxTextareaAttributes as `attr:${K}`]?: BxTextareaAttributes[K] } & { [K in keyof BxTextarea & keyof BxTextareaAttributes as `prop:${K}`]?: BxTextarea[K] };
     }
 }
 export { LocalJSX as JSX };
@@ -435,9 +1458,50 @@ declare module "@stencil/core" {
              */
             "bx-button": LocalJSX.IntrinsicElements["bx-button"] & JSXBase.HTMLAttributes<HTMLBxButtonElement>;
             /**
+             * One option that is turned on or off, with its label to the right and an optional hint under the label. It submits
+             * its value when it is checked.
+             * @fires input - Native input event, when the checked state changes.
+             * @fires change - When the user checks or unchecks the box.
+             */
+            "bx-checkbox": LocalJSX.IntrinsicElements["bx-checkbox"] & JSXBase.HTMLAttributes<HTMLBxCheckboxElement>;
+            /**
+             * A single-line field for a password. It hides the typed characters, and a Show button reveals them.
+             * @fires input - Native input event, on each change to the text.
+             * @fires change - When the user commits a change.
+             */
+            "bx-password-input": LocalJSX.IntrinsicElements["bx-password-input"] & JSXBase.HTMLAttributes<HTMLBxPasswordInputElement>;
+            /**
+             * A group of options of which exactly one is chosen. The group is a fieldset with a legend, and each option is a
+             * native radio button, so the arrow keys move and select as they do in any browser.
+             * @fires input - Native input event, when the selected option changes.
+             * @fires change - When the user chooses an option.
+             */
+            "bx-radio-group": LocalJSX.IntrinsicElements["bx-radio-group"] & JSXBase.HTMLAttributes<HTMLBxRadioGroupElement>;
+            /**
+             * A single-line field for a search query, with a search icon and a button that clears the text. Enter runs the search.
+             * @fires input - Native input event, on each change to the text. Use it to filter as the user types.
+             * @fires change - When the user commits a change.
+             * @fires bx-search - When the user presses Enter. The detail is `{ value }`. Cancel it to stop the form submitting.
+             * @fires bx-clear - When the user clears the field with the clear button or Escape.
+             */
+            "bx-search-input": LocalJSX.IntrinsicElements["bx-search-input"] & JSXBase.HTMLAttributes<HTMLBxSearchInputElement>;
+            /**
+             * A setting that is on or off and takes effect at once. The label sits to the left of the track, with an optional
+             * "On" or "Off" word. It submits its value while it is on.
+             * @fires input - Native input event, when the state changes.
+             * @fires change - When the user turns the switch on or off.
+             */
+            "bx-switch": LocalJSX.IntrinsicElements["bx-switch"] & JSXBase.HTMLAttributes<HTMLBxSwitchElement>;
+            /**
              * A single-line field for typed text, with its label, hint, and error message.
              */
             "bx-text-input": LocalJSX.IntrinsicElements["bx-text-input"] & JSXBase.HTMLAttributes<HTMLBxTextInputElement>;
+            /**
+             * A multi-line field for longer text, with its label, hint, error message, and an optional character count.
+             * @fires input - Native input event, on each change to the text.
+             * @fires change - When the user commits a change.
+             */
+            "bx-textarea": LocalJSX.IntrinsicElements["bx-textarea"] & JSXBase.HTMLAttributes<HTMLBxTextareaElement>;
         }
     }
 }
