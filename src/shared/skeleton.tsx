@@ -25,6 +25,7 @@
 // skeleton last in its styleUrls: media/skeleton-shape/skeleton-shape.css and feedback/skeleton-loader/skeleton-loader.css.
 import { Method, Prop, h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
+import { mutationObserver } from './observers';
 
 const CAPABLE = Symbol.for('design-system.skeleton');
 const SHADOW_ROOT = 11;
@@ -139,7 +140,7 @@ export abstract class BxSkeletonElement {
   @Prop({ mutable: true, reflect: true }) skeletonActive = false;
 
   // The flag is an attribute that this component does not own as a setting, so it watches the attribute itself.
-  private readonly flagWatcher = new MutationObserver(() => refresh());
+  private readonly flagWatcher = mutationObserver(() => refresh());
 
   // A click on a skeleton reaches no listener: not one of the component, and not one that the application put on it.
   private readonly stopWhileSkeleton = (event: Event): void => {

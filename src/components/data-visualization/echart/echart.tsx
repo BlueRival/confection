@@ -16,6 +16,7 @@ import { isRecord, list, rec } from './echart.helpers';
 import { buildOption, legendRoom, withZoom } from './echart.option';
 import { buildTheme, paletteOf, readTokens } from './echart.theme';
 import type { EchartTable, OptionObject } from './echart.types';
+import { mutationObserver, resizeObserver } from '../../../shared/observers';
 
 use([
   LineChart, BarChart, SankeyChart, HeatmapChart, GraphChart,
@@ -93,9 +94,9 @@ export class BxEchart {
   }
 
   connectedCallback(): void {
-    this.resizeObserver = new ResizeObserver(() => this.fit());
+    this.resizeObserver = resizeObserver(() => this.fit());
     this.resizeObserver.observe(this.host);
-    this.themeObserver = new MutationObserver(() => this.retheme());
+    this.themeObserver = mutationObserver(() => this.retheme());
     this.themeObserver.observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
     this.scheme = window.matchMedia('(prefers-color-scheme: dark)');
     this.scheme.addEventListener('change', this.onScheme);

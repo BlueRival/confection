@@ -2,7 +2,8 @@
 import { Component, Element, Method, Prop, h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { headingTag } from '../../../shared/heading';
-import { SlotWatcher } from '../../../shared/slots';
+import { isSlot, SlotWatcher } from '../../../shared/slots';
+import { resizeObserver } from '../../../shared/observers';
 
 // The width of the page, in CSS pixels, below which the action buttons fill the width of the column.
 const NARROW = 480;
@@ -61,7 +62,7 @@ export class BxFormPage {
   private readonly slots = new SlotWatcher(() => this.host);
   // The action buttons that this page made full width, so it can take the attribute off again.
   private readonly widened = new WeakSet<Element>();
-  private readonly resize = new ResizeObserver(() => this.fitActions());
+  private readonly resize = resizeObserver(() => this.fitActions());
   private readonly onActionsChange = (): void => this.fitActions();
 
   connectedCallback(): void {
@@ -82,7 +83,7 @@ export class BxFormPage {
   // outside its own shadow root through its `full-width` attribute.
   private fitActions(): void {
     const slot = this.host.shadowRoot?.querySelector('slot[name="actions"]');
-    if (!(slot instanceof HTMLSlotElement)) return;
+    if (!isSlot(slot)) return;
     const narrow = this.host.getBoundingClientRect().width < NARROW;
     for (const button of slot.assignedElements({ flatten: true })) {
       if (button.localName !== 'bx-button') continue;

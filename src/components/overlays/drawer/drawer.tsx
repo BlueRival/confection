@@ -6,6 +6,7 @@ import { Icon } from '../../../shared/icon';
 import { whenDrawn } from '../../../shared/drawn';
 import { canFocus, deepActiveElement } from '../../../shared/focus';
 import { lockScroll, unlockScroll } from './drawer.helpers';
+import { resizeObserver } from '../../../shared/observers';
 
 /**
  * A side panel that slides in from the start or end edge and blocks the page until it closes. It uses the native
@@ -92,7 +93,7 @@ export class BxDrawer {
 
   componentDidRender(): void {
     if (!this.resizeObserver) {
-      this.resizeObserver = new ResizeObserver(() => this.measure());
+      this.resizeObserver = resizeObserver(() => this.measure());
       const body = this.query('.bx-drawer__body');
       if (body) this.resizeObserver.observe(body);
     }

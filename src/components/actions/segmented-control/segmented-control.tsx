@@ -3,6 +3,7 @@ import { AttachInternals, Component, Element, Prop, State, Watch, h } from '@ste
 import { Icon } from '../../../shared/icon';
 import { isIconName, segmentsOf, stepIndex } from './segmented-control.helpers';
 import type { Segment, SegmentOption } from './segmented-control.types';
+import { mutationObserver } from '../../../shared/observers';
 
 // The slot only collects the option elements, so it is hidden. A slot element has no `hidden` setting in the JSX types.
 const HIDDEN = { hidden: true };
@@ -52,7 +53,7 @@ export class BxSegmentedControl {
 
   private initialValue = '';
   private pendingFocus: number | null = null;
-  private readonly observer = new MutationObserver(() => this.collect());
+  private readonly observer = mutationObserver(() => this.collect());
 
   connectedCallback(): void {
     this.observer.observe(this.host, { childList: true, characterData: true, subtree: true, attributes: true, attributeFilter: ['value', 'icon', 'disabled'] });

@@ -3,6 +3,7 @@ import { Component, Element, Event, Listen, Prop, State, forceUpdate, h } from '
 import type { EventEmitter } from '@stencil/core';
 import { isTabsPanel } from './tabs.helpers';
 import type { TabsPanelElement } from './tabs.types';
+import { resizeObserver } from '../../../shared/observers';
 
 /**
  * A set of tabs that switch between panels of related content. Put one `bx-tabs-panel` for each tab inside it.
@@ -37,7 +38,7 @@ export class BxTabs {
   /** When the user selects a tab. `detail.index` is the zero-based index of the new tab. */
   @Event({ eventName: 'bx-tab-change', bubbles: true, composed: true, cancelable: false }) bxTabChange!: EventEmitter<{ index: number }>;
 
-  private readonly resize = new ResizeObserver(() => this.updateFades());
+  private readonly resize = resizeObserver(() => this.updateFades());
   // What the last drawing saw, to find what changed since then.
   private seen: { panels: TabsPanelElement[]; variant: string; selected: number } | null = null;
   private focusAfterRender: number | null = null;

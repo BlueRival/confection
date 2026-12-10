@@ -41,7 +41,7 @@ export class BxDisclosure {
   };
 
   private readonly liveOpen = (details?: HTMLElement): void => {
-    if (details instanceof HTMLDetailsElement && details.open !== this.open) details.open = this.open;
+    if (details && 'open' in details && details.open !== this.open) details.open = this.open;
   };
 
   render(): VNode {

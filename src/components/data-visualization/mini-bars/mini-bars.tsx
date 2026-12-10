@@ -8,6 +8,7 @@ import { GAP, MAX_MARK, barsOf } from './mini-bars.helpers';
 import { barMark, baseline } from './mini-bars.marks';
 import type { BarsLayout } from './mini-bars.marks';
 import type { MiniBarInput } from './mini-bars.types';
+import { resizeObserver } from '../../../shared/observers';
 
 /**
  * A tiny bar series with no axes, for a table cell or a tile. Its size comes from its container: the height is 1.5em of
@@ -51,7 +52,7 @@ export class BxMiniBars extends BxSkeletonElement {
 
   override connectedCallback(): void {
     super.connectedCallback();
-    this.resizeObserver = new ResizeObserver(([entry]) => {
+    this.resizeObserver = resizeObserver(([entry]) => {
       if (!entry) return;
       this.width = Math.floor(entry.contentRect.width);
       this.height = Math.floor(entry.contentRect.height);

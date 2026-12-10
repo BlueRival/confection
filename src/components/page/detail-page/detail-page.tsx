@@ -1,7 +1,7 @@
 // Implements layouts/detail-page/spec.md, spec version 0.2.0. Renders the css-elements detail page inside its shadow root.
 import { Component, Element, Prop, Watch, h } from '@stencil/core';
 import { headingTag } from '../../../shared/heading';
-import { SlotWatcher } from '../../../shared/slots';
+import { isSlot, SlotWatcher } from '../../../shared/slots';
 
 const STATUS_VARIANTS = ['success', 'warning', 'error', 'info'];
 
@@ -73,7 +73,7 @@ export class BxDetailPage {
   // The `bx-tabs` between the tags.
   private tabs(): Element | undefined {
     const slot = this.host.shadowRoot?.querySelector('slot:not([name])');
-    return slot instanceof HTMLSlotElement ? slot.assignedElements({ flatten: true }).find((el) => el.localName === 'bx-tabs') : undefined;
+    return isSlot(slot) ? slot.assignedElements({ flatten: true }).find((el) => el.localName === 'bx-tabs') : undefined;
   }
 
   // The tabs show the tab that `tab` names.

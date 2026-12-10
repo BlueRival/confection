@@ -6,6 +6,7 @@ import { Icon } from '../../../shared/icon';
 import { whenDrawn } from '../../../shared/drawn';
 import { canFocus, deepActiveElement } from '../../../shared/focus';
 import { lockScroll, unlockScroll } from './modal-dialog.helpers';
+import { resizeObserver } from '../../../shared/observers';
 
 /**
  * A window that blocks the page until the user responds. It uses the native dialog element and `showModal()`.
@@ -96,7 +97,7 @@ export class BxModalDialog {
 
   componentDidRender(): void {
     if (!this.resizeObserver) {
-      this.resizeObserver = new ResizeObserver(() => this.measure());
+      this.resizeObserver = resizeObserver(() => this.measure());
       const body = this.query('.bx-modal-dialog__body');
       if (body) this.resizeObserver.observe(body);
     }

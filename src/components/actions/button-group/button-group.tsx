@@ -1,6 +1,7 @@
 // A set of related buttons shown as one unit. Renders the button group inside its shadow root and slots the buttons.
 import { Component, Element, Prop, State, h } from '@stencil/core';
 import { focusable, isEnabled, whenReady } from './button-group.helpers';
+import { mutationObserver, resizeObserver } from '../../../shared/observers';
 
 /**
  * A set of related buttons shown as one unit. Put `bx-button`, `bx-icon-button`, or native buttons inside it. With
@@ -34,8 +35,8 @@ export class BxButtonGroup {
   private active: HTMLElement | null = null;
   private seen = '';
   private readonly rovingSet = new WeakSet<Element>();
-  private readonly resize = new ResizeObserver(() => this.fit());
-  private readonly mutations = new MutationObserver(() => { void this.syncRoving(); });
+  private readonly resize = resizeObserver(() => this.fit());
+  private readonly mutations = mutationObserver(() => { void this.syncRoving(); });
 
   connectedCallback(): void {
     this.resize.observe(this.host);

@@ -1,6 +1,7 @@
 // Implements components/footnote/spec.md, spec version 0.2.0. Renders the css-elements footnote inside its shadow root.
 import { Component, Element, Prop, h } from '@stencil/core';
 import { headingTag } from '../../../shared/heading';
+import { isSlot } from '../../../shared/slots';
 
 /**
  * Footnotes list the notes that the reference marks in the running text point to. Each note is a `bx-footnote-item`
@@ -28,7 +29,7 @@ export class BxFootnote {
   // Each note knows its number, which its backlink names for assistive technology.
   private readonly numberNotes = (event: Event): void => {
     const slot = event.target;
-    if (!(slot instanceof HTMLSlotElement)) return;
+    if (!isSlot(slot)) return;
     slot.assignedElements().filter((note) => 'number' in note).forEach((note, index) => { Reflect.set(note, 'number', index + 1); });
   };
 

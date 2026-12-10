@@ -2,6 +2,7 @@
 import { Component, Element, Prop, forceUpdate, h } from '@stencil/core';
 import { Icon } from '../../../shared/icon';
 import type { StepperStep } from './stepper.types';
+import { mutationObserver } from '../../../shared/observers';
 
 const STATUS: Readonly<Record<string, string>> = { done: 'Completed', current: 'Current step', upcoming: 'Not started', error: 'Has errors' };
 
@@ -39,7 +40,7 @@ export class BxStepper {
   /** Set this array of { label, href } instead of the child tags. */
   @Prop({ mutable: true }) steps: StepperStep[] = [];
 
-  private readonly changes = new MutationObserver(() => forceUpdate(this.host));
+  private readonly changes = mutationObserver(() => forceUpdate(this.host));
 
   connectedCallback(): void {
     this.changes.observe(this.host, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['href'] });

@@ -3,6 +3,7 @@ import { Component, Element, State, Prop, forceUpdate, Event, h } from '@stencil
 import type { EventEmitter } from '@stencil/core';
 import { Icon } from '../../../shared/icon';
 import type { ActiveFilter, FilterDetail } from './filter-bar.types';
+import { resizeObserver } from '../../../shared/observers';
 
 // The container width, in pixels, from which the filters sit in the bar. This is the `container.wide` token value.
 const WIDE = 800;
@@ -110,7 +111,7 @@ export class BxFilterBar {
   connectedCallback(): void {
     this.host.addEventListener('input', this.handleControl);
     this.host.addEventListener('change', this.handleControl);
-    this.resizeObserver = new ResizeObserver(([entry]) => { if (entry) this._wide = entry.contentRect.width >= WIDE; });
+    this.resizeObserver = resizeObserver(([entry]) => { if (entry) this._wide = entry.contentRect.width >= WIDE; });
     this.resizeObserver.observe(this.host);
   }
 
