@@ -3,7 +3,7 @@
 - Kind: component of the group slides
 - Element: `src/components/slides/comparison-slide`
 - Spec file: `src/components/slides/comparison-slide/comparison-slide.spec.ts`
-- Run: `npm run test:spec -- src/components/slides/comparison-slide/comparison-slide.spec.ts`
+- Run: `npm run test:elements -- src/components/slides/comparison-slide/comparison-slide.spec.ts`
 - Status: open
 
 A box is checked when the spec file holds a test of that line and the test passes. A line that turns out not to apply is removed, with the reason

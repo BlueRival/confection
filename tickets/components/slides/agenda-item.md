@@ -3,7 +3,7 @@
 - Kind: component of the group slides
 - Element: `src/components/slides/agenda-item`
 - Spec file: `src/components/slides/agenda-item/agenda-item.spec.ts`
-- Run: `npm run test:spec -- src/components/slides/agenda-item/agenda-item.spec.ts`
+- Run: `npm run test:elements -- src/components/slides/agenda-item/agenda-item.spec.ts`
 - Status: open
 
 A box is checked when the spec file holds a test of that line and the test passes. A line that turns out not to apply is removed, with the reason

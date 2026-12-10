@@ -3,7 +3,7 @@
 - Kind: component of the group actions
 - Element: `src/components/actions/link`
 - Spec file: `src/components/actions/link/link.spec.ts`
-- Run: `npm run test:spec -- src/components/actions/link/link.spec.ts`
+- Run: `npm run test:elements -- src/components/actions/link/link.spec.ts`
 - Status: open
 
 A box is checked when the spec file holds a test of that line and the test passes. A line that turns out not to apply is removed, with the reason

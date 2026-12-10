@@ -3,7 +3,7 @@
 - Kind: component of the group navigation
 - Element: `src/components/navigation/primary-navigation`
 - Spec file: `src/components/navigation/primary-navigation/primary-navigation.spec.ts`
-- Run: `npm run test:spec -- src/components/navigation/primary-navigation/primary-navigation.spec.ts`
+- Run: `npm run test:elements -- src/components/navigation/primary-navigation/primary-navigation.spec.ts`
 - Status: open
 
 A box is checked when the spec file holds a test of that line and the test passes. A line that turns out not to apply is removed, with the reason

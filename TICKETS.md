@@ -7,7 +7,7 @@ of an element lists the tests of its spec file: the ones written, and the ones t
 - `spec-support/elements.ts` is the one list of the elements, with the place of each spec file and each ticket.
 - `spec-support/elements.test.ts` fails when an element has no spec file or no ticket, when a spec file or a ticket has no element, and when a
   file of one element reaches into the folder of another for more than its types.
-- `npm run test:spec` runs every spec file, as many at once as the machine has processors. `npm run test:spec -- <path>` runs the spec files
+- `npm run test:elements` runs every spec file, as many at once as the machine has processors. `npm run test:elements -- <path>` runs the spec files
   under a path.
 - A new element gets its folder, its spec file, and its ticket in the same commit.
 

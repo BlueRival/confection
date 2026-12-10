@@ -3,7 +3,7 @@
 - Kind: component of the group navigation
 - Element: `src/components/navigation/context-menu`
 - Spec file: `src/components/navigation/context-menu/context-menu.spec.ts`
-- Run: `npm run test:spec -- src/components/navigation/context-menu/context-menu.spec.ts`
+- Run: `npm run test:elements -- src/components/navigation/context-menu/context-menu.spec.ts`
 - Status: open
 
 A box is checked when the spec file holds a test of that line and the test passes. A line that turns out not to apply is removed, with the reason

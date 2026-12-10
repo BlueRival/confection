@@ -3,7 +3,7 @@
 - Kind: component of the group document
 - Element: `src/components/document/address-block`
 - Spec file: `src/components/document/address-block/address-block.spec.ts`
-- Run: `npm run test:spec -- src/components/document/address-block/address-block.spec.ts`
+- Run: `npm run test:elements -- src/components/document/address-block/address-block.spec.ts`
 - Status: open
 
 A box is checked when the spec file holds a test of that line and the test passes. A line that turns out not to apply is removed, with the reason
