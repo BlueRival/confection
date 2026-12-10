@@ -122,9 +122,13 @@ function refresh(): void {
 // `part="skeleton"`, `aria-hidden="true"`, and `inert`, and each row of shapes has the attribute `data-skeleton-row`.
 export abstract class BxSkeletonElement {
   abstract host: HTMLElement;
-  // What a subclass may declare as settings: the height it states in pixels, and the rows of its list.
-  declare height?: number;
+  // What a subclass may declare as a setting: the rows of its list.
   declare skeletonRows?: number;
+
+  // The height that the component states in pixels, if it has a `height` (a setting or a getter of its own).
+  private get statedHeight(): unknown {
+    return Reflect.get(this, 'height');
+  }
   renderSkeleton?(rows: number): VNode;
   abstract renderLoaded(): VNode | VNode[] | null;
 
@@ -184,6 +188,6 @@ export abstract class BxSkeletonElement {
   render(): VNode | VNode[] | null {
     if (!this.skeletonActive) return this.renderLoaded();
     const rows = rowCount(this.skeletonRows);
-    return this.renderSkeleton ? this.renderSkeleton(rows) : skeletonOf(this.skeletonKind, this.height, rows);
+    return this.renderSkeleton ? this.renderSkeleton(rows) : skeletonOf(this.skeletonKind, this.statedHeight, rows);
   }
 }

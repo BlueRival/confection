@@ -1,0 +1,89 @@
+/* Implements components/chart-axis/spec.md, spec version 0.1.0. */
+@layer bx.elements {
+  .bx-chart-axis {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bx-space-150);
+    min-inline-size: 0;
+    margin: 0;
+  }
+
+  /* The block size is --chart-axis-plot-block-size, the height of the drawing, set on the plot before the drawing exists. */
+  .bx-chart-axis__plot {
+    position: relative;
+    block-size: var(--chart-axis-plot-block-size, auto);
+    min-inline-size: 0;
+    border-radius: var(--bx-radius-md);
+  }
+
+  .bx-chart-axis__plot:focus-visible {
+    outline: var(--bx-focus-ring-width) solid var(--bx-focus-ring-color);
+    outline-offset: var(--bx-space-100);
+  }
+
+  .bx-chart-axis__svg {
+    display: block;
+    overflow: visible;
+  }
+
+  .bx-chart-axis__grid {
+    stroke: var(--bx-color-border-subtle);
+    stroke-width: 1px;
+    shape-rendering: crispEdges;
+  }
+
+  .bx-chart-axis__baseline {
+    stroke: var(--bx-color-border-strong);
+    stroke-width: 1px;
+    shape-rendering: crispEdges;
+  }
+
+  .bx-chart-axis__tick {
+    fill: var(--bx-color-text-secondary);
+    font-family: var(--bx-type-label-sm-font-family);
+    font-size: var(--bx-type-label-sm-font-size);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .bx-chart-axis__category {
+    fill: var(--bx-color-text-secondary);
+    font-family: var(--bx-type-label-sm-font-family);
+    font-size: var(--bx-type-label-sm-font-size);
+  }
+
+  .bx-chart-axis__category--active {
+    fill: var(--bx-color-text-primary);
+    font-weight: var(--bx-font-weight-semibold);
+  }
+
+  .bx-chart-axis__value {
+    fill: var(--bx-color-text-primary);
+    font-family: var(--bx-type-label-md-font-family);
+    font-weight: var(--bx-font-weight-semibold);
+    font-size: var(--bx-type-label-md-font-size);
+  }
+
+  /* The short line from the end of a data line to its end label, drawn when the label was moved apart from another end label. */
+  .bx-chart-axis__leader {
+    fill: none;
+    stroke: var(--bx-color-border-strong);
+    stroke-width: var(--bx-border-width-thin);
+  }
+
+  .bx-chart-axis__hit {
+    fill: transparent;
+    cursor: crosshair;
+  }
+
+  .bx-chart-axis__hit--active {
+    fill: color-mix(in srgb, var(--bx-color-text-primary) calc(var(--bx-opacity-state-hover) * 100%), transparent);
+  }
+
+  .bx-chart-axis__summary {
+    max-inline-size: 72ch;
+    color: var(--bx-color-text-secondary);
+    font-family: var(--bx-type-body-sm-font-family);
+    font-size: var(--bx-type-body-sm-font-size);
+    line-height: var(--bx-type-body-sm-line-height);
+  }
+}
