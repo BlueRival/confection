@@ -1,0 +1,116 @@
+/* Implements components/ranked-bar-list/spec.md, spec version 0.1.0. */
+@layer bx.elements {
+  /* Each fill width comes from --ranked-bar-list-value, a number from 0 to 100 set on the fill.
+     The largest item is 100. */
+  .bx-ranked-bar-list {
+    --_bar-size: var(--bx-space-100);
+    display: grid;
+    gap: var(--bx-space-200);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    counter-reset: bx-ranked-bar-list-rank;
+    min-inline-size: 0;
+  }
+
+  .bx-ranked-bar-list--sm {
+    --_bar-size: var(--bx-space-050);
+    gap: var(--bx-space-150);
+  }
+
+  .bx-ranked-bar-list__item {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: var(--bx-space-050) var(--bx-space-200);
+    min-inline-size: 0;
+    counter-increment: bx-ranked-bar-list-rank;
+  }
+
+  .bx-ranked-bar-list__label {
+    color: var(--bx-color-text-primary);
+    font-family: var(--bx-type-body-md-font-family);
+    font-weight: var(--bx-type-body-md-font-weight);
+    font-size: var(--bx-type-body-md-font-size);
+    line-height: var(--bx-type-body-md-line-height);
+    letter-spacing: var(--bx-type-body-md-letter-spacing);
+    overflow-wrap: anywhere;
+  }
+
+  .bx-ranked-bar-list__value {
+    color: var(--bx-color-text-primary);
+    font-family: var(--bx-type-label-md-font-family);
+    font-weight: var(--bx-type-label-md-font-weight);
+    font-size: var(--bx-type-label-md-font-size);
+    line-height: var(--bx-type-label-md-line-height);
+    letter-spacing: var(--bx-type-label-md-letter-spacing);
+    font-variant-numeric: tabular-nums;
+    text-align: end;
+    white-space: nowrap;
+  }
+
+  .bx-ranked-bar-list__bar {
+    grid-column: 1 / -1;
+    block-size: var(--_bar-size);
+    overflow: hidden;
+    border-radius: var(--bx-radius-pill);
+    background: var(--bx-color-border-subtle);
+  }
+
+  .bx-ranked-bar-list__fill {
+    block-size: 100%;
+    inline-size: min(100%, calc(var(--ranked-bar-list-value, 0) * 1%));
+    border-radius: var(--bx-radius-pill);
+    background: var(--bx-color-dataviz-categorical-1);
+  }
+
+  /* The rank number comes from the list order and is drawn before the label. */
+  .bx-ranked-bar-list--numbered .bx-ranked-bar-list__label {
+    display: flex;
+  }
+
+  .bx-ranked-bar-list--numbered .bx-ranked-bar-list__label::before {
+    content: counter(bx-ranked-bar-list-rank);
+    flex: none;
+    min-inline-size: 2ch;
+    margin-inline-end: var(--bx-space-100);
+    color: var(--bx-color-text-secondary);
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (forced-colors: active) {
+    .bx-ranked-bar-list__bar {
+      border: 1px solid CanvasText;
+      background: Canvas;
+    }
+
+    .bx-ranked-bar-list__fill {
+      background: Highlight;
+      forced-color-adjust: none;
+    }
+  }
+
+  /* Default and wide: label, bar, and value share one row, and the columns line up across items. */
+  @container (min-width: 480px) {
+    .bx-ranked-bar-list {
+      grid-template-columns: minmax(0, 40%) minmax(0, 1fr) auto;
+      column-gap: var(--bx-space-200);
+    }
+
+    .bx-ranked-bar-list__item {
+      grid-template-columns: subgrid;
+      grid-column: 1 / -1;
+      align-items: center;
+    }
+
+    .bx-ranked-bar-list__bar {
+      grid-column: 2;
+      grid-row: 1;
+    }
+
+    .bx-ranked-bar-list__value {
+      grid-column: 3;
+      grid-row: 1;
+    }
+  }
+}

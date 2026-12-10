@@ -1,0 +1,16 @@
+/* Implements components/selectable-table/spec.md, spec version 0.1.0. The table is the data-table; this file styles
+   the summary line. */
+@layer bx.elements {
+  .bx-selectable-table {
+    display: block;
+  }
+
+  .bx-selectable-table__summary {
+    margin: var(--bx-space-100) 0 0;
+    color: var(--bx-color-text-secondary);
+    font-family: var(--bx-type-body-sm-font-family);
+    font-weight: var(--bx-type-body-sm-font-weight);
+    font-size: var(--bx-type-body-sm-font-size);
+    line-height: var(--bx-type-body-sm-line-height);
+  }
+}

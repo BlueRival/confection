@@ -1,0 +1,77 @@
+/* Implements components/badge/spec.md, spec version 0.1.0. */
+@layer bx.elements {
+  .bx-badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--bx-space-050);
+    min-inline-size: 1.75em;
+    padding: var(--bx-space-025) var(--bx-space-100);
+    border: var(--bx-border-width-thin) solid transparent;
+    border-radius: var(--bx-radius-badge);
+    background: var(--bx-color-status-neutral-background);
+    color: var(--bx-color-status-neutral-text);
+    font-family: var(--bx-type-label-sm-font-family);
+    font-weight: var(--bx-type-label-sm-font-weight);
+    font-size: var(--bx-type-label-sm-font-size);
+    line-height: var(--bx-type-label-sm-line-height);
+    letter-spacing: var(--bx-type-label-sm-letter-spacing);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .bx-badge--info {
+    background: var(--bx-color-status-info-background);
+    color: var(--bx-color-status-info-text);
+  }
+
+  .bx-badge--success {
+    background: var(--bx-color-status-success-background);
+    color: var(--bx-color-status-success-text);
+  }
+
+  .bx-badge--warning {
+    background: var(--bx-color-status-warning-background);
+    color: var(--bx-color-status-warning-text);
+  }
+
+  .bx-badge--error {
+    background: var(--bx-color-status-error-background);
+    color: var(--bx-color-status-error-text);
+  }
+
+  .bx-badge--brand {
+    background: var(--bx-color-background-brand-subtle);
+    color: var(--bx-color-text-brand);
+  }
+
+  .bx-badge--solid {
+    background: var(--bx-color-status-neutral-solid);
+    color: var(--bx-color-status-neutral-on-solid);
+  }
+
+  .bx-badge--solid.bx-badge--info {
+    background: var(--bx-color-status-info-solid);
+    color: var(--bx-color-status-info-on-solid);
+  }
+
+  .bx-badge--solid.bx-badge--success {
+    background: var(--bx-color-status-success-solid);
+    color: var(--bx-color-status-success-on-solid);
+  }
+
+  .bx-badge--solid.bx-badge--warning {
+    background: var(--bx-color-status-warning-solid);
+    color: var(--bx-color-status-warning-on-solid);
+  }
+
+  .bx-badge--solid.bx-badge--error {
+    background: var(--bx-color-status-error-solid);
+    color: var(--bx-color-status-error-on-solid);
+  }
+
+  .bx-badge--solid.bx-badge--brand {
+    background: var(--bx-color-background-brand);
+    color: var(--bx-color-text-on-brand);
+  }
+}

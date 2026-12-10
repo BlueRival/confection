@@ -1,0 +1,13 @@
+/* Implements components/numeric-cell/spec.md, spec version 0.1.0. */
+@layer bx.elements {
+  .bx-numeric-cell {
+    text-align: end;
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .bx-numeric-cell--total {
+    color: var(--bx-color-text-primary);
+    font-weight: var(--bx-font-weight-bold);
+  }
+}

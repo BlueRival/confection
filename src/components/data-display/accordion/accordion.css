@@ -1,0 +1,153 @@
+/* Implements components/accordion/spec.md, spec version 0.1.0. */
+@layer bx.elements {
+  /* The list. It draws the line above the first item; each item draws the line below itself. */
+  .bx-accordion {
+    display: block;
+    border-block-start: var(--bx-border-width-thin) solid var(--bx-color-border-default);
+    color: var(--bx-color-text-primary);
+    font-family: var(--bx-type-body-md-font-family);
+    font-weight: var(--bx-type-body-md-font-weight);
+    font-size: var(--bx-type-body-md-font-size);
+    line-height: var(--bx-type-body-md-line-height);
+    letter-spacing: var(--bx-type-body-md-letter-spacing);
+  }
+
+  .bx-accordion__controls {
+    display: flex;
+    justify-content: flex-end;
+    margin-block-end: var(--bx-space-100);
+  }
+
+  .bx-accordion__toggle-all {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--bx-space-050);
+    min-block-size: var(--bx-size-control-sm);
+    padding: 0 var(--bx-space-150);
+    border: 0;
+    border-radius: var(--bx-radius-control);
+    background: transparent;
+    color: var(--bx-color-text-link);
+    font-family: var(--bx-type-label-md-font-family);
+    font-weight: var(--bx-font-weight-semibold);
+    font-size: var(--bx-type-label-md-font-size);
+    line-height: var(--bx-type-label-md-line-height);
+    letter-spacing: var(--bx-type-label-md-letter-spacing);
+    cursor: pointer;
+    transition: background-color var(--bx-motion-duration-fast) var(--bx-motion-easing-standard);
+  }
+
+  .bx-accordion__toggle-all:hover {
+    background: color-mix(in srgb, currentColor calc(var(--bx-opacity-state-hover) * 100%), transparent);
+  }
+
+  .bx-accordion__toggle-all:active {
+    background: color-mix(in srgb, currentColor calc(var(--bx-opacity-state-pressed) * 100%), transparent);
+  }
+
+  .bx-accordion__toggle-all:focus-visible {
+    outline: var(--bx-focus-ring-width) solid var(--bx-focus-ring-color);
+    outline-offset: var(--bx-focus-ring-offset);
+  }
+
+  .bx-accordion__item {
+    display: block;
+    border-block-end: var(--bx-border-width-thin) solid var(--bx-color-border-default);
+  }
+
+  .bx-accordion__heading {
+    margin: 0;
+    font: inherit;
+  }
+
+  /* The trigger is a button inside a heading, or a summary inside a details element. */
+  .bx-accordion__trigger {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--bx-space-200);
+    inline-size: 100%;
+    min-block-size: var(--bx-size-control-lg);
+    margin: 0;
+    padding: var(--bx-space-150) var(--bx-space-200);
+    border: 0;
+    background: transparent;
+    color: var(--bx-color-text-primary);
+    font-family: var(--bx-type-title-sm-font-family);
+    font-weight: var(--bx-type-title-sm-font-weight);
+    font-size: var(--bx-type-title-sm-font-size);
+    line-height: var(--bx-type-title-sm-line-height);
+    letter-spacing: var(--bx-type-title-sm-letter-spacing);
+    text-align: start;
+    list-style: none;
+    cursor: pointer;
+    transition: background-color var(--bx-motion-duration-fast) var(--bx-motion-easing-standard);
+  }
+
+  .bx-accordion__trigger::-webkit-details-marker {
+    display: none;
+  }
+
+  .bx-accordion__trigger:hover {
+    background: color-mix(in srgb, currentColor calc(var(--bx-opacity-state-hover) * 100%), transparent);
+  }
+
+  .bx-accordion__trigger:active {
+    background: color-mix(in srgb, currentColor calc(var(--bx-opacity-state-pressed) * 100%), transparent);
+  }
+
+  .bx-accordion__trigger:focus-visible {
+    outline: var(--bx-focus-ring-width) solid var(--bx-focus-ring-color);
+    outline-offset: calc(-1 * var(--bx-focus-ring-width));
+  }
+
+  .bx-accordion__title {
+    flex: 1;
+    min-inline-size: 0;
+  }
+
+  .bx-accordion__icon {
+    inline-size: 1.5em;
+    block-size: 1.5em;
+    flex: none;
+    color: var(--bx-color-text-secondary);
+    transition: transform var(--bx-motion-duration-moderate) var(--bx-motion-easing-standard);
+  }
+
+  .bx-accordion__item[open] .bx-accordion__icon,
+  .bx-accordion__item--open .bx-accordion__icon {
+    transform: rotate(180deg);
+  }
+
+  .bx-accordion__content {
+    max-inline-size: 72ch;
+    padding: var(--bx-space-050) var(--bx-space-200) var(--bx-space-250);
+    color: var(--bx-color-text-primary);
+  }
+
+  /* An animated panel. Closed, it takes no height and its content leaves the tab order and the reading order. */
+  .bx-accordion__panel--collapsible {
+    display: grid;
+    grid-template-rows: 0fr;
+    visibility: hidden;
+    transition:
+      grid-template-rows var(--bx-motion-duration-moderate) var(--bx-motion-easing-standard),
+      visibility var(--bx-motion-duration-moderate) var(--bx-motion-easing-standard);
+  }
+
+  .bx-accordion__clip {
+    min-block-size: 0;
+    overflow: hidden;
+  }
+
+  .bx-accordion__panel--open {
+    grid-template-rows: 1fr;
+    visibility: visible;
+  }
+
+  @media (forced-colors: active) {
+    .bx-accordion__trigger:focus-visible {
+      outline-color: Highlight;
+    }
+  }
+}

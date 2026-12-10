@@ -1,0 +1,104 @@
+/* Implements components/column-chooser/spec.md, spec version 0.1.0. The trigger and reset use the button classes and
+   the options use the checkbox classes. */
+@layer bx.elements {
+  .bx-column-chooser {
+    position: relative;
+    display: inline-block;
+  }
+
+  .bx-column-chooser__chevron {
+    transition: transform var(--bx-motion-duration-fast) var(--bx-motion-easing-standard);
+  }
+
+  .bx-column-chooser--open .bx-column-chooser__chevron {
+    transform: rotate(0.5turn);
+  }
+
+  .bx-column-chooser__panel {
+    position: absolute;
+    z-index: var(--bx-z-dropdown);
+    inset-block-start: calc(100% + var(--bx-space-050));
+    inset-inline-start: 0;
+    inline-size: max-content;
+    min-inline-size: 28ch;
+    max-inline-size: 40ch;
+    margin: 0;
+    padding: 0;
+    border: var(--bx-border-width-thin) solid var(--bx-color-border-default);
+    border-radius: var(--bx-radius-container);
+    background: var(--bx-color-background-surface-raised);
+    box-shadow: var(--bx-elevation-3);
+    transform: translateY(calc(var(--bx-space-050) * -1));
+    opacity: 0;
+    display: none;
+    transition:
+      opacity var(--bx-motion-duration-fast) var(--bx-motion-easing-exit),
+      transform var(--bx-motion-duration-fast) var(--bx-motion-easing-exit),
+      display var(--bx-motion-duration-fast) allow-discrete;
+  }
+
+  .bx-column-chooser--end .bx-column-chooser__panel {
+    inset-inline-start: auto;
+    inset-inline-end: 0;
+  }
+
+  .bx-column-chooser--open .bx-column-chooser__panel {
+    transform: none;
+    opacity: 1;
+    display: block;
+    transition:
+      opacity var(--bx-motion-duration-fast) var(--bx-motion-easing-enter),
+      transform var(--bx-motion-duration-fast) var(--bx-motion-easing-enter),
+      display var(--bx-motion-duration-fast) allow-discrete;
+  }
+
+  @starting-style {
+    .bx-column-chooser--open .bx-column-chooser__panel {
+      transform: translateY(calc(var(--bx-space-050) * -1));
+      opacity: 0;
+    }
+  }
+
+  .bx-column-chooser__legend {
+    float: inline-start;
+    inline-size: 100%;
+    padding: var(--bx-space-200) var(--bx-space-200) var(--bx-space-100);
+    color: var(--bx-color-text-primary);
+    font-family: var(--bx-type-label-md-font-family);
+    font-weight: var(--bx-font-weight-semibold);
+    font-size: var(--bx-type-label-md-font-size);
+    line-height: var(--bx-type-label-md-line-height);
+    letter-spacing: var(--bx-type-label-md-letter-spacing);
+  }
+
+  .bx-column-chooser__list {
+    clear: inline-start;
+    display: flex;
+    flex-direction: column;
+    max-block-size: 20em;
+    overflow-y: auto;
+    padding: var(--bx-space-050) var(--bx-space-200);
+  }
+
+  .bx-column-chooser__footer {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--bx-space-150);
+    padding: var(--bx-space-100) var(--bx-space-150) var(--bx-space-100) var(--bx-space-200);
+    border-block-start: var(--bx-border-width-thin) solid var(--bx-color-border-subtle);
+  }
+
+  .bx-column-chooser__status {
+    color: var(--bx-color-text-secondary);
+    font-family: var(--bx-type-body-sm-font-family);
+    font-size: var(--bx-type-body-sm-font-size);
+    line-height: var(--bx-type-body-sm-line-height);
+  }
+
+  @media (forced-colors: active) {
+    .bx-column-chooser__panel {
+      border-color: CanvasText;
+    }
+  }
+}
