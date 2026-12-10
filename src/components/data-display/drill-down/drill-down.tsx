@@ -1,5 +1,6 @@
 // Implements components/drill-down/spec.md, spec version 0.2.0. Renders the css-elements drill-down inside its shadow root.
-import { Component, Element, Prop, h } from '@stencil/core';
+import { Component, Element, Prop, h, Event } from '@stencil/core';
+import type { EventEmitter } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { applyDefaults } from '../../../shared/defaults';
 import { headingTag } from '../../../shared/heading';
@@ -65,6 +66,9 @@ export class BxDrillDown {
   @Prop({ mutable: true }) filters: DrillFilter[] = [];
   /** The levels above the one shown, each with an id and a title. */
   @Prop({ mutable: true }) trail: DrillLevel[] = [];
+
+  /** The user changed the filter. detail: { filter }. The change applies to this level and below. */
+  @Event({ eventName: 'bx-filter-change', bubbles: true, composed: true, cancelable: false }) bxFilterChange!: EventEmitter<{ filter: string }>;
 
   private focusTitle = false;
   private scrollTo: number | null = null;
@@ -150,7 +154,7 @@ export class BxDrillDown {
 
   private readonly handleFilterChange = (event: Event): void => {
     this.filter = (event.target as HTMLInputElement).value;
-    this.host.dispatchEvent(new CustomEvent('bx-filter-change', { detail: { filter: this.filter }, bubbles: true, composed: true }));
+    this.bxFilterChange.emit({ filter: this.filter });
   };
 
   private renderContext(chosen: DrillFilter | undefined): VNode | null {

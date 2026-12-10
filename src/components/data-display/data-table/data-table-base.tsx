@@ -1,6 +1,7 @@
 // What the data table and the selectable table share. It is in a file of its own because Stencil reads the settings of a
 // base class only through an import. The two components extend it and add what is theirs.
-import { Method, Prop, State, h, Watch } from '@stencil/core';
+import { Method, Prop, State, h, Watch, Event } from '@stencil/core';
+import type { EventEmitter } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { applyDefaults } from '../../../shared/defaults';
 import { Icon } from '../../../shared/icon';
@@ -53,6 +54,12 @@ export abstract class BxDataTableBase extends BxSkeletonElement {
   @Prop({ mutable: true }) selectedIds: SelectedIds = [];
   /** The rows in display order. The table keeps it up to date. */
   @Prop({ mutable: true }) sortedRows: DataRow[] = [];
+
+  /** The selection changed. `detail.ids` lists the selected row ids. */
+  @Event({ eventName: 'bx-selection-change', bubbles: true, composed: true, cancelable: false }) bxSelectionChange!: EventEmitter<{ ids: SelectedIds }>;
+
+  /** The user changed the sort. `detail.key` is the column key and `detail.direction` is `ascending`, `descending`, or `none`. With `server-side`, the consumer replaces `rows`. */
+  @Event({ eventName: 'bx-sort', bubbles: true, composed: true, cancelable: false }) bxSort!: EventEmitter<{ key: string; direction: string }>;
 
   @State() hasToolbar = false;
   @State() hasFooter = false;
@@ -138,9 +145,7 @@ export abstract class BxDataTableBase extends BxSkeletonElement {
   };
 
   private emitSelection(): void {
-    this.host.dispatchEvent(new CustomEvent('bx-selection-change', {
-      detail: { ids: [...this.selectedIds] }, bubbles: true, composed: true,
-    }));
+    this.bxSelectionChange.emit({ ids: [...this.selectedIds] });
   }
 
   private setSelection(ids: SelectedIds, message: string): void {
@@ -180,9 +185,7 @@ export abstract class BxDataTableBase extends BxSkeletonElement {
     this.sortKey = column.key;
     this.sortDirection = direction;
     this.status = direction === 'none' ? `Sort removed from ${column.label}` : `Sorted by ${column.label}, ${direction}`;
-    this.host.dispatchEvent(new CustomEvent('bx-sort', {
-      detail: { key: column.key, direction }, bubbles: true, composed: true,
-    }));
+    this.bxSort.emit({ key: column.key, direction });
   }
 
   private static hasContent(event: Event): boolean {

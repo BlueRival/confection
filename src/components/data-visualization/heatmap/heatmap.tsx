@@ -1,6 +1,7 @@
 // Implements components/heatmap/spec.md, spec version 0.1.0. Renders the css-elements chart axis, tooltip, data table,
 // and heatmap classes inside its shadow root.
-import { Component, Element, Fragment, Prop, h } from '@stencil/core';
+import { Component, Element, Fragment, Prop, h, Event } from '@stencil/core';
+import type { EventEmitter } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { BxChart } from '../../../shared/chart';
 import { formatValue, wrapLabel, GLYPH } from '../../../shared/chart.helpers';
@@ -53,6 +54,9 @@ export class BxHeatmap extends BxChart {
   /** The text shown when there is nothing to show. */
   @Prop() emptyText = '';
 
+  /** When a cell becomes the active reading, by pointer or keyboard. detail: { index, row, column, value }. */
+  @Event({ eventName: 'bx-point-focus', bubbles: true, composed: true, cancelable: false }) bxPointFocus!: EventEmitter<{ index: number; row: string; column: string; value: number | null | undefined }>;
+
   protected override kind = 'Heatmap';
 
   private get rowList(): HeatLine[] { return this.rows ?? []; }
@@ -94,7 +98,7 @@ export class BxHeatmap extends BxChart {
     if (this.activeChanged() && this.active >= 0) {
       const p = this.points[this.active];
       if (!p) return;
-      this.host.dispatchEvent(new CustomEvent('bx-point-focus', { bubbles: true, composed: true, detail: { index: this.active, row: p.row, column: p.column, value: p.value } }));
+      this.bxPointFocus.emit({ index: this.active, row: p.row, column: p.column, value: p.value });
     }
   }
 

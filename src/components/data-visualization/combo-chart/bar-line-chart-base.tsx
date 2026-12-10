@@ -1,7 +1,8 @@
 // What the combo chart and the throughput chart share: bars and lines on one value scale. It is in a file of its own because Stencil reads the
 // settings of a base class only through an import. A subclass sets `prefix` (its CSS class prefix), `kind`, and may replace `seriesList`, `rows`,
 // `axisText`, and `longText`. Renders the css-elements chart axis, tooltip, data table, legend, and combo chart classes inside the shadow root.
-import { Fragment, Prop, h } from '@stencil/core';
+import { Fragment, Prop, h, Event } from '@stencil/core';
+import type { EventEmitter } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { BxChart } from '../../../shared/chart';
 import { GLYPH, VALUE_FONT, VALUE_GLYPH, bandScale, barPath, formatValue, linearScale, niceTicks, tickFormat } from '../../../shared/chart.helpers';
@@ -15,6 +16,9 @@ export abstract class BxBarLineChartBase extends BxChart {
   @Prop() series: BarLineSeries[] = [];
   /** The name of the category column in the table of the data. */
   @Prop() categoryLabel = 'Period';
+
+  /** When a category becomes the active reading, by pointer or keyboard. detail: { index, label, values }. */
+  @Event({ eventName: 'bx-point-focus', bubbles: true, composed: true, cancelable: false }) bxPointFocus!: EventEmitter<{ index: number; label: string | undefined; values: Readonly<Record<string, number | null | undefined>> | undefined }>;
 
   // The prefix of the CSS classes of the marks.
   protected get prefix(): string { return 'bx-combo-chart'; }
@@ -41,7 +45,7 @@ export abstract class BxBarLineChartBase extends BxChart {
     super.componentDidRender();
     if (this.activeChanged() && this.active >= 0) {
       const r = this.rows[this.active];
-      this.host.dispatchEvent(new CustomEvent('bx-point-focus', { bubbles: true, composed: true, detail: { index: this.active, label: r?.label, values: r?.values } }));
+      this.bxPointFocus.emit({ index: this.active, label: r?.label, values: r?.values });
     }
   }
 

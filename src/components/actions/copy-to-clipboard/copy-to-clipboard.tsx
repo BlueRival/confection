@@ -1,6 +1,7 @@
 // Implements components/copy-to-clipboard/spec.md, spec version 0.1.0. Renders the css-elements button and the inline
 // value inside its shadow root.
-import { Component, Element, Method, Prop, h } from '@stencil/core';
+import { Component, Element, Method, Prop, h, Event } from '@stencil/core';
+import type { EventEmitter } from '@stencil/core';
 import { Icon } from '../../../shared/icon';
 import type { IconName } from '../../../shared/icon-paths';
 import { marked } from '../../../shared/text-kinds';
@@ -69,6 +70,12 @@ export class BxCopyToClipboard {
   /** The state of the button: idle, copied, or failed. */
   @Prop({ reflect: true, mutable: true }) state = 'idle';
 
+  /** After the text reaches the clipboard. `detail.value` is the copied text. */
+  @Event({ eventName: 'bx-copy', bubbles: true, composed: true, cancelable: false }) bxCopy!: EventEmitter<{ value: string }>;
+
+  /** When the copy fails. `detail.value` is the text that was not copied. */
+  @Event({ eventName: 'bx-copy-error', bubbles: true, composed: true, cancelable: false }) bxCopyError!: EventEmitter<{ value: string }>;
+
   private resetTimer = 0;
 
   disconnectedCallback(): void {
@@ -125,11 +132,11 @@ export class BxCopyToClipboard {
     if (copied) {
       this.state = 'copied';
       announce(COPIED);
-      this.host.dispatchEvent(new CustomEvent('bx-copy', { detail: { value: text }, bubbles: true, composed: true }));
+      this.bxCopy.emit({ value: text });
     } else {
       this.state = 'failed';
       announce(FAILED, { politeness: 'assertive' });
-      this.host.dispatchEvent(new CustomEvent('bx-copy-error', { detail: { value: text }, bubbles: true, composed: true }));
+      this.bxCopyError.emit({ value: text });
     }
     this.resetTimer = window.setTimeout(() => { this.state = 'idle'; }, this.duration);
   }

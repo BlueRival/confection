@@ -1,6 +1,7 @@
 // Implements components/print-this-page/spec.md, spec version 0.1.0. Renders the css-elements print this page button
 // inside its shadow root.
-import { Component, Element, Prop, h } from '@stencil/core';
+import { Component, Element, Prop, h, Event } from '@stencil/core';
+import type { EventEmitter } from '@stencil/core';
 import { Icon } from '../../../shared/icon';
 
 /**
@@ -22,13 +23,16 @@ export class BxPrintThisPage {
   /** The text of the button. */
   @Prop() label = 'Print this page';
 
+  /** When the button is pressed, before the print dialog opens. Cancelable. */
+  @Event({ eventName: 'bx-print', bubbles: true, composed: true, cancelable: true }) bxPrint!: EventEmitter<void>;
+
   // Opens the print dialog.
   private print(): void {
     window.print();
   }
 
   private readonly handleClick = (): void => {
-    const proceed = this.host.dispatchEvent(new CustomEvent('bx-print', { bubbles: true, composed: true, cancelable: true }));
+    const proceed = !this.bxPrint.emit().defaultPrevented;
     if (proceed) this.print();
   };
 

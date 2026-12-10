@@ -1,6 +1,7 @@
 // Implements components/gauge/spec.md, spec version 0.1.0. Renders the css-elements chart axis, tooltip, data
 // table, legend, and gauge classes inside its shadow root.
-import { Component, Element, Fragment, Prop, h } from '@stencil/core';
+import { Component, Element, Fragment, Prop, h, Event } from '@stencil/core';
+import type { EventEmitter } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { BxChart } from '../../../shared/chart';
 import { formatValue } from '../../../shared/chart.helpers';
@@ -45,6 +46,9 @@ export class BxGauge extends BxChart {
   @Prop() max = 100;
   /** The named ranges of the dial, each with a start, an end, a label, and a tone. */
   @Prop({ mutable: true }) bands: GaugeBand[] = [];
+
+  /** When the value or a band becomes the active reading, by pointer or keyboard. detail: { index, label, value }. */
+  @Event({ eventName: 'bx-point-focus', bubbles: true, composed: true, cancelable: false }) bxPointFocus!: EventEmitter<{ index: number; label: string | undefined; value: number | undefined }>;
 
   protected override kind = 'Gauge';
 
@@ -96,7 +100,7 @@ export class BxGauge extends BxChart {
     if (this.activeChanged() && this.active >= 0) {
       const r = this.reading();
       const value = this.active === 0 ? this.value : this.ranges[this.active - 1]?.from;
-      this.host.dispatchEvent(new CustomEvent('bx-point-focus', { bubbles: true, composed: true, detail: { index: this.active, label: r?.label, value } }));
+      this.bxPointFocus.emit({ index: this.active, label: r?.label, value });
     }
   }
 

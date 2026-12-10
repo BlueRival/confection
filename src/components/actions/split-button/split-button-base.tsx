@@ -1,6 +1,7 @@
 // The menu behavior of a button with a menu, shared by the split button and the export button. It is in a file of its own
 // because Stencil reads the settings of a base class only through an import. A subclass renders the trigger.
-import { Fragment, Prop, State, h } from '@stencil/core';
+import { Fragment, Prop, State, h, Event } from '@stencil/core';
+import type { EventEmitter } from '@stencil/core';
 import { applyDefaults } from '../../../shared/defaults';
 import { Icon } from '../../../shared/icon';
 import { TYPEAHEAD_MS, typeahead } from '../../../shared/typeahead';
@@ -30,6 +31,9 @@ export abstract class BxMenuButtonBase {
   @Prop({ reflect: true, mutable: true }) open = false;
   /** The entries to show, as a list. */
   @Prop() items: MenuItem[] = [];
+
+  /** When the user chooses a menu item. `detail.value` is the item's `value`, or its `label`. */
+  @Event({ eventName: 'bx-select', bubbles: true, composed: true, cancelable: false }) bxSelect!: EventEmitter<{ value: string }>;
 
   @State() _above = false;
   @State() _end = false;
@@ -184,7 +188,7 @@ export abstract class BxMenuButtonBase {
 
   // Subclasses fire their own event from here.
   protected select(item: MenuItem): void {
-    this.host.dispatchEvent(new CustomEvent('bx-select', { detail: { value: item.value ?? item.label }, bubbles: true, composed: true }));
+    this.bxSelect.emit({ value: item.value ?? item.label });
   }
 
   private choose(event: Event, item: MenuItem): void {

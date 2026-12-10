@@ -1,6 +1,7 @@
 // Implements components/column-chooser/spec.md, spec version 0.1.0. Renders the css-elements column chooser, the
 // button, and the checkbox inside its shadow root.
-import { Component, Element, Prop, h } from '@stencil/core';
+import { Component, Element, Prop, h, Event } from '@stencil/core';
+import type { EventEmitter } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { applyDefaults } from '../../../shared/defaults';
 import { Icon } from '../../../shared/icon';
@@ -54,6 +55,9 @@ export class BxColumnChooser {
   /** Whether the panel is open. */
   @Prop({ mutable: true, reflect: true }) open = false;
 
+  /** A column was shown or hidden. `detail.hidden` lists the hidden keys and `detail.visible` lists the shown keys, in table order. */
+  @Event({ eventName: 'bx-columns-change', bubbles: true, composed: true, cancelable: false }) bxColumnsChange!: EventEmitter<{ hidden: string[]; visible: string[] }>;
+
   private readonly uid = `bx-column-chooser-${++nextId}`;
 
   private readonly outside = (event: Event): void => {
@@ -79,7 +83,7 @@ export class BxColumnChooser {
   private change(hidden: string[]): void {
     this.hidden = hidden;
     const visible = this.visibleKeys();
-    this.host.dispatchEvent(new CustomEvent('bx-columns-change', { detail: { hidden: [...hidden], visible }, bubbles: true, composed: true }));
+    this.bxColumnsChange.emit({ hidden: [...hidden], visible });
   }
 
   private toggle(column: ChooserColumn, shown: boolean): void {

@@ -1,6 +1,7 @@
 // Implements components/tree-view/spec.md, spec version 0.1.0. Renders the css-elements tree view inside its shadow
 // root.
-import { Component, Element, Prop, State, forceUpdate, h } from '@stencil/core';
+import { Component, Element, Prop, State, forceUpdate, h, Event } from '@stencil/core';
+import type { EventEmitter } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { applyDefaults } from '../../../shared/defaults';
 import { Icon } from '../../../shared/icon';
@@ -45,6 +46,12 @@ export class BxTreeView {
   /** The accessible name of the tree. */
   @Prop() label = 'Hierarchy';
 
+  /** The user selected a node. `detail.id` is its id and `detail.node` is the node. */
+  @Event({ eventName: 'bx-select', bubbles: true, composed: true, cancelable: false }) bxSelect!: EventEmitter<{ id: string; node: TreeNode }>;
+
+  /** The user expanded or collapsed a branch. `detail.id` is its id and `detail.expanded` is the new state. */
+  @Event({ eventName: 'bx-toggle', bubbles: true, composed: true, cancelable: false }) bxToggle!: EventEmitter<{ id: string; expanded: boolean }>;
+
   @State() focusId = '';
 
   private readonly uid = `bx-tree-view-${++nextId}`;
@@ -86,13 +93,13 @@ export class BxTreeView {
   private setExpanded(node: TreeNode, expanded: boolean): void {
     if (!this.isBranch(node) || this.expanded.includes(node.id) === expanded) return;
     this.expanded = expanded ? [...this.expanded, node.id] : this.expanded.filter((id) => id !== node.id);
-    this.host.dispatchEvent(new CustomEvent('bx-toggle', { detail: { id: node.id, expanded }, bubbles: true, composed: true }));
+    this.bxToggle.emit({ id: node.id, expanded });
   }
 
   private select(node: TreeNode): void {
     this.selected = node.id;
     this.focusId = node.id;
-    this.host.dispatchEvent(new CustomEvent('bx-select', { detail: { id: node.id, node }, bubbles: true, composed: true }));
+    this.bxSelect.emit({ id: node.id, node });
   }
 
   // The row takes focus after the drawing that makes it the tab stop, so the order is explicit.

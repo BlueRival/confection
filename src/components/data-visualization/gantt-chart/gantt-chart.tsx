@@ -1,6 +1,7 @@
 // Implements components/gantt-chart/spec.md, spec version 0.1.0. Renders the css-elements chart axis, tooltip, data
 // table, legend, reference line, and gantt chart classes inside its shadow root.
-import { Component, Element, Fragment, Prop, h } from '@stencil/core';
+import { Component, Element, Fragment, Prop, h, Event } from '@stencil/core';
+import type { EventEmitter } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { BxChart } from '../../../shared/chart';
 import { formatValue } from '../../../shared/chart.helpers';
@@ -52,6 +53,9 @@ export class BxGanttChart extends BxChart {
   /** The text shown when there is nothing to show. */
   @Prop() emptyText = '';
 
+  /** When a task becomes the active reading, by pointer or keyboard. detail: { index, ...task }. */
+  @Event({ eventName: 'bx-point-focus', bubbles: true, composed: true, cancelable: false }) bxPointFocus!: EventEmitter<{ index: number } & Partial<GanttTask>>;
+
   protected override kind = 'Gantt chart';
 
   private readonly onPick = (event: PointerEvent): void => this.pick(event);
@@ -84,7 +88,7 @@ export class BxGanttChart extends BxChart {
   override componentDidRender(): void {
     super.componentDidRender();
     if (this.activeChanged() && this.active >= 0) {
-      this.host.dispatchEvent(new CustomEvent('bx-point-focus', { bubbles: true, composed: true, detail: { index: this.active, ...this.ordered[this.active] } }));
+      this.bxPointFocus.emit({ index: this.active, ...this.ordered[this.active] });
     }
   }
 
