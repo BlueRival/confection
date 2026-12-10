@@ -5,7 +5,7 @@ import path from 'node:path';
 import { z } from 'zod';
 import { namedOutputs } from './builders/angular/outputs.ts';
 import { htmlElementTypes } from './builders/react/element-types.ts';
-import { elementInterface } from './builders/register/element-interface.ts';
+import { elementInterface, globalElementInterfaces } from './builders/register/element-interface.ts';
 import { DEFINE_ALL_TYPES, defineAllModule, defineNames } from './builders/register/define-all.ts';
 
 const OUTPUT = path.resolve(import.meta.dirname, '..', 'dist', 'components');
@@ -30,6 +30,9 @@ for (const file of fs.readdirSync(OUTPUT).filter((name) => /^[a-z]+-.*\.d\.ts$/.
   const text = fs.readFileSync(path.join(OUTPUT, file), 'utf8');
   fs.writeFileSync(path.join(OUTPUT, file), elementInterface(text));
 }
+
+const ALL_TYPES = path.resolve(OUTPUT, '..', 'types', 'components.d.ts');
+fs.writeFileSync(ALL_TYPES, globalElementInterfaces(fs.readFileSync(ALL_TYPES, 'utf8')));
 
 // The React wrappers, before they are compiled: the element of every tag is typed as an HTML element.
 const REACT = path.resolve(import.meta.dirname, '..', '.build', 'wrappers', 'react', 'components.ts');
