@@ -13,11 +13,14 @@ export interface IconProps {
 
 const STROKE = { strokeWidth: 'var(--bx-icon-stroke-width)', strokeLinecap: 'var(--bx-icon-line-cap)', strokeLinejoin: 'var(--bx-icon-line-join)' };
 
-// The shapes are SVG markup, set as the inner HTML of the svg element. Stencil's svg typings do not list innerHTML, so it goes in this way.
-const shapes = (name: IconName): Record<string, string> => ({ innerHTML: ICON_PATHS[name] });
+// The shapes are SVG markup. Stencil writes every setting of an svg element as an attribute, so the markup is set on the element itself when
+// Stencil hands it over. An element is drawn once for each name, because a change of name sets the markup again.
+const shapes = (name: IconName) => (element?: SVGElement): void => {
+  if (element && element.innerHTML !== ICON_PATHS[name]) element.innerHTML = ICON_PATHS[name];
+};
 
 export const Icon: FunctionalComponent<IconProps> = ({ name, class: className = 'bx-icon', label = '' }) => (
   <svg class={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" style={STROKE}
     role={label ? 'img' : 'presentation'} aria-label={label || undefined} aria-hidden={label ? 'false' : 'true'}
-    focusable="false" part="icon" {...shapes(name)} />
+    focusable="false" part="icon" ref={shapes(name)} />
 );
