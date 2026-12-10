@@ -1,0 +1,207 @@
+// Implements components/period-picker/spec.md, spec version 0.1.0. Renders the css-elements form field, select, button,
+// and period picker inside its shadow root, with the date range picker for the custom range.
+import { AttachInternals, Component, Element, Prop, State, Watch, h } from '@stencil/core';
+import { endOfMonth, fiscalYearOf, formatLong, formatMonth, isValidISO, startOfMonth, todayOf } from '../../../shared/dates';
+import { BxFormControl } from '../../../shared/form-control';
+import { Icon } from '../../../shared/icon';
+import { spaced } from '../../../shared/words';
+import { values } from '../../../generated/values';
+import { DEFAULT_PRESET, PRESETS, presetNote, resolvePreset } from './period-picker.helpers';
+
+/**
+ * The reporting period control of the period selection pattern. The user picks a preset (Last 7 days, Last 30
+ * days, This month, Last month, This fiscal year, Last fiscal year) or a custom range with the date range picker.
+ * A preset applies at once. A custom range applies when the user chooses "Apply period". The control states the
+ * period in words under the controls. Today is the current date in the time zone of `time-zone` (an IANA name such as "Europe/Paris"), or in
+ * the reader's time zone when `time-zone` is not set.
+ *
+ * The control submits 2 ISO dates under the names `<name>-start` and `<name>-end`.
+ *
+ * @fires bx-period-change - When a new period applies. `detail` is `{ start, end, label, preset }`, where `start` and
+ *   `end` are ISO dates and `label` is the period in words, such as "October 1, 2026 to October 30, 2026 (this month)".
+ * @fires bx-period-invalid - When the user chooses "Apply period" and the custom range has a problem. `detail.errors`
+ *   lists `{ field, message }`.
+ * @part field - The form field around the label, hint, controls, and statement.
+ * @part controls - The panel that holds the select and the custom range.
+ * @part select - The native select.
+ * @part range - The custom date range picker.
+ * @part apply - The "Apply period" button.
+ * @part statement - The period in words.
+ */
+@Component({
+  tag: 'bx-period-picker',
+  styleUrls: [
+    '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../form-field/form-field.css', '../select/select.css',
+    '../../actions/button/button.css', 'period-picker.css', 'period-picker.host.css',
+  ],
+  shadow: { delegatesFocus: true },
+  formAssociated: true,
+})
+export class BxPeriodPicker extends BxFormControl {
+  @Element() host!: HTMLElement;
+  @AttachInternals() internals!: ElementInternals;
+
+  /** The text of the label. */
+  @Prop() override label = 'Period';
+  /** Help text under the label. */
+  @Prop() override hint = spaced('The', values.brand.adjective, 'fiscal year starts', `${values.fiscal.startMonth} 1.`);
+  /** The chosen preset: last-7-days, last-30-days, this-month, last-month, this-fiscal-year, last-fiscal-year, or custom. */
+  @Prop({ reflect: true, mutable: true }) preset = DEFAULT_PRESET;
+  /** The start date of the period, as year-month-day. */
+  @Prop({ reflect: true, mutable: true }) start = '';
+  /** The end date of the period, as year-month-day. */
+  @Prop({ reflect: true, mutable: true }) end = '';
+  /** The date treated as today, as year-month-day. The default is the current date. */
+  @Prop() today = '';
+  /** The time zone that decides which day is today, as an IANA name. */
+  @Prop() timeZone = '';
+  /** Leaves out the period in words under the controls. */
+  @Prop({ reflect: true }) hideStatement = false;
+
+  @State() custom = false;
+  @State() announcement = '';
+
+  private resolved = false;
+  private applied = DEFAULT_PRESET;
+  private defaultPreset = DEFAULT_PRESET;
+
+  private todayDate(): string {
+    return todayOf(this.today, this.timeZone);
+  }
+
+  override connectedCallback(): void {
+    super.connectedCallback();
+    this.defaultPreset = this.host.getAttribute('preset') ?? DEFAULT_PRESET;
+  }
+
+  componentWillLoad(): void {
+    this.resolve();
+  }
+
+  // A preset sets the dates. The custom preset keeps the dates the consumer or the user set.
+  @Watch('preset')
+  @Watch('today')
+  @Watch('timeZone')
+  resolve(): void {
+    const first = !this.resolved;
+    this.resolved = true;
+    const preset = PRESETS.some((p) => p.id === this.preset) ? this.preset : DEFAULT_PRESET;
+    this.preset = preset;
+    this.custom = preset === 'custom';
+    const dates = resolvePreset(preset, this.todayDate());
+    if (dates) {
+      this.start = dates.start;
+      this.end = dates.end;
+      this.applied = preset;
+    } else if (first) {
+      this.applied = 'custom';
+    }
+  }
+
+  override get formValue(): FormData | null {
+    if (!this.name) return null;
+    const data = new FormData();
+    data.append(`${this.name}-start`, this.start);
+    data.append(`${this.name}-end`, this.end);
+    return data;
+  }
+
+  override syncValidity(): void {
+    this.internals.setValidity(this.error ? { customError: true } : {}, this.error || undefined, this.control ?? undefined);
+  }
+
+  override formResetCallback(): void {
+    this.preset = this.defaultPreset;
+  }
+
+  override formStateRestoreCallback(): void {}
+
+  override componentDidRender(): void {
+    super.componentDidRender();
+    const select = this.control;
+    if (select && select.value !== this.preset) select.value = this.preset;
+  }
+
+  // The period in words: "October 1, 2026 to October 30, 2026 (this month)". A whole calendar month reads "September 2026". A start or end that
+  // is not a real date (a typo, or no date) states no period.
+  private statement(): string {
+    const { start, end } = this;
+    if (!isValidISO(start) || !isValidISO(end)) return '';
+    const whole = start === startOfMonth(start) && end === endOfMonth(start);
+    const words = whole ? formatMonth(start) : `${formatLong(start)} to ${formatLong(end)}`;
+    const note = presetNote(this.applied, fiscalYearOf(end));
+    return note ? `${words} (${note})` : words;
+  }
+
+  // Fires the change and tells assistive technology, which the first render does not.
+  private apply(): void {
+    this.applied = this.preset;
+    const label = this.statement();
+    this.announcement = `Showing ${label}`;
+    this.internals.setFormValue(this.formValue);
+    this.host.dispatchEvent(new CustomEvent('bx-period-change', {
+      detail: { start: this.start, end: this.end, label, preset: this.preset }, bubbles: true, composed: true,
+    }));
+  }
+
+  // The watcher of the preset has set the dates by the time the assignment returns.
+  private readonly handleSelect = (event: Event): void => {
+    const preset = (event.target as HTMLSelectElement).value;
+    this.preset = preset;
+    this.value = preset;
+    if (preset !== 'custom') this.apply();
+  };
+
+  private readonly handleApply = async (): Promise<void> => {
+    const range = this.host.shadowRoot?.querySelector('bx-date-range-picker');
+    if (!range) return;
+    if (!(await range.validate())) {
+      const { start, end } = await range.getProblems();
+      const errors = [{ field: 'start', message: start }, { field: 'end', message: end }].filter((e) => e.message);
+      this.host.dispatchEvent(new CustomEvent('bx-period-invalid', { detail: { errors }, bubbles: true, composed: true }));
+      return;
+    }
+    this.start = range.start;
+    this.end = range.end;
+    this.preset = 'custom';
+    this.apply();
+  };
+
+  private renderCustom() {
+    const today = this.todayDate();
+    return (
+      <div class="bx-period-picker__custom">
+        <bx-date-range-picker part="range" label="Custom range" hideLabel startLabel="From" endLabel="To" required
+          start={this.start || undefined} end={this.end || undefined} max={today} today={this.today || undefined}
+          timeZone={this.timeZone || undefined} maxDays={366}
+          maxMessage={`The end date cannot be after today, ${formatLong(today)}`}></bx-date-range-picker>
+        <div>
+          <button part="apply" type="button" class="bx-button bx-button--primary" onClick={this.handleApply}>Apply period</button>
+        </div>
+      </div>
+    );
+  }
+
+  render() {
+    return (
+      <div part="field" class="bx-form-field bx-period-picker">
+        <div part="controls" class="bx-period-picker__controls">
+          <div class="bx-period-picker__heading">
+            {this.renderLabel()}
+            {this.renderHint()}
+          </div>
+          <div class="bx-select bx-period-picker__select">
+            <select part="select" id="control" class="bx-select__control" disabled={this.disabled}
+              aria-describedby={this.describedBy} onChange={this.handleSelect}>
+              {PRESETS.map((p) => <option class="bx-select__option" value={p.id} selected={p.id === this.preset}>{p.label}</option>)}
+            </select>
+            <Icon name="chevron-down" class="bx-select__icon" />
+          </div>
+          {this.custom ? this.renderCustom() : null}
+        </div>
+        {this.hideStatement ? null : <p part="statement" class="bx-period-picker__statement">{this.statement()}</p>}
+        <p class="bx-visually-hidden-text" role="status">{this.announcement}</p>
+      </div>
+    );
+  }
+}

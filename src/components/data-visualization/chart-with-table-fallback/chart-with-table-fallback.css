@@ -1,0 +1,55 @@
+/* Implements components/chart-with-table-fallback/spec.md, spec version 0.1.0. */
+@layer bx.elements {
+  .bx-chart-with-table-fallback {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bx-space-150);
+    min-inline-size: 0;
+    margin: 0;
+  }
+
+  .bx-chart-with-table-fallback__chart {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 3 / 1;
+    min-block-size: calc(var(--bx-space-400) * 6);
+    background: var(--bx-color-background-surface-sunken);
+    border-radius: var(--bx-radius-md);
+    color: var(--bx-color-text-secondary);
+    font-family: var(--bx-type-label-md-font-family);
+    font-size: var(--bx-type-label-md-font-size);
+  }
+
+  .bx-chart-with-table-fallback__summary {
+    max-inline-size: 72ch;
+    margin: 0;
+    color: var(--bx-color-text-secondary);
+    font-family: var(--bx-type-body-sm-font-family);
+    font-weight: var(--bx-type-body-sm-font-weight);
+    font-size: var(--bx-type-body-sm-font-size);
+    line-height: var(--bx-type-body-sm-line-height);
+  }
+
+  .bx-chart-with-table-fallback__toggle {
+    inline-size: fit-content;
+    color: var(--bx-color-text-link);
+    font-family: var(--bx-type-label-md-font-family);
+    font-weight: var(--bx-font-weight-semibold);
+    font-size: var(--bx-type-label-md-font-size);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+    cursor: pointer;
+  }
+
+  .bx-chart-with-table-fallback__table {
+    margin-block-start: var(--bx-space-150);
+    overflow-x: auto;
+  }
+
+  @media print {
+    .bx-chart-with-table-fallback__toggle {
+      display: none;
+    }
+  }
+}

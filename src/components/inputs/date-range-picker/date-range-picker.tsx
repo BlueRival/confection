@@ -189,6 +189,12 @@ export class BxDateRangePicker extends BxField {
     return this._touched ? this.problems : { start: '', end: '' };
   }
 
+  /** The problem of the start field and of the end field as text, each empty when the field has none. It shows nothing and moves no focus. */
+  @Method()
+  async getProblems(): Promise<{ start: string; end: string }> {
+    return this.problems;
+  }
+
   /** Shows the problems now, and moves focus to the first field with one. Returns true when the range is acceptable. */
   @Method()
   async validate(options: { focus?: boolean } = {}): Promise<boolean> {
