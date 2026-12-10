@@ -1,0 +1,152 @@
+/* Implements components/dropdown-menu/spec.md, spec version 0.1.0. The trigger is a button and uses the button
+   classes; this file styles the menu around it. */
+@layer bx.elements {
+  .bx-dropdown-menu {
+    position: relative;
+    display: inline-block;
+  }
+
+  .bx-dropdown-menu__chevron {
+    transition: transform var(--bx-motion-duration-fast) var(--bx-motion-easing-standard);
+  }
+
+  /* The 3 dots are thin at the icon size of a button, so the icon-only trigger draws them larger. */
+  .bx-dropdown-menu__dots {
+    inline-size: 2em;
+    block-size: 2em;
+  }
+
+  .bx-dropdown-menu--open .bx-dropdown-menu__chevron {
+    transform: rotate(0.5turn);
+  }
+
+  /* A closed menu is display none, so it is out of the layout, the Tab order, and the accessibility tree and adds no
+     scrollable width to the page. Display changes at the end of the exit motion. */
+  .bx-dropdown-menu__menu {
+    position: absolute;
+    z-index: var(--bx-z-dropdown);
+    inset-block-start: calc(100% + var(--bx-space-050));
+    inset-inline-start: 0;
+    inline-size: max-content;
+    min-inline-size: max(100%, 24ch);
+    max-inline-size: 40ch;
+    max-block-size: 24em;
+    overflow-y: auto;
+    padding-block: var(--bx-space-050);
+    border: var(--bx-border-width-thin) solid var(--bx-color-border-default);
+    border-radius: var(--bx-radius-container);
+    background: var(--bx-color-background-surface-raised);
+    box-shadow: var(--bx-elevation-3);
+    transform: translateY(calc(var(--bx-space-050) * -1));
+    transform-origin: top;
+    opacity: 0;
+    display: none;
+    transition:
+      opacity var(--bx-motion-duration-fast) var(--bx-motion-easing-exit),
+      transform var(--bx-motion-duration-fast) var(--bx-motion-easing-exit),
+      display var(--bx-motion-duration-fast) allow-discrete;
+  }
+
+  .bx-dropdown-menu--end .bx-dropdown-menu__menu {
+    inset-inline-start: auto;
+    inset-inline-end: 0;
+  }
+
+  /* No room below the trigger: the menu opens above it. */
+  .bx-dropdown-menu--above .bx-dropdown-menu__menu {
+    inset-block-start: auto;
+    inset-block-end: calc(100% + var(--bx-space-050));
+    transform: translateY(var(--bx-space-050));
+    transform-origin: bottom;
+  }
+
+  .bx-dropdown-menu--open .bx-dropdown-menu__menu {
+    transform: none;
+    opacity: 1;
+    display: block;
+    transition:
+      opacity var(--bx-motion-duration-fast) var(--bx-motion-easing-enter),
+      transform var(--bx-motion-duration-fast) var(--bx-motion-easing-enter),
+      display var(--bx-motion-duration-fast) allow-discrete;
+  }
+
+  /* Enter motion starts from the closed position. */
+  @starting-style {
+    .bx-dropdown-menu--open .bx-dropdown-menu__menu {
+      transform: translateY(calc(var(--bx-space-050) * -1));
+      opacity: 0;
+    }
+
+    .bx-dropdown-menu--above.bx-dropdown-menu--open .bx-dropdown-menu__menu {
+      transform: translateY(var(--bx-space-050));
+    }
+  }
+
+  .bx-dropdown-menu__item {
+    display: flex;
+    align-items: center;
+    gap: var(--bx-space-150);
+    inline-size: 100%;
+    min-block-size: var(--bx-size-control-md);
+    margin: 0;
+    padding: 0 var(--bx-space-200);
+    border: 0;
+    background: transparent;
+    color: var(--bx-color-text-primary);
+    font-family: var(--bx-type-body-md-font-family);
+    font-weight: var(--bx-type-body-md-font-weight);
+    font-size: var(--bx-type-body-md-font-size);
+    line-height: var(--bx-type-body-md-line-height);
+    text-align: start;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color var(--bx-motion-duration-fast) var(--bx-motion-easing-standard);
+  }
+
+  /* Hover, focus, and pressed use a state layer: a tint of the item's text color. */
+  .bx-dropdown-menu__item:hover {
+    background: color-mix(in srgb, currentColor calc(var(--bx-opacity-state-hover) * 100%), transparent);
+  }
+
+  .bx-dropdown-menu__item:focus-visible {
+    background: color-mix(in srgb, currentColor calc(var(--bx-opacity-state-focus) * 100%), transparent);
+    outline: var(--bx-focus-ring-width) solid var(--bx-focus-ring-color);
+    outline-offset: calc(var(--bx-focus-ring-width) * -1);
+  }
+
+  .bx-dropdown-menu__item:active {
+    background: color-mix(in srgb, currentColor calc(var(--bx-opacity-state-pressed) * 100%), transparent);
+  }
+
+  .bx-dropdown-menu__item--warning {
+    color: var(--bx-color-text-warning);
+  }
+
+  .bx-dropdown-menu__item[aria-disabled="true"] {
+    background: transparent;
+    color: var(--bx-color-text-disabled);
+    cursor: not-allowed;
+  }
+
+  .bx-dropdown-menu__icon {
+    inline-size: 1.25em;
+    block-size: 1.25em;
+    flex: none;
+  }
+
+  .bx-dropdown-menu__divider {
+    block-size: var(--bx-border-width-thin);
+    margin-block: var(--bx-space-050);
+    background: var(--bx-color-border-default);
+  }
+
+  @media (forced-colors: active) {
+    .bx-dropdown-menu__menu {
+      border-color: CanvasText;
+    }
+
+    .bx-dropdown-menu__item:focus-visible {
+      outline-color: Highlight;
+    }
+  }
+}

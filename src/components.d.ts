@@ -5,6 +5,7 @@
  * It contains typing information for all components that exist in this project.
  */
 import { HTMLStencilElement, JSXBase } from "@stencil/core/internal";
+import { BreadcrumbLevel } from "./components/navigation/breadcrumb/breadcrumb.types";
 import { ButtonSize, ButtonType, ButtonVariant } from "./components/actions/button/button";
 import { IconName } from "./shared/icon-paths";
 import { DateDisabled } from "./components/inputs/calendar/calendar.types";
@@ -12,27 +13,34 @@ import { CollectionCard, SortOption } from "./components/data-display/card-colle
 import { CheckboxGroupOption } from "./components/inputs/checkbox-group/checkbox-group.types";
 import { ChooserColumn } from "./components/data-display/column-chooser/column-chooser.types";
 import { ComboEntry, ComboFilter } from "./components/inputs/combobox/combobox.types";
+import { DropdownMenuItem } from "./components/navigation/dropdown-menu/dropdown-menu.types";
 import { DataColumn, DataRow, SelectedIds } from "./components/data-display/data-table/data-table.types";
 import { DrillFilter, DrillLevel } from "./components/data-display/drill-down/drill-down.types";
 import { ErrorCalloutEntry } from "./components/callouts/error-callout/error-callout.types";
 import { MenuItem } from "./components/actions/split-button/split-button.types";
 import { ExportFormat } from "./components/actions/export-button/export-button.types";
 import { AppliedFilter } from "./components/inputs/filtering-and-search/filtering-and-search.types";
+import { InPageItem } from "./components/navigation/in-page-navigation/in-page-navigation.types";
 import { AffectedService, IncidentUpdate } from "./components/status/incident-communication/incident-communication.types";
 import { KeyValueRow } from "./components/content/key-value-list/key-value-list.types";
 import { StatBlockData } from "./components/data-display/stat-block/stat-block.types";
+import { Language } from "./components/navigation/language-selector/language-selector.types";
 import { LinkListLink } from "./components/content/link-list/link-list.types";
 import { Politeness } from "./components/feedback/live-region-announcer/live-region-announcer.types";
 import { TourStep } from "./components/overlays/onboarding-tour/onboarding-tour.types";
+import { PrimaryNavigationItem } from "./components/navigation/primary-navigation/primary-navigation.types";
 import { ProcessListStep } from "./components/content/process-list/process-list.types";
 import { RadioOption } from "./components/inputs/radio-group/radio-group";
 import { RankedBarItem } from "./components/data-display/ranked-bar-list/ranked-bar-list.types";
 import { ReviewCheck } from "./components/inputs/review-decision/review-decision.types";
 import { SegmentOption } from "./components/actions/segmented-control/segmented-control.types";
 import { SelectItem } from "./components/inputs/select/select.types";
+import { SideNavigationItem } from "./components/navigation/side-navigation/side-navigation.types";
+import { StepperStep } from "./components/navigation/stepper/stepper.types";
 import { SummaryRow } from "./components/cards/summary-card/summary-card.types";
 import { TableCell, TableColumn } from "./components/data-display/table/table.types";
 import { TaskSection } from "./components/data-display/task-list/task-list.types";
+export { BreadcrumbLevel } from "./components/navigation/breadcrumb/breadcrumb.types";
 export { ButtonSize, ButtonType, ButtonVariant } from "./components/actions/button/button";
 export { IconName } from "./shared/icon-paths";
 export { DateDisabled } from "./components/inputs/calendar/calendar.types";
@@ -40,24 +48,30 @@ export { CollectionCard, SortOption } from "./components/data-display/card-colle
 export { CheckboxGroupOption } from "./components/inputs/checkbox-group/checkbox-group.types";
 export { ChooserColumn } from "./components/data-display/column-chooser/column-chooser.types";
 export { ComboEntry, ComboFilter } from "./components/inputs/combobox/combobox.types";
+export { DropdownMenuItem } from "./components/navigation/dropdown-menu/dropdown-menu.types";
 export { DataColumn, DataRow, SelectedIds } from "./components/data-display/data-table/data-table.types";
 export { DrillFilter, DrillLevel } from "./components/data-display/drill-down/drill-down.types";
 export { ErrorCalloutEntry } from "./components/callouts/error-callout/error-callout.types";
 export { MenuItem } from "./components/actions/split-button/split-button.types";
 export { ExportFormat } from "./components/actions/export-button/export-button.types";
 export { AppliedFilter } from "./components/inputs/filtering-and-search/filtering-and-search.types";
+export { InPageItem } from "./components/navigation/in-page-navigation/in-page-navigation.types";
 export { AffectedService, IncidentUpdate } from "./components/status/incident-communication/incident-communication.types";
 export { KeyValueRow } from "./components/content/key-value-list/key-value-list.types";
 export { StatBlockData } from "./components/data-display/stat-block/stat-block.types";
+export { Language } from "./components/navigation/language-selector/language-selector.types";
 export { LinkListLink } from "./components/content/link-list/link-list.types";
 export { Politeness } from "./components/feedback/live-region-announcer/live-region-announcer.types";
 export { TourStep } from "./components/overlays/onboarding-tour/onboarding-tour.types";
+export { PrimaryNavigationItem } from "./components/navigation/primary-navigation/primary-navigation.types";
 export { ProcessListStep } from "./components/content/process-list/process-list.types";
 export { RadioOption } from "./components/inputs/radio-group/radio-group";
 export { RankedBarItem } from "./components/data-display/ranked-bar-list/ranked-bar-list.types";
 export { ReviewCheck } from "./components/inputs/review-decision/review-decision.types";
 export { SegmentOption } from "./components/actions/segmented-control/segmented-control.types";
 export { SelectItem } from "./components/inputs/select/select.types";
+export { SideNavigationItem } from "./components/navigation/side-navigation/side-navigation.types";
+export { StepperStep } from "./components/navigation/stepper/stepper.types";
 export { SummaryRow } from "./components/cards/summary-card/summary-card.types";
 export { TableCell, TableColumn } from "./components/data-display/table/table.types";
 export { TaskSection } from "./components/data-display/task-list/task-list.types";
@@ -104,6 +118,22 @@ export namespace Components {
         "setOpen": (open: boolean, emit?: boolean) => Promise<void>;
     }
     /**
+     * A back link returns to the parent page. The text is "Back to" and the `parent` attribute, so the link names where
+     * it goes.
+     */
+    interface BxBackLink {
+        /**
+          * The address the link opens.
+          * @default '#'
+         */
+        "href": string;
+        /**
+          * The name of the parent page. The link text is "Back to" and this name.
+          * @default ''
+         */
+        "parent": string;
+    }
+    /**
      * A block quote sets a passage from another source apart from the text around it. The quote is the content between
      * the tags. The name, the detail, and the source label are attributes. A quote with no `name` has no attribution.
      */
@@ -123,6 +153,34 @@ export namespace Components {
           * @default ''
          */
         "sourceLabel": string;
+    }
+    /**
+     * A breadcrumb is a trail of links from the home page to the current page. Each level is a `bx-breadcrumb-item`
+     * between the tags. The last item has no `href`: it is the current page. A narrow container shows one link back to the
+     * parent page instead of the trail.
+     */
+    interface BxBreadcrumb {
+        /**
+          * The accessible name of the breadcrumb, read by a screen reader.
+          * @default 'Breadcrumb'
+         */
+        "label": string;
+        /**
+          * Set this array of { text, href } instead of the child tags. The last entry has no href.
+          * @default []
+         */
+        "trail": BreadcrumbLevel[];
+    }
+    /**
+     * One level of a breadcrumb trail. The text between the tags is the link text. An item with no `href` is the current
+     * page. The breadcrumb draws it, so this tag shows nothing by itself.
+     */
+    interface BxBreadcrumbItem {
+        /**
+          * The address the link opens.
+          * @default ''
+         */
+        "href": string;
     }
     /**
      * A button starts an action. With `href` it renders a link that looks like a button.
@@ -975,6 +1033,31 @@ export namespace Components {
         "variant": string;
     }
     /**
+     * A menu of actions that opens on a row or item by right click, Shift+F10, or the Menu key. It is a shortcut: every
+     * action must also be available from a visible control.
+     * Each entry of `items` is `{ label, value, icon, warning, disabled, divider }`. Mark the rows or items that open the
+     * menu with a `data-context` attribute: its value comes back in `detail.context`.
+     * @fires bx-context-open - Before the menu opens. Cancelable. `detail.context` is the `data-context` value of the target.
+     * @fires bx-select - The user chose an item. `detail.value` is the item's value and `detail.context` is the context.
+     */
+    interface BxContextMenu {
+        /**
+          * The entries to show, as a list.
+          * @default []
+         */
+        "items": DropdownMenuItem[];
+        /**
+          * The accessible name of the menu.
+          * @default 'Actions'
+         */
+        "label": string;
+        /**
+          * Whether the menu is open.
+          * @default false
+         */
+        "open": boolean;
+    }
+    /**
      * A button that copies a value to the clipboard and confirms it. The value comes from `value`, from the element that
      * `target` selects, or from the element's own text, in that order. The `inline` form shows the value next to the button.
      * @fires bx-copy - After the text reaches the clipboard. `detail.value` is the copied text.
@@ -1660,6 +1743,55 @@ export namespace Components {
         "trail": DrillLevel[];
     }
     /**
+     * A button that opens a list of actions. Follows the Menu Button pattern of the WAI-ARIA Authoring Practices.
+     * Each entry of `items` is `{ label, value, icon, href, warning, disabled, divider }`. `divider: true` draws a line
+     * above the item.
+     * @fires bx-select - When the user chooses an item. `detail.value` is the item's `value`, or its `label` when it has
+     * no value.
+     */
+    interface BxDropdownMenu {
+        /**
+          * The edge of the trigger that the menu lines up with: start or end.
+          * @default 'start'
+         */
+        "align": string;
+        /**
+          * Turns the menu off: it cannot be used and the keyboard skips it.
+          * @default false
+         */
+        "disabled": boolean;
+        /**
+          * Shows an icon in place of the label. The label stays as the accessible name.
+          * @default false
+         */
+        "iconOnly": boolean;
+        /**
+          * The entries to show, as a list.
+          * @default []
+         */
+        "items": DropdownMenuItem[];
+        /**
+          * The text of the button that opens the menu.
+          * @default 'Actions'
+         */
+        "label": string;
+        /**
+          * Whether the menu is open.
+          * @default false
+         */
+        "open": boolean;
+        /**
+          * The size of the button that opens the menu: sm, md, or lg.
+          * @default 'md'
+         */
+        "size": string;
+        /**
+          * The look of the button that opens the menu: primary, secondary, or tertiary.
+          * @default 'secondary'
+         */
+        "variant": string;
+    }
+    /**
      * An empty state tells the user why a list, table, or page has nothing to show and what to do next. The title is an
      * attribute. The text is the content between the tags. The buttons go in the `actions` slot.
      */
@@ -2276,6 +2408,39 @@ export namespace Components {
         "ratio": string;
     }
     /**
+     * A list titled "On this page" that links to the sections of the page and marks the section in view.
+     * `items` is an array of `{ id, label, level }`. `id` is the id of the section heading. `level` is 2 (default) or 3.
+     * With `sticky`, the list stays at the top of its column. Put it in a column as tall as the content.
+     * @fires bx-section-change - The section in view changed. `detail.id` is the id of the section.
+     */
+    interface BxInPageNavigation {
+        /**
+          * The id of the section that is in view.
+          * @default ''
+         */
+        "current": string;
+        /**
+          * The text of the heading.
+          * @default 'On this page'
+         */
+        "heading": string;
+        /**
+          * The entries to show, as a list.
+          * @default []
+         */
+        "items": InPageItem[];
+        /**
+          * The accessible name of the navigation. When empty, the heading is used.
+          * @default ''
+         */
+        "label": string;
+        /**
+          * Keeps the list at the top of its column while the page scrolls.
+          * @default false
+         */
+        "sticky": boolean;
+    }
+    /**
      * Incident communication tells users about an incident from first notice to resolution: what is affected, what they
      * should do now, and when the next update comes. The title, the eyebrow, the stage word, the action text, and the
      * next update time are attributes. The `stage` attribute is `Investigating`, `Identified`, `Monitoring`, or
@@ -2537,6 +2702,39 @@ export namespace Components {
         "period": string;
     }
     /**
+     * A control that lists languages by their own names and sets the language of the page. It sets `lang` on the `html`
+     * element and fires `bx-language-change`. It does not translate text.
+     * `languages` is an array of `{ code, label }`.
+     * @fires bx-language-change - The language changed. `detail.code` is the language code and `detail.label` is its name.
+     */
+    interface BxLanguageSelector {
+        /**
+          * Hides the label and draws a smaller select.
+          * @default false
+         */
+        "compact": boolean;
+        /**
+          * The text of the label.
+          * @default 'Language'
+         */
+        "label": string;
+        /**
+          * The languages offered, each with a code and its own name.
+          * @default structuredClone(DEFAULTS.languages)
+         */
+        "languages": Language[];
+        /**
+          * The key under which the choice is kept in the browser. An empty key keeps nothing.
+          * @default ''
+         */
+        "storageKey": string;
+        /**
+          * The code of the chosen language, such as en.
+          * @default ''
+         */
+        "value": string;
+    }
+    /**
      * A link goes to another place. The link text is the content between the tags. The tag sits inside a sentence like
      * a native link. An `external` link opens a new tab, shows the external-site icon, and names that in hidden text.
      * An `arrow` adds a trailing arrow. Without `href`, the native `a` is not a link, so set `href` on every link.
@@ -2684,6 +2882,60 @@ export namespace Components {
           * @default 'cards'
          */
         "shape": string;
+    }
+    /**
+     * A button that opens a menu, with a leading icon. It follows the Menu Button pattern of the WAI-ARIA Authoring
+     * Practices and works like `bx-dropdown-menu`. Use it for the menu of a narrow header. Use `bx-dropdown-menu` for a group
+     * of actions on a page.
+     * Each entry of `items` is `{ label, value, icon, href, warning, disabled, divider }`.
+     * @fires bx-select - When the user chooses an item. `detail.value` is the item's `value`, or its `label`.
+     */
+    interface BxMenuButton {
+        /**
+          * The edge of the trigger that the menu lines up with: start or end.
+          * @default 'start'
+         */
+        "align": string;
+        /**
+          * Turns the menu off: it cannot be used and the keyboard skips it.
+          * @default false
+         */
+        "disabled": boolean;
+        /**
+          * Shows an icon in place of the label. The label stays as the accessible name.
+          * @default false
+         */
+        "iconOnly": boolean;
+        /**
+          * The entries to show, as a list.
+          * @default []
+         */
+        "items": DropdownMenuItem[];
+        /**
+          * The text of the button that opens the menu.
+          * @default 'Menu'
+         */
+        "label": string;
+        /**
+          * The icon before the label.
+          * @default 'menu'
+         */
+        "leadingIcon": IconName;
+        /**
+          * Whether the menu is open.
+          * @default false
+         */
+        "open": boolean;
+        /**
+          * The size of the button that opens the menu: sm, md, or lg.
+          * @default 'md'
+         */
+        "size": string;
+        /**
+          * The look of the button that opens the menu: primary, secondary, or tertiary.
+          * @default 'secondary'
+         */
+        "variant": string;
     }
     /**
      * A meter bar shows how much of a limit is used: a label, the figures in words, a bar, and, for a warning or an error,
@@ -3131,6 +3383,60 @@ export namespace Components {
         "variant": string;
     }
     /**
+     * Controls that move between pages of a long list. With `href-template` the controls are links. Without it they are
+     * buttons, and the component fires `bx-page-change`.
+     * @fires bx-page-change - When the user selects a page in button mode. `detail.page` is the new page, starting at 1.
+     * @fires bx-page-size-change - When the user picks a page size. `detail.pageSize` is the new size and `detail.page`
+     * is the page that keeps the first visible item in view.
+     */
+    interface BxPagination {
+        /**
+          * The current page, kept inside 1 and the number of pages. Kept up to date by the component.
+          * @default 1
+         */
+        "current": number;
+        /**
+          * The address of a page, with {page} where the page number goes. With it the controls are links.
+         */
+        "hrefTemplate"?: string;
+        /**
+          * The accessible name of the navigation.
+          * @default 'Pagination'
+         */
+        "label": string;
+        /**
+          * The word for the items in the summary text, such as results.
+          * @default 'results'
+         */
+        "noun": string;
+        /**
+          * The current page, starting at 1.
+          * @default 1
+         */
+        "page": number;
+        /**
+          * The number of items on a page.
+         */
+        "pageSize"?: number;
+        /**
+          * The page sizes offered, as a list or as numbers separated by commas, such as "10, 20, 50".
+         */
+        "pageSizeOptions"?: string | number[];
+        /**
+          * The number of pages, kept up to date by the component.
+          * @default 1
+         */
+        "pages": number;
+        /**
+          * The number of items in the whole list. With a page size it sets the number of pages and the summary text.
+         */
+        "totalItems"?: number;
+        /**
+          * The number of pages. Used when the number of items is not set.
+         */
+        "totalPages"?: number;
+    }
+    /**
      * A single-line field for a password. It hides the typed characters, and a Show button reveals them.
      * @fires input - Native input event, on each change to the text.
      * @fires change - When the user commits a change.
@@ -3246,6 +3552,58 @@ export namespace Components {
           * @default 'Open'
          */
         "triggerLabel": string;
+    }
+    /**
+     * A previous and next pager moves along a sequence of pages. The titles of the target pages are attributes. A side
+     * with no title is not drawn.
+     */
+    interface BxPreviousAndNextPager {
+        /**
+          * The accessible name of the pager.
+          * @default 'Previous and next pages'
+         */
+        "label": string;
+        /**
+          * The title of the next page. With no title the next link is not drawn.
+          * @default ''
+         */
+        "next": string;
+        /**
+          * The address of the link to the next page.
+          * @default '#'
+         */
+        "nextHref": string;
+        /**
+          * The title of the previous page. With no title the previous link is not drawn.
+          * @default ''
+         */
+        "previous": string;
+        /**
+          * The address of the link to the previous page.
+          * @default '#'
+         */
+        "previousHref": string;
+    }
+    /**
+     * The main sections of an application. It is a horizontal row at the wide range and a vertical list below it. It
+     * responds to the width of the nearest container, so inside an app header it follows the header.
+     */
+    interface BxPrimaryNavigation {
+        /**
+          * The entries to show, as a list.
+          * @default []
+         */
+        "items": PrimaryNavigationItem[];
+        /**
+          * The accessible name of the navigation.
+          * @default 'Primary'
+         */
+        "label": string;
+        /**
+          * The look of the navigation: default or on-brand.
+          * @default 'default'
+         */
+        "variant": string;
     }
     /**
      * A process list shows the steps of a procedure in order. Each step is a `bx-process-list-step` between the tags, with
@@ -3878,6 +4236,39 @@ export namespace Components {
         "striped": boolean;
     }
     /**
+     * The links for the pages of one section of an application. At the wide range it is a list of fixed width, or a rail
+     * of icons when `collapsed` is set. Below the wide range it is one button, "In this section", that opens the list.
+     * It responds to the width of the nearest container, so place it in a layout where that container spans the page.
+     * @fires bx-toggle - When a group or the narrow list opens or closes. The detail holds `open` and, for a group, `label`.
+     */
+    interface BxSideNavigation {
+        /**
+          * Draws a rail of icons in place of the list of fixed width.
+          * @default false
+         */
+        "collapsed": boolean;
+        /**
+          * The entries to show, as a list.
+          * @default []
+         */
+        "items": SideNavigationItem[];
+        /**
+          * The accessible name of the navigation.
+          * @default 'Section'
+         */
+        "label": string;
+        /**
+          * Whether the list is open in the narrow range.
+          * @default false
+         */
+        "open": boolean;
+        /**
+          * The text of the button that opens the list in the narrow range.
+          * @default 'In this section'
+         */
+        "toggleLabel": string;
+    }
+    /**
      * Shows gray placeholder shapes while `loading` is set, then the slotted content. Put your own shapes in the
      * `skeleton` slot, or pick a built-in layout with `preset`.
      */
@@ -4246,6 +4637,54 @@ export namespace Components {
         "status": string;
     }
     /**
+     * A stepper shows the steps of a process and where the user is. Each step is a `bx-stepper-step` between the tags. The
+     * `current` attribute is the position of the current step: the steps before it are completed and the steps after it
+     * have not started. A completed step with an `href` is a link back to it, unless `no-links` is set.
+     */
+    interface BxStepper {
+        /**
+          * The position of the current step, counted from 1.
+          * @default 1
+         */
+        "current": number;
+        /**
+          * The position of the step that has errors, counted from 1. 0 means no step has errors.
+          * @default 0
+         */
+        "errorStep": number;
+        /**
+          * The accessible name of the stepper.
+          * @default 'Progress'
+         */
+        "label": string;
+        /**
+          * Leaves out the links of the completed steps.
+          * @default false
+         */
+        "noLinks": boolean;
+        /**
+          * Set this array of { label, href } instead of the child tags.
+          * @default []
+         */
+        "steps": StepperStep[];
+        /**
+          * Draws the steps one under the other.
+          * @default false
+         */
+        "vertical": boolean;
+    }
+    /**
+     * One step of a stepper. The text between the tags is the name of the step. The `href` attribute makes the step a link
+     * when it is completed or has errors. The stepper draws it, so this tag shows nothing by itself.
+     */
+    interface BxStepperStep {
+        /**
+          * The address the link opens.
+          * @default ''
+         */
+        "href": string;
+    }
+    /**
      * A success callout confirms that an action has completed. The title is an attribute. The message is the content between the tags.
      */
     interface BxSuccessCallout {
@@ -4462,6 +4901,50 @@ export namespace Components {
           * @default ''
          */
         "totalsLabel": string;
+    }
+    /**
+     * A set of tabs that switch between panels of related content. Put one `bx-tabs-panel` for each tab inside it.
+     * @fires bx-tab-change - When the user selects a tab. `detail.index` is the zero-based index of the new tab.
+     */
+    interface BxTabs {
+        /**
+          * The accessible name of the list of tabs.
+         */
+        "label"?: string;
+        /**
+          * The position of the selected tab, counted from 0.
+          * @default 0
+         */
+        "selected": number;
+        /**
+          * The look of the tabs and their panels: default or contained.
+          * @default 'default'
+         */
+        "variant": string;
+    }
+    /**
+     * One panel of a `bx-tabs`. Its `label` names the tab that shows it. The panel is the tab panel in the
+     * accessibility tree, named by its label.
+     */
+    interface BxTabsPanel {
+        /**
+          * A count after the label of the tab.
+         */
+        "badge"?: string;
+        /**
+          * Turns the tab off: it cannot be used and the keyboard skips it.
+          * @default false
+         */
+        "disabled": boolean;
+        /**
+          * The text of the tab that shows the panel.
+         */
+        "label"?: string;
+        /**
+          * The look of the panel: default or contained.
+          * @default 'default'
+         */
+        "variant": string;
     }
     /**
      * A task list shows the tasks of one piece of work in numbered sections, with a status for each task, a count of the
@@ -4683,6 +5166,34 @@ export namespace Components {
         "spellcheck"?: string;
         /**
           * The current value, sent with the form under the name.
+          * @default ''
+         */
+        "value": string;
+    }
+    /**
+     * A group of 3 choices that sets the page theme: light, dark, or the setting of the device. It sets `data-theme` on
+     * the `html` element (and removes it for "System") and saves the choice in `localStorage`.
+     * @fires bx-theme-change - The theme changed. `detail.value` is `light`, `dark`, or `system`. `detail.resolved` is
+     * `light` or `dark`, the theme in effect.
+     */
+    interface BxThemeToggle {
+        /**
+          * Hides the legend and draws the options closer together.
+          * @default false
+         */
+        "compact": boolean;
+        /**
+          * The text of the legend.
+          * @default 'Theme'
+         */
+        "label": string;
+        /**
+          * The key under which the choice is kept in the browser.
+          * @default 'bx-theme'
+         */
+        "storageKey": string;
+        /**
+          * The chosen theme: light, dark, or system.
           * @default ''
          */
         "value": string;
@@ -4986,6 +5497,16 @@ declare global {
         new (): HTMLBxAccordionItemElement;
     };
     /**
+     * A back link returns to the parent page. The text is "Back to" and the `parent` attribute, so the link names where
+     * it goes.
+     */
+    interface HTMLBxBackLinkElement extends Components.BxBackLink, HTMLStencilElement {
+    }
+    var HTMLBxBackLinkElement: {
+        prototype: HTMLBxBackLinkElement;
+        new (): HTMLBxBackLinkElement;
+    };
+    /**
      * A block quote sets a passage from another source apart from the text around it. The quote is the content between
      * the tags. The name, the detail, and the source label are attributes. A quote with no `name` has no attribution.
      */
@@ -4994,6 +5515,27 @@ declare global {
     var HTMLBxBlockQuoteElement: {
         prototype: HTMLBxBlockQuoteElement;
         new (): HTMLBxBlockQuoteElement;
+    };
+    /**
+     * A breadcrumb is a trail of links from the home page to the current page. Each level is a `bx-breadcrumb-item`
+     * between the tags. The last item has no `href`: it is the current page. A narrow container shows one link back to the
+     * parent page instead of the trail.
+     */
+    interface HTMLBxBreadcrumbElement extends Components.BxBreadcrumb, HTMLStencilElement {
+    }
+    var HTMLBxBreadcrumbElement: {
+        prototype: HTMLBxBreadcrumbElement;
+        new (): HTMLBxBreadcrumbElement;
+    };
+    /**
+     * One level of a breadcrumb trail. The text between the tags is the link text. An item with no `href` is the current
+     * page. The breadcrumb draws it, so this tag shows nothing by itself.
+     */
+    interface HTMLBxBreadcrumbItemElement extends Components.BxBreadcrumbItem, HTMLStencilElement {
+    }
+    var HTMLBxBreadcrumbItemElement: {
+        prototype: HTMLBxBreadcrumbItemElement;
+        new (): HTMLBxBreadcrumbItemElement;
     };
     /**
      * A button starts an action. With `href` it renders a link that looks like a button.
@@ -5199,6 +5741,20 @@ declare global {
         new (): HTMLBxContactCardElement;
     };
     /**
+     * A menu of actions that opens on a row or item by right click, Shift+F10, or the Menu key. It is a shortcut: every
+     * action must also be available from a visible control.
+     * Each entry of `items` is `{ label, value, icon, warning, disabled, divider }`. Mark the rows or items that open the
+     * menu with a `data-context` attribute: its value comes back in `detail.context`.
+     * @fires bx-context-open - Before the menu opens. Cancelable. `detail.context` is the `data-context` value of the target.
+     * @fires bx-select - The user chose an item. `detail.value` is the item's value and `detail.context` is the context.
+     */
+    interface HTMLBxContextMenuElement extends Components.BxContextMenu, HTMLStencilElement {
+    }
+    var HTMLBxContextMenuElement: {
+        prototype: HTMLBxContextMenuElement;
+        new (): HTMLBxContextMenuElement;
+    };
+    /**
      * A button that copies a value to the clipboard and confirms it. The value comes from `value`, from the element that
      * `target` selects, or from the element's own text, in that order. The `inline` form shows the value next to the button.
      * @fires bx-copy - After the text reaches the clipboard. `detail.value` is the copied text.
@@ -5336,6 +5892,19 @@ declare global {
     var HTMLBxDrillDownElement: {
         prototype: HTMLBxDrillDownElement;
         new (): HTMLBxDrillDownElement;
+    };
+    /**
+     * A button that opens a list of actions. Follows the Menu Button pattern of the WAI-ARIA Authoring Practices.
+     * Each entry of `items` is `{ label, value, icon, href, warning, disabled, divider }`. `divider: true` draws a line
+     * above the item.
+     * @fires bx-select - When the user chooses an item. `detail.value` is the item's `value`, or its `label` when it has
+     * no value.
+     */
+    interface HTMLBxDropdownMenuElement extends Components.BxDropdownMenu, HTMLStencilElement {
+    }
+    var HTMLBxDropdownMenuElement: {
+        prototype: HTMLBxDropdownMenuElement;
+        new (): HTMLBxDropdownMenuElement;
     };
     /**
      * An empty state tells the user why a list, table, or page has nothing to show and what to do next. The title is an
@@ -5556,6 +6125,18 @@ declare global {
         new (): HTMLBxImageElement;
     };
     /**
+     * A list titled "On this page" that links to the sections of the page and marks the section in view.
+     * `items` is an array of `{ id, label, level }`. `id` is the id of the section heading. `level` is 2 (default) or 3.
+     * With `sticky`, the list stays at the top of its column. Put it in a column as tall as the content.
+     * @fires bx-section-change - The section in view changed. `detail.id` is the id of the section.
+     */
+    interface HTMLBxInPageNavigationElement extends Components.BxInPageNavigation, HTMLStencilElement {
+    }
+    var HTMLBxInPageNavigationElement: {
+        prototype: HTMLBxInPageNavigationElement;
+        new (): HTMLBxInPageNavigationElement;
+    };
+    /**
      * Incident communication tells users about an incident from first notice to resolution: what is affected, what they
      * should do now, and when the next update comes. The title, the eyebrow, the stage word, the action text, and the
      * next update time are attributes. The `stage` attribute is `Investigating`, `Identified`, `Monitoring`, or
@@ -5648,6 +6229,18 @@ declare global {
         new (): HTMLBxKpiStripElement;
     };
     /**
+     * A control that lists languages by their own names and sets the language of the page. It sets `lang` on the `html`
+     * element and fires `bx-language-change`. It does not translate text.
+     * `languages` is an array of `{ code, label }`.
+     * @fires bx-language-change - The language changed. `detail.code` is the language code and `detail.label` is its name.
+     */
+    interface HTMLBxLanguageSelectorElement extends Components.BxLanguageSelector, HTMLStencilElement {
+    }
+    var HTMLBxLanguageSelectorElement: {
+        prototype: HTMLBxLanguageSelectorElement;
+        new (): HTMLBxLanguageSelectorElement;
+    };
+    /**
      * A link goes to another place. The link text is the content between the tags. The tag sits inside a sentence like
      * a native link. An `external` link opens a new tab, shows the external-site icon, and names that in hidden text.
      * An `arrow` adds a trailing arrow. Without `href`, the native `a` is not a link, so set `href` on every link.
@@ -5710,6 +6303,19 @@ declare global {
     var HTMLBxLoadingStateElement: {
         prototype: HTMLBxLoadingStateElement;
         new (): HTMLBxLoadingStateElement;
+    };
+    /**
+     * A button that opens a menu, with a leading icon. It follows the Menu Button pattern of the WAI-ARIA Authoring
+     * Practices and works like `bx-dropdown-menu`. Use it for the menu of a narrow header. Use `bx-dropdown-menu` for a group
+     * of actions on a page.
+     * Each entry of `items` is `{ label, value, icon, href, warning, disabled, divider }`.
+     * @fires bx-select - When the user chooses an item. `detail.value` is the item's `value`, or its `label`.
+     */
+    interface HTMLBxMenuButtonElement extends Components.BxMenuButton, HTMLStencilElement {
+    }
+    var HTMLBxMenuButtonElement: {
+        prototype: HTMLBxMenuButtonElement;
+        new (): HTMLBxMenuButtonElement;
     };
     /**
      * A meter bar shows how much of a limit is used: a label, the figures in words, a bar, and, for a warning or an error,
@@ -5810,6 +6416,19 @@ declare global {
         new (): HTMLBxOrderedListElement;
     };
     /**
+     * Controls that move between pages of a long list. With `href-template` the controls are links. Without it they are
+     * buttons, and the component fires `bx-page-change`.
+     * @fires bx-page-change - When the user selects a page in button mode. `detail.page` is the new page, starting at 1.
+     * @fires bx-page-size-change - When the user picks a page size. `detail.pageSize` is the new size and `detail.page`
+     * is the page that keeps the first visible item in view.
+     */
+    interface HTMLBxPaginationElement extends Components.BxPagination, HTMLStencilElement {
+    }
+    var HTMLBxPaginationElement: {
+        prototype: HTMLBxPaginationElement;
+        new (): HTMLBxPaginationElement;
+    };
+    /**
      * A single-line field for a password. It hides the typed characters, and a Show button reveals them.
      * @fires input - Native input event, on each change to the text.
      * @fires change - When the user commits a change.
@@ -5832,6 +6451,26 @@ declare global {
     var HTMLBxPopoverElement: {
         prototype: HTMLBxPopoverElement;
         new (): HTMLBxPopoverElement;
+    };
+    /**
+     * A previous and next pager moves along a sequence of pages. The titles of the target pages are attributes. A side
+     * with no title is not drawn.
+     */
+    interface HTMLBxPreviousAndNextPagerElement extends Components.BxPreviousAndNextPager, HTMLStencilElement {
+    }
+    var HTMLBxPreviousAndNextPagerElement: {
+        prototype: HTMLBxPreviousAndNextPagerElement;
+        new (): HTMLBxPreviousAndNextPagerElement;
+    };
+    /**
+     * The main sections of an application. It is a horizontal row at the wide range and a vertical list below it. It
+     * responds to the width of the nearest container, so inside an app header it follows the header.
+     */
+    interface HTMLBxPrimaryNavigationElement extends Components.BxPrimaryNavigation, HTMLStencilElement {
+    }
+    var HTMLBxPrimaryNavigationElement: {
+        prototype: HTMLBxPrimaryNavigationElement;
+        new (): HTMLBxPrimaryNavigationElement;
     };
     /**
      * A process list shows the steps of a procedure in order. Each step is a `bx-process-list-step` between the tags, with
@@ -5999,6 +6638,18 @@ declare global {
         new (): HTMLBxSelectableTableElement;
     };
     /**
+     * The links for the pages of one section of an application. At the wide range it is a list of fixed width, or a rail
+     * of icons when `collapsed` is set. Below the wide range it is one button, "In this section", that opens the list.
+     * It responds to the width of the nearest container, so place it in a layout where that container spans the page.
+     * @fires bx-toggle - When a group or the narrow list opens or closes. The detail holds `open` and, for a group, `label`.
+     */
+    interface HTMLBxSideNavigationElement extends Components.BxSideNavigation, HTMLStencilElement {
+    }
+    var HTMLBxSideNavigationElement: {
+        prototype: HTMLBxSideNavigationElement;
+        new (): HTMLBxSideNavigationElement;
+    };
+    /**
      * Shows gray placeholder shapes while `loading` is set, then the slotted content. Put your own shapes in the
      * `skeleton` slot, or pick a built-in layout with `preset`.
      */
@@ -6094,6 +6745,27 @@ declare global {
         new (): HTMLBxStatusIndicatorElement;
     };
     /**
+     * A stepper shows the steps of a process and where the user is. Each step is a `bx-stepper-step` between the tags. The
+     * `current` attribute is the position of the current step: the steps before it are completed and the steps after it
+     * have not started. A completed step with an `href` is a link back to it, unless `no-links` is set.
+     */
+    interface HTMLBxStepperElement extends Components.BxStepper, HTMLStencilElement {
+    }
+    var HTMLBxStepperElement: {
+        prototype: HTMLBxStepperElement;
+        new (): HTMLBxStepperElement;
+    };
+    /**
+     * One step of a stepper. The text between the tags is the name of the step. The `href` attribute makes the step a link
+     * when it is completed or has errors. The stepper draws it, so this tag shows nothing by itself.
+     */
+    interface HTMLBxStepperStepElement extends Components.BxStepperStep, HTMLStencilElement {
+    }
+    var HTMLBxStepperStepElement: {
+        prototype: HTMLBxStepperStepElement;
+        new (): HTMLBxStepperStepElement;
+    };
+    /**
      * A success callout confirms that an action has completed. The title is an attribute. The message is the content between the tags.
      */
     interface HTMLBxSuccessCalloutElement extends Components.BxSuccessCallout, HTMLStencilElement {
@@ -6145,6 +6817,26 @@ declare global {
         new (): HTMLBxTableElement;
     };
     /**
+     * A set of tabs that switch between panels of related content. Put one `bx-tabs-panel` for each tab inside it.
+     * @fires bx-tab-change - When the user selects a tab. `detail.index` is the zero-based index of the new tab.
+     */
+    interface HTMLBxTabsElement extends Components.BxTabs, HTMLStencilElement {
+    }
+    var HTMLBxTabsElement: {
+        prototype: HTMLBxTabsElement;
+        new (): HTMLBxTabsElement;
+    };
+    /**
+     * One panel of a `bx-tabs`. Its `label` names the tab that shows it. The panel is the tab panel in the
+     * accessibility tree, named by its label.
+     */
+    interface HTMLBxTabsPanelElement extends Components.BxTabsPanel, HTMLStencilElement {
+    }
+    var HTMLBxTabsPanelElement: {
+        prototype: HTMLBxTabsPanelElement;
+        new (): HTMLBxTabsPanelElement;
+    };
+    /**
      * A task list shows the tasks of one piece of work in numbered sections, with a status for each task, a count of the
      * completed tasks, and a submit section that opens when every task is complete. A task that waits on other tasks is
      * shown as Cannot start yet, with no link, until those tasks are completed.
@@ -6179,6 +6871,18 @@ declare global {
     var HTMLBxTextareaElement: {
         prototype: HTMLBxTextareaElement;
         new (): HTMLBxTextareaElement;
+    };
+    /**
+     * A group of 3 choices that sets the page theme: light, dark, or the setting of the device. It sets `data-theme` on
+     * the `html` element (and removes it for "System") and saves the choice in `localStorage`.
+     * @fires bx-theme-change - The theme changed. `detail.value` is `light`, `dark`, or `system`. `detail.resolved` is
+     * `light` or `dark`, the theme in effect.
+     */
+    interface HTMLBxThemeToggleElement extends Components.BxThemeToggle, HTMLStencilElement {
+    }
+    var HTMLBxThemeToggleElement: {
+        prototype: HTMLBxThemeToggleElement;
+        new (): HTMLBxThemeToggleElement;
     };
     /**
      * A text field for a time of day, with a list of times every 15, 30, or 60 minutes. The user types a time such as
@@ -6261,7 +6965,10 @@ declare global {
     interface HTMLElementTagNameMap {
         "bx-accordion": HTMLBxAccordionElement;
         "bx-accordion-item": HTMLBxAccordionItemElement;
+        "bx-back-link": HTMLBxBackLinkElement;
         "bx-block-quote": HTMLBxBlockQuoteElement;
+        "bx-breadcrumb": HTMLBxBreadcrumbElement;
+        "bx-breadcrumb-item": HTMLBxBreadcrumbItemElement;
         "bx-button": HTMLBxButtonElement;
         "bx-button-group": HTMLBxButtonGroupElement;
         "bx-calendar": HTMLBxCalendarElement;
@@ -6279,6 +6986,7 @@ declare global {
         "bx-confidence-indicator": HTMLBxConfidenceIndicatorElement;
         "bx-confirmation-dialog": HTMLBxConfirmationDialogElement;
         "bx-contact-card": HTMLBxContactCardElement;
+        "bx-context-menu": HTMLBxContextMenuElement;
         "bx-copy-to-clipboard": HTMLBxCopyToClipboardElement;
         "bx-count-pill": HTMLBxCountPillElement;
         "bx-data-table": HTMLBxDataTableElement;
@@ -6290,6 +6998,7 @@ declare global {
         "bx-draft-marker": HTMLBxDraftMarkerElement;
         "bx-drawer": HTMLBxDrawerElement;
         "bx-drill-down": HTMLBxDrillDownElement;
+        "bx-dropdown-menu": HTMLBxDropdownMenuElement;
         "bx-empty-state": HTMLBxEmptyStateElement;
         "bx-error-callout": HTMLBxErrorCalloutElement;
         "bx-error-state": HTMLBxErrorStateElement;
@@ -6308,6 +7017,7 @@ declare global {
         "bx-freshness-timestamp": HTMLBxFreshnessTimestampElement;
         "bx-icon-button": HTMLBxIconButtonElement;
         "bx-image": HTMLBxImageElement;
+        "bx-in-page-navigation": HTMLBxInPageNavigationElement;
         "bx-incident-communication": HTMLBxIncidentCommunicationElement;
         "bx-inline-edit": HTMLBxInlineEditElement;
         "bx-inline-message": HTMLBxInlineMessageElement;
@@ -6316,12 +7026,14 @@ declare global {
         "bx-key-value-list": HTMLBxKeyValueListElement;
         "bx-key-value-list-row": HTMLBxKeyValueListRowElement;
         "bx-kpi-strip": HTMLBxKpiStripElement;
+        "bx-language-selector": HTMLBxLanguageSelectorElement;
         "bx-link": HTMLBxLinkElement;
         "bx-link-card": HTMLBxLinkCardElement;
         "bx-link-list": HTMLBxLinkListElement;
         "bx-link-list-item": HTMLBxLinkListItemElement;
         "bx-live-region-announcer": HTMLBxLiveRegionAnnouncerElement;
         "bx-loading-state": HTMLBxLoadingStateElement;
+        "bx-menu-button": HTMLBxMenuButtonElement;
         "bx-meter-bar": HTMLBxMeterBarElement;
         "bx-metric-card": HTMLBxMetricCardElement;
         "bx-modal-dialog": HTMLBxModalDialogElement;
@@ -6330,8 +7042,11 @@ declare global {
         "bx-number-input": HTMLBxNumberInputElement;
         "bx-onboarding-tour": HTMLBxOnboardingTourElement;
         "bx-ordered-list": HTMLBxOrderedListElement;
+        "bx-pagination": HTMLBxPaginationElement;
         "bx-password-input": HTMLBxPasswordInputElement;
         "bx-popover": HTMLBxPopoverElement;
+        "bx-previous-and-next-pager": HTMLBxPreviousAndNextPagerElement;
+        "bx-primary-navigation": HTMLBxPrimaryNavigationElement;
         "bx-process-list": HTMLBxProcessListElement;
         "bx-process-list-step": HTMLBxProcessListStepElement;
         "bx-progress-bar": HTMLBxProgressBarElement;
@@ -6346,6 +7061,7 @@ declare global {
         "bx-segmented-control-option": HTMLBxSegmentedControlOptionElement;
         "bx-select": HTMLBxSelectElement;
         "bx-selectable-table": HTMLBxSelectableTableElement;
+        "bx-side-navigation": HTMLBxSideNavigationElement;
         "bx-skeleton-loader": HTMLBxSkeletonLoaderElement;
         "bx-slider": HTMLBxSliderElement;
         "bx-source-reference-line": HTMLBxSourceReferenceLineElement;
@@ -6355,13 +7071,18 @@ declare global {
         "bx-status-card": HTMLBxStatusCardElement;
         "bx-status-dot": HTMLBxStatusDotElement;
         "bx-status-indicator": HTMLBxStatusIndicatorElement;
+        "bx-stepper": HTMLBxStepperElement;
+        "bx-stepper-step": HTMLBxStepperStepElement;
         "bx-success-callout": HTMLBxSuccessCalloutElement;
         "bx-summary-card": HTMLBxSummaryCardElement;
         "bx-switch": HTMLBxSwitchElement;
         "bx-table": HTMLBxTableElement;
+        "bx-tabs": HTMLBxTabsElement;
+        "bx-tabs-panel": HTMLBxTabsPanelElement;
         "bx-task-list": HTMLBxTaskListElement;
         "bx-text-input": HTMLBxTextInputElement;
         "bx-textarea": HTMLBxTextareaElement;
+        "bx-theme-toggle": HTMLBxThemeToggleElement;
         "bx-time-picker": HTMLBxTimePickerElement;
         "bx-toast": HTMLBxToastElement;
         "bx-toast-region": HTMLBxToastRegionElement;
@@ -6410,6 +7131,22 @@ declare namespace LocalJSX {
         "open"?: boolean;
     }
     /**
+     * A back link returns to the parent page. The text is "Back to" and the `parent` attribute, so the link names where
+     * it goes.
+     */
+    interface BxBackLink {
+        /**
+          * The address the link opens.
+          * @default '#'
+         */
+        "href"?: string;
+        /**
+          * The name of the parent page. The link text is "Back to" and this name.
+          * @default ''
+         */
+        "parent"?: string;
+    }
+    /**
      * A block quote sets a passage from another source apart from the text around it. The quote is the content between
      * the tags. The name, the detail, and the source label are attributes. A quote with no `name` has no attribution.
      */
@@ -6429,6 +7166,34 @@ declare namespace LocalJSX {
           * @default ''
          */
         "sourceLabel"?: string;
+    }
+    /**
+     * A breadcrumb is a trail of links from the home page to the current page. Each level is a `bx-breadcrumb-item`
+     * between the tags. The last item has no `href`: it is the current page. A narrow container shows one link back to the
+     * parent page instead of the trail.
+     */
+    interface BxBreadcrumb {
+        /**
+          * The accessible name of the breadcrumb, read by a screen reader.
+          * @default 'Breadcrumb'
+         */
+        "label"?: string;
+        /**
+          * Set this array of { text, href } instead of the child tags. The last entry has no href.
+          * @default []
+         */
+        "trail"?: BreadcrumbLevel[];
+    }
+    /**
+     * One level of a breadcrumb trail. The text between the tags is the link text. An item with no `href` is the current
+     * page. The breadcrumb draws it, so this tag shows nothing by itself.
+     */
+    interface BxBreadcrumbItem {
+        /**
+          * The address the link opens.
+          * @default ''
+         */
+        "href"?: string;
     }
     /**
      * A button starts an action. With `href` it renders a link that looks like a button.
@@ -7273,6 +8038,31 @@ declare namespace LocalJSX {
         "variant"?: string;
     }
     /**
+     * A menu of actions that opens on a row or item by right click, Shift+F10, or the Menu key. It is a shortcut: every
+     * action must also be available from a visible control.
+     * Each entry of `items` is `{ label, value, icon, warning, disabled, divider }`. Mark the rows or items that open the
+     * menu with a `data-context` attribute: its value comes back in `detail.context`.
+     * @fires bx-context-open - Before the menu opens. Cancelable. `detail.context` is the `data-context` value of the target.
+     * @fires bx-select - The user chose an item. `detail.value` is the item's value and `detail.context` is the context.
+     */
+    interface BxContextMenu {
+        /**
+          * The entries to show, as a list.
+          * @default []
+         */
+        "items"?: DropdownMenuItem[];
+        /**
+          * The accessible name of the menu.
+          * @default 'Actions'
+         */
+        "label"?: string;
+        /**
+          * Whether the menu is open.
+          * @default false
+         */
+        "open"?: boolean;
+    }
+    /**
      * A button that copies a value to the clipboard and confirms it. The value comes from `value`, from the element that
      * `target` selects, or from the element's own text, in that order. The `inline` form shows the value next to the button.
      * @fires bx-copy - After the text reaches the clipboard. `detail.value` is the copied text.
@@ -7930,6 +8720,55 @@ declare namespace LocalJSX {
         "trail"?: DrillLevel[];
     }
     /**
+     * A button that opens a list of actions. Follows the Menu Button pattern of the WAI-ARIA Authoring Practices.
+     * Each entry of `items` is `{ label, value, icon, href, warning, disabled, divider }`. `divider: true` draws a line
+     * above the item.
+     * @fires bx-select - When the user chooses an item. `detail.value` is the item's `value`, or its `label` when it has
+     * no value.
+     */
+    interface BxDropdownMenu {
+        /**
+          * The edge of the trigger that the menu lines up with: start or end.
+          * @default 'start'
+         */
+        "align"?: string;
+        /**
+          * Turns the menu off: it cannot be used and the keyboard skips it.
+          * @default false
+         */
+        "disabled"?: boolean;
+        /**
+          * Shows an icon in place of the label. The label stays as the accessible name.
+          * @default false
+         */
+        "iconOnly"?: boolean;
+        /**
+          * The entries to show, as a list.
+          * @default []
+         */
+        "items"?: DropdownMenuItem[];
+        /**
+          * The text of the button that opens the menu.
+          * @default 'Actions'
+         */
+        "label"?: string;
+        /**
+          * Whether the menu is open.
+          * @default false
+         */
+        "open"?: boolean;
+        /**
+          * The size of the button that opens the menu: sm, md, or lg.
+          * @default 'md'
+         */
+        "size"?: string;
+        /**
+          * The look of the button that opens the menu: primary, secondary, or tertiary.
+          * @default 'secondary'
+         */
+        "variant"?: string;
+    }
+    /**
      * An empty state tells the user why a list, table, or page has nothing to show and what to do next. The title is an
      * attribute. The text is the content between the tags. The buttons go in the `actions` slot.
      */
@@ -8541,6 +9380,39 @@ declare namespace LocalJSX {
         "ratio"?: string;
     }
     /**
+     * A list titled "On this page" that links to the sections of the page and marks the section in view.
+     * `items` is an array of `{ id, label, level }`. `id` is the id of the section heading. `level` is 2 (default) or 3.
+     * With `sticky`, the list stays at the top of its column. Put it in a column as tall as the content.
+     * @fires bx-section-change - The section in view changed. `detail.id` is the id of the section.
+     */
+    interface BxInPageNavigation {
+        /**
+          * The id of the section that is in view.
+          * @default ''
+         */
+        "current"?: string;
+        /**
+          * The text of the heading.
+          * @default 'On this page'
+         */
+        "heading"?: string;
+        /**
+          * The entries to show, as a list.
+          * @default []
+         */
+        "items"?: InPageItem[];
+        /**
+          * The accessible name of the navigation. When empty, the heading is used.
+          * @default ''
+         */
+        "label"?: string;
+        /**
+          * Keeps the list at the top of its column while the page scrolls.
+          * @default false
+         */
+        "sticky"?: boolean;
+    }
+    /**
      * Incident communication tells users about an incident from first notice to resolution: what is affected, what they
      * should do now, and when the next update comes. The title, the eyebrow, the stage word, the action text, and the
      * next update time are attributes. The `stage` attribute is `Investigating`, `Identified`, `Monitoring`, or
@@ -8786,6 +9658,39 @@ declare namespace LocalJSX {
         "period"?: string;
     }
     /**
+     * A control that lists languages by their own names and sets the language of the page. It sets `lang` on the `html`
+     * element and fires `bx-language-change`. It does not translate text.
+     * `languages` is an array of `{ code, label }`.
+     * @fires bx-language-change - The language changed. `detail.code` is the language code and `detail.label` is its name.
+     */
+    interface BxLanguageSelector {
+        /**
+          * Hides the label and draws a smaller select.
+          * @default false
+         */
+        "compact"?: boolean;
+        /**
+          * The text of the label.
+          * @default 'Language'
+         */
+        "label"?: string;
+        /**
+          * The languages offered, each with a code and its own name.
+          * @default structuredClone(DEFAULTS.languages)
+         */
+        "languages"?: Language[];
+        /**
+          * The key under which the choice is kept in the browser. An empty key keeps nothing.
+          * @default ''
+         */
+        "storageKey"?: string;
+        /**
+          * The code of the chosen language, such as en.
+          * @default ''
+         */
+        "value"?: string;
+    }
+    /**
      * A link goes to another place. The link text is the content between the tags. The tag sits inside a sentence like
      * a native link. An `external` link opens a new tab, shows the external-site icon, and names that in hidden text.
      * An `arrow` adds a trailing arrow. Without `href`, the native `a` is not a link, so set `href` on every link.
@@ -8929,6 +9834,60 @@ declare namespace LocalJSX {
           * @default 'cards'
          */
         "shape"?: string;
+    }
+    /**
+     * A button that opens a menu, with a leading icon. It follows the Menu Button pattern of the WAI-ARIA Authoring
+     * Practices and works like `bx-dropdown-menu`. Use it for the menu of a narrow header. Use `bx-dropdown-menu` for a group
+     * of actions on a page.
+     * Each entry of `items` is `{ label, value, icon, href, warning, disabled, divider }`.
+     * @fires bx-select - When the user chooses an item. `detail.value` is the item's `value`, or its `label`.
+     */
+    interface BxMenuButton {
+        /**
+          * The edge of the trigger that the menu lines up with: start or end.
+          * @default 'start'
+         */
+        "align"?: string;
+        /**
+          * Turns the menu off: it cannot be used and the keyboard skips it.
+          * @default false
+         */
+        "disabled"?: boolean;
+        /**
+          * Shows an icon in place of the label. The label stays as the accessible name.
+          * @default false
+         */
+        "iconOnly"?: boolean;
+        /**
+          * The entries to show, as a list.
+          * @default []
+         */
+        "items"?: DropdownMenuItem[];
+        /**
+          * The text of the button that opens the menu.
+          * @default 'Menu'
+         */
+        "label"?: string;
+        /**
+          * The icon before the label.
+          * @default 'menu'
+         */
+        "leadingIcon"?: IconName;
+        /**
+          * Whether the menu is open.
+          * @default false
+         */
+        "open"?: boolean;
+        /**
+          * The size of the button that opens the menu: sm, md, or lg.
+          * @default 'md'
+         */
+        "size"?: string;
+        /**
+          * The look of the button that opens the menu: primary, secondary, or tertiary.
+          * @default 'secondary'
+         */
+        "variant"?: string;
     }
     /**
      * A meter bar shows how much of a limit is used: a label, the figures in words, a bar, and, for a warning or an error,
@@ -9348,6 +10307,60 @@ declare namespace LocalJSX {
         "variant"?: string;
     }
     /**
+     * Controls that move between pages of a long list. With `href-template` the controls are links. Without it they are
+     * buttons, and the component fires `bx-page-change`.
+     * @fires bx-page-change - When the user selects a page in button mode. `detail.page` is the new page, starting at 1.
+     * @fires bx-page-size-change - When the user picks a page size. `detail.pageSize` is the new size and `detail.page`
+     * is the page that keeps the first visible item in view.
+     */
+    interface BxPagination {
+        /**
+          * The current page, kept inside 1 and the number of pages. Kept up to date by the component.
+          * @default 1
+         */
+        "current"?: number;
+        /**
+          * The address of a page, with {page} where the page number goes. With it the controls are links.
+         */
+        "hrefTemplate"?: string;
+        /**
+          * The accessible name of the navigation.
+          * @default 'Pagination'
+         */
+        "label"?: string;
+        /**
+          * The word for the items in the summary text, such as results.
+          * @default 'results'
+         */
+        "noun"?: string;
+        /**
+          * The current page, starting at 1.
+          * @default 1
+         */
+        "page"?: number;
+        /**
+          * The number of items on a page.
+         */
+        "pageSize"?: number;
+        /**
+          * The page sizes offered, as a list or as numbers separated by commas, such as "10, 20, 50".
+         */
+        "pageSizeOptions"?: string | number[];
+        /**
+          * The number of pages, kept up to date by the component.
+          * @default 1
+         */
+        "pages"?: number;
+        /**
+          * The number of items in the whole list. With a page size it sets the number of pages and the summary text.
+         */
+        "totalItems"?: number;
+        /**
+          * The number of pages. Used when the number of items is not set.
+         */
+        "totalPages"?: number;
+    }
+    /**
      * A single-line field for a password. It hides the typed characters, and a Show button reveals them.
      * @fires input - Native input event, on each change to the text.
      * @fires change - When the user commits a change.
@@ -9459,6 +10472,58 @@ declare namespace LocalJSX {
           * @default 'Open'
          */
         "triggerLabel"?: string;
+    }
+    /**
+     * A previous and next pager moves along a sequence of pages. The titles of the target pages are attributes. A side
+     * with no title is not drawn.
+     */
+    interface BxPreviousAndNextPager {
+        /**
+          * The accessible name of the pager.
+          * @default 'Previous and next pages'
+         */
+        "label"?: string;
+        /**
+          * The title of the next page. With no title the next link is not drawn.
+          * @default ''
+         */
+        "next"?: string;
+        /**
+          * The address of the link to the next page.
+          * @default '#'
+         */
+        "nextHref"?: string;
+        /**
+          * The title of the previous page. With no title the previous link is not drawn.
+          * @default ''
+         */
+        "previous"?: string;
+        /**
+          * The address of the link to the previous page.
+          * @default '#'
+         */
+        "previousHref"?: string;
+    }
+    /**
+     * The main sections of an application. It is a horizontal row at the wide range and a vertical list below it. It
+     * responds to the width of the nearest container, so inside an app header it follows the header.
+     */
+    interface BxPrimaryNavigation {
+        /**
+          * The entries to show, as a list.
+          * @default []
+         */
+        "items"?: PrimaryNavigationItem[];
+        /**
+          * The accessible name of the navigation.
+          * @default 'Primary'
+         */
+        "label"?: string;
+        /**
+          * The look of the navigation: default or on-brand.
+          * @default 'default'
+         */
+        "variant"?: string;
     }
     /**
      * A process list shows the steps of a procedure in order. Each step is a `bx-process-list-step` between the tags, with
@@ -10099,6 +11164,39 @@ declare namespace LocalJSX {
         "striped"?: boolean;
     }
     /**
+     * The links for the pages of one section of an application. At the wide range it is a list of fixed width, or a rail
+     * of icons when `collapsed` is set. Below the wide range it is one button, "In this section", that opens the list.
+     * It responds to the width of the nearest container, so place it in a layout where that container spans the page.
+     * @fires bx-toggle - When a group or the narrow list opens or closes. The detail holds `open` and, for a group, `label`.
+     */
+    interface BxSideNavigation {
+        /**
+          * Draws a rail of icons in place of the list of fixed width.
+          * @default false
+         */
+        "collapsed"?: boolean;
+        /**
+          * The entries to show, as a list.
+          * @default []
+         */
+        "items"?: SideNavigationItem[];
+        /**
+          * The accessible name of the navigation.
+          * @default 'Section'
+         */
+        "label"?: string;
+        /**
+          * Whether the list is open in the narrow range.
+          * @default false
+         */
+        "open"?: boolean;
+        /**
+          * The text of the button that opens the list in the narrow range.
+          * @default 'In this section'
+         */
+        "toggleLabel"?: string;
+    }
+    /**
      * Shows gray placeholder shapes while `loading` is set, then the slotted content. Put your own shapes in the
      * `skeleton` slot, or pick a built-in layout with `preset`.
      */
@@ -10471,6 +11569,54 @@ declare namespace LocalJSX {
         "status"?: string;
     }
     /**
+     * A stepper shows the steps of a process and where the user is. Each step is a `bx-stepper-step` between the tags. The
+     * `current` attribute is the position of the current step: the steps before it are completed and the steps after it
+     * have not started. A completed step with an `href` is a link back to it, unless `no-links` is set.
+     */
+    interface BxStepper {
+        /**
+          * The position of the current step, counted from 1.
+          * @default 1
+         */
+        "current"?: number;
+        /**
+          * The position of the step that has errors, counted from 1. 0 means no step has errors.
+          * @default 0
+         */
+        "errorStep"?: number;
+        /**
+          * The accessible name of the stepper.
+          * @default 'Progress'
+         */
+        "label"?: string;
+        /**
+          * Leaves out the links of the completed steps.
+          * @default false
+         */
+        "noLinks"?: boolean;
+        /**
+          * Set this array of { label, href } instead of the child tags.
+          * @default []
+         */
+        "steps"?: StepperStep[];
+        /**
+          * Draws the steps one under the other.
+          * @default false
+         */
+        "vertical"?: boolean;
+    }
+    /**
+     * One step of a stepper. The text between the tags is the name of the step. The `href` attribute makes the step a link
+     * when it is completed or has errors. The stepper draws it, so this tag shows nothing by itself.
+     */
+    interface BxStepperStep {
+        /**
+          * The address the link opens.
+          * @default ''
+         */
+        "href"?: string;
+    }
+    /**
      * A success callout confirms that an action has completed. The title is an attribute. The message is the content between the tags.
      */
     interface BxSuccessCallout {
@@ -10683,6 +11829,50 @@ declare namespace LocalJSX {
           * @default ''
          */
         "totalsLabel"?: string;
+    }
+    /**
+     * A set of tabs that switch between panels of related content. Put one `bx-tabs-panel` for each tab inside it.
+     * @fires bx-tab-change - When the user selects a tab. `detail.index` is the zero-based index of the new tab.
+     */
+    interface BxTabs {
+        /**
+          * The accessible name of the list of tabs.
+         */
+        "label"?: string;
+        /**
+          * The position of the selected tab, counted from 0.
+          * @default 0
+         */
+        "selected"?: number;
+        /**
+          * The look of the tabs and their panels: default or contained.
+          * @default 'default'
+         */
+        "variant"?: string;
+    }
+    /**
+     * One panel of a `bx-tabs`. Its `label` names the tab that shows it. The panel is the tab panel in the
+     * accessibility tree, named by its label.
+     */
+    interface BxTabsPanel {
+        /**
+          * A count after the label of the tab.
+         */
+        "badge"?: string;
+        /**
+          * Turns the tab off: it cannot be used and the keyboard skips it.
+          * @default false
+         */
+        "disabled"?: boolean;
+        /**
+          * The text of the tab that shows the panel.
+         */
+        "label"?: string;
+        /**
+          * The look of the panel: default or contained.
+          * @default 'default'
+         */
+        "variant"?: string;
     }
     /**
      * A task list shows the tasks of one piece of work in numbered sections, with a status for each task, a count of the
@@ -10908,6 +12098,34 @@ declare namespace LocalJSX {
         "spellcheck"?: string;
         /**
           * The current value, sent with the form under the name.
+          * @default ''
+         */
+        "value"?: string;
+    }
+    /**
+     * A group of 3 choices that sets the page theme: light, dark, or the setting of the device. It sets `data-theme` on
+     * the `html` element (and removes it for "System") and saves the choice in `localStorage`.
+     * @fires bx-theme-change - The theme changed. `detail.value` is `light`, `dark`, or `system`. `detail.resolved` is
+     * `light` or `dark`, the theme in effect.
+     */
+    interface BxThemeToggle {
+        /**
+          * Hides the legend and draws the options closer together.
+          * @default false
+         */
+        "compact"?: boolean;
+        /**
+          * The text of the legend.
+          * @default 'Theme'
+         */
+        "label"?: string;
+        /**
+          * The key under which the choice is kept in the browser.
+          * @default 'bx-theme'
+         */
+        "storageKey"?: string;
+        /**
+          * The chosen theme: light, dark, or system.
           * @default ''
          */
         "value"?: string;
@@ -11190,10 +12408,20 @@ declare namespace LocalJSX {
         "heading": string;
         "open": boolean;
     }
+    interface BxBackLinkAttributes {
+        "parent": string;
+        "href": string;
+    }
     interface BxBlockQuoteAttributes {
         "name": string;
         "detail": string;
         "sourceLabel": string;
+    }
+    interface BxBreadcrumbAttributes {
+        "label": string;
+    }
+    interface BxBreadcrumbItemAttributes {
+        "href": string;
     }
     interface BxButtonAttributes {
         "variant": ButtonVariant;
@@ -11361,6 +12589,10 @@ declare namespace LocalJSX {
         "phone": string;
         "hours": string;
     }
+    interface BxContextMenuAttributes {
+        "label": string;
+        "open": boolean;
+    }
     interface BxCopyToClipboardAttributes {
         "value": string;
         "target": string;
@@ -11485,6 +12717,15 @@ declare namespace LocalJSX {
         "filter": string;
         "fixedFilter": boolean;
     }
+    interface BxDropdownMenuAttributes {
+        "label": string;
+        "variant": string;
+        "size": string;
+        "align": string;
+        "iconOnly": boolean;
+        "disabled": boolean;
+        "open": boolean;
+    }
     interface BxEmptyStateAttributes {
         "heading": string;
         "headingLevel": number;
@@ -11608,6 +12849,12 @@ declare namespace LocalJSX {
         "framed": boolean;
         "caption": string;
     }
+    interface BxInPageNavigationAttributes {
+        "heading": string;
+        "label": string;
+        "sticky": boolean;
+        "current": string;
+    }
     interface BxIncidentCommunicationAttributes {
         "heading": string;
         "headingLevel": number;
@@ -11657,6 +12904,12 @@ declare namespace LocalJSX {
     interface BxKpiStripAttributes {
         "period": string;
     }
+    interface BxLanguageSelectorAttributes {
+        "value": string;
+        "label": string;
+        "compact": boolean;
+        "storageKey": string;
+    }
     interface BxLinkAttributes {
         "href": string;
         "variant": string;
@@ -11686,6 +12939,16 @@ declare namespace LocalJSX {
         "shape": string;
         "loading": boolean;
         "label": string;
+    }
+    interface BxMenuButtonAttributes {
+        "variant": string;
+        "size": string;
+        "align": string;
+        "iconOnly": boolean;
+        "disabled": boolean;
+        "open": boolean;
+        "label": string;
+        "leadingIcon": IconName;
     }
     interface BxMeterBarAttributes {
         "label": string;
@@ -11767,6 +13030,18 @@ declare namespace LocalJSX {
         "variant": string;
         "nested": boolean;
     }
+    interface BxPaginationAttributes {
+        "page": number;
+        "totalPages": number;
+        "totalItems": number;
+        "pageSize": number;
+        "pageSizeOptions": string | number[];
+        "hrefTemplate": string;
+        "label": string;
+        "noun": string;
+        "pages": number;
+        "current": number;
+    }
     interface BxPasswordInputAttributes {
         "label": string;
         "hint": string;
@@ -11789,6 +13064,17 @@ declare namespace LocalJSX {
         "placement": string;
         "closable": boolean;
         "triggerLabel": string;
+    }
+    interface BxPreviousAndNextPagerAttributes {
+        "previous": string;
+        "next": string;
+        "previousHref": string;
+        "nextHref": string;
+        "label": string;
+    }
+    interface BxPrimaryNavigationAttributes {
+        "label": string;
+        "variant": string;
     }
     interface BxProcessListAttributes {
         "compact": boolean;
@@ -11912,6 +13198,12 @@ declare namespace LocalJSX {
         "selectable": boolean;
         "itemName": string;
     }
+    interface BxSideNavigationAttributes {
+        "label": string;
+        "toggleLabel": string;
+        "collapsed": boolean;
+        "open": boolean;
+    }
     interface BxSkeletonLoaderAttributes {
         "loading": boolean;
         "preset": string;
@@ -11991,6 +13283,16 @@ declare namespace LocalJSX {
         "label": string;
         "detail": string;
     }
+    interface BxStepperAttributes {
+        "label": string;
+        "current": number;
+        "errorStep": number;
+        "vertical": boolean;
+        "noLinks": boolean;
+    }
+    interface BxStepperStepAttributes {
+        "href": string;
+    }
     interface BxSuccessCalloutAttributes {
         "heading": string;
     }
@@ -12029,6 +13331,17 @@ declare namespace LocalJSX {
         "totalsLabel": string;
         "subtotal": boolean;
         "skeletonRows": number;
+    }
+    interface BxTabsAttributes {
+        "selected": number;
+        "variant": string;
+        "label": string;
+    }
+    interface BxTabsPanelAttributes {
+        "label": string;
+        "badge": string;
+        "disabled": boolean;
+        "variant": string;
     }
     interface BxTaskListAttributes {
         "headingLevel": number;
@@ -12076,6 +13389,12 @@ declare namespace LocalJSX {
         "autocomplete": string;
         "spellcheck": string;
         "readonly": boolean;
+    }
+    interface BxThemeToggleAttributes {
+        "value": string;
+        "label": string;
+        "compact": boolean;
+        "storageKey": string;
     }
     interface BxTimePickerAttributes {
         "label": string;
@@ -12133,7 +13452,10 @@ declare namespace LocalJSX {
     interface IntrinsicElements {
         "bx-accordion": Omit<BxAccordion, keyof BxAccordionAttributes> & { [K in keyof BxAccordion & keyof BxAccordionAttributes]?: BxAccordion[K] } & { [K in keyof BxAccordion & keyof BxAccordionAttributes as `attr:${K}`]?: BxAccordionAttributes[K] } & { [K in keyof BxAccordion & keyof BxAccordionAttributes as `prop:${K}`]?: BxAccordion[K] };
         "bx-accordion-item": Omit<BxAccordionItem, keyof BxAccordionItemAttributes> & { [K in keyof BxAccordionItem & keyof BxAccordionItemAttributes]?: BxAccordionItem[K] } & { [K in keyof BxAccordionItem & keyof BxAccordionItemAttributes as `attr:${K}`]?: BxAccordionItemAttributes[K] } & { [K in keyof BxAccordionItem & keyof BxAccordionItemAttributes as `prop:${K}`]?: BxAccordionItem[K] };
+        "bx-back-link": Omit<BxBackLink, keyof BxBackLinkAttributes> & { [K in keyof BxBackLink & keyof BxBackLinkAttributes]?: BxBackLink[K] } & { [K in keyof BxBackLink & keyof BxBackLinkAttributes as `attr:${K}`]?: BxBackLinkAttributes[K] } & { [K in keyof BxBackLink & keyof BxBackLinkAttributes as `prop:${K}`]?: BxBackLink[K] };
         "bx-block-quote": Omit<BxBlockQuote, keyof BxBlockQuoteAttributes> & { [K in keyof BxBlockQuote & keyof BxBlockQuoteAttributes]?: BxBlockQuote[K] } & { [K in keyof BxBlockQuote & keyof BxBlockQuoteAttributes as `attr:${K}`]?: BxBlockQuoteAttributes[K] } & { [K in keyof BxBlockQuote & keyof BxBlockQuoteAttributes as `prop:${K}`]?: BxBlockQuote[K] };
+        "bx-breadcrumb": Omit<BxBreadcrumb, keyof BxBreadcrumbAttributes> & { [K in keyof BxBreadcrumb & keyof BxBreadcrumbAttributes]?: BxBreadcrumb[K] } & { [K in keyof BxBreadcrumb & keyof BxBreadcrumbAttributes as `attr:${K}`]?: BxBreadcrumbAttributes[K] } & { [K in keyof BxBreadcrumb & keyof BxBreadcrumbAttributes as `prop:${K}`]?: BxBreadcrumb[K] };
+        "bx-breadcrumb-item": Omit<BxBreadcrumbItem, keyof BxBreadcrumbItemAttributes> & { [K in keyof BxBreadcrumbItem & keyof BxBreadcrumbItemAttributes]?: BxBreadcrumbItem[K] } & { [K in keyof BxBreadcrumbItem & keyof BxBreadcrumbItemAttributes as `attr:${K}`]?: BxBreadcrumbItemAttributes[K] } & { [K in keyof BxBreadcrumbItem & keyof BxBreadcrumbItemAttributes as `prop:${K}`]?: BxBreadcrumbItem[K] };
         "bx-button": Omit<BxButton, keyof BxButtonAttributes> & { [K in keyof BxButton & keyof BxButtonAttributes]?: BxButton[K] } & { [K in keyof BxButton & keyof BxButtonAttributes as `attr:${K}`]?: BxButtonAttributes[K] } & { [K in keyof BxButton & keyof BxButtonAttributes as `prop:${K}`]?: BxButton[K] };
         "bx-button-group": Omit<BxButtonGroup, keyof BxButtonGroupAttributes> & { [K in keyof BxButtonGroup & keyof BxButtonGroupAttributes]?: BxButtonGroup[K] } & { [K in keyof BxButtonGroup & keyof BxButtonGroupAttributes as `attr:${K}`]?: BxButtonGroupAttributes[K] } & { [K in keyof BxButtonGroup & keyof BxButtonGroupAttributes as `prop:${K}`]?: BxButtonGroup[K] };
         "bx-calendar": Omit<BxCalendar, keyof BxCalendarAttributes> & { [K in keyof BxCalendar & keyof BxCalendarAttributes]?: BxCalendar[K] } & { [K in keyof BxCalendar & keyof BxCalendarAttributes as `attr:${K}`]?: BxCalendarAttributes[K] } & { [K in keyof BxCalendar & keyof BxCalendarAttributes as `prop:${K}`]?: BxCalendar[K] };
@@ -12151,6 +13473,7 @@ declare namespace LocalJSX {
         "bx-confidence-indicator": Omit<BxConfidenceIndicator, keyof BxConfidenceIndicatorAttributes> & { [K in keyof BxConfidenceIndicator & keyof BxConfidenceIndicatorAttributes]?: BxConfidenceIndicator[K] } & { [K in keyof BxConfidenceIndicator & keyof BxConfidenceIndicatorAttributes as `attr:${K}`]?: BxConfidenceIndicatorAttributes[K] } & { [K in keyof BxConfidenceIndicator & keyof BxConfidenceIndicatorAttributes as `prop:${K}`]?: BxConfidenceIndicator[K] };
         "bx-confirmation-dialog": Omit<BxConfirmationDialog, keyof BxConfirmationDialogAttributes> & { [K in keyof BxConfirmationDialog & keyof BxConfirmationDialogAttributes]?: BxConfirmationDialog[K] } & { [K in keyof BxConfirmationDialog & keyof BxConfirmationDialogAttributes as `attr:${K}`]?: BxConfirmationDialogAttributes[K] } & { [K in keyof BxConfirmationDialog & keyof BxConfirmationDialogAttributes as `prop:${K}`]?: BxConfirmationDialog[K] };
         "bx-contact-card": Omit<BxContactCard, keyof BxContactCardAttributes> & { [K in keyof BxContactCard & keyof BxContactCardAttributes]?: BxContactCard[K] } & { [K in keyof BxContactCard & keyof BxContactCardAttributes as `attr:${K}`]?: BxContactCardAttributes[K] } & { [K in keyof BxContactCard & keyof BxContactCardAttributes as `prop:${K}`]?: BxContactCard[K] };
+        "bx-context-menu": Omit<BxContextMenu, keyof BxContextMenuAttributes> & { [K in keyof BxContextMenu & keyof BxContextMenuAttributes]?: BxContextMenu[K] } & { [K in keyof BxContextMenu & keyof BxContextMenuAttributes as `attr:${K}`]?: BxContextMenuAttributes[K] } & { [K in keyof BxContextMenu & keyof BxContextMenuAttributes as `prop:${K}`]?: BxContextMenu[K] };
         "bx-copy-to-clipboard": Omit<BxCopyToClipboard, keyof BxCopyToClipboardAttributes> & { [K in keyof BxCopyToClipboard & keyof BxCopyToClipboardAttributes]?: BxCopyToClipboard[K] } & { [K in keyof BxCopyToClipboard & keyof BxCopyToClipboardAttributes as `attr:${K}`]?: BxCopyToClipboardAttributes[K] } & { [K in keyof BxCopyToClipboard & keyof BxCopyToClipboardAttributes as `prop:${K}`]?: BxCopyToClipboard[K] };
         "bx-count-pill": Omit<BxCountPill, keyof BxCountPillAttributes> & { [K in keyof BxCountPill & keyof BxCountPillAttributes]?: BxCountPill[K] } & { [K in keyof BxCountPill & keyof BxCountPillAttributes as `attr:${K}`]?: BxCountPillAttributes[K] } & { [K in keyof BxCountPill & keyof BxCountPillAttributes as `prop:${K}`]?: BxCountPill[K] };
         "bx-data-table": Omit<BxDataTable, keyof BxDataTableAttributes> & { [K in keyof BxDataTable & keyof BxDataTableAttributes]?: BxDataTable[K] } & { [K in keyof BxDataTable & keyof BxDataTableAttributes as `attr:${K}`]?: BxDataTableAttributes[K] } & { [K in keyof BxDataTable & keyof BxDataTableAttributes as `prop:${K}`]?: BxDataTable[K] };
@@ -12162,6 +13485,7 @@ declare namespace LocalJSX {
         "bx-draft-marker": Omit<BxDraftMarker, keyof BxDraftMarkerAttributes> & { [K in keyof BxDraftMarker & keyof BxDraftMarkerAttributes]?: BxDraftMarker[K] } & { [K in keyof BxDraftMarker & keyof BxDraftMarkerAttributes as `attr:${K}`]?: BxDraftMarkerAttributes[K] } & { [K in keyof BxDraftMarker & keyof BxDraftMarkerAttributes as `prop:${K}`]?: BxDraftMarker[K] };
         "bx-drawer": Omit<BxDrawer, keyof BxDrawerAttributes> & { [K in keyof BxDrawer & keyof BxDrawerAttributes]?: BxDrawer[K] } & { [K in keyof BxDrawer & keyof BxDrawerAttributes as `attr:${K}`]?: BxDrawerAttributes[K] } & { [K in keyof BxDrawer & keyof BxDrawerAttributes as `prop:${K}`]?: BxDrawer[K] };
         "bx-drill-down": Omit<BxDrillDown, keyof BxDrillDownAttributes> & { [K in keyof BxDrillDown & keyof BxDrillDownAttributes]?: BxDrillDown[K] } & { [K in keyof BxDrillDown & keyof BxDrillDownAttributes as `attr:${K}`]?: BxDrillDownAttributes[K] } & { [K in keyof BxDrillDown & keyof BxDrillDownAttributes as `prop:${K}`]?: BxDrillDown[K] };
+        "bx-dropdown-menu": Omit<BxDropdownMenu, keyof BxDropdownMenuAttributes> & { [K in keyof BxDropdownMenu & keyof BxDropdownMenuAttributes]?: BxDropdownMenu[K] } & { [K in keyof BxDropdownMenu & keyof BxDropdownMenuAttributes as `attr:${K}`]?: BxDropdownMenuAttributes[K] } & { [K in keyof BxDropdownMenu & keyof BxDropdownMenuAttributes as `prop:${K}`]?: BxDropdownMenu[K] };
         "bx-empty-state": Omit<BxEmptyState, keyof BxEmptyStateAttributes> & { [K in keyof BxEmptyState & keyof BxEmptyStateAttributes]?: BxEmptyState[K] } & { [K in keyof BxEmptyState & keyof BxEmptyStateAttributes as `attr:${K}`]?: BxEmptyStateAttributes[K] } & { [K in keyof BxEmptyState & keyof BxEmptyStateAttributes as `prop:${K}`]?: BxEmptyState[K] };
         "bx-error-callout": Omit<BxErrorCallout, keyof BxErrorCalloutAttributes> & { [K in keyof BxErrorCallout & keyof BxErrorCalloutAttributes]?: BxErrorCallout[K] } & { [K in keyof BxErrorCallout & keyof BxErrorCalloutAttributes as `attr:${K}`]?: BxErrorCalloutAttributes[K] } & { [K in keyof BxErrorCallout & keyof BxErrorCalloutAttributes as `prop:${K}`]?: BxErrorCallout[K] };
         "bx-error-state": Omit<BxErrorState, keyof BxErrorStateAttributes> & { [K in keyof BxErrorState & keyof BxErrorStateAttributes]?: BxErrorState[K] } & { [K in keyof BxErrorState & keyof BxErrorStateAttributes as `attr:${K}`]?: BxErrorStateAttributes[K] } & { [K in keyof BxErrorState & keyof BxErrorStateAttributes as `prop:${K}`]?: BxErrorState[K] };
@@ -12180,6 +13504,7 @@ declare namespace LocalJSX {
         "bx-freshness-timestamp": Omit<BxFreshnessTimestamp, keyof BxFreshnessTimestampAttributes> & { [K in keyof BxFreshnessTimestamp & keyof BxFreshnessTimestampAttributes]?: BxFreshnessTimestamp[K] } & { [K in keyof BxFreshnessTimestamp & keyof BxFreshnessTimestampAttributes as `attr:${K}`]?: BxFreshnessTimestampAttributes[K] } & { [K in keyof BxFreshnessTimestamp & keyof BxFreshnessTimestampAttributes as `prop:${K}`]?: BxFreshnessTimestamp[K] };
         "bx-icon-button": Omit<BxIconButton, keyof BxIconButtonAttributes> & { [K in keyof BxIconButton & keyof BxIconButtonAttributes]?: BxIconButton[K] } & { [K in keyof BxIconButton & keyof BxIconButtonAttributes as `attr:${K}`]?: BxIconButtonAttributes[K] } & { [K in keyof BxIconButton & keyof BxIconButtonAttributes as `prop:${K}`]?: BxIconButton[K] };
         "bx-image": Omit<BxImage, keyof BxImageAttributes> & { [K in keyof BxImage & keyof BxImageAttributes]?: BxImage[K] } & { [K in keyof BxImage & keyof BxImageAttributes as `attr:${K}`]?: BxImageAttributes[K] } & { [K in keyof BxImage & keyof BxImageAttributes as `prop:${K}`]?: BxImage[K] };
+        "bx-in-page-navigation": Omit<BxInPageNavigation, keyof BxInPageNavigationAttributes> & { [K in keyof BxInPageNavigation & keyof BxInPageNavigationAttributes]?: BxInPageNavigation[K] } & { [K in keyof BxInPageNavigation & keyof BxInPageNavigationAttributes as `attr:${K}`]?: BxInPageNavigationAttributes[K] } & { [K in keyof BxInPageNavigation & keyof BxInPageNavigationAttributes as `prop:${K}`]?: BxInPageNavigation[K] };
         "bx-incident-communication": Omit<BxIncidentCommunication, keyof BxIncidentCommunicationAttributes> & { [K in keyof BxIncidentCommunication & keyof BxIncidentCommunicationAttributes]?: BxIncidentCommunication[K] } & { [K in keyof BxIncidentCommunication & keyof BxIncidentCommunicationAttributes as `attr:${K}`]?: BxIncidentCommunicationAttributes[K] } & { [K in keyof BxIncidentCommunication & keyof BxIncidentCommunicationAttributes as `prop:${K}`]?: BxIncidentCommunication[K] };
         "bx-inline-edit": Omit<BxInlineEdit, keyof BxInlineEditAttributes> & { [K in keyof BxInlineEdit & keyof BxInlineEditAttributes]?: BxInlineEdit[K] } & { [K in keyof BxInlineEdit & keyof BxInlineEditAttributes as `attr:${K}`]?: BxInlineEditAttributes[K] } & { [K in keyof BxInlineEdit & keyof BxInlineEditAttributes as `prop:${K}`]?: BxInlineEdit[K] };
         "bx-inline-message": Omit<BxInlineMessage, keyof BxInlineMessageAttributes> & { [K in keyof BxInlineMessage & keyof BxInlineMessageAttributes]?: BxInlineMessage[K] } & { [K in keyof BxInlineMessage & keyof BxInlineMessageAttributes as `attr:${K}`]?: BxInlineMessageAttributes[K] } & { [K in keyof BxInlineMessage & keyof BxInlineMessageAttributes as `prop:${K}`]?: BxInlineMessage[K] };
@@ -12188,12 +13513,14 @@ declare namespace LocalJSX {
         "bx-key-value-list": Omit<BxKeyValueList, keyof BxKeyValueListAttributes> & { [K in keyof BxKeyValueList & keyof BxKeyValueListAttributes]?: BxKeyValueList[K] } & { [K in keyof BxKeyValueList & keyof BxKeyValueListAttributes as `attr:${K}`]?: BxKeyValueListAttributes[K] } & { [K in keyof BxKeyValueList & keyof BxKeyValueListAttributes as `prop:${K}`]?: BxKeyValueList[K] };
         "bx-key-value-list-row": Omit<BxKeyValueListRow, keyof BxKeyValueListRowAttributes> & { [K in keyof BxKeyValueListRow & keyof BxKeyValueListRowAttributes]?: BxKeyValueListRow[K] } & { [K in keyof BxKeyValueListRow & keyof BxKeyValueListRowAttributes as `attr:${K}`]?: BxKeyValueListRowAttributes[K] } & { [K in keyof BxKeyValueListRow & keyof BxKeyValueListRowAttributes as `prop:${K}`]?: BxKeyValueListRow[K] };
         "bx-kpi-strip": Omit<BxKpiStrip, keyof BxKpiStripAttributes> & { [K in keyof BxKpiStrip & keyof BxKpiStripAttributes]?: BxKpiStrip[K] } & { [K in keyof BxKpiStrip & keyof BxKpiStripAttributes as `attr:${K}`]?: BxKpiStripAttributes[K] } & { [K in keyof BxKpiStrip & keyof BxKpiStripAttributes as `prop:${K}`]?: BxKpiStrip[K] };
+        "bx-language-selector": Omit<BxLanguageSelector, keyof BxLanguageSelectorAttributes> & { [K in keyof BxLanguageSelector & keyof BxLanguageSelectorAttributes]?: BxLanguageSelector[K] } & { [K in keyof BxLanguageSelector & keyof BxLanguageSelectorAttributes as `attr:${K}`]?: BxLanguageSelectorAttributes[K] } & { [K in keyof BxLanguageSelector & keyof BxLanguageSelectorAttributes as `prop:${K}`]?: BxLanguageSelector[K] };
         "bx-link": Omit<BxLink, keyof BxLinkAttributes> & { [K in keyof BxLink & keyof BxLinkAttributes]?: BxLink[K] } & { [K in keyof BxLink & keyof BxLinkAttributes as `attr:${K}`]?: BxLinkAttributes[K] } & { [K in keyof BxLink & keyof BxLinkAttributes as `prop:${K}`]?: BxLink[K] };
         "bx-link-card": Omit<BxLinkCard, keyof BxLinkCardAttributes> & { [K in keyof BxLinkCard & keyof BxLinkCardAttributes]?: BxLinkCard[K] } & { [K in keyof BxLinkCard & keyof BxLinkCardAttributes as `attr:${K}`]?: BxLinkCardAttributes[K] } & { [K in keyof BxLinkCard & keyof BxLinkCardAttributes as `prop:${K}`]?: BxLinkCard[K] };
         "bx-link-list": Omit<BxLinkList, keyof BxLinkListAttributes> & { [K in keyof BxLinkList & keyof BxLinkListAttributes]?: BxLinkList[K] } & { [K in keyof BxLinkList & keyof BxLinkListAttributes as `attr:${K}`]?: BxLinkListAttributes[K] } & { [K in keyof BxLinkList & keyof BxLinkListAttributes as `prop:${K}`]?: BxLinkList[K] };
         "bx-link-list-item": Omit<BxLinkListItem, keyof BxLinkListItemAttributes> & { [K in keyof BxLinkListItem & keyof BxLinkListItemAttributes]?: BxLinkListItem[K] } & { [K in keyof BxLinkListItem & keyof BxLinkListItemAttributes as `attr:${K}`]?: BxLinkListItemAttributes[K] } & { [K in keyof BxLinkListItem & keyof BxLinkListItemAttributes as `prop:${K}`]?: BxLinkListItem[K] };
         "bx-live-region-announcer": BxLiveRegionAnnouncer;
         "bx-loading-state": Omit<BxLoadingState, keyof BxLoadingStateAttributes> & { [K in keyof BxLoadingState & keyof BxLoadingStateAttributes]?: BxLoadingState[K] } & { [K in keyof BxLoadingState & keyof BxLoadingStateAttributes as `attr:${K}`]?: BxLoadingStateAttributes[K] } & { [K in keyof BxLoadingState & keyof BxLoadingStateAttributes as `prop:${K}`]?: BxLoadingState[K] };
+        "bx-menu-button": Omit<BxMenuButton, keyof BxMenuButtonAttributes> & { [K in keyof BxMenuButton & keyof BxMenuButtonAttributes]?: BxMenuButton[K] } & { [K in keyof BxMenuButton & keyof BxMenuButtonAttributes as `attr:${K}`]?: BxMenuButtonAttributes[K] } & { [K in keyof BxMenuButton & keyof BxMenuButtonAttributes as `prop:${K}`]?: BxMenuButton[K] };
         "bx-meter-bar": Omit<BxMeterBar, keyof BxMeterBarAttributes> & { [K in keyof BxMeterBar & keyof BxMeterBarAttributes]?: BxMeterBar[K] } & { [K in keyof BxMeterBar & keyof BxMeterBarAttributes as `attr:${K}`]?: BxMeterBarAttributes[K] } & { [K in keyof BxMeterBar & keyof BxMeterBarAttributes as `prop:${K}`]?: BxMeterBar[K] };
         "bx-metric-card": Omit<BxMetricCard, keyof BxMetricCardAttributes> & { [K in keyof BxMetricCard & keyof BxMetricCardAttributes]?: BxMetricCard[K] } & { [K in keyof BxMetricCard & keyof BxMetricCardAttributes as `attr:${K}`]?: BxMetricCardAttributes[K] } & { [K in keyof BxMetricCard & keyof BxMetricCardAttributes as `prop:${K}`]?: BxMetricCard[K] };
         "bx-modal-dialog": Omit<BxModalDialog, keyof BxModalDialogAttributes> & { [K in keyof BxModalDialog & keyof BxModalDialogAttributes]?: BxModalDialog[K] } & { [K in keyof BxModalDialog & keyof BxModalDialogAttributes as `attr:${K}`]?: BxModalDialogAttributes[K] } & { [K in keyof BxModalDialog & keyof BxModalDialogAttributes as `prop:${K}`]?: BxModalDialog[K] };
@@ -12202,8 +13529,11 @@ declare namespace LocalJSX {
         "bx-number-input": Omit<BxNumberInput, keyof BxNumberInputAttributes> & { [K in keyof BxNumberInput & keyof BxNumberInputAttributes]?: BxNumberInput[K] } & { [K in keyof BxNumberInput & keyof BxNumberInputAttributes as `attr:${K}`]?: BxNumberInputAttributes[K] } & { [K in keyof BxNumberInput & keyof BxNumberInputAttributes as `prop:${K}`]?: BxNumberInput[K] };
         "bx-onboarding-tour": Omit<BxOnboardingTour, keyof BxOnboardingTourAttributes> & { [K in keyof BxOnboardingTour & keyof BxOnboardingTourAttributes]?: BxOnboardingTour[K] } & { [K in keyof BxOnboardingTour & keyof BxOnboardingTourAttributes as `attr:${K}`]?: BxOnboardingTourAttributes[K] } & { [K in keyof BxOnboardingTour & keyof BxOnboardingTourAttributes as `prop:${K}`]?: BxOnboardingTour[K] };
         "bx-ordered-list": Omit<BxOrderedList, keyof BxOrderedListAttributes> & { [K in keyof BxOrderedList & keyof BxOrderedListAttributes]?: BxOrderedList[K] } & { [K in keyof BxOrderedList & keyof BxOrderedListAttributes as `attr:${K}`]?: BxOrderedListAttributes[K] } & { [K in keyof BxOrderedList & keyof BxOrderedListAttributes as `prop:${K}`]?: BxOrderedList[K] };
+        "bx-pagination": Omit<BxPagination, keyof BxPaginationAttributes> & { [K in keyof BxPagination & keyof BxPaginationAttributes]?: BxPagination[K] } & { [K in keyof BxPagination & keyof BxPaginationAttributes as `attr:${K}`]?: BxPaginationAttributes[K] } & { [K in keyof BxPagination & keyof BxPaginationAttributes as `prop:${K}`]?: BxPagination[K] };
         "bx-password-input": Omit<BxPasswordInput, keyof BxPasswordInputAttributes> & { [K in keyof BxPasswordInput & keyof BxPasswordInputAttributes]?: BxPasswordInput[K] } & { [K in keyof BxPasswordInput & keyof BxPasswordInputAttributes as `attr:${K}`]?: BxPasswordInputAttributes[K] } & { [K in keyof BxPasswordInput & keyof BxPasswordInputAttributes as `prop:${K}`]?: BxPasswordInput[K] };
         "bx-popover": Omit<BxPopover, keyof BxPopoverAttributes> & { [K in keyof BxPopover & keyof BxPopoverAttributes]?: BxPopover[K] } & { [K in keyof BxPopover & keyof BxPopoverAttributes as `attr:${K}`]?: BxPopoverAttributes[K] } & { [K in keyof BxPopover & keyof BxPopoverAttributes as `prop:${K}`]?: BxPopover[K] };
+        "bx-previous-and-next-pager": Omit<BxPreviousAndNextPager, keyof BxPreviousAndNextPagerAttributes> & { [K in keyof BxPreviousAndNextPager & keyof BxPreviousAndNextPagerAttributes]?: BxPreviousAndNextPager[K] } & { [K in keyof BxPreviousAndNextPager & keyof BxPreviousAndNextPagerAttributes as `attr:${K}`]?: BxPreviousAndNextPagerAttributes[K] } & { [K in keyof BxPreviousAndNextPager & keyof BxPreviousAndNextPagerAttributes as `prop:${K}`]?: BxPreviousAndNextPager[K] };
+        "bx-primary-navigation": Omit<BxPrimaryNavigation, keyof BxPrimaryNavigationAttributes> & { [K in keyof BxPrimaryNavigation & keyof BxPrimaryNavigationAttributes]?: BxPrimaryNavigation[K] } & { [K in keyof BxPrimaryNavigation & keyof BxPrimaryNavigationAttributes as `attr:${K}`]?: BxPrimaryNavigationAttributes[K] } & { [K in keyof BxPrimaryNavigation & keyof BxPrimaryNavigationAttributes as `prop:${K}`]?: BxPrimaryNavigation[K] };
         "bx-process-list": Omit<BxProcessList, keyof BxProcessListAttributes> & { [K in keyof BxProcessList & keyof BxProcessListAttributes]?: BxProcessList[K] } & { [K in keyof BxProcessList & keyof BxProcessListAttributes as `attr:${K}`]?: BxProcessListAttributes[K] } & { [K in keyof BxProcessList & keyof BxProcessListAttributes as `prop:${K}`]?: BxProcessList[K] };
         "bx-process-list-step": Omit<BxProcessListStep, keyof BxProcessListStepAttributes> & { [K in keyof BxProcessListStep & keyof BxProcessListStepAttributes]?: BxProcessListStep[K] } & { [K in keyof BxProcessListStep & keyof BxProcessListStepAttributes as `attr:${K}`]?: BxProcessListStepAttributes[K] } & { [K in keyof BxProcessListStep & keyof BxProcessListStepAttributes as `prop:${K}`]?: BxProcessListStep[K] };
         "bx-progress-bar": Omit<BxProgressBar, keyof BxProgressBarAttributes> & { [K in keyof BxProgressBar & keyof BxProgressBarAttributes]?: BxProgressBar[K] } & { [K in keyof BxProgressBar & keyof BxProgressBarAttributes as `attr:${K}`]?: BxProgressBarAttributes[K] } & { [K in keyof BxProgressBar & keyof BxProgressBarAttributes as `prop:${K}`]?: BxProgressBar[K] };
@@ -12218,6 +13548,7 @@ declare namespace LocalJSX {
         "bx-segmented-control-option": Omit<BxSegmentedControlOption, keyof BxSegmentedControlOptionAttributes> & { [K in keyof BxSegmentedControlOption & keyof BxSegmentedControlOptionAttributes]?: BxSegmentedControlOption[K] } & { [K in keyof BxSegmentedControlOption & keyof BxSegmentedControlOptionAttributes as `attr:${K}`]?: BxSegmentedControlOptionAttributes[K] } & { [K in keyof BxSegmentedControlOption & keyof BxSegmentedControlOptionAttributes as `prop:${K}`]?: BxSegmentedControlOption[K] };
         "bx-select": Omit<BxSelect, keyof BxSelectAttributes> & { [K in keyof BxSelect & keyof BxSelectAttributes]?: BxSelect[K] } & { [K in keyof BxSelect & keyof BxSelectAttributes as `attr:${K}`]?: BxSelectAttributes[K] } & { [K in keyof BxSelect & keyof BxSelectAttributes as `prop:${K}`]?: BxSelect[K] };
         "bx-selectable-table": Omit<BxSelectableTable, keyof BxSelectableTableAttributes> & { [K in keyof BxSelectableTable & keyof BxSelectableTableAttributes]?: BxSelectableTable[K] } & { [K in keyof BxSelectableTable & keyof BxSelectableTableAttributes as `attr:${K}`]?: BxSelectableTableAttributes[K] } & { [K in keyof BxSelectableTable & keyof BxSelectableTableAttributes as `prop:${K}`]?: BxSelectableTable[K] };
+        "bx-side-navigation": Omit<BxSideNavigation, keyof BxSideNavigationAttributes> & { [K in keyof BxSideNavigation & keyof BxSideNavigationAttributes]?: BxSideNavigation[K] } & { [K in keyof BxSideNavigation & keyof BxSideNavigationAttributes as `attr:${K}`]?: BxSideNavigationAttributes[K] } & { [K in keyof BxSideNavigation & keyof BxSideNavigationAttributes as `prop:${K}`]?: BxSideNavigation[K] };
         "bx-skeleton-loader": Omit<BxSkeletonLoader, keyof BxSkeletonLoaderAttributes> & { [K in keyof BxSkeletonLoader & keyof BxSkeletonLoaderAttributes]?: BxSkeletonLoader[K] } & { [K in keyof BxSkeletonLoader & keyof BxSkeletonLoaderAttributes as `attr:${K}`]?: BxSkeletonLoaderAttributes[K] } & { [K in keyof BxSkeletonLoader & keyof BxSkeletonLoaderAttributes as `prop:${K}`]?: BxSkeletonLoader[K] };
         "bx-slider": Omit<BxSlider, keyof BxSliderAttributes> & { [K in keyof BxSlider & keyof BxSliderAttributes]?: BxSlider[K] } & { [K in keyof BxSlider & keyof BxSliderAttributes as `attr:${K}`]?: BxSliderAttributes[K] } & { [K in keyof BxSlider & keyof BxSliderAttributes as `prop:${K}`]?: BxSlider[K] };
         "bx-source-reference-line": Omit<BxSourceReferenceLine, keyof BxSourceReferenceLineAttributes> & { [K in keyof BxSourceReferenceLine & keyof BxSourceReferenceLineAttributes]?: BxSourceReferenceLine[K] } & { [K in keyof BxSourceReferenceLine & keyof BxSourceReferenceLineAttributes as `attr:${K}`]?: BxSourceReferenceLineAttributes[K] } & { [K in keyof BxSourceReferenceLine & keyof BxSourceReferenceLineAttributes as `prop:${K}`]?: BxSourceReferenceLine[K] };
@@ -12227,13 +13558,18 @@ declare namespace LocalJSX {
         "bx-status-card": Omit<BxStatusCard, keyof BxStatusCardAttributes> & { [K in keyof BxStatusCard & keyof BxStatusCardAttributes]?: BxStatusCard[K] } & { [K in keyof BxStatusCard & keyof BxStatusCardAttributes as `attr:${K}`]?: BxStatusCardAttributes[K] } & { [K in keyof BxStatusCard & keyof BxStatusCardAttributes as `prop:${K}`]?: BxStatusCard[K] };
         "bx-status-dot": Omit<BxStatusDot, keyof BxStatusDotAttributes> & { [K in keyof BxStatusDot & keyof BxStatusDotAttributes]?: BxStatusDot[K] } & { [K in keyof BxStatusDot & keyof BxStatusDotAttributes as `attr:${K}`]?: BxStatusDotAttributes[K] } & { [K in keyof BxStatusDot & keyof BxStatusDotAttributes as `prop:${K}`]?: BxStatusDot[K] };
         "bx-status-indicator": Omit<BxStatusIndicator, keyof BxStatusIndicatorAttributes> & { [K in keyof BxStatusIndicator & keyof BxStatusIndicatorAttributes]?: BxStatusIndicator[K] } & { [K in keyof BxStatusIndicator & keyof BxStatusIndicatorAttributes as `attr:${K}`]?: BxStatusIndicatorAttributes[K] } & { [K in keyof BxStatusIndicator & keyof BxStatusIndicatorAttributes as `prop:${K}`]?: BxStatusIndicator[K] };
+        "bx-stepper": Omit<BxStepper, keyof BxStepperAttributes> & { [K in keyof BxStepper & keyof BxStepperAttributes]?: BxStepper[K] } & { [K in keyof BxStepper & keyof BxStepperAttributes as `attr:${K}`]?: BxStepperAttributes[K] } & { [K in keyof BxStepper & keyof BxStepperAttributes as `prop:${K}`]?: BxStepper[K] };
+        "bx-stepper-step": Omit<BxStepperStep, keyof BxStepperStepAttributes> & { [K in keyof BxStepperStep & keyof BxStepperStepAttributes]?: BxStepperStep[K] } & { [K in keyof BxStepperStep & keyof BxStepperStepAttributes as `attr:${K}`]?: BxStepperStepAttributes[K] } & { [K in keyof BxStepperStep & keyof BxStepperStepAttributes as `prop:${K}`]?: BxStepperStep[K] };
         "bx-success-callout": Omit<BxSuccessCallout, keyof BxSuccessCalloutAttributes> & { [K in keyof BxSuccessCallout & keyof BxSuccessCalloutAttributes]?: BxSuccessCallout[K] } & { [K in keyof BxSuccessCallout & keyof BxSuccessCalloutAttributes as `attr:${K}`]?: BxSuccessCalloutAttributes[K] } & { [K in keyof BxSuccessCallout & keyof BxSuccessCalloutAttributes as `prop:${K}`]?: BxSuccessCallout[K] };
         "bx-summary-card": Omit<BxSummaryCard, keyof BxSummaryCardAttributes> & { [K in keyof BxSummaryCard & keyof BxSummaryCardAttributes]?: BxSummaryCard[K] } & { [K in keyof BxSummaryCard & keyof BxSummaryCardAttributes as `attr:${K}`]?: BxSummaryCardAttributes[K] } & { [K in keyof BxSummaryCard & keyof BxSummaryCardAttributes as `prop:${K}`]?: BxSummaryCard[K] };
         "bx-switch": Omit<BxSwitch, keyof BxSwitchAttributes> & { [K in keyof BxSwitch & keyof BxSwitchAttributes]?: BxSwitch[K] } & { [K in keyof BxSwitch & keyof BxSwitchAttributes as `attr:${K}`]?: BxSwitchAttributes[K] } & { [K in keyof BxSwitch & keyof BxSwitchAttributes as `prop:${K}`]?: BxSwitch[K] };
         "bx-table": Omit<BxTable, keyof BxTableAttributes> & { [K in keyof BxTable & keyof BxTableAttributes]?: BxTable[K] } & { [K in keyof BxTable & keyof BxTableAttributes as `attr:${K}`]?: BxTableAttributes[K] } & { [K in keyof BxTable & keyof BxTableAttributes as `prop:${K}`]?: BxTable[K] };
+        "bx-tabs": Omit<BxTabs, keyof BxTabsAttributes> & { [K in keyof BxTabs & keyof BxTabsAttributes]?: BxTabs[K] } & { [K in keyof BxTabs & keyof BxTabsAttributes as `attr:${K}`]?: BxTabsAttributes[K] } & { [K in keyof BxTabs & keyof BxTabsAttributes as `prop:${K}`]?: BxTabs[K] };
+        "bx-tabs-panel": Omit<BxTabsPanel, keyof BxTabsPanelAttributes> & { [K in keyof BxTabsPanel & keyof BxTabsPanelAttributes]?: BxTabsPanel[K] } & { [K in keyof BxTabsPanel & keyof BxTabsPanelAttributes as `attr:${K}`]?: BxTabsPanelAttributes[K] } & { [K in keyof BxTabsPanel & keyof BxTabsPanelAttributes as `prop:${K}`]?: BxTabsPanel[K] };
         "bx-task-list": Omit<BxTaskList, keyof BxTaskListAttributes> & { [K in keyof BxTaskList & keyof BxTaskListAttributes]?: BxTaskList[K] } & { [K in keyof BxTaskList & keyof BxTaskListAttributes as `attr:${K}`]?: BxTaskListAttributes[K] } & { [K in keyof BxTaskList & keyof BxTaskListAttributes as `prop:${K}`]?: BxTaskList[K] };
         "bx-text-input": Omit<BxTextInput, keyof BxTextInputAttributes> & { [K in keyof BxTextInput & keyof BxTextInputAttributes]?: BxTextInput[K] } & { [K in keyof BxTextInput & keyof BxTextInputAttributes as `attr:${K}`]?: BxTextInputAttributes[K] } & { [K in keyof BxTextInput & keyof BxTextInputAttributes as `prop:${K}`]?: BxTextInput[K] };
         "bx-textarea": Omit<BxTextarea, keyof BxTextareaAttributes> & { [K in keyof BxTextarea & keyof BxTextareaAttributes]?: BxTextarea[K] } & { [K in keyof BxTextarea & keyof BxTextareaAttributes as `attr:${K}`]?: BxTextareaAttributes[K] } & { [K in keyof BxTextarea & keyof BxTextareaAttributes as `prop:${K}`]?: BxTextarea[K] };
+        "bx-theme-toggle": Omit<BxThemeToggle, keyof BxThemeToggleAttributes> & { [K in keyof BxThemeToggle & keyof BxThemeToggleAttributes]?: BxThemeToggle[K] } & { [K in keyof BxThemeToggle & keyof BxThemeToggleAttributes as `attr:${K}`]?: BxThemeToggleAttributes[K] } & { [K in keyof BxThemeToggle & keyof BxThemeToggleAttributes as `prop:${K}`]?: BxThemeToggle[K] };
         "bx-time-picker": Omit<BxTimePicker, keyof BxTimePickerAttributes> & { [K in keyof BxTimePicker & keyof BxTimePickerAttributes]?: BxTimePicker[K] } & { [K in keyof BxTimePicker & keyof BxTimePickerAttributes as `attr:${K}`]?: BxTimePickerAttributes[K] } & { [K in keyof BxTimePicker & keyof BxTimePickerAttributes as `prop:${K}`]?: BxTimePicker[K] };
         "bx-toast": Omit<BxToast, keyof BxToastAttributes> & { [K in keyof BxToast & keyof BxToastAttributes]?: BxToast[K] } & { [K in keyof BxToast & keyof BxToastAttributes as `attr:${K}`]?: BxToastAttributes[K] } & { [K in keyof BxToast & keyof BxToastAttributes as `prop:${K}`]?: BxToast[K] };
         "bx-toast-region": BxToastRegion;
@@ -12258,10 +13594,26 @@ declare module "@stencil/core" {
              */
             "bx-accordion-item": LocalJSX.IntrinsicElements["bx-accordion-item"] & JSXBase.HTMLAttributes<HTMLBxAccordionItemElement>;
             /**
+             * A back link returns to the parent page. The text is "Back to" and the `parent` attribute, so the link names where
+             * it goes.
+             */
+            "bx-back-link": LocalJSX.IntrinsicElements["bx-back-link"] & JSXBase.HTMLAttributes<HTMLBxBackLinkElement>;
+            /**
              * A block quote sets a passage from another source apart from the text around it. The quote is the content between
              * the tags. The name, the detail, and the source label are attributes. A quote with no `name` has no attribution.
              */
             "bx-block-quote": LocalJSX.IntrinsicElements["bx-block-quote"] & JSXBase.HTMLAttributes<HTMLBxBlockQuoteElement>;
+            /**
+             * A breadcrumb is a trail of links from the home page to the current page. Each level is a `bx-breadcrumb-item`
+             * between the tags. The last item has no `href`: it is the current page. A narrow container shows one link back to the
+             * parent page instead of the trail.
+             */
+            "bx-breadcrumb": LocalJSX.IntrinsicElements["bx-breadcrumb"] & JSXBase.HTMLAttributes<HTMLBxBreadcrumbElement>;
+            /**
+             * One level of a breadcrumb trail. The text between the tags is the link text. An item with no `href` is the current
+             * page. The breadcrumb draws it, so this tag shows nothing by itself.
+             */
+            "bx-breadcrumb-item": LocalJSX.IntrinsicElements["bx-breadcrumb-item"] & JSXBase.HTMLAttributes<HTMLBxBreadcrumbItemElement>;
             /**
              * A button starts an action. With `href` it renders a link that looks like a button.
              */
@@ -12381,6 +13733,15 @@ declare module "@stencil/core" {
              */
             "bx-contact-card": LocalJSX.IntrinsicElements["bx-contact-card"] & JSXBase.HTMLAttributes<HTMLBxContactCardElement>;
             /**
+             * A menu of actions that opens on a row or item by right click, Shift+F10, or the Menu key. It is a shortcut: every
+             * action must also be available from a visible control.
+             * Each entry of `items` is `{ label, value, icon, warning, disabled, divider }`. Mark the rows or items that open the
+             * menu with a `data-context` attribute: its value comes back in `detail.context`.
+             * @fires bx-context-open - Before the menu opens. Cancelable. `detail.context` is the `data-context` value of the target.
+             * @fires bx-select - The user chose an item. `detail.value` is the item's value and `detail.context` is the context.
+             */
+            "bx-context-menu": LocalJSX.IntrinsicElements["bx-context-menu"] & JSXBase.HTMLAttributes<HTMLBxContextMenuElement>;
+            /**
              * A button that copies a value to the clipboard and confirms it. The value comes from `value`, from the element that
              * `target` selects, or from the element's own text, in that order. The `inline` form shows the value next to the button.
              * @fires bx-copy - After the text reaches the clipboard. `detail.value` is the copied text.
@@ -12464,6 +13825,14 @@ declare module "@stencil/core" {
              * @fires bx-filter-change - The user changed the filter. detail: { filter }. The change applies to this level and below.
              */
             "bx-drill-down": LocalJSX.IntrinsicElements["bx-drill-down"] & JSXBase.HTMLAttributes<HTMLBxDrillDownElement>;
+            /**
+             * A button that opens a list of actions. Follows the Menu Button pattern of the WAI-ARIA Authoring Practices.
+             * Each entry of `items` is `{ label, value, icon, href, warning, disabled, divider }`. `divider: true` draws a line
+             * above the item.
+             * @fires bx-select - When the user chooses an item. `detail.value` is the item's `value`, or its `label` when it has
+             * no value.
+             */
+            "bx-dropdown-menu": LocalJSX.IntrinsicElements["bx-dropdown-menu"] & JSXBase.HTMLAttributes<HTMLBxDropdownMenuElement>;
             /**
              * An empty state tells the user why a list, table, or page has nothing to show and what to do next. The title is an
              * attribute. The text is the content between the tags. The buttons go in the `actions` slot.
@@ -12593,6 +13962,13 @@ declare module "@stencil/core" {
              */
             "bx-image": LocalJSX.IntrinsicElements["bx-image"] & JSXBase.HTMLAttributes<HTMLBxImageElement>;
             /**
+             * A list titled "On this page" that links to the sections of the page and marks the section in view.
+             * `items` is an array of `{ id, label, level }`. `id` is the id of the section heading. `level` is 2 (default) or 3.
+             * With `sticky`, the list stays at the top of its column. Put it in a column as tall as the content.
+             * @fires bx-section-change - The section in view changed. `detail.id` is the id of the section.
+             */
+            "bx-in-page-navigation": LocalJSX.IntrinsicElements["bx-in-page-navigation"] & JSXBase.HTMLAttributes<HTMLBxInPageNavigationElement>;
+            /**
              * Incident communication tells users about an incident from first notice to resolution: what is affected, what they
              * should do now, and when the next update comes. The title, the eyebrow, the stage word, the action text, and the
              * next update time are attributes. The `stage` attribute is `Investigating`, `Identified`, `Monitoring`, or
@@ -12645,6 +14021,13 @@ declare module "@stencil/core" {
              */
             "bx-kpi-strip": LocalJSX.IntrinsicElements["bx-kpi-strip"] & JSXBase.HTMLAttributes<HTMLBxKpiStripElement>;
             /**
+             * A control that lists languages by their own names and sets the language of the page. It sets `lang` on the `html`
+             * element and fires `bx-language-change`. It does not translate text.
+             * `languages` is an array of `{ code, label }`.
+             * @fires bx-language-change - The language changed. `detail.code` is the language code and `detail.label` is its name.
+             */
+            "bx-language-selector": LocalJSX.IntrinsicElements["bx-language-selector"] & JSXBase.HTMLAttributes<HTMLBxLanguageSelectorElement>;
+            /**
              * A link goes to another place. The link text is the content between the tags. The tag sits inside a sentence like
              * a native link. An `external` link opens a new tab, shows the external-site icon, and names that in hidden text.
              * An `arrow` adds a trailing arrow. Without `href`, the native `a` is not a link, so set `href` on every link.
@@ -12678,6 +14061,14 @@ declare module "@stencil/core" {
              * busy while it loads, the shapes are hidden from assistive technology, and a hidden status message names what loads.
              */
             "bx-loading-state": LocalJSX.IntrinsicElements["bx-loading-state"] & JSXBase.HTMLAttributes<HTMLBxLoadingStateElement>;
+            /**
+             * A button that opens a menu, with a leading icon. It follows the Menu Button pattern of the WAI-ARIA Authoring
+             * Practices and works like `bx-dropdown-menu`. Use it for the menu of a narrow header. Use `bx-dropdown-menu` for a group
+             * of actions on a page.
+             * Each entry of `items` is `{ label, value, icon, href, warning, disabled, divider }`.
+             * @fires bx-select - When the user chooses an item. `detail.value` is the item's `value`, or its `label`.
+             */
+            "bx-menu-button": LocalJSX.IntrinsicElements["bx-menu-button"] & JSXBase.HTMLAttributes<HTMLBxMenuButtonElement>;
             /**
              * A meter bar shows how much of a limit is used: a label, the figures in words, a bar, and, for a warning or an error,
              * a line that names the state. The consumer sets the state from its own thresholds.
@@ -12737,6 +14128,14 @@ declare module "@stencil/core" {
              */
             "bx-ordered-list": LocalJSX.IntrinsicElements["bx-ordered-list"] & JSXBase.HTMLAttributes<HTMLBxOrderedListElement>;
             /**
+             * Controls that move between pages of a long list. With `href-template` the controls are links. Without it they are
+             * buttons, and the component fires `bx-page-change`.
+             * @fires bx-page-change - When the user selects a page in button mode. `detail.page` is the new page, starting at 1.
+             * @fires bx-page-size-change - When the user picks a page size. `detail.pageSize` is the new size and `detail.page`
+             * is the page that keeps the first visible item in view.
+             */
+            "bx-pagination": LocalJSX.IntrinsicElements["bx-pagination"] & JSXBase.HTMLAttributes<HTMLBxPaginationElement>;
+            /**
              * A single-line field for a password. It hides the typed characters, and a Show button reveals them.
              * @fires input - Native input event, on each change to the text.
              * @fires change - When the user commits a change.
@@ -12750,6 +14149,16 @@ declare module "@stencil/core" {
              * `trigger`, or `method`.
              */
             "bx-popover": LocalJSX.IntrinsicElements["bx-popover"] & JSXBase.HTMLAttributes<HTMLBxPopoverElement>;
+            /**
+             * A previous and next pager moves along a sequence of pages. The titles of the target pages are attributes. A side
+             * with no title is not drawn.
+             */
+            "bx-previous-and-next-pager": LocalJSX.IntrinsicElements["bx-previous-and-next-pager"] & JSXBase.HTMLAttributes<HTMLBxPreviousAndNextPagerElement>;
+            /**
+             * The main sections of an application. It is a horizontal row at the wide range and a vertical list below it. It
+             * responds to the width of the nearest container, so inside an app header it follows the header.
+             */
+            "bx-primary-navigation": LocalJSX.IntrinsicElements["bx-primary-navigation"] & JSXBase.HTMLAttributes<HTMLBxPrimaryNavigationElement>;
             /**
              * A process list shows the steps of a procedure in order. Each step is a `bx-process-list-step` between the tags, with
              * its title as the `heading` attribute and its detail as the content. A list of steps with plain text detail can also
@@ -12846,6 +14255,13 @@ declare module "@stencil/core" {
              */
             "bx-selectable-table": LocalJSX.IntrinsicElements["bx-selectable-table"] & JSXBase.HTMLAttributes<HTMLBxSelectableTableElement>;
             /**
+             * The links for the pages of one section of an application. At the wide range it is a list of fixed width, or a rail
+             * of icons when `collapsed` is set. Below the wide range it is one button, "In this section", that opens the list.
+             * It responds to the width of the nearest container, so place it in a layout where that container spans the page.
+             * @fires bx-toggle - When a group or the narrow list opens or closes. The detail holds `open` and, for a group, `label`.
+             */
+            "bx-side-navigation": LocalJSX.IntrinsicElements["bx-side-navigation"] & JSXBase.HTMLAttributes<HTMLBxSideNavigationElement>;
+            /**
              * Shows gray placeholder shapes while `loading` is set, then the slotted content. Put your own shapes in the
              * `skeleton` slot, or pick a built-in layout with `preset`.
              */
@@ -12896,6 +14312,17 @@ declare module "@stencil/core" {
              */
             "bx-status-indicator": LocalJSX.IntrinsicElements["bx-status-indicator"] & JSXBase.HTMLAttributes<HTMLBxStatusIndicatorElement>;
             /**
+             * A stepper shows the steps of a process and where the user is. Each step is a `bx-stepper-step` between the tags. The
+             * `current` attribute is the position of the current step: the steps before it are completed and the steps after it
+             * have not started. A completed step with an `href` is a link back to it, unless `no-links` is set.
+             */
+            "bx-stepper": LocalJSX.IntrinsicElements["bx-stepper"] & JSXBase.HTMLAttributes<HTMLBxStepperElement>;
+            /**
+             * One step of a stepper. The text between the tags is the name of the step. The `href` attribute makes the step a link
+             * when it is completed or has errors. The stepper draws it, so this tag shows nothing by itself.
+             */
+            "bx-stepper-step": LocalJSX.IntrinsicElements["bx-stepper-step"] & JSXBase.HTMLAttributes<HTMLBxStepperStepElement>;
+            /**
              * A success callout confirms that an action has completed. The title is an attribute. The message is the content between the tags.
              */
             "bx-success-callout": LocalJSX.IntrinsicElements["bx-success-callout"] & JSXBase.HTMLAttributes<HTMLBxSuccessCalloutElement>;
@@ -12927,6 +14354,16 @@ declare module "@stencil/core" {
              */
             "bx-table": LocalJSX.IntrinsicElements["bx-table"] & JSXBase.HTMLAttributes<HTMLBxTableElement>;
             /**
+             * A set of tabs that switch between panels of related content. Put one `bx-tabs-panel` for each tab inside it.
+             * @fires bx-tab-change - When the user selects a tab. `detail.index` is the zero-based index of the new tab.
+             */
+            "bx-tabs": LocalJSX.IntrinsicElements["bx-tabs"] & JSXBase.HTMLAttributes<HTMLBxTabsElement>;
+            /**
+             * One panel of a `bx-tabs`. Its `label` names the tab that shows it. The panel is the tab panel in the
+             * accessibility tree, named by its label.
+             */
+            "bx-tabs-panel": LocalJSX.IntrinsicElements["bx-tabs-panel"] & JSXBase.HTMLAttributes<HTMLBxTabsPanelElement>;
+            /**
              * A task list shows the tasks of one piece of work in numbered sections, with a status for each task, a count of the
              * completed tasks, and a submit section that opens when every task is complete. A task that waits on other tasks is
              * shown as Cannot start yet, with no link, until those tasks are completed.
@@ -12947,6 +14384,13 @@ declare module "@stencil/core" {
              * @fires change - When the user commits a change.
              */
             "bx-textarea": LocalJSX.IntrinsicElements["bx-textarea"] & JSXBase.HTMLAttributes<HTMLBxTextareaElement>;
+            /**
+             * A group of 3 choices that sets the page theme: light, dark, or the setting of the device. It sets `data-theme` on
+             * the `html` element (and removes it for "System") and saves the choice in `localStorage`.
+             * @fires bx-theme-change - The theme changed. `detail.value` is `light`, `dark`, or `system`. `detail.resolved` is
+             * `light` or `dark`, the theme in effect.
+             */
+            "bx-theme-toggle": LocalJSX.IntrinsicElements["bx-theme-toggle"] & JSXBase.HTMLAttributes<HTMLBxThemeToggleElement>;
             /**
              * A text field for a time of day, with a list of times every 15, 30, or 60 minutes. The user types a time such as
              * "9:30 a.m." or picks one from the list. The element has no time zone unless it is given one: `zone` is the short label shown in the

@@ -1,0 +1,26 @@
+// Implements components/dropdown-menu/spec.md, spec version 0.1.0. Renders the css-elements dropdown menu and the
+// button inside its shadow root.
+import { Component, Element } from '@stencil/core';
+import { BxDropdownMenuBase } from './dropdown-menu-base';
+
+/**
+ * A button that opens a list of actions. Follows the Menu Button pattern of the WAI-ARIA Authoring Practices.
+ *
+ * Each entry of `items` is `{ label, value, icon, href, warning, disabled, divider }`. `divider: true` draws a line
+ * above the item.
+ *
+ * @fires bx-select - When the user chooses an item. `detail.value` is the item's `value`, or its `label` when it has
+ *   no value.
+ * @part trigger - The button that opens the menu.
+ * @part menu - The raised list of items.
+ * @part item - One menu item.
+ * @part divider - A line between groups of items.
+ */
+@Component({
+  tag: 'bx-dropdown-menu',
+  styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../../actions/button/button.css', 'dropdown-menu.css', 'dropdown-menu.host.css'],
+  shadow: true,
+})
+export class BxDropdownMenu extends BxDropdownMenuBase {
+  @Element() host!: HTMLElement;
+}

@@ -1,0 +1,81 @@
+// Implements components/theme-toggle/spec.md, spec version 0.1.0. Renders the css-elements theme toggle inside its
+// shadow root.
+import { Component, Element, Prop, h } from '@stencil/core';
+import { Icon } from '../../../shared/icon';
+import { THEME_OPTIONS, THEME_VALUES, applyTheme, isStored, storedOrNull } from './theme-toggle.helpers';
+
+/**
+ * A group of 3 choices that sets the page theme: light, dark, or the setting of the device. It sets `data-theme` on
+ * the `html` element (and removes it for "System") and saves the choice in `localStorage`.
+ *
+ * @fires bx-theme-change - The theme changed. `detail.value` is `light`, `dark`, or `system`. `detail.resolved` is
+ *   `light` or `dark`, the theme in effect.
+ * @part group - The fieldset around the options.
+ * @part legend - The legend, "Theme" by default.
+ * @part option - One radio option with its label.
+ * @part input - The native radio input.
+ */
+@Component({
+  tag: 'bx-theme-toggle',
+  styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'theme-toggle.css', 'theme-toggle.host.css'],
+  shadow: true,
+})
+export class BxThemeToggle {
+  @Element() host!: HTMLElement;
+
+  /** The chosen theme: light, dark, or system. */
+  @Prop({ reflect: true, mutable: true }) value = '';
+  /** The text of the legend. */
+  @Prop() label = 'Theme';
+  /** Hides the legend and draws the options closer together. */
+  @Prop({ reflect: true }) compact = false;
+  /** The key under which the choice is kept in the browser. */
+  @Prop() storageKey = 'bx-theme';
+
+  private readonly uid = `bx-theme-toggle-${Math.random().toString(36).slice(2, 8)}`;
+
+  connectedCallback(): void {
+    const stored = storedOrNull(this.storageKey);
+    if (stored !== null && THEME_VALUES.includes(stored)) {
+      this.value = stored;
+      applyTheme(stored);
+    } else if (!THEME_VALUES.includes(this.value)) {
+      const current = document.documentElement.dataset.theme;
+      this.value = current === 'light' || current === 'dark' ? current : 'system';
+    }
+  }
+
+  private resolved(): string {
+    if (this.value !== 'system') return this.value;
+    return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+  }
+
+  private choose(value: string): void {
+    if (value === this.value) return;
+    this.value = value;
+    applyTheme(value);
+    isStored(this.storageKey, value);
+    this.host.dispatchEvent(new CustomEvent('bx-theme-change', { detail: { value, resolved: this.resolved() }, bubbles: true, composed: true }));
+  }
+
+  private renderOption([value, text]: readonly [string, string]) {
+    return (
+      <label part="option" class={{ 'bx-theme-toggle__option': true, 'bx-theme-toggle__option--selected': this.value === value }}>
+        <input part="input" class="bx-theme-toggle__input" type="radio" name={this.uid} value={value}
+          checked={this.value === value} onChange={() => this.choose(value)} />
+        <span class="bx-theme-toggle__face"><Icon name="check" class="bx-theme-toggle__check" />{text}</span>
+      </label>
+    );
+  }
+
+  render() {
+    return (
+      <fieldset part="group" class={{ 'bx-theme-toggle': true, 'bx-theme-toggle--compact': this.compact }}>
+        <legend part="legend" class={this.compact ? 'bx-visually-hidden-text' : 'bx-theme-toggle__legend'}>{this.label}</legend>
+        <div class="bx-theme-toggle__options">
+          {THEME_OPTIONS.map((option) => this.renderOption(option))}
+        </div>
+      </fieldset>
+    );
+  }
+}

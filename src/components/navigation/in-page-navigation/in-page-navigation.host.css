@@ -1,0 +1,8 @@
+:host {
+  display: block;
+}
+
+:host([sticky]) {
+  position: sticky;
+  inset-block-start: var(--bx-space-400);
+}

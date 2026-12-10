@@ -1,0 +1,17 @@
+/* Implements components/context-menu/spec.md, spec version 0.1.0. The menu and items use the dropdown-menu classes;
+   this file places the menu at the point where it opened. */
+@layer bx.elements {
+  .bx-context-menu {
+    position: relative;
+    display: block;
+  }
+
+  /* The point comes from the pointer or the focused item, set by the element as custom properties. */
+  .bx-context-menu__menu {
+    inset-block-start: var(--_y, var(--bx-space-800));
+    inset-inline-start: var(--_x, var(--bx-space-800));
+    inset-inline-end: auto;
+    inset-block-end: auto;
+    min-inline-size: 24ch;
+  }
+}
