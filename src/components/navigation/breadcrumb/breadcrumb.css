@@ -1,0 +1,124 @@
+/* Implements components/breadcrumb/spec.md, spec version 0.1.0. */
+@layer bx.elements {
+  /* The block is the container that the narrow range responds to, so it works at any place in a page. */
+  .bx-breadcrumb {
+    container-type: inline-size;
+    display: block;
+    min-inline-size: 0;
+  }
+
+  .bx-breadcrumb__list {
+    display: none;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--bx-space-050) var(--bx-space-100);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-family: var(--bx-type-body-sm-font-family);
+    font-size: var(--bx-type-body-sm-font-size);
+    line-height: var(--bx-type-body-sm-line-height);
+    letter-spacing: var(--bx-type-body-sm-letter-spacing);
+  }
+
+  .bx-breadcrumb__item {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--bx-space-100);
+    min-inline-size: 0;
+  }
+
+  /* The separator is a chevron drawn from 2 borders. It has no text, so assistive technology does not read it. */
+  .bx-breadcrumb__item + .bx-breadcrumb__item::before {
+    content: "";
+    flex: none;
+    inline-size: 0.4em;
+    block-size: 0.4em;
+    border-block-start: var(--bx-border-width-thick) solid var(--bx-color-text-tertiary);
+    border-inline-end: var(--bx-border-width-thick) solid var(--bx-color-text-tertiary);
+    transform: rotate(45deg);
+  }
+
+  .bx-breadcrumb__item + .bx-breadcrumb__item:dir(rtl)::before {
+    transform: rotate(-135deg);
+  }
+
+  .bx-breadcrumb__link,
+  .bx-breadcrumb__back {
+    border-radius: var(--bx-radius-sm);
+    color: var(--bx-color-text-link);
+    transition:
+      color var(--bx-motion-duration-fast) var(--bx-motion-easing-standard),
+      text-decoration-thickness var(--bx-motion-duration-fast) var(--bx-motion-easing-standard);
+  }
+
+  .bx-breadcrumb__link {
+    padding-block: var(--bx-space-050);
+    text-decoration-line: underline;
+    text-decoration-thickness: 0.0625em;
+    text-underline-offset: 0.2em;
+  }
+
+  .bx-breadcrumb__link:hover,
+  .bx-breadcrumb__back:hover {
+    color: var(--bx-color-text-link-hover);
+    text-decoration-thickness: 0.125em;
+  }
+
+  .bx-breadcrumb__link:focus-visible,
+  .bx-breadcrumb__back:focus-visible {
+    outline: var(--bx-focus-ring-width) solid var(--bx-focus-ring-color);
+    outline-offset: var(--bx-focus-ring-offset);
+  }
+
+  .bx-breadcrumb__current {
+    padding-block: var(--bx-space-050);
+    color: var(--bx-color-text-primary);
+    font-weight: var(--bx-font-weight-semibold);
+    overflow-wrap: anywhere;
+  }
+
+  /* Narrow range: the back link to the parent is the whole breadcrumb. */
+  .bx-breadcrumb__back {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--bx-space-100);
+    min-block-size: var(--bx-size-control-md);
+    font-family: var(--bx-type-label-lg-font-family);
+    font-weight: var(--bx-font-weight-semibold);
+    font-size: var(--bx-type-label-lg-font-size);
+    line-height: var(--bx-type-label-lg-line-height);
+    text-decoration-line: none;
+  }
+
+  .bx-breadcrumb__back:hover {
+    text-decoration-line: underline;
+  }
+
+  .bx-breadcrumb__icon {
+    inline-size: 1.25em;
+    block-size: 1.25em;
+    flex: none;
+    transition: transform var(--bx-motion-duration-fast) var(--bx-motion-easing-standard);
+  }
+
+  .bx-breadcrumb__back:hover .bx-breadcrumb__icon {
+    transform: translateX(calc(var(--bx-space-025) * -1));
+  }
+
+  @container (min-width: 480px) {
+    .bx-breadcrumb__list {
+      display: flex;
+    }
+
+    .bx-breadcrumb__back {
+      display: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .bx-breadcrumb__item + .bx-breadcrumb__item::before {
+      border-color: CanvasText;
+    }
+  }
+}
