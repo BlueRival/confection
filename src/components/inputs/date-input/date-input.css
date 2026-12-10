@@ -1,0 +1,55 @@
+:host {
+  display: block;
+}
+
+/* Implements components/date-input/spec.md, spec version 0.1.0. The fields are text inputs; the fieldset, legend,
+   hint, and error come from form-field and inline-validation-message. */
+@layer bx.elements {
+  .bx-date-input {
+    min-inline-size: 0;
+  }
+
+  /* Everything after the legend, which a fieldset does not lay out as a flex item. */
+  .bx-date-input__body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bx-space-100);
+    min-inline-size: 0;
+  }
+
+  .bx-date-input__fields {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: var(--bx-space-200);
+  }
+
+  .bx-date-input__item {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bx-space-050);
+  }
+
+  .bx-date-input__label {
+    color: var(--bx-color-text-primary);
+    font-family: var(--bx-type-label-md-font-family);
+    font-weight: var(--bx-type-label-md-font-weight);
+    font-size: var(--bx-type-label-md-font-size);
+    line-height: var(--bx-type-label-md-line-height);
+    letter-spacing: var(--bx-type-label-md-letter-spacing);
+  }
+
+  /* Each field is as wide as the digits it holds. */
+  .bx-date-input__item--month,
+  .bx-date-input__item--day {
+    inline-size: calc(2ch + var(--bx-space-500));
+  }
+
+  .bx-date-input__item--year {
+    inline-size: calc(4ch + var(--bx-space-500));
+  }
+
+  .bx-date-input__input {
+    text-align: center;
+  }
+}

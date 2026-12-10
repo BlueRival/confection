@@ -76,6 +76,20 @@ export namespace Components {
         "variant": ButtonVariant;
     }
     /**
+     * The remaining characters under a field. It counts the field it names with `for`, or the field it wraps. The limit
+     * is the `limit` attribute, or else the `maxlength` of the field.
+     */
+    interface BxCharacterCount {
+        /**
+          * The id of the field to count.
+         */
+        "for"?: string;
+        /**
+          * The most characters allowed. It takes the place of the maxlength of the field.
+         */
+        "limit"?: number;
+    }
+    /**
      * One option that is turned on or off, with its label to the right and an optional hint under the label. It submits
      * its value when it is checked.
      * @fires input - Native input event, when the checked state changes.
@@ -137,6 +151,224 @@ export namespace Components {
           * @default 'on'
          */
         "value": string;
+    }
+    /**
+     * Three fields for a date the user already knows, such as a birth date or a renewal date: month, day, and year.
+     * The fields sit in one fieldset with one legend. The control submits an ISO date, such as `1984-04-27`, or nothing
+     * while the date is incomplete.
+     * @fires input - Native input event, on each change to a field.
+     * @fires change - When the user finishes a field and the date has changed.
+     */
+    interface BxDateInput {
+        /**
+          * What the browser may fill in. The value bday fills the three fields from the birth date.
+          * @default ''
+         */
+        "autocomplete": string;
+        /**
+          * Blocks the field.
+          * @default false
+         */
+        "disabled": boolean;
+        /**
+          * States the problem and the fix. Makes the field invalid.
+          * @default ''
+         */
+        "error": string;
+        /**
+          * Hides the label visually. It stays available to screen readers.
+          * @default false
+         */
+        "hideLabel": boolean;
+        /**
+          * Help text under the label.
+          * @default ''
+         */
+        "hint": string;
+        /**
+          * The text of the label.
+          * @default ''
+         */
+        "label": string;
+        /**
+          * The latest date accepted, as an ISO date such as 1984-04-27.
+          * @default ''
+         */
+        "max": string;
+        /**
+          * The earliest date accepted, as an ISO date such as 1984-04-27.
+          * @default ''
+         */
+        "min": string;
+        /**
+          * The name the value is sent under with a form.
+          * @default ''
+         */
+        "name": string;
+        /**
+          * Adds "(optional)" to the label.
+          * @default false
+         */
+        "optional": boolean;
+        /**
+          * Marks the field as one that must be answered.
+          * @default false
+         */
+        "required": boolean;
+        /**
+          * The current value, sent with the form under the name.
+          * @default ''
+         */
+        "value": string;
+    }
+    /**
+     * A box at the top of a form that lists every error, each as a link to its field. It takes focus when errors
+     * appear, so a screen reader reads the problem first.
+     * @fires bx-select-error - When the user activates an error link. Cancelable. Detail: `{ href, message }`. Cancel it to
+     * handle the move to the field yourself.
+     */
+    interface BxErrorSummary {
+        /**
+          * The errors to list. Each has the href of its field and the message. Set as a property, not an attribute.
+          * @default []
+         */
+        "errors": Array<{ href: string; message: string }>;
+        "focusSummary": () => Promise<void>;
+        /**
+          * The text of the heading.
+          * @default 'There is a problem'
+         */
+        "heading": string;
+    }
+    /**
+     * A form field joins a label, a hint, an error message, and one native control into one unit. The control is the
+     * content between the tags. A reference by id cannot cross a shadow root, so the field gives the control its
+     * accessible name with `aria-label` and its description with `aria-description`, and sets `aria-invalid` for an
+     * error. A control that already has its own label or its own value for one of these keeps it. With `group`, the field
+     * holds several controls, such as checkboxes, under one question: it becomes a group named by the label.
+     */
+    interface BxFormField {
+        /**
+          * States the problem and the fix. Makes the field invalid.
+          * @default ''
+         */
+        "error": string;
+        /**
+          * Groups several fields under one question, named by the label.
+          * @default false
+         */
+        "group": boolean;
+        /**
+          * Help text under the label.
+          * @default ''
+         */
+        "hint": string;
+        /**
+          * The text of the label, or the question of a group.
+          * @default ''
+         */
+        "label": string;
+        /**
+          * Adds "(optional)" to the label.
+          * @default false
+         */
+        "optional": boolean;
+    }
+    /**
+     * A single-line field for a number, with an optional prefix and suffix. It is a text field with a numeric keyboard
+     * and checks the number when the user leaves the field.
+     * @fires input - Native input event, on each change to the text.
+     * @fires change - When the user commits a change.
+     */
+    interface BxNumberInput {
+        /**
+          * What the browser may fill in, as an autocomplete token.
+         */
+        "autocomplete"?: string;
+        /**
+          * Blocks the field.
+          * @default false
+         */
+        "disabled": boolean;
+        /**
+          * States the problem and the fix. Makes the field invalid.
+          * @default ''
+         */
+        "error": string;
+        /**
+          * Hides the label visually. It stays available to screen readers.
+          * @default false
+         */
+        "hideLabel": boolean;
+        /**
+          * Help text under the label.
+          * @default ''
+         */
+        "hint": string;
+        /**
+          * Accepts whole numbers only.
+          * @default false
+         */
+        "integer": boolean;
+        /**
+          * The text of the label.
+          * @default ''
+         */
+        "label": string;
+        /**
+          * The largest number accepted.
+         */
+        "max"?: number;
+        /**
+          * The smallest number accepted.
+         */
+        "min"?: number;
+        /**
+          * The name the value is sent under with a form.
+          * @default ''
+         */
+        "name": string;
+        /**
+          * Adds "(optional)" to the label.
+          * @default false
+         */
+        "optional": boolean;
+        /**
+          * Text shown in the empty field.
+         */
+        "placeholder"?: string;
+        /**
+          * Short text shown before the value, such as a currency sign.
+         */
+        "prefix"?: string;
+        /**
+          * Shows the value and blocks changes to it.
+          * @default false
+         */
+        "readonly": boolean;
+        /**
+          * Marks the field as one that must be answered.
+          * @default false
+         */
+        "required": boolean;
+        /**
+          * The height of the input: sm or md.
+          * @default 'md'
+         */
+        "size": string;
+        /**
+          * Short text shown after the value, such as a unit.
+         */
+        "suffix"?: string;
+        /**
+          * The current value, sent with the form under the name.
+          * @default ''
+         */
+        "value": string;
+        /**
+          * The width of the input, as a number of characters the design system supports.
+         */
+        "width"?: string;
     }
     /**
      * A single-line field for a password. It hides the typed characters, and a Show button reveals them.
@@ -337,6 +569,89 @@ export namespace Components {
           * @default 'md'
          */
         "size": string;
+        /**
+          * The current value, sent with the form under the name.
+          * @default ''
+         */
+        "value": string;
+    }
+    /**
+     * A control that picks a number on a track between a lowest and a highest value. It shows the chosen value and can
+     * show a number field beside the track for an exact entry.
+     * @fires input - Native input event, while the user moves the thumb.
+     * @fires change - When the user commits a value.
+     */
+    interface BxSlider {
+        /**
+          * Blocks the field.
+          * @default false
+         */
+        "disabled": boolean;
+        /**
+          * States the problem and the fix. Makes the field invalid.
+          * @default ''
+         */
+        "error": string;
+        /**
+          * Hides the label visually. It stays available to screen readers.
+          * @default false
+         */
+        "hideLabel": boolean;
+        /**
+          * Hides the lowest and highest values under the track.
+          * @default false
+         */
+        "hideScale": boolean;
+        /**
+          * Help text under the label.
+          * @default ''
+         */
+        "hint": string;
+        /**
+          * The text of the label.
+          * @default ''
+         */
+        "label": string;
+        /**
+          * The highest value on the track.
+          * @default 100
+         */
+        "max": number;
+        /**
+          * The lowest value on the track.
+          * @default 0
+         */
+        "min": number;
+        /**
+          * The name the value is sent under with a form.
+          * @default ''
+         */
+        "name": string;
+        /**
+          * Adds "(optional)" to the label.
+          * @default false
+         */
+        "optional": boolean;
+        /**
+          * Marks the field as one that must be answered.
+          * @default false
+         */
+        "required": boolean;
+        /**
+          * Shows a number field beside the track for an exact entry.
+          * @default false
+         */
+        "showInput": boolean;
+        /**
+          * The distance between two values the thumb can rest on.
+          * @default 1
+         */
+        "step": number;
+        /**
+          * Text shown after the value, such as a unit.
+          * @default ''
+         */
+        "unit": string;
         /**
           * The current value, sent with the form under the name.
           * @default ''
@@ -606,6 +921,16 @@ declare global {
         new (): HTMLBxButtonElement;
     };
     /**
+     * The remaining characters under a field. It counts the field it names with `for`, or the field it wraps. The limit
+     * is the `limit` attribute, or else the `maxlength` of the field.
+     */
+    interface HTMLBxCharacterCountElement extends Components.BxCharacterCount, HTMLStencilElement {
+    }
+    var HTMLBxCharacterCountElement: {
+        prototype: HTMLBxCharacterCountElement;
+        new (): HTMLBxCharacterCountElement;
+    };
+    /**
      * One option that is turned on or off, with its label to the right and an optional hint under the label. It submits
      * its value when it is checked.
      * @fires input - Native input event, when the checked state changes.
@@ -616,6 +941,56 @@ declare global {
     var HTMLBxCheckboxElement: {
         prototype: HTMLBxCheckboxElement;
         new (): HTMLBxCheckboxElement;
+    };
+    /**
+     * Three fields for a date the user already knows, such as a birth date or a renewal date: month, day, and year.
+     * The fields sit in one fieldset with one legend. The control submits an ISO date, such as `1984-04-27`, or nothing
+     * while the date is incomplete.
+     * @fires input - Native input event, on each change to a field.
+     * @fires change - When the user finishes a field and the date has changed.
+     */
+    interface HTMLBxDateInputElement extends Components.BxDateInput, HTMLStencilElement {
+    }
+    var HTMLBxDateInputElement: {
+        prototype: HTMLBxDateInputElement;
+        new (): HTMLBxDateInputElement;
+    };
+    /**
+     * A box at the top of a form that lists every error, each as a link to its field. It takes focus when errors
+     * appear, so a screen reader reads the problem first.
+     * @fires bx-select-error - When the user activates an error link. Cancelable. Detail: `{ href, message }`. Cancel it to
+     * handle the move to the field yourself.
+     */
+    interface HTMLBxErrorSummaryElement extends Components.BxErrorSummary, HTMLStencilElement {
+    }
+    var HTMLBxErrorSummaryElement: {
+        prototype: HTMLBxErrorSummaryElement;
+        new (): HTMLBxErrorSummaryElement;
+    };
+    /**
+     * A form field joins a label, a hint, an error message, and one native control into one unit. The control is the
+     * content between the tags. A reference by id cannot cross a shadow root, so the field gives the control its
+     * accessible name with `aria-label` and its description with `aria-description`, and sets `aria-invalid` for an
+     * error. A control that already has its own label or its own value for one of these keeps it. With `group`, the field
+     * holds several controls, such as checkboxes, under one question: it becomes a group named by the label.
+     */
+    interface HTMLBxFormFieldElement extends Components.BxFormField, HTMLStencilElement {
+    }
+    var HTMLBxFormFieldElement: {
+        prototype: HTMLBxFormFieldElement;
+        new (): HTMLBxFormFieldElement;
+    };
+    /**
+     * A single-line field for a number, with an optional prefix and suffix. It is a text field with a numeric keyboard
+     * and checks the number when the user leaves the field.
+     * @fires input - Native input event, on each change to the text.
+     * @fires change - When the user commits a change.
+     */
+    interface HTMLBxNumberInputElement extends Components.BxNumberInput, HTMLStencilElement {
+    }
+    var HTMLBxNumberInputElement: {
+        prototype: HTMLBxNumberInputElement;
+        new (): HTMLBxNumberInputElement;
     };
     /**
      * A single-line field for a password. It hides the typed characters, and a Show button reveals them.
@@ -654,6 +1029,18 @@ declare global {
         new (): HTMLBxSearchInputElement;
     };
     /**
+     * A control that picks a number on a track between a lowest and a highest value. It shows the chosen value and can
+     * show a number field beside the track for an exact entry.
+     * @fires input - Native input event, while the user moves the thumb.
+     * @fires change - When the user commits a value.
+     */
+    interface HTMLBxSliderElement extends Components.BxSlider, HTMLStencilElement {
+    }
+    var HTMLBxSliderElement: {
+        prototype: HTMLBxSliderElement;
+        new (): HTMLBxSliderElement;
+    };
+    /**
      * A setting that is on or off and takes effect at once. The label sits to the left of the track, with an optional
      * "On" or "Off" word. It submits its value while it is on.
      * @fires input - Native input event, when the state changes.
@@ -687,10 +1074,16 @@ declare global {
     };
     interface HTMLElementTagNameMap {
         "bx-button": HTMLBxButtonElement;
+        "bx-character-count": HTMLBxCharacterCountElement;
         "bx-checkbox": HTMLBxCheckboxElement;
+        "bx-date-input": HTMLBxDateInputElement;
+        "bx-error-summary": HTMLBxErrorSummaryElement;
+        "bx-form-field": HTMLBxFormFieldElement;
+        "bx-number-input": HTMLBxNumberInputElement;
         "bx-password-input": HTMLBxPasswordInputElement;
         "bx-radio-group": HTMLBxRadioGroupElement;
         "bx-search-input": HTMLBxSearchInputElement;
+        "bx-slider": HTMLBxSliderElement;
         "bx-switch": HTMLBxSwitchElement;
         "bx-text-input": HTMLBxTextInputElement;
         "bx-textarea": HTMLBxTextareaElement;
@@ -765,6 +1158,20 @@ declare namespace LocalJSX {
         "variant"?: ButtonVariant;
     }
     /**
+     * The remaining characters under a field. It counts the field it names with `for`, or the field it wraps. The limit
+     * is the `limit` attribute, or else the `maxlength` of the field.
+     */
+    interface BxCharacterCount {
+        /**
+          * The id of the field to count.
+         */
+        "for"?: string;
+        /**
+          * The most characters allowed. It takes the place of the maxlength of the field.
+         */
+        "limit"?: number;
+    }
+    /**
      * One option that is turned on or off, with its label to the right and an optional hint under the label. It submits
      * its value when it is checked.
      * @fires input - Native input event, when the checked state changes.
@@ -830,6 +1237,231 @@ declare namespace LocalJSX {
           * @default 'on'
          */
         "value"?: string;
+    }
+    /**
+     * Three fields for a date the user already knows, such as a birth date or a renewal date: month, day, and year.
+     * The fields sit in one fieldset with one legend. The control submits an ISO date, such as `1984-04-27`, or nothing
+     * while the date is incomplete.
+     * @fires input - Native input event, on each change to a field.
+     * @fires change - When the user finishes a field and the date has changed.
+     */
+    interface BxDateInput {
+        /**
+          * What the browser may fill in. The value bday fills the three fields from the birth date.
+          * @default ''
+         */
+        "autocomplete"?: string;
+        /**
+          * Blocks the field.
+          * @default false
+         */
+        "disabled"?: boolean;
+        /**
+          * States the problem and the fix. Makes the field invalid.
+          * @default ''
+         */
+        "error"?: string;
+        /**
+          * The `id` of a `<form>` element to associate this element with.
+         */
+        "form"?: string;
+        /**
+          * Hides the label visually. It stays available to screen readers.
+          * @default false
+         */
+        "hideLabel"?: boolean;
+        /**
+          * Help text under the label.
+          * @default ''
+         */
+        "hint"?: string;
+        /**
+          * The text of the label.
+          * @default ''
+         */
+        "label"?: string;
+        /**
+          * The latest date accepted, as an ISO date such as 1984-04-27.
+          * @default ''
+         */
+        "max"?: string;
+        /**
+          * The earliest date accepted, as an ISO date such as 1984-04-27.
+          * @default ''
+         */
+        "min"?: string;
+        /**
+          * The name the value is sent under with a form.
+          * @default ''
+         */
+        "name"?: string;
+        /**
+          * Adds "(optional)" to the label.
+          * @default false
+         */
+        "optional"?: boolean;
+        /**
+          * Marks the field as one that must be answered.
+          * @default false
+         */
+        "required"?: boolean;
+        /**
+          * The current value, sent with the form under the name.
+          * @default ''
+         */
+        "value"?: string;
+    }
+    /**
+     * A box at the top of a form that lists every error, each as a link to its field. It takes focus when errors
+     * appear, so a screen reader reads the problem first.
+     * @fires bx-select-error - When the user activates an error link. Cancelable. Detail: `{ href, message }`. Cancel it to
+     * handle the move to the field yourself.
+     */
+    interface BxErrorSummary {
+        /**
+          * The errors to list. Each has the href of its field and the message. Set as a property, not an attribute.
+          * @default []
+         */
+        "errors"?: Array<{ href: string; message: string }>;
+        /**
+          * The text of the heading.
+          * @default 'There is a problem'
+         */
+        "heading"?: string;
+    }
+    /**
+     * A form field joins a label, a hint, an error message, and one native control into one unit. The control is the
+     * content between the tags. A reference by id cannot cross a shadow root, so the field gives the control its
+     * accessible name with `aria-label` and its description with `aria-description`, and sets `aria-invalid` for an
+     * error. A control that already has its own label or its own value for one of these keeps it. With `group`, the field
+     * holds several controls, such as checkboxes, under one question: it becomes a group named by the label.
+     */
+    interface BxFormField {
+        /**
+          * States the problem and the fix. Makes the field invalid.
+          * @default ''
+         */
+        "error"?: string;
+        /**
+          * Groups several fields under one question, named by the label.
+          * @default false
+         */
+        "group"?: boolean;
+        /**
+          * Help text under the label.
+          * @default ''
+         */
+        "hint"?: string;
+        /**
+          * The text of the label, or the question of a group.
+          * @default ''
+         */
+        "label"?: string;
+        /**
+          * Adds "(optional)" to the label.
+          * @default false
+         */
+        "optional"?: boolean;
+    }
+    /**
+     * A single-line field for a number, with an optional prefix and suffix. It is a text field with a numeric keyboard
+     * and checks the number when the user leaves the field.
+     * @fires input - Native input event, on each change to the text.
+     * @fires change - When the user commits a change.
+     */
+    interface BxNumberInput {
+        /**
+          * What the browser may fill in, as an autocomplete token.
+         */
+        "autocomplete"?: string;
+        /**
+          * Blocks the field.
+          * @default false
+         */
+        "disabled"?: boolean;
+        /**
+          * States the problem and the fix. Makes the field invalid.
+          * @default ''
+         */
+        "error"?: string;
+        /**
+          * The `id` of a `<form>` element to associate this element with.
+         */
+        "form"?: string;
+        /**
+          * Hides the label visually. It stays available to screen readers.
+          * @default false
+         */
+        "hideLabel"?: boolean;
+        /**
+          * Help text under the label.
+          * @default ''
+         */
+        "hint"?: string;
+        /**
+          * Accepts whole numbers only.
+          * @default false
+         */
+        "integer"?: boolean;
+        /**
+          * The text of the label.
+          * @default ''
+         */
+        "label"?: string;
+        /**
+          * The largest number accepted.
+         */
+        "max"?: number;
+        /**
+          * The smallest number accepted.
+         */
+        "min"?: number;
+        /**
+          * The name the value is sent under with a form.
+          * @default ''
+         */
+        "name"?: string;
+        /**
+          * Adds "(optional)" to the label.
+          * @default false
+         */
+        "optional"?: boolean;
+        /**
+          * Text shown in the empty field.
+         */
+        "placeholder"?: string;
+        /**
+          * Short text shown before the value, such as a currency sign.
+         */
+        "prefix"?: string;
+        /**
+          * Shows the value and blocks changes to it.
+          * @default false
+         */
+        "readonly"?: boolean;
+        /**
+          * Marks the field as one that must be answered.
+          * @default false
+         */
+        "required"?: boolean;
+        /**
+          * The height of the input: sm or md.
+          * @default 'md'
+         */
+        "size"?: string;
+        /**
+          * Short text shown after the value, such as a unit.
+         */
+        "suffix"?: string;
+        /**
+          * The current value, sent with the form under the name.
+          * @default ''
+         */
+        "value"?: string;
+        /**
+          * The width of the input, as a number of characters the design system supports.
+         */
+        "width"?: string;
     }
     /**
      * A single-line field for a password. It hides the typed characters, and a Show button reveals them.
@@ -1042,6 +1674,93 @@ declare namespace LocalJSX {
           * @default 'md'
          */
         "size"?: string;
+        /**
+          * The current value, sent with the form under the name.
+          * @default ''
+         */
+        "value"?: string;
+    }
+    /**
+     * A control that picks a number on a track between a lowest and a highest value. It shows the chosen value and can
+     * show a number field beside the track for an exact entry.
+     * @fires input - Native input event, while the user moves the thumb.
+     * @fires change - When the user commits a value.
+     */
+    interface BxSlider {
+        /**
+          * Blocks the field.
+          * @default false
+         */
+        "disabled"?: boolean;
+        /**
+          * States the problem and the fix. Makes the field invalid.
+          * @default ''
+         */
+        "error"?: string;
+        /**
+          * The `id` of a `<form>` element to associate this element with.
+         */
+        "form"?: string;
+        /**
+          * Hides the label visually. It stays available to screen readers.
+          * @default false
+         */
+        "hideLabel"?: boolean;
+        /**
+          * Hides the lowest and highest values under the track.
+          * @default false
+         */
+        "hideScale"?: boolean;
+        /**
+          * Help text under the label.
+          * @default ''
+         */
+        "hint"?: string;
+        /**
+          * The text of the label.
+          * @default ''
+         */
+        "label"?: string;
+        /**
+          * The highest value on the track.
+          * @default 100
+         */
+        "max"?: number;
+        /**
+          * The lowest value on the track.
+          * @default 0
+         */
+        "min"?: number;
+        /**
+          * The name the value is sent under with a form.
+          * @default ''
+         */
+        "name"?: string;
+        /**
+          * Adds "(optional)" to the label.
+          * @default false
+         */
+        "optional"?: boolean;
+        /**
+          * Marks the field as one that must be answered.
+          * @default false
+         */
+        "required"?: boolean;
+        /**
+          * Shows a number field beside the track for an exact entry.
+          * @default false
+         */
+        "showInput"?: boolean;
+        /**
+          * The distance between two values the thumb can rest on.
+          * @default 1
+         */
+        "step"?: number;
+        /**
+          * Text shown after the value, such as a unit.
+          * @default ''
+         */
+        "unit"?: string;
         /**
           * The current value, sent with the form under the name.
           * @default ''
@@ -1327,6 +2046,10 @@ declare namespace LocalJSX {
         "name": string;
         "value": string;
     }
+    interface BxCharacterCountAttributes {
+        "for": string;
+        "limit": number;
+    }
     interface BxCheckboxAttributes {
         "label": string;
         "hint": string;
@@ -1339,6 +2062,51 @@ declare namespace LocalJSX {
         "value": string;
         "checked": boolean;
         "indeterminate": boolean;
+    }
+    interface BxDateInputAttributes {
+        "label": string;
+        "hint": string;
+        "error": string;
+        "name": string;
+        "value": string;
+        "required": boolean;
+        "disabled": boolean;
+        "optional": boolean;
+        "hideLabel": boolean;
+        "min": string;
+        "max": string;
+        "autocomplete": string;
+    }
+    interface BxErrorSummaryAttributes {
+        "heading": string;
+    }
+    interface BxFormFieldAttributes {
+        "label": string;
+        "hint": string;
+        "error": string;
+        "optional": boolean;
+        "group": boolean;
+    }
+    interface BxNumberInputAttributes {
+        "label": string;
+        "hint": string;
+        "error": string;
+        "name": string;
+        "value": string;
+        "required": boolean;
+        "disabled": boolean;
+        "optional": boolean;
+        "hideLabel": boolean;
+        "min": number;
+        "max": number;
+        "integer": boolean;
+        "placeholder": string;
+        "autocomplete": string;
+        "readonly": boolean;
+        "prefix": string;
+        "suffix": string;
+        "width": string;
+        "size": string;
     }
     interface BxPasswordInputAttributes {
         "label": string;
@@ -1381,6 +2149,23 @@ declare namespace LocalJSX {
         "autocomplete": string;
         "clearLabel": string;
         "size": string;
+    }
+    interface BxSliderAttributes {
+        "label": string;
+        "hint": string;
+        "error": string;
+        "name": string;
+        "value": string;
+        "required": boolean;
+        "disabled": boolean;
+        "optional": boolean;
+        "hideLabel": boolean;
+        "min": number;
+        "max": number;
+        "step": number;
+        "unit": string;
+        "showInput": boolean;
+        "hideScale": boolean;
     }
     interface BxSwitchAttributes {
         "label": string;
@@ -1440,10 +2225,16 @@ declare namespace LocalJSX {
 
     interface IntrinsicElements {
         "bx-button": Omit<BxButton, keyof BxButtonAttributes> & { [K in keyof BxButton & keyof BxButtonAttributes]?: BxButton[K] } & { [K in keyof BxButton & keyof BxButtonAttributes as `attr:${K}`]?: BxButtonAttributes[K] } & { [K in keyof BxButton & keyof BxButtonAttributes as `prop:${K}`]?: BxButton[K] };
+        "bx-character-count": Omit<BxCharacterCount, keyof BxCharacterCountAttributes> & { [K in keyof BxCharacterCount & keyof BxCharacterCountAttributes]?: BxCharacterCount[K] } & { [K in keyof BxCharacterCount & keyof BxCharacterCountAttributes as `attr:${K}`]?: BxCharacterCountAttributes[K] } & { [K in keyof BxCharacterCount & keyof BxCharacterCountAttributes as `prop:${K}`]?: BxCharacterCount[K] };
         "bx-checkbox": Omit<BxCheckbox, keyof BxCheckboxAttributes> & { [K in keyof BxCheckbox & keyof BxCheckboxAttributes]?: BxCheckbox[K] } & { [K in keyof BxCheckbox & keyof BxCheckboxAttributes as `attr:${K}`]?: BxCheckboxAttributes[K] } & { [K in keyof BxCheckbox & keyof BxCheckboxAttributes as `prop:${K}`]?: BxCheckbox[K] };
+        "bx-date-input": Omit<BxDateInput, keyof BxDateInputAttributes> & { [K in keyof BxDateInput & keyof BxDateInputAttributes]?: BxDateInput[K] } & { [K in keyof BxDateInput & keyof BxDateInputAttributes as `attr:${K}`]?: BxDateInputAttributes[K] } & { [K in keyof BxDateInput & keyof BxDateInputAttributes as `prop:${K}`]?: BxDateInput[K] };
+        "bx-error-summary": Omit<BxErrorSummary, keyof BxErrorSummaryAttributes> & { [K in keyof BxErrorSummary & keyof BxErrorSummaryAttributes]?: BxErrorSummary[K] } & { [K in keyof BxErrorSummary & keyof BxErrorSummaryAttributes as `attr:${K}`]?: BxErrorSummaryAttributes[K] } & { [K in keyof BxErrorSummary & keyof BxErrorSummaryAttributes as `prop:${K}`]?: BxErrorSummary[K] };
+        "bx-form-field": Omit<BxFormField, keyof BxFormFieldAttributes> & { [K in keyof BxFormField & keyof BxFormFieldAttributes]?: BxFormField[K] } & { [K in keyof BxFormField & keyof BxFormFieldAttributes as `attr:${K}`]?: BxFormFieldAttributes[K] } & { [K in keyof BxFormField & keyof BxFormFieldAttributes as `prop:${K}`]?: BxFormField[K] };
+        "bx-number-input": Omit<BxNumberInput, keyof BxNumberInputAttributes> & { [K in keyof BxNumberInput & keyof BxNumberInputAttributes]?: BxNumberInput[K] } & { [K in keyof BxNumberInput & keyof BxNumberInputAttributes as `attr:${K}`]?: BxNumberInputAttributes[K] } & { [K in keyof BxNumberInput & keyof BxNumberInputAttributes as `prop:${K}`]?: BxNumberInput[K] };
         "bx-password-input": Omit<BxPasswordInput, keyof BxPasswordInputAttributes> & { [K in keyof BxPasswordInput & keyof BxPasswordInputAttributes]?: BxPasswordInput[K] } & { [K in keyof BxPasswordInput & keyof BxPasswordInputAttributes as `attr:${K}`]?: BxPasswordInputAttributes[K] } & { [K in keyof BxPasswordInput & keyof BxPasswordInputAttributes as `prop:${K}`]?: BxPasswordInput[K] };
         "bx-radio-group": Omit<BxRadioGroup, keyof BxRadioGroupAttributes> & { [K in keyof BxRadioGroup & keyof BxRadioGroupAttributes]?: BxRadioGroup[K] } & { [K in keyof BxRadioGroup & keyof BxRadioGroupAttributes as `attr:${K}`]?: BxRadioGroupAttributes[K] } & { [K in keyof BxRadioGroup & keyof BxRadioGroupAttributes as `prop:${K}`]?: BxRadioGroup[K] };
         "bx-search-input": Omit<BxSearchInput, keyof BxSearchInputAttributes> & { [K in keyof BxSearchInput & keyof BxSearchInputAttributes]?: BxSearchInput[K] } & { [K in keyof BxSearchInput & keyof BxSearchInputAttributes as `attr:${K}`]?: BxSearchInputAttributes[K] } & { [K in keyof BxSearchInput & keyof BxSearchInputAttributes as `prop:${K}`]?: BxSearchInput[K] };
+        "bx-slider": Omit<BxSlider, keyof BxSliderAttributes> & { [K in keyof BxSlider & keyof BxSliderAttributes]?: BxSlider[K] } & { [K in keyof BxSlider & keyof BxSliderAttributes as `attr:${K}`]?: BxSliderAttributes[K] } & { [K in keyof BxSlider & keyof BxSliderAttributes as `prop:${K}`]?: BxSlider[K] };
         "bx-switch": Omit<BxSwitch, keyof BxSwitchAttributes> & { [K in keyof BxSwitch & keyof BxSwitchAttributes]?: BxSwitch[K] } & { [K in keyof BxSwitch & keyof BxSwitchAttributes as `attr:${K}`]?: BxSwitchAttributes[K] } & { [K in keyof BxSwitch & keyof BxSwitchAttributes as `prop:${K}`]?: BxSwitch[K] };
         "bx-text-input": Omit<BxTextInput, keyof BxTextInputAttributes> & { [K in keyof BxTextInput & keyof BxTextInputAttributes]?: BxTextInput[K] } & { [K in keyof BxTextInput & keyof BxTextInputAttributes as `attr:${K}`]?: BxTextInputAttributes[K] } & { [K in keyof BxTextInput & keyof BxTextInputAttributes as `prop:${K}`]?: BxTextInput[K] };
         "bx-textarea": Omit<BxTextarea, keyof BxTextareaAttributes> & { [K in keyof BxTextarea & keyof BxTextareaAttributes]?: BxTextarea[K] } & { [K in keyof BxTextarea & keyof BxTextareaAttributes as `attr:${K}`]?: BxTextareaAttributes[K] } & { [K in keyof BxTextarea & keyof BxTextareaAttributes as `prop:${K}`]?: BxTextarea[K] };
@@ -1458,12 +2249,47 @@ declare module "@stencil/core" {
              */
             "bx-button": LocalJSX.IntrinsicElements["bx-button"] & JSXBase.HTMLAttributes<HTMLBxButtonElement>;
             /**
+             * The remaining characters under a field. It counts the field it names with `for`, or the field it wraps. The limit
+             * is the `limit` attribute, or else the `maxlength` of the field.
+             */
+            "bx-character-count": LocalJSX.IntrinsicElements["bx-character-count"] & JSXBase.HTMLAttributes<HTMLBxCharacterCountElement>;
+            /**
              * One option that is turned on or off, with its label to the right and an optional hint under the label. It submits
              * its value when it is checked.
              * @fires input - Native input event, when the checked state changes.
              * @fires change - When the user checks or unchecks the box.
              */
             "bx-checkbox": LocalJSX.IntrinsicElements["bx-checkbox"] & JSXBase.HTMLAttributes<HTMLBxCheckboxElement>;
+            /**
+             * Three fields for a date the user already knows, such as a birth date or a renewal date: month, day, and year.
+             * The fields sit in one fieldset with one legend. The control submits an ISO date, such as `1984-04-27`, or nothing
+             * while the date is incomplete.
+             * @fires input - Native input event, on each change to a field.
+             * @fires change - When the user finishes a field and the date has changed.
+             */
+            "bx-date-input": LocalJSX.IntrinsicElements["bx-date-input"] & JSXBase.HTMLAttributes<HTMLBxDateInputElement>;
+            /**
+             * A box at the top of a form that lists every error, each as a link to its field. It takes focus when errors
+             * appear, so a screen reader reads the problem first.
+             * @fires bx-select-error - When the user activates an error link. Cancelable. Detail: `{ href, message }`. Cancel it to
+             * handle the move to the field yourself.
+             */
+            "bx-error-summary": LocalJSX.IntrinsicElements["bx-error-summary"] & JSXBase.HTMLAttributes<HTMLBxErrorSummaryElement>;
+            /**
+             * A form field joins a label, a hint, an error message, and one native control into one unit. The control is the
+             * content between the tags. A reference by id cannot cross a shadow root, so the field gives the control its
+             * accessible name with `aria-label` and its description with `aria-description`, and sets `aria-invalid` for an
+             * error. A control that already has its own label or its own value for one of these keeps it. With `group`, the field
+             * holds several controls, such as checkboxes, under one question: it becomes a group named by the label.
+             */
+            "bx-form-field": LocalJSX.IntrinsicElements["bx-form-field"] & JSXBase.HTMLAttributes<HTMLBxFormFieldElement>;
+            /**
+             * A single-line field for a number, with an optional prefix and suffix. It is a text field with a numeric keyboard
+             * and checks the number when the user leaves the field.
+             * @fires input - Native input event, on each change to the text.
+             * @fires change - When the user commits a change.
+             */
+            "bx-number-input": LocalJSX.IntrinsicElements["bx-number-input"] & JSXBase.HTMLAttributes<HTMLBxNumberInputElement>;
             /**
              * A single-line field for a password. It hides the typed characters, and a Show button reveals them.
              * @fires input - Native input event, on each change to the text.
@@ -1485,6 +2311,13 @@ declare module "@stencil/core" {
              * @fires bx-clear - When the user clears the field with the clear button or Escape.
              */
             "bx-search-input": LocalJSX.IntrinsicElements["bx-search-input"] & JSXBase.HTMLAttributes<HTMLBxSearchInputElement>;
+            /**
+             * A control that picks a number on a track between a lowest and a highest value. It shows the chosen value and can
+             * show a number field beside the track for an exact entry.
+             * @fires input - Native input event, while the user moves the thumb.
+             * @fires change - When the user commits a value.
+             */
+            "bx-slider": LocalJSX.IntrinsicElements["bx-slider"] & JSXBase.HTMLAttributes<HTMLBxSliderElement>;
             /**
              * A setting that is on or off and takes effect at once. The label sits to the left of the track, with an optional
              * "On" or "Off" word. It submits its value while it is on.
