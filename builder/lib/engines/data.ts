@@ -5,7 +5,7 @@ import { fontData } from './fonts.ts';
 import { ROLES } from './config.ts';
 import type { NormalizedConfig } from './config.ts';
 import type { makePalette } from './palette.ts';
-import type { buildSemanticColor } from './semantic-color.ts';
+import type { buildSemanticColor } from './color.tokens.ts';
 import type { Registry } from './registry.ts';
 import type { Token, TokenTree } from '../../boundaries/token-tree.ts';
 import type { TokenRoles } from '../../pipeline/token-roles.ts';
