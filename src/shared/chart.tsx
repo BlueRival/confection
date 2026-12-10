@@ -11,6 +11,7 @@ import type { TooltipAnchor } from './place-tooltip';
 import type { Box } from './label-boxes';
 import { HEIGHTS, NUMERIC_CELL, formatValue } from './chart.helpers';
 import type { ChartPoint, ChartReading, ChartRow, FormatOptions } from './chart.helpers';
+import { resizeObserver } from './observers';
 
 /**
  * Base class of every chart. A subclass sets `kind` (for the keyboard hint), implements `points` (the readable values,
@@ -54,7 +55,7 @@ export abstract class BxChart extends BxSkeletonElement {
     super.connectedCallback();
     // The width is read at once, so the first drawing already has it (a drawing whose height follows its width does not change height when the resize report comes).
     this.width = this.width || this.host.clientWidth;
-    this.resizeObserver = new ResizeObserver(([entry]) => { if (entry) this.width = Math.floor(entry.contentRect.width); });
+    this.resizeObserver = resizeObserver(([entry]) => { if (entry) this.width = Math.floor(entry.contentRect.width); });
     this.resizeObserver.observe(this.host);
   }
 

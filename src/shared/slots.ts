@@ -1,5 +1,9 @@
 // Helpers for a component that reads its own children: which slots hold content, and child tags that describe items.
 import { forceUpdate } from '@stencil/core';
+import { mutationObserver } from './observers';
+
+/** True for a slot tag. A page drawn on a server has no slot tags of this kind, so the answer there is no. */
+export const isSlot = (node: unknown): node is HTMLSlotElement => typeof HTMLSlotElement !== 'undefined' && node instanceof HTMLSlotElement;
 
 const ELEMENT = 1;
 const TEXT = 3;
@@ -13,8 +17,8 @@ const TEXT = 3;
 export class SlotWatcher {
   private readonly hostOf: () => HTMLElement;
   // Two observers, because a second observe() on the same target replaces the options of the first.
-  private readonly children = new MutationObserver(() => forceUpdate(this.hostOf()));
-  private readonly slotAttributes = new MutationObserver(() => forceUpdate(this.hostOf()));
+  private readonly children = mutationObserver(() => forceUpdate(this.hostOf()));
+  private readonly slotAttributes = mutationObserver(() => forceUpdate(this.hostOf()));
 
   constructor(hostOf: () => HTMLElement) {
     this.hostOf = hostOf;
@@ -48,8 +52,8 @@ export class ChildItems {
   private readonly tag: string;
   private readonly prefix: string;
   // Two observers, because a second observe() on the same target replaces the options of the first.
-  private readonly children = new MutationObserver(() => forceUpdate(this.hostOf()));
-  private readonly attributes = new MutationObserver((records) => {
+  private readonly children = mutationObserver(() => forceUpdate(this.hostOf()));
+  private readonly attributes = mutationObserver((records) => {
     if (records.some((record) => record.attributeName !== 'slot' && this.isItem(record.target))) forceUpdate(this.hostOf());
   });
 

@@ -8,6 +8,7 @@ import { Icon } from '../../../shared/icon';
 import { SlotWatcher } from '../../../shared/slots';
 import { setsOf } from './section-landing-page.helpers';
 import type { LandingCard, LandingGroup } from './section-landing-page.types';
+import { mutationObserver } from '../../../shared/observers';
 
 // The defaults of the settings that hold a list: a setting that is not given takes its default (shared/defaults.ts).
 const DEFAULTS = {
@@ -73,7 +74,7 @@ export class BxSectionLandingPage {
 
   private readonly slots = new SlotWatcher(() => this.host);
   // The child tags describe the cards. The page draws again when one is added, removed, or changed.
-  private readonly changes = new MutationObserver(() => forceUpdate(this.host));
+  private readonly changes = mutationObserver(() => forceUpdate(this.host));
 
   connectedCallback(): void {
     this.slots.connect();

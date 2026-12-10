@@ -2,6 +2,7 @@
 import { Component, Element, Prop, forceUpdate, h } from '@stencil/core';
 import { Icon } from '../../../shared/icon';
 import type { BreadcrumbLevel } from './breadcrumb.types';
+import { mutationObserver } from '../../../shared/observers';
 
 /**
  * A breadcrumb is a trail of links from the home page to the current page. Each level is a `bx-breadcrumb-item`
@@ -29,7 +30,7 @@ export class BxBreadcrumb {
   /** Set this array of { text, href } instead of the child tags. The last entry has no href. */
   @Prop({ mutable: true }) trail: BreadcrumbLevel[] = [];
 
-  private readonly changes = new MutationObserver(() => forceUpdate(this.host));
+  private readonly changes = mutationObserver(() => forceUpdate(this.host));
 
   connectedCallback(): void {
     this.changes.observe(this.host, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: ['href'] });

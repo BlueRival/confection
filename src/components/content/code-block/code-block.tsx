@@ -4,6 +4,7 @@ import type { VNode } from '@stencil/core';
 import { Icon } from '../../../shared/icon';
 import { syntaxPieces } from '../../../shared/syntax';
 import { dedent, isWritten, shortenStart } from './code-block.helpers';
+import { mutationObserver, resizeObserver } from '../../../shared/observers';
 
 const COPIED_MS = 2000;
 
@@ -52,8 +53,8 @@ export class BxCodeBlock {
   @State() open = false;
 
   private timer = 0;
-  private readonly observer = new MutationObserver(() => forceUpdate(this.host));
-  private readonly resizeObserver = new ResizeObserver(() => this.fitFile());
+  private readonly observer = mutationObserver(() => forceUpdate(this.host));
+  private readonly resizeObserver = resizeObserver(() => this.fitFile());
   private readonly fontsDone = (): void => this.fitFile();
 
   connectedCallback(): void {

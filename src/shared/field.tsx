@@ -52,7 +52,8 @@ export abstract class BxField {
   // Copies the native control's validity to the host. A consumer error message makes the control invalid.
   syncValidity(): void {
     const control = this.control;
-    if (!control) return;
+    // The control of a page drawn on a server has no validity to copy.
+    if (!control?.validity) return;
     if (this.error) {
       this.internals.setValidity({ customError: true }, this.error, control);
     } else if (!control.validity.valid) {

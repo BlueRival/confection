@@ -107,7 +107,7 @@ export class BxSkeletonLoader {
   }
 
   render() {
-    const custom = Boolean(this.host.querySelector(':scope > [slot="skeleton"]'));
+    const custom = [...this.host.children].some((child) => child.getAttribute('slot') === 'skeleton');
     const layout = PRESETS[this.preset] ?? textLayout;
     // aria-busy sits on the container. The status is outside it, because a busy region can hold back announcements.
     return [

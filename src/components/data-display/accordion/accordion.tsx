@@ -2,6 +2,7 @@
 import { Component, Element, Prop, State, Watch, forceUpdate, h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { Icon } from '../../../shared/icon';
+import { mutationObserver } from '../../../shared/observers';
 
 // The item element as this accordion uses it: its open state and its method.
 interface ItemElement extends HTMLElement {
@@ -37,7 +38,7 @@ export class BxAccordion {
 
   @State() allOpen = false;
 
-  private readonly observer = new MutationObserver((records) => this.onMutations(records));
+  private readonly observer = mutationObserver((records) => this.onMutations(records));
 
   private items(): ItemElement[] {
     return [...this.host.querySelectorAll(':scope > bx-accordion-item')].filter(isItem);

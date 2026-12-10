@@ -7,6 +7,7 @@ import { BxSkeletonElement } from '../../../shared/skeleton';
 import { PAD, lastNumber, linePath, numbersOf } from './sparkline.helpers';
 import { endMarks, lineMarks, sparkSvg } from './sparkline.parts';
 import type { SparkValue } from './sparkline.types';
+import { resizeObserver } from '../../../shared/observers';
 
 export abstract class BxSparklineBase extends BxSkeletonElement {
   protected override skeletonKind = 'line' as const;
@@ -33,7 +34,7 @@ export abstract class BxSparklineBase extends BxSkeletonElement {
 
   override connectedCallback(): void {
     super.connectedCallback();
-    this.resizeObserver = new ResizeObserver(([entry]) => {
+    this.resizeObserver = resizeObserver(([entry]) => {
       if (!entry) return;
       this.width = Math.floor(entry.contentRect.width);
       this.height = Math.floor(entry.contentRect.height);

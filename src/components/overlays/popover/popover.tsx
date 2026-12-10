@@ -5,6 +5,7 @@ import { Icon } from '../../../shared/icon';
 import { whenDrawn } from '../../../shared/drawn';
 import { canFocus, hasBox } from '../../../shared/focus';
 import { toPixels } from './popover.helpers';
+import { resizeObserver } from '../../../shared/observers';
 
 const MIN_BLOCK = 120;
 
@@ -136,7 +137,7 @@ export class BxPopover {
   private observePanel(): void {
     const panel = this.panel();
     if (this.resizeObserver || !panel) return;
-    this.resizeObserver = new ResizeObserver(() => {
+    this.resizeObserver = resizeObserver(() => {
       const size = `${panel.offsetWidth}x${panel.offsetHeight}`;
       if (this.open && size !== this.lastSize) this.place();
       if (this.open && this.focusWaits && hasBox(panel)) void this.moveFocusIn();

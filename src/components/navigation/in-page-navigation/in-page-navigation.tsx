@@ -4,6 +4,8 @@ import { Component, Element, Event, Prop, Watch, h } from '@stencil/core';
 import type { EventEmitter } from '@stencil/core';
 import { applyDefaults } from '../../../shared/defaults';
 import type { InPageItem } from './in-page-navigation.types';
+import { intersectionObserver } from '../../../shared/observers';
+import type { IntersectionWatch } from '../../../shared/observers';
 
 // The defaults of the settings that hold a list: a setting that is not given takes its default (shared/defaults.ts).
 const DEFAULTS = { items: [] as InPageItem[] };
@@ -43,7 +45,7 @@ export class BxInPageNavigation {
   @Event({ eventName: 'bx-section-change', bubbles: true, composed: true, cancelable: false }) bxSectionChange!: EventEmitter<{ id: string }>;
 
   private readonly visible = new Set<string>();
-  private observer: IntersectionObserver | null = null;
+  private observer: IntersectionWatch | null = null;
   private readonly onScroll = (): void => this.checkEnd();
 
   @Watch('items')
@@ -79,7 +81,7 @@ export class BxInPageNavigation {
     this.observer?.disconnect();
     this.visible.clear();
     const items = this.items ?? [];
-    this.observer = new IntersectionObserver((entries) => {
+    this.observer = intersectionObserver((entries) => {
       for (const entry of entries) {
         if (entry.isIntersecting) this.visible.add(entry.target.id);
         else this.visible.delete(entry.target.id);

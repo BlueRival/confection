@@ -10,6 +10,7 @@ import type { SkeletonKind } from '../../../shared/skeleton';
 import { marked } from '../../../shared/text-kinds';
 import { cellClasses, dataTableCheckbox, sortRows, drawnCell } from './data-table.helpers';
 import type { DataColumn, DataRow, SelectedIds, SkeletonColumn } from './data-table.types';
+import { resizeObserver } from '../../../shared/observers';
 
 const SKELETON_WIDTHS = ['', 'medium', 'short'];
 // The defaults of the settings that hold a list: a setting that is not given takes its default (shared/defaults.ts).
@@ -76,7 +77,7 @@ export abstract class BxDataTableBase extends BxSkeletonElement {
 
   override connectedCallback(): void {
     super.connectedCallback();
-    this.resizer = new ResizeObserver(() => this.measure());
+    this.resizer = resizeObserver(() => this.measure());
   }
 
   override disconnectedCallback(): void {
