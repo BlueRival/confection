@@ -11,24 +11,28 @@ import { DateDisabled } from "./components/inputs/calendar/calendar.types";
 import { CheckboxGroupOption } from "./components/inputs/checkbox-group/checkbox-group.types";
 import { ComboEntry, ComboFilter } from "./components/inputs/combobox/combobox.types";
 import { ErrorCalloutEntry } from "./components/callouts/error-callout/error-callout.types";
+import { MenuItem } from "./components/actions/split-button/split-button.types";
+import { ExportFormat } from "./components/actions/export-button/export-button.types";
 import { AppliedFilter } from "./components/inputs/filtering-and-search/filtering-and-search.types";
+import { Politeness } from "./components/feedback/live-region-announcer/live-region-announcer.types";
 import { RadioOption } from "./components/inputs/radio-group/radio-group";
 import { ReviewCheck } from "./components/inputs/review-decision/review-decision.types";
 import { SegmentOption } from "./components/actions/segmented-control/segmented-control.types";
 import { SelectItem } from "./components/inputs/select/select.types";
-import { MenuItem } from "./components/actions/split-button/split-button.types";
 export { ButtonSize, ButtonType, ButtonVariant } from "./components/actions/button/button";
 export { IconName } from "./shared/icon-paths";
 export { DateDisabled } from "./components/inputs/calendar/calendar.types";
 export { CheckboxGroupOption } from "./components/inputs/checkbox-group/checkbox-group.types";
 export { ComboEntry, ComboFilter } from "./components/inputs/combobox/combobox.types";
 export { ErrorCalloutEntry } from "./components/callouts/error-callout/error-callout.types";
+export { MenuItem } from "./components/actions/split-button/split-button.types";
+export { ExportFormat } from "./components/actions/export-button/export-button.types";
 export { AppliedFilter } from "./components/inputs/filtering-and-search/filtering-and-search.types";
+export { Politeness } from "./components/feedback/live-region-announcer/live-region-announcer.types";
 export { RadioOption } from "./components/inputs/radio-group/radio-group";
 export { ReviewCheck } from "./components/inputs/review-decision/review-decision.types";
 export { SegmentOption } from "./components/actions/segmented-control/segmented-control.types";
 export { SelectItem } from "./components/inputs/select/select.types";
-export { MenuItem } from "./components/actions/split-button/split-button.types";
 export namespace Components {
     /**
      * A button starts an action. With `href` it renders a link that looks like a button.
@@ -472,6 +476,68 @@ export namespace Components {
         "valueLabel": string;
     }
     /**
+     * A button that copies a value to the clipboard and confirms it. The value comes from `value`, from the element that
+     * `target` selects, or from the element's own text, in that order. The `inline` form shows the value next to the button.
+     * @fires bx-copy - After the text reaches the clipboard. `detail.value` is the copied text.
+     * @fires bx-copy-error - When the copy fails. `detail.value` is the text that was not copied.
+     */
+    interface BxCopyToClipboard {
+        /**
+          * Copies the text now, as a click on the button does, and shows the result. Does nothing while disabled.
+         */
+        "copy": () => Promise<void>;
+        /**
+          * Blocks the button.
+          * @default false
+         */
+        "disabled": boolean;
+        /**
+          * How long the result shows before the button returns to rest, in milliseconds.
+          * @default 2000
+         */
+        "duration": number;
+        /**
+          * Shows the icon alone. The label becomes the accessible name.
+          * @default false
+         */
+        "iconOnly": boolean;
+        /**
+          * Shows the value next to the button.
+          * @default false
+         */
+        "inline": boolean;
+        /**
+          * The text of the button while it is at rest.
+          * @default 'Copy'
+         */
+        "label": string;
+        /**
+          * The height of the button.
+          * @default 'md'
+         */
+        "size": string;
+        /**
+          * The state of the button: idle, copied, or failed.
+          * @default 'idle'
+         */
+        "state": string;
+        /**
+          * A CSS selector of the element whose text is copied, when no value is set.
+          * @default ''
+         */
+        "target": string;
+        /**
+          * The text to copy. When empty, the text comes from `target`, then from the text of the element.
+          * @default ''
+         */
+        "value": string;
+        /**
+          * How much the button stands out.
+          * @default 'secondary'
+         */
+        "variant": string;
+    }
+    /**
      * Three fields for a date the user already knows, such as a birth date or a renewal date: month, day, and year.
      * The fields sit in one fieldset with one legend. The control submits an ISO date, such as `1984-04-27`, or nothing
      * while the date is incomplete.
@@ -785,6 +851,32 @@ export namespace Components {
         "value": string;
     }
     /**
+     * An empty state tells the user why a list, table, or page has nothing to show and what to do next. The title is an
+     * attribute. The text is the content between the tags. The buttons go in the `actions` slot.
+     */
+    interface BxEmptyState {
+        /**
+          * Draws a border around the empty state.
+          * @default false
+         */
+        "bordered": boolean;
+        /**
+          * The title of the empty state.
+          * @default ''
+         */
+        "heading": string;
+        /**
+          * The level of the heading, from 1 to 6, that fits the outline of the page.
+          * @default 2
+         */
+        "headingLevel": number;
+        /**
+          * The name of the icon in the circle.
+          * @default 'folder'
+         */
+        "iconName": IconName;
+    }
+    /**
      * An error callout reports a problem that blocks progress. The title is an attribute. The message is the content
      * between the tags. The `errors` property lists the fields to correct, each as a link. Set `live` when the callout
      * appears after a user action, so a screen reader announces it.
@@ -807,6 +899,50 @@ export namespace Components {
         "live": boolean;
     }
     /**
+     * An error state tells the user that content failed to load, whether their data is safe, and how to try again or get
+     * help. The title, the reference code, and the time are attributes. The text is the content between the tags. The tag
+     * draws the Try again button and the Check service status link. A `region` error is announced as an alert. A `page`
+     * error is not, and its heading is a level 1 heading unless `heading-level` says otherwise.
+     * @fires retry - The user selected Try again. The page repeats the request and sets `retrying` while it runs.
+     */
+    interface BxErrorState {
+        /**
+          * The title of the error state.
+          * @default ''
+         */
+        "heading": string;
+        /**
+          * The level of the heading, from 1 to 6, that fits the outline of the page.
+          * @default null
+         */
+        "headingLevel": number | null;
+        /**
+          * The reference code that the user can give to support.
+          * @default ''
+         */
+        "reference": string;
+        /**
+          * Shows that the retry is running, and blocks the Try again button.
+          * @default false
+         */
+        "retrying": boolean;
+        /**
+          * The address of the link to the status of the service.
+          * @default '#status'
+         */
+        "statusHref": string;
+        /**
+          * The time of the error.
+          * @default ''
+         */
+        "time": string;
+        /**
+          * The kind of error: `region` for one area of a page, or `page` for the whole page.
+          * @default 'region'
+         */
+        "variant": string;
+    }
+    /**
      * A box at the top of a form that lists every error, each as a link to its field. It takes focus when errors
      * appear, so a screen reader reads the problem first.
      * @fires bx-select-error - When the user activates an error link. Cancelable. Detail: `{ href, message }`. Cancel it to
@@ -824,6 +960,59 @@ export namespace Components {
           * @default 'There is a problem'
          */
         "heading": string;
+    }
+    /**
+     * A button that asks for the current view as a file. With several `formats` it opens a menu of formats; with one it is a
+     * plain button. The component does not create the file: the consumer listens for `bx-export`, produces the file, and
+     * sets `loading` while it works.
+     * @fires bx-export - When the user chooses a format. `detail.format` is the format, such as `csv`.
+     */
+    interface BxExportButton {
+        /**
+          * The edge of the trigger that the menu lines up with.
+          * @default 'start'
+         */
+        "align": string;
+        /**
+          * Blocks the button and the menu.
+          * @default false
+         */
+        "disabled": boolean;
+        /**
+          * The file formats offered, such as csv, xlsx, or pdf. With one format the button has no menu.
+          * @default [...DEFAULTS.formats]
+         */
+        "formats": ExportFormat[];
+        /**
+          * The entries to show, as a list.
+          * @default []
+         */
+        "items": MenuItem[];
+        /**
+          * The text of the button.
+          * @default 'Export'
+         */
+        "label": string;
+        /**
+          * Shows a spinner and blocks the button while an action runs.
+          * @default false
+         */
+        "loading": boolean;
+        /**
+          * Whether the menu is open.
+          * @default false
+         */
+        "open": boolean;
+        /**
+          * The height of the button.
+          * @default 'md'
+         */
+        "size": string;
+        /**
+          * How much the button stands out.
+          * @default 'secondary'
+         */
+        "variant": string;
     }
     /**
      * A fieldset groups the fields that answer one question or belong together under one legend. The legend, hint, and
@@ -1192,6 +1381,44 @@ export namespace Components {
         "variant": string;
     }
     /**
+     * An inline message states one short fact or result inside a card, a panel, or a table cell. The sentence is the
+     * content between the tags. The optional action is a link: its text is `action` and its target is `action-href`. Set
+     * `live` to `status`, or to `alert` for an error, when the message appears after the page has loaded.
+     */
+    interface BxInlineMessage {
+        /**
+          * The text of the action link.
+          * @default ''
+         */
+        "action": string;
+        /**
+          * The address of the action link.
+          * @default '#'
+         */
+        "actionHref": string;
+        /**
+          * The live region role: `status`, or `alert` for an error. Set it when the message appears after the page has loaded.
+          * @default ''
+         */
+        "live": string;
+        /**
+          * The kind of message: info, success, warning, or error.
+          * @default 'info'
+         */
+        "variant": string;
+    }
+    /**
+     * An inline validation message states what is wrong with one answer and how to fix it, next to that answer. The
+     * message is the content between the tags. Give the tag an `id` and name it in the `aria-describedby` of the control.
+     */
+    interface BxInlineValidationMessage {
+        /**
+          * The kind of message: error or success.
+          * @default 'error'
+         */
+        "variant": string;
+    }
+    /**
      * A key insight box states the main finding of a report or section as a large figure or a single sentence. The label,
      * figure, finding, and source are attributes. The supporting text is the content between the tags.
      */
@@ -1253,6 +1480,39 @@ export namespace Components {
           * @default 'default'
          */
         "variant": string;
+    }
+    /**
+     * Announces short messages to screen readers through two visually hidden live regions. Place one on the page, near the
+     * end of the body, or call the `announce` function of `live-region-announcer.helpers` and the first call places it.
+     * @fires bx-announce - When a message is written to a region. `detail.message` and `detail.politeness`.
+     */
+    interface BxLiveRegionAnnouncer {
+        /**
+          * Queues a message on the region for its politeness and returns at once, without waiting for the queue to drain. An unknown politeness is read as polite.
+         */
+        "announce": (message: string, politeness?: string) => Promise<void>;
+    }
+    /**
+     * A loading state shows placeholder shapes in the layout of the content while the content loads, and the content
+     * itself after that. Set `loading` while the request runs, and remove it when the content arrives. The region is marked
+     * busy while it loads, the shapes are hidden from assistive technology, and a hidden status message names what loads.
+     */
+    interface BxLoadingState {
+        /**
+          * What is loading, as a message for screen readers.
+          * @default 'Loading content'
+         */
+        "label": string;
+        /**
+          * Shows the placeholder shapes in place of the content. Set it while the request runs.
+          * @default false
+         */
+        "loading": boolean;
+        /**
+          * The layout of the placeholder shapes: cards, table, or detail.
+          * @default 'cards'
+         */
+        "shape": string;
     }
     /**
      * A combobox that chooses several options. The chosen options show as removable tags inside the field. The list stays
@@ -1364,6 +1624,44 @@ export namespace Components {
           * @default []
          */
         "values": string[];
+    }
+    /**
+     * A no results state tells the user that a search or a set of filters matched nothing, and offers to change them. The
+     * tag builds the title, the text, the list of fixes, and the Clear button from `noun`, `query`, and `filters`. A
+     * query is shown as typed and cut at 60 characters. The `actions` slot holds extra buttons beside the Clear button.
+     * @fires clear - The user selected Clear search or Clear filters. The page resets the search and the filters.
+     */
+    interface BxNoResultsState {
+        /**
+          * The filters that are set, as a list of names.
+          * @default []
+         */
+        "filters": string[];
+        /**
+          * The level of the heading, from 1 to 6, that fits the outline of the page.
+          * @default 2
+         */
+        "headingLevel": number;
+        /**
+          * The name of the things that were not found, such as results or orders.
+          * @default 'results'
+         */
+        "noun": string;
+        /**
+          * The text that was searched for.
+          * @default ''
+         */
+        "query": string;
+        /**
+          * What was searched, shown when no filters are set.
+          * @default ''
+         */
+        "searched": string;
+        /**
+          * Suggestions to show, as a list.
+          * @default []
+         */
+        "suggestions": string[];
     }
     /**
      * A single-line field for a number, with an optional prefix and suffix. It is a text field with a numeric keyboard
@@ -1530,6 +1828,45 @@ export namespace Components {
           * @default ''
          */
         "value": string;
+    }
+    /**
+     * A bar that shows how much of a task is done. Leave `value` out when the amount is not known.
+     */
+    interface BxProgressBar {
+        /**
+          * The text that names the task.
+          * @default ''
+         */
+        "label": string;
+        /**
+          * The highest value.
+          * @default 100
+         */
+        "max": number;
+        /**
+          * The lowest value.
+          * @default 0
+         */
+        "min": number;
+        /**
+          * The height of the bar: sm or md.
+          * @default 'md'
+         */
+        "size": string;
+        /**
+          * How much is done, between `min` and `max`. Leave it out when the amount is not known.
+         */
+        "value"?: number | null;
+        /**
+          * The text shown beside the label. When empty, a determinate bar shows its percentage.
+          * @default ''
+         */
+        "valueText": string;
+        /**
+          * The kind of bar: default, success, or error.
+          * @default 'default'
+         */
+        "variant": string;
     }
     /**
      * A group of options of which exactly one is chosen. The group is a fieldset with a legend, and each option is a
@@ -1903,6 +2240,32 @@ export namespace Components {
         "value": string;
     }
     /**
+     * Shows gray placeholder shapes while `loading` is set, then the slotted content. Put your own shapes in the
+     * `skeleton` slot, or pick a built-in layout with `preset`.
+     */
+    interface BxSkeletonLoader {
+        /**
+          * The message announced when loading starts.
+          * @default 'Loading'
+         */
+        "label": string;
+        /**
+          * The message announced when loading ends.
+          * @default 'Loaded'
+         */
+        "loadedLabel": string;
+        /**
+          * Shows the placeholder shapes in place of the content.
+          * @default false
+         */
+        "loading": boolean;
+        /**
+          * The built-in layout: text, card, list, or table-rows.
+          * @default 'text'
+         */
+        "preset": string;
+    }
+    /**
      * A control that picks a number on a track between a lowest and a highest value. It shows the chosen value and can
      * show a number field beside the track for an exact entry.
      * @fires input - Native input event, while the user moves the thumb.
@@ -2017,6 +2380,26 @@ export namespace Components {
         "ruled": boolean;
     }
     /**
+     * A turning ring that shows work in progress in a button-sized or small region. The host has `role="status"`.
+     */
+    interface BxSpinner {
+        /**
+          * The text that names what is loading.
+          * @default 'Loading'
+         */
+        "label": string;
+        /**
+          * Shows the label beside the ring.
+          * @default false
+         */
+        "showLabel": boolean;
+        /**
+          * The size of the ring: sm, md, or lg.
+          * @default 'md'
+         */
+        "size": string;
+    }
+    /**
      * A primary action joined to a menu of related actions. The main button fires the native `click` event on the host.
      * Each entry of `items` is `{ label, value, icon, href, warning, disabled, divider }`.
      * @fires click - Native click on the main button. Not fired while disabled or loading. Clicks inside the menu button
@@ -2068,6 +2451,32 @@ export namespace Components {
           * @default 'primary'
          */
         "variant": string;
+    }
+    /**
+     * The current state of one service or item as a glyph and a word. A change after the first render is announced
+     * politely and pulses the glyph once.
+     */
+    interface BxStatusIndicator {
+        /**
+          * A line of detail under the word.
+          * @default ''
+         */
+        "detail": string;
+        /**
+          * Replaces the word of the status.
+          * @default ''
+         */
+        "label": string;
+        /**
+          * The name of the service or item.
+          * @default ''
+         */
+        "name": string;
+        /**
+          * The state: operational, degraded, outage, maintenance, or unknown.
+          * @default 'unknown'
+         */
+        "status": string;
     }
     /**
      * A success callout confirms that an action has completed. The title is an attribute. The message is the content between the tags.
@@ -2456,6 +2865,47 @@ export namespace Components {
         "zoneName": string;
     }
     /**
+     * A short message about an action that just happened. Create one with the `showToast` function of `toast.helpers`, or
+     * place `bx-toast` in a `bx-toast-region`.
+     * @fires bx-action - When the user presses the action button.
+     * @fires bx-close - When the toast starts to leave. `detail.reason` is `timeout`, `close-button`, `action`, `limit`, or `method`.
+     */
+    interface BxToast {
+        /**
+          * The text of the action button. Without it there is no action button.
+          * @default ''
+         */
+        "actionLabel": string;
+        /**
+          * Plays the exit motion, then removes the toast. `reason` is reported in `bx-close`.
+         */
+        "dismiss": (reason?: string) => Promise<void>;
+        /**
+          * How long the toast stays, in milliseconds. 0 keeps it until the user closes it.
+          * @default 6000
+         */
+        "duration": number;
+        /**
+          * Marks the toast as leaving, which starts its exit.
+          * @default false
+         */
+        "leaving": boolean;
+        /**
+          * A function called when the action of the toast is chosen.
+         */
+        "onAction"?: (event: MouseEvent) => void;
+        /**
+          * The kind of message: info, success, warning, or error. An error toast never closes by itself.
+          * @default 'info'
+         */
+        "variant": string;
+    }
+    /**
+     * The container that holds every visible toast. The `showToast` function of `toast.helpers` creates one on `document.body`.
+     */
+    interface BxToastRegion {
+    }
+    /**
      * A warning callout tells the reader about a risk or a required action. The title is an attribute. The message is the content between the tags.
      */
     interface BxWarningCallout {
@@ -2567,6 +3017,18 @@ declare global {
         new (): HTMLBxComboboxElement;
     };
     /**
+     * A button that copies a value to the clipboard and confirms it. The value comes from `value`, from the element that
+     * `target` selects, or from the element's own text, in that order. The `inline` form shows the value next to the button.
+     * @fires bx-copy - After the text reaches the clipboard. `detail.value` is the copied text.
+     * @fires bx-copy-error - When the copy fails. `detail.value` is the text that was not copied.
+     */
+    interface HTMLBxCopyToClipboardElement extends Components.BxCopyToClipboard, HTMLStencilElement {
+    }
+    var HTMLBxCopyToClipboardElement: {
+        prototype: HTMLBxCopyToClipboardElement;
+        new (): HTMLBxCopyToClipboardElement;
+    };
+    /**
      * Three fields for a date the user already knows, such as a birth date or a renewal date: month, day, and year.
      * The fields sit in one fieldset with one legend. The control submits an ISO date, such as `1984-04-27`, or nothing
      * while the date is incomplete.
@@ -2607,6 +3069,16 @@ declare global {
         new (): HTMLBxDateRangePickerElement;
     };
     /**
+     * An empty state tells the user why a list, table, or page has nothing to show and what to do next. The title is an
+     * attribute. The text is the content between the tags. The buttons go in the `actions` slot.
+     */
+    interface HTMLBxEmptyStateElement extends Components.BxEmptyState, HTMLStencilElement {
+    }
+    var HTMLBxEmptyStateElement: {
+        prototype: HTMLBxEmptyStateElement;
+        new (): HTMLBxEmptyStateElement;
+    };
+    /**
      * An error callout reports a problem that blocks progress. The title is an attribute. The message is the content
      * between the tags. The `errors` property lists the fields to correct, each as a link. Set `live` when the callout
      * appears after a user action, so a screen reader announces it.
@@ -2616,6 +3088,19 @@ declare global {
     var HTMLBxErrorCalloutElement: {
         prototype: HTMLBxErrorCalloutElement;
         new (): HTMLBxErrorCalloutElement;
+    };
+    /**
+     * An error state tells the user that content failed to load, whether their data is safe, and how to try again or get
+     * help. The title, the reference code, and the time are attributes. The text is the content between the tags. The tag
+     * draws the Try again button and the Check service status link. A `region` error is announced as an alert. A `page`
+     * error is not, and its heading is a level 1 heading unless `heading-level` says otherwise.
+     * @fires retry - The user selected Try again. The page repeats the request and sets `retrying` while it runs.
+     */
+    interface HTMLBxErrorStateElement extends Components.BxErrorState, HTMLStencilElement {
+    }
+    var HTMLBxErrorStateElement: {
+        prototype: HTMLBxErrorStateElement;
+        new (): HTMLBxErrorStateElement;
     };
     /**
      * A box at the top of a form that lists every error, each as a link to its field. It takes focus when errors
@@ -2628,6 +3113,18 @@ declare global {
     var HTMLBxErrorSummaryElement: {
         prototype: HTMLBxErrorSummaryElement;
         new (): HTMLBxErrorSummaryElement;
+    };
+    /**
+     * A button that asks for the current view as a file. With several `formats` it opens a menu of formats; with one it is a
+     * plain button. The component does not create the file: the consumer listens for `bx-export`, produces the file, and
+     * sets `loading` while it works.
+     * @fires bx-export - When the user chooses a format. `detail.format` is the format, such as `csv`.
+     */
+    interface HTMLBxExportButtonElement extends Components.BxExportButton, HTMLStencilElement {
+    }
+    var HTMLBxExportButtonElement: {
+        prototype: HTMLBxExportButtonElement;
+        new (): HTMLBxExportButtonElement;
     };
     /**
      * A fieldset groups the fields that answer one question or belong together under one legend. The legend, hint, and
@@ -2728,6 +3225,27 @@ declare global {
         new (): HTMLBxInlineEditElement;
     };
     /**
+     * An inline message states one short fact or result inside a card, a panel, or a table cell. The sentence is the
+     * content between the tags. The optional action is a link: its text is `action` and its target is `action-href`. Set
+     * `live` to `status`, or to `alert` for an error, when the message appears after the page has loaded.
+     */
+    interface HTMLBxInlineMessageElement extends Components.BxInlineMessage, HTMLStencilElement {
+    }
+    var HTMLBxInlineMessageElement: {
+        prototype: HTMLBxInlineMessageElement;
+        new (): HTMLBxInlineMessageElement;
+    };
+    /**
+     * An inline validation message states what is wrong with one answer and how to fix it, next to that answer. The
+     * message is the content between the tags. Give the tag an `id` and name it in the `aria-describedby` of the control.
+     */
+    interface HTMLBxInlineValidationMessageElement extends Components.BxInlineValidationMessage, HTMLStencilElement {
+    }
+    var HTMLBxInlineValidationMessageElement: {
+        prototype: HTMLBxInlineValidationMessageElement;
+        new (): HTMLBxInlineValidationMessageElement;
+    };
+    /**
      * A key insight box states the main finding of a report or section as a large figure or a single sentence. The label,
      * figure, finding, and source are attributes. The supporting text is the content between the tags.
      */
@@ -2749,6 +3267,28 @@ declare global {
         new (): HTMLBxLinkElement;
     };
     /**
+     * Announces short messages to screen readers through two visually hidden live regions. Place one on the page, near the
+     * end of the body, or call the `announce` function of `live-region-announcer.helpers` and the first call places it.
+     * @fires bx-announce - When a message is written to a region. `detail.message` and `detail.politeness`.
+     */
+    interface HTMLBxLiveRegionAnnouncerElement extends Components.BxLiveRegionAnnouncer, HTMLStencilElement {
+    }
+    var HTMLBxLiveRegionAnnouncerElement: {
+        prototype: HTMLBxLiveRegionAnnouncerElement;
+        new (): HTMLBxLiveRegionAnnouncerElement;
+    };
+    /**
+     * A loading state shows placeholder shapes in the layout of the content while the content loads, and the content
+     * itself after that. Set `loading` while the request runs, and remove it when the content arrives. The region is marked
+     * busy while it loads, the shapes are hidden from assistive technology, and a hidden status message names what loads.
+     */
+    interface HTMLBxLoadingStateElement extends Components.BxLoadingState, HTMLStencilElement {
+    }
+    var HTMLBxLoadingStateElement: {
+        prototype: HTMLBxLoadingStateElement;
+        new (): HTMLBxLoadingStateElement;
+    };
+    /**
      * A combobox that chooses several options. The chosen options show as removable tags inside the field. The list stays
      * open while the user chooses, and each option shows a check box. The control submits one entry for each chosen value
      * under its `name`.
@@ -2762,6 +3302,18 @@ declare global {
     var HTMLBxMultiselectElement: {
         prototype: HTMLBxMultiselectElement;
         new (): HTMLBxMultiselectElement;
+    };
+    /**
+     * A no results state tells the user that a search or a set of filters matched nothing, and offers to change them. The
+     * tag builds the title, the text, the list of fixes, and the Clear button from `noun`, `query`, and `filters`. A
+     * query is shown as typed and cut at 60 characters. The `actions` slot holds extra buttons beside the Clear button.
+     * @fires clear - The user selected Clear search or Clear filters. The page resets the search and the filters.
+     */
+    interface HTMLBxNoResultsStateElement extends Components.BxNoResultsState, HTMLStencilElement {
+    }
+    var HTMLBxNoResultsStateElement: {
+        prototype: HTMLBxNoResultsStateElement;
+        new (): HTMLBxNoResultsStateElement;
     };
     /**
      * A single-line field for a number, with an optional prefix and suffix. It is a text field with a numeric keyboard
@@ -2785,6 +3337,15 @@ declare global {
     var HTMLBxPasswordInputElement: {
         prototype: HTMLBxPasswordInputElement;
         new (): HTMLBxPasswordInputElement;
+    };
+    /**
+     * A bar that shows how much of a task is done. Leave `value` out when the amount is not known.
+     */
+    interface HTMLBxProgressBarElement extends Components.BxProgressBar, HTMLStencilElement {
+    }
+    var HTMLBxProgressBarElement: {
+        prototype: HTMLBxProgressBarElement;
+        new (): HTMLBxProgressBarElement;
     };
     /**
      * A group of options of which exactly one is chosen. The group is a fieldset with a legend, and each option is a
@@ -2877,6 +3438,16 @@ declare global {
         new (): HTMLBxSelectElement;
     };
     /**
+     * Shows gray placeholder shapes while `loading` is set, then the slotted content. Put your own shapes in the
+     * `skeleton` slot, or pick a built-in layout with `preset`.
+     */
+    interface HTMLBxSkeletonLoaderElement extends Components.BxSkeletonLoader, HTMLStencilElement {
+    }
+    var HTMLBxSkeletonLoaderElement: {
+        prototype: HTMLBxSkeletonLoaderElement;
+        new (): HTMLBxSkeletonLoaderElement;
+    };
+    /**
      * A control that picks a number on a track between a lowest and a highest value. It shows the chosen value and can
      * show a number field beside the track for an exact entry.
      * @fires input - Native input event, while the user moves the thumb.
@@ -2899,6 +3470,15 @@ declare global {
         new (): HTMLBxSourceReferenceLineElement;
     };
     /**
+     * A turning ring that shows work in progress in a button-sized or small region. The host has `role="status"`.
+     */
+    interface HTMLBxSpinnerElement extends Components.BxSpinner, HTMLStencilElement {
+    }
+    var HTMLBxSpinnerElement: {
+        prototype: HTMLBxSpinnerElement;
+        new (): HTMLBxSpinnerElement;
+    };
+    /**
      * A primary action joined to a menu of related actions. The main button fires the native `click` event on the host.
      * Each entry of `items` is `{ label, value, icon, href, warning, disabled, divider }`.
      * @fires click - Native click on the main button. Not fired while disabled or loading. Clicks inside the menu button
@@ -2910,6 +3490,16 @@ declare global {
     var HTMLBxSplitButtonElement: {
         prototype: HTMLBxSplitButtonElement;
         new (): HTMLBxSplitButtonElement;
+    };
+    /**
+     * The current state of one service or item as a glyph and a word. A change after the first render is announced
+     * politely and pulses the glyph once.
+     */
+    interface HTMLBxStatusIndicatorElement extends Components.BxStatusIndicator, HTMLStencilElement {
+    }
+    var HTMLBxStatusIndicatorElement: {
+        prototype: HTMLBxStatusIndicatorElement;
+        new (): HTMLBxStatusIndicatorElement;
     };
     /**
      * A success callout confirms that an action has completed. The title is an attribute. The message is the content between the tags.
@@ -2967,6 +3557,27 @@ declare global {
         new (): HTMLBxTimePickerElement;
     };
     /**
+     * A short message about an action that just happened. Create one with the `showToast` function of `toast.helpers`, or
+     * place `bx-toast` in a `bx-toast-region`.
+     * @fires bx-action - When the user presses the action button.
+     * @fires bx-close - When the toast starts to leave. `detail.reason` is `timeout`, `close-button`, `action`, `limit`, or `method`.
+     */
+    interface HTMLBxToastElement extends Components.BxToast, HTMLStencilElement {
+    }
+    var HTMLBxToastElement: {
+        prototype: HTMLBxToastElement;
+        new (): HTMLBxToastElement;
+    };
+    /**
+     * The container that holds every visible toast. The `showToast` function of `toast.helpers` creates one on `document.body`.
+     */
+    interface HTMLBxToastRegionElement extends Components.BxToastRegion, HTMLStencilElement {
+    }
+    var HTMLBxToastRegionElement: {
+        prototype: HTMLBxToastRegionElement;
+        new (): HTMLBxToastRegionElement;
+    };
+    /**
      * A warning callout tells the reader about a risk or a required action. The title is an attribute. The message is the content between the tags.
      */
     interface HTMLBxWarningCalloutElement extends Components.BxWarningCallout, HTMLStencilElement {
@@ -2984,11 +3595,15 @@ declare global {
         "bx-checkbox": HTMLBxCheckboxElement;
         "bx-checkbox-group": HTMLBxCheckboxGroupElement;
         "bx-combobox": HTMLBxComboboxElement;
+        "bx-copy-to-clipboard": HTMLBxCopyToClipboardElement;
         "bx-date-input": HTMLBxDateInputElement;
         "bx-date-picker": HTMLBxDatePickerElement;
         "bx-date-range-picker": HTMLBxDateRangePickerElement;
+        "bx-empty-state": HTMLBxEmptyStateElement;
         "bx-error-callout": HTMLBxErrorCalloutElement;
+        "bx-error-state": HTMLBxErrorStateElement;
         "bx-error-summary": HTMLBxErrorSummaryElement;
+        "bx-export-button": HTMLBxExportButtonElement;
         "bx-fieldset": HTMLBxFieldsetElement;
         "bx-file-upload": HTMLBxFileUploadElement;
         "bx-filter-bar": HTMLBxFilterBarElement;
@@ -2996,11 +3611,17 @@ declare global {
         "bx-form-field": HTMLBxFormFieldElement;
         "bx-icon-button": HTMLBxIconButtonElement;
         "bx-inline-edit": HTMLBxInlineEditElement;
+        "bx-inline-message": HTMLBxInlineMessageElement;
+        "bx-inline-validation-message": HTMLBxInlineValidationMessageElement;
         "bx-key-insight-box": HTMLBxKeyInsightBoxElement;
         "bx-link": HTMLBxLinkElement;
+        "bx-live-region-announcer": HTMLBxLiveRegionAnnouncerElement;
+        "bx-loading-state": HTMLBxLoadingStateElement;
         "bx-multiselect": HTMLBxMultiselectElement;
+        "bx-no-results-state": HTMLBxNoResultsStateElement;
         "bx-number-input": HTMLBxNumberInputElement;
         "bx-password-input": HTMLBxPasswordInputElement;
+        "bx-progress-bar": HTMLBxProgressBarElement;
         "bx-radio-group": HTMLBxRadioGroupElement;
         "bx-restricted-access-notice": HTMLBxRestrictedAccessNoticeElement;
         "bx-review-decision": HTMLBxReviewDecisionElement;
@@ -3008,14 +3629,19 @@ declare global {
         "bx-segmented-control": HTMLBxSegmentedControlElement;
         "bx-segmented-control-option": HTMLBxSegmentedControlOptionElement;
         "bx-select": HTMLBxSelectElement;
+        "bx-skeleton-loader": HTMLBxSkeletonLoaderElement;
         "bx-slider": HTMLBxSliderElement;
         "bx-source-reference-line": HTMLBxSourceReferenceLineElement;
+        "bx-spinner": HTMLBxSpinnerElement;
         "bx-split-button": HTMLBxSplitButtonElement;
+        "bx-status-indicator": HTMLBxStatusIndicatorElement;
         "bx-success-callout": HTMLBxSuccessCalloutElement;
         "bx-switch": HTMLBxSwitchElement;
         "bx-text-input": HTMLBxTextInputElement;
         "bx-textarea": HTMLBxTextareaElement;
         "bx-time-picker": HTMLBxTimePickerElement;
+        "bx-toast": HTMLBxToastElement;
+        "bx-toast-region": HTMLBxToastRegionElement;
         "bx-warning-callout": HTMLBxWarningCalloutElement;
     }
 }
@@ -3470,6 +4096,64 @@ declare namespace LocalJSX {
         "valueLabel"?: string;
     }
     /**
+     * A button that copies a value to the clipboard and confirms it. The value comes from `value`, from the element that
+     * `target` selects, or from the element's own text, in that order. The `inline` form shows the value next to the button.
+     * @fires bx-copy - After the text reaches the clipboard. `detail.value` is the copied text.
+     * @fires bx-copy-error - When the copy fails. `detail.value` is the text that was not copied.
+     */
+    interface BxCopyToClipboard {
+        /**
+          * Blocks the button.
+          * @default false
+         */
+        "disabled"?: boolean;
+        /**
+          * How long the result shows before the button returns to rest, in milliseconds.
+          * @default 2000
+         */
+        "duration"?: number;
+        /**
+          * Shows the icon alone. The label becomes the accessible name.
+          * @default false
+         */
+        "iconOnly"?: boolean;
+        /**
+          * Shows the value next to the button.
+          * @default false
+         */
+        "inline"?: boolean;
+        /**
+          * The text of the button while it is at rest.
+          * @default 'Copy'
+         */
+        "label"?: string;
+        /**
+          * The height of the button.
+          * @default 'md'
+         */
+        "size"?: string;
+        /**
+          * The state of the button: idle, copied, or failed.
+          * @default 'idle'
+         */
+        "state"?: string;
+        /**
+          * A CSS selector of the element whose text is copied, when no value is set.
+          * @default ''
+         */
+        "target"?: string;
+        /**
+          * The text to copy. When empty, the text comes from `target`, then from the text of the element.
+          * @default ''
+         */
+        "value"?: string;
+        /**
+          * How much the button stands out.
+          * @default 'secondary'
+         */
+        "variant"?: string;
+    }
+    /**
      * Three fields for a date the user already knows, such as a birth date or a renewal date: month, day, and year.
      * The fields sit in one fieldset with one legend. The control submits an ISO date, such as `1984-04-27`, or nothing
      * while the date is incomplete.
@@ -3775,6 +4459,32 @@ declare namespace LocalJSX {
         "value"?: string;
     }
     /**
+     * An empty state tells the user why a list, table, or page has nothing to show and what to do next. The title is an
+     * attribute. The text is the content between the tags. The buttons go in the `actions` slot.
+     */
+    interface BxEmptyState {
+        /**
+          * Draws a border around the empty state.
+          * @default false
+         */
+        "bordered"?: boolean;
+        /**
+          * The title of the empty state.
+          * @default ''
+         */
+        "heading"?: string;
+        /**
+          * The level of the heading, from 1 to 6, that fits the outline of the page.
+          * @default 2
+         */
+        "headingLevel"?: number;
+        /**
+          * The name of the icon in the circle.
+          * @default 'folder'
+         */
+        "iconName"?: IconName;
+    }
+    /**
      * An error callout reports a problem that blocks progress. The title is an attribute. The message is the content
      * between the tags. The `errors` property lists the fields to correct, each as a link. Set `live` when the callout
      * appears after a user action, so a screen reader announces it.
@@ -3797,6 +4507,50 @@ declare namespace LocalJSX {
         "live"?: boolean;
     }
     /**
+     * An error state tells the user that content failed to load, whether their data is safe, and how to try again or get
+     * help. The title, the reference code, and the time are attributes. The text is the content between the tags. The tag
+     * draws the Try again button and the Check service status link. A `region` error is announced as an alert. A `page`
+     * error is not, and its heading is a level 1 heading unless `heading-level` says otherwise.
+     * @fires retry - The user selected Try again. The page repeats the request and sets `retrying` while it runs.
+     */
+    interface BxErrorState {
+        /**
+          * The title of the error state.
+          * @default ''
+         */
+        "heading"?: string;
+        /**
+          * The level of the heading, from 1 to 6, that fits the outline of the page.
+          * @default null
+         */
+        "headingLevel"?: number | null;
+        /**
+          * The reference code that the user can give to support.
+          * @default ''
+         */
+        "reference"?: string;
+        /**
+          * Shows that the retry is running, and blocks the Try again button.
+          * @default false
+         */
+        "retrying"?: boolean;
+        /**
+          * The address of the link to the status of the service.
+          * @default '#status'
+         */
+        "statusHref"?: string;
+        /**
+          * The time of the error.
+          * @default ''
+         */
+        "time"?: string;
+        /**
+          * The kind of error: `region` for one area of a page, or `page` for the whole page.
+          * @default 'region'
+         */
+        "variant"?: string;
+    }
+    /**
      * A box at the top of a form that lists every error, each as a link to its field. It takes focus when errors
      * appear, so a screen reader reads the problem first.
      * @fires bx-select-error - When the user activates an error link. Cancelable. Detail: `{ href, message }`. Cancel it to
@@ -3813,6 +4567,59 @@ declare namespace LocalJSX {
           * @default 'There is a problem'
          */
         "heading"?: string;
+    }
+    /**
+     * A button that asks for the current view as a file. With several `formats` it opens a menu of formats; with one it is a
+     * plain button. The component does not create the file: the consumer listens for `bx-export`, produces the file, and
+     * sets `loading` while it works.
+     * @fires bx-export - When the user chooses a format. `detail.format` is the format, such as `csv`.
+     */
+    interface BxExportButton {
+        /**
+          * The edge of the trigger that the menu lines up with.
+          * @default 'start'
+         */
+        "align"?: string;
+        /**
+          * Blocks the button and the menu.
+          * @default false
+         */
+        "disabled"?: boolean;
+        /**
+          * The file formats offered, such as csv, xlsx, or pdf. With one format the button has no menu.
+          * @default [...DEFAULTS.formats]
+         */
+        "formats"?: ExportFormat[];
+        /**
+          * The entries to show, as a list.
+          * @default []
+         */
+        "items"?: MenuItem[];
+        /**
+          * The text of the button.
+          * @default 'Export'
+         */
+        "label"?: string;
+        /**
+          * Shows a spinner and blocks the button while an action runs.
+          * @default false
+         */
+        "loading"?: boolean;
+        /**
+          * Whether the menu is open.
+          * @default false
+         */
+        "open"?: boolean;
+        /**
+          * The height of the button.
+          * @default 'md'
+         */
+        "size"?: string;
+        /**
+          * How much the button stands out.
+          * @default 'secondary'
+         */
+        "variant"?: string;
     }
     /**
      * A fieldset groups the fields that answer one question or belong together under one legend. The legend, hint, and
@@ -4165,6 +4972,44 @@ declare namespace LocalJSX {
         "variant"?: string;
     }
     /**
+     * An inline message states one short fact or result inside a card, a panel, or a table cell. The sentence is the
+     * content between the tags. The optional action is a link: its text is `action` and its target is `action-href`. Set
+     * `live` to `status`, or to `alert` for an error, when the message appears after the page has loaded.
+     */
+    interface BxInlineMessage {
+        /**
+          * The text of the action link.
+          * @default ''
+         */
+        "action"?: string;
+        /**
+          * The address of the action link.
+          * @default '#'
+         */
+        "actionHref"?: string;
+        /**
+          * The live region role: `status`, or `alert` for an error. Set it when the message appears after the page has loaded.
+          * @default ''
+         */
+        "live"?: string;
+        /**
+          * The kind of message: info, success, warning, or error.
+          * @default 'info'
+         */
+        "variant"?: string;
+    }
+    /**
+     * An inline validation message states what is wrong with one answer and how to fix it, next to that answer. The
+     * message is the content between the tags. Give the tag an `id` and name it in the `aria-describedby` of the control.
+     */
+    interface BxInlineValidationMessage {
+        /**
+          * The kind of message: error or success.
+          * @default 'error'
+         */
+        "variant"?: string;
+    }
+    /**
      * A key insight box states the main finding of a report or section as a large figure or a single sentence. The label,
      * figure, finding, and source are attributes. The supporting text is the content between the tags.
      */
@@ -4226,6 +5071,35 @@ declare namespace LocalJSX {
           * @default 'default'
          */
         "variant"?: string;
+    }
+    /**
+     * Announces short messages to screen readers through two visually hidden live regions. Place one on the page, near the
+     * end of the body, or call the `announce` function of `live-region-announcer.helpers` and the first call places it.
+     * @fires bx-announce - When a message is written to a region. `detail.message` and `detail.politeness`.
+     */
+    interface BxLiveRegionAnnouncer {
+    }
+    /**
+     * A loading state shows placeholder shapes in the layout of the content while the content loads, and the content
+     * itself after that. Set `loading` while the request runs, and remove it when the content arrives. The region is marked
+     * busy while it loads, the shapes are hidden from assistive technology, and a hidden status message names what loads.
+     */
+    interface BxLoadingState {
+        /**
+          * What is loading, as a message for screen readers.
+          * @default 'Loading content'
+         */
+        "label"?: string;
+        /**
+          * Shows the placeholder shapes in place of the content. Set it while the request runs.
+          * @default false
+         */
+        "loading"?: boolean;
+        /**
+          * The layout of the placeholder shapes: cards, table, or detail.
+          * @default 'cards'
+         */
+        "shape"?: string;
     }
     /**
      * A combobox that chooses several options. The chosen options show as removable tags inside the field. The list stays
@@ -4341,6 +5215,44 @@ declare namespace LocalJSX {
           * @default []
          */
         "values"?: string[];
+    }
+    /**
+     * A no results state tells the user that a search or a set of filters matched nothing, and offers to change them. The
+     * tag builds the title, the text, the list of fixes, and the Clear button from `noun`, `query`, and `filters`. A
+     * query is shown as typed and cut at 60 characters. The `actions` slot holds extra buttons beside the Clear button.
+     * @fires clear - The user selected Clear search or Clear filters. The page resets the search and the filters.
+     */
+    interface BxNoResultsState {
+        /**
+          * The filters that are set, as a list of names.
+          * @default []
+         */
+        "filters"?: string[];
+        /**
+          * The level of the heading, from 1 to 6, that fits the outline of the page.
+          * @default 2
+         */
+        "headingLevel"?: number;
+        /**
+          * The name of the things that were not found, such as results or orders.
+          * @default 'results'
+         */
+        "noun"?: string;
+        /**
+          * The text that was searched for.
+          * @default ''
+         */
+        "query"?: string;
+        /**
+          * What was searched, shown when no filters are set.
+          * @default ''
+         */
+        "searched"?: string;
+        /**
+          * Suggestions to show, as a list.
+          * @default []
+         */
+        "suggestions"?: string[];
     }
     /**
      * A single-line field for a number, with an optional prefix and suffix. It is a text field with a numeric keyboard
@@ -4515,6 +5427,45 @@ declare namespace LocalJSX {
           * @default ''
          */
         "value"?: string;
+    }
+    /**
+     * A bar that shows how much of a task is done. Leave `value` out when the amount is not known.
+     */
+    interface BxProgressBar {
+        /**
+          * The text that names the task.
+          * @default ''
+         */
+        "label"?: string;
+        /**
+          * The highest value.
+          * @default 100
+         */
+        "max"?: number;
+        /**
+          * The lowest value.
+          * @default 0
+         */
+        "min"?: number;
+        /**
+          * The height of the bar: sm or md.
+          * @default 'md'
+         */
+        "size"?: string;
+        /**
+          * How much is done, between `min` and `max`. Leave it out when the amount is not known.
+         */
+        "value"?: number | null;
+        /**
+          * The text shown beside the label. When empty, a determinate bar shows its percentage.
+          * @default ''
+         */
+        "valueText"?: string;
+        /**
+          * The kind of bar: default, success, or error.
+          * @default 'default'
+         */
+        "variant"?: string;
     }
     /**
      * A group of options of which exactly one is chosen. The group is a fieldset with a legend, and each option is a
@@ -4904,6 +5855,32 @@ declare namespace LocalJSX {
         "value"?: string;
     }
     /**
+     * Shows gray placeholder shapes while `loading` is set, then the slotted content. Put your own shapes in the
+     * `skeleton` slot, or pick a built-in layout with `preset`.
+     */
+    interface BxSkeletonLoader {
+        /**
+          * The message announced when loading starts.
+          * @default 'Loading'
+         */
+        "label"?: string;
+        /**
+          * The message announced when loading ends.
+          * @default 'Loaded'
+         */
+        "loadedLabel"?: string;
+        /**
+          * Shows the placeholder shapes in place of the content.
+          * @default false
+         */
+        "loading"?: boolean;
+        /**
+          * The built-in layout: text, card, list, or table-rows.
+          * @default 'text'
+         */
+        "preset"?: string;
+    }
+    /**
      * A control that picks a number on a track between a lowest and a highest value. It shows the chosen value and can
      * show a number field beside the track for an exact entry.
      * @fires input - Native input event, while the user moves the thumb.
@@ -5022,6 +5999,26 @@ declare namespace LocalJSX {
         "ruled"?: boolean;
     }
     /**
+     * A turning ring that shows work in progress in a button-sized or small region. The host has `role="status"`.
+     */
+    interface BxSpinner {
+        /**
+          * The text that names what is loading.
+          * @default 'Loading'
+         */
+        "label"?: string;
+        /**
+          * Shows the label beside the ring.
+          * @default false
+         */
+        "showLabel"?: boolean;
+        /**
+          * The size of the ring: sm, md, or lg.
+          * @default 'md'
+         */
+        "size"?: string;
+    }
+    /**
      * A primary action joined to a menu of related actions. The main button fires the native `click` event on the host.
      * Each entry of `items` is `{ label, value, icon, href, warning, disabled, divider }`.
      * @fires click - Native click on the main button. Not fired while disabled or loading. Clicks inside the menu button
@@ -5073,6 +6070,32 @@ declare namespace LocalJSX {
           * @default 'primary'
          */
         "variant"?: string;
+    }
+    /**
+     * The current state of one service or item as a glyph and a word. A change after the first render is announced
+     * politely and pulses the glyph once.
+     */
+    interface BxStatusIndicator {
+        /**
+          * A line of detail under the word.
+          * @default ''
+         */
+        "detail"?: string;
+        /**
+          * Replaces the word of the status.
+          * @default ''
+         */
+        "label"?: string;
+        /**
+          * The name of the service or item.
+          * @default ''
+         */
+        "name"?: string;
+        /**
+          * The state: operational, degraded, outage, maintenance, or unknown.
+          * @default 'unknown'
+         */
+        "status"?: string;
     }
     /**
      * A success callout confirms that an action has completed. The title is an attribute. The message is the content between the tags.
@@ -5477,6 +6500,43 @@ declare namespace LocalJSX {
         "zoneName"?: string;
     }
     /**
+     * A short message about an action that just happened. Create one with the `showToast` function of `toast.helpers`, or
+     * place `bx-toast` in a `bx-toast-region`.
+     * @fires bx-action - When the user presses the action button.
+     * @fires bx-close - When the toast starts to leave. `detail.reason` is `timeout`, `close-button`, `action`, `limit`, or `method`.
+     */
+    interface BxToast {
+        /**
+          * The text of the action button. Without it there is no action button.
+          * @default ''
+         */
+        "actionLabel"?: string;
+        /**
+          * How long the toast stays, in milliseconds. 0 keeps it until the user closes it.
+          * @default 6000
+         */
+        "duration"?: number;
+        /**
+          * Marks the toast as leaving, which starts its exit.
+          * @default false
+         */
+        "leaving"?: boolean;
+        /**
+          * A function called when the action of the toast is chosen.
+         */
+        "onAction"?: (event: MouseEvent) => void;
+        /**
+          * The kind of message: info, success, warning, or error. An error toast never closes by itself.
+          * @default 'info'
+         */
+        "variant"?: string;
+    }
+    /**
+     * The container that holds every visible toast. The `showToast` function of `toast.helpers` creates one on `document.body`.
+     */
+    interface BxToastRegion {
+    }
+    /**
      * A warning callout tells the reader about a risk or a required action. The title is an attribute. The message is the content between the tags.
      */
     interface BxWarningCallout {
@@ -5574,6 +6634,18 @@ declare namespace LocalJSX {
         "debounce": number;
         "open": boolean;
     }
+    interface BxCopyToClipboardAttributes {
+        "value": string;
+        "target": string;
+        "label": string;
+        "variant": string;
+        "size": string;
+        "iconOnly": boolean;
+        "inline": boolean;
+        "disabled": boolean;
+        "duration": number;
+        "state": string;
+    }
     interface BxDateInputAttributes {
         "label": string;
         "hint": string;
@@ -5631,12 +6703,36 @@ declare namespace LocalJSX {
         "example": string;
         "open": boolean;
     }
+    interface BxEmptyStateAttributes {
+        "heading": string;
+        "headingLevel": number;
+        "iconName": IconName;
+        "bordered": boolean;
+    }
     interface BxErrorCalloutAttributes {
         "heading": string;
         "live": boolean;
     }
+    interface BxErrorStateAttributes {
+        "variant": string;
+        "heading": string;
+        "headingLevel": number | null;
+        "reference": string;
+        "time": string;
+        "statusHref": string;
+        "retrying": boolean;
+    }
     interface BxErrorSummaryAttributes {
         "heading": string;
+    }
+    interface BxExportButtonAttributes {
+        "size": string;
+        "align": string;
+        "disabled": boolean;
+        "loading": boolean;
+        "open": boolean;
+        "variant": string;
+        "label": string;
     }
     interface BxFieldsetAttributes {
         "legend": string;
@@ -5706,6 +6802,15 @@ declare namespace LocalJSX {
         "error": string;
         "saving": boolean;
     }
+    interface BxInlineMessageAttributes {
+        "variant": string;
+        "action": string;
+        "actionHref": string;
+        "live": string;
+    }
+    interface BxInlineValidationMessageAttributes {
+        "variant": string;
+    }
     interface BxKeyInsightBoxAttributes {
         "strong": boolean;
         "label": string;
@@ -5719,6 +6824,11 @@ declare namespace LocalJSX {
         "variant": string;
         "external": boolean;
         "arrow": boolean;
+    }
+    interface BxLoadingStateAttributes {
+        "shape": string;
+        "loading": boolean;
+        "label": string;
     }
     interface BxMultiselectAttributes {
         "label": string;
@@ -5738,6 +6848,12 @@ declare namespace LocalJSX {
         "debounce": number;
         "open": boolean;
         "noun": string;
+    }
+    interface BxNoResultsStateAttributes {
+        "noun": string;
+        "query": string;
+        "searched": string;
+        "headingLevel": number;
     }
     interface BxNumberInputAttributes {
         "label": string;
@@ -5774,6 +6890,15 @@ declare namespace LocalJSX {
         "minlength": number;
         "maxlength": number;
         "shown": boolean;
+    }
+    interface BxProgressBarAttributes {
+        "label": string;
+        "valueText": string;
+        "value": number | null;
+        "min": number;
+        "max": number;
+        "variant": string;
+        "size": string;
     }
     interface BxRadioGroupAttributes {
         "label": string;
@@ -5848,6 +6973,12 @@ declare namespace LocalJSX {
         "autocomplete": string;
         "open": boolean;
     }
+    interface BxSkeletonLoaderAttributes {
+        "loading": boolean;
+        "preset": string;
+        "label": string;
+        "loadedLabel": string;
+    }
     interface BxSliderAttributes {
         "label": string;
         "hint": string;
@@ -5872,6 +7003,11 @@ declare namespace LocalJSX {
         "reference": string;
         "href": string;
     }
+    interface BxSpinnerAttributes {
+        "label": string;
+        "size": string;
+        "showLabel": boolean;
+    }
     interface BxSplitButtonAttributes {
         "variant": string;
         "size": string;
@@ -5881,6 +7017,12 @@ declare namespace LocalJSX {
         "open": boolean;
         "iconStart": IconName;
         "menuLabel": string;
+    }
+    interface BxStatusIndicatorAttributes {
+        "status": string;
+        "name": string;
+        "label": string;
+        "detail": string;
     }
     interface BxSuccessCalloutAttributes {
         "heading": string;
@@ -5963,6 +7105,12 @@ declare namespace LocalJSX {
         "zone": string;
         "zoneName": string;
     }
+    interface BxToastAttributes {
+        "variant": string;
+        "actionLabel": string;
+        "duration": number;
+        "leaving": boolean;
+    }
     interface BxWarningCalloutAttributes {
         "heading": string;
     }
@@ -5976,11 +7124,15 @@ declare namespace LocalJSX {
         "bx-checkbox": Omit<BxCheckbox, keyof BxCheckboxAttributes> & { [K in keyof BxCheckbox & keyof BxCheckboxAttributes]?: BxCheckbox[K] } & { [K in keyof BxCheckbox & keyof BxCheckboxAttributes as `attr:${K}`]?: BxCheckboxAttributes[K] } & { [K in keyof BxCheckbox & keyof BxCheckboxAttributes as `prop:${K}`]?: BxCheckbox[K] };
         "bx-checkbox-group": Omit<BxCheckboxGroup, keyof BxCheckboxGroupAttributes> & { [K in keyof BxCheckboxGroup & keyof BxCheckboxGroupAttributes]?: BxCheckboxGroup[K] } & { [K in keyof BxCheckboxGroup & keyof BxCheckboxGroupAttributes as `attr:${K}`]?: BxCheckboxGroupAttributes[K] } & { [K in keyof BxCheckboxGroup & keyof BxCheckboxGroupAttributes as `prop:${K}`]?: BxCheckboxGroup[K] };
         "bx-combobox": Omit<BxCombobox, keyof BxComboboxAttributes> & { [K in keyof BxCombobox & keyof BxComboboxAttributes]?: BxCombobox[K] } & { [K in keyof BxCombobox & keyof BxComboboxAttributes as `attr:${K}`]?: BxComboboxAttributes[K] } & { [K in keyof BxCombobox & keyof BxComboboxAttributes as `prop:${K}`]?: BxCombobox[K] };
+        "bx-copy-to-clipboard": Omit<BxCopyToClipboard, keyof BxCopyToClipboardAttributes> & { [K in keyof BxCopyToClipboard & keyof BxCopyToClipboardAttributes]?: BxCopyToClipboard[K] } & { [K in keyof BxCopyToClipboard & keyof BxCopyToClipboardAttributes as `attr:${K}`]?: BxCopyToClipboardAttributes[K] } & { [K in keyof BxCopyToClipboard & keyof BxCopyToClipboardAttributes as `prop:${K}`]?: BxCopyToClipboard[K] };
         "bx-date-input": Omit<BxDateInput, keyof BxDateInputAttributes> & { [K in keyof BxDateInput & keyof BxDateInputAttributes]?: BxDateInput[K] } & { [K in keyof BxDateInput & keyof BxDateInputAttributes as `attr:${K}`]?: BxDateInputAttributes[K] } & { [K in keyof BxDateInput & keyof BxDateInputAttributes as `prop:${K}`]?: BxDateInput[K] };
         "bx-date-picker": Omit<BxDatePicker, keyof BxDatePickerAttributes> & { [K in keyof BxDatePicker & keyof BxDatePickerAttributes]?: BxDatePicker[K] } & { [K in keyof BxDatePicker & keyof BxDatePickerAttributes as `attr:${K}`]?: BxDatePickerAttributes[K] } & { [K in keyof BxDatePicker & keyof BxDatePickerAttributes as `prop:${K}`]?: BxDatePicker[K] };
         "bx-date-range-picker": Omit<BxDateRangePicker, keyof BxDateRangePickerAttributes> & { [K in keyof BxDateRangePicker & keyof BxDateRangePickerAttributes]?: BxDateRangePicker[K] } & { [K in keyof BxDateRangePicker & keyof BxDateRangePickerAttributes as `attr:${K}`]?: BxDateRangePickerAttributes[K] } & { [K in keyof BxDateRangePicker & keyof BxDateRangePickerAttributes as `prop:${K}`]?: BxDateRangePicker[K] };
+        "bx-empty-state": Omit<BxEmptyState, keyof BxEmptyStateAttributes> & { [K in keyof BxEmptyState & keyof BxEmptyStateAttributes]?: BxEmptyState[K] } & { [K in keyof BxEmptyState & keyof BxEmptyStateAttributes as `attr:${K}`]?: BxEmptyStateAttributes[K] } & { [K in keyof BxEmptyState & keyof BxEmptyStateAttributes as `prop:${K}`]?: BxEmptyState[K] };
         "bx-error-callout": Omit<BxErrorCallout, keyof BxErrorCalloutAttributes> & { [K in keyof BxErrorCallout & keyof BxErrorCalloutAttributes]?: BxErrorCallout[K] } & { [K in keyof BxErrorCallout & keyof BxErrorCalloutAttributes as `attr:${K}`]?: BxErrorCalloutAttributes[K] } & { [K in keyof BxErrorCallout & keyof BxErrorCalloutAttributes as `prop:${K}`]?: BxErrorCallout[K] };
+        "bx-error-state": Omit<BxErrorState, keyof BxErrorStateAttributes> & { [K in keyof BxErrorState & keyof BxErrorStateAttributes]?: BxErrorState[K] } & { [K in keyof BxErrorState & keyof BxErrorStateAttributes as `attr:${K}`]?: BxErrorStateAttributes[K] } & { [K in keyof BxErrorState & keyof BxErrorStateAttributes as `prop:${K}`]?: BxErrorState[K] };
         "bx-error-summary": Omit<BxErrorSummary, keyof BxErrorSummaryAttributes> & { [K in keyof BxErrorSummary & keyof BxErrorSummaryAttributes]?: BxErrorSummary[K] } & { [K in keyof BxErrorSummary & keyof BxErrorSummaryAttributes as `attr:${K}`]?: BxErrorSummaryAttributes[K] } & { [K in keyof BxErrorSummary & keyof BxErrorSummaryAttributes as `prop:${K}`]?: BxErrorSummary[K] };
+        "bx-export-button": Omit<BxExportButton, keyof BxExportButtonAttributes> & { [K in keyof BxExportButton & keyof BxExportButtonAttributes]?: BxExportButton[K] } & { [K in keyof BxExportButton & keyof BxExportButtonAttributes as `attr:${K}`]?: BxExportButtonAttributes[K] } & { [K in keyof BxExportButton & keyof BxExportButtonAttributes as `prop:${K}`]?: BxExportButton[K] };
         "bx-fieldset": Omit<BxFieldset, keyof BxFieldsetAttributes> & { [K in keyof BxFieldset & keyof BxFieldsetAttributes]?: BxFieldset[K] } & { [K in keyof BxFieldset & keyof BxFieldsetAttributes as `attr:${K}`]?: BxFieldsetAttributes[K] } & { [K in keyof BxFieldset & keyof BxFieldsetAttributes as `prop:${K}`]?: BxFieldset[K] };
         "bx-file-upload": Omit<BxFileUpload, keyof BxFileUploadAttributes> & { [K in keyof BxFileUpload & keyof BxFileUploadAttributes]?: BxFileUpload[K] } & { [K in keyof BxFileUpload & keyof BxFileUploadAttributes as `attr:${K}`]?: BxFileUploadAttributes[K] } & { [K in keyof BxFileUpload & keyof BxFileUploadAttributes as `prop:${K}`]?: BxFileUpload[K] };
         "bx-filter-bar": Omit<BxFilterBar, keyof BxFilterBarAttributes> & { [K in keyof BxFilterBar & keyof BxFilterBarAttributes]?: BxFilterBar[K] } & { [K in keyof BxFilterBar & keyof BxFilterBarAttributes as `attr:${K}`]?: BxFilterBarAttributes[K] } & { [K in keyof BxFilterBar & keyof BxFilterBarAttributes as `prop:${K}`]?: BxFilterBar[K] };
@@ -5988,11 +7140,17 @@ declare namespace LocalJSX {
         "bx-form-field": Omit<BxFormField, keyof BxFormFieldAttributes> & { [K in keyof BxFormField & keyof BxFormFieldAttributes]?: BxFormField[K] } & { [K in keyof BxFormField & keyof BxFormFieldAttributes as `attr:${K}`]?: BxFormFieldAttributes[K] } & { [K in keyof BxFormField & keyof BxFormFieldAttributes as `prop:${K}`]?: BxFormField[K] };
         "bx-icon-button": Omit<BxIconButton, keyof BxIconButtonAttributes> & { [K in keyof BxIconButton & keyof BxIconButtonAttributes]?: BxIconButton[K] } & { [K in keyof BxIconButton & keyof BxIconButtonAttributes as `attr:${K}`]?: BxIconButtonAttributes[K] } & { [K in keyof BxIconButton & keyof BxIconButtonAttributes as `prop:${K}`]?: BxIconButton[K] };
         "bx-inline-edit": Omit<BxInlineEdit, keyof BxInlineEditAttributes> & { [K in keyof BxInlineEdit & keyof BxInlineEditAttributes]?: BxInlineEdit[K] } & { [K in keyof BxInlineEdit & keyof BxInlineEditAttributes as `attr:${K}`]?: BxInlineEditAttributes[K] } & { [K in keyof BxInlineEdit & keyof BxInlineEditAttributes as `prop:${K}`]?: BxInlineEdit[K] };
+        "bx-inline-message": Omit<BxInlineMessage, keyof BxInlineMessageAttributes> & { [K in keyof BxInlineMessage & keyof BxInlineMessageAttributes]?: BxInlineMessage[K] } & { [K in keyof BxInlineMessage & keyof BxInlineMessageAttributes as `attr:${K}`]?: BxInlineMessageAttributes[K] } & { [K in keyof BxInlineMessage & keyof BxInlineMessageAttributes as `prop:${K}`]?: BxInlineMessage[K] };
+        "bx-inline-validation-message": Omit<BxInlineValidationMessage, keyof BxInlineValidationMessageAttributes> & { [K in keyof BxInlineValidationMessage & keyof BxInlineValidationMessageAttributes]?: BxInlineValidationMessage[K] } & { [K in keyof BxInlineValidationMessage & keyof BxInlineValidationMessageAttributes as `attr:${K}`]?: BxInlineValidationMessageAttributes[K] } & { [K in keyof BxInlineValidationMessage & keyof BxInlineValidationMessageAttributes as `prop:${K}`]?: BxInlineValidationMessage[K] };
         "bx-key-insight-box": Omit<BxKeyInsightBox, keyof BxKeyInsightBoxAttributes> & { [K in keyof BxKeyInsightBox & keyof BxKeyInsightBoxAttributes]?: BxKeyInsightBox[K] } & { [K in keyof BxKeyInsightBox & keyof BxKeyInsightBoxAttributes as `attr:${K}`]?: BxKeyInsightBoxAttributes[K] } & { [K in keyof BxKeyInsightBox & keyof BxKeyInsightBoxAttributes as `prop:${K}`]?: BxKeyInsightBox[K] };
         "bx-link": Omit<BxLink, keyof BxLinkAttributes> & { [K in keyof BxLink & keyof BxLinkAttributes]?: BxLink[K] } & { [K in keyof BxLink & keyof BxLinkAttributes as `attr:${K}`]?: BxLinkAttributes[K] } & { [K in keyof BxLink & keyof BxLinkAttributes as `prop:${K}`]?: BxLink[K] };
+        "bx-live-region-announcer": BxLiveRegionAnnouncer;
+        "bx-loading-state": Omit<BxLoadingState, keyof BxLoadingStateAttributes> & { [K in keyof BxLoadingState & keyof BxLoadingStateAttributes]?: BxLoadingState[K] } & { [K in keyof BxLoadingState & keyof BxLoadingStateAttributes as `attr:${K}`]?: BxLoadingStateAttributes[K] } & { [K in keyof BxLoadingState & keyof BxLoadingStateAttributes as `prop:${K}`]?: BxLoadingState[K] };
         "bx-multiselect": Omit<BxMultiselect, keyof BxMultiselectAttributes> & { [K in keyof BxMultiselect & keyof BxMultiselectAttributes]?: BxMultiselect[K] } & { [K in keyof BxMultiselect & keyof BxMultiselectAttributes as `attr:${K}`]?: BxMultiselectAttributes[K] } & { [K in keyof BxMultiselect & keyof BxMultiselectAttributes as `prop:${K}`]?: BxMultiselect[K] };
+        "bx-no-results-state": Omit<BxNoResultsState, keyof BxNoResultsStateAttributes> & { [K in keyof BxNoResultsState & keyof BxNoResultsStateAttributes]?: BxNoResultsState[K] } & { [K in keyof BxNoResultsState & keyof BxNoResultsStateAttributes as `attr:${K}`]?: BxNoResultsStateAttributes[K] } & { [K in keyof BxNoResultsState & keyof BxNoResultsStateAttributes as `prop:${K}`]?: BxNoResultsState[K] };
         "bx-number-input": Omit<BxNumberInput, keyof BxNumberInputAttributes> & { [K in keyof BxNumberInput & keyof BxNumberInputAttributes]?: BxNumberInput[K] } & { [K in keyof BxNumberInput & keyof BxNumberInputAttributes as `attr:${K}`]?: BxNumberInputAttributes[K] } & { [K in keyof BxNumberInput & keyof BxNumberInputAttributes as `prop:${K}`]?: BxNumberInput[K] };
         "bx-password-input": Omit<BxPasswordInput, keyof BxPasswordInputAttributes> & { [K in keyof BxPasswordInput & keyof BxPasswordInputAttributes]?: BxPasswordInput[K] } & { [K in keyof BxPasswordInput & keyof BxPasswordInputAttributes as `attr:${K}`]?: BxPasswordInputAttributes[K] } & { [K in keyof BxPasswordInput & keyof BxPasswordInputAttributes as `prop:${K}`]?: BxPasswordInput[K] };
+        "bx-progress-bar": Omit<BxProgressBar, keyof BxProgressBarAttributes> & { [K in keyof BxProgressBar & keyof BxProgressBarAttributes]?: BxProgressBar[K] } & { [K in keyof BxProgressBar & keyof BxProgressBarAttributes as `attr:${K}`]?: BxProgressBarAttributes[K] } & { [K in keyof BxProgressBar & keyof BxProgressBarAttributes as `prop:${K}`]?: BxProgressBar[K] };
         "bx-radio-group": Omit<BxRadioGroup, keyof BxRadioGroupAttributes> & { [K in keyof BxRadioGroup & keyof BxRadioGroupAttributes]?: BxRadioGroup[K] } & { [K in keyof BxRadioGroup & keyof BxRadioGroupAttributes as `attr:${K}`]?: BxRadioGroupAttributes[K] } & { [K in keyof BxRadioGroup & keyof BxRadioGroupAttributes as `prop:${K}`]?: BxRadioGroup[K] };
         "bx-restricted-access-notice": Omit<BxRestrictedAccessNotice, keyof BxRestrictedAccessNoticeAttributes> & { [K in keyof BxRestrictedAccessNotice & keyof BxRestrictedAccessNoticeAttributes]?: BxRestrictedAccessNotice[K] } & { [K in keyof BxRestrictedAccessNotice & keyof BxRestrictedAccessNoticeAttributes as `attr:${K}`]?: BxRestrictedAccessNoticeAttributes[K] } & { [K in keyof BxRestrictedAccessNotice & keyof BxRestrictedAccessNoticeAttributes as `prop:${K}`]?: BxRestrictedAccessNotice[K] };
         "bx-review-decision": Omit<BxReviewDecision, keyof BxReviewDecisionAttributes> & { [K in keyof BxReviewDecision & keyof BxReviewDecisionAttributes]?: BxReviewDecision[K] } & { [K in keyof BxReviewDecision & keyof BxReviewDecisionAttributes as `attr:${K}`]?: BxReviewDecisionAttributes[K] } & { [K in keyof BxReviewDecision & keyof BxReviewDecisionAttributes as `prop:${K}`]?: BxReviewDecision[K] };
@@ -6000,14 +7158,19 @@ declare namespace LocalJSX {
         "bx-segmented-control": Omit<BxSegmentedControl, keyof BxSegmentedControlAttributes> & { [K in keyof BxSegmentedControl & keyof BxSegmentedControlAttributes]?: BxSegmentedControl[K] } & { [K in keyof BxSegmentedControl & keyof BxSegmentedControlAttributes as `attr:${K}`]?: BxSegmentedControlAttributes[K] } & { [K in keyof BxSegmentedControl & keyof BxSegmentedControlAttributes as `prop:${K}`]?: BxSegmentedControl[K] };
         "bx-segmented-control-option": Omit<BxSegmentedControlOption, keyof BxSegmentedControlOptionAttributes> & { [K in keyof BxSegmentedControlOption & keyof BxSegmentedControlOptionAttributes]?: BxSegmentedControlOption[K] } & { [K in keyof BxSegmentedControlOption & keyof BxSegmentedControlOptionAttributes as `attr:${K}`]?: BxSegmentedControlOptionAttributes[K] } & { [K in keyof BxSegmentedControlOption & keyof BxSegmentedControlOptionAttributes as `prop:${K}`]?: BxSegmentedControlOption[K] };
         "bx-select": Omit<BxSelect, keyof BxSelectAttributes> & { [K in keyof BxSelect & keyof BxSelectAttributes]?: BxSelect[K] } & { [K in keyof BxSelect & keyof BxSelectAttributes as `attr:${K}`]?: BxSelectAttributes[K] } & { [K in keyof BxSelect & keyof BxSelectAttributes as `prop:${K}`]?: BxSelect[K] };
+        "bx-skeleton-loader": Omit<BxSkeletonLoader, keyof BxSkeletonLoaderAttributes> & { [K in keyof BxSkeletonLoader & keyof BxSkeletonLoaderAttributes]?: BxSkeletonLoader[K] } & { [K in keyof BxSkeletonLoader & keyof BxSkeletonLoaderAttributes as `attr:${K}`]?: BxSkeletonLoaderAttributes[K] } & { [K in keyof BxSkeletonLoader & keyof BxSkeletonLoaderAttributes as `prop:${K}`]?: BxSkeletonLoader[K] };
         "bx-slider": Omit<BxSlider, keyof BxSliderAttributes> & { [K in keyof BxSlider & keyof BxSliderAttributes]?: BxSlider[K] } & { [K in keyof BxSlider & keyof BxSliderAttributes as `attr:${K}`]?: BxSliderAttributes[K] } & { [K in keyof BxSlider & keyof BxSliderAttributes as `prop:${K}`]?: BxSlider[K] };
         "bx-source-reference-line": Omit<BxSourceReferenceLine, keyof BxSourceReferenceLineAttributes> & { [K in keyof BxSourceReferenceLine & keyof BxSourceReferenceLineAttributes]?: BxSourceReferenceLine[K] } & { [K in keyof BxSourceReferenceLine & keyof BxSourceReferenceLineAttributes as `attr:${K}`]?: BxSourceReferenceLineAttributes[K] } & { [K in keyof BxSourceReferenceLine & keyof BxSourceReferenceLineAttributes as `prop:${K}`]?: BxSourceReferenceLine[K] };
+        "bx-spinner": Omit<BxSpinner, keyof BxSpinnerAttributes> & { [K in keyof BxSpinner & keyof BxSpinnerAttributes]?: BxSpinner[K] } & { [K in keyof BxSpinner & keyof BxSpinnerAttributes as `attr:${K}`]?: BxSpinnerAttributes[K] } & { [K in keyof BxSpinner & keyof BxSpinnerAttributes as `prop:${K}`]?: BxSpinner[K] };
         "bx-split-button": Omit<BxSplitButton, keyof BxSplitButtonAttributes> & { [K in keyof BxSplitButton & keyof BxSplitButtonAttributes]?: BxSplitButton[K] } & { [K in keyof BxSplitButton & keyof BxSplitButtonAttributes as `attr:${K}`]?: BxSplitButtonAttributes[K] } & { [K in keyof BxSplitButton & keyof BxSplitButtonAttributes as `prop:${K}`]?: BxSplitButton[K] };
+        "bx-status-indicator": Omit<BxStatusIndicator, keyof BxStatusIndicatorAttributes> & { [K in keyof BxStatusIndicator & keyof BxStatusIndicatorAttributes]?: BxStatusIndicator[K] } & { [K in keyof BxStatusIndicator & keyof BxStatusIndicatorAttributes as `attr:${K}`]?: BxStatusIndicatorAttributes[K] } & { [K in keyof BxStatusIndicator & keyof BxStatusIndicatorAttributes as `prop:${K}`]?: BxStatusIndicator[K] };
         "bx-success-callout": Omit<BxSuccessCallout, keyof BxSuccessCalloutAttributes> & { [K in keyof BxSuccessCallout & keyof BxSuccessCalloutAttributes]?: BxSuccessCallout[K] } & { [K in keyof BxSuccessCallout & keyof BxSuccessCalloutAttributes as `attr:${K}`]?: BxSuccessCalloutAttributes[K] } & { [K in keyof BxSuccessCallout & keyof BxSuccessCalloutAttributes as `prop:${K}`]?: BxSuccessCallout[K] };
         "bx-switch": Omit<BxSwitch, keyof BxSwitchAttributes> & { [K in keyof BxSwitch & keyof BxSwitchAttributes]?: BxSwitch[K] } & { [K in keyof BxSwitch & keyof BxSwitchAttributes as `attr:${K}`]?: BxSwitchAttributes[K] } & { [K in keyof BxSwitch & keyof BxSwitchAttributes as `prop:${K}`]?: BxSwitch[K] };
         "bx-text-input": Omit<BxTextInput, keyof BxTextInputAttributes> & { [K in keyof BxTextInput & keyof BxTextInputAttributes]?: BxTextInput[K] } & { [K in keyof BxTextInput & keyof BxTextInputAttributes as `attr:${K}`]?: BxTextInputAttributes[K] } & { [K in keyof BxTextInput & keyof BxTextInputAttributes as `prop:${K}`]?: BxTextInput[K] };
         "bx-textarea": Omit<BxTextarea, keyof BxTextareaAttributes> & { [K in keyof BxTextarea & keyof BxTextareaAttributes]?: BxTextarea[K] } & { [K in keyof BxTextarea & keyof BxTextareaAttributes as `attr:${K}`]?: BxTextareaAttributes[K] } & { [K in keyof BxTextarea & keyof BxTextareaAttributes as `prop:${K}`]?: BxTextarea[K] };
         "bx-time-picker": Omit<BxTimePicker, keyof BxTimePickerAttributes> & { [K in keyof BxTimePicker & keyof BxTimePickerAttributes]?: BxTimePicker[K] } & { [K in keyof BxTimePicker & keyof BxTimePickerAttributes as `attr:${K}`]?: BxTimePickerAttributes[K] } & { [K in keyof BxTimePicker & keyof BxTimePickerAttributes as `prop:${K}`]?: BxTimePicker[K] };
+        "bx-toast": Omit<BxToast, keyof BxToastAttributes> & { [K in keyof BxToast & keyof BxToastAttributes]?: BxToast[K] } & { [K in keyof BxToast & keyof BxToastAttributes as `attr:${K}`]?: BxToastAttributes[K] } & { [K in keyof BxToast & keyof BxToastAttributes as `prop:${K}`]?: BxToast[K] };
+        "bx-toast-region": BxToastRegion;
         "bx-warning-callout": Omit<BxWarningCallout, keyof BxWarningCalloutAttributes> & { [K in keyof BxWarningCallout & keyof BxWarningCalloutAttributes]?: BxWarningCallout[K] } & { [K in keyof BxWarningCallout & keyof BxWarningCalloutAttributes as `attr:${K}`]?: BxWarningCalloutAttributes[K] } & { [K in keyof BxWarningCallout & keyof BxWarningCalloutAttributes as `prop:${K}`]?: BxWarningCallout[K] };
     }
 }
@@ -6075,6 +7238,13 @@ declare module "@stencil/core" {
              */
             "bx-combobox": LocalJSX.IntrinsicElements["bx-combobox"] & JSXBase.HTMLAttributes<HTMLBxComboboxElement>;
             /**
+             * A button that copies a value to the clipboard and confirms it. The value comes from `value`, from the element that
+             * `target` selects, or from the element's own text, in that order. The `inline` form shows the value next to the button.
+             * @fires bx-copy - After the text reaches the clipboard. `detail.value` is the copied text.
+             * @fires bx-copy-error - When the copy fails. `detail.value` is the text that was not copied.
+             */
+            "bx-copy-to-clipboard": LocalJSX.IntrinsicElements["bx-copy-to-clipboard"] & JSXBase.HTMLAttributes<HTMLBxCopyToClipboardElement>;
+            /**
              * Three fields for a date the user already knows, such as a birth date or a renewal date: month, day, and year.
              * The fields sit in one fieldset with one legend. The control submits an ISO date, such as `1984-04-27`, or nothing
              * while the date is incomplete.
@@ -6100,11 +7270,24 @@ declare module "@stencil/core" {
              */
             "bx-date-range-picker": LocalJSX.IntrinsicElements["bx-date-range-picker"] & JSXBase.HTMLAttributes<HTMLBxDateRangePickerElement>;
             /**
+             * An empty state tells the user why a list, table, or page has nothing to show and what to do next. The title is an
+             * attribute. The text is the content between the tags. The buttons go in the `actions` slot.
+             */
+            "bx-empty-state": LocalJSX.IntrinsicElements["bx-empty-state"] & JSXBase.HTMLAttributes<HTMLBxEmptyStateElement>;
+            /**
              * An error callout reports a problem that blocks progress. The title is an attribute. The message is the content
              * between the tags. The `errors` property lists the fields to correct, each as a link. Set `live` when the callout
              * appears after a user action, so a screen reader announces it.
              */
             "bx-error-callout": LocalJSX.IntrinsicElements["bx-error-callout"] & JSXBase.HTMLAttributes<HTMLBxErrorCalloutElement>;
+            /**
+             * An error state tells the user that content failed to load, whether their data is safe, and how to try again or get
+             * help. The title, the reference code, and the time are attributes. The text is the content between the tags. The tag
+             * draws the Try again button and the Check service status link. A `region` error is announced as an alert. A `page`
+             * error is not, and its heading is a level 1 heading unless `heading-level` says otherwise.
+             * @fires retry - The user selected Try again. The page repeats the request and sets `retrying` while it runs.
+             */
+            "bx-error-state": LocalJSX.IntrinsicElements["bx-error-state"] & JSXBase.HTMLAttributes<HTMLBxErrorStateElement>;
             /**
              * A box at the top of a form that lists every error, each as a link to its field. It takes focus when errors
              * appear, so a screen reader reads the problem first.
@@ -6112,6 +7295,13 @@ declare module "@stencil/core" {
              * handle the move to the field yourself.
              */
             "bx-error-summary": LocalJSX.IntrinsicElements["bx-error-summary"] & JSXBase.HTMLAttributes<HTMLBxErrorSummaryElement>;
+            /**
+             * A button that asks for the current view as a file. With several `formats` it opens a menu of formats; with one it is a
+             * plain button. The component does not create the file: the consumer listens for `bx-export`, produces the file, and
+             * sets `loading` while it works.
+             * @fires bx-export - When the user chooses a format. `detail.format` is the format, such as `csv`.
+             */
+            "bx-export-button": LocalJSX.IntrinsicElements["bx-export-button"] & JSXBase.HTMLAttributes<HTMLBxExportButtonElement>;
             /**
              * A fieldset groups the fields that answer one question or belong together under one legend. The legend, hint, and
              * error are attributes. The fields are the content between the tags. A native `fieldset` in a shadow root does not
@@ -6176,6 +7366,17 @@ declare module "@stencil/core" {
              */
             "bx-inline-edit": LocalJSX.IntrinsicElements["bx-inline-edit"] & JSXBase.HTMLAttributes<HTMLBxInlineEditElement>;
             /**
+             * An inline message states one short fact or result inside a card, a panel, or a table cell. The sentence is the
+             * content between the tags. The optional action is a link: its text is `action` and its target is `action-href`. Set
+             * `live` to `status`, or to `alert` for an error, when the message appears after the page has loaded.
+             */
+            "bx-inline-message": LocalJSX.IntrinsicElements["bx-inline-message"] & JSXBase.HTMLAttributes<HTMLBxInlineMessageElement>;
+            /**
+             * An inline validation message states what is wrong with one answer and how to fix it, next to that answer. The
+             * message is the content between the tags. Give the tag an `id` and name it in the `aria-describedby` of the control.
+             */
+            "bx-inline-validation-message": LocalJSX.IntrinsicElements["bx-inline-validation-message"] & JSXBase.HTMLAttributes<HTMLBxInlineValidationMessageElement>;
+            /**
              * A key insight box states the main finding of a report or section as a large figure or a single sentence. The label,
              * figure, finding, and source are attributes. The supporting text is the content between the tags.
              */
@@ -6187,6 +7388,18 @@ declare module "@stencil/core" {
              */
             "bx-link": LocalJSX.IntrinsicElements["bx-link"] & JSXBase.HTMLAttributes<HTMLBxLinkElement>;
             /**
+             * Announces short messages to screen readers through two visually hidden live regions. Place one on the page, near the
+             * end of the body, or call the `announce` function of `live-region-announcer.helpers` and the first call places it.
+             * @fires bx-announce - When a message is written to a region. `detail.message` and `detail.politeness`.
+             */
+            "bx-live-region-announcer": LocalJSX.IntrinsicElements["bx-live-region-announcer"] & JSXBase.HTMLAttributes<HTMLBxLiveRegionAnnouncerElement>;
+            /**
+             * A loading state shows placeholder shapes in the layout of the content while the content loads, and the content
+             * itself after that. Set `loading` while the request runs, and remove it when the content arrives. The region is marked
+             * busy while it loads, the shapes are hidden from assistive technology, and a hidden status message names what loads.
+             */
+            "bx-loading-state": LocalJSX.IntrinsicElements["bx-loading-state"] & JSXBase.HTMLAttributes<HTMLBxLoadingStateElement>;
+            /**
              * A combobox that chooses several options. The chosen options show as removable tags inside the field. The list stays
              * open while the user chooses, and each option shows a check box. The control submits one entry for each chosen value
              * under its `name`.
@@ -6196,6 +7409,13 @@ declare module "@stencil/core" {
              * @fires change - When the user adds or removes an option.
              */
             "bx-multiselect": LocalJSX.IntrinsicElements["bx-multiselect"] & JSXBase.HTMLAttributes<HTMLBxMultiselectElement>;
+            /**
+             * A no results state tells the user that a search or a set of filters matched nothing, and offers to change them. The
+             * tag builds the title, the text, the list of fixes, and the Clear button from `noun`, `query`, and `filters`. A
+             * query is shown as typed and cut at 60 characters. The `actions` slot holds extra buttons beside the Clear button.
+             * @fires clear - The user selected Clear search or Clear filters. The page resets the search and the filters.
+             */
+            "bx-no-results-state": LocalJSX.IntrinsicElements["bx-no-results-state"] & JSXBase.HTMLAttributes<HTMLBxNoResultsStateElement>;
             /**
              * A single-line field for a number, with an optional prefix and suffix. It is a text field with a numeric keyboard
              * and checks the number when the user leaves the field.
@@ -6209,6 +7429,10 @@ declare module "@stencil/core" {
              * @fires change - When the user commits a change.
              */
             "bx-password-input": LocalJSX.IntrinsicElements["bx-password-input"] & JSXBase.HTMLAttributes<HTMLBxPasswordInputElement>;
+            /**
+             * A bar that shows how much of a task is done. Leave `value` out when the amount is not known.
+             */
+            "bx-progress-bar": LocalJSX.IntrinsicElements["bx-progress-bar"] & JSXBase.HTMLAttributes<HTMLBxProgressBarElement>;
             /**
              * A group of options of which exactly one is chosen. The group is a fieldset with a legend, and each option is a
              * native radio button, so the arrow keys move and select as they do in any browser.
@@ -6265,6 +7489,11 @@ declare module "@stencil/core" {
              */
             "bx-select": LocalJSX.IntrinsicElements["bx-select"] & JSXBase.HTMLAttributes<HTMLBxSelectElement>;
             /**
+             * Shows gray placeholder shapes while `loading` is set, then the slotted content. Put your own shapes in the
+             * `skeleton` slot, or pick a built-in layout with `preset`.
+             */
+            "bx-skeleton-loader": LocalJSX.IntrinsicElements["bx-skeleton-loader"] & JSXBase.HTMLAttributes<HTMLBxSkeletonLoaderElement>;
+            /**
              * A control that picks a number on a track between a lowest and a highest value. It shows the chosen value and can
              * show a number field beside the track for an exact entry.
              * @fires input - Native input event, while the user moves the thumb.
@@ -6277,6 +7506,10 @@ declare module "@stencil/core" {
              */
             "bx-source-reference-line": LocalJSX.IntrinsicElements["bx-source-reference-line"] & JSXBase.HTMLAttributes<HTMLBxSourceReferenceLineElement>;
             /**
+             * A turning ring that shows work in progress in a button-sized or small region. The host has `role="status"`.
+             */
+            "bx-spinner": LocalJSX.IntrinsicElements["bx-spinner"] & JSXBase.HTMLAttributes<HTMLBxSpinnerElement>;
+            /**
              * A primary action joined to a menu of related actions. The main button fires the native `click` event on the host.
              * Each entry of `items` is `{ label, value, icon, href, warning, disabled, divider }`.
              * @fires click - Native click on the main button. Not fired while disabled or loading. Clicks inside the menu button
@@ -6284,6 +7517,11 @@ declare module "@stencil/core" {
              * @fires bx-select - When the user chooses a menu item. `detail.value` is the item's `value`, or its `label`.
              */
             "bx-split-button": LocalJSX.IntrinsicElements["bx-split-button"] & JSXBase.HTMLAttributes<HTMLBxSplitButtonElement>;
+            /**
+             * The current state of one service or item as a glyph and a word. A change after the first render is announced
+             * politely and pulses the glyph once.
+             */
+            "bx-status-indicator": LocalJSX.IntrinsicElements["bx-status-indicator"] & JSXBase.HTMLAttributes<HTMLBxStatusIndicatorElement>;
             /**
              * A success callout confirms that an action has completed. The title is an attribute. The message is the content between the tags.
              */
@@ -6314,6 +7552,17 @@ declare module "@stencil/core" {
              * @fires change - When the user commits a time, by choosing one or by leaving the field.
              */
             "bx-time-picker": LocalJSX.IntrinsicElements["bx-time-picker"] & JSXBase.HTMLAttributes<HTMLBxTimePickerElement>;
+            /**
+             * A short message about an action that just happened. Create one with the `showToast` function of `toast.helpers`, or
+             * place `bx-toast` in a `bx-toast-region`.
+             * @fires bx-action - When the user presses the action button.
+             * @fires bx-close - When the toast starts to leave. `detail.reason` is `timeout`, `close-button`, `action`, `limit`, or `method`.
+             */
+            "bx-toast": LocalJSX.IntrinsicElements["bx-toast"] & JSXBase.HTMLAttributes<HTMLBxToastElement>;
+            /**
+             * The container that holds every visible toast. The `showToast` function of `toast.helpers` creates one on `document.body`.
+             */
+            "bx-toast-region": LocalJSX.IntrinsicElements["bx-toast-region"] & JSXBase.HTMLAttributes<HTMLBxToastRegionElement>;
             /**
              * A warning callout tells the reader about a risk or a required action. The title is an attribute. The message is the content between the tags.
              */

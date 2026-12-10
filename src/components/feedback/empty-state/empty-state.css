@@ -1,0 +1,68 @@
+/* Implements components/empty-state/spec.md, spec version 0.1.0. */
+@layer bx.elements {
+  .bx-empty-state {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--bx-space-150);
+    margin-inline: auto;
+    max-inline-size: 44ch;
+    padding: var(--bx-space-600) var(--bx-space-300);
+    text-align: center;
+  }
+
+  .bx-empty-state--bordered {
+    align-self: stretch;
+    max-inline-size: none;
+    margin-inline: 0;
+    border: var(--bx-border-width-thin) dashed var(--bx-color-border-default);
+    border-radius: var(--bx-radius-container);
+    background: var(--bx-color-background-surface-subtle);
+  }
+
+  .bx-empty-state__art {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: var(--bx-space-1000);
+    block-size: var(--bx-space-1000);
+    margin-block-end: var(--bx-space-100);
+    border-radius: var(--bx-radius-pill);
+    background: var(--bx-color-background-brand-subtle);
+    color: var(--bx-color-text-brand);
+  }
+
+  .bx-empty-state--bordered .bx-empty-state__art {
+    background: var(--bx-color-background-surface);
+    box-shadow: var(--bx-elevation-1);
+  }
+
+  .bx-empty-state__icon {
+    inline-size: var(--bx-space-500);
+    block-size: var(--bx-space-500);
+  }
+
+  .bx-empty-state__title {
+    color: var(--bx-color-text-primary);
+    font-family: var(--bx-type-title-lg-font-family);
+    font-weight: var(--bx-type-title-lg-font-weight);
+    font-size: var(--bx-type-title-lg-font-size);
+    line-height: var(--bx-type-title-lg-line-height);
+  }
+
+  .bx-empty-state__text {
+    max-inline-size: 44ch;
+    color: var(--bx-color-text-secondary);
+    font-family: var(--bx-type-body-md-font-family);
+    font-size: var(--bx-type-body-md-font-size);
+    line-height: var(--bx-type-body-md-line-height);
+  }
+
+  .bx-empty-state__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--bx-space-150);
+    margin-block-start: var(--bx-space-150);
+  }
+}

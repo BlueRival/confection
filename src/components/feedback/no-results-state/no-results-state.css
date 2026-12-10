@@ -1,0 +1,34 @@
+/* Implements components/no-results-state/spec.md, spec version 0.1.0. */
+@layer bx.elements {
+  /* A no results state is a bordered empty state with a list of fixes between the text and the action. */
+  .bx-no-results-state__suggestions {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bx-space-100);
+    max-inline-size: 36ch;
+    margin: 0;
+    padding-inline-start: var(--bx-space-300);
+    color: var(--bx-color-text-secondary);
+    font-family: var(--bx-type-body-md-font-family);
+    font-size: var(--bx-type-body-md-font-size);
+    line-height: var(--bx-type-body-md-line-height);
+    text-align: start;
+  }
+
+  .bx-no-results-state__suggestions li::marker {
+    color: var(--bx-color-text-tertiary);
+  }
+
+  /* The page heading beside the Export button in the example page. */
+  .bx-no-results-state__heading {
+    display: flex;
+    flex: 1 1 20ch;
+    flex-direction: column;
+    gap: var(--bx-space-100);
+    min-inline-size: 0;
+  }
+
+  .bx-no-results-state__query {
+    overflow-wrap: anywhere;
+  }
+}

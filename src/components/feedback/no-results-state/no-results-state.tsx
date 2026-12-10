@@ -1,0 +1,98 @@
+// Implements components/no-results-state/spec.md, spec version 0.2.0. Renders the css-elements no results state inside its shadow root.
+import { Component, Element, Fragment, Prop, h } from '@stencil/core';
+import { applyDefaults } from '../../../shared/defaults';
+import { headingTag } from '../../../shared/heading';
+import { Icon } from '../../../shared/icon';
+
+// The suggestions the tag shows when the page gives none: fixes for the search text first, then for the filters.
+const SUGGESTIONS = {
+  query: ['Check the spelling', 'Search for a shorter term', 'Search for a different word'],
+  filters: ['Remove a filter', 'Choose a wider value for a filter', 'Check that you have access to what you are looking for'],
+};
+
+// The defaults of the settings that hold a list: a setting that is not given takes its default (shared/defaults.ts).
+const DEFAULTS = { filters: [] as string[], suggestions: [] as string[] };
+
+/**
+ * A no results state tells the user that a search or a set of filters matched nothing, and offers to change them. The
+ * tag builds the title, the text, the list of fixes, and the Clear button from `noun`, `query`, and `filters`. A
+ * query is shown as typed and cut at 60 characters. The `actions` slot holds extra buttons beside the Clear button.
+ *
+ * @fires clear - The user selected Clear search or Clear filters. The page resets the search and the filters.
+ * @slot actions - Extra buttons beside the Clear button.
+ * @part base - The no results state.
+ * @part art - The circle that holds the search icon.
+ * @part title - The heading element.
+ * @part query - The query inside the title.
+ * @part text - The sentence that names the filters, or what was searched.
+ * @part suggestions - The list of fixes.
+ * @part actions - The actions row.
+ * @part clear - The Clear button.
+ */
+@Component({
+  tag: 'bx-no-results-state',
+  styleUrls: [
+    '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../empty-state/empty-state.css',
+    'no-results-state.css', 'no-results-state.host.css',
+  ],
+  shadow: true,
+})
+export class BxNoResultsState {
+  @Element() host!: HTMLElement;
+
+  /** The name of the things that were not found, such as results or orders. */
+  @Prop() noun = 'results';
+  /** The text that was searched for. */
+  @Prop() query = '';
+  /** What was searched, shown when no filters are set. */
+  @Prop() searched = '';
+  /** The level of the heading, from 1 to 6, that fits the outline of the page. */
+  @Prop({ reflect: true }) headingLevel = 2;
+  /** The filters that are set, as a list of names. */
+  @Prop({ mutable: true }) filters: string[] = [];
+  /** Suggestions to show, as a list. */
+  @Prop({ mutable: true }) suggestions: string[] = [];
+
+  componentWillRender(): void {
+    applyDefaults<BxNoResultsState>(this, DEFAULTS);
+  }
+
+  private readonly handleClear = (): void => {
+    this.host.dispatchEvent(new CustomEvent('clear', { bubbles: true, composed: true }));
+  };
+
+  private fixes(): string[] {
+    if (this.suggestions.length) return this.suggestions;
+    const filters = this.filters.length;
+    return [
+      ...(this.query ? SUGGESTIONS.query.slice(0, filters ? 1 : 3) : []),
+      ...(filters ? SUGGESTIONS.filters.slice(0, this.query ? 1 : 3) : []),
+    ].slice(0, 3);
+  }
+
+  private renderTitle() {
+    const shown = this.query.length > 60 ? `${this.query.slice(0, 60)}...` : this.query;
+    const query = <span part="query" class="bx-no-results-state__query">"{shown}"</span>;
+    if (this.query && this.filters.length) return <Fragment>No {this.noun} match {query} with these filters</Fragment>;
+    return this.query ? <Fragment>No {this.noun} match {query}</Fragment> : <Fragment>No {this.noun} match these filters</Fragment>;
+  }
+
+  render() {
+    const Heading = headingTag(this.headingLevel, 2);
+    const searchOnly = this.query && !this.filters.length;
+    const text = this.filters.length ? `${this.filters.join(' and ')}.` : this.searched ? `We searched ${this.searched}.` : '';
+    const fixes = this.fixes();
+    return (
+      <section part="base" class="bx-empty-state bx-empty-state--bordered" aria-labelledby="title">
+        <span part="art" class="bx-empty-state__art" aria-hidden="true"><Icon name="search" class="bx-empty-state__icon" /></span>
+        <Heading part="title" class="bx-empty-state__title" id="title">{this.renderTitle()}</Heading>
+        {text ? <p part="text" class="bx-empty-state__text">{text}</p> : null}
+        {fixes.length ? <ul part="suggestions" class="bx-no-results-state__suggestions">{fixes.map((fix) => <li>{fix}</li>)}</ul> : null}
+        <div part="actions" class="bx-empty-state__actions">
+          <bx-button part="clear" variant={searchOnly ? 'secondary' : 'primary'} onClick={this.handleClear}>{searchOnly ? 'Clear search' : 'Clear filters'}</bx-button>
+          <slot name="actions"></slot>
+        </div>
+      </section>
+    );
+  }
+}

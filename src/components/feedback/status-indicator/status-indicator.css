@@ -1,0 +1,103 @@
+/* Implements components/status-indicator/spec.md, spec version 0.1.0. */
+@layer bx.elements {
+  /* The tone sits in custom properties. Each status sets the glyph color; the label stays in the primary text color. */
+  .bx-status-indicator {
+    --_indicator-icon: var(--bx-color-status-neutral-icon);
+    display: inline-flex;
+    align-items: flex-start;
+    gap: var(--bx-space-100);
+    min-inline-size: 0;
+    color: var(--bx-color-text-primary);
+    font-family: var(--bx-type-body-md-font-family);
+    font-weight: var(--bx-type-body-md-font-weight);
+    font-size: var(--bx-type-body-md-font-size);
+    line-height: var(--bx-type-body-md-line-height);
+  }
+
+  .bx-status-indicator--operational {
+    --_indicator-icon: var(--bx-color-status-success-icon);
+  }
+
+  .bx-status-indicator--degraded {
+    --_indicator-icon: var(--bx-color-status-warning-icon);
+  }
+
+  .bx-status-indicator--outage {
+    --_indicator-icon: var(--bx-color-status-error-icon);
+  }
+
+  .bx-status-indicator--maintenance {
+    --_indicator-icon: var(--bx-color-status-info-icon);
+  }
+
+  /* The glyph sits in a box the height of one text line, so it lines up with the first line of a wrapped label. */
+  .bx-status-indicator__mark {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    inline-size: 1.25em;
+    block-size: calc(1em * var(--bx-type-body-md-line-height));
+    color: var(--_indicator-icon);
+  }
+
+  .bx-status-indicator__glyph {
+    inline-size: 1.25em;
+    block-size: 1.25em;
+  }
+
+  /* The pulse is one ring that grows and fades once after a change. */
+  .bx-status-indicator__mark::after {
+    content: "";
+    position: absolute;
+    inline-size: 1.25em;
+    block-size: 1.25em;
+    border: var(--bx-border-width-thick) solid currentColor;
+    border-radius: var(--bx-radius-pill);
+    opacity: 0;
+    pointer-events: none;
+  }
+
+  .bx-status-indicator--changed .bx-status-indicator__mark::after {
+    animation: bx-status-indicator-pulse calc(var(--bx-motion-duration-deliberate) * 2) var(--bx-motion-easing-exit) 1;
+  }
+
+  .bx-status-indicator__text {
+    display: flex;
+    flex-direction: column;
+    min-inline-size: 0;
+  }
+
+  .bx-status-indicator__name {
+    color: var(--bx-color-text-secondary);
+  }
+
+  .bx-status-indicator__label {
+    font-weight: var(--bx-font-weight-semibold);
+  }
+
+  .bx-status-indicator__detail {
+    color: var(--bx-color-text-secondary);
+    font-size: var(--bx-type-body-sm-font-size);
+    line-height: var(--bx-type-body-sm-line-height);
+  }
+
+  @keyframes bx-status-indicator-pulse {
+    from {
+      opacity: 0.7;
+      transform: scale(1);
+    }
+
+    to {
+      opacity: 0;
+      transform: scale(2.2);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bx-status-indicator--changed .bx-status-indicator__mark::after {
+      animation: none;
+    }
+  }
+}
