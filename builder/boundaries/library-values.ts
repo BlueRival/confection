@@ -12,6 +12,7 @@ export const libraryValuesSchema = z.object({
     // What an official site is, after the words "An official": "Example website", or "website of the Example Office".
     officialWebsite: z.string(),
     footerLink: z.string(),
+    serviceName: z.string(),
   }).readonly(),
   // The brand band: the number of its colors. 0 means the brand has no band.
   band: z.object({ count: z.number().int().min(0) }).readonly(),

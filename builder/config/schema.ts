@@ -7,7 +7,7 @@ import { signature } from './signature.ts';
 import { section, whenValid } from './structure.ts';
 import { compat, shape, theme } from './theme.ts';
 import { type } from './type.ts';
-import { brand, fiscal, place } from './words.ts';
+import { brand, fiscal, place, terms } from './words.ts';
 
 
 const keys = {
@@ -24,6 +24,7 @@ const keys = {
   type: type.prefault({ display: { category: 'sans-humanist' }, text: { category: 'sans-humanist' }, mono: { category: 'mono' } }),
   shape: shape.prefault({}),
   brand: brand.prefault({}),
+  terms: terms.prefault({}),
   place: place.prefault({}),
   fiscal: fiscal.prefault({}),
 };

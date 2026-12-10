@@ -48,7 +48,7 @@ export class BxGlobalSearch {
   /** The text typed in the field. */
   @Prop({ mutable: true }) value = '';
   /** The accessible name of the item, read by a screen reader. */
-  @Prop() label = spaced('Search', values.brand.name, 'Services');
+  @Prop() label = spaced('Search', values.brand.name, values.brand.serviceName);
   /** Example text shown while the field is empty. */
   @Prop() placeholder = 'Projects, budgets';
   /** The address of the results page. The search is sent to it. */

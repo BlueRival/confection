@@ -20,6 +20,21 @@ export const brand = section({
   footerLink: text().default('Terms'),
 }).refine((value) => !value.officialSite || Boolean(value.site), { path: ['site'], message: 'a brand with officialSite needs the domain of its sites' });
 
+const word = () => pattern(/^[a-z]+( [a-z]+)*$/, 'lower case words with one space between them, such as service account');
+
+/**
+ * The words of the brand's field. The first two are part of names: a config with `tenant: department` has the setting `department` where the default
+ * has `account`, and one with `identifier: county` has the tag `<prefix>-county-identifier` where the default has `<prefix>-site-identifier`.
+ */
+export const terms = section({
+  // Whom a service is run for: an account, a department, a customer.
+  tenant: word().default('account'),
+  // What the identifier at the end of a page names: a site, a county, a campus.
+  identifier: word().default('site'),
+  // What the brand calls its services, as in "Search Example Services".
+  serviceName: text().default('Services'),
+});
+
 /** The place that address fields start with. */
 export const place = section({
   region: pattern(/^[A-Z]{2}$/, '2 upper case letters, such as NY').default('NY'),

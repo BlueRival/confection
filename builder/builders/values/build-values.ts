@@ -25,6 +25,7 @@ function brandValues(config: Config): LibraryValues['brand'] {
     officialSite: config.brand.officialSite,
     officialWebsite: articled ? spaced('website of the', formalName) : spaced(name, 'website'),
     footerLink: config.brand.footerLink,
+    serviceName: config.terms.serviceName,
   };
 }
 
@@ -46,7 +47,7 @@ export function valuesModule(values: LibraryValues): string {
   return [
     '// The values of the config that components read. Written by the builder; do not edit.',
     'export interface LibraryValues {',
-    '  readonly brand: { readonly name: string; readonly formalName: string; readonly adjective: string; readonly site: string; readonly officialSite: boolean; readonly officialWebsite: string; readonly footerLink: string };',
+    '  readonly brand: { readonly name: string; readonly formalName: string; readonly adjective: string; readonly site: string; readonly officialSite: boolean; readonly officialWebsite: string; readonly footerLink: string; readonly serviceName: string };',
     '  readonly band: { readonly count: number };',
     '  readonly scales: { readonly info: string };',
     '  readonly place: { readonly region: string; readonly postalCode: string };',
