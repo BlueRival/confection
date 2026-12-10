@@ -1,0 +1,176 @@
+// Implements components/status-strip/spec.md, spec version 0.1.0. Renders the css-elements chart axis, tooltip, data
+// table, legend, and status strip classes inside its shadow root.
+import { Component, Element, Fragment, Prop, h } from '@stencil/core';
+import type { VNode } from '@stencil/core';
+import { BxChart } from '../../../shared/chart';
+import type { ChartPoint, ChartReading, ChartRow } from '../../../shared/chart.helpers';
+import { time, LONG, SHORT } from '../reference-line/chart-parts';
+import { BLOCK, GAP, PITCH, STRIDE, STATUS, statusOf, statusLabel } from './status-strip.helpers';
+import type { StripLayout } from './status-strip.types';
+
+/**
+ * A row of small blocks, one for each day, that shows the status of a service over time, such as 90 days of uptime.
+ * `data` is [{ date: '2026-08-03', status: 'operational' | 'degraded' | 'outage' | 'nodata', note }], in date order.
+ * Status shows as a block height and a color. A narrow container wraps the days into equal rows.
+ *
+ * @fires bx-point-focus - When a day becomes the active reading, by pointer or keyboard. detail: { index, date, status, note }.
+ * @part figure - The figure that holds the legend, the strip, the summary, and the data table.
+ * @part legend - The key of the statuses.
+ * @part plot - The focusable strip.
+ * @part tooltip - The tooltip.
+ * @part table - The data table disclosure.
+ */
+@Component({
+  tag: 'bx-status-strip',
+  styleUrls: [
+    '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../../data-display/table/table.css', '../../data-display/legend/legend.css',
+    '../chart-axis/chart-axis.css', '../chart-tooltip/chart-tooltip.css', '../chart-data-table/chart-data-table.css',
+    'status-strip.css',
+    '../../media/skeleton-shape/skeleton-shape.css', '../../feedback/skeleton-loader/skeleton-loader.css', 'status-strip.host.css',
+  ],
+  shadow: true,
+})
+export class BxStatusStrip extends BxChart {
+  @Element() host!: HTMLElement;
+
+  /** The heading shown when there is nothing to show. */
+  @Prop() emptyHeading = 'No status history yet';
+  /** The text shown when there is nothing to show. */
+  @Prop() emptyText = '';
+
+  protected override kind = 'Status strip';
+
+  private get days(): ChartRow[] { return this.data ?? []; }
+
+  // Days in each row and the number of rows for the current width: the most days that keep blocks 8 px apart or more.
+  private get layout(): StripLayout {
+    const n = this.days.length;
+    // Before the width is known the strip is one row, the fewest it can have, so the plot area reserves that height from the first render.
+    if (!this.width) return { perRow: Math.max(1, n), rows: 1 };
+    const w = Math.max(1, this.width);
+    const perRow = w / n >= PITCH ? n : Math.ceil(n / Math.ceil((n * PITCH) / w));
+    return { perRow: Math.max(1, perRow), rows: Math.ceil(n / Math.max(1, perRow)) };
+  }
+
+  override get height(): number { return this.days.length ? this.layout.rows * STRIDE - 10 : 0; }
+
+  protected override get points(): ChartPoint[] { return this.days.map((d) => ({ label: LONG.format(time(d.date)), value: null })); }
+  protected override get tableColumns(): string[] { return ['Date', 'Status', 'Note']; }
+  protected override get tableRows(): string[][] { return this.days.map((d) => [LONG.format(time(d.date)), statusLabel(d), String(d.note || 'None')]); }
+
+  protected override reading(i: number = this.active): ChartReading | null {
+    const d = this.days[i];
+    if (!d) return null;
+    return { value: `${statusLabel(d)}${d.note ? `. ${String(d.note)}` : ''}`, label: LONG.format(time(d.date)) };
+  }
+
+  protected override handleKey(event: KeyboardEvent): void {
+    const n = this.days.length;
+    if (!n) return;
+    const { perRow } = this.layout;
+    const at = this.active < 0 ? 0 : this.active;
+    const moves = new Map([['ArrowRight', 1], ['ArrowLeft', -1], ['ArrowDown', perRow], ['ArrowUp', -perRow]]);
+    const move = moves.get(event.key);
+    if (move !== undefined) this.active = this.active < 0 ? 0 : Math.max(0, Math.min(n - 1, at + move));
+    else if (event.key === 'Home') this.active = 0;
+    else if (event.key === 'End') this.active = n - 1;
+    else if (event.key === 'Escape') this.active = -1;
+    else return;
+    event.preventDefault();
+  }
+
+  override componentDidRender(): void {
+    super.componentDidRender();
+    if (this.activeChanged() && this.active >= 0) {
+      const d = this.days[this.active];
+      this.host.dispatchEvent(new CustomEvent('bx-point-focus', { bubbles: true, composed: true, detail: { index: this.active, ...d } }));
+    }
+  }
+
+  // The day under the pointer, from its place in the strip.
+  private pick(event: PointerEvent): void {
+    const svgEl = this.host.shadowRoot?.querySelector('.bx-chart-axis__svg');
+    if (!svgEl) return;
+    const box = svgEl.getBoundingClientRect();
+    const { perRow, rows } = this.layout;
+    const col = Math.floor(((event.clientX - box.left) / this.width) * perRow);
+    const row = Math.floor((event.clientY - box.top) / STRIDE);
+    if (col < 0 || col >= perRow || row < 0 || row >= rows) { this.active = -1; return; }
+    const i = row * perRow + col;
+    this.active = i < this.days.length ? i : -1;
+  }
+
+  protected override renderLegend(): VNode | null {
+    if (!this.days.length) return null;
+    const present = Object.keys(STATUS).filter((s) => s !== 'nodata' || this.days.some((d) => d.status === 'nodata'));
+    return (
+      <ul class="bx-legend" part="legend" role="list" aria-label="Status">
+        {present.map((s) => (
+          <li class="bx-legend__item">
+            <svg class="bx-status-strip__key" width="10" height="16" viewBox="0 0 10 16" aria-hidden="true">
+              <rect class={`bx-status-strip__block bx-status-strip__block--${s}`} x="1" y="3" width="8" height="10" rx="1"></rect></svg>
+            <span class="bx-legend__label">{STATUS[s]?.label}</span>
+          </li>))}
+      </ul>
+    );
+  }
+
+  override renderLoaded(): VNode {
+    if (!this.days.length) {
+      return <bx-chart-empty-state size="sm" heading={this.emptyHeading} text={this.emptyText} icon="clock"></bx-chart-empty-state>;
+    }
+    return super.renderLoaded();
+  }
+
+  protected override renderTooltip(): VNode | null {
+    const d = this.days[this.active];
+    if (!d) return null;
+    return (
+      <div class="bx-chart-tooltip" part="tooltip" aria-hidden="true">
+        <span class="bx-chart-tooltip__value">{statusLabel(d)}</span>
+        <span class="bx-chart-tooltip__label">{LONG.format(time(d.date))}</span>
+        {d.note ? <span class="bx-chart-tooltip__label">{String(d.note)}</span> : null}
+      </div>
+    );
+  }
+
+  protected override renderPlot(w: number): VNode {
+    const days = this.days;
+    const { perRow, rows } = this.layout;
+    const pitch = w / perRow;
+    const bw = Math.max(2, pitch - GAP);
+    if (this.active >= 0) this.anchor = { x: (this.active % perRow) * pitch + bw / 2, y: Math.floor(this.active / perRow) * STRIDE };
+    return (
+      <Fragment>
+        <rect class="bx-chart-axis__hit" x="0" y="0" width={w} height={rows * STRIDE - 10}
+          onPointerMove={(e: PointerEvent) => this.pick(e)} onPointerDown={(e: PointerEvent) => this.pick(e)}></rect>
+        {days.map((d, i) => this.renderBlock(d, i, perRow, pitch, bw))}
+        {Array.from({ length: rows }, (_, r) => this.renderRowLabels(r, perRow, pitch, w))}
+        {this.active >= 0 ? <rect class="bx-status-strip__active" x={(this.active % perRow) * pitch - 1} y={Math.floor(this.active / perRow) * STRIDE - 3} width={bw + 2} height={BLOCK + 6} rx="3"></rect> : null}
+      </Fragment>
+    );
+  }
+
+  private renderBlock(d: ChartRow, i: number, perRow: number, pitch: number, bw: number): VNode {
+    const s = statusOf(d);
+    const share = STATUS[s]?.share ?? 1;
+    const x = (i % perRow) * pitch;
+    const y = Math.floor(i / perRow) * STRIDE + BLOCK * (1 - share);
+    return s === 'nodata'
+      ? <rect class="bx-status-strip__block bx-status-strip__block--nodata" x={x + 0.5} y={y + 0.5} width={bw - 1} height={BLOCK * share - 1} rx="1"></rect>
+      : <rect class={`bx-status-strip__block bx-status-strip__block--${s}`} x={x} y={y} width={bw} height={BLOCK * share} rx={Math.min(2, bw / 2)}></rect>;
+  }
+
+  // The first and the last date of one row.
+  private renderRowLabels(r: number, perRow: number, pitch: number, w: number): VNode {
+    const days = this.days;
+    const first = days[r * perRow];
+    const last = days[Math.min(days.length, (r + 1) * perRow) - 1];
+    return (
+      <Fragment>
+        <text class="bx-chart-axis__category" x="0" y={r * STRIDE + BLOCK + 20}>{SHORT.format(time(first?.date))}</text>
+        <text class="bx-chart-axis__category" x={Math.min(w, Math.min(days.length - r * perRow, perRow) * pitch - GAP)} y={r * STRIDE + BLOCK + 20} text-anchor="end">{SHORT.format(time(last?.date))}</text>
+      </Fragment>
+    );
+  }
+}

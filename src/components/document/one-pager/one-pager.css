@@ -1,0 +1,143 @@
+/* Implements layouts/one-pager/spec.md, spec version 0.1.0. */
+@layer bx.elements {
+  /* The header row starts 30 pt from the top, 4.902 percent of the sheet width. The body ends above the footer line. */
+  .bx-one-pager__body {
+    gap: var(--bx-space-300);
+    padding-block-start: 4.902%;
+  }
+
+  .bx-one-pager__header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--bx-space-200);
+  }
+
+  /* The logo slot is 162 by 54 pt, 32.14 percent of the 504 pt text width. The consumer supplies the logo. */
+  .bx-one-pager__logo {
+    flex: none;
+    inline-size: 32.1429%;
+    aspect-ratio: 3 / 1;
+    display: flex;
+    align-items: center;
+  }
+
+  .bx-one-pager__logo img {
+    max-inline-size: 100%;
+    max-block-size: 100%;
+    object-fit: contain;
+    object-position: left center;
+  }
+
+  .bx-one-pager__logo:empty {
+    border: var(--bx-border-width-thin) dashed var(--bx-color-border-default);
+  }
+
+  .bx-one-pager__type-label {
+    margin: 0;
+    color: var(--bx-color-text-brand);
+    font-family: var(--bx-type-eyebrow-font-family);
+    font-weight: var(--bx-type-eyebrow-font-weight);
+    font-size: var(--bx-type-eyebrow-font-size);
+    line-height: var(--bx-type-eyebrow-line-height);
+    letter-spacing: var(--bx-type-eyebrow-letter-spacing);
+    text-align: end;
+    text-transform: var(--bx-type-eyebrow-text-transform);
+  }
+
+  .bx-one-pager__title {
+    color: var(--bx-color-text-primary);
+    font-family: var(--bx-type-headline-lg-font-family);
+    font-weight: var(--bx-type-headline-lg-font-weight);
+    font-size: var(--bx-type-headline-lg-font-size);
+    line-height: var(--bx-type-headline-lg-line-height);
+    letter-spacing: var(--bx-type-headline-lg-letter-spacing);
+    text-wrap: balance;
+  }
+
+  .bx-one-pager__lead {
+    color: var(--bx-color-text-secondary);
+    font-family: var(--bx-type-body-lg-font-family);
+    font-weight: var(--bx-type-body-lg-font-weight);
+    font-size: var(--bx-type-body-lg-font-size);
+    line-height: var(--bx-type-body-lg-line-height);
+    letter-spacing: var(--bx-type-body-lg-letter-spacing);
+    text-wrap: pretty;
+  }
+
+  .bx-one-pager__sections {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--bx-space-300);
+  }
+
+  /* Two-column body: 2 columns of 243 pt with a gutter of 18 pt. */
+  .bx-one-pager__sections--two-column {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .bx-one-pager__section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bx-space-100);
+    min-width: 0;
+    break-inside: avoid;
+  }
+
+  .bx-one-pager__section-heading {
+    color: var(--bx-color-text-primary);
+    font-family: var(--bx-type-title-md-font-family);
+    font-weight: var(--bx-type-title-md-font-weight);
+    font-size: var(--bx-type-title-md-font-size);
+    line-height: var(--bx-type-title-md-line-height);
+    letter-spacing: var(--bx-type-title-md-letter-spacing);
+  }
+
+  .bx-one-pager__section-body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bx-space-100);
+    color: var(--bx-color-text-primary);
+    font-family: var(--bx-type-body-sm-font-family);
+    font-weight: var(--bx-type-body-sm-font-weight);
+    font-size: var(--bx-type-body-sm-font-size);
+    line-height: var(--bx-type-body-sm-line-height);
+    letter-spacing: var(--bx-type-body-sm-letter-spacing);
+  }
+
+  .bx-one-pager__contacts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: var(--bx-space-100) var(--bx-space-300);
+    margin-block-start: auto;
+    padding: var(--bx-space-200);
+    background: var(--bx-color-background-brand-subtle);
+    border-radius: var(--bx-radius-container);
+    color: var(--bx-color-text-primary);
+    font-family: var(--bx-type-body-sm-font-family);
+    font-weight: var(--bx-type-body-sm-font-weight);
+    font-size: var(--bx-type-body-sm-font-size);
+    line-height: var(--bx-type-body-sm-line-height);
+    break-inside: avoid;
+  }
+
+  .bx-one-pager__contact {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .bx-one-pager__contact-label {
+    color: var(--bx-color-text-secondary);
+    font-family: var(--bx-type-label-sm-font-family);
+    font-weight: var(--bx-type-label-sm-font-weight);
+    font-size: var(--bx-type-label-sm-font-size);
+    line-height: var(--bx-type-label-sm-line-height);
+    letter-spacing: var(--bx-type-label-sm-letter-spacing);
+  }
+
+  .bx-one-pager__contact-value {
+    margin: 0;
+  }
+}

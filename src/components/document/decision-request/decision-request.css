@@ -1,0 +1,114 @@
+/* Implements components/decision-request/spec.md, spec version 0.1.0. */
+@layer bx.elements {
+  .bx-decision-request {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bx-space-150);
+    min-width: 0;
+    padding: var(--bx-space-250);
+    background: var(--bx-color-background-brand-subtle);
+    border-inline-start: var(--bx-border-width-heavy) solid var(--bx-color-border-brand);
+    border-start-end-radius: var(--bx-radius-container);
+    border-end-end-radius: var(--bx-radius-container);
+    break-inside: avoid;
+  }
+
+  .bx-decision-request__eyebrow {
+    color: var(--bx-color-text-brand);
+    font-family: var(--bx-type-eyebrow-font-family);
+    font-weight: var(--bx-type-eyebrow-font-weight);
+    font-size: var(--bx-type-eyebrow-font-size);
+    line-height: var(--bx-type-eyebrow-line-height);
+    letter-spacing: var(--bx-type-eyebrow-letter-spacing);
+    text-transform: var(--bx-type-eyebrow-text-transform);
+  }
+
+  .bx-decision-request__question {
+    color: var(--bx-color-text-primary);
+    font-family: var(--bx-type-title-lg-font-family);
+    font-weight: var(--bx-type-title-lg-font-weight);
+    font-size: var(--bx-type-title-lg-font-size);
+    line-height: var(--bx-type-title-lg-line-height);
+    letter-spacing: var(--bx-type-title-lg-letter-spacing);
+    text-wrap: balance;
+  }
+
+  .bx-decision-request__facts {
+    display: grid;
+    grid-template-columns: repeat(3, auto);
+    justify-content: space-between;
+    gap: var(--bx-space-100) var(--bx-space-300);
+    padding-block: var(--bx-space-100);
+    border-block: var(--bx-border-width-thin) solid var(--bx-color-border-subtle);
+  }
+
+  .bx-decision-request__fact {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .bx-decision-request__label {
+    color: var(--bx-color-text-secondary);
+    font-family: var(--bx-type-label-sm-font-family);
+    font-weight: var(--bx-type-label-sm-font-weight);
+    font-size: var(--bx-type-label-sm-font-size);
+    line-height: var(--bx-type-label-sm-line-height);
+    letter-spacing: var(--bx-type-label-sm-letter-spacing);
+  }
+
+  .bx-decision-request__value {
+    margin: 0;
+    color: var(--bx-color-text-primary);
+  }
+
+  .bx-decision-request__context,
+  .bx-decision-request__no-decision {
+    color: var(--bx-color-text-primary);
+    text-wrap: pretty;
+  }
+
+  .bx-decision-request__options {
+    min-width: 0;
+  }
+
+  /* The recommended option has a heavy start border in its first cell and the word "Recommended" in its text. */
+  .bx-decision-request__option--recommended {
+    border-inline-start: var(--bx-border-width-heavy) solid var(--bx-color-border-brand);
+  }
+
+  .bx-decision-request__recommendation {
+    color: var(--bx-color-text-primary);
+    font-weight: var(--bx-font-weight-semibold);
+    text-wrap: pretty;
+  }
+
+  /* Approval lines for a printed copy. Each line is 36 pt tall. */
+  .bx-decision-request__approval {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 var(--bx-space-400);
+    margin: 0;
+  }
+
+  .bx-decision-request__approval-field {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .bx-decision-request__approval-line {
+    min-block-size: var(--bx-space-600);
+    border-block-end: var(--bx-border-width-thin) solid var(--bx-color-border-strong);
+  }
+
+  .bx-decision-request__approval-label {
+    padding-block-start: var(--bx-space-050);
+    color: var(--bx-color-text-secondary);
+    font-family: var(--bx-type-label-sm-font-family);
+    font-weight: var(--bx-type-label-sm-font-weight);
+    font-size: var(--bx-type-label-sm-font-size);
+    line-height: var(--bx-type-label-sm-line-height);
+    letter-spacing: var(--bx-type-label-sm-letter-spacing);
+  }
+}

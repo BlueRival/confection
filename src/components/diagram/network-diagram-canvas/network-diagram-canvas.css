@@ -1,0 +1,58 @@
+/* Implements layouts/network-diagram-canvas/spec.md, spec version 0.1.0. */
+@layer bx.elements {
+  /* A sheet scales as one unit with its frame. Below 62em the sheet keeps that size and the frame scrolls sideways. */
+  .bx-network-diagram-canvas {
+    display: block;
+    overflow-x: auto;
+    border: var(--bx-border-width-thin) solid var(--bx-color-border-default);
+    border-radius: var(--bx-radius-container);
+    background: var(--bx-color-background-canvas);
+    font-size: var(--bx-font-size-200);
+  }
+
+  .bx-network-diagram-canvas__sheet {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--bx-space-300);
+    box-sizing: border-box;
+    min-inline-size: 62em;
+    padding: var(--bx-space-600);
+    background: var(--bx-color-background-canvas);
+  }
+
+  .bx-network-diagram-canvas__body {
+    display: grid;
+    gap: var(--bx-space-400);
+    grid-template-columns: minmax(0, 1fr);
+    align-items: start;
+  }
+
+  .bx-network-diagram-canvas__drawing {
+    min-width: 0;
+  }
+
+  .bx-network-diagram-canvas__canvas {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+  }
+
+  .bx-network-diagram-canvas__side {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bx-space-300);
+    min-width: 0;
+  }
+
+  .bx-network-diagram-canvas__below {
+    min-width: 0;
+  }
+
+  .bx-network-diagram-canvas__strip {
+    min-width: 0;
+  }
+
+  .bx-network-diagram-canvas__title-block {
+    min-width: 0;
+  }
+}

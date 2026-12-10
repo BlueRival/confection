@@ -1,0 +1,28 @@
+/* Implements components/destructive-confirmation/spec.md, spec version 0.1.0. */
+@layer bx.elements {
+  .bx-destructive-confirmation__list {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .bx-destructive-confirmation__row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--bx-space-200);
+    padding-block: var(--bx-space-100);
+    border-block-end: var(--bx-border-width-thin) solid var(--bx-color-border-subtle);
+  }
+
+  .bx-destructive-confirmation__row:last-child {
+    border-block-end: 0;
+  }
+
+  .bx-destructive-confirmation__name {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+}

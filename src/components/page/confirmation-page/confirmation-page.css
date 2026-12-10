@@ -1,0 +1,114 @@
+/* Implements layouts/confirmation-page/spec.md, spec version 0.2.0. */
+@layer bx.elements {
+  /* The main region is the container, so the layout responds to the width of the page it sits in. */
+  .bx-confirmation-page {
+    container-type: inline-size;
+    display: block;
+    min-inline-size: 0;
+    background: var(--bx-color-background-canvas);
+    color: var(--bx-color-text-primary);
+  }
+
+  .bx-confirmation-page__body {
+    max-inline-size: var(--bx-content-max-width);
+    margin-inline: auto;
+    padding: var(--bx-space-400) var(--bx-grid-margin-compact) var(--bx-space-600);
+  }
+
+  /* The column is 62ch, about 640 px at the base body size, and starts at the left edge of the page content. */
+  .bx-confirmation-page__column {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bx-space-400);
+    min-inline-size: 0;
+    max-inline-size: 62ch;
+  }
+
+  .bx-confirmation-page__panel {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--bx-space-150);
+    padding: var(--bx-space-300);
+    border-radius: var(--bx-radius-container);
+    background: var(--bx-color-status-success-solid);
+    color: var(--bx-color-status-success-on-solid);
+    text-align: center;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .bx-confirmation-page__icon {
+    inline-size: var(--bx-space-500);
+    block-size: var(--bx-space-500);
+    flex: none;
+  }
+
+  .bx-confirmation-page__title {
+    margin: 0;
+    font-family: var(--bx-type-headline-md-font-family);
+    font-weight: var(--bx-type-headline-md-font-weight);
+    font-size: var(--bx-type-headline-md-size-fluid);
+    line-height: var(--bx-type-headline-md-line-height);
+    letter-spacing: var(--bx-type-headline-md-letter-spacing);
+    text-wrap: balance;
+  }
+
+  .bx-confirmation-page__reference {
+    margin: 0;
+    font-family: var(--bx-type-title-lg-font-family);
+    font-weight: var(--bx-type-title-lg-font-weight);
+    font-size: var(--bx-type-title-lg-font-size);
+    line-height: var(--bx-type-title-lg-line-height);
+    overflow-wrap: anywhere;
+  }
+
+  /* The reference is one identifier: it never breaks at a hyphen. */
+  .bx-confirmation-page__reference-number {
+    font-weight: var(--bx-font-weight-bold);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .bx-confirmation-page__receipt {
+    margin: 0;
+    color: var(--bx-color-text-secondary);
+    font-family: var(--bx-type-body-md-font-family);
+    font-weight: var(--bx-type-body-md-font-weight);
+    font-size: var(--bx-type-body-md-font-size);
+    line-height: var(--bx-type-body-md-line-height);
+  }
+
+  .bx-confirmation-page__next {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bx-space-200);
+  }
+
+  .bx-confirmation-page__links {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bx-space-150);
+    margin: 0;
+    padding: var(--bx-space-300) 0 0;
+    border-block-start: var(--bx-border-width-thin) solid var(--bx-color-border-default);
+    list-style: none;
+  }
+
+  @container (min-width: 480px) {
+    .bx-confirmation-page__body {
+      padding-block-start: var(--bx-space-600);
+      padding-inline: var(--bx-grid-margin-medium);
+    }
+
+    .bx-confirmation-page__panel {
+      padding: var(--bx-space-400);
+    }
+  }
+
+  @container (min-width: 800px) {
+    .bx-confirmation-page__body {
+      padding-inline: var(--bx-grid-margin-expanded);
+    }
+  }
+}

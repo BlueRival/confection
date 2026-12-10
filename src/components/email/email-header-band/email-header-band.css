@@ -1,0 +1,38 @@
+/* Implements components/email-header-band/spec.md, spec version 0.1.0. */
+@layer bx.elements {
+  /* An email cell. Only properties that mail clients support appear here: padding, color, font, border, and text
+     alignment. The build resolves each token to a literal value and writes it inline. */
+  .bx-email-header-band {
+    padding: var(--bx-space-300);
+    background-color: var(--bx-color-background-brand);
+    color: var(--bx-color-text-on-brand);
+    font-family: var(--bx-type-label-md-font-family);
+    font-weight: var(--bx-type-label-md-font-weight);
+    font-size: var(--bx-type-label-md-font-size);
+    line-height: var(--bx-type-label-md-line-height);
+  }
+
+  /* A cell that holds the logo image the consumer supplies. It is 180 px wide in the email. */
+  .bx-email-header-band__logo {
+    padding: 0;
+    vertical-align: middle;
+    text-align: start;
+  }
+
+  .bx-email-header-band__logo-image {
+    display: block;
+    border: 0;
+  }
+
+  .bx-email-header-band__account {
+    padding: 0;
+    color: var(--bx-color-text-on-brand);
+    vertical-align: middle;
+    text-align: start;
+  }
+
+  /* With a logo cell at the start, the account name sits at the end. */
+  .bx-email-header-band__account--end {
+    text-align: end;
+  }
+}

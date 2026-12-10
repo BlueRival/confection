@@ -1,0 +1,38 @@
+/* Implements components/start-and-end-node/spec.md, spec version 0.1.0. */
+@layer bx.elements {
+  .bx-start-and-end-node {
+    color: var(--bx-color-text-primary);
+  }
+
+  .bx-start-and-end-node__shape {
+    fill: var(--bx-color-background-surface);
+    stroke: var(--bx-color-border-strong);
+    stroke-width: var(--bx-border-width-thin);
+  }
+
+  .bx-start-and-end-node--end .bx-start-and-end-node__shape {
+    stroke: var(--bx-color-border-strong);
+    stroke-width: var(--bx-border-width-heavy);
+  }
+
+  .bx-start-and-end-node__label {
+    font-family: var(--bx-type-label-md-font-family);
+    font-weight: var(--bx-type-label-md-font-weight);
+    font-size: var(--bx-type-label-md-font-size);
+    line-height: var(--bx-type-label-md-line-height);
+    letter-spacing: var(--bx-type-label-md-letter-spacing);
+    fill: var(--bx-color-text-primary);
+    text-anchor: middle;
+    dominant-baseline: central;
+  }
+
+  /* A drawing keeps a readable size. A narrow figure scrolls it sideways, and a wide figure stops it from growing. */
+  .bx-start-and-end-node__canvas {
+    display: block;
+    inline-size: 100%;
+    min-inline-size: 40em;
+    max-inline-size: 64em;
+    margin-inline: auto;
+    block-size: auto;
+  }
+}

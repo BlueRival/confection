@@ -1,0 +1,52 @@
+/* Implements components/process-node/spec.md, spec version 0.1.0. */
+@layer bx.elements {
+  .bx-process-node {
+    color: var(--bx-color-text-primary);
+  }
+
+  .bx-process-node__shape {
+    fill: var(--bx-color-background-surface);
+    stroke: var(--bx-color-border-strong);
+    stroke-width: var(--bx-border-width-thin);
+    rx: var(--bx-radius-sm);
+    ry: var(--bx-radius-sm);
+  }
+
+  .bx-process-node__bar {
+    fill: none;
+    stroke: var(--bx-color-border-strong);
+    stroke-width: var(--bx-border-width-thin);
+  }
+
+  .bx-process-node__label {
+    font-family: var(--bx-type-label-md-font-family);
+    font-weight: var(--bx-type-label-md-font-weight);
+    font-size: var(--bx-type-label-md-font-size);
+    line-height: var(--bx-type-label-md-line-height);
+    letter-spacing: var(--bx-type-label-md-letter-spacing);
+    fill: var(--bx-color-text-primary);
+    text-anchor: middle;
+    dominant-baseline: central;
+  }
+
+  .bx-process-node__detail {
+    font-family: var(--bx-type-caption-font-family);
+    font-weight: var(--bx-type-caption-font-weight);
+    font-size: var(--bx-type-caption-font-size);
+    line-height: var(--bx-type-caption-line-height);
+    letter-spacing: var(--bx-type-caption-letter-spacing);
+    fill: var(--bx-color-text-secondary);
+    text-anchor: middle;
+    dominant-baseline: central;
+  }
+
+  /* A drawing keeps a readable size. A narrow figure scrolls it sideways, and a wide figure stops it from growing. */
+  .bx-process-node__canvas {
+    display: block;
+    inline-size: 100%;
+    min-inline-size: 40em;
+    max-inline-size: 64em;
+    margin-inline: auto;
+    block-size: auto;
+  }
+}

@@ -1,0 +1,78 @@
+/* Implements layouts/layer-stack-slide/spec.md, spec version 0.1.0. */
+@layer bx.elements {
+  /* The bars are stacked with 16 px between them on the 1920 px canvas. */
+  .bx-layer-stack-slide__stack {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: center;
+    gap: var(--bx-space-200);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .bx-layer-stack-slide__layer {
+    position: relative;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-items: center;
+    gap: var(--bx-space-050);
+    padding: var(--bx-space-200) var(--bx-space-300);
+    background: var(--bx-color-background-surface-subtle);
+    border: var(--bx-border-width-thin) solid var(--bx-color-border-default);
+    border-radius: var(--bx-radius-container);
+  }
+
+  .bx-layer-stack-slide__layer--focus {
+    background: var(--bx-color-background-brand-subtle);
+    border: var(--bx-border-width-heavy) solid var(--bx-color-border-brand);
+  }
+
+  .bx-layer-stack-slide__name {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--bx-space-100);
+    margin: 0;
+    color: var(--bx-color-text-primary);
+    font-family: var(--bx-type-title-lg-font-family);
+    font-weight: var(--bx-font-weight-bold);
+    font-size: var(--bx-type-title-lg-font-size);
+    line-height: var(--bx-type-title-lg-line-height);
+    letter-spacing: var(--bx-type-title-lg-letter-spacing);
+  }
+
+  .bx-layer-stack-slide__tag {
+    padding: var(--bx-space-025) var(--bx-space-100);
+    background: var(--bx-color-background-brand);
+    border-radius: var(--bx-radius-sm);
+    color: var(--bx-color-text-on-brand);
+    font-family: var(--bx-type-label-md-font-family);
+    font-weight: var(--bx-type-label-md-font-weight);
+    font-size: var(--bx-type-label-md-font-size);
+    line-height: var(--bx-type-label-md-line-height);
+    letter-spacing: var(--bx-type-label-md-letter-spacing);
+  }
+
+  .bx-layer-stack-slide__description {
+    margin: 0;
+    text-wrap: pretty;
+  }
+
+  .bx-layer-stack-slide__owner {
+    margin: 0;
+    color: var(--bx-color-text-secondary);
+  }
+
+  @container (min-width: 800px) {
+    .bx-layer-stack-slide__layer {
+      grid-template-columns: minmax(0, 3fr) minmax(0, 5fr) minmax(0, 2fr);
+      gap: var(--bx-space-300);
+    }
+
+    .bx-layer-stack-slide__owner {
+      text-align: end;
+    }
+  }
+}

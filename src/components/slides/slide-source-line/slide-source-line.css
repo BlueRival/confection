@@ -1,0 +1,22 @@
+/* Implements components/slide-source-line/spec.md, spec version 0.1.0. */
+@layer bx.elements {
+  .bx-slide-source-line {
+    margin: 0;
+    color: var(--bx-color-text-secondary);
+    font-family: var(--bx-type-label-md-font-family);
+    font-weight: var(--bx-type-label-md-font-weight);
+    font-size: var(--bx-type-label-md-font-size);
+    line-height: var(--bx-type-label-md-line-height);
+    letter-spacing: var(--bx-type-label-md-letter-spacing);
+    text-wrap: pretty;
+  }
+
+  .bx-slide-source-line__label {
+    margin-inline-end: 0.35em;
+    font-weight: var(--bx-font-weight-bold);
+  }
+
+  .bx-slide-source-line--on-brand {
+    color: var(--bx-color-text-on-brand);
+  }
+}

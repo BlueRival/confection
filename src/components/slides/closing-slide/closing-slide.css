@@ -1,0 +1,144 @@
+/* Implements layouts/closing-slide/spec.md, spec version 0.1.0. */
+@layer bx.elements {
+  /* 1 column on narrow screens. From the wide range: the list at the left and the next steps table at the right. */
+  .bx-closing-slide__columns {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--bx-space-300);
+    flex: 1;
+  }
+
+  .bx-closing-slide__panel {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bx-space-150);
+    min-width: 0;
+  }
+
+  .bx-closing-slide__heading {
+    margin: 0;
+    color: var(--bx-color-text-brand);
+    font-family: var(--bx-type-eyebrow-font-family);
+    font-weight: var(--bx-type-eyebrow-font-weight);
+    font-size: var(--bx-type-eyebrow-font-size);
+    line-height: var(--bx-type-eyebrow-line-height);
+    letter-spacing: var(--bx-type-eyebrow-letter-spacing);
+    text-transform: var(--bx-type-eyebrow-text-transform);
+  }
+
+  .bx-closing-slide__list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bx-space-150);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .bx-closing-slide__item {
+    position: relative;
+    padding-inline-start: var(--bx-space-300);
+    text-wrap: pretty;
+  }
+
+  .bx-closing-slide__item::before {
+    content: "";
+    position: absolute;
+    inset-block-start: 0.55em;
+    inset-inline-start: 0;
+    inline-size: 0.5em;
+    block-size: 0.5em;
+    background: var(--bx-color-border-brand);
+  }
+
+  /* The decision is one sentence in the title size, in a panel with a heavy rule at its start. */
+  .bx-closing-slide__decision {
+    margin: 0;
+    padding: var(--bx-space-200) var(--bx-space-300);
+    background: var(--bx-color-background-brand-subtle);
+    border-inline-start: var(--bx-border-width-heavy) solid var(--bx-color-border-brand);
+    border-radius: var(--bx-radius-container);
+    color: var(--bx-color-text-primary);
+    font-family: var(--bx-type-title-lg-font-family);
+    font-weight: var(--bx-font-weight-semibold);
+    font-size: var(--bx-type-title-lg-font-size);
+    line-height: var(--bx-type-title-lg-line-height);
+    letter-spacing: var(--bx-type-title-lg-letter-spacing);
+    text-wrap: pretty;
+  }
+
+  /* The table sets its own type size, so the table slide size is restated here. This file sorts after the table file. */
+  .bx-closing-slide__table {
+    font-size: var(--bx-type-body-lg-font-size);
+    line-height: var(--bx-type-body-lg-line-height);
+  }
+
+  .bx-closing-slide__contact {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--bx-space-200) var(--bx-space-400);
+    margin-block-start: auto;
+    padding-block-start: var(--bx-space-200);
+    border-block-start: var(--bx-border-width-thin) solid var(--bx-color-border-default);
+  }
+
+  /* The logo slot is 288 by 54 px on the 1920 px canvas. The consumer supplies the img. */
+  .bx-closing-slide__logo {
+    flex: 0 0 16.6667%;
+    min-inline-size: var(--bx-space-1200);
+    min-block-size: var(--bx-space-600);
+    max-block-size: var(--bx-space-800);
+  }
+
+  .bx-closing-slide__logo:empty {
+    display: none;
+  }
+
+  .bx-closing-slide__logo img {
+    display: block;
+    max-inline-size: 100%;
+    max-block-size: 100%;
+    inline-size: auto;
+    block-size: auto;
+    object-fit: contain;
+    object-position: left center;
+  }
+
+  .bx-closing-slide__person {
+    margin: 0;
+    color: var(--bx-color-text-secondary);
+  }
+
+  .bx-closing-slide__name {
+    color: var(--bx-color-text-primary);
+    font-weight: var(--bx-font-weight-semibold);
+  }
+
+  .bx-closing-slide--brand .bx-closing-slide__heading,
+  .bx-closing-slide--brand .bx-closing-slide__person,
+  .bx-closing-slide--brand .bx-closing-slide__name {
+    color: var(--bx-color-text-on-brand);
+  }
+
+  .bx-closing-slide--brand .bx-closing-slide__contact {
+    border-block-start-color: color-mix(in srgb, currentColor 35%, transparent);
+  }
+
+  .bx-closing-slide--brand .bx-closing-slide__decision {
+    background: color-mix(in srgb, currentColor 14%, transparent);
+    border-inline-start-color: var(--bx-color-text-on-brand);
+    color: var(--bx-color-text-on-brand);
+  }
+
+  @container (min-width: 800px) {
+    .bx-closing-slide__columns {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: var(--bx-space-600);
+    }
+
+    .bx-closing-slide__table {
+      font-size: var(--bx-type-title-md-font-size);
+    }
+  }
+}

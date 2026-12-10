@@ -1,0 +1,72 @@
+/* Implements components/matrix-grid/spec.md, spec version 0.1.0. */
+@layer bx.elements {
+  .bx-matrix-grid {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bx-space-150);
+    min-inline-size: 0;
+  }
+
+  .bx-matrix-grid__cell {
+    fill: var(--bx-color-background-surface-subtle);
+    pointer-events: none;
+  }
+
+  .bx-matrix-grid__cell--active {
+    fill: none;
+    stroke: var(--bx-color-text-primary);
+    stroke-width: var(--bx-border-width-thick);
+  }
+
+  /* Each status has its own silhouette and its own color. The mark inside is drawn in the text color of a solid fill. */
+  .bx-matrix-grid__shape {
+    stroke: none;
+    pointer-events: none;
+  }
+
+  .bx-matrix-grid__shape--good { fill: var(--bx-color-dataviz-status-good); }
+  .bx-matrix-grid__shape--caution { fill: var(--bx-color-dataviz-status-caution); }
+  .bx-matrix-grid__shape--bad { fill: var(--bx-color-dataviz-status-bad); }
+  .bx-matrix-grid__shape--neutral { fill: var(--bx-color-dataviz-status-neutral); }
+
+  .bx-matrix-grid__mark {
+    fill: none;
+    stroke-width: var(--bx-border-width-thick);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    pointer-events: none;
+  }
+
+  .bx-matrix-grid__mark--good { stroke: var(--bx-color-status-success-on-solid); }
+  .bx-matrix-grid__mark--caution { stroke: var(--bx-color-status-warning-on-solid); }
+  .bx-matrix-grid__mark--bad { stroke: var(--bx-color-status-error-on-solid); }
+  .bx-matrix-grid__mark--neutral { stroke: var(--bx-color-dataviz-status-neutral); }
+
+  .bx-matrix-grid__dot {
+    stroke: none;
+  }
+
+  .bx-matrix-grid__dot--caution { fill: var(--bx-color-status-warning-on-solid); }
+
+  .bx-matrix-grid__text {
+    fill: var(--bx-color-text-primary);
+    font-family: var(--bx-type-label-sm-font-family);
+    font-weight: var(--bx-type-label-sm-font-weight);
+    font-size: var(--bx-type-label-sm-font-size);
+    pointer-events: none;
+  }
+
+  .bx-matrix-grid__key {
+    flex: none;
+  }
+
+  @media (forced-colors: active) {
+    .bx-matrix-grid__shape {
+      fill: CanvasText;
+    }
+
+    .bx-matrix-grid__mark {
+      stroke: Canvas;
+    }
+  }
+}

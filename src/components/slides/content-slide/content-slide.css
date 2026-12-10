@@ -1,0 +1,45 @@
+/* Implements layouts/content-slide/spec.md, spec version 0.1.0. */
+@layer bx.elements {
+  .bx-content-slide__list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bx-space-150);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* Each item starts with a small square in the brand color. */
+  .bx-content-slide__item {
+    position: relative;
+    padding-inline-start: var(--bx-space-300);
+    text-wrap: pretty;
+  }
+
+  .bx-content-slide__item::before {
+    content: "";
+    position: absolute;
+    inset-block-start: 0.55em;
+    inset-inline-start: 0;
+    inline-size: 0.5em;
+    block-size: 0.5em;
+    background: var(--bx-color-border-brand);
+  }
+
+  .bx-content-slide__paragraph {
+    max-inline-size: 60ch;
+    margin: 0;
+    text-wrap: pretty;
+  }
+
+  /* The key point sits at the bottom of the body and states what the audience should do or remember. */
+  .bx-content-slide__key-point {
+    margin: auto 0 0;
+    padding: var(--bx-space-200) var(--bx-space-300);
+    background: var(--bx-color-background-brand-subtle);
+    border: var(--bx-border-width-thin) solid var(--bx-color-border-brand);
+    border-radius: var(--bx-radius-container);
+    font-weight: var(--bx-font-weight-semibold);
+    text-wrap: pretty;
+  }
+}

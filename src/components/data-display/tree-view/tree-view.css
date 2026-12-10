@@ -1,0 +1,137 @@
+/* Implements components/tree-view/spec.md, spec version 0.1.0. */
+@layer bx.elements {
+  .bx-tree-view {
+    display: block;
+    container-type: inline-size;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    color: var(--bx-color-text-primary);
+    font-family: var(--bx-type-body-md-font-family);
+    font-weight: var(--bx-type-body-md-font-weight);
+    font-size: var(--bx-type-body-md-font-size);
+    line-height: var(--bx-type-body-md-line-height);
+  }
+
+  .bx-tree-view__group,
+  .bx-tree-view__node {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .bx-tree-view__row {
+    --_indent: 0;
+    --_line: calc(var(--bx-type-body-md-font-size) * var(--bx-type-body-md-line-height));
+
+    display: flex;
+    align-items: flex-start;
+    gap: var(--bx-space-100);
+    min-block-size: var(--bx-size-control-md);
+    padding-block: max(var(--bx-space-050), calc((var(--bx-size-control-md) - var(--_line)) / 2));
+    padding-inline: calc(var(--bx-space-150) + var(--_indent) * var(--bx-space-300)) var(--bx-space-150);
+    border-inline-start: var(--bx-border-width-heavy) solid transparent;
+    border-radius: var(--bx-radius-control);
+    cursor: pointer;
+    transition: background-color var(--bx-motion-duration-fast) var(--bx-motion-easing-standard);
+  }
+
+  .bx-tree-view__row[aria-level="2"] { --_indent: 1; }
+  .bx-tree-view__row[aria-level="3"] { --_indent: 2; }
+  .bx-tree-view__row[aria-level="4"] { --_indent: 3; }
+  .bx-tree-view__row[aria-level="5"] { --_indent: 4; }
+  .bx-tree-view__row[aria-level="6"] { --_indent: 5; }
+  .bx-tree-view__row[aria-level="7"] { --_indent: 6; }
+  .bx-tree-view__row[aria-level="8"] { --_indent: 7; }
+
+  .bx-tree-view__row:hover {
+    background: color-mix(in srgb, currentColor calc(var(--bx-opacity-state-hover) * 100%), transparent);
+  }
+
+  .bx-tree-view__row:active {
+    background: color-mix(in srgb, currentColor calc(var(--bx-opacity-state-pressed) * 100%), transparent);
+  }
+
+  .bx-tree-view__row:focus-visible {
+    outline: var(--bx-focus-ring-width) solid var(--bx-focus-ring-color);
+    outline-offset: calc(var(--bx-focus-ring-width) * -1);
+  }
+
+  .bx-tree-view__row[aria-selected="true"] {
+    border-inline-start-color: var(--bx-color-state-selected-border);
+    background: var(--bx-color-state-selected);
+    font-weight: var(--bx-font-weight-semibold);
+  }
+
+  .bx-tree-view__toggle {
+    inline-size: 1.25em;
+    block-size: 1.25em;
+    flex: none;
+    margin-block: calc((var(--_line) - 1.25em) / 2);
+    color: var(--bx-color-text-secondary);
+    transition: transform var(--bx-motion-duration-fast) var(--bx-motion-easing-standard);
+  }
+
+  .bx-tree-view__toggle--open {
+    transform: rotate(0.25turn);
+  }
+
+  .bx-tree-view__toggle:dir(rtl) {
+    scale: -1 1;
+  }
+
+  /* A leaf has no toggle, and keeps the space so labels line up. */
+  .bx-tree-view__toggle-space {
+    inline-size: 1.25em;
+    flex: none;
+  }
+
+  .bx-tree-view__icon {
+    inline-size: 1.25em;
+    block-size: 1.25em;
+    flex: none;
+    margin-block: calc((var(--_line) - 1.25em) / 2);
+    color: var(--bx-color-text-secondary);
+  }
+
+  .bx-tree-view__text {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    min-inline-size: 0;
+  }
+
+  /* A long name wraps where the browser breaks text by default (at a space, after a hyphen), never inside a run of letters. Its full name is the title. */
+  .bx-tree-view__label {
+    min-inline-size: 0;
+  }
+
+  .bx-tree-view__detail {
+    color: var(--bx-color-text-secondary);
+    font-family: var(--bx-type-body-sm-font-family);
+    font-weight: var(--bx-type-body-sm-font-weight);
+    font-size: var(--bx-type-body-sm-font-size);
+    line-height: var(--bx-type-body-sm-line-height);
+  }
+
+  @container (min-width: 480px) {
+    .bx-tree-view__text {
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-items: baseline;
+      column-gap: var(--bx-space-150);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bx-tree-view__toggle {
+      transition: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .bx-tree-view__row[aria-selected="true"] {
+      outline: var(--bx-border-width-thick) solid Highlight;
+    }
+  }
+}

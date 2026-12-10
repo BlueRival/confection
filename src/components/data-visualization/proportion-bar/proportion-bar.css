@@ -1,0 +1,69 @@
+/* Implements components/proportion-bar/spec.md, spec version 0.1.0. */
+@layer bx.elements {
+  .bx-proportion-bar__segment {
+    fill: var(--bx-color-dataviz-categorical-1);
+    transition: opacity var(--bx-motion-duration-fast) var(--bx-motion-easing-standard);
+  }
+
+  .bx-proportion-bar__segment--s2 { fill: var(--bx-color-dataviz-categorical-2); }
+  .bx-proportion-bar__segment--s3 { fill: var(--bx-color-dataviz-categorical-3); }
+  .bx-proportion-bar__segment--s4 { fill: var(--bx-color-dataviz-categorical-4); }
+  .bx-proportion-bar__segment--s5 { fill: var(--bx-color-dataviz-categorical-5); }
+  .bx-proportion-bar__segment--s6 { fill: var(--bx-color-dataviz-categorical-6); }
+  .bx-proportion-bar__segment--s7 { fill: var(--bx-color-dataviz-categorical-7); }
+  .bx-proportion-bar__segment--s8 { fill: var(--bx-color-dataviz-categorical-8); }
+
+  /* A part that is a severity level. Every level is a shade of the error color. */
+  .bx-proportion-bar__segment--severity-critical { fill: var(--bx-color-severity-critical); }
+  .bx-proportion-bar__segment--severity-high { fill: var(--bx-color-severity-high); }
+  .bx-proportion-bar__segment--severity-medium { fill: var(--bx-color-severity-medium); }
+  .bx-proportion-bar__segment--severity-low { fill: var(--bx-color-severity-low); }
+
+  .bx-proportion-bar__segment--other {
+    fill: var(--bx-color-dataviz-status-neutral);
+  }
+
+  .bx-proportion-bar__segment--active {
+    opacity: 0.8;
+  }
+
+  .bx-proportion-bar__swatch--other {
+    color: var(--bx-color-dataviz-status-neutral);
+  }
+
+  /* The share inside a block is white, or dark on the gold slot and on the neutral color, as the palette specifies. */
+  .bx-proportion-bar__label {
+    fill: var(--bx-color-text-on-brand);
+    font-family: var(--bx-type-label-sm-font-family);
+    font-weight: var(--bx-font-weight-semibold);
+    font-size: var(--bx-type-label-sm-font-size);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* A label inside a severity block uses the text color made for that fill. */
+  .bx-proportion-bar__label--severity-critical { fill: var(--bx-color-severity-on-critical); }
+  .bx-proportion-bar__label--severity-high { fill: var(--bx-color-severity-on-high); }
+  .bx-proportion-bar__label--severity-medium { fill: var(--bx-color-severity-on-medium); }
+  .bx-proportion-bar__label--severity-low { fill: var(--bx-color-severity-on-low); }
+
+  .bx-proportion-bar__label--dark {
+    fill: var(--bx-color-dataviz-ink-on-pale);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bx-proportion-bar__segment {
+      transition: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .bx-proportion-bar__segment {
+      fill: CanvasText;
+      stroke: Canvas;
+    }
+
+    .bx-proportion-bar__label {
+      fill: Canvas;
+    }
+  }
+}

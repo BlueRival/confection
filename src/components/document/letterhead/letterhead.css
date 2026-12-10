@@ -1,0 +1,90 @@
+/* Implements components/letterhead/spec.md, spec version 0.1.0. */
+@layer bx.elements {
+  .bx-letterhead {
+    display: block;
+    min-width: 0;
+  }
+
+  .bx-letterhead__header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--bx-space-200);
+    min-width: 0;
+  }
+
+  /* The logo slot is 162 by 54 pt, 34.62 percent of the 468 pt text width. The consumer supplies the logo. */
+  .bx-letterhead__logo {
+    display: flex;
+    align-items: center;
+    flex: 0 1 34.62%;
+    min-inline-size: 16ch;
+    max-inline-size: 36ch;
+    aspect-ratio: 3 / 1;
+  }
+
+  .bx-letterhead__logo img {
+    max-inline-size: 100%;
+    max-block-size: 100%;
+    inline-size: auto;
+    block-size: auto;
+    object-fit: contain;
+    object-position: left center;
+  }
+
+  /* An empty slot shows its outline on screen so a missing logo is visible. It does not print. */
+  .bx-letterhead__logo:empty {
+    border: var(--bx-border-width-thin) dashed var(--bx-color-border-default);
+  }
+
+  /* The sender block is 180 pt wide, 38.46 percent of the text width, and ends at the right margin. */
+  .bx-letterhead__sender {
+    flex: 0 1 38.46%;
+    min-inline-size: 22ch;
+    max-inline-size: 30ch;
+    margin-inline-start: auto;
+    text-align: end;
+  }
+
+  .bx-letterhead__rule {
+    margin: var(--bx-space-200) 0 0;
+    border: 0;
+    border-block-start: var(--bx-border-width-thin) solid var(--bx-color-border-subtle);
+  }
+
+  /* The preview is a US Letter page. The header sits 36 pt from the top edge and 72 pt from the sides. */
+  .bx-letterhead--preview {
+    container-type: inline-size;
+    display: flex;
+    flex-direction: column;
+    inline-size: min(100%, 90ch);
+    margin-inline: auto;
+    aspect-ratio: 8.5 / 11;
+    border: var(--bx-border-width-thin) solid var(--bx-color-border-subtle);
+    background: var(--bx-color-background-surface);
+    box-shadow: var(--bx-elevation-2);
+  }
+
+  .bx-letterhead__page {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: var(--bx-space-400);
+    padding: 5.8824% 11.7647% 11.7647%;
+  }
+
+  .bx-letterhead__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: var(--bx-space-300);
+    min-width: 0;
+  }
+
+  @media print {
+    .bx-letterhead__logo:empty {
+      border-color: transparent;
+    }
+  }
+}

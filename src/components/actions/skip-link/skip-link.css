@@ -1,0 +1,52 @@
+/* Implements components/skip-link/spec.md, spec version 0.1.0. */
+@layer bx.elements {
+  .bx-skip-link {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    z-index: var(--bx-z-tooltip);
+    display: inline-flex;
+    align-items: center;
+    min-block-size: var(--bx-size-control-lg);
+    padding: 0 var(--bx-space-300);
+    background: var(--bx-color-background-brand);
+    color: var(--bx-color-text-on-brand);
+    font-family: var(--bx-type-label-lg-font-family);
+    font-weight: var(--bx-font-weight-semibold);
+    font-size: var(--bx-type-label-lg-font-size);
+    line-height: var(--bx-type-label-lg-line-height);
+    letter-spacing: var(--bx-type-label-lg-letter-spacing);
+    text-decoration: underline;
+    text-decoration-thickness: var(--bx-border-width-thin);
+    text-underline-offset: 0.25em;
+    box-shadow: var(--bx-elevation-3);
+    transform: translateY(-150%);
+    transition: transform var(--bx-motion-duration-fast) var(--bx-motion-easing-enter);
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .bx-skip-link:hover {
+    color: var(--bx-color-text-on-brand);
+    text-decoration-thickness: var(--bx-border-width-thick);
+  }
+
+  .bx-skip-link:focus,
+  .bx-skip-link--visible {
+    transform: none;
+    outline: var(--bx-focus-ring-width) solid var(--bx-color-text-on-brand);
+    outline-offset: calc(-1 * var(--bx-space-100));
+  }
+
+  /* The visible variant draws the link in its focused look, in the page flow, so a page can show it without keyboard focus. */
+  .bx-skip-link--visible {
+    position: relative;
+    inline-size: fit-content;
+  }
+
+  @media print {
+    .bx-skip-link {
+      display: none;
+    }
+  }
+}

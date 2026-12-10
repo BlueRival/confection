@@ -1,0 +1,57 @@
+/* Implements components/user-menu/spec.md, spec version 0.1.0. The menu, items, and trigger use the button and
+   dropdown-menu classes; this file styles the avatar and the identity block. */
+@layer bx.elements {
+  .bx-user-menu__avatar {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: var(--bx-size-control-sm);
+    block-size: var(--bx-size-control-sm);
+    flex: none;
+    border-radius: var(--bx-radius-pill);
+    background: var(--bx-color-background-brand);
+    color: var(--bx-color-text-on-brand);
+    font-family: var(--bx-type-label-md-font-family);
+    font-weight: var(--bx-font-weight-semibold);
+    font-size: var(--bx-type-label-md-font-size);
+    line-height: 1;
+    letter-spacing: var(--bx-type-label-md-letter-spacing);
+  }
+
+  .bx-user-menu__name {
+    min-inline-size: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .bx-user-menu__panel {
+    max-inline-size: 100%;
+    padding-block-start: 0;
+  }
+
+  .bx-user-menu__identity {
+    align-items: flex-start;
+    text-align: start;
+    display: flex;
+    flex-direction: column;
+    gap: var(--bx-space-025);
+    margin-block-end: var(--bx-space-050);
+    padding: var(--bx-space-200);
+    border-block-end: var(--bx-border-width-thin) solid var(--bx-color-border-default);
+  }
+
+  .bx-user-menu__identity-name {
+    color: var(--bx-color-text-primary);
+    font-family: var(--bx-type-label-lg-font-family);
+    font-weight: var(--bx-font-weight-semibold);
+    font-size: var(--bx-type-label-lg-font-size);
+    line-height: var(--bx-type-label-lg-line-height);
+  }
+
+  .bx-user-menu__identity-account {
+    color: var(--bx-color-text-secondary);
+    font-family: var(--bx-type-body-sm-font-family);
+    font-size: var(--bx-type-body-sm-font-size);
+    line-height: var(--bx-type-body-sm-line-height);
+  }
+}

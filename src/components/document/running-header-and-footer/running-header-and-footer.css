@@ -1,0 +1,58 @@
+/* Implements components/running-header-and-footer/spec.md, spec version 0.1.0. */
+@layer bx.elements {
+  .bx-running-header-and-footer {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .bx-running-header-and-footer--preview {
+    container-type: inline-size;
+    inline-size: min(100%, 72ch);
+    margin-inline: auto;
+    aspect-ratio: 8.5 / 11;
+    padding: var(--bx-space-300) var(--bx-space-400);
+    border: var(--bx-border-width-thin) solid var(--bx-color-border-subtle);
+    background: var(--bx-color-background-surface);
+    box-shadow: var(--bx-elevation-2);
+  }
+
+  .bx-running-header-and-footer__header,
+  .bx-running-header-and-footer__footer {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--bx-space-025) var(--bx-space-200);
+    padding-block: var(--bx-space-100);
+    color: var(--bx-color-text-secondary);
+    font-family: var(--bx-type-caption-font-family);
+    font-weight: var(--bx-type-caption-font-weight);
+    font-size: var(--bx-type-caption-font-size);
+    line-height: var(--bx-type-caption-line-height);
+    letter-spacing: var(--bx-type-caption-letter-spacing);
+  }
+
+  .bx-running-header-and-footer__header {
+    border-block-end: var(--bx-border-width-thin) solid var(--bx-color-border-subtle);
+  }
+
+  .bx-running-header-and-footer__footer {
+    border-block-start: var(--bx-border-width-thin) solid var(--bx-color-border-subtle);
+  }
+
+  .bx-running-header-and-footer__start,
+  .bx-running-header-and-footer__end {
+    margin: 0;
+    min-width: 0;
+  }
+
+  .bx-running-header-and-footer__end {
+    margin-inline-start: auto;
+    text-align: end;
+  }
+
+  .bx-running-header-and-footer__body {
+    flex: 1;
+    padding-block: var(--bx-space-300);
+  }
+}

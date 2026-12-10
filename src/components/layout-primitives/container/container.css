@@ -1,0 +1,14 @@
+/* Implements components/container/spec.md, spec version 0.1.0. */
+@layer bx.elements {
+  .bx-container {
+    container-type: inline-size;
+    inline-size: 100%;
+    max-inline-size: var(--bx-content-max-width);
+    margin-inline: auto;
+    padding-inline: var(--bx-grid-margin-compact);
+  }
+
+  .bx-container--flush {
+    padding-inline: 0;
+  }
+}
