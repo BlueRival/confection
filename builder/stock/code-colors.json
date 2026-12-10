@@ -1,0 +1,17 @@
+{
+  "comment": "The color of each kind of code in the block, for each theme.",
+  "readable": 4.5,
+  "punctuationReadable": 7,
+  "lightnessGap": 0.1,
+  "plainStep": "5",
+  "primary": ["keyword", "tag"],
+  "others": ["string", "number", "attribute", "property", "function"],
+  "order": ["keyword", "string", "number", "tag", "attribute", "property", "function"],
+  "neighbors": [
+    ["tag", "attribute"],
+    ["attribute", "string"],
+    ["keyword", "function"],
+    ["property", "string"],
+    ["number", "string"]
+  ]
+}
