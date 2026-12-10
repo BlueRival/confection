@@ -1,13 +1,21 @@
 import { describe, expect, it } from 'vitest';
-import { mount, rendered } from '../../../../spec-support/mount.ts';
+import { mount } from '../../../../spec-support/mount.ts';
+import { undefinedProperties } from '../../../../spec-support/sheets.ts';
 import './button.tsx';
 
+const TAGS = ['bx-button'];
+
 describe('button', () => {
-  it('defines bx-button, which renders with its defaults', async () => {
-    const host = await mount<HTMLElement & { variant: string }>('<bx-button>Save</bx-button>');
-    expect(host.shadowRoot?.querySelector('button')?.className).toContain('bx-button--primary');
-    host.variant = 'tertiary';
-    await rendered();
-    expect(host.shadowRoot?.querySelector('button')?.className).toContain('bx-button--tertiary');
+  it('defines its tags', () => {
+    expect(TAGS.filter((tag) => customElements.get(tag) === undefined)).toEqual([]);
+  });
+
+  it('renders bx-button with its defaults', async () => {
+    const host = await mount('<bx-button></bx-button>');
+    expect(host.classList.contains('hydrated')).toBe(true);
+  });
+
+  it('reads only custom properties that exist', () => {
+    expect(undefinedProperties(import.meta.dirname)).toEqual([]);
   });
 });

@@ -20,6 +20,7 @@
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
     "test:library": "vitest run --config vitest.library.config.ts",
+    "test:spec": "vitest run --config vitest.spec.config.ts",
     "install:angular-tools": "npm --prefix wrappers/angular ci",
     "build:all": "npm run -s build:before && stencil build --config stencil.hydrate.config.ts && npm run -s build:after",
     "build:before": "node builder/build.ts",
