@@ -7,3 +7,4 @@ loader/
 src/generated/
 coverage/
 .spec/
+.frameworks/
