@@ -1,7 +1,7 @@
 // Implements components/scatter-plot/spec.md, spec version 0.1.0. Renders the css-elements chart axis, tooltip, data
 // table, legend, reference line, chart annotation, and scatter plot classes inside its shadow root.
 import { Component, Element } from '@stencil/core';
-import { BxScatterPlotBase } from './scatter-plot-base';
+import { BxScatterPlotBase } from '../../../shared/scatter-plot/scatter-plot-base';
 
 /**
  * A chart that plots each item by two numbers. `data` is [{ id, label, x, y, group }]. `groups` is [{ key, label, slot }],

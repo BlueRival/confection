@@ -2,7 +2,7 @@
 // and changes only the trigger: a leading icon, and no chevron.
 import { Component, Element, Prop, h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
-import { BxDropdownMenuBase } from '../dropdown-menu/dropdown-menu-base';
+import { BxDropdownMenuBase } from '../../../shared/dropdown-menu/dropdown-menu-base';
 import { Icon } from '../../../shared/icon';
 import type { IconName } from '../../../shared/icon-paths';
 

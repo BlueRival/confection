@@ -5,7 +5,7 @@ import type { EventEmitter } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { BxChart } from '../../../shared/chart';
 import type { ChartReading, ChartRow } from '../../../shared/chart.helpers';
-import { gridIndex, textWidth, fitLines, wrapOrCut, thinEvery, AXIS_GLYPH } from '../reference-line/chart-parts';
+import { gridIndex, textWidth, fitLines, wrapOrCut, thinEvery, AXIS_GLYPH } from '../../../shared/chart-parts/chart-parts';
 import { FONT, GAP, HEADER, LABEL_FONT, ROW, HALF, DEFAULT_STATUSES } from './matrix-grid.helpers';
 import { symbol } from './matrix-grid.symbol';
 import type { MatrixHeaders, MatrixLayout, MatrixLine, MatrixPoint, MatrixStatus } from './matrix-grid.types';

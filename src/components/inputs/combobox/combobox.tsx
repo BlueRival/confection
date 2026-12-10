@@ -1,6 +1,6 @@
 // An editable combobox with a list of suggestions. It renders the form field, the text input, and the combobox inside its shadow root.
 import { AttachInternals, Component, Element } from '@stencil/core';
-import { BxComboboxBase } from './combobox-base';
+import { BxComboboxBase } from '../../../shared/combobox/combobox-base';
 
 /**
  * An editable combobox with a list of suggestions. The user types, the list narrows to the matching options, and the

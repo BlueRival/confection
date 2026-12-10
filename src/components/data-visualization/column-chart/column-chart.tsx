@@ -5,10 +5,10 @@ import type { EventEmitter } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { BxChart } from '../../../shared/chart';
 import { niceTicks, linearScale, bandScale, tickFormat, formatValue, barPath, GLYPH } from '../../../shared/chart.helpers';
-import { referenceLine, chartAnnotation, tickColumn, labelBoxes } from '../reference-line/chart-parts';
-import { nth } from '../reference-line/chart-parts.labels';
+import { referenceLine, chartAnnotation, tickColumn, labelBoxes } from '../../../shared/chart-parts/chart-parts';
+import { nth } from '../../../shared/chart-parts/chart-parts.labels';
 import type { ChartReference } from '../reference-line/reference-line.types';
-import { FONT, short, long } from './column-chart.helpers';
+import { FONT, short, long } from '../../../shared/column-chart/column-chart.helpers';
 import type { ColumnAnnotation, ColumnPlot, ColumnPoint } from './column-chart.types';
 
 /**

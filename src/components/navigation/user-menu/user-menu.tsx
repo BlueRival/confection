@@ -1,9 +1,9 @@
 // Implements components/user-menu/spec.md, spec version 0.1.0. Extends bx-dropdown-menu with an avatar trigger and an
 // identity block above the list of account actions.
 import { Component, Element, Prop, h } from '@stencil/core';
-import { BxDropdownMenuBase } from '../dropdown-menu/dropdown-menu-base';
+import { BxDropdownMenuBase } from '../../../shared/dropdown-menu/dropdown-menu-base';
 import { Icon } from '../../../shared/icon';
-import type { DropdownMenuItem } from '../dropdown-menu/dropdown-menu.types';
+import type { DropdownMenuItem } from '../../../shared/dropdown-menu/dropdown-menu.types';
 
 const DEFAULT_ITEMS: DropdownMenuItem[] = [
   { label: 'Settings', value: 'settings' },

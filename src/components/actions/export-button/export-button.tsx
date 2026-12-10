@@ -4,9 +4,9 @@ import { Component, Element, Prop, h, Event } from '@stencil/core';
 import type { EventEmitter } from '@stencil/core';
 import { applyDefaults } from '../../../shared/defaults';
 import { Icon } from '../../../shared/icon';
-import { announce } from '../../feedback/live-region-announcer/live-region-announcer.helpers';
-import { BxMenuButtonBase } from '../split-button/split-button-base';
-import type { MenuItem } from '../split-button/split-button.types';
+import { announce } from '../../../shared/live-region-announcer/live-region-announcer.helpers';
+import { BxMenuButtonBase } from '../../../shared/split-button/split-button-base';
+import type { MenuItem } from '../../../shared/split-button/split-button.types';
 import type { ExportFormat } from './export-button.types';
 
 const LABELS: Readonly<Record<string, string>> = { csv: 'CSV (.csv)', xlsx: 'Excel (.xlsx)', pdf: 'PDF (.pdf)' };

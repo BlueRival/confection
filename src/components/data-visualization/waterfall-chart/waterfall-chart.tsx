@@ -6,8 +6,8 @@ import type { VNode } from '@stencil/core';
 import { BxChart } from '../../../shared/chart';
 import { niceTicks, linearScale, tickFormat, formatValue, barPath } from '../../../shared/chart.helpers';
 import type { ChartPoint, ChartReading } from '../../../shared/chart.helpers';
-import { categoryAxis, categoryText, tickColumn, keepInside, keepValuesClear } from '../reference-line/chart-parts';
-import { nth } from '../reference-line/chart-parts.labels';
+import { categoryAxis, categoryText, tickColumn, keepInside, keepValuesClear } from '../../../shared/chart-parts/chart-parts';
+import { nth } from '../../../shared/chart-parts/chart-parts.labels';
 import { LABEL_LINE, signed, waterfallSteps } from './waterfall-chart.helpers';
 import type { WaterfallPlace, WaterfallPlot, WaterfallStep } from './waterfall-chart.types';
 

@@ -1,6 +1,6 @@
 import { Fragment, h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
-import { MONTH, DAY, time } from '../reference-line/chart-parts';
+import { MONTH, DAY, time } from '../../../shared/chart-parts/chart-parts';
 import { NAME_LINE, barEnd, connectorPath, endOf, isYearStart, monthText, yearOf } from './gantt-chart.helpers';
 import type { GanttFrame, GanttRow, GanttTask } from './gantt-chart.types';
 

@@ -6,8 +6,8 @@ import type { VNode } from '@stencil/core';
 import { BxChart } from '../../../shared/chart';
 import { niceTicks, linearScale, tickFormat, formatValue, barPath, GLYPH } from '../../../shared/chart.helpers';
 import type { ChartReading } from '../../../shared/chart.helpers';
-import { tickColumn } from '../reference-line/chart-parts';
-import { nth } from '../reference-line/chart-parts.labels';
+import { tickColumn } from '../../../shared/chart-parts/chart-parts';
+import { nth } from '../../../shared/chart-parts/chart-parts.labels';
 import { FONT, GAP, histogramBins } from './histogram.helpers';
 import type { HistogramBin, HistogramPoint } from './histogram.types';
 

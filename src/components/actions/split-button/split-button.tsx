@@ -2,7 +2,7 @@
 import { Component, Element, Prop, h } from '@stencil/core';
 import { Icon } from '../../../shared/icon';
 import type { IconName } from '../../../shared/icon-paths';
-import { BxMenuButtonBase } from './split-button-base';
+import { BxMenuButtonBase } from '../../../shared/split-button/split-button-base';
 
 /**
  * A primary action joined to a menu of related actions. The main button fires the native `click` event on the host.

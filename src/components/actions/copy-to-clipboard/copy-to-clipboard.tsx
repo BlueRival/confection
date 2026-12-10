@@ -5,7 +5,7 @@ import type { EventEmitter } from '@stencil/core';
 import { Icon } from '../../../shared/icon';
 import type { IconName } from '../../../shared/icon-paths';
 import { marked } from '../../../shared/text-kinds';
-import { announce } from '../../feedback/live-region-announcer/live-region-announcer.helpers';
+import { announce } from '../../../shared/live-region-announcer/live-region-announcer.helpers';
 
 const COPIED = 'Copied';
 const FAILED = 'Could not copy';

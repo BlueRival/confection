@@ -1,6 +1,6 @@
 // Implements components/data-table/spec.md, spec version 0.1.0. Renders the css-elements table classes and the data-table classes inside its shadow root.
 import { Component, Element } from '@stencil/core';
-import { BxDataTableBase } from './data-table-base';
+import { BxDataTableBase } from '../../../shared/data-table/data-table-base';
 
 /**
  * A data table shows rows of records in sortable columns, with optional row selection and bulk actions.

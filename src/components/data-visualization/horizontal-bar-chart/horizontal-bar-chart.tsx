@@ -6,8 +6,8 @@ import type { VNode } from '@stencil/core';
 import { BxChart } from '../../../shared/chart';
 import { linearScale, bandScale, tickFormat, formatValue, wrapLabel, barPath, GLYPH } from '../../../shared/chart.helpers';
 import type { ChartPoint } from '../../../shared/chart.helpers';
-import { fitTicks } from '../reference-line/chart-parts';
-import { nth } from '../reference-line/chart-parts.labels';
+import { fitTicks } from '../../../shared/chart-parts/chart-parts';
+import { nth } from '../../../shared/chart-parts/chart-parts.labels';
 import { FONT, LABEL_CHARS, ROW, TOP, AXIS_BAND } from './horizontal-bar-chart.helpers';
 import type { HorizontalBarPlot, HorizontalBarPointFocus } from './horizontal-bar-chart.types';
 

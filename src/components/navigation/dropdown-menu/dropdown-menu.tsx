@@ -1,7 +1,7 @@
 // Implements components/dropdown-menu/spec.md, spec version 0.1.0. Renders the css-elements dropdown menu and the
 // button inside its shadow root.
 import { Component, Element } from '@stencil/core';
-import { BxDropdownMenuBase } from './dropdown-menu-base';
+import { BxDropdownMenuBase } from '../../../shared/dropdown-menu/dropdown-menu-base';
 
 /**
  * A button that opens a list of actions. Follows the Menu Button pattern of the WAI-ARIA Authoring Practices.

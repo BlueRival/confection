@@ -6,7 +6,7 @@ import type { VNode } from '@stencil/core';
 import { BxChart } from '../../../shared/chart';
 import { formatValue } from '../../../shared/chart.helpers';
 import type { ChartPoint, ChartReading } from '../../../shared/chart.helpers';
-import { referenceLine, time, todayString, LONG, MONTH, DAY } from '../reference-line/chart-parts';
+import { referenceLine, time, todayString, LONG, MONTH, DAY } from '../../../shared/chart-parts/chart-parts';
 import {
   HEADER, barHeightOf, barYOf, describeTask, endOf, headerBoxes, layoutFor, nameBoxes, phaseList, phaseOf, rowList, timelineOf,
 } from './gantt-chart.helpers';

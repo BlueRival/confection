@@ -1,7 +1,7 @@
 // Implements components/bar-chart/spec.md, spec version 0.1.0. Renders the css-elements chart axis, tooltip, data
 // table, and bar chart classes inside its shadow root.
 import { Component, Element } from '@stencil/core';
-import { BxBarChartBase } from './bar-chart-base';
+import { BxBarChartBase } from '../../../shared/bar-chart/bar-chart-base';
 
 /**
  * A chart that compares one value across categories as vertical bars. `references` is [{ value, label, variant }] and

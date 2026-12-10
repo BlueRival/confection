@@ -1,7 +1,7 @@
 // Implements components/stat-block/spec.md, spec version 0.2.0. Renders the css-elements stat block inside its shadow root.
 import { Component, Prop } from '@stencil/core';
 import type { VNode } from '@stencil/core';
-import { statBlockTemplate } from './stat-block.helpers';
+import { statBlockTemplate } from '../../../shared/stat-block/stat-block.helpers';
 
 /**
  * A stat block shows one number with its label, and optionally its change and what the change is compared with. The

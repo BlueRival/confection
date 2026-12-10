@@ -1,7 +1,7 @@
 // Implements components/sparkline/spec.md, spec version 0.1.0. Renders the css-elements sparkline classes inside its
 // shadow root.
 import { Component, Element } from '@stencil/core';
-import { BxSparklineBase } from './sparkline-base';
+import { BxSparklineBase } from '../../../shared/sparkline/sparkline-base';
 
 /**
  * A tiny line with no axes that shows a trend beside a number. Its size comes from its container: the height is

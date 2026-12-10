@@ -6,7 +6,7 @@ import type { VNode } from '@stencil/core';
 import { BxChart } from '../../../shared/chart';
 import { formatValue, GLYPH } from '../../../shared/chart.helpers';
 import type { ChartReading } from '../../../shared/chart.helpers';
-import { fitLines } from '../reference-line/chart-parts';
+import { fitLines } from '../../../shared/chart-parts/chart-parts';
 import { FONT, HEIGHTS, GROUP_GAP, LEAF_GAP, PAD, LINE, NAME_LINES, DARK_LABEL_SLOT, squarify, treemapGroups } from './treemap.helpers';
 import type { Rect, TreemapGroup, TreemapPoint } from './treemap.types';
 

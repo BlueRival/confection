@@ -6,7 +6,7 @@ import type { VNode } from '@stencil/core';
 import { BxChart } from '../../../shared/chart';
 import { niceTicks, wrapLabel, formatValue, barPath, GLYPH } from '../../../shared/chart.helpers';
 import type { ChartReading } from '../../../shared/chart.helpers';
-import { nth } from '../reference-line/chart-parts.labels';
+import { nth } from '../../../shared/chart-parts/chart-parts.labels';
 import { FONT, LABEL_CHARS, ROW, MARK, TOP, TICK_OVERHANG } from './meter-and-progress-chart.helpers';
 import type { MeterPlot, MeterPoint } from './meter-and-progress-chart.types';
 

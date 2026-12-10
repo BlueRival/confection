@@ -3,10 +3,10 @@
 import { Component, Element, Fragment, Prop, h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { formatValue } from '../../../shared/chart.helpers';
-import { BxSparklineBase } from '../sparkline/sparkline-base';
-import { PAD, lastNumber, linePath } from '../sparkline/sparkline.helpers';
-import { endMarks, lineMarks } from '../sparkline/sparkline.parts';
-import type { SparkValue } from '../sparkline/sparkline.types';
+import { BxSparklineBase } from '../../../shared/sparkline/sparkline-base';
+import { PAD, lastNumber, linePath } from '../../../shared/sparkline/sparkline.helpers';
+import { endMarks, lineMarks } from '../../../shared/sparkline/sparkline.parts';
+import type { SparkValue } from '../../../shared/sparkline/sparkline.types';
 
 /**
  * A tiny line with no axes that shows a percentage over time. The scale always runs from 0 to 100, so the line's height

@@ -2,7 +2,7 @@
 // inside its shadow root.
 import { Component, Element, Method, Event, h } from '@stencil/core';
 import type { EventEmitter } from '@stencil/core';
-import type { Politeness } from './live-region-announcer.types';
+import type { Politeness } from '../../../shared/live-region-announcer/live-region-announcer.types';
 
 // Milliseconds between clearing a region and writing the next message. The empty text in between makes a screen
 // reader treat a repeated message as a new change.

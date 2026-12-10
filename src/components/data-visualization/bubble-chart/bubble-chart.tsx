@@ -4,8 +4,8 @@ import { Component, Element, Prop, h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { formatValue } from '../../../shared/chart.helpers';
 import type { FormatOptions } from '../../../shared/chart.helpers';
-import { BxScatterPlotBase } from '../scatter-plot/scatter-plot-base';
-import type { ScatterItem } from '../scatter-plot/scatter-plot.types';
+import { BxScatterPlotBase } from '../../../shared/scatter-plot/scatter-plot-base';
+import type { ScatterItem } from '../../../shared/scatter-plot/scatter-plot.types';
 import { LARGEST, bubbleKey } from './bubble-chart.parts';
 
 /**

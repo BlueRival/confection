@@ -1,7 +1,7 @@
 // Implements components/combo-chart/spec.md, spec version 0.1.0. Renders the css-elements chart axis, tooltip, data
 // table, legend, and combo chart classes inside its shadow root.
 import { Component, Element } from '@stencil/core';
-import { BxBarLineChartBase } from './bar-line-chart-base';
+import { BxBarLineChartBase } from '../../../shared/combo-chart/bar-line-chart-base';
 
 /**
  * A chart that shows bars and lines on one value scale, such as monthly spend as bars and the budget as a line. It has

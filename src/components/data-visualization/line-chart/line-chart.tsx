@@ -1,7 +1,7 @@
 // Implements components/line-chart/spec.md, spec version 0.1.0. Renders the css-elements chart axis, tooltip, data
 // table, legend, and line chart classes inside its shadow root.
 import { Component, Element } from '@stencil/core';
-import { BxLineChartBase } from './line-chart-base';
+import { BxLineChartBase } from '../../../shared/line-chart/line-chart-base';
 
 /**
  * A chart that shows one or more series over time as lines. `series` is [{ key, label }]. `data` is

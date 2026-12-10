@@ -5,7 +5,7 @@ import type { EventEmitter } from '@stencil/core';
 import { applyDefaults } from '../../../shared/defaults';
 import { Icon } from '../../../shared/icon';
 import { TYPEAHEAD_MS, typeahead } from '../../../shared/typeahead';
-import type { DropdownMenuItem } from '../dropdown-menu/dropdown-menu.types';
+import type { DropdownMenuItem } from '../../../shared/dropdown-menu/dropdown-menu.types';
 
 let nextId = 0;
 

@@ -1,6 +1,6 @@
 import { GLYPH } from '../../../shared/chart.helpers';
 import type { Box } from '../../../shared/label-boxes';
-import { AXIS_GLYPH, labelBox, time, todayString, wrapOrCut } from '../reference-line/chart-parts';
+import { AXIS_GLYPH, labelBox, time, todayString, wrapOrCut } from '../../../shared/chart-parts/chart-parts';
 import type { RoadmapBar, RoadmapBlock, RoadmapInitiative, RoadmapLane, RoadmapLaneRows, RoadmapLayout } from './roadmap-chart.types';
 
 export const FONT = 13;

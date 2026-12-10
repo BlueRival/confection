@@ -5,7 +5,7 @@ import { applyDefaults } from '../../../shared/defaults';
 import { headingTag } from '../../../shared/heading';
 import { Icon } from '../../../shared/icon';
 import { ChildItems, SlotWatcher, itemText } from '../../../shared/slots';
-import { confirmDialog } from '../../overlays/confirmation-dialog/confirmation-dialog.helpers';
+import { confirmDialog } from '../../../shared/confirmation-dialog/confirmation-dialog.helpers';
 import { ACTIONS, MARKER_ICON, MARKER_WORD, MARKS, RESULT, TONES } from './approval-flow.helpers';
 import type { ApprovalEvent, StageMark } from './approval-flow.types';
 

@@ -5,7 +5,7 @@ import type { VNode } from '@stencil/core';
 import type { ChartRow } from '../../../shared/chart.helpers';
 import { headingTag } from '../../../shared/heading';
 import { BxSkeletonElement } from '../../../shared/skeleton';
-import type { LineSeries } from '../line-chart/line-chart.types';
+import type { LineSeries } from '../../../shared/line-chart/line-chart.types';
 import { MAX_SINGLE, sharedRange } from './multi-series-line-chart.helpers';
 
 /**

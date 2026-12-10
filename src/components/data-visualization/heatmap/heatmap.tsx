@@ -5,7 +5,7 @@ import type { EventEmitter } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { BxChart } from '../../../shared/chart';
 import { formatValue, wrapLabel, GLYPH } from '../../../shared/chart.helpers';
-import { gridIndex, textWidth, thinEvery, LABEL_GAP, AXIS_GLYPH } from '../reference-line/chart-parts';
+import { gridIndex, textWidth, thinEvery, LABEL_GAP, AXIS_GLYPH } from '../../../shared/chart-parts/chart-parts';
 import { FONT, GAP, HEADER, ROW, scaleNameOf, stepOf } from './heatmap.helpers';
 import type { HeatLayout, HeatLine, HeatPoint } from './heatmap.types';
 

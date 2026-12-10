@@ -2,7 +2,7 @@
 // row selection on, and adds a summary line. It adds no selection logic.
 import { Component, Element, Prop, h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
-import { BxDataTableBase } from '../data-table/data-table-base';
+import { BxDataTableBase } from '../../../shared/data-table/data-table-base';
 
 /**
  * A data table with a checkbox on each row and a summary of how many rows are selected. It is a `bx-data-table` with row

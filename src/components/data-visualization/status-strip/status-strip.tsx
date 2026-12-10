@@ -5,7 +5,7 @@ import type { EventEmitter } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { BxChart } from '../../../shared/chart';
 import type { ChartPoint, ChartReading, ChartRow } from '../../../shared/chart.helpers';
-import { time, LONG, SHORT } from '../reference-line/chart-parts';
+import { time, LONG, SHORT } from '../../../shared/chart-parts/chart-parts';
 import { BLOCK, GAP, PITCH, STRIDE, STATUS, statusOf, statusLabel } from './status-strip.helpers';
 import type { StripLayout } from './status-strip.types';
 

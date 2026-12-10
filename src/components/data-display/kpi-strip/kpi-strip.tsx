@@ -2,8 +2,8 @@
 import { Component, Element, Prop, h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { applyDefaults } from '../../../shared/defaults';
-import { statBlockTemplate } from '../stat-block/stat-block.helpers';
-import type { StatBlockData } from '../stat-block/stat-block.types';
+import { statBlockTemplate } from '../../../shared/stat-block/stat-block.helpers';
+import type { StatBlockData } from '../../../shared/stat-block/stat-block.types';
 
 // The defaults of the settings that hold a list: a setting that is not given takes its default (shared/defaults.ts).
 const DEFAULTS = {
