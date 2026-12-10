@@ -17,6 +17,7 @@
   "dependencies": {
     "@types/node": "26.6.6",
     "culori": "4.0.2",
+    "echarts": "6.1.0",
     "esbuild": "0.28.2",
     "style-dictionary": "5.7.1",
     "typescript": "7.0.2",
