@@ -8,9 +8,11 @@ import { HTMLStencilElement, JSXBase } from "@stencil/core/internal";
 import { ButtonSize, ButtonType, ButtonVariant } from "./components/actions/button/button";
 import { IconName } from "./shared/icon-paths";
 import { RadioOption } from "./components/inputs/radio-group/radio-group";
+import { ReviewCheck } from "./components/inputs/review-decision/review-decision.types";
 export { ButtonSize, ButtonType, ButtonVariant } from "./components/actions/button/button";
 export { IconName } from "./shared/icon-paths";
 export { RadioOption } from "./components/inputs/radio-group/radio-group";
+export { ReviewCheck } from "./components/inputs/review-decision/review-decision.types";
 export namespace Components {
     /**
      * A button starts an action. With `href` it renders a link that looks like a button.
@@ -241,6 +243,76 @@ export namespace Components {
         "heading": string;
     }
     /**
+     * A fieldset groups the fields that answer one question or belong together under one legend. The legend, hint, and
+     * error are attributes. The fields are the content between the tags. A native `fieldset` in a shadow root does not
+     * group the controls that a page puts between the tags, so this element is a group named by the legend, and the
+     * hint and error describe it. The group names every field inside it for assistive technology. With `disabled`, every
+     * control between the tags is disabled, as a native fieldset does.
+     */
+    interface BxFieldset {
+        /**
+          * Turns the item off: it cannot be used and the keyboard skips it.
+          * @default false
+         */
+        "disabled": boolean;
+        /**
+          * States the problem and the fix. Makes the field invalid.
+          * @default ''
+         */
+        "error": string;
+        /**
+          * The level of the heading, from 1 to 6, that fits the outline of the page.
+          * @default 1
+         */
+        "headingLevel": number;
+        /**
+          * The help the user needs before answering.
+          * @default ''
+         */
+        "hint": string;
+        /**
+          * The question or the name of the group.
+          * @default ''
+         */
+        "legend": string;
+        /**
+          * The look of the legend: normal, or page-heading to draw it as the heading of the page.
+          * @default 'normal'
+         */
+        "size": string;
+    }
+    /**
+     * The row of filter controls above a data list. The controls go in the default slot and the search field in the
+     * `search` slot. The bar shows each active filter as a removable tag, a "Clear all" button, and the result count. In a
+     * narrow container the filters move into a drawer behind a "Filters" button.
+     * The controls are `bx-select`, `bx-combobox`, `bx-multiselect`, `bx-text-input`, or a native control. A filter is
+     * active when its value is not empty. A `bx-multiselect` makes one tag for each chosen value. The bar listens to the
+     * `input` and `change` events of the controls. It never decides which records match: the page does, and sets `count`
+     * and `total`.
+     * @fires bx-filters-change - When a control changes, or the user removes a tag or chooses Clear all. `detail.filters`
+     * lists the active filters as `{ name, label, value, text, search }`.
+     */
+    interface BxFilterBar {
+        /**
+          * The number of results the page shows now.
+         */
+        "count"?: number;
+        /**
+          * How long to wait after typing before searching, in milliseconds.
+          * @default 0
+         */
+        "debounce": number;
+        /**
+          * What the results are, in the plural, such as projects.
+          * @default 'results'
+         */
+        "noun": string;
+        /**
+          * The number of results there are without a filter.
+         */
+        "total"?: number;
+    }
+    /**
      * A form field joins a label, a hint, an error message, and one native control into one unit. The control is the
      * content between the tags. A reference by id cannot cross a shadow root, so the field gives the control its
      * accessible name with `aria-label` and its description with `aria-description`, and sets `aria-invalid` for an
@@ -273,6 +345,78 @@ export namespace Components {
           * @default false
          */
         "optional": boolean;
+    }
+    /**
+     * Inline edit shows one value and lets a user change it where it is shown. The value, the field name, and the row name
+     * are attributes. The control that changes the value is the content of the `editor` slot. The element opens and closes
+     * the editor, saves on Enter, cancels on Escape, and moves focus. The page applies the rule of the field: it listens
+     * for `bx-save`, then sets `error`, `saving`, `value`, and `editing`.
+     * @fires bx-save - The user chose Save or pressed Enter in the editor. `detail.value` is the text in the editor.
+     * @fires bx-cancel - The user chose Cancel or pressed Escape. The element has closed the editor and restored the text.
+     */
+    interface BxInlineEdit {
+        /**
+          * Whether the reader may edit the value. With false, the note shows in place of the edit action.
+          * @default true
+         */
+        "canEdit": boolean;
+        /**
+          * Closes the editor and keeps the value as it was.
+         */
+        "cancel": () => Promise<void>;
+        /**
+          * Shows the editor in place of the value.
+          * @default false
+         */
+        "editing": boolean;
+        /**
+          * States the problem and the fix. Makes the field invalid.
+          * @default ''
+         */
+        "error": string;
+        /**
+          * The name of the field, used in the labels of the button and the editor.
+          * @default ''
+         */
+        "fieldLabel": string;
+        /**
+          * The level of the heading, from 1 to 6, that fits the outline of the page.
+          * @default 1
+         */
+        "headingLevel": number;
+        /**
+          * A line that says who can edit, shown when the reader cannot.
+          * @default ''
+         */
+        "note": string;
+        /**
+          * Opens the editor, when the reader may edit and it is not open already.
+         */
+        "open": () => Promise<void>;
+        /**
+          * The name of the row the value belongs to, added to the labels of the button and the editor.
+          * @default ''
+         */
+        "rowName": string;
+        /**
+          * Saves what the editor holds.
+         */
+        "save": () => Promise<void>;
+        /**
+          * Shows that the value is being saved and blocks the editor.
+          * @default false
+         */
+        "saving": boolean;
+        /**
+          * The current value.
+          * @default ''
+         */
+        "value": string;
+        /**
+          * Where the value sits: table-cell, key-value-row, or heading.
+          * @default 'table-cell'
+         */
+        "variant": string;
     }
     /**
      * A single-line field for a number, with an optional prefix and suffix. It is a text field with a numeric keyboard
@@ -502,6 +646,54 @@ export namespace Components {
           * @default ''
          */
         "value": string;
+    }
+    /**
+     * A review decision is the screen where a reviewer reads a request and its evidence, records one decision with a reason,
+     * and submits it. The element lays the three parts out and draws the evidence list and the recorded result. The summary
+     * and the decision panel are content between the tags, and the page owns the flow: the choice, the reason, the checks,
+     * and the confirmation.
+     */
+    interface BxReviewDecision {
+        /**
+          * The heading above the decision.
+          * @default 'Decision'
+         */
+        "decisionHeading": string;
+        /**
+          * The checks and documents the reviewer needs, each with a name, a detail, and a result (Passed, Needs attention, Failed, Attached, or Missing). Set as a property, not an attribute.
+          * @default []
+         */
+        "evidence": ReviewCheck[];
+        /**
+          * The heading above the evidence.
+          * @default 'Evidence'
+         */
+        "evidenceHeading": string;
+        /**
+          * The level of the heading, from 1 to 6, that fits the outline of the page.
+          * @default 2
+         */
+        "headingLevel": number;
+        /**
+          * The decision that was recorded: approved, returned, or rejected. When set, it replaces the decision panel.
+          * @default ''
+         */
+        "result": string;
+        /**
+          * The heading of the recorded decision.
+          * @default ''
+         */
+        "resultHeading": string;
+        /**
+          * The paragraph under the heading of the recorded decision.
+          * @default ''
+         */
+        "resultText": string;
+        /**
+          * The heading above the summary of the request.
+          * @default 'Summary'
+         */
+        "summaryHeading": string;
     }
     /**
      * A single-line field for a search query, with a search icon and a button that clears the text. Enter runs the search.
@@ -968,6 +1160,36 @@ declare global {
         new (): HTMLBxErrorSummaryElement;
     };
     /**
+     * A fieldset groups the fields that answer one question or belong together under one legend. The legend, hint, and
+     * error are attributes. The fields are the content between the tags. A native `fieldset` in a shadow root does not
+     * group the controls that a page puts between the tags, so this element is a group named by the legend, and the
+     * hint and error describe it. The group names every field inside it for assistive technology. With `disabled`, every
+     * control between the tags is disabled, as a native fieldset does.
+     */
+    interface HTMLBxFieldsetElement extends Components.BxFieldset, HTMLStencilElement {
+    }
+    var HTMLBxFieldsetElement: {
+        prototype: HTMLBxFieldsetElement;
+        new (): HTMLBxFieldsetElement;
+    };
+    /**
+     * The row of filter controls above a data list. The controls go in the default slot and the search field in the
+     * `search` slot. The bar shows each active filter as a removable tag, a "Clear all" button, and the result count. In a
+     * narrow container the filters move into a drawer behind a "Filters" button.
+     * The controls are `bx-select`, `bx-combobox`, `bx-multiselect`, `bx-text-input`, or a native control. A filter is
+     * active when its value is not empty. A `bx-multiselect` makes one tag for each chosen value. The bar listens to the
+     * `input` and `change` events of the controls. It never decides which records match: the page does, and sets `count`
+     * and `total`.
+     * @fires bx-filters-change - When a control changes, or the user removes a tag or chooses Clear all. `detail.filters`
+     * lists the active filters as `{ name, label, value, text, search }`.
+     */
+    interface HTMLBxFilterBarElement extends Components.BxFilterBar, HTMLStencilElement {
+    }
+    var HTMLBxFilterBarElement: {
+        prototype: HTMLBxFilterBarElement;
+        new (): HTMLBxFilterBarElement;
+    };
+    /**
      * A form field joins a label, a hint, an error message, and one native control into one unit. The control is the
      * content between the tags. A reference by id cannot cross a shadow root, so the field gives the control its
      * accessible name with `aria-label` and its description with `aria-description`, and sets `aria-invalid` for an
@@ -979,6 +1201,20 @@ declare global {
     var HTMLBxFormFieldElement: {
         prototype: HTMLBxFormFieldElement;
         new (): HTMLBxFormFieldElement;
+    };
+    /**
+     * Inline edit shows one value and lets a user change it where it is shown. The value, the field name, and the row name
+     * are attributes. The control that changes the value is the content of the `editor` slot. The element opens and closes
+     * the editor, saves on Enter, cancels on Escape, and moves focus. The page applies the rule of the field: it listens
+     * for `bx-save`, then sets `error`, `saving`, `value`, and `editing`.
+     * @fires bx-save - The user chose Save or pressed Enter in the editor. `detail.value` is the text in the editor.
+     * @fires bx-cancel - The user chose Cancel or pressed Escape. The element has closed the editor and restored the text.
+     */
+    interface HTMLBxInlineEditElement extends Components.BxInlineEdit, HTMLStencilElement {
+    }
+    var HTMLBxInlineEditElement: {
+        prototype: HTMLBxInlineEditElement;
+        new (): HTMLBxInlineEditElement;
     };
     /**
      * A single-line field for a number, with an optional prefix and suffix. It is a text field with a numeric keyboard
@@ -1014,6 +1250,18 @@ declare global {
     var HTMLBxRadioGroupElement: {
         prototype: HTMLBxRadioGroupElement;
         new (): HTMLBxRadioGroupElement;
+    };
+    /**
+     * A review decision is the screen where a reviewer reads a request and its evidence, records one decision with a reason,
+     * and submits it. The element lays the three parts out and draws the evidence list and the recorded result. The summary
+     * and the decision panel are content between the tags, and the page owns the flow: the choice, the reason, the checks,
+     * and the confirmation.
+     */
+    interface HTMLBxReviewDecisionElement extends Components.BxReviewDecision, HTMLStencilElement {
+    }
+    var HTMLBxReviewDecisionElement: {
+        prototype: HTMLBxReviewDecisionElement;
+        new (): HTMLBxReviewDecisionElement;
     };
     /**
      * A single-line field for a search query, with a search icon and a button that clears the text. Enter runs the search.
@@ -1078,10 +1326,14 @@ declare global {
         "bx-checkbox": HTMLBxCheckboxElement;
         "bx-date-input": HTMLBxDateInputElement;
         "bx-error-summary": HTMLBxErrorSummaryElement;
+        "bx-fieldset": HTMLBxFieldsetElement;
+        "bx-filter-bar": HTMLBxFilterBarElement;
         "bx-form-field": HTMLBxFormFieldElement;
+        "bx-inline-edit": HTMLBxInlineEditElement;
         "bx-number-input": HTMLBxNumberInputElement;
         "bx-password-input": HTMLBxPasswordInputElement;
         "bx-radio-group": HTMLBxRadioGroupElement;
+        "bx-review-decision": HTMLBxReviewDecisionElement;
         "bx-search-input": HTMLBxSearchInputElement;
         "bx-slider": HTMLBxSliderElement;
         "bx-switch": HTMLBxSwitchElement;
@@ -1330,6 +1582,76 @@ declare namespace LocalJSX {
         "heading"?: string;
     }
     /**
+     * A fieldset groups the fields that answer one question or belong together under one legend. The legend, hint, and
+     * error are attributes. The fields are the content between the tags. A native `fieldset` in a shadow root does not
+     * group the controls that a page puts between the tags, so this element is a group named by the legend, and the
+     * hint and error describe it. The group names every field inside it for assistive technology. With `disabled`, every
+     * control between the tags is disabled, as a native fieldset does.
+     */
+    interface BxFieldset {
+        /**
+          * Turns the item off: it cannot be used and the keyboard skips it.
+          * @default false
+         */
+        "disabled"?: boolean;
+        /**
+          * States the problem and the fix. Makes the field invalid.
+          * @default ''
+         */
+        "error"?: string;
+        /**
+          * The level of the heading, from 1 to 6, that fits the outline of the page.
+          * @default 1
+         */
+        "headingLevel"?: number;
+        /**
+          * The help the user needs before answering.
+          * @default ''
+         */
+        "hint"?: string;
+        /**
+          * The question or the name of the group.
+          * @default ''
+         */
+        "legend"?: string;
+        /**
+          * The look of the legend: normal, or page-heading to draw it as the heading of the page.
+          * @default 'normal'
+         */
+        "size"?: string;
+    }
+    /**
+     * The row of filter controls above a data list. The controls go in the default slot and the search field in the
+     * `search` slot. The bar shows each active filter as a removable tag, a "Clear all" button, and the result count. In a
+     * narrow container the filters move into a drawer behind a "Filters" button.
+     * The controls are `bx-select`, `bx-combobox`, `bx-multiselect`, `bx-text-input`, or a native control. A filter is
+     * active when its value is not empty. A `bx-multiselect` makes one tag for each chosen value. The bar listens to the
+     * `input` and `change` events of the controls. It never decides which records match: the page does, and sets `count`
+     * and `total`.
+     * @fires bx-filters-change - When a control changes, or the user removes a tag or chooses Clear all. `detail.filters`
+     * lists the active filters as `{ name, label, value, text, search }`.
+     */
+    interface BxFilterBar {
+        /**
+          * The number of results the page shows now.
+         */
+        "count"?: number;
+        /**
+          * How long to wait after typing before searching, in milliseconds.
+          * @default 0
+         */
+        "debounce"?: number;
+        /**
+          * What the results are, in the plural, such as projects.
+          * @default 'results'
+         */
+        "noun"?: string;
+        /**
+          * The number of results there are without a filter.
+         */
+        "total"?: number;
+    }
+    /**
      * A form field joins a label, a hint, an error message, and one native control into one unit. The control is the
      * content between the tags. A reference by id cannot cross a shadow root, so the field gives the control its
      * accessible name with `aria-label` and its description with `aria-description`, and sets `aria-invalid` for an
@@ -1362,6 +1684,66 @@ declare namespace LocalJSX {
           * @default false
          */
         "optional"?: boolean;
+    }
+    /**
+     * Inline edit shows one value and lets a user change it where it is shown. The value, the field name, and the row name
+     * are attributes. The control that changes the value is the content of the `editor` slot. The element opens and closes
+     * the editor, saves on Enter, cancels on Escape, and moves focus. The page applies the rule of the field: it listens
+     * for `bx-save`, then sets `error`, `saving`, `value`, and `editing`.
+     * @fires bx-save - The user chose Save or pressed Enter in the editor. `detail.value` is the text in the editor.
+     * @fires bx-cancel - The user chose Cancel or pressed Escape. The element has closed the editor and restored the text.
+     */
+    interface BxInlineEdit {
+        /**
+          * Whether the reader may edit the value. With false, the note shows in place of the edit action.
+          * @default true
+         */
+        "canEdit"?: boolean;
+        /**
+          * Shows the editor in place of the value.
+          * @default false
+         */
+        "editing"?: boolean;
+        /**
+          * States the problem and the fix. Makes the field invalid.
+          * @default ''
+         */
+        "error"?: string;
+        /**
+          * The name of the field, used in the labels of the button and the editor.
+          * @default ''
+         */
+        "fieldLabel"?: string;
+        /**
+          * The level of the heading, from 1 to 6, that fits the outline of the page.
+          * @default 1
+         */
+        "headingLevel"?: number;
+        /**
+          * A line that says who can edit, shown when the reader cannot.
+          * @default ''
+         */
+        "note"?: string;
+        /**
+          * The name of the row the value belongs to, added to the labels of the button and the editor.
+          * @default ''
+         */
+        "rowName"?: string;
+        /**
+          * Shows that the value is being saved and blocks the editor.
+          * @default false
+         */
+        "saving"?: boolean;
+        /**
+          * The current value.
+          * @default ''
+         */
+        "value"?: string;
+        /**
+          * Where the value sits: table-cell, key-value-row, or heading.
+          * @default 'table-cell'
+         */
+        "variant"?: string;
     }
     /**
      * A single-line field for a number, with an optional prefix and suffix. It is a text field with a numeric keyboard
@@ -1603,6 +1985,54 @@ declare namespace LocalJSX {
           * @default ''
          */
         "value"?: string;
+    }
+    /**
+     * A review decision is the screen where a reviewer reads a request and its evidence, records one decision with a reason,
+     * and submits it. The element lays the three parts out and draws the evidence list and the recorded result. The summary
+     * and the decision panel are content between the tags, and the page owns the flow: the choice, the reason, the checks,
+     * and the confirmation.
+     */
+    interface BxReviewDecision {
+        /**
+          * The heading above the decision.
+          * @default 'Decision'
+         */
+        "decisionHeading"?: string;
+        /**
+          * The checks and documents the reviewer needs, each with a name, a detail, and a result (Passed, Needs attention, Failed, Attached, or Missing). Set as a property, not an attribute.
+          * @default []
+         */
+        "evidence"?: ReviewCheck[];
+        /**
+          * The heading above the evidence.
+          * @default 'Evidence'
+         */
+        "evidenceHeading"?: string;
+        /**
+          * The level of the heading, from 1 to 6, that fits the outline of the page.
+          * @default 2
+         */
+        "headingLevel"?: number;
+        /**
+          * The decision that was recorded: approved, returned, or rejected. When set, it replaces the decision panel.
+          * @default ''
+         */
+        "result"?: string;
+        /**
+          * The heading of the recorded decision.
+          * @default ''
+         */
+        "resultHeading"?: string;
+        /**
+          * The paragraph under the heading of the recorded decision.
+          * @default ''
+         */
+        "resultText"?: string;
+        /**
+          * The heading above the summary of the request.
+          * @default 'Summary'
+         */
+        "summaryHeading"?: string;
     }
     /**
      * A single-line field for a search query, with a search icon and a button that clears the text. Enter runs the search.
@@ -2068,17 +2498,31 @@ declare namespace LocalJSX {
         "hint": string;
         "error": string;
         "name": string;
-        "value": string;
         "required": boolean;
         "disabled": boolean;
         "optional": boolean;
         "hideLabel": boolean;
+        "value": string;
         "min": string;
         "max": string;
         "autocomplete": string;
     }
     interface BxErrorSummaryAttributes {
         "heading": string;
+    }
+    interface BxFieldsetAttributes {
+        "legend": string;
+        "size": string;
+        "hint": string;
+        "error": string;
+        "headingLevel": number;
+        "disabled": boolean;
+    }
+    interface BxFilterBarAttributes {
+        "count": number;
+        "total": number;
+        "noun": string;
+        "debounce": number;
     }
     interface BxFormFieldAttributes {
         "label": string;
@@ -2087,16 +2531,28 @@ declare namespace LocalJSX {
         "optional": boolean;
         "group": boolean;
     }
+    interface BxInlineEditAttributes {
+        "variant": string;
+        "fieldLabel": string;
+        "rowName": string;
+        "value": string;
+        "canEdit": boolean;
+        "editing": boolean;
+        "note": string;
+        "headingLevel": number;
+        "error": string;
+        "saving": boolean;
+    }
     interface BxNumberInputAttributes {
         "label": string;
         "hint": string;
         "error": string;
         "name": string;
-        "value": string;
         "required": boolean;
         "disabled": boolean;
         "optional": boolean;
         "hideLabel": boolean;
+        "value": string;
         "min": number;
         "max": number;
         "integer": boolean;
@@ -2113,11 +2569,11 @@ declare namespace LocalJSX {
         "hint": string;
         "error": string;
         "name": string;
-        "value": string;
         "required": boolean;
         "disabled": boolean;
         "optional": boolean;
         "hideLabel": boolean;
+        "value": string;
         "autocomplete": string;
         "minlength": number;
         "maxlength": number;
@@ -2128,23 +2584,32 @@ declare namespace LocalJSX {
         "hint": string;
         "error": string;
         "name": string;
-        "value": string;
         "required": boolean;
         "disabled": boolean;
         "optional": boolean;
         "hideLabel": boolean;
+        "value": string;
         "inline": boolean;
+    }
+    interface BxReviewDecisionAttributes {
+        "summaryHeading": string;
+        "evidenceHeading": string;
+        "decisionHeading": string;
+        "headingLevel": number;
+        "result": string;
+        "resultHeading": string;
+        "resultText": string;
     }
     interface BxSearchInputAttributes {
         "label": string;
         "hint": string;
         "error": string;
         "name": string;
-        "value": string;
         "required": boolean;
         "disabled": boolean;
         "optional": boolean;
         "hideLabel": boolean;
+        "value": string;
         "placeholder": string;
         "autocomplete": string;
         "clearLabel": string;
@@ -2155,11 +2620,11 @@ declare namespace LocalJSX {
         "hint": string;
         "error": string;
         "name": string;
-        "value": string;
         "required": boolean;
         "disabled": boolean;
         "optional": boolean;
         "hideLabel": boolean;
+        "value": string;
         "min": number;
         "max": number;
         "step": number;
@@ -2185,11 +2650,11 @@ declare namespace LocalJSX {
         "hint": string;
         "error": string;
         "name": string;
-        "value": string;
         "required": boolean;
         "disabled": boolean;
         "optional": boolean;
         "hideLabel": boolean;
+        "value": string;
         "type": string;
         "placeholder": string;
         "autocomplete": string;
@@ -2209,11 +2674,11 @@ declare namespace LocalJSX {
         "hint": string;
         "error": string;
         "name": string;
-        "value": string;
         "required": boolean;
         "disabled": boolean;
         "optional": boolean;
         "hideLabel": boolean;
+        "value": string;
         "rows": number;
         "maxlength": number;
         "characterCount": boolean;
@@ -2229,10 +2694,14 @@ declare namespace LocalJSX {
         "bx-checkbox": Omit<BxCheckbox, keyof BxCheckboxAttributes> & { [K in keyof BxCheckbox & keyof BxCheckboxAttributes]?: BxCheckbox[K] } & { [K in keyof BxCheckbox & keyof BxCheckboxAttributes as `attr:${K}`]?: BxCheckboxAttributes[K] } & { [K in keyof BxCheckbox & keyof BxCheckboxAttributes as `prop:${K}`]?: BxCheckbox[K] };
         "bx-date-input": Omit<BxDateInput, keyof BxDateInputAttributes> & { [K in keyof BxDateInput & keyof BxDateInputAttributes]?: BxDateInput[K] } & { [K in keyof BxDateInput & keyof BxDateInputAttributes as `attr:${K}`]?: BxDateInputAttributes[K] } & { [K in keyof BxDateInput & keyof BxDateInputAttributes as `prop:${K}`]?: BxDateInput[K] };
         "bx-error-summary": Omit<BxErrorSummary, keyof BxErrorSummaryAttributes> & { [K in keyof BxErrorSummary & keyof BxErrorSummaryAttributes]?: BxErrorSummary[K] } & { [K in keyof BxErrorSummary & keyof BxErrorSummaryAttributes as `attr:${K}`]?: BxErrorSummaryAttributes[K] } & { [K in keyof BxErrorSummary & keyof BxErrorSummaryAttributes as `prop:${K}`]?: BxErrorSummary[K] };
+        "bx-fieldset": Omit<BxFieldset, keyof BxFieldsetAttributes> & { [K in keyof BxFieldset & keyof BxFieldsetAttributes]?: BxFieldset[K] } & { [K in keyof BxFieldset & keyof BxFieldsetAttributes as `attr:${K}`]?: BxFieldsetAttributes[K] } & { [K in keyof BxFieldset & keyof BxFieldsetAttributes as `prop:${K}`]?: BxFieldset[K] };
+        "bx-filter-bar": Omit<BxFilterBar, keyof BxFilterBarAttributes> & { [K in keyof BxFilterBar & keyof BxFilterBarAttributes]?: BxFilterBar[K] } & { [K in keyof BxFilterBar & keyof BxFilterBarAttributes as `attr:${K}`]?: BxFilterBarAttributes[K] } & { [K in keyof BxFilterBar & keyof BxFilterBarAttributes as `prop:${K}`]?: BxFilterBar[K] };
         "bx-form-field": Omit<BxFormField, keyof BxFormFieldAttributes> & { [K in keyof BxFormField & keyof BxFormFieldAttributes]?: BxFormField[K] } & { [K in keyof BxFormField & keyof BxFormFieldAttributes as `attr:${K}`]?: BxFormFieldAttributes[K] } & { [K in keyof BxFormField & keyof BxFormFieldAttributes as `prop:${K}`]?: BxFormField[K] };
+        "bx-inline-edit": Omit<BxInlineEdit, keyof BxInlineEditAttributes> & { [K in keyof BxInlineEdit & keyof BxInlineEditAttributes]?: BxInlineEdit[K] } & { [K in keyof BxInlineEdit & keyof BxInlineEditAttributes as `attr:${K}`]?: BxInlineEditAttributes[K] } & { [K in keyof BxInlineEdit & keyof BxInlineEditAttributes as `prop:${K}`]?: BxInlineEdit[K] };
         "bx-number-input": Omit<BxNumberInput, keyof BxNumberInputAttributes> & { [K in keyof BxNumberInput & keyof BxNumberInputAttributes]?: BxNumberInput[K] } & { [K in keyof BxNumberInput & keyof BxNumberInputAttributes as `attr:${K}`]?: BxNumberInputAttributes[K] } & { [K in keyof BxNumberInput & keyof BxNumberInputAttributes as `prop:${K}`]?: BxNumberInput[K] };
         "bx-password-input": Omit<BxPasswordInput, keyof BxPasswordInputAttributes> & { [K in keyof BxPasswordInput & keyof BxPasswordInputAttributes]?: BxPasswordInput[K] } & { [K in keyof BxPasswordInput & keyof BxPasswordInputAttributes as `attr:${K}`]?: BxPasswordInputAttributes[K] } & { [K in keyof BxPasswordInput & keyof BxPasswordInputAttributes as `prop:${K}`]?: BxPasswordInput[K] };
         "bx-radio-group": Omit<BxRadioGroup, keyof BxRadioGroupAttributes> & { [K in keyof BxRadioGroup & keyof BxRadioGroupAttributes]?: BxRadioGroup[K] } & { [K in keyof BxRadioGroup & keyof BxRadioGroupAttributes as `attr:${K}`]?: BxRadioGroupAttributes[K] } & { [K in keyof BxRadioGroup & keyof BxRadioGroupAttributes as `prop:${K}`]?: BxRadioGroup[K] };
+        "bx-review-decision": Omit<BxReviewDecision, keyof BxReviewDecisionAttributes> & { [K in keyof BxReviewDecision & keyof BxReviewDecisionAttributes]?: BxReviewDecision[K] } & { [K in keyof BxReviewDecision & keyof BxReviewDecisionAttributes as `attr:${K}`]?: BxReviewDecisionAttributes[K] } & { [K in keyof BxReviewDecision & keyof BxReviewDecisionAttributes as `prop:${K}`]?: BxReviewDecision[K] };
         "bx-search-input": Omit<BxSearchInput, keyof BxSearchInputAttributes> & { [K in keyof BxSearchInput & keyof BxSearchInputAttributes]?: BxSearchInput[K] } & { [K in keyof BxSearchInput & keyof BxSearchInputAttributes as `attr:${K}`]?: BxSearchInputAttributes[K] } & { [K in keyof BxSearchInput & keyof BxSearchInputAttributes as `prop:${K}`]?: BxSearchInput[K] };
         "bx-slider": Omit<BxSlider, keyof BxSliderAttributes> & { [K in keyof BxSlider & keyof BxSliderAttributes]?: BxSlider[K] } & { [K in keyof BxSlider & keyof BxSliderAttributes as `attr:${K}`]?: BxSliderAttributes[K] } & { [K in keyof BxSlider & keyof BxSliderAttributes as `prop:${K}`]?: BxSlider[K] };
         "bx-switch": Omit<BxSwitch, keyof BxSwitchAttributes> & { [K in keyof BxSwitch & keyof BxSwitchAttributes]?: BxSwitch[K] } & { [K in keyof BxSwitch & keyof BxSwitchAttributes as `attr:${K}`]?: BxSwitchAttributes[K] } & { [K in keyof BxSwitch & keyof BxSwitchAttributes as `prop:${K}`]?: BxSwitch[K] };
@@ -2276,6 +2745,26 @@ declare module "@stencil/core" {
              */
             "bx-error-summary": LocalJSX.IntrinsicElements["bx-error-summary"] & JSXBase.HTMLAttributes<HTMLBxErrorSummaryElement>;
             /**
+             * A fieldset groups the fields that answer one question or belong together under one legend. The legend, hint, and
+             * error are attributes. The fields are the content between the tags. A native `fieldset` in a shadow root does not
+             * group the controls that a page puts between the tags, so this element is a group named by the legend, and the
+             * hint and error describe it. The group names every field inside it for assistive technology. With `disabled`, every
+             * control between the tags is disabled, as a native fieldset does.
+             */
+            "bx-fieldset": LocalJSX.IntrinsicElements["bx-fieldset"] & JSXBase.HTMLAttributes<HTMLBxFieldsetElement>;
+            /**
+             * The row of filter controls above a data list. The controls go in the default slot and the search field in the
+             * `search` slot. The bar shows each active filter as a removable tag, a "Clear all" button, and the result count. In a
+             * narrow container the filters move into a drawer behind a "Filters" button.
+             * The controls are `bx-select`, `bx-combobox`, `bx-multiselect`, `bx-text-input`, or a native control. A filter is
+             * active when its value is not empty. A `bx-multiselect` makes one tag for each chosen value. The bar listens to the
+             * `input` and `change` events of the controls. It never decides which records match: the page does, and sets `count`
+             * and `total`.
+             * @fires bx-filters-change - When a control changes, or the user removes a tag or chooses Clear all. `detail.filters`
+             * lists the active filters as `{ name, label, value, text, search }`.
+             */
+            "bx-filter-bar": LocalJSX.IntrinsicElements["bx-filter-bar"] & JSXBase.HTMLAttributes<HTMLBxFilterBarElement>;
+            /**
              * A form field joins a label, a hint, an error message, and one native control into one unit. The control is the
              * content between the tags. A reference by id cannot cross a shadow root, so the field gives the control its
              * accessible name with `aria-label` and its description with `aria-description`, and sets `aria-invalid` for an
@@ -2283,6 +2772,15 @@ declare module "@stencil/core" {
              * holds several controls, such as checkboxes, under one question: it becomes a group named by the label.
              */
             "bx-form-field": LocalJSX.IntrinsicElements["bx-form-field"] & JSXBase.HTMLAttributes<HTMLBxFormFieldElement>;
+            /**
+             * Inline edit shows one value and lets a user change it where it is shown. The value, the field name, and the row name
+             * are attributes. The control that changes the value is the content of the `editor` slot. The element opens and closes
+             * the editor, saves on Enter, cancels on Escape, and moves focus. The page applies the rule of the field: it listens
+             * for `bx-save`, then sets `error`, `saving`, `value`, and `editing`.
+             * @fires bx-save - The user chose Save or pressed Enter in the editor. `detail.value` is the text in the editor.
+             * @fires bx-cancel - The user chose Cancel or pressed Escape. The element has closed the editor and restored the text.
+             */
+            "bx-inline-edit": LocalJSX.IntrinsicElements["bx-inline-edit"] & JSXBase.HTMLAttributes<HTMLBxInlineEditElement>;
             /**
              * A single-line field for a number, with an optional prefix and suffix. It is a text field with a numeric keyboard
              * and checks the number when the user leaves the field.
@@ -2303,6 +2801,13 @@ declare module "@stencil/core" {
              * @fires change - When the user chooses an option.
              */
             "bx-radio-group": LocalJSX.IntrinsicElements["bx-radio-group"] & JSXBase.HTMLAttributes<HTMLBxRadioGroupElement>;
+            /**
+             * A review decision is the screen where a reviewer reads a request and its evidence, records one decision with a reason,
+             * and submits it. The element lays the three parts out and draws the evidence list and the recorded result. The summary
+             * and the decision panel are content between the tags, and the page owns the flow: the choice, the reason, the checks,
+             * and the confirmation.
+             */
+            "bx-review-decision": LocalJSX.IntrinsicElements["bx-review-decision"] & JSXBase.HTMLAttributes<HTMLBxReviewDecisionElement>;
             /**
              * A single-line field for a search query, with a search icon and a button that clears the text. Enter runs the search.
              * @fires input - Native input event, on each change to the text. Use it to filter as the user types.

@@ -3,6 +3,7 @@ import { AttachInternals, Component, Element, Prop, State, h } from '@stencil/co
 import { BxFormControl } from '../../../shared/form-control';
 import type { NativeControl } from '../../../shared/form-control';
 import { compare, formatUS, isReal, parts, toISO } from '../../../shared/dates';
+import { liveValue } from '../../../shared/live';
 
 type FieldName = 'month' | 'day' | 'year';
 const FIELD_NAMES: FieldName[] = ['month', 'day', 'year'];
@@ -141,7 +142,7 @@ export class BxDateInput extends BxFormControl {
         <label class="bx-date-input__label" htmlFor={name}>{label}</label>
         <input part="input" id={name} class="bx-text-input bx-date-input__input"
           type="text" inputMode="numeric" pattern="[0-9]*" maxLength={width} autocomplete={autocomplete ?? 'off'}
-          value={this.fieldText(name)} disabled={this.disabled} aria-invalid={this.shownError ? 'true' : undefined}
+          value={this.fieldText(name)} ref={liveValue(this.fieldText(name))} disabled={this.disabled} aria-invalid={this.shownError ? 'true' : undefined}
           onInput={(event: Event) => this.handleFieldInput(event, name)} onChange={this.handleFieldChange} />
       </div>
     );

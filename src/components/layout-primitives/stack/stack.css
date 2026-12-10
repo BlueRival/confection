@@ -1,0 +1,21 @@
+/* Implements components/stack/spec.md, spec version 0.1.0. */
+@layer bx.elements {
+  .bx-stack {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bx-space-200);
+    container-type: inline-size;
+  }
+
+  .bx-stack--tight {
+    gap: var(--bx-space-100);
+  }
+
+  .bx-stack--loose {
+    gap: var(--bx-space-400);
+  }
+
+  .bx-stack--section {
+    gap: var(--bx-space-800);
+  }
+}

@@ -1,6 +1,7 @@
 // A single-line field for a password. It renders the form field, text input, and password input inside its shadow root.
 import { AttachInternals, Component, Element, Prop, State, h } from '@stencil/core';
 import { BxFormControl } from '../../../shared/form-control';
+import { liveValue } from '../../../shared/live';
 
 /**
  * A single-line field for a password. It hides the typed characters, and a Show button reveals them.
@@ -55,7 +56,7 @@ export class BxPasswordInput extends BxFormControl {
   private input() {
     return (
       <input part="input" id="control" class="bx-text-input bx-password-input__input" type={this.shown ? 'text' : 'password'}
-        name={this.name || undefined} value={this.value ?? ''}
+        name={this.name || undefined} value={this.value ?? ''} ref={liveValue(this.value ?? '')}
         autocomplete={this.autocomplete || undefined} autocapitalize="off" spellcheck={false}
         minLength={this.minlength ?? undefined} maxLength={this.maxlength ?? undefined}
         required={this.required} disabled={this.disabled}

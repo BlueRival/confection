@@ -1,0 +1,49 @@
+/* Implements components/icon/spec.md, spec version 0.1.0. */
+@layer bx.elements {
+  .bx-icon {
+    display: inline-block;
+    flex: none;
+    inline-size: 1.25em;
+    block-size: 1.25em;
+    vertical-align: -0.25em;
+    color: currentColor;
+  }
+
+  .bx-icon--sm {
+    inline-size: 1em;
+    block-size: 1em;
+    vertical-align: -0.125em;
+  }
+
+  .bx-icon--lg {
+    inline-size: 1.5em;
+    block-size: 1.5em;
+    vertical-align: -0.375em;
+  }
+
+  .bx-icon--xl {
+    inline-size: 2em;
+    block-size: 2em;
+    vertical-align: -0.5em;
+  }
+
+  .bx-icon--success {
+    color: var(--bx-color-status-success-icon);
+  }
+
+  .bx-icon--warning {
+    color: var(--bx-color-status-warning-icon);
+  }
+
+  .bx-icon--error {
+    color: var(--bx-color-status-error-icon);
+  }
+
+  .bx-icon--info {
+    color: var(--bx-color-status-info-icon);
+  }
+
+  .bx-icon--brand {
+    color: var(--bx-color-text-brand);
+  }
+}

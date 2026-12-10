@@ -1,0 +1,12 @@
+/* Implements components/section-heading/spec.md, spec version 0.1.0. */
+@layer bx.elements {
+  .bx-section-heading {
+    color: var(--bx-color-text-primary);
+    font-family: var(--bx-type-headline-sm-font-family);
+    font-weight: var(--bx-type-headline-sm-font-weight);
+    font-size: var(--bx-type-headline-sm-size-fluid);
+    line-height: var(--bx-type-headline-sm-line-height);
+    letter-spacing: var(--bx-type-headline-sm-letter-spacing);
+    text-wrap: balance;
+  }
+}

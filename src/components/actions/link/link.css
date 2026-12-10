@@ -1,0 +1,98 @@
+/* Implements components/link/spec.md, spec version 0.1.0. */
+@layer bx.elements {
+  .bx-link {
+    --_link-color: var(--bx-color-text-link);
+    --_link-color-hover: var(--bx-color-text-link-hover);
+    --_link-color-visited: var(--bx-color-text-link-visited);
+    --_link-focus: var(--bx-focus-ring-color);
+
+    color: var(--_link-color);
+    border-radius: var(--bx-radius-sm);
+    text-decoration-line: underline;
+    text-decoration-thickness: 0.0625em;
+    text-decoration-skip-ink: auto;
+    text-underline-offset: 0.2em;
+    overflow-wrap: break-word;
+    transition:
+      color var(--bx-motion-duration-fast) var(--bx-motion-easing-standard),
+      text-decoration-thickness var(--bx-motion-duration-fast) var(--bx-motion-easing-standard);
+  }
+
+  /* Only the default variant shows visited. Every other variant sets the visited color to its own color. */
+  .bx-link:visited {
+    color: var(--_link-color-visited);
+  }
+
+  .bx-link:hover {
+    color: var(--_link-color-hover);
+    text-decoration-thickness: 0.125em;
+  }
+
+  .bx-link:focus-visible {
+    outline: var(--bx-focus-ring-width) solid var(--_link-focus);
+    outline-offset: var(--bx-focus-ring-offset);
+    text-decoration-thickness: 0.125em;
+  }
+
+  .bx-link--standalone {
+    --_link-color-visited: var(--_link-color);
+
+    display: inline-flex;
+    align-items: center;
+    gap: var(--bx-space-050);
+    font-weight: var(--bx-font-weight-semibold);
+    text-decoration-line: none;
+  }
+
+  .bx-link--standalone:hover,
+  .bx-link--standalone:focus-visible {
+    text-decoration-line: underline;
+  }
+
+  .bx-link--on-brand {
+    --_link-color: var(--bx-color-text-on-brand);
+    --_link-color-hover: var(--bx-color-text-on-brand);
+    --_link-color-visited: var(--bx-color-text-on-brand);
+    --_link-focus: var(--bx-color-text-on-brand);
+  }
+
+  .bx-link--subtle {
+    --_link-color: var(--bx-color-text-secondary);
+    --_link-color-hover: var(--bx-color-text-primary);
+    --_link-color-visited: var(--bx-color-text-secondary);
+  }
+
+  .bx-link__icon {
+    display: inline-block;
+    inline-size: 1em;
+    block-size: 1em;
+    flex: none;
+    vertical-align: -0.125em;
+    transition: transform var(--bx-motion-duration-fast) var(--bx-motion-easing-standard);
+  }
+
+  .bx-link--external .bx-link__icon {
+    inline-size: 0.875em;
+    block-size: 0.875em;
+    margin-inline-start: 0.25em;
+    vertical-align: -0.05em;
+  }
+
+  .bx-link--standalone.bx-link--external .bx-link__icon {
+    margin-inline-start: 0;
+  }
+
+  .bx-link--standalone:hover .bx-link__icon {
+    transform: translateX(var(--bx-space-025));
+  }
+
+  .bx-link--standalone.bx-link--external:hover .bx-link__icon {
+    transform: translate(var(--bx-space-025), calc(var(--bx-space-025) * -1));
+  }
+
+  @media (forced-colors: active) {
+    .bx-link {
+      color: LinkText;
+    }
+  }
+}

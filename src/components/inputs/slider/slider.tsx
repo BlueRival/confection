@@ -3,6 +3,7 @@
 import { AttachInternals, Component, Element, Prop, State, h } from '@stencil/core';
 import { BxFormControl } from '../../../shared/form-control';
 import { numberText } from '../../../shared/number-text';
+import { liveValue } from '../../../shared/live';
 
 /**
  * A control that picks a number on a track between a lowest and a highest value. It shows the chosen value and can
@@ -111,7 +112,7 @@ export class BxSlider extends BxFormControl {
     const input = (
       <input part="number" class={{ 'bx-text-input': true, 'bx-slider__number': !this.unit, 'bx-text-input--has-suffix': Boolean(this.unit) }}
         type="text" inputMode="decimal" autocomplete="off" aria-label={`${this.label}, exact value`}
-        value={this.draft ?? String(this.number)} disabled={this.disabled}
+        value={this.draft ?? String(this.number)} ref={liveValue(this.draft ?? String(this.number))} disabled={this.disabled}
         aria-invalid={this.shownError ? 'true' : undefined}
         onInput={this.handleNumberInput} onChange={this.handleNumberChange} />
     );
@@ -131,7 +132,7 @@ export class BxSlider extends BxFormControl {
           max={this.max - this.min} value={n - this.min}></progress>
         <input part="input" id="control" class="bx-slider__input" type="range"
           min={this.min} max={this.max} step={this.step}
-          value={String(n)} disabled={this.disabled}
+          value={String(n)} ref={liveValue(String(n))} disabled={this.disabled}
           aria-valuetext={this.text(n)} aria-invalid={this.shownError ? 'true' : undefined} aria-describedby={this.describedBy}
           onInput={this.handleSliderInput} onChange={this.handleChange} />
       </div>
