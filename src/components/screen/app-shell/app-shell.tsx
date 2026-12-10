@@ -5,7 +5,7 @@ import { SlotWatcher } from '../../../shared/slots';
 /**
  * The app shell is the frame of an application screen: the skip link, a banner, the app header, the side
  * navigation, the main region, a supporting pane, and the footer. Each region is a named slot that holds one tag
- * (`bx-app-header`, `bx-side-navigation`, `bx-app-footer`, and for the banner a tag such as `bx-official-banner`). The content between the tags is the
+ * (`bx-app-header`, `bx-side-navigation`, `bx-app-footer`, and for the banner the tag of a banner). The content between the tags is the
  * main region, normally a `bx-page-header` and then the content of the screen. A region with nothing in it is not drawn.
  * The shell draws the skip link and sends focus to the main region when it is used.
  *
