@@ -5,6 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { buildLibrary } from './build-library.ts';
+import { finishLibrary } from './finish-library.ts';
 import { parseConfig } from './config/parse-config.ts';
 import { fixtureConfig } from './fixtures/token-pipeline.ts';
 
@@ -106,5 +107,66 @@ describe('a config with words of its own', () => {
 
   it('copies the font files of its families', () => {
     expect(fs.readdirSync(at('public', '.build', 'fonts')).sort()).toEqual(['aleo', 'atkinson-hyperlegible-mono', 'atkinson-hyperlegible-next', 'fonts.css']);
+  });
+});
+
+// The step after the Stencil build, on the root of the config with its own words. What the Stencil build writes is stood in for by the few files that the
+// step reads; the edits it makes to them are tested as text where they are defined.
+describe('the step after the Stencil build', () => {
+  const REACT = ["import type { StencilReactComponent, EventName } from '@stencil/react-output-target/runtime';", 'export const EcButton: StencilReactComponent<EcButtonElement, EcButtonEvents, Components.EcButton> = /*@__PURE__*/ createComponent<EcButtonElement, EcButtonEvents, Components.EcButton>({', "    tagName: 'ec-button',", '    elementClass: EcButtonElement,', '});', ''].join('\n');
+  const built = new Map([
+    ['dist/components/index.d.ts', "export { EcButton, defineCustomElement as defineCustomElementEcButton } from './ec-button.js';\n"],
+    ['dist/components/ec-button.d.ts', 'interface EcButton extends Components.EcButton, HTMLElement {}\n'],
+    ['dist/types/components.d.ts', '    interface HTMLEcButtonElement extends Components.EcButton, HTMLStencilElement {\n'],
+    ['.build/wrappers/angular/components.ts', "@Component({\n  outputs: ['ec-press'],\n})\nclass A {\n  @Output() ecPress = new EventEmitter();\n}\n"],
+    ['.build/wrappers/react/components.ts', REACT],
+  ]);
+
+  beforeAll(async () => {
+    for (const [file, content] of built) {
+      fs.mkdirSync(path.dirname(at('public', file)), { recursive: true });
+      fs.writeFileSync(at('public', file), content);
+    }
+    await finishLibrary(at('public'));
+  });
+
+  it('writes the module that registers every component, and gives the entry the types of the tags', () => {
+    expect(text('public', 'dist', 'components', 'define-all.js')).toContain('defineCustomElementEcButton();');
+    expect(text('public', 'dist', 'components', 'define-all.d.ts')).toContain('export declare function defineAll(): void;');
+    expect(text('public', 'dist', 'components', 'index.d.ts')).toContain("export type * from '../types/components';");
+  });
+
+  it('makes the element of every tag an HTML element, in the types and in the wrappers', () => {
+    expect(text('public', 'dist', 'components', 'ec-button.d.ts')).toContain('Omit<Components.EcButton, keyof HTMLElement>');
+    expect(text('public', 'dist', 'types', 'components.d.ts')).toContain('Omit<Components.EcButton, keyof HTMLStencilElement>');
+    expect(text('public', '.build', 'wrappers', 'react', 'components.ts')).toContain('TagComponent<EcButtonEvents, Components.EcButton>');
+    expect(text('public', '.build', 'wrappers', 'angular', 'components.ts')).toContain("@Output('ec-press') ecPress");
+  });
+
+  it('writes an email module that runs with no browser and fills a layout in the words of the config', async () => {
+    const email = (await import(at('public', 'dist', 'email', 'index.js'))) as Record<string, unknown>;
+    expect(Object.keys(email).length).toBeGreaterThan(0);
+    expect(text('public', 'dist', 'email', 'index.js')).toContain('footer.department');
+    expect(text('public', 'dist', 'email', 'index.d.ts')).toBe(text('public', '.build', 'email', 'index.d.ts'));
+  });
+
+  it('delivers the fonts and the token values', () => {
+    expect(fs.readdirSync(at('public', 'dist', 'fonts')).sort()).toEqual(fs.readdirSync(at('public', '.build', 'fonts')).sort());
+    expect(text('public', 'dist', 'components', 'tokens.js')).toBe(text('public', 'src', 'generated', 'tokens.mjs'));
+    expect(text('public', 'dist', 'components', 'tokens.d.ts')).toBe(text('public', 'src', 'generated', 'tokens.d.mts'));
+  });
+
+  it('leaves the entry as it is when it is run again', async () => {
+    const before = text('public', 'dist', 'components', 'index.d.ts');
+    fs.writeFileSync(at('public', '.build', 'wrappers', 'angular', 'components.ts'), built.get('.build/wrappers/angular/components.ts') ?? '');
+    fs.writeFileSync(at('public', '.build', 'wrappers', 'react', 'components.ts'), REACT);
+    await finishLibrary(at('public'));
+    expect(text('public', 'dist', 'components', 'index.d.ts')).toBe(before);
+  });
+
+  it('stops at a built library with no component', async () => {
+    fs.mkdirSync(at('lean', 'dist', 'components'), { recursive: true });
+    fs.writeFileSync(at('lean', 'dist', 'components', 'index.d.ts'), '');
+    await expect(finishLibrary(at('lean'))).rejects.toThrow('exports no component');
   });
 });
