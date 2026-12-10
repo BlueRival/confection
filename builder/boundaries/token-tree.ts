@@ -1,22 +1,7 @@
-// The source token files of a work project (foundations/tokens/**/*.tokens.json): design token trees, written by the engines of the build, read by the build steps. This is their one definition: the writers' tests prove what they write parses here, and every reader of the factory reads them through readTokenTree or parseTokenTree. The merged trees of the design tools (dist/cdn/design-tools/design-tokens) are token trees too, written by the CDN step and read by the design tool steps through readDesignTokens.
-import fs from 'node:fs';
-import path from 'node:path';
+// The token files that the engines of the build write: design token trees. This is their one definition: what the engines write parses here, and every reader reads a tree through parseTokenTree.
 import { z } from 'zod';
-import { BuilderError, messageOf } from '../pipeline/builder-error.ts';
-import { listFiles } from '../pipeline/sorted-files.ts';
-import { TOKENS_FOLDER } from './work-project.ts';
+import { BuilderError } from '../pipeline/builder-error.ts';
 import { jsonValue } from '../pipeline/schemas.ts';
-
-/** The folder of the source token files in a work project. */
-export const TOKEN_SOURCES = TOKENS_FOLDER;
-
-const TOKEN_FILE_END = '.tokens.json';
-
-/** The merged token trees of the design tools, one for each theme, as paths from the work directory. */
-export const DESIGN_TOKENS = {
-  light: 'dist/cdn/design-tools/design-tokens/light.tokens.json',
-  dark: 'dist/cdn/design-tools/design-tokens/dark.tokens.json',
-} as const;
 
 /** The kinds of value that a token has. */
 export const tokenTypeSchema = z.enum(['color', 'dimension', 'number', 'string', 'fontWeight', 'fontFamily', 'cubicBezier', 'duration', 'shadow', 'typography']);
@@ -139,38 +124,4 @@ export function parseTokenTree(text: string, file: string): TokenTree {
   const result = safeParsed(data, file);
   if (result.success) return result.data;
   throw new BuilderError(`${file}: ${firstProblem(jsonSchema.parse(data)) ?? z.prettifyError(result.error)}`);
-}
-
-function textOf(workDir: string, file: string): string {
-  try {
-    return fs.readFileSync(path.join(workDir, file), 'utf8');
-  } catch (error) {
-    throw new BuilderError(`${file}: ${messageOf(error)}`);
-  }
-}
-
-/** The token tree of a file of the work directory, by the path of the file from it (one of listTokenFiles). A file that is missing, is not JSON, or does not parse is a builder error that names the file. */
-export const readTokenTree = (workDir: string, file: string): TokenTree => parseTokenTree(textOf(workDir, file), file);
-
-/** The merged token tree of a theme of the work directory (DESIGN_TOKENS), which the CDN step wrote. A file that is missing, is not JSON, or does not parse is a builder error that names the file. */
-export const readDesignTokens = (workDir: string, theme: 'light' | 'dark'): TokenTree => readTokenTree(workDir, DESIGN_TOKENS[theme]);
-
-/** The text of a token file for a tree, the way the engines write it. The tree is checked first: a tree that does not parse is a builder error that names `file` (a path from the work directory), the member, and the problem, and nothing is written from it. */
-export function tokenTreeText(tree: TokenTree, file: string): string {
-  const text = `${JSON.stringify(tree, null, 2)}\n`;
-  parseTokenTree(text, file);
-  return text;
-}
-
-/**
- * The source token files of the work directory (every file that ends with `.tokens.json` under foundations/tokens) as paths from the work directory with `/`,
- * in the order of the names: a folder is gone through at the place of its name among the files, so the order is the same on every machine and every run.
- * A work directory with no such folder is a builder error.
- */
-export function listTokenFiles(workDir: string): string[] {
-  try {
-    return listFiles(path.join(workDir, TOKEN_SOURCES), (file) => file.endsWith(TOKEN_FILE_END)).map((file) => path.relative(workDir, file).split(path.sep).join('/'));
-  } catch (error) {
-    throw new BuilderError(`${TOKEN_SOURCES}: ${messageOf(error)}`);
-  }
 }
