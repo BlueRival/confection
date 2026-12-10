@@ -3,7 +3,7 @@
 - Kind: component of the group status
 - Element: `src/components/status/badge`
 - Spec file: `src/components/status/badge/badge.spec.ts`
-- Run: `npm run test:spec -- src/components/status/badge/badge.spec.ts`
+- Run: `npm run test:elements -- src/components/status/badge/badge.spec.ts`
 - Status: open
 
 A box is checked when the spec file holds a test of that line and the test passes. A line that turns out not to apply is removed, with the reason

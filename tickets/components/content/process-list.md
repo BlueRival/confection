@@ -3,7 +3,7 @@
 - Kind: component of the group content
 - Element: `src/components/content/process-list`
 - Spec file: `src/components/content/process-list/process-list.spec.ts`
-- Run: `npm run test:spec -- src/components/content/process-list/process-list.spec.ts`
+- Run: `npm run test:elements -- src/components/content/process-list/process-list.spec.ts`
 - Status: open
 
 A box is checked when the spec file holds a test of that line and the test passes. A line that turns out not to apply is removed, with the reason

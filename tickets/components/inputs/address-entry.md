@@ -3,7 +3,7 @@
 - Kind: component of the group inputs
 - Element: `src/components/inputs/address-entry`
 - Spec file: `src/components/inputs/address-entry/address-entry.spec.ts`
-- Run: `npm run test:spec -- src/components/inputs/address-entry/address-entry.spec.ts`
+- Run: `npm run test:elements -- src/components/inputs/address-entry/address-entry.spec.ts`
 - Status: open
 
 A box is checked when the spec file holds a test of that line and the test passes. A line that turns out not to apply is removed, with the reason

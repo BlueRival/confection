@@ -3,7 +3,7 @@
 - Kind: component of the group page
 - Element: `src/components/page/home-page`
 - Spec file: `src/components/page/home-page/home-page.spec.ts`
-- Run: `npm run test:spec -- src/components/page/home-page/home-page.spec.ts`
+- Run: `npm run test:elements -- src/components/page/home-page/home-page.spec.ts`
 - Status: open
 
 A box is checked when the spec file holds a test of that line and the test passes. A line that turns out not to apply is removed, with the reason

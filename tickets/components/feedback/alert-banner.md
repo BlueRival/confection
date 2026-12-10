@@ -3,7 +3,7 @@
 - Kind: component of the group feedback
 - Element: `src/components/feedback/alert-banner`
 - Spec file: `src/components/feedback/alert-banner/alert-banner.spec.ts`
-- Run: `npm run test:spec -- src/components/feedback/alert-banner/alert-banner.spec.ts`
+- Run: `npm run test:elements -- src/components/feedback/alert-banner/alert-banner.spec.ts`
 - Status: open
 
 A box is checked when the spec file holds a test of that line and the test passes. A line that turns out not to apply is removed, with the reason

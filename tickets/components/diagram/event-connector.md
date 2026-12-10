@@ -3,7 +3,7 @@
 - Kind: component of the group diagram
 - Element: `src/components/diagram/event-connector`
 - Spec file: `src/components/diagram/event-connector/event-connector.spec.ts`
-- Run: `npm run test:spec -- src/components/diagram/event-connector/event-connector.spec.ts`
+- Run: `npm run test:elements -- src/components/diagram/event-connector/event-connector.spec.ts`
 - Status: open
 
 A box is checked when the spec file holds a test of that line and the test passes. A line that turns out not to apply is removed, with the reason

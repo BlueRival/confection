@@ -3,7 +3,7 @@
 - Kind: component of the group screen
 - Element: `src/components/screen/page-header`
 - Spec file: `src/components/screen/page-header/page-header.spec.ts`
-- Run: `npm run test:spec -- src/components/screen/page-header/page-header.spec.ts`
+- Run: `npm run test:elements -- src/components/screen/page-header/page-header.spec.ts`
 - Status: open
 
 A box is checked when the spec file holds a test of that line and the test passes. A line that turns out not to apply is removed, with the reason

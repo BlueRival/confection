@@ -3,7 +3,7 @@
 - Kind: token group (the engines make it from the config)
 - Element: `builder/lib/engines/shadow.tokens.ts`
 - Spec file: `builder/lib/engines/shadow.tokens.spec.ts`
-- Run: `npm run test:spec -- builder/lib/engines/shadow.tokens.spec.ts`
+- Run: `npm run test:elements -- builder/lib/engines/shadow.tokens.spec.ts`
 - Status: open
 
 A box is checked when the spec file holds a test of that line and the test passes. A line that turns out not to apply is removed, with the reason

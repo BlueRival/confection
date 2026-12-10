@@ -3,7 +3,7 @@
 - Kind: component of the group page
 - Element: `src/components/page/approval-flow`
 - Spec file: `src/components/page/approval-flow/approval-flow.spec.ts`
-- Run: `npm run test:spec -- src/components/page/approval-flow/approval-flow.spec.ts`
+- Run: `npm run test:elements -- src/components/page/approval-flow/approval-flow.spec.ts`
 - Status: open
 
 A box is checked when the spec file holds a test of that line and the test passes. A line that turns out not to apply is removed, with the reason

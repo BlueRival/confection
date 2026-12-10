@@ -3,7 +3,7 @@
 - Kind: component of the group email
 - Element: `src/components/email/email-preheader`
 - Spec file: `src/components/email/email-preheader/email-preheader.spec.ts`
-- Run: `npm run test:spec -- src/components/email/email-preheader/email-preheader.spec.ts`
+- Run: `npm run test:elements -- src/components/email/email-preheader/email-preheader.spec.ts`
 - Status: open
 
 A box is checked when the spec file holds a test of that line and the test passes. A line that turns out not to apply is removed, with the reason

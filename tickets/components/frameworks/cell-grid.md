@@ -3,7 +3,7 @@
 - Kind: component of the group frameworks
 - Element: `src/components/frameworks/cell-grid`
 - Spec file: `src/components/frameworks/cell-grid/cell-grid.spec.ts`
-- Run: `npm run test:spec -- src/components/frameworks/cell-grid/cell-grid.spec.ts`
+- Run: `npm run test:elements -- src/components/frameworks/cell-grid/cell-grid.spec.ts`
 - Status: open
 
 A box is checked when the spec file holds a test of that line and the test passes. A line that turns out not to apply is removed, with the reason

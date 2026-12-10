@@ -3,7 +3,7 @@
 - Kind: component of the group overlays
 - Element: `src/components/overlays/modal-dialog`
 - Spec file: `src/components/overlays/modal-dialog/modal-dialog.spec.ts`
-- Run: `npm run test:spec -- src/components/overlays/modal-dialog/modal-dialog.spec.ts`
+- Run: `npm run test:elements -- src/components/overlays/modal-dialog/modal-dialog.spec.ts`
 - Status: open
 
 A box is checked when the spec file holds a test of that line and the test passes. A line that turns out not to apply is removed, with the reason

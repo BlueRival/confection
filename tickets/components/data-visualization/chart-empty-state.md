@@ -3,7 +3,7 @@
 - Kind: component of the group data-visualization
 - Element: `src/components/data-visualization/chart-empty-state`
 - Spec file: `src/components/data-visualization/chart-empty-state/chart-empty-state.spec.ts`
-- Run: `npm run test:spec -- src/components/data-visualization/chart-empty-state/chart-empty-state.spec.ts`
+- Run: `npm run test:elements -- src/components/data-visualization/chart-empty-state/chart-empty-state.spec.ts`
 - Status: open
 
 A box is checked when the spec file holds a test of that line and the test passes. A line that turns out not to apply is removed, with the reason
