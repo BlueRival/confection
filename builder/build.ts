@@ -4,10 +4,11 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { configSchema } from './config/schema.ts';
 import type { Config } from './config/schema.ts';
+import { buildPalette, PALETTE_CHOICES_FILE } from './builders/palette/build-palette.ts';
 import { buildTokens } from './builders/tokens/build-tokens.ts';
 import { bandImageRule } from './builders/values/band-image.ts';
 import { infoScaleRule } from './builders/values/scale-alias.ts';
-import { buildValues, valuesModule } from './builders/values/build-values.ts';
+import { buildValues, paletteModule, valuesModule } from './builders/values/build-values.ts';
 import { generateTokens } from './lib/engines/index.ts';
 import { registryOf } from './lib/engines/registry.ts';
 import { STOCK_FOLDER } from './pipeline/stock-folder.ts';
@@ -49,8 +50,9 @@ async function main(): Promise<void> {
   const outputs = await buildTokens(tokenFiles, { prefix: config.prefix, space: tokenOf(tokenRoles, 'tokens.space') });
   removeInside(ROOT, GENERATED);
   const values = buildValues(config, tokens.data);
-  const css = (await transform(outputs.css + bandImageRule(tokens.data, config.prefix) + infoScaleRule(values, config.prefix), { loader: 'css', minify: true })).code;
-  writeAll(GENERATED, new Map([['tokens.css', css], ['custom-media.css', outputs.customMedia], ['tokens.mjs', outputs.mjs], ['tokens.d.ts', outputs.dts], ['values.ts', valuesModule(values)]]));
+  const palette = buildPalette(tokens.data, { prefix: config.prefix, choicesText: registry.text(PALETTE_CHOICES_FILE) });
+  const css = (await transform(outputs.css + bandImageRule(tokens.data, config.prefix) + infoScaleRule(values, config.prefix) + palette.css, { loader: 'css', minify: true })).code;
+  writeAll(GENERATED, new Map([['tokens.css', css], ['custom-media.css', outputs.customMedia], ['tokens.mjs', outputs.mjs], ['tokens.d.ts', outputs.dts], ['values.ts', valuesModule(values)], ['palette-shadow.css', palette.shadowCss], ['palette.ts', paletteModule(palette.offered)]]));
   for (const line of tokens.report) console.log(line);
 }
 
