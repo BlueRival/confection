@@ -1,0 +1,105 @@
+/* Implements components/stacked-bar-chart/spec.md, spec version 0.1.0. */
+@layer bx.elements {
+  .bx-stacked-bar-chart__segment {
+    fill: var(--bx-color-dataviz-categorical-1);
+    transition: opacity var(--bx-motion-duration-fast) var(--bx-motion-easing-standard);
+  }
+
+  .bx-stacked-bar-chart__segment--s2 { fill: var(--bx-color-dataviz-categorical-2); }
+  .bx-stacked-bar-chart__segment--s3 { fill: var(--bx-color-dataviz-categorical-3); }
+  .bx-stacked-bar-chart__segment--s4 { fill: var(--bx-color-dataviz-categorical-4); }
+  .bx-stacked-bar-chart__segment--s5 { fill: var(--bx-color-dataviz-categorical-5); }
+  .bx-stacked-bar-chart__segment--s6 { fill: var(--bx-color-dataviz-categorical-6); }
+  .bx-stacked-bar-chart__segment--s7 { fill: var(--bx-color-dataviz-categorical-7); }
+  .bx-stacked-bar-chart__segment--s8 { fill: var(--bx-color-dataviz-categorical-8); }
+
+  /* A series that is a severity level. Every level is a shade of the error color. */
+  .bx-stacked-bar-chart__segment--severity-critical { fill: var(--bx-color-severity-critical); }
+  .bx-stacked-bar-chart__segment--severity-high { fill: var(--bx-color-severity-high); }
+  .bx-stacked-bar-chart__segment--severity-medium { fill: var(--bx-color-severity-medium); }
+  .bx-stacked-bar-chart__segment--severity-low { fill: var(--bx-color-severity-low); }
+
+  .bx-stacked-bar-chart__segment--active {
+    opacity: 0.8;
+  }
+
+  /* The label inside a segment is white, or dark on the gold slot, as the palette specifies for labels on a fill. */
+  .bx-stacked-bar-chart__segment-label {
+    fill: var(--bx-color-text-on-brand);
+    font-family: var(--bx-type-label-sm-font-family);
+    font-weight: var(--bx-font-weight-semibold);
+    font-size: var(--bx-type-label-sm-font-size);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* A label inside a severity segment uses the text color made for that fill. */
+  .bx-stacked-bar-chart__segment-label--severity-critical { fill: var(--bx-color-severity-on-critical); }
+  .bx-stacked-bar-chart__segment-label--severity-high { fill: var(--bx-color-severity-on-high); }
+  .bx-stacked-bar-chart__segment-label--severity-medium { fill: var(--bx-color-severity-on-medium); }
+  .bx-stacked-bar-chart__segment-label--severity-low { fill: var(--bx-color-severity-on-low); }
+
+  .bx-stacked-bar-chart__segment-label--dark {
+    fill: var(--bx-color-dataviz-ink-on-pale);
+  }
+
+  .bx-stacked-bar-chart__tip {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bx-space-050);
+    margin-block-start: var(--bx-space-050);
+    padding-block-start: var(--bx-space-100);
+    border-block-start: var(--bx-border-width-thin) solid var(--bx-color-border-strong);
+  }
+
+  .bx-stacked-bar-chart__tip-row {
+    display: flex;
+    align-items: center;
+    gap: var(--bx-space-100);
+    font-family: var(--bx-type-label-sm-font-family);
+    font-size: var(--bx-type-label-sm-font-size);
+    line-height: var(--bx-type-label-sm-line-height);
+  }
+
+  .bx-stacked-bar-chart__tip-value {
+    margin-inline-start: auto;
+    padding-inline-start: var(--bx-space-200);
+    font-weight: var(--bx-font-weight-semibold);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .bx-stacked-bar-chart__key {
+    flex: none;
+    inline-size: 0.75em;
+    block-size: 0.75em;
+    border-radius: var(--bx-radius-sm);
+    background: var(--bx-color-dataviz-categorical-1);
+  }
+
+  .bx-stacked-bar-chart__key--s2 { background: var(--bx-color-dataviz-categorical-2); }
+  .bx-stacked-bar-chart__key--s3 { background: var(--bx-color-dataviz-categorical-3); }
+  .bx-stacked-bar-chart__key--s4 { background: var(--bx-color-dataviz-categorical-4); }
+  .bx-stacked-bar-chart__key--s5 { background: var(--bx-color-dataviz-categorical-5); }
+  .bx-stacked-bar-chart__key--s6 { background: var(--bx-color-dataviz-categorical-6); }
+  .bx-stacked-bar-chart__key--s7 { background: var(--bx-color-dataviz-categorical-7); }
+  .bx-stacked-bar-chart__key--s8 { background: var(--bx-color-dataviz-categorical-8); }
+  .bx-stacked-bar-chart__key--severity-critical { background: var(--bx-color-severity-critical); }
+  .bx-stacked-bar-chart__key--severity-high { background: var(--bx-color-severity-high); }
+  .bx-stacked-bar-chart__key--severity-medium { background: var(--bx-color-severity-medium); }
+  .bx-stacked-bar-chart__key--severity-low { background: var(--bx-color-severity-low); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bx-stacked-bar-chart__segment {
+      transition: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .bx-stacked-bar-chart__segment {
+      fill: CanvasText;
+    }
+
+    .bx-stacked-bar-chart__segment-label {
+      fill: Canvas;
+    }
+  }
+}

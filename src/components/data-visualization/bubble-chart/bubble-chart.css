@@ -1,0 +1,49 @@
+/* Implements components/bubble-chart/spec.md, spec version 0.1.0. */
+@layer bx.elements {
+  /* A bubble is the series color at 35% over the surface, with a 2 px outline in the full series color. */
+  .bx-bubble-chart__bubble {
+    --series: var(--bx-color-dataviz-categorical-1);
+    fill: color-mix(in srgb, var(--series) 35%, transparent);
+    stroke: var(--series);
+    stroke-width: var(--bx-border-width-thick);
+    pointer-events: none;
+  }
+
+  .bx-bubble-chart__bubble--s2 { --series: var(--bx-color-dataviz-categorical-2); }
+  .bx-bubble-chart__bubble--s3 { --series: var(--bx-color-dataviz-categorical-3); }
+  .bx-bubble-chart__bubble--s4 { --series: var(--bx-color-dataviz-categorical-4); }
+  .bx-bubble-chart__bubble--s5 { --series: var(--bx-color-dataviz-categorical-5); }
+  .bx-bubble-chart__bubble--s6 { --series: var(--bx-color-dataviz-categorical-6); }
+  .bx-bubble-chart__bubble--s7 { --series: var(--bx-color-dataviz-categorical-7); }
+  .bx-bubble-chart__bubble--s8 { --series: var(--bx-color-dataviz-categorical-8); }
+  .bx-bubble-chart__bubble--other { --series: var(--bx-color-dataviz-status-neutral); }
+
+  /* The size key: 2 circles drawn at the same scale as the bubbles, each with its value. */
+  .bx-bubble-chart__key {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--bx-space-100);
+    color: var(--bx-color-text-secondary);
+    font-family: var(--bx-type-label-sm-font-family);
+    font-weight: var(--bx-type-label-sm-font-weight);
+    font-size: var(--bx-type-label-sm-font-size);
+    line-height: var(--bx-type-label-sm-line-height);
+  }
+
+  .bx-bubble-chart__key-circle {
+    fill: none;
+    stroke: var(--bx-color-border-strong);
+    stroke-width: var(--bx-border-width-thin);
+  }
+
+  .bx-bubble-chart__key-value {
+    font-variant-numeric: tabular-nums;
+  }
+
+  @media (forced-colors: active) {
+    .bx-bubble-chart__bubble {
+      fill: Canvas;
+      stroke: CanvasText;
+    }
+  }
+}

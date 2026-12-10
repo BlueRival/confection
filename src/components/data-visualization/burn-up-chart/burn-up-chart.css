@@ -1,0 +1,62 @@
+/* Implements components/burn-up-chart/spec.md, spec version 0.1.0. */
+@layer bx.elements {
+  .bx-burn-up-chart__line {
+    fill: none;
+    stroke: var(--bx-color-dataviz-categorical-1);
+    stroke-width: var(--bx-border-width-thick);
+    stroke-linejoin: round;
+    stroke-linecap: round;
+  }
+
+  .bx-burn-up-chart__line--s2 { stroke: var(--bx-color-dataviz-categorical-2); }
+
+  /* The ideal line is a dashed line in a neutral color, so it differs from the data lines by its shape and not by hue. */
+  .bx-burn-up-chart__line--ideal {
+    stroke: var(--bx-color-border-strong);
+    stroke-dasharray: var(--bx-space-150) var(--bx-space-100);
+    stroke-linecap: butt;
+  }
+
+  .bx-burn-up-chart__ring {
+    fill: var(--bx-color-background-surface);
+  }
+
+  .bx-burn-up-chart__dot {
+    fill: var(--bx-color-dataviz-categorical-1);
+  }
+
+  .bx-burn-up-chart__dot--s2 { fill: var(--bx-color-dataviz-categorical-2); }
+
+  .bx-burn-up-chart__crosshair {
+    stroke: var(--bx-color-border-strong);
+    stroke-width: var(--bx-border-width-thin);
+    shape-rendering: crispEdges;
+  }
+
+  .bx-burn-up-chart__tooltip-row {
+    display: flex;
+    align-items: center;
+    gap: var(--bx-space-100);
+  }
+
+  .bx-burn-up-chart__key--s1 { background: var(--bx-color-dataviz-categorical-1); }
+  .bx-burn-up-chart__key--s2 { background: var(--bx-color-dataviz-categorical-2); }
+  .bx-burn-up-chart__key--ideal { background: var(--bx-color-border-strong); }
+
+  .bx-burn-up-chart__swatch--ideal {
+    color: var(--bx-color-border-strong);
+    border-block-start-style: dashed;
+  }
+
+  @media (forced-colors: active) {
+    .bx-burn-up-chart__line,
+    .bx-burn-up-chart__dot {
+      stroke: CanvasText;
+      fill: CanvasText;
+    }
+
+    .bx-burn-up-chart__line {
+      fill: none;
+    }
+  }
+}

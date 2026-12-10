@@ -1,0 +1,51 @@
+/* Implements components/grouped-bar-chart/spec.md, spec version 0.1.0. The bars use the bar-chart classes. */
+@layer bx.elements {
+  /* A value label that sits across a gridline keeps a halo in the surface color so the line does not strike it. */
+  .bx-grouped-bar-chart__value {
+    stroke: var(--bx-color-background-surface);
+    stroke-width: var(--bx-border-width-heavy);
+    stroke-linejoin: round;
+    paint-order: stroke;
+  }
+
+  .bx-grouped-bar-chart__tip {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bx-space-050);
+    margin-block-start: var(--bx-space-050);
+    padding-block-start: var(--bx-space-100);
+    border-block-start: var(--bx-border-width-thin) solid var(--bx-color-border-strong);
+  }
+
+  .bx-grouped-bar-chart__tip-row {
+    display: flex;
+    align-items: center;
+    gap: var(--bx-space-100);
+    font-family: var(--bx-type-label-sm-font-family);
+    font-size: var(--bx-type-label-sm-font-size);
+    line-height: var(--bx-type-label-sm-line-height);
+  }
+
+  .bx-grouped-bar-chart__tip-value {
+    margin-inline-start: auto;
+    padding-inline-start: var(--bx-space-200);
+    font-weight: var(--bx-font-weight-semibold);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .bx-grouped-bar-chart__key {
+    flex: none;
+    inline-size: 0.75em;
+    block-size: 0.75em;
+    border-radius: var(--bx-radius-sm);
+    background: var(--bx-color-dataviz-categorical-1);
+  }
+
+  .bx-grouped-bar-chart__key--s2 { background: var(--bx-color-dataviz-categorical-2); }
+  .bx-grouped-bar-chart__key--s3 { background: var(--bx-color-dataviz-categorical-3); }
+  .bx-grouped-bar-chart__key--s4 { background: var(--bx-color-dataviz-categorical-4); }
+  .bx-grouped-bar-chart__key--s5 { background: var(--bx-color-dataviz-categorical-5); }
+  .bx-grouped-bar-chart__key--s6 { background: var(--bx-color-dataviz-categorical-6); }
+  .bx-grouped-bar-chart__key--s7 { background: var(--bx-color-dataviz-categorical-7); }
+  .bx-grouped-bar-chart__key--s8 { background: var(--bx-color-dataviz-categorical-8); }
+}

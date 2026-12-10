@@ -1,0 +1,81 @@
+// What the sparkline and the percent sparkline share. It is in a file of its own because Stencil reads the settings of a base class only
+// through an import. Renders the css-elements sparkline classes inside the shadow root.
+import { Prop, State } from '@stencil/core';
+import type { VNode } from '@stencil/core';
+import { formatValue, linearScale } from '../../../shared/chart.helpers';
+import { BxSkeletonElement } from '../../../shared/skeleton';
+import { PAD, lastNumber, linePath, numbersOf } from './sparkline.helpers';
+import { endMarks, lineMarks, sparkSvg } from './sparkline.parts';
+import type { SparkValue } from './sparkline.types';
+
+export abstract class BxSparklineBase extends BxSkeletonElement {
+  protected override skeletonKind = 'line' as const;
+
+  /** The data to draw, as a list of rows. */
+  @Prop() data: SparkValue[] = [];
+  /** The accessible name of the item, read by a screen reader. */
+  @Prop() label = '';
+  /** How a value is written: as a number, a percent, or an amount of money. */
+  @Prop() format = 'number';
+  /** The unit written after a value. */
+  @Prop() unit = '';
+  /** The categorical color of the line, from 1 to 8. */
+  @Prop() color = 1;
+  /** Fills the area under the line. */
+  @Prop() area = false;
+  /** Hides the drawing from assistive technology, for a sparkline that sits beside a number that says the same. */
+  @Prop() decorative = false;
+
+  @State() width = 0;
+  @State() height = 0;
+
+  private resizeObserver?: ResizeObserver;
+
+  override connectedCallback(): void {
+    super.connectedCallback();
+    this.resizeObserver = new ResizeObserver(([entry]) => {
+      if (!entry) return;
+      this.width = Math.floor(entry.contentRect.width);
+      this.height = Math.floor(entry.contentRect.height);
+    });
+    this.resizeObserver.observe(this.host);
+  }
+
+  override disconnectedCallback(): void {
+    super.disconnectedCallback();
+    this.resizeObserver?.disconnect();
+  }
+
+  // "Spend, last 30 days: from $1,210 to $1,980, low $1,050, high $2,140"
+  protected get accessibleName(): string {
+    const values = numbersOf(this.data ?? []);
+    if (!values.length) return this.label ? `${this.label}: no data` : 'No data';
+    const f = (v: number): string => formatValue(v, { format: this.format, unit: this.unit });
+    const text = `from ${f(values[0] ?? 0)} to ${f(values.at(-1) ?? 0)}, low ${f(Math.min(...values))}, high ${f(Math.max(...values))}`;
+    return this.label ? `${this.label}: ${text}` : text;
+  }
+
+  // The marks inside the drawing, `w` by `plotH` px, for the values with at least 2 numbers.
+  protected renderMarks(w: number, plotH: number, values: readonly SparkValue[], slot: number): VNode[] {
+    const nums = numbersOf(values);
+    const lo = Math.min(...nums);
+    const hi = Math.max(...nums);
+    const x = linearScale([0, values.length - 1], [PAD, w - PAD]);
+    const y = hi === lo ? (): number => plotH / 2 : linearScale([lo, hi], [plotH - PAD, PAD]);
+    const last = lastNumber(values);
+    return [
+      lineMarks({ d: linePath(values, x, y), area: this.area, slot, lastX: x(last), firstX: x(0), floor: String(plotH - PAD) }),
+      endMarks(x(last), y(values[last] ?? 0), slot),
+    ];
+  }
+
+  renderLoaded(): VNode {
+    const w = this.width;
+    const plotH = this.height;
+    const values = this.data ?? [];
+    const slot = Math.min(8, Math.max(1, this.color));
+    const label = this.accessibleName;
+    if (!w || !plotH || numbersOf(values).length < 2) return sparkSvg({ w, plotH, label, decorative: this.decorative });
+    return sparkSvg({ w, plotH, label, decorative: this.decorative, children: this.renderMarks(w, plotH, values, slot) });
+  }
+}
