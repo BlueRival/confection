@@ -1,0 +1,31 @@
+{
+  "sets": {
+    "fine": { "strokeWidth": 1.5, "lineCap": "round", "lineJoin": "round", "cornerRadius": 1, "dotCap": "round" },
+    "crisp": { "strokeWidth": 1.75, "lineCap": "butt", "lineJoin": "miter", "cornerRadius": 0.5, "dotCap": "square" },
+    "bold": { "strokeWidth": 2.5, "lineCap": "butt", "lineJoin": "bevel", "cornerRadius": 0.5, "dotCap": "square" },
+    "sharp": { "strokeWidth": 2, "lineCap": "butt", "lineJoin": "miter", "cornerRadius": 1, "dotCap": "square" },
+    "soft": { "strokeWidth": 2, "lineCap": "round", "lineJoin": "round", "cornerRadius": 1.5, "dotCap": "round" },
+    "round": { "strokeWidth": 2.25, "lineCap": "round", "lineJoin": "round", "cornerRadius": 3, "dotCap": "round" },
+    "square": { "strokeWidth": 2, "lineCap": "square", "lineJoin": "miter", "cornerRadius": 0, "dotCap": "square" }
+  },
+  "setOfCategory": {
+    "serif-oldstyle": "fine",
+    "serif-transitional": "crisp",
+    "serif-slab": "bold",
+    "sans-grotesque": "sharp",
+    "sans-humanist": "soft",
+    "sans-geometric": "round",
+    "mono": "square"
+  },
+  "tokenDescriptions": {
+    "stroke-width": "Line thickness of every icon, at the standard icon size.",
+    "line-cap": "How the ends of the lines of every icon are shaped.",
+    "line-join": "How the corners where icon lines meet are shaped.",
+    "corner-radius": "Rounding of the corners of rectangles drawn in icons.",
+    "dot-cap": "How the dots in icons are shaped."
+  },
+  "words": {
+    "lineCap": { "round": "round", "butt": "flat", "square": "square" },
+    "lineJoin": { "round": "round", "miter": "pointed", "bevel": "cut" }
+  }
+}

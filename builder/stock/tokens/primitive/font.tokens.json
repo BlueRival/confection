@@ -1,0 +1,222 @@
+{
+  "font": {
+    "family": {
+      "display": {
+        "$type": "fontFamily",
+        "$value": [
+          "Cardo",
+          "Iowan Old Style",
+          "Palatino Linotype",
+          "Georgia",
+          "serif"
+        ],
+        "$description": "Serif font stack, for display type and headlines."
+      },
+      "text": {
+        "$type": "fontFamily",
+        "$value": [
+          "Inter",
+          "Segoe UI",
+          "Roboto",
+          "Helvetica Neue",
+          "system-ui",
+          "sans-serif"
+        ],
+        "$description": "Sans serif font stack, for body text, labels, and interface text."
+      },
+      "mono": {
+        "$type": "fontFamily",
+        "$value": [
+          "Fira Code",
+          "Cascadia Mono",
+          "Consolas",
+          "SF Mono",
+          "monospace"
+        ],
+        "$description": "Monospace font stack, for code and fixed-width data."
+      }
+    },
+    "weight": {
+      "regular": {
+        "$type": "fontWeight",
+        "$value": 400,
+        "$description": "Body text, captions, and code."
+      },
+      "medium": {
+        "$type": "fontWeight",
+        "$value": 500,
+        "$description": "Navigation items, such as tabs and page links."
+      },
+      "semibold": {
+        "$type": "fontWeight",
+        "$value": 600,
+        "$description": "Labels, titles, and headings."
+      },
+      "bold": {
+        "$type": "fontWeight",
+        "$value": 700,
+        "$description": "Display text, key figures, and strong emphasis."
+      },
+      "extrabold": {
+        "$type": "fontWeight",
+        "$value": 800,
+        "$description": "Text that must stand out most."
+      }
+    },
+    "size": {
+      "100": {
+        "$type": "dimension",
+        "$value": {
+          "value": 0.875,
+          "unit": "rem"
+        },
+        "$description": "Small body text, compact labels, and code."
+      },
+      "200": {
+        "$type": "dimension",
+        "$value": {
+          "value": 1,
+          "unit": "rem"
+        },
+        "$description": "Default body text, and large labels such as buttons."
+      },
+      "300": {
+        "$type": "dimension",
+        "$value": {
+          "value": 1.125,
+          "unit": "rem"
+        },
+        "$description": "Introductions and lead paragraphs, and small titles."
+      },
+      "400": {
+        "$type": "dimension",
+        "$value": {
+          "value": 1.25,
+          "unit": "rem"
+        },
+        "$description": "Medium titles, such as card headings."
+      },
+      "500": {
+        "$type": "dimension",
+        "$value": {
+          "value": 1.5,
+          "unit": "rem"
+        },
+        "$description": "Large titles, such as card and dialog titles."
+      },
+      "600": {
+        "$type": "dimension",
+        "$value": {
+          "value": 1.75,
+          "unit": "rem"
+        },
+        "$description": "Subsection headlines."
+      },
+      "700": {
+        "$type": "dimension",
+        "$value": {
+          "value": 2,
+          "unit": "rem"
+        },
+        "$description": "Section titles and medium key figures."
+      },
+      "800": {
+        "$type": "dimension",
+        "$value": {
+          "value": 2.5,
+          "unit": "rem"
+        },
+        "$description": "Page titles."
+      },
+      "900": {
+        "$type": "dimension",
+        "$value": {
+          "value": 3,
+          "unit": "rem"
+        },
+        "$description": "Section heroes and large key figures."
+      },
+      "1000": {
+        "$type": "dimension",
+        "$value": {
+          "value": 3.5,
+          "unit": "rem"
+        },
+        "$description": "Page heroes."
+      },
+      "1100": {
+        "$type": "dimension",
+        "$value": {
+          "value": 4.5,
+          "unit": "rem"
+        },
+        "$description": "Covers and the largest hero sections."
+      },
+      "050": {
+        "$type": "dimension",
+        "$value": {
+          "value": 0.75,
+          "unit": "rem"
+        },
+        "$description": "Fine print, where space is tightest."
+      },
+      "075": {
+        "$type": "dimension",
+        "$value": {
+          "value": 0.8125,
+          "unit": "rem"
+        },
+        "$description": "Captions, tags, badges, and uppercase eyebrow labels."
+      }
+    },
+    "line-height": {
+      "tight": {
+        "$type": "number",
+        "$value": 1.15,
+        "$description": "Display text, headlines, and key figures."
+      },
+      "snug": {
+        "$type": "number",
+        "$value": 1.3,
+        "$description": "Titles, labels, captions, and other short lines of text."
+      },
+      "normal": {
+        "$type": "number",
+        "$value": 1.5,
+        "$description": "Body text and code that run over many lines."
+      }
+    },
+    "letter-spacing": {
+      "tight": {
+        "$type": "number",
+        "$value": -0.01,
+        "$description": "Display type, headlines, and key figures.",
+        "$extensions": {
+          "bx": {
+            "unit": "em"
+          }
+        }
+      },
+      "normal": {
+        "$type": "number",
+        "$value": 0,
+        "$description": "Body text, titles, labels, and code.",
+        "$extensions": {
+          "bx": {
+            "unit": "em"
+          }
+        }
+      },
+      "wide": {
+        "$type": "number",
+        "$value": 0.08,
+        "$description": "Uppercase eyebrow text above a heading.",
+        "$extensions": {
+          "bx": {
+            "unit": "em"
+          }
+        }
+      }
+    }
+  }
+}

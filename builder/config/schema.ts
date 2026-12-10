@@ -1,0 +1,48 @@
+// The config of the library as one zod schema: the one place that states its keys, their types, their allowed values, and their defaults. The type of a
+// config is `Config`, made from this schema. Every section may be left out; a config of `{}` builds the library with the default look.
+import { z } from 'zod';
+import { color } from './color.ts';
+import { choice, pattern, text } from './kinds.ts';
+import { signature } from './signature.ts';
+import { section, whenValid } from './structure.ts';
+import { compat, shape, theme } from './theme.ts';
+import { type } from './type.ts';
+
+/** The look a config gets for each section it leaves out. */
+export const DEFAULT_LOOK = {
+  theme: { default: 'light' },
+  color: { seeds: { from: 'keys', keys: [{ hex: '#2557D6', name: 'blue' }] } },
+  type: { display: { category: 'sans-humanist' }, text: { category: 'sans-humanist' }, mono: { category: 'mono' } },
+} as const;
+
+const keys = {
+  schema: choice([1]).optional(),
+  // The first part of every tag and token name: `<prefix>-button`, `--<prefix>-color-...`.
+  prefix: pattern(/^[a-z]{2,4}$/, '2 to 4 lower case letters').default('bx'),
+  // The brand name, used in the words of the token descriptions.
+  name: text().optional(),
+  theme: theme.default(DEFAULT_LOOK.theme),
+  color: color.default(DEFAULT_LOOK.color),
+  signature: signature.default({}),
+  compat: compat.optional(),
+  type: type.default(DEFAULT_LOOK.type),
+  shape: shape.default({}),
+};
+
+/** A band stop that names a brand color starts with this, then the name. */
+export const BRAND_STOP = 'brand:';
+
+export const configSchema = section(keys, { notAMap: 'the config must be a map of keys' }).superRefine((config, context) => {
+  const brandNames = config.color.brand?.map((entry) => entry.name);
+  config.signature?.band?.stops?.forEach((stop, index) => {
+    const name = typeof stop === 'string' && stop.startsWith(BRAND_STOP) ? stop.slice(BRAND_STOP.length) : undefined;
+    if (name !== undefined && brandNames && !brandNames.includes(name)) {
+      context.addIssue({ code: 'custom', path: ['signature', 'band', 'stops', index], message: `"${name}" is not in color.brand (${brandNames.join(', ')})` });
+    }
+  });
+}, whenValid);
+
+/** A config, after its defaults are filled in. */
+export type Config = z.infer<typeof configSchema>;
+/** A config as a person writes it. */
+export type ConfigInput = z.input<typeof configSchema>;

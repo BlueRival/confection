@@ -1,0 +1,331 @@
+{
+  "note": "Font families. tested is true when a full test run was made with the family. weights lists the weights the css2 address loads. css2 is the family text of the Google Fonts css2 address. fallback is the stack after the family itself. A system entry has system: true and no css2: nothing is downloaded and its fallback is the whole stack.",
+  "categoryWords": {
+    "serif-oldstyle": "Serif",
+    "serif-transitional": "Serif",
+    "serif-slab": "Slab serif",
+    "sans-grotesque": "Sans serif",
+    "sans-humanist": "Sans serif",
+    "sans-geometric": "Sans serif",
+    "mono": "Monospace"
+  },
+  "roleUse": {
+    "display": "display type and headlines",
+    "text": "body text, labels, and interface text",
+    "mono": "code and fixed-width data"
+  },
+  "families": {
+    "Cardo": {
+      "category": "serif-oldstyle",
+      "weights": [
+        400,
+        700
+      ],
+      "italics": true,
+      "license": "OFL-1.1",
+      "css2": "Cardo:ital,wght@0,400;0,700;1,400",
+      "fallback": [
+        "Iowan Old Style",
+        "Palatino Linotype",
+        "Georgia",
+        "serif"
+      ],
+      "tested": true
+    },
+    "Inter": {
+      "category": "sans-grotesque",
+      "weights": [
+        400,
+        500,
+        600,
+        700,
+        800
+      ],
+      "italics": true,
+      "license": "OFL-1.1",
+      "css2": "Inter:ital,opsz,wght@0,14..32,400..800;1,14..32,400..800",
+      "fallback": [
+        "Segoe UI",
+        "Roboto",
+        "Helvetica Neue",
+        "system-ui",
+        "sans-serif"
+      ],
+      "tested": true
+    },
+    "Fira Code": {
+      "category": "mono",
+      "weights": [
+        400,
+        500,
+        600,
+        700
+      ],
+      "italics": false,
+      "license": "OFL-1.1",
+      "css2": "Fira+Code:wght@400..700",
+      "fallback": [
+        "Cascadia Mono",
+        "Consolas",
+        "SF Mono",
+        "monospace"
+      ],
+      "tested": true
+    },
+    "Aleo": {
+      "category": "serif-slab",
+      "weights": [
+        400,
+        500,
+        600,
+        700,
+        800
+      ],
+      "italics": false,
+      "license": "OFL-1.1",
+      "css2": "Aleo:wght@400..800",
+      "fallback": [
+        "Museo Slab",
+        "Rockwell",
+        "Georgia",
+        "serif"
+      ],
+      "tested": true
+    },
+    "Atkinson Hyperlegible Next": {
+      "category": "sans-humanist",
+      "weights": [
+        400,
+        500,
+        600,
+        700,
+        800
+      ],
+      "italics": true,
+      "license": "OFL-1.1",
+      "css2": "Atkinson+Hyperlegible+Next:ital,wght@0,400..800;1,400..800",
+      "fallback": [
+        "Atkinson Hyperlegible",
+        "Trebuchet MS",
+        "Segoe UI",
+        "system-ui",
+        "sans-serif"
+      ],
+      "tested": true
+    },
+    "Atkinson Hyperlegible Mono": {
+      "category": "mono",
+      "weights": [
+        400,
+        500,
+        600,
+        700
+      ],
+      "italics": false,
+      "license": "OFL-1.1",
+      "css2": "Atkinson+Hyperlegible+Mono:wght@400..700",
+      "fallback": [
+        "Cascadia Mono",
+        "Consolas",
+        "SF Mono",
+        "monospace"
+      ],
+      "tested": true
+    },
+    "Manrope": {
+      "category": "sans-geometric",
+      "weights": [
+        400,
+        500,
+        600,
+        700,
+        800
+      ],
+      "italics": false,
+      "license": "OFL-1.1",
+      "css2": "Manrope:wght@400..800",
+      "fallback": [
+        "Avenir Next",
+        "Segoe UI",
+        "Helvetica Neue",
+        "system-ui",
+        "sans-serif"
+      ],
+      "tested": false
+    },
+    "Work Sans": {
+      "category": "sans-grotesque",
+      "weights": [
+        400,
+        500,
+        600,
+        700,
+        800
+      ],
+      "italics": true,
+      "license": "OFL-1.1",
+      "css2": "Work+Sans:ital,wght@0,400..800;1,400..800",
+      "fallback": [
+        "Helvetica Neue",
+        "Arial",
+        "Segoe UI",
+        "system-ui",
+        "sans-serif"
+      ],
+      "tested": false
+    },
+    "Source Serif 4": {
+      "category": "serif-transitional",
+      "weights": [
+        400,
+        500,
+        600,
+        700,
+        800
+      ],
+      "italics": true,
+      "license": "OFL-1.1",
+      "css2": "Source+Serif+4:ital,opsz,wght@0,8..60,400..800;1,8..60,400..800",
+      "fallback": [
+        "Charter",
+        "Iowan Old Style",
+        "Georgia",
+        "serif"
+      ],
+      "tested": false
+    },
+    "JetBrains Mono": {
+      "category": "mono",
+      "weights": [
+        400,
+        500,
+        600,
+        700
+      ],
+      "italics": true,
+      "license": "OFL-1.1",
+      "css2": "JetBrains+Mono:ital,wght@0,400..700;1,400..700",
+      "fallback": [
+        "Cascadia Mono",
+        "SF Mono",
+        "Consolas",
+        "monospace"
+      ],
+      "tested": false
+    },
+    "Montserrat": {
+      "category": "sans-geometric",
+      "weights": [
+        400,
+        500,
+        600,
+        700,
+        800
+      ],
+      "italics": true,
+      "license": "OFL-1.1",
+      "css2": "Montserrat:ital,wght@0,400..800;1,400..800",
+      "fallback": [
+        "Avenir Next",
+        "Segoe UI",
+        "Helvetica Neue",
+        "system-ui",
+        "sans-serif"
+      ],
+      "tested": false
+    },
+    "Poppins": {
+      "category": "sans-geometric",
+      "weights": [
+        400,
+        500,
+        600,
+        700,
+        800
+      ],
+      "italics": true,
+      "license": "OFL-1.1",
+      "css2": "Poppins:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500;1,600;1,700;1,800",
+      "fallback": [
+        "Avenir Next",
+        "Segoe UI",
+        "Helvetica Neue",
+        "system-ui",
+        "sans-serif"
+      ],
+      "tested": false
+    },
+    "DM Sans": {
+      "category": "sans-geometric",
+      "weights": [
+        400,
+        500,
+        600,
+        700,
+        800
+      ],
+      "italics": true,
+      "license": "OFL-1.1",
+      "css2": "DM+Sans:ital,opsz,wght@0,9..40,400..800;1,9..40,400..800",
+      "fallback": [
+        "Avenir Next",
+        "Segoe UI",
+        "Helvetica Neue",
+        "system-ui",
+        "sans-serif"
+      ],
+      "tested": false
+    },
+    "System UI": {
+      "category": "sans-grotesque",
+      "system": true,
+      "weights": [
+        100,
+        200,
+        300,
+        400,
+        500,
+        600,
+        700,
+        800,
+        900
+      ],
+      "italics": true,
+      "license": "none",
+      "fallback": [
+        "system-ui",
+        "-apple-system",
+        "Segoe UI",
+        "Roboto",
+        "Helvetica Neue",
+        "sans-serif"
+      ],
+      "tested": false
+    },
+    "System Mono": {
+      "category": "mono",
+      "system": true,
+      "weights": [
+        100,
+        200,
+        300,
+        400,
+        500,
+        600,
+        700,
+        800,
+        900
+      ],
+      "italics": true,
+      "license": "none",
+      "fallback": [
+        "ui-monospace",
+        "SF Mono",
+        "Menlo",
+        "Consolas",
+        "monospace"
+      ],
+      "tested": false
+    }
+  }
+}

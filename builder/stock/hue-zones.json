@@ -1,0 +1,16 @@
+{
+  "note": "Hue zones by OKLCH hue in degrees. from to to runs upward and wraps past 360. name is the family name of the zone. alt is the name used when the zone name is taken.",
+  "zones": [
+    { "name": "red", "alt": "crimson", "from": 10, "to": 45 },
+    { "name": "orange", "alt": "tangerine", "from": 45, "to": 75 },
+    { "name": "yellow", "alt": "amber", "from": 75, "to": 110 },
+    { "name": "lime", "alt": "chartreuse", "from": 110, "to": 130 },
+    { "name": "green", "alt": "emerald", "from": 130, "to": 170 },
+    { "name": "teal", "alt": "aqua", "from": 170, "to": 200 },
+    { "name": "cyan", "alt": "sky", "from": 200, "to": 240 },
+    { "name": "blue", "alt": "azure", "from": 240, "to": 275 },
+    { "name": "indigo", "alt": "iris", "from": 275, "to": 290 },
+    { "name": "purple", "alt": "violet", "from": 290, "to": 352 },
+    { "name": "pink", "alt": "rose", "from": 352, "to": 10 }
+  ]
+}
