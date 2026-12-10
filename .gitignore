@@ -5,3 +5,4 @@ loader/
 .stencil/
 .build/
 src/generated/
+coverage/
