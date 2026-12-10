@@ -1,0 +1,70 @@
+/* Implements components/chart-card/spec.md, spec version 0.1.0. */
+@layer bx.elements {
+  /* The card is a container, so the header and the chart respond to the card width. */
+  .bx-chart-card {
+    container-type: inline-size;
+    overflow: visible;
+    block-size: 100%;
+  }
+
+  .bx-chart-card__header {
+    display: flex;
+    flex-direction: row;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--bx-space-100) var(--bx-space-200);
+  }
+
+  .bx-chart-card__heading {
+    display: flex;
+    flex: 1 1 50%;
+    flex-direction: column;
+    gap: var(--bx-space-050);
+    min-inline-size: 0;
+  }
+
+  .bx-chart-card__actions {
+    flex: none;
+    margin-inline-start: auto;
+  }
+
+  .bx-chart-card__takeaway {
+    margin: 0;
+    max-inline-size: 60ch;
+    color: var(--bx-color-text-secondary);
+    font-family: var(--bx-type-body-md-font-family);
+    font-weight: var(--bx-type-body-md-font-weight);
+    font-size: var(--bx-type-body-md-font-size);
+    line-height: var(--bx-type-body-md-line-height);
+    text-wrap: pretty;
+  }
+
+  .bx-chart-card__legend {
+    min-inline-size: 0;
+  }
+
+  .bx-chart-card__chart {
+    min-inline-size: 0;
+  }
+
+  /* The card is as tall as the tallest card of its row, and the last line stays at the bottom of the card. */
+  .bx-chart-card__freshness {
+    margin: 0;
+    margin-block-start: auto;
+  }
+
+  /* A stand-in for the chart in markup that has no chart element. */
+  .bx-chart-card__placeholder {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 3 / 1;
+    min-block-size: calc(var(--bx-space-400) * 6);
+    background: var(--bx-color-background-surface-sunken);
+    border-radius: var(--bx-radius-md);
+    color: var(--bx-color-text-secondary);
+    font-family: var(--bx-type-label-md-font-family);
+    font-size: var(--bx-type-label-md-font-size);
+  }
+}

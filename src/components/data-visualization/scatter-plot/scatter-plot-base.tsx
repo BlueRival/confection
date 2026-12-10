@@ -117,9 +117,11 @@ export abstract class BxScatterPlotBase extends BxChart {
     const groups = this.groupList;
     if (groups.length < 2 && !key) return null;
     if (this.interactiveLegend && groups.length > 1) {
+      // The list of hidden groups goes in by spread: the typing of a tag takes `hidden` as the boolean of every HTML element.
+      const hiddenGroups: Record<string, unknown> = { hidden: this.hidden };
       return (
         <div class="bx-scatter-plot__legend" part="legend">
-          <bx-interactive-legend label={`${this.groupLabel}s`} items={legendItemsOf(groups)} hidden={this.hidden} onBx-series-toggle={this.onToggleGroup}></bx-interactive-legend>
+          <bx-interactive-legend label={`${this.groupLabel}s`} items={legendItemsOf(groups)} {...hiddenGroups} onBx-series-toggle={this.onToggleGroup}></bx-interactive-legend>
           {key}
         </div>
       );
