@@ -10,6 +10,7 @@ import { registryOf } from './lib/engines/registry.ts';
 import { STOCK_FOLDER } from './pipeline/stock-folder.ts';
 import { parseTokenRoles, tokenOf } from './pipeline/token-roles.ts';
 import { removeInside } from './pipeline/remove-tree.ts';
+import { transform } from 'esbuild';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 // The token files of the last build, which Style Dictionary reads. Not part of the library.
@@ -44,7 +45,8 @@ async function main(): Promise<void> {
   const tokenFiles = writeAll(WORK, tokens.files).filter((file) => file.endsWith('.tokens.json'));
   const outputs = await buildTokens(tokenFiles, { prefix: config.prefix, space: tokenOf(tokenRoles, 'tokens.space') });
   removeInside(ROOT, GENERATED);
-  writeAll(GENERATED, new Map([['tokens.css', outputs.css], ['custom-media.css', outputs.customMedia], ['tokens.mjs', outputs.mjs], ['tokens.d.ts', outputs.dts]]));
+  const css = (await transform(outputs.css, { loader: 'css', minify: true })).code;
+  writeAll(GENERATED, new Map([['tokens.css', css], ['custom-media.css', outputs.customMedia], ['tokens.mjs', outputs.mjs], ['tokens.d.ts', outputs.dts]]));
   for (const line of tokens.report) console.log(line);
 }
 
