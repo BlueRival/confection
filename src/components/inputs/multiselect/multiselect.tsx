@@ -38,7 +38,7 @@ const DEFAULTS = { values: [] as string[] };
   styleUrls: [
     '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../form-field/form-field.css',
     '../../feedback/inline-validation-message/inline-validation-message.css', '../text-input/text-input.css',
-    '../combobox/combobox.css', 'multiselect.css',
+    '../combobox/combobox.css', 'multiselect.css', 'multiselect.host.css',
   ],
   shadow: { delegatesFocus: true },
   formAssociated: true,

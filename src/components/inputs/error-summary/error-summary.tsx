@@ -15,7 +15,7 @@ import { Icon } from '../../../shared/icon';
  */
 @Component({
   tag: 'bx-error-summary',
-  styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'error-summary.css'],
+  styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'error-summary.css', 'error-summary.host.css'],
   shadow: true,
 })
 export class BxErrorSummary {

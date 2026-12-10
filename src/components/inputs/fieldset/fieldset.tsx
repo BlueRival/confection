@@ -29,7 +29,7 @@ const isDisableable = (element: Element): element is Disableable => 'disabled' i
   tag: 'bx-fieldset',
   styleUrls: [
     '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'fieldset.css',
-    '../../feedback/inline-validation-message/inline-validation-message.css',
+    '../../feedback/inline-validation-message/inline-validation-message.css', 'fieldset.host.css',
   ],
   shadow: true,
 })

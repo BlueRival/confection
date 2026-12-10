@@ -1,11 +1,3 @@
-:host {
-  display: block;
-}
-
-:host(:not([has-errors])) {
-  display: none;
-}
-
 /* Implements components/error-summary/spec.md, spec version 0.1.0. */
 @layer bx.elements {
   .bx-error-summary {

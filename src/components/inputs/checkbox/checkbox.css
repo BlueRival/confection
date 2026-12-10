@@ -1,7 +1,3 @@
-:host {
-  display: block;
-}
-
 /* Implements components/checkbox/spec.md, spec version 0.1.0. */
 @layer bx.elements {
   /* Markup order: input, box, check icon, minus icon, label, hint. The input is invisible and covers the whole row,

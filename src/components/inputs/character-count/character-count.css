@@ -1,7 +1,3 @@
-:host {
-  display: block;
-}
-
 /* Implements components/character-count/spec.md, spec version 0.1.0. The text matches the textarea count. */
 @layer bx.elements {
   .bx-character-count {

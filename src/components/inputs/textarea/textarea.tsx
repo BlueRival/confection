@@ -21,7 +21,7 @@ const ANNOUNCE_DELAY = 1000;
   tag: 'bx-textarea',
   styleUrls: [
     '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../form-field/form-field.css',
-    '../../feedback/inline-validation-message/inline-validation-message.css', 'textarea.css',
+    '../../feedback/inline-validation-message/inline-validation-message.css', 'textarea.css', 'textarea.host.css',
   ],
   shadow: { delegatesFocus: true },
   formAssociated: true,

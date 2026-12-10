@@ -20,7 +20,7 @@ import { Icon } from '../../../shared/icon';
   tag: 'bx-checkbox',
   styleUrls: [
     '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../form-field/form-field.css',
-    '../../feedback/inline-validation-message/inline-validation-message.css', 'checkbox.css',
+    '../../feedback/inline-validation-message/inline-validation-message.css', 'checkbox.css', 'checkbox.host.css',
   ],
   shadow: { delegatesFocus: true },
   formAssociated: true,

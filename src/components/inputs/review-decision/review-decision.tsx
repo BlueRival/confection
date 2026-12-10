@@ -48,7 +48,7 @@ const RESULTS: Record<string, ResultLook> = {
     '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css',
     '../../layout-primitives/stack/stack.css', '../../layout-primitives/cluster/cluster.css',
     '../../text-styles/section-heading/section-heading.css', '../../status/status-pill/status-pill.css',
-    '../../actions/link/link.css', '../../media/icon/icon.css', 'review-decision.css',
+    '../../actions/link/link.css', '../../media/icon/icon.css', 'review-decision.css', 'review-decision.host.css',
   ],
   shadow: true,
 })

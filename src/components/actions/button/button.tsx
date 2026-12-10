@@ -15,7 +15,7 @@ export type ButtonType = 'button' | 'submit' | 'reset';
  */
 @Component({
   tag: 'bx-button',
-  styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'button.css'],
+  styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'button.css', 'button.host.css'],
   shadow: { delegatesFocus: true },
   formAssociated: true,
 })

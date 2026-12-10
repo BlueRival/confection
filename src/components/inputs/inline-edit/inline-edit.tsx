@@ -39,7 +39,7 @@ const ready = async (element: Element): Promise<void> => {
  */
 @Component({
   tag: 'bx-inline-edit',
-  styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../../text-styles/page-title/page-title.css', 'inline-edit.css'],
+  styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../../text-styles/page-title/page-title.css', 'inline-edit.css', 'inline-edit.host.css'],
   shadow: true,
 })
 export class BxInlineEdit {

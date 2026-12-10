@@ -16,7 +16,7 @@ const ANNOUNCE_DELAY = 1000;
  */
 @Component({
   tag: 'bx-character-count',
-  styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'character-count.css'],
+  styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'character-count.css', 'character-count.host.css'],
   shadow: true,
 })
 export class BxCharacterCount {

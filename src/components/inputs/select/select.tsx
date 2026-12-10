@@ -40,7 +40,7 @@ const toPixels = (text: string): number => {
   tag: 'bx-select',
   styleUrls: [
     '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../form-field/form-field.css',
-    '../../feedback/inline-validation-message/inline-validation-message.css', 'select.css',
+    '../../feedback/inline-validation-message/inline-validation-message.css', 'select.css', 'select.host.css',
   ],
   shadow: { delegatesFocus: true },
   formAssociated: true,

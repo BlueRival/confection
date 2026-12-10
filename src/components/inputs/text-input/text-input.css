@@ -1,7 +1,3 @@
-:host {
-  display: block;
-}
-
 /* Implements components/text-input/spec.md, spec version 0.1.0. */
 @layer bx.elements {
   .bx-text-input {

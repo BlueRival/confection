@@ -32,7 +32,7 @@ export interface RadioOption {
   tag: 'bx-radio-group',
   styleUrls: [
     '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../form-field/form-field.css',
-    '../../feedback/inline-validation-message/inline-validation-message.css', 'radio-group.css',
+    '../../feedback/inline-validation-message/inline-validation-message.css', 'radio-group.css', 'radio-group.host.css',
   ],
   shadow: { delegatesFocus: true },
   formAssociated: true,

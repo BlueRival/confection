@@ -1,7 +1,3 @@
-:host {
-  display: block;
-}
-
 /* Implements components/search-input/spec.md, spec version 0.1.0. The input uses the text input classes and the clear
    button uses the button classes. */
 @layer bx.elements {

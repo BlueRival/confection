@@ -1,7 +1,3 @@
-:host {
-  display: block;
-}
-
 /* Implements components/switch/spec.md, spec version 0.1.0. */
 @layer bx.elements {
   /* Markup order: input, label, hint, state text, track, thumb, icon. The input is invisible and covers the whole

@@ -1,7 +1,3 @@
-:host {
-  display: block;
-}
-
 /* Implements components/multiselect/spec.md, spec version 0.1.0. The list is the combobox list; this file styles the
    field that holds the tags, and the tags. */
 @layer bx.elements {

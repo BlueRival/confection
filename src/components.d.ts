@@ -7,15 +7,19 @@
 import { HTMLStencilElement, JSXBase } from "@stencil/core/internal";
 import { ButtonSize, ButtonType, ButtonVariant } from "./components/actions/button/button";
 import { IconName } from "./shared/icon-paths";
+import { DateDisabled } from "./components/inputs/calendar/calendar.types";
 import { CheckboxGroupOption } from "./components/inputs/checkbox-group/checkbox-group.types";
 import { ComboEntry, ComboFilter } from "./components/inputs/combobox/combobox.types";
+import { AppliedFilter } from "./components/inputs/filtering-and-search/filtering-and-search.types";
 import { RadioOption } from "./components/inputs/radio-group/radio-group";
 import { ReviewCheck } from "./components/inputs/review-decision/review-decision.types";
 import { SelectItem } from "./components/inputs/select/select.types";
 export { ButtonSize, ButtonType, ButtonVariant } from "./components/actions/button/button";
 export { IconName } from "./shared/icon-paths";
+export { DateDisabled } from "./components/inputs/calendar/calendar.types";
 export { CheckboxGroupOption } from "./components/inputs/checkbox-group/checkbox-group.types";
 export { ComboEntry, ComboFilter } from "./components/inputs/combobox/combobox.types";
+export { AppliedFilter } from "./components/inputs/filtering-and-search/filtering-and-search.types";
 export { RadioOption } from "./components/inputs/radio-group/radio-group";
 export { ReviewCheck } from "./components/inputs/review-decision/review-decision.types";
 export { SelectItem } from "./components/inputs/select/select.types";
@@ -82,6 +86,85 @@ export namespace Components {
           * @default 'primary'
          */
         "variant": ButtonVariant;
+    }
+    /**
+     * A month grid for choosing one date or a range of dates. Follows the Date Picker Dialog pattern of the WAI-ARIA
+     * Authoring Practices: the grid is a `role="grid"` with one tab stop, and the arrow keys move by day.
+     * `value` holds the chosen date in single mode. `start` and `end` hold the range when `range` is set. Dates are ISO
+     * strings such as `2026-10-30`. `isDateDisabled` is a function that takes an ISO date and returns true when the date
+     * cannot be chosen.
+     * @fires bx-select - When the user chooses a date. `detail.value` in single mode. `detail.start` and `detail.end` in
+     * range mode, where `end` is empty after the first click of a range.
+     */
+    interface BxCalendar {
+        /**
+          * The last date of the range in range mode, as an ISO date. It is empty after the first click of a range.
+          * @default ''
+         */
+        "end": string;
+        /**
+          * Moves keyboard focus into the grid, onto the date in the Tab order.
+         */
+        "focusDate": () => Promise<void>;
+        /**
+          * A function that says whether a date cannot be chosen.
+          * @default null
+         */
+        "isDateDisabled": DateDisabled | null;
+        /**
+          * The latest date that can be chosen, as an ISO date.
+          * @default ''
+         */
+        "max": string;
+        /**
+          * The earliest date that can be chosen, as an ISO date.
+          * @default ''
+         */
+        "min": string;
+        /**
+          * How many months show side by side, from 1 to 3.
+          * @default 1
+         */
+        "months": number;
+        /**
+          * Draws the calendar without its own border and padding, for use inside a popup.
+          * @default false
+         */
+        "plain": boolean;
+        /**
+          * Chooses a range of dates in place of one date.
+          * @default false
+         */
+        "range": boolean;
+        /**
+          * Shows the month of a date and makes it the date in the Tab order, without moving focus.
+         */
+        "reveal": (date?: string) => Promise<void>;
+        /**
+          * The first date of the range in range mode, as an ISO date.
+          * @default ''
+         */
+        "start": string;
+        /**
+          * The time zone that decides which day is today, as an IANA name.
+          * @default ''
+         */
+        "timeZone": string;
+        /**
+          * The date treated as today, as year-month-day. The default is the current date.
+          * @default ''
+         */
+        "today": string;
+        /**
+          * The chosen date in single mode, as an ISO date such as 2026-10-30.
+          * @default ''
+         */
+        "value": string;
+        /**
+          * The first month shown, as year-month. The default is the month of the chosen date.
+          * @default ''
+         */
+        "view": string;
     }
     /**
      * The remaining characters under a field. It counts the field it names with `for`, or the field it wraps. The limit
@@ -408,6 +491,250 @@ export namespace Components {
         "value": string;
     }
     /**
+     * A text field for a date typed as MM/DD/YYYY, with a button that opens a calendar. Typing is always allowed and
+     * checked. The control submits an ISO date, such as `2026-10-30`. Follows the Date Picker Dialog pattern of the
+     * WAI-ARIA Authoring Practices.
+     * `isDateDisabled` is a function that takes an ISO date and returns true when the date cannot be chosen.
+     * @fires input - When the user types, or chooses a date in the calendar.
+     * @fires change - When the user commits a date, by leaving the field or by choosing a date in the calendar.
+     */
+    interface BxDatePicker {
+        /**
+          * Closes the calendar. With `restoreFocus`, focus returns to the button that opened it.
+         */
+        "close": (options?: { restoreFocus?: boolean; }) => Promise<void>;
+        /**
+          * Blocks the field.
+          * @default false
+         */
+        "disabled": boolean;
+        /**
+          * States the problem and the fix. Makes the field invalid.
+          * @default ''
+         */
+        "error": string;
+        /**
+          * An example of a valid date, shown as a hint.
+          * @default '07/01/2026'
+         */
+        "example": string;
+        /**
+          * Makes the field fill the width of its container.
+          * @default false
+         */
+        "fullWidth": boolean;
+        /**
+          * Hides the label visually. It stays available to screen readers.
+          * @default false
+         */
+        "hideLabel": boolean;
+        /**
+          * Help text under the label.
+          * @default ''
+         */
+        "hint": string;
+        /**
+          * A function that says whether a date cannot be chosen.
+          * @default null
+         */
+        "isDateDisabled": DateDisabled | null;
+        /**
+          * The text of the label.
+          * @default ''
+         */
+        "label": string;
+        /**
+          * The latest date that can be chosen, as an ISO date such as 2026-10-30.
+          * @default ''
+         */
+        "max": string;
+        /**
+          * The earliest date that can be chosen, as an ISO date such as 2026-10-30.
+          * @default ''
+         */
+        "min": string;
+        /**
+          * The name the value is sent under with a form.
+          * @default ''
+         */
+        "name": string;
+        /**
+          * Whether the item is open.
+          * @default false
+         */
+        "open": boolean;
+        /**
+          * Adds "(optional)" to the label.
+          * @default false
+         */
+        "optional": boolean;
+        /**
+          * Marks the field as one that must be answered.
+          * @default false
+         */
+        "required": boolean;
+        /**
+          * Opens the calendar and moves focus into it, unless the field is disabled or the calendar is open.
+         */
+        "show": () => Promise<void>;
+        /**
+          * The time zone that decides which day is today, as an IANA name.
+          * @default ''
+         */
+        "timeZone": string;
+        /**
+          * The date treated as today, as year-month-day. The default is the current date.
+          * @default ''
+         */
+        "today": string;
+        /**
+          * The current value, sent with the form under the name.
+          * @default ''
+         */
+        "value": string;
+    }
+    /**
+     * Two date fields, Start and End, and one calendar that shows 2 months and highlights the range. Typing is always
+     * allowed and checked. The control submits 2 ISO dates under the names `<name>-start` and `<name>-end`, or under
+     * `start-name` and `end-name` when those are set. The end is never before the start.
+     * @fires input - When the user types, or chooses a date in the calendar.
+     * @fires change - When the user commits a start or an end date, by leaving a field or by choosing dates in the calendar.
+     */
+    interface BxDateRangePicker {
+        /**
+          * Closes the calendar. With `restoreFocus`, focus returns to the button that opened it.
+         */
+        "close": (options?: { restoreFocus?: boolean; }) => Promise<void>;
+        /**
+          * Blocks the field.
+          * @default false
+         */
+        "disabled": boolean;
+        /**
+          * The last date of the range, as an ISO date such as 2026-10-30.
+          * @default ''
+         */
+        "end": string;
+        /**
+          * The label of the end date field.
+          * @default 'End date'
+         */
+        "endLabel": string;
+        /**
+          * The name the end date is sent under with a form.
+          * @default ''
+         */
+        "endName": string;
+        /**
+          * States the problem and the fix. Makes the field invalid.
+          * @default ''
+         */
+        "error": string;
+        /**
+          * An example of a valid date, shown as a hint.
+          * @default '07/01/2026'
+         */
+        "example": string;
+        /**
+          * Hides the label visually. It stays available to screen readers.
+          * @default false
+         */
+        "hideLabel": boolean;
+        /**
+          * Help text under the label.
+          * @default ''
+         */
+        "hint": string;
+        /**
+          * A function that says whether a date cannot be chosen.
+          * @default null
+         */
+        "isDateDisabled": DateDisabled | null;
+        /**
+          * The text of the label.
+          * @default ''
+         */
+        "label": string;
+        /**
+          * The latest date that can be chosen, as an ISO date such as 2026-10-30.
+          * @default ''
+         */
+        "max": string;
+        /**
+          * The most days the range may span, both ends counted. 0 means no limit.
+          * @default 0
+         */
+        "maxDays": number;
+        /**
+          * The error shown when a typed date is after the latest date allowed.
+          * @default ''
+         */
+        "maxMessage": string;
+        /**
+          * The earliest date that can be chosen, as an ISO date such as 2026-10-30.
+          * @default ''
+         */
+        "min": string;
+        /**
+          * The name the value is sent under with a form.
+          * @default ''
+         */
+        "name": string;
+        /**
+          * Whether the item is open.
+          * @default false
+         */
+        "open": boolean;
+        /**
+          * Adds "(optional)" to the label.
+          * @default false
+         */
+        "optional": boolean;
+        /**
+          * Marks the field as one that must be answered.
+          * @default false
+         */
+        "required": boolean;
+        /**
+          * Opens the calendar from the Start or the End field and moves focus into it.
+         */
+        "show": (which?: Which) => Promise<void>;
+        /**
+          * The first date of the range, as an ISO date such as 2026-10-30.
+          * @default ''
+         */
+        "start": string;
+        /**
+          * The label of the start date field.
+          * @default 'Start date'
+         */
+        "startLabel": string;
+        /**
+          * The name the start date is sent under with a form.
+          * @default ''
+         */
+        "startName": string;
+        /**
+          * The time zone that decides which day is today, as an IANA name.
+          * @default ''
+         */
+        "timeZone": string;
+        /**
+          * The date treated as today, as year-month-day. The default is the current date.
+          * @default ''
+         */
+        "today": string;
+        /**
+          * Shows the problems now, and moves focus to the first field with one. Returns true when the range is acceptable.
+         */
+        "validate": (options?: { focus?: boolean; }) => Promise<boolean>;
+        /**
+          * Not used by the range picker, which keeps its dates in `start` and `end`.
+          * @default ''
+         */
+        "value": string;
+    }
+    /**
      * A box at the top of a form that lists every error, each as a link to its field. It takes focus when errors
      * appear, so a screen reader reads the problem first.
      * @fires bx-select-error - When the user activates an error link. Cancelable. Detail: `{ href, message }`. Cancel it to
@@ -466,6 +793,82 @@ export namespace Components {
         "size": string;
     }
     /**
+     * A control that attaches one or more files. A drop zone holds the native file button. Each chosen file is listed with
+     * its size, a Remove button, and an error when its type or size is not accepted. Only files with no error submit.
+     * @fires change - When a file is added or removed.
+     */
+    interface BxFileUpload {
+        /**
+          * The accepted file types, as a comma-separated list of extensions such as .pdf and types such as image/png.
+          * @default ''
+         */
+        "accept": string;
+        /**
+          * Adds files, as if the user had chosen or dropped them. A single-file control keeps the newest file.
+         */
+        "addFiles": (incoming: File[]) => Promise<void>;
+        /**
+          * Blocks the field.
+          * @default false
+         */
+        "disabled": boolean;
+        /**
+          * States the problem and the fix. Makes the field invalid.
+          * @default ''
+         */
+        "error": string;
+        /**
+          * The files with no error, in the order they were added. The control sets it; read it, do not set it.
+          * @default []
+         */
+        "files": File[];
+        /**
+          * Hides the label visually. It stays available to screen readers.
+          * @default false
+         */
+        "hideLabel": boolean;
+        /**
+          * Help text under the label.
+          * @default ''
+         */
+        "hint": string;
+        /**
+          * The text of the label.
+          * @default ''
+         */
+        "label": string;
+        /**
+          * The size limit of one file, in megabytes. 0 means no limit.
+          * @default 0
+         */
+        "maxSize": number;
+        /**
+          * Lets the user choose more than one file.
+          * @default false
+         */
+        "multiple": boolean;
+        /**
+          * The name the value is sent under with a form.
+          * @default ''
+         */
+        "name": string;
+        /**
+          * Adds "(optional)" to the label.
+          * @default false
+         */
+        "optional": boolean;
+        /**
+          * Marks the field as one that must be answered.
+          * @default false
+         */
+        "required": boolean;
+        /**
+          * The current value, sent with the form under the name.
+          * @default ''
+         */
+        "value": string;
+    }
+    /**
      * The row of filter controls above a data list. The controls go in the default slot and the search field in the
      * `search` slot. The bar shows each active filter as a removable tag, a "Clear all" button, and the result count. In a
      * narrow container the filters move into a drawer behind a "Filters" button.
@@ -495,6 +898,58 @@ export namespace Components {
           * The number of results there are without a filter.
          */
         "total"?: number;
+    }
+    /**
+     * Filtering and search narrows a list. It draws the search field, the Filters button and panel, the applied filter
+     * tags, Clear all, and the result count. The page keeps the data: it filters the records, sets `applied` and
+     * `count-text`, and puts the results (a table or a list) between the tags.
+     * The controls of the filters, usually `bx-select`, go in the `filters` slot. On a narrow container they sit in a
+     * panel that the Filters button opens. On a wide container they sit in the bar. A tag with the key `q` stands for the
+     * search. The Filters button counts every tag, the search tag too.
+     * @fires bx-search-change - On each change of the search text. `detail.value` is the text.
+     * @fires bx-filter-remove - When the user removes an applied tag. `detail.key` is the key of the tag.
+     * @fires bx-clear-all - When the user chooses Clear all.
+     */
+    interface BxFilteringAndSearch {
+        /**
+          * The filters in use, each with a key and a label.
+          * @default []
+         */
+        "applied": AppliedFilter[];
+        /**
+          * The text that states how many results there are.
+          * @default ''
+         */
+        "countText": string;
+        /**
+          * The text of the button that closes the filters on a narrow page.
+          * @default 'Close filters'
+         */
+        "doneLabel": string;
+        /**
+          * Moves focus to the search field.
+         */
+        "focusSearch": () => Promise<void>;
+        /**
+          * Whether the filters panel is open.
+          * @default false
+         */
+        "open": boolean;
+        /**
+          * The search text.
+          * @default ''
+         */
+        "q": string;
+        /**
+          * The label of the search field.
+          * @default 'Search'
+         */
+        "searchLabel": string;
+        /**
+          * Text shown in the empty search field.
+          * @default ''
+         */
+        "searchPlaceholder": string;
     }
     /**
      * A form field joins a label, a hint, an error message, and one native control into one unit. The control is the
@@ -1614,6 +2069,21 @@ declare global {
         new (): HTMLBxButtonElement;
     };
     /**
+     * A month grid for choosing one date or a range of dates. Follows the Date Picker Dialog pattern of the WAI-ARIA
+     * Authoring Practices: the grid is a `role="grid"` with one tab stop, and the arrow keys move by day.
+     * `value` holds the chosen date in single mode. `start` and `end` hold the range when `range` is set. Dates are ISO
+     * strings such as `2026-10-30`. `isDateDisabled` is a function that takes an ISO date and returns true when the date
+     * cannot be chosen.
+     * @fires bx-select - When the user chooses a date. `detail.value` in single mode. `detail.start` and `detail.end` in
+     * range mode, where `end` is empty after the first click of a range.
+     */
+    interface HTMLBxCalendarElement extends Components.BxCalendar, HTMLStencilElement {
+    }
+    var HTMLBxCalendarElement: {
+        prototype: HTMLBxCalendarElement;
+        new (): HTMLBxCalendarElement;
+    };
+    /**
      * The remaining characters under a field. It counts the field it names with `for`, or the field it wraps. The limit
      * is the `limit` attribute, or else the `maxlength` of the field.
      */
@@ -1680,6 +2150,33 @@ declare global {
         new (): HTMLBxDateInputElement;
     };
     /**
+     * A text field for a date typed as MM/DD/YYYY, with a button that opens a calendar. Typing is always allowed and
+     * checked. The control submits an ISO date, such as `2026-10-30`. Follows the Date Picker Dialog pattern of the
+     * WAI-ARIA Authoring Practices.
+     * `isDateDisabled` is a function that takes an ISO date and returns true when the date cannot be chosen.
+     * @fires input - When the user types, or chooses a date in the calendar.
+     * @fires change - When the user commits a date, by leaving the field or by choosing a date in the calendar.
+     */
+    interface HTMLBxDatePickerElement extends Components.BxDatePicker, HTMLStencilElement {
+    }
+    var HTMLBxDatePickerElement: {
+        prototype: HTMLBxDatePickerElement;
+        new (): HTMLBxDatePickerElement;
+    };
+    /**
+     * Two date fields, Start and End, and one calendar that shows 2 months and highlights the range. Typing is always
+     * allowed and checked. The control submits 2 ISO dates under the names `<name>-start` and `<name>-end`, or under
+     * `start-name` and `end-name` when those are set. The end is never before the start.
+     * @fires input - When the user types, or chooses a date in the calendar.
+     * @fires change - When the user commits a start or an end date, by leaving a field or by choosing dates in the calendar.
+     */
+    interface HTMLBxDateRangePickerElement extends Components.BxDateRangePicker, HTMLStencilElement {
+    }
+    var HTMLBxDateRangePickerElement: {
+        prototype: HTMLBxDateRangePickerElement;
+        new (): HTMLBxDateRangePickerElement;
+    };
+    /**
      * A box at the top of a form that lists every error, each as a link to its field. It takes focus when errors
      * appear, so a screen reader reads the problem first.
      * @fires bx-select-error - When the user activates an error link. Cancelable. Detail: `{ href, message }`. Cancel it to
@@ -1705,6 +2202,17 @@ declare global {
         new (): HTMLBxFieldsetElement;
     };
     /**
+     * A control that attaches one or more files. A drop zone holds the native file button. Each chosen file is listed with
+     * its size, a Remove button, and an error when its type or size is not accepted. Only files with no error submit.
+     * @fires change - When a file is added or removed.
+     */
+    interface HTMLBxFileUploadElement extends Components.BxFileUpload, HTMLStencilElement {
+    }
+    var HTMLBxFileUploadElement: {
+        prototype: HTMLBxFileUploadElement;
+        new (): HTMLBxFileUploadElement;
+    };
+    /**
      * The row of filter controls above a data list. The controls go in the default slot and the search field in the
      * `search` slot. The bar shows each active filter as a removable tag, a "Clear all" button, and the result count. In a
      * narrow container the filters move into a drawer behind a "Filters" button.
@@ -1720,6 +2228,23 @@ declare global {
     var HTMLBxFilterBarElement: {
         prototype: HTMLBxFilterBarElement;
         new (): HTMLBxFilterBarElement;
+    };
+    /**
+     * Filtering and search narrows a list. It draws the search field, the Filters button and panel, the applied filter
+     * tags, Clear all, and the result count. The page keeps the data: it filters the records, sets `applied` and
+     * `count-text`, and puts the results (a table or a list) between the tags.
+     * The controls of the filters, usually `bx-select`, go in the `filters` slot. On a narrow container they sit in a
+     * panel that the Filters button opens. On a wide container they sit in the bar. A tag with the key `q` stands for the
+     * search. The Filters button counts every tag, the search tag too.
+     * @fires bx-search-change - On each change of the search text. `detail.value` is the text.
+     * @fires bx-filter-remove - When the user removes an applied tag. `detail.key` is the key of the tag.
+     * @fires bx-clear-all - When the user chooses Clear all.
+     */
+    interface HTMLBxFilteringAndSearchElement extends Components.BxFilteringAndSearch, HTMLStencilElement {
+    }
+    var HTMLBxFilteringAndSearchElement: {
+        prototype: HTMLBxFilteringAndSearchElement;
+        new (): HTMLBxFilteringAndSearchElement;
     };
     /**
      * A form field joins a label, a hint, an error message, and one native control into one unit. The control is the
@@ -1899,14 +2424,19 @@ declare global {
     };
     interface HTMLElementTagNameMap {
         "bx-button": HTMLBxButtonElement;
+        "bx-calendar": HTMLBxCalendarElement;
         "bx-character-count": HTMLBxCharacterCountElement;
         "bx-checkbox": HTMLBxCheckboxElement;
         "bx-checkbox-group": HTMLBxCheckboxGroupElement;
         "bx-combobox": HTMLBxComboboxElement;
         "bx-date-input": HTMLBxDateInputElement;
+        "bx-date-picker": HTMLBxDatePickerElement;
+        "bx-date-range-picker": HTMLBxDateRangePickerElement;
         "bx-error-summary": HTMLBxErrorSummaryElement;
         "bx-fieldset": HTMLBxFieldsetElement;
+        "bx-file-upload": HTMLBxFileUploadElement;
         "bx-filter-bar": HTMLBxFilterBarElement;
+        "bx-filtering-and-search": HTMLBxFilteringAndSearchElement;
         "bx-form-field": HTMLBxFormFieldElement;
         "bx-inline-edit": HTMLBxInlineEditElement;
         "bx-multiselect": HTMLBxMultiselectElement;
@@ -1990,6 +2520,77 @@ declare namespace LocalJSX {
           * @default 'primary'
          */
         "variant"?: ButtonVariant;
+    }
+    /**
+     * A month grid for choosing one date or a range of dates. Follows the Date Picker Dialog pattern of the WAI-ARIA
+     * Authoring Practices: the grid is a `role="grid"` with one tab stop, and the arrow keys move by day.
+     * `value` holds the chosen date in single mode. `start` and `end` hold the range when `range` is set. Dates are ISO
+     * strings such as `2026-10-30`. `isDateDisabled` is a function that takes an ISO date and returns true when the date
+     * cannot be chosen.
+     * @fires bx-select - When the user chooses a date. `detail.value` in single mode. `detail.start` and `detail.end` in
+     * range mode, where `end` is empty after the first click of a range.
+     */
+    interface BxCalendar {
+        /**
+          * The last date of the range in range mode, as an ISO date. It is empty after the first click of a range.
+          * @default ''
+         */
+        "end"?: string;
+        /**
+          * A function that says whether a date cannot be chosen.
+          * @default null
+         */
+        "isDateDisabled"?: DateDisabled | null;
+        /**
+          * The latest date that can be chosen, as an ISO date.
+          * @default ''
+         */
+        "max"?: string;
+        /**
+          * The earliest date that can be chosen, as an ISO date.
+          * @default ''
+         */
+        "min"?: string;
+        /**
+          * How many months show side by side, from 1 to 3.
+          * @default 1
+         */
+        "months"?: number;
+        /**
+          * Draws the calendar without its own border and padding, for use inside a popup.
+          * @default false
+         */
+        "plain"?: boolean;
+        /**
+          * Chooses a range of dates in place of one date.
+          * @default false
+         */
+        "range"?: boolean;
+        /**
+          * The first date of the range in range mode, as an ISO date.
+          * @default ''
+         */
+        "start"?: string;
+        /**
+          * The time zone that decides which day is today, as an IANA name.
+          * @default ''
+         */
+        "timeZone"?: string;
+        /**
+          * The date treated as today, as year-month-day. The default is the current date.
+          * @default ''
+         */
+        "today"?: string;
+        /**
+          * The chosen date in single mode, as an ISO date such as 2026-10-30.
+          * @default ''
+         */
+        "value"?: string;
+        /**
+          * The first month shown, as year-month. The default is the month of the chosen date.
+          * @default ''
+         */
+        "view"?: string;
     }
     /**
      * The remaining characters under a field. It counts the field it names with `for`, or the field it wraps. The limit
@@ -2332,6 +2933,238 @@ declare namespace LocalJSX {
         "value"?: string;
     }
     /**
+     * A text field for a date typed as MM/DD/YYYY, with a button that opens a calendar. Typing is always allowed and
+     * checked. The control submits an ISO date, such as `2026-10-30`. Follows the Date Picker Dialog pattern of the
+     * WAI-ARIA Authoring Practices.
+     * `isDateDisabled` is a function that takes an ISO date and returns true when the date cannot be chosen.
+     * @fires input - When the user types, or chooses a date in the calendar.
+     * @fires change - When the user commits a date, by leaving the field or by choosing a date in the calendar.
+     */
+    interface BxDatePicker {
+        /**
+          * Blocks the field.
+          * @default false
+         */
+        "disabled"?: boolean;
+        /**
+          * States the problem and the fix. Makes the field invalid.
+          * @default ''
+         */
+        "error"?: string;
+        /**
+          * An example of a valid date, shown as a hint.
+          * @default '07/01/2026'
+         */
+        "example"?: string;
+        /**
+          * The `id` of a `<form>` element to associate this element with.
+         */
+        "form"?: string;
+        /**
+          * Makes the field fill the width of its container.
+          * @default false
+         */
+        "fullWidth"?: boolean;
+        /**
+          * Hides the label visually. It stays available to screen readers.
+          * @default false
+         */
+        "hideLabel"?: boolean;
+        /**
+          * Help text under the label.
+          * @default ''
+         */
+        "hint"?: string;
+        /**
+          * A function that says whether a date cannot be chosen.
+          * @default null
+         */
+        "isDateDisabled"?: DateDisabled | null;
+        /**
+          * The text of the label.
+          * @default ''
+         */
+        "label"?: string;
+        /**
+          * The latest date that can be chosen, as an ISO date such as 2026-10-30.
+          * @default ''
+         */
+        "max"?: string;
+        /**
+          * The earliest date that can be chosen, as an ISO date such as 2026-10-30.
+          * @default ''
+         */
+        "min"?: string;
+        /**
+          * The name the value is sent under with a form.
+          * @default ''
+         */
+        "name"?: string;
+        /**
+          * Whether the item is open.
+          * @default false
+         */
+        "open"?: boolean;
+        /**
+          * Adds "(optional)" to the label.
+          * @default false
+         */
+        "optional"?: boolean;
+        /**
+          * Marks the field as one that must be answered.
+          * @default false
+         */
+        "required"?: boolean;
+        /**
+          * The time zone that decides which day is today, as an IANA name.
+          * @default ''
+         */
+        "timeZone"?: string;
+        /**
+          * The date treated as today, as year-month-day. The default is the current date.
+          * @default ''
+         */
+        "today"?: string;
+        /**
+          * The current value, sent with the form under the name.
+          * @default ''
+         */
+        "value"?: string;
+    }
+    /**
+     * Two date fields, Start and End, and one calendar that shows 2 months and highlights the range. Typing is always
+     * allowed and checked. The control submits 2 ISO dates under the names `<name>-start` and `<name>-end`, or under
+     * `start-name` and `end-name` when those are set. The end is never before the start.
+     * @fires input - When the user types, or chooses a date in the calendar.
+     * @fires change - When the user commits a start or an end date, by leaving a field or by choosing dates in the calendar.
+     */
+    interface BxDateRangePicker {
+        /**
+          * Blocks the field.
+          * @default false
+         */
+        "disabled"?: boolean;
+        /**
+          * The last date of the range, as an ISO date such as 2026-10-30.
+          * @default ''
+         */
+        "end"?: string;
+        /**
+          * The label of the end date field.
+          * @default 'End date'
+         */
+        "endLabel"?: string;
+        /**
+          * The name the end date is sent under with a form.
+          * @default ''
+         */
+        "endName"?: string;
+        /**
+          * States the problem and the fix. Makes the field invalid.
+          * @default ''
+         */
+        "error"?: string;
+        /**
+          * An example of a valid date, shown as a hint.
+          * @default '07/01/2026'
+         */
+        "example"?: string;
+        /**
+          * The `id` of a `<form>` element to associate this element with.
+         */
+        "form"?: string;
+        /**
+          * Hides the label visually. It stays available to screen readers.
+          * @default false
+         */
+        "hideLabel"?: boolean;
+        /**
+          * Help text under the label.
+          * @default ''
+         */
+        "hint"?: string;
+        /**
+          * A function that says whether a date cannot be chosen.
+          * @default null
+         */
+        "isDateDisabled"?: DateDisabled | null;
+        /**
+          * The text of the label.
+          * @default ''
+         */
+        "label"?: string;
+        /**
+          * The latest date that can be chosen, as an ISO date such as 2026-10-30.
+          * @default ''
+         */
+        "max"?: string;
+        /**
+          * The most days the range may span, both ends counted. 0 means no limit.
+          * @default 0
+         */
+        "maxDays"?: number;
+        /**
+          * The error shown when a typed date is after the latest date allowed.
+          * @default ''
+         */
+        "maxMessage"?: string;
+        /**
+          * The earliest date that can be chosen, as an ISO date such as 2026-10-30.
+          * @default ''
+         */
+        "min"?: string;
+        /**
+          * The name the value is sent under with a form.
+          * @default ''
+         */
+        "name"?: string;
+        /**
+          * Whether the item is open.
+          * @default false
+         */
+        "open"?: boolean;
+        /**
+          * Adds "(optional)" to the label.
+          * @default false
+         */
+        "optional"?: boolean;
+        /**
+          * Marks the field as one that must be answered.
+          * @default false
+         */
+        "required"?: boolean;
+        /**
+          * The first date of the range, as an ISO date such as 2026-10-30.
+          * @default ''
+         */
+        "start"?: string;
+        /**
+          * The label of the start date field.
+          * @default 'Start date'
+         */
+        "startLabel"?: string;
+        /**
+          * The name the start date is sent under with a form.
+          * @default ''
+         */
+        "startName"?: string;
+        /**
+          * The time zone that decides which day is today, as an IANA name.
+          * @default ''
+         */
+        "timeZone"?: string;
+        /**
+          * The date treated as today, as year-month-day. The default is the current date.
+          * @default ''
+         */
+        "today"?: string;
+        /**
+          * Not used by the range picker, which keeps its dates in `start` and `end`.
+          * @default ''
+         */
+        "value"?: string;
+    }
+    /**
      * A box at the top of a form that lists every error, each as a link to its field. It takes focus when errors
      * appear, so a screen reader reads the problem first.
      * @fires bx-select-error - When the user activates an error link. Cancelable. Detail: `{ href, message }`. Cancel it to
@@ -2389,6 +3222,82 @@ declare namespace LocalJSX {
         "size"?: string;
     }
     /**
+     * A control that attaches one or more files. A drop zone holds the native file button. Each chosen file is listed with
+     * its size, a Remove button, and an error when its type or size is not accepted. Only files with no error submit.
+     * @fires change - When a file is added or removed.
+     */
+    interface BxFileUpload {
+        /**
+          * The accepted file types, as a comma-separated list of extensions such as .pdf and types such as image/png.
+          * @default ''
+         */
+        "accept"?: string;
+        /**
+          * Blocks the field.
+          * @default false
+         */
+        "disabled"?: boolean;
+        /**
+          * States the problem and the fix. Makes the field invalid.
+          * @default ''
+         */
+        "error"?: string;
+        /**
+          * The files with no error, in the order they were added. The control sets it; read it, do not set it.
+          * @default []
+         */
+        "files"?: File[];
+        /**
+          * The `id` of a `<form>` element to associate this element with.
+         */
+        "form"?: string;
+        /**
+          * Hides the label visually. It stays available to screen readers.
+          * @default false
+         */
+        "hideLabel"?: boolean;
+        /**
+          * Help text under the label.
+          * @default ''
+         */
+        "hint"?: string;
+        /**
+          * The text of the label.
+          * @default ''
+         */
+        "label"?: string;
+        /**
+          * The size limit of one file, in megabytes. 0 means no limit.
+          * @default 0
+         */
+        "maxSize"?: number;
+        /**
+          * Lets the user choose more than one file.
+          * @default false
+         */
+        "multiple"?: boolean;
+        /**
+          * The name the value is sent under with a form.
+          * @default ''
+         */
+        "name"?: string;
+        /**
+          * Adds "(optional)" to the label.
+          * @default false
+         */
+        "optional"?: boolean;
+        /**
+          * Marks the field as one that must be answered.
+          * @default false
+         */
+        "required"?: boolean;
+        /**
+          * The current value, sent with the form under the name.
+          * @default ''
+         */
+        "value"?: string;
+    }
+    /**
      * The row of filter controls above a data list. The controls go in the default slot and the search field in the
      * `search` slot. The bar shows each active filter as a removable tag, a "Clear all" button, and the result count. In a
      * narrow container the filters move into a drawer behind a "Filters" button.
@@ -2418,6 +3327,54 @@ declare namespace LocalJSX {
           * The number of results there are without a filter.
          */
         "total"?: number;
+    }
+    /**
+     * Filtering and search narrows a list. It draws the search field, the Filters button and panel, the applied filter
+     * tags, Clear all, and the result count. The page keeps the data: it filters the records, sets `applied` and
+     * `count-text`, and puts the results (a table or a list) between the tags.
+     * The controls of the filters, usually `bx-select`, go in the `filters` slot. On a narrow container they sit in a
+     * panel that the Filters button opens. On a wide container they sit in the bar. A tag with the key `q` stands for the
+     * search. The Filters button counts every tag, the search tag too.
+     * @fires bx-search-change - On each change of the search text. `detail.value` is the text.
+     * @fires bx-filter-remove - When the user removes an applied tag. `detail.key` is the key of the tag.
+     * @fires bx-clear-all - When the user chooses Clear all.
+     */
+    interface BxFilteringAndSearch {
+        /**
+          * The filters in use, each with a key and a label.
+          * @default []
+         */
+        "applied"?: AppliedFilter[];
+        /**
+          * The text that states how many results there are.
+          * @default ''
+         */
+        "countText"?: string;
+        /**
+          * The text of the button that closes the filters on a narrow page.
+          * @default 'Close filters'
+         */
+        "doneLabel"?: string;
+        /**
+          * Whether the filters panel is open.
+          * @default false
+         */
+        "open"?: boolean;
+        /**
+          * The search text.
+          * @default ''
+         */
+        "q"?: string;
+        /**
+          * The label of the search field.
+          * @default 'Search'
+         */
+        "searchLabel"?: string;
+        /**
+          * Text shown in the empty search field.
+          * @default ''
+         */
+        "searchPlaceholder"?: string;
     }
     /**
      * A form field joins a label, a hint, an error message, and one native control into one unit. The control is the
@@ -3573,6 +4530,19 @@ declare namespace LocalJSX {
         "name": string;
         "value": string;
     }
+    interface BxCalendarAttributes {
+        "value": string;
+        "start": string;
+        "end": string;
+        "range": boolean;
+        "months": number;
+        "min": string;
+        "max": string;
+        "today": string;
+        "timeZone": string;
+        "view": string;
+        "plain": boolean;
+    }
     interface BxCharacterCountAttributes {
         "for": string;
         "limit": number;
@@ -3636,6 +4606,49 @@ declare namespace LocalJSX {
         "max": string;
         "autocomplete": string;
     }
+    interface BxDatePickerAttributes {
+        "label": string;
+        "hint": string;
+        "error": string;
+        "name": string;
+        "required": boolean;
+        "disabled": boolean;
+        "optional": boolean;
+        "hideLabel": boolean;
+        "value": string;
+        "min": string;
+        "max": string;
+        "today": string;
+        "timeZone": string;
+        "example": string;
+        "fullWidth": boolean;
+        "open": boolean;
+    }
+    interface BxDateRangePickerAttributes {
+        "label": string;
+        "hint": string;
+        "error": string;
+        "name": string;
+        "required": boolean;
+        "disabled": boolean;
+        "optional": boolean;
+        "hideLabel": boolean;
+        "value": string;
+        "start": string;
+        "end": string;
+        "startLabel": string;
+        "endLabel": string;
+        "startName": string;
+        "endName": string;
+        "min": string;
+        "max": string;
+        "maxMessage": string;
+        "maxDays": number;
+        "today": string;
+        "timeZone": string;
+        "example": string;
+        "open": boolean;
+    }
     interface BxErrorSummaryAttributes {
         "heading": string;
     }
@@ -3647,11 +4660,33 @@ declare namespace LocalJSX {
         "headingLevel": number;
         "disabled": boolean;
     }
+    interface BxFileUploadAttributes {
+        "label": string;
+        "hint": string;
+        "error": string;
+        "name": string;
+        "required": boolean;
+        "disabled": boolean;
+        "optional": boolean;
+        "hideLabel": boolean;
+        "value": string;
+        "accept": string;
+        "multiple": boolean;
+        "maxSize": number;
+    }
     interface BxFilterBarAttributes {
         "count": number;
         "total": number;
         "noun": string;
         "debounce": number;
+    }
+    interface BxFilteringAndSearchAttributes {
+        "q": string;
+        "searchLabel": string;
+        "searchPlaceholder": string;
+        "countText": string;
+        "doneLabel": string;
+        "open": boolean;
     }
     interface BxFormFieldAttributes {
         "label": string;
@@ -3876,14 +4911,19 @@ declare namespace LocalJSX {
 
     interface IntrinsicElements {
         "bx-button": Omit<BxButton, keyof BxButtonAttributes> & { [K in keyof BxButton & keyof BxButtonAttributes]?: BxButton[K] } & { [K in keyof BxButton & keyof BxButtonAttributes as `attr:${K}`]?: BxButtonAttributes[K] } & { [K in keyof BxButton & keyof BxButtonAttributes as `prop:${K}`]?: BxButton[K] };
+        "bx-calendar": Omit<BxCalendar, keyof BxCalendarAttributes> & { [K in keyof BxCalendar & keyof BxCalendarAttributes]?: BxCalendar[K] } & { [K in keyof BxCalendar & keyof BxCalendarAttributes as `attr:${K}`]?: BxCalendarAttributes[K] } & { [K in keyof BxCalendar & keyof BxCalendarAttributes as `prop:${K}`]?: BxCalendar[K] };
         "bx-character-count": Omit<BxCharacterCount, keyof BxCharacterCountAttributes> & { [K in keyof BxCharacterCount & keyof BxCharacterCountAttributes]?: BxCharacterCount[K] } & { [K in keyof BxCharacterCount & keyof BxCharacterCountAttributes as `attr:${K}`]?: BxCharacterCountAttributes[K] } & { [K in keyof BxCharacterCount & keyof BxCharacterCountAttributes as `prop:${K}`]?: BxCharacterCount[K] };
         "bx-checkbox": Omit<BxCheckbox, keyof BxCheckboxAttributes> & { [K in keyof BxCheckbox & keyof BxCheckboxAttributes]?: BxCheckbox[K] } & { [K in keyof BxCheckbox & keyof BxCheckboxAttributes as `attr:${K}`]?: BxCheckboxAttributes[K] } & { [K in keyof BxCheckbox & keyof BxCheckboxAttributes as `prop:${K}`]?: BxCheckbox[K] };
         "bx-checkbox-group": Omit<BxCheckboxGroup, keyof BxCheckboxGroupAttributes> & { [K in keyof BxCheckboxGroup & keyof BxCheckboxGroupAttributes]?: BxCheckboxGroup[K] } & { [K in keyof BxCheckboxGroup & keyof BxCheckboxGroupAttributes as `attr:${K}`]?: BxCheckboxGroupAttributes[K] } & { [K in keyof BxCheckboxGroup & keyof BxCheckboxGroupAttributes as `prop:${K}`]?: BxCheckboxGroup[K] };
         "bx-combobox": Omit<BxCombobox, keyof BxComboboxAttributes> & { [K in keyof BxCombobox & keyof BxComboboxAttributes]?: BxCombobox[K] } & { [K in keyof BxCombobox & keyof BxComboboxAttributes as `attr:${K}`]?: BxComboboxAttributes[K] } & { [K in keyof BxCombobox & keyof BxComboboxAttributes as `prop:${K}`]?: BxCombobox[K] };
         "bx-date-input": Omit<BxDateInput, keyof BxDateInputAttributes> & { [K in keyof BxDateInput & keyof BxDateInputAttributes]?: BxDateInput[K] } & { [K in keyof BxDateInput & keyof BxDateInputAttributes as `attr:${K}`]?: BxDateInputAttributes[K] } & { [K in keyof BxDateInput & keyof BxDateInputAttributes as `prop:${K}`]?: BxDateInput[K] };
+        "bx-date-picker": Omit<BxDatePicker, keyof BxDatePickerAttributes> & { [K in keyof BxDatePicker & keyof BxDatePickerAttributes]?: BxDatePicker[K] } & { [K in keyof BxDatePicker & keyof BxDatePickerAttributes as `attr:${K}`]?: BxDatePickerAttributes[K] } & { [K in keyof BxDatePicker & keyof BxDatePickerAttributes as `prop:${K}`]?: BxDatePicker[K] };
+        "bx-date-range-picker": Omit<BxDateRangePicker, keyof BxDateRangePickerAttributes> & { [K in keyof BxDateRangePicker & keyof BxDateRangePickerAttributes]?: BxDateRangePicker[K] } & { [K in keyof BxDateRangePicker & keyof BxDateRangePickerAttributes as `attr:${K}`]?: BxDateRangePickerAttributes[K] } & { [K in keyof BxDateRangePicker & keyof BxDateRangePickerAttributes as `prop:${K}`]?: BxDateRangePicker[K] };
         "bx-error-summary": Omit<BxErrorSummary, keyof BxErrorSummaryAttributes> & { [K in keyof BxErrorSummary & keyof BxErrorSummaryAttributes]?: BxErrorSummary[K] } & { [K in keyof BxErrorSummary & keyof BxErrorSummaryAttributes as `attr:${K}`]?: BxErrorSummaryAttributes[K] } & { [K in keyof BxErrorSummary & keyof BxErrorSummaryAttributes as `prop:${K}`]?: BxErrorSummary[K] };
         "bx-fieldset": Omit<BxFieldset, keyof BxFieldsetAttributes> & { [K in keyof BxFieldset & keyof BxFieldsetAttributes]?: BxFieldset[K] } & { [K in keyof BxFieldset & keyof BxFieldsetAttributes as `attr:${K}`]?: BxFieldsetAttributes[K] } & { [K in keyof BxFieldset & keyof BxFieldsetAttributes as `prop:${K}`]?: BxFieldset[K] };
+        "bx-file-upload": Omit<BxFileUpload, keyof BxFileUploadAttributes> & { [K in keyof BxFileUpload & keyof BxFileUploadAttributes]?: BxFileUpload[K] } & { [K in keyof BxFileUpload & keyof BxFileUploadAttributes as `attr:${K}`]?: BxFileUploadAttributes[K] } & { [K in keyof BxFileUpload & keyof BxFileUploadAttributes as `prop:${K}`]?: BxFileUpload[K] };
         "bx-filter-bar": Omit<BxFilterBar, keyof BxFilterBarAttributes> & { [K in keyof BxFilterBar & keyof BxFilterBarAttributes]?: BxFilterBar[K] } & { [K in keyof BxFilterBar & keyof BxFilterBarAttributes as `attr:${K}`]?: BxFilterBarAttributes[K] } & { [K in keyof BxFilterBar & keyof BxFilterBarAttributes as `prop:${K}`]?: BxFilterBar[K] };
+        "bx-filtering-and-search": Omit<BxFilteringAndSearch, keyof BxFilteringAndSearchAttributes> & { [K in keyof BxFilteringAndSearch & keyof BxFilteringAndSearchAttributes]?: BxFilteringAndSearch[K] } & { [K in keyof BxFilteringAndSearch & keyof BxFilteringAndSearchAttributes as `attr:${K}`]?: BxFilteringAndSearchAttributes[K] } & { [K in keyof BxFilteringAndSearch & keyof BxFilteringAndSearchAttributes as `prop:${K}`]?: BxFilteringAndSearch[K] };
         "bx-form-field": Omit<BxFormField, keyof BxFormFieldAttributes> & { [K in keyof BxFormField & keyof BxFormFieldAttributes]?: BxFormField[K] } & { [K in keyof BxFormField & keyof BxFormFieldAttributes as `attr:${K}`]?: BxFormFieldAttributes[K] } & { [K in keyof BxFormField & keyof BxFormFieldAttributes as `prop:${K}`]?: BxFormField[K] };
         "bx-inline-edit": Omit<BxInlineEdit, keyof BxInlineEditAttributes> & { [K in keyof BxInlineEdit & keyof BxInlineEditAttributes]?: BxInlineEdit[K] } & { [K in keyof BxInlineEdit & keyof BxInlineEditAttributes as `attr:${K}`]?: BxInlineEditAttributes[K] } & { [K in keyof BxInlineEdit & keyof BxInlineEditAttributes as `prop:${K}`]?: BxInlineEdit[K] };
         "bx-multiselect": Omit<BxMultiselect, keyof BxMultiselectAttributes> & { [K in keyof BxMultiselect & keyof BxMultiselectAttributes]?: BxMultiselect[K] } & { [K in keyof BxMultiselect & keyof BxMultiselectAttributes as `attr:${K}`]?: BxMultiselectAttributes[K] } & { [K in keyof BxMultiselect & keyof BxMultiselectAttributes as `prop:${K}`]?: BxMultiselect[K] };
@@ -3908,6 +4948,16 @@ declare module "@stencil/core" {
              * A button starts an action. With `href` it renders a link that looks like a button.
              */
             "bx-button": LocalJSX.IntrinsicElements["bx-button"] & JSXBase.HTMLAttributes<HTMLBxButtonElement>;
+            /**
+             * A month grid for choosing one date or a range of dates. Follows the Date Picker Dialog pattern of the WAI-ARIA
+             * Authoring Practices: the grid is a `role="grid"` with one tab stop, and the arrow keys move by day.
+             * `value` holds the chosen date in single mode. `start` and `end` hold the range when `range` is set. Dates are ISO
+             * strings such as `2026-10-30`. `isDateDisabled` is a function that takes an ISO date and returns true when the date
+             * cannot be chosen.
+             * @fires bx-select - When the user chooses a date. `detail.value` in single mode. `detail.start` and `detail.end` in
+             * range mode, where `end` is empty after the first click of a range.
+             */
+            "bx-calendar": LocalJSX.IntrinsicElements["bx-calendar"] & JSXBase.HTMLAttributes<HTMLBxCalendarElement>;
             /**
              * The remaining characters under a field. It counts the field it names with `for`, or the field it wraps. The limit
              * is the `limit` attribute, or else the `maxlength` of the field.
@@ -3950,6 +5000,23 @@ declare module "@stencil/core" {
              */
             "bx-date-input": LocalJSX.IntrinsicElements["bx-date-input"] & JSXBase.HTMLAttributes<HTMLBxDateInputElement>;
             /**
+             * A text field for a date typed as MM/DD/YYYY, with a button that opens a calendar. Typing is always allowed and
+             * checked. The control submits an ISO date, such as `2026-10-30`. Follows the Date Picker Dialog pattern of the
+             * WAI-ARIA Authoring Practices.
+             * `isDateDisabled` is a function that takes an ISO date and returns true when the date cannot be chosen.
+             * @fires input - When the user types, or chooses a date in the calendar.
+             * @fires change - When the user commits a date, by leaving the field or by choosing a date in the calendar.
+             */
+            "bx-date-picker": LocalJSX.IntrinsicElements["bx-date-picker"] & JSXBase.HTMLAttributes<HTMLBxDatePickerElement>;
+            /**
+             * Two date fields, Start and End, and one calendar that shows 2 months and highlights the range. Typing is always
+             * allowed and checked. The control submits 2 ISO dates under the names `<name>-start` and `<name>-end`, or under
+             * `start-name` and `end-name` when those are set. The end is never before the start.
+             * @fires input - When the user types, or chooses a date in the calendar.
+             * @fires change - When the user commits a start or an end date, by leaving a field or by choosing dates in the calendar.
+             */
+            "bx-date-range-picker": LocalJSX.IntrinsicElements["bx-date-range-picker"] & JSXBase.HTMLAttributes<HTMLBxDateRangePickerElement>;
+            /**
              * A box at the top of a form that lists every error, each as a link to its field. It takes focus when errors
              * appear, so a screen reader reads the problem first.
              * @fires bx-select-error - When the user activates an error link. Cancelable. Detail: `{ href, message }`. Cancel it to
@@ -3965,6 +5032,12 @@ declare module "@stencil/core" {
              */
             "bx-fieldset": LocalJSX.IntrinsicElements["bx-fieldset"] & JSXBase.HTMLAttributes<HTMLBxFieldsetElement>;
             /**
+             * A control that attaches one or more files. A drop zone holds the native file button. Each chosen file is listed with
+             * its size, a Remove button, and an error when its type or size is not accepted. Only files with no error submit.
+             * @fires change - When a file is added or removed.
+             */
+            "bx-file-upload": LocalJSX.IntrinsicElements["bx-file-upload"] & JSXBase.HTMLAttributes<HTMLBxFileUploadElement>;
+            /**
              * The row of filter controls above a data list. The controls go in the default slot and the search field in the
              * `search` slot. The bar shows each active filter as a removable tag, a "Clear all" button, and the result count. In a
              * narrow container the filters move into a drawer behind a "Filters" button.
@@ -3976,6 +5049,18 @@ declare module "@stencil/core" {
              * lists the active filters as `{ name, label, value, text, search }`.
              */
             "bx-filter-bar": LocalJSX.IntrinsicElements["bx-filter-bar"] & JSXBase.HTMLAttributes<HTMLBxFilterBarElement>;
+            /**
+             * Filtering and search narrows a list. It draws the search field, the Filters button and panel, the applied filter
+             * tags, Clear all, and the result count. The page keeps the data: it filters the records, sets `applied` and
+             * `count-text`, and puts the results (a table or a list) between the tags.
+             * The controls of the filters, usually `bx-select`, go in the `filters` slot. On a narrow container they sit in a
+             * panel that the Filters button opens. On a wide container they sit in the bar. A tag with the key `q` stands for the
+             * search. The Filters button counts every tag, the search tag too.
+             * @fires bx-search-change - On each change of the search text. `detail.value` is the text.
+             * @fires bx-filter-remove - When the user removes an applied tag. `detail.key` is the key of the tag.
+             * @fires bx-clear-all - When the user chooses Clear all.
+             */
+            "bx-filtering-and-search": LocalJSX.IntrinsicElements["bx-filtering-and-search"] & JSXBase.HTMLAttributes<HTMLBxFilteringAndSearchElement>;
             /**
              * A form field joins a label, a hint, an error message, and one native control into one unit. The control is the
              * content between the tags. A reference by id cannot cross a shadow root, so the field gives the control its
