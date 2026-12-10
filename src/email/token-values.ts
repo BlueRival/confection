@@ -1,9 +1,10 @@
 // Puts the light value of each token in place of its reference. An email client does not read custom properties.
 
-const REFERENCE = /var\(\s*(--bx-[a-z0-9-]+)\s*\)/gi;
-const propertyName = (dotted: string): string => `--bx-${dotted.replace(/\./g, '-')}`;
+// A reference to a token of the system: the prefix of the system, then the name of the token with hyphens. The prefix is not named here.
+const REFERENCE = /var\(\s*--[a-z0-9]+-([a-z0-9-]+)\s*\)/gi;
+const propertyName = (dotted: string): string => dotted.replace(/\./g, '-');
 
-/** The map from the name of a custom property to its value, from the token values by dotted name. */
+/** The map from the name of a custom property, without the prefix of the system, to its value, from the token values by dotted name. */
 export const tokenMap = (values: Readonly<Record<string, string>>): ReadonlyMap<string, string> =>
   new Map(Object.entries(values).map(([key, value]) => [propertyName(key), String(value)]));
 
@@ -19,7 +20,7 @@ function valueOf(name: string, map: ReadonlyMap<string, string>): string {
   let current = name;
   for (;;) {
     const value = map.get(current);
-    if (value === undefined) throw new Error(`Unknown token: var(${current})`);
+    if (value === undefined) throw new Error(`Unknown token: ${current}`);
     const alias = /^\{([a-z0-9.-]+)\}$/i.exec(value);
     if (!alias) return emailValue(value);
     seen.push(current);
