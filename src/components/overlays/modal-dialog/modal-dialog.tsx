@@ -1,0 +1,239 @@
+// Implements components/modal-dialog/spec.md, spec version 0.1.0. Renders the css-elements modal dialog inside its
+// shadow root, on the native dialog element.
+import { Component, Element, Method, Prop, State, h } from '@stencil/core';
+import { Icon } from '../../../shared/icon';
+import { whenDrawn } from '../../../shared/drawn';
+import { canFocus, deepActiveElement } from '../../../shared/focus';
+import { lockScroll, unlockScroll } from './modal-dialog.helpers';
+
+/**
+ * A window that blocks the page until the user responds. It uses the native dialog element and `showModal()`.
+ *
+ * @slot - The dialog body.
+ * @slot footer - The dialog actions.
+ * @fires bx-open - When the dialog has opened and focus has moved inside.
+ * @fires bx-close - When the dialog has closed. `detail.reason` is `escape`, `close-button`, `backdrop`, or `method`.
+ * @part dialog - The native dialog element.
+ * @part surface - The visible window.
+ * @part header - The header with the heading and the close button.
+ * @part heading - The heading.
+ * @part close-button - The close icon button.
+ * @part body - The scrolling body.
+ * @part footer - The footer with the actions.
+ */
+@Component({
+  tag: 'bx-modal-dialog',
+  styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'modal-dialog.css', 'modal-dialog.host.css'],
+  shadow: true,
+})
+export class BxModalDialog {
+  @Element() host!: HTMLElement;
+
+  /** Whether the dialog is open. */
+  @Prop({ reflect: true, mutable: true }) open = false;
+  /** The heading of the dialog. */
+  @Prop() heading = '';
+  /** The width of the window: sm, md, or lg. */
+  @Prop({ reflect: true }) size = 'md';
+  /** Keeps the dialog open when the user clicks the backdrop. */
+  @Prop({ reflect: true }) persistent = false;
+  /** Makes the dialog an alert that asks for a decision. */
+  @Prop({ reflect: true }) alert = false;
+
+  @State() hasFooter = false;
+  @State() scrolls = false;
+
+  private seenOpen: boolean | null = null;
+  private shown = false;
+  private opener: Element | null = null;
+  private reason = '';
+  private pointerDownTarget: EventTarget | null = null;
+  private locked = false;
+  private resizeObserver: ResizeObserver | undefined;
+
+  /** Opens the dialog. */
+  @Method()
+  async show(): Promise<void> {
+    this.open = true;
+  }
+
+  /** Closes the dialog. `reason` is `escape`, `close-button`, `backdrop`, or `method`, and is sent with `bx-close`. */
+  @Method()
+  async close(reason = 'method'): Promise<void> {
+    this.closeFor(reason);
+  }
+
+  private closeFor(reason: string): void {
+    if (!this.open) return;
+    this.reason = reason;
+    this.open = false;
+  }
+
+  private dialog(): HTMLDialogElement | null {
+    return this.host.shadowRoot?.querySelector('dialog') ?? null;
+  }
+
+  private query<T extends Element>(selector: string): T | null {
+    return this.host.shadowRoot?.querySelector<T>(selector) ?? null;
+  }
+
+  connectedCallback(): void {
+    // A dialog that was connected with `open` set while it was off the page did not open then.
+    if (this.seenOpen !== null) this.syncDialog();
+  }
+
+  disconnectedCallback(): void {
+    this.resizeObserver?.disconnect();
+    if (!this.locked) return;
+    this.locked = false;
+    unlockScroll();
+  }
+
+  componentDidRender(): void {
+    if (!this.resizeObserver) {
+      this.resizeObserver = new ResizeObserver(() => this.measure());
+      const body = this.query('.bx-modal-dialog__body');
+      if (body) this.resizeObserver.observe(body);
+    }
+    if (this.seenOpen === this.open) return;
+    this.seenOpen = this.open;
+    this.syncDialog();
+  }
+
+  // Brings the native dialog to the state of `open`.
+  private syncDialog(): void {
+    const dialog = this.dialog();
+    if (!dialog) return;
+    if (this.open && !dialog.open) void this.openDialog(dialog);
+    else if (!this.open && dialog.open) {
+      dialog.close();
+      // The native close event can arrive late or not at all, so closing finishes here as well.
+      this.finishClose();
+    }
+  }
+
+  private async openDialog(dialog: HTMLDialogElement): Promise<void> {
+    if (!this.host.isConnected) return;
+    this.opener = deepActiveElement();
+    this.shown = true;
+    dialog.showModal();
+    if (!this.locked) {
+      this.locked = true;
+      lockScroll();
+    }
+    this.measure();
+    await this.moveFocusIn();
+    this.host.dispatchEvent(new CustomEvent('bx-open', { bubbles: true, composed: true }));
+  }
+
+  // Focus goes to the first focusable element in the body, or to the heading when the body has none.
+  private async moveFocusIn(): Promise<void> {
+    const target = this.focusableIn('slot:not([name])')[0] ?? this.query<HTMLElement>('.bx-modal-dialog__heading');
+    if (!target) return;
+    await whenDrawn(target);
+    target.focus();
+  }
+
+  // The focusable elements assigned to a slot, in document order.
+  private focusableIn(selector: string): HTMLElement[] {
+    const slot = this.query<HTMLSlotElement>(selector);
+    return (slot?.assignedElements({ flatten: true }) ?? []).flatMap((node) => [node, ...node.querySelectorAll('*')]).filter(canFocus);
+  }
+
+  // Tab and Shift+Tab wrap inside the dialog, in the order close button, body, footer.
+  private readonly handleKeydown = (event: KeyboardEvent): void => {
+    if (event.key !== 'Tab' || event.defaultPrevented) return;
+    const order = [
+      this.query<HTMLElement>('.bx-modal-dialog__close'),
+      ...(this.scrolls ? [this.query<HTMLElement>('.bx-modal-dialog__body')] : []),
+      ...this.focusableIn('slot:not([name])'),
+      ...this.focusableIn('slot[name="footer"]'),
+    ].filter((item): item is HTMLElement => item !== null);
+    const path = event.composedPath();
+    const index = order.findIndex((item) => path.includes(item));
+    if (event.shiftKey && index <= 0) {
+      event.preventDefault();
+      order[order.length - 1]?.focus();
+    } else if (!event.shiftKey && index === order.length - 1) {
+      event.preventDefault();
+      order[0]?.focus();
+    }
+  };
+
+  private measure(): void {
+    const body = this.query('.bx-modal-dialog__body');
+    if (body) this.scrolls = body.scrollHeight > body.clientHeight;
+  }
+
+  // Escape closes through the component's own path, so the close does not depend on the browser firing the native
+  // close event after cancel, which it does not always do.
+  private readonly handleCancel = (event: Event): void => {
+    event.preventDefault();
+    this.closeFor('escape');
+  };
+
+  // A late native close event from an earlier close must not close a dialog that has opened again.
+  private readonly handleClose = (): void => {
+    if (!this.dialog()?.open) this.finishClose();
+  };
+
+  // Runs once for each close, whether the native close event or the property change comes first.
+  private finishClose(): void {
+    if (!this.shown) return;
+    this.shown = false;
+    this.open = false;
+    if (this.locked) {
+      this.locked = false;
+      unlockScroll();
+    }
+    const reason = this.reason || 'method';
+    this.reason = '';
+    const opener = this.opener;
+    this.opener = null;
+    if (opener?.isConnected && opener instanceof HTMLElement) opener.focus();
+    this.host.dispatchEvent(new CustomEvent('bx-close', { bubbles: true, composed: true, detail: { reason } }));
+  }
+
+  private readonly handlePointerDown = (event: PointerEvent): void => {
+    this.pointerDownTarget = event.target;
+  };
+
+  private readonly handleBackdropClick = (event: MouseEvent): void => {
+    const frame = event.currentTarget;
+    if (event.target === frame && this.pointerDownTarget === frame && !this.persistent) this.closeFor('backdrop');
+    this.pointerDownTarget = null;
+  };
+
+  private readonly handleCloseButton = (): void => this.closeFor('close-button');
+
+  private readonly handleFooterSlot = (event: Event): void => {
+    const slot = event.target as HTMLSlotElement;
+    this.hasFooter = slot.assignedNodes({ flatten: true }).length > 0;
+  };
+
+  render() {
+    const classes = { 'bx-modal-dialog': true, [`bx-modal-dialog--${this.size}`]: true };
+    return (
+      <dialog part="dialog" class={classes} role={this.alert ? 'alertdialog' : undefined} aria-labelledby="heading"
+        aria-describedby={this.alert ? 'body' : undefined} onCancel={this.handleCancel} onClose={this.handleClose} onKeyDown={this.handleKeydown}>
+        <div class="bx-modal-dialog__frame" onPointerDown={this.handlePointerDown} onClick={this.handleBackdropClick}>
+          <div part="surface" class="bx-modal-dialog__surface">
+            <div part="header" class="bx-modal-dialog__header">
+              <h2 part="heading" class="bx-modal-dialog__heading" id="heading" tabindex="-1">{this.heading}</h2>
+              <button part="close-button" class="bx-modal-dialog__close" type="button" aria-label="Close" onClick={this.handleCloseButton}>
+                <Icon name="close" class="bx-modal-dialog__close-icon" />
+              </button>
+            </div>
+            <div part="body" class="bx-modal-dialog__body" id="body" tabindex={this.scrolls ? '0' : undefined}
+              role={this.scrolls ? 'region' : undefined} aria-labelledby={this.scrolls ? 'heading' : undefined}>
+              <slot></slot>
+            </div>
+            <div part="footer" class="bx-modal-dialog__footer" hidden={!this.hasFooter}>
+              <slot name="footer" onSlotchange={this.handleFooterSlot}></slot>
+            </div>
+          </div>
+        </div>
+      </dialog>
+    );
+  }
+}

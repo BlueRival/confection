@@ -1,0 +1,7 @@
+:host {
+  display: inline-flex;
+}
+
+:host([variant="banner"]) {
+  display: block;
+}

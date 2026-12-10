@@ -1,0 +1,196 @@
+/* Implements components/modal-dialog/spec.md, spec version 0.1.0. */
+@layer bx.elements {
+  /* The native dialog fills the viewport and paints the backdrop, so a click outside the surface lands on the
+     frame. It is also the container that the surface queries, which makes the narrow range follow the screen. */
+  .bx-modal-dialog {
+    --_dialog-width: var(--bx-container-default);
+    position: fixed;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    max-inline-size: none;
+    max-block-size: none;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    border: 0;
+    background: var(--bx-color-background-overlay);
+    color: var(--bx-color-text-primary);
+    container-type: inline-size;
+  }
+
+  .bx-modal-dialog[open] {
+    display: block;
+    animation: bx-modal-dialog-fade var(--bx-motion-duration-moderate) var(--bx-motion-easing-enter) both;
+  }
+
+  .bx-modal-dialog::backdrop {
+    background: transparent;
+  }
+
+  .bx-modal-dialog--sm {
+    --_dialog-width: var(--bx-container-default);
+  }
+
+  .bx-modal-dialog--md {
+    --_dialog-width: calc(var(--bx-container-default) + var(--bx-space-1000));
+  }
+
+  .bx-modal-dialog--lg {
+    --_dialog-width: var(--bx-container-wide);
+  }
+
+  .bx-modal-dialog__frame {
+    display: grid;
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+    align-items: center;
+    justify-items: center;
+    inline-size: 100%;
+    block-size: 100%;
+  }
+
+  /* Narrow range: the surface fills the screen. */
+  .bx-modal-dialog__surface {
+    display: flex;
+    flex-direction: column;
+    inline-size: 100%;
+    block-size: 100%;
+    min-block-size: 0;
+    overflow: hidden;
+    background: var(--bx-color-background-surface-raised);
+    box-shadow: var(--bx-elevation-4);
+    animation: bx-modal-dialog-enter var(--bx-motion-duration-slow) var(--bx-motion-easing-enter) both;
+  }
+
+  .bx-modal-dialog__header {
+    display: flex;
+    flex: none;
+    align-items: flex-start;
+    gap: var(--bx-space-150);
+    padding: var(--bx-space-200) var(--bx-space-150) var(--bx-space-200) var(--bx-space-200);
+    border-block-end: var(--bx-border-width-thin) solid var(--bx-color-border-default);
+  }
+
+  .bx-modal-dialog__heading {
+    flex: 1;
+    min-inline-size: 0;
+    padding-block: calc((var(--bx-size-control-md) - var(--bx-font-line-height-snug) * 1em) / 2);
+    color: var(--bx-color-text-primary);
+    font-family: var(--bx-type-title-md-font-family);
+    font-weight: var(--bx-type-title-md-font-weight);
+    font-size: var(--bx-type-title-md-font-size);
+    line-height: var(--bx-type-title-md-line-height);
+    letter-spacing: var(--bx-type-title-md-letter-spacing);
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+  }
+
+  .bx-modal-dialog__close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    inline-size: var(--bx-size-control-md);
+    block-size: var(--bx-size-control-md);
+    padding: 0;
+    border: 0;
+    border-radius: var(--bx-radius-control);
+    background: transparent;
+    color: var(--bx-color-text-secondary);
+    cursor: pointer;
+    transition: background-color var(--bx-motion-duration-fast) var(--bx-motion-easing-standard);
+  }
+
+  .bx-modal-dialog__close:hover {
+    background: color-mix(in srgb, currentColor calc(var(--bx-opacity-state-hover) * 100%), transparent);
+    color: var(--bx-color-text-primary);
+  }
+
+  .bx-modal-dialog__close:active {
+    background: color-mix(in srgb, currentColor calc(var(--bx-opacity-state-pressed) * 100%), transparent);
+  }
+
+  .bx-modal-dialog__close-icon {
+    inline-size: 1.5em;
+    block-size: 1.5em;
+  }
+
+  .bx-modal-dialog__body {
+    flex: 1 1 auto;
+    min-block-size: 0;
+    padding: var(--bx-space-200);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    color: var(--bx-color-text-primary);
+    font-family: var(--bx-type-body-md-font-family);
+    font-weight: var(--bx-type-body-md-font-weight);
+    font-size: var(--bx-type-body-md-font-size);
+    line-height: var(--bx-type-body-md-line-height);
+  }
+
+  .bx-modal-dialog__body:focus-visible {
+    outline-offset: calc(var(--bx-focus-ring-width) * -1);
+  }
+
+  .bx-modal-dialog__footer {
+    display: flex;
+    flex: none;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--bx-space-100) var(--bx-space-200);
+    padding: var(--bx-space-150) var(--bx-space-200);
+    border-block-start: var(--bx-border-width-thin) solid var(--bx-color-border-default);
+    background: var(--bx-color-background-surface-subtle);
+  }
+
+  .bx-modal-dialog__footer[hidden] {
+    display: none;
+  }
+
+  /* Default range and wider: a centered surface that stops short of the screen edge. */
+  @container (min-width: 480px) {
+    .bx-modal-dialog__frame {
+      padding: var(--bx-space-400);
+    }
+
+    .bx-modal-dialog__surface {
+      inline-size: 100%;
+      max-inline-size: var(--_dialog-width);
+      block-size: auto;
+      max-block-size: 100%;
+      border-radius: var(--bx-radius-container);
+    }
+
+    .bx-modal-dialog__header {
+      padding: var(--bx-space-250) var(--bx-space-200) var(--bx-space-250) var(--bx-space-300);
+    }
+
+    .bx-modal-dialog__body {
+      padding: var(--bx-space-300);
+    }
+
+    .bx-modal-dialog__footer {
+      padding: var(--bx-space-200) var(--bx-space-300);
+    }
+  }
+
+  @keyframes bx-modal-dialog-fade {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes bx-modal-dialog-enter {
+    from {
+      opacity: 0;
+      transform: translateY(var(--bx-space-200)) scale(0.98);
+    }
+  }
+
+  @media (forced-colors: active) {
+    .bx-modal-dialog__surface {
+      border: var(--bx-border-width-thin) solid CanvasText;
+    }
+  }
+}
