@@ -2,7 +2,7 @@
 // Stencil build then compiles, tree-shakes, and minifies the library from src. Usage: node builder/build.ts [config.json]. Without a file the config is {}.
 import fs from 'node:fs';
 import path from 'node:path';
-import { configSchema } from './config/schema.ts';
+import { parseConfig } from './config/parse-config.ts';
 import type { Config } from './config/schema.ts';
 import { elementsSheet } from './builders/elements/elements-sheet.ts';
 import { readItemSheets } from './builders/elements/read-item-sheets.ts';
@@ -73,12 +73,7 @@ function prepareSource(names: Names, brand: LeftOutSource): void {
   fs.writeFileSync(SOURCE_CHOICE, `${JSON.stringify({ srcDir: path.relative(ROOT, copy), tsconfig: path.relative(ROOT, path.join(WORK, 'tsconfig.json')) })}\n`);
 }
 
-function readConfig(file: string | undefined): Config {
-  const raw: unknown = file === undefined ? {} : JSON.parse(fs.readFileSync(file, 'utf8'));
-  const result = configSchema.safeParse(raw);
-  if (!result.success) throw new Error(`The config is not valid:\n${result.error.issues.map((issue) => `  ${issue.path.join('.') || '(top)'}: ${issue.message}`).join('\n')}`);
-  return result.data;
-}
+const readConfig = (file: string | undefined): Config => parseConfig(file === undefined ? {} : JSON.parse(fs.readFileSync(file, 'utf8')));
 
 function writeAll(folder: string, files: ReadonlyMap<string, string>): string[] {
   return [...files].map(([name, text]) => {
