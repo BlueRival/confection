@@ -10,11 +10,20 @@
     "@stencil/core": "4.45.6"
   },
   "scripts": {
-    "build": "stencil build"
+    "generate": "node builder/build.ts",
+    "build": "node builder/build.ts && stencil build"
   },
   "dependencies": {
     "culori": "4.0.2",
     "style-dictionary": "5.7.1",
     "zod": "4.6.7"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/components/index.d.ts",
+      "import": "./dist/components/index.js"
+    },
+    "./tokens.css": "./dist/components/tokens.css",
+    "./custom-media.css": "./dist/components/custom-media.css"
   }
 }
