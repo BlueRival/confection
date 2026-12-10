@@ -2,8 +2,8 @@
 // folder given and nowhere else.
 import fs from 'node:fs';
 import path from 'node:path';
-import { configSchema } from '../config/schema.ts';
-import type { Config, ConfigInput } from '../config/schema.ts';
+import { parseConfig } from '../config/parse-config.ts';
+import type { Config } from '../config/schema.ts';
 import { generateTokens } from '../lib/engines/index.ts';
 import { registryOf } from '../lib/engines/registry.ts';
 import { parseTokenRoles, tokenOf } from '../pipeline/token-roles.ts';
@@ -13,8 +13,7 @@ import type { TokenOutputs } from '../builders/tokens/build-tokens.ts';
 
 /** The config of the fixture file `name`, or of no file at all. */
 export function fixtureConfig(name?: string): Config {
-  const raw: ConfigInput = name === undefined ? {} : JSON.parse(fs.readFileSync(path.join(import.meta.dirname, `${name}.json`), 'utf8'));
-  return configSchema.parse(raw);
+  return parseConfig(name === undefined ? {} : JSON.parse(fs.readFileSync(path.join(import.meta.dirname, `${name}.json`), 'utf8')));
 }
 
 export interface TokenRun {
