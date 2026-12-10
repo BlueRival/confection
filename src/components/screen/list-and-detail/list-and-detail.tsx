@@ -2,7 +2,7 @@
 import { Component, Element, Event, forceUpdate, Prop, h } from '@stencil/core';
 import type { EventEmitter, VNode } from '@stencil/core';
 import { headingTag } from '../../../shared/heading';
-import { Icon } from '../../../shared/icon';
+import { Icon } from '../../../shared/icon/icon';
 import { ChildItems, SlotWatcher, itemText } from '../../../shared/slots';
 import { isMoveKey, targetValue } from './list-and-detail.helpers';
 

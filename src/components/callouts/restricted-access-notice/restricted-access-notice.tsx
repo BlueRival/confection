@@ -1,6 +1,6 @@
 // A restricted access notice tells users that content has legal limits on who may see or use it, and what the user must do.
 import { Component, Element, Fragment, Prop, h } from '@stencil/core';
-import { Icon } from '../../../shared/icon';
+import { Icon } from '../../../shared/icon/icon';
 import { SlotWatcher } from '../../../shared/slots';
 
 const VARIANTS = ['page', 'section', 'export', 'document', 'marker'];

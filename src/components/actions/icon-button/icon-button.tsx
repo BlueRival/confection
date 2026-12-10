@@ -1,8 +1,8 @@
 // A button that shows only an icon. It needs a `label`.
 import { Component, Element, Prop, h, Event } from '@stencil/core';
 import type { EventEmitter } from '@stencil/core';
-import { Icon } from '../../../shared/icon';
-import type { IconName } from '../../../shared/icon-paths';
+import { Icon } from '../../../shared/icon/icon';
+import type { IconName } from '../../../shared/icon/icon-paths';
 
 /**
  * A button that shows only an icon. It needs a `label`: the label is the accessible name and the text of the tooltip

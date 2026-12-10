@@ -1,6 +1,6 @@
 // A fieldset groups the fields that answer one question. It renders the fieldset inside its shadow root.
 import { Component, Element, Prop, Watch, h } from '@stencil/core';
-import { Icon } from '../../../shared/icon';
+import { Icon } from '../../../shared/icon/icon';
 import { headingTag } from '../../../shared/heading';
 import { SlotWatcher } from '../../../shared/slots';
 

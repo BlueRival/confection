@@ -1,6 +1,6 @@
 // A source reference line names, on one line, the source or the rule behind the statement above it.
 import { Component, Prop, h } from '@stencil/core';
-import { Icon } from '../../../shared/icon';
+import { Icon } from '../../../shared/icon/icon';
 
 /**
  * A source reference line names, on one line, the source or the rule behind the statement above it. The label and

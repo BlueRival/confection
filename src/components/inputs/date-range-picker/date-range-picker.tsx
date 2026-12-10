@@ -5,7 +5,7 @@ import { BxField } from '../../../shared/field';
 import type { NativeControl } from '../../../shared/field';
 import { checkText, compare, daysBetween, formatLong, formatUS, isValidISO } from '../../../shared/dates';
 import type { CheckTextOptions } from '../../../shared/dates';
-import { Icon } from '../../../shared/icon';
+import { Icon } from '../../../shared/icon/icon';
 import { liveValue } from '../../../shared/live';
 import { placePopup } from '../../../shared/popup';
 import type { CalendarElement, CalendarSelectDetail, DateDisabled } from '../calendar/calendar.types';

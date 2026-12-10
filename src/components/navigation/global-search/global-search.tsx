@@ -2,7 +2,7 @@
 // button inside its shadow root.
 import { Component, Element, Event, Prop, State, Watch, h } from '@stencil/core';
 import type { EventEmitter } from '@stencil/core';
-import { Icon } from '../../../shared/icon';
+import { Icon } from '../../../shared/icon/icon';
 import { values } from '../../../generated/values';
 import { spaced } from '../../../shared/words';
 import type { SearchOption, SearchSuggestion } from './global-search.types';

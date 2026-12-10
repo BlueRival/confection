@@ -14,5 +14,6 @@
     "jsxFragmentFactory": "Fragment",
     "skipLibCheck": true
   },
-  "include": ["src"]
+  "include": ["src"],
+  "exclude": ["src/**/*.spec.ts"]
 }

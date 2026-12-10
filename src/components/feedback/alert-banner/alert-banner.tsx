@@ -2,8 +2,8 @@
 // shadow root.
 import { Component, Element, Event, Prop, State, h } from '@stencil/core';
 import type { EventEmitter } from '@stencil/core';
-import { Icon } from '../../../shared/icon';
-import type { IconName } from '../../../shared/icon-paths';
+import { Icon } from '../../../shared/icon/icon';
+import type { IconName } from '../../../shared/icon/icon-paths';
 import { marked } from '../../../shared/text-kinds';
 
 type Variant = 'info' | 'success' | 'warning' | 'error' | 'emergency';

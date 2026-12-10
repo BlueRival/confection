@@ -1,7 +1,7 @@
 // Implements components/chart-empty-state/spec.md, spec version 0.1.0.
 import { Component, Element, Prop, h } from '@stencil/core';
-import { Icon } from '../../../shared/icon';
-import type { IconName } from '../../../shared/icon-paths';
+import { Icon } from '../../../shared/icon/icon';
+import type { IconName } from '../../../shared/icon/icon-paths';
 
 /**
  * The message a chart shows in its own place when it has no data. It states the fact, says why the chart is empty, and

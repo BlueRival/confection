@@ -3,7 +3,7 @@ import { AttachInternals, AttrDeserialize, Component, Element, Prop, h } from '@
 import type { VNode } from '@stencil/core';
 import { applyDefaults } from '../../../shared/defaults';
 import { BxField } from '../../../shared/field';
-import { Icon } from '../../../shared/icon';
+import { Icon } from '../../../shared/icon/icon';
 import { liveChecked } from '../../../shared/live';
 import type { CheckboxGroupOption } from './checkbox-group.types';
 

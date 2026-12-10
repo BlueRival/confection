@@ -3,8 +3,8 @@
 import { Component, Element, Prop, h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { BxDropdownMenuBase } from '../../../shared/dropdown-menu/dropdown-menu-base';
-import { Icon } from '../../../shared/icon';
-import type { IconName } from '../../../shared/icon-paths';
+import { Icon } from '../../../shared/icon/icon';
+import type { IconName } from '../../../shared/icon/icon-paths';
 
 /**
  * A button that opens a menu, with a leading icon. It follows the Menu Button pattern of the WAI-ARIA Authoring

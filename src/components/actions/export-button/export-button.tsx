@@ -3,7 +3,7 @@
 import { Component, Element, Prop, h, Event } from '@stencil/core';
 import type { EventEmitter } from '@stencil/core';
 import { applyDefaults } from '../../../shared/defaults';
-import { Icon } from '../../../shared/icon';
+import { Icon } from '../../../shared/icon/icon';
 import { announce } from '../../../shared/live-region-announcer/live-region-announcer.helpers';
 import { BxMenuButtonBase } from '../../../shared/split-button/split-button-base';
 import type { MenuItem } from '../../../shared/split-button/split-button.types';

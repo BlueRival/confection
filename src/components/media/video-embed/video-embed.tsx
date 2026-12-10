@@ -1,7 +1,7 @@
 // Implements components/video-embed/spec.md, spec version 0.2.0. Renders the css-elements video embed inside its shadow root.
 import { Component, Element, Prop, h } from '@stencil/core';
 import { headingTag } from '../../../shared/heading';
-import { Icon } from '../../../shared/icon';
+import { Icon } from '../../../shared/icon/icon';
 import { SlotWatcher } from '../../../shared/slots';
 
 /**

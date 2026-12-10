@@ -2,7 +2,7 @@
 import { AttachInternals, Component, Element, Event, Prop, h } from '@stencil/core';
 import type { EventEmitter } from '@stencil/core';
 import { BxFormControl } from '../../../shared/form-control';
-import { Icon } from '../../../shared/icon';
+import { Icon } from '../../../shared/icon/icon';
 import { liveValue } from '../../../shared/live';
 
 /**

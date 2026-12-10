@@ -1,5 +1,5 @@
-import { ICON_PATHS } from '../../../shared/icon-paths';
-import type { IconName } from '../../../shared/icon-paths';
+import { ICON_PATHS } from '../../../shared/icon/icon-paths';
+import type { IconName } from '../../../shared/icon/icon-paths';
 import { itemText } from '../../../shared/slots';
 import type { SideNavigationItem } from '../../navigation/side-navigation/side-navigation.types';
 

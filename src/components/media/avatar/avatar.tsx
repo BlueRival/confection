@@ -1,6 +1,6 @@
 // Implements components/avatar/spec.md, spec version 0.2.0. Renders the css-elements avatar inside its shadow root.
 import { Component, Element, Prop, h } from '@stencil/core';
-import { Icon } from '../../../shared/icon';
+import { Icon } from '../../../shared/icon/icon';
 import { initialsOf } from './avatar.helpers';
 
 /**

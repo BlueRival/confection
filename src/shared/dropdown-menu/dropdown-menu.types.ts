@@ -1,4 +1,4 @@
-import type { IconName } from '../icon-paths';
+import type { IconName } from '../icon/icon-paths';
 
 /** One entry of a menu. `value` defaults to `label`. `divider` draws a line above the item. */
 export interface DropdownMenuItem {

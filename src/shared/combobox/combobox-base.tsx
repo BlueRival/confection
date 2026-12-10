@@ -4,7 +4,7 @@ import { Prop, State, Event, h } from '@stencil/core';
 import type { EventEmitter } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { BxFormControl } from '../form-control';
-import { Icon } from '../icon';
+import { Icon } from '../icon/icon';
 import { liveValue } from '../live';
 import { placePopup } from '../popup';
 import { flatten, gather } from './combobox.helpers';

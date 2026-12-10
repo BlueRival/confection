@@ -3,7 +3,7 @@
 import { Event, Fragment, Prop, State, h } from '@stencil/core';
 import type { EventEmitter, VNode } from '@stencil/core';
 import { applyDefaults } from '../defaults';
-import { Icon } from '../icon';
+import { Icon } from '../icon/icon';
 import { TYPEAHEAD_MS, typeahead } from '../typeahead';
 import type { DropdownMenuItem } from './dropdown-menu.types';
 

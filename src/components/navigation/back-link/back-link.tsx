@@ -1,6 +1,6 @@
 // Implements components/back-link/spec.md, spec version 0.2.0. Renders the css-elements back link inside its shadow root.
 import { Component, Element, Prop, h } from '@stencil/core';
-import { Icon } from '../../../shared/icon';
+import { Icon } from '../../../shared/icon/icon';
 
 /**
  * A back link returns to the parent page. The text is "Back to" and the `parent` attribute, so the link names where

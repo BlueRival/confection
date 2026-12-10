@@ -1,7 +1,7 @@
 // The row of filter controls above a data list. It renders the button and the filter bar inside its shadow root, and the drawer on narrow containers.
 import { Component, Element, State, Prop, forceUpdate, Event, h } from '@stencil/core';
 import type { EventEmitter } from '@stencil/core';
-import { Icon } from '../../../shared/icon';
+import { Icon } from '../../../shared/icon/icon';
 import type { ActiveFilter, FilterDetail } from './filter-bar.types';
 import { resizeObserver } from '../../../shared/observers';
 

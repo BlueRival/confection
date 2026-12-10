@@ -1,4 +1,4 @@
-import type { IconName } from '../../../shared/icon-paths';
+import type { IconName } from '../../../shared/icon/icon-paths';
 
 // One entry of the side navigation. An entry with `children` is a group.
 export interface SideNavigationItem {

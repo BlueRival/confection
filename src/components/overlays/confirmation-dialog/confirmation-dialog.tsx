@@ -3,7 +3,7 @@
 import { Component, Element, Event, Method, Prop, State, h } from '@stencil/core';
 import type { EventEmitter } from '@stencil/core';
 import { whenDrawn } from '../../../shared/drawn';
-import { Icon } from '../../../shared/icon';
+import { Icon } from '../../../shared/icon/icon';
 
 /**
  * A dialog that asks the user to confirm an action. `confirmDialog(options)` opens one and returns a Promise of true

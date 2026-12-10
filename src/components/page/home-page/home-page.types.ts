@@ -1,4 +1,4 @@
-import type { IconName } from '../../../shared/icon-paths';
+import type { IconName } from '../../../shared/icon/icon-paths';
 
 /** One task card of the home page. The whole card is one link. */
 export interface HomeTask {

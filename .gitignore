@@ -6,3 +6,4 @@ loader/
 .build/
 src/generated/
 coverage/
+.spec/

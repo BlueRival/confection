@@ -2,7 +2,7 @@
 import { Component, Element, Prop, h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { headingTag } from '../../../shared/heading';
-import { Icon } from '../../../shared/icon';
+import { Icon } from '../../../shared/icon/icon';
 import { SlotWatcher } from '../../../shared/slots';
 
 const TONES: Readonly<Record<string, string>> = { Operational: 'success', Degraded: 'warning', Outage: 'error', Maintenance: 'info', Unknown: 'neutral' };

@@ -1,7 +1,7 @@
 import { Component, Prop, h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { headingTag } from '../../../shared/heading';
-import { ICON_SPACE, Icon } from '../../../shared/icon';
+import { ICON_SPACE, Icon } from '../../../shared/icon/icon';
 
 /**
  * One card of a dashboard. It holds a title, a line that says how fresh the data is and where it comes from, the one

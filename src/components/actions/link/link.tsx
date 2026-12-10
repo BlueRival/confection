@@ -1,6 +1,6 @@
 // A link goes to another place. The link text is the content between the tags.
 import { Component, Prop, h } from '@stencil/core';
-import { ICON_SPACE, Icon } from '../../../shared/icon';
+import { ICON_SPACE, Icon } from '../../../shared/icon/icon';
 import { NEW_TAB_ICON, NEW_TAB_REL, NEW_TAB_TARGET, NEW_TAB_TEXT } from '../../../shared/new-tab';
 
 const VARIANTS = ['default', 'standalone', 'subtle', 'on-brand'];

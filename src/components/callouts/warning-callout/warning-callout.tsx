@@ -1,6 +1,6 @@
 // A warning callout tells the reader about a risk or a required action. The title is an attribute. The message is the content between the tags.
 import { Component, Element, Prop, h } from '@stencil/core';
-import { Icon } from '../../../shared/icon';
+import { Icon } from '../../../shared/icon/icon';
 import { SlotWatcher } from '../../../shared/slots';
 
 /**

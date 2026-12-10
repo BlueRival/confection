@@ -3,7 +3,7 @@ import { Component, Element, Event, Prop, State, Watch, h } from '@stencil/core'
 import type { EventEmitter, VNode } from '@stencil/core';
 import { applyDefaults } from '../../../shared/defaults';
 import { headingTag } from '../../../shared/heading';
-import { Icon } from '../../../shared/icon';
+import { Icon } from '../../../shared/icon/icon';
 import { ChildItems, SlotWatcher, itemText } from '../../../shared/slots';
 import { splitByQuery, targetValue } from './search-results-page.helpers';
 import type { SearchType } from './search-results-page.types';

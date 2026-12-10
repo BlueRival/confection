@@ -1,6 +1,6 @@
 // A success callout confirms that an action has completed. The title is an attribute. The message is the content between the tags.
 import { Component, Element, Prop, h } from '@stencil/core';
-import { Icon } from '../../../shared/icon';
+import { Icon } from '../../../shared/icon/icon';
 import { SlotWatcher } from '../../../shared/slots';
 
 /**

@@ -1,7 +1,7 @@
 // Implements components/tag/spec.md, spec version 0.2.0. Renders the css-elements tag inside its shadow root.
 import { Component, Element, Prop, h } from '@stencil/core';
-import { Icon } from '../../../shared/icon';
-import type { IconName } from '../../../shared/icon-paths';
+import { Icon } from '../../../shared/icon/icon';
+import type { IconName } from '../../../shared/icon/icon-paths';
 
 /**
  * A tag names the category of an item, such as a service or an owner. The label, the variant, the palette color, and

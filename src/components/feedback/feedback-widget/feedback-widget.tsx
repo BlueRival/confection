@@ -2,7 +2,7 @@
 // button, and the textarea inside its shadow root. It is not a form: the consumer sends the feedback.
 import { Component, Element, Method, Prop, State, forceUpdate, Event, h } from '@stencil/core';
 import type { EventEmitter } from '@stencil/core';
-import { Icon } from '../../../shared/icon';
+import { Icon } from '../../../shared/icon/icon';
 
 const HINT = 'Do not include personal information such as your password or payment card number.';
 

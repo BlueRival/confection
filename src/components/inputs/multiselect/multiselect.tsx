@@ -2,7 +2,7 @@
 import { AttachInternals, Component, Element, Prop, h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { applyDefaults } from '../../../shared/defaults';
-import { Icon } from '../../../shared/icon';
+import { Icon } from '../../../shared/icon/icon';
 import { BxComboboxBase } from '../../../shared/combobox/combobox-base';
 import type { ComboOption } from '../../../shared/combobox/combobox.types';
 

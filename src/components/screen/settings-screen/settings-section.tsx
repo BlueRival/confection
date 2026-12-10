@@ -1,7 +1,7 @@
 import { Component, Element, Method, Prop, h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { headingTag } from '../../../shared/heading';
-import { Icon } from '../../../shared/icon';
+import { Icon } from '../../../shared/icon/icon';
 
 /**
  * One section of a settings screen: a heading, a description, and the settings. The content between the tags is the

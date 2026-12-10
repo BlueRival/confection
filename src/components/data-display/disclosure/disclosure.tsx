@@ -2,7 +2,7 @@
 // root and adds the animation.
 import { Component, Element, Prop, h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
-import { Icon } from '../../../shared/icon';
+import { Icon } from '../../../shared/icon/icon';
 
 /**
  * A single heading that shows and hides one block of content. It wraps the native `details` element and adds the

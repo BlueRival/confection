@@ -3,7 +3,7 @@ import { Component, Element, Event, Prop, h } from '@stencil/core';
 import type { EventEmitter, VNode } from '@stencil/core';
 import { applyDefaults } from '../../../shared/defaults';
 import { headingTag } from '../../../shared/heading';
-import { Icon } from '../../../shared/icon';
+import { Icon } from '../../../shared/icon/icon';
 import { SlotWatcher } from '../../../shared/slots';
 import type { SignInHelpLink } from './sign-in-page.types';
 

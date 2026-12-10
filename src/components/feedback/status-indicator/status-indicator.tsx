@@ -1,8 +1,8 @@
 // Implements components/status-indicator/spec.md, spec version 0.1.0. Renders the css-elements status indicator inside
 // its shadow root.
 import { Component, Prop, State, Watch, h } from '@stencil/core';
-import { Icon } from '../../../shared/icon';
-import type { IconName } from '../../../shared/icon-paths';
+import { Icon } from '../../../shared/icon/icon';
+import type { IconName } from '../../../shared/icon/icon-paths';
 
 interface StatusEntry { readonly word: string; readonly glyph: IconName }
 

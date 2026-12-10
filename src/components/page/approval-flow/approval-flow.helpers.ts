@@ -1,4 +1,4 @@
-import type { IconName } from '../../../shared/icon-paths';
+import type { IconName } from '../../../shared/icon/icon-paths';
 import type { ApprovalAction, StageMark } from './approval-flow.types';
 
 // The tone of the status pill for each state. Draft is the neutral tone, which has no modifier class.

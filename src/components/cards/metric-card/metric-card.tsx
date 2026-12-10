@@ -1,7 +1,7 @@
 // Implements components/metric-card/spec.md, spec version 0.2.0. Renders the css-elements metric card inside its shadow root.
 import { Component, Element, Prop, h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
-import { Icon } from '../../../shared/icon';
+import { Icon } from '../../../shared/icon/icon';
 import { SlotWatcher } from '../../../shared/slots';
 
 const HIDDEN: Readonly<Record<string, string>> = { increase: 'Increase of ', decrease: 'Decrease of ', none: 'No change, ' };

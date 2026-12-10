@@ -1,7 +1,7 @@
 // A text field for a time of day, with a list of times. It renders the form field, the text input, the combobox, and the time picker inside its shadow root.
 import { AttachInternals, Component, Element, Prop, State, h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
-import { Icon } from '../../../shared/icon';
+import { Icon } from '../../../shared/icon/icon';
 import { BxComboboxBase } from '../../../shared/combobox/combobox-base';
 import type { ActiveStart, ComboOption } from '../../../shared/combobox/combobox.types';
 import { formatTime, pad, parseTime, toMinutes } from './time-picker.helpers';

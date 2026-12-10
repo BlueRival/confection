@@ -2,8 +2,8 @@
 // value inside its shadow root.
 import { Component, Element, Method, Prop, h, Event } from '@stencil/core';
 import type { EventEmitter } from '@stencil/core';
-import { Icon } from '../../../shared/icon';
-import type { IconName } from '../../../shared/icon-paths';
+import { Icon } from '../../../shared/icon/icon';
+import type { IconName } from '../../../shared/icon/icon-paths';
 import { marked } from '../../../shared/text-kinds';
 import { announce } from '../../../shared/live-region-announcer/live-region-announcer.helpers';
 

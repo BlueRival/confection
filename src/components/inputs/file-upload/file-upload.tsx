@@ -2,7 +2,7 @@
 import { AttachInternals, Component, Element, Method, Prop, State, Watch, h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { BxFormControl } from '../../../shared/form-control';
-import { Icon } from '../../../shared/icon';
+import { Icon } from '../../../shared/icon/icon';
 import { MB, articleFor, list, sameFile, sizeText, typeName } from './file-upload.helpers';
 import type { FileEntry } from './file-upload.types';
 

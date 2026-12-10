@@ -1,7 +1,7 @@
 // Implements components/code-block/spec.md, spec version 0.4.0. Renders the css-elements code block inside its shadow root.
 import { Component, Element, Method, Prop, State, forceUpdate, h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
-import { Icon } from '../../../shared/icon';
+import { Icon } from '../../../shared/icon/icon';
 import { syntaxPieces } from '../../../shared/syntax';
 import { dedent, isWritten, shortenStart } from './code-block.helpers';
 import { mutationObserver, resizeObserver } from '../../../shared/observers';

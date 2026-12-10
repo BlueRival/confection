@@ -4,7 +4,7 @@ import type { VNode } from '@stencil/core';
 import { BxFormControl } from '../../../shared/form-control';
 import { blocked, checkText, formatLong, formatUS, isValidISO, todayOf } from '../../../shared/dates';
 import type { CheckTextOptions } from '../../../shared/dates';
-import { Icon } from '../../../shared/icon';
+import { Icon } from '../../../shared/icon/icon';
 import { liveValue } from '../../../shared/live';
 import { placePopup } from '../../../shared/popup';
 import type { CalendarElement, CalendarSelectDetail, DateDisabled } from '../calendar/calendar.types';

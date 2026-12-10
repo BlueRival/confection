@@ -1,4 +1,4 @@
-import type { IconName } from '../../../shared/icon-paths';
+import type { IconName } from '../../../shared/icon/icon-paths';
 
 // The overall status of the page, from the most severe state of any service.
 export interface OverallStatus {

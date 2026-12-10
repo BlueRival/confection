@@ -1,8 +1,8 @@
 // Implements components/toast/spec.md, spec version 0.1.0. Renders the css-elements toast inside its shadow root.
 import { Component, Element, Method, Prop, Watch, Event, h } from '@stencil/core';
 import type { EventEmitter } from '@stencil/core';
-import { Icon } from '../../../shared/icon';
-import type { IconName } from '../../../shared/icon-paths';
+import { Icon } from '../../../shared/icon/icon';
+import type { IconName } from '../../../shared/icon/icon-paths';
 
 const ICONS: Readonly<Record<string, IconName>> = { info: 'info', success: 'success', warning: 'warning', error: 'error' };
 const LABELS: Readonly<Record<string, string>> = { info: 'Information', success: 'Success', warning: 'Warning', error: 'Error' };

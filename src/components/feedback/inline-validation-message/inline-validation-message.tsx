@@ -1,6 +1,6 @@
 // Implements components/inline-validation-message/spec.md, spec version 0.2.0. Renders the css-elements inline validation message inside its shadow root.
 import { Component, Prop, h } from '@stencil/core';
-import { Icon } from '../../../shared/icon';
+import { Icon } from '../../../shared/icon/icon';
 
 const PREFIXES: Readonly<Record<string, string>> = { error: 'Error: ', success: 'Success: ' };
 

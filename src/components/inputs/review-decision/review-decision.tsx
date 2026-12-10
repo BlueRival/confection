@@ -1,6 +1,6 @@
 // A review decision lays out a request, its evidence, and the decision. It renders the review decision inside its shadow root.
 import { Component, Element, Prop, Watch, h } from '@stencil/core';
-import { Icon } from '../../../shared/icon';
+import { Icon } from '../../../shared/icon/icon';
 import { headingTag } from '../../../shared/heading';
 import type { HeadingTag } from '../../../shared/heading';
 import { SlotWatcher } from '../../../shared/slots';

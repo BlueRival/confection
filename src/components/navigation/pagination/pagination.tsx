@@ -2,7 +2,7 @@
 // root.
 import { Component, Element, Event, Prop, h } from '@stencil/core';
 import type { EventEmitter } from '@stencil/core';
-import { Icon } from '../../../shared/icon';
+import { Icon } from '../../../shared/icon/icon';
 import { pageEntries, pageSizeList } from './pagination.helpers';
 import type { PageEntry } from './pagination.helpers';
 

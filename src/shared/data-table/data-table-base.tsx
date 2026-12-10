@@ -4,7 +4,7 @@ import { Method, Prop, State, h, Watch, Event } from '@stencil/core';
 import type { EventEmitter } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { applyDefaults } from '../defaults';
-import { Icon } from '../icon';
+import { Icon } from '../icon/icon';
 import { BxSkeletonElement, DEFAULT_SKELETON_ROWS, lineShape, skeletonColumns, skeletonLabel } from '../skeleton';
 import type { SkeletonKind } from '../skeleton';
 import { marked } from '../text-kinds';

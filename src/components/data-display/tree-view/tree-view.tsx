@@ -4,7 +4,7 @@ import { Component, Element, Prop, State, forceUpdate, h, Event } from '@stencil
 import type { EventEmitter } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { applyDefaults } from '../../../shared/defaults';
-import { Icon } from '../../../shared/icon';
+import { Icon } from '../../../shared/icon/icon';
 import { buildRows, indexNodes, visibleNodes } from './tree-view.helpers';
 import type { TreeEntry, TreeNode } from './tree-view.types';
 
