@@ -1,6 +1,6 @@
 // The fonts of a built library: which families its config needs, the text of fonts.css, and the copy of the font files from the stock. A family that
-// the system of the reader has (a system font) has no file. The folder of a family is copied whole, so the WOFF2 files, faces.json, and LICENSE.txt
-// come out byte for byte as they are in the stock.
+// the system of the reader has (a system font) has no file. The folder of a family is copied without its spec file, so the WOFF2 files, faces.json,
+// and LICENSE.txt come out byte for byte as they are in the stock.
 import fs from 'node:fs';
 import path from 'node:path';
 import { z } from 'zod';
@@ -13,6 +13,8 @@ export const FONTS_FOLDER = 'fonts';
 export const FONTS_SHEET = 'fonts.css';
 
 const FACES_FILE = 'faces.json';
+// How the name of a spec file ends. The spec file of a family tests its folder in the stock and is not part of the copy.
+const SPEC_FILE_END = '.spec.ts';
 const HEADER = '/* The font faces of this design system. The font files are in the folders beside this file. */';
 
 // The font of one role in the data of the token engines. A role has a folder when its family has font files.
@@ -63,6 +65,6 @@ export function writeFonts(families: readonly FontFamily[], stockFonts: string, 
   const withFaces = families.map((font) => facesOf(font, stockFonts));
   fs.mkdirSync(to, { recursive: true });
   fs.writeFileSync(path.join(to, FONTS_SHEET), fontsCssOf(withFaces));
-  for (const font of families) fs.cpSync(folderIn(stockFonts, font.folder), folderIn(to, font.folder), { recursive: true });
+  for (const font of families) fs.cpSync(folderIn(stockFonts, font.folder), folderIn(to, font.folder), { recursive: true, filter: (from) => !from.endsWith(SPEC_FILE_END) });
   return families;
 }

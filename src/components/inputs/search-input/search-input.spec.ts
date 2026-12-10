@@ -1,0 +1,21 @@
+import { describe, expect, it } from 'vitest';
+import { mount } from '../../../../spec-support/mount.ts';
+import { undefinedProperties } from '../../../../spec-support/sheets.ts';
+import './search-input.tsx';
+
+const TAGS = ['bx-search-input'];
+
+describe('search-input', () => {
+  it('defines its tags', () => {
+    expect(TAGS.filter((tag) => customElements.get(tag) === undefined)).toEqual([]);
+  });
+
+  it('renders bx-search-input with its defaults', async () => {
+    const host = await mount('<bx-search-input></bx-search-input>');
+    expect(host.classList.contains('hydrated')).toBe(true);
+  });
+
+  it('reads only custom properties that exist', () => {
+    expect(undefinedProperties(import.meta.dirname)).toEqual([]);
+  });
+});

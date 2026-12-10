@@ -32,7 +32,8 @@ describe('writeFonts', () => {
     writeFonts([FIRA], STOCK_FONTS, to);
     const sheet = fs.readFileSync(path.join(to, FONTS_SHEET), 'utf8');
     const files = fs.readdirSync(path.join(to, 'fira-code')).sort();
-    expect(files).toEqual(fs.readdirSync(path.join(STOCK_FONTS, 'fira-code')).sort());
+    expect(files).toEqual(fs.readdirSync(path.join(STOCK_FONTS, 'fira-code')).filter((file) => !file.endsWith('.spec.ts')).sort());
+    expect(files).toContain('LICENSE.txt');
     expect(sheet.match(/@font-face/g)?.length).toBeGreaterThan(0);
     expect(sheet).toContain('font-family: "Fira Code"');
     for (const address of sheet.matchAll(/url\("([^"]+)"\)/g)) expect(fs.existsSync(path.join(to, address[1] ?? ''))).toBe(true);
