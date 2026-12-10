@@ -1,0 +1,71 @@
+# error-page
+
+- Kind: component of the group page
+- Element: `src/components/page/error-page`
+- Spec file: `src/components/page/error-page/error-page.spec.ts`
+- Run: `npm run test:spec -- src/components/page/error-page/error-page.spec.ts`
+- Status: open
+
+A box is checked when the spec file holds a test of that line and the test passes. A line that turns out not to apply is removed, with the reason
+in the commit.
+
+## Tests written
+
+- [x] Defines its tags: `bx-error-page`, `bx-error-page-help-item`
+- [x] Renders `bx-error-page` with its defaults
+- [x] Its stylesheets read only custom properties that exist
+
+## Tests to write
+
+### `bx-error-page`: settings
+
+- [ ] `code` (`string`, default `''`): what it changes; the attribute `code`
+- [ ] `heading` (`string`, default `''`): what it changes; the attribute `heading`
+- [ ] `headingLevel` (`number`, default `1`): what it changes; the attribute `heading-level`, which the component writes back
+- [ ] `helpHeading` (`string`, default `'Get help'`): what it changes; the attribute `help-heading`
+- [ ] `helpText` (`string`, default `''`): what it changes; the attribute `help-text`
+- [ ] `reference` (`string`, default `''`): what it changes; the attribute `reference`
+- [ ] `time` (`string`, default `''`): what it changes; the attribute `time`
+
+### `bx-error-page`: slots
+
+- [ ] the default slot: The explanation: what happened and what the user can do, in 1 to 3 sentences. Add the ways to get help as `bx-error-page-help-item` tags.
+- [ ] slot `actions`: The primary button and the tertiary link.
+
+### `bx-error-page`: parts
+
+- [ ] part `actions`: The row of actions.
+- [ ] part `base`: The page.
+- [ ] part `code`: The short label above the title, such as "Error 404".
+- [ ] part `help`: The help block.
+- [ ] part `help-item`: One way to get help.
+- [ ] part `help-list`: The list of ways to get help.
+- [ ] part `help-text`: The line under the help heading.
+- [ ] part `help-title`: The heading of the help block.
+- [ ] part `main`: The region that holds the code, the title, the explanation, and the actions.
+- [ ] part `reference`: The line that holds the reference code and the time.
+- [ ] part `reference-code`: The reference code.
+- [ ] part `text`: The explanation.
+- [ ] part `title`: The heading element.
+
+### `bx-error-page`: for every reader
+
+- [ ] The roles, names, and states that assistive technology reads
+- [ ] Use by keyboard: what takes focus, and what each key does
+
+### `bx-error-page-help-item`: settings
+
+- [ ] `iconName` (`string`, default `''`): what it changes; the attribute `icon-name`
+
+### `bx-error-page-help-item`: slots
+
+- [ ] the default slot: The way to get help: an address, a phone number, or the hours.
+
+### `bx-error-page-help-item`: for every reader
+
+- [ ] The roles, names, and states that assistive technology reads
+- [ ] Use by keyboard: what takes focus, and what each key does
+
+### Stylesheet
+
+- [ ] the classes of its parts: `__actions`, `__code`, `__help`, `__help-content`, `__help-icon`, `__help-item`, `__help-list`, `__help-text`, `__help-title`, `__main`, `__reference`, `__reference-code`, `__text`, `__title`
