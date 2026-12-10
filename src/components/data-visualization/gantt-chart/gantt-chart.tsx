@@ -11,7 +11,7 @@ import {
   HEADER, barHeightOf, barYOf, describeTask, endOf, headerBoxes, layoutFor, nameBoxes, phaseList, phaseOf, rowList, timelineOf,
 } from './gantt-chart.helpers';
 import { dependency, groupRow, headerCells, headerLabels, legendOf, taskRow } from './gantt-chart.parts';
-import type { GanttFrame, GanttLayout, GanttPhase, GanttPhaseSlot, GanttRow, GanttRowKind, GanttTask } from './gantt-chart.types';
+import type { GanttFrame, GanttLayout, GanttPhase, GanttPhaseSlot, GanttRow, GanttRowKind, GanttTask, GanttPointFocus } from './gantt-chart.types';
 
 /**
  * A chart that shows tasks as horizontal bars on a date axis, grouped by phase, with today marked. `tasks` is
@@ -54,7 +54,7 @@ export class BxGanttChart extends BxChart {
   @Prop() emptyText = '';
 
   /** When a task becomes the active reading, by pointer or keyboard. detail: { index, ...task }. */
-  @Event({ eventName: 'bx-point-focus', bubbles: true, composed: true, cancelable: false }) bxPointFocus!: EventEmitter<{ index: number } & Partial<GanttTask>>;
+  @Event({ eventName: 'bx-point-focus', bubbles: true, composed: true, cancelable: false }) bxPointFocus!: EventEmitter<GanttPointFocus>;
 
   protected override kind = 'Gantt chart';
 

@@ -58,3 +58,6 @@ export interface RoadmapLayout {
   bars: RoadmapBar[];
   bottom: number;
 }
+
+/** The detail of the event that tells which mark has the focus: its number, and what the data says of it. */
+export type RoadmapPointFocus = { index: number } & Partial<RoadmapInitiative>;
