@@ -2971,6 +2971,10 @@ export namespace Components {
          */
         "example": string;
         /**
+          * The problem of the start field and of the end field as text, each empty when the field has none. It shows nothing and moves no focus.
+         */
+        "getProblems": () => Promise<{ start: string; end: string; }>;
+        /**
           * Hides the label visually. It stays available to screen readers.
           * @default false
          */
@@ -6850,6 +6854,95 @@ export namespace Components {
           * @default ''
          */
         "unit": string;
+    }
+    /**
+     * The reporting period control of the period selection pattern. The user picks a preset (Last 7 days, Last 30
+     * days, This month, Last month, This fiscal year, Last fiscal year) or a custom range with the date range picker.
+     * A preset applies at once. A custom range applies when the user chooses "Apply period". The control states the
+     * period in words under the controls. Today is the current date in the time zone of `time-zone` (an IANA name such as "Europe/Paris"), or in
+     * the reader's time zone when `time-zone` is not set.
+     * The control submits 2 ISO dates under the names `<name>-start` and `<name>-end`.
+     * @fires bx-period-change - When a new period applies. `detail` is `{ start, end, label, preset }`, where `start` and
+     * `end` are ISO dates and `label` is the period in words, such as "October 1, 2026 to October 30, 2026 (this month)".
+     * @fires bx-period-invalid - When the user chooses "Apply period" and the custom range has a problem. `detail.errors`
+     * lists `{ field, message }`.
+     */
+    interface BxPeriodPicker {
+        /**
+          * Blocks the field.
+          * @default false
+         */
+        "disabled": boolean;
+        /**
+          * The end date of the period, as year-month-day.
+          * @default ''
+         */
+        "end": string;
+        /**
+          * States the problem and the fix. Makes the field invalid.
+          * @default ''
+         */
+        "error": string;
+        /**
+          * Hides the label visually. It stays available to screen readers.
+          * @default false
+         */
+        "hideLabel": boolean;
+        /**
+          * Leaves out the period in words under the controls.
+          * @default false
+         */
+        "hideStatement": boolean;
+        /**
+          * Help text under the label.
+          * @default spaced('The', values.brand.adjective, 'fiscal year starts', `${values.fiscal.startMonth} 1.`)
+         */
+        "hint": string;
+        /**
+          * The text of the label.
+          * @default 'Period'
+         */
+        "label": string;
+        /**
+          * The name the value is sent under with a form.
+          * @default ''
+         */
+        "name": string;
+        /**
+          * Adds "(optional)" to the label.
+          * @default false
+         */
+        "optional": boolean;
+        /**
+          * The chosen preset: last-7-days, last-30-days, this-month, last-month, this-fiscal-year, last-fiscal-year, or custom.
+          * @default 'last-30-days'
+         */
+        "preset": string;
+        /**
+          * Marks the field as one that must be answered.
+          * @default false
+         */
+        "required": boolean;
+        /**
+          * The start date of the period, as year-month-day.
+          * @default ''
+         */
+        "start": string;
+        /**
+          * The time zone that decides which day is today, as an IANA name.
+          * @default ''
+         */
+        "timeZone": string;
+        /**
+          * The date treated as today, as year-month-day. The default is the current date.
+          * @default ''
+         */
+        "today": string;
+        /**
+          * The current value, sent with the form under the name.
+          * @default ''
+         */
+        "value": string;
     }
     /**
      * Period selection lets a user choose the time period a page reports on, and states that period in words above the
@@ -12298,6 +12391,24 @@ declare global {
         new (): HTMLBxPercentSparklineElement;
     };
     /**
+     * The reporting period control of the period selection pattern. The user picks a preset (Last 7 days, Last 30
+     * days, This month, Last month, This fiscal year, Last fiscal year) or a custom range with the date range picker.
+     * A preset applies at once. A custom range applies when the user chooses "Apply period". The control states the
+     * period in words under the controls. Today is the current date in the time zone of `time-zone` (an IANA name such as "Europe/Paris"), or in
+     * the reader's time zone when `time-zone` is not set.
+     * The control submits 2 ISO dates under the names `<name>-start` and `<name>-end`.
+     * @fires bx-period-change - When a new period applies. `detail` is `{ start, end, label, preset }`, where `start` and
+     * `end` are ISO dates and `label` is the period in words, such as "October 1, 2026 to October 30, 2026 (this month)".
+     * @fires bx-period-invalid - When the user chooses "Apply period" and the custom range has a problem. `detail.errors`
+     * lists `{ field, message }`.
+     */
+    interface HTMLBxPeriodPickerElement extends Components.BxPeriodPicker, HTMLStencilElement {
+    }
+    var HTMLBxPeriodPickerElement: {
+        prototype: HTMLBxPeriodPickerElement;
+        new (): HTMLBxPeriodPickerElement;
+    };
+    /**
      * Period selection lets a user choose the time period a page reports on, and states that period in words above the
      * data. The user picks a preset, or "Custom range" and types two dates. The data is the content between the tags. The
      * element does not know the data: it fires `bx-period-change` with the new range, and the page puts the matching
@@ -13393,6 +13504,7 @@ declare global {
         "bx-pagination": HTMLBxPaginationElement;
         "bx-password-input": HTMLBxPasswordInputElement;
         "bx-percent-sparkline": HTMLBxPercentSparklineElement;
+        "bx-period-picker": HTMLBxPeriodPickerElement;
         "bx-period-selection": HTMLBxPeriodSelectionElement;
         "bx-pie-chart": HTMLBxPieChartElement;
         "bx-popover": HTMLBxPopoverElement;
@@ -19982,6 +20094,99 @@ declare namespace LocalJSX {
         "unit"?: string;
     }
     /**
+     * The reporting period control of the period selection pattern. The user picks a preset (Last 7 days, Last 30
+     * days, This month, Last month, This fiscal year, Last fiscal year) or a custom range with the date range picker.
+     * A preset applies at once. A custom range applies when the user chooses "Apply period". The control states the
+     * period in words under the controls. Today is the current date in the time zone of `time-zone` (an IANA name such as "Europe/Paris"), or in
+     * the reader's time zone when `time-zone` is not set.
+     * The control submits 2 ISO dates under the names `<name>-start` and `<name>-end`.
+     * @fires bx-period-change - When a new period applies. `detail` is `{ start, end, label, preset }`, where `start` and
+     * `end` are ISO dates and `label` is the period in words, such as "October 1, 2026 to October 30, 2026 (this month)".
+     * @fires bx-period-invalid - When the user chooses "Apply period" and the custom range has a problem. `detail.errors`
+     * lists `{ field, message }`.
+     */
+    interface BxPeriodPicker {
+        /**
+          * Blocks the field.
+          * @default false
+         */
+        "disabled"?: boolean;
+        /**
+          * The end date of the period, as year-month-day.
+          * @default ''
+         */
+        "end"?: string;
+        /**
+          * States the problem and the fix. Makes the field invalid.
+          * @default ''
+         */
+        "error"?: string;
+        /**
+          * The `id` of a `<form>` element to associate this element with.
+         */
+        "form"?: string;
+        /**
+          * Hides the label visually. It stays available to screen readers.
+          * @default false
+         */
+        "hideLabel"?: boolean;
+        /**
+          * Leaves out the period in words under the controls.
+          * @default false
+         */
+        "hideStatement"?: boolean;
+        /**
+          * Help text under the label.
+          * @default spaced('The', values.brand.adjective, 'fiscal year starts', `${values.fiscal.startMonth} 1.`)
+         */
+        "hint"?: string;
+        /**
+          * The text of the label.
+          * @default 'Period'
+         */
+        "label"?: string;
+        /**
+          * The name the value is sent under with a form.
+          * @default ''
+         */
+        "name"?: string;
+        /**
+          * Adds "(optional)" to the label.
+          * @default false
+         */
+        "optional"?: boolean;
+        /**
+          * The chosen preset: last-7-days, last-30-days, this-month, last-month, this-fiscal-year, last-fiscal-year, or custom.
+          * @default 'last-30-days'
+         */
+        "preset"?: string;
+        /**
+          * Marks the field as one that must be answered.
+          * @default false
+         */
+        "required"?: boolean;
+        /**
+          * The start date of the period, as year-month-day.
+          * @default ''
+         */
+        "start"?: string;
+        /**
+          * The time zone that decides which day is today, as an IANA name.
+          * @default ''
+         */
+        "timeZone"?: string;
+        /**
+          * The date treated as today, as year-month-day. The default is the current date.
+          * @default ''
+         */
+        "today"?: string;
+        /**
+          * The current value, sent with the form under the name.
+          * @default ''
+         */
+        "value"?: string;
+    }
+    /**
      * Period selection lets a user choose the time period a page reports on, and states that period in words above the
      * data. The user picks a preset, or "Custom range" and types two dates. The data is the content between the tags. The
      * element does not know the data: it fires `bx-period-change` with the new range, and the page puts the matching
@@ -24846,6 +25051,23 @@ declare namespace LocalJSX {
         "target": number;
         "size": string;
     }
+    interface BxPeriodPickerAttributes {
+        "error": string;
+        "name": string;
+        "required": boolean;
+        "disabled": boolean;
+        "optional": boolean;
+        "hideLabel": boolean;
+        "value": string;
+        "label": string;
+        "hint": string;
+        "preset": string;
+        "start": string;
+        "end": string;
+        "today": string;
+        "timeZone": string;
+        "hideStatement": boolean;
+    }
     interface BxPeriodSelectionAttributes {
         "period": string;
         "today": string;
@@ -25694,6 +25916,7 @@ declare namespace LocalJSX {
         "bx-pagination": Omit<BxPagination, keyof BxPaginationAttributes> & { [K in keyof BxPagination & keyof BxPaginationAttributes]?: BxPagination[K] } & { [K in keyof BxPagination & keyof BxPaginationAttributes as `attr:${K}`]?: BxPaginationAttributes[K] } & { [K in keyof BxPagination & keyof BxPaginationAttributes as `prop:${K}`]?: BxPagination[K] };
         "bx-password-input": Omit<BxPasswordInput, keyof BxPasswordInputAttributes> & { [K in keyof BxPasswordInput & keyof BxPasswordInputAttributes]?: BxPasswordInput[K] } & { [K in keyof BxPasswordInput & keyof BxPasswordInputAttributes as `attr:${K}`]?: BxPasswordInputAttributes[K] } & { [K in keyof BxPasswordInput & keyof BxPasswordInputAttributes as `prop:${K}`]?: BxPasswordInput[K] };
         "bx-percent-sparkline": Omit<BxPercentSparkline, keyof BxPercentSparklineAttributes> & { [K in keyof BxPercentSparkline & keyof BxPercentSparklineAttributes]?: BxPercentSparkline[K] } & { [K in keyof BxPercentSparkline & keyof BxPercentSparklineAttributes as `attr:${K}`]?: BxPercentSparklineAttributes[K] } & { [K in keyof BxPercentSparkline & keyof BxPercentSparklineAttributes as `prop:${K}`]?: BxPercentSparkline[K] };
+        "bx-period-picker": Omit<BxPeriodPicker, keyof BxPeriodPickerAttributes> & { [K in keyof BxPeriodPicker & keyof BxPeriodPickerAttributes]?: BxPeriodPicker[K] } & { [K in keyof BxPeriodPicker & keyof BxPeriodPickerAttributes as `attr:${K}`]?: BxPeriodPickerAttributes[K] } & { [K in keyof BxPeriodPicker & keyof BxPeriodPickerAttributes as `prop:${K}`]?: BxPeriodPicker[K] };
         "bx-period-selection": Omit<BxPeriodSelection, keyof BxPeriodSelectionAttributes> & { [K in keyof BxPeriodSelection & keyof BxPeriodSelectionAttributes]?: BxPeriodSelection[K] } & { [K in keyof BxPeriodSelection & keyof BxPeriodSelectionAttributes as `attr:${K}`]?: BxPeriodSelectionAttributes[K] } & { [K in keyof BxPeriodSelection & keyof BxPeriodSelectionAttributes as `prop:${K}`]?: BxPeriodSelection[K] };
         "bx-pie-chart": Omit<BxPieChart, keyof BxPieChartAttributes> & { [K in keyof BxPieChart & keyof BxPieChartAttributes]?: BxPieChart[K] } & { [K in keyof BxPieChart & keyof BxPieChartAttributes as `attr:${K}`]?: BxPieChartAttributes[K] } & { [K in keyof BxPieChart & keyof BxPieChartAttributes as `prop:${K}`]?: BxPieChart[K] };
         "bx-popover": Omit<BxPopover, keyof BxPopoverAttributes> & { [K in keyof BxPopover & keyof BxPopoverAttributes]?: BxPopover[K] } & { [K in keyof BxPopover & keyof BxPopoverAttributes as `attr:${K}`]?: BxPopoverAttributes[K] } & { [K in keyof BxPopover & keyof BxPopoverAttributes as `prop:${K}`]?: BxPopover[K] };
@@ -26810,6 +27033,19 @@ declare module "@stencil/core" {
              * `bx-sparkline`: the height is 1.5em and the width is 6em unless the container sets it. The large size is 3em by 12em.
              */
             "bx-percent-sparkline": LocalJSX.IntrinsicElements["bx-percent-sparkline"] & JSXBase.HTMLAttributes<HTMLBxPercentSparklineElement>;
+            /**
+             * The reporting period control of the period selection pattern. The user picks a preset (Last 7 days, Last 30
+             * days, This month, Last month, This fiscal year, Last fiscal year) or a custom range with the date range picker.
+             * A preset applies at once. A custom range applies when the user chooses "Apply period". The control states the
+             * period in words under the controls. Today is the current date in the time zone of `time-zone` (an IANA name such as "Europe/Paris"), or in
+             * the reader's time zone when `time-zone` is not set.
+             * The control submits 2 ISO dates under the names `<name>-start` and `<name>-end`.
+             * @fires bx-period-change - When a new period applies. `detail` is `{ start, end, label, preset }`, where `start` and
+             * `end` are ISO dates and `label` is the period in words, such as "October 1, 2026 to October 30, 2026 (this month)".
+             * @fires bx-period-invalid - When the user chooses "Apply period" and the custom range has a problem. `detail.errors`
+             * lists `{ field, message }`.
+             */
+            "bx-period-picker": LocalJSX.IntrinsicElements["bx-period-picker"] & JSXBase.HTMLAttributes<HTMLBxPeriodPickerElement>;
             /**
              * Period selection lets a user choose the time period a page reports on, and states that period in words above the
              * data. The user picks a preset, or "Custom range" and types two dates. The data is the content between the tags. The
