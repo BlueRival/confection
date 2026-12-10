@@ -1,6 +1,6 @@
 // Implements layouts/search-results-page/spec.md, spec version 0.2.0. Renders the css-elements search results page inside its shadow root.
-import { Component, Element, Prop, State, Watch, h } from '@stencil/core';
-import type { VNode } from '@stencil/core';
+import { Component, Element, Event, Prop, State, Watch, h } from '@stencil/core';
+import type { EventEmitter, VNode } from '@stencil/core';
 import { applyDefaults } from '../../../shared/defaults';
 import { headingTag } from '../../../shared/heading';
 import { Icon } from '../../../shared/icon';
@@ -26,6 +26,8 @@ const DEFAULTS = {
  * @slot pagination - The pagination for the results. It is not drawn when the page has no results.
  * @slot empty - The guidance for a search that found nothing. When it has content, the page draws the empty state
  * around it and does not draw the filter, the list, or the pagination.
+ * @fires bx-search - The reader submitted the search field, with the button or with Enter. `detail.query` is the text.
+ * @fires bx-filter - The reader chose a type. `detail.type` is its value.
  * @part base - The page.
  * @part header - The page header with the eyebrow and the title.
  * @part search - The search form.
@@ -52,6 +54,11 @@ const DEFAULTS = {
 })
 export class BxSearchResultsPage {
   @Element() host!: HTMLElement;
+
+  /** The reader submitted the search field, with the button or with Enter. `detail.query` is the text. */
+  @Event({ eventName: 'bx-search', bubbles: true, composed: true, cancelable: false }) bxSearch!: EventEmitter<{ query: string }>;
+  /** The reader chose a type. `detail.type` is its value. */
+  @Event({ eventName: 'bx-filter', bubbles: true, composed: true, cancelable: false }) bxFilter!: EventEmitter<{ type: string }>;
 
   /** A short line above the heading that names the category. */
   @Prop() eyebrow = '';
@@ -111,12 +118,12 @@ export class BxSearchResultsPage {
 
   private readonly handleSearch = (event?: Event): void => {
     event?.preventDefault();
-    this.host.dispatchEvent(new CustomEvent('bx-search', { detail: { query: this.draft.trim() }, bubbles: true, composed: true }));
+    this.bxSearch.emit({ query: this.draft.trim() });
   };
 
   private readonly handleFilter = (event: Event): void => {
     this.type = targetValue(event);
-    this.host.dispatchEvent(new CustomEvent('bx-filter', { detail: { type: this.type }, bubbles: true, composed: true }));
+    this.bxFilter.emit({ type: this.type });
   };
 
   private readonly handleInput = (event: Event): void => {

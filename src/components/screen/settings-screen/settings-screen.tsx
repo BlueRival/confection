@@ -1,6 +1,6 @@
 // Implements layouts/settings-screen/spec.md, spec version 0.2.0. Renders the css-elements settings screen inside its shadow root.
-import { Component, Element, Method, Prop, h } from '@stencil/core';
-import type { VNode } from '@stencil/core';
+import { Component, Element, Event, Method, Prop, h } from '@stencil/core';
+import type { EventEmitter, VNode } from '@stencil/core';
 import { ChildItems } from '../../../shared/slots';
 import { focusSectionHeading, linkOf, sectionName } from './settings-screen.helpers';
 
@@ -11,6 +11,7 @@ import { focusSectionHeading, linkOf, sectionName } from './settings-screen.help
  * heading. `group` names the section that is current.
  *
  * @slot - The sections, as `bx-settings-section` tags.
+ * @fires bx-group-change - The reader chose a section in the navigation. The detail holds `group`.
  * @part base - The screen.
  * @part nav - The region of the navigation.
  * @part sections - The column of sections.
@@ -22,6 +23,9 @@ import { focusSectionHeading, linkOf, sectionName } from './settings-screen.help
 })
 export class BxSettingsScreen {
   @Element() host!: HTMLElement;
+
+  /** The reader chose a section in the navigation. The detail holds `group`. */
+  @Event({ eventName: 'bx-group-change', bubbles: true, composed: true, cancelable: false }) bxGroupChange!: EventEmitter<{ group: string }>;
 
   /** The name of the section that is shown. */
   @Prop({ reflect: true, mutable: true }) group = '';
@@ -54,7 +58,7 @@ export class BxSettingsScreen {
 
   private showSection(name: string): void {
     this.group = name;
-    this.host.dispatchEvent(new CustomEvent('bx-group-change', { bubbles: true, composed: true, detail: { group: name } }));
+    this.bxGroupChange.emit({ group: name });
     const section = this.items.elements.find((item) => sectionName(item) === name);
     section?.scrollIntoView({ block: 'start' });
     if (section) focusSectionHeading(section);

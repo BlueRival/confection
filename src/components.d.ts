@@ -26,7 +26,7 @@ import { ComboEntry, ComboFilter } from "./components/inputs/combobox/combobox.t
 import { ConfirmationLink } from "./components/page/confirmation-page/confirmation-page.types";
 import { DropdownMenuItem } from "./components/navigation/dropdown-menu/dropdown-menu.types";
 import { DataColumn, DataRow, SelectedIds } from "./components/data-display/data-table/data-table.types";
-import { DrillFilter, DrillLevel } from "./components/data-display/drill-down/drill-down.types";
+import { DrillChange, DrillFilter, DrillLevel } from "./components/data-display/drill-down/drill-down.types";
 import { EchartTable, OptionObject } from "./components/data-visualization/echart/echart.types";
 import { ErrorCalloutEntry } from "./components/callouts/error-callout/error-callout.types";
 import { MenuItem } from "./components/actions/split-button/split-button.types";
@@ -97,7 +97,7 @@ export { ComboEntry, ComboFilter } from "./components/inputs/combobox/combobox.t
 export { ConfirmationLink } from "./components/page/confirmation-page/confirmation-page.types";
 export { DropdownMenuItem } from "./components/navigation/dropdown-menu/dropdown-menu.types";
 export { DataColumn, DataRow, SelectedIds } from "./components/data-display/data-table/data-table.types";
-export { DrillFilter, DrillLevel } from "./components/data-display/drill-down/drill-down.types";
+export { DrillChange, DrillFilter, DrillLevel } from "./components/data-display/drill-down/drill-down.types";
 export { EchartTable, OptionObject } from "./components/data-visualization/echart/echart.types";
 export { ErrorCalloutEntry } from "./components/callouts/error-callout/error-callout.types";
 export { MenuItem } from "./components/actions/split-button/split-button.types";
@@ -441,6 +441,8 @@ export namespace Components {
      * summary beside the flow, such as the request details.
      * The element changes its own state when the requester acts, asks for confirmation before it withdraws a request,
      * announces the new state in a polite status region, and tells the page what happened with events.
+     * @fires bx-action - The requester selected an action. `detail.action` is `submit`, `delete`, `withdraw`, `resubmit`, or `restart`.
+     * @fires bx-state-change - The element changed its own state after an action. `detail` is `{ state, previous, action }`.
      */
     interface BxApprovalFlow {
         /**
@@ -1559,6 +1561,9 @@ export namespace Components {
      * `bx-check-your-answers-row` tags. The tag draws the heading, the Back button, the declaration with its error, and the
      * Submit button. It owns the declaration: Submit without the box selected shows the error and fires nothing, and
      * `bx-submit` fires only when the reader may submit.
+     * @fires bx-back - The reader chose Back.
+     * @fires bx-change - The reader chose a Change or Add link. The detail holds `name` and `href` of the row.
+     * @fires bx-submit - The reader chose Submit with the declaration selected, and the tag is not `busy`.
      */
     interface BxCheckYourAnswers {
         /**
@@ -1671,6 +1676,7 @@ export namespace Components {
     /**
      * One group of answers in `bx-check-your-answers`, such as the answers of one step. It holds a heading and the
      * `bx-check-your-answers-row` tags between the tags, and draws them as a list of terms and answers.
+     * @fires bx-change - The reader chose a Change or Add link. The detail holds `name` and `href` of the row.
      */
     interface BxCheckYourAnswersSection {
         /**
@@ -2503,6 +2509,12 @@ export namespace Components {
      * closes the form, moves focus to the form and back to the create button, and tells the page what the reader did. The
      * fields are the content of the `fields` slot. The page checks the answers when `bx-submit` fires, sets the errors on
      * its fields and in the `errors` slot, and on success updates the list and calls `close()`.
+     * @fires bx-open - The form opened, because the reader pressed the create button or the page called `open()`.
+     * @fires bx-close - The form closed, because the reader cancelled or the page called `close()`.
+     * @fires bx-cancel - The reader pressed Cancel, the close button of the modal, Escape, or the list level of the
+     * breadcrumb. Cancelable. Cancel it to keep the form open, for example to ask "Discard this service account?", and
+     * call `close()` when the reader agrees.
+     * @fires bx-submit - The reader pressed the create button or pressed Enter in a field. The page reads its fields.
      */
     interface BxCreateResourceFlow {
         /**
@@ -5583,6 +5595,8 @@ export namespace Components {
      * `bx-list-and-detail-item` tags between the tags. The detail of the selected record is the content of the default slot,
      * the status next to its title is the `status` slot, and its actions are the `actions` slot. The consumer puts in the
      * detail of the record that `selected` names, and changes it when `bx-select` fires.
+     * @fires bx-select - The reader chose a record, with the pointer or the keyboard. The detail holds `value`.
+     * @fires bx-view-change - The view changed below the wide range. The detail holds `view`, `list` or `detail`.
      */
     interface BxListAndDetail {
         /**
@@ -6191,6 +6205,9 @@ export namespace Components {
      * for `bx-continue`, shows errors with the `errors` property, and cancels the event to stay on the step. The review page
      * is a `bx-check-your-answers` in the `review` slot. The `view` says which page shows: `step`, `review`, `saved`, or
      * `done`.
+     * @fires bx-continue - The reader chose Continue. Cancelable: the page checks the answers of the step and cancels the event to stay. The detail holds `step`.
+     * @fires bx-save - The reader chose the save button. Cancelable. The detail holds `step`.
+     * @fires bx-step-change - The tag moved to another step or page. The detail holds `step`, `view`, and `returning`.
      */
     interface BxMultiStepForm {
         /**
@@ -7974,6 +7991,8 @@ export namespace Components {
      * words of `query` in each title and snippet. The `types` property lists the filter options: [{ value, label }]. The
      * filter is a select below the wide range and a radio group from it. The count is a polite status region. The title is
      * the `h1` of the page unless `heading-level` says otherwise, and each result title is one level below it.
+     * @fires bx-search - The reader submitted the search field, with the button or with Enter. `detail.query` is the text.
+     * @fires bx-filter - The reader chose a type. `detail.type` is its value.
      */
     interface BxSearchResultsPage {
         /**
@@ -8421,6 +8440,7 @@ export namespace Components {
      * The sections are `bx-settings-section` tags between the tags. The navigation is made from them: each section adds one
      * link, with its `heading` as the label and its `icon`. Choosing a link scrolls to the section and moves focus to its
      * heading. `group` names the section that is current.
+     * @fires bx-group-change - The reader chose a section in the navigation. The detail holds `group`.
      */
     interface BxSettingsScreen {
         /**
@@ -8871,6 +8891,8 @@ export namespace Components {
      * the main content, and a back button returns to it. The consumer opens the panel by setting `open` and `panel-heading`
      * when the reader chooses a record, and puts `aria-expanded` on the control that opened it. When the panel closes,
      * focus returns to the control the reader last used in the main content.
+     * @fires bx-close - The reader closed the panel, with the close button, the back button, or Escape.
+     * @fires bx-resize - The panel size changed. The detail holds `size`, in percent.
      */
     interface BxSplitPanelScreen {
         /**
@@ -10643,6 +10665,10 @@ export interface BxAppHeaderCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLBxAppHeaderElement;
 }
+export interface BxApprovalFlowCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLBxApprovalFlowElement;
+}
 export interface BxAreaChartCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLBxAreaChartElement;
@@ -10670,6 +10696,14 @@ export interface BxCalendarCustomEvent<T> extends CustomEvent<T> {
 export interface BxCardCollectionCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLBxCardCollectionElement;
+}
+export interface BxCheckYourAnswersCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLBxCheckYourAnswersElement;
+}
+export interface BxCheckYourAnswersSectionCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLBxCheckYourAnswersSectionElement;
 }
 export interface BxChoroplethMapCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -10702,6 +10736,10 @@ export interface BxContextMenuCustomEvent<T> extends CustomEvent<T> {
 export interface BxCopyToClipboardCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLBxCopyToClipboardElement;
+}
+export interface BxCreateResourceFlowCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLBxCreateResourceFlowElement;
 }
 export interface BxDataTableCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -10751,6 +10789,10 @@ export interface BxFilterBarCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLBxFilterBarElement;
 }
+export interface BxFilteringAndSearchCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLBxFilteringAndSearchElement;
+}
 export interface BxGanttChartCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLBxGanttChartElement;
@@ -10758,6 +10800,10 @@ export interface BxGanttChartCustomEvent<T> extends CustomEvent<T> {
 export interface BxGaugeCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLBxGaugeElement;
+}
+export interface BxGlobalSearchCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLBxGlobalSearchElement;
 }
 export interface BxGroupedBarChartCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -10799,6 +10845,10 @@ export interface BxLineChartCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLBxLineChartElement;
 }
+export interface BxListAndDetailCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLBxListAndDetailElement;
+}
 export interface BxLiveRegionAnnouncerCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLBxLiveRegionAnnouncerElement;
@@ -10818,6 +10868,10 @@ export interface BxMeterAndProgressChartCustomEvent<T> extends CustomEvent<T> {
 export interface BxModalDialogCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLBxModalDialogElement;
+}
+export interface BxMultiStepFormCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLBxMultiStepFormElement;
 }
 export interface BxMultiselectCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -10875,9 +10929,17 @@ export interface BxSearchInputCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLBxSearchInputElement;
 }
+export interface BxSearchResultsPageCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLBxSearchResultsPageElement;
+}
 export interface BxSelectableTableCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLBxSelectableTableElement;
+}
+export interface BxSettingsScreenCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLBxSettingsScreenElement;
 }
 export interface BxSideNavigationCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -10890,6 +10952,10 @@ export interface BxSignInPageCustomEvent<T> extends CustomEvent<T> {
 export interface BxSplitButtonCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLBxSplitButtonElement;
+}
+export interface BxSplitPanelScreenCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLBxSplitPanelScreenElement;
 }
 export interface BxStackedAreaChartCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -11109,6 +11175,10 @@ declare global {
         prototype: HTMLBxAppShellElement;
         new (): HTMLBxAppShellElement;
     };
+    interface HTMLBxApprovalFlowElementEventMap {
+        "bx-action": { action: string };
+        "bx-state-change": { state: string; previous: string; action: string };
+    }
     /**
      * An approval flow shows a request moving from submission through review to a decision, with its status, who acts
      * next, and by when. The element owns the state of the request: `state` sets the status pill, the marker of each stage,
@@ -11118,8 +11188,18 @@ declare global {
      * summary beside the flow, such as the request details.
      * The element changes its own state when the requester acts, asks for confirmation before it withdraws a request,
      * announces the new state in a polite status region, and tells the page what happened with events.
+     * @fires bx-action - The requester selected an action. `detail.action` is `submit`, `delete`, `withdraw`, `resubmit`, or `restart`.
+     * @fires bx-state-change - The element changed its own state after an action. `detail` is `{ state, previous, action }`.
      */
     interface HTMLBxApprovalFlowElement extends Components.BxApprovalFlow, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLBxApprovalFlowElementEventMap>(type: K, listener: (this: HTMLBxApprovalFlowElement, ev: BxApprovalFlowCustomEvent<HTMLBxApprovalFlowElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLBxApprovalFlowElementEventMap>(type: K, listener: (this: HTMLBxApprovalFlowElement, ev: BxApprovalFlowCustomEvent<HTMLBxApprovalFlowElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLBxApprovalFlowElement: {
         prototype: HTMLBxApprovalFlowElement;
@@ -11467,14 +11547,29 @@ declare global {
         prototype: HTMLBxChartPageItemElement;
         new (): HTMLBxChartPageItemElement;
     };
+    interface HTMLBxCheckYourAnswersElementEventMap {
+        "bx-back": void;
+        "bx-submit": void;
+    }
     /**
      * Check your answers shows every answer the reader gave, grouped in sections, with a way to change each one before the
      * reader submits. The sections are `bx-check-your-answers-section` tags between the tags, and each section holds
      * `bx-check-your-answers-row` tags. The tag draws the heading, the Back button, the declaration with its error, and the
      * Submit button. It owns the declaration: Submit without the box selected shows the error and fires nothing, and
      * `bx-submit` fires only when the reader may submit.
+     * @fires bx-back - The reader chose Back.
+     * @fires bx-change - The reader chose a Change or Add link. The detail holds `name` and `href` of the row.
+     * @fires bx-submit - The reader chose Submit with the declaration selected, and the tag is not `busy`.
      */
     interface HTMLBxCheckYourAnswersElement extends Components.BxCheckYourAnswers, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLBxCheckYourAnswersElementEventMap>(type: K, listener: (this: HTMLBxCheckYourAnswersElement, ev: BxCheckYourAnswersCustomEvent<HTMLBxCheckYourAnswersElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLBxCheckYourAnswersElementEventMap>(type: K, listener: (this: HTMLBxCheckYourAnswersElement, ev: BxCheckYourAnswersCustomEvent<HTMLBxCheckYourAnswersElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLBxCheckYourAnswersElement: {
         prototype: HTMLBxCheckYourAnswersElement;
@@ -11491,11 +11586,23 @@ declare global {
         prototype: HTMLBxCheckYourAnswersRowElement;
         new (): HTMLBxCheckYourAnswersRowElement;
     };
+    interface HTMLBxCheckYourAnswersSectionElementEventMap {
+        "bx-change": { name: string; href: string };
+    }
     /**
      * One group of answers in `bx-check-your-answers`, such as the answers of one step. It holds a heading and the
      * `bx-check-your-answers-row` tags between the tags, and draws them as a list of terms and answers.
+     * @fires bx-change - The reader chose a Change or Add link. The detail holds `name` and `href` of the row.
      */
     interface HTMLBxCheckYourAnswersSectionElement extends Components.BxCheckYourAnswersSection, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLBxCheckYourAnswersSectionElementEventMap>(type: K, listener: (this: HTMLBxCheckYourAnswersSectionElement, ev: BxCheckYourAnswersSectionCustomEvent<HTMLBxCheckYourAnswersSectionElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLBxCheckYourAnswersSectionElementEventMap>(type: K, listener: (this: HTMLBxCheckYourAnswersSectionElement, ev: BxCheckYourAnswersSectionCustomEvent<HTMLBxCheckYourAnswersSectionElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLBxCheckYourAnswersSectionElement: {
         prototype: HTMLBxCheckYourAnswersSectionElement;
@@ -11789,6 +11896,12 @@ declare global {
         prototype: HTMLBxCountPillElement;
         new (): HTMLBxCountPillElement;
     };
+    interface HTMLBxCreateResourceFlowElementEventMap {
+        "bx-open": void;
+        "bx-close": void;
+        "bx-cancel": void;
+        "bx-submit": void;
+    }
     /**
      * A create resource flow takes the reader from the primary button of a list, through a form, to the new item in the
      * list. The list is the content between the tags, normally a `bx-data-table`. The tag draws the page header with the
@@ -11797,8 +11910,22 @@ declare global {
      * closes the form, moves focus to the form and back to the create button, and tells the page what the reader did. The
      * fields are the content of the `fields` slot. The page checks the answers when `bx-submit` fires, sets the errors on
      * its fields and in the `errors` slot, and on success updates the list and calls `close()`.
+     * @fires bx-open - The form opened, because the reader pressed the create button or the page called `open()`.
+     * @fires bx-close - The form closed, because the reader cancelled or the page called `close()`.
+     * @fires bx-cancel - The reader pressed Cancel, the close button of the modal, Escape, or the list level of the
+     * breadcrumb. Cancelable. Cancel it to keep the form open, for example to ask "Discard this service account?", and
+     * call `close()` when the reader agrees.
+     * @fires bx-submit - The reader pressed the create button or pressed Enter in a field. The page reads its fields.
      */
     interface HTMLBxCreateResourceFlowElement extends Components.BxCreateResourceFlow, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLBxCreateResourceFlowElementEventMap>(type: K, listener: (this: HTMLBxCreateResourceFlowElement, ev: BxCreateResourceFlowCustomEvent<HTMLBxCreateResourceFlowElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLBxCreateResourceFlowElementEventMap>(type: K, listener: (this: HTMLBxCreateResourceFlowElement, ev: BxCreateResourceFlowCustomEvent<HTMLBxCreateResourceFlowElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLBxCreateResourceFlowElement: {
         prototype: HTMLBxCreateResourceFlowElement;
@@ -12020,6 +12147,8 @@ declare global {
         new (): HTMLBxDrawerElement;
     };
     interface HTMLBxDrillDownElementEventMap {
+        "bx-drill-open": DrillChange;
+        "bx-drill-back": DrillChange;
         "bx-filter-change": { filter: string };
     }
     /**
@@ -12311,6 +12440,11 @@ declare global {
         prototype: HTMLBxFilterBarElement;
         new (): HTMLBxFilterBarElement;
     };
+    interface HTMLBxFilteringAndSearchElementEventMap {
+        "bx-search-change": { value: string };
+        "bx-filter-remove": { key: string };
+        "bx-clear-all": Record<string, never>;
+    }
     /**
      * Filtering and search narrows a list. It draws the search field, the Filters button and panel, the applied filter
      * tags, Clear all, and the result count. The page keeps the data: it filters the records, sets `applied` and
@@ -12323,6 +12457,14 @@ declare global {
      * @fires bx-clear-all - When the user chooses Clear all.
      */
     interface HTMLBxFilteringAndSearchElement extends Components.BxFilteringAndSearch, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLBxFilteringAndSearchElementEventMap>(type: K, listener: (this: HTMLBxFilteringAndSearchElement, ev: BxFilteringAndSearchCustomEvent<HTMLBxFilteringAndSearchElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLBxFilteringAndSearchElementEventMap>(type: K, listener: (this: HTMLBxFilteringAndSearchElement, ev: BxFilteringAndSearchCustomEvent<HTMLBxFilteringAndSearchElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLBxFilteringAndSearchElement: {
         prototype: HTMLBxFilteringAndSearchElement;
@@ -12467,6 +12609,11 @@ declare global {
         prototype: HTMLBxGaugeElement;
         new (): HTMLBxGaugeElement;
     };
+    interface HTMLBxGlobalSearchElementEventMap {
+        "bx-search-input": { query: string };
+        "bx-search-select": { label: string; type: string; href: string };
+        "bx-search": { query: string };
+    }
     /**
      * The search field of the app header. It suggests results grouped by type and sends the full query to a results page.
      * It follows the Combobox with Listbox Popup pattern of the WAI-ARIA Authoring Practices.
@@ -12476,6 +12623,14 @@ declare global {
      * @fires bx-search - The user sent the query. Cancelable. `detail.query` is the text. Unless canceled, the page goes to `action` with the query.
      */
     interface HTMLBxGlobalSearchElement extends Components.BxGlobalSearch, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLBxGlobalSearchElementEventMap>(type: K, listener: (this: HTMLBxGlobalSearchElement, ev: BxGlobalSearchCustomEvent<HTMLBxGlobalSearchElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLBxGlobalSearchElementEventMap>(type: K, listener: (this: HTMLBxGlobalSearchElement, ev: BxGlobalSearchCustomEvent<HTMLBxGlobalSearchElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLBxGlobalSearchElement: {
         prototype: HTMLBxGlobalSearchElement;
@@ -12876,14 +13031,28 @@ declare global {
         prototype: HTMLBxLinkListItemElement;
         new (): HTMLBxLinkListItemElement;
     };
+    interface HTMLBxListAndDetailElementEventMap {
+        "bx-select": { value: string };
+        "bx-view-change": { view: string };
+    }
     /**
      * A list and a detail side by side: a list of records on one side and the selected record on the other. Below the wide
      * range only one of them shows, and a back button returns from the detail to the list. The records are
      * `bx-list-and-detail-item` tags between the tags. The detail of the selected record is the content of the default slot,
      * the status next to its title is the `status` slot, and its actions are the `actions` slot. The consumer puts in the
      * detail of the record that `selected` names, and changes it when `bx-select` fires.
+     * @fires bx-select - The reader chose a record, with the pointer or the keyboard. The detail holds `value`.
+     * @fires bx-view-change - The view changed below the wide range. The detail holds `view`, `list` or `detail`.
      */
     interface HTMLBxListAndDetailElement extends Components.BxListAndDetail, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLBxListAndDetailElementEventMap>(type: K, listener: (this: HTMLBxListAndDetailElement, ev: BxListAndDetailCustomEvent<HTMLBxListAndDetailElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLBxListAndDetailElementEventMap>(type: K, listener: (this: HTMLBxListAndDetailElement, ev: BxListAndDetailCustomEvent<HTMLBxListAndDetailElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLBxListAndDetailElement: {
         prototype: HTMLBxListAndDetailElement;
@@ -13084,6 +13253,11 @@ declare global {
         prototype: HTMLBxMultiSeriesLineChartElement;
         new (): HTMLBxMultiSeriesLineChartElement;
     };
+    interface HTMLBxMultiStepFormElementEventMap {
+        "bx-continue": { step: number };
+        "bx-save": { step: number };
+        "bx-step-change": { step: number; view: string; returning: boolean };
+    }
     /**
      * A multi-step form splits a long request into short steps with a visible position, a way back, and a final review. The
      * steps are `bx-form-step` tags between the tags, and each holds the fields of one step. The tag owns the position: it
@@ -13092,8 +13266,19 @@ declare global {
      * for `bx-continue`, shows errors with the `errors` property, and cancels the event to stay on the step. The review page
      * is a `bx-check-your-answers` in the `review` slot. The `view` says which page shows: `step`, `review`, `saved`, or
      * `done`.
+     * @fires bx-continue - The reader chose Continue. Cancelable: the page checks the answers of the step and cancels the event to stay. The detail holds `step`.
+     * @fires bx-save - The reader chose the save button. Cancelable. The detail holds `step`.
+     * @fires bx-step-change - The tag moved to another step or page. The detail holds `step`, `view`, and `returning`.
      */
     interface HTMLBxMultiStepFormElement extends Components.BxMultiStepForm, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLBxMultiStepFormElementEventMap>(type: K, listener: (this: HTMLBxMultiStepFormElement, ev: BxMultiStepFormCustomEvent<HTMLBxMultiStepFormElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLBxMultiStepFormElementEventMap>(type: K, listener: (this: HTMLBxMultiStepFormElement, ev: BxMultiStepFormCustomEvent<HTMLBxMultiStepFormElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLBxMultiStepFormElement: {
         prototype: HTMLBxMultiStepFormElement;
@@ -13680,6 +13865,10 @@ declare global {
         prototype: HTMLBxSearchResultElement;
         new (): HTMLBxSearchResultElement;
     };
+    interface HTMLBxSearchResultsPageElementEventMap {
+        "bx-search": { query: string };
+        "bx-filter": { type: string };
+    }
     /**
      * The search results page shows the content that matches a query as a list of titled links with snippets, and lets the
      * reader narrow the list by type. The eyebrow, the title, the label of the search field, the count line, and the
@@ -13688,8 +13877,18 @@ declare global {
      * words of `query` in each title and snippet. The `types` property lists the filter options: [{ value, label }]. The
      * filter is a select below the wide range and a radio group from it. The count is a polite status region. The title is
      * the `h1` of the page unless `heading-level` says otherwise, and each result title is one level below it.
+     * @fires bx-search - The reader submitted the search field, with the button or with Enter. `detail.query` is the text.
+     * @fires bx-filter - The reader chose a type. `detail.type` is its value.
      */
     interface HTMLBxSearchResultsPageElement extends Components.BxSearchResultsPage, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLBxSearchResultsPageElementEventMap>(type: K, listener: (this: HTMLBxSearchResultsPageElement, ev: BxSearchResultsPageCustomEvent<HTMLBxSearchResultsPageElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLBxSearchResultsPageElementEventMap>(type: K, listener: (this: HTMLBxSearchResultsPageElement, ev: BxSearchResultsPageCustomEvent<HTMLBxSearchResultsPageElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLBxSearchResultsPageElement: {
         prototype: HTMLBxSearchResultsPageElement;
@@ -13818,13 +14017,25 @@ declare global {
         prototype: HTMLBxSettingsRowElement;
         new (): HTMLBxSettingsRowElement;
     };
+    interface HTMLBxSettingsScreenElementEventMap {
+        "bx-group-change": { group: string };
+    }
     /**
      * A settings screen groups the settings of one subject into sections, with a navigation of the sections beside them.
      * The sections are `bx-settings-section` tags between the tags. The navigation is made from them: each section adds one
      * link, with its `heading` as the label and its `icon`. Choosing a link scrolls to the section and moves focus to its
      * heading. `group` names the section that is current.
+     * @fires bx-group-change - The reader chose a section in the navigation. The detail holds `group`.
      */
     interface HTMLBxSettingsScreenElement extends Components.BxSettingsScreen, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLBxSettingsScreenElementEventMap>(type: K, listener: (this: HTMLBxSettingsScreenElement, ev: BxSettingsScreenCustomEvent<HTMLBxSettingsScreenElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLBxSettingsScreenElementEventMap>(type: K, listener: (this: HTMLBxSettingsScreenElement, ev: BxSettingsScreenCustomEvent<HTMLBxSettingsScreenElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLBxSettingsScreenElement: {
         prototype: HTMLBxSettingsScreenElement;
@@ -13981,6 +14192,10 @@ declare global {
         prototype: HTMLBxSplitButtonElement;
         new (): HTMLBxSplitButtonElement;
     };
+    interface HTMLBxSplitPanelScreenElementEventMap {
+        "bx-close": void;
+        "bx-resize": { size: number };
+    }
     /**
      * A split panel screen shows a panel beside the main content, so a reader works in the main content while the panel
      * stays in view. The main content is the content between the tags, normally a table. The panel body is the content of
@@ -13989,8 +14204,18 @@ declare global {
      * the main content, and a back button returns to it. The consumer opens the panel by setting `open` and `panel-heading`
      * when the reader chooses a record, and puts `aria-expanded` on the control that opened it. When the panel closes,
      * focus returns to the control the reader last used in the main content.
+     * @fires bx-close - The reader closed the panel, with the close button, the back button, or Escape.
+     * @fires bx-resize - The panel size changed. The detail holds `size`, in percent.
      */
     interface HTMLBxSplitPanelScreenElement extends Components.BxSplitPanelScreen, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLBxSplitPanelScreenElementEventMap>(type: K, listener: (this: HTMLBxSplitPanelScreenElement, ev: BxSplitPanelScreenCustomEvent<HTMLBxSplitPanelScreenElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLBxSplitPanelScreenElementEventMap>(type: K, listener: (this: HTMLBxSplitPanelScreenElement, ev: BxSplitPanelScreenCustomEvent<HTMLBxSplitPanelScreenElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLBxSplitPanelScreenElement: {
         prototype: HTMLBxSplitPanelScreenElement;
@@ -15114,6 +15339,8 @@ declare namespace LocalJSX {
      * summary beside the flow, such as the request details.
      * The element changes its own state when the requester acts, asks for confirmation before it withdraws a request,
      * announces the new state in a polite status region, and tells the page what happened with events.
+     * @fires bx-action - The requester selected an action. `detail.action` is `submit`, `delete`, `withdraw`, `resubmit`, or `restart`.
+     * @fires bx-state-change - The element changed its own state after an action. `detail` is `{ state, previous, action }`.
      */
     interface BxApprovalFlow {
         /**
@@ -15146,6 +15373,14 @@ declare namespace LocalJSX {
           * @default ''
          */
         "number"?: string;
+        /**
+          * The requester selected an action. `detail.action` is `submit`, `delete`, `withdraw`, `resubmit`, or `restart`.
+         */
+        "onBx-action"?: (event: BxApprovalFlowCustomEvent<{ action: string }>) => void;
+        /**
+          * The element changed its own state after an action. `detail` is `{ state, previous, action }`.
+         */
+        "onBx-state-change"?: (event: BxApprovalFlowCustomEvent<{ state: string; previous: string; action: string }>) => void;
         /**
           * The status of the request: Draft, Submitted, In review, Approved, Returned, or Rejected.
           * @default 'Draft'
@@ -16232,6 +16467,9 @@ declare namespace LocalJSX {
      * `bx-check-your-answers-row` tags. The tag draws the heading, the Back button, the declaration with its error, and the
      * Submit button. It owns the declaration: Submit without the box selected shows the error and fires nothing, and
      * `bx-submit` fires only when the reader may submit.
+     * @fires bx-back - The reader chose Back.
+     * @fires bx-change - The reader chose a Change or Add link. The detail holds `name` and `href` of the row.
+     * @fires bx-submit - The reader chose Submit with the declaration selected, and the tag is not `busy`.
      */
     interface BxCheckYourAnswers {
         /**
@@ -16274,6 +16512,14 @@ declare namespace LocalJSX {
           * @default 1
          */
         "headingLevel"?: number;
+        /**
+          * The reader chose Back.
+         */
+        "onBx-back"?: (event: BxCheckYourAnswersCustomEvent<void>) => void;
+        /**
+          * The reader chose Submit with the declaration selected, and the tag is not `busy`.
+         */
+        "onBx-submit"?: (event: BxCheckYourAnswersCustomEvent<void>) => void;
         /**
           * How much of the request is complete, as a percent from 0 to 100. A progress bar shows when it is above 0.
           * @default 0
@@ -16340,6 +16586,7 @@ declare namespace LocalJSX {
     /**
      * One group of answers in `bx-check-your-answers`, such as the answers of one step. It holds a heading and the
      * `bx-check-your-answers-row` tags between the tags, and draws them as a list of terms and answers.
+     * @fires bx-change - The reader chose a Change or Add link. The detail holds `name` and `href` of the row.
      */
     interface BxCheckYourAnswersSection {
         /**
@@ -16352,6 +16599,10 @@ declare namespace LocalJSX {
           * @default 2
          */
         "headingLevel"?: number;
+        /**
+          * The reader chose a Change or Add link. The detail holds `name` and `href` of the row.
+         */
+        "onBx-change"?: (event: BxCheckYourAnswersSectionCustomEvent<{ name: string; href: string }>) => void;
     }
     /**
      * One option that is turned on or off, with its label to the right and an optional hint under the label. It submits
@@ -17200,6 +17451,12 @@ declare namespace LocalJSX {
      * closes the form, moves focus to the form and back to the create button, and tells the page what the reader did. The
      * fields are the content of the `fields` slot. The page checks the answers when `bx-submit` fires, sets the errors on
      * its fields and in the `errors` slot, and on success updates the list and calls `close()`.
+     * @fires bx-open - The form opened, because the reader pressed the create button or the page called `open()`.
+     * @fires bx-close - The form closed, because the reader cancelled or the page called `close()`.
+     * @fires bx-cancel - The reader pressed Cancel, the close button of the modal, Escape, or the list level of the
+     * breadcrumb. Cancelable. Cancel it to keep the form open, for example to ask "Discard this service account?", and
+     * call `close()` when the reader agrees.
+     * @fires bx-submit - The reader pressed the create button or pressed Enter in a field. The page reads its fields.
      */
     interface BxCreateResourceFlow {
         /**
@@ -17252,6 +17509,22 @@ declare namespace LocalJSX {
           * @default ''
          */
         "listLabel"?: string;
+        /**
+          * The reader pressed Cancel, the close button of the modal, Escape, or the list level of the breadcrumb. Cancelable. Cancel it to keep the form open, for example to ask "Discard this service account?", and call `close()` when the reader agrees.
+         */
+        "onBx-cancel"?: (event: BxCreateResourceFlowCustomEvent<void>) => void;
+        /**
+          * The form closed, because the reader cancelled or the page called `close()`.
+         */
+        "onBx-close"?: (event: BxCreateResourceFlowCustomEvent<void>) => void;
+        /**
+          * The form opened, because the reader pressed the create button or the page called `open()`.
+         */
+        "onBx-open"?: (event: BxCreateResourceFlowCustomEvent<void>) => void;
+        /**
+          * The reader pressed the create button or pressed Enter in a field. The page reads its fields.
+         */
+        "onBx-submit"?: (event: BxCreateResourceFlowCustomEvent<void>) => void;
         /**
           * A message announced to screen readers politely, such as "Budget alert created. The list has 4 budget alerts."
           * @default ''
@@ -18122,6 +18395,14 @@ declare namespace LocalJSX {
          */
         "level"?: string;
         /**
+          * The user returned to a level above. detail: { level, title, trail, filter }.
+         */
+        "onBx-drill-back"?: (event: BxDrillDownCustomEvent<DrillChange>) => void;
+        /**
+          * A link in the figures opened a level. detail: { level, title, trail, filter }.
+         */
+        "onBx-drill-open"?: (event: BxDrillDownCustomEvent<DrillChange>) => void;
+        /**
           * The user changed the filter. detail: { filter }. The change applies to this level and below.
          */
         "onBx-filter-change"?: (event: BxDrillDownCustomEvent<{ filter: string }>) => void;
@@ -18727,6 +19008,18 @@ declare namespace LocalJSX {
          */
         "doneLabel"?: string;
         /**
+          * When the user chooses Clear all.
+         */
+        "onBx-clear-all"?: (event: BxFilteringAndSearchCustomEvent<Record<string, never>>) => void;
+        /**
+          * When the user removes an applied tag. `detail.key` is the key of the tag.
+         */
+        "onBx-filter-remove"?: (event: BxFilteringAndSearchCustomEvent<{ key: string }>) => void;
+        /**
+          * On each change of the search text. `detail.value` is the text.
+         */
+        "onBx-search-change"?: (event: BxFilteringAndSearchCustomEvent<{ value: string }>) => void;
+        /**
           * Whether the filters panel is open.
           * @default false
          */
@@ -19136,6 +19429,18 @@ declare namespace LocalJSX {
           * @default 'q'
          */
         "name"?: string;
+        /**
+          * The user sent the query. Cancelable. `detail.query` is the text. Unless canceled, the page goes to `action` with the query.
+         */
+        "onBx-search"?: (event: BxGlobalSearchCustomEvent<{ query: string }>) => void;
+        /**
+          * The query changed. `detail.query` is the text.
+         */
+        "onBx-search-input"?: (event: BxGlobalSearchCustomEvent<{ query: string }>) => void;
+        /**
+          * The user chose a suggestion. Cancelable. `detail` is `{ label, type, href }`. Unless canceled, the page goes to `href`.
+         */
+        "onBx-search-select"?: (event: BxGlobalSearchCustomEvent<{ label: string; type: string; href: string }>) => void;
         /**
           * Whether the list of suggestions is open.
           * @default false
@@ -20287,6 +20592,8 @@ declare namespace LocalJSX {
      * `bx-list-and-detail-item` tags between the tags. The detail of the selected record is the content of the default slot,
      * the status next to its title is the `status` slot, and its actions are the `actions` slot. The consumer puts in the
      * detail of the record that `selected` names, and changes it when `bx-select` fires.
+     * @fires bx-select - The reader chose a record, with the pointer or the keyboard. The detail holds `value`.
+     * @fires bx-view-change - The view changed below the wide range. The detail holds `view`, `list` or `detail`.
      */
     interface BxListAndDetail {
         /**
@@ -20319,6 +20626,14 @@ declare namespace LocalJSX {
           * @default ''
          */
         "label"?: string;
+        /**
+          * The reader chose a record, with the pointer or the keyboard. The detail holds `value`.
+         */
+        "onBx-select"?: (event: BxListAndDetailCustomEvent<{ value: string }>) => void;
+        /**
+          * The view changed below the wide range. The detail holds `view`, `list` or `detail`.
+         */
+        "onBx-view-change"?: (event: BxListAndDetailCustomEvent<{ view: string }>) => void;
         /**
           * The value of the selected item.
           * @default ''
@@ -20891,6 +21206,9 @@ declare namespace LocalJSX {
      * for `bx-continue`, shows errors with the `errors` property, and cancels the event to stay on the step. The review page
      * is a `bx-check-your-answers` in the `review` slot. The `view` says which page shows: `step`, `review`, `saved`, or
      * `done`.
+     * @fires bx-continue - The reader chose Continue. Cancelable: the page checks the answers of the step and cancels the event to stay. The detail holds `step`.
+     * @fires bx-save - The reader chose the save button. Cancelable. The detail holds `step`.
+     * @fires bx-step-change - The tag moved to another step or page. The detail holds `step`, `view`, and `returning`.
      */
     interface BxMultiStepForm {
         /**
@@ -20918,6 +21236,18 @@ declare namespace LocalJSX {
           * @default 1
          */
         "headingLevel"?: number;
+        /**
+          * The reader chose Continue. Cancelable: the page checks the answers of the step and cancels the event to stay. The detail holds `step`.
+         */
+        "onBx-continue"?: (event: BxMultiStepFormCustomEvent<{ step: number }>) => void;
+        /**
+          * The reader chose the save button. Cancelable. The detail holds `step`.
+         */
+        "onBx-save"?: (event: BxMultiStepFormCustomEvent<{ step: number }>) => void;
+        /**
+          * The tag moved to another step or page. The detail holds `step`, `view`, and `returning`.
+         */
+        "onBx-step-change"?: (event: BxMultiStepFormCustomEvent<{ step: number; view: string; returning: boolean }>) => void;
         /**
           * The accessible name of the progress indicator.
           * @default 'Progress'
@@ -22718,6 +23048,8 @@ declare namespace LocalJSX {
      * words of `query` in each title and snippet. The `types` property lists the filter options: [{ value, label }]. The
      * filter is a select below the wide range and a radio group from it. The count is a polite status region. The title is
      * the `h1` of the page unless `heading-level` says otherwise, and each result title is one level below it.
+     * @fires bx-search - The reader submitted the search field, with the button or with Enter. `detail.query` is the text.
+     * @fires bx-filter - The reader chose a type. `detail.type` is its value.
      */
     interface BxSearchResultsPage {
         /**
@@ -22755,6 +23087,14 @@ declare namespace LocalJSX {
           * @default ''
          */
         "noResultsText"?: string;
+        /**
+          * The reader chose a type. `detail.type` is its value.
+         */
+        "onBx-filter"?: (event: BxSearchResultsPageCustomEvent<{ type: string }>) => void;
+        /**
+          * The reader submitted the search field, with the button or with Enter. `detail.query` is the text.
+         */
+        "onBx-search"?: (event: BxSearchResultsPageCustomEvent<{ query: string }>) => void;
         /**
           * The search, shown in the field and marked in the results.
           * @default ''
@@ -23173,6 +23513,7 @@ declare namespace LocalJSX {
      * The sections are `bx-settings-section` tags between the tags. The navigation is made from them: each section adds one
      * link, with its `heading` as the label and its `icon`. Choosing a link scrolls to the section and moves focus to its
      * heading. `group` names the section that is current.
+     * @fires bx-group-change - The reader chose a section in the navigation. The detail holds `group`.
      */
     interface BxSettingsScreen {
         /**
@@ -23185,6 +23526,10 @@ declare namespace LocalJSX {
           * @default 'Settings groups'
          */
         "navLabel"?: string;
+        /**
+          * The reader chose a section in the navigation. The detail holds `group`.
+         */
+        "onBx-group-change"?: (event: BxSettingsScreenCustomEvent<{ group: string }>) => void;
     }
     /**
      * One section of a settings screen: a heading, a description, and the settings. The content between the tags is the
@@ -23627,6 +23972,8 @@ declare namespace LocalJSX {
      * the main content, and a back button returns to it. The consumer opens the panel by setting `open` and `panel-heading`
      * when the reader chooses a record, and puts `aria-expanded` on the control that opened it. When the panel closes,
      * focus returns to the control the reader last used in the main content.
+     * @fires bx-close - The reader closed the panel, with the close button, the back button, or Escape.
+     * @fires bx-resize - The panel size changed. The detail holds `size`, in percent.
      */
     interface BxSplitPanelScreen {
         /**
@@ -23659,6 +24006,14 @@ declare namespace LocalJSX {
           * @default 'Loading the panel'
          */
         "loadingLabel"?: string;
+        /**
+          * The reader closed the panel, with the close button, the back button, or Escape.
+         */
+        "onBx-close"?: (event: BxSplitPanelScreenCustomEvent<void>) => void;
+        /**
+          * The panel size changed. The detail holds `size`, in percent.
+         */
+        "onBx-resize"?: (event: BxSplitPanelScreenCustomEvent<{ size: number }>) => void;
         /**
           * Whether the panel is shown.
           * @default false
@@ -27692,6 +28047,8 @@ declare module "@stencil/core" {
              * summary beside the flow, such as the request details.
              * The element changes its own state when the requester acts, asks for confirmation before it withdraws a request,
              * announces the new state in a polite status region, and tells the page what happened with events.
+             * @fires bx-action - The requester selected an action. `detail.action` is `submit`, `delete`, `withdraw`, `resubmit`, or `restart`.
+             * @fires bx-state-change - The element changed its own state after an action. `detail` is `{ state, previous, action }`.
              */
             "bx-approval-flow": LocalJSX.IntrinsicElements["bx-approval-flow"] & JSXBase.HTMLAttributes<HTMLBxApprovalFlowElement>;
             /**
@@ -27845,6 +28202,9 @@ declare module "@stencil/core" {
              * `bx-check-your-answers-row` tags. The tag draws the heading, the Back button, the declaration with its error, and the
              * Submit button. It owns the declaration: Submit without the box selected shows the error and fires nothing, and
              * `bx-submit` fires only when the reader may submit.
+             * @fires bx-back - The reader chose Back.
+             * @fires bx-change - The reader chose a Change or Add link. The detail holds `name` and `href` of the row.
+             * @fires bx-submit - The reader chose Submit with the declaration selected, and the tag is not `busy`.
              */
             "bx-check-your-answers": LocalJSX.IntrinsicElements["bx-check-your-answers"] & JSXBase.HTMLAttributes<HTMLBxCheckYourAnswersElement>;
             /**
@@ -27856,6 +28216,7 @@ declare module "@stencil/core" {
             /**
              * One group of answers in `bx-check-your-answers`, such as the answers of one step. It holds a heading and the
              * `bx-check-your-answers-row` tags between the tags, and draws them as a list of terms and answers.
+             * @fires bx-change - The reader chose a Change or Add link. The detail holds `name` and `href` of the row.
              */
             "bx-check-your-answers-section": LocalJSX.IntrinsicElements["bx-check-your-answers-section"] & JSXBase.HTMLAttributes<HTMLBxCheckYourAnswersSectionElement>;
             /**
@@ -27983,6 +28344,12 @@ declare module "@stencil/core" {
              * closes the form, moves focus to the form and back to the create button, and tells the page what the reader did. The
              * fields are the content of the `fields` slot. The page checks the answers when `bx-submit` fires, sets the errors on
              * its fields and in the `errors` slot, and on success updates the list and calls `close()`.
+             * @fires bx-open - The form opened, because the reader pressed the create button or the page called `open()`.
+             * @fires bx-close - The form closed, because the reader cancelled or the page called `close()`.
+             * @fires bx-cancel - The reader pressed Cancel, the close button of the modal, Escape, or the list level of the
+             * breadcrumb. Cancelable. Cancel it to keep the form open, for example to ask "Discard this service account?", and
+             * call `close()` when the reader agrees.
+             * @fires bx-submit - The reader pressed the create button or pressed Enter in a field. The page reads its fields.
              */
             "bx-create-resource-flow": LocalJSX.IntrinsicElements["bx-create-resource-flow"] & JSXBase.HTMLAttributes<HTMLBxCreateResourceFlowElement>;
             /**
@@ -28465,6 +28832,8 @@ declare module "@stencil/core" {
              * `bx-list-and-detail-item` tags between the tags. The detail of the selected record is the content of the default slot,
              * the status next to its title is the `status` slot, and its actions are the `actions` slot. The consumer puts in the
              * detail of the record that `selected` names, and changes it when `bx-select` fires.
+             * @fires bx-select - The reader chose a record, with the pointer or the keyboard. The detail holds `value`.
+             * @fires bx-view-change - The view changed below the wide range. The detail holds `view`, `list` or `detail`.
              */
             "bx-list-and-detail": LocalJSX.IntrinsicElements["bx-list-and-detail"] & JSXBase.HTMLAttributes<HTMLBxListAndDetailElement>;
             /**
@@ -28554,6 +28923,9 @@ declare module "@stencil/core" {
              * for `bx-continue`, shows errors with the `errors` property, and cancels the event to stay on the step. The review page
              * is a `bx-check-your-answers` in the `review` slot. The `view` says which page shows: `step`, `review`, `saved`, or
              * `done`.
+             * @fires bx-continue - The reader chose Continue. Cancelable: the page checks the answers of the step and cancels the event to stay. The detail holds `step`.
+             * @fires bx-save - The reader chose the save button. Cancelable. The detail holds `step`.
+             * @fires bx-step-change - The tag moved to another step or page. The detail holds `step`, `view`, and `returning`.
              */
             "bx-multi-step-form": LocalJSX.IntrinsicElements["bx-multi-step-form"] & JSXBase.HTMLAttributes<HTMLBxMultiStepFormElement>;
             /**
@@ -28810,6 +29182,8 @@ declare module "@stencil/core" {
              * words of `query` in each title and snippet. The `types` property lists the filter options: [{ value, label }]. The
              * filter is a select below the wide range and a radio group from it. The count is a polite status region. The title is
              * the `h1` of the page unless `heading-level` says otherwise, and each result title is one level below it.
+             * @fires bx-search - The reader submitted the search field, with the button or with Enter. `detail.query` is the text.
+             * @fires bx-filter - The reader chose a type. `detail.type` is its value.
              */
             "bx-search-results-page": LocalJSX.IntrinsicElements["bx-search-results-page"] & JSXBase.HTMLAttributes<HTMLBxSearchResultsPageElement>;
             /**
@@ -28883,6 +29257,7 @@ declare module "@stencil/core" {
              * The sections are `bx-settings-section` tags between the tags. The navigation is made from them: each section adds one
              * link, with its `heading` as the label and its `icon`. Choosing a link scrolls to the section and moves focus to its
              * heading. `group` names the section that is current.
+             * @fires bx-group-change - The reader chose a section in the navigation. The detail holds `group`.
              */
             "bx-settings-screen": LocalJSX.IntrinsicElements["bx-settings-screen"] & JSXBase.HTMLAttributes<HTMLBxSettingsScreenElement>;
             /**
@@ -28961,6 +29336,8 @@ declare module "@stencil/core" {
              * the main content, and a back button returns to it. The consumer opens the panel by setting `open` and `panel-heading`
              * when the reader chooses a record, and puts `aria-expanded` on the control that opened it. When the panel closes,
              * focus returns to the control the reader last used in the main content.
+             * @fires bx-close - The reader closed the panel, with the close button, the back button, or Escape.
+             * @fires bx-resize - The panel size changed. The detail holds `size`, in percent.
              */
             "bx-split-panel-screen": LocalJSX.IntrinsicElements["bx-split-panel-screen"] & JSXBase.HTMLAttributes<HTMLBxSplitPanelScreenElement>;
             /**

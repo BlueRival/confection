@@ -1,6 +1,6 @@
 // Implements layouts/list-and-detail/spec.md, spec version 0.2.0. Renders the css-elements list and detail inside its shadow root.
-import { Component, Element, Prop, forceUpdate, h } from '@stencil/core';
-import type { VNode } from '@stencil/core';
+import { Component, Element, Event, forceUpdate, Prop, h } from '@stencil/core';
+import type { EventEmitter, VNode } from '@stencil/core';
 import { headingTag } from '../../../shared/heading';
 import { Icon } from '../../../shared/icon';
 import { ChildItems, SlotWatcher, itemText } from '../../../shared/slots';
@@ -16,6 +16,8 @@ import { isMoveKey, targetValue } from './list-and-detail.helpers';
  * @slot - The body of the detail: the facts and the sections about the selected record.
  * @slot status - The status of the selected record, shown next to its title, as a status pill.
  * @slot actions - The actions on the selected record. The first one is the primary action.
+ * @fires bx-select - The reader chose a record, with the pointer or the keyboard. The detail holds `value`.
+ * @fires bx-view-change - The view changed below the wide range. The detail holds `view`, `list` or `detail`.
  * @part base - The layout.
  * @part list-pane - The pane that holds the list header and the list.
  * @part list-header - The header of the list.
@@ -42,6 +44,11 @@ import { isMoveKey, targetValue } from './list-and-detail.helpers';
 })
 export class BxListAndDetail {
   @Element() host!: HTMLElement;
+
+  /** The reader chose a record, with the pointer or the keyboard. The detail holds `value`. */
+  @Event({ eventName: 'bx-select', bubbles: true, composed: true, cancelable: false }) bxSelect!: EventEmitter<{ value: string }>;
+  /** The view changed below the wide range. The detail holds `view`, `list` or `detail`. */
+  @Event({ eventName: 'bx-view-change', bubbles: true, composed: true, cancelable: false }) bxViewChange!: EventEmitter<{ view: string }>;
 
   /** The text of the heading. */
   @Prop() heading = '';
@@ -111,13 +118,13 @@ export class BxListAndDetail {
   private setView(view: string): void {
     if (view === this.view) return;
     this.view = view;
-    this.host.dispatchEvent(new CustomEvent('bx-view-change', { bubbles: true, composed: true, detail: { view } }));
+    this.bxViewChange.emit({ view });
   }
 
   private select(value: string): void {
     if (value === this.selected) return;
     this.selected = value;
-    this.host.dispatchEvent(new CustomEvent('bx-select', { bubbles: true, composed: true, detail: { value } }));
+    this.bxSelect.emit({ value });
   }
 
   // Below the wide range the detail is its own view, so focus moves to its heading.

@@ -1,6 +1,6 @@
 // Implements layouts/check-your-answers/spec.md, spec version 0.2.0. Renders the css-elements check your answers page inside its shadow root.
-import { Component, Element, Method, Prop, h } from '@stencil/core';
-import type { VNode } from '@stencil/core';
+import { Component, Element, Event, Method, Prop, h } from '@stencil/core';
+import type { EventEmitter, VNode } from '@stencil/core';
 import { whenDrawn } from '../../../shared/drawn';
 import { SlotWatcher } from '../../../shared/slots';
 import { targetChecked } from './check-your-answers.helpers';
@@ -14,6 +14,9 @@ import { targetChecked } from './check-your-answers.helpers';
  *
  * @slot - The sections, as `bx-check-your-answers-section` tags.
  * @slot status - A message about the last action, such as a note on the answer the reader chose to change.
+ * @fires bx-back - The reader chose Back.
+ * @fires bx-change - The reader chose a Change or Add link. The detail holds `name` and `href` of the row.
+ * @fires bx-submit - The reader chose Submit with the declaration selected, and the tag is not `busy`.
  * @part page - The form page that holds the heading, the sections, and the actions.
  * @part content - The region of the sections and the declaration.
  * @part declaration - The box that holds the declaration checkbox.
@@ -25,6 +28,11 @@ import { targetChecked } from './check-your-answers.helpers';
 })
 export class BxCheckYourAnswers {
   @Element() host!: HTMLElement;
+
+  /** The reader chose Back. */
+  @Event({ eventName: 'bx-back', bubbles: true, composed: true, cancelable: false }) bxBack!: EventEmitter<void>;
+  /** The reader chose Submit with the declaration selected, and the tag is not `busy`. */
+  @Event({ eventName: 'bx-submit', bubbles: true, composed: true, cancelable: false }) bxSubmit!: EventEmitter<void>;
 
   /** A short line above the heading that names the category. */
   @Prop() eyebrow = '';
@@ -77,7 +85,7 @@ export class BxCheckYourAnswers {
   };
 
   private readonly handleBack = (): void => {
-    this.host.dispatchEvent(new CustomEvent('bx-back', { bubbles: true, composed: true }));
+    this.bxBack.emit();
   };
 
   // The form is drawn here, around the form page, so Submit and Enter submit it. Only a submit that may go on is passed to the page.
@@ -88,7 +96,7 @@ export class BxCheckYourAnswers {
       this.showError = true;
       return;
     }
-    this.host.dispatchEvent(new CustomEvent('bx-submit', { bubbles: true, composed: true }));
+    this.bxSubmit.emit();
   };
 
   private renderDeclaration(): VNode | null {
