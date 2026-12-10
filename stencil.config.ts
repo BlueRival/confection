@@ -4,6 +4,13 @@
 import type { Config } from '@stencil/core';
 import fs from 'node:fs';
 import { transform } from 'esbuild';
+import { angularOutputTarget } from '@stencil/angular-output-target';
+import { reactOutputTarget } from '@stencil/react-output-target';
+import { vueOutputTarget } from '@stencil/vue-output-target';
+
+// The name consumers import the library by, and where the source of the wrappers of each framework is written before it is compiled.
+const PACKAGE = 'design-system-library';
+const WRAPPERS = '.build/wrappers';
 
 // The builder names the source to compile when the config has a prefix other than the one the source is written with: a renamed copy and its
 // tsconfig. Without that file the source itself is compiled.
@@ -36,6 +43,9 @@ export const config: Config = {
       copy: [{ src: 'generated/tokens.css', dest: 'dist/components/tokens.css' }, { src: 'generated/custom-media.css', dest: 'dist/components/custom-media.css' },
         { src: 'generated/elements.css', dest: 'dist/components/elements.css' }] },
     { type: 'docs-json', file: 'dist/docs.json' },
+    reactOutputTarget({ outDir: `${WRAPPERS}/react`, stencilPackageName: PACKAGE }),
+    vueOutputTarget({ componentCorePackage: PACKAGE, proxiesFile: `${WRAPPERS}/vue/components.ts`, includeImportCustomElements: true, customElementsDir: 'dist/components' }),
+    angularOutputTarget({ componentCorePackage: PACKAGE, directivesProxyFile: `${WRAPPERS}/angular/components.ts`, outputType: 'standalone' }),
   ],
   plugins: [minifyCss],
   extras: { additionalTagTransformers: true },

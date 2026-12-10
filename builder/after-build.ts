@@ -9,3 +9,9 @@ const names = defineNames(fs.readFileSync(path.join(OUTPUT, 'index.d.ts'), 'utf8
 if (names.length === 0) throw new Error(`The built library in ${OUTPUT} exports no component`);
 fs.writeFileSync(path.join(OUTPUT, 'define-all.js'), defineAllModule(names));
 fs.writeFileSync(path.join(OUTPUT, 'define-all.d.ts'), DEFINE_ALL_TYPES);
+
+// The wrappers of the frameworks read the types of the settings of every tag from the entry of the library.
+const TAG_TYPES = "export type { Components, JSX } from '../types/components';\n";
+const entry = path.join(OUTPUT, 'index.d.ts');
+const entryText = fs.readFileSync(entry, 'utf8');
+if (!entryText.includes(TAG_TYPES)) fs.writeFileSync(entry, entryText + TAG_TYPES);

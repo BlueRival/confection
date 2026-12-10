@@ -8,16 +8,16 @@
   },
   "devDependencies": {
     "@stencil/angular-output-target": "1.6.0",
-    "@stencil/core": "4.45.6",
-    "@stencil/react-output-target": "1.9.0",
-    "@stencil/vue-output-target": "0.15.2"
+    "@stencil/core": "4.45.6"
   },
   "scripts": {
     "generate": "node builder/build.ts",
-    "build": "node builder/build.ts && stencil build && node builder/after-build.ts",
+    "build": "node builder/build.ts && stencil build && node builder/after-build.ts && tsc -p wrappers.tsconfig.json",
     "check": "tsc -p builder"
   },
   "dependencies": {
+    "@stencil/react-output-target": "1.9.0",
+    "@stencil/vue-output-target": "0.15.2",
     "@types/node": "26.6.6",
     "culori": "4.0.2",
     "echarts": "6.1.0",
@@ -37,6 +37,25 @@
     },
     "./tokens.css": "./dist/components/tokens.css",
     "./custom-media.css": "./dist/components/custom-media.css",
-    "./elements.css": "./dist/components/elements.css"
-  }
+    "./elements.css": "./dist/components/elements.css",
+    "./react": {
+      "types": "./dist/react/components.d.ts",
+      "import": "./dist/react/components.js"
+    },
+    "./vue": {
+      "types": "./dist/vue/components.d.ts",
+      "import": "./dist/vue/components.js"
+    },
+    "./dist/components": {
+      "types": "./dist/components/index.d.ts",
+      "import": "./dist/components/index.js"
+    },
+    "./dist/components/*.js": {
+      "types": "./dist/components/*.d.ts",
+      "import": "./dist/components/*.js"
+    }
+  },
+  "sideEffects": [
+    "*.css"
+  ]
 }
