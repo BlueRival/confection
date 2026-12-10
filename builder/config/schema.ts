@@ -7,6 +7,7 @@ import { signature } from './signature.ts';
 import { section, whenValid } from './structure.ts';
 import { compat, shape, theme } from './theme.ts';
 import { type } from './type.ts';
+import { brand, fiscal, place } from './words.ts';
 
 
 const keys = {
@@ -22,6 +23,9 @@ const keys = {
   compat: compat.optional(),
   type: type.prefault({ display: { category: 'sans-humanist' }, text: { category: 'sans-humanist' }, mono: { category: 'mono' } }),
   shape: shape.prefault({}),
+  brand: brand.prefault({}),
+  place: place.prefault({}),
+  fiscal: fiscal.prefault({}),
 };
 
 /** A band stop that names a brand color starts with this, then the name. */

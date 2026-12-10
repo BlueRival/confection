@@ -2,6 +2,7 @@
 // so a daylight saving change never moves a date. "Today" is the current date in the time zone that an element is given (its `time-zone`
 // setting), or in the reader's own time zone.
 
+import { values } from '../generated/values';
 export const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 export const WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 
@@ -136,7 +137,7 @@ export const blocked = (iso: string, { min = '', max = '', isDateDisabled = null
 
 // The fiscal year starts on the first day of month FISCAL_START_MONTH (1 to 12). A year that starts in January equals the calendar
 // year. Any other fiscal year is named for the year it ends: with a July start, July 2026 is fiscal year 2027.
-const FISCAL_START_MONTH = 1;
+const FISCAL_START_MONTH = values.fiscal.startMonthNumber;
 // 1 when the fiscal year runs past December 31, so its name is one more than the year it starts in.
 const FISCAL_YEAR_OFFSET = FISCAL_START_MONTH > 1 ? 1 : 0;
 export const fiscalYearOf = (iso: string): number => { const [y, m] = partsOf(iso); return m >= FISCAL_START_MONTH ? y + FISCAL_YEAR_OFFSET : y - 1 + FISCAL_YEAR_OFFSET; };
