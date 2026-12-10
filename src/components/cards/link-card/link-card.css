@@ -1,0 +1,91 @@
+/* Implements components/link-card/spec.md, spec version 0.2.0. */
+@layer bx.elements {
+  /* The shell comes from card.css. This block adds the whole-card link: the title link stretches over the card. */
+  .bx-link-card {
+    transition:
+      border-color var(--bx-motion-duration-fast) var(--bx-motion-easing-standard),
+      box-shadow var(--bx-motion-duration-fast) var(--bx-motion-easing-standard);
+  }
+
+  .bx-link-card:hover {
+    border-color: var(--bx-color-border-brand);
+    box-shadow: var(--bx-elevation-2);
+  }
+
+  .bx-link-card__link {
+    color: var(--bx-color-text-link);
+    text-decoration: underline;
+    text-decoration-thickness: 0.0625em;
+    text-underline-offset: 0.2em;
+  }
+
+  .bx-link-card__link:visited {
+    color: var(--bx-color-text-link-visited);
+  }
+
+  .bx-link-card:hover .bx-link-card__link {
+    color: var(--bx-color-text-link-hover);
+    text-decoration-thickness: 0.125em;
+  }
+
+  /* The hit area. The link covers the whole card, so the card is one tab stop. */
+  .bx-link-card__link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: var(--bx-radius-container);
+  }
+
+  .bx-link-card__link:focus-visible {
+    outline: none;
+  }
+
+  .bx-link-card:has(.bx-link-card__link:focus-visible) {
+    outline: var(--bx-focus-ring-width) solid var(--bx-focus-ring-color);
+    outline-offset: var(--bx-focus-ring-offset);
+  }
+
+  /* The external-site icon after the link text of an external card, the size and place it has in the link item. */
+  .bx-link-card__new-tab-icon {
+    display: inline-block;
+    flex: none;
+    inline-size: 0.875em;
+    block-size: 0.875em;
+    margin-inline-start: 0.25em;
+    vertical-align: -0.05em;
+  }
+
+  .bx-link-card__cue {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--bx-space-050);
+    margin-block-start: auto;
+    color: var(--bx-color-text-brand);
+    font-family: var(--bx-type-label-md-font-family);
+    font-weight: var(--bx-font-weight-semibold);
+    font-size: var(--bx-type-label-md-font-size);
+    line-height: var(--bx-type-label-md-line-height);
+  }
+
+  .bx-link-card__icon {
+    flex: none;
+    inline-size: 1.25em;
+    block-size: 1.25em;
+    transition: transform var(--bx-motion-duration-fast) var(--bx-motion-easing-standard);
+  }
+
+  .bx-link-card:hover .bx-link-card__icon {
+    transform: translateX(var(--bx-space-050));
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bx-link-card,
+    .bx-link-card__icon {
+      transition: none;
+    }
+
+    .bx-link-card:hover .bx-link-card__icon {
+      transform: none;
+    }
+  }
+}

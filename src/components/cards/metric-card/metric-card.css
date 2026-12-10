@@ -1,0 +1,70 @@
+/* Implements components/metric-card/spec.md, spec version 0.2.0. */
+@layer bx.elements {
+  .bx-metric-card__chart {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+    aspect-ratio: 5 / 1;
+    overflow: visible;
+  }
+
+  /* A slotted chart is light DOM, so the rule reaches the svg itself. The line and the area of a slotted chart are
+     drawn by the chart's own markup. */
+  .bx-metric-card__chart ::slotted(*) {
+    display: block;
+    inline-size: 100%;
+    block-size: auto;
+    aspect-ratio: 5 / 1;
+    overflow: visible;
+  }
+
+  .bx-metric-card__area {
+    fill: var(--bx-color-dataviz-categorical-1);
+    fill-opacity: 0.12;
+    stroke: none;
+  }
+
+  .bx-metric-card__line {
+    fill: none;
+    stroke: var(--bx-color-dataviz-categorical-1);
+    stroke-width: var(--bx-border-width-thick);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    vector-effect: non-scaling-stroke;
+  }
+
+  .bx-metric-card__footer {
+    padding: var(--bx-space-100) var(--bx-space-250);
+    border-block-start: var(--bx-border-width-thin) solid var(--bx-color-border-subtle);
+  }
+
+  .bx-metric-card__link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--bx-space-050);
+    min-block-size: var(--bx-size-target-min);
+    color: var(--bx-color-text-link);
+    font-family: var(--bx-type-label-md-font-family);
+    font-weight: var(--bx-type-label-lg-font-weight);
+    font-size: var(--bx-type-label-md-font-size);
+    line-height: var(--bx-type-label-md-line-height);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .bx-metric-card__link:hover {
+    color: var(--bx-color-text-link-hover);
+  }
+
+  .bx-metric-card__icon {
+    flex: none;
+    inline-size: 1.25em;
+    block-size: 1.25em;
+  }
+
+  @container (min-width: 480px) {
+    .bx-metric-card__footer {
+      padding-inline: var(--bx-space-300);
+    }
+  }
+}

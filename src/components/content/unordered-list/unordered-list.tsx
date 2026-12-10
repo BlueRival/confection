@@ -1,0 +1,35 @@
+// Implements components/unordered-list/spec.md, spec version 0.2.0. Renders the css-elements unordered list inside its shadow root.
+import { Component, Element, Prop, h } from '@stencil/core';
+
+/**
+ * An unordered list shows items that have no sequence. The items are the `li` elements between the tags. A nested list is
+ * another `bx-unordered-list` with `nested`, placed inside an item.
+ *
+ * @slot - The list items: `li` elements. An item may hold a nested `bx-unordered-list`.
+ * @part base - The list, a `ul` element.
+ */
+@Component({
+  tag: 'bx-unordered-list',
+  styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../../text-styles/body-text/body-text.css', 'unordered-list.css', 'unordered-list.host.css'],
+  shadow: true,
+})
+export class BxUnorderedList {
+  @Element() host!: HTMLElement;
+
+  /** The look of the list: default, plain, or spaced. */
+  @Prop({ reflect: true }) variant = 'default';
+  /** Marks a list that sits inside another list. */
+  @Prop({ reflect: true }) nested = false;
+
+  render() {
+    const classes = {
+      'bx-unordered-list': true,
+      'bx-body-text': true,
+      'bx-unordered-list--plain': this.variant === 'plain',
+      'bx-unordered-list--spaced': this.variant === 'spaced',
+      'bx-unordered-list--nested': this.nested,
+    };
+    // Some screen readers stop announcing a list with no markers, so the plain variant says it is a list.
+    return <ul part="base" class={classes} role={this.variant === 'plain' ? 'list' : undefined}><slot></slot></ul>;
+  }
+}

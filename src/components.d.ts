@@ -14,11 +14,15 @@ import { ErrorCalloutEntry } from "./components/callouts/error-callout/error-cal
 import { MenuItem } from "./components/actions/split-button/split-button.types";
 import { ExportFormat } from "./components/actions/export-button/export-button.types";
 import { AppliedFilter } from "./components/inputs/filtering-and-search/filtering-and-search.types";
+import { KeyValueRow } from "./components/content/key-value-list/key-value-list.types";
+import { LinkListLink } from "./components/content/link-list/link-list.types";
 import { Politeness } from "./components/feedback/live-region-announcer/live-region-announcer.types";
+import { ProcessListStep } from "./components/content/process-list/process-list.types";
 import { RadioOption } from "./components/inputs/radio-group/radio-group";
 import { ReviewCheck } from "./components/inputs/review-decision/review-decision.types";
 import { SegmentOption } from "./components/actions/segmented-control/segmented-control.types";
 import { SelectItem } from "./components/inputs/select/select.types";
+import { SummaryRow } from "./components/cards/summary-card/summary-card.types";
 export { ButtonSize, ButtonType, ButtonVariant } from "./components/actions/button/button";
 export { IconName } from "./shared/icon-paths";
 export { DateDisabled } from "./components/inputs/calendar/calendar.types";
@@ -28,12 +32,37 @@ export { ErrorCalloutEntry } from "./components/callouts/error-callout/error-cal
 export { MenuItem } from "./components/actions/split-button/split-button.types";
 export { ExportFormat } from "./components/actions/export-button/export-button.types";
 export { AppliedFilter } from "./components/inputs/filtering-and-search/filtering-and-search.types";
+export { KeyValueRow } from "./components/content/key-value-list/key-value-list.types";
+export { LinkListLink } from "./components/content/link-list/link-list.types";
 export { Politeness } from "./components/feedback/live-region-announcer/live-region-announcer.types";
+export { ProcessListStep } from "./components/content/process-list/process-list.types";
 export { RadioOption } from "./components/inputs/radio-group/radio-group";
 export { ReviewCheck } from "./components/inputs/review-decision/review-decision.types";
 export { SegmentOption } from "./components/actions/segmented-control/segmented-control.types";
 export { SelectItem } from "./components/inputs/select/select.types";
+export { SummaryRow } from "./components/cards/summary-card/summary-card.types";
 export namespace Components {
+    /**
+     * A block quote sets a passage from another source apart from the text around it. The quote is the content between
+     * the tags. The name, the detail, and the source label are attributes. A quote with no `name` has no attribution.
+     */
+    interface BxBlockQuote {
+        /**
+          * The role, organization, or date of the source, after the name. Needs a name.
+          * @default ''
+         */
+        "detail": string;
+        /**
+          * The name of the source of the quote. Without it no source line is shown.
+          * @default ''
+         */
+        "name": string;
+        /**
+          * Where and when it was said or published, at the end of the source line. Needs a name.
+          * @default ''
+         */
+        "sourceLabel": string;
+    }
     /**
      * A button starts an action. With `href` it renders a link that looks like a button.
      */
@@ -221,6 +250,53 @@ export namespace Components {
         "variant": string;
     }
     /**
+     * A card groups the content about one subject inside a bounded surface. The heading, eyebrow, and meta line are
+     * attributes. The body is the content between the tags.
+     * With `skeleton`, the heading, eyebrow, and meta line are drawn as shapes and what is placed inside the card is left as it is.
+     * With `skeleton="cascade"`, every component inside the card that takes the flag is a skeleton too.
+     */
+    interface BxCard {
+        /**
+          * The category line above the heading.
+          * @default ''
+         */
+        "eyebrow": string;
+        /**
+          * The heading of the card.
+          * @default ''
+         */
+        "heading": string;
+        /**
+          * The level of the heading, from 1 to 6, that fits the outline of the page.
+          * @default 3
+         */
+        "headingLevel": number;
+        /**
+          * Puts the media at the start of the card instead of the top.
+          * @default false
+         */
+        "horizontal": boolean;
+        /**
+          * The line of supporting facts under the heading.
+          * @default ''
+         */
+        "meta": string;
+        /**
+          * Sets the flag of this component. `skeleton(true)` is this component alone, with the parts it draws itself. `skeleton(true, { cascade: true })` is also every component placed inside it. `skeleton(false, { cascade: true })` says this component and what is placed inside it are loaded, whatever is above. `skeleton(false)` removes the flag of this component, and it follows what is above again.
+         */
+        "skeleton": (on: boolean, options?: { cascade?: boolean; }) => Promise<void>;
+        /**
+          * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
+          * @default false
+         */
+        "skeletonActive": boolean;
+        /**
+          * The look of the surface: outlined, or another variant of the card.
+          * @default 'outlined'
+         */
+        "variant": string;
+    }
+    /**
      * The remaining characters under a field. It counts the field it names with `for`, or the field it wraps. The limit
      * is the `limit` attribute, or else the `maxlength` of the field.
      */
@@ -371,6 +447,47 @@ export namespace Components {
         "value": string[];
     }
     /**
+     * A code block shows code or a command as text that scrolls inside itself, with a header that names the file and the
+     * language and a button that copies the code. The code is the text between the tags. The file name, the language (the
+     * word shown), and the syntax (what colors the code) are attributes. With no syntax the code has no color.
+     */
+    interface BxCodeBlock {
+        /**
+          * Draws the block without a header.
+          * @default false
+         */
+        "bare": boolean;
+        /**
+          * Writes the code to the clipboard, turns the icon of the button to a check named Copied, and announces it. Nothing changes when the write fails.
+         */
+        "copy": () => Promise<void>;
+        /**
+          * The name of the file the code is in.
+          * @default ''
+         */
+        "fileName": string;
+        /**
+          * The name of the language, such as HTML or Shell. It does not color the code.
+          * @default ''
+         */
+        "language": string;
+        /**
+          * The number of lines shown at first. Longer code shows that many lines and a button that shows all. Without it, every line shows.
+          * @default 0
+         */
+        "maxLines": number;
+        /**
+          * Leaves out the copy button.
+          * @default false
+         */
+        "noCopy": boolean;
+        /**
+          * The kind of code, which decides the colors of the text.
+          * @default ''
+         */
+        "syntax": string;
+    }
+    /**
      * An editable combobox with a list of suggestions. The user types, the list narrows to the matching options, and the
      * user chooses one. The control submits the value of the chosen option. Follows the Editable Combobox With List
      * Autocomplete pattern of the WAI-ARIA Authoring Practices.
@@ -474,6 +591,52 @@ export namespace Components {
           * @default ''
          */
         "valueLabel": string;
+    }
+    /**
+     * A contact card shows how to reach a team or a role: an email address, a phone number, and the hours when someone
+     * answers. All content is set with attributes.
+     */
+    interface BxContactCard {
+        /**
+          * Shows a circle with the person icon before the name.
+          * @default false
+         */
+        "avatar": boolean;
+        /**
+          * The email address of the contact.
+          * @default ''
+         */
+        "email": string;
+        /**
+          * The line above the heading, usually the organization.
+          * @default ''
+         */
+        "eyebrow": string;
+        /**
+          * The team or role name.
+          * @default ''
+         */
+        "heading": string;
+        /**
+          * The level of the heading, from 1 to 6, that fits the outline of the page.
+          * @default 3
+         */
+        "headingLevel": number;
+        /**
+          * When the contact answers.
+          * @default ''
+         */
+        "hours": string;
+        /**
+          * The phone number of the contact.
+          * @default ''
+         */
+        "phone": string;
+        /**
+          * The look of the surface: outlined, or another variant of the card.
+          * @default 'outlined'
+         */
+        "variant": string;
     }
     /**
      * A button that copies a value to the clipboard and confirms it. The value comes from `value`, from the element that
@@ -1054,6 +1217,23 @@ export namespace Components {
         "size": string;
     }
     /**
+     * A figure and caption pair a chart, image, or diagram with a caption that says what it shows. The picture is the
+     * content between the tags. The figure number and the source line are attributes. The caption text is the `caption`
+     * slot.
+     */
+    interface BxFigureAndCaption {
+        /**
+          * The number of the figure at the start of the caption, such as "Figure 2.".
+          * @default ''
+         */
+        "label": string;
+        /**
+          * Where the data comes from, shown as a line of the caption.
+          * @default ''
+         */
+        "source": string;
+    }
+    /**
      * A control that attaches one or more files. A drop zone holds the native file button. Each chosen file is listed with
      * its size, a Remove button, and an error when its type or size is not accepted. Only files with no error submit.
      * @fires change - When a file is added or removed.
@@ -1211,6 +1391,50 @@ export namespace Components {
           * @default ''
          */
         "searchPlaceholder": string;
+    }
+    /**
+     * Footnotes list the notes that the reference marks in the running text point to. Each note is a `bx-footnote-item`
+     * between the tags, with an `id` that the reference mark points to and a `reference` that is the `id` of its
+     * reference mark. The heading is an attribute. The notes are numbered in the order they appear.
+     */
+    interface BxFootnote {
+        /**
+          * The text of the heading.
+          * @default ''
+         */
+        "heading": string;
+        /**
+          * The level of the heading, from 1 to 6, that fits the outline of the page.
+          * @default 2
+         */
+        "headingLevel": number;
+    }
+    /**
+     * One note of a `bx-footnote`. Give it an `id` that its reference mark points to, and a `reference` that is the `id` of
+     * that reference mark, so the backlink returns the reader to the sentence. The note is the content between the tags.
+     */
+    interface BxFootnoteItem {
+        /**
+          * The number of the note. The list of notes sets it.
+          * @default 0
+         */
+        "number": number;
+        /**
+          * The `id` of the reference mark in the running text. The backlink returns the reader to it.
+          * @default ''
+         */
+        "reference": string;
+    }
+    /**
+     * A reference mark in the running text. It is a raised number that links to its note. The number is the content between
+     * the tags. Give it an `id` that the backlink of the note points to, and a `note` that is the `id` of the note.
+     */
+    interface BxFootnoteRef {
+        /**
+          * The `id` of the note the mark links to.
+          * @default ''
+         */
+        "note": string;
     }
     /**
      * A form field joins a label, a hint, an error message, and one native control into one unit. The control is the
@@ -1455,6 +1679,48 @@ export namespace Components {
         "strong": boolean;
     }
     /**
+     * A key-value list shows pairs of a label and a value, such as the facts about a project. Each pair is a
+     * `bx-key-value-list-row` between the tags, with the label as an attribute and the value as its content. A list of plain
+     * text pairs can also be set with the `rows` property. The list is a `dl` element, so assistive technology announces
+     * the terms and their descriptions.
+     */
+    interface BxKeyValueList {
+        /**
+          * The rows to show, as a list.
+          * @default []
+         */
+        "rows": KeyValueRow[];
+        /**
+          * Sets the flag of this component. `skeleton(true)` is this component alone, with the parts it draws itself. `skeleton(true, { cascade: true })` is also every component placed inside it. `skeleton(false, { cascade: true })` says this component and what is placed inside it are loaded, whatever is above. `skeleton(false)` removes the flag of this component, and it follows what is above again.
+         */
+        "skeleton": (on: boolean, options?: { cascade?: boolean; }) => Promise<void>;
+        /**
+          * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
+          * @default false
+         */
+        "skeletonActive": boolean;
+        /**
+          * The number of rows that the skeleton draws while it is a skeleton. The default is 5.
+          * @default 5
+         */
+        "skeletonRows": number;
+        /**
+          * The look of the list: default, bordered, or inline.
+          * @default 'default'
+         */
+        "variant": string;
+    }
+    /**
+     * One pair of a `bx-key-value-list`. It draws nothing itself: the list draws it.
+     */
+    interface BxKeyValueListRow {
+        /**
+          * The label of the pair. The content of the tag is the value.
+          * @default ''
+         */
+        "label": string;
+    }
+    /**
      * A link goes to another place. The link text is the content between the tags. The tag sits inside a sentence like
      * a native link. An `external` link opens a new tab, shows the external-site icon, and names that in hidden text.
      * An `arrow` adds a trailing arrow. Without `href`, the native `a` is not a link, so set `href` on every link.
@@ -1480,6 +1746,95 @@ export namespace Components {
           * @default 'default'
          */
         "variant": string;
+    }
+    /**
+     * A link card is a card whose whole surface is one link. The heading is the link text, and the address is the `href`
+     * attribute. The body is the content between the tags. An `external` card opens a new tab, shows the external-site icon after the link text, and names that in hidden text, as the link does.
+     */
+    interface BxLinkCard {
+        /**
+          * The text of the cue at the bottom of the card, before the arrow. Without it no cue is shown.
+          * @default ''
+         */
+        "cue": string;
+        /**
+          * The address is on another site: the link opens a new tab.
+          * @default false
+         */
+        "external": boolean;
+        /**
+          * The category line above the heading.
+          * @default ''
+         */
+        "eyebrow": string;
+        /**
+          * The heading of the card. It is the text of the link.
+          * @default ''
+         */
+        "heading": string;
+        /**
+          * The level of the heading, from 1 to 6, that fits the outline of the page.
+          * @default 3
+         */
+        "headingLevel": number;
+        /**
+          * The address the link opens.
+          * @default ''
+         */
+        "href": string;
+        /**
+          * The look of the surface: outlined, or another variant of the card.
+          * @default 'outlined'
+         */
+        "variant": string;
+    }
+    /**
+     * A link list shows several links to related pages under a heading. Each link is a `bx-link-list-item` between the
+     * tags, with the address as `href`, the link text as its content, and an optional `description`. A list of links with
+     * plain text can also be set with the `links` property. The list is a `nav` element named by its heading. A link with `external` opens a new tab,
+     * shows the external-site icon in place of the arrow, and names that in hidden text, as the link does.
+     */
+    interface BxLinkList {
+        /**
+          * Draws the item with less space.
+          * @default false
+         */
+        "compact": boolean;
+        /**
+          * The text of the heading.
+          * @default ''
+         */
+        "heading": string;
+        /**
+          * The level of the heading, from 1 to 6, that fits the outline of the page.
+          * @default 2
+         */
+        "headingLevel": number;
+        /**
+          * The links to show, as a list. Plain text links, drawn before the links between the tags.
+          * @default []
+         */
+        "links": LinkListLink[];
+    }
+    /**
+     * One link of a `bx-link-list`. It draws nothing itself: the list draws it.
+     */
+    interface BxLinkListItem {
+        /**
+          * One sentence under the link that says what the page offers.
+          * @default ''
+         */
+        "description": string;
+        /**
+          * The address is on another site: the link opens a new tab.
+          * @default false
+         */
+        "external": boolean;
+        /**
+          * The address the link opens.
+          * @default ''
+         */
+        "href": string;
     }
     /**
      * Announces short messages to screen readers through two visually hidden live regions. Place one on the page, near the
@@ -1513,6 +1868,58 @@ export namespace Components {
           * @default 'cards'
          */
         "shape": string;
+    }
+    /**
+     * A metric card shows one figure with its change, an optional trend chart, and an optional link to the report the
+     * figure comes from. The label, value, change, and link text are attributes. The chart is the content of the `chart`
+     * slot.
+     */
+    interface BxMetricCard {
+        /**
+          * What the change is compared with, such as last month.
+          * @default ''
+         */
+        "context": string;
+        /**
+          * The size of the change, such as +4%.
+          * @default ''
+         */
+        "delta": string;
+        /**
+          * The direction of the change: increase, decrease, or none.
+          * @default 'none'
+         */
+        "direction": string;
+        /**
+          * The address the link opens.
+          * @default ''
+         */
+        "href": string;
+        /**
+          * What the figure measures.
+          * @default ''
+         */
+        "label": string;
+        /**
+          * The text of the link to the report. Without it no link is shown.
+          * @default ''
+         */
+        "linkText": string;
+        /**
+          * Whether the change is good or bad: positive, negative, or neutral.
+          * @default 'neutral'
+         */
+        "sentiment": string;
+        /**
+          * The figure.
+          * @default ''
+         */
+        "value": string;
+        /**
+          * The look of the surface: outlined, or another variant of the card.
+          * @default 'outlined'
+         */
+        "variant": string;
     }
     /**
      * A combobox that chooses several options. The chosen options show as removable tags inside the field. The list stays
@@ -1760,6 +2167,22 @@ export namespace Components {
         "width"?: string;
     }
     /**
+     * An ordered list shows items in a sequence. The items are the `li` elements between the tags. A nested list is
+     * another `bx-ordered-list` with `nested`, placed inside an item.
+     */
+    interface BxOrderedList {
+        /**
+          * Marks a list that sits inside another list.
+          * @default false
+         */
+        "nested": boolean;
+        /**
+          * The look of the list: default, plain, or spaced.
+          * @default 'default'
+         */
+        "variant": string;
+    }
+    /**
      * A single-line field for a password. It hides the typed characters, and a Show button reveals them.
      * @fires input - Native input event, on each change to the text.
      * @fires change - When the user commits a change.
@@ -1830,6 +2253,43 @@ export namespace Components {
         "value": string;
     }
     /**
+     * A process list shows the steps of a procedure in order. Each step is a `bx-process-list-step` between the tags, with
+     * its title as the `heading` attribute and its detail as the content. A list of steps with plain text detail can also
+     * be set with the `steps` property. The `current` attribute marks one step as the current step.
+     */
+    interface BxProcessList {
+        /**
+          * Draws the item with less space.
+          * @default false
+         */
+        "compact": boolean;
+        /**
+          * The number of the current step, counted from 1. 0 marks none.
+          * @default 0
+         */
+        "current": number;
+        /**
+          * The level of the heading, from 1 to 6, that fits the outline of the page.
+          * @default 3
+         */
+        "headingLevel": number;
+        /**
+          * The steps to show, as a list. Steps with plain text detail, drawn before the steps between the tags.
+          * @default []
+         */
+        "steps": ProcessListStep[];
+    }
+    /**
+     * One step of a `bx-process-list`. It draws nothing itself: the list draws it.
+     */
+    interface BxProcessListStep {
+        /**
+          * The text of the heading.
+          * @default ''
+         */
+        "heading": string;
+    }
+    /**
      * A bar that shows how much of a task is done. Leave `value` out when the amount is not known.
      */
     interface BxProgressBar {
@@ -1867,6 +2327,28 @@ export namespace Components {
           * @default 'default'
          */
         "variant": string;
+    }
+    /**
+     * A pull quote repeats a short excerpt of the page text in large type, to draw the eye. The excerpt is the content
+     * between the tags. The name and the detail are attributes. The quote repeats text that is already on the page, so
+     * assistive technology skips it.
+     */
+    interface BxPullQuote {
+        /**
+          * Centers the quote.
+          * @default false
+         */
+        "centered": boolean;
+        /**
+          * The role or organization of the person, after the name.
+          * @default ''
+         */
+        "detail": string;
+        /**
+          * Who said it.
+          * @default ''
+         */
+        "name": string;
     }
     /**
      * A group of options of which exactly one is chosen. The group is a fieldset with a legend, and each option is a
@@ -2453,6 +2935,57 @@ export namespace Components {
         "variant": string;
     }
     /**
+     * A status card shows the state of one service as a word with a shape and a tone, with the time of the last check.
+     * The heading, state, detail, and check time are attributes. The impact text is the content between the tags.
+     */
+    interface BxStatusCard {
+        /**
+          * The time of the last check, as a machine readable date and time.
+          * @default ''
+         */
+        "datetime": string;
+        /**
+          * A short phrase about the state.
+          * @default ''
+         */
+        "detail": string;
+        /**
+          * The category line above the heading.
+          * @default ''
+         */
+        "eyebrow": string;
+        /**
+          * The time of the last check, as text. Without it no freshness line is shown.
+          * @default ''
+         */
+        "freshness": string;
+        /**
+          * The name of the service.
+          * @default ''
+         */
+        "heading": string;
+        /**
+          * The level of the heading, from 1 to 6, that fits the outline of the page.
+          * @default 3
+         */
+        "headingLevel": number;
+        /**
+          * Says the status is out of date, so the freshness line warns the reader.
+          * @default false
+         */
+        "stale": boolean;
+        /**
+          * The state of the service: Operational, Degraded, Outage, Maintenance, or Unknown.
+          * @default 'Unknown'
+         */
+        "state": string;
+        /**
+          * The look of the surface: outlined, or another variant of the card.
+          * @default 'outlined'
+         */
+        "variant": string;
+    }
+    /**
      * The current state of one service or item as a glyph and a word. A change after the first render is announced
      * politely and pulses the glyph once.
      */
@@ -2487,6 +3020,61 @@ export namespace Components {
           * @default ''
          */
         "heading": string;
+    }
+    /**
+     * A summary card shows the key facts about one subject as a short list of labeled values, with an optional link to
+     * the full record. The heading, eyebrow, and link text are attributes. The rows are the `rows` property.
+     */
+    interface BxSummaryCard {
+        /**
+          * The category line above the heading.
+          * @default ''
+         */
+        "eyebrow": string;
+        /**
+          * The heading of the card.
+          * @default ''
+         */
+        "heading": string;
+        /**
+          * The level of the heading, from 1 to 6, that fits the outline of the page.
+          * @default 3
+         */
+        "headingLevel": number;
+        /**
+          * The address the link opens.
+          * @default ''
+         */
+        "href": string;
+        /**
+          * The text of the link to the full record. Without it no link is shown.
+          * @default ''
+         */
+        "linkText": string;
+        /**
+          * The rows to show, as a list.
+          * @default []
+         */
+        "rows": SummaryRow[];
+        /**
+          * Sets the flag of this component. `skeleton(true)` is this component alone, with the parts it draws itself. `skeleton(true, { cascade: true })` is also every component placed inside it. `skeleton(false, { cascade: true })` says this component and what is placed inside it are loaded, whatever is above. `skeleton(false)` removes the flag of this component, and it follows what is above again.
+         */
+        "skeleton": (on: boolean, options?: { cascade?: boolean; }) => Promise<void>;
+        /**
+          * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
+          * @default false
+         */
+        "skeletonActive": boolean;
+        /**
+          * The number of rows that the skeleton draws while it is a skeleton. The default is 5.
+          * @default 5
+         */
+        "skeletonRows": number;
+        /**
+          * The look of the surface: outlined, or another variant of the card.
+          * @default 'outlined'
+         */
+        "variant": string;
     }
     /**
      * A setting that is on or off and takes effect at once. The label sits to the left of the track, with an optional
@@ -2906,6 +3494,22 @@ export namespace Components {
     interface BxToastRegion {
     }
     /**
+     * An unordered list shows items that have no sequence. The items are the `li` elements between the tags. A nested list is
+     * another `bx-unordered-list` with `nested`, placed inside an item.
+     */
+    interface BxUnorderedList {
+        /**
+          * Marks a list that sits inside another list.
+          * @default false
+         */
+        "nested": boolean;
+        /**
+          * The look of the list: default, plain, or spaced.
+          * @default 'default'
+         */
+        "variant": string;
+    }
+    /**
      * A warning callout tells the reader about a risk or a required action. The title is an attribute. The message is the content between the tags.
      */
     interface BxWarningCallout {
@@ -2917,6 +3521,16 @@ export namespace Components {
     }
 }
 declare global {
+    /**
+     * A block quote sets a passage from another source apart from the text around it. The quote is the content between
+     * the tags. The name, the detail, and the source label are attributes. A quote with no `name` has no attribution.
+     */
+    interface HTMLBxBlockQuoteElement extends Components.BxBlockQuote, HTMLStencilElement {
+    }
+    var HTMLBxBlockQuoteElement: {
+        prototype: HTMLBxBlockQuoteElement;
+        new (): HTMLBxBlockQuoteElement;
+    };
     /**
      * A button starts an action. With `href` it renders a link that looks like a button.
      */
@@ -2964,6 +3578,18 @@ declare global {
         new (): HTMLBxCalloutElement;
     };
     /**
+     * A card groups the content about one subject inside a bounded surface. The heading, eyebrow, and meta line are
+     * attributes. The body is the content between the tags.
+     * With `skeleton`, the heading, eyebrow, and meta line are drawn as shapes and what is placed inside the card is left as it is.
+     * With `skeleton="cascade"`, every component inside the card that takes the flag is a skeleton too.
+     */
+    interface HTMLBxCardElement extends Components.BxCard, HTMLStencilElement {
+    }
+    var HTMLBxCardElement: {
+        prototype: HTMLBxCardElement;
+        new (): HTMLBxCardElement;
+    };
+    /**
      * The remaining characters under a field. It counts the field it names with `for`, or the field it wraps. The limit
      * is the `limit` attribute, or else the `maxlength` of the field.
      */
@@ -2998,6 +3624,17 @@ declare global {
         new (): HTMLBxCheckboxGroupElement;
     };
     /**
+     * A code block shows code or a command as text that scrolls inside itself, with a header that names the file and the
+     * language and a button that copies the code. The code is the text between the tags. The file name, the language (the
+     * word shown), and the syntax (what colors the code) are attributes. With no syntax the code has no color.
+     */
+    interface HTMLBxCodeBlockElement extends Components.BxCodeBlock, HTMLStencilElement {
+    }
+    var HTMLBxCodeBlockElement: {
+        prototype: HTMLBxCodeBlockElement;
+        new (): HTMLBxCodeBlockElement;
+    };
+    /**
      * An editable combobox with a list of suggestions. The user types, the list narrows to the matching options, and the
      * user chooses one. The control submits the value of the chosen option. Follows the Editable Combobox With List
      * Autocomplete pattern of the WAI-ARIA Authoring Practices.
@@ -3015,6 +3652,16 @@ declare global {
     var HTMLBxComboboxElement: {
         prototype: HTMLBxComboboxElement;
         new (): HTMLBxComboboxElement;
+    };
+    /**
+     * A contact card shows how to reach a team or a role: an email address, a phone number, and the hours when someone
+     * answers. All content is set with attributes.
+     */
+    interface HTMLBxContactCardElement extends Components.BxContactCard, HTMLStencilElement {
+    }
+    var HTMLBxContactCardElement: {
+        prototype: HTMLBxContactCardElement;
+        new (): HTMLBxContactCardElement;
     };
     /**
      * A button that copies a value to the clipboard and confirms it. The value comes from `value`, from the element that
@@ -3140,6 +3787,17 @@ declare global {
         new (): HTMLBxFieldsetElement;
     };
     /**
+     * A figure and caption pair a chart, image, or diagram with a caption that says what it shows. The picture is the
+     * content between the tags. The figure number and the source line are attributes. The caption text is the `caption`
+     * slot.
+     */
+    interface HTMLBxFigureAndCaptionElement extends Components.BxFigureAndCaption, HTMLStencilElement {
+    }
+    var HTMLBxFigureAndCaptionElement: {
+        prototype: HTMLBxFigureAndCaptionElement;
+        new (): HTMLBxFigureAndCaptionElement;
+    };
+    /**
      * A control that attaches one or more files. A drop zone holds the native file button. Each chosen file is listed with
      * its size, a Remove button, and an error when its type or size is not accepted. Only files with no error submit.
      * @fires change - When a file is added or removed.
@@ -3183,6 +3841,37 @@ declare global {
     var HTMLBxFilteringAndSearchElement: {
         prototype: HTMLBxFilteringAndSearchElement;
         new (): HTMLBxFilteringAndSearchElement;
+    };
+    /**
+     * Footnotes list the notes that the reference marks in the running text point to. Each note is a `bx-footnote-item`
+     * between the tags, with an `id` that the reference mark points to and a `reference` that is the `id` of its
+     * reference mark. The heading is an attribute. The notes are numbered in the order they appear.
+     */
+    interface HTMLBxFootnoteElement extends Components.BxFootnote, HTMLStencilElement {
+    }
+    var HTMLBxFootnoteElement: {
+        prototype: HTMLBxFootnoteElement;
+        new (): HTMLBxFootnoteElement;
+    };
+    /**
+     * One note of a `bx-footnote`. Give it an `id` that its reference mark points to, and a `reference` that is the `id` of
+     * that reference mark, so the backlink returns the reader to the sentence. The note is the content between the tags.
+     */
+    interface HTMLBxFootnoteItemElement extends Components.BxFootnoteItem, HTMLStencilElement {
+    }
+    var HTMLBxFootnoteItemElement: {
+        prototype: HTMLBxFootnoteItemElement;
+        new (): HTMLBxFootnoteItemElement;
+    };
+    /**
+     * A reference mark in the running text. It is a raised number that links to its note. The number is the content between
+     * the tags. Give it an `id` that the backlink of the note points to, and a `note` that is the `id` of the note.
+     */
+    interface HTMLBxFootnoteRefElement extends Components.BxFootnoteRef, HTMLStencilElement {
+    }
+    var HTMLBxFootnoteRefElement: {
+        prototype: HTMLBxFootnoteRefElement;
+        new (): HTMLBxFootnoteRefElement;
     };
     /**
      * A form field joins a label, a hint, an error message, and one native control into one unit. The control is the
@@ -3256,6 +3945,27 @@ declare global {
         new (): HTMLBxKeyInsightBoxElement;
     };
     /**
+     * A key-value list shows pairs of a label and a value, such as the facts about a project. Each pair is a
+     * `bx-key-value-list-row` between the tags, with the label as an attribute and the value as its content. A list of plain
+     * text pairs can also be set with the `rows` property. The list is a `dl` element, so assistive technology announces
+     * the terms and their descriptions.
+     */
+    interface HTMLBxKeyValueListElement extends Components.BxKeyValueList, HTMLStencilElement {
+    }
+    var HTMLBxKeyValueListElement: {
+        prototype: HTMLBxKeyValueListElement;
+        new (): HTMLBxKeyValueListElement;
+    };
+    /**
+     * One pair of a `bx-key-value-list`. It draws nothing itself: the list draws it.
+     */
+    interface HTMLBxKeyValueListRowElement extends Components.BxKeyValueListRow, HTMLStencilElement {
+    }
+    var HTMLBxKeyValueListRowElement: {
+        prototype: HTMLBxKeyValueListRowElement;
+        new (): HTMLBxKeyValueListRowElement;
+    };
+    /**
      * A link goes to another place. The link text is the content between the tags. The tag sits inside a sentence like
      * a native link. An `external` link opens a new tab, shows the external-site icon, and names that in hidden text.
      * An `arrow` adds a trailing arrow. Without `href`, the native `a` is not a link, so set `href` on every link.
@@ -3265,6 +3975,37 @@ declare global {
     var HTMLBxLinkElement: {
         prototype: HTMLBxLinkElement;
         new (): HTMLBxLinkElement;
+    };
+    /**
+     * A link card is a card whose whole surface is one link. The heading is the link text, and the address is the `href`
+     * attribute. The body is the content between the tags. An `external` card opens a new tab, shows the external-site icon after the link text, and names that in hidden text, as the link does.
+     */
+    interface HTMLBxLinkCardElement extends Components.BxLinkCard, HTMLStencilElement {
+    }
+    var HTMLBxLinkCardElement: {
+        prototype: HTMLBxLinkCardElement;
+        new (): HTMLBxLinkCardElement;
+    };
+    /**
+     * A link list shows several links to related pages under a heading. Each link is a `bx-link-list-item` between the
+     * tags, with the address as `href`, the link text as its content, and an optional `description`. A list of links with
+     * plain text can also be set with the `links` property. The list is a `nav` element named by its heading. A link with `external` opens a new tab,
+     * shows the external-site icon in place of the arrow, and names that in hidden text, as the link does.
+     */
+    interface HTMLBxLinkListElement extends Components.BxLinkList, HTMLStencilElement {
+    }
+    var HTMLBxLinkListElement: {
+        prototype: HTMLBxLinkListElement;
+        new (): HTMLBxLinkListElement;
+    };
+    /**
+     * One link of a `bx-link-list`. It draws nothing itself: the list draws it.
+     */
+    interface HTMLBxLinkListItemElement extends Components.BxLinkListItem, HTMLStencilElement {
+    }
+    var HTMLBxLinkListItemElement: {
+        prototype: HTMLBxLinkListItemElement;
+        new (): HTMLBxLinkListItemElement;
     };
     /**
      * Announces short messages to screen readers through two visually hidden live regions. Place one on the page, near the
@@ -3287,6 +4028,17 @@ declare global {
     var HTMLBxLoadingStateElement: {
         prototype: HTMLBxLoadingStateElement;
         new (): HTMLBxLoadingStateElement;
+    };
+    /**
+     * A metric card shows one figure with its change, an optional trend chart, and an optional link to the report the
+     * figure comes from. The label, value, change, and link text are attributes. The chart is the content of the `chart`
+     * slot.
+     */
+    interface HTMLBxMetricCardElement extends Components.BxMetricCard, HTMLStencilElement {
+    }
+    var HTMLBxMetricCardElement: {
+        prototype: HTMLBxMetricCardElement;
+        new (): HTMLBxMetricCardElement;
     };
     /**
      * A combobox that chooses several options. The chosen options show as removable tags inside the field. The list stays
@@ -3328,6 +4080,16 @@ declare global {
         new (): HTMLBxNumberInputElement;
     };
     /**
+     * An ordered list shows items in a sequence. The items are the `li` elements between the tags. A nested list is
+     * another `bx-ordered-list` with `nested`, placed inside an item.
+     */
+    interface HTMLBxOrderedListElement extends Components.BxOrderedList, HTMLStencilElement {
+    }
+    var HTMLBxOrderedListElement: {
+        prototype: HTMLBxOrderedListElement;
+        new (): HTMLBxOrderedListElement;
+    };
+    /**
      * A single-line field for a password. It hides the typed characters, and a Show button reveals them.
      * @fires input - Native input event, on each change to the text.
      * @fires change - When the user commits a change.
@@ -3339,6 +4101,26 @@ declare global {
         new (): HTMLBxPasswordInputElement;
     };
     /**
+     * A process list shows the steps of a procedure in order. Each step is a `bx-process-list-step` between the tags, with
+     * its title as the `heading` attribute and its detail as the content. A list of steps with plain text detail can also
+     * be set with the `steps` property. The `current` attribute marks one step as the current step.
+     */
+    interface HTMLBxProcessListElement extends Components.BxProcessList, HTMLStencilElement {
+    }
+    var HTMLBxProcessListElement: {
+        prototype: HTMLBxProcessListElement;
+        new (): HTMLBxProcessListElement;
+    };
+    /**
+     * One step of a `bx-process-list`. It draws nothing itself: the list draws it.
+     */
+    interface HTMLBxProcessListStepElement extends Components.BxProcessListStep, HTMLStencilElement {
+    }
+    var HTMLBxProcessListStepElement: {
+        prototype: HTMLBxProcessListStepElement;
+        new (): HTMLBxProcessListStepElement;
+    };
+    /**
      * A bar that shows how much of a task is done. Leave `value` out when the amount is not known.
      */
     interface HTMLBxProgressBarElement extends Components.BxProgressBar, HTMLStencilElement {
@@ -3346,6 +4128,17 @@ declare global {
     var HTMLBxProgressBarElement: {
         prototype: HTMLBxProgressBarElement;
         new (): HTMLBxProgressBarElement;
+    };
+    /**
+     * A pull quote repeats a short excerpt of the page text in large type, to draw the eye. The excerpt is the content
+     * between the tags. The name and the detail are attributes. The quote repeats text that is already on the page, so
+     * assistive technology skips it.
+     */
+    interface HTMLBxPullQuoteElement extends Components.BxPullQuote, HTMLStencilElement {
+    }
+    var HTMLBxPullQuoteElement: {
+        prototype: HTMLBxPullQuoteElement;
+        new (): HTMLBxPullQuoteElement;
     };
     /**
      * A group of options of which exactly one is chosen. The group is a fieldset with a legend, and each option is a
@@ -3492,6 +4285,16 @@ declare global {
         new (): HTMLBxSplitButtonElement;
     };
     /**
+     * A status card shows the state of one service as a word with a shape and a tone, with the time of the last check.
+     * The heading, state, detail, and check time are attributes. The impact text is the content between the tags.
+     */
+    interface HTMLBxStatusCardElement extends Components.BxStatusCard, HTMLStencilElement {
+    }
+    var HTMLBxStatusCardElement: {
+        prototype: HTMLBxStatusCardElement;
+        new (): HTMLBxStatusCardElement;
+    };
+    /**
      * The current state of one service or item as a glyph and a word. A change after the first render is announced
      * politely and pulses the glyph once.
      */
@@ -3509,6 +4312,16 @@ declare global {
     var HTMLBxSuccessCalloutElement: {
         prototype: HTMLBxSuccessCalloutElement;
         new (): HTMLBxSuccessCalloutElement;
+    };
+    /**
+     * A summary card shows the key facts about one subject as a short list of labeled values, with an optional link to
+     * the full record. The heading, eyebrow, and link text are attributes. The rows are the `rows` property.
+     */
+    interface HTMLBxSummaryCardElement extends Components.BxSummaryCard, HTMLStencilElement {
+    }
+    var HTMLBxSummaryCardElement: {
+        prototype: HTMLBxSummaryCardElement;
+        new (): HTMLBxSummaryCardElement;
     };
     /**
      * A setting that is on or off and takes effect at once. The label sits to the left of the track, with an optional
@@ -3578,6 +4391,16 @@ declare global {
         new (): HTMLBxToastRegionElement;
     };
     /**
+     * An unordered list shows items that have no sequence. The items are the `li` elements between the tags. A nested list is
+     * another `bx-unordered-list` with `nested`, placed inside an item.
+     */
+    interface HTMLBxUnorderedListElement extends Components.BxUnorderedList, HTMLStencilElement {
+    }
+    var HTMLBxUnorderedListElement: {
+        prototype: HTMLBxUnorderedListElement;
+        new (): HTMLBxUnorderedListElement;
+    };
+    /**
      * A warning callout tells the reader about a risk or a required action. The title is an attribute. The message is the content between the tags.
      */
     interface HTMLBxWarningCalloutElement extends Components.BxWarningCallout, HTMLStencilElement {
@@ -3587,14 +4410,18 @@ declare global {
         new (): HTMLBxWarningCalloutElement;
     };
     interface HTMLElementTagNameMap {
+        "bx-block-quote": HTMLBxBlockQuoteElement;
         "bx-button": HTMLBxButtonElement;
         "bx-button-group": HTMLBxButtonGroupElement;
         "bx-calendar": HTMLBxCalendarElement;
         "bx-callout": HTMLBxCalloutElement;
+        "bx-card": HTMLBxCardElement;
         "bx-character-count": HTMLBxCharacterCountElement;
         "bx-checkbox": HTMLBxCheckboxElement;
         "bx-checkbox-group": HTMLBxCheckboxGroupElement;
+        "bx-code-block": HTMLBxCodeBlockElement;
         "bx-combobox": HTMLBxComboboxElement;
+        "bx-contact-card": HTMLBxContactCardElement;
         "bx-copy-to-clipboard": HTMLBxCopyToClipboardElement;
         "bx-date-input": HTMLBxDateInputElement;
         "bx-date-picker": HTMLBxDatePickerElement;
@@ -3605,23 +4432,37 @@ declare global {
         "bx-error-summary": HTMLBxErrorSummaryElement;
         "bx-export-button": HTMLBxExportButtonElement;
         "bx-fieldset": HTMLBxFieldsetElement;
+        "bx-figure-and-caption": HTMLBxFigureAndCaptionElement;
         "bx-file-upload": HTMLBxFileUploadElement;
         "bx-filter-bar": HTMLBxFilterBarElement;
         "bx-filtering-and-search": HTMLBxFilteringAndSearchElement;
+        "bx-footnote": HTMLBxFootnoteElement;
+        "bx-footnote-item": HTMLBxFootnoteItemElement;
+        "bx-footnote-ref": HTMLBxFootnoteRefElement;
         "bx-form-field": HTMLBxFormFieldElement;
         "bx-icon-button": HTMLBxIconButtonElement;
         "bx-inline-edit": HTMLBxInlineEditElement;
         "bx-inline-message": HTMLBxInlineMessageElement;
         "bx-inline-validation-message": HTMLBxInlineValidationMessageElement;
         "bx-key-insight-box": HTMLBxKeyInsightBoxElement;
+        "bx-key-value-list": HTMLBxKeyValueListElement;
+        "bx-key-value-list-row": HTMLBxKeyValueListRowElement;
         "bx-link": HTMLBxLinkElement;
+        "bx-link-card": HTMLBxLinkCardElement;
+        "bx-link-list": HTMLBxLinkListElement;
+        "bx-link-list-item": HTMLBxLinkListItemElement;
         "bx-live-region-announcer": HTMLBxLiveRegionAnnouncerElement;
         "bx-loading-state": HTMLBxLoadingStateElement;
+        "bx-metric-card": HTMLBxMetricCardElement;
         "bx-multiselect": HTMLBxMultiselectElement;
         "bx-no-results-state": HTMLBxNoResultsStateElement;
         "bx-number-input": HTMLBxNumberInputElement;
+        "bx-ordered-list": HTMLBxOrderedListElement;
         "bx-password-input": HTMLBxPasswordInputElement;
+        "bx-process-list": HTMLBxProcessListElement;
+        "bx-process-list-step": HTMLBxProcessListStepElement;
         "bx-progress-bar": HTMLBxProgressBarElement;
+        "bx-pull-quote": HTMLBxPullQuoteElement;
         "bx-radio-group": HTMLBxRadioGroupElement;
         "bx-restricted-access-notice": HTMLBxRestrictedAccessNoticeElement;
         "bx-review-decision": HTMLBxReviewDecisionElement;
@@ -3634,18 +4475,42 @@ declare global {
         "bx-source-reference-line": HTMLBxSourceReferenceLineElement;
         "bx-spinner": HTMLBxSpinnerElement;
         "bx-split-button": HTMLBxSplitButtonElement;
+        "bx-status-card": HTMLBxStatusCardElement;
         "bx-status-indicator": HTMLBxStatusIndicatorElement;
         "bx-success-callout": HTMLBxSuccessCalloutElement;
+        "bx-summary-card": HTMLBxSummaryCardElement;
         "bx-switch": HTMLBxSwitchElement;
         "bx-text-input": HTMLBxTextInputElement;
         "bx-textarea": HTMLBxTextareaElement;
         "bx-time-picker": HTMLBxTimePickerElement;
         "bx-toast": HTMLBxToastElement;
         "bx-toast-region": HTMLBxToastRegionElement;
+        "bx-unordered-list": HTMLBxUnorderedListElement;
         "bx-warning-callout": HTMLBxWarningCalloutElement;
     }
 }
 declare namespace LocalJSX {
+    /**
+     * A block quote sets a passage from another source apart from the text around it. The quote is the content between
+     * the tags. The name, the detail, and the source label are attributes. A quote with no `name` has no attribution.
+     */
+    interface BxBlockQuote {
+        /**
+          * The role, organization, or date of the source, after the name. Needs a name.
+          * @default ''
+         */
+        "detail"?: string;
+        /**
+          * The name of the source of the quote. Without it no source line is shown.
+          * @default ''
+         */
+        "name"?: string;
+        /**
+          * Where and when it was said or published, at the end of the source line. Needs a name.
+          * @default ''
+         */
+        "sourceLabel"?: string;
+    }
     /**
      * A button starts an action. With `href` it renders a link that looks like a button.
      */
@@ -3829,6 +4694,49 @@ declare namespace LocalJSX {
         "variant"?: string;
     }
     /**
+     * A card groups the content about one subject inside a bounded surface. The heading, eyebrow, and meta line are
+     * attributes. The body is the content between the tags.
+     * With `skeleton`, the heading, eyebrow, and meta line are drawn as shapes and what is placed inside the card is left as it is.
+     * With `skeleton="cascade"`, every component inside the card that takes the flag is a skeleton too.
+     */
+    interface BxCard {
+        /**
+          * The category line above the heading.
+          * @default ''
+         */
+        "eyebrow"?: string;
+        /**
+          * The heading of the card.
+          * @default ''
+         */
+        "heading"?: string;
+        /**
+          * The level of the heading, from 1 to 6, that fits the outline of the page.
+          * @default 3
+         */
+        "headingLevel"?: number;
+        /**
+          * Puts the media at the start of the card instead of the top.
+          * @default false
+         */
+        "horizontal"?: boolean;
+        /**
+          * The line of supporting facts under the heading.
+          * @default ''
+         */
+        "meta"?: string;
+        /**
+          * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
+          * @default false
+         */
+        "skeletonActive"?: boolean;
+        /**
+          * The look of the surface: outlined, or another variant of the card.
+          * @default 'outlined'
+         */
+        "variant"?: string;
+    }
+    /**
      * The remaining characters under a field. It counts the field it names with `for`, or the field it wraps. The limit
      * is the `limit` attribute, or else the `maxlength` of the field.
      */
@@ -3987,6 +4895,43 @@ declare namespace LocalJSX {
         "value"?: string[];
     }
     /**
+     * A code block shows code or a command as text that scrolls inside itself, with a header that names the file and the
+     * language and a button that copies the code. The code is the text between the tags. The file name, the language (the
+     * word shown), and the syntax (what colors the code) are attributes. With no syntax the code has no color.
+     */
+    interface BxCodeBlock {
+        /**
+          * Draws the block without a header.
+          * @default false
+         */
+        "bare"?: boolean;
+        /**
+          * The name of the file the code is in.
+          * @default ''
+         */
+        "fileName"?: string;
+        /**
+          * The name of the language, such as HTML or Shell. It does not color the code.
+          * @default ''
+         */
+        "language"?: string;
+        /**
+          * The number of lines shown at first. Longer code shows that many lines and a button that shows all. Without it, every line shows.
+          * @default 0
+         */
+        "maxLines"?: number;
+        /**
+          * Leaves out the copy button.
+          * @default false
+         */
+        "noCopy"?: boolean;
+        /**
+          * The kind of code, which decides the colors of the text.
+          * @default ''
+         */
+        "syntax"?: string;
+    }
+    /**
      * An editable combobox with a list of suggestions. The user types, the list narrows to the matching options, and the
      * user chooses one. The control submits the value of the chosen option. Follows the Editable Combobox With List
      * Autocomplete pattern of the WAI-ARIA Authoring Practices.
@@ -4094,6 +5039,52 @@ declare namespace LocalJSX {
           * @default ''
          */
         "valueLabel"?: string;
+    }
+    /**
+     * A contact card shows how to reach a team or a role: an email address, a phone number, and the hours when someone
+     * answers. All content is set with attributes.
+     */
+    interface BxContactCard {
+        /**
+          * Shows a circle with the person icon before the name.
+          * @default false
+         */
+        "avatar"?: boolean;
+        /**
+          * The email address of the contact.
+          * @default ''
+         */
+        "email"?: string;
+        /**
+          * The line above the heading, usually the organization.
+          * @default ''
+         */
+        "eyebrow"?: string;
+        /**
+          * The team or role name.
+          * @default ''
+         */
+        "heading"?: string;
+        /**
+          * The level of the heading, from 1 to 6, that fits the outline of the page.
+          * @default 3
+         */
+        "headingLevel"?: number;
+        /**
+          * When the contact answers.
+          * @default ''
+         */
+        "hours"?: string;
+        /**
+          * The phone number of the contact.
+          * @default ''
+         */
+        "phone"?: string;
+        /**
+          * The look of the surface: outlined, or another variant of the card.
+          * @default 'outlined'
+         */
+        "variant"?: string;
     }
     /**
      * A button that copies a value to the clipboard and confirms it. The value comes from `value`, from the element that
@@ -4661,6 +5652,23 @@ declare namespace LocalJSX {
         "size"?: string;
     }
     /**
+     * A figure and caption pair a chart, image, or diagram with a caption that says what it shows. The picture is the
+     * content between the tags. The figure number and the source line are attributes. The caption text is the `caption`
+     * slot.
+     */
+    interface BxFigureAndCaption {
+        /**
+          * The number of the figure at the start of the caption, such as "Figure 2.".
+          * @default ''
+         */
+        "label"?: string;
+        /**
+          * Where the data comes from, shown as a line of the caption.
+          * @default ''
+         */
+        "source"?: string;
+    }
+    /**
      * A control that attaches one or more files. A drop zone holds the native file button. Each chosen file is listed with
      * its size, a Remove button, and an error when its type or size is not accepted. Only files with no error submit.
      * @fires change - When a file is added or removed.
@@ -4814,6 +5822,50 @@ declare namespace LocalJSX {
           * @default ''
          */
         "searchPlaceholder"?: string;
+    }
+    /**
+     * Footnotes list the notes that the reference marks in the running text point to. Each note is a `bx-footnote-item`
+     * between the tags, with an `id` that the reference mark points to and a `reference` that is the `id` of its
+     * reference mark. The heading is an attribute. The notes are numbered in the order they appear.
+     */
+    interface BxFootnote {
+        /**
+          * The text of the heading.
+          * @default ''
+         */
+        "heading"?: string;
+        /**
+          * The level of the heading, from 1 to 6, that fits the outline of the page.
+          * @default 2
+         */
+        "headingLevel"?: number;
+    }
+    /**
+     * One note of a `bx-footnote`. Give it an `id` that its reference mark points to, and a `reference` that is the `id` of
+     * that reference mark, so the backlink returns the reader to the sentence. The note is the content between the tags.
+     */
+    interface BxFootnoteItem {
+        /**
+          * The number of the note. The list of notes sets it.
+          * @default 0
+         */
+        "number"?: number;
+        /**
+          * The `id` of the reference mark in the running text. The backlink returns the reader to it.
+          * @default ''
+         */
+        "reference"?: string;
+    }
+    /**
+     * A reference mark in the running text. It is a raised number that links to its note. The number is the content between
+     * the tags. Give it an `id` that the backlink of the note points to, and a `note` that is the `id` of the note.
+     */
+    interface BxFootnoteRef {
+        /**
+          * The `id` of the note the mark links to.
+          * @default ''
+         */
+        "note"?: string;
     }
     /**
      * A form field joins a label, a hint, an error message, and one native control into one unit. The control is the
@@ -5046,6 +6098,44 @@ declare namespace LocalJSX {
         "strong"?: boolean;
     }
     /**
+     * A key-value list shows pairs of a label and a value, such as the facts about a project. Each pair is a
+     * `bx-key-value-list-row` between the tags, with the label as an attribute and the value as its content. A list of plain
+     * text pairs can also be set with the `rows` property. The list is a `dl` element, so assistive technology announces
+     * the terms and their descriptions.
+     */
+    interface BxKeyValueList {
+        /**
+          * The rows to show, as a list.
+          * @default []
+         */
+        "rows"?: KeyValueRow[];
+        /**
+          * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
+          * @default false
+         */
+        "skeletonActive"?: boolean;
+        /**
+          * The number of rows that the skeleton draws while it is a skeleton. The default is 5.
+          * @default 5
+         */
+        "skeletonRows"?: number;
+        /**
+          * The look of the list: default, bordered, or inline.
+          * @default 'default'
+         */
+        "variant"?: string;
+    }
+    /**
+     * One pair of a `bx-key-value-list`. It draws nothing itself: the list draws it.
+     */
+    interface BxKeyValueListRow {
+        /**
+          * The label of the pair. The content of the tag is the value.
+          * @default ''
+         */
+        "label"?: string;
+    }
+    /**
      * A link goes to another place. The link text is the content between the tags. The tag sits inside a sentence like
      * a native link. An `external` link opens a new tab, shows the external-site icon, and names that in hidden text.
      * An `arrow` adds a trailing arrow. Without `href`, the native `a` is not a link, so set `href` on every link.
@@ -5071,6 +6161,95 @@ declare namespace LocalJSX {
           * @default 'default'
          */
         "variant"?: string;
+    }
+    /**
+     * A link card is a card whose whole surface is one link. The heading is the link text, and the address is the `href`
+     * attribute. The body is the content between the tags. An `external` card opens a new tab, shows the external-site icon after the link text, and names that in hidden text, as the link does.
+     */
+    interface BxLinkCard {
+        /**
+          * The text of the cue at the bottom of the card, before the arrow. Without it no cue is shown.
+          * @default ''
+         */
+        "cue"?: string;
+        /**
+          * The address is on another site: the link opens a new tab.
+          * @default false
+         */
+        "external"?: boolean;
+        /**
+          * The category line above the heading.
+          * @default ''
+         */
+        "eyebrow"?: string;
+        /**
+          * The heading of the card. It is the text of the link.
+          * @default ''
+         */
+        "heading"?: string;
+        /**
+          * The level of the heading, from 1 to 6, that fits the outline of the page.
+          * @default 3
+         */
+        "headingLevel"?: number;
+        /**
+          * The address the link opens.
+          * @default ''
+         */
+        "href"?: string;
+        /**
+          * The look of the surface: outlined, or another variant of the card.
+          * @default 'outlined'
+         */
+        "variant"?: string;
+    }
+    /**
+     * A link list shows several links to related pages under a heading. Each link is a `bx-link-list-item` between the
+     * tags, with the address as `href`, the link text as its content, and an optional `description`. A list of links with
+     * plain text can also be set with the `links` property. The list is a `nav` element named by its heading. A link with `external` opens a new tab,
+     * shows the external-site icon in place of the arrow, and names that in hidden text, as the link does.
+     */
+    interface BxLinkList {
+        /**
+          * Draws the item with less space.
+          * @default false
+         */
+        "compact"?: boolean;
+        /**
+          * The text of the heading.
+          * @default ''
+         */
+        "heading"?: string;
+        /**
+          * The level of the heading, from 1 to 6, that fits the outline of the page.
+          * @default 2
+         */
+        "headingLevel"?: number;
+        /**
+          * The links to show, as a list. Plain text links, drawn before the links between the tags.
+          * @default []
+         */
+        "links"?: LinkListLink[];
+    }
+    /**
+     * One link of a `bx-link-list`. It draws nothing itself: the list draws it.
+     */
+    interface BxLinkListItem {
+        /**
+          * One sentence under the link that says what the page offers.
+          * @default ''
+         */
+        "description"?: string;
+        /**
+          * The address is on another site: the link opens a new tab.
+          * @default false
+         */
+        "external"?: boolean;
+        /**
+          * The address the link opens.
+          * @default ''
+         */
+        "href"?: string;
     }
     /**
      * Announces short messages to screen readers through two visually hidden live regions. Place one on the page, near the
@@ -5100,6 +6279,58 @@ declare namespace LocalJSX {
           * @default 'cards'
          */
         "shape"?: string;
+    }
+    /**
+     * A metric card shows one figure with its change, an optional trend chart, and an optional link to the report the
+     * figure comes from. The label, value, change, and link text are attributes. The chart is the content of the `chart`
+     * slot.
+     */
+    interface BxMetricCard {
+        /**
+          * What the change is compared with, such as last month.
+          * @default ''
+         */
+        "context"?: string;
+        /**
+          * The size of the change, such as +4%.
+          * @default ''
+         */
+        "delta"?: string;
+        /**
+          * The direction of the change: increase, decrease, or none.
+          * @default 'none'
+         */
+        "direction"?: string;
+        /**
+          * The address the link opens.
+          * @default ''
+         */
+        "href"?: string;
+        /**
+          * What the figure measures.
+          * @default ''
+         */
+        "label"?: string;
+        /**
+          * The text of the link to the report. Without it no link is shown.
+          * @default ''
+         */
+        "linkText"?: string;
+        /**
+          * Whether the change is good or bad: positive, negative, or neutral.
+          * @default 'neutral'
+         */
+        "sentiment"?: string;
+        /**
+          * The figure.
+          * @default ''
+         */
+        "value"?: string;
+        /**
+          * The look of the surface: outlined, or another variant of the card.
+          * @default 'outlined'
+         */
+        "variant"?: string;
     }
     /**
      * A combobox that chooses several options. The chosen options show as removable tags inside the field. The list stays
@@ -5355,6 +6586,22 @@ declare namespace LocalJSX {
         "width"?: string;
     }
     /**
+     * An ordered list shows items in a sequence. The items are the `li` elements between the tags. A nested list is
+     * another `bx-ordered-list` with `nested`, placed inside an item.
+     */
+    interface BxOrderedList {
+        /**
+          * Marks a list that sits inside another list.
+          * @default false
+         */
+        "nested"?: boolean;
+        /**
+          * The look of the list: default, plain, or spaced.
+          * @default 'default'
+         */
+        "variant"?: string;
+    }
+    /**
      * A single-line field for a password. It hides the typed characters, and a Show button reveals them.
      * @fires input - Native input event, on each change to the text.
      * @fires change - When the user commits a change.
@@ -5429,6 +6676,43 @@ declare namespace LocalJSX {
         "value"?: string;
     }
     /**
+     * A process list shows the steps of a procedure in order. Each step is a `bx-process-list-step` between the tags, with
+     * its title as the `heading` attribute and its detail as the content. A list of steps with plain text detail can also
+     * be set with the `steps` property. The `current` attribute marks one step as the current step.
+     */
+    interface BxProcessList {
+        /**
+          * Draws the item with less space.
+          * @default false
+         */
+        "compact"?: boolean;
+        /**
+          * The number of the current step, counted from 1. 0 marks none.
+          * @default 0
+         */
+        "current"?: number;
+        /**
+          * The level of the heading, from 1 to 6, that fits the outline of the page.
+          * @default 3
+         */
+        "headingLevel"?: number;
+        /**
+          * The steps to show, as a list. Steps with plain text detail, drawn before the steps between the tags.
+          * @default []
+         */
+        "steps"?: ProcessListStep[];
+    }
+    /**
+     * One step of a `bx-process-list`. It draws nothing itself: the list draws it.
+     */
+    interface BxProcessListStep {
+        /**
+          * The text of the heading.
+          * @default ''
+         */
+        "heading"?: string;
+    }
+    /**
      * A bar that shows how much of a task is done. Leave `value` out when the amount is not known.
      */
     interface BxProgressBar {
@@ -5466,6 +6750,28 @@ declare namespace LocalJSX {
           * @default 'default'
          */
         "variant"?: string;
+    }
+    /**
+     * A pull quote repeats a short excerpt of the page text in large type, to draw the eye. The excerpt is the content
+     * between the tags. The name and the detail are attributes. The quote repeats text that is already on the page, so
+     * assistive technology skips it.
+     */
+    interface BxPullQuote {
+        /**
+          * Centers the quote.
+          * @default false
+         */
+        "centered"?: boolean;
+        /**
+          * The role or organization of the person, after the name.
+          * @default ''
+         */
+        "detail"?: string;
+        /**
+          * Who said it.
+          * @default ''
+         */
+        "name"?: string;
     }
     /**
      * A group of options of which exactly one is chosen. The group is a fieldset with a legend, and each option is a
@@ -6072,6 +7378,57 @@ declare namespace LocalJSX {
         "variant"?: string;
     }
     /**
+     * A status card shows the state of one service as a word with a shape and a tone, with the time of the last check.
+     * The heading, state, detail, and check time are attributes. The impact text is the content between the tags.
+     */
+    interface BxStatusCard {
+        /**
+          * The time of the last check, as a machine readable date and time.
+          * @default ''
+         */
+        "datetime"?: string;
+        /**
+          * A short phrase about the state.
+          * @default ''
+         */
+        "detail"?: string;
+        /**
+          * The category line above the heading.
+          * @default ''
+         */
+        "eyebrow"?: string;
+        /**
+          * The time of the last check, as text. Without it no freshness line is shown.
+          * @default ''
+         */
+        "freshness"?: string;
+        /**
+          * The name of the service.
+          * @default ''
+         */
+        "heading"?: string;
+        /**
+          * The level of the heading, from 1 to 6, that fits the outline of the page.
+          * @default 3
+         */
+        "headingLevel"?: number;
+        /**
+          * Says the status is out of date, so the freshness line warns the reader.
+          * @default false
+         */
+        "stale"?: boolean;
+        /**
+          * The state of the service: Operational, Degraded, Outage, Maintenance, or Unknown.
+          * @default 'Unknown'
+         */
+        "state"?: string;
+        /**
+          * The look of the surface: outlined, or another variant of the card.
+          * @default 'outlined'
+         */
+        "variant"?: string;
+    }
+    /**
      * The current state of one service or item as a glyph and a word. A change after the first render is announced
      * politely and pulses the glyph once.
      */
@@ -6106,6 +7463,57 @@ declare namespace LocalJSX {
           * @default ''
          */
         "heading"?: string;
+    }
+    /**
+     * A summary card shows the key facts about one subject as a short list of labeled values, with an optional link to
+     * the full record. The heading, eyebrow, and link text are attributes. The rows are the `rows` property.
+     */
+    interface BxSummaryCard {
+        /**
+          * The category line above the heading.
+          * @default ''
+         */
+        "eyebrow"?: string;
+        /**
+          * The heading of the card.
+          * @default ''
+         */
+        "heading"?: string;
+        /**
+          * The level of the heading, from 1 to 6, that fits the outline of the page.
+          * @default 3
+         */
+        "headingLevel"?: number;
+        /**
+          * The address the link opens.
+          * @default ''
+         */
+        "href"?: string;
+        /**
+          * The text of the link to the full record. Without it no link is shown.
+          * @default ''
+         */
+        "linkText"?: string;
+        /**
+          * The rows to show, as a list.
+          * @default []
+         */
+        "rows"?: SummaryRow[];
+        /**
+          * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
+          * @default false
+         */
+        "skeletonActive"?: boolean;
+        /**
+          * The number of rows that the skeleton draws while it is a skeleton. The default is 5.
+          * @default 5
+         */
+        "skeletonRows"?: number;
+        /**
+          * The look of the surface: outlined, or another variant of the card.
+          * @default 'outlined'
+         */
+        "variant"?: string;
     }
     /**
      * A setting that is on or off and takes effect at once. The label sits to the left of the track, with an optional
@@ -6537,6 +7945,22 @@ declare namespace LocalJSX {
     interface BxToastRegion {
     }
     /**
+     * An unordered list shows items that have no sequence. The items are the `li` elements between the tags. A nested list is
+     * another `bx-unordered-list` with `nested`, placed inside an item.
+     */
+    interface BxUnorderedList {
+        /**
+          * Marks a list that sits inside another list.
+          * @default false
+         */
+        "nested"?: boolean;
+        /**
+          * The look of the list: default, plain, or spaced.
+          * @default 'default'
+         */
+        "variant"?: string;
+    }
+    /**
      * A warning callout tells the reader about a risk or a required action. The title is an attribute. The message is the content between the tags.
      */
     interface BxWarningCallout {
@@ -6547,6 +7971,11 @@ declare namespace LocalJSX {
         "heading"?: string;
     }
 
+    interface BxBlockQuoteAttributes {
+        "name": string;
+        "detail": string;
+        "sourceLabel": string;
+    }
     interface BxButtonAttributes {
         "variant": ButtonVariant;
         "size": ButtonSize;
@@ -6585,6 +8014,15 @@ declare namespace LocalJSX {
         "variant": string;
         "heading": string;
     }
+    interface BxCardAttributes {
+        "skeletonActive": boolean;
+        "variant": string;
+        "horizontal": boolean;
+        "eyebrow": string;
+        "heading": string;
+        "headingLevel": number;
+        "meta": string;
+    }
     interface BxCharacterCountAttributes {
         "for": string;
         "limit": number;
@@ -6616,6 +8054,14 @@ declare namespace LocalJSX {
         "selectAll": boolean;
         "selectAllLabel": string;
     }
+    interface BxCodeBlockAttributes {
+        "fileName": string;
+        "language": string;
+        "syntax": string;
+        "bare": boolean;
+        "noCopy": boolean;
+        "maxLines": number;
+    }
     interface BxComboboxAttributes {
         "label": string;
         "hint": string;
@@ -6633,6 +8079,16 @@ declare namespace LocalJSX {
         "valueLabel": string;
         "debounce": number;
         "open": boolean;
+    }
+    interface BxContactCardAttributes {
+        "variant": string;
+        "eyebrow": string;
+        "heading": string;
+        "headingLevel": number;
+        "avatar": boolean;
+        "email": string;
+        "phone": string;
+        "hours": string;
     }
     interface BxCopyToClipboardAttributes {
         "value": string;
@@ -6742,6 +8198,10 @@ declare namespace LocalJSX {
         "headingLevel": number;
         "disabled": boolean;
     }
+    interface BxFigureAndCaptionAttributes {
+        "label": string;
+        "source": string;
+    }
     interface BxFileUploadAttributes {
         "label": string;
         "hint": string;
@@ -6769,6 +8229,17 @@ declare namespace LocalJSX {
         "countText": string;
         "doneLabel": string;
         "open": boolean;
+    }
+    interface BxFootnoteAttributes {
+        "heading": string;
+        "headingLevel": number;
+    }
+    interface BxFootnoteItemAttributes {
+        "reference": string;
+        "number": number;
+    }
+    interface BxFootnoteRefAttributes {
+        "note": string;
     }
     interface BxFormFieldAttributes {
         "label": string;
@@ -6819,16 +8290,54 @@ declare namespace LocalJSX {
         "headingLevel": number;
         "source": string;
     }
+    interface BxKeyValueListAttributes {
+        "skeletonActive": boolean;
+        "variant": string;
+        "skeletonRows": number;
+    }
+    interface BxKeyValueListRowAttributes {
+        "label": string;
+    }
     interface BxLinkAttributes {
         "href": string;
         "variant": string;
         "external": boolean;
         "arrow": boolean;
     }
+    interface BxLinkCardAttributes {
+        "variant": string;
+        "eyebrow": string;
+        "heading": string;
+        "headingLevel": number;
+        "href": string;
+        "external": boolean;
+        "cue": string;
+    }
+    interface BxLinkListAttributes {
+        "heading": string;
+        "headingLevel": number;
+        "compact": boolean;
+    }
+    interface BxLinkListItemAttributes {
+        "href": string;
+        "description": string;
+        "external": boolean;
+    }
     interface BxLoadingStateAttributes {
         "shape": string;
         "loading": boolean;
         "label": string;
+    }
+    interface BxMetricCardAttributes {
+        "variant": string;
+        "label": string;
+        "value": string;
+        "direction": string;
+        "sentiment": string;
+        "delta": string;
+        "context": string;
+        "linkText": string;
+        "href": string;
     }
     interface BxMultiselectAttributes {
         "label": string;
@@ -6876,6 +8385,10 @@ declare namespace LocalJSX {
         "width": string;
         "size": string;
     }
+    interface BxOrderedListAttributes {
+        "variant": string;
+        "nested": boolean;
+    }
     interface BxPasswordInputAttributes {
         "label": string;
         "hint": string;
@@ -6891,6 +8404,14 @@ declare namespace LocalJSX {
         "maxlength": number;
         "shown": boolean;
     }
+    interface BxProcessListAttributes {
+        "compact": boolean;
+        "current": number;
+        "headingLevel": number;
+    }
+    interface BxProcessListStepAttributes {
+        "heading": string;
+    }
     interface BxProgressBarAttributes {
         "label": string;
         "valueText": string;
@@ -6899,6 +8420,11 @@ declare namespace LocalJSX {
         "max": number;
         "variant": string;
         "size": string;
+    }
+    interface BxPullQuoteAttributes {
+        "centered": boolean;
+        "name": string;
+        "detail": string;
     }
     interface BxRadioGroupAttributes {
         "label": string;
@@ -7018,6 +8544,17 @@ declare namespace LocalJSX {
         "iconStart": IconName;
         "menuLabel": string;
     }
+    interface BxStatusCardAttributes {
+        "variant": string;
+        "eyebrow": string;
+        "heading": string;
+        "headingLevel": number;
+        "state": string;
+        "detail": string;
+        "freshness": string;
+        "datetime": string;
+        "stale": boolean;
+    }
     interface BxStatusIndicatorAttributes {
         "status": string;
         "name": string;
@@ -7026,6 +8563,16 @@ declare namespace LocalJSX {
     }
     interface BxSuccessCalloutAttributes {
         "heading": string;
+    }
+    interface BxSummaryCardAttributes {
+        "skeletonActive": boolean;
+        "variant": string;
+        "eyebrow": string;
+        "heading": string;
+        "headingLevel": number;
+        "linkText": string;
+        "href": string;
+        "skeletonRows": number;
     }
     interface BxSwitchAttributes {
         "label": string;
@@ -7111,19 +8658,27 @@ declare namespace LocalJSX {
         "duration": number;
         "leaving": boolean;
     }
+    interface BxUnorderedListAttributes {
+        "variant": string;
+        "nested": boolean;
+    }
     interface BxWarningCalloutAttributes {
         "heading": string;
     }
 
     interface IntrinsicElements {
+        "bx-block-quote": Omit<BxBlockQuote, keyof BxBlockQuoteAttributes> & { [K in keyof BxBlockQuote & keyof BxBlockQuoteAttributes]?: BxBlockQuote[K] } & { [K in keyof BxBlockQuote & keyof BxBlockQuoteAttributes as `attr:${K}`]?: BxBlockQuoteAttributes[K] } & { [K in keyof BxBlockQuote & keyof BxBlockQuoteAttributes as `prop:${K}`]?: BxBlockQuote[K] };
         "bx-button": Omit<BxButton, keyof BxButtonAttributes> & { [K in keyof BxButton & keyof BxButtonAttributes]?: BxButton[K] } & { [K in keyof BxButton & keyof BxButtonAttributes as `attr:${K}`]?: BxButtonAttributes[K] } & { [K in keyof BxButton & keyof BxButtonAttributes as `prop:${K}`]?: BxButton[K] };
         "bx-button-group": Omit<BxButtonGroup, keyof BxButtonGroupAttributes> & { [K in keyof BxButtonGroup & keyof BxButtonGroupAttributes]?: BxButtonGroup[K] } & { [K in keyof BxButtonGroup & keyof BxButtonGroupAttributes as `attr:${K}`]?: BxButtonGroupAttributes[K] } & { [K in keyof BxButtonGroup & keyof BxButtonGroupAttributes as `prop:${K}`]?: BxButtonGroup[K] };
         "bx-calendar": Omit<BxCalendar, keyof BxCalendarAttributes> & { [K in keyof BxCalendar & keyof BxCalendarAttributes]?: BxCalendar[K] } & { [K in keyof BxCalendar & keyof BxCalendarAttributes as `attr:${K}`]?: BxCalendarAttributes[K] } & { [K in keyof BxCalendar & keyof BxCalendarAttributes as `prop:${K}`]?: BxCalendar[K] };
         "bx-callout": Omit<BxCallout, keyof BxCalloutAttributes> & { [K in keyof BxCallout & keyof BxCalloutAttributes]?: BxCallout[K] } & { [K in keyof BxCallout & keyof BxCalloutAttributes as `attr:${K}`]?: BxCalloutAttributes[K] } & { [K in keyof BxCallout & keyof BxCalloutAttributes as `prop:${K}`]?: BxCallout[K] };
+        "bx-card": Omit<BxCard, keyof BxCardAttributes> & { [K in keyof BxCard & keyof BxCardAttributes]?: BxCard[K] } & { [K in keyof BxCard & keyof BxCardAttributes as `attr:${K}`]?: BxCardAttributes[K] } & { [K in keyof BxCard & keyof BxCardAttributes as `prop:${K}`]?: BxCard[K] };
         "bx-character-count": Omit<BxCharacterCount, keyof BxCharacterCountAttributes> & { [K in keyof BxCharacterCount & keyof BxCharacterCountAttributes]?: BxCharacterCount[K] } & { [K in keyof BxCharacterCount & keyof BxCharacterCountAttributes as `attr:${K}`]?: BxCharacterCountAttributes[K] } & { [K in keyof BxCharacterCount & keyof BxCharacterCountAttributes as `prop:${K}`]?: BxCharacterCount[K] };
         "bx-checkbox": Omit<BxCheckbox, keyof BxCheckboxAttributes> & { [K in keyof BxCheckbox & keyof BxCheckboxAttributes]?: BxCheckbox[K] } & { [K in keyof BxCheckbox & keyof BxCheckboxAttributes as `attr:${K}`]?: BxCheckboxAttributes[K] } & { [K in keyof BxCheckbox & keyof BxCheckboxAttributes as `prop:${K}`]?: BxCheckbox[K] };
         "bx-checkbox-group": Omit<BxCheckboxGroup, keyof BxCheckboxGroupAttributes> & { [K in keyof BxCheckboxGroup & keyof BxCheckboxGroupAttributes]?: BxCheckboxGroup[K] } & { [K in keyof BxCheckboxGroup & keyof BxCheckboxGroupAttributes as `attr:${K}`]?: BxCheckboxGroupAttributes[K] } & { [K in keyof BxCheckboxGroup & keyof BxCheckboxGroupAttributes as `prop:${K}`]?: BxCheckboxGroup[K] };
+        "bx-code-block": Omit<BxCodeBlock, keyof BxCodeBlockAttributes> & { [K in keyof BxCodeBlock & keyof BxCodeBlockAttributes]?: BxCodeBlock[K] } & { [K in keyof BxCodeBlock & keyof BxCodeBlockAttributes as `attr:${K}`]?: BxCodeBlockAttributes[K] } & { [K in keyof BxCodeBlock & keyof BxCodeBlockAttributes as `prop:${K}`]?: BxCodeBlock[K] };
         "bx-combobox": Omit<BxCombobox, keyof BxComboboxAttributes> & { [K in keyof BxCombobox & keyof BxComboboxAttributes]?: BxCombobox[K] } & { [K in keyof BxCombobox & keyof BxComboboxAttributes as `attr:${K}`]?: BxComboboxAttributes[K] } & { [K in keyof BxCombobox & keyof BxComboboxAttributes as `prop:${K}`]?: BxCombobox[K] };
+        "bx-contact-card": Omit<BxContactCard, keyof BxContactCardAttributes> & { [K in keyof BxContactCard & keyof BxContactCardAttributes]?: BxContactCard[K] } & { [K in keyof BxContactCard & keyof BxContactCardAttributes as `attr:${K}`]?: BxContactCardAttributes[K] } & { [K in keyof BxContactCard & keyof BxContactCardAttributes as `prop:${K}`]?: BxContactCard[K] };
         "bx-copy-to-clipboard": Omit<BxCopyToClipboard, keyof BxCopyToClipboardAttributes> & { [K in keyof BxCopyToClipboard & keyof BxCopyToClipboardAttributes]?: BxCopyToClipboard[K] } & { [K in keyof BxCopyToClipboard & keyof BxCopyToClipboardAttributes as `attr:${K}`]?: BxCopyToClipboardAttributes[K] } & { [K in keyof BxCopyToClipboard & keyof BxCopyToClipboardAttributes as `prop:${K}`]?: BxCopyToClipboard[K] };
         "bx-date-input": Omit<BxDateInput, keyof BxDateInputAttributes> & { [K in keyof BxDateInput & keyof BxDateInputAttributes]?: BxDateInput[K] } & { [K in keyof BxDateInput & keyof BxDateInputAttributes as `attr:${K}`]?: BxDateInputAttributes[K] } & { [K in keyof BxDateInput & keyof BxDateInputAttributes as `prop:${K}`]?: BxDateInput[K] };
         "bx-date-picker": Omit<BxDatePicker, keyof BxDatePickerAttributes> & { [K in keyof BxDatePicker & keyof BxDatePickerAttributes]?: BxDatePicker[K] } & { [K in keyof BxDatePicker & keyof BxDatePickerAttributes as `attr:${K}`]?: BxDatePickerAttributes[K] } & { [K in keyof BxDatePicker & keyof BxDatePickerAttributes as `prop:${K}`]?: BxDatePicker[K] };
@@ -7134,23 +8689,37 @@ declare namespace LocalJSX {
         "bx-error-summary": Omit<BxErrorSummary, keyof BxErrorSummaryAttributes> & { [K in keyof BxErrorSummary & keyof BxErrorSummaryAttributes]?: BxErrorSummary[K] } & { [K in keyof BxErrorSummary & keyof BxErrorSummaryAttributes as `attr:${K}`]?: BxErrorSummaryAttributes[K] } & { [K in keyof BxErrorSummary & keyof BxErrorSummaryAttributes as `prop:${K}`]?: BxErrorSummary[K] };
         "bx-export-button": Omit<BxExportButton, keyof BxExportButtonAttributes> & { [K in keyof BxExportButton & keyof BxExportButtonAttributes]?: BxExportButton[K] } & { [K in keyof BxExportButton & keyof BxExportButtonAttributes as `attr:${K}`]?: BxExportButtonAttributes[K] } & { [K in keyof BxExportButton & keyof BxExportButtonAttributes as `prop:${K}`]?: BxExportButton[K] };
         "bx-fieldset": Omit<BxFieldset, keyof BxFieldsetAttributes> & { [K in keyof BxFieldset & keyof BxFieldsetAttributes]?: BxFieldset[K] } & { [K in keyof BxFieldset & keyof BxFieldsetAttributes as `attr:${K}`]?: BxFieldsetAttributes[K] } & { [K in keyof BxFieldset & keyof BxFieldsetAttributes as `prop:${K}`]?: BxFieldset[K] };
+        "bx-figure-and-caption": Omit<BxFigureAndCaption, keyof BxFigureAndCaptionAttributes> & { [K in keyof BxFigureAndCaption & keyof BxFigureAndCaptionAttributes]?: BxFigureAndCaption[K] } & { [K in keyof BxFigureAndCaption & keyof BxFigureAndCaptionAttributes as `attr:${K}`]?: BxFigureAndCaptionAttributes[K] } & { [K in keyof BxFigureAndCaption & keyof BxFigureAndCaptionAttributes as `prop:${K}`]?: BxFigureAndCaption[K] };
         "bx-file-upload": Omit<BxFileUpload, keyof BxFileUploadAttributes> & { [K in keyof BxFileUpload & keyof BxFileUploadAttributes]?: BxFileUpload[K] } & { [K in keyof BxFileUpload & keyof BxFileUploadAttributes as `attr:${K}`]?: BxFileUploadAttributes[K] } & { [K in keyof BxFileUpload & keyof BxFileUploadAttributes as `prop:${K}`]?: BxFileUpload[K] };
         "bx-filter-bar": Omit<BxFilterBar, keyof BxFilterBarAttributes> & { [K in keyof BxFilterBar & keyof BxFilterBarAttributes]?: BxFilterBar[K] } & { [K in keyof BxFilterBar & keyof BxFilterBarAttributes as `attr:${K}`]?: BxFilterBarAttributes[K] } & { [K in keyof BxFilterBar & keyof BxFilterBarAttributes as `prop:${K}`]?: BxFilterBar[K] };
         "bx-filtering-and-search": Omit<BxFilteringAndSearch, keyof BxFilteringAndSearchAttributes> & { [K in keyof BxFilteringAndSearch & keyof BxFilteringAndSearchAttributes]?: BxFilteringAndSearch[K] } & { [K in keyof BxFilteringAndSearch & keyof BxFilteringAndSearchAttributes as `attr:${K}`]?: BxFilteringAndSearchAttributes[K] } & { [K in keyof BxFilteringAndSearch & keyof BxFilteringAndSearchAttributes as `prop:${K}`]?: BxFilteringAndSearch[K] };
+        "bx-footnote": Omit<BxFootnote, keyof BxFootnoteAttributes> & { [K in keyof BxFootnote & keyof BxFootnoteAttributes]?: BxFootnote[K] } & { [K in keyof BxFootnote & keyof BxFootnoteAttributes as `attr:${K}`]?: BxFootnoteAttributes[K] } & { [K in keyof BxFootnote & keyof BxFootnoteAttributes as `prop:${K}`]?: BxFootnote[K] };
+        "bx-footnote-item": Omit<BxFootnoteItem, keyof BxFootnoteItemAttributes> & { [K in keyof BxFootnoteItem & keyof BxFootnoteItemAttributes]?: BxFootnoteItem[K] } & { [K in keyof BxFootnoteItem & keyof BxFootnoteItemAttributes as `attr:${K}`]?: BxFootnoteItemAttributes[K] } & { [K in keyof BxFootnoteItem & keyof BxFootnoteItemAttributes as `prop:${K}`]?: BxFootnoteItem[K] };
+        "bx-footnote-ref": Omit<BxFootnoteRef, keyof BxFootnoteRefAttributes> & { [K in keyof BxFootnoteRef & keyof BxFootnoteRefAttributes]?: BxFootnoteRef[K] } & { [K in keyof BxFootnoteRef & keyof BxFootnoteRefAttributes as `attr:${K}`]?: BxFootnoteRefAttributes[K] } & { [K in keyof BxFootnoteRef & keyof BxFootnoteRefAttributes as `prop:${K}`]?: BxFootnoteRef[K] };
         "bx-form-field": Omit<BxFormField, keyof BxFormFieldAttributes> & { [K in keyof BxFormField & keyof BxFormFieldAttributes]?: BxFormField[K] } & { [K in keyof BxFormField & keyof BxFormFieldAttributes as `attr:${K}`]?: BxFormFieldAttributes[K] } & { [K in keyof BxFormField & keyof BxFormFieldAttributes as `prop:${K}`]?: BxFormField[K] };
         "bx-icon-button": Omit<BxIconButton, keyof BxIconButtonAttributes> & { [K in keyof BxIconButton & keyof BxIconButtonAttributes]?: BxIconButton[K] } & { [K in keyof BxIconButton & keyof BxIconButtonAttributes as `attr:${K}`]?: BxIconButtonAttributes[K] } & { [K in keyof BxIconButton & keyof BxIconButtonAttributes as `prop:${K}`]?: BxIconButton[K] };
         "bx-inline-edit": Omit<BxInlineEdit, keyof BxInlineEditAttributes> & { [K in keyof BxInlineEdit & keyof BxInlineEditAttributes]?: BxInlineEdit[K] } & { [K in keyof BxInlineEdit & keyof BxInlineEditAttributes as `attr:${K}`]?: BxInlineEditAttributes[K] } & { [K in keyof BxInlineEdit & keyof BxInlineEditAttributes as `prop:${K}`]?: BxInlineEdit[K] };
         "bx-inline-message": Omit<BxInlineMessage, keyof BxInlineMessageAttributes> & { [K in keyof BxInlineMessage & keyof BxInlineMessageAttributes]?: BxInlineMessage[K] } & { [K in keyof BxInlineMessage & keyof BxInlineMessageAttributes as `attr:${K}`]?: BxInlineMessageAttributes[K] } & { [K in keyof BxInlineMessage & keyof BxInlineMessageAttributes as `prop:${K}`]?: BxInlineMessage[K] };
         "bx-inline-validation-message": Omit<BxInlineValidationMessage, keyof BxInlineValidationMessageAttributes> & { [K in keyof BxInlineValidationMessage & keyof BxInlineValidationMessageAttributes]?: BxInlineValidationMessage[K] } & { [K in keyof BxInlineValidationMessage & keyof BxInlineValidationMessageAttributes as `attr:${K}`]?: BxInlineValidationMessageAttributes[K] } & { [K in keyof BxInlineValidationMessage & keyof BxInlineValidationMessageAttributes as `prop:${K}`]?: BxInlineValidationMessage[K] };
         "bx-key-insight-box": Omit<BxKeyInsightBox, keyof BxKeyInsightBoxAttributes> & { [K in keyof BxKeyInsightBox & keyof BxKeyInsightBoxAttributes]?: BxKeyInsightBox[K] } & { [K in keyof BxKeyInsightBox & keyof BxKeyInsightBoxAttributes as `attr:${K}`]?: BxKeyInsightBoxAttributes[K] } & { [K in keyof BxKeyInsightBox & keyof BxKeyInsightBoxAttributes as `prop:${K}`]?: BxKeyInsightBox[K] };
+        "bx-key-value-list": Omit<BxKeyValueList, keyof BxKeyValueListAttributes> & { [K in keyof BxKeyValueList & keyof BxKeyValueListAttributes]?: BxKeyValueList[K] } & { [K in keyof BxKeyValueList & keyof BxKeyValueListAttributes as `attr:${K}`]?: BxKeyValueListAttributes[K] } & { [K in keyof BxKeyValueList & keyof BxKeyValueListAttributes as `prop:${K}`]?: BxKeyValueList[K] };
+        "bx-key-value-list-row": Omit<BxKeyValueListRow, keyof BxKeyValueListRowAttributes> & { [K in keyof BxKeyValueListRow & keyof BxKeyValueListRowAttributes]?: BxKeyValueListRow[K] } & { [K in keyof BxKeyValueListRow & keyof BxKeyValueListRowAttributes as `attr:${K}`]?: BxKeyValueListRowAttributes[K] } & { [K in keyof BxKeyValueListRow & keyof BxKeyValueListRowAttributes as `prop:${K}`]?: BxKeyValueListRow[K] };
         "bx-link": Omit<BxLink, keyof BxLinkAttributes> & { [K in keyof BxLink & keyof BxLinkAttributes]?: BxLink[K] } & { [K in keyof BxLink & keyof BxLinkAttributes as `attr:${K}`]?: BxLinkAttributes[K] } & { [K in keyof BxLink & keyof BxLinkAttributes as `prop:${K}`]?: BxLink[K] };
+        "bx-link-card": Omit<BxLinkCard, keyof BxLinkCardAttributes> & { [K in keyof BxLinkCard & keyof BxLinkCardAttributes]?: BxLinkCard[K] } & { [K in keyof BxLinkCard & keyof BxLinkCardAttributes as `attr:${K}`]?: BxLinkCardAttributes[K] } & { [K in keyof BxLinkCard & keyof BxLinkCardAttributes as `prop:${K}`]?: BxLinkCard[K] };
+        "bx-link-list": Omit<BxLinkList, keyof BxLinkListAttributes> & { [K in keyof BxLinkList & keyof BxLinkListAttributes]?: BxLinkList[K] } & { [K in keyof BxLinkList & keyof BxLinkListAttributes as `attr:${K}`]?: BxLinkListAttributes[K] } & { [K in keyof BxLinkList & keyof BxLinkListAttributes as `prop:${K}`]?: BxLinkList[K] };
+        "bx-link-list-item": Omit<BxLinkListItem, keyof BxLinkListItemAttributes> & { [K in keyof BxLinkListItem & keyof BxLinkListItemAttributes]?: BxLinkListItem[K] } & { [K in keyof BxLinkListItem & keyof BxLinkListItemAttributes as `attr:${K}`]?: BxLinkListItemAttributes[K] } & { [K in keyof BxLinkListItem & keyof BxLinkListItemAttributes as `prop:${K}`]?: BxLinkListItem[K] };
         "bx-live-region-announcer": BxLiveRegionAnnouncer;
         "bx-loading-state": Omit<BxLoadingState, keyof BxLoadingStateAttributes> & { [K in keyof BxLoadingState & keyof BxLoadingStateAttributes]?: BxLoadingState[K] } & { [K in keyof BxLoadingState & keyof BxLoadingStateAttributes as `attr:${K}`]?: BxLoadingStateAttributes[K] } & { [K in keyof BxLoadingState & keyof BxLoadingStateAttributes as `prop:${K}`]?: BxLoadingState[K] };
+        "bx-metric-card": Omit<BxMetricCard, keyof BxMetricCardAttributes> & { [K in keyof BxMetricCard & keyof BxMetricCardAttributes]?: BxMetricCard[K] } & { [K in keyof BxMetricCard & keyof BxMetricCardAttributes as `attr:${K}`]?: BxMetricCardAttributes[K] } & { [K in keyof BxMetricCard & keyof BxMetricCardAttributes as `prop:${K}`]?: BxMetricCard[K] };
         "bx-multiselect": Omit<BxMultiselect, keyof BxMultiselectAttributes> & { [K in keyof BxMultiselect & keyof BxMultiselectAttributes]?: BxMultiselect[K] } & { [K in keyof BxMultiselect & keyof BxMultiselectAttributes as `attr:${K}`]?: BxMultiselectAttributes[K] } & { [K in keyof BxMultiselect & keyof BxMultiselectAttributes as `prop:${K}`]?: BxMultiselect[K] };
         "bx-no-results-state": Omit<BxNoResultsState, keyof BxNoResultsStateAttributes> & { [K in keyof BxNoResultsState & keyof BxNoResultsStateAttributes]?: BxNoResultsState[K] } & { [K in keyof BxNoResultsState & keyof BxNoResultsStateAttributes as `attr:${K}`]?: BxNoResultsStateAttributes[K] } & { [K in keyof BxNoResultsState & keyof BxNoResultsStateAttributes as `prop:${K}`]?: BxNoResultsState[K] };
         "bx-number-input": Omit<BxNumberInput, keyof BxNumberInputAttributes> & { [K in keyof BxNumberInput & keyof BxNumberInputAttributes]?: BxNumberInput[K] } & { [K in keyof BxNumberInput & keyof BxNumberInputAttributes as `attr:${K}`]?: BxNumberInputAttributes[K] } & { [K in keyof BxNumberInput & keyof BxNumberInputAttributes as `prop:${K}`]?: BxNumberInput[K] };
+        "bx-ordered-list": Omit<BxOrderedList, keyof BxOrderedListAttributes> & { [K in keyof BxOrderedList & keyof BxOrderedListAttributes]?: BxOrderedList[K] } & { [K in keyof BxOrderedList & keyof BxOrderedListAttributes as `attr:${K}`]?: BxOrderedListAttributes[K] } & { [K in keyof BxOrderedList & keyof BxOrderedListAttributes as `prop:${K}`]?: BxOrderedList[K] };
         "bx-password-input": Omit<BxPasswordInput, keyof BxPasswordInputAttributes> & { [K in keyof BxPasswordInput & keyof BxPasswordInputAttributes]?: BxPasswordInput[K] } & { [K in keyof BxPasswordInput & keyof BxPasswordInputAttributes as `attr:${K}`]?: BxPasswordInputAttributes[K] } & { [K in keyof BxPasswordInput & keyof BxPasswordInputAttributes as `prop:${K}`]?: BxPasswordInput[K] };
+        "bx-process-list": Omit<BxProcessList, keyof BxProcessListAttributes> & { [K in keyof BxProcessList & keyof BxProcessListAttributes]?: BxProcessList[K] } & { [K in keyof BxProcessList & keyof BxProcessListAttributes as `attr:${K}`]?: BxProcessListAttributes[K] } & { [K in keyof BxProcessList & keyof BxProcessListAttributes as `prop:${K}`]?: BxProcessList[K] };
+        "bx-process-list-step": Omit<BxProcessListStep, keyof BxProcessListStepAttributes> & { [K in keyof BxProcessListStep & keyof BxProcessListStepAttributes]?: BxProcessListStep[K] } & { [K in keyof BxProcessListStep & keyof BxProcessListStepAttributes as `attr:${K}`]?: BxProcessListStepAttributes[K] } & { [K in keyof BxProcessListStep & keyof BxProcessListStepAttributes as `prop:${K}`]?: BxProcessListStep[K] };
         "bx-progress-bar": Omit<BxProgressBar, keyof BxProgressBarAttributes> & { [K in keyof BxProgressBar & keyof BxProgressBarAttributes]?: BxProgressBar[K] } & { [K in keyof BxProgressBar & keyof BxProgressBarAttributes as `attr:${K}`]?: BxProgressBarAttributes[K] } & { [K in keyof BxProgressBar & keyof BxProgressBarAttributes as `prop:${K}`]?: BxProgressBar[K] };
+        "bx-pull-quote": Omit<BxPullQuote, keyof BxPullQuoteAttributes> & { [K in keyof BxPullQuote & keyof BxPullQuoteAttributes]?: BxPullQuote[K] } & { [K in keyof BxPullQuote & keyof BxPullQuoteAttributes as `attr:${K}`]?: BxPullQuoteAttributes[K] } & { [K in keyof BxPullQuote & keyof BxPullQuoteAttributes as `prop:${K}`]?: BxPullQuote[K] };
         "bx-radio-group": Omit<BxRadioGroup, keyof BxRadioGroupAttributes> & { [K in keyof BxRadioGroup & keyof BxRadioGroupAttributes]?: BxRadioGroup[K] } & { [K in keyof BxRadioGroup & keyof BxRadioGroupAttributes as `attr:${K}`]?: BxRadioGroupAttributes[K] } & { [K in keyof BxRadioGroup & keyof BxRadioGroupAttributes as `prop:${K}`]?: BxRadioGroup[K] };
         "bx-restricted-access-notice": Omit<BxRestrictedAccessNotice, keyof BxRestrictedAccessNoticeAttributes> & { [K in keyof BxRestrictedAccessNotice & keyof BxRestrictedAccessNoticeAttributes]?: BxRestrictedAccessNotice[K] } & { [K in keyof BxRestrictedAccessNotice & keyof BxRestrictedAccessNoticeAttributes as `attr:${K}`]?: BxRestrictedAccessNoticeAttributes[K] } & { [K in keyof BxRestrictedAccessNotice & keyof BxRestrictedAccessNoticeAttributes as `prop:${K}`]?: BxRestrictedAccessNotice[K] };
         "bx-review-decision": Omit<BxReviewDecision, keyof BxReviewDecisionAttributes> & { [K in keyof BxReviewDecision & keyof BxReviewDecisionAttributes]?: BxReviewDecision[K] } & { [K in keyof BxReviewDecision & keyof BxReviewDecisionAttributes as `attr:${K}`]?: BxReviewDecisionAttributes[K] } & { [K in keyof BxReviewDecision & keyof BxReviewDecisionAttributes as `prop:${K}`]?: BxReviewDecision[K] };
@@ -7163,14 +8732,17 @@ declare namespace LocalJSX {
         "bx-source-reference-line": Omit<BxSourceReferenceLine, keyof BxSourceReferenceLineAttributes> & { [K in keyof BxSourceReferenceLine & keyof BxSourceReferenceLineAttributes]?: BxSourceReferenceLine[K] } & { [K in keyof BxSourceReferenceLine & keyof BxSourceReferenceLineAttributes as `attr:${K}`]?: BxSourceReferenceLineAttributes[K] } & { [K in keyof BxSourceReferenceLine & keyof BxSourceReferenceLineAttributes as `prop:${K}`]?: BxSourceReferenceLine[K] };
         "bx-spinner": Omit<BxSpinner, keyof BxSpinnerAttributes> & { [K in keyof BxSpinner & keyof BxSpinnerAttributes]?: BxSpinner[K] } & { [K in keyof BxSpinner & keyof BxSpinnerAttributes as `attr:${K}`]?: BxSpinnerAttributes[K] } & { [K in keyof BxSpinner & keyof BxSpinnerAttributes as `prop:${K}`]?: BxSpinner[K] };
         "bx-split-button": Omit<BxSplitButton, keyof BxSplitButtonAttributes> & { [K in keyof BxSplitButton & keyof BxSplitButtonAttributes]?: BxSplitButton[K] } & { [K in keyof BxSplitButton & keyof BxSplitButtonAttributes as `attr:${K}`]?: BxSplitButtonAttributes[K] } & { [K in keyof BxSplitButton & keyof BxSplitButtonAttributes as `prop:${K}`]?: BxSplitButton[K] };
+        "bx-status-card": Omit<BxStatusCard, keyof BxStatusCardAttributes> & { [K in keyof BxStatusCard & keyof BxStatusCardAttributes]?: BxStatusCard[K] } & { [K in keyof BxStatusCard & keyof BxStatusCardAttributes as `attr:${K}`]?: BxStatusCardAttributes[K] } & { [K in keyof BxStatusCard & keyof BxStatusCardAttributes as `prop:${K}`]?: BxStatusCard[K] };
         "bx-status-indicator": Omit<BxStatusIndicator, keyof BxStatusIndicatorAttributes> & { [K in keyof BxStatusIndicator & keyof BxStatusIndicatorAttributes]?: BxStatusIndicator[K] } & { [K in keyof BxStatusIndicator & keyof BxStatusIndicatorAttributes as `attr:${K}`]?: BxStatusIndicatorAttributes[K] } & { [K in keyof BxStatusIndicator & keyof BxStatusIndicatorAttributes as `prop:${K}`]?: BxStatusIndicator[K] };
         "bx-success-callout": Omit<BxSuccessCallout, keyof BxSuccessCalloutAttributes> & { [K in keyof BxSuccessCallout & keyof BxSuccessCalloutAttributes]?: BxSuccessCallout[K] } & { [K in keyof BxSuccessCallout & keyof BxSuccessCalloutAttributes as `attr:${K}`]?: BxSuccessCalloutAttributes[K] } & { [K in keyof BxSuccessCallout & keyof BxSuccessCalloutAttributes as `prop:${K}`]?: BxSuccessCallout[K] };
+        "bx-summary-card": Omit<BxSummaryCard, keyof BxSummaryCardAttributes> & { [K in keyof BxSummaryCard & keyof BxSummaryCardAttributes]?: BxSummaryCard[K] } & { [K in keyof BxSummaryCard & keyof BxSummaryCardAttributes as `attr:${K}`]?: BxSummaryCardAttributes[K] } & { [K in keyof BxSummaryCard & keyof BxSummaryCardAttributes as `prop:${K}`]?: BxSummaryCard[K] };
         "bx-switch": Omit<BxSwitch, keyof BxSwitchAttributes> & { [K in keyof BxSwitch & keyof BxSwitchAttributes]?: BxSwitch[K] } & { [K in keyof BxSwitch & keyof BxSwitchAttributes as `attr:${K}`]?: BxSwitchAttributes[K] } & { [K in keyof BxSwitch & keyof BxSwitchAttributes as `prop:${K}`]?: BxSwitch[K] };
         "bx-text-input": Omit<BxTextInput, keyof BxTextInputAttributes> & { [K in keyof BxTextInput & keyof BxTextInputAttributes]?: BxTextInput[K] } & { [K in keyof BxTextInput & keyof BxTextInputAttributes as `attr:${K}`]?: BxTextInputAttributes[K] } & { [K in keyof BxTextInput & keyof BxTextInputAttributes as `prop:${K}`]?: BxTextInput[K] };
         "bx-textarea": Omit<BxTextarea, keyof BxTextareaAttributes> & { [K in keyof BxTextarea & keyof BxTextareaAttributes]?: BxTextarea[K] } & { [K in keyof BxTextarea & keyof BxTextareaAttributes as `attr:${K}`]?: BxTextareaAttributes[K] } & { [K in keyof BxTextarea & keyof BxTextareaAttributes as `prop:${K}`]?: BxTextarea[K] };
         "bx-time-picker": Omit<BxTimePicker, keyof BxTimePickerAttributes> & { [K in keyof BxTimePicker & keyof BxTimePickerAttributes]?: BxTimePicker[K] } & { [K in keyof BxTimePicker & keyof BxTimePickerAttributes as `attr:${K}`]?: BxTimePickerAttributes[K] } & { [K in keyof BxTimePicker & keyof BxTimePickerAttributes as `prop:${K}`]?: BxTimePicker[K] };
         "bx-toast": Omit<BxToast, keyof BxToastAttributes> & { [K in keyof BxToast & keyof BxToastAttributes]?: BxToast[K] } & { [K in keyof BxToast & keyof BxToastAttributes as `attr:${K}`]?: BxToastAttributes[K] } & { [K in keyof BxToast & keyof BxToastAttributes as `prop:${K}`]?: BxToast[K] };
         "bx-toast-region": BxToastRegion;
+        "bx-unordered-list": Omit<BxUnorderedList, keyof BxUnorderedListAttributes> & { [K in keyof BxUnorderedList & keyof BxUnorderedListAttributes]?: BxUnorderedList[K] } & { [K in keyof BxUnorderedList & keyof BxUnorderedListAttributes as `attr:${K}`]?: BxUnorderedListAttributes[K] } & { [K in keyof BxUnorderedList & keyof BxUnorderedListAttributes as `prop:${K}`]?: BxUnorderedList[K] };
         "bx-warning-callout": Omit<BxWarningCallout, keyof BxWarningCalloutAttributes> & { [K in keyof BxWarningCallout & keyof BxWarningCalloutAttributes]?: BxWarningCallout[K] } & { [K in keyof BxWarningCallout & keyof BxWarningCalloutAttributes as `attr:${K}`]?: BxWarningCalloutAttributes[K] } & { [K in keyof BxWarningCallout & keyof BxWarningCalloutAttributes as `prop:${K}`]?: BxWarningCallout[K] };
     }
 }
@@ -7178,6 +8750,11 @@ export { LocalJSX as JSX };
 declare module "@stencil/core" {
     export namespace JSX {
         interface IntrinsicElements {
+            /**
+             * A block quote sets a passage from another source apart from the text around it. The quote is the content between
+             * the tags. The name, the detail, and the source label are attributes. A quote with no `name` has no attribution.
+             */
+            "bx-block-quote": LocalJSX.IntrinsicElements["bx-block-quote"] & JSXBase.HTMLAttributes<HTMLBxBlockQuoteElement>;
             /**
              * A button starts an action. With `href` it renders a link that looks like a button.
              */
@@ -7205,6 +8782,13 @@ declare module "@stencil/core" {
              */
             "bx-callout": LocalJSX.IntrinsicElements["bx-callout"] & JSXBase.HTMLAttributes<HTMLBxCalloutElement>;
             /**
+             * A card groups the content about one subject inside a bounded surface. The heading, eyebrow, and meta line are
+             * attributes. The body is the content between the tags.
+             * With `skeleton`, the heading, eyebrow, and meta line are drawn as shapes and what is placed inside the card is left as it is.
+             * With `skeleton="cascade"`, every component inside the card that takes the flag is a skeleton too.
+             */
+            "bx-card": LocalJSX.IntrinsicElements["bx-card"] & JSXBase.HTMLAttributes<HTMLBxCardElement>;
+            /**
              * The remaining characters under a field. It counts the field it names with `for`, or the field it wraps. The limit
              * is the `limit` attribute, or else the `maxlength` of the field.
              */
@@ -7224,6 +8808,12 @@ declare module "@stencil/core" {
              */
             "bx-checkbox-group": LocalJSX.IntrinsicElements["bx-checkbox-group"] & JSXBase.HTMLAttributes<HTMLBxCheckboxGroupElement>;
             /**
+             * A code block shows code or a command as text that scrolls inside itself, with a header that names the file and the
+             * language and a button that copies the code. The code is the text between the tags. The file name, the language (the
+             * word shown), and the syntax (what colors the code) are attributes. With no syntax the code has no color.
+             */
+            "bx-code-block": LocalJSX.IntrinsicElements["bx-code-block"] & JSXBase.HTMLAttributes<HTMLBxCodeBlockElement>;
+            /**
              * An editable combobox with a list of suggestions. The user types, the list narrows to the matching options, and the
              * user chooses one. The control submits the value of the chosen option. Follows the Editable Combobox With List
              * Autocomplete pattern of the WAI-ARIA Authoring Practices.
@@ -7237,6 +8827,11 @@ declare module "@stencil/core" {
              * @fires bx-filter-error - When the `filter` function fails. `detail.text` is the failure message and `detail.error` is the error.
              */
             "bx-combobox": LocalJSX.IntrinsicElements["bx-combobox"] & JSXBase.HTMLAttributes<HTMLBxComboboxElement>;
+            /**
+             * A contact card shows how to reach a team or a role: an email address, a phone number, and the hours when someone
+             * answers. All content is set with attributes.
+             */
+            "bx-contact-card": LocalJSX.IntrinsicElements["bx-contact-card"] & JSXBase.HTMLAttributes<HTMLBxContactCardElement>;
             /**
              * A button that copies a value to the clipboard and confirms it. The value comes from `value`, from the element that
              * `target` selects, or from the element's own text, in that order. The `inline` form shows the value next to the button.
@@ -7311,6 +8906,12 @@ declare module "@stencil/core" {
              */
             "bx-fieldset": LocalJSX.IntrinsicElements["bx-fieldset"] & JSXBase.HTMLAttributes<HTMLBxFieldsetElement>;
             /**
+             * A figure and caption pair a chart, image, or diagram with a caption that says what it shows. The picture is the
+             * content between the tags. The figure number and the source line are attributes. The caption text is the `caption`
+             * slot.
+             */
+            "bx-figure-and-caption": LocalJSX.IntrinsicElements["bx-figure-and-caption"] & JSXBase.HTMLAttributes<HTMLBxFigureAndCaptionElement>;
+            /**
              * A control that attaches one or more files. A drop zone holds the native file button. Each chosen file is listed with
              * its size, a Remove button, and an error when its type or size is not accepted. Only files with no error submit.
              * @fires change - When a file is added or removed.
@@ -7340,6 +8941,22 @@ declare module "@stencil/core" {
              * @fires bx-clear-all - When the user chooses Clear all.
              */
             "bx-filtering-and-search": LocalJSX.IntrinsicElements["bx-filtering-and-search"] & JSXBase.HTMLAttributes<HTMLBxFilteringAndSearchElement>;
+            /**
+             * Footnotes list the notes that the reference marks in the running text point to. Each note is a `bx-footnote-item`
+             * between the tags, with an `id` that the reference mark points to and a `reference` that is the `id` of its
+             * reference mark. The heading is an attribute. The notes are numbered in the order they appear.
+             */
+            "bx-footnote": LocalJSX.IntrinsicElements["bx-footnote"] & JSXBase.HTMLAttributes<HTMLBxFootnoteElement>;
+            /**
+             * One note of a `bx-footnote`. Give it an `id` that its reference mark points to, and a `reference` that is the `id` of
+             * that reference mark, so the backlink returns the reader to the sentence. The note is the content between the tags.
+             */
+            "bx-footnote-item": LocalJSX.IntrinsicElements["bx-footnote-item"] & JSXBase.HTMLAttributes<HTMLBxFootnoteItemElement>;
+            /**
+             * A reference mark in the running text. It is a raised number that links to its note. The number is the content between
+             * the tags. Give it an `id` that the backlink of the note points to, and a `note` that is the `id` of the note.
+             */
+            "bx-footnote-ref": LocalJSX.IntrinsicElements["bx-footnote-ref"] & JSXBase.HTMLAttributes<HTMLBxFootnoteRefElement>;
             /**
              * A form field joins a label, a hint, an error message, and one native control into one unit. The control is the
              * content between the tags. A reference by id cannot cross a shadow root, so the field gives the control its
@@ -7382,11 +8999,38 @@ declare module "@stencil/core" {
              */
             "bx-key-insight-box": LocalJSX.IntrinsicElements["bx-key-insight-box"] & JSXBase.HTMLAttributes<HTMLBxKeyInsightBoxElement>;
             /**
+             * A key-value list shows pairs of a label and a value, such as the facts about a project. Each pair is a
+             * `bx-key-value-list-row` between the tags, with the label as an attribute and the value as its content. A list of plain
+             * text pairs can also be set with the `rows` property. The list is a `dl` element, so assistive technology announces
+             * the terms and their descriptions.
+             */
+            "bx-key-value-list": LocalJSX.IntrinsicElements["bx-key-value-list"] & JSXBase.HTMLAttributes<HTMLBxKeyValueListElement>;
+            /**
+             * One pair of a `bx-key-value-list`. It draws nothing itself: the list draws it.
+             */
+            "bx-key-value-list-row": LocalJSX.IntrinsicElements["bx-key-value-list-row"] & JSXBase.HTMLAttributes<HTMLBxKeyValueListRowElement>;
+            /**
              * A link goes to another place. The link text is the content between the tags. The tag sits inside a sentence like
              * a native link. An `external` link opens a new tab, shows the external-site icon, and names that in hidden text.
              * An `arrow` adds a trailing arrow. Without `href`, the native `a` is not a link, so set `href` on every link.
              */
             "bx-link": LocalJSX.IntrinsicElements["bx-link"] & JSXBase.HTMLAttributes<HTMLBxLinkElement>;
+            /**
+             * A link card is a card whose whole surface is one link. The heading is the link text, and the address is the `href`
+             * attribute. The body is the content between the tags. An `external` card opens a new tab, shows the external-site icon after the link text, and names that in hidden text, as the link does.
+             */
+            "bx-link-card": LocalJSX.IntrinsicElements["bx-link-card"] & JSXBase.HTMLAttributes<HTMLBxLinkCardElement>;
+            /**
+             * A link list shows several links to related pages under a heading. Each link is a `bx-link-list-item` between the
+             * tags, with the address as `href`, the link text as its content, and an optional `description`. A list of links with
+             * plain text can also be set with the `links` property. The list is a `nav` element named by its heading. A link with `external` opens a new tab,
+             * shows the external-site icon in place of the arrow, and names that in hidden text, as the link does.
+             */
+            "bx-link-list": LocalJSX.IntrinsicElements["bx-link-list"] & JSXBase.HTMLAttributes<HTMLBxLinkListElement>;
+            /**
+             * One link of a `bx-link-list`. It draws nothing itself: the list draws it.
+             */
+            "bx-link-list-item": LocalJSX.IntrinsicElements["bx-link-list-item"] & JSXBase.HTMLAttributes<HTMLBxLinkListItemElement>;
             /**
              * Announces short messages to screen readers through two visually hidden live regions. Place one on the page, near the
              * end of the body, or call the `announce` function of `live-region-announcer.helpers` and the first call places it.
@@ -7399,6 +9043,12 @@ declare module "@stencil/core" {
              * busy while it loads, the shapes are hidden from assistive technology, and a hidden status message names what loads.
              */
             "bx-loading-state": LocalJSX.IntrinsicElements["bx-loading-state"] & JSXBase.HTMLAttributes<HTMLBxLoadingStateElement>;
+            /**
+             * A metric card shows one figure with its change, an optional trend chart, and an optional link to the report the
+             * figure comes from. The label, value, change, and link text are attributes. The chart is the content of the `chart`
+             * slot.
+             */
+            "bx-metric-card": LocalJSX.IntrinsicElements["bx-metric-card"] & JSXBase.HTMLAttributes<HTMLBxMetricCardElement>;
             /**
              * A combobox that chooses several options. The chosen options show as removable tags inside the field. The list stays
              * open while the user chooses, and each option shows a check box. The control submits one entry for each chosen value
@@ -7424,15 +9074,36 @@ declare module "@stencil/core" {
              */
             "bx-number-input": LocalJSX.IntrinsicElements["bx-number-input"] & JSXBase.HTMLAttributes<HTMLBxNumberInputElement>;
             /**
+             * An ordered list shows items in a sequence. The items are the `li` elements between the tags. A nested list is
+             * another `bx-ordered-list` with `nested`, placed inside an item.
+             */
+            "bx-ordered-list": LocalJSX.IntrinsicElements["bx-ordered-list"] & JSXBase.HTMLAttributes<HTMLBxOrderedListElement>;
+            /**
              * A single-line field for a password. It hides the typed characters, and a Show button reveals them.
              * @fires input - Native input event, on each change to the text.
              * @fires change - When the user commits a change.
              */
             "bx-password-input": LocalJSX.IntrinsicElements["bx-password-input"] & JSXBase.HTMLAttributes<HTMLBxPasswordInputElement>;
             /**
+             * A process list shows the steps of a procedure in order. Each step is a `bx-process-list-step` between the tags, with
+             * its title as the `heading` attribute and its detail as the content. A list of steps with plain text detail can also
+             * be set with the `steps` property. The `current` attribute marks one step as the current step.
+             */
+            "bx-process-list": LocalJSX.IntrinsicElements["bx-process-list"] & JSXBase.HTMLAttributes<HTMLBxProcessListElement>;
+            /**
+             * One step of a `bx-process-list`. It draws nothing itself: the list draws it.
+             */
+            "bx-process-list-step": LocalJSX.IntrinsicElements["bx-process-list-step"] & JSXBase.HTMLAttributes<HTMLBxProcessListStepElement>;
+            /**
              * A bar that shows how much of a task is done. Leave `value` out when the amount is not known.
              */
             "bx-progress-bar": LocalJSX.IntrinsicElements["bx-progress-bar"] & JSXBase.HTMLAttributes<HTMLBxProgressBarElement>;
+            /**
+             * A pull quote repeats a short excerpt of the page text in large type, to draw the eye. The excerpt is the content
+             * between the tags. The name and the detail are attributes. The quote repeats text that is already on the page, so
+             * assistive technology skips it.
+             */
+            "bx-pull-quote": LocalJSX.IntrinsicElements["bx-pull-quote"] & JSXBase.HTMLAttributes<HTMLBxPullQuoteElement>;
             /**
              * A group of options of which exactly one is chosen. The group is a fieldset with a legend, and each option is a
              * native radio button, so the arrow keys move and select as they do in any browser.
@@ -7518,6 +9189,11 @@ declare module "@stencil/core" {
              */
             "bx-split-button": LocalJSX.IntrinsicElements["bx-split-button"] & JSXBase.HTMLAttributes<HTMLBxSplitButtonElement>;
             /**
+             * A status card shows the state of one service as a word with a shape and a tone, with the time of the last check.
+             * The heading, state, detail, and check time are attributes. The impact text is the content between the tags.
+             */
+            "bx-status-card": LocalJSX.IntrinsicElements["bx-status-card"] & JSXBase.HTMLAttributes<HTMLBxStatusCardElement>;
+            /**
              * The current state of one service or item as a glyph and a word. A change after the first render is announced
              * politely and pulses the glyph once.
              */
@@ -7526,6 +9202,11 @@ declare module "@stencil/core" {
              * A success callout confirms that an action has completed. The title is an attribute. The message is the content between the tags.
              */
             "bx-success-callout": LocalJSX.IntrinsicElements["bx-success-callout"] & JSXBase.HTMLAttributes<HTMLBxSuccessCalloutElement>;
+            /**
+             * A summary card shows the key facts about one subject as a short list of labeled values, with an optional link to
+             * the full record. The heading, eyebrow, and link text are attributes. The rows are the `rows` property.
+             */
+            "bx-summary-card": LocalJSX.IntrinsicElements["bx-summary-card"] & JSXBase.HTMLAttributes<HTMLBxSummaryCardElement>;
             /**
              * A setting that is on or off and takes effect at once. The label sits to the left of the track, with an optional
              * "On" or "Off" word. It submits its value while it is on.
@@ -7563,6 +9244,11 @@ declare module "@stencil/core" {
              * The container that holds every visible toast. The `showToast` function of `toast.helpers` creates one on `document.body`.
              */
             "bx-toast-region": LocalJSX.IntrinsicElements["bx-toast-region"] & JSXBase.HTMLAttributes<HTMLBxToastRegionElement>;
+            /**
+             * An unordered list shows items that have no sequence. The items are the `li` elements between the tags. A nested list is
+             * another `bx-unordered-list` with `nested`, placed inside an item.
+             */
+            "bx-unordered-list": LocalJSX.IntrinsicElements["bx-unordered-list"] & JSXBase.HTMLAttributes<HTMLBxUnorderedListElement>;
             /**
              * A warning callout tells the reader about a risk or a required action. The title is an attribute. The message is the content between the tags.
              */

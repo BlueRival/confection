@@ -1,0 +1,94 @@
+/* Implements components/summary-card/spec.md, spec version 0.2.0. */
+@layer bx.elements {
+  .bx-summary-card__rows {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bx-space-0);
+    margin: 0;
+    padding: 0;
+  }
+
+  .bx-summary-card__row {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bx-space-025);
+    min-width: 0;
+    padding-block: var(--bx-space-100);
+    border-block-start: var(--bx-border-width-thin) solid var(--bx-color-border-subtle);
+  }
+
+  .bx-summary-card__label {
+    margin: 0;
+    color: var(--bx-color-text-secondary);
+    font-family: var(--bx-type-label-md-font-family);
+    font-weight: var(--bx-type-label-md-font-weight);
+    font-size: var(--bx-type-label-md-font-size);
+    line-height: var(--bx-type-label-md-line-height);
+    letter-spacing: var(--bx-type-label-md-letter-spacing);
+  }
+
+  .bx-summary-card__value {
+    margin: 0;
+    min-width: 0;
+    color: var(--bx-color-text-primary);
+    font-family: var(--bx-type-body-md-font-family);
+    font-weight: var(--bx-type-body-md-font-weight);
+    font-size: var(--bx-type-body-md-font-size);
+    line-height: var(--bx-type-body-md-line-height);
+    overflow-wrap: anywhere;
+  }
+
+  .bx-summary-card__footer {
+    margin-block-start: auto;
+    padding-block-start: var(--bx-space-050);
+  }
+
+  .bx-summary-card__link {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--bx-space-050);
+    min-block-size: var(--bx-size-target-min);
+    color: var(--bx-color-text-link);
+    font-family: var(--bx-type-label-md-font-family);
+    font-weight: var(--bx-type-label-lg-font-weight);
+    font-size: var(--bx-type-label-md-font-size);
+    line-height: var(--bx-type-label-md-line-height);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .bx-summary-card__link:hover {
+    color: var(--bx-color-text-link-hover);
+  }
+
+  /* The skeleton of the link: the height of the link, with a shape in it. */
+  .bx-summary-card__link-skeleton {
+    display: flex;
+    align-items: center;
+    min-block-size: var(--bx-size-target-min);
+  }
+
+  .bx-summary-card__icon {
+    flex: none;
+    inline-size: 1.25em;
+    block-size: 1.25em;
+  }
+
+  @container (min-width: 480px) {
+    .bx-summary-card__row {
+      flex-direction: row;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: var(--bx-space-200);
+      padding-block: var(--bx-space-150);
+    }
+
+    .bx-summary-card__label {
+      flex: none;
+    }
+
+    .bx-summary-card__value {
+      text-align: end;
+    }
+  }
+}
