@@ -46,6 +46,9 @@ const EMAIL = path.join(ROOT, 'dist', 'email');
 await build({ entryPoints: [path.join(ROOT, source, 'email', 'index.ts')], bundle: true, minify: true, format: 'esm', platform: 'neutral', outfile: path.join(EMAIL, 'index.js'), tsconfigRaw: {}, logLevel: 'warning' });
 fs.copyFileSync(path.join(ROOT, '.build', 'email', 'index.d.ts'), path.join(EMAIL, 'index.d.ts'));
 
+// The fonts of the package: the stylesheet of the font faces and the font files, as the step before the build wrote them.
+fs.cpSync(path.join(ROOT, '.build', 'fonts'), path.join(ROOT, 'dist', 'fonts'), { recursive: true });
+
 // The token values of both themes as a module of the package, with its types.
 const GENERATED = path.join(ROOT, 'src', 'generated');
 fs.copyFileSync(path.join(GENERATED, 'tokens.mjs'), path.join(OUTPUT, 'tokens.js'));
