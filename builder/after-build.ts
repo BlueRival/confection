@@ -1,6 +1,7 @@
 // The step after the Stencil build: it adds to the built library the module that registers every component in one call. Usage: node builder/after-build.ts.
 import fs from 'node:fs';
 import path from 'node:path';
+import { namedOutputs } from './builders/angular/outputs.ts';
 import { DEFINE_ALL_TYPES, defineAllModule, defineNames } from './builders/register/define-all.ts';
 
 const OUTPUT = path.resolve(import.meta.dirname, '..', 'dist', 'components');
@@ -16,7 +17,6 @@ const entry = path.join(OUTPUT, 'index.d.ts');
 const entryText = fs.readFileSync(entry, 'utf8');
 if (!entryText.includes(TAG_TYPES)) fs.writeFileSync(entry, entryText + TAG_TYPES);
 
-// The Angular wrappers are delivered as source: an Angular workspace compiles them with its own compiler, in a library of its own.
-const ANGULAR_SOURCE = path.resolve(import.meta.dirname, '..', '.build', 'wrappers', 'angular');
-const ANGULAR_OUTPUT = path.resolve(import.meta.dirname, '..', 'dist', 'angular');
-if (fs.existsSync(ANGULAR_SOURCE)) fs.cpSync(ANGULAR_SOURCE, ANGULAR_OUTPUT, { recursive: true });
+// The Angular wrappers, before Angular's compiler reads them: every output is named after its event.
+const ANGULAR = path.resolve(import.meta.dirname, '..', '.build', 'wrappers', 'angular', 'components.ts');
+fs.writeFileSync(ANGULAR, namedOutputs(fs.readFileSync(ANGULAR, 'utf8')));

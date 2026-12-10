@@ -1,4 +1,4 @@
-import type { BandScale } from '../../../shared/chart.helpers';
+import type { BandScale, ChartPoint } from '../../../shared/chart.helpers';
 
 // What renderPlot measures once and the parts of the drawing share.
 export interface HorizontalBarPlot {
@@ -12,3 +12,6 @@ export interface HorizontalBarPlot {
   band: BandScale;
   plotBottom: number;
 }
+
+/** The detail of the event that tells which mark has the focus: its number, and what the data says of it. */
+export type HorizontalBarPointFocus = { index: number } & Partial<ChartPoint>;

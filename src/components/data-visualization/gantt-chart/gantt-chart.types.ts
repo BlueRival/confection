@@ -76,3 +76,6 @@ export interface GanttFrame {
   boxes: Box[];
   activeIndex: number;
 }
+
+/** The detail of the event that tells which mark has the focus: its number, and what the data says of it. */
+export type GanttPointFocus = { index: number } & Partial<GanttTask>;

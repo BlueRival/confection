@@ -10,7 +10,7 @@ import {
   HEADER, STATUS, layoutOf, orderedOf, quarter, quarterLabel, rangeOf, textBoxes, todayX,
 } from './roadmap-chart.helpers';
 import { barOf, laneHead, quarterGrid, quarterLabels, statusKey } from './roadmap-chart.parts';
-import type { RoadmapInitiative, RoadmapLane, RoadmapLayout } from './roadmap-chart.types';
+import type { RoadmapInitiative, RoadmapLane, RoadmapLayout, RoadmapPointFocus } from './roadmap-chart.types';
 
 // The distance in px within which a bar is picked by the pointer.
 const REACH = 24;
@@ -57,7 +57,7 @@ export class BxRoadmapChart extends BxChart {
   /** The text shown when there is nothing to show. */
   @Prop() emptyText = '';
   /** When an initiative becomes the active reading, by pointer or keyboard. detail: { index, ...initiative }. */
-  @Event({ eventName: 'bx-point-focus', bubbles: true, composed: true, cancelable: false }) bxPointFocus!: EventEmitter<{ index: number } & Partial<RoadmapInitiative>>;
+  @Event({ eventName: 'bx-point-focus', bubbles: true, composed: true, cancelable: false }) bxPointFocus!: EventEmitter<RoadmapPointFocus>;
 
   protected override kind = 'Roadmap chart';
 

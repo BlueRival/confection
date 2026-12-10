@@ -9,7 +9,7 @@ import type { ChartPoint } from '../../../shared/chart.helpers';
 import { fitTicks } from '../reference-line/chart-parts';
 import { nth } from '../reference-line/chart-parts.labels';
 import { FONT, LABEL_CHARS, ROW, TOP, AXIS_BAND } from './horizontal-bar-chart.helpers';
-import type { HorizontalBarPlot } from './horizontal-bar-chart.types';
+import type { HorizontalBarPlot, HorizontalBarPointFocus } from './horizontal-bar-chart.types';
 
 /**
  * A chart that compares one value across categories as horizontal bars, with the category names at the left.
@@ -42,7 +42,7 @@ export class BxHorizontalBarChart extends BxChart {
   /** The name of the value column in the table of the data. */
   @Prop() valueLabel = 'Value';
   /** When a bar becomes the active reading, by pointer or keyboard. detail: { index, label, value }. */
-  @Event({ eventName: 'bx-point-focus', bubbles: true, composed: true, cancelable: false }) bxPointFocus!: EventEmitter<{ index: number } & Partial<ChartPoint>>;
+  @Event({ eventName: 'bx-point-focus', bubbles: true, composed: true, cancelable: false }) bxPointFocus!: EventEmitter<HorizontalBarPointFocus>;
 
   protected override kind = 'Horizontal bar chart';
 

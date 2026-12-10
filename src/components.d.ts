@@ -8,7 +8,7 @@ import { HTMLStencilElement, JSXBase } from "@stencil/core/internal";
 import { AddressErrors, AddressValues } from "./components/inputs/address-entry/address-entry.types";
 import { FooterLink, FooterSection } from "./components/navigation/app-footer/app-footer.types";
 import { ApprovalEvent } from "./components/page/approval-flow/approval-flow.types";
-import { ChartPoint, ChartRow } from "./shared/chart.helpers";
+import { ChartRow } from "./shared/chart.helpers";
 import { LineAnnotation, LineSeries } from "./components/data-visualization/line-chart/line-chart.types";
 import { ChartReference } from "./components/data-visualization/reference-line/reference-line.types";
 import { BarAnnotation } from "./components/data-visualization/bar-chart/bar-chart.types";
@@ -33,12 +33,13 @@ import { MenuItem } from "./components/actions/split-button/split-button.types";
 import { ExportFormat } from "./components/actions/export-button/export-button.types";
 import { FilterDetail } from "./components/inputs/filter-bar/filter-bar.types";
 import { AppliedFilter } from "./components/inputs/filtering-and-search/filtering-and-search.types";
-import { GanttPhase, GanttTask } from "./components/data-visualization/gantt-chart/gantt-chart.types";
+import { GanttPhase, GanttPointFocus, GanttTask } from "./components/data-visualization/gantt-chart/gantt-chart.types";
 import { GaugeBand } from "./components/data-visualization/gauge/gauge.types";
 import { SearchSuggestion } from "./components/navigation/global-search/global-search.types";
 import { BarSeries } from "./components/data-visualization/grouped-bar-chart/grouped-bar-chart.types";
 import { HeatLine } from "./components/data-visualization/heatmap/heatmap.types";
 import { HomeNewsItem, HomeTask } from "./components/page/home-page/home-page.types";
+import { HorizontalBarPointFocus } from "./components/data-visualization/horizontal-bar-chart/horizontal-bar-chart.types";
 import { InPageItem } from "./components/navigation/in-page-navigation/in-page-navigation.types";
 import { AffectedService, IncidentUpdate } from "./components/status/incident-communication/incident-communication.types";
 import { LegendItem, SeriesToggleDetail } from "./components/data-visualization/interactive-legend/interactive-legend.types";
@@ -62,7 +63,7 @@ import { RadarSeries } from "./components/data-visualization/radar-chart/radar-c
 import { RadioOption } from "./components/inputs/radio-group/radio-group";
 import { RankedBarItem } from "./components/data-display/ranked-bar-list/ranked-bar-list.types";
 import { ReviewCheck } from "./components/inputs/review-decision/review-decision.types";
-import { RoadmapInitiative, RoadmapLane } from "./components/data-visualization/roadmap-chart/roadmap-chart.types";
+import { RoadmapInitiative, RoadmapLane, RoadmapPointFocus } from "./components/data-visualization/roadmap-chart/roadmap-chart.types";
 import { SearchType } from "./components/page/search-results-page/search-results-page.types";
 import { LandingCard, LandingGroup } from "./components/page/section-landing-page/section-landing-page.types";
 import { SegmentOption } from "./components/actions/segmented-control/segmented-control.types";
@@ -79,7 +80,7 @@ import { TreeNode } from "./components/data-display/tree-view/tree-view.types";
 export { AddressErrors, AddressValues } from "./components/inputs/address-entry/address-entry.types";
 export { FooterLink, FooterSection } from "./components/navigation/app-footer/app-footer.types";
 export { ApprovalEvent } from "./components/page/approval-flow/approval-flow.types";
-export { ChartPoint, ChartRow } from "./shared/chart.helpers";
+export { ChartRow } from "./shared/chart.helpers";
 export { LineAnnotation, LineSeries } from "./components/data-visualization/line-chart/line-chart.types";
 export { ChartReference } from "./components/data-visualization/reference-line/reference-line.types";
 export { BarAnnotation } from "./components/data-visualization/bar-chart/bar-chart.types";
@@ -104,12 +105,13 @@ export { MenuItem } from "./components/actions/split-button/split-button.types";
 export { ExportFormat } from "./components/actions/export-button/export-button.types";
 export { FilterDetail } from "./components/inputs/filter-bar/filter-bar.types";
 export { AppliedFilter } from "./components/inputs/filtering-and-search/filtering-and-search.types";
-export { GanttPhase, GanttTask } from "./components/data-visualization/gantt-chart/gantt-chart.types";
+export { GanttPhase, GanttPointFocus, GanttTask } from "./components/data-visualization/gantt-chart/gantt-chart.types";
 export { GaugeBand } from "./components/data-visualization/gauge/gauge.types";
 export { SearchSuggestion } from "./components/navigation/global-search/global-search.types";
 export { BarSeries } from "./components/data-visualization/grouped-bar-chart/grouped-bar-chart.types";
 export { HeatLine } from "./components/data-visualization/heatmap/heatmap.types";
 export { HomeNewsItem, HomeTask } from "./components/page/home-page/home-page.types";
+export { HorizontalBarPointFocus } from "./components/data-visualization/horizontal-bar-chart/horizontal-bar-chart.types";
 export { InPageItem } from "./components/navigation/in-page-navigation/in-page-navigation.types";
 export { AffectedService, IncidentUpdate } from "./components/status/incident-communication/incident-communication.types";
 export { LegendItem, SeriesToggleDetail } from "./components/data-visualization/interactive-legend/interactive-legend.types";
@@ -133,7 +135,7 @@ export { RadarSeries } from "./components/data-visualization/radar-chart/radar-c
 export { RadioOption } from "./components/inputs/radio-group/radio-group";
 export { RankedBarItem } from "./components/data-display/ranked-bar-list/ranked-bar-list.types";
 export { ReviewCheck } from "./components/inputs/review-decision/review-decision.types";
-export { RoadmapInitiative, RoadmapLane } from "./components/data-visualization/roadmap-chart/roadmap-chart.types";
+export { RoadmapInitiative, RoadmapLane, RoadmapPointFocus } from "./components/data-visualization/roadmap-chart/roadmap-chart.types";
 export { SearchType } from "./components/page/search-results-page/search-results-page.types";
 export { LandingCard, LandingGroup } from "./components/page/section-landing-page/section-landing-page.types";
 export { SegmentOption } from "./components/actions/segmented-control/segmented-control.types";
@@ -12563,7 +12565,7 @@ declare global {
         new (): HTMLBxFreshnessTimestampElement;
     };
     interface HTMLBxGanttChartElementEventMap {
-        "bx-point-focus": { index: number } & Partial<GanttTask>;
+        "bx-point-focus": GanttPointFocus;
     }
     /**
      * A chart that shows tasks as horizontal bars on a date axis, grouped by phase, with today marked. `tasks` is
@@ -12722,7 +12724,7 @@ declare global {
         new (): HTMLBxHomePageElement;
     };
     interface HTMLBxHorizontalBarChartElementEventMap {
-        "bx-point-focus": { index: number } & Partial<ChartPoint>;
+        "bx-point-focus": HorizontalBarPointFocus;
     }
     /**
      * A chart that compares one value across categories as horizontal bars, with the category names at the left.
@@ -13771,7 +13773,7 @@ declare global {
         new (): HTMLBxRingProgressElement;
     };
     interface HTMLBxRoadmapChartElementEventMap {
-        "bx-point-focus": { index: number } & Partial<RoadmapInitiative>;
+        "bx-point-focus": RoadmapPointFocus;
     }
     /**
      * A quarter-based view of initiatives in lanes, such as the work of a platform team across 6 quarters. `lanes` is
@@ -19281,7 +19283,7 @@ declare namespace LocalJSX {
         /**
           * When a task becomes the active reading, by pointer or keyboard. detail: { index, ...task }.
          */
-        "onBx-point-focus"?: (event: BxGanttChartCustomEvent<{ index: number } & Partial<GanttTask>>) => void;
+        "onBx-point-focus"?: (event: BxGanttChartCustomEvent<GanttPointFocus>) => void;
         /**
           * The groups of tasks, each with a key, a label, and a categorical color.
           * @default []
@@ -19854,7 +19856,7 @@ declare namespace LocalJSX {
         /**
           * When a bar becomes the active reading, by pointer or keyboard. detail: { index, label, value }.
          */
-        "onBx-point-focus"?: (event: BxHorizontalBarChartCustomEvent<{ index: number } & Partial<ChartPoint>>) => void;
+        "onBx-point-focus"?: (event: BxHorizontalBarChartCustomEvent<HorizontalBarPointFocus>) => void;
         /**
           * The height of the chart: sm, md, or lg.
           * @default 'md'
@@ -22752,7 +22754,7 @@ declare namespace LocalJSX {
         /**
           * When an initiative becomes the active reading, by pointer or keyboard. detail: { index, ...initiative }.
          */
-        "onBx-point-focus"?: (event: BxRoadmapChartCustomEvent<{ index: number } & Partial<RoadmapInitiative>>) => void;
+        "onBx-point-focus"?: (event: BxRoadmapChartCustomEvent<RoadmapPointFocus>) => void;
         /**
           * The height of the chart: sm, md, or lg.
           * @default 'md'
