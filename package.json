@@ -58,6 +58,14 @@
     "./angular": {
       "types": "./dist/angular/components.d.ts",
       "import": "./dist/angular/components.js"
+    },
+    "./email": {
+      "types": "./dist/email/index.d.ts",
+      "import": "./dist/email/index.js"
+    },
+    "./tokens": {
+      "types": "./dist/components/tokens.d.ts",
+      "import": "./dist/components/tokens.js"
     }
   },
   "sideEffects": [

@@ -1,0 +1,43 @@
+{{>head}}
+{{>brand-band}}
+{{>header}}
+<tr><td class="px" bgcolor="var(--bx-color-background-surface)" style="background-color:var(--bx-color-background-surface);padding:var(--bx-space-400) var(--bx-space-400) var(--bx-space-200);">
+<h1 style="margin:0 0 var(--bx-space-050);color:var(--bx-color-text-primary);font-family:var(--bx-type-headline-sm-font-family);font-size:var(--bx-type-headline-sm-font-size);font-weight:var(--bx-type-headline-sm-font-weight);line-height:var(--bx-type-headline-sm-line-height);letter-spacing:var(--bx-type-headline-sm-letter-spacing);">{{masthead}}</h1>
+<p style="margin:0 0 var(--bx-space-200);color:var(--bx-color-text-brand);font-family:var(--bx-type-eyebrow-font-family);font-size:var(--bx-type-eyebrow-font-size);font-weight:var(--bx-type-eyebrow-font-weight);line-height:var(--bx-type-eyebrow-line-height);letter-spacing:var(--bx-type-eyebrow-letter-spacing);text-transform:var(--bx-type-eyebrow-text-transform);">{{issue}}</p>
+<p style="margin:0 0 var(--bx-space-300);color:var(--bx-color-text-primary);font-family:var(--bx-type-body-lg-font-family);font-size:var(--bx-type-body-lg-font-size);font-weight:var(--bx-type-body-lg-font-weight);line-height:var(--bx-type-body-lg-line-height);">{{summary}}</p>
+{{#with needsAction}}
+{{>callout}}
+{{/with}}
+{{#if figures}}
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;margin:0 0 var(--bx-space-200);"><tr>
+{{#each figures}}
+<td class="stack figure-cell" width="33%" valign="top" bgcolor="var(--bx-color-background-surface-subtle)" style="width:33%;background-color:var(--bx-color-background-surface-subtle);padding:var(--bx-space-150) var(--bx-space-200);border-left:var(--bx-border-width-thick) solid var(--bx-color-background-surface);">
+<!--text:skip--><p style="margin:0;color:var(--bx-color-text-secondary);font-family:var(--bx-type-label-md-font-family);font-size:var(--bx-type-label-md-font-size);font-weight:var(--bx-type-label-md-font-weight);line-height:var(--bx-type-label-md-line-height);">{{label}}</p>
+<p style="margin:var(--bx-space-050) 0 0;color:var(--bx-color-text-primary);font-family:var(--bx-type-headline-sm-font-family);font-size:var(--bx-type-kpi-md-font-size);font-weight:var(--bx-type-kpi-md-font-weight);line-height:var(--bx-type-kpi-md-line-height);letter-spacing:var(--bx-type-kpi-md-letter-spacing);">{{value}}</p><!--/text:skip-->
+<!--text:only
+{{label}}: {{value}}
+-->
+</td>
+{{/each}}
+</tr></table>
+{{/if}}
+{{#each items}}
+<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="width:100%;"><tr>
+<td style="padding:var(--bx-space-300) 0;border-top:var(--bx-border-width-thin) solid var(--bx-color-border-default);">
+<!--text:skip--><p style="margin:0 0 var(--bx-space-050);color:var(--bx-color-text-brand);font-family:var(--bx-type-eyebrow-font-family);font-size:var(--bx-type-eyebrow-font-size);font-weight:var(--bx-type-eyebrow-font-weight);line-height:var(--bx-type-eyebrow-line-height);letter-spacing:var(--bx-type-eyebrow-letter-spacing);text-transform:var(--bx-type-eyebrow-text-transform);">{{category}}</p>
+<p style="margin:0 0 var(--bx-space-100);font-family:var(--bx-type-title-md-font-family);font-size:var(--bx-type-title-md-font-size);font-weight:var(--bx-type-title-md-font-weight);line-height:var(--bx-type-title-md-line-height);"><a href="{{url}}" style="color:var(--bx-color-text-link);text-decoration:underline;">{{title}}</a></p>
+<p style="margin:0 0 var(--bx-space-100);color:var(--bx-color-text-primary);font-family:var(--bx-type-body-md-font-family);font-size:var(--bx-type-body-md-font-size);font-weight:var(--bx-type-body-md-font-weight);line-height:var(--bx-type-body-md-line-height);">{{summary}}</p>
+<p style="margin:0;color:var(--bx-color-text-secondary);font-family:var(--bx-type-caption-font-family);font-size:var(--bx-type-caption-font-size);font-weight:var(--bx-type-caption-font-weight);line-height:var(--bx-type-caption-line-height);">{{date}}</p><!--/text:skip-->
+<!--text:only
+{{title}}
+{{url}}
+{{summary}}
+{{date}}
+
+--------------------
+-->
+</td></tr></table>
+{{/each}}
+</td></tr>
+{{>footer}}
+{{>tail}}

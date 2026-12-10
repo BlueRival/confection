@@ -1,6 +1,8 @@
 // The step after the Stencil build: it adds to the built library the module that registers every component in one call. Usage: node builder/after-build.ts.
 import fs from 'node:fs';
+import { build } from 'esbuild';
 import path from 'node:path';
+import { z } from 'zod';
 import { namedOutputs } from './builders/angular/outputs.ts';
 import { DEFINE_ALL_TYPES, defineAllModule, defineNames } from './builders/register/define-all.ts';
 
@@ -20,3 +22,16 @@ if (!entryText.includes(TAG_TYPES)) fs.writeFileSync(entry, entryText + TAG_TYPE
 // The Angular wrappers, before Angular's compiler reads them: every output is named after its event.
 const ANGULAR = path.resolve(import.meta.dirname, '..', '.build', 'wrappers', 'angular', 'components.ts');
 fs.writeFileSync(ANGULAR, namedOutputs(fs.readFileSync(ANGULAR, 'utf8')));
+
+// The email module of the package: one file that needs no browser, with its types.
+const ROOT = path.resolve(import.meta.dirname, '..');
+const SOURCE_CHOICE = path.join(ROOT, '.build', 'source.json');
+const source = fs.existsSync(SOURCE_CHOICE) ? z.object({ srcDir: z.string() }).parse(JSON.parse(fs.readFileSync(SOURCE_CHOICE, 'utf8'))).srcDir : 'src';
+const EMAIL = path.join(ROOT, 'dist', 'email');
+await build({ entryPoints: [path.join(ROOT, source, 'email', 'index.ts')], bundle: true, minify: true, format: 'esm', platform: 'neutral', outfile: path.join(EMAIL, 'index.js'), tsconfigRaw: {}, logLevel: 'warning' });
+fs.copyFileSync(path.join(ROOT, '.build', 'email', 'index.d.ts'), path.join(EMAIL, 'index.d.ts'));
+
+// The token values of both themes as a module of the package, with its types.
+const GENERATED = path.join(ROOT, 'src', 'generated');
+fs.copyFileSync(path.join(GENERATED, 'tokens.mjs'), path.join(OUTPUT, 'tokens.js'));
+fs.copyFileSync(path.join(GENERATED, 'tokens.d.mts'), path.join(OUTPUT, 'tokens.d.ts'));

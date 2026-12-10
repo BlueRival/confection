@@ -1,0 +1,30 @@
+{{>head}}
+{{>brand-band}}
+{{>header}}
+<tr><td class="px" bgcolor="var(--bx-color-background-surface)" style="background-color:var(--bx-color-background-surface);padding:var(--bx-space-400) var(--bx-space-400) var(--bx-space-200);">
+<h1 style="margin:0 0 var(--bx-space-200);color:var(--bx-color-text-primary);font-family:var(--bx-type-headline-sm-font-family);font-size:var(--bx-type-headline-sm-font-size);font-weight:var(--bx-type-headline-sm-font-weight);line-height:var(--bx-type-headline-sm-line-height);letter-spacing:var(--bx-type-headline-sm-letter-spacing);">{{title}}</h1>
+<p style="margin:0 0 var(--bx-space-200);color:var(--bx-color-text-primary);font-family:var(--bx-type-body-lg-font-family);font-size:var(--bx-type-body-lg-font-size);font-weight:var(--bx-type-body-lg-font-weight);line-height:var(--bx-type-body-lg-line-height);">{{lead}}</p>
+{{#each paragraphs}}
+<p style="margin:0 0 var(--bx-space-200);color:var(--bx-color-text-primary);font-family:var(--bx-type-body-md-font-family);font-size:var(--bx-type-body-md-font-size);font-weight:var(--bx-type-body-md-font-weight);line-height:var(--bx-type-body-md-line-height);">{{.}}</p>
+{{/each}}
+{{#if list}}
+<ul style="margin:0 0 var(--bx-space-200);padding:0 0 0 var(--bx-space-300);color:var(--bx-color-text-primary);font-family:var(--bx-type-body-md-font-family);font-size:var(--bx-type-body-md-font-size);line-height:var(--bx-type-body-md-line-height);">
+{{#each list}}
+<li style="margin:0 0 var(--bx-space-050);padding:0;">{{.}}</li>
+{{/each}}
+</ul>
+{{/if}}
+{{#if facts}}
+{{>facts}}
+{{/if}}
+{{#with callout}}
+{{>callout}}
+{{/with}}
+{{#if button}}
+{{>button}}
+{{/if}}
+{{>sign-off}}
+</td></tr>
+<tr><td height="32" bgcolor="var(--bx-color-background-surface)" style="height:32px;font-size:0;line-height:0;background-color:var(--bx-color-background-surface);">&nbsp;</td></tr>
+{{>footer}}
+{{>tail}}

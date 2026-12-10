@@ -19,6 +19,8 @@ import { STOCK_FOLDER } from './pipeline/stock-folder.ts';
 import { parseTokenRoles, tokenOf } from './pipeline/token-roles.ts';
 import { removeInside } from './pipeline/remove-tree.ts';
 import { transform } from 'esbuild';
+import { emailModuleTypes, emailTemplatesModule, layoutTemplates } from './builders/email/email-templates.ts';
+import { readEmailTemplates } from './builders/email/read-email-templates.ts';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 // The token files of the last build, which Style Dictionary reads. Not part of the library.
@@ -70,7 +72,9 @@ async function main(): Promise<void> {
   const palette = buildPalette(tokens.data, { prefix: config.prefix, choicesText: registry.text(PALETTE_CHOICES_FILE) });
   const css = (await transform(outputs.css + bandImageRule(tokens.data, config.prefix) + infoScaleRule(values, config.prefix) + palette.css, { loader: 'css', minify: true })).code;
   const elements = (await transform(renamePrefix(elementsSheet({ prefix: SOURCE_PREFIX, tokens: css, ...readItemSheets(path.join(SOURCE, 'components')) }), SOURCE_PREFIX, config.prefix), { loader: 'css', minify: true })).code;
-  writeAll(GENERATED, new Map([['tokens.css', css], ['elements.css', elements], ['custom-media.css', outputs.customMedia], ['tokens.mjs', outputs.mjs], ['tokens.d.ts', outputs.dts], ['values.ts', valuesModule(values)], ['palette-shadow.css', palette.shadowCss], ['palette.ts', paletteModule(palette.offered)]]));
+  const emails = layoutTemplates(readEmailTemplates(path.join(SOURCE, 'email', 'templates')), values.band.count);
+  writeAll(GENERATED, new Map([['tokens.css', css], ['elements.css', elements], ['custom-media.css', outputs.customMedia], ['tokens.mjs', outputs.mjs], ['tokens.d.mts', outputs.dts], ['values.ts', valuesModule(values)], ['palette-shadow.css', palette.shadowCss], ['palette.ts', paletteModule(palette.offered)], ['email-templates.ts', emailTemplatesModule(emails)]]));
+  writeAll(WORK, new Map([['email/index.d.ts', emailModuleTypes(emails)]]));
   prepareSource(config.prefix);
   for (const line of tokens.report) console.log(line);
 }
