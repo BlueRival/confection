@@ -1,0 +1,21 @@
+/* Implements components/brand-band/spec.md, spec version 0.2.0. */
+@layer bx.elements {
+  .bx-brand-band {
+    display: block;
+    inline-size: 100%;
+    block-size: var(--bx-border-width-heavy);
+    flex: none;
+    border-radius: var(--bx-radius-none);
+    background: var(--bx-signature-band-image);
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .bx-brand-band--thin {
+    block-size: var(--bx-border-width-heavy);
+  }
+
+  .bx-brand-band--thick {
+    block-size: var(--bx-space-100);
+  }
+}

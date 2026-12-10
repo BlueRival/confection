@@ -5,6 +5,7 @@
  * It contains typing information for all components that exist in this project.
  */
 import { HTMLStencilElement, JSXBase } from "@stencil/core/internal";
+import { FooterLink, FooterSection } from "./components/navigation/app-footer/app-footer.types";
 import { ApprovalEvent } from "./components/page/approval-flow/approval-flow.types";
 import { ChartRow } from "./shared/chart.helpers";
 import { LineAnnotation, LineSeries } from "./components/data-visualization/line-chart/line-chart.types";
@@ -30,6 +31,7 @@ import { ExportFormat } from "./components/actions/export-button/export-button.t
 import { AppliedFilter } from "./components/inputs/filtering-and-search/filtering-and-search.types";
 import { GanttPhase, GanttTask } from "./components/data-visualization/gantt-chart/gantt-chart.types";
 import { GaugeBand } from "./components/data-visualization/gauge/gauge.types";
+import { SearchSuggestion } from "./components/navigation/global-search/global-search.types";
 import { BarSeries } from "./components/data-visualization/grouped-bar-chart/grouped-bar-chart.types";
 import { InPageItem } from "./components/navigation/in-page-navigation/in-page-navigation.types";
 import { AffectedService, IncidentUpdate } from "./components/status/incident-communication/incident-communication.types";
@@ -44,6 +46,8 @@ import { MatrixLine, MatrixStatus } from "./components/data-visualization/matrix
 import { MiniBarInput } from "./components/data-visualization/mini-bars/mini-bars.types";
 import { StepError } from "./components/page/multi-step-form/multi-step-form.types";
 import { TourStep } from "./components/overlays/onboarding-tour/onboarding-tour.types";
+import { FooterGroup } from "./components/page/page-footer-block/page-footer-block.types";
+import { HeaderLink } from "./components/page/page-header-block/page-header-block.types";
 import { SparkValue } from "./components/data-visualization/sparkline/sparkline.types";
 import { PrimaryNavigationItem } from "./components/navigation/primary-navigation/primary-navigation.types";
 import { ProcessListStep } from "./components/content/process-list/process-list.types";
@@ -57,11 +61,13 @@ import { LandingCard, LandingGroup } from "./components/page/section-landing-pag
 import { SegmentOption } from "./components/actions/segmented-control/segmented-control.types";
 import { SelectItem } from "./components/inputs/select/select.types";
 import { SideNavigationItem } from "./components/navigation/side-navigation/side-navigation.types";
+import { IdentifierLink } from "./components/brand-identity/site-identifier/site-identifier.types";
 import { StackSeries } from "./components/data-visualization/stacked-bar-chart/stacked-bar-chart.types";
 import { StepperStep } from "./components/navigation/stepper/stepper.types";
 import { SummaryRow } from "./components/cards/summary-card/summary-card.types";
 import { TableCell, TableColumn } from "./components/data-display/table/table.types";
 import { TaskSection } from "./components/data-display/task-list/task-list.types";
+export { FooterLink, FooterSection } from "./components/navigation/app-footer/app-footer.types";
 export { ApprovalEvent } from "./components/page/approval-flow/approval-flow.types";
 export { ChartRow } from "./shared/chart.helpers";
 export { LineAnnotation, LineSeries } from "./components/data-visualization/line-chart/line-chart.types";
@@ -87,6 +93,7 @@ export { ExportFormat } from "./components/actions/export-button/export-button.t
 export { AppliedFilter } from "./components/inputs/filtering-and-search/filtering-and-search.types";
 export { GanttPhase, GanttTask } from "./components/data-visualization/gantt-chart/gantt-chart.types";
 export { GaugeBand } from "./components/data-visualization/gauge/gauge.types";
+export { SearchSuggestion } from "./components/navigation/global-search/global-search.types";
 export { BarSeries } from "./components/data-visualization/grouped-bar-chart/grouped-bar-chart.types";
 export { InPageItem } from "./components/navigation/in-page-navigation/in-page-navigation.types";
 export { AffectedService, IncidentUpdate } from "./components/status/incident-communication/incident-communication.types";
@@ -101,6 +108,8 @@ export { MatrixLine, MatrixStatus } from "./components/data-visualization/matrix
 export { MiniBarInput } from "./components/data-visualization/mini-bars/mini-bars.types";
 export { StepError } from "./components/page/multi-step-form/multi-step-form.types";
 export { TourStep } from "./components/overlays/onboarding-tour/onboarding-tour.types";
+export { FooterGroup } from "./components/page/page-footer-block/page-footer-block.types";
+export { HeaderLink } from "./components/page/page-header-block/page-header-block.types";
 export { SparkValue } from "./components/data-visualization/sparkline/sparkline.types";
 export { PrimaryNavigationItem } from "./components/navigation/primary-navigation/primary-navigation.types";
 export { ProcessListStep } from "./components/content/process-list/process-list.types";
@@ -114,6 +123,7 @@ export { LandingCard, LandingGroup } from "./components/page/section-landing-pag
 export { SegmentOption } from "./components/actions/segmented-control/segmented-control.types";
 export { SelectItem } from "./components/inputs/select/select.types";
 export { SideNavigationItem } from "./components/navigation/side-navigation/side-navigation.types";
+export { IdentifierLink } from "./components/brand-identity/site-identifier/site-identifier.types";
 export { StackSeries } from "./components/data-visualization/stacked-bar-chart/stacked-bar-chart.types";
 export { StepperStep } from "./components/navigation/stepper/stepper.types";
 export { SummaryRow } from "./components/cards/summary-card/summary-card.types";
@@ -217,6 +227,83 @@ export namespace Components {
           * Opens or closes the section. Pass `emit` to fire `bx-toggle`.
          */
         "setOpen": (open: boolean, emit?: boolean) => Promise<void>;
+    }
+    /**
+     * The bottom of an application: the brand band, columns of links, the site identifier with the standard
+     * links, and a copyright line.
+     */
+    interface BxAppFooter {
+        /**
+          * The name of the account.
+          * @default ''
+         */
+        "accountName": string;
+        /**
+          * The copyright line.
+          * @default ''
+         */
+        "copyright": string;
+        /**
+          * Hides the brand band.
+          * @default false
+         */
+        "hideBrandBand": boolean;
+        /**
+          * The standard links in the identifier row, each with an address and a label.
+          * @default []
+         */
+        "metaLinks": FooterLink[];
+        /**
+          * The columns of links, each with a heading.
+          * @default []
+         */
+        "sections": FooterSection[];
+        /**
+          * The look of the footer: default or light.
+          * @default 'default'
+         */
+        "variant": string;
+    }
+    /**
+     * The top of an application: the brand band, the account and service name, navigation, search, and actions.
+     * Below the wide range the navigation opens from a menu button as a full-width panel under the bar.
+     * @fires bx-toggle - When the navigation panel opens or closes. The detail holds `open`.
+     */
+    interface BxAppHeader {
+        /**
+          * The name of the account.
+          * @default ''
+         */
+        "accountName": string;
+        /**
+          * Hides the brand band along the top edge.
+          * @default false
+         */
+        "hideBrandBand": boolean;
+        /**
+          * The address the link opens.
+         */
+        "href"?: string;
+        /**
+          * The accessible name of the menu.
+          * @default 'Menu'
+         */
+        "menuLabel": string;
+        /**
+          * Whether the navigation panel is open.
+          * @default false
+         */
+        "menuOpen": boolean;
+        /**
+          * The name of the service.
+          * @default ''
+         */
+        "serviceName": string;
+        /**
+          * The look of the header: default or light.
+          * @default 'default'
+         */
+        "variant": string;
     }
     /**
      * An approval flow shows a request moving from submission through review to a decision, with its status, who acts
@@ -1952,6 +2039,28 @@ export namespace Components {
         "level": string;
     }
     /**
+     * A confidential label states the handling level of a page, a report, or an export, in words and with a lock icon.
+     * The `level` attribute is `confidential` or `restricted`, and the element writes the word. The handling instruction
+     * is the `note` attribute. The `block` attribute spans the width of the page or the section.
+     */
+    interface BxConfidentialLabel {
+        /**
+          * Spans the width of the page or the section.
+          * @default false
+         */
+        "block": boolean;
+        /**
+          * The handling level: confidential or restricted.
+          * @default 'confidential'
+         */
+        "level": string;
+        /**
+          * The handling instruction.
+          * @default ''
+         */
+        "note": string;
+    }
+    /**
      * A dialog that asks the user to confirm an action. `confirmDialog(options)` opens one and returns a Promise of true
      * or false.
      * @fires bx-confirm - When the user presses the confirm button.
@@ -3272,6 +3381,34 @@ export namespace Components {
         "heading": string;
     }
     /**
+     * A control fixed to the top of the viewport that leaves the site at once. A click, Enter, or 3 presses of Shift
+     * within 1 second replace the page with the neutral site, so Back does not return to it. It does not clear the
+     * browser history. See the spec for what else a service must do.
+     * @fires bx-exit - Before the page is replaced. Cancelable. `detail.reason` is `click`, `keyboard`, or `method`.
+     * Clear client storage here.
+     */
+    interface BxExitThisPage {
+        /**
+          * Fires the cancelable bx-exit event, then replaces the page. Returns false when a listener canceled the exit.
+         */
+        "exit": (reason?: string) => Promise<boolean>;
+        /**
+          * The hint under the label.
+          * @default 'Press Shift 3 times'
+         */
+        "hint": string;
+        /**
+          * The address of the neutral site that replaces the page.
+          * @default 'https://www.google.com'
+         */
+        "href": string;
+        /**
+          * The text of the control.
+          * @default 'Exit this page'
+         */
+        "label": string;
+    }
+    /**
      * A button that asks for the current view as a file. With several `formats` it opens a menu of formats; with one it is a
      * plain button. The component does not create the file: the consumer listens for `bx-export`, produces the file, and
      * sets `loading` while it works.
@@ -3892,6 +4029,71 @@ export namespace Components {
           * @default 0
          */
         "value": number;
+    }
+    /**
+     * The search field of the app header. It suggests results grouped by type and sends the full query to a results page.
+     * It follows the Combobox with Listbox Popup pattern of the WAI-ARIA Authoring Practices.
+     * `suggestions` is an array of `{ label, type, href, description }`.
+     * @fires bx-search-input - The query changed. `detail.query` is the text.
+     * @fires bx-search-select - The user chose a suggestion. Cancelable. `detail` is `{ label, type, href }`. Unless canceled, the page goes to `href`.
+     * @fires bx-search - The user sent the query. Cancelable. `detail.query` is the text. Unless canceled, the page goes to `action` with the query.
+     */
+    interface BxGlobalSearch {
+        /**
+          * The address of the results page. The search is sent to it.
+          * @default ''
+         */
+        "action": string;
+        /**
+          * Turns the field off.
+          * @default false
+         */
+        "disabled": boolean;
+        /**
+          * Narrows the suggestions by the typed text. Off means the application sets the suggestions.
+          * @default true
+         */
+        "filter": boolean;
+        /**
+          * The accessible name of the item, read by a screen reader.
+          * @default spaced('Search', values.brand.name, 'Services')
+         */
+        "label": string;
+        /**
+          * How many characters must be typed before suggestions show.
+          * @default 2
+         */
+        "minChars": number;
+        /**
+          * The name the value is sent under with a form.
+          * @default 'q'
+         */
+        "name": string;
+        /**
+          * Whether the list of suggestions is open.
+          * @default false
+         */
+        "open": boolean;
+        /**
+          * Example text shown while the field is empty.
+          * @default 'Projects, budgets'
+         */
+        "placeholder": string;
+        /**
+          * Shows the label above the field.
+          * @default false
+         */
+        "showLabel": boolean;
+        /**
+          * Suggestions to show, as a list.
+          * @default []
+         */
+        "suggestions": SearchSuggestion[];
+        /**
+          * The text typed in the field.
+          * @default ''
+         */
+        "value": string;
     }
     /**
      * A chart that compares several series across categories as vertical bars side by side. `series` is
@@ -5754,6 +5956,19 @@ export namespace Components {
         "width"?: string;
     }
     /**
+     * A strip at the top of a page that tells a visitor the site is a real official website. A disclosure explains
+     * how to tell: official sites use the site domain, and secure sites use HTTPS. This helps a
+     * visitor avoid a fake sign-in page.
+     * @fires toggle - When the explanation opens or closes. The event bubbles and is composed.
+     */
+    interface BxOfficialBanner {
+        /**
+          * Whether the explanation is open.
+          * @default false
+         */
+        "open": boolean;
+    }
+    /**
      * A sequence of tips anchored to elements on the page. Use it rarely: it must be started by the user ("Take a tour"),
      * or on a first visit with a dismissal that the consumer stores. Each step is
      * `{ target, heading, body, placement }`. `target` is a CSS selector or an element and is optional: a step without a
@@ -5824,6 +6039,63 @@ export namespace Components {
           * @default 'default'
          */
         "variant": string;
+    }
+    /**
+     * A page footer block ends a read-only page: columns of links on a subtle surface, the site identifier, and a
+     * legal line. The columns are the `groups` property, an array of `{ heading, links: [{ label, href }] }`, and each
+     * group is a navigation named by its heading. The account name feeds the standard site identifier. A consumer that
+     * needs a different identifier puts one in the `identifier` slot. The legal line is the `legal` attribute, or rich
+     * content in the `legal` slot. It is not drawn when both are empty.
+     */
+    interface BxPageFooterBlock {
+        /**
+          * The account name. It feeds the standard site identifier.
+          * @default ''
+         */
+        "account": string;
+        /**
+          * The columns of links, each with a heading.
+          * @default []
+         */
+        "groups": FooterGroup[];
+        /**
+          * The level of the heading, from 1 to 6, that fits the outline of the page.
+          * @default 2
+         */
+        "headingLevel": number;
+        /**
+          * The legal line, as text.
+          * @default ''
+         */
+        "legal": string;
+    }
+    /**
+     * A page header block starts a read-only page: the thin brand band, then a bar with the site name, the
+     * account name, and optional navigation links. The names are attributes. The links are the `links` property, an
+     * array of `{ label, href }`, or the `a` elements between the tags. The `current` attribute names the link for the
+     * current page. The navigation is not drawn when there are no links.
+     */
+    interface BxPageHeaderBlock {
+        /**
+          * The account name.
+          * @default ''
+         */
+        "account": string;
+        /**
+          * The label of the link for the current page.
+          * @default ''
+         */
+        "current": string;
+        /**
+          * The links to show, as a list.
+          * @default []
+         */
+        "links": HeaderLink[];
+        /**
+          * The site name.
+          * @default ''
+         */
+        "site": string;
     }
     /**
      * Controls that move between pages of a long list. With `href-template` the controls are links. Without it they are
@@ -6175,6 +6447,17 @@ export namespace Components {
           * @default 'default'
          */
         "variant": string;
+    }
+    /**
+     * A button that opens the browser print dialog. It does not print itself. The page needs a print stylesheet.
+     * @fires bx-print - When the button is pressed, before the print dialog opens. Cancelable.
+     */
+    interface BxPrintThisPage {
+        /**
+          * The text of the button.
+          * @default 'Print this page'
+         */
+        "label": string;
     }
     /**
      * A process list shows the steps of a procedure in order. Each step is a `bx-process-list-step` between the tags, with
@@ -7523,6 +7806,34 @@ export namespace Components {
           * @default 'In this section'
          */
         "toggleLabel": string;
+    }
+    /**
+     * The site identifier closes a public page with the name of the account, the standard links, and the
+     * statement that the site is official. The account name, the product name, and the statement are attributes. The links are
+     * the `links` property, an array of `{ label, href }`. The logo is an `img` that the consumer puts in the `logo`
+     * slot and uses as supplied.
+     */
+    interface BxSiteIdentifier {
+        /**
+          * The name of the account.
+          * @default ''
+         */
+        "account": string;
+        /**
+          * The links to show, as a list.
+          * @default []
+         */
+        "links": IdentifierLink[];
+        /**
+          * The name of the parent or product.
+          * @default ''
+         */
+        "product": string;
+        /**
+          * The statement that the site is official.
+          * @default ''
+         */
+        "statement": string;
     }
     /**
      * Shows gray placeholder shapes while `loading` is set, then the slotted content. Put your own shapes in the
@@ -9507,6 +9818,27 @@ declare global {
         new (): HTMLBxAccordionItemElement;
     };
     /**
+     * The bottom of an application: the brand band, columns of links, the site identifier with the standard
+     * links, and a copyright line.
+     */
+    interface HTMLBxAppFooterElement extends Components.BxAppFooter, HTMLStencilElement {
+    }
+    var HTMLBxAppFooterElement: {
+        prototype: HTMLBxAppFooterElement;
+        new (): HTMLBxAppFooterElement;
+    };
+    /**
+     * The top of an application: the brand band, the account and service name, navigation, search, and actions.
+     * Below the wide range the navigation opens from a menu button as a full-width panel under the bar.
+     * @fires bx-toggle - When the navigation panel opens or closes. The detail holds `open`.
+     */
+    interface HTMLBxAppHeaderElement extends Components.BxAppHeader, HTMLStencilElement {
+    }
+    var HTMLBxAppHeaderElement: {
+        prototype: HTMLBxAppHeaderElement;
+        new (): HTMLBxAppHeaderElement;
+    };
+    /**
      * An approval flow shows a request moving from submission through review to a decision, with its status, who acts
      * next, and by when. The element owns the state of the request: `state` sets the status pill, the marker of each stage,
      * the next-step panel, and the actions of the requester. The stages are `bx-approval-stage` tags between the tags, with
@@ -9923,6 +10255,17 @@ declare global {
         new (): HTMLBxConfidenceIndicatorElement;
     };
     /**
+     * A confidential label states the handling level of a page, a report, or an export, in words and with a lock icon.
+     * The `level` attribute is `confidential` or `restricted`, and the element writes the word. The handling instruction
+     * is the `note` attribute. The `block` attribute spans the width of the page or the section.
+     */
+    interface HTMLBxConfidentialLabelElement extends Components.BxConfidentialLabel, HTMLStencilElement {
+    }
+    var HTMLBxConfidentialLabelElement: {
+        prototype: HTMLBxConfidentialLabelElement;
+        new (): HTMLBxConfidentialLabelElement;
+    };
+    /**
      * A dialog that asks the user to confirm an action. `confirmDialog(options)` opens one and returns a Promise of true
      * or false.
      * @fires bx-confirm - When the user presses the confirm button.
@@ -10242,6 +10585,19 @@ declare global {
         new (): HTMLBxErrorSummaryElement;
     };
     /**
+     * A control fixed to the top of the viewport that leaves the site at once. A click, Enter, or 3 presses of Shift
+     * within 1 second replace the page with the neutral site, so Back does not return to it. It does not clear the
+     * browser history. See the spec for what else a service must do.
+     * @fires bx-exit - Before the page is replaced. Cancelable. `detail.reason` is `click`, `keyboard`, or `method`.
+     * Clear client storage here.
+     */
+    interface HTMLBxExitThisPageElement extends Components.BxExitThisPage, HTMLStencilElement {
+    }
+    var HTMLBxExitThisPageElement: {
+        prototype: HTMLBxExitThisPageElement;
+        new (): HTMLBxExitThisPageElement;
+    };
+    /**
      * A button that asks for the current view as a file. With several `formats` it opens a menu of formats; with one it is a
      * plain button. The component does not create the file: the consumer listens for `bx-export`, produces the file, and
      * sets `loading` while it works.
@@ -10438,6 +10794,20 @@ declare global {
     var HTMLBxGaugeElement: {
         prototype: HTMLBxGaugeElement;
         new (): HTMLBxGaugeElement;
+    };
+    /**
+     * The search field of the app header. It suggests results grouped by type and sends the full query to a results page.
+     * It follows the Combobox with Listbox Popup pattern of the WAI-ARIA Authoring Practices.
+     * `suggestions` is an array of `{ label, type, href, description }`.
+     * @fires bx-search-input - The query changed. `detail.query` is the text.
+     * @fires bx-search-select - The user chose a suggestion. Cancelable. `detail` is `{ label, type, href }`. Unless canceled, the page goes to `href`.
+     * @fires bx-search - The user sent the query. Cancelable. `detail.query` is the text. Unless canceled, the page goes to `action` with the query.
+     */
+    interface HTMLBxGlobalSearchElement extends Components.BxGlobalSearch, HTMLStencilElement {
+    }
+    var HTMLBxGlobalSearchElement: {
+        prototype: HTMLBxGlobalSearchElement;
+        new (): HTMLBxGlobalSearchElement;
     };
     /**
      * A chart that compares several series across categories as vertical bars side by side. `series` is
@@ -10901,6 +11271,18 @@ declare global {
         new (): HTMLBxNumberInputElement;
     };
     /**
+     * A strip at the top of a page that tells a visitor the site is a real official website. A disclosure explains
+     * how to tell: official sites use the site domain, and secure sites use HTTPS. This helps a
+     * visitor avoid a fake sign-in page.
+     * @fires toggle - When the explanation opens or closes. The event bubbles and is composed.
+     */
+    interface HTMLBxOfficialBannerElement extends Components.BxOfficialBanner, HTMLStencilElement {
+    }
+    var HTMLBxOfficialBannerElement: {
+        prototype: HTMLBxOfficialBannerElement;
+        new (): HTMLBxOfficialBannerElement;
+    };
+    /**
      * A sequence of tips anchored to elements on the page. Use it rarely: it must be started by the user ("Take a tour"),
      * or on a first visit with a dismissal that the consumer stores. Each step is
      * `{ target, heading, body, placement }`. `target` is a CSS selector or an element and is optional: a step without a
@@ -10926,6 +11308,31 @@ declare global {
     var HTMLBxOrderedListElement: {
         prototype: HTMLBxOrderedListElement;
         new (): HTMLBxOrderedListElement;
+    };
+    /**
+     * A page footer block ends a read-only page: columns of links on a subtle surface, the site identifier, and a
+     * legal line. The columns are the `groups` property, an array of `{ heading, links: [{ label, href }] }`, and each
+     * group is a navigation named by its heading. The account name feeds the standard site identifier. A consumer that
+     * needs a different identifier puts one in the `identifier` slot. The legal line is the `legal` attribute, or rich
+     * content in the `legal` slot. It is not drawn when both are empty.
+     */
+    interface HTMLBxPageFooterBlockElement extends Components.BxPageFooterBlock, HTMLStencilElement {
+    }
+    var HTMLBxPageFooterBlockElement: {
+        prototype: HTMLBxPageFooterBlockElement;
+        new (): HTMLBxPageFooterBlockElement;
+    };
+    /**
+     * A page header block starts a read-only page: the thin brand band, then a bar with the site name, the
+     * account name, and optional navigation links. The names are attributes. The links are the `links` property, an
+     * array of `{ label, href }`, or the `a` elements between the tags. The `current` attribute names the link for the
+     * current page. The navigation is not drawn when there are no links.
+     */
+    interface HTMLBxPageHeaderBlockElement extends Components.BxPageHeaderBlock, HTMLStencilElement {
+    }
+    var HTMLBxPageHeaderBlockElement: {
+        prototype: HTMLBxPageHeaderBlockElement;
+        new (): HTMLBxPageHeaderBlockElement;
     };
     /**
      * Controls that move between pages of a long list. With `href-template` the controls are links. Without it they are
@@ -11007,6 +11414,16 @@ declare global {
     var HTMLBxPrimaryNavigationElement: {
         prototype: HTMLBxPrimaryNavigationElement;
         new (): HTMLBxPrimaryNavigationElement;
+    };
+    /**
+     * A button that opens the browser print dialog. It does not print itself. The page needs a print stylesheet.
+     * @fires bx-print - When the button is pressed, before the print dialog opens. Cancelable.
+     */
+    interface HTMLBxPrintThisPageElement extends Components.BxPrintThisPage, HTMLStencilElement {
+    }
+    var HTMLBxPrintThisPageElement: {
+        prototype: HTMLBxPrintThisPageElement;
+        new (): HTMLBxPrintThisPageElement;
     };
     /**
      * A process list shows the steps of a procedure in order. Each step is a `bx-process-list-step` between the tags, with
@@ -11352,6 +11769,18 @@ declare global {
     var HTMLBxSideNavigationElement: {
         prototype: HTMLBxSideNavigationElement;
         new (): HTMLBxSideNavigationElement;
+    };
+    /**
+     * The site identifier closes a public page with the name of the account, the standard links, and the
+     * statement that the site is official. The account name, the product name, and the statement are attributes. The links are
+     * the `links` property, an array of `{ label, href }`. The logo is an `img` that the consumer puts in the `logo`
+     * slot and uses as supplied.
+     */
+    interface HTMLBxSiteIdentifierElement extends Components.BxSiteIdentifier, HTMLStencilElement {
+    }
+    var HTMLBxSiteIdentifierElement: {
+        prototype: HTMLBxSiteIdentifierElement;
+        new (): HTMLBxSiteIdentifierElement;
     };
     /**
      * Shows gray placeholder shapes while `loading` is set, then the slotted content. Put your own shapes in the
@@ -11836,6 +12265,8 @@ declare global {
         "bx-access-explainer-section": HTMLBxAccessExplainerSectionElement;
         "bx-accordion": HTMLBxAccordionElement;
         "bx-accordion-item": HTMLBxAccordionItemElement;
+        "bx-app-footer": HTMLBxAppFooterElement;
+        "bx-app-header": HTMLBxAppHeaderElement;
         "bx-approval-flow": HTMLBxApprovalFlowElement;
         "bx-approval-stage": HTMLBxApprovalStageElement;
         "bx-area-chart": HTMLBxAreaChartElement;
@@ -11872,6 +12303,7 @@ declare global {
         "bx-combo-chart": HTMLBxComboChartElement;
         "bx-combobox": HTMLBxComboboxElement;
         "bx-confidence-indicator": HTMLBxConfidenceIndicatorElement;
+        "bx-confidential-label": HTMLBxConfidentialLabelElement;
         "bx-confirmation-dialog": HTMLBxConfirmationDialogElement;
         "bx-contact-card": HTMLBxContactCardElement;
         "bx-context-menu": HTMLBxContextMenuElement;
@@ -11898,6 +12330,7 @@ declare global {
         "bx-error-page-help-item": HTMLBxErrorPageHelpItemElement;
         "bx-error-state": HTMLBxErrorStateElement;
         "bx-error-summary": HTMLBxErrorSummaryElement;
+        "bx-exit-this-page": HTMLBxExitThisPageElement;
         "bx-export-button": HTMLBxExportButtonElement;
         "bx-fieldset": HTMLBxFieldsetElement;
         "bx-figure-and-caption": HTMLBxFigureAndCaptionElement;
@@ -11914,6 +12347,7 @@ declare global {
         "bx-freshness-timestamp": HTMLBxFreshnessTimestampElement;
         "bx-gantt-chart": HTMLBxGanttChartElement;
         "bx-gauge": HTMLBxGaugeElement;
+        "bx-global-search": HTMLBxGlobalSearchElement;
         "bx-grouped-bar-chart": HTMLBxGroupedBarChartElement;
         "bx-histogram": HTMLBxHistogramElement;
         "bx-horizontal-bar-chart": HTMLBxHorizontalBarChartElement;
@@ -11953,8 +12387,11 @@ declare global {
         "bx-multiselect": HTMLBxMultiselectElement;
         "bx-no-results-state": HTMLBxNoResultsStateElement;
         "bx-number-input": HTMLBxNumberInputElement;
+        "bx-official-banner": HTMLBxOfficialBannerElement;
         "bx-onboarding-tour": HTMLBxOnboardingTourElement;
         "bx-ordered-list": HTMLBxOrderedListElement;
+        "bx-page-footer-block": HTMLBxPageFooterBlockElement;
+        "bx-page-header-block": HTMLBxPageHeaderBlockElement;
         "bx-pagination": HTMLBxPaginationElement;
         "bx-password-input": HTMLBxPasswordInputElement;
         "bx-percent-sparkline": HTMLBxPercentSparklineElement;
@@ -11962,6 +12399,7 @@ declare global {
         "bx-popover": HTMLBxPopoverElement;
         "bx-previous-and-next-pager": HTMLBxPreviousAndNextPagerElement;
         "bx-primary-navigation": HTMLBxPrimaryNavigationElement;
+        "bx-print-this-page": HTMLBxPrintThisPageElement;
         "bx-process-list": HTMLBxProcessListElement;
         "bx-process-list-step": HTMLBxProcessListStepElement;
         "bx-progress-bar": HTMLBxProgressBarElement;
@@ -11991,6 +12429,7 @@ declare global {
         "bx-settings-screen": HTMLBxSettingsScreenElement;
         "bx-settings-section": HTMLBxSettingsSectionElement;
         "bx-side-navigation": HTMLBxSideNavigationElement;
+        "bx-site-identifier": HTMLBxSiteIdentifierElement;
         "bx-skeleton-loader": HTMLBxSkeletonLoaderElement;
         "bx-slider": HTMLBxSliderElement;
         "bx-source-reference-line": HTMLBxSourceReferenceLineElement;
@@ -12129,6 +12568,83 @@ declare namespace LocalJSX {
           * @default false
          */
         "open"?: boolean;
+    }
+    /**
+     * The bottom of an application: the brand band, columns of links, the site identifier with the standard
+     * links, and a copyright line.
+     */
+    interface BxAppFooter {
+        /**
+          * The name of the account.
+          * @default ''
+         */
+        "accountName"?: string;
+        /**
+          * The copyright line.
+          * @default ''
+         */
+        "copyright"?: string;
+        /**
+          * Hides the brand band.
+          * @default false
+         */
+        "hideBrandBand"?: boolean;
+        /**
+          * The standard links in the identifier row, each with an address and a label.
+          * @default []
+         */
+        "metaLinks"?: FooterLink[];
+        /**
+          * The columns of links, each with a heading.
+          * @default []
+         */
+        "sections"?: FooterSection[];
+        /**
+          * The look of the footer: default or light.
+          * @default 'default'
+         */
+        "variant"?: string;
+    }
+    /**
+     * The top of an application: the brand band, the account and service name, navigation, search, and actions.
+     * Below the wide range the navigation opens from a menu button as a full-width panel under the bar.
+     * @fires bx-toggle - When the navigation panel opens or closes. The detail holds `open`.
+     */
+    interface BxAppHeader {
+        /**
+          * The name of the account.
+          * @default ''
+         */
+        "accountName"?: string;
+        /**
+          * Hides the brand band along the top edge.
+          * @default false
+         */
+        "hideBrandBand"?: boolean;
+        /**
+          * The address the link opens.
+         */
+        "href"?: string;
+        /**
+          * The accessible name of the menu.
+          * @default 'Menu'
+         */
+        "menuLabel"?: string;
+        /**
+          * Whether the navigation panel is open.
+          * @default false
+         */
+        "menuOpen"?: boolean;
+        /**
+          * The name of the service.
+          * @default ''
+         */
+        "serviceName"?: string;
+        /**
+          * The look of the header: default or light.
+          * @default 'default'
+         */
+        "variant"?: string;
     }
     /**
      * An approval flow shows a request moving from submission through review to a decision, with its status, who acts
@@ -13832,6 +14348,28 @@ declare namespace LocalJSX {
         "level"?: string;
     }
     /**
+     * A confidential label states the handling level of a page, a report, or an export, in words and with a lock icon.
+     * The `level` attribute is `confidential` or `restricted`, and the element writes the word. The handling instruction
+     * is the `note` attribute. The `block` attribute spans the width of the page or the section.
+     */
+    interface BxConfidentialLabel {
+        /**
+          * Spans the width of the page or the section.
+          * @default false
+         */
+        "block"?: boolean;
+        /**
+          * The handling level: confidential or restricted.
+          * @default 'confidential'
+         */
+        "level"?: string;
+        /**
+          * The handling instruction.
+          * @default ''
+         */
+        "note"?: string;
+    }
+    /**
      * A dialog that asks the user to confirm an action. `confirmDialog(options)` opens one and returns a Promise of true
      * or false.
      * @fires bx-confirm - When the user presses the confirm button.
@@ -15099,6 +15637,30 @@ declare namespace LocalJSX {
         "heading"?: string;
     }
     /**
+     * A control fixed to the top of the viewport that leaves the site at once. A click, Enter, or 3 presses of Shift
+     * within 1 second replace the page with the neutral site, so Back does not return to it. It does not clear the
+     * browser history. See the spec for what else a service must do.
+     * @fires bx-exit - Before the page is replaced. Cancelable. `detail.reason` is `click`, `keyboard`, or `method`.
+     * Clear client storage here.
+     */
+    interface BxExitThisPage {
+        /**
+          * The hint under the label.
+          * @default 'Press Shift 3 times'
+         */
+        "hint"?: string;
+        /**
+          * The address of the neutral site that replaces the page.
+          * @default 'https://www.google.com'
+         */
+        "href"?: string;
+        /**
+          * The text of the control.
+          * @default 'Exit this page'
+         */
+        "label"?: string;
+    }
+    /**
      * A button that asks for the current view as a file. With several `formats` it opens a menu of formats; with one it is a
      * plain button. The component does not create the file: the consumer listens for `bx-export`, produces the file, and
      * sets `loading` while it works.
@@ -15703,6 +16265,71 @@ declare namespace LocalJSX {
           * @default 0
          */
         "value"?: number;
+    }
+    /**
+     * The search field of the app header. It suggests results grouped by type and sends the full query to a results page.
+     * It follows the Combobox with Listbox Popup pattern of the WAI-ARIA Authoring Practices.
+     * `suggestions` is an array of `{ label, type, href, description }`.
+     * @fires bx-search-input - The query changed. `detail.query` is the text.
+     * @fires bx-search-select - The user chose a suggestion. Cancelable. `detail` is `{ label, type, href }`. Unless canceled, the page goes to `href`.
+     * @fires bx-search - The user sent the query. Cancelable. `detail.query` is the text. Unless canceled, the page goes to `action` with the query.
+     */
+    interface BxGlobalSearch {
+        /**
+          * The address of the results page. The search is sent to it.
+          * @default ''
+         */
+        "action"?: string;
+        /**
+          * Turns the field off.
+          * @default false
+         */
+        "disabled"?: boolean;
+        /**
+          * Narrows the suggestions by the typed text. Off means the application sets the suggestions.
+          * @default true
+         */
+        "filter"?: boolean;
+        /**
+          * The accessible name of the item, read by a screen reader.
+          * @default spaced('Search', values.brand.name, 'Services')
+         */
+        "label"?: string;
+        /**
+          * How many characters must be typed before suggestions show.
+          * @default 2
+         */
+        "minChars"?: number;
+        /**
+          * The name the value is sent under with a form.
+          * @default 'q'
+         */
+        "name"?: string;
+        /**
+          * Whether the list of suggestions is open.
+          * @default false
+         */
+        "open"?: boolean;
+        /**
+          * Example text shown while the field is empty.
+          * @default 'Projects, budgets'
+         */
+        "placeholder"?: string;
+        /**
+          * Shows the label above the field.
+          * @default false
+         */
+        "showLabel"?: boolean;
+        /**
+          * Suggestions to show, as a list.
+          * @default []
+         */
+        "suggestions"?: SearchSuggestion[];
+        /**
+          * The text typed in the field.
+          * @default ''
+         */
+        "value"?: string;
     }
     /**
      * A chart that compares several series across categories as vertical bars side by side. `series` is
@@ -17513,6 +18140,19 @@ declare namespace LocalJSX {
         "width"?: string;
     }
     /**
+     * A strip at the top of a page that tells a visitor the site is a real official website. A disclosure explains
+     * how to tell: official sites use the site domain, and secure sites use HTTPS. This helps a
+     * visitor avoid a fake sign-in page.
+     * @fires toggle - When the explanation opens or closes. The event bubbles and is composed.
+     */
+    interface BxOfficialBanner {
+        /**
+          * Whether the explanation is open.
+          * @default false
+         */
+        "open"?: boolean;
+    }
+    /**
      * A sequence of tips anchored to elements on the page. Use it rarely: it must be started by the user ("Take a tour"),
      * or on a first visit with a dismissal that the consumer stores. Each step is
      * `{ target, heading, body, placement }`. `target` is a CSS selector or an element and is optional: a step without a
@@ -17555,6 +18195,63 @@ declare namespace LocalJSX {
           * @default 'default'
          */
         "variant"?: string;
+    }
+    /**
+     * A page footer block ends a read-only page: columns of links on a subtle surface, the site identifier, and a
+     * legal line. The columns are the `groups` property, an array of `{ heading, links: [{ label, href }] }`, and each
+     * group is a navigation named by its heading. The account name feeds the standard site identifier. A consumer that
+     * needs a different identifier puts one in the `identifier` slot. The legal line is the `legal` attribute, or rich
+     * content in the `legal` slot. It is not drawn when both are empty.
+     */
+    interface BxPageFooterBlock {
+        /**
+          * The account name. It feeds the standard site identifier.
+          * @default ''
+         */
+        "account"?: string;
+        /**
+          * The columns of links, each with a heading.
+          * @default []
+         */
+        "groups"?: FooterGroup[];
+        /**
+          * The level of the heading, from 1 to 6, that fits the outline of the page.
+          * @default 2
+         */
+        "headingLevel"?: number;
+        /**
+          * The legal line, as text.
+          * @default ''
+         */
+        "legal"?: string;
+    }
+    /**
+     * A page header block starts a read-only page: the thin brand band, then a bar with the site name, the
+     * account name, and optional navigation links. The names are attributes. The links are the `links` property, an
+     * array of `{ label, href }`, or the `a` elements between the tags. The `current` attribute names the link for the
+     * current page. The navigation is not drawn when there are no links.
+     */
+    interface BxPageHeaderBlock {
+        /**
+          * The account name.
+          * @default ''
+         */
+        "account"?: string;
+        /**
+          * The label of the link for the current page.
+          * @default ''
+         */
+        "current"?: string;
+        /**
+          * The links to show, as a list.
+          * @default []
+         */
+        "links"?: HeaderLink[];
+        /**
+          * The site name.
+          * @default ''
+         */
+        "site"?: string;
     }
     /**
      * Controls that move between pages of a long list. With `href-template` the controls are links. Without it they are
@@ -17894,6 +18591,17 @@ declare namespace LocalJSX {
           * @default 'default'
          */
         "variant"?: string;
+    }
+    /**
+     * A button that opens the browser print dialog. It does not print itself. The page needs a print stylesheet.
+     * @fires bx-print - When the button is pressed, before the print dialog opens. Cancelable.
+     */
+    interface BxPrintThisPage {
+        /**
+          * The text of the button.
+          * @default 'Print this page'
+         */
+        "label"?: string;
     }
     /**
      * A process list shows the steps of a procedure in order. Each step is a `bx-process-list-step` between the tags, with
@@ -19226,6 +19934,34 @@ declare namespace LocalJSX {
           * @default 'In this section'
          */
         "toggleLabel"?: string;
+    }
+    /**
+     * The site identifier closes a public page with the name of the account, the standard links, and the
+     * statement that the site is official. The account name, the product name, and the statement are attributes. The links are
+     * the `links` property, an array of `{ label, href }`. The logo is an `img` that the consumer puts in the `logo`
+     * slot and uses as supplied.
+     */
+    interface BxSiteIdentifier {
+        /**
+          * The name of the account.
+          * @default ''
+         */
+        "account"?: string;
+        /**
+          * The links to show, as a list.
+          * @default []
+         */
+        "links"?: IdentifierLink[];
+        /**
+          * The name of the parent or product.
+          * @default ''
+         */
+        "product"?: string;
+        /**
+          * The statement that the site is official.
+          * @default ''
+         */
+        "statement"?: string;
     }
     /**
      * Shows gray placeholder shapes while `loading` is set, then the slotted content. Put your own shapes in the
@@ -21148,6 +21884,21 @@ declare namespace LocalJSX {
         "heading": string;
         "open": boolean;
     }
+    interface BxAppFooterAttributes {
+        "accountName": string;
+        "copyright": string;
+        "variant": string;
+        "hideBrandBand": boolean;
+    }
+    interface BxAppHeaderAttributes {
+        "serviceName": string;
+        "accountName": string;
+        "href": string;
+        "variant": string;
+        "hideBrandBand": boolean;
+        "menuLabel": string;
+        "menuOpen": boolean;
+    }
     interface BxApprovalFlowAttributes {
         "state": string;
         "number": string;
@@ -21475,6 +22226,11 @@ declare namespace LocalJSX {
         "level": string;
         "detail": string;
     }
+    interface BxConfidentialLabelAttributes {
+        "level": string;
+        "note": string;
+        "block": boolean;
+    }
     interface BxConfirmationDialogAttributes {
         "open": boolean;
         "heading": string;
@@ -21720,6 +22476,11 @@ declare namespace LocalJSX {
     interface BxErrorSummaryAttributes {
         "heading": string;
     }
+    interface BxExitThisPageAttributes {
+        "href": string;
+        "label": string;
+        "hint": string;
+    }
     interface BxExportButtonAttributes {
         "size": string;
         "align": string;
@@ -21836,6 +22597,18 @@ declare namespace LocalJSX {
         "value": number;
         "min": number;
         "max": number;
+    }
+    interface BxGlobalSearchAttributes {
+        "value": string;
+        "label": string;
+        "placeholder": string;
+        "action": string;
+        "name": string;
+        "minChars": number;
+        "filter": boolean;
+        "showLabel": boolean;
+        "disabled": boolean;
+        "open": boolean;
     }
     interface BxGroupedBarChartAttributes {
         "skeletonActive": boolean;
@@ -22179,6 +22952,9 @@ declare namespace LocalJSX {
         "width": string;
         "size": string;
     }
+    interface BxOfficialBannerAttributes {
+        "open": boolean;
+    }
     interface BxOnboardingTourAttributes {
         "open": boolean;
         "index": number;
@@ -22186,6 +22962,16 @@ declare namespace LocalJSX {
     interface BxOrderedListAttributes {
         "variant": string;
         "nested": boolean;
+    }
+    interface BxPageFooterBlockAttributes {
+        "account": string;
+        "legal": string;
+        "headingLevel": number;
+    }
+    interface BxPageHeaderBlockAttributes {
+        "site": string;
+        "account": string;
+        "current": string;
     }
     interface BxPaginationAttributes {
         "page": number;
@@ -22255,6 +23041,9 @@ declare namespace LocalJSX {
     interface BxPrimaryNavigationAttributes {
         "label": string;
         "variant": string;
+    }
+    interface BxPrintThisPageAttributes {
+        "label": string;
     }
     interface BxProcessListAttributes {
         "compact": boolean;
@@ -22507,6 +23296,11 @@ declare namespace LocalJSX {
         "toggleLabel": string;
         "collapsed": boolean;
         "open": boolean;
+    }
+    interface BxSiteIdentifierAttributes {
+        "account": string;
+        "product": string;
+        "statement": string;
     }
     interface BxSkeletonLoaderAttributes {
         "loading": boolean;
@@ -22889,6 +23683,8 @@ declare namespace LocalJSX {
         "bx-access-explainer-section": Omit<BxAccessExplainerSection, keyof BxAccessExplainerSectionAttributes> & { [K in keyof BxAccessExplainerSection & keyof BxAccessExplainerSectionAttributes]?: BxAccessExplainerSection[K] } & { [K in keyof BxAccessExplainerSection & keyof BxAccessExplainerSectionAttributes as `attr:${K}`]?: BxAccessExplainerSectionAttributes[K] } & { [K in keyof BxAccessExplainerSection & keyof BxAccessExplainerSectionAttributes as `prop:${K}`]?: BxAccessExplainerSection[K] };
         "bx-accordion": Omit<BxAccordion, keyof BxAccordionAttributes> & { [K in keyof BxAccordion & keyof BxAccordionAttributes]?: BxAccordion[K] } & { [K in keyof BxAccordion & keyof BxAccordionAttributes as `attr:${K}`]?: BxAccordionAttributes[K] } & { [K in keyof BxAccordion & keyof BxAccordionAttributes as `prop:${K}`]?: BxAccordion[K] };
         "bx-accordion-item": Omit<BxAccordionItem, keyof BxAccordionItemAttributes> & { [K in keyof BxAccordionItem & keyof BxAccordionItemAttributes]?: BxAccordionItem[K] } & { [K in keyof BxAccordionItem & keyof BxAccordionItemAttributes as `attr:${K}`]?: BxAccordionItemAttributes[K] } & { [K in keyof BxAccordionItem & keyof BxAccordionItemAttributes as `prop:${K}`]?: BxAccordionItem[K] };
+        "bx-app-footer": Omit<BxAppFooter, keyof BxAppFooterAttributes> & { [K in keyof BxAppFooter & keyof BxAppFooterAttributes]?: BxAppFooter[K] } & { [K in keyof BxAppFooter & keyof BxAppFooterAttributes as `attr:${K}`]?: BxAppFooterAttributes[K] } & { [K in keyof BxAppFooter & keyof BxAppFooterAttributes as `prop:${K}`]?: BxAppFooter[K] };
+        "bx-app-header": Omit<BxAppHeader, keyof BxAppHeaderAttributes> & { [K in keyof BxAppHeader & keyof BxAppHeaderAttributes]?: BxAppHeader[K] } & { [K in keyof BxAppHeader & keyof BxAppHeaderAttributes as `attr:${K}`]?: BxAppHeaderAttributes[K] } & { [K in keyof BxAppHeader & keyof BxAppHeaderAttributes as `prop:${K}`]?: BxAppHeader[K] };
         "bx-approval-flow": Omit<BxApprovalFlow, keyof BxApprovalFlowAttributes> & { [K in keyof BxApprovalFlow & keyof BxApprovalFlowAttributes]?: BxApprovalFlow[K] } & { [K in keyof BxApprovalFlow & keyof BxApprovalFlowAttributes as `attr:${K}`]?: BxApprovalFlowAttributes[K] } & { [K in keyof BxApprovalFlow & keyof BxApprovalFlowAttributes as `prop:${K}`]?: BxApprovalFlow[K] };
         "bx-approval-stage": Omit<BxApprovalStage, keyof BxApprovalStageAttributes> & { [K in keyof BxApprovalStage & keyof BxApprovalStageAttributes]?: BxApprovalStage[K] } & { [K in keyof BxApprovalStage & keyof BxApprovalStageAttributes as `attr:${K}`]?: BxApprovalStageAttributes[K] } & { [K in keyof BxApprovalStage & keyof BxApprovalStageAttributes as `prop:${K}`]?: BxApprovalStage[K] };
         "bx-area-chart": Omit<BxAreaChart, keyof BxAreaChartAttributes> & { [K in keyof BxAreaChart & keyof BxAreaChartAttributes]?: BxAreaChart[K] } & { [K in keyof BxAreaChart & keyof BxAreaChartAttributes as `attr:${K}`]?: BxAreaChartAttributes[K] } & { [K in keyof BxAreaChart & keyof BxAreaChartAttributes as `prop:${K}`]?: BxAreaChart[K] };
@@ -22925,6 +23721,7 @@ declare namespace LocalJSX {
         "bx-combo-chart": Omit<BxComboChart, keyof BxComboChartAttributes> & { [K in keyof BxComboChart & keyof BxComboChartAttributes]?: BxComboChart[K] } & { [K in keyof BxComboChart & keyof BxComboChartAttributes as `attr:${K}`]?: BxComboChartAttributes[K] } & { [K in keyof BxComboChart & keyof BxComboChartAttributes as `prop:${K}`]?: BxComboChart[K] };
         "bx-combobox": Omit<BxCombobox, keyof BxComboboxAttributes> & { [K in keyof BxCombobox & keyof BxComboboxAttributes]?: BxCombobox[K] } & { [K in keyof BxCombobox & keyof BxComboboxAttributes as `attr:${K}`]?: BxComboboxAttributes[K] } & { [K in keyof BxCombobox & keyof BxComboboxAttributes as `prop:${K}`]?: BxCombobox[K] };
         "bx-confidence-indicator": Omit<BxConfidenceIndicator, keyof BxConfidenceIndicatorAttributes> & { [K in keyof BxConfidenceIndicator & keyof BxConfidenceIndicatorAttributes]?: BxConfidenceIndicator[K] } & { [K in keyof BxConfidenceIndicator & keyof BxConfidenceIndicatorAttributes as `attr:${K}`]?: BxConfidenceIndicatorAttributes[K] } & { [K in keyof BxConfidenceIndicator & keyof BxConfidenceIndicatorAttributes as `prop:${K}`]?: BxConfidenceIndicator[K] };
+        "bx-confidential-label": Omit<BxConfidentialLabel, keyof BxConfidentialLabelAttributes> & { [K in keyof BxConfidentialLabel & keyof BxConfidentialLabelAttributes]?: BxConfidentialLabel[K] } & { [K in keyof BxConfidentialLabel & keyof BxConfidentialLabelAttributes as `attr:${K}`]?: BxConfidentialLabelAttributes[K] } & { [K in keyof BxConfidentialLabel & keyof BxConfidentialLabelAttributes as `prop:${K}`]?: BxConfidentialLabel[K] };
         "bx-confirmation-dialog": Omit<BxConfirmationDialog, keyof BxConfirmationDialogAttributes> & { [K in keyof BxConfirmationDialog & keyof BxConfirmationDialogAttributes]?: BxConfirmationDialog[K] } & { [K in keyof BxConfirmationDialog & keyof BxConfirmationDialogAttributes as `attr:${K}`]?: BxConfirmationDialogAttributes[K] } & { [K in keyof BxConfirmationDialog & keyof BxConfirmationDialogAttributes as `prop:${K}`]?: BxConfirmationDialog[K] };
         "bx-contact-card": Omit<BxContactCard, keyof BxContactCardAttributes> & { [K in keyof BxContactCard & keyof BxContactCardAttributes]?: BxContactCard[K] } & { [K in keyof BxContactCard & keyof BxContactCardAttributes as `attr:${K}`]?: BxContactCardAttributes[K] } & { [K in keyof BxContactCard & keyof BxContactCardAttributes as `prop:${K}`]?: BxContactCard[K] };
         "bx-context-menu": Omit<BxContextMenu, keyof BxContextMenuAttributes> & { [K in keyof BxContextMenu & keyof BxContextMenuAttributes]?: BxContextMenu[K] } & { [K in keyof BxContextMenu & keyof BxContextMenuAttributes as `attr:${K}`]?: BxContextMenuAttributes[K] } & { [K in keyof BxContextMenu & keyof BxContextMenuAttributes as `prop:${K}`]?: BxContextMenu[K] };
@@ -22951,6 +23748,7 @@ declare namespace LocalJSX {
         "bx-error-page-help-item": Omit<BxErrorPageHelpItem, keyof BxErrorPageHelpItemAttributes> & { [K in keyof BxErrorPageHelpItem & keyof BxErrorPageHelpItemAttributes]?: BxErrorPageHelpItem[K] } & { [K in keyof BxErrorPageHelpItem & keyof BxErrorPageHelpItemAttributes as `attr:${K}`]?: BxErrorPageHelpItemAttributes[K] } & { [K in keyof BxErrorPageHelpItem & keyof BxErrorPageHelpItemAttributes as `prop:${K}`]?: BxErrorPageHelpItem[K] };
         "bx-error-state": Omit<BxErrorState, keyof BxErrorStateAttributes> & { [K in keyof BxErrorState & keyof BxErrorStateAttributes]?: BxErrorState[K] } & { [K in keyof BxErrorState & keyof BxErrorStateAttributes as `attr:${K}`]?: BxErrorStateAttributes[K] } & { [K in keyof BxErrorState & keyof BxErrorStateAttributes as `prop:${K}`]?: BxErrorState[K] };
         "bx-error-summary": Omit<BxErrorSummary, keyof BxErrorSummaryAttributes> & { [K in keyof BxErrorSummary & keyof BxErrorSummaryAttributes]?: BxErrorSummary[K] } & { [K in keyof BxErrorSummary & keyof BxErrorSummaryAttributes as `attr:${K}`]?: BxErrorSummaryAttributes[K] } & { [K in keyof BxErrorSummary & keyof BxErrorSummaryAttributes as `prop:${K}`]?: BxErrorSummary[K] };
+        "bx-exit-this-page": Omit<BxExitThisPage, keyof BxExitThisPageAttributes> & { [K in keyof BxExitThisPage & keyof BxExitThisPageAttributes]?: BxExitThisPage[K] } & { [K in keyof BxExitThisPage & keyof BxExitThisPageAttributes as `attr:${K}`]?: BxExitThisPageAttributes[K] } & { [K in keyof BxExitThisPage & keyof BxExitThisPageAttributes as `prop:${K}`]?: BxExitThisPage[K] };
         "bx-export-button": Omit<BxExportButton, keyof BxExportButtonAttributes> & { [K in keyof BxExportButton & keyof BxExportButtonAttributes]?: BxExportButton[K] } & { [K in keyof BxExportButton & keyof BxExportButtonAttributes as `attr:${K}`]?: BxExportButtonAttributes[K] } & { [K in keyof BxExportButton & keyof BxExportButtonAttributes as `prop:${K}`]?: BxExportButton[K] };
         "bx-fieldset": Omit<BxFieldset, keyof BxFieldsetAttributes> & { [K in keyof BxFieldset & keyof BxFieldsetAttributes]?: BxFieldset[K] } & { [K in keyof BxFieldset & keyof BxFieldsetAttributes as `attr:${K}`]?: BxFieldsetAttributes[K] } & { [K in keyof BxFieldset & keyof BxFieldsetAttributes as `prop:${K}`]?: BxFieldset[K] };
         "bx-figure-and-caption": Omit<BxFigureAndCaption, keyof BxFigureAndCaptionAttributes> & { [K in keyof BxFigureAndCaption & keyof BxFigureAndCaptionAttributes]?: BxFigureAndCaption[K] } & { [K in keyof BxFigureAndCaption & keyof BxFigureAndCaptionAttributes as `attr:${K}`]?: BxFigureAndCaptionAttributes[K] } & { [K in keyof BxFigureAndCaption & keyof BxFigureAndCaptionAttributes as `prop:${K}`]?: BxFigureAndCaption[K] };
@@ -22967,6 +23765,7 @@ declare namespace LocalJSX {
         "bx-freshness-timestamp": Omit<BxFreshnessTimestamp, keyof BxFreshnessTimestampAttributes> & { [K in keyof BxFreshnessTimestamp & keyof BxFreshnessTimestampAttributes]?: BxFreshnessTimestamp[K] } & { [K in keyof BxFreshnessTimestamp & keyof BxFreshnessTimestampAttributes as `attr:${K}`]?: BxFreshnessTimestampAttributes[K] } & { [K in keyof BxFreshnessTimestamp & keyof BxFreshnessTimestampAttributes as `prop:${K}`]?: BxFreshnessTimestamp[K] };
         "bx-gantt-chart": Omit<BxGanttChart, keyof BxGanttChartAttributes> & { [K in keyof BxGanttChart & keyof BxGanttChartAttributes]?: BxGanttChart[K] } & { [K in keyof BxGanttChart & keyof BxGanttChartAttributes as `attr:${K}`]?: BxGanttChartAttributes[K] } & { [K in keyof BxGanttChart & keyof BxGanttChartAttributes as `prop:${K}`]?: BxGanttChart[K] };
         "bx-gauge": Omit<BxGauge, keyof BxGaugeAttributes> & { [K in keyof BxGauge & keyof BxGaugeAttributes]?: BxGauge[K] } & { [K in keyof BxGauge & keyof BxGaugeAttributes as `attr:${K}`]?: BxGaugeAttributes[K] } & { [K in keyof BxGauge & keyof BxGaugeAttributes as `prop:${K}`]?: BxGauge[K] };
+        "bx-global-search": Omit<BxGlobalSearch, keyof BxGlobalSearchAttributes> & { [K in keyof BxGlobalSearch & keyof BxGlobalSearchAttributes]?: BxGlobalSearch[K] } & { [K in keyof BxGlobalSearch & keyof BxGlobalSearchAttributes as `attr:${K}`]?: BxGlobalSearchAttributes[K] } & { [K in keyof BxGlobalSearch & keyof BxGlobalSearchAttributes as `prop:${K}`]?: BxGlobalSearch[K] };
         "bx-grouped-bar-chart": Omit<BxGroupedBarChart, keyof BxGroupedBarChartAttributes> & { [K in keyof BxGroupedBarChart & keyof BxGroupedBarChartAttributes]?: BxGroupedBarChart[K] } & { [K in keyof BxGroupedBarChart & keyof BxGroupedBarChartAttributes as `attr:${K}`]?: BxGroupedBarChartAttributes[K] } & { [K in keyof BxGroupedBarChart & keyof BxGroupedBarChartAttributes as `prop:${K}`]?: BxGroupedBarChart[K] };
         "bx-histogram": Omit<BxHistogram, keyof BxHistogramAttributes> & { [K in keyof BxHistogram & keyof BxHistogramAttributes]?: BxHistogram[K] } & { [K in keyof BxHistogram & keyof BxHistogramAttributes as `attr:${K}`]?: BxHistogramAttributes[K] } & { [K in keyof BxHistogram & keyof BxHistogramAttributes as `prop:${K}`]?: BxHistogram[K] };
         "bx-horizontal-bar-chart": Omit<BxHorizontalBarChart, keyof BxHorizontalBarChartAttributes> & { [K in keyof BxHorizontalBarChart & keyof BxHorizontalBarChartAttributes]?: BxHorizontalBarChart[K] } & { [K in keyof BxHorizontalBarChart & keyof BxHorizontalBarChartAttributes as `attr:${K}`]?: BxHorizontalBarChartAttributes[K] } & { [K in keyof BxHorizontalBarChart & keyof BxHorizontalBarChartAttributes as `prop:${K}`]?: BxHorizontalBarChart[K] };
@@ -23006,8 +23805,11 @@ declare namespace LocalJSX {
         "bx-multiselect": Omit<BxMultiselect, keyof BxMultiselectAttributes> & { [K in keyof BxMultiselect & keyof BxMultiselectAttributes]?: BxMultiselect[K] } & { [K in keyof BxMultiselect & keyof BxMultiselectAttributes as `attr:${K}`]?: BxMultiselectAttributes[K] } & { [K in keyof BxMultiselect & keyof BxMultiselectAttributes as `prop:${K}`]?: BxMultiselect[K] };
         "bx-no-results-state": Omit<BxNoResultsState, keyof BxNoResultsStateAttributes> & { [K in keyof BxNoResultsState & keyof BxNoResultsStateAttributes]?: BxNoResultsState[K] } & { [K in keyof BxNoResultsState & keyof BxNoResultsStateAttributes as `attr:${K}`]?: BxNoResultsStateAttributes[K] } & { [K in keyof BxNoResultsState & keyof BxNoResultsStateAttributes as `prop:${K}`]?: BxNoResultsState[K] };
         "bx-number-input": Omit<BxNumberInput, keyof BxNumberInputAttributes> & { [K in keyof BxNumberInput & keyof BxNumberInputAttributes]?: BxNumberInput[K] } & { [K in keyof BxNumberInput & keyof BxNumberInputAttributes as `attr:${K}`]?: BxNumberInputAttributes[K] } & { [K in keyof BxNumberInput & keyof BxNumberInputAttributes as `prop:${K}`]?: BxNumberInput[K] };
+        "bx-official-banner": Omit<BxOfficialBanner, keyof BxOfficialBannerAttributes> & { [K in keyof BxOfficialBanner & keyof BxOfficialBannerAttributes]?: BxOfficialBanner[K] } & { [K in keyof BxOfficialBanner & keyof BxOfficialBannerAttributes as `attr:${K}`]?: BxOfficialBannerAttributes[K] } & { [K in keyof BxOfficialBanner & keyof BxOfficialBannerAttributes as `prop:${K}`]?: BxOfficialBanner[K] };
         "bx-onboarding-tour": Omit<BxOnboardingTour, keyof BxOnboardingTourAttributes> & { [K in keyof BxOnboardingTour & keyof BxOnboardingTourAttributes]?: BxOnboardingTour[K] } & { [K in keyof BxOnboardingTour & keyof BxOnboardingTourAttributes as `attr:${K}`]?: BxOnboardingTourAttributes[K] } & { [K in keyof BxOnboardingTour & keyof BxOnboardingTourAttributes as `prop:${K}`]?: BxOnboardingTour[K] };
         "bx-ordered-list": Omit<BxOrderedList, keyof BxOrderedListAttributes> & { [K in keyof BxOrderedList & keyof BxOrderedListAttributes]?: BxOrderedList[K] } & { [K in keyof BxOrderedList & keyof BxOrderedListAttributes as `attr:${K}`]?: BxOrderedListAttributes[K] } & { [K in keyof BxOrderedList & keyof BxOrderedListAttributes as `prop:${K}`]?: BxOrderedList[K] };
+        "bx-page-footer-block": Omit<BxPageFooterBlock, keyof BxPageFooterBlockAttributes> & { [K in keyof BxPageFooterBlock & keyof BxPageFooterBlockAttributes]?: BxPageFooterBlock[K] } & { [K in keyof BxPageFooterBlock & keyof BxPageFooterBlockAttributes as `attr:${K}`]?: BxPageFooterBlockAttributes[K] } & { [K in keyof BxPageFooterBlock & keyof BxPageFooterBlockAttributes as `prop:${K}`]?: BxPageFooterBlock[K] };
+        "bx-page-header-block": Omit<BxPageHeaderBlock, keyof BxPageHeaderBlockAttributes> & { [K in keyof BxPageHeaderBlock & keyof BxPageHeaderBlockAttributes]?: BxPageHeaderBlock[K] } & { [K in keyof BxPageHeaderBlock & keyof BxPageHeaderBlockAttributes as `attr:${K}`]?: BxPageHeaderBlockAttributes[K] } & { [K in keyof BxPageHeaderBlock & keyof BxPageHeaderBlockAttributes as `prop:${K}`]?: BxPageHeaderBlock[K] };
         "bx-pagination": Omit<BxPagination, keyof BxPaginationAttributes> & { [K in keyof BxPagination & keyof BxPaginationAttributes]?: BxPagination[K] } & { [K in keyof BxPagination & keyof BxPaginationAttributes as `attr:${K}`]?: BxPaginationAttributes[K] } & { [K in keyof BxPagination & keyof BxPaginationAttributes as `prop:${K}`]?: BxPagination[K] };
         "bx-password-input": Omit<BxPasswordInput, keyof BxPasswordInputAttributes> & { [K in keyof BxPasswordInput & keyof BxPasswordInputAttributes]?: BxPasswordInput[K] } & { [K in keyof BxPasswordInput & keyof BxPasswordInputAttributes as `attr:${K}`]?: BxPasswordInputAttributes[K] } & { [K in keyof BxPasswordInput & keyof BxPasswordInputAttributes as `prop:${K}`]?: BxPasswordInput[K] };
         "bx-percent-sparkline": Omit<BxPercentSparkline, keyof BxPercentSparklineAttributes> & { [K in keyof BxPercentSparkline & keyof BxPercentSparklineAttributes]?: BxPercentSparkline[K] } & { [K in keyof BxPercentSparkline & keyof BxPercentSparklineAttributes as `attr:${K}`]?: BxPercentSparklineAttributes[K] } & { [K in keyof BxPercentSparkline & keyof BxPercentSparklineAttributes as `prop:${K}`]?: BxPercentSparkline[K] };
@@ -23015,6 +23817,7 @@ declare namespace LocalJSX {
         "bx-popover": Omit<BxPopover, keyof BxPopoverAttributes> & { [K in keyof BxPopover & keyof BxPopoverAttributes]?: BxPopover[K] } & { [K in keyof BxPopover & keyof BxPopoverAttributes as `attr:${K}`]?: BxPopoverAttributes[K] } & { [K in keyof BxPopover & keyof BxPopoverAttributes as `prop:${K}`]?: BxPopover[K] };
         "bx-previous-and-next-pager": Omit<BxPreviousAndNextPager, keyof BxPreviousAndNextPagerAttributes> & { [K in keyof BxPreviousAndNextPager & keyof BxPreviousAndNextPagerAttributes]?: BxPreviousAndNextPager[K] } & { [K in keyof BxPreviousAndNextPager & keyof BxPreviousAndNextPagerAttributes as `attr:${K}`]?: BxPreviousAndNextPagerAttributes[K] } & { [K in keyof BxPreviousAndNextPager & keyof BxPreviousAndNextPagerAttributes as `prop:${K}`]?: BxPreviousAndNextPager[K] };
         "bx-primary-navigation": Omit<BxPrimaryNavigation, keyof BxPrimaryNavigationAttributes> & { [K in keyof BxPrimaryNavigation & keyof BxPrimaryNavigationAttributes]?: BxPrimaryNavigation[K] } & { [K in keyof BxPrimaryNavigation & keyof BxPrimaryNavigationAttributes as `attr:${K}`]?: BxPrimaryNavigationAttributes[K] } & { [K in keyof BxPrimaryNavigation & keyof BxPrimaryNavigationAttributes as `prop:${K}`]?: BxPrimaryNavigation[K] };
+        "bx-print-this-page": Omit<BxPrintThisPage, keyof BxPrintThisPageAttributes> & { [K in keyof BxPrintThisPage & keyof BxPrintThisPageAttributes]?: BxPrintThisPage[K] } & { [K in keyof BxPrintThisPage & keyof BxPrintThisPageAttributes as `attr:${K}`]?: BxPrintThisPageAttributes[K] } & { [K in keyof BxPrintThisPage & keyof BxPrintThisPageAttributes as `prop:${K}`]?: BxPrintThisPage[K] };
         "bx-process-list": Omit<BxProcessList, keyof BxProcessListAttributes> & { [K in keyof BxProcessList & keyof BxProcessListAttributes]?: BxProcessList[K] } & { [K in keyof BxProcessList & keyof BxProcessListAttributes as `attr:${K}`]?: BxProcessListAttributes[K] } & { [K in keyof BxProcessList & keyof BxProcessListAttributes as `prop:${K}`]?: BxProcessList[K] };
         "bx-process-list-step": Omit<BxProcessListStep, keyof BxProcessListStepAttributes> & { [K in keyof BxProcessListStep & keyof BxProcessListStepAttributes]?: BxProcessListStep[K] } & { [K in keyof BxProcessListStep & keyof BxProcessListStepAttributes as `attr:${K}`]?: BxProcessListStepAttributes[K] } & { [K in keyof BxProcessListStep & keyof BxProcessListStepAttributes as `prop:${K}`]?: BxProcessListStep[K] };
         "bx-progress-bar": Omit<BxProgressBar, keyof BxProgressBarAttributes> & { [K in keyof BxProgressBar & keyof BxProgressBarAttributes]?: BxProgressBar[K] } & { [K in keyof BxProgressBar & keyof BxProgressBarAttributes as `attr:${K}`]?: BxProgressBarAttributes[K] } & { [K in keyof BxProgressBar & keyof BxProgressBarAttributes as `prop:${K}`]?: BxProgressBar[K] };
@@ -23044,6 +23847,7 @@ declare namespace LocalJSX {
         "bx-settings-screen": Omit<BxSettingsScreen, keyof BxSettingsScreenAttributes> & { [K in keyof BxSettingsScreen & keyof BxSettingsScreenAttributes]?: BxSettingsScreen[K] } & { [K in keyof BxSettingsScreen & keyof BxSettingsScreenAttributes as `attr:${K}`]?: BxSettingsScreenAttributes[K] } & { [K in keyof BxSettingsScreen & keyof BxSettingsScreenAttributes as `prop:${K}`]?: BxSettingsScreen[K] };
         "bx-settings-section": Omit<BxSettingsSection, keyof BxSettingsSectionAttributes> & { [K in keyof BxSettingsSection & keyof BxSettingsSectionAttributes]?: BxSettingsSection[K] } & { [K in keyof BxSettingsSection & keyof BxSettingsSectionAttributes as `attr:${K}`]?: BxSettingsSectionAttributes[K] } & { [K in keyof BxSettingsSection & keyof BxSettingsSectionAttributes as `prop:${K}`]?: BxSettingsSection[K] };
         "bx-side-navigation": Omit<BxSideNavigation, keyof BxSideNavigationAttributes> & { [K in keyof BxSideNavigation & keyof BxSideNavigationAttributes]?: BxSideNavigation[K] } & { [K in keyof BxSideNavigation & keyof BxSideNavigationAttributes as `attr:${K}`]?: BxSideNavigationAttributes[K] } & { [K in keyof BxSideNavigation & keyof BxSideNavigationAttributes as `prop:${K}`]?: BxSideNavigation[K] };
+        "bx-site-identifier": Omit<BxSiteIdentifier, keyof BxSiteIdentifierAttributes> & { [K in keyof BxSiteIdentifier & keyof BxSiteIdentifierAttributes]?: BxSiteIdentifier[K] } & { [K in keyof BxSiteIdentifier & keyof BxSiteIdentifierAttributes as `attr:${K}`]?: BxSiteIdentifierAttributes[K] } & { [K in keyof BxSiteIdentifier & keyof BxSiteIdentifierAttributes as `prop:${K}`]?: BxSiteIdentifier[K] };
         "bx-skeleton-loader": Omit<BxSkeletonLoader, keyof BxSkeletonLoaderAttributes> & { [K in keyof BxSkeletonLoader & keyof BxSkeletonLoaderAttributes]?: BxSkeletonLoader[K] } & { [K in keyof BxSkeletonLoader & keyof BxSkeletonLoaderAttributes as `attr:${K}`]?: BxSkeletonLoaderAttributes[K] } & { [K in keyof BxSkeletonLoader & keyof BxSkeletonLoaderAttributes as `prop:${K}`]?: BxSkeletonLoader[K] };
         "bx-slider": Omit<BxSlider, keyof BxSliderAttributes> & { [K in keyof BxSlider & keyof BxSliderAttributes]?: BxSlider[K] } & { [K in keyof BxSlider & keyof BxSliderAttributes as `attr:${K}`]?: BxSliderAttributes[K] } & { [K in keyof BxSlider & keyof BxSliderAttributes as `prop:${K}`]?: BxSlider[K] };
         "bx-source-reference-line": Omit<BxSourceReferenceLine, keyof BxSourceReferenceLineAttributes> & { [K in keyof BxSourceReferenceLine & keyof BxSourceReferenceLineAttributes]?: BxSourceReferenceLine[K] } & { [K in keyof BxSourceReferenceLine & keyof BxSourceReferenceLineAttributes as `attr:${K}`]?: BxSourceReferenceLineAttributes[K] } & { [K in keyof BxSourceReferenceLine & keyof BxSourceReferenceLineAttributes as `prop:${K}`]?: BxSourceReferenceLine[K] };
@@ -23117,6 +23921,17 @@ declare module "@stencil/core" {
              * @fires bx-toggle - The section opened or closed. `detail.open` is the new state.
              */
             "bx-accordion-item": LocalJSX.IntrinsicElements["bx-accordion-item"] & JSXBase.HTMLAttributes<HTMLBxAccordionItemElement>;
+            /**
+             * The bottom of an application: the brand band, columns of links, the site identifier with the standard
+             * links, and a copyright line.
+             */
+            "bx-app-footer": LocalJSX.IntrinsicElements["bx-app-footer"] & JSXBase.HTMLAttributes<HTMLBxAppFooterElement>;
+            /**
+             * The top of an application: the brand band, the account and service name, navigation, search, and actions.
+             * Below the wide range the navigation opens from a menu button as a full-width panel under the bar.
+             * @fires bx-toggle - When the navigation panel opens or closes. The detail holds `open`.
+             */
+            "bx-app-header": LocalJSX.IntrinsicElements["bx-app-header"] & JSXBase.HTMLAttributes<HTMLBxAppHeaderElement>;
             /**
              * An approval flow shows a request moving from submission through review to a decision, with its status, who acts
              * next, and by when. The element owns the state of the request: `state` sets the status pill, the marker of each stage,
@@ -23354,6 +24169,12 @@ declare module "@stencil/core" {
              */
             "bx-confidence-indicator": LocalJSX.IntrinsicElements["bx-confidence-indicator"] & JSXBase.HTMLAttributes<HTMLBxConfidenceIndicatorElement>;
             /**
+             * A confidential label states the handling level of a page, a report, or an export, in words and with a lock icon.
+             * The `level` attribute is `confidential` or `restricted`, and the element writes the word. The handling instruction
+             * is the `note` attribute. The `block` attribute spans the width of the page or the section.
+             */
+            "bx-confidential-label": LocalJSX.IntrinsicElements["bx-confidential-label"] & JSXBase.HTMLAttributes<HTMLBxConfidentialLabelElement>;
+            /**
              * A dialog that asks the user to confirm an action. `confirmDialog(options)` opens one and returns a Promise of true
              * or false.
              * @fires bx-confirm - When the user presses the confirm button.
@@ -23543,6 +24364,14 @@ declare module "@stencil/core" {
              */
             "bx-error-summary": LocalJSX.IntrinsicElements["bx-error-summary"] & JSXBase.HTMLAttributes<HTMLBxErrorSummaryElement>;
             /**
+             * A control fixed to the top of the viewport that leaves the site at once. A click, Enter, or 3 presses of Shift
+             * within 1 second replace the page with the neutral site, so Back does not return to it. It does not clear the
+             * browser history. See the spec for what else a service must do.
+             * @fires bx-exit - Before the page is replaced. Cancelable. `detail.reason` is `click`, `keyboard`, or `method`.
+             * Clear client storage here.
+             */
+            "bx-exit-this-page": LocalJSX.IntrinsicElements["bx-exit-this-page"] & JSXBase.HTMLAttributes<HTMLBxExitThisPageElement>;
+            /**
              * A button that asks for the current view as a file. With several `formats` it opens a menu of formats; with one it is a
              * plain button. The component does not create the file: the consumer listens for `bx-export`, produces the file, and
              * sets `loading` while it works.
@@ -23660,6 +24489,15 @@ declare module "@stencil/core" {
              * @fires bx-point-focus - When the value or a band becomes the active reading, by pointer or keyboard. detail: { index, label, value }.
              */
             "bx-gauge": LocalJSX.IntrinsicElements["bx-gauge"] & JSXBase.HTMLAttributes<HTMLBxGaugeElement>;
+            /**
+             * The search field of the app header. It suggests results grouped by type and sends the full query to a results page.
+             * It follows the Combobox with Listbox Popup pattern of the WAI-ARIA Authoring Practices.
+             * `suggestions` is an array of `{ label, type, href, description }`.
+             * @fires bx-search-input - The query changed. `detail.query` is the text.
+             * @fires bx-search-select - The user chose a suggestion. Cancelable. `detail` is `{ label, type, href }`. Unless canceled, the page goes to `href`.
+             * @fires bx-search - The user sent the query. Cancelable. `detail.query` is the text. Unless canceled, the page goes to `action` with the query.
+             */
+            "bx-global-search": LocalJSX.IntrinsicElements["bx-global-search"] & JSXBase.HTMLAttributes<HTMLBxGlobalSearchElement>;
             /**
              * A chart that compares several series across categories as vertical bars side by side. `series` is
              * [{ key, label, color? }]. `data` is [{ label, values: { [key]: number } }].
@@ -23927,6 +24765,13 @@ declare module "@stencil/core" {
              */
             "bx-number-input": LocalJSX.IntrinsicElements["bx-number-input"] & JSXBase.HTMLAttributes<HTMLBxNumberInputElement>;
             /**
+             * A strip at the top of a page that tells a visitor the site is a real official website. A disclosure explains
+             * how to tell: official sites use the site domain, and secure sites use HTTPS. This helps a
+             * visitor avoid a fake sign-in page.
+             * @fires toggle - When the explanation opens or closes. The event bubbles and is composed.
+             */
+            "bx-official-banner": LocalJSX.IntrinsicElements["bx-official-banner"] & JSXBase.HTMLAttributes<HTMLBxOfficialBannerElement>;
+            /**
              * A sequence of tips anchored to elements on the page. Use it rarely: it must be started by the user ("Take a tour"),
              * or on a first visit with a dismissal that the consumer stores. Each step is
              * `{ target, heading, body, placement }`. `target` is a CSS selector or an element and is optional: a step without a
@@ -23943,6 +24788,21 @@ declare module "@stencil/core" {
              * another `bx-ordered-list` with `nested`, placed inside an item.
              */
             "bx-ordered-list": LocalJSX.IntrinsicElements["bx-ordered-list"] & JSXBase.HTMLAttributes<HTMLBxOrderedListElement>;
+            /**
+             * A page footer block ends a read-only page: columns of links on a subtle surface, the site identifier, and a
+             * legal line. The columns are the `groups` property, an array of `{ heading, links: [{ label, href }] }`, and each
+             * group is a navigation named by its heading. The account name feeds the standard site identifier. A consumer that
+             * needs a different identifier puts one in the `identifier` slot. The legal line is the `legal` attribute, or rich
+             * content in the `legal` slot. It is not drawn when both are empty.
+             */
+            "bx-page-footer-block": LocalJSX.IntrinsicElements["bx-page-footer-block"] & JSXBase.HTMLAttributes<HTMLBxPageFooterBlockElement>;
+            /**
+             * A page header block starts a read-only page: the thin brand band, then a bar with the site name, the
+             * account name, and optional navigation links. The names are attributes. The links are the `links` property, an
+             * array of `{ label, href }`, or the `a` elements between the tags. The `current` attribute names the link for the
+             * current page. The navigation is not drawn when there are no links.
+             */
+            "bx-page-header-block": LocalJSX.IntrinsicElements["bx-page-header-block"] & JSXBase.HTMLAttributes<HTMLBxPageHeaderBlockElement>;
             /**
              * Controls that move between pages of a long list. With `href-template` the controls are links. Without it they are
              * buttons, and the component fires `bx-page-change`.
@@ -23989,6 +24849,11 @@ declare module "@stencil/core" {
              * responds to the width of the nearest container, so inside an app header it follows the header.
              */
             "bx-primary-navigation": LocalJSX.IntrinsicElements["bx-primary-navigation"] & JSXBase.HTMLAttributes<HTMLBxPrimaryNavigationElement>;
+            /**
+             * A button that opens the browser print dialog. It does not print itself. The page needs a print stylesheet.
+             * @fires bx-print - When the button is pressed, before the print dialog opens. Cancelable.
+             */
+            "bx-print-this-page": LocalJSX.IntrinsicElements["bx-print-this-page"] & JSXBase.HTMLAttributes<HTMLBxPrintThisPageElement>;
             /**
              * A process list shows the steps of a procedure in order. Each step is a `bx-process-list-step` between the tags, with
              * its title as the `heading` attribute and its detail as the content. A list of steps with plain text detail can also
@@ -24189,6 +25054,13 @@ declare module "@stencil/core" {
              * @fires bx-toggle - When a group or the narrow list opens or closes. The detail holds `open` and, for a group, `label`.
              */
             "bx-side-navigation": LocalJSX.IntrinsicElements["bx-side-navigation"] & JSXBase.HTMLAttributes<HTMLBxSideNavigationElement>;
+            /**
+             * The site identifier closes a public page with the name of the account, the standard links, and the
+             * statement that the site is official. The account name, the product name, and the statement are attributes. The links are
+             * the `links` property, an array of `{ label, href }`. The logo is an `img` that the consumer puts in the `logo`
+             * slot and uses as supplied.
+             */
+            "bx-site-identifier": LocalJSX.IntrinsicElements["bx-site-identifier"] & JSXBase.HTMLAttributes<HTMLBxSiteIdentifierElement>;
             /**
              * Shows gray placeholder shapes while `loading` is set, then the slotted content. Put your own shapes in the
              * `skeleton` slot, or pick a built-in layout with `preset`.

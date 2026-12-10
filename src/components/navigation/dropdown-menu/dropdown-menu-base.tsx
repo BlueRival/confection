@@ -37,7 +37,7 @@ export abstract class BxDropdownMenuBase {
   @State() _above = false;
   @State() _end = false;
 
-  private readonly uid = `bx-dropdown-menu-${++nextId}`;
+  protected readonly uid = `bx-dropdown-menu-${++nextId}`;
   private typed = '';
   private typedTimer: number | undefined;
   private focusOnOpen: 'first' | 'last' | null = null;
@@ -110,12 +110,12 @@ export abstract class BxDropdownMenuBase {
     if (restoreFocus) this.trigger()?.focus();
   }
 
-  private readonly handleTriggerClick = (): void => {
+  protected readonly handleTriggerClick = (): void => {
     if (this.open) this.close();
     else this.show('first');
   };
 
-  private readonly handleTriggerKeydown = (event: KeyboardEvent): void => {
+  protected readonly handleTriggerKeydown = (event: KeyboardEvent): void => {
     if (event.key === 'ArrowDown') {
       event.preventDefault();
       this.show('first');
@@ -149,7 +149,7 @@ export abstract class BxDropdownMenuBase {
     items[index]?.focus();
   }
 
-  private readonly handleMenuKeydown = (event: KeyboardEvent): void => {
+  protected readonly handleMenuKeydown = (event: KeyboardEvent): void => {
     const { key } = event;
     if (key === 'ArrowDown') this.move('next');
     else if (key === 'ArrowUp') this.move('previous');
@@ -166,7 +166,7 @@ export abstract class BxDropdownMenuBase {
     event.preventDefault();
   };
 
-  private readonly handleFocusout = (event: FocusEvent): void => {
+  protected readonly handleFocusout = (event: FocusEvent): void => {
     const next = event.relatedTarget;
     const root = this.host.shadowRoot;
     if (this.open && next instanceof Node && root && !root.contains(next)) this.open = false;
@@ -181,7 +181,7 @@ export abstract class BxDropdownMenuBase {
     this.close(true);
   }
 
-  private renderItem(item: DropdownMenuItem) {
+  protected renderItem(item: DropdownMenuItem) {
     const classes = { 'bx-dropdown-menu__item': true, 'bx-dropdown-menu__item--warning': Boolean(item.warning) };
     const content = <Fragment>{item.icon ? <Icon name={item.icon} class="bx-dropdown-menu__icon" /> : null}<span>{item.label}</span></Fragment>;
     const divider = item.divider ? <div part="divider" class="bx-dropdown-menu__divider" role="separator"></div> : null;

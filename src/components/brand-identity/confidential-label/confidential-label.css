@@ -1,0 +1,64 @@
+/* Implements components/confidential-label/spec.md, spec version 0.1.0. */
+@layer bx.elements {
+  /* The label states the handling level in words, with a lock icon. The color only supports the words. The default
+     level is confidential. */
+  .bx-confidential-label {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--bx-space-050) var(--bx-space-100);
+    max-inline-size: 100%;
+    padding: var(--bx-space-050) var(--bx-space-150);
+    border: var(--bx-border-width-thick) solid var(--bx-color-border-strong);
+    border-radius: var(--bx-radius-control);
+    background: var(--bx-color-status-neutral-background);
+    color: var(--bx-color-text-primary);
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .bx-confidential-label--restricted {
+    border-color: var(--bx-color-background-inverse);
+    background: var(--bx-color-background-inverse);
+    color: var(--bx-color-text-inverse);
+  }
+
+  /* A label that spans the width of a page or a section. */
+  .bx-confidential-label--block {
+    display: flex;
+    border-inline-width: 0;
+    border-radius: var(--bx-radius-none);
+  }
+
+  .bx-confidential-label__icon {
+    flex: none;
+    inline-size: 1.25em;
+    block-size: 1.25em;
+  }
+
+  .bx-confidential-label__level {
+    font-family: var(--bx-type-eyebrow-font-family);
+    font-weight: var(--bx-type-eyebrow-font-weight);
+    font-size: var(--bx-type-eyebrow-font-size);
+    line-height: var(--bx-type-eyebrow-line-height);
+    letter-spacing: var(--bx-type-eyebrow-letter-spacing);
+    text-transform: var(--bx-type-eyebrow-text-transform);
+  }
+
+  /* The handling instruction, after the level. A rule separates the two. */
+  .bx-confidential-label__note {
+    min-inline-size: 0;
+    padding-inline-start: var(--bx-space-100);
+    border-inline-start: var(--bx-border-width-thin) solid currentColor;
+    font-family: var(--bx-type-body-sm-font-family);
+    font-weight: var(--bx-type-body-sm-font-weight);
+    font-size: var(--bx-type-body-sm-font-size);
+    line-height: var(--bx-type-body-sm-line-height);
+  }
+
+  @media (forced-colors: active) {
+    .bx-confidential-label {
+      border-color: CanvasText;
+    }
+  }
+}

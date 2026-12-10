@@ -1,0 +1,9 @@
+:host {
+  display: inline-flex;
+  vertical-align: middle;
+}
+@media print {
+  :host {
+    display: none;
+  }
+}
