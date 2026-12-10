@@ -1,0 +1,174 @@
+/* Implements components/popover/spec.md, spec version 0.1.0. */
+@layer bx.elements {
+  .bx-popover {
+    --_edge: var(--bx-space-200);
+    --_gap: var(--bx-space-100);
+    position: relative;
+    display: inline-block;
+  }
+
+  /* A closed panel is display none, so it is out of the layout, the Tab order, and the accessibility tree. */
+  .bx-popover__panel {
+    position: absolute;
+    z-index: var(--bx-z-dropdown);
+    inset-block-start: calc(100% + var(--_gap));
+    inset-inline-start: 0;
+    display: none;
+    flex-direction: column;
+    inline-size: max-content;
+    min-inline-size: min(32ch, var(--_max-inline, 100%));
+    max-inline-size: min(var(--_max-inline, 100%), 40ch);
+    max-block-size: var(--_max-block, 24em);
+    translate: var(--_shift, 0) 0;
+    overflow: hidden;
+    border: var(--bx-border-width-thin) solid var(--bx-color-border-default);
+    border-radius: var(--bx-radius-container);
+    background: var(--bx-color-background-surface-raised);
+    color: var(--bx-color-text-primary);
+    box-shadow: var(--bx-elevation-3);
+    opacity: 0;
+    transform: translateY(calc(var(--bx-space-050) * -1));
+    transform-origin: top;
+    transition:
+      opacity var(--bx-motion-duration-fast) var(--bx-motion-easing-exit),
+      transform var(--bx-motion-duration-fast) var(--bx-motion-easing-exit),
+      display var(--bx-motion-duration-fast) allow-discrete;
+  }
+
+  .bx-popover__panel:focus-visible {
+    outline-offset: calc(var(--bx-focus-ring-width) * -1);
+  }
+
+  .bx-popover--center .bx-popover__panel {
+    inset-inline-start: 50%;
+    translate: calc(-50% + var(--_shift, 0px)) 0;
+  }
+
+  .bx-popover--center:dir(rtl) .bx-popover__panel {
+    translate: calc(50% + var(--_shift, 0px)) 0;
+  }
+
+  .bx-popover--end .bx-popover__panel {
+    inset-inline-start: auto;
+    inset-inline-end: 0;
+  }
+
+  /* No room below the trigger: the panel opens above it. */
+  .bx-popover--above .bx-popover__panel {
+    inset-block-start: auto;
+    inset-block-end: calc(100% + var(--_gap));
+    transform: translateY(var(--bx-space-050));
+    transform-origin: bottom;
+  }
+
+  .bx-popover--open .bx-popover__panel {
+    display: flex;
+    opacity: 1;
+    transform: none;
+    transition:
+      opacity var(--bx-motion-duration-fast) var(--bx-motion-easing-enter),
+      transform var(--bx-motion-duration-fast) var(--bx-motion-easing-enter),
+      display var(--bx-motion-duration-fast) allow-discrete;
+  }
+
+  @starting-style {
+    .bx-popover--open .bx-popover__panel {
+      opacity: 0;
+      transform: translateY(calc(var(--bx-space-050) * -1));
+    }
+
+    .bx-popover--above.bx-popover--open .bx-popover__panel {
+      transform: translateY(var(--bx-space-050));
+    }
+  }
+
+  .bx-popover__header {
+    display: flex;
+    flex: none;
+    align-items: flex-start;
+    gap: var(--bx-space-100);
+    padding: var(--bx-space-150) var(--bx-space-100) var(--bx-space-100) var(--bx-space-200);
+  }
+
+  .bx-popover__heading {
+    flex: 1;
+    min-inline-size: 0;
+    padding-block: calc((var(--bx-size-control-sm) - var(--bx-type-title-sm-line-height) * 1em) / 2);
+    color: var(--bx-color-text-primary);
+    font-family: var(--bx-type-title-sm-font-family);
+    font-weight: var(--bx-type-title-sm-font-weight);
+    font-size: var(--bx-type-title-sm-font-size);
+    line-height: var(--bx-type-title-sm-line-height);
+    letter-spacing: var(--bx-type-title-sm-letter-spacing);
+    overflow-wrap: anywhere;
+  }
+
+  .bx-popover__close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    inline-size: var(--bx-size-control-md);
+    block-size: var(--bx-size-control-md);
+    margin-block-start: calc((var(--bx-size-control-sm) - var(--bx-size-control-md)) / 2);
+    padding: 0;
+    border: 0;
+    border-radius: var(--bx-radius-control);
+    background: transparent;
+    color: var(--bx-color-text-secondary);
+    cursor: pointer;
+    transition: background-color var(--bx-motion-duration-fast) var(--bx-motion-easing-standard);
+  }
+
+  .bx-popover__close:hover {
+    background: color-mix(in srgb, currentColor calc(var(--bx-opacity-state-hover) * 100%), transparent);
+    color: var(--bx-color-text-primary);
+  }
+
+  .bx-popover__close:active {
+    background: color-mix(in srgb, currentColor calc(var(--bx-opacity-state-pressed) * 100%), transparent);
+  }
+
+  .bx-popover__close-icon {
+    inline-size: 1.5em;
+    block-size: 1.5em;
+  }
+
+  .bx-popover__body {
+    flex: 1 1 auto;
+    min-block-size: 0;
+    padding: var(--bx-space-200);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    font-family: var(--bx-type-body-md-font-family);
+    font-weight: var(--bx-type-body-md-font-weight);
+    font-size: var(--bx-type-body-md-font-size);
+    line-height: var(--bx-type-body-md-line-height);
+  }
+
+  .bx-popover__header + .bx-popover__body {
+    padding-block-start: var(--bx-space-050);
+  }
+
+  .bx-popover__footer {
+    display: flex;
+    flex: none;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--bx-space-100);
+    padding: var(--bx-space-150) var(--bx-space-200);
+    border-block-start: var(--bx-border-width-thin) solid var(--bx-color-border-default);
+    background: var(--bx-color-background-surface-subtle);
+  }
+
+  .bx-popover__footer[hidden] {
+    display: none;
+  }
+
+  @media (forced-colors: active) {
+    .bx-popover__panel {
+      border: var(--bx-border-width-thin) solid CanvasText;
+    }
+  }
+}

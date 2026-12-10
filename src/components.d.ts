@@ -14,9 +14,11 @@ import { ErrorCalloutEntry } from "./components/callouts/error-callout/error-cal
 import { MenuItem } from "./components/actions/split-button/split-button.types";
 import { ExportFormat } from "./components/actions/export-button/export-button.types";
 import { AppliedFilter } from "./components/inputs/filtering-and-search/filtering-and-search.types";
+import { AffectedService, IncidentUpdate } from "./components/status/incident-communication/incident-communication.types";
 import { KeyValueRow } from "./components/content/key-value-list/key-value-list.types";
 import { LinkListLink } from "./components/content/link-list/link-list.types";
 import { Politeness } from "./components/feedback/live-region-announcer/live-region-announcer.types";
+import { TourStep } from "./components/overlays/onboarding-tour/onboarding-tour.types";
 import { ProcessListStep } from "./components/content/process-list/process-list.types";
 import { RadioOption } from "./components/inputs/radio-group/radio-group";
 import { ReviewCheck } from "./components/inputs/review-decision/review-decision.types";
@@ -32,9 +34,11 @@ export { ErrorCalloutEntry } from "./components/callouts/error-callout/error-cal
 export { MenuItem } from "./components/actions/split-button/split-button.types";
 export { ExportFormat } from "./components/actions/export-button/export-button.types";
 export { AppliedFilter } from "./components/inputs/filtering-and-search/filtering-and-search.types";
+export { AffectedService, IncidentUpdate } from "./components/status/incident-communication/incident-communication.types";
 export { KeyValueRow } from "./components/content/key-value-list/key-value-list.types";
 export { LinkListLink } from "./components/content/link-list/link-list.types";
 export { Politeness } from "./components/feedback/live-region-announcer/live-region-announcer.types";
+export { TourStep } from "./components/overlays/onboarding-tour/onboarding-tour.types";
 export { ProcessListStep } from "./components/content/process-list/process-list.types";
 export { RadioOption } from "./components/inputs/radio-group/radio-group";
 export { ReviewCheck } from "./components/inputs/review-decision/review-decision.types";
@@ -295,6 +299,121 @@ export namespace Components {
           * @default 'outlined'
          */
         "variant": string;
+    }
+    /**
+     * A cell grid is a plot of square cells in rows or columns, such as a map of the slots of a resource. The `rows` and
+     * `columns` attributes set its size, and the element draws every cell. A cell that needs a name, a state, or content is
+     * a `bx-cell-grid-cell` between the tags, placed by `row` and `column` (each counted from 1, and 1 when left out) or by
+     * `number`. The `available` attribute makes the empty cells, or the columns, buttons. Never set a width on the grid:
+     * limit it with a layout primitive.
+     */
+    interface BxCellGrid {
+        /**
+          * Which parts can be chosen: none, cells, or columns.
+          * @default 'none'
+         */
+        "available": string;
+        /**
+          * Draws the grid on the brand surface.
+          * @default false
+         */
+        "brand": boolean;
+        /**
+          * Draws columns in place of rows, and numbers the cells down the columns.
+          * @default false
+         */
+        "byColumn": boolean;
+        /**
+          * The word before the number in the accessible name of a cell.
+          * @default 'Cell'
+         */
+        "cellName": string;
+        /**
+          * The word before the number in the accessible name of a column.
+          * @default 'Column'
+         */
+        "columnName": string;
+        /**
+          * How many columns of cells the grid has.
+          * @default 1
+         */
+        "columns": number;
+        /**
+          * The accessible name of the grid as an image. Used with the small form only.
+          * @default ''
+         */
+        "label": string;
+        /**
+          * Shows the numbers of the columns under the grid.
+          * @default false
+         */
+        "labels": boolean;
+        /**
+          * Fades the grid and turns its cells and columns off.
+          * @default false
+         */
+        "locked": boolean;
+        /**
+          * Draws a small grid that sits in a line of text.
+          * @default false
+         */
+        "mini": boolean;
+        /**
+          * Draws the cells as circles.
+          * @default false
+         */
+        "round": boolean;
+        /**
+          * How many rows of cells the grid has.
+          * @default 1
+         */
+        "rows": number;
+        /**
+          * A message over the dimmed grid, shown while the grid cannot be used.
+          * @default ''
+         */
+        "scrim": string;
+        /**
+          * Puts more space between the cells.
+          * @default false
+         */
+        "spaced": boolean;
+    }
+    /**
+     * One cell of a `bx-cell-grid` that differs from an empty cell. It draws nothing itself: the grid draws it. Place it
+     * with `row` and `column`, or with `number`, counted from 1.
+     */
+    interface BxCellGridCell {
+        /**
+          * The column of the cell, counted from 1.
+         */
+        "column"?: number;
+        /**
+          * Marks the cell as the current one.
+          * @default false
+         */
+        "current": boolean;
+        /**
+          * Marks the cell with a brand border and background.
+          * @default false
+         */
+        "emphasis": boolean;
+        /**
+          * An accessible name that makes the cell an image.
+         */
+        "label"?: string;
+        /**
+          * The place of the cell, counted from 1 along the rows, in place of a row and a column.
+         */
+        "number"?: number;
+        /**
+          * Which of 2 participants owns the cell: 1 or 2.
+         */
+        "participant"?: number;
+        /**
+          * The row of the cell, counted from 1.
+         */
+        "row"?: number;
     }
     /**
      * The remaining characters under a field. It counts the field it names with `for`, or the field it wraps. The limit
@@ -593,6 +712,75 @@ export namespace Components {
         "valueLabel": string;
     }
     /**
+     * A confidence indicator shows how much to trust an estimate, as 3 segments and a word. The `level` attribute is
+     * `high` (3 segments filled), `medium` (2), or `low` (1). The element writes the word, such as "High confidence". The
+     * basis of the estimate is the `detail` attribute.
+     */
+    interface BxConfidenceIndicator {
+        /**
+          * The basis of the estimate.
+          * @default ''
+         */
+        "detail": string;
+        /**
+          * How much to trust the estimate: high, medium, or low.
+          * @default 'medium'
+         */
+        "level": string;
+    }
+    /**
+     * A dialog that asks the user to confirm an action. `confirmDialog(options)` opens one and returns a Promise of true
+     * or false.
+     * @fires bx-confirm - When the user presses the confirm button.
+     * @fires bx-cancel - When the user cancels with the cancel button, Escape, the close button, or the backdrop.
+     * @fires bx-close - When the dialog has closed. Comes from the modal dialog inside.
+     */
+    interface BxConfirmationDialog {
+        /**
+          * The text of the cancel button.
+          * @default 'Cancel'
+         */
+        "cancelLabel": string;
+        /**
+          * Closes the dialog. It counts as a cancel.
+         */
+        "close": () => Promise<void>;
+        /**
+          * The text of the confirm button.
+          * @default 'Confirm'
+         */
+        "confirmLabel": string;
+        /**
+          * The heading of the dialog.
+          * @default ''
+         */
+        "heading": string;
+        /**
+          * The question or the warning the user confirms.
+          * @default ''
+         */
+        "message": string;
+        /**
+          * Whether the dialog is open.
+          * @default false
+         */
+        "open": boolean;
+        /**
+          * Text the user must type before the confirm button turns on. Empty for no typing.
+          * @default ''
+         */
+        "requireText": string;
+        /**
+          * Opens the dialog.
+         */
+        "show": () => Promise<void>;
+        /**
+          * The look of the dialog: default, or warning, which adds a warning icon and a warning confirm button.
+          * @default 'default'
+         */
+        "variant": string;
+    }
+    /**
      * A contact card shows how to reach a team or a role: an email address, a phone number, and the hours when someone
      * answers. All content is set with attributes.
      */
@@ -699,6 +887,27 @@ export namespace Components {
           * @default 'secondary'
          */
         "variant": string;
+    }
+    /**
+     * A count pill shows a number in a small rounded shape beside a heading, a tab, or a navigation item. The number and
+     * the words for what it counts are attributes. The `tone` attribute is `neutral`, `brand`, or `error`.
+     */
+    interface BxCountPill {
+        /**
+          * The number to show, as text.
+          * @default ''
+         */
+        "count": string;
+        /**
+          * The words for what the number counts, read by a screen reader and not shown.
+          * @default ''
+         */
+        "counts": string;
+        /**
+          * The color of the pill: neutral, brand, or error.
+          * @default 'neutral'
+         */
+        "tone": string;
     }
     /**
      * Three fields for a date the user already knows, such as a birth date or a renewal date: month, day, and year.
@@ -1012,6 +1221,69 @@ export namespace Components {
           * @default ''
          */
         "value": string;
+    }
+    /**
+     * A draft marker states that a page, a document, or a slide is not approved. The label and the detail are
+     * attributes. The `variant` attribute is `label` (inline), `banner` (the full width of its container), or `lg`
+     * (larger type for a cover).
+     */
+    interface BxDraftMarker {
+        /**
+          * The version or the date.
+          * @default ''
+         */
+        "detail": string;
+        /**
+          * The word that states the draft, such as "Draft".
+          * @default ''
+         */
+        "label": string;
+        /**
+          * The look of the marker: label (inline), banner (the full width of its container), or lg (larger type for a cover).
+          * @default 'label'
+         */
+        "variant": string;
+    }
+    /**
+     * A side panel that slides in from the start or end edge and blocks the page until it closes. It uses the native
+     * dialog element and `showModal()`.
+     * @fires bx-open - When the drawer has opened and focus has moved inside.
+     * @fires bx-close - When the drawer has closed. `detail.reason` is `escape`, `close-button`, `backdrop`, or `method`.
+     */
+    interface BxDrawer {
+        /**
+          * Closes the drawer. `reason` is `escape`, `close-button`, `backdrop`, or `method`, and is sent with `bx-close`.
+         */
+        "close": (reason?: string) => Promise<void>;
+        /**
+          * The heading of the drawer.
+          * @default ''
+         */
+        "heading": string;
+        /**
+          * Whether the drawer is open.
+          * @default false
+         */
+        "open": boolean;
+        /**
+          * Keeps the drawer open when the user clicks the backdrop.
+          * @default false
+         */
+        "persistent": boolean;
+        /**
+          * The edge the drawer slides in from: start or end.
+          * @default 'end'
+         */
+        "placement": string;
+        /**
+          * Opens the drawer.
+         */
+        "show": () => Promise<void>;
+        /**
+          * The width of the panel: sm, md, or lg.
+          * @default 'md'
+         */
+        "size": string;
     }
     /**
      * An empty state tells the user why a list, table, or page has nothing to show and what to do next. The title is an
@@ -1471,6 +1743,76 @@ export namespace Components {
         "optional": boolean;
     }
     /**
+     * A freshness banner states when the data on a page was last updated, and warns the user when the data is later than
+     * expected. The time, the interval, and the detail are attributes. The action, such as a Refresh now button or a link
+     * to the service status, is the content of the `action` slot. A stale banner has the status role, so it is announced.
+     * A fresh banner is a quiet line.
+     */
+    interface BxFreshnessBanner {
+        /**
+          * The date and time in a form a program can read.
+          * @default ''
+         */
+        "datetime": string;
+        /**
+          * What is late and what the user should do. Shown for the stale banner only.
+          * @default ''
+         */
+        "detail": string;
+        /**
+          * The sentence shown after the date when the data is fresh, such as how often it updates.
+          * @default ''
+         */
+        "interval": string;
+        /**
+          * The date and time as the text to show.
+          * @default ''
+         */
+        "label": string;
+        /**
+          * The sentence shown after the date when the data is late.
+          * @default 'The update is late.'
+         */
+        "late": string;
+        /**
+          * Shows the warning form: the data is later than expected.
+          * @default false
+         */
+        "stale": boolean;
+    }
+    /**
+     * A freshness timestamp states when data was last updated, and shows that the data is stale or that a refresh failed.
+     * The label, the time, the machine-readable time, and the note are attributes. The consumer sets `state` from the age
+     * of the data. The note is drawn for `stale` and `failed` only.
+     */
+    interface BxFreshnessTimestamp {
+        /**
+          * The time in a form a program can read.
+          * @default ''
+         */
+        "datetime": string;
+        /**
+          * The word before the time, such as "Updated".
+          * @default ''
+         */
+        "label": string;
+        /**
+          * The state in words, shown for stale and failed.
+          * @default ''
+         */
+        "note": string;
+        /**
+          * How old the data is: fresh, stale, or failed.
+          * @default 'fresh'
+         */
+        "state": string;
+        /**
+          * The time as the text to show.
+          * @default ''
+         */
+        "time": string;
+    }
+    /**
      * A button that shows only an icon. It needs a `label`: the label is the accessible name and the text of the tooltip
      * that shows on hover and keyboard focus. With `toggle` it keeps an on and off state in `pressed`. With `href` it
      * renders a link that looks like a button.
@@ -1531,6 +1873,89 @@ export namespace Components {
           * @default 'secondary'
          */
         "variant": string;
+    }
+    /**
+     * An image sets a picture in a frame with a fixed aspect ratio, and an optional caption under it. The picture is the
+     * content between the tags: an `img` or an inline `svg`. The alt text belongs to that picture, so the tag has no alt
+     * attribute. An `svg` picture has `role="img"` and an `aria-label`.
+     */
+    interface BxImage {
+        /**
+          * The line under the picture.
+          * @default ''
+         */
+        "caption": string;
+        /**
+          * The corners of the frame: rounded or square.
+          * @default 'rounded'
+         */
+        "corners": string;
+        /**
+          * Draws a border around the frame.
+          * @default false
+         */
+        "framed": boolean;
+        /**
+          * The shape of the frame, as width x height: 16x9, 4x3, 3x2, 1x1, or 21x9.
+          * @default '16x9'
+         */
+        "ratio": string;
+    }
+    /**
+     * Incident communication tells users about an incident from first notice to resolution: what is affected, what they
+     * should do now, and when the next update comes. The title, the eyebrow, the stage word, the action text, and the
+     * next update time are attributes. The `stage` attribute is `Investigating`, `Identified`, `Monitoring`, or
+     * `Resolved`, and the element picks the pill tone. The updates are the `updates` property, an array of
+     * `{ stage, at, datetime, text }` with the newest first. The affected services are the `affected` property, an array
+     * of `{ name, status }` where status is `Operational`, `Degraded`, `Outage`, or `Maintenance`. Links, such as the
+     * link to the service status, go between the tags. The banner that every affected page shows is a separate `alert-banner`.
+     */
+    interface BxIncidentCommunication {
+        /**
+          * What users should do now. Shown only when set.
+          * @default ''
+         */
+        "action": string;
+        /**
+          * The services affected, each with a name and a status.
+          * @default []
+         */
+        "affected": AffectedService[];
+        /**
+          * A short line above the heading that names the category.
+          * @default ''
+         */
+        "eyebrow": string;
+        /**
+          * The text of the heading.
+          * @default ''
+         */
+        "heading": string;
+        /**
+          * The level of the heading, from 1 to 6, that fits the outline of the page.
+          * @default 2
+         */
+        "headingLevel": number;
+        /**
+          * The time of the next update, as the text to show.
+          * @default ''
+         */
+        "nextUpdate": string;
+        /**
+          * The time of the next update in a form a program can read.
+          * @default ''
+         */
+        "nextUpdateDatetime": string;
+        /**
+          * The stage of the incident: Investigating, Identified, Monitoring, or Resolved.
+          * @default ''
+         */
+        "stage": string;
+        /**
+          * The updates, newest first, each with a stage, a time, and a text.
+          * @default []
+         */
+        "updates": IncidentUpdate[];
     }
     /**
      * Inline edit shows one value and lets a user change it where it is shown. The value, the field name, and the row name
@@ -1922,6 +2347,46 @@ export namespace Components {
         "variant": string;
     }
     /**
+     * A window that blocks the page until the user responds. It uses the native dialog element and `showModal()`.
+     * @fires bx-open - When the dialog has opened and focus has moved inside.
+     * @fires bx-close - When the dialog has closed. `detail.reason` is `escape`, `close-button`, `backdrop`, or `method`.
+     */
+    interface BxModalDialog {
+        /**
+          * Makes the dialog an alert that asks for a decision.
+          * @default false
+         */
+        "alert": boolean;
+        /**
+          * Closes the dialog. `reason` is `escape`, `close-button`, `backdrop`, or `method`, and is sent with `bx-close`.
+         */
+        "close": (reason?: string) => Promise<void>;
+        /**
+          * The heading of the dialog.
+          * @default ''
+         */
+        "heading": string;
+        /**
+          * Whether the dialog is open.
+          * @default false
+         */
+        "open": boolean;
+        /**
+          * Keeps the dialog open when the user clicks the backdrop.
+          * @default false
+         */
+        "persistent": boolean;
+        /**
+          * Opens the dialog.
+         */
+        "show": () => Promise<void>;
+        /**
+          * The width of the window: sm, md, or lg.
+          * @default 'md'
+         */
+        "size": string;
+    }
+    /**
      * A combobox that chooses several options. The chosen options show as removable tags inside the field. The list stays
      * open while the user chooses, and each option shows a check box. The control submits one entry for each chosen value
      * under its `name`.
@@ -2167,6 +2632,62 @@ export namespace Components {
         "width"?: string;
     }
     /**
+     * A sequence of tips anchored to elements on the page. Use it rarely: it must be started by the user ("Take a tour"),
+     * or on a first visit with a dismissal that the consumer stores. Each step is
+     * `{ target, heading, body, placement }`. `target` is a CSS selector or an element and is optional: a step without a
+     * target is centered. `placement` is `bottom` (default), `top`, `start`, or `end`.
+     * @fires bx-step-change - When a step is shown. `detail` has `index`, `previousIndex` (-1 for the first step), `count`,
+     * and `step`.
+     * @fires bx-complete - When the user chooses Done on the last step.
+     * @fires bx-skip - When the user ends the tour early. `detail.reason` is `button` or `escape`, and `detail.index` is the
+     * step shown.
+     */
+    interface BxOnboardingTour {
+        /**
+          * Shows the previous step.
+         */
+        "back": () => Promise<void>;
+        /**
+          * Ends the tour without sending an event.
+         */
+        "end": () => Promise<void>;
+        /**
+          * Ends the tour as completed and sends `bx-complete`.
+         */
+        "finish": () => Promise<void>;
+        /**
+          * Shows the step at a position, counted from 0.
+         */
+        "goTo": (index: number) => Promise<void>;
+        /**
+          * The position of the step shown, counted from 0.
+          * @default 0
+         */
+        "index": number;
+        /**
+          * Shows the next step, or finishes the tour on the last step.
+         */
+        "next": () => Promise<void>;
+        /**
+          * Whether the tour is showing.
+          * @default false
+         */
+        "open": boolean;
+        /**
+          * Ends the tour early and sends `bx-skip`. `reason` is `button` or `escape`.
+         */
+        "skip": (reason?: string) => Promise<void>;
+        /**
+          * Starts the tour at a step. The previously focused element gets focus back when the tour ends.
+         */
+        "start": (index?: number) => Promise<void>;
+        /**
+          * The steps to show, as a list.
+          * @default []
+         */
+        "steps": TourStep[];
+    }
+    /**
      * An ordered list shows items in a sequence. The items are the `li` elements between the tags. A nested list is
      * another `bx-ordered-list` with `nested`, placed inside an item.
      */
@@ -2251,6 +2772,53 @@ export namespace Components {
           * @default ''
          */
         "value": string;
+    }
+    /**
+     * A floating panel anchored to a trigger. It holds interactive content, does not trap focus, and closes on Escape, on
+     * a click outside, and when focus leaves. Follows the Dialog (Non-Modal) pattern of the WAI-ARIA Authoring Practices.
+     * @fires bx-open - When the popover has opened and focus has moved inside.
+     * @fires bx-close - When the popover has closed. `detail.reason` is `escape`, `close-button`, `outside`, `focus-out`,
+     * `trigger`, or `method`.
+     */
+    interface BxPopover {
+        /**
+          * Shows a close button in the header.
+          * @default false
+         */
+        "closable": boolean;
+        /**
+          * Closes the popover. `reason` is sent with `bx-close`.
+         */
+        "close": (reason?: string) => Promise<void>;
+        /**
+          * The heading of the panel.
+          * @default ''
+         */
+        "heading": string;
+        /**
+          * The accessible name of the panel when it has no heading.
+          * @default ''
+         */
+        "label": string;
+        /**
+          * Whether the popover is open.
+          * @default false
+         */
+        "open": boolean;
+        /**
+          * Where the panel lines up with the trigger: start, center, or end.
+          * @default 'start'
+         */
+        "placement": string;
+        /**
+          * Opens the popover.
+         */
+        "show": () => Promise<void>;
+        /**
+          * The text of the default trigger button.
+          * @default 'Open'
+         */
+        "triggerLabel": string;
     }
     /**
      * A process list shows the steps of a procedure in order. Each step is a `bx-process-list-step` between the tags, with
@@ -2503,6 +3071,29 @@ export namespace Components {
           * @default 'Summary'
          */
         "summaryHeading": string;
+    }
+    /**
+     * A scroll wrapper lets content that is wider than the page, such as a table or a code sample, scroll sideways inside
+     * its own region, so the page does not scroll sideways. The content is what is between the tags. The region has a
+     * name: the visible `label`, or the `hidden-label` when there is no visible one. Edge shadows show where more content
+     * lies past an edge.
+     */
+    interface BxScrollWrapper {
+        /**
+          * Draws a border and a surface around the scrolling region.
+          * @default false
+         */
+        "framed": boolean;
+        /**
+          * The accessible name of the scrolling region when it has no visible label.
+          * @default ''
+         */
+        "hiddenLabel": string;
+        /**
+          * The accessible name of the item, read by a screen reader.
+          * @default ''
+         */
+        "label": string;
     }
     /**
      * A single-line field for a search query, with a search icon and a button that clears the text. Enter runs the search.
@@ -2984,6 +3575,27 @@ export namespace Components {
           * @default 'outlined'
          */
         "variant": string;
+    }
+    /**
+     * A status dot places a small colored circle before a word that states a state. The state word and the detail are
+     * attributes. The `tone` attribute sets the dot color: `neutral`, `success`, `warning`, `error`, or `info`.
+     */
+    interface BxStatusDot {
+        /**
+          * The cause or the time.
+          * @default ''
+         */
+        "detail": string;
+        /**
+          * The state word.
+          * @default ''
+         */
+        "label": string;
+        /**
+          * The color of the dot: neutral, success, warning, error, or info.
+          * @default 'neutral'
+         */
+        "tone": string;
     }
     /**
      * The current state of one service or item as a glyph and a word. A change after the first render is announced
@@ -3494,6 +4106,52 @@ export namespace Components {
     interface BxToastRegion {
     }
     /**
+     * A short text that appears when a trigger is hovered or focused. Put the trigger in the default slot. The text is
+     * plain text and never holds a link or a button. Follows the Tooltip pattern of the WAI-ARIA Authoring Practices.
+     * The text is added to the trigger as `aria-description`, so a screen reader announces it after the trigger's name.
+     * Set `decorative` when the text repeats the trigger's accessible name.
+     */
+    interface BxTooltip {
+        /**
+          * Leaves out the description link, for a trigger that has its own name.
+          * @default false
+         */
+        "decorative": boolean;
+        /**
+          * How long the pointer or focus must stay, in milliseconds, before the bubble opens.
+          * @default 500
+         */
+        "delay": number;
+        /**
+          * Stops the bubble from opening.
+          * @default false
+         */
+        "disabled": boolean;
+        /**
+          * Closes the bubble.
+         */
+        "hide": () => Promise<void>;
+        /**
+          * Whether the bubble is shown.
+          * @default false
+         */
+        "open": boolean;
+        /**
+          * Where the bubble opens: bottom, or top. The bubble flips when there is no room.
+          * @default 'bottom'
+         */
+        "placement": string;
+        /**
+          * Opens the bubble now, without the delay.
+         */
+        "show": () => Promise<void>;
+        /**
+          * The text in the bubble.
+          * @default ''
+         */
+        "text": string;
+    }
+    /**
      * An unordered list shows items that have no sequence. The items are the `li` elements between the tags. A nested list is
      * another `bx-unordered-list` with `nested`, placed inside an item.
      */
@@ -3508,6 +4166,44 @@ export namespace Components {
           * @default 'default'
          */
         "variant": string;
+    }
+    /**
+     * A video embed shows a video in a 16 by 9 frame, with its title, a short description, and a link to the transcript
+     * under it. The tag loads no video. Without a player, the frame shows a poster with a play mark and the duration.
+     * Put an `iframe` or a `video` element between the tags to fill the frame with the player. The player needs its own
+     * `title`, because it is a frame.
+     */
+    interface BxVideoEmbed {
+        /**
+          * A short description of the video.
+          * @default ''
+         */
+        "description": string;
+        /**
+          * The length of the video, as the text to show on the poster.
+          * @default ''
+         */
+        "duration": string;
+        /**
+          * The title of the video.
+          * @default ''
+         */
+        "heading": string;
+        /**
+          * The level of the heading, from 1 to 6, that fits the outline of the page.
+          * @default 3
+         */
+        "headingLevel": number;
+        /**
+          * The text of the link to the transcript. The link is drawn only when this is set.
+          * @default ''
+         */
+        "transcript": string;
+        /**
+          * The address of the link to the transcript.
+          * @default '#'
+         */
+        "transcriptHref": string;
     }
     /**
      * A warning callout tells the reader about a risk or a required action. The title is an attribute. The message is the content between the tags.
@@ -3590,6 +4286,29 @@ declare global {
         new (): HTMLBxCardElement;
     };
     /**
+     * A cell grid is a plot of square cells in rows or columns, such as a map of the slots of a resource. The `rows` and
+     * `columns` attributes set its size, and the element draws every cell. A cell that needs a name, a state, or content is
+     * a `bx-cell-grid-cell` between the tags, placed by `row` and `column` (each counted from 1, and 1 when left out) or by
+     * `number`. The `available` attribute makes the empty cells, or the columns, buttons. Never set a width on the grid:
+     * limit it with a layout primitive.
+     */
+    interface HTMLBxCellGridElement extends Components.BxCellGrid, HTMLStencilElement {
+    }
+    var HTMLBxCellGridElement: {
+        prototype: HTMLBxCellGridElement;
+        new (): HTMLBxCellGridElement;
+    };
+    /**
+     * One cell of a `bx-cell-grid` that differs from an empty cell. It draws nothing itself: the grid draws it. Place it
+     * with `row` and `column`, or with `number`, counted from 1.
+     */
+    interface HTMLBxCellGridCellElement extends Components.BxCellGridCell, HTMLStencilElement {
+    }
+    var HTMLBxCellGridCellElement: {
+        prototype: HTMLBxCellGridCellElement;
+        new (): HTMLBxCellGridCellElement;
+    };
+    /**
      * The remaining characters under a field. It counts the field it names with `for`, or the field it wraps. The limit
      * is the `limit` attribute, or else the `maxlength` of the field.
      */
@@ -3654,6 +4373,30 @@ declare global {
         new (): HTMLBxComboboxElement;
     };
     /**
+     * A confidence indicator shows how much to trust an estimate, as 3 segments and a word. The `level` attribute is
+     * `high` (3 segments filled), `medium` (2), or `low` (1). The element writes the word, such as "High confidence". The
+     * basis of the estimate is the `detail` attribute.
+     */
+    interface HTMLBxConfidenceIndicatorElement extends Components.BxConfidenceIndicator, HTMLStencilElement {
+    }
+    var HTMLBxConfidenceIndicatorElement: {
+        prototype: HTMLBxConfidenceIndicatorElement;
+        new (): HTMLBxConfidenceIndicatorElement;
+    };
+    /**
+     * A dialog that asks the user to confirm an action. `confirmDialog(options)` opens one and returns a Promise of true
+     * or false.
+     * @fires bx-confirm - When the user presses the confirm button.
+     * @fires bx-cancel - When the user cancels with the cancel button, Escape, the close button, or the backdrop.
+     * @fires bx-close - When the dialog has closed. Comes from the modal dialog inside.
+     */
+    interface HTMLBxConfirmationDialogElement extends Components.BxConfirmationDialog, HTMLStencilElement {
+    }
+    var HTMLBxConfirmationDialogElement: {
+        prototype: HTMLBxConfirmationDialogElement;
+        new (): HTMLBxConfirmationDialogElement;
+    };
+    /**
      * A contact card shows how to reach a team or a role: an email address, a phone number, and the hours when someone
      * answers. All content is set with attributes.
      */
@@ -3674,6 +4417,16 @@ declare global {
     var HTMLBxCopyToClipboardElement: {
         prototype: HTMLBxCopyToClipboardElement;
         new (): HTMLBxCopyToClipboardElement;
+    };
+    /**
+     * A count pill shows a number in a small rounded shape beside a heading, a tab, or a navigation item. The number and
+     * the words for what it counts are attributes. The `tone` attribute is `neutral`, `brand`, or `error`.
+     */
+    interface HTMLBxCountPillElement extends Components.BxCountPill, HTMLStencilElement {
+    }
+    var HTMLBxCountPillElement: {
+        prototype: HTMLBxCountPillElement;
+        new (): HTMLBxCountPillElement;
     };
     /**
      * Three fields for a date the user already knows, such as a birth date or a renewal date: month, day, and year.
@@ -3714,6 +4467,29 @@ declare global {
     var HTMLBxDateRangePickerElement: {
         prototype: HTMLBxDateRangePickerElement;
         new (): HTMLBxDateRangePickerElement;
+    };
+    /**
+     * A draft marker states that a page, a document, or a slide is not approved. The label and the detail are
+     * attributes. The `variant` attribute is `label` (inline), `banner` (the full width of its container), or `lg`
+     * (larger type for a cover).
+     */
+    interface HTMLBxDraftMarkerElement extends Components.BxDraftMarker, HTMLStencilElement {
+    }
+    var HTMLBxDraftMarkerElement: {
+        prototype: HTMLBxDraftMarkerElement;
+        new (): HTMLBxDraftMarkerElement;
+    };
+    /**
+     * A side panel that slides in from the start or end edge and blocks the page until it closes. It uses the native
+     * dialog element and `showModal()`.
+     * @fires bx-open - When the drawer has opened and focus has moved inside.
+     * @fires bx-close - When the drawer has closed. `detail.reason` is `escape`, `close-button`, `backdrop`, or `method`.
+     */
+    interface HTMLBxDrawerElement extends Components.BxDrawer, HTMLStencilElement {
+    }
+    var HTMLBxDrawerElement: {
+        prototype: HTMLBxDrawerElement;
+        new (): HTMLBxDrawerElement;
     };
     /**
      * An empty state tells the user why a list, table, or page has nothing to show and what to do next. The title is an
@@ -3887,6 +4663,29 @@ declare global {
         new (): HTMLBxFormFieldElement;
     };
     /**
+     * A freshness banner states when the data on a page was last updated, and warns the user when the data is later than
+     * expected. The time, the interval, and the detail are attributes. The action, such as a Refresh now button or a link
+     * to the service status, is the content of the `action` slot. A stale banner has the status role, so it is announced.
+     * A fresh banner is a quiet line.
+     */
+    interface HTMLBxFreshnessBannerElement extends Components.BxFreshnessBanner, HTMLStencilElement {
+    }
+    var HTMLBxFreshnessBannerElement: {
+        prototype: HTMLBxFreshnessBannerElement;
+        new (): HTMLBxFreshnessBannerElement;
+    };
+    /**
+     * A freshness timestamp states when data was last updated, and shows that the data is stale or that a refresh failed.
+     * The label, the time, the machine-readable time, and the note are attributes. The consumer sets `state` from the age
+     * of the data. The note is drawn for `stale` and `failed` only.
+     */
+    interface HTMLBxFreshnessTimestampElement extends Components.BxFreshnessTimestamp, HTMLStencilElement {
+    }
+    var HTMLBxFreshnessTimestampElement: {
+        prototype: HTMLBxFreshnessTimestampElement;
+        new (): HTMLBxFreshnessTimestampElement;
+    };
+    /**
      * A button that shows only an icon. It needs a `label`: the label is the accessible name and the text of the tooltip
      * that shows on hover and keyboard focus. With `toggle` it keeps an on and off state in `pressed`. With `href` it
      * renders a link that looks like a button.
@@ -3898,6 +4697,32 @@ declare global {
     var HTMLBxIconButtonElement: {
         prototype: HTMLBxIconButtonElement;
         new (): HTMLBxIconButtonElement;
+    };
+    /**
+     * An image sets a picture in a frame with a fixed aspect ratio, and an optional caption under it. The picture is the
+     * content between the tags: an `img` or an inline `svg`. The alt text belongs to that picture, so the tag has no alt
+     * attribute. An `svg` picture has `role="img"` and an `aria-label`.
+     */
+    interface HTMLBxImageElement extends Components.BxImage, HTMLStencilElement {
+    }
+    var HTMLBxImageElement: {
+        prototype: HTMLBxImageElement;
+        new (): HTMLBxImageElement;
+    };
+    /**
+     * Incident communication tells users about an incident from first notice to resolution: what is affected, what they
+     * should do now, and when the next update comes. The title, the eyebrow, the stage word, the action text, and the
+     * next update time are attributes. The `stage` attribute is `Investigating`, `Identified`, `Monitoring`, or
+     * `Resolved`, and the element picks the pill tone. The updates are the `updates` property, an array of
+     * `{ stage, at, datetime, text }` with the newest first. The affected services are the `affected` property, an array
+     * of `{ name, status }` where status is `Operational`, `Degraded`, `Outage`, or `Maintenance`. Links, such as the
+     * link to the service status, go between the tags. The banner that every affected page shows is a separate `alert-banner`.
+     */
+    interface HTMLBxIncidentCommunicationElement extends Components.BxIncidentCommunication, HTMLStencilElement {
+    }
+    var HTMLBxIncidentCommunicationElement: {
+        prototype: HTMLBxIncidentCommunicationElement;
+        new (): HTMLBxIncidentCommunicationElement;
     };
     /**
      * Inline edit shows one value and lets a user change it where it is shown. The value, the field name, and the row name
@@ -4041,6 +4866,17 @@ declare global {
         new (): HTMLBxMetricCardElement;
     };
     /**
+     * A window that blocks the page until the user responds. It uses the native dialog element and `showModal()`.
+     * @fires bx-open - When the dialog has opened and focus has moved inside.
+     * @fires bx-close - When the dialog has closed. `detail.reason` is `escape`, `close-button`, `backdrop`, or `method`.
+     */
+    interface HTMLBxModalDialogElement extends Components.BxModalDialog, HTMLStencilElement {
+    }
+    var HTMLBxModalDialogElement: {
+        prototype: HTMLBxModalDialogElement;
+        new (): HTMLBxModalDialogElement;
+    };
+    /**
      * A combobox that chooses several options. The chosen options show as removable tags inside the field. The list stays
      * open while the user chooses, and each option shows a check box. The control submits one entry for each chosen value
      * under its `name`.
@@ -4080,6 +4916,23 @@ declare global {
         new (): HTMLBxNumberInputElement;
     };
     /**
+     * A sequence of tips anchored to elements on the page. Use it rarely: it must be started by the user ("Take a tour"),
+     * or on a first visit with a dismissal that the consumer stores. Each step is
+     * `{ target, heading, body, placement }`. `target` is a CSS selector or an element and is optional: a step without a
+     * target is centered. `placement` is `bottom` (default), `top`, `start`, or `end`.
+     * @fires bx-step-change - When a step is shown. `detail` has `index`, `previousIndex` (-1 for the first step), `count`,
+     * and `step`.
+     * @fires bx-complete - When the user chooses Done on the last step.
+     * @fires bx-skip - When the user ends the tour early. `detail.reason` is `button` or `escape`, and `detail.index` is the
+     * step shown.
+     */
+    interface HTMLBxOnboardingTourElement extends Components.BxOnboardingTour, HTMLStencilElement {
+    }
+    var HTMLBxOnboardingTourElement: {
+        prototype: HTMLBxOnboardingTourElement;
+        new (): HTMLBxOnboardingTourElement;
+    };
+    /**
      * An ordered list shows items in a sequence. The items are the `li` elements between the tags. A nested list is
      * another `bx-ordered-list` with `nested`, placed inside an item.
      */
@@ -4099,6 +4952,19 @@ declare global {
     var HTMLBxPasswordInputElement: {
         prototype: HTMLBxPasswordInputElement;
         new (): HTMLBxPasswordInputElement;
+    };
+    /**
+     * A floating panel anchored to a trigger. It holds interactive content, does not trap focus, and closes on Escape, on
+     * a click outside, and when focus leaves. Follows the Dialog (Non-Modal) pattern of the WAI-ARIA Authoring Practices.
+     * @fires bx-open - When the popover has opened and focus has moved inside.
+     * @fires bx-close - When the popover has closed. `detail.reason` is `escape`, `close-button`, `outside`, `focus-out`,
+     * `trigger`, or `method`.
+     */
+    interface HTMLBxPopoverElement extends Components.BxPopover, HTMLStencilElement {
+    }
+    var HTMLBxPopoverElement: {
+        prototype: HTMLBxPopoverElement;
+        new (): HTMLBxPopoverElement;
     };
     /**
      * A process list shows the steps of a procedure in order. Each step is a `bx-process-list-step` between the tags, with
@@ -4175,6 +5041,18 @@ declare global {
     var HTMLBxReviewDecisionElement: {
         prototype: HTMLBxReviewDecisionElement;
         new (): HTMLBxReviewDecisionElement;
+    };
+    /**
+     * A scroll wrapper lets content that is wider than the page, such as a table or a code sample, scroll sideways inside
+     * its own region, so the page does not scroll sideways. The content is what is between the tags. The region has a
+     * name: the visible `label`, or the `hidden-label` when there is no visible one. Edge shadows show where more content
+     * lies past an edge.
+     */
+    interface HTMLBxScrollWrapperElement extends Components.BxScrollWrapper, HTMLStencilElement {
+    }
+    var HTMLBxScrollWrapperElement: {
+        prototype: HTMLBxScrollWrapperElement;
+        new (): HTMLBxScrollWrapperElement;
     };
     /**
      * A single-line field for a search query, with a search icon and a button that clears the text. Enter runs the search.
@@ -4295,6 +5173,16 @@ declare global {
         new (): HTMLBxStatusCardElement;
     };
     /**
+     * A status dot places a small colored circle before a word that states a state. The state word and the detail are
+     * attributes. The `tone` attribute sets the dot color: `neutral`, `success`, `warning`, `error`, or `info`.
+     */
+    interface HTMLBxStatusDotElement extends Components.BxStatusDot, HTMLStencilElement {
+    }
+    var HTMLBxStatusDotElement: {
+        prototype: HTMLBxStatusDotElement;
+        new (): HTMLBxStatusDotElement;
+    };
+    /**
      * The current state of one service or item as a glyph and a word. A change after the first render is announced
      * politely and pulses the glyph once.
      */
@@ -4391,6 +5279,18 @@ declare global {
         new (): HTMLBxToastRegionElement;
     };
     /**
+     * A short text that appears when a trigger is hovered or focused. Put the trigger in the default slot. The text is
+     * plain text and never holds a link or a button. Follows the Tooltip pattern of the WAI-ARIA Authoring Practices.
+     * The text is added to the trigger as `aria-description`, so a screen reader announces it after the trigger's name.
+     * Set `decorative` when the text repeats the trigger's accessible name.
+     */
+    interface HTMLBxTooltipElement extends Components.BxTooltip, HTMLStencilElement {
+    }
+    var HTMLBxTooltipElement: {
+        prototype: HTMLBxTooltipElement;
+        new (): HTMLBxTooltipElement;
+    };
+    /**
      * An unordered list shows items that have no sequence. The items are the `li` elements between the tags. A nested list is
      * another `bx-unordered-list` with `nested`, placed inside an item.
      */
@@ -4399,6 +5299,18 @@ declare global {
     var HTMLBxUnorderedListElement: {
         prototype: HTMLBxUnorderedListElement;
         new (): HTMLBxUnorderedListElement;
+    };
+    /**
+     * A video embed shows a video in a 16 by 9 frame, with its title, a short description, and a link to the transcript
+     * under it. The tag loads no video. Without a player, the frame shows a poster with a play mark and the duration.
+     * Put an `iframe` or a `video` element between the tags to fill the frame with the player. The player needs its own
+     * `title`, because it is a frame.
+     */
+    interface HTMLBxVideoEmbedElement extends Components.BxVideoEmbed, HTMLStencilElement {
+    }
+    var HTMLBxVideoEmbedElement: {
+        prototype: HTMLBxVideoEmbedElement;
+        new (): HTMLBxVideoEmbedElement;
     };
     /**
      * A warning callout tells the reader about a risk or a required action. The title is an attribute. The message is the content between the tags.
@@ -4416,16 +5328,23 @@ declare global {
         "bx-calendar": HTMLBxCalendarElement;
         "bx-callout": HTMLBxCalloutElement;
         "bx-card": HTMLBxCardElement;
+        "bx-cell-grid": HTMLBxCellGridElement;
+        "bx-cell-grid-cell": HTMLBxCellGridCellElement;
         "bx-character-count": HTMLBxCharacterCountElement;
         "bx-checkbox": HTMLBxCheckboxElement;
         "bx-checkbox-group": HTMLBxCheckboxGroupElement;
         "bx-code-block": HTMLBxCodeBlockElement;
         "bx-combobox": HTMLBxComboboxElement;
+        "bx-confidence-indicator": HTMLBxConfidenceIndicatorElement;
+        "bx-confirmation-dialog": HTMLBxConfirmationDialogElement;
         "bx-contact-card": HTMLBxContactCardElement;
         "bx-copy-to-clipboard": HTMLBxCopyToClipboardElement;
+        "bx-count-pill": HTMLBxCountPillElement;
         "bx-date-input": HTMLBxDateInputElement;
         "bx-date-picker": HTMLBxDatePickerElement;
         "bx-date-range-picker": HTMLBxDateRangePickerElement;
+        "bx-draft-marker": HTMLBxDraftMarkerElement;
+        "bx-drawer": HTMLBxDrawerElement;
         "bx-empty-state": HTMLBxEmptyStateElement;
         "bx-error-callout": HTMLBxErrorCalloutElement;
         "bx-error-state": HTMLBxErrorStateElement;
@@ -4440,7 +5359,11 @@ declare global {
         "bx-footnote-item": HTMLBxFootnoteItemElement;
         "bx-footnote-ref": HTMLBxFootnoteRefElement;
         "bx-form-field": HTMLBxFormFieldElement;
+        "bx-freshness-banner": HTMLBxFreshnessBannerElement;
+        "bx-freshness-timestamp": HTMLBxFreshnessTimestampElement;
         "bx-icon-button": HTMLBxIconButtonElement;
+        "bx-image": HTMLBxImageElement;
+        "bx-incident-communication": HTMLBxIncidentCommunicationElement;
         "bx-inline-edit": HTMLBxInlineEditElement;
         "bx-inline-message": HTMLBxInlineMessageElement;
         "bx-inline-validation-message": HTMLBxInlineValidationMessageElement;
@@ -4454,11 +5377,14 @@ declare global {
         "bx-live-region-announcer": HTMLBxLiveRegionAnnouncerElement;
         "bx-loading-state": HTMLBxLoadingStateElement;
         "bx-metric-card": HTMLBxMetricCardElement;
+        "bx-modal-dialog": HTMLBxModalDialogElement;
         "bx-multiselect": HTMLBxMultiselectElement;
         "bx-no-results-state": HTMLBxNoResultsStateElement;
         "bx-number-input": HTMLBxNumberInputElement;
+        "bx-onboarding-tour": HTMLBxOnboardingTourElement;
         "bx-ordered-list": HTMLBxOrderedListElement;
         "bx-password-input": HTMLBxPasswordInputElement;
+        "bx-popover": HTMLBxPopoverElement;
         "bx-process-list": HTMLBxProcessListElement;
         "bx-process-list-step": HTMLBxProcessListStepElement;
         "bx-progress-bar": HTMLBxProgressBarElement;
@@ -4466,6 +5392,7 @@ declare global {
         "bx-radio-group": HTMLBxRadioGroupElement;
         "bx-restricted-access-notice": HTMLBxRestrictedAccessNoticeElement;
         "bx-review-decision": HTMLBxReviewDecisionElement;
+        "bx-scroll-wrapper": HTMLBxScrollWrapperElement;
         "bx-search-input": HTMLBxSearchInputElement;
         "bx-segmented-control": HTMLBxSegmentedControlElement;
         "bx-segmented-control-option": HTMLBxSegmentedControlOptionElement;
@@ -4476,6 +5403,7 @@ declare global {
         "bx-spinner": HTMLBxSpinnerElement;
         "bx-split-button": HTMLBxSplitButtonElement;
         "bx-status-card": HTMLBxStatusCardElement;
+        "bx-status-dot": HTMLBxStatusDotElement;
         "bx-status-indicator": HTMLBxStatusIndicatorElement;
         "bx-success-callout": HTMLBxSuccessCalloutElement;
         "bx-summary-card": HTMLBxSummaryCardElement;
@@ -4485,7 +5413,9 @@ declare global {
         "bx-time-picker": HTMLBxTimePickerElement;
         "bx-toast": HTMLBxToastElement;
         "bx-toast-region": HTMLBxToastRegionElement;
+        "bx-tooltip": HTMLBxTooltipElement;
         "bx-unordered-list": HTMLBxUnorderedListElement;
+        "bx-video-embed": HTMLBxVideoEmbedElement;
         "bx-warning-callout": HTMLBxWarningCalloutElement;
     }
 }
@@ -4735,6 +5665,121 @@ declare namespace LocalJSX {
           * @default 'outlined'
          */
         "variant"?: string;
+    }
+    /**
+     * A cell grid is a plot of square cells in rows or columns, such as a map of the slots of a resource. The `rows` and
+     * `columns` attributes set its size, and the element draws every cell. A cell that needs a name, a state, or content is
+     * a `bx-cell-grid-cell` between the tags, placed by `row` and `column` (each counted from 1, and 1 when left out) or by
+     * `number`. The `available` attribute makes the empty cells, or the columns, buttons. Never set a width on the grid:
+     * limit it with a layout primitive.
+     */
+    interface BxCellGrid {
+        /**
+          * Which parts can be chosen: none, cells, or columns.
+          * @default 'none'
+         */
+        "available"?: string;
+        /**
+          * Draws the grid on the brand surface.
+          * @default false
+         */
+        "brand"?: boolean;
+        /**
+          * Draws columns in place of rows, and numbers the cells down the columns.
+          * @default false
+         */
+        "byColumn"?: boolean;
+        /**
+          * The word before the number in the accessible name of a cell.
+          * @default 'Cell'
+         */
+        "cellName"?: string;
+        /**
+          * The word before the number in the accessible name of a column.
+          * @default 'Column'
+         */
+        "columnName"?: string;
+        /**
+          * How many columns of cells the grid has.
+          * @default 1
+         */
+        "columns"?: number;
+        /**
+          * The accessible name of the grid as an image. Used with the small form only.
+          * @default ''
+         */
+        "label"?: string;
+        /**
+          * Shows the numbers of the columns under the grid.
+          * @default false
+         */
+        "labels"?: boolean;
+        /**
+          * Fades the grid and turns its cells and columns off.
+          * @default false
+         */
+        "locked"?: boolean;
+        /**
+          * Draws a small grid that sits in a line of text.
+          * @default false
+         */
+        "mini"?: boolean;
+        /**
+          * Draws the cells as circles.
+          * @default false
+         */
+        "round"?: boolean;
+        /**
+          * How many rows of cells the grid has.
+          * @default 1
+         */
+        "rows"?: number;
+        /**
+          * A message over the dimmed grid, shown while the grid cannot be used.
+          * @default ''
+         */
+        "scrim"?: string;
+        /**
+          * Puts more space between the cells.
+          * @default false
+         */
+        "spaced"?: boolean;
+    }
+    /**
+     * One cell of a `bx-cell-grid` that differs from an empty cell. It draws nothing itself: the grid draws it. Place it
+     * with `row` and `column`, or with `number`, counted from 1.
+     */
+    interface BxCellGridCell {
+        /**
+          * The column of the cell, counted from 1.
+         */
+        "column"?: number;
+        /**
+          * Marks the cell as the current one.
+          * @default false
+         */
+        "current"?: boolean;
+        /**
+          * Marks the cell with a brand border and background.
+          * @default false
+         */
+        "emphasis"?: boolean;
+        /**
+          * An accessible name that makes the cell an image.
+         */
+        "label"?: string;
+        /**
+          * The place of the cell, counted from 1 along the rows, in place of a row and a column.
+         */
+        "number"?: number;
+        /**
+          * Which of 2 participants owns the cell: 1 or 2.
+         */
+        "participant"?: number;
+        /**
+          * The row of the cell, counted from 1.
+         */
+        "row"?: number;
     }
     /**
      * The remaining characters under a field. It counts the field it names with `for`, or the field it wraps. The limit
@@ -5041,6 +6086,67 @@ declare namespace LocalJSX {
         "valueLabel"?: string;
     }
     /**
+     * A confidence indicator shows how much to trust an estimate, as 3 segments and a word. The `level` attribute is
+     * `high` (3 segments filled), `medium` (2), or `low` (1). The element writes the word, such as "High confidence". The
+     * basis of the estimate is the `detail` attribute.
+     */
+    interface BxConfidenceIndicator {
+        /**
+          * The basis of the estimate.
+          * @default ''
+         */
+        "detail"?: string;
+        /**
+          * How much to trust the estimate: high, medium, or low.
+          * @default 'medium'
+         */
+        "level"?: string;
+    }
+    /**
+     * A dialog that asks the user to confirm an action. `confirmDialog(options)` opens one and returns a Promise of true
+     * or false.
+     * @fires bx-confirm - When the user presses the confirm button.
+     * @fires bx-cancel - When the user cancels with the cancel button, Escape, the close button, or the backdrop.
+     * @fires bx-close - When the dialog has closed. Comes from the modal dialog inside.
+     */
+    interface BxConfirmationDialog {
+        /**
+          * The text of the cancel button.
+          * @default 'Cancel'
+         */
+        "cancelLabel"?: string;
+        /**
+          * The text of the confirm button.
+          * @default 'Confirm'
+         */
+        "confirmLabel"?: string;
+        /**
+          * The heading of the dialog.
+          * @default ''
+         */
+        "heading"?: string;
+        /**
+          * The question or the warning the user confirms.
+          * @default ''
+         */
+        "message"?: string;
+        /**
+          * Whether the dialog is open.
+          * @default false
+         */
+        "open"?: boolean;
+        /**
+          * Text the user must type before the confirm button turns on. Empty for no typing.
+          * @default ''
+         */
+        "requireText"?: string;
+        /**
+          * The look of the dialog: default, or warning, which adds a warning icon and a warning confirm button.
+          * @default 'default'
+         */
+        "variant"?: string;
+    }
+    /**
      * A contact card shows how to reach a team or a role: an email address, a phone number, and the hours when someone
      * answers. All content is set with attributes.
      */
@@ -5143,6 +6249,27 @@ declare namespace LocalJSX {
           * @default 'secondary'
          */
         "variant"?: string;
+    }
+    /**
+     * A count pill shows a number in a small rounded shape beside a heading, a tab, or a navigation item. The number and
+     * the words for what it counts are attributes. The `tone` attribute is `neutral`, `brand`, or `error`.
+     */
+    interface BxCountPill {
+        /**
+          * The number to show, as text.
+          * @default ''
+         */
+        "count"?: string;
+        /**
+          * The words for what the number counts, read by a screen reader and not shown.
+          * @default ''
+         */
+        "counts"?: string;
+        /**
+          * The color of the pill: neutral, brand, or error.
+          * @default 'neutral'
+         */
+        "tone"?: string;
     }
     /**
      * Three fields for a date the user already knows, such as a birth date or a renewal date: month, day, and year.
@@ -5448,6 +6575,61 @@ declare namespace LocalJSX {
           * @default ''
          */
         "value"?: string;
+    }
+    /**
+     * A draft marker states that a page, a document, or a slide is not approved. The label and the detail are
+     * attributes. The `variant` attribute is `label` (inline), `banner` (the full width of its container), or `lg`
+     * (larger type for a cover).
+     */
+    interface BxDraftMarker {
+        /**
+          * The version or the date.
+          * @default ''
+         */
+        "detail"?: string;
+        /**
+          * The word that states the draft, such as "Draft".
+          * @default ''
+         */
+        "label"?: string;
+        /**
+          * The look of the marker: label (inline), banner (the full width of its container), or lg (larger type for a cover).
+          * @default 'label'
+         */
+        "variant"?: string;
+    }
+    /**
+     * A side panel that slides in from the start or end edge and blocks the page until it closes. It uses the native
+     * dialog element and `showModal()`.
+     * @fires bx-open - When the drawer has opened and focus has moved inside.
+     * @fires bx-close - When the drawer has closed. `detail.reason` is `escape`, `close-button`, `backdrop`, or `method`.
+     */
+    interface BxDrawer {
+        /**
+          * The heading of the drawer.
+          * @default ''
+         */
+        "heading"?: string;
+        /**
+          * Whether the drawer is open.
+          * @default false
+         */
+        "open"?: boolean;
+        /**
+          * Keeps the drawer open when the user clicks the backdrop.
+          * @default false
+         */
+        "persistent"?: boolean;
+        /**
+          * The edge the drawer slides in from: start or end.
+          * @default 'end'
+         */
+        "placement"?: string;
+        /**
+          * The width of the panel: sm, md, or lg.
+          * @default 'md'
+         */
+        "size"?: string;
     }
     /**
      * An empty state tells the user why a list, table, or page has nothing to show and what to do next. The title is an
@@ -5902,6 +7084,76 @@ declare namespace LocalJSX {
         "optional"?: boolean;
     }
     /**
+     * A freshness banner states when the data on a page was last updated, and warns the user when the data is later than
+     * expected. The time, the interval, and the detail are attributes. The action, such as a Refresh now button or a link
+     * to the service status, is the content of the `action` slot. A stale banner has the status role, so it is announced.
+     * A fresh banner is a quiet line.
+     */
+    interface BxFreshnessBanner {
+        /**
+          * The date and time in a form a program can read.
+          * @default ''
+         */
+        "datetime"?: string;
+        /**
+          * What is late and what the user should do. Shown for the stale banner only.
+          * @default ''
+         */
+        "detail"?: string;
+        /**
+          * The sentence shown after the date when the data is fresh, such as how often it updates.
+          * @default ''
+         */
+        "interval"?: string;
+        /**
+          * The date and time as the text to show.
+          * @default ''
+         */
+        "label"?: string;
+        /**
+          * The sentence shown after the date when the data is late.
+          * @default 'The update is late.'
+         */
+        "late"?: string;
+        /**
+          * Shows the warning form: the data is later than expected.
+          * @default false
+         */
+        "stale"?: boolean;
+    }
+    /**
+     * A freshness timestamp states when data was last updated, and shows that the data is stale or that a refresh failed.
+     * The label, the time, the machine-readable time, and the note are attributes. The consumer sets `state` from the age
+     * of the data. The note is drawn for `stale` and `failed` only.
+     */
+    interface BxFreshnessTimestamp {
+        /**
+          * The time in a form a program can read.
+          * @default ''
+         */
+        "datetime"?: string;
+        /**
+          * The word before the time, such as "Updated".
+          * @default ''
+         */
+        "label"?: string;
+        /**
+          * The state in words, shown for stale and failed.
+          * @default ''
+         */
+        "note"?: string;
+        /**
+          * How old the data is: fresh, stale, or failed.
+          * @default 'fresh'
+         */
+        "state"?: string;
+        /**
+          * The time as the text to show.
+          * @default ''
+         */
+        "time"?: string;
+    }
+    /**
      * A button that shows only an icon. It needs a `label`: the label is the accessible name and the text of the tooltip
      * that shows on hover and keyboard focus. With `toggle` it keeps an on and off state in `pressed`. With `href` it
      * renders a link that looks like a button.
@@ -5962,6 +7214,89 @@ declare namespace LocalJSX {
           * @default 'secondary'
          */
         "variant"?: string;
+    }
+    /**
+     * An image sets a picture in a frame with a fixed aspect ratio, and an optional caption under it. The picture is the
+     * content between the tags: an `img` or an inline `svg`. The alt text belongs to that picture, so the tag has no alt
+     * attribute. An `svg` picture has `role="img"` and an `aria-label`.
+     */
+    interface BxImage {
+        /**
+          * The line under the picture.
+          * @default ''
+         */
+        "caption"?: string;
+        /**
+          * The corners of the frame: rounded or square.
+          * @default 'rounded'
+         */
+        "corners"?: string;
+        /**
+          * Draws a border around the frame.
+          * @default false
+         */
+        "framed"?: boolean;
+        /**
+          * The shape of the frame, as width x height: 16x9, 4x3, 3x2, 1x1, or 21x9.
+          * @default '16x9'
+         */
+        "ratio"?: string;
+    }
+    /**
+     * Incident communication tells users about an incident from first notice to resolution: what is affected, what they
+     * should do now, and when the next update comes. The title, the eyebrow, the stage word, the action text, and the
+     * next update time are attributes. The `stage` attribute is `Investigating`, `Identified`, `Monitoring`, or
+     * `Resolved`, and the element picks the pill tone. The updates are the `updates` property, an array of
+     * `{ stage, at, datetime, text }` with the newest first. The affected services are the `affected` property, an array
+     * of `{ name, status }` where status is `Operational`, `Degraded`, `Outage`, or `Maintenance`. Links, such as the
+     * link to the service status, go between the tags. The banner that every affected page shows is a separate `alert-banner`.
+     */
+    interface BxIncidentCommunication {
+        /**
+          * What users should do now. Shown only when set.
+          * @default ''
+         */
+        "action"?: string;
+        /**
+          * The services affected, each with a name and a status.
+          * @default []
+         */
+        "affected"?: AffectedService[];
+        /**
+          * A short line above the heading that names the category.
+          * @default ''
+         */
+        "eyebrow"?: string;
+        /**
+          * The text of the heading.
+          * @default ''
+         */
+        "heading"?: string;
+        /**
+          * The level of the heading, from 1 to 6, that fits the outline of the page.
+          * @default 2
+         */
+        "headingLevel"?: number;
+        /**
+          * The time of the next update, as the text to show.
+          * @default ''
+         */
+        "nextUpdate"?: string;
+        /**
+          * The time of the next update in a form a program can read.
+          * @default ''
+         */
+        "nextUpdateDatetime"?: string;
+        /**
+          * The stage of the incident: Investigating, Identified, Monitoring, or Resolved.
+          * @default ''
+         */
+        "stage"?: string;
+        /**
+          * The updates, newest first, each with a stage, a time, and a text.
+          * @default []
+         */
+        "updates"?: IncidentUpdate[];
     }
     /**
      * Inline edit shows one value and lets a user change it where it is shown. The value, the field name, and the row name
@@ -6333,6 +7668,38 @@ declare namespace LocalJSX {
         "variant"?: string;
     }
     /**
+     * A window that blocks the page until the user responds. It uses the native dialog element and `showModal()`.
+     * @fires bx-open - When the dialog has opened and focus has moved inside.
+     * @fires bx-close - When the dialog has closed. `detail.reason` is `escape`, `close-button`, `backdrop`, or `method`.
+     */
+    interface BxModalDialog {
+        /**
+          * Makes the dialog an alert that asks for a decision.
+          * @default false
+         */
+        "alert"?: boolean;
+        /**
+          * The heading of the dialog.
+          * @default ''
+         */
+        "heading"?: string;
+        /**
+          * Whether the dialog is open.
+          * @default false
+         */
+        "open"?: boolean;
+        /**
+          * Keeps the dialog open when the user clicks the backdrop.
+          * @default false
+         */
+        "persistent"?: boolean;
+        /**
+          * The width of the window: sm, md, or lg.
+          * @default 'md'
+         */
+        "size"?: string;
+    }
+    /**
      * A combobox that chooses several options. The chosen options show as removable tags inside the field. The list stays
      * open while the user chooses, and each option shows a check box. The control submits one entry for each chosen value
      * under its `name`.
@@ -6586,6 +7953,34 @@ declare namespace LocalJSX {
         "width"?: string;
     }
     /**
+     * A sequence of tips anchored to elements on the page. Use it rarely: it must be started by the user ("Take a tour"),
+     * or on a first visit with a dismissal that the consumer stores. Each step is
+     * `{ target, heading, body, placement }`. `target` is a CSS selector or an element and is optional: a step without a
+     * target is centered. `placement` is `bottom` (default), `top`, `start`, or `end`.
+     * @fires bx-step-change - When a step is shown. `detail` has `index`, `previousIndex` (-1 for the first step), `count`,
+     * and `step`.
+     * @fires bx-complete - When the user chooses Done on the last step.
+     * @fires bx-skip - When the user ends the tour early. `detail.reason` is `button` or `escape`, and `detail.index` is the
+     * step shown.
+     */
+    interface BxOnboardingTour {
+        /**
+          * The position of the step shown, counted from 0.
+          * @default 0
+         */
+        "index"?: number;
+        /**
+          * Whether the tour is showing.
+          * @default false
+         */
+        "open"?: boolean;
+        /**
+          * The steps to show, as a list.
+          * @default []
+         */
+        "steps"?: TourStep[];
+    }
+    /**
      * An ordered list shows items in a sequence. The items are the `li` elements between the tags. A nested list is
      * another `bx-ordered-list` with `nested`, placed inside an item.
      */
@@ -6674,6 +8069,45 @@ declare namespace LocalJSX {
           * @default ''
          */
         "value"?: string;
+    }
+    /**
+     * A floating panel anchored to a trigger. It holds interactive content, does not trap focus, and closes on Escape, on
+     * a click outside, and when focus leaves. Follows the Dialog (Non-Modal) pattern of the WAI-ARIA Authoring Practices.
+     * @fires bx-open - When the popover has opened and focus has moved inside.
+     * @fires bx-close - When the popover has closed. `detail.reason` is `escape`, `close-button`, `outside`, `focus-out`,
+     * `trigger`, or `method`.
+     */
+    interface BxPopover {
+        /**
+          * Shows a close button in the header.
+          * @default false
+         */
+        "closable"?: boolean;
+        /**
+          * The heading of the panel.
+          * @default ''
+         */
+        "heading"?: string;
+        /**
+          * The accessible name of the panel when it has no heading.
+          * @default ''
+         */
+        "label"?: string;
+        /**
+          * Whether the popover is open.
+          * @default false
+         */
+        "open"?: boolean;
+        /**
+          * Where the panel lines up with the trigger: start, center, or end.
+          * @default 'start'
+         */
+        "placement"?: string;
+        /**
+          * The text of the default trigger button.
+          * @default 'Open'
+         */
+        "triggerLabel"?: string;
     }
     /**
      * A process list shows the steps of a procedure in order. Each step is a `bx-process-list-step` between the tags, with
@@ -6930,6 +8364,29 @@ declare namespace LocalJSX {
           * @default 'Summary'
          */
         "summaryHeading"?: string;
+    }
+    /**
+     * A scroll wrapper lets content that is wider than the page, such as a table or a code sample, scroll sideways inside
+     * its own region, so the page does not scroll sideways. The content is what is between the tags. The region has a
+     * name: the visible `label`, or the `hidden-label` when there is no visible one. Edge shadows show where more content
+     * lies past an edge.
+     */
+    interface BxScrollWrapper {
+        /**
+          * Draws a border and a surface around the scrolling region.
+          * @default false
+         */
+        "framed"?: boolean;
+        /**
+          * The accessible name of the scrolling region when it has no visible label.
+          * @default ''
+         */
+        "hiddenLabel"?: string;
+        /**
+          * The accessible name of the item, read by a screen reader.
+          * @default ''
+         */
+        "label"?: string;
     }
     /**
      * A single-line field for a search query, with a search icon and a button that clears the text. Enter runs the search.
@@ -7427,6 +8884,27 @@ declare namespace LocalJSX {
           * @default 'outlined'
          */
         "variant"?: string;
+    }
+    /**
+     * A status dot places a small colored circle before a word that states a state. The state word and the detail are
+     * attributes. The `tone` attribute sets the dot color: `neutral`, `success`, `warning`, `error`, or `info`.
+     */
+    interface BxStatusDot {
+        /**
+          * The cause or the time.
+          * @default ''
+         */
+        "detail"?: string;
+        /**
+          * The state word.
+          * @default ''
+         */
+        "label"?: string;
+        /**
+          * The color of the dot: neutral, success, warning, error, or info.
+          * @default 'neutral'
+         */
+        "tone"?: string;
     }
     /**
      * The current state of one service or item as a glyph and a word. A change after the first render is announced
@@ -7945,6 +9423,44 @@ declare namespace LocalJSX {
     interface BxToastRegion {
     }
     /**
+     * A short text that appears when a trigger is hovered or focused. Put the trigger in the default slot. The text is
+     * plain text and never holds a link or a button. Follows the Tooltip pattern of the WAI-ARIA Authoring Practices.
+     * The text is added to the trigger as `aria-description`, so a screen reader announces it after the trigger's name.
+     * Set `decorative` when the text repeats the trigger's accessible name.
+     */
+    interface BxTooltip {
+        /**
+          * Leaves out the description link, for a trigger that has its own name.
+          * @default false
+         */
+        "decorative"?: boolean;
+        /**
+          * How long the pointer or focus must stay, in milliseconds, before the bubble opens.
+          * @default 500
+         */
+        "delay"?: number;
+        /**
+          * Stops the bubble from opening.
+          * @default false
+         */
+        "disabled"?: boolean;
+        /**
+          * Whether the bubble is shown.
+          * @default false
+         */
+        "open"?: boolean;
+        /**
+          * Where the bubble opens: bottom, or top. The bubble flips when there is no room.
+          * @default 'bottom'
+         */
+        "placement"?: string;
+        /**
+          * The text in the bubble.
+          * @default ''
+         */
+        "text"?: string;
+    }
+    /**
      * An unordered list shows items that have no sequence. The items are the `li` elements between the tags. A nested list is
      * another `bx-unordered-list` with `nested`, placed inside an item.
      */
@@ -7959,6 +9475,44 @@ declare namespace LocalJSX {
           * @default 'default'
          */
         "variant"?: string;
+    }
+    /**
+     * A video embed shows a video in a 16 by 9 frame, with its title, a short description, and a link to the transcript
+     * under it. The tag loads no video. Without a player, the frame shows a poster with a play mark and the duration.
+     * Put an `iframe` or a `video` element between the tags to fill the frame with the player. The player needs its own
+     * `title`, because it is a frame.
+     */
+    interface BxVideoEmbed {
+        /**
+          * A short description of the video.
+          * @default ''
+         */
+        "description"?: string;
+        /**
+          * The length of the video, as the text to show on the poster.
+          * @default ''
+         */
+        "duration"?: string;
+        /**
+          * The title of the video.
+          * @default ''
+         */
+        "heading"?: string;
+        /**
+          * The level of the heading, from 1 to 6, that fits the outline of the page.
+          * @default 3
+         */
+        "headingLevel"?: number;
+        /**
+          * The text of the link to the transcript. The link is drawn only when this is set.
+          * @default ''
+         */
+        "transcript"?: string;
+        /**
+          * The address of the link to the transcript.
+          * @default '#'
+         */
+        "transcriptHref"?: string;
     }
     /**
      * A warning callout tells the reader about a risk or a required action. The title is an attribute. The message is the content between the tags.
@@ -8023,6 +9577,31 @@ declare namespace LocalJSX {
         "headingLevel": number;
         "meta": string;
     }
+    interface BxCellGridAttributes {
+        "rows": number;
+        "columns": number;
+        "byColumn": boolean;
+        "round": boolean;
+        "brand": boolean;
+        "spaced": boolean;
+        "mini": boolean;
+        "locked": boolean;
+        "available": string;
+        "labels": boolean;
+        "scrim": string;
+        "label": string;
+        "cellName": string;
+        "columnName": string;
+    }
+    interface BxCellGridCellAttributes {
+        "row": number;
+        "column": number;
+        "number": number;
+        "label": string;
+        "current": boolean;
+        "emphasis": boolean;
+        "participant": number;
+    }
     interface BxCharacterCountAttributes {
         "for": string;
         "limit": number;
@@ -8080,6 +9659,19 @@ declare namespace LocalJSX {
         "debounce": number;
         "open": boolean;
     }
+    interface BxConfidenceIndicatorAttributes {
+        "level": string;
+        "detail": string;
+    }
+    interface BxConfirmationDialogAttributes {
+        "open": boolean;
+        "heading": string;
+        "message": string;
+        "confirmLabel": string;
+        "cancelLabel": string;
+        "variant": string;
+        "requireText": string;
+    }
     interface BxContactCardAttributes {
         "variant": string;
         "eyebrow": string;
@@ -8101,6 +9693,11 @@ declare namespace LocalJSX {
         "disabled": boolean;
         "duration": number;
         "state": string;
+    }
+    interface BxCountPillAttributes {
+        "count": string;
+        "tone": string;
+        "counts": string;
     }
     interface BxDateInputAttributes {
         "label": string;
@@ -8158,6 +9755,18 @@ declare namespace LocalJSX {
         "timeZone": string;
         "example": string;
         "open": boolean;
+    }
+    interface BxDraftMarkerAttributes {
+        "label": string;
+        "detail": string;
+        "variant": string;
+    }
+    interface BxDrawerAttributes {
+        "open": boolean;
+        "heading": string;
+        "size": string;
+        "persistent": boolean;
+        "placement": string;
     }
     interface BxEmptyStateAttributes {
         "heading": string;
@@ -8248,6 +9857,21 @@ declare namespace LocalJSX {
         "optional": boolean;
         "group": boolean;
     }
+    interface BxFreshnessBannerAttributes {
+        "stale": boolean;
+        "datetime": string;
+        "label": string;
+        "interval": string;
+        "late": string;
+        "detail": string;
+    }
+    interface BxFreshnessTimestampAttributes {
+        "label": string;
+        "time": string;
+        "datetime": string;
+        "state": string;
+        "note": string;
+    }
     interface BxIconButtonAttributes {
         "icon": IconName;
         "label": string;
@@ -8260,6 +9884,21 @@ declare namespace LocalJSX {
         "disabled": boolean;
         "noTooltip": boolean;
         "tooltipPlacement": string;
+    }
+    interface BxImageAttributes {
+        "ratio": string;
+        "corners": string;
+        "framed": boolean;
+        "caption": string;
+    }
+    interface BxIncidentCommunicationAttributes {
+        "heading": string;
+        "headingLevel": number;
+        "eyebrow": string;
+        "stage": string;
+        "action": string;
+        "nextUpdate": string;
+        "nextUpdateDatetime": string;
     }
     interface BxInlineEditAttributes {
         "variant": string;
@@ -8339,6 +9978,13 @@ declare namespace LocalJSX {
         "linkText": string;
         "href": string;
     }
+    interface BxModalDialogAttributes {
+        "open": boolean;
+        "heading": string;
+        "size": string;
+        "persistent": boolean;
+        "alert": boolean;
+    }
     interface BxMultiselectAttributes {
         "label": string;
         "hint": string;
@@ -8385,6 +10031,10 @@ declare namespace LocalJSX {
         "width": string;
         "size": string;
     }
+    interface BxOnboardingTourAttributes {
+        "open": boolean;
+        "index": number;
+    }
     interface BxOrderedListAttributes {
         "variant": string;
         "nested": boolean;
@@ -8403,6 +10053,14 @@ declare namespace LocalJSX {
         "minlength": number;
         "maxlength": number;
         "shown": boolean;
+    }
+    interface BxPopoverAttributes {
+        "open": boolean;
+        "heading": string;
+        "label": string;
+        "placement": string;
+        "closable": boolean;
+        "triggerLabel": string;
     }
     interface BxProcessListAttributes {
         "compact": boolean;
@@ -8455,6 +10113,11 @@ declare namespace LocalJSX {
         "result": string;
         "resultHeading": string;
         "resultText": string;
+    }
+    interface BxScrollWrapperAttributes {
+        "framed": boolean;
+        "label": string;
+        "hiddenLabel": string;
     }
     interface BxSearchInputAttributes {
         "label": string;
@@ -8554,6 +10217,11 @@ declare namespace LocalJSX {
         "freshness": string;
         "datetime": string;
         "stale": boolean;
+    }
+    interface BxStatusDotAttributes {
+        "label": string;
+        "detail": string;
+        "tone": string;
     }
     interface BxStatusIndicatorAttributes {
         "status": string;
@@ -8658,9 +10326,25 @@ declare namespace LocalJSX {
         "duration": number;
         "leaving": boolean;
     }
+    interface BxTooltipAttributes {
+        "text": string;
+        "placement": string;
+        "delay": number;
+        "disabled": boolean;
+        "decorative": boolean;
+        "open": boolean;
+    }
     interface BxUnorderedListAttributes {
         "variant": string;
         "nested": boolean;
+    }
+    interface BxVideoEmbedAttributes {
+        "heading": string;
+        "headingLevel": number;
+        "description": string;
+        "duration": string;
+        "transcript": string;
+        "transcriptHref": string;
     }
     interface BxWarningCalloutAttributes {
         "heading": string;
@@ -8673,16 +10357,23 @@ declare namespace LocalJSX {
         "bx-calendar": Omit<BxCalendar, keyof BxCalendarAttributes> & { [K in keyof BxCalendar & keyof BxCalendarAttributes]?: BxCalendar[K] } & { [K in keyof BxCalendar & keyof BxCalendarAttributes as `attr:${K}`]?: BxCalendarAttributes[K] } & { [K in keyof BxCalendar & keyof BxCalendarAttributes as `prop:${K}`]?: BxCalendar[K] };
         "bx-callout": Omit<BxCallout, keyof BxCalloutAttributes> & { [K in keyof BxCallout & keyof BxCalloutAttributes]?: BxCallout[K] } & { [K in keyof BxCallout & keyof BxCalloutAttributes as `attr:${K}`]?: BxCalloutAttributes[K] } & { [K in keyof BxCallout & keyof BxCalloutAttributes as `prop:${K}`]?: BxCallout[K] };
         "bx-card": Omit<BxCard, keyof BxCardAttributes> & { [K in keyof BxCard & keyof BxCardAttributes]?: BxCard[K] } & { [K in keyof BxCard & keyof BxCardAttributes as `attr:${K}`]?: BxCardAttributes[K] } & { [K in keyof BxCard & keyof BxCardAttributes as `prop:${K}`]?: BxCard[K] };
+        "bx-cell-grid": Omit<BxCellGrid, keyof BxCellGridAttributes> & { [K in keyof BxCellGrid & keyof BxCellGridAttributes]?: BxCellGrid[K] } & { [K in keyof BxCellGrid & keyof BxCellGridAttributes as `attr:${K}`]?: BxCellGridAttributes[K] } & { [K in keyof BxCellGrid & keyof BxCellGridAttributes as `prop:${K}`]?: BxCellGrid[K] };
+        "bx-cell-grid-cell": Omit<BxCellGridCell, keyof BxCellGridCellAttributes> & { [K in keyof BxCellGridCell & keyof BxCellGridCellAttributes]?: BxCellGridCell[K] } & { [K in keyof BxCellGridCell & keyof BxCellGridCellAttributes as `attr:${K}`]?: BxCellGridCellAttributes[K] } & { [K in keyof BxCellGridCell & keyof BxCellGridCellAttributes as `prop:${K}`]?: BxCellGridCell[K] };
         "bx-character-count": Omit<BxCharacterCount, keyof BxCharacterCountAttributes> & { [K in keyof BxCharacterCount & keyof BxCharacterCountAttributes]?: BxCharacterCount[K] } & { [K in keyof BxCharacterCount & keyof BxCharacterCountAttributes as `attr:${K}`]?: BxCharacterCountAttributes[K] } & { [K in keyof BxCharacterCount & keyof BxCharacterCountAttributes as `prop:${K}`]?: BxCharacterCount[K] };
         "bx-checkbox": Omit<BxCheckbox, keyof BxCheckboxAttributes> & { [K in keyof BxCheckbox & keyof BxCheckboxAttributes]?: BxCheckbox[K] } & { [K in keyof BxCheckbox & keyof BxCheckboxAttributes as `attr:${K}`]?: BxCheckboxAttributes[K] } & { [K in keyof BxCheckbox & keyof BxCheckboxAttributes as `prop:${K}`]?: BxCheckbox[K] };
         "bx-checkbox-group": Omit<BxCheckboxGroup, keyof BxCheckboxGroupAttributes> & { [K in keyof BxCheckboxGroup & keyof BxCheckboxGroupAttributes]?: BxCheckboxGroup[K] } & { [K in keyof BxCheckboxGroup & keyof BxCheckboxGroupAttributes as `attr:${K}`]?: BxCheckboxGroupAttributes[K] } & { [K in keyof BxCheckboxGroup & keyof BxCheckboxGroupAttributes as `prop:${K}`]?: BxCheckboxGroup[K] };
         "bx-code-block": Omit<BxCodeBlock, keyof BxCodeBlockAttributes> & { [K in keyof BxCodeBlock & keyof BxCodeBlockAttributes]?: BxCodeBlock[K] } & { [K in keyof BxCodeBlock & keyof BxCodeBlockAttributes as `attr:${K}`]?: BxCodeBlockAttributes[K] } & { [K in keyof BxCodeBlock & keyof BxCodeBlockAttributes as `prop:${K}`]?: BxCodeBlock[K] };
         "bx-combobox": Omit<BxCombobox, keyof BxComboboxAttributes> & { [K in keyof BxCombobox & keyof BxComboboxAttributes]?: BxCombobox[K] } & { [K in keyof BxCombobox & keyof BxComboboxAttributes as `attr:${K}`]?: BxComboboxAttributes[K] } & { [K in keyof BxCombobox & keyof BxComboboxAttributes as `prop:${K}`]?: BxCombobox[K] };
+        "bx-confidence-indicator": Omit<BxConfidenceIndicator, keyof BxConfidenceIndicatorAttributes> & { [K in keyof BxConfidenceIndicator & keyof BxConfidenceIndicatorAttributes]?: BxConfidenceIndicator[K] } & { [K in keyof BxConfidenceIndicator & keyof BxConfidenceIndicatorAttributes as `attr:${K}`]?: BxConfidenceIndicatorAttributes[K] } & { [K in keyof BxConfidenceIndicator & keyof BxConfidenceIndicatorAttributes as `prop:${K}`]?: BxConfidenceIndicator[K] };
+        "bx-confirmation-dialog": Omit<BxConfirmationDialog, keyof BxConfirmationDialogAttributes> & { [K in keyof BxConfirmationDialog & keyof BxConfirmationDialogAttributes]?: BxConfirmationDialog[K] } & { [K in keyof BxConfirmationDialog & keyof BxConfirmationDialogAttributes as `attr:${K}`]?: BxConfirmationDialogAttributes[K] } & { [K in keyof BxConfirmationDialog & keyof BxConfirmationDialogAttributes as `prop:${K}`]?: BxConfirmationDialog[K] };
         "bx-contact-card": Omit<BxContactCard, keyof BxContactCardAttributes> & { [K in keyof BxContactCard & keyof BxContactCardAttributes]?: BxContactCard[K] } & { [K in keyof BxContactCard & keyof BxContactCardAttributes as `attr:${K}`]?: BxContactCardAttributes[K] } & { [K in keyof BxContactCard & keyof BxContactCardAttributes as `prop:${K}`]?: BxContactCard[K] };
         "bx-copy-to-clipboard": Omit<BxCopyToClipboard, keyof BxCopyToClipboardAttributes> & { [K in keyof BxCopyToClipboard & keyof BxCopyToClipboardAttributes]?: BxCopyToClipboard[K] } & { [K in keyof BxCopyToClipboard & keyof BxCopyToClipboardAttributes as `attr:${K}`]?: BxCopyToClipboardAttributes[K] } & { [K in keyof BxCopyToClipboard & keyof BxCopyToClipboardAttributes as `prop:${K}`]?: BxCopyToClipboard[K] };
+        "bx-count-pill": Omit<BxCountPill, keyof BxCountPillAttributes> & { [K in keyof BxCountPill & keyof BxCountPillAttributes]?: BxCountPill[K] } & { [K in keyof BxCountPill & keyof BxCountPillAttributes as `attr:${K}`]?: BxCountPillAttributes[K] } & { [K in keyof BxCountPill & keyof BxCountPillAttributes as `prop:${K}`]?: BxCountPill[K] };
         "bx-date-input": Omit<BxDateInput, keyof BxDateInputAttributes> & { [K in keyof BxDateInput & keyof BxDateInputAttributes]?: BxDateInput[K] } & { [K in keyof BxDateInput & keyof BxDateInputAttributes as `attr:${K}`]?: BxDateInputAttributes[K] } & { [K in keyof BxDateInput & keyof BxDateInputAttributes as `prop:${K}`]?: BxDateInput[K] };
         "bx-date-picker": Omit<BxDatePicker, keyof BxDatePickerAttributes> & { [K in keyof BxDatePicker & keyof BxDatePickerAttributes]?: BxDatePicker[K] } & { [K in keyof BxDatePicker & keyof BxDatePickerAttributes as `attr:${K}`]?: BxDatePickerAttributes[K] } & { [K in keyof BxDatePicker & keyof BxDatePickerAttributes as `prop:${K}`]?: BxDatePicker[K] };
         "bx-date-range-picker": Omit<BxDateRangePicker, keyof BxDateRangePickerAttributes> & { [K in keyof BxDateRangePicker & keyof BxDateRangePickerAttributes]?: BxDateRangePicker[K] } & { [K in keyof BxDateRangePicker & keyof BxDateRangePickerAttributes as `attr:${K}`]?: BxDateRangePickerAttributes[K] } & { [K in keyof BxDateRangePicker & keyof BxDateRangePickerAttributes as `prop:${K}`]?: BxDateRangePicker[K] };
+        "bx-draft-marker": Omit<BxDraftMarker, keyof BxDraftMarkerAttributes> & { [K in keyof BxDraftMarker & keyof BxDraftMarkerAttributes]?: BxDraftMarker[K] } & { [K in keyof BxDraftMarker & keyof BxDraftMarkerAttributes as `attr:${K}`]?: BxDraftMarkerAttributes[K] } & { [K in keyof BxDraftMarker & keyof BxDraftMarkerAttributes as `prop:${K}`]?: BxDraftMarker[K] };
+        "bx-drawer": Omit<BxDrawer, keyof BxDrawerAttributes> & { [K in keyof BxDrawer & keyof BxDrawerAttributes]?: BxDrawer[K] } & { [K in keyof BxDrawer & keyof BxDrawerAttributes as `attr:${K}`]?: BxDrawerAttributes[K] } & { [K in keyof BxDrawer & keyof BxDrawerAttributes as `prop:${K}`]?: BxDrawer[K] };
         "bx-empty-state": Omit<BxEmptyState, keyof BxEmptyStateAttributes> & { [K in keyof BxEmptyState & keyof BxEmptyStateAttributes]?: BxEmptyState[K] } & { [K in keyof BxEmptyState & keyof BxEmptyStateAttributes as `attr:${K}`]?: BxEmptyStateAttributes[K] } & { [K in keyof BxEmptyState & keyof BxEmptyStateAttributes as `prop:${K}`]?: BxEmptyState[K] };
         "bx-error-callout": Omit<BxErrorCallout, keyof BxErrorCalloutAttributes> & { [K in keyof BxErrorCallout & keyof BxErrorCalloutAttributes]?: BxErrorCallout[K] } & { [K in keyof BxErrorCallout & keyof BxErrorCalloutAttributes as `attr:${K}`]?: BxErrorCalloutAttributes[K] } & { [K in keyof BxErrorCallout & keyof BxErrorCalloutAttributes as `prop:${K}`]?: BxErrorCallout[K] };
         "bx-error-state": Omit<BxErrorState, keyof BxErrorStateAttributes> & { [K in keyof BxErrorState & keyof BxErrorStateAttributes]?: BxErrorState[K] } & { [K in keyof BxErrorState & keyof BxErrorStateAttributes as `attr:${K}`]?: BxErrorStateAttributes[K] } & { [K in keyof BxErrorState & keyof BxErrorStateAttributes as `prop:${K}`]?: BxErrorState[K] };
@@ -8697,7 +10388,11 @@ declare namespace LocalJSX {
         "bx-footnote-item": Omit<BxFootnoteItem, keyof BxFootnoteItemAttributes> & { [K in keyof BxFootnoteItem & keyof BxFootnoteItemAttributes]?: BxFootnoteItem[K] } & { [K in keyof BxFootnoteItem & keyof BxFootnoteItemAttributes as `attr:${K}`]?: BxFootnoteItemAttributes[K] } & { [K in keyof BxFootnoteItem & keyof BxFootnoteItemAttributes as `prop:${K}`]?: BxFootnoteItem[K] };
         "bx-footnote-ref": Omit<BxFootnoteRef, keyof BxFootnoteRefAttributes> & { [K in keyof BxFootnoteRef & keyof BxFootnoteRefAttributes]?: BxFootnoteRef[K] } & { [K in keyof BxFootnoteRef & keyof BxFootnoteRefAttributes as `attr:${K}`]?: BxFootnoteRefAttributes[K] } & { [K in keyof BxFootnoteRef & keyof BxFootnoteRefAttributes as `prop:${K}`]?: BxFootnoteRef[K] };
         "bx-form-field": Omit<BxFormField, keyof BxFormFieldAttributes> & { [K in keyof BxFormField & keyof BxFormFieldAttributes]?: BxFormField[K] } & { [K in keyof BxFormField & keyof BxFormFieldAttributes as `attr:${K}`]?: BxFormFieldAttributes[K] } & { [K in keyof BxFormField & keyof BxFormFieldAttributes as `prop:${K}`]?: BxFormField[K] };
+        "bx-freshness-banner": Omit<BxFreshnessBanner, keyof BxFreshnessBannerAttributes> & { [K in keyof BxFreshnessBanner & keyof BxFreshnessBannerAttributes]?: BxFreshnessBanner[K] } & { [K in keyof BxFreshnessBanner & keyof BxFreshnessBannerAttributes as `attr:${K}`]?: BxFreshnessBannerAttributes[K] } & { [K in keyof BxFreshnessBanner & keyof BxFreshnessBannerAttributes as `prop:${K}`]?: BxFreshnessBanner[K] };
+        "bx-freshness-timestamp": Omit<BxFreshnessTimestamp, keyof BxFreshnessTimestampAttributes> & { [K in keyof BxFreshnessTimestamp & keyof BxFreshnessTimestampAttributes]?: BxFreshnessTimestamp[K] } & { [K in keyof BxFreshnessTimestamp & keyof BxFreshnessTimestampAttributes as `attr:${K}`]?: BxFreshnessTimestampAttributes[K] } & { [K in keyof BxFreshnessTimestamp & keyof BxFreshnessTimestampAttributes as `prop:${K}`]?: BxFreshnessTimestamp[K] };
         "bx-icon-button": Omit<BxIconButton, keyof BxIconButtonAttributes> & { [K in keyof BxIconButton & keyof BxIconButtonAttributes]?: BxIconButton[K] } & { [K in keyof BxIconButton & keyof BxIconButtonAttributes as `attr:${K}`]?: BxIconButtonAttributes[K] } & { [K in keyof BxIconButton & keyof BxIconButtonAttributes as `prop:${K}`]?: BxIconButton[K] };
+        "bx-image": Omit<BxImage, keyof BxImageAttributes> & { [K in keyof BxImage & keyof BxImageAttributes]?: BxImage[K] } & { [K in keyof BxImage & keyof BxImageAttributes as `attr:${K}`]?: BxImageAttributes[K] } & { [K in keyof BxImage & keyof BxImageAttributes as `prop:${K}`]?: BxImage[K] };
+        "bx-incident-communication": Omit<BxIncidentCommunication, keyof BxIncidentCommunicationAttributes> & { [K in keyof BxIncidentCommunication & keyof BxIncidentCommunicationAttributes]?: BxIncidentCommunication[K] } & { [K in keyof BxIncidentCommunication & keyof BxIncidentCommunicationAttributes as `attr:${K}`]?: BxIncidentCommunicationAttributes[K] } & { [K in keyof BxIncidentCommunication & keyof BxIncidentCommunicationAttributes as `prop:${K}`]?: BxIncidentCommunication[K] };
         "bx-inline-edit": Omit<BxInlineEdit, keyof BxInlineEditAttributes> & { [K in keyof BxInlineEdit & keyof BxInlineEditAttributes]?: BxInlineEdit[K] } & { [K in keyof BxInlineEdit & keyof BxInlineEditAttributes as `attr:${K}`]?: BxInlineEditAttributes[K] } & { [K in keyof BxInlineEdit & keyof BxInlineEditAttributes as `prop:${K}`]?: BxInlineEdit[K] };
         "bx-inline-message": Omit<BxInlineMessage, keyof BxInlineMessageAttributes> & { [K in keyof BxInlineMessage & keyof BxInlineMessageAttributes]?: BxInlineMessage[K] } & { [K in keyof BxInlineMessage & keyof BxInlineMessageAttributes as `attr:${K}`]?: BxInlineMessageAttributes[K] } & { [K in keyof BxInlineMessage & keyof BxInlineMessageAttributes as `prop:${K}`]?: BxInlineMessage[K] };
         "bx-inline-validation-message": Omit<BxInlineValidationMessage, keyof BxInlineValidationMessageAttributes> & { [K in keyof BxInlineValidationMessage & keyof BxInlineValidationMessageAttributes]?: BxInlineValidationMessage[K] } & { [K in keyof BxInlineValidationMessage & keyof BxInlineValidationMessageAttributes as `attr:${K}`]?: BxInlineValidationMessageAttributes[K] } & { [K in keyof BxInlineValidationMessage & keyof BxInlineValidationMessageAttributes as `prop:${K}`]?: BxInlineValidationMessage[K] };
@@ -8711,11 +10406,14 @@ declare namespace LocalJSX {
         "bx-live-region-announcer": BxLiveRegionAnnouncer;
         "bx-loading-state": Omit<BxLoadingState, keyof BxLoadingStateAttributes> & { [K in keyof BxLoadingState & keyof BxLoadingStateAttributes]?: BxLoadingState[K] } & { [K in keyof BxLoadingState & keyof BxLoadingStateAttributes as `attr:${K}`]?: BxLoadingStateAttributes[K] } & { [K in keyof BxLoadingState & keyof BxLoadingStateAttributes as `prop:${K}`]?: BxLoadingState[K] };
         "bx-metric-card": Omit<BxMetricCard, keyof BxMetricCardAttributes> & { [K in keyof BxMetricCard & keyof BxMetricCardAttributes]?: BxMetricCard[K] } & { [K in keyof BxMetricCard & keyof BxMetricCardAttributes as `attr:${K}`]?: BxMetricCardAttributes[K] } & { [K in keyof BxMetricCard & keyof BxMetricCardAttributes as `prop:${K}`]?: BxMetricCard[K] };
+        "bx-modal-dialog": Omit<BxModalDialog, keyof BxModalDialogAttributes> & { [K in keyof BxModalDialog & keyof BxModalDialogAttributes]?: BxModalDialog[K] } & { [K in keyof BxModalDialog & keyof BxModalDialogAttributes as `attr:${K}`]?: BxModalDialogAttributes[K] } & { [K in keyof BxModalDialog & keyof BxModalDialogAttributes as `prop:${K}`]?: BxModalDialog[K] };
         "bx-multiselect": Omit<BxMultiselect, keyof BxMultiselectAttributes> & { [K in keyof BxMultiselect & keyof BxMultiselectAttributes]?: BxMultiselect[K] } & { [K in keyof BxMultiselect & keyof BxMultiselectAttributes as `attr:${K}`]?: BxMultiselectAttributes[K] } & { [K in keyof BxMultiselect & keyof BxMultiselectAttributes as `prop:${K}`]?: BxMultiselect[K] };
         "bx-no-results-state": Omit<BxNoResultsState, keyof BxNoResultsStateAttributes> & { [K in keyof BxNoResultsState & keyof BxNoResultsStateAttributes]?: BxNoResultsState[K] } & { [K in keyof BxNoResultsState & keyof BxNoResultsStateAttributes as `attr:${K}`]?: BxNoResultsStateAttributes[K] } & { [K in keyof BxNoResultsState & keyof BxNoResultsStateAttributes as `prop:${K}`]?: BxNoResultsState[K] };
         "bx-number-input": Omit<BxNumberInput, keyof BxNumberInputAttributes> & { [K in keyof BxNumberInput & keyof BxNumberInputAttributes]?: BxNumberInput[K] } & { [K in keyof BxNumberInput & keyof BxNumberInputAttributes as `attr:${K}`]?: BxNumberInputAttributes[K] } & { [K in keyof BxNumberInput & keyof BxNumberInputAttributes as `prop:${K}`]?: BxNumberInput[K] };
+        "bx-onboarding-tour": Omit<BxOnboardingTour, keyof BxOnboardingTourAttributes> & { [K in keyof BxOnboardingTour & keyof BxOnboardingTourAttributes]?: BxOnboardingTour[K] } & { [K in keyof BxOnboardingTour & keyof BxOnboardingTourAttributes as `attr:${K}`]?: BxOnboardingTourAttributes[K] } & { [K in keyof BxOnboardingTour & keyof BxOnboardingTourAttributes as `prop:${K}`]?: BxOnboardingTour[K] };
         "bx-ordered-list": Omit<BxOrderedList, keyof BxOrderedListAttributes> & { [K in keyof BxOrderedList & keyof BxOrderedListAttributes]?: BxOrderedList[K] } & { [K in keyof BxOrderedList & keyof BxOrderedListAttributes as `attr:${K}`]?: BxOrderedListAttributes[K] } & { [K in keyof BxOrderedList & keyof BxOrderedListAttributes as `prop:${K}`]?: BxOrderedList[K] };
         "bx-password-input": Omit<BxPasswordInput, keyof BxPasswordInputAttributes> & { [K in keyof BxPasswordInput & keyof BxPasswordInputAttributes]?: BxPasswordInput[K] } & { [K in keyof BxPasswordInput & keyof BxPasswordInputAttributes as `attr:${K}`]?: BxPasswordInputAttributes[K] } & { [K in keyof BxPasswordInput & keyof BxPasswordInputAttributes as `prop:${K}`]?: BxPasswordInput[K] };
+        "bx-popover": Omit<BxPopover, keyof BxPopoverAttributes> & { [K in keyof BxPopover & keyof BxPopoverAttributes]?: BxPopover[K] } & { [K in keyof BxPopover & keyof BxPopoverAttributes as `attr:${K}`]?: BxPopoverAttributes[K] } & { [K in keyof BxPopover & keyof BxPopoverAttributes as `prop:${K}`]?: BxPopover[K] };
         "bx-process-list": Omit<BxProcessList, keyof BxProcessListAttributes> & { [K in keyof BxProcessList & keyof BxProcessListAttributes]?: BxProcessList[K] } & { [K in keyof BxProcessList & keyof BxProcessListAttributes as `attr:${K}`]?: BxProcessListAttributes[K] } & { [K in keyof BxProcessList & keyof BxProcessListAttributes as `prop:${K}`]?: BxProcessList[K] };
         "bx-process-list-step": Omit<BxProcessListStep, keyof BxProcessListStepAttributes> & { [K in keyof BxProcessListStep & keyof BxProcessListStepAttributes]?: BxProcessListStep[K] } & { [K in keyof BxProcessListStep & keyof BxProcessListStepAttributes as `attr:${K}`]?: BxProcessListStepAttributes[K] } & { [K in keyof BxProcessListStep & keyof BxProcessListStepAttributes as `prop:${K}`]?: BxProcessListStep[K] };
         "bx-progress-bar": Omit<BxProgressBar, keyof BxProgressBarAttributes> & { [K in keyof BxProgressBar & keyof BxProgressBarAttributes]?: BxProgressBar[K] } & { [K in keyof BxProgressBar & keyof BxProgressBarAttributes as `attr:${K}`]?: BxProgressBarAttributes[K] } & { [K in keyof BxProgressBar & keyof BxProgressBarAttributes as `prop:${K}`]?: BxProgressBar[K] };
@@ -8723,6 +10421,7 @@ declare namespace LocalJSX {
         "bx-radio-group": Omit<BxRadioGroup, keyof BxRadioGroupAttributes> & { [K in keyof BxRadioGroup & keyof BxRadioGroupAttributes]?: BxRadioGroup[K] } & { [K in keyof BxRadioGroup & keyof BxRadioGroupAttributes as `attr:${K}`]?: BxRadioGroupAttributes[K] } & { [K in keyof BxRadioGroup & keyof BxRadioGroupAttributes as `prop:${K}`]?: BxRadioGroup[K] };
         "bx-restricted-access-notice": Omit<BxRestrictedAccessNotice, keyof BxRestrictedAccessNoticeAttributes> & { [K in keyof BxRestrictedAccessNotice & keyof BxRestrictedAccessNoticeAttributes]?: BxRestrictedAccessNotice[K] } & { [K in keyof BxRestrictedAccessNotice & keyof BxRestrictedAccessNoticeAttributes as `attr:${K}`]?: BxRestrictedAccessNoticeAttributes[K] } & { [K in keyof BxRestrictedAccessNotice & keyof BxRestrictedAccessNoticeAttributes as `prop:${K}`]?: BxRestrictedAccessNotice[K] };
         "bx-review-decision": Omit<BxReviewDecision, keyof BxReviewDecisionAttributes> & { [K in keyof BxReviewDecision & keyof BxReviewDecisionAttributes]?: BxReviewDecision[K] } & { [K in keyof BxReviewDecision & keyof BxReviewDecisionAttributes as `attr:${K}`]?: BxReviewDecisionAttributes[K] } & { [K in keyof BxReviewDecision & keyof BxReviewDecisionAttributes as `prop:${K}`]?: BxReviewDecision[K] };
+        "bx-scroll-wrapper": Omit<BxScrollWrapper, keyof BxScrollWrapperAttributes> & { [K in keyof BxScrollWrapper & keyof BxScrollWrapperAttributes]?: BxScrollWrapper[K] } & { [K in keyof BxScrollWrapper & keyof BxScrollWrapperAttributes as `attr:${K}`]?: BxScrollWrapperAttributes[K] } & { [K in keyof BxScrollWrapper & keyof BxScrollWrapperAttributes as `prop:${K}`]?: BxScrollWrapper[K] };
         "bx-search-input": Omit<BxSearchInput, keyof BxSearchInputAttributes> & { [K in keyof BxSearchInput & keyof BxSearchInputAttributes]?: BxSearchInput[K] } & { [K in keyof BxSearchInput & keyof BxSearchInputAttributes as `attr:${K}`]?: BxSearchInputAttributes[K] } & { [K in keyof BxSearchInput & keyof BxSearchInputAttributes as `prop:${K}`]?: BxSearchInput[K] };
         "bx-segmented-control": Omit<BxSegmentedControl, keyof BxSegmentedControlAttributes> & { [K in keyof BxSegmentedControl & keyof BxSegmentedControlAttributes]?: BxSegmentedControl[K] } & { [K in keyof BxSegmentedControl & keyof BxSegmentedControlAttributes as `attr:${K}`]?: BxSegmentedControlAttributes[K] } & { [K in keyof BxSegmentedControl & keyof BxSegmentedControlAttributes as `prop:${K}`]?: BxSegmentedControl[K] };
         "bx-segmented-control-option": Omit<BxSegmentedControlOption, keyof BxSegmentedControlOptionAttributes> & { [K in keyof BxSegmentedControlOption & keyof BxSegmentedControlOptionAttributes]?: BxSegmentedControlOption[K] } & { [K in keyof BxSegmentedControlOption & keyof BxSegmentedControlOptionAttributes as `attr:${K}`]?: BxSegmentedControlOptionAttributes[K] } & { [K in keyof BxSegmentedControlOption & keyof BxSegmentedControlOptionAttributes as `prop:${K}`]?: BxSegmentedControlOption[K] };
@@ -8733,6 +10432,7 @@ declare namespace LocalJSX {
         "bx-spinner": Omit<BxSpinner, keyof BxSpinnerAttributes> & { [K in keyof BxSpinner & keyof BxSpinnerAttributes]?: BxSpinner[K] } & { [K in keyof BxSpinner & keyof BxSpinnerAttributes as `attr:${K}`]?: BxSpinnerAttributes[K] } & { [K in keyof BxSpinner & keyof BxSpinnerAttributes as `prop:${K}`]?: BxSpinner[K] };
         "bx-split-button": Omit<BxSplitButton, keyof BxSplitButtonAttributes> & { [K in keyof BxSplitButton & keyof BxSplitButtonAttributes]?: BxSplitButton[K] } & { [K in keyof BxSplitButton & keyof BxSplitButtonAttributes as `attr:${K}`]?: BxSplitButtonAttributes[K] } & { [K in keyof BxSplitButton & keyof BxSplitButtonAttributes as `prop:${K}`]?: BxSplitButton[K] };
         "bx-status-card": Omit<BxStatusCard, keyof BxStatusCardAttributes> & { [K in keyof BxStatusCard & keyof BxStatusCardAttributes]?: BxStatusCard[K] } & { [K in keyof BxStatusCard & keyof BxStatusCardAttributes as `attr:${K}`]?: BxStatusCardAttributes[K] } & { [K in keyof BxStatusCard & keyof BxStatusCardAttributes as `prop:${K}`]?: BxStatusCard[K] };
+        "bx-status-dot": Omit<BxStatusDot, keyof BxStatusDotAttributes> & { [K in keyof BxStatusDot & keyof BxStatusDotAttributes]?: BxStatusDot[K] } & { [K in keyof BxStatusDot & keyof BxStatusDotAttributes as `attr:${K}`]?: BxStatusDotAttributes[K] } & { [K in keyof BxStatusDot & keyof BxStatusDotAttributes as `prop:${K}`]?: BxStatusDot[K] };
         "bx-status-indicator": Omit<BxStatusIndicator, keyof BxStatusIndicatorAttributes> & { [K in keyof BxStatusIndicator & keyof BxStatusIndicatorAttributes]?: BxStatusIndicator[K] } & { [K in keyof BxStatusIndicator & keyof BxStatusIndicatorAttributes as `attr:${K}`]?: BxStatusIndicatorAttributes[K] } & { [K in keyof BxStatusIndicator & keyof BxStatusIndicatorAttributes as `prop:${K}`]?: BxStatusIndicator[K] };
         "bx-success-callout": Omit<BxSuccessCallout, keyof BxSuccessCalloutAttributes> & { [K in keyof BxSuccessCallout & keyof BxSuccessCalloutAttributes]?: BxSuccessCallout[K] } & { [K in keyof BxSuccessCallout & keyof BxSuccessCalloutAttributes as `attr:${K}`]?: BxSuccessCalloutAttributes[K] } & { [K in keyof BxSuccessCallout & keyof BxSuccessCalloutAttributes as `prop:${K}`]?: BxSuccessCallout[K] };
         "bx-summary-card": Omit<BxSummaryCard, keyof BxSummaryCardAttributes> & { [K in keyof BxSummaryCard & keyof BxSummaryCardAttributes]?: BxSummaryCard[K] } & { [K in keyof BxSummaryCard & keyof BxSummaryCardAttributes as `attr:${K}`]?: BxSummaryCardAttributes[K] } & { [K in keyof BxSummaryCard & keyof BxSummaryCardAttributes as `prop:${K}`]?: BxSummaryCard[K] };
@@ -8742,7 +10442,9 @@ declare namespace LocalJSX {
         "bx-time-picker": Omit<BxTimePicker, keyof BxTimePickerAttributes> & { [K in keyof BxTimePicker & keyof BxTimePickerAttributes]?: BxTimePicker[K] } & { [K in keyof BxTimePicker & keyof BxTimePickerAttributes as `attr:${K}`]?: BxTimePickerAttributes[K] } & { [K in keyof BxTimePicker & keyof BxTimePickerAttributes as `prop:${K}`]?: BxTimePicker[K] };
         "bx-toast": Omit<BxToast, keyof BxToastAttributes> & { [K in keyof BxToast & keyof BxToastAttributes]?: BxToast[K] } & { [K in keyof BxToast & keyof BxToastAttributes as `attr:${K}`]?: BxToastAttributes[K] } & { [K in keyof BxToast & keyof BxToastAttributes as `prop:${K}`]?: BxToast[K] };
         "bx-toast-region": BxToastRegion;
+        "bx-tooltip": Omit<BxTooltip, keyof BxTooltipAttributes> & { [K in keyof BxTooltip & keyof BxTooltipAttributes]?: BxTooltip[K] } & { [K in keyof BxTooltip & keyof BxTooltipAttributes as `attr:${K}`]?: BxTooltipAttributes[K] } & { [K in keyof BxTooltip & keyof BxTooltipAttributes as `prop:${K}`]?: BxTooltip[K] };
         "bx-unordered-list": Omit<BxUnorderedList, keyof BxUnorderedListAttributes> & { [K in keyof BxUnorderedList & keyof BxUnorderedListAttributes]?: BxUnorderedList[K] } & { [K in keyof BxUnorderedList & keyof BxUnorderedListAttributes as `attr:${K}`]?: BxUnorderedListAttributes[K] } & { [K in keyof BxUnorderedList & keyof BxUnorderedListAttributes as `prop:${K}`]?: BxUnorderedList[K] };
+        "bx-video-embed": Omit<BxVideoEmbed, keyof BxVideoEmbedAttributes> & { [K in keyof BxVideoEmbed & keyof BxVideoEmbedAttributes]?: BxVideoEmbed[K] } & { [K in keyof BxVideoEmbed & keyof BxVideoEmbedAttributes as `attr:${K}`]?: BxVideoEmbedAttributes[K] } & { [K in keyof BxVideoEmbed & keyof BxVideoEmbedAttributes as `prop:${K}`]?: BxVideoEmbed[K] };
         "bx-warning-callout": Omit<BxWarningCallout, keyof BxWarningCalloutAttributes> & { [K in keyof BxWarningCallout & keyof BxWarningCalloutAttributes]?: BxWarningCallout[K] } & { [K in keyof BxWarningCallout & keyof BxWarningCalloutAttributes as `attr:${K}`]?: BxWarningCalloutAttributes[K] } & { [K in keyof BxWarningCallout & keyof BxWarningCalloutAttributes as `prop:${K}`]?: BxWarningCallout[K] };
     }
 }
@@ -8789,6 +10491,19 @@ declare module "@stencil/core" {
              */
             "bx-card": LocalJSX.IntrinsicElements["bx-card"] & JSXBase.HTMLAttributes<HTMLBxCardElement>;
             /**
+             * A cell grid is a plot of square cells in rows or columns, such as a map of the slots of a resource. The `rows` and
+             * `columns` attributes set its size, and the element draws every cell. A cell that needs a name, a state, or content is
+             * a `bx-cell-grid-cell` between the tags, placed by `row` and `column` (each counted from 1, and 1 when left out) or by
+             * `number`. The `available` attribute makes the empty cells, or the columns, buttons. Never set a width on the grid:
+             * limit it with a layout primitive.
+             */
+            "bx-cell-grid": LocalJSX.IntrinsicElements["bx-cell-grid"] & JSXBase.HTMLAttributes<HTMLBxCellGridElement>;
+            /**
+             * One cell of a `bx-cell-grid` that differs from an empty cell. It draws nothing itself: the grid draws it. Place it
+             * with `row` and `column`, or with `number`, counted from 1.
+             */
+            "bx-cell-grid-cell": LocalJSX.IntrinsicElements["bx-cell-grid-cell"] & JSXBase.HTMLAttributes<HTMLBxCellGridCellElement>;
+            /**
              * The remaining characters under a field. It counts the field it names with `for`, or the field it wraps. The limit
              * is the `limit` attribute, or else the `maxlength` of the field.
              */
@@ -8828,6 +10543,20 @@ declare module "@stencil/core" {
              */
             "bx-combobox": LocalJSX.IntrinsicElements["bx-combobox"] & JSXBase.HTMLAttributes<HTMLBxComboboxElement>;
             /**
+             * A confidence indicator shows how much to trust an estimate, as 3 segments and a word. The `level` attribute is
+             * `high` (3 segments filled), `medium` (2), or `low` (1). The element writes the word, such as "High confidence". The
+             * basis of the estimate is the `detail` attribute.
+             */
+            "bx-confidence-indicator": LocalJSX.IntrinsicElements["bx-confidence-indicator"] & JSXBase.HTMLAttributes<HTMLBxConfidenceIndicatorElement>;
+            /**
+             * A dialog that asks the user to confirm an action. `confirmDialog(options)` opens one and returns a Promise of true
+             * or false.
+             * @fires bx-confirm - When the user presses the confirm button.
+             * @fires bx-cancel - When the user cancels with the cancel button, Escape, the close button, or the backdrop.
+             * @fires bx-close - When the dialog has closed. Comes from the modal dialog inside.
+             */
+            "bx-confirmation-dialog": LocalJSX.IntrinsicElements["bx-confirmation-dialog"] & JSXBase.HTMLAttributes<HTMLBxConfirmationDialogElement>;
+            /**
              * A contact card shows how to reach a team or a role: an email address, a phone number, and the hours when someone
              * answers. All content is set with attributes.
              */
@@ -8839,6 +10568,11 @@ declare module "@stencil/core" {
              * @fires bx-copy-error - When the copy fails. `detail.value` is the text that was not copied.
              */
             "bx-copy-to-clipboard": LocalJSX.IntrinsicElements["bx-copy-to-clipboard"] & JSXBase.HTMLAttributes<HTMLBxCopyToClipboardElement>;
+            /**
+             * A count pill shows a number in a small rounded shape beside a heading, a tab, or a navigation item. The number and
+             * the words for what it counts are attributes. The `tone` attribute is `neutral`, `brand`, or `error`.
+             */
+            "bx-count-pill": LocalJSX.IntrinsicElements["bx-count-pill"] & JSXBase.HTMLAttributes<HTMLBxCountPillElement>;
             /**
              * Three fields for a date the user already knows, such as a birth date or a renewal date: month, day, and year.
              * The fields sit in one fieldset with one legend. The control submits an ISO date, such as `1984-04-27`, or nothing
@@ -8864,6 +10598,19 @@ declare module "@stencil/core" {
              * @fires change - When the user commits a start or an end date, by leaving a field or by choosing dates in the calendar.
              */
             "bx-date-range-picker": LocalJSX.IntrinsicElements["bx-date-range-picker"] & JSXBase.HTMLAttributes<HTMLBxDateRangePickerElement>;
+            /**
+             * A draft marker states that a page, a document, or a slide is not approved. The label and the detail are
+             * attributes. The `variant` attribute is `label` (inline), `banner` (the full width of its container), or `lg`
+             * (larger type for a cover).
+             */
+            "bx-draft-marker": LocalJSX.IntrinsicElements["bx-draft-marker"] & JSXBase.HTMLAttributes<HTMLBxDraftMarkerElement>;
+            /**
+             * A side panel that slides in from the start or end edge and blocks the page until it closes. It uses the native
+             * dialog element and `showModal()`.
+             * @fires bx-open - When the drawer has opened and focus has moved inside.
+             * @fires bx-close - When the drawer has closed. `detail.reason` is `escape`, `close-button`, `backdrop`, or `method`.
+             */
+            "bx-drawer": LocalJSX.IntrinsicElements["bx-drawer"] & JSXBase.HTMLAttributes<HTMLBxDrawerElement>;
             /**
              * An empty state tells the user why a list, table, or page has nothing to show and what to do next. The title is an
              * attribute. The text is the content between the tags. The buttons go in the `actions` slot.
@@ -8966,6 +10713,19 @@ declare module "@stencil/core" {
              */
             "bx-form-field": LocalJSX.IntrinsicElements["bx-form-field"] & JSXBase.HTMLAttributes<HTMLBxFormFieldElement>;
             /**
+             * A freshness banner states when the data on a page was last updated, and warns the user when the data is later than
+             * expected. The time, the interval, and the detail are attributes. The action, such as a Refresh now button or a link
+             * to the service status, is the content of the `action` slot. A stale banner has the status role, so it is announced.
+             * A fresh banner is a quiet line.
+             */
+            "bx-freshness-banner": LocalJSX.IntrinsicElements["bx-freshness-banner"] & JSXBase.HTMLAttributes<HTMLBxFreshnessBannerElement>;
+            /**
+             * A freshness timestamp states when data was last updated, and shows that the data is stale or that a refresh failed.
+             * The label, the time, the machine-readable time, and the note are attributes. The consumer sets `state` from the age
+             * of the data. The note is drawn for `stale` and `failed` only.
+             */
+            "bx-freshness-timestamp": LocalJSX.IntrinsicElements["bx-freshness-timestamp"] & JSXBase.HTMLAttributes<HTMLBxFreshnessTimestampElement>;
+            /**
              * A button that shows only an icon. It needs a `label`: the label is the accessible name and the text of the tooltip
              * that shows on hover and keyboard focus. With `toggle` it keeps an on and off state in `pressed`. With `href` it
              * renders a link that looks like a button.
@@ -8973,6 +10733,22 @@ declare module "@stencil/core" {
              * @fires bx-toggle - When the user changes a toggle button. `detail.pressed` is the new state.
              */
             "bx-icon-button": LocalJSX.IntrinsicElements["bx-icon-button"] & JSXBase.HTMLAttributes<HTMLBxIconButtonElement>;
+            /**
+             * An image sets a picture in a frame with a fixed aspect ratio, and an optional caption under it. The picture is the
+             * content between the tags: an `img` or an inline `svg`. The alt text belongs to that picture, so the tag has no alt
+             * attribute. An `svg` picture has `role="img"` and an `aria-label`.
+             */
+            "bx-image": LocalJSX.IntrinsicElements["bx-image"] & JSXBase.HTMLAttributes<HTMLBxImageElement>;
+            /**
+             * Incident communication tells users about an incident from first notice to resolution: what is affected, what they
+             * should do now, and when the next update comes. The title, the eyebrow, the stage word, the action text, and the
+             * next update time are attributes. The `stage` attribute is `Investigating`, `Identified`, `Monitoring`, or
+             * `Resolved`, and the element picks the pill tone. The updates are the `updates` property, an array of
+             * `{ stage, at, datetime, text }` with the newest first. The affected services are the `affected` property, an array
+             * of `{ name, status }` where status is `Operational`, `Degraded`, `Outage`, or `Maintenance`. Links, such as the
+             * link to the service status, go between the tags. The banner that every affected page shows is a separate `alert-banner`.
+             */
+            "bx-incident-communication": LocalJSX.IntrinsicElements["bx-incident-communication"] & JSXBase.HTMLAttributes<HTMLBxIncidentCommunicationElement>;
             /**
              * Inline edit shows one value and lets a user change it where it is shown. The value, the field name, and the row name
              * are attributes. The control that changes the value is the content of the `editor` slot. The element opens and closes
@@ -9050,6 +10826,12 @@ declare module "@stencil/core" {
              */
             "bx-metric-card": LocalJSX.IntrinsicElements["bx-metric-card"] & JSXBase.HTMLAttributes<HTMLBxMetricCardElement>;
             /**
+             * A window that blocks the page until the user responds. It uses the native dialog element and `showModal()`.
+             * @fires bx-open - When the dialog has opened and focus has moved inside.
+             * @fires bx-close - When the dialog has closed. `detail.reason` is `escape`, `close-button`, `backdrop`, or `method`.
+             */
+            "bx-modal-dialog": LocalJSX.IntrinsicElements["bx-modal-dialog"] & JSXBase.HTMLAttributes<HTMLBxModalDialogElement>;
+            /**
              * A combobox that chooses several options. The chosen options show as removable tags inside the field. The list stays
              * open while the user chooses, and each option shows a check box. The control submits one entry for each chosen value
              * under its `name`.
@@ -9074,6 +10856,18 @@ declare module "@stencil/core" {
              */
             "bx-number-input": LocalJSX.IntrinsicElements["bx-number-input"] & JSXBase.HTMLAttributes<HTMLBxNumberInputElement>;
             /**
+             * A sequence of tips anchored to elements on the page. Use it rarely: it must be started by the user ("Take a tour"),
+             * or on a first visit with a dismissal that the consumer stores. Each step is
+             * `{ target, heading, body, placement }`. `target` is a CSS selector or an element and is optional: a step without a
+             * target is centered. `placement` is `bottom` (default), `top`, `start`, or `end`.
+             * @fires bx-step-change - When a step is shown. `detail` has `index`, `previousIndex` (-1 for the first step), `count`,
+             * and `step`.
+             * @fires bx-complete - When the user chooses Done on the last step.
+             * @fires bx-skip - When the user ends the tour early. `detail.reason` is `button` or `escape`, and `detail.index` is the
+             * step shown.
+             */
+            "bx-onboarding-tour": LocalJSX.IntrinsicElements["bx-onboarding-tour"] & JSXBase.HTMLAttributes<HTMLBxOnboardingTourElement>;
+            /**
              * An ordered list shows items in a sequence. The items are the `li` elements between the tags. A nested list is
              * another `bx-ordered-list` with `nested`, placed inside an item.
              */
@@ -9084,6 +10878,14 @@ declare module "@stencil/core" {
              * @fires change - When the user commits a change.
              */
             "bx-password-input": LocalJSX.IntrinsicElements["bx-password-input"] & JSXBase.HTMLAttributes<HTMLBxPasswordInputElement>;
+            /**
+             * A floating panel anchored to a trigger. It holds interactive content, does not trap focus, and closes on Escape, on
+             * a click outside, and when focus leaves. Follows the Dialog (Non-Modal) pattern of the WAI-ARIA Authoring Practices.
+             * @fires bx-open - When the popover has opened and focus has moved inside.
+             * @fires bx-close - When the popover has closed. `detail.reason` is `escape`, `close-button`, `outside`, `focus-out`,
+             * `trigger`, or `method`.
+             */
+            "bx-popover": LocalJSX.IntrinsicElements["bx-popover"] & JSXBase.HTMLAttributes<HTMLBxPopoverElement>;
             /**
              * A process list shows the steps of a procedure in order. Each step is a `bx-process-list-step` between the tags, with
              * its title as the `heading` attribute and its detail as the content. A list of steps with plain text detail can also
@@ -9125,6 +10927,13 @@ declare module "@stencil/core" {
              * and the confirmation.
              */
             "bx-review-decision": LocalJSX.IntrinsicElements["bx-review-decision"] & JSXBase.HTMLAttributes<HTMLBxReviewDecisionElement>;
+            /**
+             * A scroll wrapper lets content that is wider than the page, such as a table or a code sample, scroll sideways inside
+             * its own region, so the page does not scroll sideways. The content is what is between the tags. The region has a
+             * name: the visible `label`, or the `hidden-label` when there is no visible one. Edge shadows show where more content
+             * lies past an edge.
+             */
+            "bx-scroll-wrapper": LocalJSX.IntrinsicElements["bx-scroll-wrapper"] & JSXBase.HTMLAttributes<HTMLBxScrollWrapperElement>;
             /**
              * A single-line field for a search query, with a search icon and a button that clears the text. Enter runs the search.
              * @fires input - Native input event, on each change to the text. Use it to filter as the user types.
@@ -9194,6 +11003,11 @@ declare module "@stencil/core" {
              */
             "bx-status-card": LocalJSX.IntrinsicElements["bx-status-card"] & JSXBase.HTMLAttributes<HTMLBxStatusCardElement>;
             /**
+             * A status dot places a small colored circle before a word that states a state. The state word and the detail are
+             * attributes. The `tone` attribute sets the dot color: `neutral`, `success`, `warning`, `error`, or `info`.
+             */
+            "bx-status-dot": LocalJSX.IntrinsicElements["bx-status-dot"] & JSXBase.HTMLAttributes<HTMLBxStatusDotElement>;
+            /**
              * The current state of one service or item as a glyph and a word. A change after the first render is announced
              * politely and pulses the glyph once.
              */
@@ -9245,10 +11059,24 @@ declare module "@stencil/core" {
              */
             "bx-toast-region": LocalJSX.IntrinsicElements["bx-toast-region"] & JSXBase.HTMLAttributes<HTMLBxToastRegionElement>;
             /**
+             * A short text that appears when a trigger is hovered or focused. Put the trigger in the default slot. The text is
+             * plain text and never holds a link or a button. Follows the Tooltip pattern of the WAI-ARIA Authoring Practices.
+             * The text is added to the trigger as `aria-description`, so a screen reader announces it after the trigger's name.
+             * Set `decorative` when the text repeats the trigger's accessible name.
+             */
+            "bx-tooltip": LocalJSX.IntrinsicElements["bx-tooltip"] & JSXBase.HTMLAttributes<HTMLBxTooltipElement>;
+            /**
              * An unordered list shows items that have no sequence. The items are the `li` elements between the tags. A nested list is
              * another `bx-unordered-list` with `nested`, placed inside an item.
              */
             "bx-unordered-list": LocalJSX.IntrinsicElements["bx-unordered-list"] & JSXBase.HTMLAttributes<HTMLBxUnorderedListElement>;
+            /**
+             * A video embed shows a video in a 16 by 9 frame, with its title, a short description, and a link to the transcript
+             * under it. The tag loads no video. Without a player, the frame shows a poster with a play mark and the duration.
+             * Put an `iframe` or a `video` element between the tags to fill the frame with the player. The player needs its own
+             * `title`, because it is a frame.
+             */
+            "bx-video-embed": LocalJSX.IntrinsicElements["bx-video-embed"] & JSXBase.HTMLAttributes<HTMLBxVideoEmbedElement>;
             /**
              * A warning callout tells the reader about a risk or a required action. The title is an attribute. The message is the content between the tags.
              */

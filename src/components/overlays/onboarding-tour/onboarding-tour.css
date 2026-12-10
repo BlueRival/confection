@@ -1,0 +1,136 @@
+/* Implements components/onboarding-tour/spec.md, spec version 0.1.0. The panel and the ring are fixed to the window
+   and placed by the component from the target's position. */
+@layer bx.elements {
+  .bx-onboarding-tour {
+    --_edge: var(--bx-space-200);
+    --_gap: var(--bx-space-200);
+  }
+
+  /* The ring sits over the target and does not take pointer events, so the target stays usable. */
+  .bx-onboarding-tour__ring {
+    position: fixed;
+    z-index: var(--bx-z-overlay);
+    inset-block-start: var(--_ring-top, 0);
+    left: var(--_ring-left, 0);
+    inline-size: var(--_ring-width, 0);
+    block-size: var(--_ring-height, 0);
+    border-radius: var(--_ring-radius, var(--bx-radius-control));
+    outline: var(--bx-border-width-heavy) solid var(--bx-focus-ring-color);
+    outline-offset: var(--bx-space-050);
+    box-shadow: 0 0 0 calc(var(--bx-space-050) + var(--bx-border-width-heavy)) var(--bx-color-background-surface);
+    pointer-events: none;
+    transition:
+      inset-block-start var(--bx-motion-duration-moderate) var(--bx-motion-easing-standard),
+      left var(--bx-motion-duration-moderate) var(--bx-motion-easing-standard),
+      inline-size var(--bx-motion-duration-moderate) var(--bx-motion-easing-standard),
+      block-size var(--bx-motion-duration-moderate) var(--bx-motion-easing-standard);
+  }
+
+  .bx-onboarding-tour__ring[hidden] {
+    display: none;
+  }
+
+  .bx-onboarding-tour__panel {
+    position: fixed;
+    z-index: var(--bx-z-overlay);
+    inset-block-start: var(--_top, 0);
+    left: var(--_left, 0);
+    display: flex;
+    flex-direction: column;
+    gap: var(--bx-space-150);
+    inline-size: max-content;
+    min-inline-size: 24ch;
+    max-inline-size: min(var(--_max-inline, 100%), 44ch);
+    max-block-size: var(--_max-block, 100%);
+    padding: var(--bx-space-250);
+    overflow-y: auto;
+    border: var(--bx-border-width-thin) solid var(--bx-color-border-default);
+    border-radius: var(--bx-radius-container);
+    background: var(--bx-color-background-surface-raised);
+    color: var(--bx-color-text-primary);
+    box-shadow: var(--bx-elevation-4);
+    animation: bx-onboarding-tour-enter var(--bx-motion-duration-moderate) var(--bx-motion-easing-enter) both;
+  }
+
+  .bx-onboarding-tour__panel:focus-visible {
+    outline-offset: calc(var(--bx-focus-ring-width) * -1);
+  }
+
+  /* A step with no target is centered in the window. */
+  .bx-onboarding-tour__panel--centered {
+    inset: 0;
+    left: 0;
+    margin: auto;
+    block-size: fit-content;
+    max-inline-size: min(calc(100% - 2 * var(--_edge)), 44ch);
+  }
+
+  .bx-onboarding-tour__count {
+    color: var(--bx-color-text-brand);
+    font-family: var(--bx-type-eyebrow-font-family);
+    font-weight: var(--bx-type-eyebrow-font-weight);
+    font-size: var(--bx-type-eyebrow-font-size);
+    line-height: var(--bx-type-eyebrow-line-height);
+    letter-spacing: var(--bx-type-eyebrow-letter-spacing);
+    text-transform: var(--bx-type-eyebrow-text-transform);
+  }
+
+  .bx-onboarding-tour__heading {
+    color: var(--bx-color-text-primary);
+    font-family: var(--bx-type-title-sm-font-family);
+    font-weight: var(--bx-type-title-sm-font-weight);
+    font-size: var(--bx-type-title-sm-font-size);
+    line-height: var(--bx-type-title-sm-line-height);
+    letter-spacing: var(--bx-type-title-sm-letter-spacing);
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+  }
+
+  .bx-onboarding-tour__body {
+    color: var(--bx-color-text-primary);
+    font-family: var(--bx-type-body-md-font-family);
+    font-weight: var(--bx-type-body-md-font-weight);
+    font-size: var(--bx-type-body-md-font-size);
+    line-height: var(--bx-type-body-md-line-height);
+  }
+
+  .bx-onboarding-tour__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--bx-space-100) var(--bx-space-150);
+    padding-block-start: var(--bx-space-050);
+  }
+
+  /* Skip tour sits at the start edge. Back and Next sit at the end edge. */
+  .bx-onboarding-tour__skip {
+    margin-inline-end: auto;
+  }
+
+  @keyframes bx-onboarding-tour-enter {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bx-onboarding-tour__panel {
+      animation: none;
+    }
+
+    .bx-onboarding-tour__ring {
+      transition: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .bx-onboarding-tour__ring {
+      outline-color: Highlight;
+      box-shadow: none;
+    }
+
+    .bx-onboarding-tour__panel {
+      border: var(--bx-border-width-thin) solid CanvasText;
+    }
+  }
+}

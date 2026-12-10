@@ -1,0 +1,212 @@
+/* Implements components/drawer/spec.md, spec version 0.1.0. */
+@layer bx.elements {
+  /* The native dialog fills the viewport and paints the backdrop, so a click outside the surface lands on the
+     frame. It is also the container that the surface queries, which makes the narrow range follow the screen. */
+  .bx-drawer {
+    --_drawer-width: var(--bx-container-default);
+    --_slide-from: 100%;
+    position: fixed;
+    inset: 0;
+    inline-size: 100%;
+    block-size: 100%;
+    max-inline-size: none;
+    max-block-size: none;
+    margin: 0;
+    padding: 0;
+    overflow: hidden;
+    border: 0;
+    background: var(--bx-color-background-overlay);
+    color: var(--bx-color-text-primary);
+    container-type: inline-size;
+  }
+
+  .bx-drawer:dir(rtl) {
+    --_slide-from: -100%;
+  }
+
+  .bx-drawer--start {
+    --_slide-from: -100%;
+  }
+
+  .bx-drawer--start:dir(rtl) {
+    --_slide-from: 100%;
+  }
+
+  .bx-drawer[open] {
+    display: block;
+    animation: bx-drawer-fade var(--bx-motion-duration-moderate) var(--bx-motion-easing-enter) both;
+  }
+
+  .bx-drawer::backdrop {
+    background: transparent;
+  }
+
+  .bx-drawer--sm {
+    --_drawer-width: calc(var(--bx-container-default) - var(--bx-space-800));
+  }
+
+  .bx-drawer--md {
+    --_drawer-width: var(--bx-container-default);
+  }
+
+  .bx-drawer--lg {
+    --_drawer-width: var(--bx-container-wide);
+  }
+
+  .bx-drawer__frame {
+    display: grid;
+    grid-template: minmax(0, 1fr) / minmax(0, 1fr);
+    justify-items: end;
+    inline-size: 100%;
+    block-size: 100%;
+  }
+
+  .bx-drawer--start .bx-drawer__frame {
+    justify-items: start;
+  }
+
+  /* Narrow range: the surface fills the screen. */
+  .bx-drawer__surface {
+    display: flex;
+    flex-direction: column;
+    inline-size: 100%;
+    block-size: 100%;
+    min-block-size: 0;
+    overflow: hidden;
+    background: var(--bx-color-background-surface-raised);
+    box-shadow: var(--bx-elevation-4);
+    animation: bx-drawer-slide var(--bx-motion-duration-slow) var(--bx-motion-easing-enter) both;
+  }
+
+  .bx-drawer__header {
+    display: flex;
+    flex: none;
+    align-items: flex-start;
+    gap: var(--bx-space-150);
+    padding: var(--bx-space-200) var(--bx-space-150) var(--bx-space-200) var(--bx-space-200);
+    border-block-end: var(--bx-border-width-thin) solid var(--bx-color-border-default);
+  }
+
+  .bx-drawer__heading {
+    flex: 1;
+    min-inline-size: 0;
+    padding-block: calc((var(--bx-size-control-md) - var(--bx-font-line-height-snug) * 1em) / 2);
+    color: var(--bx-color-text-primary);
+    font-family: var(--bx-type-title-md-font-family);
+    font-weight: var(--bx-type-title-md-font-weight);
+    font-size: var(--bx-type-title-md-font-size);
+    line-height: var(--bx-type-title-md-line-height);
+    letter-spacing: var(--bx-type-title-md-letter-spacing);
+    overflow-wrap: anywhere;
+    text-wrap: balance;
+  }
+
+  .bx-drawer__close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex: none;
+    inline-size: var(--bx-size-control-md);
+    block-size: var(--bx-size-control-md);
+    padding: 0;
+    border: 0;
+    border-radius: var(--bx-radius-control);
+    background: transparent;
+    color: var(--bx-color-text-secondary);
+    cursor: pointer;
+    transition: background-color var(--bx-motion-duration-fast) var(--bx-motion-easing-standard);
+  }
+
+  .bx-drawer__close:hover {
+    background: color-mix(in srgb, currentColor calc(var(--bx-opacity-state-hover) * 100%), transparent);
+    color: var(--bx-color-text-primary);
+  }
+
+  .bx-drawer__close:active {
+    background: color-mix(in srgb, currentColor calc(var(--bx-opacity-state-pressed) * 100%), transparent);
+  }
+
+  .bx-drawer__close-icon {
+    inline-size: 1.5em;
+    block-size: 1.5em;
+  }
+
+  .bx-drawer__body {
+    flex: 1 1 auto;
+    min-block-size: 0;
+    padding: var(--bx-space-200);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    color: var(--bx-color-text-primary);
+    font-family: var(--bx-type-body-md-font-family);
+    font-weight: var(--bx-type-body-md-font-weight);
+    font-size: var(--bx-type-body-md-font-size);
+    line-height: var(--bx-type-body-md-line-height);
+  }
+
+  .bx-drawer__body:focus-visible {
+    outline-offset: calc(var(--bx-focus-ring-width) * -1);
+  }
+
+  .bx-drawer__footer {
+    display: flex;
+    flex: none;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: var(--bx-space-100) var(--bx-space-200);
+    padding: var(--bx-space-150) var(--bx-space-200);
+    border-block-start: var(--bx-border-width-thin) solid var(--bx-color-border-default);
+    background: var(--bx-color-background-surface-subtle);
+  }
+
+  .bx-drawer__footer[hidden] {
+    display: none;
+  }
+
+  /* Default range and wider: the surface has the width of its size and sits against its edge. */
+  @container (min-width: 480px) {
+    .bx-drawer__surface {
+      inline-size: var(--_drawer-width);
+      max-inline-size: 100%;
+    }
+
+    .bx-drawer__header {
+      padding: var(--bx-space-250) var(--bx-space-200) var(--bx-space-250) var(--bx-space-300);
+    }
+
+    .bx-drawer__body {
+      padding: var(--bx-space-300);
+    }
+
+    .bx-drawer__footer {
+      padding: var(--bx-space-200) var(--bx-space-300);
+    }
+  }
+
+  @keyframes bx-drawer-fade {
+    from {
+      opacity: 0;
+    }
+  }
+
+  @keyframes bx-drawer-slide {
+    from {
+      translate: var(--_slide-from) 0;
+    }
+  }
+
+  /* Reduced motion: the drawer appears in place with no slide and no fade. */
+  @media (prefers-reduced-motion: reduce) {
+    .bx-drawer[open],
+    .bx-drawer__surface {
+      animation: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .bx-drawer__surface {
+      border: var(--bx-border-width-thin) solid CanvasText;
+    }
+  }
+}

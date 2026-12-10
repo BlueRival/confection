@@ -1,0 +1,8 @@
+:host {
+  display: block;
+}
+
+:host([mini]) {
+  display: inline-block;
+  vertical-align: middle;
+}
