@@ -1,6 +1,6 @@
 // A set of mutually exclusive options shown as joined segments, for switching a view or a mode.
 import { AttachInternals, Component, Element, Prop, State, Watch, h } from '@stencil/core';
-import { Icon } from '../../../shared/icon';
+import { Icon } from '../../../shared/icon/icon';
 import { isIconName, segmentsOf, stepIndex } from './segmented-control.helpers';
 import type { Segment, SegmentOption } from './segmented-control.types';
 import { mutationObserver } from '../../../shared/observers';

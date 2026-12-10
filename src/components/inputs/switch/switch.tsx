@@ -1,7 +1,7 @@
 // A setting that is on or off and takes effect at once. It renders the switch inside its shadow root.
 import { AttachInternals, Component, Element, Prop, h } from '@stencil/core';
 import { BxFormControl } from '../../../shared/form-control';
-import { Icon } from '../../../shared/icon';
+import { Icon } from '../../../shared/icon/icon';
 
 /**
  * A setting that is on or off and takes effect at once. The label sits to the left of the track, with an optional

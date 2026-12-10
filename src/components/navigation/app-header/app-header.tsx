@@ -2,7 +2,7 @@
 // inside its shadow root.
 import { Component, Element, Event, Prop, h } from '@stencil/core';
 import type { EventEmitter } from '@stencil/core';
-import { Icon } from '../../../shared/icon';
+import { Icon } from '../../../shared/icon/icon';
 import { SlotWatcher } from '../../../shared/slots';
 
 /**

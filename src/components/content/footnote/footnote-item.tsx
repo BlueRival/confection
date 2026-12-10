@@ -1,6 +1,6 @@
 // One note of a bx-footnote.
 import { AttachInternals, Component, Element, Prop, h } from '@stencil/core';
-import { Icon } from '../../../shared/icon';
+import { Icon } from '../../../shared/icon/icon';
 
 /**
  * One note of a `bx-footnote`. Give it an `id` that its reference mark points to, and a `reference` that is the `id` of

@@ -1,7 +1,7 @@
 // A primary action joined to a menu of related actions.
 import { Component, Element, Prop, h } from '@stencil/core';
-import { Icon } from '../../../shared/icon';
-import type { IconName } from '../../../shared/icon-paths';
+import { Icon } from '../../../shared/icon/icon';
+import type { IconName } from '../../../shared/icon/icon-paths';
 import { BxMenuButtonBase } from '../../../shared/split-button/split-button-base';
 
 /**

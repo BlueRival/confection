@@ -1,6 +1,6 @@
 // Implements components/confidential-label/spec.md, spec version 0.2.0. Renders the css-elements confidential label inside its shadow root.
 import { Component, Element, Prop, h } from '@stencil/core';
-import { Icon } from '../../../shared/icon';
+import { Icon } from '../../../shared/icon/icon';
 
 const LEVELS: Readonly<Record<string, string>> = { confidential: 'Confidential', restricted: 'Restricted' };
 

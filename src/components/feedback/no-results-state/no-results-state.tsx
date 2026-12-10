@@ -3,7 +3,7 @@ import { Component, Element, Fragment, Prop, Event, h } from '@stencil/core';
 import type { EventEmitter } from '@stencil/core';
 import { applyDefaults } from '../../../shared/defaults';
 import { headingTag } from '../../../shared/heading';
-import { Icon } from '../../../shared/icon';
+import { Icon } from '../../../shared/icon/icon';
 
 // The suggestions the tag shows when the page gives none: fixes for the search text first, then for the filters.
 const SUGGESTIONS = {

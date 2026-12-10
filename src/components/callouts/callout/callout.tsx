@@ -1,7 +1,7 @@
 // A callout sets one message apart from the text around it. The title is an attribute. The message is the content between the tags.
 import { Component, Element, Prop, h } from '@stencil/core';
-import { Icon } from '../../../shared/icon';
-import type { IconName } from '../../../shared/icon-paths';
+import { Icon } from '../../../shared/icon/icon';
+import type { IconName } from '../../../shared/icon/icon-paths';
 import { SlotWatcher } from '../../../shared/slots';
 
 const ICONS: Readonly<Record<string, IconName>> = { info: 'info', success: 'success', neutral: 'info', brand: 'info' };

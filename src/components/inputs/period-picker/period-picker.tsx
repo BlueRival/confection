@@ -4,7 +4,7 @@ import { AttachInternals, Component, Element, Prop, State, Watch, Event, h } fro
 import type { EventEmitter } from '@stencil/core';
 import { endOfMonth, fiscalYearOf, formatLong, formatMonth, isValidISO, startOfMonth, todayOf } from '../../../shared/dates';
 import { BxFormControl } from '../../../shared/form-control';
-import { Icon } from '../../../shared/icon';
+import { Icon } from '../../../shared/icon/icon';
 import { spaced } from '../../../shared/words';
 import { values } from '../../../generated/values';
 import { DEFAULT_PRESET, PRESETS, presetNote, resolvePreset } from './period-picker.helpers';

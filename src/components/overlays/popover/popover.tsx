@@ -1,7 +1,7 @@
 // Implements components/popover/spec.md, spec version 0.1.0. Renders the css-elements popover inside its shadow root.
 import { Component, Element, Event, Listen, Method, Prop, State, h } from '@stencil/core';
 import type { EventEmitter } from '@stencil/core';
-import { Icon } from '../../../shared/icon';
+import { Icon } from '../../../shared/icon/icon';
 import { whenDrawn } from '../../../shared/drawn';
 import { canFocus, hasBox } from '../../../shared/focus';
 import { toPixels } from './popover.helpers';

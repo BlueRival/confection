@@ -3,7 +3,7 @@ import { Component, Element, Event, Prop, State, h } from '@stencil/core';
 import type { EventEmitter, VNode } from '@stencil/core';
 import { applyDefaults } from '../../../shared/defaults';
 import { headingTag } from '../../../shared/heading';
-import { Icon } from '../../../shared/icon';
+import { Icon } from '../../../shared/icon/icon';
 import { ChildItems, SlotWatcher, itemText } from '../../../shared/slots';
 import { confirmDialog } from '../../../shared/confirmation-dialog/confirmation-dialog.helpers';
 import { ACTIONS, MARKER_ICON, MARKER_WORD, MARKS, RESULT, TONES } from './approval-flow.helpers';

@@ -1,4 +1,4 @@
-import type { IconName } from '../icon-paths';
+import type { IconName } from '../icon/icon-paths';
 
 /** One entry of the menu of a split button. `value` defaults to `label`. */
 export interface MenuItem {

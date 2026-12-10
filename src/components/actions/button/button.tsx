@@ -1,7 +1,7 @@
 // A button starts an action. With `href` it renders a link that looks like a button.
 import { AttachInternals, Component, Element, Prop, h } from '@stencil/core';
-import { Icon } from '../../../shared/icon';
-import type { IconName } from '../../../shared/icon-paths';
+import { Icon } from '../../../shared/icon/icon';
+import type { IconName } from '../../../shared/icon/icon-paths';
 
 export type ButtonVariant = 'primary' | 'secondary' | 'tertiary' | 'warning' | 'accent';
 export type ButtonSize = 'sm' | 'md' | 'lg';

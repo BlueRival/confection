@@ -2,7 +2,7 @@
 // inside its shadow root.
 import { Component, Element, Prop, h, Event } from '@stencil/core';
 import type { EventEmitter } from '@stencil/core';
-import { Icon } from '../../../shared/icon';
+import { Icon } from '../../../shared/icon/icon';
 
 /**
  * A button that opens the browser print dialog. It does not print itself. The page needs a print stylesheet.

@@ -1,7 +1,7 @@
 // A form field joins a label, a hint, an error message, and one native control. It renders the form field inside its shadow
 // root and joins its label, hint, and error to the native control between the tags.
 import { Component, Element, Prop, h } from '@stencil/core';
-import { Icon } from '../../../shared/icon';
+import { Icon } from '../../../shared/icon/icon';
 import type { NativeControl } from '../../../shared/form-control';
 
 const CONTROLS = 'input, select, textarea';

@@ -1,7 +1,7 @@
 // Filtering and search narrows a list. It renders the filtering and search bar inside its shadow root.
 import { Component, Element, Event, Method, Prop, Watch, h } from '@stencil/core';
 import type { EventEmitter, VNode } from '@stencil/core';
-import { Icon } from '../../../shared/icon';
+import { Icon } from '../../../shared/icon/icon';
 import { SlotWatcher } from '../../../shared/slots';
 import type { AppliedFilter } from './filtering-and-search.types';
 

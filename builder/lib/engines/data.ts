@@ -76,7 +76,7 @@ function addTemplateBrandNames(hex: Tree, cfg: NormalizedConfig): Tree {
 
 // Where a brand color may be replaced, which one the engines chose: a page then names the token that a role really has. `primary` is whether the brand has a color of the
 // name of its first family, and `anchor` is the value that the ramp of that family follows. `text`, `fill`, and `warning` are whether the text and border of the brand, its
-// surface, and the warning fills are a brand color of their family; when not, a grade of the ramp stands in (semantic-color.ts).
+// surface, and the warning fills are a brand color of their family; when not, a grade of the ramp stands in (color.tokens.ts).
 function brandColorFacts(cfg: NormalizedConfig, semantic: Semantic, roles: TokenRoles) {
   const light = flatten(treeOf(semantic.light));
   const isBrand = (path: string): boolean => String(light.get(path)?.$value ?? '').startsWith('{color.brand.');

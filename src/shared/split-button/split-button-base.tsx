@@ -3,7 +3,7 @@
 import { Fragment, Prop, State, h, Event } from '@stencil/core';
 import type { EventEmitter } from '@stencil/core';
 import { applyDefaults } from '../defaults';
-import { Icon } from '../icon';
+import { Icon } from '../icon/icon';
 import { TYPEAHEAD_MS, typeahead } from '../typeahead';
 import type { MenuItem } from './split-button.types';
 

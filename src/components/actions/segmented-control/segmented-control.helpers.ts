@@ -1,5 +1,5 @@
-import { ICON_PATHS } from '../../../shared/icon-paths';
-import type { IconName } from '../../../shared/icon-paths';
+import { ICON_PATHS } from '../../../shared/icon/icon-paths';
+import type { IconName } from '../../../shared/icon/icon-paths';
 import type { Segment, SegmentOption } from './segmented-control.types';
 
 /** Whether the text names an icon of the library. */

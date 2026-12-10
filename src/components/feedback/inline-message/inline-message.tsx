@@ -1,7 +1,7 @@
 // Implements components/inline-message/spec.md, spec version 0.2.0. Renders the css-elements inline message inside its shadow root.
 import { Component, Prop, h } from '@stencil/core';
-import { Icon } from '../../../shared/icon';
-import type { IconName } from '../../../shared/icon-paths';
+import { Icon } from '../../../shared/icon/icon';
+import type { IconName } from '../../../shared/icon/icon-paths';
 
 // Each variant has a hidden prefix word and an icon of the same name.
 const PREFIXES: Readonly<Record<string, string>> = { info: 'Information: ', success: 'Success: ', warning: 'Warning: ', error: 'Error: ' };

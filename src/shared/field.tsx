@@ -7,7 +7,7 @@
 // (`@Element() host` and `@AttachInternals() internals`), which this class reads.
 import { Prop, h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
-import { Icon } from './icon';
+import { Icon } from './icon/icon';
 
 export type NativeControl = HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement;
 

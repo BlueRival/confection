@@ -4,7 +4,7 @@ import { Component, Element, Prop, h, Event } from '@stencil/core';
 import type { EventEmitter } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { applyDefaults } from '../../../shared/defaults';
-import { Icon } from '../../../shared/icon';
+import { Icon } from '../../../shared/icon/icon';
 import type { CollectionCard, SortOption } from './card-collection.types';
 
 const collator = new Intl.Collator(undefined, { numeric: true, sensitivity: 'base' });

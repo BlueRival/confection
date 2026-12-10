@@ -1,5 +1,5 @@
-import { ICON_PATHS } from '../../../shared/icon-paths';
-import type { IconName } from '../../../shared/icon-paths';
+import { ICON_PATHS } from '../../../shared/icon/icon-paths';
+import type { IconName } from '../../../shared/icon/icon-paths';
 
 const isIconName = (name: string): name is IconName => name in ICON_PATHS;
 

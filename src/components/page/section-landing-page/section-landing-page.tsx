@@ -4,7 +4,7 @@ import type { VNode } from '@stencil/core';
 import { applyDefaults } from '../../../shared/defaults';
 import { headingTag } from '../../../shared/heading';
 import type { HeadingTag } from '../../../shared/heading';
-import { Icon } from '../../../shared/icon';
+import { Icon } from '../../../shared/icon/icon';
 import { SlotWatcher } from '../../../shared/slots';
 import { setsOf } from './section-landing-page.helpers';
 import type { LandingCard, LandingGroup } from './section-landing-page.types';

@@ -1,8 +1,8 @@
 // Implements components/empty-state/spec.md, spec version 0.2.0. Renders the css-elements empty state inside its shadow root.
 import { Component, Element, Prop, h } from '@stencil/core';
 import { headingTag } from '../../../shared/heading';
-import { Icon } from '../../../shared/icon';
-import type { IconName } from '../../../shared/icon-paths';
+import { Icon } from '../../../shared/icon/icon';
+import type { IconName } from '../../../shared/icon/icon-paths';
 import { SlotWatcher } from '../../../shared/slots';
 
 /**

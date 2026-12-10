@@ -7,7 +7,7 @@ import {
   parts, startOfMonth, startOfWeek, todayOf, toISO, uid as nextUid, weekday,
 } from '../../../shared/dates';
 import type { DateLimits } from '../../../shared/dates';
-import { Icon } from '../../../shared/icon';
+import { Icon } from '../../../shared/icon/icon';
 import type { CalendarSelectDetail, DateDisabled } from './calendar.types';
 
 const SHORT_DAYS = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'];

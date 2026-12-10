@@ -1,7 +1,7 @@
 // Implements components/progress-bar/spec.md, spec version 0.1.0. Renders the css-elements progress bar inside its
 // shadow root.
 import { Component, Element, Prop, h } from '@stencil/core';
-import { Icon } from '../../../shared/icon';
+import { Icon } from '../../../shared/icon/icon';
 
 const isNumber = (value: number | null | undefined): value is number => value !== undefined && value !== null && !Number.isNaN(value);
 

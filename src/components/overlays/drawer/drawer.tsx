@@ -2,7 +2,7 @@
 // on the native dialog element.
 import { Component, Element, Event, Method, Prop, State, h } from '@stencil/core';
 import type { EventEmitter } from '@stencil/core';
-import { Icon } from '../../../shared/icon';
+import { Icon } from '../../../shared/icon/icon';
 import { whenDrawn } from '../../../shared/drawn';
 import { canFocus, deepActiveElement } from '../../../shared/focus';
 import { lockScroll, unlockScroll } from './drawer.helpers';

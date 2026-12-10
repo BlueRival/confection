@@ -69,7 +69,7 @@ describe('a config with the names of the source and every item', () => {
 describe('a config with another prefix and other color families', () => {
   it('compiles a copy of the source, which the Stencil build is told of', () => {
     expect(JSON.parse(text('lean', '.build', 'source.json'))).toEqual({ srcDir: path.join('.build', 'src'), tsconfig: path.join('.build', 'tsconfig.json') });
-    expect(JSON.parse(text('lean', '.build', 'tsconfig.json'))).toEqual({ extends: '../tsconfig.json', include: ['src'] });
+    expect(JSON.parse(text('lean', '.build', 'tsconfig.json'))).toEqual({ extends: '../tsconfig.json', include: ['src'], exclude: [] });
   });
 
   it('gives the lines that the engines report', () => {
@@ -80,6 +80,11 @@ describe('a config with another prefix and other color families', () => {
     expect(text('lean', '.build', 'src', 'components', 'actions', 'button', 'button.tsx')).toContain("tag: 'lnx-button'");
     expect(text('lean', 'src', 'generated', 'elements.css')).not.toMatch(/[.-]bx-/);
     expect(text('lean', '.build', 'src', 'generated', 'tokens.css')).toBe(text('lean', 'src', 'generated', 'tokens.css'));
+  });
+
+  it('leaves the spec files out of the copy', () => {
+    expect(fs.existsSync(at('lean', 'src', 'components', 'actions', 'button', 'button.spec.ts'))).toBe(true);
+    expect(fs.existsSync(at('lean', '.build', 'src', 'components', 'actions', 'button', 'button.spec.ts'))).toBe(false);
   });
 
   it('leaves out the official banner, and the tag types that the Stencil build writes', () => {

@@ -2,7 +2,7 @@
 import { Component, Element, Fragment, Prop, Event, h } from '@stencil/core';
 import type { EventEmitter } from '@stencil/core';
 import { headingTag } from '../../../shared/heading';
-import { Icon } from '../../../shared/icon';
+import { Icon } from '../../../shared/icon/icon';
 import { SlotWatcher } from '../../../shared/slots';
 
 /**

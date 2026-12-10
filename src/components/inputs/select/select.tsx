@@ -3,7 +3,7 @@
 import { AttachInternals, Component, Element, Prop, State, h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { BxFormControl } from '../../../shared/form-control';
-import { Icon } from '../../../shared/icon';
+import { Icon } from '../../../shared/icon/icon';
 import { entriesOf, matchIndex, nearestEnabled } from './select.helpers';
 import type { SelectEntry, SelectItem } from './select.types';
 

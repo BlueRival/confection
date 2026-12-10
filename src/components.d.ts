@@ -15,7 +15,7 @@ import { BarAnnotation } from "./shared/bar-chart/bar-chart.types";
 import { BreadcrumbLevel } from "./components/navigation/breadcrumb/breadcrumb.types";
 import { ScatterGroupInput, ScatterNote, ScatterReference } from "./shared/scatter-plot/scatter-plot.types";
 import { ButtonSize, ButtonType, ButtonVariant } from "./components/actions/button/button";
-import { IconName } from "./shared/icon-paths";
+import { IconName } from "./shared/icon/icon-paths";
 import { CalendarSelectDetail, DateDisabled } from "./components/inputs/calendar/calendar.types";
 import { CollectionCard, SortOption } from "./components/data-display/card-collection/card-collection.types";
 import { CheckboxGroupOption } from "./components/inputs/checkbox-group/checkbox-group.types";
@@ -88,7 +88,7 @@ export { BarAnnotation } from "./shared/bar-chart/bar-chart.types";
 export { BreadcrumbLevel } from "./components/navigation/breadcrumb/breadcrumb.types";
 export { ScatterGroupInput, ScatterNote, ScatterReference } from "./shared/scatter-plot/scatter-plot.types";
 export { ButtonSize, ButtonType, ButtonVariant } from "./components/actions/button/button";
-export { IconName } from "./shared/icon-paths";
+export { IconName } from "./shared/icon/icon-paths";
 export { CalendarSelectDetail, DateDisabled } from "./components/inputs/calendar/calendar.types";
 export { CollectionCard, SortOption } from "./components/data-display/card-collection/card-collection.types";
 export { CheckboxGroupOption } from "./components/inputs/checkbox-group/checkbox-group.types";
@@ -357,7 +357,7 @@ export namespace Components {
         "hideBrandBand": boolean;
         /**
           * The standard links in the identifier row, each with an address and a label.
-          * @default []
+          * @default structuredClone(DEFAULTS.metaLinks)
          */
         "metaLinks": FooterLink[];
         /**
@@ -415,7 +415,7 @@ export namespace Components {
     /**
      * The app shell is the frame of an application screen: the skip link, a banner, the app header, the side
      * navigation, the main region, a supporting pane, and the footer. Each region is a named slot that holds one tag
-     * (`bx-app-header`, `bx-side-navigation`, `bx-app-footer`, and for the banner a tag such as `bx-official-banner`). The content between the tags is the
+     * (`bx-app-header`, `bx-side-navigation`, `bx-app-footer`, and for the banner the tag of a banner). The content between the tags is the
      * main region, normally a `bx-page-header` and then the content of the screen. A region with nothing in it is not drawn.
      * The shell draws the skip link and sends focus to the main region when it is used.
      */
@@ -4443,7 +4443,7 @@ export namespace Components {
         "filter": boolean;
         /**
           * The accessible name of the item, read by a screen reader.
-          * @default spaced('Search', values.brand.name, 'Services')
+          * @default spaced('Search', values.brand.name, values.brand.serviceName)
          */
         "label": string;
         /**
@@ -11169,7 +11169,7 @@ declare global {
     /**
      * The app shell is the frame of an application screen: the skip link, a banner, the app header, the side
      * navigation, the main region, a supporting pane, and the footer. Each region is a named slot that holds one tag
-     * (`bx-app-header`, `bx-side-navigation`, `bx-app-footer`, and for the banner a tag such as `bx-official-banner`). The content between the tags is the
+     * (`bx-app-header`, `bx-side-navigation`, `bx-app-footer`, and for the banner the tag of a banner). The content between the tags is the
      * main region, normally a `bx-page-header` and then the content of the screen. A region with nothing in it is not drawn.
      * The shell draws the skip link and sends focus to the main region when it is used.
      */
@@ -15251,7 +15251,7 @@ declare namespace LocalJSX {
         "hideBrandBand"?: boolean;
         /**
           * The standard links in the identifier row, each with an address and a label.
-          * @default []
+          * @default structuredClone(DEFAULTS.metaLinks)
          */
         "metaLinks"?: FooterLink[];
         /**
@@ -15313,7 +15313,7 @@ declare namespace LocalJSX {
     /**
      * The app shell is the frame of an application screen: the skip link, a banner, the app header, the side
      * navigation, the main region, a supporting pane, and the footer. Each region is a named slot that holds one tag
-     * (`bx-app-header`, `bx-side-navigation`, `bx-app-footer`, and for the banner a tag such as `bx-official-banner`). The content between the tags is the
+     * (`bx-app-header`, `bx-side-navigation`, `bx-app-footer`, and for the banner the tag of a banner). The content between the tags is the
      * main region, normally a `bx-page-header` and then the content of the screen. A region with nothing in it is not drawn.
      * The shell draws the skip link and sends focus to the main region when it is used.
      */
@@ -19420,7 +19420,7 @@ declare namespace LocalJSX {
         "filter"?: boolean;
         /**
           * The accessible name of the item, read by a screen reader.
-          * @default spaced('Search', values.brand.name, 'Services')
+          * @default spaced('Search', values.brand.name, values.brand.serviceName)
          */
         "label"?: string;
         /**
@@ -28037,7 +28037,7 @@ declare module "@stencil/core" {
             /**
              * The app shell is the frame of an application screen: the skip link, a banner, the app header, the side
              * navigation, the main region, a supporting pane, and the footer. Each region is a named slot that holds one tag
-             * (`bx-app-header`, `bx-side-navigation`, `bx-app-footer`, and for the banner a tag such as `bx-official-banner`). The content between the tags is the
+             * (`bx-app-header`, `bx-side-navigation`, `bx-app-footer`, and for the banner the tag of a banner). The content between the tags is the
              * main region, normally a `bx-page-header` and then the content of the screen. A region with nothing in it is not drawn.
              * The shell draws the skip link and sends focus to the main region when it is used.
              */

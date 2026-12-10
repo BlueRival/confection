@@ -1,7 +1,7 @@
 // A box at the top of a form that lists every error, each as a link to its field. It renders the error summary inside its shadow root.
 import { Component, Element, Method, Prop, Watch, Event, h } from '@stencil/core';
 import type { EventEmitter } from '@stencil/core';
-import { Icon } from '../../../shared/icon';
+import { Icon } from '../../../shared/icon/icon';
 
 /**
  * A box at the top of a form that lists every error, each as a link to its field. It takes focus when errors

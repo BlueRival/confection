@@ -2,7 +2,7 @@
 // identity block above the list of account actions.
 import { Component, Element, Prop, h } from '@stencil/core';
 import { BxDropdownMenuBase } from '../../../shared/dropdown-menu/dropdown-menu-base';
-import { Icon } from '../../../shared/icon';
+import { Icon } from '../../../shared/icon/icon';
 import type { DropdownMenuItem } from '../../../shared/dropdown-menu/dropdown-menu.types';
 
 const DEFAULT_ITEMS: DropdownMenuItem[] = [

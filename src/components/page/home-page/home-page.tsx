@@ -4,7 +4,7 @@ import type { VNode } from '@stencil/core';
 import { values } from '../../../generated/values';
 import { applyDefaults } from '../../../shared/defaults';
 import { headingTag } from '../../../shared/heading';
-import { Icon } from '../../../shared/icon';
+import { Icon } from '../../../shared/icon/icon';
 import { SlotWatcher } from '../../../shared/slots';
 import { marked } from '../../../shared/text-kinds';
 import type { HomeNewsItem, HomeTask } from './home-page.types';

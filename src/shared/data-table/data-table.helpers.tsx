@@ -1,7 +1,7 @@
 // Pieces of the data table that need no state: the checkbox, the sort of the rows, and the classes of a cell.
 import { h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
-import { Icon } from '../icon';
+import { Icon } from '../icon/icon';
 import type { CellRender, DataRow, SkeletonColumn } from './data-table.types';
 
 const collator = new Intl.Collator(undefined, { numeric: true, sensitivity: 'base' });

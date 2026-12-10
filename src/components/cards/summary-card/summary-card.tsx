@@ -2,7 +2,7 @@
 import { Component, Element, Prop, h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { headingTag } from '../../../shared/heading';
-import { ICON_SPACE, Icon } from '../../../shared/icon';
+import { ICON_SPACE, Icon } from '../../../shared/icon/icon';
 import { BxSkeletonElement, DEFAULT_SKELETON_ROWS, lineShape } from '../../../shared/skeleton';
 import type { SkeletonKind } from '../../../shared/skeleton';
 import type { SummaryRow } from './summary-card.types';

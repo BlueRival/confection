@@ -2,7 +2,7 @@
 import { Component, Element, Prop, h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { headingTag } from '../../../shared/heading';
-import { Icon } from '../../../shared/icon';
+import { Icon } from '../../../shared/icon/icon';
 import { ChildItems, SlotWatcher, itemText } from '../../../shared/slots';
 import { SERVICE_TONE, STAGE_TONE, kindOf, overallOf } from './status-page.helpers';
 import type { NoticeSection, OverallStatus, StatusHeadings } from './status-page.types';

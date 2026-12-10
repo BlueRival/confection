@@ -1,6 +1,6 @@
 import { Component, Prop, h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
-import { Icon } from '../../../shared/icon';
+import { Icon } from '../../../shared/icon/icon';
 
 /**
  * The actions row at the end of a settings form: the Save and Cancel buttons, and a status line that says whether the

@@ -2,7 +2,7 @@
 // shadow root.
 import { Component, Element, Event, Prop, h } from '@stencil/core';
 import type { EventEmitter } from '@stencil/core';
-import { Icon } from '../../../shared/icon';
+import { Icon } from '../../../shared/icon/icon';
 import { THEME_OPTIONS, THEME_VALUES, applyTheme, isStored, storedOrNull } from '../../../shared/theme-toggle/theme-toggle.helpers';
 
 /**
