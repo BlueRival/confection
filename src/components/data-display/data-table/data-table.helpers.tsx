@@ -2,7 +2,7 @@
 import { h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { Icon } from '../../../shared/icon';
-import type { DataRow, SkeletonColumn } from './data-table.types';
+import type { CellRender, DataRow, SkeletonColumn } from './data-table.types';
 
 const collator = new Intl.Collator(undefined, { numeric: true, sensitivity: 'base' });
 
@@ -56,4 +56,11 @@ export function dataTableCheckbox({ label, checked, indeterminate = false, disab
       <Icon name="minus" class="bx-checkbox__icon bx-checkbox__icon--minus" />
     </span>
   );
+}
+
+// What a cell holds for the result of a column's own drawing. An element the page made is placed inside a holder that takes no room of its own,
+// and is placed again whenever the cell is drawn, because the page may return a new element each time.
+export function drawnCell(content: ReturnType<CellRender>): VNode | VNode[] | string {
+  if (!(content instanceof Node)) return content;
+  return <span style={{ display: 'contents' }} ref={(holder) => holder?.replaceChildren(content)}></span>;
 }

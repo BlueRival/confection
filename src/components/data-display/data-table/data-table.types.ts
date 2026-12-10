@@ -9,8 +9,11 @@ export interface DataRow {
   readonly [key: string]: DataValue;
 }
 
-/** What a column draws in place of the plain value of a cell: text, or markup for status pills, links, and badges. */
-export type CellRender = (value: DataValue, row: DataRow) => VNode | VNode[] | string;
+/**
+ * What a column draws in place of the plain value of a cell: text, or markup for status pills, links, and badges. The markup is an element the
+ * page made itself (`document.createElement`, or the root of a view of any framework), or what the `h` function of the library returns.
+ */
+export type CellRender = (value: DataValue, row: DataRow) => VNode | VNode[] | Node | string;
 
 /** One column of a data table. */
 export interface DataColumn {
