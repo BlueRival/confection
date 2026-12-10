@@ -1,0 +1,131 @@
+/* Implements components/legend/spec.md, spec version 0.1.0. */
+@layer bx.elements {
+  .bx-legend {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--bx-space-100) var(--bx-space-300);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .bx-legend--vertical {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    gap: var(--bx-space-100);
+  }
+
+  .bx-legend__item {
+    display: flex;
+    align-items: center;
+    gap: var(--bx-space-100);
+    min-width: 0;
+    color: var(--bx-color-text-secondary);
+    font-family: var(--bx-type-label-sm-font-family);
+    font-weight: var(--bx-type-label-sm-font-weight);
+    font-size: var(--bx-type-label-sm-font-size);
+    line-height: var(--bx-type-label-sm-line-height);
+    letter-spacing: var(--bx-type-label-sm-letter-spacing);
+  }
+
+  /* The swatch is a square. The color comes from the variant and is drawn with currentColor. */
+  .bx-legend__swatch {
+    flex: none;
+    inline-size: 0.875em;
+    block-size: 0.875em;
+    border-radius: var(--bx-radius-sm);
+    background: currentColor;
+    color: var(--bx-color-dataviz-categorical-1);
+    forced-color-adjust: none;
+  }
+
+  .bx-legend__swatch--line {
+    inline-size: 1.75em;
+    block-size: 0;
+    border-radius: 0;
+    background: none;
+    border-block-start: var(--bx-border-width-thick) solid currentColor;
+  }
+
+  .bx-legend__swatch--dot {
+    border-radius: var(--bx-radius-pill);
+  }
+
+  .bx-legend__swatch--1 {
+    color: var(--bx-color-dataviz-categorical-1);
+  }
+
+  .bx-legend__swatch--2 {
+    color: var(--bx-color-dataviz-categorical-2);
+  }
+
+  .bx-legend__swatch--3 {
+    color: var(--bx-color-dataviz-categorical-3);
+  }
+
+  .bx-legend__swatch--4 {
+    color: var(--bx-color-dataviz-categorical-4);
+  }
+
+  .bx-legend__swatch--5 {
+    color: var(--bx-color-dataviz-categorical-5);
+  }
+
+  .bx-legend__swatch--6 {
+    color: var(--bx-color-dataviz-categorical-6);
+  }
+
+  .bx-legend__swatch--7 {
+    color: var(--bx-color-dataviz-categorical-7);
+  }
+
+  .bx-legend__swatch--8 {
+    color: var(--bx-color-dataviz-categorical-8);
+  }
+
+  /* A swatch for a severity level. */
+  .bx-legend__swatch--severity-critical {
+    color: var(--bx-color-severity-critical);
+  }
+
+  .bx-legend__swatch--severity-high {
+    color: var(--bx-color-severity-high);
+  }
+
+  .bx-legend__swatch--severity-medium {
+    color: var(--bx-color-severity-medium);
+  }
+
+  .bx-legend__swatch--severity-low {
+    color: var(--bx-color-severity-low);
+  }
+
+  /* A palette color for a category that is not a chart series. */
+  .bx-legend__swatch[data-color] {
+    color: var(--bx-palette-background, var(--bx-color-dataviz-categorical-1));
+  }
+
+  /* A name never breaks inside a word: it is as wide as its longest word at least, and it wraps between words. A word breaks only when it alone is wider than the legend. */
+  .bx-legend__label {
+    min-inline-size: min-content;
+    overflow-wrap: break-word;
+  }
+
+  /* In a vertical legend the name column takes the width of its name, up to half the width of the legend, and a longer name wraps between words. */
+  .bx-legend--vertical .bx-legend__label {
+    flex: 0 1 auto;
+    max-inline-size: 50%;
+  }
+
+  .bx-legend__value {
+    color: var(--bx-color-text-primary);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .bx-legend--vertical .bx-legend__value {
+    margin-inline-start: auto;
+    padding-inline-start: var(--bx-space-200);
+  }
+}
