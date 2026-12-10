@@ -1,5 +1,6 @@
 // Implements components/no-results-state/spec.md, spec version 0.2.0. Renders the css-elements no results state inside its shadow root.
-import { Component, Element, Fragment, Prop, h } from '@stencil/core';
+import { Component, Element, Fragment, Prop, Event, h } from '@stencil/core';
+import type { EventEmitter } from '@stencil/core';
 import { applyDefaults } from '../../../shared/defaults';
 import { headingTag } from '../../../shared/heading';
 import { Icon } from '../../../shared/icon';
@@ -52,13 +53,15 @@ export class BxNoResultsState {
   @Prop({ mutable: true }) filters: string[] = [];
   /** Suggestions to show, as a list. */
   @Prop({ mutable: true }) suggestions: string[] = [];
+  /** The user selected Clear search or Clear filters. The page resets the search and the filters. */
+  @Event({ eventName: 'clear', bubbles: true, composed: true, cancelable: false }) clear!: EventEmitter<void>;
 
   componentWillRender(): void {
     applyDefaults<BxNoResultsState>(this, DEFAULTS);
   }
 
   private readonly handleClear = (): void => {
-    this.host.dispatchEvent(new CustomEvent('clear', { bubbles: true, composed: true }));
+    this.clear.emit();
   };
 
   private fixes(): string[] {

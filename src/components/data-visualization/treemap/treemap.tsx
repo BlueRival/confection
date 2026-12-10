@@ -1,6 +1,7 @@
 // Implements components/treemap/spec.md, spec version 0.1.0. Renders the css-elements chart axis, tooltip, data
 // table, legend, and treemap classes inside its shadow root.
-import { Component, Element, Fragment, Prop, h } from '@stencil/core';
+import { Component, Element, Fragment, Prop, h, Event } from '@stencil/core';
+import type { EventEmitter } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { BxChart } from '../../../shared/chart';
 import { formatValue, GLYPH } from '../../../shared/chart.helpers';
@@ -38,6 +39,8 @@ export class BxTreemap extends BxChart {
   @Prop() itemLabel = 'Item';
   /** The name of the value column in the table of the data. */
   @Prop() valueLabel = 'Value';
+  /** When a tile becomes the active reading, by pointer or keyboard. detail: { index, label, group, value, share }. */
+  @Event({ eventName: 'bx-point-focus', bubbles: true, composed: true, cancelable: false }) bxPointFocus!: EventEmitter<{ index: number; label: string; group: string | undefined; value: number; share: number }>;
 
   protected override kind = 'Treemap';
 
@@ -72,7 +75,7 @@ export class BxTreemap extends BxChart {
     super.componentDidRender();
     if (this.activeChanged() && this.active >= 0) {
       const p = this.points[this.active];
-      if (p) this.host.dispatchEvent(new CustomEvent('bx-point-focus', { bubbles: true, composed: true, detail: { index: this.active, label: p.name, group: p.group, value: p.value, share: p.share } }));
+      if (p) this.bxPointFocus.emit({ index: this.active, label: p.name, group: p.group, value: p.value, share: p.share });
     }
   }
 

@@ -1,5 +1,6 @@
 // The row of filter controls above a data list. It renders the button and the filter bar inside its shadow root, and the drawer on narrow containers.
-import { Component, Element, State, Prop, forceUpdate, h } from '@stencil/core';
+import { Component, Element, State, Prop, forceUpdate, Event, h } from '@stencil/core';
+import type { EventEmitter } from '@stencil/core';
 import { Icon } from '../../../shared/icon';
 import type { ActiveFilter, FilterDetail } from './filter-bar.types';
 
@@ -92,6 +93,8 @@ export class BxFilterBar {
   @State() _wide = true;
   @State() _open = false;
   @State() _filters: ActiveFilter[] = [];
+  /** When a control changes, or the user removes a tag or chooses Clear all. `detail.filters` lists the active filters as `{ name, label, value, text, search }`. */
+  @Event({ eventName: 'bx-filters-change', bubbles: true, composed: true, cancelable: false }) bxFiltersChange!: EventEmitter<{ filters: FilterDetail[] }>;
 
   private timer = 0;
   private resizeObserver?: ResizeObserver;
@@ -153,7 +156,7 @@ export class BxFilterBar {
 
   private fire(): void {
     const filters: FilterDetail[] = this._filters.map(({ name, label, value, text, search }) => ({ name, label, value, text, search }));
-    this.host.dispatchEvent(new CustomEvent('bx-filters-change', { detail: { filters }, bubbles: true, composed: true }));
+    this.bxFiltersChange.emit({ filters });
   }
 
   // Sets a control back to no filter and tells the page through the control's own events.
@@ -162,8 +165,8 @@ export class BxFilterBar {
     const values: unknown = Reflect.get(control, 'values');
     if (Array.isArray(values)) Reflect.set(control, 'values', values.filter((v) => v !== value));
     else Reflect.set(control, 'value', '');
-    control.dispatchEvent(new Event('input', { bubbles: true, composed: true }));
-    control.dispatchEvent(new Event('change', { bubbles: true }));
+    control.dispatchEvent(new globalThis.Event('input', { bubbles: true, composed: true }));
+    control.dispatchEvent(new globalThis.Event('change', { bubbles: true }));
   }
 
   private focusSearch(): void {

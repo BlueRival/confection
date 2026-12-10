@@ -1,6 +1,7 @@
 // Implements components/roadmap-chart/spec.md, spec version 0.1.0. Renders the css-elements chart axis, tooltip, data
 // table, legend, reference line, and roadmap chart classes inside its shadow root.
-import { Component, Element, Fragment, Prop, h } from '@stencil/core';
+import { Component, Element, Fragment, Prop, h, Event } from '@stencil/core';
+import type { EventEmitter } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { BxChart } from '../../../shared/chart';
 import type { ChartPoint, ChartReading } from '../../../shared/chart.helpers';
@@ -55,6 +56,8 @@ export class BxRoadmapChart extends BxChart {
   @Prop() emptyHeading = 'No initiatives on the roadmap';
   /** The text shown when there is nothing to show. */
   @Prop() emptyText = '';
+  /** When an initiative becomes the active reading, by pointer or keyboard. detail: { index, ...initiative }. */
+  @Event({ eventName: 'bx-point-focus', bubbles: true, composed: true, cancelable: false }) bxPointFocus!: EventEmitter<{ index: number } & Partial<RoadmapInitiative>>;
 
   protected override kind = 'Roadmap chart';
 
@@ -91,7 +94,7 @@ export class BxRoadmapChart extends BxChart {
   override componentDidRender(): void {
     super.componentDidRender();
     if (this.activeChanged() && this.active >= 0) {
-      this.host.dispatchEvent(new CustomEvent('bx-point-focus', { bubbles: true, composed: true, detail: { index: this.active, ...this.ordered[this.active] } }));
+      this.bxPointFocus.emit({ index: this.active, ...this.ordered[this.active] });
     }
   }
 

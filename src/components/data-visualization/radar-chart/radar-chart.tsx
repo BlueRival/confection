@@ -1,6 +1,7 @@
 // Implements components/radar-chart/spec.md, spec version 0.1.0. Renders the css-elements chart axis, tooltip, data
 // table, legend, and radar chart classes inside its shadow root.
-import { Component, Element, Fragment, Prop, h } from '@stencil/core';
+import { Component, Element, Fragment, Prop, h, Event } from '@stencil/core';
+import type { EventEmitter } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { BxChart } from '../../../shared/chart';
 import { niceTicks, formatValue } from '../../../shared/chart.helpers';
@@ -47,6 +48,8 @@ export class BxRadarChart extends BxChart {
   @Prop() max?: number;
   /** The name of the category column in the table of the data. */
   @Prop() categoryLabel = 'Measure';
+  /** When an axis becomes the active reading, by pointer or keyboard. detail: { index, label, values }. */
+  @Event({ eventName: 'bx-point-focus', bubbles: true, composed: true, cancelable: false }) bxPointFocus!: EventEmitter<{ index: number; label: string | undefined; values: Readonly<Record<string, number | null | undefined>> | undefined }>;
 
   protected override kind = 'Radar chart';
 
@@ -75,7 +78,7 @@ export class BxRadarChart extends BxChart {
     super.componentDidRender();
     if (this.activeChanged() && this.active >= 0) {
       const r = this.axes[this.active];
-      if (r) this.host.dispatchEvent(new CustomEvent('bx-point-focus', { bubbles: true, composed: true, detail: { index: this.active, label: r.label, values: r.values } }));
+      if (r) this.bxPointFocus.emit({ index: this.active, label: r.label, values: r.values });
     }
   }
 

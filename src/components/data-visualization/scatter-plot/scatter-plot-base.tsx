@@ -1,7 +1,8 @@
 // What the scatter plot and the bubble chart share. It is in a file of its own because Stencil reads the settings of a base class only
 // through an import. Renders the css-elements chart axis, tooltip, data table, legend, reference line, chart annotation, and scatter plot
 // classes inside the shadow root.
-import { Fragment, Prop, h } from '@stencil/core';
+import { Fragment, Prop, h, Event } from '@stencil/core';
+import type { EventEmitter } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { BxChart } from '../../../shared/chart';
 import { formatValue, linearScale, niceTicks, tickFormat } from '../../../shared/chart.helpers';
@@ -43,6 +44,8 @@ export abstract class BxScatterPlotBase extends BxChart {
   @Prop() emptyHeading = 'No data for this period';
   /** The text shown when there is nothing to show. */
   @Prop() emptyText = '';
+  /** When a mark becomes the active reading, by pointer or keyboard. detail: { index, ...item }, the data item with its index. */
+  @Event({ eventName: 'bx-point-focus', bubbles: true, composed: true, cancelable: false }) bxPointFocus!: EventEmitter<Record<string, unknown>>;
 
   protected override kind = 'Scatter plot';
 
@@ -91,7 +94,7 @@ export abstract class BxScatterPlotBase extends BxChart {
   override componentDidRender(): void {
     super.componentDidRender();
     if (this.activeChanged() && this.active >= 0) {
-      this.host.dispatchEvent(new CustomEvent('bx-point-focus', { bubbles: true, composed: true, detail: { index: this.active, ...this.visible[this.active]?.row } }));
+      this.bxPointFocus.emit({ index: this.active, ...this.visible[this.active]?.row });
     }
   }
 

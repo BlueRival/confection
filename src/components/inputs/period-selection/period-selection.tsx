@@ -1,6 +1,7 @@
 // Implements components/period-selection/spec.md, spec version 0.2.0. Renders the css-elements period selection inside its
 // shadow root.
-import { Component, Element, Prop, State, Watch, h } from '@stencil/core';
+import { Component, Element, Prop, State, Watch, Event, h } from '@stencil/core';
+import type { EventEmitter } from '@stencil/core';
 import { formatLong, todayOf } from '../../../shared/dates';
 import { headingTag } from '../../../shared/heading';
 import { SlotWatcher } from '../../../shared/slots';
@@ -63,6 +64,8 @@ export class BxPeriodSelection {
   @State() applied: AppliedPeriod = { start: '', end: '', note: '', preset: DEFAULT_PERIOD };
   @State() errors: RangeError[] = [];
   @State() announcement = '';
+  /** When the shown period changes, and once when the element first shows a period. Detail: `{ start, end, label, period }`. `start` and `end` are ISO dates, `label` is the period in words, and `period` is the preset or `custom`. */
+  @Event({ eventName: 'bx-period-change', bubbles: true, composed: true, cancelable: false }) bxPeriodChange!: EventEmitter<{ start: string; end: string; label: string; period: string }>;
 
   private fired = '';
   private readonly slots = new SlotWatcher(() => this.host);
@@ -106,9 +109,7 @@ export class BxPeriodSelection {
     const { start, end, preset } = this.applied;
     if (this.fired === `${start}|${end}`) return;
     this.fired = `${start}|${end}`;
-    this.host.dispatchEvent(new CustomEvent('bx-period-change', {
-      detail: { start, end, label: this.statement(), period: preset }, bubbles: true, composed: true,
-    }));
+    this.bxPeriodChange.emit({ start, end, label: this.statement(), period: preset });
   }
 
   // Applies the custom range, or keeps the previous period and lists the problems. Returns true when it applied.

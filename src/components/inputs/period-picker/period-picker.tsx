@@ -1,6 +1,7 @@
 // Implements components/period-picker/spec.md, spec version 0.1.0. Renders the css-elements form field, select, button,
 // and period picker inside its shadow root, with the date range picker for the custom range.
-import { AttachInternals, Component, Element, Prop, State, Watch, h } from '@stencil/core';
+import { AttachInternals, Component, Element, Prop, State, Watch, Event, h } from '@stencil/core';
+import type { EventEmitter } from '@stencil/core';
 import { endOfMonth, fiscalYearOf, formatLong, formatMonth, isValidISO, startOfMonth, todayOf } from '../../../shared/dates';
 import { BxFormControl } from '../../../shared/form-control';
 import { Icon } from '../../../shared/icon';
@@ -60,6 +61,10 @@ export class BxPeriodPicker extends BxFormControl {
 
   @State() custom = false;
   @State() announcement = '';
+  /** When a new period applies. `detail` is `{ start, end, label, preset }`, where `start` and `end` are ISO dates and `label` is the period in words, such as "October 1, 2026 to October 30, 2026 (this month)". */
+  @Event({ eventName: 'bx-period-change', bubbles: true, composed: true, cancelable: false }) bxPeriodChange!: EventEmitter<{ start: string; end: string; label: string; preset: string }>;
+  /** When the user chooses "Apply period" and the custom range has a problem. `detail.errors` lists `{ field, message }`. */
+  @Event({ eventName: 'bx-period-invalid', bubbles: true, composed: true, cancelable: false }) bxPeriodInvalid!: EventEmitter<{ errors: Array<{ field: string; message: string }> }>;
 
   private resolved = false;
   private applied = DEFAULT_PRESET;
@@ -139,9 +144,7 @@ export class BxPeriodPicker extends BxFormControl {
     const label = this.statement();
     this.announcement = `Showing ${label}`;
     this.internals.setFormValue(this.formValue);
-    this.host.dispatchEvent(new CustomEvent('bx-period-change', {
-      detail: { start: this.start, end: this.end, label, preset: this.preset }, bubbles: true, composed: true,
-    }));
+    this.bxPeriodChange.emit({ start: this.start, end: this.end, label, preset: this.preset });
   }
 
   // The watcher of the preset has set the dates by the time the assignment returns.
@@ -158,7 +161,7 @@ export class BxPeriodPicker extends BxFormControl {
     if (!(await range.validate())) {
       const { start, end } = await range.getProblems();
       const errors = [{ field: 'start', message: start }, { field: 'end', message: end }].filter((e) => e.message);
-      this.host.dispatchEvent(new CustomEvent('bx-period-invalid', { detail: { errors }, bubbles: true, composed: true }));
+      this.bxPeriodInvalid.emit({ errors });
       return;
     }
     this.start = range.start;

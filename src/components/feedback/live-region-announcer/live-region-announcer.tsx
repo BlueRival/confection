@@ -1,6 +1,7 @@
 // Implements components/live-region-announcer/spec.md, spec version 0.1.0. Renders the css-elements live regions
 // inside its shadow root.
-import { Component, Element, Method, h } from '@stencil/core';
+import { Component, Element, Method, Event, h } from '@stencil/core';
+import type { EventEmitter } from '@stencil/core';
 import type { Politeness } from './live-region-announcer.types';
 
 // Milliseconds between clearing a region and writing the next message. The empty text in between makes a screen
@@ -34,6 +35,8 @@ const sleep = (ms: number): Promise<void> => new Promise((resolve) => { setTimeo
 })
 export class BxLiveRegionAnnouncer {
   @Element() host!: HTMLElement;
+  /** When a message is written to a region. `detail.message` and `detail.politeness`. */
+  @Event({ eventName: 'bx-announce', bubbles: true, composed: true, cancelable: false }) bxAnnounce!: EventEmitter<{ message: string; politeness: Politeness }>;
 
   private readonly queues: Record<Politeness, string[]> = { polite: [], assertive: [] };
   private readonly draining: Record<Politeness, boolean> = { polite: false, assertive: false };
@@ -84,7 +87,7 @@ export class BxLiveRegionAnnouncer {
       this.write(level, '');
       await sleep(SET_DELAY);
       this.write(level, message);
-      this.host.dispatchEvent(new CustomEvent('bx-announce', { detail: { message, politeness: level }, bubbles: true, composed: true }));
+      this.bxAnnounce.emit({ message, politeness: level });
       await sleep(QUEUE_GAP);
     }
     this.draining[level] = false;

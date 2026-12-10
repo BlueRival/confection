@@ -1,6 +1,7 @@
 // Implements components/feedback-widget/spec.md, spec version 0.1.0. Renders the css-elements feedback widget, the
 // button, and the textarea inside its shadow root. It is not a form: the consumer sends the feedback.
-import { Component, Element, Method, Prop, State, forceUpdate, h } from '@stencil/core';
+import { Component, Element, Method, Prop, State, forceUpdate, Event, h } from '@stencil/core';
+import type { EventEmitter } from '@stencil/core';
 import { Icon } from '../../../shared/icon';
 
 const HINT = 'Do not include personal information such as your password or payment card number.';
@@ -40,6 +41,8 @@ export class BxFeedbackWidget {
   @Prop({ mutable: true, reflect: true }) answer = '';
 
   @State() comment = '';
+  /** When the user sends feedback. `detail` is `{ helpful: boolean, comment: string }`. */
+  @Event({ eventName: 'bx-feedback', bubbles: true, composed: true, cancelable: false }) bxFeedback!: EventEmitter<{ helpful: boolean; comment: string }>;
 
   // What takes focus once the next drawing is done, so the order is explicit.
   private pendingFocus = '';
@@ -72,11 +75,7 @@ export class BxFeedbackWidget {
 
   private send(withComment = true): void {
     this.state = 'sent';
-    this.host.dispatchEvent(new CustomEvent('bx-feedback', {
-      detail: { helpful: this.answer === 'yes', comment: withComment ? this.comment.trim() : '' },
-      bubbles: true,
-      composed: true,
-    }));
+    this.bxFeedback.emit({ helpful: this.answer === 'yes', comment: withComment ? this.comment.trim() : '' });
     this.pendingFocus = '.bx-feedback-widget__thanks';
     forceUpdate(this.host);
   }

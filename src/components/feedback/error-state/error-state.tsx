@@ -1,5 +1,6 @@
 // Implements components/error-state/spec.md, spec version 0.2.0. Renders the css-elements error state inside its shadow root.
-import { Component, Element, Fragment, Prop, h } from '@stencil/core';
+import { Component, Element, Fragment, Prop, Event, h } from '@stencil/core';
+import type { EventEmitter } from '@stencil/core';
 import { headingTag } from '../../../shared/heading';
 import { Icon } from '../../../shared/icon';
 import { SlotWatcher } from '../../../shared/slots';
@@ -47,6 +48,8 @@ export class BxErrorState {
   @Prop() statusHref = '#status';
   /** Shows that the retry is running, and blocks the Try again button. */
   @Prop({ reflect: true }) retrying = false;
+  /** The user selected Try again. The page repeats the request and sets `retrying` while it runs. */
+  @Event({ eventName: 'retry', bubbles: true, composed: true, cancelable: false }) retry!: EventEmitter<void>;
 
   private readonly slots = new SlotWatcher(() => this.host);
 
@@ -59,7 +62,7 @@ export class BxErrorState {
   }
 
   private readonly handleRetry = (): void => {
-    this.host.dispatchEvent(new CustomEvent('retry', { bubbles: true, composed: true }));
+    this.retry.emit();
   };
 
   private renderReference() {

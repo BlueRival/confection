@@ -1,6 +1,7 @@
 // Implements components/status-strip/spec.md, spec version 0.1.0. Renders the css-elements chart axis, tooltip, data
 // table, legend, and status strip classes inside its shadow root.
-import { Component, Element, Fragment, Prop, h } from '@stencil/core';
+import { Component, Element, Fragment, Prop, h, Event } from '@stencil/core';
+import type { EventEmitter } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { BxChart } from '../../../shared/chart';
 import type { ChartPoint, ChartReading, ChartRow } from '../../../shared/chart.helpers';
@@ -37,6 +38,8 @@ export class BxStatusStrip extends BxChart {
   @Prop() emptyHeading = 'No status history yet';
   /** The text shown when there is nothing to show. */
   @Prop() emptyText = '';
+  /** When a day becomes the active reading, by pointer or keyboard. detail: { index, date, status, note }. */
+  @Event({ eventName: 'bx-point-focus', bubbles: true, composed: true, cancelable: false }) bxPointFocus!: EventEmitter<Record<string, unknown>>;
 
   protected override kind = 'Status strip';
 
@@ -83,7 +86,7 @@ export class BxStatusStrip extends BxChart {
     super.componentDidRender();
     if (this.activeChanged() && this.active >= 0) {
       const d = this.days[this.active];
-      this.host.dispatchEvent(new CustomEvent('bx-point-focus', { bubbles: true, composed: true, detail: { index: this.active, ...d } }));
+      this.bxPointFocus.emit({ index: this.active, ...d });
     }
   }
 

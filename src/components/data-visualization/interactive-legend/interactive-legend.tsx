@@ -1,5 +1,6 @@
 // Implements components/interactive-legend/spec.md, spec version 0.1.0.
-import { Component, Element, Prop, State, h } from '@stencil/core';
+import { Component, Element, Event, Prop, State, h } from '@stencil/core';
+import type { EventEmitter } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { applyDefaults } from '../../../shared/defaults';
 import { Icon } from '../../../shared/icon';
@@ -41,6 +42,8 @@ export class BxInteractiveLegend {
 
   // The sentence that a screen reader announces after a change.
   @State() note = '';
+  /** When an item is switched or Show all is chosen. detail: { key, visible, hidden }. */
+  @Event({ eventName: 'bx-series-toggle', bubbles: true, composed: true, cancelable: false }) bxSeriesToggle!: EventEmitter<SeriesToggleDetail>;
 
   componentWillRender(): void {
     applyDefaults<BxInteractiveLegend>(this, DEFAULTS);
@@ -68,7 +71,7 @@ export class BxInteractiveLegend {
 
   private emit(key: string | null, visible: boolean): void {
     const detail: SeriesToggleDetail = { key, visible, hidden: [...this.hidden] };
-    this.host.dispatchEvent(new CustomEvent('bx-series-toggle', { bubbles: true, composed: true, detail }));
+    this.bxSeriesToggle.emit(detail);
   }
 
   private renderItem(item: LegendItem, i: number, atMinimum: boolean): VNode {
