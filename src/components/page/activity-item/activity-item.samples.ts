@@ -1,7 +1,13 @@
 import type { Sample } from '../../../../spec-support/sample.ts';
 
+// An entry draws nothing alone: the panel that holds it draws it, so each sample is a panel with its entries.
+const panel = (entries: string): string => `<bx-detail-panel heading="Activity history">${entries}</bx-detail-panel>`;
+
 export const samples: readonly Sample[] = [
-  { name: 'Time and text', tag: 'bx-activity-item', settings: { time: 'October 30, 2026' }, html: 'Dana Ortiz submitted the request.' },
-  { name: 'Time of day', tag: 'bx-activity-item', settings: { time: '9:42 a.m.' }, html: 'The records team assigned a reviewer.' },
-  { name: 'Text with a link', tag: 'bx-activity-item', settings: { time: 'Yesterday' }, html: 'A reviewer returned the request. <a href="#request">Open the request</a>' },
+  { name: 'One entry with a date', html: panel('<bx-activity-item time="October 30, 2026">Dana Ortiz submitted the request.</bx-activity-item>') },
+  {
+    name: 'Entries with a time of day, newest first',
+    html: panel('<bx-activity-item time="9:42 a.m.">The records team assigned a reviewer.</bx-activity-item><bx-activity-item time="9:15 a.m.">Dana Ortiz submitted the request.</bx-activity-item>'),
+  },
+  { name: 'Entry with a link', html: panel('<bx-activity-item time="Yesterday">A reviewer returned the request. <a href="#request">Open the request</a></bx-activity-item>') },
 ];
