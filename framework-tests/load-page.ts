@@ -195,7 +195,7 @@ async function showModals(page: Page, at: PageToLoad): Promise<Pick<PageReport, 
       await page.evaluate(modalStep, doing('open'));
       await page.waitForFunction(modalStep, doing('opened'));
     }
-    await page.evaluate(modalStep, doing('close'));
+    if (step.hosts.length > 0) await page.evaluate(modalStep, doing('close'));
     return Object(await (await page.waitForFunction(modalStep, doing('read'))).jsonValue());
   };
   const { places, opens, titles } = await set({ samples: at.samples, hosts: [], shown: null, opens: {} });
