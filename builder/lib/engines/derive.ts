@@ -312,7 +312,7 @@ function collisionLine(role: string, label: string, hue: number, zone: Zone, anc
   }
   const who = anchors.map((a) => `the ${a.label} (${a.seed.hex})`).join(' and ');
   const where = anchors.map(apart).join(' and ');
-  return `Collision to review: ${who} lies in the ${zone.name} zone, so the ${role} family was moved to ${label}, a functional color at hue ${Math.round(hue)}, ${where}.`;
+  return `Collision to review: ${who} ${anchors.length === 1 ? 'lies' : 'lie'} in the ${zone.name} zone, so the ${role} family was moved to ${label}, a functional color at hue ${Math.round(hue)}, ${where}.`;
 }
 
 function pickAccent({ seeds, primary, taken, harmony, zones, name, claim }: { seeds: readonly Seed[]; primary: Seed; taken: ReadonlySet<string>; harmony: Harmony; zones: Zones; name: Namer; claim: (seed: Seed, role: string) => Seed }): Family {
