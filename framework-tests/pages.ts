@@ -26,9 +26,12 @@ const indexHtml = (target: Target): string => `<!doctype html>
 ${SHEETS.map((sheet) => `<link rel="stylesheet" href="${PACKAGE_PATH}/${sheet}">`).join('\n')}
 <style>
 /* Each sample is a room of its own: what it fixes to the window stays inside it, and the script of the page makes it as tall as what it draws,
-   so an open menu or calendar does not cover the next sample. */
+   so an open menu or calendar does not cover the next sample. It is also the container that the components measure their width against, as the
+   region of a page that holds them is. */
+[data-sheet="sample"] { display: block; margin: 0 1rem 2rem; container-type: inline-size; }
+/* A component of the bare list that fixes itself to the window stays on the sheet, where the list has it. */
+#sheet, [data-sheet="component"] { contain: layout; }
 /* Each sample has its name above it, so a person who looks at the page knows what each one shows. */
-[data-sheet="sample"] { display: block; margin: 0 1rem 2rem; contain: layout; }
 [data-sheet="sample"]::before { content: attr(title); display: block; margin-bottom: 0.5rem; font: 0.75rem/1.4 monospace; }
 </style>
 </head>

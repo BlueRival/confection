@@ -11,7 +11,7 @@ export const samples: readonly Sample[] = [
     name: 'Header with its navigation',
     tag: 'bx-app-header',
     settings: { serviceName: 'Records portal', accountName: 'Records team', href: '#home' },
-    html: '<bx-primary-navigation slot="navigation" data-inner="navigation"></bx-primary-navigation>',
+    html: '<bx-primary-navigation slot="navigation" variant="on-brand" data-inner="navigation"></bx-primary-navigation>',
     inner: { navigation: { items: ITEMS } },
   },
   { name: 'Light header', tag: 'bx-app-header', settings: { variant: 'light', serviceName: 'Storefront admin', accountName: 'Storefront', href: '#home' }, html: '' },
