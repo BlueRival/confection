@@ -34,6 +34,8 @@ export const pageReportSchema = z.object({
   modalsNotShown: z.array(z.string()),
   textsChecked: z.number(),
   textsBelowContrast: z.array(z.string()),
+  /** The background color of the page, which says which theme it shows. */
+  background: z.string(),
 });
 export type PageReport = z.infer<typeof pageReportSchema>;
 
@@ -243,13 +245,15 @@ export interface PageToLoad {
   readonly watched: boolean;
   /** Whether this page does what comes out the same on every page: show each modal window alone, and read the contrast of every text. */
   readonly alone: boolean;
+  /** The color scheme the system of the reader asks for. The library follows it unless the page names a theme. */
+  readonly scheme: 'light' | 'dark';
 }
 
 /** Loads the page in a tab of its own and reports what it came to. */
 export async function loadPage(browser: Browser, at: PageToLoad): Promise<PageReport> {
   // A part that turns or slides is in a new place in every frame, and so is how far it reaches. The page is read with motion reduced, which
   // every component honors by standing still, so what is measured does not depend on the frame it is measured in.
-  const context = await browser.newContext({ reducedMotion: 'reduce' });
+  const context = await browser.newContext({ reducedMotion: 'reduce', colorScheme: at.scheme });
   try {
     await context.route(`${ORIGIN}/**`, answer(at.page, at.dist));
     const page = await context.newPage();
@@ -260,7 +264,8 @@ export async function loadPage(browser: Browser, at: PageToLoad): Promise<PageRe
     const samplesThatLeaveTheirRoom = (await hasRooms(page)) ? [] : z.array(z.string()).parse(await page.evaluate(SAMPLES_OUT_OF_ROOM));
     if (at.watched) await walk(page);
     const contrast = at.alone ? contrastSchema.parse(await page.evaluate(MEASURE_CONTRAST)) : { checked: 0, below: [] };
-    return pageReportSchema.parse({ ...Object(read), ...modals, samplesThatLeaveTheirRoom, textsChecked: contrast.checked, textsBelowContrast: contrast.below, errors });
+    const background = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
+    return pageReportSchema.parse({ ...Object(read), ...modals, samplesThatLeaveTheirRoom, textsChecked: contrast.checked, textsBelowContrast: contrast.below, background, errors });
   } finally {
     await context.close();
   }
