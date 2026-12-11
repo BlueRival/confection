@@ -219,7 +219,9 @@ export interface PageToLoad {
 
 /** Loads the page in a tab of its own and reports what it came to. */
 export async function loadPage(browser: Browser, at: PageToLoad): Promise<PageReport> {
-  const context = await browser.newContext();
+  // A part that turns or slides is in a new place in every frame, and so is how far it reaches. The page is read with motion reduced, which
+  // every component honors by standing still, so what is measured does not depend on the frame it is measured in.
+  const context = await browser.newContext({ reducedMotion: 'reduce' });
   try {
     await context.route(`${ORIGIN}/**`, answer(at.page, at.dist));
     const page = await context.newPage();

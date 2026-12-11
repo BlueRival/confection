@@ -13,7 +13,9 @@ export const placePopup = (popup: HTMLElement, anchor: Element): PopupPlacement 
   const height = popup.offsetHeight + GAP;
   const width = popup.offsetWidth;
   const below = window.innerHeight - box.bottom;
-  const above = height > below && box.top > below;
+  // An anchor outside the window has no side a person sees, so the surface keeps its usual side, below.
+  const seen = box.bottom > 0 && box.top < window.innerHeight;
+  const above = seen && height > below && box.top > below;
   const end = box.left + width > window.innerWidth && box.right - width >= 0;
   return { above, end };
 };
