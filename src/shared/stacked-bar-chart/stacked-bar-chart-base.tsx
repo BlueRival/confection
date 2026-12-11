@@ -8,7 +8,7 @@ import { GLYPH, VALUE_FONT, VALUE_GLYPH, bandScale, barPath, colorClass, formatV
 import type { BandScale } from '../chart.helpers';
 import { fitTicks, nameChars } from '../chart-parts/chart-parts';
 import { nth } from '../chart-parts/chart-parts.labels';
-import { AXIS_BAND, DARK_LABEL_SLOT, FONT, GAP, ROW, SEGMENT_PADDING, TOP, partsOf, spansOf, stackPoints } from './stacked-bar-chart.helpers';
+import { AXIS_BAND, FONT, GAP, ROW, SEGMENT_PADDING, TOP, partsOf, spansOf, stackPoints } from './stacked-bar-chart.helpers';
 import type { StackPart, StackPoint, StackReading, StackSeries, StackSpan } from './stacked-bar-chart.types';
 
 // What renderPlot measures once and the parts of the drawing share.
@@ -134,7 +134,7 @@ export abstract class BxStackedBarChartBase extends BxChart {
         <path class={`bx-stacked-bar-chart__segment bx-stacked-bar-chart__segment--${colorClass(s.color)} ${active ? 'bx-stacked-bar-chart__segment--active' : ''}`}
           d={barPath(sx, by, ex - sx, p.band.mark, { horizontal: true, radius: index === count - 1 ? 4 : 0 })} pointer-events="none"></path>
         {fits ? (
-          <text class={`bx-stacked-bar-chart__segment-label ${s.color === DARK_LABEL_SLOT ? 'bx-stacked-bar-chart__segment-label--dark' : ''} ${isSeverity(s.color) ? `bx-stacked-bar-chart__segment-label--${s.color}` : ''}`}
+          <text class={`bx-stacked-bar-chart__segment-label bx-stacked-bar-chart__segment-label--${colorClass(s.color)}`}
             x={(sx + ex) / 2} y={p.band.center(i)} dy="0.32em" text-anchor="middle" pointer-events="none">{text}</text>
         ) : null}
       </Fragment>

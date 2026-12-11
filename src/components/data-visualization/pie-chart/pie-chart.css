@@ -8,7 +8,6 @@
     stroke-linejoin: round;
   }
 
-  /* The share on a wedge is white, or dark on the gold slot and on the neutral color, as the palette specifies. */
   .bx-pie-chart__label {
     fill: var(--bx-color-text-on-brand);
     font-family: var(--bx-type-label-sm-font-family);
@@ -17,9 +16,16 @@
     font-variant-numeric: tabular-nums;
   }
 
-  .bx-pie-chart__label--dark {
-    fill: var(--bx-color-dataviz-ink-on-pale);
-  }
+  /* The share on a wedge takes the label color that the palette has for the series color of the wedge, which reaches 4.5:1 on it. */
+  .bx-pie-chart__label--s1 { fill: var(--bx-color-dataviz-on-categorical-1); }
+  .bx-pie-chart__label--s2 { fill: var(--bx-color-dataviz-on-categorical-2); }
+  .bx-pie-chart__label--s3 { fill: var(--bx-color-dataviz-on-categorical-3); }
+  .bx-pie-chart__label--s4 { fill: var(--bx-color-dataviz-on-categorical-4); }
+  .bx-pie-chart__label--s5 { fill: var(--bx-color-dataviz-on-categorical-5); }
+  .bx-pie-chart__label--s6 { fill: var(--bx-color-dataviz-on-categorical-6); }
+  .bx-pie-chart__label--s7 { fill: var(--bx-color-dataviz-on-categorical-7); }
+  .bx-pie-chart__label--s8 { fill: var(--bx-color-dataviz-on-categorical-8); }
+  .bx-pie-chart__label--other { fill: var(--bx-color-dataviz-ink-on-pale); }
 
   @media (forced-colors: active) {
     .bx-pie-chart__label {

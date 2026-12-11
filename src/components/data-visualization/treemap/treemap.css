@@ -20,7 +20,6 @@
     opacity: 0.8;
   }
 
-  /* The name inside a tile is white, or dark on the gold slot, as the palette specifies for labels on a fill. */
   .bx-treemap__name {
     fill: var(--bx-color-text-on-brand);
     font-family: var(--bx-type-label-sm-font-family);
@@ -35,10 +34,16 @@
     font-variant-numeric: tabular-nums;
   }
 
-  .bx-treemap__name--dark,
-  .bx-treemap__amount--dark {
-    fill: var(--bx-color-dataviz-ink-on-pale);
-  }
+  /* The name and the amount inside a tile take the label color that the palette has for the series color of the tile, which reaches 4.5:1 on it. */
+  .bx-treemap__label--s1 { fill: var(--bx-color-dataviz-on-categorical-1); }
+  .bx-treemap__label--s2 { fill: var(--bx-color-dataviz-on-categorical-2); }
+  .bx-treemap__label--s3 { fill: var(--bx-color-dataviz-on-categorical-3); }
+  .bx-treemap__label--s4 { fill: var(--bx-color-dataviz-on-categorical-4); }
+  .bx-treemap__label--s5 { fill: var(--bx-color-dataviz-on-categorical-5); }
+  .bx-treemap__label--s6 { fill: var(--bx-color-dataviz-on-categorical-6); }
+  .bx-treemap__label--s7 { fill: var(--bx-color-dataviz-on-categorical-7); }
+  .bx-treemap__label--s8 { fill: var(--bx-color-dataviz-on-categorical-8); }
+  .bx-treemap__label--other { fill: var(--bx-color-status-neutral-on-solid); }
 
   .bx-treemap__key--other { color: var(--bx-color-status-neutral-solid); }
 

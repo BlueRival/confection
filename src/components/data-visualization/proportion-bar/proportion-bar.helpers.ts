@@ -5,8 +5,6 @@ export const TALL = 28;
 export const THIN = 8;
 export const DENSE = 4;
 export const MIN_TARGET = 24;
-// The gold slot takes a dark label; every other slot takes a white one.
-export const DARK_LABEL_SLOT = 4;
 
 export const pct = (share: number): string => `${share.toFixed(1)}%`;
 

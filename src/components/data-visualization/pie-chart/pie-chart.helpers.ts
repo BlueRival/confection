@@ -2,8 +2,6 @@ import { point } from '../../../shared/donut-chart/donut-chart.helpers';
 
 export const MAX_PARTS = 5;
 export const FONT = 13;
-// The gold slot takes a dark label; every other slot takes a white one.
-export const DARK_LABEL_SLOT = 4;
 // A label sits at this share of the radius.
 export const LABEL_AT = 0.62;
 

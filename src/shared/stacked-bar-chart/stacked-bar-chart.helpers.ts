@@ -7,8 +7,6 @@ export const TOP = 8;
 export const AXIS_BAND = 30;
 export const GAP = 2;
 export const SEGMENT_PADDING = 6;
-// The gold slot takes a dark label; every other slot takes a white one.
-export const DARK_LABEL_SLOT = 4;
 
 // Each series keeps the color slot it names, or the slot of its position when it names none.
 export const partsOf = (series: readonly StackSeries[]): StackPart[] => series.map((s, i) => ({ key: s.key, label: s.label, color: s.color ?? i + 1 }));

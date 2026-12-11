@@ -79,7 +79,7 @@
     {"path":"color.status.neutral.text","light":"n.70","dark":"n.20","desc":"Text color on the neutral background."},
     {"path":"color.status.neutral.solid","light":"n.60","dark":"n.30","desc":"Solid fill for neutral badges and banners."},
     {"path":"color.status.neutral.on-solid","light":{"on":["color.status.neutral.solid"]},"dark":{"on":["color.status.neutral.solid"]},"desc":"Text and icon color on the neutral solid fill."},
-    {"group":"categorical","names":["blue","orange","magenta","gold","teal","red","violet","green"],"light":"chart.light.{name}","dark":"chart.dark.{name}","desc":"Chart series color {n} ({name}), at 3:1 or more against the canvas."},
+    {"group":"categorical","names":["blue","orange","magenta","gold","teal","red","violet","green"],"light":"chart.light.{name}","dark":"chart.dark.{name}","desc":"Chart series color {n} ({name}), at 3:1 or more against the canvas.","labels":"on-categorical","labelDesc":"Label text inside a fill of chart series color {n} ({name}), at 4.5:1 or more."},
     {"group":"sequential","roles":["p","i","e"],"light":[5,10,20,30,40,50,60,70,80],"dark":[80,70,60,50,40,30,20,10,5],"desc":"Step {n} of 9 in the {family} sequential scale, lightest to darkest.","descDark":"Step {n} of 9 in the {family} sequential scale, darkest to lightest."},
     {"group":"diverging","from":"e","to":"p","light":["e.70","e.50","e.30","e.10","n.10","p.10","p.30","p.50","p.70"],"dark":["e.20","e.40","e.60","e.80","n.90","p.80","p.60","p.40","p.20"],"desc":"Step {n} of 9 in the {from} to {to} diverging scale, with the neutral midpoint at step 5."},
     {"path":"color.dataviz.status.good","light":"s.50","dark":"s.30","desc":"Chart color for a good value."},

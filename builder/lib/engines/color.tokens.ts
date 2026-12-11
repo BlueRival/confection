@@ -32,8 +32,11 @@ type Sources = z.infer<typeof sourcesSchema>;
 const valueSchema = z.union([z.string(), colorValueSchema]);
 type Value = z.infer<typeof valueSchema>;
 
-/** A value that is the text color on the fills at these token paths, which is chosen by contrast once the fills are known. */
-const onSchema = z.object({ on: z.array(z.string()).readonly() }).readonly();
+/**
+ * A value that is the text color on the fills at these token paths, which is chosen by contrast once the fills are known: white or a dark color. The dark color is
+ * the dark neutral, or the word that `dark` gives.
+ */
+const onSchema = z.object({ on: z.array(z.string()).readonly(), dark: z.string().optional() }).readonly();
 type OnSpec = z.infer<typeof onSchema>;
 
 /** A value of the role table: a word, the text color on fills, or the words by the option of the roles that a variant names. */
@@ -59,7 +62,9 @@ const entrySchema = z
   .readonly();
 type Entry = z.infer<typeof entrySchema>;
 
-const categoricalSchema = z.object({ group: z.literal('categorical'), names: z.array(z.string()).readonly(), light: z.string(), dark: z.string(), desc: z.string() }).readonly();
+const categoricalSchema = z
+  .object({ group: z.literal('categorical'), names: z.array(z.string()).readonly(), light: z.string(), dark: z.string(), desc: z.string(), labels: z.string(), labelDesc: z.string() })
+  .readonly();
 const sequentialSchema = z
   .object({ group: z.literal('sequential'), roles: z.array(z.string()).readonly(), light: z.array(z.number()).readonly(), dark: z.array(z.number()).readonly(), desc: z.string(), descDark: z.string() })
   .readonly();
@@ -146,16 +151,18 @@ function darkNeutral(ctx: Context, mode: Mode): string {
   return ctx.ramp('n', DARK_NEUTRAL_GRADE[mode]);
 }
 
-// White or the dark neutral, whichever has the higher lowest contrast across the fills the text sits on.
-function pickOn(ctx: Context, mode: Mode, fillHexes: readonly string[]): string {
-  const candidates = ['{color.white}', darkNeutral(ctx, mode)];
-  const score = (alias: string) => Math.min(...fillHexes.map((h) => contrast(ctx.hexOfAlias(alias), h)));
+// The better of the candidates: the one with the higher lowest contrast across the fills the text sits on.
+function pickOn(ctx: Context, candidates: readonly Value[], fillHexes: readonly string[]): Value {
+  const score = (candidate: Value) => Math.min(...fillHexes.map((h) => contrast(hexOf(ctx, candidate), h)));
   return candidates.reduce((best, c) => (score(c) > score(best) ? c : best));
 }
 
+// The candidates for text on a fill: white and the dark neutral.
+const neutralInks = (ctx: Context, mode: Mode): Value[] => ['{color.white}', darkNeutral(ctx, mode)];
+
 const bestScore = (ctx: Context, mode: Mode, fillHexes: readonly string[]): number => {
-  const alias = pickOn(ctx, mode, fillHexes);
-  return Math.min(...fillHexes.map((h) => contrast(ctx.hexOfAlias(alias), h)));
+  const value = pickOn(ctx, neutralInks(ctx, mode), fillHexes);
+  return Math.min(...fillHexes.map((h) => contrast(hexOf(ctx, value), h)));
 };
 
 const GRADE_WORD = /^([a-z])\.(\d+)$/;
@@ -260,13 +267,21 @@ function decideWarning(ctx: Context, table: ReadonlyMap<string, Entry>): string 
   return fallback;
 }
 
+// Each series color, and the color of a label inside a fill of it. A label is small text, so it needs 4.5:1 on its fill. White and black are the candidates: their
+// contrasts on any one color multiply to 21, so the better of the two reaches 4.58:1 or more on every fill. The dark neutral is lighter than black and does not.
 function categoricalEntries(group: z.infer<typeof categoricalSchema>, ctx: Context): Entry[] {
-  return group.names.map((name, i) => ({
-    path: `${roleToken(ctx, 'engines.dataviz')}.${group.group}.${i + 1}`,
+  const root = roleToken(ctx, 'engines.dataviz');
+  const fills = group.names.map((name, i) => ({
+    path: `${root}.${group.group}.${i + 1}`,
     light: group.light.replace('{name}', name),
     dark: group.dark.replace('{name}', name),
     desc: fill(group.desc, { n: i + 1, name }),
   }));
+  const labels = group.names.map((name, i) => {
+    const on = { on: [`${root}.${group.group}.${i + 1}`], dark: 'black' };
+    return { path: `${root}.${group.labels}.${i + 1}`, light: on, dark: on, desc: fill(group.labelDesc, { n: i + 1, name }) };
+  });
+  return [...fills, ...labels];
 }
 
 function sequentialEntries(group: z.infer<typeof sequentialSchema>, ctx: Context): Entry[] {
@@ -344,6 +359,11 @@ function fillHexes(on: OnSpec, values: ReadonlyMap<string, Value>, ctx: Context)
   });
 }
 
+// The candidates for the text color on fills: white, and the dark color that the value names, or the dark neutral when it names none.
+function inksOf(on: OnSpec, mode: Mode, ctx: Context): Value[] {
+  return on.dark === undefined ? neutralInks(ctx, mode) : ['{color.white}', resolveWord(on.dark, ctx)];
+}
+
 // Returns the nested token object of one mode.
 function buildMode(mode: Mode, entries: readonly Entry[], ctx: Context): Record<string, Token | TokenTree> {
   const values = new Map<string, Value>();
@@ -353,7 +373,7 @@ function buildMode(mode: Mode, entries: readonly Entry[], ctx: Context): Record<
     if (isOn(v)) texts.push({ path: e.path, on: v });
     else values.set(e.path, v);
   }
-  for (const { path, on } of texts) values.set(path, pickOn(ctx, mode, fillHexes(on, values, ctx)));
+  for (const { path, on } of texts) values.set(path, pickOn(ctx, inksOf(on, mode, ctx), fillHexes(on, values, ctx)));
   const root: Record<string, Token | TokenTree> = {};
   for (const e of entries) setPath(root, e.path, { $type: 'color', $value: settled(values, e.path), $description: describe(e, mode, ctx) });
   return root;

@@ -6,7 +6,7 @@ import type { VNode } from '@stencil/core';
 import { BxChart } from '../../../shared/chart';
 import { colorClass, swatchClass, isSeverity, formatValue, GLYPH } from '../../../shared/chart.helpers';
 import type { ChartReading } from '../../../shared/chart.helpers';
-import { MAX_PARTS, GAP, FONT, TALL, THIN, DENSE, MIN_TARGET, DARK_LABEL_SLOT, pct, block } from './proportion-bar.helpers';
+import { MAX_PARTS, GAP, FONT, TALL, THIN, DENSE, MIN_TARGET, pct, block } from './proportion-bar.helpers';
 import type { ProportionPart } from './proportion-bar.types';
 
 /**
@@ -139,7 +139,7 @@ export class BxProportionBar extends BxChart {
           rx="4" onPointerEnter={() => { this.active = i; }}></rect>
         <path class={`bx-proportion-bar__segment ${p.other ? 'bx-proportion-bar__segment--other' : `bx-proportion-bar__segment--${colorClass(color)}`} ${active ? 'bx-proportion-bar__segment--active' : ''}`}
           d={block(sx, ex, y, bh, first || !this.thin ? round : 0, last || !this.thin ? round : 0)} pointer-events="none"></path>
-        {fits ? <text class={`bx-proportion-bar__label ${color === DARK_LABEL_SLOT || p.other ? 'bx-proportion-bar__label--dark' : ''} ${isSeverity(color) ? `bx-proportion-bar__label--${color}` : ''}`}
+        {fits ? <text class={`bx-proportion-bar__label bx-proportion-bar__label--${p.other ? 'other' : colorClass(color)}`}
           x={sx + 8} y={y + bh / 2} dy="0.32em" pointer-events="none">{text}</text> : null}
       </Fragment>
     );

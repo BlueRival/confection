@@ -7,7 +7,7 @@ import { BxChart } from '../../../shared/chart';
 import { formatValue, GLYPH } from '../../../shared/chart.helpers';
 import type { ChartReading } from '../../../shared/chart.helpers';
 import { fitLines } from '../../../shared/chart-parts/chart-parts';
-import { FONT, HEIGHTS, GROUP_GAP, LEAF_GAP, PAD, LINE, NAME_LINES, DARK_LABEL_SLOT, squarify, treemapGroups } from './treemap.helpers';
+import { FONT, HEIGHTS, GROUP_GAP, LEAF_GAP, PAD, LINE, NAME_LINES, squarify, treemapGroups } from './treemap.helpers';
 import type { Rect, TreemapGroup, TreemapPoint } from './treemap.types';
 
 /**
@@ -118,7 +118,7 @@ export class BxTreemap extends BxChart {
   private renderTile(p: TreemapPoint, i: number, r: Rect): VNode {
     const active = i === this.active;
     if (active) this.anchor = { x: r.x + r.w / 2, y: r.y + Math.min(r.h, 40) };
-    const dark = p.slot === DARK_LABEL_SLOT ? '--dark' : '';
+    const label = `bx-treemap__label bx-treemap__label--${p.slot === 'other' ? 'other' : `s${p.slot}`}`;
     // A name shows whole in at most 2 lines or not at all: its value stays in the data table. The amount shows below the name when the tile is tall enough for it
     // and it fits the width.
     const chars = Math.floor((r.w - 2 * PAD) / (FONT * GLYPH));
@@ -131,8 +131,8 @@ export class BxTreemap extends BxChart {
       <Fragment>
         <rect class={`bx-treemap__tile bx-treemap__tile--${p.slot === 'other' ? 'other' : `s${p.slot}`} ${active ? 'bx-treemap__tile--active' : ''}`}
           x={r.x} y={r.y} width={r.w} height={r.h} rx="2" onPointerEnter={() => { this.active = i; }}></rect>
-        {showName && lines ? <text class={`bx-treemap__name bx-treemap__name${dark}`} x={r.x + PAD} y={r.y + PAD + 10} pointer-events="none">{lines.map((line, n) => <tspan x={r.x + PAD} dy={n ? LINE : 0}>{line}</tspan>)}</text> : null}
-        {showAmount && lines ? <text class={`bx-treemap__amount bx-treemap__amount${dark}`} x={r.x + PAD} y={r.y + PAD + 10 + lines.length * LINE} pointer-events="none">{amount}</text> : null}
+        {showName && lines ? <text class={`bx-treemap__name ${label}`} x={r.x + PAD} y={r.y + PAD + 10} pointer-events="none">{lines.map((line, n) => <tspan x={r.x + PAD} dy={n ? LINE : 0}>{line}</tspan>)}</text> : null}
+        {showAmount && lines ? <text class={`bx-treemap__amount ${label}`} x={r.x + PAD} y={r.y + PAD + 10 + lines.length * LINE} pointer-events="none">{amount}</text> : null}
       </Fragment>
     );
   }
