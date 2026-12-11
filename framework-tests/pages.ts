@@ -74,9 +74,19 @@ const MAKE_ROOM = `let roomAsked = false;
 const roomNeeded = ${roomNeeded.toString()};
 const NAME_ROOM = 60;
 const grown = (now, more) => parseFloat(now) + more + 'px';
+// Only the samples in which something changed are measured: a page holds about a thousand samples, and one of them changes at a time.
+let everySample = true;
+const changed = new Set();
+const sampleOf = (node) => {
+  let at = node;
+  for (let root = at.getRootNode(); root instanceof ShadowRoot; root = at.getRootNode()) at = root.host;
+  return at instanceof Element ? at.closest('[data-sheet="sample"]') : null;
+};
 const makeRoom = () => {
   roomAsked = false;
-  const sections = [...document.querySelectorAll('[data-sheet="sample"]')];
+  const sections = everySample ? [...document.querySelectorAll('[data-sheet="sample"]')] : [...changed];
+  everySample = false;
+  changed.clear();
   const needs = sections.map((section) => ({ ...roomNeeded(section), height: section.offsetHeight }));
   sections.forEach((section, index) => {
     const { top, left, right, bottom, height } = needs[index];
@@ -89,16 +99,22 @@ const makeRoom = () => {
     if (left > 0) section.style.marginLeft = grown(margin.marginLeft, left);
     if (right > 0) section.style.marginRight = grown(margin.marginRight, right);
     if (bottom > 0) section.style.minHeight = height + bottom + 'px';
+    // What is placed against the middle of its sample moves when the sample grows, so a sample that grew is measured again until it needs no more.
+    if (top > 0 || left > 0 || right > 0 || bottom > 0) changed.add(section);
   });
-  // What is placed against the middle of its sample moves when the sample grows, so the samples are measured again until none needs more.
-  if (needs.some(({ top, left, right, bottom }) => top > 0 || left > 0 || right > 0 || bottom > 0)) askForRoom();
+  if (changed.size > 0) askForRoom();
 };
-const askForRoom = () => {
+// Asks for room in the next frame: for the samples of the nodes given, for every sample when a node is in none, and for the samples that just
+// grew when no node is given.
+const askForRoom = (nodes = []) => {
+  const samples = nodes.map(sampleOf);
+  if (samples.includes(null)) everySample = true;
+  samples.forEach((sample) => { if (sample !== null) changed.add(sample); });
   if (roomAsked) return;
   roomAsked = true;
   requestAnimationFrame(makeRoom);
 };
-const insides = new MutationObserver(askForRoom);
+const insides = new MutationObserver((changes) => askForRoom(changes.map((change) => change.target)));
 const watched = new WeakSet();
 const watchInside = (one) => {
   if (one.shadowRoot === null || watched.has(one)) return;
@@ -107,12 +123,12 @@ const watchInside = (one) => {
 };
 new MutationObserver((changes) => {
   changes.forEach((change) => watchInside(change.target));
-  askForRoom();
+  askForRoom(changes.map((change) => change.target));
 }).observe(document.documentElement, { attributes: true, attributeFilter: ['class'], subtree: true });
 // A component that drew before this script ran is watched from here on.
 document.querySelectorAll('*').forEach(watchInside);
-document.fonts.ready.then(askForRoom);
-askForRoom();
+document.fonts.ready.then(() => askForRoom([document]));
+askForRoom([document]);
 `;
 
 // The end of the script of every page: it gives the components inside each sample the settings that an attribute cannot hold. The component is

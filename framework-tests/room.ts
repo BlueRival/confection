@@ -32,8 +32,16 @@ export function roomNeeded(section: HTMLElement): Room {
   // Only what is taken out of the flow can leave the section without making it taller. What is fixed to the window is placed against the
   // window, not against the sample, so it is left out.
   for (const root of roots) {
+    // What a component keeps in motion, such as a spinner or the bar of a progress bar of unknown length, is in a new place in every frame and is
+    // no popup. It is left out with everything inside it.
+    const moving: Node[] = [];
+    for (const motion of root.getAnimations()) {
+      const part = motion.effect instanceof KeyframeEffect ? motion.effect.target : null;
+      if (part !== null) moving.push(part);
+    }
     for (const one of root.querySelectorAll('*')) {
-      if (getComputedStyle(one).position !== 'absolute' || !one.checkVisibility({ visibilityProperty: true, opacityProperty: true })) continue;
+      // An open popover is drawn over the whole page, at its anchor, so it counts like what is placed outside the flow.
+      if ((getComputedStyle(one).position !== 'absolute' && !one.matches(':popover-open')) || moving.some((part) => part.contains(one)) || !one.checkVisibility({ visibilityProperty: true, opacityProperty: true })) continue;
       const at = one.getBoundingClientRect();
       // What a component parks above or beside the page until it has the focus, such as a skip link, cannot be seen and covers nothing.
       if (at.width <= 1 || at.height <= 1 || at.bottom + scrollY < 0 || at.right + scrollX < 0) continue;
