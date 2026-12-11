@@ -27,6 +27,7 @@ const DEFAULTS = {
  * @part sections - The area that holds the link columns.
  * @part identifier - The site identifier.
  * @part legal - The row with the copyright line.
+ * @part band - The brand band.
  */
 @Component({
   tag: 'bx-app-footer',

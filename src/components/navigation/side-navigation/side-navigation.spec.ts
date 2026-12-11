@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { mount } from '../../../../spec-support/mount.ts';
 import { undefinedProperties } from '../../../../spec-support/sheets.ts';
 import './side-navigation.tsx';
+import { checkContract } from '../../../../spec-support/contract.ts';
+import { samples } from './side-navigation.samples.ts';
 
 const TAGS = ['bx-side-navigation'];
 
@@ -19,3 +21,5 @@ describe('side-navigation', () => {
     expect(undefinedProperties(import.meta.dirname)).toEqual([]);
   });
 });
+
+checkContract(import.meta.dirname, samples);

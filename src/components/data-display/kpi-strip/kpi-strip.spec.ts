@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { mount } from '../../../../spec-support/mount.ts';
 import { undefinedProperties } from '../../../../spec-support/sheets.ts';
 import './kpi-strip.tsx';
+import { checkContract } from '../../../../spec-support/contract.ts';
+import { samples } from './kpi-strip.samples.ts';
 
 const TAGS = ['bx-kpi-strip'];
 
@@ -19,3 +21,5 @@ describe('kpi-strip', () => {
     expect(undefinedProperties(import.meta.dirname)).toEqual([]);
   });
 });
+
+checkContract(import.meta.dirname, samples);

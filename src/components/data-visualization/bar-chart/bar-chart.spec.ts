@@ -3,6 +3,8 @@ import { barBoxes, barsUnder, drawChart, noteBox, referenceLabelEnd } from '../.
 import { mount } from '../../../../spec-support/mount.ts';
 import { undefinedProperties } from '../../../../spec-support/sheets.ts';
 import './bar-chart.tsx';
+import { checkContract } from '../../../../spec-support/contract.ts';
+import { samples } from './bar-chart.samples.ts';
 
 const TAGS = ['bx-bar-chart'];
 
@@ -44,4 +46,13 @@ describe('the labels of a bar chart', () => {
     const tallest = barBoxes(root, '.bx-bar-chart__bar').at(-1);
     expect(referenceLabelEnd(root)).toBeLessThan(tallest?.x0 ?? Number.NaN);
   });
+});
+
+checkContract(import.meta.dirname, samples, {
+  parts: ['tooltip'],
+  settings: ['color', 'labels', 'size'],
+  classes: [
+    'bx-bar-chart__bar', 'bx-bar-chart__bar--active', 'bx-bar-chart__bar--s2', 'bx-bar-chart__bar--s3', 'bx-bar-chart__bar--s4',
+    'bx-bar-chart__bar--s5', 'bx-bar-chart__bar--s6', 'bx-bar-chart__bar--s7', 'bx-bar-chart__bar--s8',
+  ],
 });

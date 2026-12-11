@@ -28,6 +28,7 @@ const DEFAULTS = {
  * @part option - One checkbox row.
  * @part status - The text that counts the shown columns.
  * @part reset - The button that restores the default columns.
+ * @part icon - Each icon it shows.
  */
 @Component({
   tag: 'bx-column-chooser',

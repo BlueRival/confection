@@ -3,6 +3,8 @@ import { drawChart } from '../../../../spec-support/chart-drawing.ts';
 import { mount } from '../../../../spec-support/mount.ts';
 import { undefinedProperties } from '../../../../spec-support/sheets.ts';
 import './radar-chart.tsx';
+import { checkContract } from '../../../../spec-support/contract.ts';
+import { samples } from './radar-chart.samples.ts';
 
 const TAGS = ['bx-radar-chart'];
 
@@ -31,4 +33,14 @@ describe('the ring values of a radar chart', () => {
     expect(ticks).toEqual(ticks.map(() => ['start', 10]));
     expect(ticks.length).toBeGreaterThan(1);
   });
+});
+
+checkContract(import.meta.dirname, samples, {
+  parts: ['tooltip'],
+  settings: ['format', 'max', 'size'],
+  classes: [
+    'bx-radar-chart__area', 'bx-radar-chart__area--s2', 'bx-radar-chart__dot', 'bx-radar-chart__dot--s2', 'bx-radar-chart__key--s1',
+    'bx-radar-chart__key--s2', 'bx-radar-chart__note', 'bx-radar-chart__ring', 'bx-radar-chart__ring-dot', 'bx-radar-chart__spoke',
+    'bx-radar-chart__spoke--active', 'bx-radar-chart__tick', 'bx-radar-chart__tooltip-row',
+  ],
 });

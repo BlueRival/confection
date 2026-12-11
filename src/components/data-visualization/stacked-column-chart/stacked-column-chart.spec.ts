@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { mount } from '../../../../spec-support/mount.ts';
 import { undefinedProperties } from '../../../../spec-support/sheets.ts';
 import './stacked-column-chart.tsx';
+import { checkContract } from '../../../../spec-support/contract.ts';
+import { samples } from './stacked-column-chart.samples.ts';
 
 const TAGS = ['bx-stacked-column-chart'];
 
@@ -18,4 +20,10 @@ describe('stacked-column-chart', () => {
   it('reads only custom properties that exist', () => {
     expect(undefinedProperties(import.meta.dirname)).toEqual([]);
   });
+});
+
+checkContract(import.meta.dirname, samples, {
+  parts: ['tooltip'],
+  settings: ['size'],
+  classes: ['bx-stacked-column-chart__total'],
 });

@@ -27,6 +27,7 @@ let nextId = 0;
  * @part popup - The listbox of suggestions.
  * @part group - One group of suggestions of a type.
  * @part option - One suggestion.
+ * @part icon - Each icon it shows.
  */
 @Component({
   tag: 'bx-global-search',

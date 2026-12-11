@@ -3,6 +3,8 @@ import { mount } from '../../../../spec-support/mount.ts';
 import { undefinedProperties } from '../../../../spec-support/sheets.ts';
 import './tabs-panel.tsx';
 import './tabs.tsx';
+import { checkContract } from '../../../../spec-support/contract.ts';
+import { samples } from './tabs.samples.ts';
 
 const TAGS = ['bx-tabs', 'bx-tabs-panel'];
 
@@ -19,4 +21,8 @@ describe('tabs', () => {
   it('reads only custom properties that exist', () => {
     expect(undefinedProperties(import.meta.dirname)).toEqual([]);
   });
+});
+
+checkContract(import.meta.dirname, samples, {
+  classes: ['bx-tabs__list--fade-end', 'bx-tabs__list--fade-start', 'bx-tabs__panel', 'bx-tabs__panel--contained'],
 });

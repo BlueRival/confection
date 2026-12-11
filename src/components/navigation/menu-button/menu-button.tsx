@@ -18,6 +18,7 @@ import type { IconName } from '../../../shared/icon/icon-paths';
  * @part menu - The raised list of items.
  * @part item - One menu item.
  * @part divider - A line between groups of items.
+ * @part icon - Each icon it shows.
  */
 @Component({
   tag: 'bx-menu-button',

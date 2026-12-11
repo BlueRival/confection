@@ -6,6 +6,7 @@ import { labelsOffTheirFill, seriesWithoutLabelColor } from '../../../../spec-su
 import { undefinedProperties } from '../../../../spec-support/sheets.ts';
 import { samples } from './pie-chart.samples.ts';
 import './pie-chart.tsx';
+import { checkContract } from '../../../../spec-support/contract.ts';
 
 const TAGS = ['bx-pie-chart'];
 
@@ -36,4 +37,14 @@ describe('the labels inside the fills of bx-pie-chart', () => {
   it('take the label color of their series', () => {
     expect(seriesWithoutLabelColor(path.join(import.meta.dirname, 'pie-chart.css'), 'bx-pie-chart__label')).toEqual([]);
   });
+});
+
+checkContract(import.meta.dirname, samples, {
+  parts: ['tooltip'],
+  settings: ['centerLabel', 'format', 'size'],
+  classes: [
+    'bx-pie-chart__label', 'bx-pie-chart__label--other', 'bx-pie-chart__label--s1', 'bx-pie-chart__label--s2', 'bx-pie-chart__label--s3',
+    'bx-pie-chart__label--s4', 'bx-pie-chart__label--s5', 'bx-pie-chart__label--s6', 'bx-pie-chart__label--s7', 'bx-pie-chart__label--s8',
+    'bx-pie-chart__slice',
+  ],
 });

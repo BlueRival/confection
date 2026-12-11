@@ -3,6 +3,8 @@ import { mount } from '../../../../spec-support/mount.ts';
 import { undefinedProperties } from '../../../../spec-support/sheets.ts';
 import './list-and-detail-item.tsx';
 import './list-and-detail.tsx';
+import { checkContract } from '../../../../spec-support/contract.ts';
+import { samples } from './list-and-detail.samples.ts';
 
 const TAGS = ['bx-list-and-detail', 'bx-list-and-detail-item'];
 
@@ -19,4 +21,8 @@ describe('list-and-detail', () => {
   it('reads only custom properties that exist', () => {
     expect(undefinedProperties(import.meta.dirname)).toEqual([]);
   });
+});
+
+checkContract(import.meta.dirname, samples, {
+  settings: ['emptyText'],
 });

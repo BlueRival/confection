@@ -24,6 +24,7 @@ let nextId = 0;
  * @part current - The current page control.
  * @part ellipsis - The "..." where pages are left out.
  * @part status - The "Page 3 of 12" text of the narrow range.
+ * @part icon - Each icon it shows.
  */
 @Component({
   tag: 'bx-pagination',

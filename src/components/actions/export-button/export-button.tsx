@@ -25,6 +25,7 @@ const DEFAULTS = { formats: ['csv', 'xlsx', 'pdf'] as ExportFormat[] };
  * @part trigger - The button.
  * @part menu - The raised list of formats.
  * @part item - One format.
+ * @part icon - Each icon it shows.
  */
 @Component({
   tag: 'bx-export-button',

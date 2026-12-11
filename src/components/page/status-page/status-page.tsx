@@ -54,6 +54,7 @@ const pill = (part: string, tone: string, text: string): VNode => (
  * @part service-description - What a service does for the user.
  * @part service-state - The state of a service, a status pill.
  * @part history - The section of the history.
+ * @part icon - Each icon it shows.
  */
 @Component({
   tag: 'bx-status-page',

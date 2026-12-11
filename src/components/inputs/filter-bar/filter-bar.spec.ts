@@ -1,6 +1,8 @@
 import { describe, expect, it } from 'vitest';
+import { checkContract } from '../../../../spec-support/contract.ts';
 import { mount } from '../../../../spec-support/mount.ts';
 import { undefinedProperties } from '../../../../spec-support/sheets.ts';
+import { samples } from './filter-bar.samples.ts';
 import './filter-bar.tsx';
 
 const TAGS = ['bx-filter-bar'];
@@ -18,4 +20,13 @@ describe('filter-bar', () => {
   it('reads only custom properties that exist', () => {
     expect(undefinedProperties(import.meta.dirname)).toEqual([]);
   });
+});
+
+checkContract(import.meta.dirname, samples, {
+  parts: ['applied', 'clear-all', 'drawer', 'filters-button', 'tag'],
+  settings: ['debounce'],
+  classes: [
+    'bx-filter-bar__applied', 'bx-filter-bar__filters--stacked', 'bx-filter-bar__summary', 'bx-filter-bar__tag', 'bx-filter-bar__tag-icon',
+    'bx-filter-bar__tag-text',
+  ],
 });

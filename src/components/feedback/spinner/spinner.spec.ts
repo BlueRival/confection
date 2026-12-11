@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { mount } from '../../../../spec-support/mount.ts';
 import { undefinedProperties } from '../../../../spec-support/sheets.ts';
 import './spinner.tsx';
+import { checkContract } from '../../../../spec-support/contract.ts';
+import { samples } from './spinner.samples.ts';
 
 const TAGS = ['bx-spinner'];
 
@@ -18,4 +20,8 @@ describe('spinner', () => {
   it('reads only custom properties that exist', () => {
     expect(undefinedProperties(import.meta.dirname)).toEqual([]);
   });
+});
+
+checkContract(import.meta.dirname, samples, {
+  settings: ['size'],
 });

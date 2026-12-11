@@ -12,6 +12,7 @@ export type ButtonType = 'button' | 'submit' | 'reset';
  *
  * @slot - The button label.
  * @part button - The native button or link.
+ * @part icon - Each icon it shows.
  */
 @Component({
   tag: 'bx-button',

@@ -25,6 +25,7 @@ interface LinkOptions {
  * @part list - The top-level list.
  * @part link - One link.
  * @part expander - The chevron button of a group.
+ * @part icon - Each icon it shows.
  */
 @Component({
   tag: 'bx-side-navigation',

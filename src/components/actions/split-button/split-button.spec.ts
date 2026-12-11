@@ -3,6 +3,8 @@ import { opensAbove } from '../../../../spec-support/layout.ts';
 import { mount } from '../../../../spec-support/mount.ts';
 import { undefinedProperties } from '../../../../spec-support/sheets.ts';
 import './split-button.tsx';
+import { checkContract } from '../../../../spec-support/contract.ts';
+import { samples } from './split-button.samples.ts';
 
 const TAGS = ['bx-split-button'];
 
@@ -34,4 +36,8 @@ describe('where the menu of a split button opens', () => {
   ])('opens $where: above is $above', async ({ top, above }) => {
     expect(await opensAbove(openMenu, top, { surface: 'bx-split-button__menu', above: 'bx-split-button--above' })).toBe(above);
   });
+});
+
+checkContract(import.meta.dirname, samples, {
+  classes: ['bx-split-button--above', 'bx-split-button--end'],
 });

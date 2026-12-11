@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { mount } from '../../../../spec-support/mount.ts';
 import { undefinedProperties } from '../../../../spec-support/sheets.ts';
 import './period-selection.tsx';
+import { checkContract } from '../../../../spec-support/contract.ts';
+import { samples } from './period-selection.samples.ts';
 
 const TAGS = ['bx-period-selection'];
 
@@ -18,4 +20,9 @@ describe('period-selection', () => {
   it('reads only custom properties that exist', () => {
     expect(undefinedProperties(import.meta.dirname)).toEqual([]);
   });
+});
+
+checkContract(import.meta.dirname, samples, {
+  parts: ['error-summary'],
+  settings: ['from', 'period', 'timeZone', 'to'],
 });

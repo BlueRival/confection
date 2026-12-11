@@ -3,6 +3,8 @@ import { mount } from '../../../../spec-support/mount.ts';
 import { undefinedProperties } from '../../../../spec-support/sheets.ts';
 import './split-panel-screen.tsx';
 import './split-panel-trigger.tsx';
+import { checkContract } from '../../../../spec-support/contract.ts';
+import { samples } from './split-panel-screen.samples.ts';
 
 const TAGS = ['bx-split-panel-screen', 'bx-split-panel-trigger'];
 
@@ -19,4 +21,9 @@ describe('split-panel-screen', () => {
   it('reads only custom properties that exist', () => {
     expect(undefinedProperties(import.meta.dirname)).toEqual([]);
   });
+});
+
+checkContract(import.meta.dirname, samples, {
+  settings: ['loadingLabel'],
+  classes: ['bx-split-panel-screen__trigger'],
 });

@@ -3,6 +3,8 @@ import { mount } from '../../../../spec-support/mount.ts';
 import { undefinedProperties } from '../../../../spec-support/sheets.ts';
 import './breadcrumb-item.tsx';
 import './breadcrumb.tsx';
+import { checkContract } from '../../../../spec-support/contract.ts';
+import { samples } from './breadcrumb.samples.ts';
 
 const TAGS = ['bx-breadcrumb', 'bx-breadcrumb-item'];
 
@@ -19,4 +21,8 @@ describe('breadcrumb', () => {
   it('reads only custom properties that exist', () => {
     expect(undefinedProperties(import.meta.dirname)).toEqual([]);
   });
+});
+
+checkContract(import.meta.dirname, samples, {
+  slots: [''],
 });

@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { mount } from '../../../../spec-support/mount.ts';
 import { undefinedProperties } from '../../../../spec-support/sheets.ts';
 import './user-menu.tsx';
+import { checkContract } from '../../../../spec-support/contract.ts';
+import { samples } from './user-menu.samples.ts';
 
 const TAGS = ['bx-user-menu'];
 
@@ -19,3 +21,5 @@ describe('user-menu', () => {
     expect(undefinedProperties(import.meta.dirname)).toEqual([]);
   });
 });
+
+checkContract(import.meta.dirname, samples);

@@ -29,6 +29,7 @@ let nextId = 0;
  * @part close-button - The close icon button.
  * @part body - The content area.
  * @part footer - The footer with the actions.
+ * @part icon - Each icon it shows.
  */
 @Component({
   tag: 'bx-popover',

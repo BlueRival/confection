@@ -41,6 +41,7 @@ const RESULTS: Record<string, ResultLook> = {
  * @part result-title - The result heading. It takes focus when a decision is recorded.
  * @part result-text - The sentence that says what happens next.
  * @part result-actions - The region that holds the result actions.
+ * @part icon - Each icon it shows.
  */
 @Component({
   tag: 'bx-review-decision',

@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { mount } from '../../../../spec-support/mount.ts';
 import { undefinedProperties } from '../../../../spec-support/sheets.ts';
 import './copy-to-clipboard.tsx';
+import { checkContract } from '../../../../spec-support/contract.ts';
+import { samples } from './copy-to-clipboard.samples.ts';
 
 const TAGS = ['bx-copy-to-clipboard'];
 
@@ -18,4 +20,9 @@ describe('copy-to-clipboard', () => {
   it('reads only custom properties that exist', () => {
     expect(undefinedProperties(import.meta.dirname)).toEqual([]);
   });
+});
+
+checkContract(import.meta.dirname, samples, {
+  settings: ['duration', 'size', 'state', 'target', 'value'],
+  classes: ['bx-copy-to-clipboard--lg', 'bx-copy-to-clipboard__button--failed'],
 });

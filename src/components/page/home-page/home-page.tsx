@@ -52,6 +52,7 @@ const DEFAULTS = { tasks: [] as HomeTask[], news: [] as HomeNewsItem[] };
  * @part help - The section of the help.
  * @part help-title - The heading of the help.
  * @part help-panel - The panel that holds the help.
+ * @part icon - Each icon it shows.
  */
 @Component({
   tag: 'bx-home-page',

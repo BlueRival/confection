@@ -3,6 +3,8 @@ import { barBoxes, barsUnder, drawChart, noteBox, referenceLabelEnd } from '../.
 import { mount } from '../../../../spec-support/mount.ts';
 import { undefinedProperties } from '../../../../spec-support/sheets.ts';
 import './column-chart.tsx';
+import { checkContract } from '../../../../spec-support/contract.ts';
+import { samples } from './column-chart.samples.ts';
 
 const TAGS = ['bx-column-chart'];
 
@@ -36,4 +38,13 @@ describe('the labels of a column chart', () => {
     const tallest = barBoxes(root, '.bx-column-chart__bar').at(-1);
     expect(referenceLabelEnd(root)).toBeLessThan(tallest?.x0 ?? Number.NaN);
   });
+});
+
+checkContract(import.meta.dirname, samples, {
+  parts: ['tooltip'],
+  settings: ['color', 'size'],
+  classes: [
+    'bx-column-chart__bar', 'bx-column-chart__bar--active', 'bx-column-chart__bar--s2', 'bx-column-chart__bar--s3', 'bx-column-chart__bar--s4',
+    'bx-column-chart__bar--s5', 'bx-column-chart__bar--s6', 'bx-column-chart__bar--s7', 'bx-column-chart__bar--s8', 'bx-column-chart__value',
+  ],
 });

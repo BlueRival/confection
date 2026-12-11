@@ -46,6 +46,7 @@ const DEFAULTS = {
  * @part pagination - The region of the pagination.
  * @part no-results - The empty state.
  * @part guidance - The region that holds the guidance.
+ * @part icon - Each icon it shows.
  */
 @Component({
   tag: 'bx-search-results-page',

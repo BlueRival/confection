@@ -3,6 +3,8 @@ import { opensAbove } from '../../../../spec-support/layout.ts';
 import { mount } from '../../../../spec-support/mount.ts';
 import { undefinedProperties } from '../../../../spec-support/sheets.ts';
 import './dropdown-menu.tsx';
+import { checkContract } from '../../../../spec-support/contract.ts';
+import { samples } from './dropdown-menu.samples.ts';
 
 const TAGS = ['bx-dropdown-menu'];
 
@@ -35,4 +37,8 @@ describe('where a dropdown menu opens', () => {
   ])('opens $where: above is $above', async ({ top, above }) => {
     expect(await opensAbove(openMenu, top, { surface: 'bx-dropdown-menu__menu', above: 'bx-dropdown-menu--above' })).toBe(above);
   });
+});
+
+checkContract(import.meta.dirname, samples, {
+  classes: ['bx-dropdown-menu--above', 'bx-dropdown-menu--end'],
 });

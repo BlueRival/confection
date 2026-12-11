@@ -37,6 +37,7 @@ const isWritten = async (text: string, legacy: (text: string) => boolean): Promi
  * @part container - The wrapper around the value and the button.
  * @part value - The text beside the button, in the `inline` form.
  * @part button - The native button.
+ * @part icon - Each icon it shows.
  */
 @Component({
   tag: 'bx-copy-to-clipboard',

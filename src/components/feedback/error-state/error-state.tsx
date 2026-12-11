@@ -22,6 +22,7 @@ import { SlotWatcher } from '../../../shared/slots';
  * @part status - The Check service status link.
  * @part reference - The line that holds the reference code and the time.
  * @part code - The reference code.
+ * @part icon - Each icon it shows.
  */
 @Component({
   tag: 'bx-error-state',

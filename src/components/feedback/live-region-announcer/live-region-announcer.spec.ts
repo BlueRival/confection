@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { mount } from '../../../../spec-support/mount.ts';
 import { undefinedProperties } from '../../../../spec-support/sheets.ts';
 import './live-region-announcer.tsx';
+import { checkContract } from '../../../../spec-support/contract.ts';
+import { samples } from './live-region-announcer.samples.ts';
 
 const TAGS = ['bx-live-region-announcer'];
 
@@ -18,4 +20,8 @@ describe('live-region-announcer', () => {
   it('reads only custom properties that exist', () => {
     expect(undefinedProperties(import.meta.dirname)).toEqual([]);
   });
+});
+
+checkContract(import.meta.dirname, samples, {
+  classes: ['bx-live-region-announcer', 'bx-live-region-announcer__region'],
 });

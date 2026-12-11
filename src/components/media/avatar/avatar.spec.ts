@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { mount } from '../../../../spec-support/mount.ts';
 import { undefinedProperties } from '../../../../spec-support/sheets.ts';
 import './avatar.tsx';
+import { checkContract } from '../../../../spec-support/contract.ts';
+import { samples } from './avatar.samples.ts';
 
 const TAGS = ['bx-avatar'];
 
@@ -18,4 +20,9 @@ describe('avatar', () => {
   it('reads only custom properties that exist', () => {
     expect(undefinedProperties(import.meta.dirname)).toEqual([]);
   });
+});
+
+checkContract(import.meta.dirname, samples, {
+  settings: ['size'],
+  classes: ['bx-avatar__image'],
 });

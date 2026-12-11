@@ -22,6 +22,7 @@ const DEFAULTS = { items: [] as LegendItem[], hidden: [] as string[] };
  * @part item - One toggle button.
  * @part swatch - The color and shape of the series.
  * @part reset - The Show all button.
+ * @part icon - Each icon it shows.
  */
 @Component({
   tag: 'bx-interactive-legend',

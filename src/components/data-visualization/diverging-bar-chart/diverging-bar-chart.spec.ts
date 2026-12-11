@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { mount } from '../../../../spec-support/mount.ts';
 import { undefinedProperties } from '../../../../spec-support/sheets.ts';
 import './diverging-bar-chart.tsx';
+import { checkContract } from '../../../../spec-support/contract.ts';
+import { samples } from './diverging-bar-chart.samples.ts';
 
 const TAGS = ['bx-diverging-bar-chart'];
 
@@ -18,4 +20,13 @@ describe('diverging-bar-chart', () => {
   it('reads only custom properties that exist', () => {
     expect(undefinedProperties(import.meta.dirname)).toEqual([]);
   });
+});
+
+checkContract(import.meta.dirname, samples, {
+  parts: ['tooltip'],
+  settings: ['size', 'sort'],
+  classes: [
+    'bx-diverging-bar-chart__bar', 'bx-diverging-bar-chart__bar--active', 'bx-diverging-bar-chart__bar--negative',
+    'bx-diverging-bar-chart__bar--positive',
+  ],
 });

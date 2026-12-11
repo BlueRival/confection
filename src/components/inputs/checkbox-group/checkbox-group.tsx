@@ -28,6 +28,7 @@ const DEFAULTS = { value: [] as string[], options: [] as CheckboxGroupOption[] }
  * @part box - A drawn box.
  * @part label - An option label.
  * @part hint - An option hint.
+ * @part icon - Each icon it shows.
  */
 @Component({
   tag: 'bx-checkbox-group',

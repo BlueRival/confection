@@ -28,6 +28,7 @@ import { DEFAULT, MAX, MIN, clamp, openerOf, tokenPx } from './split-panel-scree
  * @part title - The title of the panel, which takes focus when the panel opens.
  * @part close-button - The button that closes the panel from the wide range up.
  * @part panel-body - The region of the panel body.
+ * @part icon - Each icon it shows.
  */
 @Component({
   tag: 'bx-split-panel-screen',

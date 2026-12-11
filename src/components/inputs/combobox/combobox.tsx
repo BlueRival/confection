@@ -25,6 +25,7 @@ import { BxComboboxBase } from '../../../shared/combobox/combobox-base';
  * @part group - The heading of a group of options.
  * @part option - One option.
  * @part message - The loading, no-results, and failure message.
+ * @part icon - Each icon it shows.
  */
 @Component({
   tag: 'bx-combobox',

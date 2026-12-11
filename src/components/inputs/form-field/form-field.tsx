@@ -22,6 +22,7 @@ const isControl = (element: Element): element is NativeControl => element.matche
  * @part hint - The help the user needs before answering.
  * @part error - The error message.
  * @part control - The wrapper of the controls of a group.
+ * @part icon - Each icon it shows.
  */
 @Component({
   tag: 'bx-form-field',

@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { mount } from '../../../../spec-support/mount.ts';
 import { undefinedProperties } from '../../../../spec-support/sheets.ts';
 import './theme-toggle.tsx';
+import { checkContract } from '../../../../spec-support/contract.ts';
+import { samples } from './theme-toggle.samples.ts';
 
 const TAGS = ['bx-theme-toggle'];
 
@@ -19,3 +21,5 @@ describe('theme-toggle', () => {
     expect(undefinedProperties(import.meta.dirname)).toEqual([]);
   });
 });
+
+checkContract(import.meta.dirname, samples);

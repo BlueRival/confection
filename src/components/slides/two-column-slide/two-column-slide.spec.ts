@@ -2,6 +2,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { undefinedProperties } from '../../../../spec-support/sheets.ts';
+import { checkContract } from '../../../../spec-support/contract.ts';
+import { samples } from './two-column-slide.samples.ts';
 
 const sheet = fs.readFileSync(path.join(import.meta.dirname, 'two-column-slide.css'), 'utf8');
 
@@ -14,3 +16,5 @@ describe('two-column-slide', () => {
     expect(undefinedProperties(import.meta.dirname)).toEqual([]);
   });
 });
+
+checkContract(import.meta.dirname, samples);

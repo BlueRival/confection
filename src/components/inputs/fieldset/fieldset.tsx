@@ -24,6 +24,7 @@ const isDisableable = (element: Element): element is Disableable => 'disabled' i
  * @part hint - The help the user needs before answering.
  * @part error - The error message.
  * @part row - The row of the fields of one answer.
+ * @part icon - Each icon it shows.
  */
 @Component({
   tag: 'bx-fieldset',

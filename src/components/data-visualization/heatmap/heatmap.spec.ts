@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { mount } from '../../../../spec-support/mount.ts';
 import { undefinedProperties } from '../../../../spec-support/sheets.ts';
 import './heatmap.tsx';
+import { checkContract } from '../../../../spec-support/contract.ts';
+import { samples } from './heatmap.samples.ts';
 
 const TAGS = ['bx-heatmap'];
 
@@ -18,4 +20,13 @@ describe('heatmap', () => {
   it('reads only custom properties that exist', () => {
     expect(undefinedProperties(import.meta.dirname)).toEqual([]);
   });
+});
+
+checkContract(import.meta.dirname, samples, {
+  parts: ['tooltip'],
+  settings: ['emptyHeading', 'emptyText', 'scale', 'size'],
+  classes: [
+    'bx-heatmap', 'bx-heatmap__cell--active', 'bx-heatmap__cell--empty', 'bx-heatmap__none', 'bx-heatmap__value', 'bx-heatmap__value--high',
+    'bx-heatmap__value--mid',
+  ],
 });

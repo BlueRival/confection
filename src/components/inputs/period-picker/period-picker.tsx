@@ -28,6 +28,7 @@ import { DEFAULT_PRESET, PRESETS, presetNote, resolvePreset } from './period-pic
  * @part range - The custom date range picker.
  * @part apply - The "Apply period" button.
  * @part statement - The period in words.
+ * @part icon - Each icon it shows.
  */
 @Component({
   tag: 'bx-period-picker',

@@ -32,6 +32,7 @@ import { isMoveKey, targetValue } from './list-and-detail.helpers';
  * @part detail-title - The heading of the detail, which takes focus when the detail view opens.
  * @part actions - The region of the actions.
  * @part empty - The message of the detail when no record is selected.
+ * @part icon - Each icon it shows.
  */
 @Component({
   tag: 'bx-list-and-detail',

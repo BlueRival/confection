@@ -14,6 +14,7 @@ import { spaced } from '../../../shared/words';
  * @part banner - The section that holds the whole banner.
  * @part summary - The native summary that opens the explanation.
  * @part content - The explanation.
+ * @part icon - Each icon it shows.
  */
 @Component({
   tag: 'bx-official-banner',

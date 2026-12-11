@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { mount } from '../../../../spec-support/mount.ts';
 import { undefinedProperties } from '../../../../spec-support/sheets.ts';
 import './waterfall-chart.tsx';
+import { checkContract } from '../../../../spec-support/contract.ts';
+import { samples } from './waterfall-chart.samples.ts';
 
 const TAGS = ['bx-waterfall-chart'];
 
@@ -18,4 +20,13 @@ describe('waterfall-chart', () => {
   it('reads only custom properties that exist', () => {
     expect(undefinedProperties(import.meta.dirname)).toEqual([]);
   });
+});
+
+checkContract(import.meta.dirname, samples, {
+  parts: ['tooltip'],
+  settings: ['size'],
+  classes: [
+    'bx-waterfall-chart__bar', 'bx-waterfall-chart__bar--active', 'bx-waterfall-chart__bar--decrease', 'bx-waterfall-chart__bar--increase',
+    'bx-waterfall-chart__bar--total', 'bx-waterfall-chart__connector', 'bx-waterfall-chart__value',
+  ],
 });

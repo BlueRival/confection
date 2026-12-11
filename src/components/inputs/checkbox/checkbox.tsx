@@ -15,6 +15,7 @@ import { Icon } from '../../../shared/icon/icon';
  * @part box - The drawn box.
  * @part label - The label.
  * @part hint - The hint under the label.
+ * @part icon - Each icon it shows.
  */
 @Component({
   tag: 'bx-checkbox',

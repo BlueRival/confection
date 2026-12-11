@@ -24,6 +24,7 @@ const digits = (text: string | null | undefined): string => String(text ?? '').r
  * @part day - The day field and its label.
  * @part year - The year field and its label.
  * @part input - A native input.
+ * @part icon - Each icon it shows.
  */
 @Component({
   tag: 'bx-date-input',

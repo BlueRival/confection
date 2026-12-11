@@ -5,6 +5,8 @@ import { mount } from '../../../../spec-support/mount.ts';
 import { undefinedProperties } from '../../../../spec-support/sheets.ts';
 import './cell-grid-cell.tsx';
 import './cell-grid.tsx';
+import { checkContract } from '../../../../spec-support/contract.ts';
+import { samples } from './cell-grid.samples.ts';
 
 const TAGS = ['bx-cell-grid', 'bx-cell-grid-cell'];
 const sheet = fs.readFileSync(path.join(import.meta.dirname, 'cell-grid.css'), 'utf8');
@@ -36,4 +38,10 @@ describe('cell-grid', () => {
   it('reads only custom properties that exist', () => {
     expect(undefinedProperties(import.meta.dirname)).toEqual([]);
   });
+});
+
+checkContract(import.meta.dirname, samples, {
+  slots: ['', 'overlay'],
+  settings: ['available', 'cellName', 'columnName', 'label'],
+  classes: ['bx-cell-grid__overlay--aligned'],
 });

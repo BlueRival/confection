@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { mount } from '../../../../spec-support/mount.ts';
 import { undefinedProperties } from '../../../../spec-support/sheets.ts';
 import './selectable-table.tsx';
+import { checkContract } from '../../../../spec-support/contract.ts';
+import { samples } from './selectable-table.samples.ts';
 
 const TAGS = ['bx-selectable-table'];
 
@@ -19,3 +21,5 @@ describe('selectable-table', () => {
     expect(undefinedProperties(import.meta.dirname)).toEqual([]);
   });
 });
+
+checkContract(import.meta.dirname, samples);

@@ -28,6 +28,7 @@ const PULSE_MS = 1100;
  * @part label - The status word.
  * @part detail - The detail line, when set.
  * @part announcer - The visually hidden live region.
+ * @part icon - Each icon it shows.
  */
 @Component({
   tag: 'bx-status-indicator',

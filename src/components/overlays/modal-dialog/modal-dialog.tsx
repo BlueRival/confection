@@ -22,6 +22,7 @@ import { resizeObserver } from '../../../shared/observers';
  * @part close-button - The close icon button.
  * @part body - The scrolling body.
  * @part footer - The footer with the actions.
+ * @part icon - Each icon it shows.
  */
 @Component({
   tag: 'bx-modal-dialog',

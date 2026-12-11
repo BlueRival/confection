@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { mount } from '../../../../spec-support/mount.ts';
 import { undefinedProperties } from '../../../../spec-support/sheets.ts';
 import './echart.tsx';
+import { checkContract } from '../../../../spec-support/contract.ts';
+import { samples } from './echart.samples.ts';
 
 const TAGS = ['bx-echart'];
 
@@ -18,4 +20,8 @@ describe('echart', () => {
   it('reads only custom properties that exist', () => {
     expect(undefinedProperties(import.meta.dirname)).toEqual([]);
   });
+});
+
+checkContract(import.meta.dirname, samples, {
+  settings: ['colorStart', 'height'],
 });

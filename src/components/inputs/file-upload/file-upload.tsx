@@ -18,6 +18,7 @@ import type { FileEntry } from './file-upload.types';
  * @part list - The list of chosen files.
  * @part file - One chosen file.
  * @part remove - The Remove button of a file.
+ * @part icon - Each icon it shows.
  */
 @Component({
   tag: 'bx-file-upload',

@@ -3,6 +3,8 @@ import { mount } from '../../../../spec-support/mount.ts';
 import { undefinedProperties } from '../../../../spec-support/sheets.ts';
 import './dashboard-card.tsx';
 import './dashboard.tsx';
+import { checkContract } from '../../../../spec-support/contract.ts';
+import { samples } from './dashboard.samples.ts';
 
 const TAGS = ['bx-dashboard', 'bx-dashboard-card'];
 
@@ -19,4 +21,13 @@ describe('dashboard', () => {
   it('reads only custom properties that exist', () => {
     expect(undefinedProperties(import.meta.dirname)).toEqual([]);
   });
+});
+
+checkContract(import.meta.dirname, samples, {
+  parts: ['controls'],
+  settings: ['eyebrow', 'heading'],
+  classes: [
+    'bx-dashboard__body', 'bx-dashboard__card', 'bx-dashboard__card-footer', 'bx-dashboard__card-header', 'bx-dashboard__content',
+    'bx-dashboard__controls', 'bx-dashboard__message',
+  ],
 });

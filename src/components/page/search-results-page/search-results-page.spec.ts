@@ -3,6 +3,8 @@ import { mount } from '../../../../spec-support/mount.ts';
 import { undefinedProperties } from '../../../../spec-support/sheets.ts';
 import './search-result.tsx';
 import './search-results-page.tsx';
+import { checkContract } from '../../../../spec-support/contract.ts';
+import { samples } from './search-results-page.samples.ts';
 
 const TAGS = ['bx-search-results-page', 'bx-search-result'];
 
@@ -19,4 +21,10 @@ describe('search-results-page', () => {
   it('reads only custom properties that exist', () => {
     expect(undefinedProperties(import.meta.dirname)).toEqual([]);
   });
+});
+
+checkContract(import.meta.dirname, samples, {
+  slots: [''],
+  settings: ['eyebrow', 'filterLabel', 'heading', 'noResultsHeading', 'noResultsText', 'query', 'selectLabel', 'type'],
+  classes: ['bx-search-results-page__filters-legend'],
 });

@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { mount } from '../../../../spec-support/mount.ts';
 import { undefinedProperties } from '../../../../spec-support/sheets.ts';
 import './confirmation-page.tsx';
+import { checkContract } from '../../../../spec-support/contract.ts';
+import { samples } from './confirmation-page.samples.ts';
 
 const TAGS = ['bx-confirmation-page'];
 
@@ -18,4 +20,9 @@ describe('confirmation-page', () => {
   it('reads only custom properties that exist', () => {
     expect(undefinedProperties(import.meta.dirname)).toEqual([]);
   });
+});
+
+checkContract(import.meta.dirname, samples, {
+  parts: ['banner', 'footer', 'header', 'skip-link'],
+  slots: ['banner', 'footer', 'header'],
 });

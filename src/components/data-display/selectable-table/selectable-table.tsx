@@ -17,6 +17,18 @@ import { BxDataTableBase } from '../../../shared/data-table/data-table-base';
  * @part base - The outer block of the data table.
  * @part row - A body row.
  * @part checkbox - A selection checkbox.
+ * @part bulk-bar - The bar shown while rows are selected.
+ * @part caption - The table caption.
+ * @part cell - A body cell.
+ * @part footer - The footer area.
+ * @part frame - The bordered frame around the table.
+ * @part head - The header row group.
+ * @part header-cell - A column header cell.
+ * @part icon - Each icon it shows.
+ * @part scroller - The focusable region that scrolls sideways. Set `max-block-size` on it for a sticky header.
+ * @part sort-button - The button inside a sortable header cell.
+ * @part table - The native table.
+ * @part toolbar - The toolbar area.
  */
 @Component({
   tag: 'bx-selectable-table',

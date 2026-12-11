@@ -40,6 +40,7 @@ const DEFAULTS = { help: [] as SignInHelpLink[] };
  * @part button - The sign-in button.
  * @part status - The visually hidden status text that is announced while the page redirects.
  * @part help - The list of help links.
+ * @part icon - Each icon it shows.
  */
 @Component({
   tag: 'bx-sign-in-page',
