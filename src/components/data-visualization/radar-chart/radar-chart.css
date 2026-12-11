@@ -16,7 +16,7 @@
     stroke: var(--bx-color-border-strong);
   }
 
-  /* Ring values sit inside their ring beside the top spoke, with a halo in the surface color so shapes do not strike them. */
+  /* Ring values start beside the top spoke at the height of their ring, with a halo in the surface color so shapes and rings do not strike them. */
   .bx-radar-chart__tick {
     fill: var(--bx-color-text-secondary);
     font-family: var(--bx-type-label-sm-font-family);

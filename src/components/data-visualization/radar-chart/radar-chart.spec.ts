@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { drawChart } from '../../../../spec-support/chart-drawing.ts';
 import { mount } from '../../../../spec-support/mount.ts';
 import { undefinedProperties } from '../../../../spec-support/sheets.ts';
 import './radar-chart.tsx';
@@ -17,5 +18,17 @@ describe('radar-chart', () => {
 
   it('reads only custom properties that exist', () => {
     expect(undefinedProperties(import.meta.dirname)).toEqual([]);
+  });
+});
+
+describe('the ring values of a radar chart', () => {
+  // The first axis is the top spoke, and its points are drawn on it with a ring of 6 px around each.
+  it('start beside the top spoke, clear of the points on it', async () => {
+    const data = ['Identity', 'Network', 'Data', 'Logging', 'Compliance'].map((label, i) => ({ label, values: { score: 75 - i } }));
+    const root = await drawChart('bx-radar-chart', { data, series: [{ key: 'score', label: 'Score' }] });
+    const spoke = Number(root.querySelector('.bx-radar-chart__dot')?.getAttribute('cx'));
+    const ticks = [...root.querySelectorAll('.bx-radar-chart__tick')].map((tick) => [tick.getAttribute('text-anchor'), Number(tick.getAttribute('x')) - spoke]);
+    expect(ticks).toEqual(ticks.map(() => ['start', 10]));
+    expect(ticks.length).toBeGreaterThan(1);
   });
 });

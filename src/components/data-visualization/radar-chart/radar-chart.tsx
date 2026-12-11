@@ -16,6 +16,10 @@ import type { RadarLabelPlace, RadarPlot, RadarSeries } from './radar-chart.type
 // The defaults of the settings that hold a list: a setting that is not given takes its default (shared/defaults.ts).
 const DEFAULTS = { series: [] as RadarSeries[] };
 
+
+// How far from the top spoke a ring value starts, in px: past the 6 px ring around a point on the spoke, with 4 px clear.
+const RING_VALUE_START = 10;
+
 /**
  * A chart that plots up to 2 series on up to 6 axes that share one scale, drawn as filled shapes around a center.
  * `series` is [{ key, label }]. `data` is [{ label, values: { [key]: number } }], one row for each axis. `max` sets the
@@ -163,9 +167,10 @@ export class BxRadarChart extends BxChart {
     const at = (i: number, r: number): [number, number] => [cx + r * Math.cos(angle(i)), cy + r * Math.sin(angle(i))];
     const radius = (v: number): number => (Math.min(Math.max(v, 0), outer) / outer) * R;
     const fmtTick = (t: number): string => formatValue(t, { ...this.fmt, compact: t >= 10000 });
-    // The scale numbers sit on the top spoke at their rings, over the shapes, with a halo. The outer ones come first, and one that would touch another is left out.
+    // The scale numbers start beside the top spoke at the height of their rings, clear of the points on the spoke, over the shapes, with a halo. The outer ones come
+    // first, and one that would touch another is left out.
     const outerFirst = [...ticks].reverse();
-    const keep = keepClear(outerFirst.map((t) => labelBox({ x: cx, y: cy - radius(t) + 0.32 * FONT, text: fmtTick(t), size: FONT, glyph: AXIS_GLYPH, anchor: 'middle' })));
+    const keep = keepClear(outerFirst.map((t) => labelBox({ x: cx + RING_VALUE_START, y: cy - radius(t) + 0.32 * FONT, text: fmtTick(t), size: FONT, glyph: AXIS_GLYPH, anchor: 'start' })));
     const scale = outerFirst.map((t, k) => ({ t, shown: keep[k] === true }));
     return { cx, cy, R, lines, ticks, scale, angle, at, radius, fmtTick, labelAt };
   }
@@ -196,7 +201,7 @@ export class BxRadarChart extends BxChart {
           x2={at(i, m.R)[0]} y2={at(i, m.R)[1]}></line>)}
         {this.series.map((s, i) => <path class={`bx-radar-chart__area bx-radar-chart__area--s${this.slotOf(s, i)}`} d={shape(s)} pointer-events="none"></path>)}
         {this.series.map((s, k) => rows.map((r, i) => this.renderDot([at(i, radius(r.values?.[s.key] ?? 0)), this.slotOf(s, k)])))}
-        {m.scale.map(({ t, shown }) => (shown ? <text class="bx-radar-chart__tick" x={cx} y={cy - radius(t)} dy="0.32em" text-anchor="middle" pointer-events="none">{m.fmtTick(t)}</text> : null))}
+        {m.scale.map(({ t, shown }) => (shown ? <text class="bx-radar-chart__tick" x={cx + RING_VALUE_START} y={cy - radius(t)} dy="0.32em" text-anchor="start" pointer-events="none">{m.fmtTick(t)}</text> : null))}
         {rows.map((_, i) => this.renderLabel(m, i))}
         <rect class="bx-chart-axis__hit" x="0" y="0" width={w} height={plotH} onPointerMove={(e: PointerEvent) => this.pick(e, cx, cy, rows.length)} onPointerDown={(e: PointerEvent) => this.pick(e, cx, cy, rows.length)}></rect>
       </Fragment>
