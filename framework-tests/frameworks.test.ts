@@ -15,7 +15,8 @@ import type { Sheet } from './sheet.ts';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const DIST = path.join(ROOT, 'dist');
-const PAGES = path.join(ROOT, '.frameworks');
+// Each run has a folder of its own for its pages, so two runs at once do not write the same files. The run removes it when it is done.
+const PAGES = path.join(ROOT, '.frameworks', String(process.pid));
 const ANGULAR_PACKAGES = path.join(ROOT, 'wrappers', 'angular', 'node_modules');
 
 let sheet: Sheet;
@@ -28,7 +29,6 @@ const reportOf = (target: Target): PageReport => {
 
 beforeAll(async () => {
   sheet = readSheet(DIST, await readSamples(path.join(ROOT, 'src')));
-  removeInside(ROOT, PAGES);
   await Promise.all(TARGETS.map((target) => writePage(target, sheet, path.join(PAGES, target), { root: ROOT, angularPackages: ANGULAR_PACKAGES })));
   const browser = await chromium.launch();
   try {
@@ -36,6 +36,7 @@ beforeAll(async () => {
     TARGETS.forEach((target, index) => reports.set(target, given(loaded[index])));
   } finally {
     await browser.close();
+    removeInside(ROOT, PAGES);
   }
 });
 
