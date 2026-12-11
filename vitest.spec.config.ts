@@ -11,7 +11,7 @@ export default defineConfig({
     maxWorkers: os.availableParallelism(),
     projects: [
       { plugins: [stencilSource()], test: { name: 'source', include: ['src/**/*.spec.ts'], environment: 'happy-dom', setupFiles: ['spec-support/setup.ts'] } },
-      { test: { name: 'builder', include: ['builder/**/*.spec.ts', 'spec-support/**/*.test.ts'], environment: 'node' } },
+      { test: { name: 'builder', include: ['builder/**/*.spec.ts', 'spec-support/**/*.test.ts', 'framework-tests/**/*.spec.ts'], environment: 'node' } },
     ],
   },
 });

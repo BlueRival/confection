@@ -8,6 +8,7 @@ import { z } from 'zod';
 import { PACKAGE_PATH } from './pages.ts';
 import { SAMPLES_OUT_OF_ROOM } from './room.ts';
 import { textsBelowContrast } from './contrast.ts';
+import { contrastMath } from './contrast-math.ts';
 
 const ORIGIN = 'http://sheet.test';
 const TYPES: Readonly<Record<string, string>> = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.woff2': 'font/woff2', '.json': 'application/json' };
@@ -35,6 +36,10 @@ export const pageReportSchema = z.object({
   textsBelowContrast: z.array(z.string()),
 });
 export type PageReport = z.infer<typeof pageReportSchema>;
+
+const contrastSchema = z.object({ checked: z.number(), below: z.array(z.string()) });
+// The check of contrast and the rule it applies, sent into the page as one expression, because a function sent to a page cannot carry another.
+const MEASURE_CONTRAST = `(${textsBelowContrast.toString()})((${contrastMath.toString()})())`;
 
 // The file that an address names, inside the folder it belongs to, or null when the address leaves that folder or names no file.
 function fileOrNull(address: string, page: string, dist: string): string | null {
@@ -254,7 +259,7 @@ export async function loadPage(browser: Browser, at: PageToLoad): Promise<PageRe
     const modals = await showModals(page, at);
     const samplesThatLeaveTheirRoom = (await hasRooms(page)) ? [] : z.array(z.string()).parse(await page.evaluate(SAMPLES_OUT_OF_ROOM));
     if (at.watched) await walk(page);
-    const contrast = at.alone ? await page.evaluate(textsBelowContrast) : { checked: 0, below: [] };
+    const contrast = at.alone ? contrastSchema.parse(await page.evaluate(MEASURE_CONTRAST)) : { checked: 0, below: [] };
     return pageReportSchema.parse({ ...Object(read), ...modals, samplesThatLeaveTheirRoom, textsChecked: contrast.checked, textsBelowContrast: contrast.below, errors });
   } finally {
     await context.close();
