@@ -1,6 +1,7 @@
 // Shared code for every chart component: scales, ticks, number formats, and the sizes the drawing is measured with. The base class of the charts
 // is in chart.tsx. Each chart renders its own marks and styles them with its own stylesheet; the axis, tooltip, and data table use the
 // chart-axis, chart-tooltip, and chart-data-table classes.
+import type { Box } from './label-boxes';
 
 // ---- scales and ticks ----------------------------------------------------------------------------------------------
 
@@ -137,6 +138,11 @@ export function barPath(x: number, y: number, w: number, h: number, { horizontal
   if (h <= 0) return '';
   if (down) return `M${x},${y}V${y + h - r}Q${x},${y + h} ${x + r},${y + h}H${x + w - r}Q${x + w},${y + h} ${x + w},${y + h - r}V${y}Z`;
   return `M${x},${y + h}V${y + r}Q${x},${y} ${x + r},${y}H${x + w - r}Q${x + w},${y} ${x + w},${y + r}V${y + h}Z`;
+}
+
+/** The box of a bar that stands on the base line at y `zero` and ends at y `end`: `center` is the middle of its width, `mark`. */
+export function barBox({ center, mark, zero, end }: { center: number; mark: number; zero: number; end: number }): Box {
+  return { x0: center - mark / 2, y0: Math.min(zero, end), x1: center + mark / 2, y1: Math.max(zero, end) };
 }
 
 // ---- what the base class needs -------------------------------------------------------------------------------------

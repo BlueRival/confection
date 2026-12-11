@@ -5,7 +5,7 @@ import { Fragment, Prop, h, Event } from '@stencil/core';
 import type { EventEmitter } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { BxChart } from '../chart';
-import { linearScale, formatValue, barPath } from '../chart.helpers';
+import { linearScale, formatValue, barPath, barBox } from '../chart.helpers';
 import type { ChartPoint } from '../chart.helpers';
 import { referenceLine, chartAnnotation, categoryText, keepInside, keepValuesClear, labelBoxes } from '../chart-parts/chart-parts';
 import { nth } from '../chart-parts/chart-parts.labels';
@@ -93,12 +93,13 @@ export abstract class BxBarChartBase extends BxChart {
     const valueLabels = wanted.map((i) => ({ x: keepInside(x.center(i), this.valueText(nth(values, i)), [left, w]), y: nth(values, i) >= 0 ? y(nth(values, i)) - 6 : y(nth(values, i)) + 14, text: this.valueText(nth(values, i)), priority: Math.abs(nth(values, i)) }));
     const kept = keepValuesClear(valueLabels);
     const shown = new Set(wanted.filter((_, k) => kept[k]));
-    // An annotation keeps clear of the value labels that show and of the labels of the reference lines.
-    const taken = labelBoxes({ values: valueLabels.filter((_, k) => kept[k]), references: refs.map((r) => ({ at: y(r.value), from: left, to: w, text: this.referenceText(r) })) });
+    // The label of a reference line keeps clear of the bars and of the value labels that show. An annotation keeps clear of those and of the labels of the reference lines.
+    const marks = [...values.map((v, i) => barBox({ center: x.center(i), mark: x.mark, zero: y(0), end: y(v) })), ...labelBoxes({ values: valueLabels.filter((_, k) => kept[k]) })];
+    const taken = [...marks, ...labelBoxes({ references: refs.map((r) => ({ at: y(r.value), from: left, to: w, text: this.referenceText(r) })), marks })];
     return (
       <Fragment>
         {ticks.map((t) => this.renderTick(t, y(t), left, w, fmtTick(t)))}
-        {refs.map((r) => referenceLine({ axis: 'y', at: y(r.value), from: left, to: w, label: this.referenceText(r), variant: r.variant }))}
+        {refs.map((r) => referenceLine({ axis: 'y', at: y(r.value), from: left, to: w, label: this.referenceText(r), variant: r.variant, taken: marks }))}
         {pts.map((p, i) => this.renderBar(i, f, w, plotH, y, shown.has(i)))}
         <g pointer-events="none">{(this.annotations ?? []).map((a) => this.renderAnnotation(a, f, y, w, plotH, taken))}</g>
       </Fragment>
