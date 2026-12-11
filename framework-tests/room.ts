@@ -20,7 +20,7 @@ export function roomNeeded(section: HTMLElement): Room {
   const room = { top: box.top - parseFloat(style.marginTop), left: box.left - parseFloat(style.marginLeft), right: box.right + parseFloat(style.marginRight) };
   const need = { top: 0, left: 0, right: 0, bottom: section.scrollHeight - section.clientHeight };
   // Every component inside the section, at any depth: a component may draw its menu through another component inside itself.
-  const roots: ShadowRoot[] = [];
+  const roots: (HTMLElement | ShadowRoot)[] = [section];
   const open: ParentNode[] = [section];
   for (let from = open.pop(); from !== undefined; from = open.pop()) {
     for (const one of from.querySelectorAll('*')) {
@@ -29,19 +29,20 @@ export function roomNeeded(section: HTMLElement): Room {
       open.push(one.shadowRoot);
     }
   }
-  // Only what is taken out of the flow can leave the section without making it taller. What is fixed to the window is placed against the
-  // window, not against the sample, so it is left out.
+  // Only what is taken out of the flow can leave the section without making it taller. What a component fixes to the window counts too: the
+  // section stands in for the window. A modal window is left out, because the browser draws it over the whole page.
   for (const root of roots) {
     // What a component keeps in motion, such as a spinner or the bar of a progress bar of unknown length, is in a new place in every frame and is
     // no popup. It is left out with everything inside it.
     const moving: Node[] = [];
-    for (const motion of root.getAnimations()) {
+    for (const motion of root instanceof ShadowRoot ? root.getAnimations() : root.getAnimations({ subtree: true })) {
       const part = motion.effect instanceof KeyframeEffect ? motion.effect.target : null;
       if (part !== null) moving.push(part);
     }
     for (const one of root.querySelectorAll('*')) {
       // An open popover is drawn over the whole page, at its anchor, so it counts like what is placed outside the flow.
-      if ((getComputedStyle(one).position !== 'absolute' && !one.matches(':popover-open')) || moving.some((part) => part.contains(one)) || !one.checkVisibility({ visibilityProperty: true, opacityProperty: true })) continue;
+      const placed = ['absolute', 'fixed'].includes(getComputedStyle(one).position) || one.matches(':popover-open');
+      if (!placed || one.closest('dialog:modal') !== null || one.matches('dialog:modal') || moving.some((part) => part.contains(one)) || !one.checkVisibility({ visibilityProperty: true, opacityProperty: true })) continue;
       const at = one.getBoundingClientRect();
       // What a component parks above or beside the page until it has the focus, such as a skip link, cannot be seen and covers nothing.
       if (at.width <= 1 || at.height <= 1 || at.bottom + scrollY < 0 || at.right + scrollX < 0) continue;
