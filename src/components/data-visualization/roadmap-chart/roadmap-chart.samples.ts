@@ -39,7 +39,7 @@ export const samples: readonly Sample[] = [
   {
     name: 'Limited to four quarters',
     tag: 'bx-roadmap-chart',
-    settings: { label: 'Data platform and identity roadmap, 2027', from: '2026-Q4', to: '2027-Q3', today: '2026-10-31', lanes: LANES.slice(2, 4), initiatives: INITIATIVES.filter((i) => i.lane === 'data' || i.lane === 'identity').filter((i) => i.id !== 'export' && i.id !== 'share' && i.id !== 'sso'), summary: 'Data platform and Identity and access have 2 initiatives shown.' },
+    settings: { label: 'Data platform and identity roadmap, Q4 2026 to Q3 2027', from: '2026-Q4', to: '2027-Q3', today: '2026-10-31', lanes: LANES.slice(2, 4), initiatives: INITIATIVES.filter((i) => i.lane === 'data' || i.lane === 'identity').filter((i) => i.id !== 'export' && i.id !== 'share' && i.id !== 'sso'), summary: 'Data platform and Identity and access have 2 initiatives shown.' },
     html: '',
   },
 ];

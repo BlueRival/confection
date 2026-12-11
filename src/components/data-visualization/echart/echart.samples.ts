@@ -24,7 +24,7 @@ export const samples: readonly Sample[] = [
     name: 'Line chart of tickets by project',
     tag: 'bx-echart',
     settings: {
-      heading: 'Helpdesk tickets by project', description: 'Storefront opened the most tickets in every month.', colorStart: 1,
+      heading: 'Helpdesk tickets by project', description: 'Booking opened the most tickets in every month.', colorStart: 1,
       table: { columns: ['Month', ...PROJECTS], rows: MONTHS.map((m, i) => [m, ...TICKETS.map((r) => r[i]!)]) },
       option: { legend: { data: PROJECTS }, tooltip: { trigger: 'axis' }, xAxis: { type: 'category', data: MONTHS }, yAxis: { type: 'value' }, series: PROJECTS.map((name, a) => ({ name, type: 'line', data: TICKETS[a]! })) },
     },

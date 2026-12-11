@@ -11,7 +11,7 @@ const axis = (ticks: string[], cats: string[], summary: string): string => {
 };
 
 export const samples: readonly Sample[] = [
-  { name: 'Money ticks', html: axis(['$0', '$20K', '$40K', '$60K', '$80K'], ['Records', 'Billing', 'Support', 'Platform'], 'Billing spent the most in October 2026, $73,910.') },
-  { name: 'Count ticks', html: axis(['0', '20', '40', '60', '80'], ['Critical', 'High', 'Medium', 'Low'], '3 critical findings need a fix by November 6, 2026.') },
-  { name: 'Percent ticks', html: axis(['90%', '92.5%', '95%', '97.5%', '100%'], ['Records', 'Billing', 'Support', 'Platform'], 'Support is below 95%, at 94.8%.') },
+  { name: 'Money ticks', html: axis(['$0', '$20K', '$40K', '$60K', '$80K'], ['Records', 'Billing', 'Support', 'Platform'], 'The value axis runs from $0 to $80K in steps of $20K. Billing is the active category.') },
+  { name: 'Count ticks', html: axis(['0', '20', '40', '60', '80'], ['Critical', 'High', 'Medium', 'Low'], 'The value axis runs from 0 to 80 in steps of 20. High is the active category.') },
+  { name: 'Percent ticks', html: axis(['90%', '92.5%', '95%', '97.5%', '100%'], ['Records', 'Billing', 'Support', 'Platform'], 'The value axis starts at 90%, not at 0, and runs to 100% in steps of 2.5%. Billing is the active category.') },
 ];

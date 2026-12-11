@@ -31,8 +31,14 @@
     --_radius: var(--bx-radius-control);
   }
 
+  /* The letter is in the marker color, which reaches 3:1 on the page: enough for large text, so the letter is large. */
   .bx-marker--glyph {
     background: none;
+    font-family: var(--bx-type-title-lg-font-family);
+    font-weight: var(--bx-type-title-lg-font-weight);
+    font-size: var(--bx-type-title-lg-font-size);
+    line-height: var(--bx-type-title-lg-line-height);
+    letter-spacing: var(--bx-type-title-lg-letter-spacing);
   }
 
   .bx-marker--outlined {

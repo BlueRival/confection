@@ -20,7 +20,7 @@ export const samples: readonly Sample[] = [
   {
     name: 'Three projects on one chart',
     tag: 'bx-multi-series-line-chart',
-    settings: { label: 'Servers patched, October 2026', format: 'percent', series: series(3), data: rows(3), summary: 'Storefront leads the patch cycle. Records team and Orders are catching up.' },
+    settings: { label: 'Servers patched, October 2026', format: 'percent', series: series(3), data: rows(3), summary: 'Storefront started highest, at 36%. Orders ended highest, at 88.6%.' },
     html: '',
   },
   {

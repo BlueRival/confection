@@ -8,7 +8,7 @@ const RECORDS = make(1620, 9, 9);
 const SERIES: SampleValue = [{ key: 'storefront', label: 'Storefront' }, { key: 'booking', label: 'Booking' }, { key: 'records', label: 'Records team' }];
 const DATA: SampleValue = Array.from({ length: 30 }, (_, i) => ({ date: `2026-10-${String(i + 1).padStart(2, '0')}`, values: { storefront: STOREFRONT[i]!, booking: BOOKING[i]!, records: RECORDS[i]! } }));
 const FINDINGS: SampleValue = [{ label: 'Critical', value: 3 }, { label: 'High', value: 14 }, { label: 'Medium', value: 41 }, { label: 'Low', value: 67 }];
-const SESSIONS: SampleValue = ['Oct 17', 'Oct 18', 'Oct 19', 'Oct 20', 'Oct 21', 'Oct 22', 'Oct 23', 'Oct 24'].map((label, i) => ({ label, value: [1210, 1340, 460, 410, 1380, 1425, 1390, 1460][i]! }));
+const SESSIONS: SampleValue = ['Oct 17', 'Oct 18', 'Oct 19', 'Oct 20', 'Oct 21', 'Oct 22', 'Oct 23', 'Oct 24'].map((label, i) => ({ label, value: [460, 410, 1210, 1340, 1380, 1425, 1390, 470][i]! }));
 const ACTIONS: SampleValue = [{ label: 'Download CSV', value: 'csv', icon: 'download' }, { label: 'View full screen', value: 'fullscreen', icon: 'external' }];
 const menu = (title: string): string => `<bx-dropdown-menu slot="actions" data-inner="menu" icon-only variant="tertiary" size="sm" align="end" label="Actions for ${title}"></bx-dropdown-menu>`;
 
