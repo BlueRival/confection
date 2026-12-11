@@ -7,6 +7,7 @@ import type { Browser, Page, Route } from 'playwright';
 import { z } from 'zod';
 import { PACKAGE_PATH } from './pages.ts';
 import { SAMPLES_OUT_OF_ROOM } from './room.ts';
+import { textsBelowContrast } from './contrast.ts';
 
 const ORIGIN = 'http://sheet.test';
 const TYPES: Readonly<Record<string, string>> = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.woff2': 'font/woff2', '.json': 'application/json' };
@@ -30,6 +31,8 @@ export const pageReportSchema = z.object({
   settingsNotSet: z.array(z.string()),
   modals: z.array(z.string()),
   modalsNotShown: z.array(z.string()),
+  textsChecked: z.number(),
+  textsBelowContrast: z.array(z.string()),
 });
 export type PageReport = z.infer<typeof pageReportSchema>;
 
@@ -200,7 +203,7 @@ async function showModals(page: Page, at: PageToLoad): Promise<Pick<PageReport, 
   };
   const { places, opens, titles } = await set({ samples: at.samples, hosts: [], shown: null, opens: {} });
   const modalsNotShown: string[] = [];
-  for (const place of at.modalsAlone ? places : []) {
+  for (const place of at.alone ? places : []) {
     const state = await set({ samples: [], hosts: places, shown: place, opens: opens[place] ?? {} });
     if (!state.shown) modalsNotShown.push(titles[place] ?? '');
   }
@@ -233,8 +236,8 @@ export interface PageToLoad {
   readonly dist: string;
   readonly samples: readonly SampleSettings[];
   readonly watched: boolean;
-  /** Whether each modal window of the samples is shown alone. The window is the library's own and the same on every page, so one page does it. */
-  readonly modalsAlone: boolean;
+  /** Whether this page does what comes out the same on every page: show each modal window alone, and read the contrast of every text. */
+  readonly alone: boolean;
 }
 
 /** Loads the page in a tab of its own and reports what it came to. */
@@ -251,7 +254,8 @@ export async function loadPage(browser: Browser, at: PageToLoad): Promise<PageRe
     const modals = await showModals(page, at);
     const samplesThatLeaveTheirRoom = (await hasRooms(page)) ? [] : z.array(z.string()).parse(await page.evaluate(SAMPLES_OUT_OF_ROOM));
     if (at.watched) await walk(page);
-    return pageReportSchema.parse({ ...Object(read), ...modals, samplesThatLeaveTheirRoom, errors });
+    const contrast = at.alone ? await page.evaluate(textsBelowContrast) : { checked: 0, below: [] };
+    return pageReportSchema.parse({ ...Object(read), ...modals, samplesThatLeaveTheirRoom, textsChecked: contrast.checked, textsBelowContrast: contrast.below, errors });
   } finally {
     await context.close();
   }
