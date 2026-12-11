@@ -4,7 +4,7 @@ import { Component, Element, Fragment, Prop, h, Event } from '@stencil/core';
 import type { EventEmitter } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { BxChart } from '../../../shared/chart';
-import { niceTicks, linearScale, bandScale, tickFormat, formatValue, barPath, GLYPH } from '../../../shared/chart.helpers';
+import { niceTicks, linearScale, bandScale, tickFormat, formatValue, barPath, barBox, GLYPH } from '../../../shared/chart.helpers';
 import { referenceLine, chartAnnotation, tickColumn, labelBoxes } from '../../../shared/chart-parts/chart-parts';
 import { nth } from '../../../shared/chart-parts/chart-parts.labels';
 import type { ChartReference } from '../reference-line/reference-line.types';
@@ -99,12 +99,13 @@ export class BxColumnChart extends BxChart {
     if (!pts.length) return null;
     const m = this.measure(w, plotH);
     const referenceText = (r: ChartReference): string => `${r.label}, ${m.valueText(r.value)}`;
-    // An annotation keeps clear of the value labels that show and of the labels of the reference lines.
-    const taken = labelBoxes({ values: pts.map((_, i) => i).filter(m.shown).map(m.valueAt), references: m.refs.map((r) => ({ at: m.y(r.value), from: m.left, to: w, text: referenceText(r) })) });
+    // The label of a reference line keeps clear of the columns and of the value labels that show. An annotation keeps clear of those and of the labels of the reference lines.
+    const marks = [...m.values.map((v, i) => barBox({ center: m.x.center(i), mark: m.x.mark, zero: m.zero, end: m.y(v) })), ...labelBoxes({ values: pts.map((_, i) => i).filter(m.shown).map(m.valueAt) })];
+    const taken = [...marks, ...labelBoxes({ references: m.refs.map((r) => ({ at: m.y(r.value), from: m.left, to: w, text: referenceText(r) })), marks })];
     return (
       <Fragment>
         {m.ticks.map((t) => this.renderTick(m, t))}
-        {m.refs.map((r) => referenceLine({ axis: 'y', at: m.y(r.value), from: m.left, to: w, label: referenceText(r), variant: r.variant }))}
+        {m.refs.map((r) => referenceLine({ axis: 'y', at: m.y(r.value), from: m.left, to: w, label: referenceText(r), variant: r.variant, taken: marks }))}
         {pts.map((p, i) => this.renderColumn(m, p, i))}
         <g pointer-events="none">{(this.annotations ?? []).map((a) => this.renderAnnotation(m, a, taken))}</g>
       </Fragment>
