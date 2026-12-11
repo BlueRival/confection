@@ -15,5 +15,9 @@ export const samples: readonly Sample[] = [
     inner: { navigation: { items: ITEMS } },
   },
   { name: 'Light header', tag: 'bx-app-header', settings: { variant: 'light', serviceName: 'Storefront admin', accountName: 'Storefront', href: '#home' }, html: '' },
-  { name: 'Header with the menu open and no brand band', tag: 'bx-app-header', settings: { serviceName: 'Operations console', hideBrandBand: true, menuLabel: 'Sections', menuOpen: true }, html: '' },
+  {
+    name: 'Narrow header with the menu open and no brand band',
+    html: '<div style="max-inline-size: 26rem"><bx-app-header service-name="Operations console" hide-brand-band menu-label="Sections" menu-open><bx-primary-navigation slot="navigation" variant="on-brand" data-inner="navigation"></bx-primary-navigation></bx-app-header></div>',
+    inner: { navigation: { items: ITEMS } },
+  },
 ];
