@@ -82,6 +82,10 @@ describe.each(TARGETS)('the contact sheet loaded with %s', (target) => {
     expect(reportOf(target).samplesThatDrawNothing).toEqual([]);
   });
 
+  it('keeps what each sample draws inside the room of that sample, so no sample covers another', () => {
+    expect(reportOf(target).samplesThatLeaveTheirRoom).toEqual([]);
+  });
+
   it('shows each modal window of the samples alone, inside the window of the browser, and closes it', () => {
     expect(reportOf(target).modals.length).toBeGreaterThan(0);
     expect(reportOf(target).modals).toEqual(reportOf('plain').modals);

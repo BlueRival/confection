@@ -25,8 +25,10 @@ const indexHtml = (target: Target): string => `<!doctype html>
 <title>Contact sheet: ${target}</title>
 ${SHEETS.map((sheet) => `<link rel="stylesheet" href="${PACKAGE_PATH}/${sheet}">`).join('\n')}
 <style>
+/* Each sample is a room of its own: what it fixes to the window stays inside it, and the script of the page makes it as tall as what it draws,
+   so an open menu or calendar does not cover the next sample. */
 /* Each sample has its name above it, so a person who looks at the page knows what each one shows. */
-[data-sheet="sample"] { display: block; margin: 0 1rem 2rem; }
+[data-sheet="sample"] { display: block; margin: 0 1rem 2rem; contain: layout; }
 [data-sheet="sample"]::before { content: attr(title); display: block; margin-bottom: 0.5rem; font: 0.75rem/1.4 monospace; }
 </style>
 </head>
@@ -61,9 +63,40 @@ const sheetHtml = (sheet: Sheet, sample: (one: SheetSample, index: number) => st
   ].join('\n');
 const asWritten = (html: string): string => html;
 
+// Makes each sample as tall as everything it draws, in the frame after a component draws and after the fonts load. A component marks its first
+// drawing with a class on itself; from then on, what it draws inside itself is watched too, because a component may draw again. A sample only grows: all heights are read first and then written, so the page is laid out once.
+const MAKE_ROOM = `let roomAsked = false;
+const makeRoom = () => {
+  roomAsked = false;
+  const sections = [...document.querySelectorAll('[data-sheet="sample"]')];
+  const heights = sections.map((section) => (section.scrollHeight > section.clientHeight ? section.scrollHeight : null));
+  sections.forEach((section, index) => { if (heights[index] !== null) section.style.minHeight = heights[index] + 'px'; });
+};
+const askForRoom = () => {
+  if (roomAsked) return;
+  roomAsked = true;
+  requestAnimationFrame(makeRoom);
+};
+const insides = new MutationObserver(askForRoom);
+const watched = new WeakSet();
+const watchInside = (one) => {
+  if (one.shadowRoot === null || watched.has(one)) return;
+  watched.add(one);
+  insides.observe(one.shadowRoot, { attributes: true, childList: true, subtree: true });
+};
+new MutationObserver((changes) => {
+  changes.forEach((change) => watchInside(change.target));
+  askForRoom();
+}).observe(document.documentElement, { attributes: true, attributeFilter: ['class'], subtree: true });
+// A component that drew before this script ran is watched from here on.
+document.querySelectorAll('*').forEach(watchInside);
+document.fonts.ready.then(askForRoom);
+askForRoom();
+`;
+
 // The end of the script of every page: it gives the components inside each sample the settings that an attribute cannot hold. The component is
 // found inside the section of its sample, by its attribute data-inner.
-const setInner = (sheet: Sheet): string => `const inner = ${JSON.stringify(sheet.samples.map((sample) => sample.inner))};
+const setInner = (sheet: Sheet): string => `${MAKE_ROOM}const inner = ${JSON.stringify(sheet.samples.map((sample) => sample.inner))};
 [...document.querySelectorAll('[data-sheet="sample"]')].forEach((section, index) => {
   for (const [name, values] of Object.entries(inner[index] ?? {})) Object.assign(section.querySelector('[data-inner="' + name + '"]') ?? {}, values);
 });
