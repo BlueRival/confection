@@ -31,7 +31,6 @@
     color: var(--bx-color-dataviz-status-neutral);
   }
 
-  /* The share inside a block is white, or dark on the gold slot and on the neutral color, as the palette specifies. */
   .bx-proportion-bar__label {
     fill: var(--bx-color-text-on-brand);
     font-family: var(--bx-type-label-sm-font-family);
@@ -40,15 +39,22 @@
     font-variant-numeric: tabular-nums;
   }
 
+  /* The share inside a block takes the label color that the palette has for the series color of the block, which reaches 4.5:1 on it. */
+  .bx-proportion-bar__label--s1 { fill: var(--bx-color-dataviz-on-categorical-1); }
+  .bx-proportion-bar__label--s2 { fill: var(--bx-color-dataviz-on-categorical-2); }
+  .bx-proportion-bar__label--s3 { fill: var(--bx-color-dataviz-on-categorical-3); }
+  .bx-proportion-bar__label--s4 { fill: var(--bx-color-dataviz-on-categorical-4); }
+  .bx-proportion-bar__label--s5 { fill: var(--bx-color-dataviz-on-categorical-5); }
+  .bx-proportion-bar__label--s6 { fill: var(--bx-color-dataviz-on-categorical-6); }
+  .bx-proportion-bar__label--s7 { fill: var(--bx-color-dataviz-on-categorical-7); }
+  .bx-proportion-bar__label--s8 { fill: var(--bx-color-dataviz-on-categorical-8); }
+  .bx-proportion-bar__label--other { fill: var(--bx-color-dataviz-ink-on-pale); }
+
   /* A label inside a severity block uses the text color made for that fill. */
   .bx-proportion-bar__label--severity-critical { fill: var(--bx-color-severity-on-critical); }
   .bx-proportion-bar__label--severity-high { fill: var(--bx-color-severity-on-high); }
   .bx-proportion-bar__label--severity-medium { fill: var(--bx-color-severity-on-medium); }
   .bx-proportion-bar__label--severity-low { fill: var(--bx-color-severity-on-low); }
-
-  .bx-proportion-bar__label--dark {
-    fill: var(--bx-color-dataviz-ink-on-pale);
-  }
 
   @media (prefers-reduced-motion: reduce) {
     .bx-proportion-bar__segment {

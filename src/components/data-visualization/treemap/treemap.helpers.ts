@@ -10,8 +10,6 @@ export const PAD = 8;
 export const LINE = 15;
 // A tile name wraps to at most this many lines.
 export const NAME_LINES = 2;
-// The gold slot takes a dark label; every other slot takes a white one.
-export const DARK_LABEL_SLOT = 4;
 
 // Squarified layout (Bruls, Huizing, and van Wijk): rectangles for `values` (largest first) that fill `rect`, with
 // aspect ratios as close to 1 as the order allows.

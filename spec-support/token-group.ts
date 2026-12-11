@@ -3,6 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { isToken, parseTokenTree } from '../builder/boundaries/token-tree.ts';
+import { loadMode, resolveColor } from '../builder/lib/engines/tokens.ts';
 import type { Token, TokenTree } from '../builder/boundaries/token-tree.ts';
 import { generatedProperties } from './sheets.ts';
 import { PREFIX, SPEC_TOKEN_FILES } from './spec-root.ts';
@@ -45,4 +46,15 @@ export function withoutProperty(tokens: readonly GroupToken[]): string[] {
   const properties = [...generatedProperties()];
   const has = (name: string): boolean => properties.some((property) => property === name || property.startsWith(`${name}-`));
   return [...new Set(tokens.map((one) => one.path))].filter((tokenPath) => !has(`--${PREFIX}-${tokenPath.replaceAll('.', '-')}`));
+}
+
+/** The color of a token in one theme, as a hex, with every alias followed: the answer for a token path. A token that does not exist is an error. */
+export function themeColors(theme: 'light' | 'dark'): (tokenPath: string) => string {
+  const files = new Map<string, string>();
+  for (const tier of ['primitive', 'semantic']) {
+    const folder = path.join(SPEC_TOKEN_FILES, tier);
+    for (const file of fs.readdirSync(folder)) files.set(`${tier}/${file}`, fs.readFileSync(path.join(folder, file), 'utf8'));
+  }
+  const tokens = loadMode(files, theme);
+  return (tokenPath) => resolveColor(tokenPath, tokens).hex;
 }

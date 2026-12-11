@@ -6,7 +6,7 @@ import { GLYPH, formatValue } from '../../../shared/chart.helpers';
 import { BxDonutChartBase } from '../../../shared/donut-chart/donut-chart-base';
 import { partsOf, point, spansOf } from '../../../shared/donut-chart/donut-chart.helpers';
 import type { DonutPart, Span } from '../../../shared/donut-chart/donut-chart.types';
-import { DARK_LABEL_SLOT, FONT, LABEL_AT, MAX_PARTS, fullWedge, wedge } from './pie-chart.helpers';
+import { FONT, LABEL_AT, MAX_PARTS, fullWedge, wedge } from './pie-chart.helpers';
 
 /**
  * A chart that shows parts of a whole as wedges of a circle, with the share printed on each wedge that has room and a
@@ -60,7 +60,7 @@ export class BxPieChart extends BxDonutChartBase {
           d={visible === 1 ? fullWedge(c, c, r) : wedge(c, c, r, a0, a1)}
           onPointerEnter={() => { this.active = i; }}></path>
         {fits ? (
-          <text class={`bx-pie-chart__label ${p.color === DARK_LABEL_SLOT || p.other ? 'bx-pie-chart__label--dark' : ''}`}
+          <text class={`bx-pie-chart__label bx-pie-chart__label--${slot}`}
             x={lx} y={ly} dy="0.32em" text-anchor="middle" pointer-events="none">{text}</text>
         ) : null}
       </Fragment>
