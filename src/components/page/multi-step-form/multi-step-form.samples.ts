@@ -3,7 +3,7 @@ import type { Sample } from '../../../../spec-support/sample.ts';
 const step = (heading: string, fields: string): string => `<bx-form-step heading="${heading}">${fields}</bx-form-step>`;
 const STEPS = [
   step('Tell us about the workload', '<bx-text-input name="workload" label="Workload name" hint="The name your team uses for the application."></bx-text-input><bx-textarea name="description" label="What does the workload do?" hint="Describe it in 1 or 2 sentences." rows="4"></bx-textarea>'),
-  step('Budget and billing', '<bx-text-input name="budget" label="Monthly budget" prefix="$" inputmode="numeric" width="10" hint="Whole dollars, for example 12000."></bx-text-input><bx-text-input name="billing" label="Billing code" width="10" hint="Use the 8 characters on your budget approval letter."></bx-text-input>'),
+  step('Budget and billing', '<bx-text-input name="budget" label="Monthly budget" prefix-text="$" inputmode="numeric" width="10" hint="Whole dollars, for example 12000."></bx-text-input><bx-text-input name="billing" label="Billing code" width="10" hint="Use the 8 characters on your budget approval letter."></bx-text-input>'),
   step('Who are the contacts?', '<bx-text-input name="contactName" label="Technical contact name"></bx-text-input><bx-text-input name="contactEmail" label="Technical contact email address" type="email"></bx-text-input>'),
 ].join('');
 const REVIEW =

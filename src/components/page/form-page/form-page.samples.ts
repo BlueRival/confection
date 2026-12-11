@@ -1,7 +1,7 @@
 import type { Sample } from '../../../../spec-support/sample.ts';
 
 const fields =
-  '<bx-text-input name="alert" label="Alert name" hint="A name that tells the project owners what the alert is for."></bx-text-input><bx-text-input name="threshold" label="Threshold" suffix="percent" width="5" hint="The share of the monthly budget that triggers the alert, from 1 to 100."></bx-text-input><bx-text-input name="recipients" label="Send the alert to" type="email" hint="A group address."></bx-text-input>';
+  '<bx-text-input name="alert" label="Alert name" hint="A name that tells the project owners what the alert is for."></bx-text-input><bx-text-input name="threshold" label="Threshold" suffix-text="percent" width="5" hint="The share of the monthly budget that triggers the alert, from 1 to 100."></bx-text-input><bx-text-input name="recipients" label="Send the alert to" type="email" hint="A group address."></bx-text-input>';
 const actions = '<bx-button slot="actions" type="submit">Save budget alert</bx-button><bx-button slot="actions" variant="tertiary">Cancel</bx-button>';
 const breadcrumb = '<bx-breadcrumb slot="nav"><bx-breadcrumb-item href="#home">Home</bx-breadcrumb-item><bx-breadcrumb-item href="#projects">Projects</bx-breadcrumb-item><bx-breadcrumb-item>Add a budget alert</bx-breadcrumb-item></bx-breadcrumb>';
 const aside = '<bx-unordered-list slot="aside" variant="plain"><li><bx-link href="#alerts-guide">How budget alerts work</bx-link></li><li><bx-link href="#groups">Request a group address</bx-link></li></bx-unordered-list>';

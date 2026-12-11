@@ -4,7 +4,7 @@ import { writeTask } from '@stencil/core';
 const READY = 'hydrated';
 
 // Resolves when the element has rendered for the first time, which it marks with a class on itself.
-function ready(host: Element): Promise<void> {
+export function ready(host: Element): Promise<void> {
   if (host.classList.contains(READY)) return Promise.resolve();
   return new Promise((resolve) => {
     const observer = new MutationObserver(() => {

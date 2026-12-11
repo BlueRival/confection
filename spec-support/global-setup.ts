@@ -14,7 +14,6 @@ import { ROOT, SOURCE, SPEC_COMPILED, SPEC_END, SPEC_ROOT, SPEC_SOURCE } from '.
 
 const COMPILER = path.join(ROOT, 'node_modules', '.bin', 'stencil');
 const COMPILER_CONFIG = 'stencil.spec.config.ts';
-const TSCONFIG = { extends: '../tsconfig.json', include: ['src'], exclude: [] };
 // The file that says which source the compiled components were made from.
 const COMPILED_FROM = path.join(SPEC_ROOT, 'compiled-from.txt');
 const run = promisify(execFile);
@@ -24,7 +23,6 @@ function copySource(): void {
   removeInside(ROOT, SPEC_SOURCE);
   removeInside(ROOT, path.join(SPEC_ROOT, '.build'));
   fs.cpSync(SOURCE, SPEC_SOURCE, { recursive: true, filter: (from) => from !== path.join(SOURCE, 'generated') && !from.endsWith(SPEC_END) && !from.endsWith(SAMPLES_END) });
-  fs.writeFileSync(path.join(SPEC_ROOT, 'tsconfig.json'), `${JSON.stringify(TSCONFIG, null, 2)}\n`);
 }
 
 // One value for the whole copy: the name and the content of every file in it, and the config of the compile.

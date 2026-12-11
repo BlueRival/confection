@@ -32,12 +32,12 @@ in the commit.
 - [ ] `optional` (`boolean`, default `false`): what it changes; the attribute `optional`, which the component writes back
 - [x] `pattern` (`string | undefined`): what it changes; the attribute `pattern`
 - [x] `placeholder` (`string | undefined`): what it changes; the attribute `placeholder`
-- [x] `prefix` (`string | undefined`): what it changes; the attribute `prefix`
+- [x] `prefixText` (`string | undefined`): what it changes; the attribute `prefix-text`
 - [x] `readonly` (`boolean`, default `false`): what it changes; the attribute `readonly`, which the component writes back
 - [x] `required` (`boolean`, default `false`): what it changes; the attribute `required`, which the component writes back
 - [ ] `size` (`string`, default `'md'`): what it changes; the attribute `size`
 - [x] `spellcheck` (`string | undefined`): what it changes; the attribute `spellcheck`
-- [x] `suffix` (`string | undefined`): what it changes; the attribute `suffix`
+- [x] `suffixText` (`string | undefined`): what it changes; the attribute `suffix-text`
 - [x] `type` (`string`, default `'text'`): what it changes; the attribute `type`
 - [ ] `value` (`string`, default `''`): what it changes; the attribute `value`
 - [x] `width` (`string | undefined`): what it changes; the attribute `width`

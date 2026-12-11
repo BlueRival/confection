@@ -44,6 +44,8 @@ const BESIDE_THE_SOURCE = ['.spec.ts', '.samples.ts'];
 
 // The prefix the source of the library is written with.
 const SOURCE_PREFIX = 'bx';
+// The tsconfig that compiles the copy of the source. It sits in the root of the library, so Stencil and TypeScript read its "include" alike.
+const COPY_TSCONFIG = 'tsconfig.build.json';
 
 /** The folders and files of a build under the root of the library. */
 function foldersOf(root: string) {
@@ -81,15 +83,14 @@ interface Names {
 const renamed = (text: string, names: Names): string => renamePrefix(renameFamilies(renameTerms(text, names.terms), names.families), SOURCE_PREFIX, names.prefix);
 
 // The source that the Stencil build compiles. A config with the prefix, the color families and the words of the source, and with every item, compiles
-// the source. Any other config compiles a copy of it, in the work folder, in its own names and without the items it leaves out, and with a tsconfig of
-// its own that takes the copy. The generated files are written in the names of the config, so they are copied as they are.
+// the source. Any other config compiles a copy of it, in the work folder, in its own names and without the items it leaves out, and with the tsconfig
+// that takes the copy. The generated files are written in the names of the config, so they are copied as they are.
 function prepareSource(at: Folders, names: Names, brand: LeftOutSource): void {
   if (names.prefix === SOURCE_PREFIX && !hasRenames(names.families) && !hasTermRenames(names.terms) && !leavesOut(brand)) return;
   const copy = path.join(at.work, 'src');
   const leftOut = leftOutOf(brand, at.components);
   copySource(at.source, copy, { rename: (text) => renamed(text, names), renamePath: (relative) => renameTermPath(relative, names.terms), asIs: at.generated, isLeftOut: (file) => file === at.tagTypes || BESIDE_THE_SOURCE.some((end) => file.endsWith(end)) || leftOut(file) });
-  fs.writeFileSync(path.join(at.work, 'tsconfig.json'), `${JSON.stringify({ extends: '../tsconfig.json', include: ['src'], exclude: [] }, null, 2)}\n`);
-  fs.writeFileSync(at.sourceChoice, `${JSON.stringify({ srcDir: path.relative(at.root, copy), tsconfig: path.relative(at.root, path.join(at.work, 'tsconfig.json')) })}\n`);
+  fs.writeFileSync(at.sourceChoice, `${JSON.stringify({ srcDir: path.relative(at.root, copy), tsconfig: COPY_TSCONFIG })}\n`);
 }
 
 function writeAll(folder: string, files: ReadonlyMap<string, string>): string[] {

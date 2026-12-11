@@ -35,8 +35,6 @@ export class BxToast {
   @Prop() actionLabel = '';
   /** How long the toast stays, in milliseconds. 0 keeps it until the user closes it. */
   @Prop() duration = DEFAULT_DURATION;
-  /** A function called when the action of the toast is chosen. */
-  @Prop() onAction?: (event: MouseEvent) => void;
   /** Marks the toast as leaving, which starts its exit. */
   @Prop({ reflect: true, mutable: true }) leaving = false;
   /** When the user presses the action button. */
@@ -153,9 +151,8 @@ export class BxToast {
     this.host.remove();
   }
 
-  private readonly handleAction = (event: MouseEvent): void => {
+  private readonly handleAction = (): void => {
     this.bxAction.emit();
-    this.onAction?.(event);
     void this.leave('action');
   };
 
