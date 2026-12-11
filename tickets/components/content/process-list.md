@@ -19,9 +19,9 @@ in the commit.
 
 ### `bx-process-list`: settings
 
-- [ ] `compact` (`boolean`, default `false`): what it changes; the attribute `compact`, which the component writes back
-- [ ] `current` (`number`, default `0`): what it changes; the attribute `current`, which the component writes back
-- [ ] `headingLevel` (`number`, default `3`): what it changes; the attribute `heading-level`, which the component writes back
+- [x] `compact` (`boolean`, default `false`): what it changes; the attribute `compact`, which the component writes back
+- [x] `current` (`number`, default `0`): what it changes; the attribute `current`, which the component writes back
+- [x] `headingLevel` (`number`, default `3`): what it changes; the attribute `heading-level`, which the component writes back
 - [ ] `steps` (`ProcessListStep[]`, default `[]`): what it changes
 
 ### `bx-process-list`: slots
@@ -30,10 +30,10 @@ in the commit.
 
 ### `bx-process-list`: parts
 
-- [ ] part `base`: The list, an `ol` element.
-- [ ] part `detail`: The detail of a step.
-- [ ] part `step`: One step, an `li` element. It holds the step number.
-- [ ] part `title`: The title of a step, a heading element at `heading-level`.
+- [x] part `base`: The list, an `ol` element.
+- [x] part `detail`: The detail of a step.
+- [x] part `step`: One step, an `li` element. It holds the step number.
+- [x] part `title`: The title of a step, a heading element at `heading-level`.
 
 ### `bx-process-list`: for every reader
 
@@ -55,6 +55,6 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] modifier `.bx-process-list--compact`
-- [ ] the classes of its parts: `__content`, `__detail`, `__step`, `__title`
+- [x] modifier `.bx-process-list--compact`
+- [x] the classes of its parts: `__content`, `__detail`, `__step`, `__title`
 - [ ] the states it styles by attribute: `aria-current`

@@ -18,5 +18,5 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] modifier `.bx-unavailable-connector--blocked`
-- [ ] the classes of its parts: `__bar`, `__break`, `__canvas`, `__cross`, `__line`, `__status`
+- [x] modifier `.bx-unavailable-connector--blocked`
+- [x] the classes of its parts: `__bar`, `__break`, `__canvas`, `__cross`, `__line`, `__status`

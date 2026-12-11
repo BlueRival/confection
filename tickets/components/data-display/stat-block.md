@@ -19,27 +19,27 @@ in the commit.
 
 ### `bx-stat-block`: settings
 
-- [ ] `centered` (`boolean`, default `false`): what it changes; the attribute `centered`, which the component writes back
-- [ ] `context` (`string`, default `''`): what it changes; the attribute `context`
-- [ ] `delta` (`string`, default `''`): what it changes; the attribute `delta`
-- [ ] `direction` (`string`, default `'none'`): what it changes; the attribute `direction`, which the component writes back
-- [ ] `href` (`string`, default `''`): what it changes; the attribute `href`
-- [ ] `label` (`string`, default `''`): what it changes; the attribute `label`
-- [ ] `sentiment` (`string`, default `'neutral'`): what it changes; the attribute `sentiment`, which the component writes back
+- [x] `centered` (`boolean`, default `false`): what it changes; the attribute `centered`, which the component writes back
+- [x] `context` (`string`, default `''`): what it changes; the attribute `context`
+- [x] `delta` (`string`, default `''`): what it changes; the attribute `delta`
+- [x] `direction` (`string`, default `'none'`): what it changes; the attribute `direction`, which the component writes back
+- [x] `href` (`string`, default `''`): what it changes; the attribute `href`
+- [x] `label` (`string`, default `''`): what it changes; the attribute `label`
+- [x] `sentiment` (`string`, default `'neutral'`): what it changes; the attribute `sentiment`, which the component writes back
 - [ ] `size` (`string`, default `'medium'`): what it changes; the attribute `size`, which the component writes back
-- [ ] `unit` (`string`, default `''`): what it changes; the attribute `unit`
-- [ ] `value` (`string`, default `''`): what it changes; the attribute `value`
+- [x] `unit` (`string`, default `''`): what it changes; the attribute `unit`
+- [x] `value` (`string`, default `''`): what it changes; the attribute `value`
 
 ### `bx-stat-block`: parts
 
-- [ ] part `base`: The stat block.
-- [ ] part `context`: What the change is compared with.
-- [ ] part `delta`: The change, with its direction mark and hidden direction text.
-- [ ] part `footer`: The row that holds the change and the context.
-- [ ] part `label`: What the number counts or measures. It holds the link when there is an `href`.
-- [ ] part `link`: The link, drawn with `href`.
-- [ ] part `unit`: The unit after the number.
-- [ ] part `value`: The number and its unit.
+- [x] part `base`: The stat block.
+- [x] part `context`: What the change is compared with.
+- [x] part `delta`: The change, with its direction mark and hidden direction text.
+- [x] part `footer`: The row that holds the change and the context.
+- [x] part `label`: What the number counts or measures. It holds the link when there is an `href`.
+- [x] part `link`: The link, drawn with `href`.
+- [x] part `unit`: The unit after the number.
+- [x] part `value`: The number and its unit.
 
 ### `bx-stat-block`: for every reader
 
@@ -48,11 +48,11 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] modifier `.bx-stat-block--centered`
-- [ ] modifier `.bx-stat-block--large`
+- [x] modifier `.bx-stat-block--centered`
+- [x] modifier `.bx-stat-block--large`
 - [ ] modifier `.bx-stat-block__delta--decrease`
-- [ ] modifier `.bx-stat-block__delta--increase`
-- [ ] modifier `.bx-stat-block__delta--negative`
-- [ ] modifier `.bx-stat-block__delta--none`
-- [ ] modifier `.bx-stat-block__delta--positive`
+- [x] modifier `.bx-stat-block__delta--increase`
+- [x] modifier `.bx-stat-block__delta--negative`
+- [x] modifier `.bx-stat-block__delta--none`
+- [x] modifier `.bx-stat-block__delta--positive`
 - [ ] the classes of its parts: `__context`, `__delta`, `__delta--decrease`, `__delta--increase`, `__delta--negative`, `__delta--none`, `__delta--positive`, `__footer`, `__label`, `__unit`, `__value`

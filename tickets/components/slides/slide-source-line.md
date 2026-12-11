@@ -18,5 +18,5 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] modifier `.bx-slide-source-line--on-brand`
-- [ ] the classes of its parts: `__label`
+- [x] modifier `.bx-slide-source-line--on-brand`
+- [x] the classes of its parts: `__label`

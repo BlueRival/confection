@@ -19,12 +19,12 @@ in the commit.
 
 ### `bx-tooltip`: settings
 
-- [ ] `decorative` (`boolean`, default `false`): what it changes; the attribute `decorative`, which the component writes back
+- [x] `decorative` (`boolean`, default `false`): what it changes; the attribute `decorative`, which the component writes back
 - [ ] `delay` (`number`, default `500`): what it changes; the attribute `delay`
 - [ ] `disabled` (`boolean`, default `false`): what it changes; the attribute `disabled`, which the component writes back
-- [ ] `open` (`boolean`, default `false`): what it changes; the attribute `open`, which the component writes back
+- [x] `open` (`boolean`, default `false`): what it changes; the attribute `open`, which the component writes back
 - [ ] `placement` (`string`, default `'bottom'`): what it changes; the attribute `placement`, which the component writes back
-- [ ] `text` (`string`, default `''`): what it changes; the attribute `text`
+- [x] `text` (`string`, default `''`): what it changes; the attribute `text`
 
 ### `bx-tooltip`: methods
 
@@ -33,12 +33,12 @@ in the commit.
 
 ### `bx-tooltip`: slots
 
-- [ ] the default slot: The trigger: a button, a link, or any focusable element.
+- [x] the default slot: The trigger: a button, a link, or any focusable element.
 
 ### `bx-tooltip`: parts
 
-- [ ] part `bubble`: The bubble with the text.
-- [ ] part `container`: The wrapper around the trigger. The bubble is positioned against it.
+- [x] part `bubble`: The bubble with the text.
+- [x] part `container`: The wrapper around the trigger. The bubble is positioned against it.
 
 ### `bx-tooltip`: for every reader
 
@@ -47,8 +47,8 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] modifier `.bx-tooltip--above`
+- [x] modifier `.bx-tooltip--above`
 - [ ] modifier `.bx-tooltip--align-end`
 - [ ] modifier `.bx-tooltip--align-start`
-- [ ] modifier `.bx-tooltip--open`
-- [ ] the classes of its parts: `__bubble`
+- [x] modifier `.bx-tooltip--open`
+- [x] the classes of its parts: `__bubble`

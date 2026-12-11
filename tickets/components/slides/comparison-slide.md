@@ -18,9 +18,9 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] modifier `.bx-comparison-slide__cell--last`
-- [ ] modifier `.bx-comparison-slide__cell--recommended`
-- [ ] modifier `.bx-comparison-slide__mark--meets`
-- [ ] modifier `.bx-comparison-slide__mark--partly`
-- [ ] modifier `.bx-comparison-slide__option--recommended`
-- [ ] the classes of its parts: `__cell--last`, `__cell--recommended`, `__criterion`, `__grid`, `__key`, `__mark`, `__mark--meets`, `__mark--partly`, `__option`, `__option--recommended`, `__rating`, `__recommendation`, `__tag`
+- [x] modifier `.bx-comparison-slide__cell--last`
+- [x] modifier `.bx-comparison-slide__cell--recommended`
+- [x] modifier `.bx-comparison-slide__mark--meets`
+- [x] modifier `.bx-comparison-slide__mark--partly`
+- [x] modifier `.bx-comparison-slide__option--recommended`
+- [x] the classes of its parts: `__cell--last`, `__cell--recommended`, `__criterion`, `__grid`, `__key`, `__mark`, `__mark--meets`, `__mark--partly`, `__option`, `__option--recommended`, `__rating`, `__recommendation`, `__tag`

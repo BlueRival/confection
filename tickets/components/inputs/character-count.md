@@ -20,16 +20,16 @@ in the commit.
 ### `bx-character-count`: settings
 
 - [ ] `for` (`string | undefined`): what it changes; the attribute `for`
-- [ ] `limit` (`number | undefined`): what it changes; the attribute `limit`
+- [x] `limit` (`number | undefined`): what it changes; the attribute `limit`
 
 ### `bx-character-count`: slots
 
-- [ ] the default slot: The field to count, when the count wraps it instead of naming it with `for`.
+- [x] the default slot: The field to count, when the count wraps it instead of naming it with `for`.
 
 ### `bx-character-count`: parts
 
-- [ ] part `count`: The visible count.
-- [ ] part `wrapper`: The box that stacks the wrapped field and the count.
+- [x] part `count`: The visible count.
+- [x] part `wrapper`: The box that stacks the wrapped field and the count.
 
 ### `bx-character-count`: for every reader
 
@@ -39,4 +39,4 @@ in the commit.
 ### Stylesheet
 
 - [ ] modifier `.bx-character-count--over`
-- [ ] the classes of its parts: `__wrapper`
+- [x] the classes of its parts: `__wrapper`

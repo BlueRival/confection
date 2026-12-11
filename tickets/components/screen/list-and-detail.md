@@ -19,16 +19,16 @@ in the commit.
 
 ### `bx-list-and-detail`: settings
 
-- [ ] `backLabel` (`string`, default `'Back to the list'`): what it changes; the attribute `back-label`
-- [ ] `detailEyebrow` (`string`, default `''`): what it changes; the attribute `detail-eyebrow`
+- [x] `backLabel` (`string`, default `'Back to the list'`): what it changes; the attribute `back-label`
+- [x] `detailEyebrow` (`string`, default `''`): what it changes; the attribute `detail-eyebrow`
 - [ ] `emptyText` (`string`, default `'Select an item to see its details.'`): what it changes; the attribute `empty-text`
-- [ ] `heading` (`string`, default `''`): what it changes; the attribute `heading`
-- [ ] `headingLevel` (`number`, default `2`): what it changes; the attribute `heading-level`, which the component writes back
-- [ ] `label` (`string`, default `''`): what it changes; the attribute `label`
-- [ ] `selected` (`string`, default `''`): what it changes; the attribute `selected`, which the component writes back
-- [ ] `status` (`string`, default `''`): what it changes; the attribute `status`
-- [ ] `summary` (`string`, default `''`): what it changes; the attribute `summary`
-- [ ] `view` (`string`, default `'list'`): what it changes; the attribute `view`, which the component writes back
+- [x] `heading` (`string`, default `''`): what it changes; the attribute `heading`
+- [x] `headingLevel` (`number`, default `2`): what it changes; the attribute `heading-level`, which the component writes back
+- [x] `label` (`string`, default `''`): what it changes; the attribute `label`
+- [x] `selected` (`string`, default `''`): what it changes; the attribute `selected`, which the component writes back
+- [x] `status` (`string`, default `''`): what it changes; the attribute `status`
+- [x] `summary` (`string`, default `''`): what it changes; the attribute `summary`
+- [x] `view` (`string`, default `'list'`): what it changes; the attribute `view`, which the component writes back
 
 ### `bx-list-and-detail`: events
 
@@ -37,26 +37,26 @@ in the commit.
 
 ### `bx-list-and-detail`: slots
 
-- [ ] the default slot: The body of the detail: the facts and the sections about the selected record.
-- [ ] slot `actions`: The actions on the selected record. The first one is the primary action.
-- [ ] slot `status`: The status of the selected record, shown next to its title, as a status pill.
+- [x] the default slot: The body of the detail: the facts and the sections about the selected record.
+- [x] slot `actions`: The actions on the selected record. The first one is the primary action.
+- [x] slot `status`: The status of the selected record, shown next to its title, as a status pill.
 
 ### `bx-list-and-detail`: parts
 
-- [ ] part `actions`: The region of the actions.
-- [ ] part `back`: The button that returns from the detail to the list.
-- [ ] part `base`: The layout.
-- [ ] part `detail`: The pane of the selected record.
-- [ ] part `detail-header`: The header of the detail.
-- [ ] part `detail-title`: The heading of the detail, which takes focus when the detail view opens.
-- [ ] part `empty`: The message of the detail when no record is selected.
-- [ ] part `eyebrow`: The line above the title of the detail.
-- [ ] part `item`: One record of the list, an option.
-- [ ] part `list`: The listbox.
-- [ ] part `list-header`: The header of the list.
-- [ ] part `list-pane`: The pane that holds the list header and the list.
-- [ ] part `list-title`: The heading of the list.
-- [ ] part `summary`: The count of the records.
+- [x] part `actions`: The region of the actions.
+- [x] part `back`: The button that returns from the detail to the list.
+- [x] part `base`: The layout.
+- [x] part `detail`: The pane of the selected record.
+- [x] part `detail-header`: The header of the detail.
+- [x] part `detail-title`: The heading of the detail, which takes focus when the detail view opens.
+- [x] part `empty`: The message of the detail when no record is selected.
+- [x] part `eyebrow`: The line above the title of the detail.
+- [x] part `item`: One record of the list, an option.
+- [x] part `list`: The listbox.
+- [x] part `list-header`: The header of the list.
+- [x] part `list-pane`: The pane that holds the list header and the list.
+- [x] part `list-title`: The heading of the list.
+- [x] part `summary`: The count of the records.
 
 ### `bx-list-and-detail`: for every reader
 
@@ -80,5 +80,5 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] the classes of its parts: `__actions`, `__back`, `__back-icon`, `__detail`, `__detail-header`, `__detail-title`, `__empty`, `__heading`, `__item`, `__item-aside`, `__item-meta`, `__item-title`, `__list`, `__list-header`, `__list-pane`
+- [x] the classes of its parts: `__actions`, `__back`, `__back-icon`, `__detail`, `__detail-header`, `__detail-title`, `__empty`, `__heading`, `__item`, `__item-aside`, `__item-meta`, `__item-title`, `__list`, `__list-header`, `__list-pane`
 - [ ] the states it styles by attribute: `aria-selected`, `data-view`

@@ -19,19 +19,19 @@ in the commit.
 
 ### `bx-loading-state`: settings
 
-- [ ] `label` (`string`, default `'Loading content'`): what it changes; the attribute `label`
-- [ ] `loading` (`boolean`, default `false`): what it changes; the attribute `loading`, which the component writes back
+- [x] `label` (`string`, default `'Loading content'`): what it changes; the attribute `label`
+- [x] `loading` (`boolean`, default `false`): what it changes; the attribute `loading`, which the component writes back
 - [ ] `shape` (`string`, default `'cards'`): what it changes; the attribute `shape`, which the component writes back
 
 ### `bx-loading-state`: slots
 
-- [ ] the default slot: The loaded content. It does not show while `loading` is set.
+- [x] the default slot: The loaded content. It does not show while `loading` is set.
 
 ### `bx-loading-state`: parts
 
-- [ ] part `base`: The region that loads. It sets `aria-busy` while `loading` is set.
-- [ ] part `skeleton`: The placeholder shapes.
-- [ ] part `status`: The visually hidden status message.
+- [x] part `base`: The region that loads. It sets `aria-busy` while `loading` is set.
+- [x] part `skeleton`: The placeholder shapes.
+- [x] part `status`: The visually hidden status message.
 
 ### `bx-loading-state`: for every reader
 
@@ -40,7 +40,7 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] modifier `.bx-loading-state__cell--optional`
-- [ ] modifier `.bx-loading-state__cell--wide`
-- [ ] modifier `.bx-loading-state__grid--three`
-- [ ] the classes of its parts: `__cell`, `__cell--optional`, `__cell--wide`, `__grid`, `__grid--three`, `__item`, `__row`
+- [x] modifier `.bx-loading-state__cell--optional`
+- [x] modifier `.bx-loading-state__cell--wide`
+- [x] modifier `.bx-loading-state__grid--three`
+- [x] the classes of its parts: `__cell`, `__cell--optional`, `__cell--wide`, `__grid`, `__grid--three`, `__item`, `__row`

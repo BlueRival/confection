@@ -19,24 +19,24 @@ in the commit.
 
 ### `bx-segmented-control`: settings
 
-- [ ] `disabled` (`boolean`, default `false`): what it changes; the attribute `disabled`, which the component writes back
-- [ ] `fullWidth` (`boolean`, default `false`): what it changes; the attribute `full-width`, which the component writes back
-- [ ] `label` (`string`, default `''`): what it changes; the attribute `label`
+- [x] `disabled` (`boolean`, default `false`): what it changes; the attribute `disabled`, which the component writes back
+- [x] `fullWidth` (`boolean`, default `false`): what it changes; the attribute `full-width`, which the component writes back
+- [x] `label` (`string`, default `''`): what it changes; the attribute `label`
 - [ ] `name` (`string | undefined`): what it changes; the attribute `name`
 - [ ] `options` (`SegmentOption[]`, default `[]`): what it changes
 - [ ] `size` (`string`, default `'md'`): what it changes; the attribute `size`, which the component writes back
-- [ ] `value` (`string`, default `''`): what it changes; the attribute `value`, which the component writes back
+- [x] `value` (`string`, default `''`): what it changes; the attribute `value`, which the component writes back
 
 ### `bx-segmented-control`: slots
 
-- [ ] the default slot: The `bx-segmented-control-option` elements.
+- [x] the default slot: The `bx-segmented-control-option` elements.
 
 ### `bx-segmented-control`: parts
 
-- [ ] part `container`: The radio group that holds the segments.
-- [ ] part `icon`: The icon of a segment.
-- [ ] part `label`: The text of a segment.
-- [ ] part `segment`: One segment.
+- [x] part `container`: The radio group that holds the segments.
+- [x] part `icon`: The icon of a segment.
+- [x] part `label`: The text of a segment.
+- [x] part `segment`: One segment.
 
 ### `bx-segmented-control`: for every reader
 
@@ -60,10 +60,10 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] modifier `.bx-segmented-control--full-width`
+- [x] modifier `.bx-segmented-control--full-width`
 - [ ] modifier `.bx-segmented-control--lg`
-- [ ] modifier `.bx-segmented-control--sm`
-- [ ] modifier `.bx-segmented-control__label--icon-narrow`
-- [ ] modifier `.bx-segmented-control__segment--icon-narrow`
-- [ ] the classes of its parts: `__icon`, `__label`, `__label--icon-narrow`, `__segment`, `__segment--icon-narrow`
+- [x] modifier `.bx-segmented-control--sm`
+- [x] modifier `.bx-segmented-control__label--icon-narrow`
+- [x] modifier `.bx-segmented-control__segment--icon-narrow`
+- [x] the classes of its parts: `__icon`, `__label`, `__label--icon-narrow`, `__segment`, `__segment--icon-narrow`
 - [ ] the states it styles by attribute: `aria-checked`, `aria-disabled`

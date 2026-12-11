@@ -19,27 +19,27 @@ in the commit.
 
 ### `bx-chart-card`: settings
 
-- [ ] `asOf` (`string`, default `''`): what it changes; the attribute `as-of`
-- [ ] `eyebrow` (`string`, default `''`): what it changes; the attribute `eyebrow`
-- [ ] `heading` (`string`, default `''`): what it changes; the attribute `heading`
-- [ ] `level` (`number`, default `3`): what it changes; the attribute `level`
-- [ ] `source` (`string`, default `''`): what it changes; the attribute `source`
-- [ ] `takeaway` (`string`, default `''`): what it changes; the attribute `takeaway`
+- [x] `asOf` (`string`, default `''`): what it changes; the attribute `as-of`
+- [x] `eyebrow` (`string`, default `''`): what it changes; the attribute `eyebrow`
+- [x] `heading` (`string`, default `''`): what it changes; the attribute `heading`
+- [x] `level` (`number`, default `3`): what it changes; the attribute `level`
+- [x] `source` (`string`, default `''`): what it changes; the attribute `source`
+- [x] `takeaway` (`string`, default `''`): what it changes; the attribute `takeaway`
 
 ### `bx-chart-card`: slots
 
-- [ ] the default slot: The chart.
-- [ ] slot `actions`: A `bx-dropdown-menu` of actions, such as Download CSV and View full screen.
-- [ ] slot `legend`: A legend for a chart that does not draw its own.
+- [x] the default slot: The chart.
+- [x] slot `actions`: A `bx-dropdown-menu` of actions, such as Download CSV and View full screen.
+- [x] slot `legend`: A legend for a chart that does not draw its own.
 
 ### `bx-chart-card`: parts
 
-- [ ] part `card`: The card.
-- [ ] part `chart`: The region that holds the chart.
-- [ ] part `freshness`: The line that states when the data was updated.
-- [ ] part `header`: The eyebrow, title, and actions.
-- [ ] part `takeaway`: The one-sentence takeaway.
-- [ ] part `title`: The title.
+- [x] part `card`: The card.
+- [x] part `chart`: The region that holds the chart.
+- [x] part `freshness`: The line that states when the data was updated.
+- [x] part `header`: The eyebrow, title, and actions.
+- [x] part `takeaway`: The one-sentence takeaway.
+- [x] part `title`: The title.
 
 ### `bx-chart-card`: for every reader
 

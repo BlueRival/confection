@@ -19,14 +19,14 @@ in the commit.
 
 ### `bx-count-pill`: settings
 
-- [ ] `count` (`string`, default `''`): what it changes; the attribute `count`
-- [ ] `counts` (`string`, default `''`): what it changes; the attribute `counts`
+- [x] `count` (`string`, default `''`): what it changes; the attribute `count`
+- [x] `counts` (`string`, default `''`): what it changes; the attribute `counts`
 - [ ] `tone` (`string`, default `'neutral'`): what it changes; the attribute `tone`, which the component writes back
 
 ### `bx-count-pill`: parts
 
-- [ ] part `base`: The pill.
-- [ ] part `hidden-text`: The visually hidden words that say what the number counts, when `counts` is set.
+- [x] part `base`: The pill.
+- [x] part `hidden-text`: The visually hidden words that say what the number counts, when `counts` is set.
 
 ### `bx-count-pill`: for every reader
 
@@ -35,5 +35,5 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] modifier `.bx-count-pill--brand`
-- [ ] modifier `.bx-count-pill--error`
+- [x] modifier `.bx-count-pill--brand`
+- [x] modifier `.bx-count-pill--error`

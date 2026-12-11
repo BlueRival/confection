@@ -18,4 +18,4 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] modifier `.bx-numeric-cell--total`
+- [x] modifier `.bx-numeric-cell--total`

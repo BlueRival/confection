@@ -20,35 +20,35 @@ in the commit.
 ### `bx-section-landing-page`: settings
 
 - [ ] `cards` (`LandingCard[]`, default `[]`): what it changes
-- [ ] `eyebrow` (`string`, default `''`): what it changes; the attribute `eyebrow`
+- [x] `eyebrow` (`string`, default `''`): what it changes; the attribute `eyebrow`
 - [ ] `groups` (`LandingGroup[]`, default `[]`): what it changes
-- [ ] `heading` (`string`, default `''`): what it changes; the attribute `heading`
-- [ ] `headingLevel` (`number`, default `1`): what it changes; the attribute `heading-level`, which the component writes back
-- [ ] `label` (`string`, default `'Pages in this section'`): what it changes; the attribute `label`
-- [ ] `lead` (`string`, default `''`): what it changes; the attribute `lead`
+- [x] `heading` (`string`, default `''`): what it changes; the attribute `heading`
+- [x] `headingLevel` (`number`, default `1`): what it changes; the attribute `heading-level`, which the component writes back
+- [x] `label` (`string`, default `'Pages in this section'`): what it changes; the attribute `label`
+- [x] `lead` (`string`, default `''`): what it changes; the attribute `lead`
 
 ### `bx-section-landing-page`: slots
 
 - [ ] the default slot: The cards, as `bx-section-landing-card` tags, or the groups, as `bx-section-landing-group` tags. The page draws them.
-- [ ] slot `breadcrumb`: The path to this page, a `bx-breadcrumb`.
-- [ ] slot `footer`: One sentence that points to help or to a parent section. Put it in a `span`.
+- [x] slot `breadcrumb`: The path to this page, a `bx-breadcrumb`.
+- [x] slot `footer`: One sentence that points to help or to a parent section. Put it in a `span`.
 
 ### `bx-section-landing-page`: parts
 
-- [ ] part `base`: The page.
-- [ ] part `breadcrumb`: The region of the breadcrumb.
-- [ ] part `card`: One card.
-- [ ] part `card-count`: The line that says how many pages are inside.
-- [ ] part `card-link`: The link of a card. It covers the whole card.
-- [ ] part `card-title`: The heading of a card. It holds the link and the arrow.
-- [ ] part `eyebrow`: The line above the section name.
-- [ ] part `footer`: The closing sentence.
-- [ ] part `grid`: The grid of cards.
-- [ ] part `group`: One set of cards, a section named by its heading.
-- [ ] part `group-title`: The heading of a group.
-- [ ] part `header`: The group of the eyebrow, the section name, and the intro.
-- [ ] part `intro`: The sentence about the section.
-- [ ] part `title`: The section name, the `h1` of the page.
+- [x] part `base`: The page.
+- [x] part `breadcrumb`: The region of the breadcrumb.
+- [x] part `card`: One card.
+- [x] part `card-count`: The line that says how many pages are inside.
+- [x] part `card-link`: The link of a card. It covers the whole card.
+- [x] part `card-title`: The heading of a card. It holds the link and the arrow.
+- [x] part `eyebrow`: The line above the section name.
+- [x] part `footer`: The closing sentence.
+- [x] part `grid`: The grid of cards.
+- [x] part `group`: One set of cards, a section named by its heading.
+- [x] part `group-title`: The heading of a group.
+- [x] part `header`: The group of the eyebrow, the section name, and the intro.
+- [x] part `intro`: The sentence about the section.
+- [x] part `title`: The section name, the `h1` of the page.
 
 ### `bx-section-landing-page`: for every reader
 
@@ -82,4 +82,4 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] the classes of its parts: `__arrow`, `__card`, `__card-content`, `__card-title`, `__footer`, `__group`, `__header`, `__link`, `__meta`
+- [x] the classes of its parts: `__arrow`, `__card`, `__card-content`, `__card-title`, `__footer`, `__group`, `__header`, `__link`, `__meta`

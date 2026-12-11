@@ -19,9 +19,9 @@ in the commit.
 
 ### `bx-tabs`: settings
 
-- [ ] `label` (`string | undefined`): what it changes; the attribute `label`
-- [ ] `selected` (`number`, default `0`): what it changes; the attribute `selected`, which the component writes back
-- [ ] `variant` (`string`, default `'default'`): what it changes; the attribute `variant`, which the component writes back
+- [x] `label` (`string | undefined`): what it changes; the attribute `label`
+- [x] `selected` (`number`, default `0`): what it changes; the attribute `selected`, which the component writes back
+- [x] `variant` (`string`, default `'default'`): what it changes; the attribute `variant`, which the component writes back
 
 ### `bx-tabs`: events
 
@@ -29,16 +29,16 @@ in the commit.
 
 ### `bx-tabs`: slots
 
-- [ ] the default slot: The `bx-tabs-panel` elements.
+- [x] the default slot: The `bx-tabs-panel` elements.
 
 ### `bx-tabs`: parts
 
-- [ ] part `badge`: The count on a tab.
-- [ ] part `container`: The wrapper around the tab bar and the panels.
-- [ ] part `header`: The tab bar with its bottom hairline.
-- [ ] part `label`: The text of a tab.
-- [ ] part `tab`: One tab.
-- [ ] part `tablist`: The scrolling list of tabs.
+- [x] part `badge`: The count on a tab.
+- [x] part `container`: The wrapper around the tab bar and the panels.
+- [x] part `header`: The tab bar with its bottom hairline.
+- [x] part `label`: The text of a tab.
+- [x] part `tab`: One tab.
+- [x] part `tablist`: The scrolling list of tabs.
 
 ### `bx-tabs`: what it listens for
 
@@ -71,7 +71,7 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] modifier `.bx-tabs--contained`
+- [x] modifier `.bx-tabs--contained`
 - [ ] modifier `.bx-tabs__list--fade-end`
 - [ ] modifier `.bx-tabs__list--fade-start`
 - [ ] modifier `.bx-tabs__panel--contained`

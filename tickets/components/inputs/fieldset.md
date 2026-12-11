@@ -19,27 +19,27 @@ in the commit.
 
 ### `bx-fieldset`: settings
 
-- [ ] `disabled` (`boolean`, default `false`): what it changes; the attribute `disabled`, which the component writes back
-- [ ] `error` (`string`, default `''`): what it changes; the attribute `error`, which the component writes back
+- [x] `disabled` (`boolean`, default `false`): what it changes; the attribute `disabled`, which the component writes back
+- [x] `error` (`string`, default `''`): what it changes; the attribute `error`, which the component writes back
 - [ ] `headingLevel` (`number`, default `1`): what it changes; the attribute `heading-level`, which the component writes back
-- [ ] `hint` (`string`, default `''`): what it changes; the attribute `hint`
-- [ ] `legend` (`string`, default `''`): what it changes; the attribute `legend`
+- [x] `hint` (`string`, default `''`): what it changes; the attribute `hint`
+- [x] `legend` (`string`, default `''`): what it changes; the attribute `legend`
 - [ ] `size` (`string`, default `'normal'`): what it changes; the attribute `size`, which the component writes back
 
 ### `bx-fieldset`: slots
 
-- [ ] the default slot: The fields.
-- [ ] slot `row`: Fields that are one answer, such as a start time and an end time. They sit in a row from the default range.
+- [x] the default slot: The fields.
+- [x] slot `row`: Fields that are one answer, such as a start time and an end time. They sit in a row from the default range.
 
 ### `bx-fieldset`: parts
 
-- [ ] part `base`: The group.
-- [ ] part `body`: The region after the legend.
-- [ ] part `error`: The error message.
-- [ ] part `heading`: The heading element inside the legend, with `size="page-heading"`.
-- [ ] part `hint`: The help the user needs before answering.
-- [ ] part `legend`: The question or the name of the group.
-- [ ] part `row`: The row of the fields of one answer.
+- [x] part `base`: The group.
+- [x] part `body`: The region after the legend.
+- [x] part `error`: The error message.
+- [x] part `heading`: The heading element inside the legend, with `size="page-heading"`.
+- [x] part `hint`: The help the user needs before answering.
+- [x] part `legend`: The question or the name of the group.
+- [x] part `row`: The row of the fields of one answer.
 
 ### `bx-fieldset`: for every reader
 
@@ -48,6 +48,6 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] modifier `.bx-fieldset--error`
-- [ ] modifier `.bx-fieldset__legend--page-heading`
-- [ ] the classes of its parts: `__body`, `__heading`, `__hint`, `__legend`, `__legend--page-heading`, `__row`
+- [x] modifier `.bx-fieldset--error`
+- [x] modifier `.bx-fieldset__legend--page-heading`
+- [x] the classes of its parts: `__body`, `__heading`, `__hint`, `__legend`, `__legend--page-heading`, `__row`

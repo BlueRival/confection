@@ -19,16 +19,16 @@ in the commit.
 
 ### `bx-unordered-list`: settings
 
-- [ ] `nested` (`boolean`, default `false`): what it changes; the attribute `nested`, which the component writes back
+- [x] `nested` (`boolean`, default `false`): what it changes; the attribute `nested`, which the component writes back
 - [ ] `variant` (`string`, default `'default'`): what it changes; the attribute `variant`, which the component writes back
 
 ### `bx-unordered-list`: slots
 
-- [ ] the default slot: The list items: `li` elements. An item may hold a nested `bx-unordered-list`.
+- [x] the default slot: The list items: `li` elements. An item may hold a nested `bx-unordered-list`.
 
 ### `bx-unordered-list`: parts
 
-- [ ] part `base`: The list, a `ul` element.
+- [x] part `base`: The list, a `ul` element.
 
 ### `bx-unordered-list`: for every reader
 
@@ -37,7 +37,7 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] modifier `.bx-unordered-list--nested`
-- [ ] modifier `.bx-unordered-list--plain`
+- [x] modifier `.bx-unordered-list--nested`
+- [x] modifier `.bx-unordered-list--plain`
 - [ ] modifier `.bx-unordered-list--spaced`
 - [ ] the classes of its parts: `__item`

@@ -19,18 +19,18 @@ in the commit.
 
 ### `bx-footnote`: settings
 
-- [ ] `heading` (`string`, default `''`): what it changes; the attribute `heading`
-- [ ] `headingLevel` (`number`, default `2`): what it changes; the attribute `heading-level`, which the component writes back
+- [x] `heading` (`string`, default `''`): what it changes; the attribute `heading`
+- [x] `headingLevel` (`number`, default `2`): what it changes; the attribute `heading-level`, which the component writes back
 
 ### `bx-footnote`: slots
 
-- [ ] the default slot: The notes: `bx-footnote-item` elements.
+- [x] the default slot: The notes: `bx-footnote-item` elements.
 
 ### `bx-footnote`: parts
 
-- [ ] part `base`: The notes section.
-- [ ] part `list`: The list of notes, an `ol` element.
-- [ ] part `title`: The heading, at `heading-level`.
+- [x] part `base`: The notes section.
+- [x] part `list`: The list of notes, an `ol` element.
+- [x] part `title`: The heading, at `heading-level`.
 
 ### `bx-footnote`: for every reader
 

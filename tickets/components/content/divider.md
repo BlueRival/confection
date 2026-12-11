@@ -18,5 +18,5 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] modifier `.bx-divider--spaced`
-- [ ] modifier `.bx-divider--strong`
+- [x] modifier `.bx-divider--spaced`
+- [x] modifier `.bx-divider--strong`

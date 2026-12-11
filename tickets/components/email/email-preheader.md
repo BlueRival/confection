@@ -18,4 +18,4 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] modifier `.bx-email-preheader--revealed`
+- [x] modifier `.bx-email-preheader--revealed`

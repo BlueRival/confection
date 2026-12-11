@@ -18,5 +18,5 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] modifier `.bx-chart-slide__layout--annotated`
-- [ ] the classes of its parts: `__annotation`, `__annotation-heading`, `__annotation-text`, `__figure`, `__layout`, `__layout--annotated`
+- [x] modifier `.bx-chart-slide__layout--annotated`
+- [x] the classes of its parts: `__annotation`, `__annotation-heading`, `__annotation-text`, `__figure`, `__layout`, `__layout--annotated`

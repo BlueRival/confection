@@ -21,21 +21,21 @@ in the commit.
 
 - [ ] `eyebrow` (`string`, default `''`): what it changes; the attribute `eyebrow`
 - [ ] `heading` (`string`, default `''`): what it changes; the attribute `heading`
-- [ ] `headingLevel` (`number`, default `1`): what it changes; the attribute `heading-level`, which the component writes back
+- [x] `headingLevel` (`number`, default `1`): what it changes; the attribute `heading-level`, which the component writes back
 
 ### `bx-dashboard`: slots
 
-- [ ] the default slot: The cards, as `bx-dashboard-card` tags.
-- [ ] slot `controls`: The controls of the page: a period filter and an export button.
-- [ ] slot `kpi`: The strip of key figures above the cards.
+- [x] the default slot: The cards, as `bx-dashboard-card` tags.
+- [x] slot `controls`: The controls of the page: a period filter and an export button.
+- [x] slot `kpi`: The strip of key figures above the cards.
 
 ### `bx-dashboard`: parts
 
-- [ ] part `base`: The dashboard.
+- [x] part `base`: The dashboard.
 - [ ] part `controls`: The region of the controls.
-- [ ] part `grid`: The grid of cards.
-- [ ] part `header`: The page header.
-- [ ] part `kpi`: The region of the key figures.
+- [x] part `grid`: The grid of cards.
+- [x] part `header`: The page header.
+- [x] part `kpi`: The region of the key figures.
 
 ### `bx-dashboard`: for every reader
 

@@ -19,16 +19,16 @@ in the commit.
 
 ### `bx-delta-indicator`: settings
 
-- [ ] `amount` (`string`, default `''`): what it changes; the attribute `amount`
-- [ ] `direction` (`string`, default `'none'`): what it changes; the attribute `direction`, which the component writes back
-- [ ] `sentiment` (`string`, default `'neutral'`): what it changes; the attribute `sentiment`, which the component writes back
+- [x] `amount` (`string`, default `''`): what it changes; the attribute `amount`
+- [x] `direction` (`string`, default `'none'`): what it changes; the attribute `direction`, which the component writes back
+- [x] `sentiment` (`string`, default `'neutral'`): what it changes; the attribute `sentiment`, which the component writes back
 - [ ] `size` (`string`, default `'medium'`): what it changes; the attribute `size`, which the component writes back
 
 ### `bx-delta-indicator`: parts
 
-- [ ] part `amount`: The amount of the change.
-- [ ] part `base`: The indicator.
-- [ ] part `direction`: The visually hidden words that say the direction.
+- [x] part `amount`: The amount of the change.
+- [x] part `base`: The indicator.
+- [x] part `direction`: The visually hidden words that say the direction.
 
 ### `bx-delta-indicator`: for every reader
 
@@ -37,9 +37,9 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] modifier `.bx-delta-indicator--decrease`
-- [ ] modifier `.bx-delta-indicator--increase`
-- [ ] modifier `.bx-delta-indicator--negative`
-- [ ] modifier `.bx-delta-indicator--none`
-- [ ] modifier `.bx-delta-indicator--positive`
-- [ ] modifier `.bx-delta-indicator--sm`
+- [x] modifier `.bx-delta-indicator--decrease`
+- [x] modifier `.bx-delta-indicator--increase`
+- [x] modifier `.bx-delta-indicator--negative`
+- [x] modifier `.bx-delta-indicator--none`
+- [x] modifier `.bx-delta-indicator--positive`
+- [x] modifier `.bx-delta-indicator--sm`

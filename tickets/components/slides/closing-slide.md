@@ -18,5 +18,5 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] modifier `.bx-closing-slide--brand`
+- [x] modifier `.bx-closing-slide--brand`
 - [ ] the classes of its parts: `__columns`, `__contact`, `__decision`, `__heading`, `__item`, `__list`, `__logo`, `__name`, `__panel`, `__person`, `__table`

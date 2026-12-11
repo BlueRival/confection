@@ -19,9 +19,9 @@ in the commit.
 
 ### `bx-exit-this-page`: settings
 
-- [ ] `hint` (`string`, default `'Press Shift 3 times'`): what it changes; the attribute `hint`
-- [ ] `href` (`string`, default `'https://www.google.com'`): what it changes; the attribute `href`
-- [ ] `label` (`string`, default `'Exit this page'`): what it changes; the attribute `label`
+- [x] `hint` (`string`, default `'Press Shift 3 times'`): what it changes; the attribute `hint`
+- [x] `href` (`string`, default `'https://www.google.com'`): what it changes; the attribute `href`
+- [x] `label` (`string`, default `'Exit this page'`): what it changes; the attribute `label`
 
 ### `bx-exit-this-page`: events
 
@@ -33,13 +33,13 @@ in the commit.
 
 ### `bx-exit-this-page`: parts
 
-- [ ] part `bar`: The area that takes pointer input.
-- [ ] part `container`: The fixed strip.
-- [ ] part `hint`: The hint text, which also shows the Shift count.
-- [ ] part `label`: The label text.
-- [ ] part `link`: The link that carries the label and hint.
-- [ ] part `offset`: The spacer in the page flow that keeps the page header clear of the bar.
-- [ ] part `status`: The visually hidden live region.
+- [x] part `bar`: The area that takes pointer input.
+- [x] part `container`: The fixed strip.
+- [x] part `hint`: The hint text, which also shows the Shift count.
+- [x] part `label`: The label text.
+- [x] part `link`: The link that carries the label and hint.
+- [x] part `offset`: The spacer in the page flow that keeps the page header clear of the bar.
+- [x] part `status`: The visually hidden live region.
 
 ### `bx-exit-this-page`: for every reader
 
@@ -48,4 +48,4 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] the classes of its parts: `__bar`, `__hint`, `__label`, `__link`, `__offset`, `__status`
+- [x] the classes of its parts: `__bar`, `__hint`, `__label`, `__link`, `__offset`, `__status`

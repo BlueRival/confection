@@ -19,4 +19,4 @@ in the commit.
 ### Stylesheet
 
 - [ ] modifier `.bx-document-title-block--preview`
-- [ ] the classes of its parts: `__content`, `__eyebrow`, `__fact`, `__label`, `__meta`, `__subtitle`, `__title`, `__value`
+- [x] the classes of its parts: `__content`, `__eyebrow`, `__fact`, `__label`, `__meta`, `__subtitle`, `__title`, `__value`

@@ -20,20 +20,20 @@ in the commit.
 ### `bx-echart`: settings
 
 - [ ] `colorStart` (`number`, default `1`): what it changes; the attribute `color-start`
-- [ ] `description` (`string`, default `''`): what it changes; the attribute `description`
-- [ ] `heading` (`string`, default `''`): what it changes; the attribute `heading`
+- [x] `description` (`string`, default `''`): what it changes; the attribute `description`
+- [x] `heading` (`string`, default `''`): what it changes; the attribute `heading`
 - [ ] `height` (`string`, default `'md'`): what it changes; the attribute `height`, which the component writes back
-- [ ] `hideHeading` (`boolean`, default `false`): what it changes; the attribute `hide-heading`
+- [x] `hideHeading` (`boolean`, default `false`): what it changes; the attribute `hide-heading`
 - [ ] `option` (`null | { [x: string]: unknown; }`, default `null`): what it changes
 - [ ] `table` (`EchartTable | null`, default `null`): what it changes
 
 ### `bx-echart`: parts
 
-- [ ] part `chart`: The drawing area.
-- [ ] part `description`: The description.
-- [ ] part `figure`: The frame that holds the title, description, chart, and data table.
-- [ ] part `table`: The data table disclosure.
-- [ ] part `title`: The heading.
+- [x] part `chart`: The drawing area.
+- [x] part `description`: The description.
+- [x] part `figure`: The frame that holds the title, description, chart, and data table.
+- [x] part `table`: The data table disclosure.
+- [x] part `title`: The heading.
 
 ### `bx-echart`: for every reader
 
@@ -42,7 +42,7 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] modifier `.bx-echart__chart--lg`
-- [ ] modifier `.bx-echart__chart--md`
-- [ ] modifier `.bx-echart__chart--sm`
-- [ ] the classes of its parts: `__chart`, `__chart--lg`, `__chart--md`, `__chart--sm`, `__description`, `__scroll`, `__table`, `__title`
+- [x] modifier `.bx-echart__chart--lg`
+- [x] modifier `.bx-echart__chart--md`
+- [x] modifier `.bx-echart__chart--sm`
+- [x] the classes of its parts: `__chart`, `__chart--lg`, `__chart--md`, `__chart--sm`, `__description`, `__scroll`, `__table`, `__title`

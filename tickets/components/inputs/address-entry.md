@@ -19,11 +19,11 @@ in the commit.
 
 ### `bx-address-entry`: settings
 
-- [ ] `disabled` (`boolean`, default `false`): what it changes; the attribute `disabled`, which the component writes back
+- [x] `disabled` (`boolean`, default `false`): what it changes; the attribute `disabled`, which the component writes back
 - [ ] `errors` (`"city" | "state" | "street" | "unit" | "zip" | string`, default `{}`): what it changes
-- [ ] `legend` (`string`, default `'Mailing address'`): what it changes; the attribute `legend`
+- [x] `legend` (`string`, default `'Mailing address'`): what it changes; the attribute `legend`
 - [ ] `name` (`string`, default `''`): what it changes; the attribute `name`, which the component writes back
-- [ ] `optionalAddress` (`boolean`, default `false`): what it changes; the attribute `optional-address`, which the component writes back
+- [x] `optionalAddress` (`boolean`, default `false`): what it changes; the attribute `optional-address`, which the component writes back
 - [ ] `values` (`"city" | "state" | "street" | "unit" | "zip" | string`, default `{}`): what it changes
 
 ### `bx-address-entry`: events
@@ -36,15 +36,15 @@ in the commit.
 
 ### `bx-address-entry`: parts
 
-- [ ] part `base`: The outer container.
-- [ ] part `city`: The city field.
-- [ ] part `error-summary`: The summary of the problems.
-- [ ] part `group`: The fieldset that groups the fields.
-- [ ] part `legend`: The legend of the group.
-- [ ] part `state`: The state select.
-- [ ] part `street`: The street address field.
-- [ ] part `unit`: The apartment, suite, or unit field.
-- [ ] part `zip`: The ZIP code field.
+- [x] part `base`: The outer container.
+- [x] part `city`: The city field.
+- [x] part `error-summary`: The summary of the problems.
+- [x] part `group`: The fieldset that groups the fields.
+- [x] part `legend`: The legend of the group.
+- [x] part `state`: The state select.
+- [x] part `street`: The street address field.
+- [x] part `unit`: The apartment, suite, or unit field.
+- [x] part `zip`: The ZIP code field.
 
 ### `bx-address-entry`: for every reader
 
@@ -53,5 +53,5 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] modifier `.bx-address-entry__field--error`
-- [ ] the classes of its parts: `__field--error`, `__fields`, `__legend`
+- [x] modifier `.bx-address-entry__field--error`
+- [x] the classes of its parts: `__field--error`, `__fields`, `__legend`

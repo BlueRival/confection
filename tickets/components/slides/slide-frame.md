@@ -18,8 +18,8 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] modifier `.bx-slide-frame--brand`
-- [ ] modifier `.bx-slide-frame__header--centered`
+- [x] modifier `.bx-slide-frame--brand`
+- [x] modifier `.bx-slide-frame__header--centered`
 - [ ] modifier `.bx-slide-frame__title--display-md`
 - [ ] modifier `.bx-slide-frame__title--display-sm`
 - [ ] the classes of its parts: `__body`, `__header`, `__header--centered`, `__lead`, `__source`, `__title`, `__title--display-md`, `__title--display-sm`

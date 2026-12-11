@@ -18,6 +18,6 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] modifier `.bx-agenda-item--on-brand`
-- [ ] the classes of its parts: `__body`, `__current-label`, `__duration`, `__number`, `__title`
+- [x] modifier `.bx-agenda-item--on-brand`
+- [x] the classes of its parts: `__body`, `__current-label`, `__duration`, `__number`, `__title`
 - [ ] the states it styles by attribute: `aria-current`

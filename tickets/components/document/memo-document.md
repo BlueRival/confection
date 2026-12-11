@@ -18,5 +18,5 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] modifier `.bx-memo-document__value--subject`
-- [ ] the classes of its parts: `__body`, `__classification`, `__eyebrow`, `__label`, `__logo`, `__memo-block`, `__notations`, `__purpose`, `__row`, `__rule`, `__section`, `__section-heading`, `__subject`, `__top-row`, `__value`, `__value--subject`
+- [x] modifier `.bx-memo-document__value--subject`
+- [x] the classes of its parts: `__body`, `__classification`, `__eyebrow`, `__label`, `__logo`, `__memo-block`, `__notations`, `__purpose`, `__row`, `__rule`, `__section`, `__section-heading`, `__subject`, `__top-row`, `__value`, `__value--subject`

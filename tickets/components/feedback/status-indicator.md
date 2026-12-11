@@ -19,20 +19,20 @@ in the commit.
 
 ### `bx-status-indicator`: settings
 
-- [ ] `detail` (`string`, default `''`): what it changes; the attribute `detail`
-- [ ] `label` (`string`, default `''`): what it changes; the attribute `label`
-- [ ] `name` (`string`, default `''`): what it changes; the attribute `name`
-- [ ] `status` (`string`, default `'unknown'`): what it changes; the attribute `status`, which the component writes back
+- [x] `detail` (`string`, default `''`): what it changes; the attribute `detail`
+- [x] `label` (`string`, default `''`): what it changes; the attribute `label`
+- [x] `name` (`string`, default `''`): what it changes; the attribute `name`
+- [x] `status` (`string`, default `'unknown'`): what it changes; the attribute `status`, which the component writes back
 
 ### `bx-status-indicator`: parts
 
-- [ ] part `announcer`: The visually hidden live region.
-- [ ] part `container`: The glyph and the text together.
-- [ ] part `detail`: The detail line, when set.
+- [x] part `announcer`: The visually hidden live region.
+- [x] part `container`: The glyph and the text together.
+- [x] part `detail`: The detail line, when set.
 - [ ] part `glyph`: The status icon.
-- [ ] part `label`: The status word.
-- [ ] part `mark`: The box that holds the glyph and the pulse.
-- [ ] part `name`: The service name, when set.
+- [x] part `label`: The status word.
+- [x] part `mark`: The box that holds the glyph and the pulse.
+- [x] part `name`: The service name, when set.
 
 ### `bx-status-indicator`: for every reader
 
@@ -41,9 +41,9 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] modifier `.bx-status-indicator--changed`
-- [ ] modifier `.bx-status-indicator--degraded`
+- [x] modifier `.bx-status-indicator--changed`
+- [x] modifier `.bx-status-indicator--degraded`
 - [ ] modifier `.bx-status-indicator--maintenance`
-- [ ] modifier `.bx-status-indicator--operational`
-- [ ] modifier `.bx-status-indicator--outage`
-- [ ] the classes of its parts: `__detail`, `__glyph`, `__label`, `__mark`, `__name`, `__text`
+- [x] modifier `.bx-status-indicator--operational`
+- [x] modifier `.bx-status-indicator--outage`
+- [x] the classes of its parts: `__detail`, `__glyph`, `__label`, `__mark`, `__name`, `__text`

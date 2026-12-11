@@ -20,23 +20,23 @@ in the commit.
 ### `bx-error-callout`: settings
 
 - [ ] `errors` (`ErrorCalloutEntry[]`, default `[]`): what it changes
-- [ ] `heading` (`string`, default `''`): what it changes; the attribute `heading`
-- [ ] `live` (`boolean`, default `false`): what it changes; the attribute `live`, which the component writes back
+- [x] `heading` (`string`, default `''`): what it changes; the attribute `heading`
+- [x] `live` (`boolean`, default `false`): what it changes; the attribute `live`, which the component writes back
 
 ### `bx-error-callout`: slots
 
-- [ ] the default slot: The message.
-- [ ] slot `actions`: 1 or 2 links or buttons for the next step.
+- [x] the default slot: The message.
+- [x] slot `actions`: 1 or 2 links or buttons for the next step.
 
 ### `bx-error-callout`: parts
 
-- [ ] part `actions`: The actions row.
-- [ ] part `base`: The callout surface.
-- [ ] part `body`: The message region.
-- [ ] part `icon`: The error icon.
-- [ ] part `link`: The link of one error.
-- [ ] part `list`: The list of errors.
-- [ ] part `title`: The title text.
+- [x] part `actions`: The actions row.
+- [x] part `base`: The callout surface.
+- [x] part `body`: The message region.
+- [x] part `icon`: The error icon.
+- [x] part `link`: The link of one error.
+- [x] part `list`: The list of errors.
+- [x] part `title`: The title text.
 
 ### `bx-error-callout`: for every reader
 
@@ -45,4 +45,4 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] the classes of its parts: `__link`, `__list`
+- [x] the classes of its parts: `__link`, `__list`

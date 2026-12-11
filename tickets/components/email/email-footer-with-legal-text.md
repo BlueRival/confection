@@ -18,4 +18,4 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] the classes of its parts: `__account`, `__address`, `__legal`, `__link`, `__links`, `__reason`, `__separator`
+- [x] the classes of its parts: `__account`, `__address`, `__legal`, `__link`, `__links`, `__reason`, `__separator`

@@ -20,19 +20,19 @@ in the commit.
 ### `bx-grouped-bar-chart`: settings
 
 - [ ] `annotations` (`BarAnnotation[]`, default `[]`): what it changes
-- [ ] `categoryLabel` (`string`, default `'Category'`): what it changes; the attribute `category-label`
+- [x] `categoryLabel` (`string`, default `'Category'`): what it changes; the attribute `category-label`
 - [ ] `color` (`number`, default `1`): what it changes; the attribute `color`
 - [ ] `data` (`ChartRow[]`, default `[]`): what it changes
-- [ ] `format` (`string`, default `'number'`): what it changes; the attribute `format`
-- [ ] `hideTable` (`boolean`, default `false`): what it changes; the attribute `hide-table`
-- [ ] `label` (`string`, default `''`): what it changes; the attribute `label`
+- [x] `format` (`string`, default `'number'`): what it changes; the attribute `format`
+- [x] `hideTable` (`boolean`, default `false`): what it changes; the attribute `hide-table`
+- [x] `label` (`string`, default `''`): what it changes; the attribute `label`
 - [ ] `labels` (`string`, default `'auto'`): what it changes; the attribute `labels`
 - [ ] `references` (`ChartReference[]`, default `[]`): what it changes
 - [ ] `series` (`BarSeries[]`, default `[]`): what it changes
 - [ ] `size` (`string`, default `'md'`): what it changes; the attribute `size`, which the component writes back
-- [ ] `skeletonActive` (`boolean`, default `false`): what it changes; the attribute `skeleton-active`, which the component writes back
-- [ ] `summary` (`string`, default `''`): what it changes; the attribute `summary`
-- [ ] `unit` (`string`, default `''`): what it changes; the attribute `unit`
+- [x] `skeletonActive` (`boolean`, default `false`): what it changes; the attribute `skeleton-active`, which the component writes back
+- [x] `summary` (`string`, default `''`): what it changes; the attribute `summary`
+- [x] `unit` (`string`, default `''`): what it changes; the attribute `unit`
 - [ ] `valueLabel` (`string`, default `'Value'`): what it changes; the attribute `value-label`
 
 ### `bx-grouped-bar-chart`: events
@@ -45,10 +45,10 @@ in the commit.
 
 ### `bx-grouped-bar-chart`: parts
 
-- [ ] part `figure`: The figure that holds the legend, the plot, the summary, and the data table.
-- [ ] part `legend`: The list of series.
-- [ ] part `plot`: The focusable plot area.
-- [ ] part `table`: The data table disclosure.
+- [x] part `figure`: The figure that holds the legend, the plot, the summary, and the data table.
+- [x] part `legend`: The list of series.
+- [x] part `plot`: The focusable plot area.
+- [x] part `table`: The data table disclosure.
 - [ ] part `tooltip`: The tooltip.
 
 ### `bx-grouped-bar-chart`: for every reader

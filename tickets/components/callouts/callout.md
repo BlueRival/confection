@@ -19,21 +19,21 @@ in the commit.
 
 ### `bx-callout`: settings
 
-- [ ] `heading` (`string`, default `''`): what it changes; the attribute `heading`
+- [x] `heading` (`string`, default `''`): what it changes; the attribute `heading`
 - [ ] `variant` (`string`, default `'info'`): what it changes; the attribute `variant`, which the component writes back
 
 ### `bx-callout`: slots
 
-- [ ] the default slot: The message.
-- [ ] slot `actions`: 1 or 2 links for the next step.
+- [x] the default slot: The message.
+- [x] slot `actions`: 1 or 2 links for the next step.
 
 ### `bx-callout`: parts
 
-- [ ] part `actions`: The actions row.
-- [ ] part `base`: The callout surface.
-- [ ] part `body`: The message region.
-- [ ] part `icon`: The variant icon.
-- [ ] part `title`: The title text.
+- [x] part `actions`: The actions row.
+- [x] part `base`: The callout surface.
+- [x] part `body`: The message region.
+- [x] part `icon`: The variant icon.
+- [x] part `title`: The title text.
 
 ### `bx-callout`: for every reader
 
@@ -43,6 +43,6 @@ in the commit.
 ### Stylesheet
 
 - [ ] modifier `.bx-callout--brand`
-- [ ] modifier `.bx-callout--neutral`
-- [ ] modifier `.bx-callout--success`
-- [ ] the classes of its parts: `__actions`, `__body`, `__content`, `__icon`, `__title`
+- [x] modifier `.bx-callout--neutral`
+- [x] modifier `.bx-callout--success`
+- [x] the classes of its parts: `__actions`, `__body`, `__content`, `__icon`, `__title`

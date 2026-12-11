@@ -18,9 +18,9 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] modifier `.bx-badge--brand`
-- [ ] modifier `.bx-badge--error`
-- [ ] modifier `.bx-badge--info`
-- [ ] modifier `.bx-badge--solid`
-- [ ] modifier `.bx-badge--success`
-- [ ] modifier `.bx-badge--warning`
+- [x] modifier `.bx-badge--brand`
+- [x] modifier `.bx-badge--error`
+- [x] modifier `.bx-badge--info`
+- [x] modifier `.bx-badge--solid`
+- [x] modifier `.bx-badge--success`
+- [x] modifier `.bx-badge--warning`

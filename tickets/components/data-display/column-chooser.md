@@ -19,13 +19,13 @@ in the commit.
 
 ### `bx-column-chooser`: settings
 
-- [ ] `align` (`string`, default `'start'`): what it changes; the attribute `align`, which the component writes back
+- [x] `align` (`string`, default `'start'`): what it changes; the attribute `align`, which the component writes back
 - [ ] `columns` (`ChooserColumn[]`, default `[]`): what it changes
 - [ ] `defaultHidden` (`string[]`, default `[]`): what it changes
 - [ ] `hidden` (`string[]`, default `[]`): what it changes
-- [ ] `iconOnly` (`boolean`, default `false`): what it changes; the attribute `icon-only`, which the component writes back
-- [ ] `label` (`string`, default `'Columns'`): what it changes; the attribute `label`
-- [ ] `open` (`boolean`, default `false`): what it changes; the attribute `open`, which the component writes back
+- [x] `iconOnly` (`boolean`, default `false`): what it changes; the attribute `icon-only`, which the component writes back
+- [x] `label` (`string`, default `'Columns'`): what it changes; the attribute `label`
+- [x] `open` (`boolean`, default `false`): what it changes; the attribute `open`, which the component writes back
 
 ### `bx-column-chooser`: events
 
@@ -33,11 +33,11 @@ in the commit.
 
 ### `bx-column-chooser`: parts
 
-- [ ] part `option`: One checkbox row.
-- [ ] part `panel`: The popover with the checkboxes.
-- [ ] part `reset`: The button that restores the default columns.
-- [ ] part `status`: The text that counts the shown columns.
-- [ ] part `trigger`: The button that opens the panel.
+- [x] part `option`: One checkbox row.
+- [x] part `panel`: The popover with the checkboxes.
+- [x] part `reset`: The button that restores the default columns.
+- [x] part `status`: The text that counts the shown columns.
+- [x] part `trigger`: The button that opens the panel.
 
 ### `bx-column-chooser`: for every reader
 
@@ -46,6 +46,6 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] modifier `.bx-column-chooser--end`
-- [ ] modifier `.bx-column-chooser--open`
-- [ ] the classes of its parts: `__chevron`, `__footer`, `__legend`, `__list`, `__panel`, `__status`
+- [x] modifier `.bx-column-chooser--end`
+- [x] modifier `.bx-column-chooser--open`
+- [x] the classes of its parts: `__chevron`, `__footer`, `__legend`, `__list`, `__panel`, `__status`

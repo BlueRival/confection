@@ -21,7 +21,7 @@ in the commit.
 
 - [ ] `hidden` (`string[]`, default `[]`): what it changes
 - [ ] `items` (`LegendItem[]`, default `[]`): what it changes
-- [ ] `label` (`string`, default `'Series'`): what it changes; the attribute `label`
+- [x] `label` (`string`, default `'Series'`): what it changes; the attribute `label`
 - [ ] `minVisible` (`number`, default `1`): what it changes; the attribute `min-visible`
 
 ### `bx-interactive-legend`: events
@@ -30,10 +30,10 @@ in the commit.
 
 ### `bx-interactive-legend`: parts
 
-- [ ] part `item`: One toggle button.
-- [ ] part `legend`: The group that holds the items.
-- [ ] part `reset`: The Show all button.
-- [ ] part `swatch`: The color and shape of the series.
+- [x] part `item`: One toggle button.
+- [x] part `legend`: The group that holds the items.
+- [x] part `reset`: The Show all button.
+- [x] part `swatch`: The color and shape of the series.
 
 ### `bx-interactive-legend`: for every reader
 
@@ -42,18 +42,18 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] modifier `.bx-interactive-legend__swatch--1`
-- [ ] modifier `.bx-interactive-legend__swatch--2`
-- [ ] modifier `.bx-interactive-legend__swatch--3`
-- [ ] modifier `.bx-interactive-legend__swatch--4`
+- [x] modifier `.bx-interactive-legend__swatch--1`
+- [x] modifier `.bx-interactive-legend__swatch--2`
+- [x] modifier `.bx-interactive-legend__swatch--3`
+- [x] modifier `.bx-interactive-legend__swatch--4`
 - [ ] modifier `.bx-interactive-legend__swatch--5`
 - [ ] modifier `.bx-interactive-legend__swatch--6`
 - [ ] modifier `.bx-interactive-legend__swatch--7`
 - [ ] modifier `.bx-interactive-legend__swatch--8`
-- [ ] modifier `.bx-interactive-legend__swatch--diamond`
-- [ ] modifier `.bx-interactive-legend__swatch--dot`
-- [ ] modifier `.bx-interactive-legend__swatch--line`
-- [ ] modifier `.bx-interactive-legend__swatch--neutral`
-- [ ] modifier `.bx-interactive-legend__swatch--triangle`
+- [x] modifier `.bx-interactive-legend__swatch--diamond`
+- [x] modifier `.bx-interactive-legend__swatch--dot`
+- [x] modifier `.bx-interactive-legend__swatch--line`
+- [x] modifier `.bx-interactive-legend__swatch--neutral`
+- [x] modifier `.bx-interactive-legend__swatch--triangle`
 - [ ] the classes of its parts: `__button`, `__item`, `__label`, `__reset`, `__state`, `__swatch`, `__swatch--1`, `__swatch--2`, `__swatch--3`, `__swatch--4`, `__swatch--5`, `__swatch--6`, `__swatch--7`, `__swatch--8`, `__swatch--diamond`, `__swatch--dot`, `__swatch--line`, `__swatch--neutral`, `__swatch--triangle`, `__value`
 - [ ] the states it styles by attribute: `aria-disabled`, `aria-pressed`

@@ -19,37 +19,37 @@ in the commit.
 
 ### `bx-review-decision`: settings
 
-- [ ] `decisionHeading` (`string`, default `'Decision'`): what it changes; the attribute `decision-heading`
+- [x] `decisionHeading` (`string`, default `'Decision'`): what it changes; the attribute `decision-heading`
 - [ ] `evidence` (`ReviewCheck[]`, default `[]`): what it changes
-- [ ] `evidenceHeading` (`string`, default `'Evidence'`): what it changes; the attribute `evidence-heading`
-- [ ] `headingLevel` (`number`, default `2`): what it changes; the attribute `heading-level`, which the component writes back
-- [ ] `result` (`string`, default `''`): what it changes; the attribute `result`, which the component writes back
+- [x] `evidenceHeading` (`string`, default `'Evidence'`): what it changes; the attribute `evidence-heading`
+- [x] `headingLevel` (`number`, default `2`): what it changes; the attribute `heading-level`, which the component writes back
+- [x] `result` (`string`, default `''`): what it changes; the attribute `result`, which the component writes back
 - [ ] `resultHeading` (`string`, default `''`): what it changes; the attribute `result-heading`
 - [ ] `resultText` (`string`, default `''`): what it changes; the attribute `result-text`
-- [ ] `summaryHeading` (`string`, default `'Summary'`): what it changes; the attribute `summary-heading`
+- [x] `summaryHeading` (`string`, default `'Summary'`): what it changes; the attribute `summary-heading`
 
 ### `bx-review-decision`: slots
 
-- [ ] slot `decision`: The decision form: the choice, the reason, and the submit button. Drawn under the `decision-heading`. Hidden when `result` is set.
-- [ ] slot `result-actions`: The link or button after the result text, such as "Back to approvals".
-- [ ] slot `summary`: The request as a key-value list. Drawn under the `summary-heading`.
+- [x] slot `decision`: The decision form: the choice, the reason, and the submit button. Drawn under the `decision-heading`. Hidden when `result` is set.
+- [x] slot `result-actions`: The link or button after the result text, such as "Back to approvals".
+- [x] slot `summary`: The request as a key-value list. Drawn under the `summary-heading`.
 
 ### `bx-review-decision`: parts
 
-- [ ] part `base`: The layout: summary and evidence beside the decision panel from the wide range.
-- [ ] part `check`: One check with its name, detail, and result.
-- [ ] part `decision`: The decision panel.
-- [ ] part `decision-heading`: The decision heading.
-- [ ] part `evidence`: The evidence region.
-- [ ] part `evidence-heading`: The evidence heading.
-- [ ] part `evidence-list`: The list of checks.
-- [ ] part `main`: The column that holds the summary and the evidence.
-- [ ] part `result`: The recorded decision, which replaces the decision panel.
-- [ ] part `result-actions`: The region that holds the result actions.
-- [ ] part `result-text`: The sentence that says what happens next.
-- [ ] part `result-title`: The result heading. It takes focus when a decision is recorded.
-- [ ] part `summary`: The summary region.
-- [ ] part `summary-heading`: The summary heading.
+- [x] part `base`: The layout: summary and evidence beside the decision panel from the wide range.
+- [x] part `check`: One check with its name, detail, and result.
+- [x] part `decision`: The decision panel.
+- [x] part `decision-heading`: The decision heading.
+- [x] part `evidence`: The evidence region.
+- [x] part `evidence-heading`: The evidence heading.
+- [x] part `evidence-list`: The list of checks.
+- [x] part `main`: The column that holds the summary and the evidence.
+- [x] part `result`: The recorded decision, which replaces the decision panel.
+- [x] part `result-actions`: The region that holds the result actions.
+- [x] part `result-text`: The sentence that says what happens next.
+- [x] part `result-title`: The result heading. It takes focus when a decision is recorded.
+- [x] part `summary`: The summary region.
+- [x] part `summary-heading`: The summary heading.
 
 ### `bx-review-decision`: for every reader
 
@@ -59,5 +59,5 @@ in the commit.
 ### Stylesheet
 
 - [ ] modifier `.bx-review-decision__result--rejected`
-- [ ] modifier `.bx-review-decision__result--returned`
+- [x] modifier `.bx-review-decision__result--returned`
 - [ ] the classes of its parts: `__check`, `__check-detail`, `__check-name`, `__check-result`, `__decision`, `__evidence`, `__main`, `__page`, `__result`, `__result--rejected`, `__result--returned`, `__result-text`, `__result-title`

@@ -19,19 +19,19 @@ in the commit.
 
 ### `bx-search-input`: settings
 
-- [ ] `autocomplete` (`string | undefined`): what it changes; the attribute `autocomplete`
+- [x] `autocomplete` (`string | undefined`): what it changes; the attribute `autocomplete`
 - [ ] `clearLabel` (`string`, default `'Clear search'`): what it changes; the attribute `clear-label`
-- [ ] `disabled` (`boolean`, default `false`): what it changes; the attribute `disabled`, which the component writes back
-- [ ] `error` (`string`, default `''`): what it changes; the attribute `error`, which the component writes back
-- [ ] `hideLabel` (`boolean`, default `false`): what it changes; the attribute `hide-label`
-- [ ] `hint` (`string`, default `''`): what it changes; the attribute `hint`
-- [ ] `label` (`string`, default `''`): what it changes; the attribute `label`
-- [ ] `name` (`string`, default `''`): what it changes; the attribute `name`, which the component writes back
-- [ ] `optional` (`boolean`, default `false`): what it changes; the attribute `optional`, which the component writes back
-- [ ] `placeholder` (`string | undefined`): what it changes; the attribute `placeholder`
-- [ ] `required` (`boolean`, default `false`): what it changes; the attribute `required`, which the component writes back
+- [x] `disabled` (`boolean`, default `false`): what it changes; the attribute `disabled`, which the component writes back
+- [x] `error` (`string`, default `''`): what it changes; the attribute `error`, which the component writes back
+- [x] `hideLabel` (`boolean`, default `false`): what it changes; the attribute `hide-label`
+- [x] `hint` (`string`, default `''`): what it changes; the attribute `hint`
+- [x] `label` (`string`, default `''`): what it changes; the attribute `label`
+- [x] `name` (`string`, default `''`): what it changes; the attribute `name`, which the component writes back
+- [x] `optional` (`boolean`, default `false`): what it changes; the attribute `optional`, which the component writes back
+- [x] `placeholder` (`string | undefined`): what it changes; the attribute `placeholder`
+- [x] `required` (`boolean`, default `false`): what it changes; the attribute `required`, which the component writes back
 - [ ] `size` (`string`, default `'md'`): what it changes; the attribute `size`
-- [ ] `value` (`string`, default `''`): what it changes; the attribute `value`
+- [x] `value` (`string`, default `''`): what it changes; the attribute `value`
 
 ### `bx-search-input`: events
 
@@ -40,11 +40,11 @@ in the commit.
 
 ### `bx-search-input`: parts
 
-- [ ] part `clear`: The clear button.
-- [ ] part `field`: The form field around the label, hint, error, and search box.
-- [ ] part `icon`: The search icon.
-- [ ] part `input`: The native input.
-- [ ] part `search`: The box that holds the icon, the input, and the clear button.
+- [x] part `clear`: The clear button.
+- [x] part `field`: The form field around the label, hint, error, and search box.
+- [x] part `icon`: The search icon.
+- [x] part `input`: The native input.
+- [x] part `search`: The box that holds the icon, the input, and the clear button.
 
 ### `bx-search-input`: for every reader
 
@@ -53,4 +53,4 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] the classes of its parts: `__clear`, `__icon`, `__input`
+- [x] the classes of its parts: `__clear`, `__icon`, `__input`

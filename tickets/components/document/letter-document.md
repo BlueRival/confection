@@ -18,4 +18,4 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] the classes of its parts: `__body`, `__closing`, `__notations`, `__paragraphs`, `__signature-field`, `__subject`
+- [x] the classes of its parts: `__body`, `__closing`, `__notations`, `__paragraphs`, `__signature-field`, `__subject`

@@ -18,4 +18,4 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] the classes of its parts: `__bleed`, `__caption`, `__figure`, `__footer`, `__heading`, `__image`, `__split`, `__text`, `__text-caption`, `__title`
+- [x] the classes of its parts: `__bleed`, `__caption`, `__figure`, `__footer`, `__heading`, `__image`, `__split`, `__text`, `__text-caption`, `__title`

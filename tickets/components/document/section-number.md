@@ -18,4 +18,4 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] modifier `.bx-section-number--aligned`
+- [x] modifier `.bx-section-number--aligned`

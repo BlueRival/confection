@@ -18,5 +18,5 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] modifier `.bx-revision-history-table__row--current`
-- [ ] the classes of its parts: `__current`, `__date`, `__heading`, `__row`, `__row--current`, `__version`
+- [x] modifier `.bx-revision-history-table__row--current`
+- [x] the classes of its parts: `__current`, `__date`, `__heading`, `__row`, `__row--current`, `__version`

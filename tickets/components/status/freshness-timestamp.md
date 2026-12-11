@@ -19,18 +19,18 @@ in the commit.
 
 ### `bx-freshness-timestamp`: settings
 
-- [ ] `datetime` (`string`, default `''`): what it changes; the attribute `datetime`
-- [ ] `label` (`string`, default `''`): what it changes; the attribute `label`
+- [x] `datetime` (`string`, default `''`): what it changes; the attribute `datetime`
+- [x] `label` (`string`, default `''`): what it changes; the attribute `label`
 - [ ] `note` (`string`, default `''`): what it changes; the attribute `note`
 - [ ] `state` (`string`, default `'fresh'`): what it changes; the attribute `state`, which the component writes back
-- [ ] `time` (`string`, default `''`): what it changes; the attribute `time`
+- [x] `time` (`string`, default `''`): what it changes; the attribute `time`
 
 ### `bx-freshness-timestamp`: parts
 
-- [ ] part `base`: The line that holds the label, the time, and the note.
-- [ ] part `label`: The word before the time, such as "Updated".
-- [ ] part `note`: The state in words, for `stale` and `failed`.
-- [ ] part `time`: The time element.
+- [x] part `base`: The line that holds the label, the time, and the note.
+- [x] part `label`: The word before the time, such as "Updated".
+- [x] part `note`: The state in words, for `stale` and `failed`.
+- [x] part `time`: The time element.
 
 ### `bx-freshness-timestamp`: for every reader
 
@@ -39,6 +39,6 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] modifier `.bx-freshness-timestamp--failed`
-- [ ] modifier `.bx-freshness-timestamp--stale`
-- [ ] the classes of its parts: `__label`, `__note`, `__time`
+- [x] modifier `.bx-freshness-timestamp--failed`
+- [x] modifier `.bx-freshness-timestamp--stale`
+- [x] the classes of its parts: `__label`, `__note`, `__time`

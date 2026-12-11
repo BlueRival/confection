@@ -23,26 +23,26 @@ in the commit.
 - [ ] `data` (`ChartRow[]`, default `[]`): what it changes
 - [ ] `emptyHeading` (`string`, default `'No data for this period'`): what it changes; the attribute `empty-heading`
 - [ ] `emptyText` (`string`, default `''`): what it changes; the attribute `empty-text`
-- [ ] `format` (`string`, default `'number'`): what it changes; the attribute `format`
-- [ ] `groupLabel` (`string`, default `'Group'`): what it changes; the attribute `group-label`
+- [x] `format` (`string`, default `'number'`): what it changes; the attribute `format`
+- [x] `groupLabel` (`string`, default `'Group'`): what it changes; the attribute `group-label`
 - [ ] `groups` (`ScatterGroupInput[]`, default `[]`): what it changes
 - [ ] `hidden` (`string[]`, default `[]`): what it changes
-- [ ] `hideTable` (`boolean`, default `false`): what it changes; the attribute `hide-table`
-- [ ] `interactiveLegend` (`boolean`, default `false`): what it changes; the attribute `interactive-legend`
-- [ ] `label` (`string`, default `''`): what it changes; the attribute `label`
-- [ ] `nameLabel` (`string`, default `'Name'`): what it changes; the attribute `name-label`
+- [x] `hideTable` (`boolean`, default `false`): what it changes; the attribute `hide-table`
+- [x] `interactiveLegend` (`boolean`, default `false`): what it changes; the attribute `interactive-legend`
+- [x] `label` (`string`, default `''`): what it changes; the attribute `label`
+- [x] `nameLabel` (`string`, default `'Name'`): what it changes; the attribute `name-label`
 - [ ] `references` (`ScatterReference[]`, default `[]`): what it changes
 - [ ] `size` (`string`, default `'md'`): what it changes; the attribute `size`, which the component writes back
 - [ ] `sizeFormat` (`string`, default `'number'`): what it changes; the attribute `size-format`
-- [ ] `sizeLabel` (`string`, default `'Size'`): what it changes; the attribute `size-label`
-- [ ] `sizeUnit` (`string`, default `''`): what it changes; the attribute `size-unit`
-- [ ] `skeletonActive` (`boolean`, default `false`): what it changes; the attribute `skeleton-active`, which the component writes back
-- [ ] `summary` (`string`, default `''`): what it changes; the attribute `summary`
-- [ ] `unit` (`string`, default `''`): what it changes; the attribute `unit`
-- [ ] `xFormat` (`string`, default `'number'`): what it changes; the attribute `x-format`
-- [ ] `xLabel` (`string`, default `'X'`): what it changes; the attribute `x-label`
-- [ ] `xUnit` (`string`, default `''`): what it changes; the attribute `x-unit`
-- [ ] `yLabel` (`string`, default `'Y'`): what it changes; the attribute `y-label`
+- [x] `sizeLabel` (`string`, default `'Size'`): what it changes; the attribute `size-label`
+- [x] `sizeUnit` (`string`, default `''`): what it changes; the attribute `size-unit`
+- [x] `skeletonActive` (`boolean`, default `false`): what it changes; the attribute `skeleton-active`, which the component writes back
+- [x] `summary` (`string`, default `''`): what it changes; the attribute `summary`
+- [x] `unit` (`string`, default `''`): what it changes; the attribute `unit`
+- [x] `xFormat` (`string`, default `'number'`): what it changes; the attribute `x-format`
+- [x] `xLabel` (`string`, default `'X'`): what it changes; the attribute `x-label`
+- [x] `xUnit` (`string`, default `''`): what it changes; the attribute `x-unit`
+- [x] `yLabel` (`string`, default `'Y'`): what it changes; the attribute `y-label`
 
 ### `bx-bubble-chart`: events
 
@@ -54,10 +54,10 @@ in the commit.
 
 ### `bx-bubble-chart`: parts
 
-- [ ] part `figure`: The figure that holds the legend, the plot, the summary, and the data table.
-- [ ] part `legend`: The legend of the groups and the size key.
-- [ ] part `plot`: The focusable plot area.
-- [ ] part `table`: The data table disclosure.
+- [x] part `figure`: The figure that holds the legend, the plot, the summary, and the data table.
+- [x] part `legend`: The legend of the groups and the size key.
+- [x] part `plot`: The focusable plot area.
+- [x] part `table`: The data table disclosure.
 - [ ] part `tooltip`: The tooltip.
 
 ### `bx-bubble-chart`: for every reader

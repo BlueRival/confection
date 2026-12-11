@@ -19,27 +19,27 @@ in the commit.
 
 ### `bx-button`: settings
 
-- [ ] `disabled` (`boolean`, default `false`): what it changes; the attribute `disabled`, which the component writes back
-- [ ] `fullWidth` (`boolean`, default `false`): what it changes; the attribute `full-width`, which the component writes back
-- [ ] `href` (`string | undefined`): what it changes; the attribute `href`
-- [ ] `iconEnd` (`IconName`): what it changes; the attribute `icon-end`
-- [ ] `iconStart` (`IconName`): what it changes; the attribute `icon-start`
-- [ ] `label` (`string | undefined`): what it changes; the attribute `label`
-- [ ] `loading` (`boolean`, default `false`): what it changes; the attribute `loading`, which the component writes back
+- [x] `disabled` (`boolean`, default `false`): what it changes; the attribute `disabled`, which the component writes back
+- [x] `fullWidth` (`boolean`, default `false`): what it changes; the attribute `full-width`, which the component writes back
+- [x] `href` (`string | undefined`): what it changes; the attribute `href`
+- [x] `iconEnd` (`IconName`): what it changes; the attribute `icon-end`
+- [x] `iconStart` (`IconName`): what it changes; the attribute `icon-start`
+- [x] `label` (`string | undefined`): what it changes; the attribute `label`
+- [x] `loading` (`boolean`, default `false`): what it changes; the attribute `loading`, which the component writes back
 - [ ] `name` (`string | undefined`): what it changes; the attribute `name`
-- [ ] `size` (`"lg" | "md" | "sm"`, default `'md'`): what it changes; the attribute `size`, which the component writes back
+- [x] `size` (`"lg" | "md" | "sm"`, default `'md'`): what it changes; the attribute `size`, which the component writes back
 - [ ] `target` (`string | undefined`): what it changes; the attribute `target`
 - [ ] `type` (`"button" | "reset" | "submit"`, default `'button'`): what it changes; the attribute `type`, which the component writes back
 - [ ] `value` (`string | undefined`): what it changes; the attribute `value`
-- [ ] `variant` (`"accent" | "primary" | "secondary" | "tertiary" | "warning"`, default `'primary'`): what it changes; the attribute `variant`, which the component writes back
+- [x] `variant` (`"accent" | "primary" | "secondary" | "tertiary" | "warning"`, default `'primary'`): what it changes; the attribute `variant`, which the component writes back
 
 ### `bx-button`: slots
 
-- [ ] the default slot: The button label.
+- [x] the default slot: The button label.
 
 ### `bx-button`: parts
 
-- [ ] part `button`: The native button or link.
+- [x] part `button`: The native button or link.
 
 ### `bx-button`: for every reader
 
@@ -48,15 +48,15 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] modifier `.bx-button--accent`
-- [ ] modifier `.bx-button--full-width`
+- [x] modifier `.bx-button--accent`
+- [x] modifier `.bx-button--full-width`
 - [ ] modifier `.bx-button--icon-only`
-- [ ] modifier `.bx-button--lg`
-- [ ] modifier `.bx-button--loading`
-- [ ] modifier `.bx-button--primary`
-- [ ] modifier `.bx-button--secondary`
-- [ ] modifier `.bx-button--sm`
-- [ ] modifier `.bx-button--tertiary`
-- [ ] modifier `.bx-button--warning`
-- [ ] the classes of its parts: `__icon`, `__spinner`
+- [x] modifier `.bx-button--lg`
+- [x] modifier `.bx-button--loading`
+- [x] modifier `.bx-button--primary`
+- [x] modifier `.bx-button--secondary`
+- [x] modifier `.bx-button--sm`
+- [x] modifier `.bx-button--tertiary`
+- [x] modifier `.bx-button--warning`
+- [x] the classes of its parts: `__icon`, `__spinner`
 - [ ] the states it styles by attribute: `aria-disabled`

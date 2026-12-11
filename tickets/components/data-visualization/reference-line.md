@@ -18,6 +18,6 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] modifier `.bx-reference-line__line--threshold`
-- [ ] modifier `.bx-reference-line__line--today`
-- [ ] the classes of its parts: `__chip`, `__chip-text`, `__label`, `__line`, `__line--threshold`, `__line--today`
+- [x] modifier `.bx-reference-line__line--threshold`
+- [x] modifier `.bx-reference-line__line--today`
+- [x] the classes of its parts: `__chip`, `__chip-text`, `__label`, `__line`, `__line--threshold`, `__line--today`

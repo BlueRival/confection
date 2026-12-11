@@ -20,14 +20,14 @@ in the commit.
 ### `bx-primary-navigation`: settings
 
 - [ ] `items` (`PrimaryNavigationItem[]`, default `[]`): what it changes
-- [ ] `label` (`string`, default `'Primary'`): what it changes; the attribute `label`
+- [x] `label` (`string`, default `'Primary'`): what it changes; the attribute `label`
 - [ ] `variant` (`string`, default `'default'`): what it changes; the attribute `variant`, which the component writes back
 
 ### `bx-primary-navigation`: parts
 
-- [ ] part `link`: One link.
-- [ ] part `list`: The list of links.
-- [ ] part `navigation`: The native nav element.
+- [x] part `link`: One link.
+- [x] part `list`: The list of links.
+- [x] part `navigation`: The native nav element.
 
 ### `bx-primary-navigation`: for every reader
 
@@ -37,5 +37,5 @@ in the commit.
 ### Stylesheet
 
 - [ ] modifier `.bx-primary-navigation--on-brand`
-- [ ] the classes of its parts: `__link`, `__list`
+- [x] the classes of its parts: `__link`, `__list`
 - [ ] the states it styles by attribute: `aria-current`

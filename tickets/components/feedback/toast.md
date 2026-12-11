@@ -19,11 +19,11 @@ in the commit.
 
 ### `bx-toast`: settings
 
-- [ ] `actionLabel` (`string`, default `''`): what it changes; the attribute `action-label`
+- [x] `actionLabel` (`string`, default `''`): what it changes; the attribute `action-label`
 - [ ] `duration` (`number`, default `6000`): what it changes; the attribute `duration`
-- [ ] `leaving` (`boolean`, default `false`): what it changes; the attribute `leaving`, which the component writes back
+- [x] `leaving` (`boolean`, default `false`): what it changes; the attribute `leaving`, which the component writes back
 - [ ] `onAction` (`((event: MouseEvent) => void) | undefined`): what it changes
-- [ ] `variant` (`string`, default `'info'`): what it changes; the attribute `variant`, which the component writes back
+- [x] `variant` (`string`, default `'info'`): what it changes; the attribute `variant`, which the component writes back
 
 ### `bx-toast`: events
 
@@ -36,15 +36,15 @@ in the commit.
 
 ### `bx-toast`: slots
 
-- [ ] the default slot: The message text.
+- [x] the default slot: The message text.
 
 ### `bx-toast`: parts
 
-- [ ] part `action`: The action button.
-- [ ] part `close`: The close button.
-- [ ] part `container`: The toast surface.
-- [ ] part `icon`: The variant icon.
-- [ ] part `message`: The message text.
+- [x] part `action`: The action button.
+- [x] part `close`: The close button.
+- [x] part `container`: The toast surface.
+- [x] part `icon`: The variant icon.
+- [x] part `message`: The message text.
 
 ### `bx-toast`: for every reader
 
@@ -53,12 +53,12 @@ in the commit.
 
 ### `bx-toast-region`: slots
 
-- [ ] the default slot: The toasts, oldest first.
+- [x] the default slot: The toasts, oldest first.
 
 ### `bx-toast-region`: parts
 
-- [ ] part `list`: The column of toasts.
-- [ ] part `region`: The fixed container.
+- [x] part `list`: The column of toasts.
+- [x] part `region`: The fixed container.
 
 ### `bx-toast-region`: for every reader
 
@@ -67,8 +67,8 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] modifier `.bx-toast--error`
-- [ ] modifier `.bx-toast--leaving`
-- [ ] modifier `.bx-toast--success`
+- [x] modifier `.bx-toast--error`
+- [x] modifier `.bx-toast--leaving`
+- [x] modifier `.bx-toast--success`
 - [ ] modifier `.bx-toast--warning`
-- [ ] the classes of its parts: `__action`, `__body`, `__close`, `__close-icon`, `__icon`, `__list`, `__message`
+- [x] the classes of its parts: `__action`, `__body`, `__close`, `__close-icon`, `__icon`, `__list`, `__message`

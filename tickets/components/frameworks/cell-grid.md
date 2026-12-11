@@ -20,19 +20,19 @@ in the commit.
 ### `bx-cell-grid`: settings
 
 - [ ] `available` (`string`, default `'none'`): what it changes; the attribute `available`, which the component writes back
-- [ ] `brand` (`boolean`, default `false`): what it changes; the attribute `brand`, which the component writes back
-- [ ] `byColumn` (`boolean`, default `false`): what it changes; the attribute `by-column`, which the component writes back
+- [x] `brand` (`boolean`, default `false`): what it changes; the attribute `brand`, which the component writes back
+- [x] `byColumn` (`boolean`, default `false`): what it changes; the attribute `by-column`, which the component writes back
 - [ ] `cellName` (`string`, default `'Cell'`): what it changes; the attribute `cell-name`
 - [ ] `columnName` (`string`, default `'Column'`): what it changes; the attribute `column-name`
-- [ ] `columns` (`number`, default `1`): what it changes; the attribute `columns`, which the component writes back
+- [x] `columns` (`number`, default `1`): what it changes; the attribute `columns`, which the component writes back
 - [ ] `label` (`string`, default `''`): what it changes; the attribute `label`
-- [ ] `labels` (`boolean`, default `false`): what it changes; the attribute `labels`, which the component writes back
-- [ ] `locked` (`boolean`, default `false`): what it changes; the attribute `locked`, which the component writes back
-- [ ] `mini` (`boolean`, default `false`): what it changes; the attribute `mini`, which the component writes back
-- [ ] `round` (`boolean`, default `false`): what it changes; the attribute `round`, which the component writes back
-- [ ] `rows` (`number`, default `1`): what it changes; the attribute `rows`, which the component writes back
-- [ ] `scrim` (`string`, default `''`): what it changes; the attribute `scrim`
-- [ ] `spaced` (`boolean`, default `false`): what it changes; the attribute `spaced`, which the component writes back
+- [x] `labels` (`boolean`, default `false`): what it changes; the attribute `labels`, which the component writes back
+- [x] `locked` (`boolean`, default `false`): what it changes; the attribute `locked`, which the component writes back
+- [x] `mini` (`boolean`, default `false`): what it changes; the attribute `mini`, which the component writes back
+- [x] `round` (`boolean`, default `false`): what it changes; the attribute `round`, which the component writes back
+- [x] `rows` (`number`, default `1`): what it changes; the attribute `rows`, which the component writes back
+- [x] `scrim` (`string`, default `''`): what it changes; the attribute `scrim`
+- [x] `spaced` (`boolean`, default `false`): what it changes; the attribute `spaced`, which the component writes back
 
 ### `bx-cell-grid`: slots
 
@@ -41,13 +41,13 @@ in the commit.
 
 ### `bx-cell-grid`: parts
 
-- [ ] part `base`: The block. An application sets the color knobs (`--bx-cell-grid-surface`, `--bx-cell-grid-cell`, `--bx-cell-grid-edge`) on this part.
-- [ ] part `cell`: One cell.
-- [ ] part `column`: One column, when `by-column` is set. A button when `available` is `columns`.
-- [ ] part `label`: One column number.
-- [ ] part `labels`: The row of column numbers under the plot.
-- [ ] part `overlay`: The layer over the plot, for the `overlay` slot or the `scrim` message.
-- [ ] part `plot`: The surface that holds the cells.
+- [x] part `base`: The block. An application sets the color knobs (`--bx-cell-grid-surface`, `--bx-cell-grid-cell`, `--bx-cell-grid-edge`) on this part.
+- [x] part `cell`: One cell.
+- [x] part `column`: One column, when `by-column` is set. A button when `available` is `columns`.
+- [x] part `label`: One column number.
+- [x] part `labels`: The row of column numbers under the plot.
+- [x] part `overlay`: The layer over the plot, for the `overlay` slot or the `scrim` message.
+- [x] part `plot`: The surface that holds the cells.
 
 ### `bx-cell-grid`: for every reader
 
@@ -75,13 +75,13 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] modifier `.bx-cell-grid--brand`
-- [ ] modifier `.bx-cell-grid--by-column`
-- [ ] modifier `.bx-cell-grid--mini`
-- [ ] modifier `.bx-cell-grid--round`
-- [ ] modifier `.bx-cell-grid--spaced`
-- [ ] modifier `.bx-cell-grid__cell--emphasis`
+- [x] modifier `.bx-cell-grid--brand`
+- [x] modifier `.bx-cell-grid--by-column`
+- [x] modifier `.bx-cell-grid--mini`
+- [x] modifier `.bx-cell-grid--round`
+- [x] modifier `.bx-cell-grid--spaced`
+- [x] modifier `.bx-cell-grid__cell--emphasis`
 - [ ] modifier `.bx-cell-grid__overlay--aligned`
-- [ ] modifier `.bx-cell-grid__overlay--scrim`
+- [x] modifier `.bx-cell-grid__overlay--scrim`
 - [ ] the classes of its parts: `__cell`, `__cell--emphasis`, `__column`, `__label`, `__labels`, `__overlay`, `__overlay--aligned`, `__overlay--scrim`, `__plot`, `__row`
 - [ ] the states it styles by attribute: `aria-current`, `aria-disabled`

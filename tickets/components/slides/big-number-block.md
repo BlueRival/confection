@@ -18,13 +18,13 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] modifier `.bx-big-number-block--centered`
-- [ ] modifier `.bx-big-number-block--compact`
-- [ ] modifier `.bx-big-number-block--hero`
-- [ ] modifier `.bx-big-number-block--on-brand`
-- [ ] modifier `.bx-big-number-block__comparison--better`
-- [ ] modifier `.bx-big-number-block__comparison--down`
-- [ ] modifier `.bx-big-number-block__comparison--flat`
-- [ ] modifier `.bx-big-number-block__comparison--up`
-- [ ] modifier `.bx-big-number-block__comparison--worse`
-- [ ] the classes of its parts: `__comparison`, `__comparison--better`, `__comparison--down`, `__comparison--flat`, `__comparison--up`, `__comparison--worse`, `__label`, `__value`
+- [x] modifier `.bx-big-number-block--centered`
+- [x] modifier `.bx-big-number-block--compact`
+- [x] modifier `.bx-big-number-block--hero`
+- [x] modifier `.bx-big-number-block--on-brand`
+- [x] modifier `.bx-big-number-block__comparison--better`
+- [x] modifier `.bx-big-number-block__comparison--down`
+- [x] modifier `.bx-big-number-block__comparison--flat`
+- [x] modifier `.bx-big-number-block__comparison--up`
+- [x] modifier `.bx-big-number-block__comparison--worse`
+- [x] the classes of its parts: `__comparison`, `__comparison--better`, `__comparison--down`, `__comparison--flat`, `__comparison--up`, `__comparison--worse`, `__label`, `__value`

@@ -20,16 +20,16 @@ in the commit.
 ### `bx-multi-step-form`: settings
 
 - [ ] `backLabel` (`string`, default `'Back'`): what it changes; the attribute `back-label`
-- [ ] `continueLabel` (`string`, default `'Continue'`): what it changes; the attribute `continue-label`
+- [x] `continueLabel` (`string`, default `'Continue'`): what it changes; the attribute `continue-label`
 - [ ] `errors` (`StepError[]`, default `[]`): what it changes
 - [ ] `heading` (`string`, default `''`): what it changes; the attribute `heading`
-- [ ] `headingLevel` (`number`, default `1`): what it changes; the attribute `heading-level`, which the component writes back
+- [x] `headingLevel` (`number`, default `1`): what it changes; the attribute `heading-level`, which the component writes back
 - [ ] `progressLabel` (`string`, default `'Progress'`): what it changes; the attribute `progress-label`
 - [ ] `resumeLabel` (`string`, default `'Continue'`): what it changes; the attribute `resume-label`
-- [ ] `returning` (`boolean`, default `false`): what it changes; the attribute `returning`, which the component writes back
-- [ ] `saveLabel` (`string`, default `''`): what it changes; the attribute `save-label`
+- [x] `returning` (`boolean`, default `false`): what it changes; the attribute `returning`, which the component writes back
+- [x] `saveLabel` (`string`, default `''`): what it changes; the attribute `save-label`
 - [ ] `savedHeading` (`string`, default `'Your request is saved'`): what it changes; the attribute `saved-heading`
-- [ ] `step` (`number`, default `0`): what it changes; the attribute `step`, which the component writes back
+- [x] `step` (`number`, default `0`): what it changes; the attribute `step`, which the component writes back
 - [ ] `stepLabel` (`string`, default `'Step'`): what it changes; the attribute `step-label`
 - [ ] `view` (`string`, default `'step'`): what it changes; the attribute `view`, which the component writes back
 
@@ -43,12 +43,12 @@ in the commit.
 
 - [ ] the default slot: The steps, as `bx-form-step` tags. Only the current one shows, and the others keep their answers.
 - [ ] slot `done`: The page shown after the reader submits, such as a confirmation, when `view` is `done`.
-- [ ] slot `review`: The review page, a `bx-check-your-answers`, shown when `view` is `review`.
+- [x] slot `review`: The review page, a `bx-check-your-answers`, shown when `view` is `review`.
 - [ ] slot `saved`: The text of the saved page: where the request is saved and who can open it.
 
 ### `bx-multi-step-form`: parts
 
-- [ ] part `page`: The form page that holds the current step.
+- [x] part `page`: The form page that holds the current step.
 
 ### `bx-multi-step-form`: for every reader
 

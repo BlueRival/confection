@@ -18,9 +18,9 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] modifier `.bx-document-control-block__value--approved`
-- [ ] modifier `.bx-document-control-block__value--draft`
-- [ ] modifier `.bx-document-control-block__value--figure`
+- [x] modifier `.bx-document-control-block__value--approved`
+- [x] modifier `.bx-document-control-block__value--draft`
+- [x] modifier `.bx-document-control-block__value--figure`
 - [ ] modifier `.bx-document-control-block__value--in-review`
-- [ ] modifier `.bx-document-control-block__value--retired`
+- [x] modifier `.bx-document-control-block__value--retired`
 - [ ] the classes of its parts: `__fact`, `__facts`, `__label`, `__value`, `__value--approved`, `__value--draft`, `__value--figure`, `__value--in-review`, `__value--retired`

@@ -19,12 +19,12 @@ in the commit.
 
 ### `bx-popover`: settings
 
-- [ ] `closable` (`boolean`, default `false`): what it changes; the attribute `closable`, which the component writes back
-- [ ] `heading` (`string`, default `''`): what it changes; the attribute `heading`
-- [ ] `label` (`string`, default `''`): what it changes; the attribute `label`
-- [ ] `open` (`boolean`, default `false`): what it changes; the attribute `open`, which the component writes back
-- [ ] `placement` (`string`, default `'start'`): what it changes; the attribute `placement`, which the component writes back
-- [ ] `triggerLabel` (`string`, default `'Open'`): what it changes; the attribute `trigger-label`
+- [x] `closable` (`boolean`, default `false`): what it changes; the attribute `closable`, which the component writes back
+- [x] `heading` (`string`, default `''`): what it changes; the attribute `heading`
+- [x] `label` (`string`, default `''`): what it changes; the attribute `label`
+- [x] `open` (`boolean`, default `false`): what it changes; the attribute `open`, which the component writes back
+- [x] `placement` (`string`, default `'start'`): what it changes; the attribute `placement`, which the component writes back
+- [x] `triggerLabel` (`string`, default `'Open'`): what it changes; the attribute `trigger-label`
 
 ### `bx-popover`: events
 
@@ -38,19 +38,19 @@ in the commit.
 
 ### `bx-popover`: slots
 
-- [ ] the default slot: The popover content.
-- [ ] slot `footer`: Actions aligned to the inline end.
-- [ ] slot `trigger`: The button that opens the popover. When empty, a secondary button labelled `trigger-label` is used.
+- [x] the default slot: The popover content.
+- [x] slot `footer`: Actions aligned to the inline end.
+- [x] slot `trigger`: The button that opens the popover. When empty, a secondary button labelled `trigger-label` is used.
 
 ### `bx-popover`: parts
 
-- [ ] part `body`: The content area.
-- [ ] part `close-button`: The close icon button.
-- [ ] part `footer`: The footer with the actions.
-- [ ] part `header`: The header with the heading and the close button.
-- [ ] part `heading`: The heading.
-- [ ] part `panel`: The floating surface.
-- [ ] part `trigger`: The default trigger button.
+- [x] part `body`: The content area.
+- [x] part `close-button`: The close icon button.
+- [x] part `footer`: The footer with the actions.
+- [x] part `header`: The header with the heading and the close button.
+- [x] part `heading`: The heading.
+- [x] part `panel`: The floating surface.
+- [x] part `trigger`: The default trigger button.
 
 ### `bx-popover`: what it listens for
 
@@ -64,7 +64,7 @@ in the commit.
 ### Stylesheet
 
 - [ ] modifier `.bx-popover--above`
-- [ ] modifier `.bx-popover--center`
-- [ ] modifier `.bx-popover--end`
-- [ ] modifier `.bx-popover--open`
-- [ ] the classes of its parts: `__body`, `__close`, `__close-icon`, `__footer`, `__header`, `__heading`, `__panel`
+- [x] modifier `.bx-popover--center`
+- [x] modifier `.bx-popover--end`
+- [x] modifier `.bx-popover--open`
+- [x] the classes of its parts: `__body`, `__close`, `__close-icon`, `__footer`, `__header`, `__heading`, `__panel`

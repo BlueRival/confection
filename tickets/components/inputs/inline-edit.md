@@ -19,15 +19,15 @@ in the commit.
 
 ### `bx-inline-edit`: settings
 
-- [ ] `canEdit` (`boolean`, default `true`): what it changes; the attribute `can-edit`, which the component writes back
-- [ ] `editing` (`boolean`, default `false`): what it changes; the attribute `editing`, which the component writes back
+- [x] `canEdit` (`boolean`, default `true`): what it changes; the attribute `can-edit`, which the component writes back
+- [x] `editing` (`boolean`, default `false`): what it changes; the attribute `editing`, which the component writes back
 - [ ] `error` (`string`, default `''`): what it changes; the attribute `error`
-- [ ] `fieldLabel` (`string`, default `''`): what it changes; the attribute `field-label`
+- [x] `fieldLabel` (`string`, default `''`): what it changes; the attribute `field-label`
 - [ ] `headingLevel` (`number`, default `1`): what it changes; the attribute `heading-level`, which the component writes back
 - [ ] `note` (`string`, default `''`): what it changes; the attribute `note`
-- [ ] `rowName` (`string`, default `''`): what it changes; the attribute `row-name`
+- [x] `rowName` (`string`, default `''`): what it changes; the attribute `row-name`
 - [ ] `saving` (`boolean`, default `false`): what it changes; the attribute `saving`, which the component writes back
-- [ ] `value` (`string`, default `''`): what it changes; the attribute `value`
+- [x] `value` (`string`, default `''`): what it changes; the attribute `value`
 - [ ] `variant` (`string`, default `'table-cell'`): what it changes; the attribute `variant`, which the component writes back
 
 ### `bx-inline-edit`: events
@@ -43,19 +43,19 @@ in the commit.
 
 ### `bx-inline-edit`: slots
 
-- [ ] slot `editor`: One `bx-text-input` or `bx-select`. The element sets its label, error, and read-only state. Its own `value` is the text the editor starts with.
+- [x] slot `editor`: One `bx-text-input` or `bx-select`. The element sets its label, error, and read-only state. Its own `value` is the text the editor starts with.
 
 ### `bx-inline-edit`: parts
 
-- [ ] part `base`: The row that holds the value and the edit action.
-- [ ] part `cancel`: The Cancel button.
-- [ ] part `edit-action`: The button that opens the editor.
-- [ ] part `editor`: The region that holds the editor slot.
-- [ ] part `form`: The edit mode row that holds the editor, Save, and Cancel.
-- [ ] part `note`: The line that says who can edit, when the user may not.
-- [ ] part `save`: The Save button.
-- [ ] part `status`: The visually hidden line that announces a saved value.
-- [ ] part `value`: The value in read mode.
+- [x] part `base`: The row that holds the value and the edit action.
+- [x] part `cancel`: The Cancel button.
+- [x] part `edit-action`: The button that opens the editor.
+- [x] part `editor`: The region that holds the editor slot.
+- [x] part `form`: The edit mode row that holds the editor, Save, and Cancel.
+- [x] part `note`: The line that says who can edit, when the user may not.
+- [x] part `save`: The Save button.
+- [x] part `status`: The visually hidden line that announces a saved value.
+- [x] part `value`: The value in read mode.
 
 ### `bx-inline-edit`: for every reader
 
@@ -64,5 +64,5 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] modifier `.bx-inline-edit--heading`
-- [ ] the classes of its parts: `__cancel`, `__edit-action`, `__editor`, `__form`, `__note`, `__save`, `__value`
+- [x] modifier `.bx-inline-edit--heading`
+- [x] the classes of its parts: `__cancel`, `__edit-action`, `__editor`, `__form`, `__note`, `__save`, `__value`

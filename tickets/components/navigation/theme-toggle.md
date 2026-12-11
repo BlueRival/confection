@@ -19,10 +19,10 @@ in the commit.
 
 ### `bx-theme-toggle`: settings
 
-- [ ] `compact` (`boolean`, default `false`): what it changes; the attribute `compact`, which the component writes back
-- [ ] `label` (`string`, default `'Theme'`): what it changes; the attribute `label`
-- [ ] `storageKey` (`string`, default `'bx-theme'`): what it changes; the attribute `storage-key`
-- [ ] `value` (`string`, default `''`): what it changes; the attribute `value`, which the component writes back
+- [x] `compact` (`boolean`, default `false`): what it changes; the attribute `compact`, which the component writes back
+- [x] `label` (`string`, default `'Theme'`): what it changes; the attribute `label`
+- [x] `storageKey` (`string`, default `'bx-theme'`): what it changes; the attribute `storage-key`
+- [x] `value` (`string`, default `''`): what it changes; the attribute `value`, which the component writes back
 
 ### `bx-theme-toggle`: events
 
@@ -30,10 +30,10 @@ in the commit.
 
 ### `bx-theme-toggle`: parts
 
-- [ ] part `group`: The fieldset around the options.
-- [ ] part `input`: The native radio input.
-- [ ] part `legend`: The legend, "Theme" by default.
-- [ ] part `option`: One radio option with its label.
+- [x] part `group`: The fieldset around the options.
+- [x] part `input`: The native radio input.
+- [x] part `legend`: The legend, "Theme" by default.
+- [x] part `option`: One radio option with its label.
 
 ### `bx-theme-toggle`: for every reader
 
@@ -42,6 +42,6 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] modifier `.bx-theme-toggle--compact`
-- [ ] modifier `.bx-theme-toggle__option--selected`
-- [ ] the classes of its parts: `__check`, `__face`, `__input`, `__legend`, `__option`, `__option--selected`, `__options`
+- [x] modifier `.bx-theme-toggle--compact`
+- [x] modifier `.bx-theme-toggle__option--selected`
+- [x] the classes of its parts: `__check`, `__face`, `__input`, `__legend`, `__option`, `__option--selected`, `__options`

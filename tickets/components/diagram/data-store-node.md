@@ -18,5 +18,5 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] modifier `.bx-data-store-node--highlighted`
-- [ ] the classes of its parts: `__canvas`, `__detail`, `__label`, `__lip`, `__shape`
+- [x] modifier `.bx-data-store-node--highlighted`
+- [x] the classes of its parts: `__canvas`, `__detail`, `__label`, `__lip`, `__shape`

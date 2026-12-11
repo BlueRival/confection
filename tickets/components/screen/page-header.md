@@ -19,23 +19,23 @@ in the commit.
 
 ### `bx-page-header`: settings
 
-- [ ] `eyebrow` (`string`, default `''`): what it changes; the attribute `eyebrow`
-- [ ] `heading` (`string`, default `''`): what it changes; the attribute `heading`
-- [ ] `headingLevel` (`number`, default `1`): what it changes; the attribute `heading-level`, which the component writes back
-- [ ] `lead` (`string`, default `''`): what it changes; the attribute `lead`
+- [x] `eyebrow` (`string`, default `''`): what it changes; the attribute `eyebrow`
+- [x] `heading` (`string`, default `''`): what it changes; the attribute `heading`
+- [x] `headingLevel` (`number`, default `1`): what it changes; the attribute `heading-level`, which the component writes back
+- [x] `lead` (`string`, default `''`): what it changes; the attribute `lead`
 
 ### `bx-page-header`: slots
 
-- [ ] slot `actions`: The actions of the page. The first button is the primary action.
+- [x] slot `actions`: The actions of the page. The first button is the primary action.
 
 ### `bx-page-header`: parts
 
-- [ ] part `actions`: The region of the actions.
-- [ ] part `base`: The header.
-- [ ] part `eyebrow`: The line above the title that names the service or the section.
-- [ ] part `lead`: The lead text under the title.
-- [ ] part `title`: The title, a heading.
-- [ ] part `titles`: The group of the eyebrow, the title, and the lead text.
+- [x] part `actions`: The region of the actions.
+- [x] part `base`: The header.
+- [x] part `eyebrow`: The line above the title that names the service or the section.
+- [x] part `lead`: The lead text under the title.
+- [x] part `title`: The title, a heading.
+- [x] part `titles`: The group of the eyebrow, the title, and the lead text.
 
 ### `bx-page-header`: for every reader
 

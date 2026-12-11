@@ -20,22 +20,22 @@ in the commit.
 ### `bx-combobox`: settings
 
 - [ ] `debounce` (`number`, default `250`): what it changes; the attribute `debounce`
-- [ ] `disabled` (`boolean`, default `false`): what it changes; the attribute `disabled`, which the component writes back
-- [ ] `error` (`string`, default `''`): what it changes; the attribute `error`, which the component writes back
+- [x] `disabled` (`boolean`, default `false`): what it changes; the attribute `disabled`, which the component writes back
+- [x] `error` (`string`, default `''`): what it changes; the attribute `error`, which the component writes back
 - [ ] `filter` (`((query: string) => ComboResults | Promise<ComboResults>) | null`, default `null`): what it changes
 - [ ] `filterErrorText` (`string`, default `'Results could not be loaded. Try again.'`): what it changes; the attribute `filter-error-text`
-- [ ] `hideLabel` (`boolean`, default `false`): what it changes; the attribute `hide-label`
-- [ ] `hint` (`string`, default `''`): what it changes; the attribute `hint`
-- [ ] `label` (`string`, default `''`): what it changes; the attribute `label`
+- [x] `hideLabel` (`boolean`, default `false`): what it changes; the attribute `hide-label`
+- [x] `hint` (`string`, default `''`): what it changes; the attribute `hint`
+- [x] `label` (`string`, default `''`): what it changes; the attribute `label`
 - [ ] `loadingText` (`string`, default `'Loading results'`): what it changes; the attribute `loading-text`
 - [ ] `name` (`string`, default `''`): what it changes; the attribute `name`, which the component writes back
 - [ ] `noResultsText` (`string`, default `'No results found'`): what it changes; the attribute `no-results-text`
-- [ ] `open` (`boolean`, default `false`): what it changes; the attribute `open`, which the component writes back
+- [x] `open` (`boolean`, default `false`): what it changes; the attribute `open`, which the component writes back
 - [ ] `optional` (`boolean`, default `false`): what it changes; the attribute `optional`, which the component writes back
 - [ ] `options` (`ComboEntry[]`, default `[]`): what it changes
-- [ ] `placeholder` (`string`, default `''`): what it changes; the attribute `placeholder`
-- [ ] `required` (`boolean`, default `false`): what it changes; the attribute `required`, which the component writes back
-- [ ] `value` (`string`, default `''`): what it changes; the attribute `value`
+- [x] `placeholder` (`string`, default `''`): what it changes; the attribute `placeholder`
+- [x] `required` (`boolean`, default `false`): what it changes; the attribute `required`, which the component writes back
+- [x] `value` (`string`, default `''`): what it changes; the attribute `value`
 - [ ] `valueLabel` (`string`, default `''`): what it changes; the attribute `value-label`
 
 ### `bx-combobox`: events
@@ -44,15 +44,15 @@ in the commit.
 
 ### `bx-combobox`: parts
 
-- [ ] part `control`: The box that holds the input and the button.
-- [ ] part `field`: The form field around the label, hint, error, and input.
-- [ ] part `group`: The heading of a group of options.
-- [ ] part `input`: The native text input.
-- [ ] part `listbox`: The list of options.
+- [x] part `control`: The box that holds the input and the button.
+- [x] part `field`: The form field around the label, hint, error, and input.
+- [x] part `group`: The heading of a group of options.
+- [x] part `input`: The native text input.
+- [x] part `listbox`: The list of options.
 - [ ] part `message`: The loading, no-results, and failure message.
-- [ ] part `option`: One option.
-- [ ] part `popup`: The popup that holds the list and its message.
-- [ ] part `toggle`: The button that shows the whole list.
+- [x] part `option`: One option.
+- [x] part `popup`: The popup that holds the list and its message.
+- [x] part `toggle`: The button that shows the whole list.
 
 ### `bx-combobox`: for every reader
 
@@ -62,9 +62,9 @@ in the commit.
 ### Stylesheet
 
 - [ ] modifier `.bx-combobox--above`
-- [ ] modifier `.bx-combobox--open`
+- [x] modifier `.bx-combobox--open`
 - [ ] modifier `.bx-combobox__option--active`
 - [ ] modifier `.bx-combobox__option--multiple`
-- [ ] modifier `.bx-combobox__option--selected`
+- [x] modifier `.bx-combobox__option--selected`
 - [ ] the classes of its parts: `__check`, `__checkbox`, `__control`, `__group`, `__input`, `__listbox`, `__mark-icon`, `__message`, `__option`, `__option--active`, `__option--multiple`, `__option--selected`, `__option-hint`, `__option-label`, `__option-text`, `__popup`, `__toggle`, `__toggle-icon`
 - [ ] the states it styles by attribute: `aria-disabled`

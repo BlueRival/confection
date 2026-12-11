@@ -18,6 +18,6 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] modifier `.bx-address-block--compact`
-- [ ] modifier `.bx-address-block--window`
-- [ ] the classes of its parts: `__label`, `__line`, `__name`
+- [x] modifier `.bx-address-block--compact`
+- [x] modifier `.bx-address-block--window`
+- [x] the classes of its parts: `__label`, `__line`, `__name`

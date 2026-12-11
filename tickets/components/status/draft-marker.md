@@ -19,15 +19,15 @@ in the commit.
 
 ### `bx-draft-marker`: settings
 
-- [ ] `detail` (`string`, default `''`): what it changes; the attribute `detail`
-- [ ] `label` (`string`, default `''`): what it changes; the attribute `label`
+- [x] `detail` (`string`, default `''`): what it changes; the attribute `detail`
+- [x] `label` (`string`, default `''`): what it changes; the attribute `label`
 - [ ] `variant` (`string`, default `'label'`): what it changes; the attribute `variant`, which the component writes back
 
 ### `bx-draft-marker`: parts
 
-- [ ] part `base`: The marker.
-- [ ] part `detail`: The version or the date, when `detail` is set.
-- [ ] part `label`: The word "Draft".
+- [x] part `base`: The marker.
+- [x] part `detail`: The version or the date, when `detail` is set.
+- [x] part `label`: The word "Draft".
 
 ### `bx-draft-marker`: for every reader
 
@@ -36,6 +36,6 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] modifier `.bx-draft-marker--banner`
-- [ ] modifier `.bx-draft-marker--lg`
-- [ ] the classes of its parts: `__detail`, `__label`
+- [x] modifier `.bx-draft-marker--banner`
+- [x] modifier `.bx-draft-marker--lg`
+- [x] the classes of its parts: `__detail`, `__label`

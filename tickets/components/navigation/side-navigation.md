@@ -19,11 +19,11 @@ in the commit.
 
 ### `bx-side-navigation`: settings
 
-- [ ] `collapsed` (`boolean`, default `false`): what it changes; the attribute `collapsed`, which the component writes back
+- [x] `collapsed` (`boolean`, default `false`): what it changes; the attribute `collapsed`, which the component writes back
 - [ ] `items` (`SideNavigationItem[]`, default `[]`): what it changes
-- [ ] `label` (`string`, default `'Section'`): what it changes; the attribute `label`
-- [ ] `open` (`boolean`, default `false`): what it changes; the attribute `open`, which the component writes back
-- [ ] `toggleLabel` (`string`, default `'In this section'`): what it changes; the attribute `toggle-label`
+- [x] `label` (`string`, default `'Section'`): what it changes; the attribute `label`
+- [x] `open` (`boolean`, default `false`): what it changes; the attribute `open`, which the component writes back
+- [x] `toggleLabel` (`string`, default `'In this section'`): what it changes; the attribute `toggle-label`
 
 ### `bx-side-navigation`: events
 
@@ -31,11 +31,11 @@ in the commit.
 
 ### `bx-side-navigation`: parts
 
-- [ ] part `expander`: The chevron button of a group.
-- [ ] part `link`: One link.
-- [ ] part `list`: The top-level list.
-- [ ] part `navigation`: The native nav element.
-- [ ] part `toggle`: The button that opens the list in the narrow range.
+- [x] part `expander`: The chevron button of a group.
+- [x] part `link`: One link.
+- [x] part `list`: The top-level list.
+- [x] part `navigation`: The native nav element.
+- [x] part `toggle`: The button that opens the list in the narrow range.
 
 ### `bx-side-navigation`: for every reader
 
@@ -44,11 +44,11 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] modifier `.bx-side-navigation--adaptive`
-- [ ] modifier `.bx-side-navigation--collapsed`
-- [ ] modifier `.bx-side-navigation--open`
-- [ ] modifier `.bx-side-navigation__link--child`
-- [ ] modifier `.bx-side-navigation__link--has-current`
-- [ ] modifier `.bx-side-navigation__link--parent`
-- [ ] the classes of its parts: `__expander`, `__icon`, `__label`, `__link`, `__link--child`, `__link--has-current`, `__link--parent`, `__list`, `__row`, `__sublist`, `__toggle`
+- [x] modifier `.bx-side-navigation--adaptive`
+- [x] modifier `.bx-side-navigation--collapsed`
+- [x] modifier `.bx-side-navigation--open`
+- [x] modifier `.bx-side-navigation__link--child`
+- [x] modifier `.bx-side-navigation__link--has-current`
+- [x] modifier `.bx-side-navigation__link--parent`
+- [x] the classes of its parts: `__expander`, `__icon`, `__label`, `__link`, `__link--child`, `__link--has-current`, `__link--parent`, `__list`, `__row`, `__sublist`, `__toggle`
 - [ ] the states it styles by attribute: `aria-current`

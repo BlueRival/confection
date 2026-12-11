@@ -18,5 +18,5 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] modifier `.bx-policy-document__body--first`
-- [ ] the classes of its parts: `__body`, `__body--first`, `__clause`, `__clauses`, `__control-facts`, `__eyebrow`, `__heading`, `__logo`, `__section`, `__sections`, `__subclause`, `__subclauses`, `__term`, `__title`, `__title-block`
+- [x] modifier `.bx-policy-document__body--first`
+- [x] the classes of its parts: `__body`, `__body--first`, `__clause`, `__clauses`, `__control-facts`, `__eyebrow`, `__heading`, `__logo`, `__section`, `__sections`, `__subclause`, `__subclauses`, `__term`, `__title`, `__title-block`

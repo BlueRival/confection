@@ -19,45 +19,45 @@ in the commit.
 
 ### `bx-status-page`: settings
 
-- [ ] `eyebrow` (`string`, default `''`): what it changes; the attribute `eyebrow`
-- [ ] `heading` (`string`, default `''`): what it changes; the attribute `heading`
-- [ ] `headingLevel` (`number`, default `1`): what it changes; the attribute `heading-level`, which the component writes back
-- [ ] `summary` (`string`, default `''`): what it changes; the attribute `summary`
+- [x] `eyebrow` (`string`, default `''`): what it changes; the attribute `eyebrow`
+- [x] `heading` (`string`, default `''`): what it changes; the attribute `heading`
+- [x] `headingLevel` (`number`, default `1`): what it changes; the attribute `heading-level`, which the component writes back
+- [x] `summary` (`string`, default `''`): what it changes; the attribute `summary`
 
 ### `bx-status-page`: slots
 
 - [ ] the default slot: The services, as `bx-status-service` tags, and the notices, as `bx-status-notice` tags.
-- [ ] slot `history`: The table of the past 90 days, normally a `bx-table`.
-- [ ] slot `history-link`: The link to the full history, below the table.
-- [ ] slot `lead`: The line under the title: when the status was checked, how often, and the link to subscribe.
+- [x] slot `history`: The table of the past 90 days, normally a `bx-table`.
+- [x] slot `history-link`: The link to the full history, below the table.
+- [x] slot `lead`: The line under the title: when the status was checked, how often, and the link to subscribe.
 
 ### `bx-status-page`: parts
 
-- [ ] part `base`: The page.
-- [ ] part `eyebrow`: The line above the title.
-- [ ] part `heading`: The group of the eyebrow, the title, and the lead.
-- [ ] part `history`: The section of the history.
-- [ ] part `incidents`: The section of the active incidents.
-- [ ] part `lead`: The line under the title.
-- [ ] part `maintenance`: The section of the planned maintenance.
-- [ ] part `none`: The sentence that says a section has no entry.
-- [ ] part `notice`: One notice.
-- [ ] part `notice-meta`: The line with the time and the link of a notice.
-- [ ] part `notice-stage`: The stage of a notice, a status pill.
-- [ ] part `notice-text`: The text of a notice.
-- [ ] part `notice-title`: The heading of a notice.
-- [ ] part `notices`: The list of notices of one section.
-- [ ] part `overall`: The overall status.
-- [ ] part `overall-text`: The line under the statement.
-- [ ] part `overall-title`: The statement of the overall status, a heading.
-- [ ] part `section-title`: The heading of a section.
-- [ ] part `service`: One service.
-- [ ] part `service-description`: What a service does for the user.
-- [ ] part `service-list`: The list of services.
-- [ ] part `service-name`: The name of a service.
-- [ ] part `service-state`: The state of a service, a status pill.
-- [ ] part `services`: The section of the services.
-- [ ] part `title`: The heading element.
+- [x] part `base`: The page.
+- [x] part `eyebrow`: The line above the title.
+- [x] part `heading`: The group of the eyebrow, the title, and the lead.
+- [x] part `history`: The section of the history.
+- [x] part `incidents`: The section of the active incidents.
+- [x] part `lead`: The line under the title.
+- [x] part `maintenance`: The section of the planned maintenance.
+- [x] part `none`: The sentence that says a section has no entry.
+- [x] part `notice`: One notice.
+- [x] part `notice-meta`: The line with the time and the link of a notice.
+- [x] part `notice-stage`: The stage of a notice, a status pill.
+- [x] part `notice-text`: The text of a notice.
+- [x] part `notice-title`: The heading of a notice.
+- [x] part `notices`: The list of notices of one section.
+- [x] part `overall`: The overall status.
+- [x] part `overall-text`: The line under the statement.
+- [x] part `overall-title`: The statement of the overall status, a heading.
+- [x] part `section-title`: The heading of a section.
+- [x] part `service`: One service.
+- [x] part `service-description`: What a service does for the user.
+- [x] part `service-list`: The list of services.
+- [x] part `service-name`: The name of a service.
+- [x] part `service-state`: The state of a service, a status pill.
+- [x] part `services`: The section of the services.
+- [x] part `title`: The heading element.
 
 ### `bx-status-page`: for every reader
 
@@ -95,8 +95,8 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] modifier `.bx-status-page__overall--error`
-- [ ] modifier `.bx-status-page__overall--info`
-- [ ] modifier `.bx-status-page__overall--success`
+- [x] modifier `.bx-status-page__overall--error`
+- [x] modifier `.bx-status-page__overall--info`
+- [x] modifier `.bx-status-page__overall--success`
 - [ ] modifier `.bx-status-page__overall--warning`
 - [ ] the classes of its parts: `__columns`, `__heading`, `__none`, `__notice`, `__notice-head`, `__notice-text`, `__notice-title`, `__notices`, `__overall`, `__overall--error`, `__overall--info`, `__overall--success`, `__overall--warning`, `__overall-icon`, `__overall-text`, `__overall-title`, `__section`, `__service`, `__service-description`, `__service-name`, `__service-text`, `__services`

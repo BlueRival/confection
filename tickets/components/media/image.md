@@ -19,20 +19,20 @@ in the commit.
 
 ### `bx-image`: settings
 
-- [ ] `caption` (`string`, default `''`): what it changes; the attribute `caption`
+- [x] `caption` (`string`, default `''`): what it changes; the attribute `caption`
 - [ ] `corners` (`string`, default `'rounded'`): what it changes; the attribute `corners`, which the component writes back
-- [ ] `framed` (`boolean`, default `false`): what it changes; the attribute `framed`, which the component writes back
+- [x] `framed` (`boolean`, default `false`): what it changes; the attribute `framed`, which the component writes back
 - [ ] `ratio` (`string`, default `'16x9'`): what it changes; the attribute `ratio`, which the component writes back
 
 ### `bx-image`: slots
 
-- [ ] the default slot: The picture: an `img` or an inline `svg`. It fills the frame.
+- [x] the default slot: The picture: an `img` or an inline `svg`. It fills the frame.
 
 ### `bx-image`: parts
 
-- [ ] part `base`: The figure.
-- [ ] part `caption`: The line under the frame.
-- [ ] part `frame`: The box that sets the aspect ratio, the corners, and the border.
+- [x] part `base`: The figure.
+- [x] part `caption`: The line under the frame.
+- [x] part `frame`: The box that sets the aspect ratio, the corners, and the border.
 
 ### `bx-image`: for every reader
 
@@ -42,9 +42,9 @@ in the commit.
 ### Stylesheet
 
 - [ ] modifier `.bx-image--1x1`
-- [ ] modifier `.bx-image--21x9`
+- [x] modifier `.bx-image--21x9`
 - [ ] modifier `.bx-image--3x2`
-- [ ] modifier `.bx-image--4x3`
-- [ ] modifier `.bx-image--framed`
-- [ ] modifier `.bx-image--square`
+- [x] modifier `.bx-image--4x3`
+- [x] modifier `.bx-image--framed`
+- [x] modifier `.bx-image--square`
 - [ ] the classes of its parts: `__caption`, `__frame`, `__img`

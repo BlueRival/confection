@@ -18,5 +18,5 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] modifier `.bx-boundary--brand`
+- [x] modifier `.bx-boundary--brand`
 - [ ] the classes of its parts: `__canvas`, `__frame`, `__label`

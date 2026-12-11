@@ -18,5 +18,5 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] modifier `.bx-label-text--lg`
-- [ ] modifier `.bx-label-text--sm`
+- [x] modifier `.bx-label-text--lg`
+- [x] modifier `.bx-label-text--sm`

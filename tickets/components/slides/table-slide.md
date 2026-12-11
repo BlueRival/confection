@@ -18,5 +18,5 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] modifier `.bx-table-slide__row--focus`
-- [ ] the classes of its parts: `__focus-tag`, `__note`, `__row--focus`, `__table`
+- [x] modifier `.bx-table-slide__row--focus`
+- [x] the classes of its parts: `__focus-tag`, `__note`, `__row--focus`, `__table`

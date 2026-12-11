@@ -19,17 +19,17 @@ in the commit.
 
 ### `bx-split-panel-screen`: settings
 
-- [ ] `backLabel` (`string`, default `'Back'`): what it changes; the attribute `back-label`
-- [ ] `closeLabel` (`string`, default `'Close panel'`): what it changes; the attribute `close-label`
-- [ ] `headingLevel` (`number`, default `2`): what it changes; the attribute `heading-level`, which the component writes back
-- [ ] `label` (`string`, default `''`): what it changes; the attribute `label`
-- [ ] `loading` (`boolean`, default `false`): what it changes; the attribute `loading`, which the component writes back
+- [x] `backLabel` (`string`, default `'Back'`): what it changes; the attribute `back-label`
+- [x] `closeLabel` (`string`, default `'Close panel'`): what it changes; the attribute `close-label`
+- [x] `headingLevel` (`number`, default `2`): what it changes; the attribute `heading-level`, which the component writes back
+- [x] `label` (`string`, default `''`): what it changes; the attribute `label`
+- [x] `loading` (`boolean`, default `false`): what it changes; the attribute `loading`, which the component writes back
 - [ ] `loadingLabel` (`string`, default `'Loading the panel'`): what it changes; the attribute `loading-label`
-- [ ] `open` (`boolean`, default `false`): what it changes; the attribute `open`, which the component writes back
-- [ ] `panelHeading` (`string`, default `''`): what it changes; the attribute `panel-heading`
-- [ ] `size` (`number`, default `33`): what it changes; the attribute `size`
-- [ ] `status` (`string`, default `''`): what it changes; the attribute `status`
-- [ ] `variant` (`string`, default `'side'`): what it changes; the attribute `variant`, which the component writes back
+- [x] `open` (`boolean`, default `false`): what it changes; the attribute `open`, which the component writes back
+- [x] `panelHeading` (`string`, default `''`): what it changes; the attribute `panel-heading`
+- [x] `size` (`number`, default `33`): what it changes; the attribute `size`
+- [x] `status` (`string`, default `''`): what it changes; the attribute `status`
+- [x] `variant` (`string`, default `'side'`): what it changes; the attribute `variant`, which the component writes back
 
 ### `bx-split-panel-screen`: events
 
@@ -38,21 +38,21 @@ in the commit.
 
 ### `bx-split-panel-screen`: slots
 
-- [ ] the default slot: The main content, normally a table of records.
-- [ ] slot `panel`: The body of the panel. Not drawn while `loading` is set.
+- [x] the default slot: The main content, normally a table of records.
+- [x] slot `panel`: The body of the panel. Not drawn while `loading` is set.
 
 ### `bx-split-panel-screen`: parts
 
-- [ ] part `back`: The button that returns from the panel to the main content below the wide range.
-- [ ] part `base`: The screen.
-- [ ] part `body`: The grid that holds the main content, the divider, and the panel.
-- [ ] part `close-button`: The button that closes the panel from the wide range up.
-- [ ] part `divider`: The separator the reader moves to resize the panel.
-- [ ] part `main`: The region of the main content.
-- [ ] part `panel`: The panel, a complementary landmark named by its title.
-- [ ] part `panel-body`: The region of the panel body.
-- [ ] part `panel-header`: The header of the panel.
-- [ ] part `title`: The title of the panel, which takes focus when the panel opens.
+- [x] part `back`: The button that returns from the panel to the main content below the wide range.
+- [x] part `base`: The screen.
+- [x] part `body`: The grid that holds the main content, the divider, and the panel.
+- [x] part `close-button`: The button that closes the panel from the wide range up.
+- [x] part `divider`: The separator the reader moves to resize the panel.
+- [x] part `main`: The region of the main content.
+- [x] part `panel`: The panel, a complementary landmark named by its title.
+- [x] part `panel-body`: The region of the panel body.
+- [x] part `panel-header`: The header of the panel.
+- [x] part `title`: The title of the panel, which takes focus when the panel opens.
 
 ### `bx-split-panel-screen`: for every reader
 

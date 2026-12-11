@@ -21,25 +21,25 @@ in the commit.
 
 - [ ] `account` (`string`, default `''`): what it changes; the attribute `account`
 - [ ] `groups` (`FooterGroup[]`, default `[]`): what it changes
-- [ ] `headingLevel` (`number`, default `2`): what it changes; the attribute `heading-level`, which the component writes back
-- [ ] `legal` (`string`, default `''`): what it changes; the attribute `legal`
+- [x] `headingLevel` (`number`, default `2`): what it changes; the attribute `heading-level`, which the component writes back
+- [x] `legal` (`string`, default `''`): what it changes; the attribute `legal`
 
 ### `bx-page-footer-block`: slots
 
-- [ ] slot `identifier`: An identifier that replaces the standard one.
-- [ ] slot `legal`: The legal line as rich content, such as a copyright with a link.
+- [x] slot `identifier`: An identifier that replaces the standard one.
+- [x] slot `legal`: The legal line as rich content, such as a copyright with a link.
 
 ### `bx-page-footer-block`: parts
 
-- [ ] part `base`: The footer element.
-- [ ] part `column`: One group: a navigation with a heading and a list of links.
-- [ ] part `columns`: The grid of columns.
-- [ ] part `heading`: The group name.
-- [ ] part `identifier`: The standard site identifier.
-- [ ] part `legal`: The legal line.
-- [ ] part `link`: One link.
-- [ ] part `links`: The area on the subtle surface that holds the columns.
-- [ ] part `list`: The list of links of a group.
+- [x] part `base`: The footer element.
+- [x] part `column`: One group: a navigation with a heading and a list of links.
+- [x] part `columns`: The grid of columns.
+- [x] part `heading`: The group name.
+- [x] part `identifier`: The standard site identifier.
+- [x] part `legal`: The legal line.
+- [x] part `link`: One link.
+- [x] part `links`: The area on the subtle surface that holds the columns.
+- [x] part `list`: The list of links of a group.
 
 ### `bx-page-footer-block`: for every reader
 
@@ -48,4 +48,4 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] the classes of its parts: `__column`, `__columns`, `__heading`, `__legal`, `__link`, `__links`, `__list`
+- [x] the classes of its parts: `__column`, `__columns`, `__heading`, `__legal`, `__link`, `__links`, `__list`

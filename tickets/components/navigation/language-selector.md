@@ -19,8 +19,8 @@ in the commit.
 
 ### `bx-language-selector`: settings
 
-- [ ] `compact` (`boolean`, default `false`): what it changes; the attribute `compact`, which the component writes back
-- [ ] `label` (`string`, default `'Language'`): what it changes; the attribute `label`
+- [x] `compact` (`boolean`, default `false`): what it changes; the attribute `compact`, which the component writes back
+- [x] `label` (`string`, default `'Language'`): what it changes; the attribute `label`
 - [ ] `languages` (`Language[]`, default `structuredClone(DEFAULTS.languages)`): what it changes
 - [ ] `storageKey` (`string`, default `''`): what it changes; the attribute `storage-key`
 - [ ] `value` (`string`, default `''`): what it changes; the attribute `value`, which the component writes back
@@ -31,9 +31,9 @@ in the commit.
 
 ### `bx-language-selector`: parts
 
-- [ ] part `icon`: The chevron.
-- [ ] part `label`: The "Language" label.
-- [ ] part `select`: The native select.
+- [x] part `icon`: The chevron.
+- [x] part `label`: The "Language" label.
+- [x] part `select`: The native select.
 
 ### `bx-language-selector`: for every reader
 
@@ -42,4 +42,4 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] the classes of its parts: `__label`
+- [x] the classes of its parts: `__label`

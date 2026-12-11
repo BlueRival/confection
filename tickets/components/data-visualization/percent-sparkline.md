@@ -22,13 +22,13 @@ in the commit.
 - [ ] `area` (`boolean`, default `false`): what it changes; the attribute `area`
 - [ ] `color` (`number`, default `1`): what it changes; the attribute `color`
 - [ ] `data` (`SparkValue[]`, default `[]`): what it changes
-- [ ] `decorative` (`boolean`, default `false`): what it changes; the attribute `decorative`
-- [ ] `format` (`string`, default `'percent'`): what it changes; the attribute `format`
-- [ ] `label` (`string`, default `''`): what it changes; the attribute `label`
+- [x] `decorative` (`boolean`, default `false`): what it changes; the attribute `decorative`
+- [x] `format` (`string`, default `'percent'`): what it changes; the attribute `format`
+- [x] `label` (`string`, default `''`): what it changes; the attribute `label`
 - [ ] `size` (`string`, default `'md'`): what it changes; the attribute `size`, which the component writes back
-- [ ] `skeletonActive` (`boolean`, default `false`): what it changes; the attribute `skeleton-active`, which the component writes back
-- [ ] `target` (`number | undefined`): what it changes; the attribute `target`
-- [ ] `unit` (`string`, default `''`): what it changes; the attribute `unit`
+- [x] `skeletonActive` (`boolean`, default `false`): what it changes; the attribute `skeleton-active`, which the component writes back
+- [x] `target` (`number | undefined`): what it changes; the attribute `target`
+- [x] `unit` (`string`, default `''`): what it changes; the attribute `unit`
 
 ### `bx-percent-sparkline`: methods
 
@@ -36,7 +36,7 @@ in the commit.
 
 ### `bx-percent-sparkline`: parts
 
-- [ ] part `svg`: The drawing.
+- [x] part `svg`: The drawing.
 
 ### `bx-percent-sparkline`: for every reader
 

@@ -19,21 +19,21 @@ in the commit.
 
 ### `bx-block-quote`: settings
 
-- [ ] `detail` (`string`, default `''`): what it changes; the attribute `detail`
-- [ ] `name` (`string`, default `''`): what it changes; the attribute `name`
-- [ ] `sourceLabel` (`string`, default `''`): what it changes; the attribute `source-label`
+- [x] `detail` (`string`, default `''`): what it changes; the attribute `detail`
+- [x] `name` (`string`, default `''`): what it changes; the attribute `name`
+- [x] `sourceLabel` (`string`, default `''`): what it changes; the attribute `source-label`
 
 ### `bx-block-quote`: slots
 
-- [ ] the default slot: The quoted passage, exactly as the source wrote it. Use one `p` element for each paragraph.
+- [x] the default slot: The quoted passage, exactly as the source wrote it. Use one `p` element for each paragraph.
 
 ### `bx-block-quote`: parts
 
-- [ ] part `base`: The figure that holds the quote and its attribution.
-- [ ] part `cite`: The name of the person or document quoted.
-- [ ] part `detail`: The detail and the source label, each after a thin rule.
-- [ ] part `quote`: The blockquote element.
-- [ ] part `source`: The attribution line.
+- [x] part `base`: The figure that holds the quote and its attribution.
+- [x] part `cite`: The name of the person or document quoted.
+- [x] part `detail`: The detail and the source label, each after a thin rule.
+- [x] part `quote`: The blockquote element.
+- [x] part `source`: The attribution line.
 
 ### `bx-block-quote`: for every reader
 
@@ -42,4 +42,4 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] the classes of its parts: `__cite`, `__detail`, `__source`, `__text`
+- [x] the classes of its parts: `__cite`, `__detail`, `__source`, `__text`

@@ -19,7 +19,7 @@ in the commit.
 
 ### `bx-breadcrumb`: settings
 
-- [ ] `label` (`string`, default `'Breadcrumb'`): what it changes; the attribute `label`
+- [x] `label` (`string`, default `'Breadcrumb'`): what it changes; the attribute `label`
 - [ ] `trail` (`BreadcrumbLevel[]`, default `[]`): what it changes
 
 ### `bx-breadcrumb`: slots
@@ -28,12 +28,12 @@ in the commit.
 
 ### `bx-breadcrumb`: parts
 
-- [ ] part `back`: The link to the parent page, shown in a narrow container.
-- [ ] part `base`: The `nav` element, and the container that the narrow range responds to.
-- [ ] part `current`: The last item, the current page.
-- [ ] part `item`: One level of the trail.
-- [ ] part `link`: The link to a parent level.
-- [ ] part `list`: The ordered list of the trail, shown in the default range and wider.
+- [x] part `back`: The link to the parent page, shown in a narrow container.
+- [x] part `base`: The `nav` element, and the container that the narrow range responds to.
+- [x] part `current`: The last item, the current page.
+- [x] part `item`: One level of the trail.
+- [x] part `link`: The link to a parent level.
+- [x] part `list`: The ordered list of the trail, shown in the default range and wider.
 
 ### `bx-breadcrumb`: for every reader
 
@@ -55,4 +55,4 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] the classes of its parts: `__back`, `__current`, `__icon`, `__item`, `__link`, `__list`
+- [x] the classes of its parts: `__back`, `__current`, `__icon`, `__item`, `__link`, `__list`

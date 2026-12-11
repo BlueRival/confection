@@ -18,5 +18,5 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] modifier `.bx-table-caption--end`
-- [ ] the classes of its parts: `__note`, `__title`
+- [x] modifier `.bx-table-caption--end`
+- [x] the classes of its parts: `__note`, `__title`

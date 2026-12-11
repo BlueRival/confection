@@ -19,20 +19,20 @@ in the commit.
 
 ### `bx-previous-and-next-pager`: settings
 
-- [ ] `label` (`string`, default `'Previous and next pages'`): what it changes; the attribute `label`
-- [ ] `next` (`string`, default `''`): what it changes; the attribute `next`
-- [ ] `nextHref` (`string`, default `'#'`): what it changes; the attribute `next-href`
-- [ ] `previous` (`string`, default `''`): what it changes; the attribute `previous`
-- [ ] `previousHref` (`string`, default `'#'`): what it changes; the attribute `previous-href`
+- [x] `label` (`string`, default `'Previous and next pages'`): what it changes; the attribute `label`
+- [x] `next` (`string`, default `''`): what it changes; the attribute `next`
+- [x] `nextHref` (`string`, default `'#'`): what it changes; the attribute `next-href`
+- [x] `previous` (`string`, default `''`): what it changes; the attribute `previous`
+- [x] `previousHref` (`string`, default `'#'`): what it changes; the attribute `previous-href`
 
 ### `bx-previous-and-next-pager`: parts
 
-- [ ] part `base`: The `nav` element, and the container that the narrow range responds to.
-- [ ] part `direction`: The word "Previous" or "Next" with its arrow.
-- [ ] part `link`: A link to the previous or the next page.
-- [ ] part `next`: The next link. It also has the part `link`.
-- [ ] part `previous`: The previous link. It also has the part `link`.
-- [ ] part `title`: The title of the target page.
+- [x] part `base`: The `nav` element, and the container that the narrow range responds to.
+- [x] part `direction`: The word "Previous" or "Next" with its arrow.
+- [x] part `link`: A link to the previous or the next page.
+- [x] part `next`: The next link. It also has the part `link`.
+- [x] part `previous`: The previous link. It also has the part `link`.
+- [x] part `title`: The title of the target page.
 
 ### `bx-previous-and-next-pager`: for every reader
 
@@ -41,6 +41,6 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] modifier `.bx-previous-and-next-pager__link--next`
-- [ ] modifier `.bx-previous-and-next-pager__link--previous`
-- [ ] the classes of its parts: `__direction`, `__icon`, `__link`, `__link--next`, `__link--previous`, `__title`
+- [x] modifier `.bx-previous-and-next-pager__link--next`
+- [x] modifier `.bx-previous-and-next-pager__link--previous`
+- [x] the classes of its parts: `__direction`, `__icon`, `__link`, `__link--next`, `__link--previous`, `__title`

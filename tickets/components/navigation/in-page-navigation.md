@@ -19,10 +19,10 @@ in the commit.
 
 ### `bx-in-page-navigation`: settings
 
-- [ ] `current` (`string`, default `''`): what it changes; the attribute `current`, which the component writes back
-- [ ] `heading` (`string`, default `'On this page'`): what it changes; the attribute `heading`
+- [x] `current` (`string`, default `''`): what it changes; the attribute `current`, which the component writes back
+- [x] `heading` (`string`, default `'On this page'`): what it changes; the attribute `heading`
 - [ ] `items` (`InPageItem[]`, default `[]`): what it changes
-- [ ] `label` (`string`, default `''`): what it changes; the attribute `label`
+- [x] `label` (`string`, default `''`): what it changes; the attribute `label`
 - [ ] `sticky` (`boolean`, default `false`): what it changes; the attribute `sticky`, which the component writes back
 
 ### `bx-in-page-navigation`: events
@@ -31,11 +31,11 @@ in the commit.
 
 ### `bx-in-page-navigation`: parts
 
-- [ ] part `heading`: The "On this page" heading.
-- [ ] part `item`: One list item.
-- [ ] part `link`: One link. The current one has aria-current="location".
-- [ ] part `list`: The list of links.
-- [ ] part `nav`: The nav element.
+- [x] part `heading`: The "On this page" heading.
+- [x] part `item`: One list item.
+- [x] part `link`: One link. The current one has aria-current="location".
+- [x] part `list`: The list of links.
+- [x] part `nav`: The nav element.
 
 ### `bx-in-page-navigation`: for every reader
 
@@ -45,6 +45,6 @@ in the commit.
 ### Stylesheet
 
 - [ ] modifier `.bx-in-page-navigation--sticky`
-- [ ] modifier `.bx-in-page-navigation__item--nested`
+- [x] modifier `.bx-in-page-navigation__item--nested`
 - [ ] the classes of its parts: `__aside`, `__content`, `__heading`, `__item`, `__item--nested`, `__layout`, `__link`, `__list`
 - [ ] the states it styles by attribute: `aria-current`

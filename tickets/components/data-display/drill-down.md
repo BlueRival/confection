@@ -19,15 +19,15 @@ in the commit.
 
 ### `bx-drill-down`: settings
 
-- [ ] `eyebrow` (`string`, default `''`): what it changes; the attribute `eyebrow`
-- [ ] `filter` (`string`, default `''`): what it changes; the attribute `filter`, which the component writes back
+- [x] `eyebrow` (`string`, default `''`): what it changes; the attribute `eyebrow`
+- [x] `filter` (`string`, default `''`): what it changes; the attribute `filter`, which the component writes back
 - [ ] `filterLabel` (`string`, default `'Filter'`): what it changes; the attribute `filter-label`
 - [ ] `filters` (`DrillFilter[]`, default `[]`): what it changes
-- [ ] `fixedFilter` (`boolean`, default `false`): what it changes; the attribute `fixed-filter`, which the component writes back
-- [ ] `heading` (`string`, default `''`): what it changes; the attribute `heading`
-- [ ] `headingLevel` (`number`, default `1`): what it changes; the attribute `heading-level`, which the component writes back
+- [x] `fixedFilter` (`boolean`, default `false`): what it changes; the attribute `fixed-filter`, which the component writes back
+- [x] `heading` (`string`, default `''`): what it changes; the attribute `heading`
+- [x] `headingLevel` (`number`, default `1`): what it changes; the attribute `heading-level`, which the component writes back
 - [ ] `level` (`string`, default `''`): what it changes; the attribute `level`, which the component writes back
-- [ ] `period` (`string`, default `''`): what it changes; the attribute `period`
+- [x] `period` (`string`, default `''`): what it changes; the attribute `period`
 - [ ] `trail` (`DrillLevel[]`, default `[]`): what it changes
 
 ### `bx-drill-down`: events
@@ -38,17 +38,17 @@ in the commit.
 
 ### `bx-drill-down`: slots
 
-- [ ] the default slot: The figures of the level: stat blocks, a table, or a list.
+- [x] the default slot: The figures of the level: stat blocks, a table, or a list.
 
 ### `bx-drill-down`: parts
 
-- [ ] part `breadcrumb`: The breadcrumb of the levels. Drawn below the first level.
-- [ ] part `context`: The line that states the carried period and filter, and holds the filter.
-- [ ] part `eyebrow`: The category line above the title.
-- [ ] part `figures`: The region that holds the figures.
-- [ ] part `filter`: The filter control.
-- [ ] part `header`: The eyebrow and the title.
-- [ ] part `title`: The title of the level. It takes focus when a level opens.
+- [x] part `breadcrumb`: The breadcrumb of the levels. Drawn below the first level.
+- [x] part `context`: The line that states the carried period and filter, and holds the filter.
+- [x] part `eyebrow`: The category line above the title.
+- [x] part `figures`: The region that holds the figures.
+- [x] part `filter`: The filter control.
+- [x] part `header`: The eyebrow and the title.
+- [x] part `title`: The title of the level. It takes focus when a level opens.
 
 ### `bx-drill-down`: for every reader
 

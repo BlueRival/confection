@@ -18,6 +18,6 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] modifier `.bx-table-of-contents__entry--level-1`
-- [ ] modifier `.bx-table-of-contents__entry--level-2`
-- [ ] the classes of its parts: `__entry`, `__entry--level-1`, `__entry--level-2`, `__heading`, `__leader`, `__link`, `__list`, `__page`, `__title`
+- [x] modifier `.bx-table-of-contents__entry--level-1`
+- [x] modifier `.bx-table-of-contents__entry--level-2`
+- [x] the classes of its parts: `__entry`, `__entry--level-1`, `__entry--level-2`, `__heading`, `__leader`, `__link`, `__list`, `__page`, `__title`

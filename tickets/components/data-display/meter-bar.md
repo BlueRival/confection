@@ -19,22 +19,22 @@ in the commit.
 
 ### `bx-meter-bar`: settings
 
-- [ ] `label` (`string`, default `''`): what it changes; the attribute `label`
-- [ ] `percent` (`number`, default `0`): what it changes; the attribute `percent`
+- [x] `label` (`string`, default `''`): what it changes; the attribute `label`
+- [x] `percent` (`number`, default `0`): what it changes; the attribute `percent`
 - [ ] `size` (`string`, default `'medium'`): what it changes; the attribute `size`, which the component writes back
 - [ ] `state` (`string`, default `'normal'`): what it changes; the attribute `state`, which the component writes back
 - [ ] `status` (`string`, default `''`): what it changes; the attribute `status`
-- [ ] `value` (`string`, default `''`): what it changes; the attribute `value`
+- [x] `value` (`string`, default `''`): what it changes; the attribute `value`
 
 ### `bx-meter-bar`: parts
 
-- [ ] part `base`: The meter.
-- [ ] part `fill`: The used part.
-- [ ] part `header`: The row that holds the label and the value.
-- [ ] part `label`: What is measured.
-- [ ] part `status`: The line that names the state. Drawn for a warning or an error.
-- [ ] part `track`: The full limit.
-- [ ] part `value`: The figures in words.
+- [x] part `base`: The meter.
+- [x] part `fill`: The used part.
+- [x] part `header`: The row that holds the label and the value.
+- [x] part `label`: What is measured.
+- [x] part `status`: The line that names the state. Drawn for a warning or an error.
+- [x] part `track`: The full limit.
+- [x] part `value`: The figures in words.
 
 ### `bx-meter-bar`: for every reader
 
@@ -43,7 +43,7 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] modifier `.bx-meter-bar--error`
-- [ ] modifier `.bx-meter-bar--sm`
-- [ ] modifier `.bx-meter-bar--warning`
-- [ ] the classes of its parts: `__fill`, `__header`, `__label`, `__status`, `__track`, `__value`
+- [x] modifier `.bx-meter-bar--error`
+- [x] modifier `.bx-meter-bar--sm`
+- [x] modifier `.bx-meter-bar--warning`
+- [x] the classes of its parts: `__fill`, `__header`, `__label`, `__status`, `__track`, `__value`

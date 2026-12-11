@@ -19,26 +19,26 @@ in the commit.
 
 ### `bx-date-range-picker`: settings
 
-- [ ] `disabled` (`boolean`, default `false`): what it changes; the attribute `disabled`, which the component writes back
-- [ ] `end` (`string`, default `''`): what it changes; the attribute `end`, which the component writes back
-- [ ] `endLabel` (`string`, default `'End date'`): what it changes; the attribute `end-label`
+- [x] `disabled` (`boolean`, default `false`): what it changes; the attribute `disabled`, which the component writes back
+- [x] `end` (`string`, default `''`): what it changes; the attribute `end`, which the component writes back
+- [x] `endLabel` (`string`, default `'End date'`): what it changes; the attribute `end-label`
 - [ ] `endName` (`string`, default `''`): what it changes; the attribute `end-name`
-- [ ] `error` (`string`, default `''`): what it changes; the attribute `error`, which the component writes back
-- [ ] `example` (`string`, default `'07/01/2026'`): what it changes; the attribute `example`
-- [ ] `hideLabel` (`boolean`, default `false`): what it changes; the attribute `hide-label`
-- [ ] `hint` (`string`, default `''`): what it changes; the attribute `hint`
+- [x] `error` (`string`, default `''`): what it changes; the attribute `error`, which the component writes back
+- [x] `example` (`string`, default `'07/01/2026'`): what it changes; the attribute `example`
+- [x] `hideLabel` (`boolean`, default `false`): what it changes; the attribute `hide-label`
+- [x] `hint` (`string`, default `''`): what it changes; the attribute `hint`
 - [ ] `isDateDisabled` (`((iso: string) => boolean) | null`, default `null`): what it changes
-- [ ] `label` (`string`, default `''`): what it changes; the attribute `label`
+- [x] `label` (`string`, default `''`): what it changes; the attribute `label`
 - [ ] `max` (`string`, default `''`): what it changes; the attribute `max`
 - [ ] `maxDays` (`number`, default `0`): what it changes; the attribute `max-days`
 - [ ] `maxMessage` (`string`, default `''`): what it changes; the attribute `max-message`
 - [ ] `min` (`string`, default `''`): what it changes; the attribute `min`
 - [ ] `name` (`string`, default `''`): what it changes; the attribute `name`, which the component writes back
-- [ ] `open` (`boolean`, default `false`): what it changes; the attribute `open`, which the component writes back
-- [ ] `optional` (`boolean`, default `false`): what it changes; the attribute `optional`, which the component writes back
-- [ ] `required` (`boolean`, default `false`): what it changes; the attribute `required`, which the component writes back
-- [ ] `start` (`string`, default `''`): what it changes; the attribute `start`, which the component writes back
-- [ ] `startLabel` (`string`, default `'Start date'`): what it changes; the attribute `start-label`
+- [x] `open` (`boolean`, default `false`): what it changes; the attribute `open`, which the component writes back
+- [x] `optional` (`boolean`, default `false`): what it changes; the attribute `optional`, which the component writes back
+- [x] `required` (`boolean`, default `false`): what it changes; the attribute `required`, which the component writes back
+- [x] `start` (`string`, default `''`): what it changes; the attribute `start`, which the component writes back
+- [x] `startLabel` (`string`, default `'Start date'`): what it changes; the attribute `start-label`
 - [ ] `startName` (`string`, default `''`): what it changes; the attribute `start-name`
 - [ ] `timeZone` (`string`, default `''`): what it changes; the attribute `time-zone`
 - [ ] `today` (`string`, default `''`): what it changes; the attribute `today`
@@ -53,15 +53,15 @@ in the commit.
 
 ### `bx-date-range-picker`: parts
 
-- [ ] part `button`: A button that opens the calendar.
-- [ ] part `calendar`: The calendar.
-- [ ] part `end`: The End field with its label and error.
-- [ ] part `fields`: The row of the Start and End fields.
-- [ ] part `group`: The fieldset.
-- [ ] part `input`: A native text input.
+- [x] part `button`: A button that opens the calendar.
+- [x] part `calendar`: The calendar.
+- [x] part `end`: The End field with its label and error.
+- [x] part `fields`: The row of the Start and End fields.
+- [x] part `group`: The fieldset.
+- [x] part `input`: A native text input.
 - [ ] part `legend`: The legend, from the `label` property.
-- [ ] part `popup`: The popup that holds the calendar.
-- [ ] part `start`: The Start field with its label and error.
+- [x] part `popup`: The popup that holds the calendar.
+- [x] part `start`: The Start field with its label and error.
 
 ### `bx-date-range-picker`: for every reader
 
@@ -70,4 +70,4 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] the classes of its parts: `__body`, `__fields`, `__item`, `__status`, `__wrap`
+- [x] the classes of its parts: `__body`, `__fields`, `__item`, `__status`, `__wrap`

@@ -18,5 +18,5 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] modifier `.bx-email-header-band__account--end`
-- [ ] the classes of its parts: `__account`, `__account--end`, `__logo`, `__logo-image`
+- [x] modifier `.bx-email-header-band__account--end`
+- [x] the classes of its parts: `__account`, `__account--end`, `__logo`, `__logo-image`

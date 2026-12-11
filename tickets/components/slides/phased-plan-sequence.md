@@ -18,10 +18,10 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] modifier `.bx-phased-plan-sequence__outline--new`
-- [ ] modifier `.bx-phased-plan-sequence__outline--retired`
-- [ ] modifier `.bx-phased-plan-sequence__part--later`
-- [ ] modifier `.bx-phased-plan-sequence__part--top`
-- [ ] modifier `.bx-phased-plan-sequence__swatch--new`
-- [ ] modifier `.bx-phased-plan-sequence__swatch--retired`
-- [ ] the classes of its parts: `__legend`, `__legend-item`, `__outline`, `__outline--new`, `__outline--retired`, `__part--later`, `__part--top`, `__stack`, `__swatch`, `__swatch--new`, `__swatch--retired`, `__tag`
+- [x] modifier `.bx-phased-plan-sequence__outline--new`
+- [x] modifier `.bx-phased-plan-sequence__outline--retired`
+- [x] modifier `.bx-phased-plan-sequence__part--later`
+- [x] modifier `.bx-phased-plan-sequence__part--top`
+- [x] modifier `.bx-phased-plan-sequence__swatch--new`
+- [x] modifier `.bx-phased-plan-sequence__swatch--retired`
+- [x] the classes of its parts: `__legend`, `__legend-item`, `__outline`, `__outline--new`, `__outline--retired`, `__part--later`, `__part--top`, `__stack`, `__swatch`, `__swatch--new`, `__swatch--retired`, `__tag`

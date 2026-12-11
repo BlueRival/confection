@@ -19,22 +19,22 @@ in the commit.
 
 ### `bx-detail-panel`: settings
 
-- [ ] `heading` (`string`, default `''`): what it changes; the attribute `heading`
-- [ ] `headingLevel` (`number`, default `2`): what it changes; the attribute `heading-level`, which the component writes back
+- [x] `heading` (`string`, default `''`): what it changes; the attribute `heading`
+- [x] `headingLevel` (`number`, default `2`): what it changes; the attribute `heading-level`, which the component writes back
 
 ### `bx-detail-panel`: slots
 
-- [ ] the default slot: The content of the section: a `bx-key-value-list`, a `bx-progress-bar`, a table, or text.
-- [ ] slot `link`: A link beside the title.
+- [x] the default slot: The content of the section: a `bx-key-value-list`, a `bx-progress-bar`, a table, or text.
+- [x] slot `link`: A link beside the title.
 
 ### `bx-detail-panel`: parts
 
-- [ ] part `activity`: The history, an ordered list.
-- [ ] part `base`: The panel.
-- [ ] part `header`: The row of the title and the link. It is drawn only when there is a link.
-- [ ] part `item`: One entry of the history.
-- [ ] part `time`: The time of an entry.
-- [ ] part `title`: The title, a heading.
+- [x] part `activity`: The history, an ordered list.
+- [x] part `base`: The panel.
+- [x] part `header`: The row of the title and the link. It is drawn only when there is a link.
+- [x] part `item`: One entry of the history.
+- [x] part `time`: The time of an entry.
+- [x] part `title`: The title, a heading.
 
 ### `bx-detail-panel`: for every reader
 

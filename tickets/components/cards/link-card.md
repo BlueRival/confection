@@ -19,28 +19,28 @@ in the commit.
 
 ### `bx-link-card`: settings
 
-- [ ] `cue` (`string`, default `''`): what it changes; the attribute `cue`
-- [ ] `external` (`boolean`, default `false`): what it changes; the attribute `external`, which the component writes back
-- [ ] `eyebrow` (`string`, default `''`): what it changes; the attribute `eyebrow`
-- [ ] `heading` (`string`, default `''`): what it changes; the attribute `heading`
-- [ ] `headingLevel` (`number`, default `3`): what it changes; the attribute `heading-level`, which the component writes back
-- [ ] `href` (`string`, default `''`): what it changes; the attribute `href`
-- [ ] `variant` (`string`, default `'outlined'`): what it changes; the attribute `variant`, which the component writes back
+- [x] `cue` (`string`, default `''`): what it changes; the attribute `cue`
+- [x] `external` (`boolean`, default `false`): what it changes; the attribute `external`, which the component writes back
+- [x] `eyebrow` (`string`, default `''`): what it changes; the attribute `eyebrow`
+- [x] `heading` (`string`, default `''`): what it changes; the attribute `heading`
+- [x] `headingLevel` (`number`, default `3`): what it changes; the attribute `heading-level`, which the component writes back
+- [x] `href` (`string`, default `''`): what it changes; the attribute `href`
+- [x] `variant` (`string`, default `'outlined'`): what it changes; the attribute `variant`, which the component writes back
 
 ### `bx-link-card`: slots
 
-- [ ] the default slot: The body: 1 to 2 sentences.
+- [x] the default slot: The body: 1 to 2 sentences.
 
 ### `bx-link-card`: parts
 
-- [ ] part `base`: The card surface.
-- [ ] part `body`: The body region.
-- [ ] part `cue`: The text and arrow at the bottom, hidden from assistive technology.
-- [ ] part `eyebrow`: The category line above the heading.
-- [ ] part `header`: The region that holds the eyebrow and the heading.
-- [ ] part `icon`: The arrow icon of the cue, and the external-site icon of an external link.
-- [ ] part `link`: The link. It covers the whole card.
-- [ ] part `title`: The heading element that holds the link.
+- [x] part `base`: The card surface.
+- [x] part `body`: The body region.
+- [x] part `cue`: The text and arrow at the bottom, hidden from assistive technology.
+- [x] part `eyebrow`: The category line above the heading.
+- [x] part `header`: The region that holds the eyebrow and the heading.
+- [x] part `icon`: The arrow icon of the cue, and the external-site icon of an external link.
+- [x] part `link`: The link. It covers the whole card.
+- [x] part `title`: The heading element that holds the link.
 
 ### `bx-link-card`: for every reader
 
@@ -49,4 +49,4 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] the classes of its parts: `__cue`, `__icon`, `__link`, `__new-tab-icon`
+- [x] the classes of its parts: `__cue`, `__icon`, `__link`, `__new-tab-icon`

@@ -19,19 +19,19 @@ in the commit.
 
 ### `bx-diverging-bar-chart`: settings
 
-- [ ] `categoryLabel` (`string`, default `'Category'`): what it changes; the attribute `category-label`
+- [x] `categoryLabel` (`string`, default `'Category'`): what it changes; the attribute `category-label`
 - [ ] `data` (`ChartRow[]`, default `[]`): what it changes
-- [ ] `format` (`string`, default `'percent'`): what it changes; the attribute `format`
-- [ ] `hideTable` (`boolean`, default `false`): what it changes; the attribute `hide-table`
-- [ ] `label` (`string`, default `''`): what it changes; the attribute `label`
-- [ ] `negativeLabel` (`string`, default `'Decrease'`): what it changes; the attribute `negative-label`
-- [ ] `positiveLabel` (`string`, default `'Increase'`): what it changes; the attribute `positive-label`
+- [x] `format` (`string`, default `'percent'`): what it changes; the attribute `format`
+- [x] `hideTable` (`boolean`, default `false`): what it changes; the attribute `hide-table`
+- [x] `label` (`string`, default `''`): what it changes; the attribute `label`
+- [x] `negativeLabel` (`string`, default `'Decrease'`): what it changes; the attribute `negative-label`
+- [x] `positiveLabel` (`string`, default `'Increase'`): what it changes; the attribute `positive-label`
 - [ ] `size` (`string`, default `'md'`): what it changes; the attribute `size`, which the component writes back
-- [ ] `skeletonActive` (`boolean`, default `false`): what it changes; the attribute `skeleton-active`, which the component writes back
+- [x] `skeletonActive` (`boolean`, default `false`): what it changes; the attribute `skeleton-active`, which the component writes back
 - [ ] `sort` (`string`, default `'value'`): what it changes; the attribute `sort`
-- [ ] `summary` (`string`, default `''`): what it changes; the attribute `summary`
-- [ ] `unit` (`string`, default `''`): what it changes; the attribute `unit`
-- [ ] `valueLabel` (`string`, default `'Change'`): what it changes; the attribute `value-label`
+- [x] `summary` (`string`, default `''`): what it changes; the attribute `summary`
+- [x] `unit` (`string`, default `''`): what it changes; the attribute `unit`
+- [x] `valueLabel` (`string`, default `'Change'`): what it changes; the attribute `value-label`
 
 ### `bx-diverging-bar-chart`: events
 
@@ -43,10 +43,10 @@ in the commit.
 
 ### `bx-diverging-bar-chart`: parts
 
-- [ ] part `figure`: The figure that holds the legend, the plot, the summary, and the data table.
-- [ ] part `legend`: The key to increase and decrease.
-- [ ] part `plot`: The focusable plot area.
-- [ ] part `table`: The data table disclosure.
+- [x] part `figure`: The figure that holds the legend, the plot, the summary, and the data table.
+- [x] part `legend`: The key to increase and decrease.
+- [x] part `plot`: The focusable plot area.
+- [x] part `table`: The data table disclosure.
 - [ ] part `tooltip`: The tooltip.
 
 ### `bx-diverging-bar-chart`: for every reader
@@ -59,6 +59,6 @@ in the commit.
 - [ ] modifier `.bx-diverging-bar-chart__bar--active`
 - [ ] modifier `.bx-diverging-bar-chart__bar--negative`
 - [ ] modifier `.bx-diverging-bar-chart__bar--positive`
-- [ ] modifier `.bx-diverging-bar-chart__key--negative`
-- [ ] modifier `.bx-diverging-bar-chart__key--positive`
+- [x] modifier `.bx-diverging-bar-chart__key--negative`
+- [x] modifier `.bx-diverging-bar-chart__key--positive`
 - [ ] the classes of its parts: `__bar`, `__bar--active`, `__bar--negative`, `__bar--positive`, `__key--negative`, `__key--positive`

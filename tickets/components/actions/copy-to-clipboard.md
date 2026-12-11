@@ -19,16 +19,16 @@ in the commit.
 
 ### `bx-copy-to-clipboard`: settings
 
-- [ ] `disabled` (`boolean`, default `false`): what it changes; the attribute `disabled`, which the component writes back
+- [x] `disabled` (`boolean`, default `false`): what it changes; the attribute `disabled`, which the component writes back
 - [ ] `duration` (`number`, default `2000`): what it changes; the attribute `duration`
-- [ ] `iconOnly` (`boolean`, default `false`): what it changes; the attribute `icon-only`, which the component writes back
-- [ ] `inline` (`boolean`, default `false`): what it changes; the attribute `inline`, which the component writes back
-- [ ] `label` (`string`, default `'Copy'`): what it changes; the attribute `label`
+- [x] `iconOnly` (`boolean`, default `false`): what it changes; the attribute `icon-only`, which the component writes back
+- [x] `inline` (`boolean`, default `false`): what it changes; the attribute `inline`, which the component writes back
+- [x] `label` (`string`, default `'Copy'`): what it changes; the attribute `label`
 - [ ] `size` (`string`, default `'md'`): what it changes; the attribute `size`, which the component writes back
 - [ ] `state` (`string`, default `'idle'`): what it changes; the attribute `state`, which the component writes back
 - [ ] `target` (`string`, default `''`): what it changes; the attribute `target`
 - [ ] `value` (`string`, default `''`): what it changes; the attribute `value`
-- [ ] `variant` (`string`, default `'secondary'`): what it changes; the attribute `variant`, which the component writes back
+- [x] `variant` (`string`, default `'secondary'`): what it changes; the attribute `variant`, which the component writes back
 
 ### `bx-copy-to-clipboard`: events
 
@@ -41,13 +41,13 @@ in the commit.
 
 ### `bx-copy-to-clipboard`: slots
 
-- [ ] the default slot: The text to copy when `value` and `target` are not set. In the `inline` form, the text shown beside the button, which can differ from `value`.
+- [x] the default slot: The text to copy when `value` and `target` are not set. In the `inline` form, the text shown beside the button, which can differ from `value`.
 
 ### `bx-copy-to-clipboard`: parts
 
-- [ ] part `button`: The native button.
-- [ ] part `container`: The wrapper around the value and the button.
-- [ ] part `value`: The text beside the button, in the `inline` form.
+- [x] part `button`: The native button.
+- [x] part `container`: The wrapper around the value and the button.
+- [x] part `value`: The text beside the button, in the `inline` form.
 
 ### `bx-copy-to-clipboard`: for every reader
 
@@ -56,9 +56,9 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] modifier `.bx-copy-to-clipboard--inline`
+- [x] modifier `.bx-copy-to-clipboard--inline`
 - [ ] modifier `.bx-copy-to-clipboard--lg`
-- [ ] modifier `.bx-copy-to-clipboard--sm`
-- [ ] modifier `.bx-copy-to-clipboard__button--copied`
+- [x] modifier `.bx-copy-to-clipboard--sm`
+- [x] modifier `.bx-copy-to-clipboard__button--copied`
 - [ ] modifier `.bx-copy-to-clipboard__button--failed`
 - [ ] the classes of its parts: `__button`, `__button--copied`, `__button--failed`, `__value`

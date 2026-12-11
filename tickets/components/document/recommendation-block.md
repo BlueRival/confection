@@ -18,6 +18,6 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] modifier `.bx-recommendation-block--list`
-- [ ] modifier `.bx-recommendation-block--single`
-- [ ] the classes of its parts: `__action`, `__eyebrow`, `__fact`, `__facts`, `__label`, `__list`, `__reason`, `__reference`, `__value`
+- [x] modifier `.bx-recommendation-block--list`
+- [x] modifier `.bx-recommendation-block--single`
+- [x] the classes of its parts: `__action`, `__eyebrow`, `__fact`, `__facts`, `__label`, `__list`, `__reason`, `__reference`, `__value`

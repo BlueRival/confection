@@ -18,4 +18,4 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] the classes of its parts: `__callout`, `__conclusion`, `__decision`, `__figures`, `__heading`, `__meta`, `__point`, `__points`
+- [x] the classes of its parts: `__callout`, `__conclusion`, `__decision`, `__figures`, `__heading`, `__meta`, `__point`, `__points`

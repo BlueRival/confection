@@ -19,17 +19,17 @@ in the commit.
 
 ### `bx-avatar`: settings
 
-- [ ] `color` (`string`, default `''`): what it changes; the attribute `color`, which the component writes back
-- [ ] `decorative` (`boolean`, default `false`): what it changes; the attribute `decorative`, which the component writes back
-- [ ] `name` (`string`, default `''`): what it changes; the attribute `name`
-- [ ] `neutral` (`boolean`, default `false`): what it changes; the attribute `neutral`, which the component writes back
+- [x] `color` (`string`, default `''`): what it changes; the attribute `color`, which the component writes back
+- [x] `decorative` (`boolean`, default `false`): what it changes; the attribute `decorative`, which the component writes back
+- [x] `name` (`string`, default `''`): what it changes; the attribute `name`
+- [x] `neutral` (`boolean`, default `false`): what it changes; the attribute `neutral`, which the component writes back
 - [ ] `size` (`string`, default `'md'`): what it changes; the attribute `size`, which the component writes back
 
 ### `bx-avatar`: parts
 
-- [ ] part `base`: The circle.
-- [ ] part `icon`: The person icon of the `neutral` avatar.
-- [ ] part `initials`: The initials.
+- [x] part `base`: The circle.
+- [x] part `icon`: The person icon of the `neutral` avatar.
+- [x] part `initials`: The initials.
 
 ### `bx-avatar`: for every reader
 
@@ -38,8 +38,8 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] modifier `.bx-avatar--lg`
-- [ ] modifier `.bx-avatar--neutral`
-- [ ] modifier `.bx-avatar--sm`
+- [x] modifier `.bx-avatar--lg`
+- [x] modifier `.bx-avatar--neutral`
+- [x] modifier `.bx-avatar--sm`
 - [ ] the classes of its parts: `__icon`, `__image`, `__initials`
 - [ ] the states it styles by attribute: `data-color`

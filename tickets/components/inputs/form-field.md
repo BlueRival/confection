@@ -19,24 +19,24 @@ in the commit.
 
 ### `bx-form-field`: settings
 
-- [ ] `error` (`string`, default `''`): what it changes; the attribute `error`, which the component writes back
-- [ ] `group` (`boolean`, default `false`): what it changes; the attribute `group`, which the component writes back
-- [ ] `hint` (`string`, default `''`): what it changes; the attribute `hint`
-- [ ] `label` (`string`, default `''`): what it changes; the attribute `label`
-- [ ] `optional` (`boolean`, default `false`): what it changes; the attribute `optional`, which the component writes back
+- [x] `error` (`string`, default `''`): what it changes; the attribute `error`, which the component writes back
+- [x] `group` (`boolean`, default `false`): what it changes; the attribute `group`, which the component writes back
+- [x] `hint` (`string`, default `''`): what it changes; the attribute `hint`
+- [x] `label` (`string`, default `''`): what it changes; the attribute `label`
+- [x] `optional` (`boolean`, default `false`): what it changes; the attribute `optional`, which the component writes back
 
 ### `bx-form-field`: slots
 
-- [ ] the default slot: The control: a native input, select, or textarea. With `group`, the set of controls.
+- [x] the default slot: The control: a native input, select, or textarea. With `group`, the set of controls.
 
 ### `bx-form-field`: parts
 
-- [ ] part `base`: The field.
-- [ ] part `control`: The wrapper of the controls of a group.
-- [ ] part `error`: The error message.
-- [ ] part `hint`: The help the user needs before answering.
-- [ ] part `label`: The label, or the question of a group.
-- [ ] part `optional`: The "(optional)" mark.
+- [x] part `base`: The field.
+- [x] part `control`: The wrapper of the controls of a group.
+- [x] part `error`: The error message.
+- [x] part `hint`: The help the user needs before answering.
+- [x] part `label`: The label, or the question of a group.
+- [x] part `optional`: The "(optional)" mark.
 
 ### `bx-form-field`: for every reader
 
@@ -45,5 +45,5 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] modifier `.bx-form-field--error`
-- [ ] the classes of its parts: `__control`, `__hint`, `__label`, `__optional`
+- [x] modifier `.bx-form-field--error`
+- [x] the classes of its parts: `__control`, `__hint`, `__label`, `__optional`

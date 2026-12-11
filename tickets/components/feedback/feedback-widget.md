@@ -22,7 +22,7 @@ in the commit.
 - [ ] `answer` (`string`, default `''`): what it changes; the attribute `answer`, which the component writes back
 - [ ] `commentOn` (`string`, default `'no'`): what it changes; the attribute `comment-on`
 - [ ] `maxlength` (`number`, default `500`): what it changes; the attribute `maxlength`
-- [ ] `question` (`string`, default `'Was this page helpful?'`): what it changes; the attribute `question`
+- [x] `question` (`string`, default `'Was this page helpful?'`): what it changes; the attribute `question`
 - [ ] `state` (`string`, default `'initial'`): what it changes; the attribute `state`, which the component writes back
 
 ### `bx-feedback-widget`: events
@@ -35,11 +35,11 @@ in the commit.
 
 ### `bx-feedback-widget`: parts
 
-- [ ] part `choice`: The Yes and No buttons.
-- [ ] part `comment`: The comment field.
-- [ ] part `container`: The widget box.
-- [ ] part `question`: The heading that names the group of buttons.
-- [ ] part `send`: The Send feedback button.
+- [x] part `choice`: The Yes and No buttons.
+- [x] part `comment`: The comment field.
+- [x] part `container`: The widget box.
+- [x] part `question`: The heading that names the group of buttons.
+- [x] part `send`: The Send feedback button.
 - [ ] part `thanks`: The thank-you message.
 
 ### `bx-feedback-widget`: for every reader

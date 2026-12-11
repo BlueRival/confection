@@ -19,16 +19,16 @@ in the commit.
 
 ### `bx-confidential-label`: settings
 
-- [ ] `block` (`boolean`, default `false`): what it changes; the attribute `block`, which the component writes back
+- [x] `block` (`boolean`, default `false`): what it changes; the attribute `block`, which the component writes back
 - [ ] `level` (`string`, default `'confidential'`): what it changes; the attribute `level`, which the component writes back
-- [ ] `note` (`string`, default `''`): what it changes; the attribute `note`
+- [x] `note` (`string`, default `''`): what it changes; the attribute `note`
 
 ### `bx-confidential-label`: parts
 
-- [ ] part `base`: The label.
-- [ ] part `icon`: The lock icon.
-- [ ] part `level`: The handling level in words.
-- [ ] part `note`: The handling instruction, when `note` is set.
+- [x] part `base`: The label.
+- [x] part `icon`: The lock icon.
+- [x] part `level`: The handling level in words.
+- [x] part `note`: The handling instruction, when `note` is set.
 
 ### `bx-confidential-label`: for every reader
 
@@ -37,6 +37,6 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] modifier `.bx-confidential-label--block`
-- [ ] modifier `.bx-confidential-label--restricted`
-- [ ] the classes of its parts: `__icon`, `__level`, `__note`
+- [x] modifier `.bx-confidential-label--block`
+- [x] modifier `.bx-confidential-label--restricted`
+- [x] the classes of its parts: `__icon`, `__level`, `__note`

@@ -18,5 +18,5 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] modifier `.bx-slide-footer--on-brand`
+- [x] modifier `.bx-slide-footer--on-brand`
 - [ ] the classes of its parts: `__logo`, `__name`, `__number`

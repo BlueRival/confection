@@ -19,7 +19,7 @@ in the commit.
 
 ### `bx-print-this-page`: settings
 
-- [ ] `label` (`string`, default `'Print this page'`): what it changes; the attribute `label`
+- [x] `label` (`string`, default `'Print this page'`): what it changes; the attribute `label`
 
 ### `bx-print-this-page`: events
 
@@ -27,9 +27,9 @@ in the commit.
 
 ### `bx-print-this-page`: parts
 
-- [ ] part `button`: The native button.
-- [ ] part `icon`: The icon.
-- [ ] part `label`: The label text.
+- [x] part `button`: The native button.
+- [x] part `icon`: The icon.
+- [x] part `label`: The label text.
 
 ### `bx-print-this-page`: for every reader
 
@@ -38,4 +38,4 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] the classes of its parts: `__icon`
+- [x] the classes of its parts: `__icon`

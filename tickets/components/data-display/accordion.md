@@ -20,18 +20,18 @@ in the commit.
 ### `bx-accordion`: settings
 
 - [ ] `headingLevel` (`number`, default `3`): what it changes; the attribute `heading-level`, which the component writes back
-- [ ] `showAll` (`boolean`, default `false`): what it changes; the attribute `show-all`, which the component writes back
+- [x] `showAll` (`boolean`, default `false`): what it changes; the attribute `show-all`, which the component writes back
 - [ ] `single` (`boolean`, default `false`): what it changes; the attribute `single`, which the component writes back
 
 ### `bx-accordion`: slots
 
-- [ ] the default slot: The `bx-accordion-item` children.
+- [x] the default slot: The `bx-accordion-item` children.
 
 ### `bx-accordion`: parts
 
-- [ ] part `base`: The list that holds the items.
-- [ ] part `controls`: The row that holds the show all control.
-- [ ] part `toggle-all`: The show all and hide all button.
+- [x] part `base`: The list that holds the items.
+- [x] part `controls`: The row that holds the show all control.
+- [x] part `toggle-all`: The show all and hide all button.
 
 ### `bx-accordion`: for every reader
 

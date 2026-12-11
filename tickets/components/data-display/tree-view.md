@@ -20,9 +20,9 @@ in the commit.
 ### `bx-tree-view`: settings
 
 - [ ] `expanded` (`string[]`, default `[...DEFAULTS.expanded]`): what it changes
-- [ ] `label` (`string`, default `'Hierarchy'`): what it changes; the attribute `label`
+- [x] `label` (`string`, default `'Hierarchy'`): what it changes; the attribute `label`
 - [ ] `nodes` (`TreeNode[]`, default `[...DEFAULTS.nodes]`): what it changes
-- [ ] `selected` (`string`, default `''`): what it changes; the attribute `selected`, which the component writes back
+- [x] `selected` (`string`, default `''`): what it changes; the attribute `selected`, which the component writes back
 
 ### `bx-tree-view`: events
 
@@ -31,13 +31,13 @@ in the commit.
 
 ### `bx-tree-view`: parts
 
-- [ ] part `detail`: The secondary text of a node.
-- [ ] part `group`: The list of children of a branch.
-- [ ] part `icon`: The icon of a node.
-- [ ] part `item`: One node row.
-- [ ] part `label`: The name of a node.
-- [ ] part `toggle`: The chevron of a branch.
-- [ ] part `tree`: The root list.
+- [x] part `detail`: The secondary text of a node.
+- [x] part `group`: The list of children of a branch.
+- [x] part `icon`: The icon of a node.
+- [x] part `item`: One node row.
+- [x] part `label`: The name of a node.
+- [x] part `toggle`: The chevron of a branch.
+- [x] part `tree`: The root list.
 
 ### `bx-tree-view`: for every reader
 
@@ -46,6 +46,6 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] modifier `.bx-tree-view__toggle--open`
-- [ ] the classes of its parts: `__detail`, `__group`, `__icon`, `__label`, `__node`, `__row`, `__text`, `__toggle`, `__toggle--open`, `__toggle-space`
+- [x] modifier `.bx-tree-view__toggle--open`
+- [x] the classes of its parts: `__detail`, `__group`, `__icon`, `__label`, `__node`, `__row`, `__text`, `__toggle`, `__toggle--open`, `__toggle-space`
 - [ ] the states it styles by attribute: `aria-level`, `aria-selected`

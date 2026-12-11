@@ -24,13 +24,13 @@ in the commit.
 - [ ] `emptyText` (`string`, default `''`): what it changes; the attribute `empty-text`
 - [ ] `format` (`string`, default `'number'`): what it changes; the attribute `format`
 - [ ] `from` (`string`, default `''`): what it changes; the attribute `from`
-- [ ] `hideTable` (`boolean`, default `false`): what it changes; the attribute `hide-table`
+- [x] `hideTable` (`boolean`, default `false`): what it changes; the attribute `hide-table`
 - [ ] `initiatives` (`RoadmapInitiative[]`, default `[]`): what it changes
-- [ ] `label` (`string`, default `''`): what it changes; the attribute `label`
+- [x] `label` (`string`, default `''`): what it changes; the attribute `label`
 - [ ] `lanes` (`RoadmapLane[]`, default `[]`): what it changes
 - [ ] `size` (`string`, default `'md'`): what it changes; the attribute `size`, which the component writes back
-- [ ] `skeletonActive` (`boolean`, default `false`): what it changes; the attribute `skeleton-active`, which the component writes back
-- [ ] `summary` (`string`, default `''`): what it changes; the attribute `summary`
+- [x] `skeletonActive` (`boolean`, default `false`): what it changes; the attribute `skeleton-active`, which the component writes back
+- [x] `summary` (`string`, default `''`): what it changes; the attribute `summary`
 - [ ] `to` (`string`, default `''`): what it changes; the attribute `to`
 - [ ] `today` (`string`, default `''`): what it changes; the attribute `today`
 - [ ] `unit` (`string`, default `''`): what it changes; the attribute `unit`
@@ -45,11 +45,11 @@ in the commit.
 
 ### `bx-roadmap-chart`: parts
 
-- [ ] part `figure`: The figure that holds the key, the plot, the summary, and the data table.
-- [ ] part `legend`: The key of the 3 statuses.
-- [ ] part `plot`: The focusable plot area.
+- [x] part `figure`: The figure that holds the key, the plot, the summary, and the data table.
+- [x] part `legend`: The key of the 3 statuses.
+- [x] part `plot`: The focusable plot area.
 - [ ] part `reference-line`: The line that marks today.
-- [ ] part `table`: The data table disclosure.
+- [x] part `table`: The data table disclosure.
 - [ ] part `tooltip`: The tooltip.
 
 ### `bx-roadmap-chart`: for every reader
@@ -60,15 +60,15 @@ in the commit.
 ### Stylesheet
 
 - [ ] modifier `.bx-roadmap-chart__bar--active`
-- [ ] modifier `.bx-roadmap-chart__bar--done`
-- [ ] modifier `.bx-roadmap-chart__bar--in-progress`
-- [ ] modifier `.bx-roadmap-chart__bar--planned`
+- [x] modifier `.bx-roadmap-chart__bar--done`
+- [x] modifier `.bx-roadmap-chart__bar--in-progress`
+- [x] modifier `.bx-roadmap-chart__bar--planned`
 - [ ] modifier `.bx-roadmap-chart__lane-label--band`
 - [ ] modifier `.bx-roadmap-chart__name--done`
 - [ ] modifier `.bx-roadmap-chart__name--outside`
-- [ ] modifier `.bx-roadmap-chart__ring--done`
-- [ ] modifier `.bx-roadmap-chart__ring--in-progress`
-- [ ] modifier `.bx-roadmap-chart__ring--planned`
+- [x] modifier `.bx-roadmap-chart__ring--done`
+- [x] modifier `.bx-roadmap-chart__ring--in-progress`
+- [x] modifier `.bx-roadmap-chart__ring--planned`
 - [ ] modifier `.bx-roadmap-chart__status--done`
 - [ ] modifier `.bx-roadmap-chart__status--outside`
 - [ ] the classes of its parts: `__bar`, `__bar--active`, `__bar--done`, `__bar--in-progress`, `__bar--planned`, `__check`, `__half`, `__key`, `__lane-band`, `__lane-label`, `__lane-label--band`, `__name`, `__name--done`, `__name--outside`, `__quarter`, `__ring`, `__ring--done`, `__ring--in-progress`, `__ring--planned`, `__status`, `__status--done`, `__status--outside`, `__year`

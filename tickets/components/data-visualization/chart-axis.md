@@ -18,6 +18,6 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] modifier `.bx-chart-axis__category--active`
+- [x] modifier `.bx-chart-axis__category--active`
 - [ ] modifier `.bx-chart-axis__hit--active`
 - [ ] the classes of its parts: `__baseline`, `__category`, `__category--active`, `__grid`, `__hit`, `__hit--active`, `__leader`, `__plot`, `__summary`, `__svg`, `__tick`, `__value`

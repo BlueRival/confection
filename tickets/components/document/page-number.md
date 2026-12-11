@@ -18,5 +18,5 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] modifier `.bx-page-number--tabular`
-- [ ] the classes of its parts: `__current`, `__total`
+- [x] modifier `.bx-page-number--tabular`
+- [x] the classes of its parts: `__current`, `__total`

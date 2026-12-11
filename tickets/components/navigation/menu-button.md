@@ -19,15 +19,15 @@ in the commit.
 
 ### `bx-menu-button`: settings
 
-- [ ] `align` (`string`, default `'start'`): what it changes; the attribute `align`, which the component writes back
-- [ ] `disabled` (`boolean`, default `false`): what it changes; the attribute `disabled`, which the component writes back
-- [ ] `iconOnly` (`boolean`, default `false`): what it changes; the attribute `icon-only`, which the component writes back
+- [x] `align` (`string`, default `'start'`): what it changes; the attribute `align`, which the component writes back
+- [x] `disabled` (`boolean`, default `false`): what it changes; the attribute `disabled`, which the component writes back
+- [x] `iconOnly` (`boolean`, default `false`): what it changes; the attribute `icon-only`, which the component writes back
 - [ ] `items` (`DropdownMenuItem[]`, default `[]`): what it changes
-- [ ] `label` (`string`, default `'Menu'`): what it changes; the attribute `label`
-- [ ] `leadingIcon` (`IconName`, default `'menu'`): what it changes; the attribute `leading-icon`
-- [ ] `open` (`boolean`, default `false`): what it changes; the attribute `open`, which the component writes back
-- [ ] `size` (`string`, default `'md'`): what it changes; the attribute `size`, which the component writes back
-- [ ] `variant` (`string`, default `'secondary'`): what it changes; the attribute `variant`, which the component writes back
+- [x] `label` (`string`, default `'Menu'`): what it changes; the attribute `label`
+- [x] `leadingIcon` (`IconName`, default `'menu'`): what it changes; the attribute `leading-icon`
+- [x] `open` (`boolean`, default `false`): what it changes; the attribute `open`, which the component writes back
+- [x] `size` (`string`, default `'md'`): what it changes; the attribute `size`, which the component writes back
+- [x] `variant` (`string`, default `'secondary'`): what it changes; the attribute `variant`, which the component writes back
 
 ### `bx-menu-button`: events
 
@@ -35,10 +35,10 @@ in the commit.
 
 ### `bx-menu-button`: parts
 
-- [ ] part `divider`: A line between groups of items.
-- [ ] part `item`: One menu item.
-- [ ] part `menu`: The raised list of items.
-- [ ] part `trigger`: The button that opens the menu.
+- [x] part `divider`: A line between groups of items.
+- [x] part `item`: One menu item.
+- [x] part `menu`: The raised list of items.
+- [x] part `trigger`: The button that opens the menu.
 
 ### `bx-menu-button`: for every reader
 

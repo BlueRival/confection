@@ -18,5 +18,5 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] modifier `.bx-architecture-diagram-slide__layout--steps`
-- [ ] the classes of its parts: `__canvas`, `__diagram`, `__layout`, `__layout--steps`, `__step`, `__steps`
+- [x] modifier `.bx-architecture-diagram-slide__layout--steps`
+- [x] the classes of its parts: `__canvas`, `__diagram`, `__layout`, `__layout--steps`, `__step`, `__steps`

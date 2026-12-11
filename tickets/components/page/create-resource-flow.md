@@ -19,17 +19,17 @@ in the commit.
 
 ### `bx-create-resource-flow`: settings
 
-- [ ] `busy` (`boolean`, default `false`): what it changes; the attribute `busy`, which the component writes back
-- [ ] `cancelLabel` (`string`, default `'Cancel'`): what it changes; the attribute `cancel-label`
-- [ ] `countText` (`string`, default `''`): what it changes; the attribute `count-text`
-- [ ] `createLabel` (`string`, default `'Create'`): what it changes; the attribute `create-label`
+- [x] `busy` (`boolean`, default `false`): what it changes; the attribute `busy`, which the component writes back
+- [x] `cancelLabel` (`string`, default `'Cancel'`): what it changes; the attribute `cancel-label`
+- [x] `countText` (`string`, default `''`): what it changes; the attribute `count-text`
+- [x] `createLabel` (`string`, default `'Create'`): what it changes; the attribute `create-label`
 - [ ] `eyebrow` (`string`, default `''`): what it changes; the attribute `eyebrow`
 - [ ] `form` (`string`, default `'modal'`): what it changes; the attribute `form`, which the component writes back
 - [ ] `heading` (`string`, default `''`): what it changes; the attribute `heading`
-- [ ] `headingLevel` (`number`, default `1`): what it changes; the attribute `heading-level`, which the component writes back
+- [x] `headingLevel` (`number`, default `1`): what it changes; the attribute `heading-level`, which the component writes back
 - [ ] `lead` (`string`, default `''`): what it changes; the attribute `lead`
 - [ ] `listLabel` (`string`, default `''`): what it changes; the attribute `list-label`
-- [ ] `status` (`string`, default `''`): what it changes; the attribute `status`
+- [x] `status` (`string`, default `''`): what it changes; the attribute `status`
 - [ ] `trail` (`BreadcrumbLevel[]`, default `[]`): what it changes
 - [ ] `view` (`string`, default `'list'`): what it changes; the attribute `view`, which the component writes back
 
@@ -47,25 +47,25 @@ in the commit.
 
 ### `bx-create-resource-flow`: slots
 
-- [ ] the default slot: The list of existing items, normally a `bx-data-table`. It shows in the `list` view.
-- [ ] slot `errors`: The `bx-error-summary` and the failure `bx-alert-banner`, shown above the fields.
-- [ ] slot `fields`: The fields of the form: `bx-text-input`, `bx-select`, `bx-textarea`, or `bx-radio-group` tags.
+- [x] the default slot: The list of existing items, normally a `bx-data-table`. It shows in the `list` view.
+- [x] slot `errors`: The `bx-error-summary` and the failure `bx-alert-banner`, shown above the fields.
+- [x] slot `fields`: The fields of the form: `bx-text-input`, `bx-select`, `bx-textarea`, or `bx-radio-group` tags.
 
 ### `bx-create-resource-flow`: parts
 
-- [ ] part `actions`: The row of the Cancel and create buttons of the `page` form.
-- [ ] part `base`: The flow.
-- [ ] part `breadcrumb`: The breadcrumb of the `page` form.
-- [ ] part `cancel-button`: The Cancel button.
-- [ ] part `count`: The line that counts the items of the list.
-- [ ] part `dialog`: The modal dialog of the `modal` form.
-- [ ] part `form`: The form element of the `page` form.
-- [ ] part `form-header`: The page header of the `page` form.
-- [ ] part `header`: The page header of the list view.
-- [ ] part `list`: The region of the list.
+- [x] part `actions`: The row of the Cancel and create buttons of the `page` form.
+- [x] part `base`: The flow.
+- [x] part `breadcrumb`: The breadcrumb of the `page` form.
+- [x] part `cancel-button`: The Cancel button.
+- [x] part `count`: The line that counts the items of the list.
+- [x] part `dialog`: The modal dialog of the `modal` form.
+- [x] part `form`: The form element of the `page` form.
+- [x] part `form-header`: The page header of the `page` form.
+- [x] part `header`: The page header of the list view.
+- [x] part `list`: The region of the list.
 - [ ] part `primary-button`: The button that opens the form, at the end of the page header.
-- [ ] part `status`: The polite status line that announces what was created.
-- [ ] part `submit-button`: The button that creates the item.
+- [x] part `status`: The polite status line that announces what was created.
+- [x] part `submit-button`: The button that creates the item.
 
 ### `bx-create-resource-flow`: for every reader
 

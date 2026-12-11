@@ -19,10 +19,10 @@ in the commit.
 
 ### `bx-page-header-block`: settings
 
-- [ ] `account` (`string`, default `''`): what it changes; the attribute `account`
-- [ ] `current` (`string`, default `''`): what it changes; the attribute `current`
+- [x] `account` (`string`, default `''`): what it changes; the attribute `account`
+- [x] `current` (`string`, default `''`): what it changes; the attribute `current`
 - [ ] `links` (`HeaderLink[]`, default `[]`): what it changes
-- [ ] `site` (`string`, default `''`): what it changes; the attribute `site`
+- [x] `site` (`string`, default `''`): what it changes; the attribute `site`
 
 ### `bx-page-header-block`: slots
 
@@ -30,16 +30,16 @@ in the commit.
 
 ### `bx-page-header-block`: parts
 
-- [ ] part `account`: The account name.
-- [ ] part `band`: The thin brand band at the top edge.
-- [ ] part `bar`: The full-width bar on the brand background.
-- [ ] part `base`: The header element.
-- [ ] part `identity`: The group of the site name and the account name.
-- [ ] part `layout`: The row that holds the identity and the navigation.
-- [ ] part `link`: One link of the `links` property.
-- [ ] part `links`: The list of links, or the region that holds the slotted links.
-- [ ] part `nav`: The navigation element.
-- [ ] part `site`: The site name.
+- [x] part `account`: The account name.
+- [x] part `band`: The thin brand band at the top edge.
+- [x] part `bar`: The full-width bar on the brand background.
+- [x] part `base`: The header element.
+- [x] part `identity`: The group of the site name and the account name.
+- [x] part `layout`: The row that holds the identity and the navigation.
+- [x] part `link`: One link of the `links` property.
+- [x] part `links`: The list of links, or the region that holds the slotted links.
+- [x] part `nav`: The navigation element.
+- [x] part `site`: The site name.
 
 ### `bx-page-header-block`: for every reader
 
@@ -48,5 +48,5 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] the classes of its parts: `__account`, `__bar`, `__identity`, `__layout`, `__link`, `__links`, `__site`
+- [x] the classes of its parts: `__account`, `__bar`, `__identity`, `__layout`, `__link`, `__links`, `__site`
 - [ ] the states it styles by attribute: `aria-current`

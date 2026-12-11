@@ -18,7 +18,7 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] modifier `.bx-severity-swatch--critical`
-- [ ] modifier `.bx-severity-swatch--high`
-- [ ] modifier `.bx-severity-swatch--low`
-- [ ] modifier `.bx-severity-swatch--medium`
+- [x] modifier `.bx-severity-swatch--critical`
+- [x] modifier `.bx-severity-swatch--high`
+- [x] modifier `.bx-severity-swatch--low`
+- [x] modifier `.bx-severity-swatch--medium`

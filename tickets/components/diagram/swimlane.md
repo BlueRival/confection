@@ -18,5 +18,5 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] modifier `.bx-swimlane--alternate`
+- [x] modifier `.bx-swimlane--alternate`
 - [ ] the classes of its parts: `__band`, `__canvas`, `__detail`, `__header`, `__title`

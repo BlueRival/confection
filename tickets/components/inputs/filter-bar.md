@@ -19,10 +19,10 @@ in the commit.
 
 ### `bx-filter-bar`: settings
 
-- [ ] `count` (`number | undefined`): what it changes; the attribute `count`
+- [x] `count` (`number | undefined`): what it changes; the attribute `count`
 - [ ] `debounce` (`number`, default `0`): what it changes; the attribute `debounce`
-- [ ] `noun` (`string`, default `'results'`): what it changes; the attribute `noun`
-- [ ] `total` (`number | undefined`): what it changes; the attribute `total`
+- [x] `noun` (`string`, default `'results'`): what it changes; the attribute `noun`
+- [x] `total` (`number | undefined`): what it changes; the attribute `total`
 
 ### `bx-filter-bar`: events
 
@@ -30,19 +30,19 @@ in the commit.
 
 ### `bx-filter-bar`: slots
 
-- [ ] the default slot: The filter controls.
-- [ ] slot `search`: The search field.
+- [x] the default slot: The filter controls.
+- [x] slot `search`: The search field.
 
 ### `bx-filter-bar`: parts
 
 - [ ] part `applied`: The list of applied filter tags.
-- [ ] part `bar`: The block around the bar and what is under it.
+- [x] part `bar`: The block around the bar and what is under it.
 - [ ] part `clear-all`: The Clear all button.
-- [ ] part `count`: The result count.
+- [x] part `count`: The result count.
 - [ ] part `drawer`: The drawer that holds the filters on a narrow container.
-- [ ] part `filters`: The filters slot, in the bar.
+- [x] part `filters`: The filters slot, in the bar.
 - [ ] part `filters-button`: The button that opens the filters on a narrow container.
-- [ ] part `search`: The search slot.
+- [x] part `search`: The search slot.
 - [ ] part `tag`: One applied filter tag, a button that removes the filter.
 
 ### `bx-filter-bar`: for every reader
@@ -52,6 +52,6 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] modifier `.bx-filter-bar--wide`
+- [x] modifier `.bx-filter-bar--wide`
 - [ ] modifier `.bx-filter-bar__filters--stacked`
 - [ ] the classes of its parts: `__applied`, `__count`, `__filters`, `__filters--stacked`, `__row`, `__search`, `__summary`, `__tag`, `__tag-icon`, `__tag-text`

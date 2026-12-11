@@ -19,18 +19,18 @@ in the commit.
 
 ### `bx-check-your-answers`: settings
 
-- [ ] `backLabel` (`string`, default `''`): what it changes; the attribute `back-label`
-- [ ] `busy` (`boolean`, default `false`): what it changes; the attribute `busy`, which the component writes back
+- [x] `backLabel` (`string`, default `''`): what it changes; the attribute `back-label`
+- [x] `busy` (`boolean`, default `false`): what it changes; the attribute `busy`, which the component writes back
 - [ ] `declarationError` (`string`, default `'Select the box to confirm your request'`): what it changes; the attribute `declaration-error`
 - [ ] `declarationLabel` (`string`, default `''`): what it changes; the attribute `declaration-label`
-- [ ] `declared` (`boolean`, default `false`): what it changes; the attribute `declared`, which the component writes back
+- [x] `declared` (`boolean`, default `false`): what it changes; the attribute `declared`, which the component writes back
 - [ ] `eyebrow` (`string`, default `''`): what it changes; the attribute `eyebrow`
 - [ ] `heading` (`string`, default `''`): what it changes; the attribute `heading`
-- [ ] `headingLevel` (`number`, default `1`): what it changes; the attribute `heading-level`, which the component writes back
+- [x] `headingLevel` (`number`, default `1`): what it changes; the attribute `heading-level`, which the component writes back
 - [ ] `progress` (`number`, default `0`): what it changes; the attribute `progress`
 - [ ] `progressLabel` (`string`, default `'Progress'`): what it changes; the attribute `progress-label`
-- [ ] `showError` (`boolean`, default `false`): what it changes; the attribute `show-error`, which the component writes back
-- [ ] `submitLabel` (`string`, default `'Submit request'`): what it changes; the attribute `submit-label`
+- [x] `showError` (`boolean`, default `false`): what it changes; the attribute `show-error`, which the component writes back
+- [x] `submitLabel` (`string`, default `'Submit request'`): what it changes; the attribute `submit-label`
 
 ### `bx-check-your-answers`: events
 
@@ -43,14 +43,14 @@ in the commit.
 
 ### `bx-check-your-answers`: slots
 
-- [ ] the default slot: The sections, as `bx-check-your-answers-section` tags.
+- [x] the default slot: The sections, as `bx-check-your-answers-section` tags.
 - [ ] slot `status`: A message about the last action, such as a note on the answer the reader chose to change.
 
 ### `bx-check-your-answers`: parts
 
 - [ ] part `content`: The region of the sections and the declaration.
 - [ ] part `declaration`: The box that holds the declaration checkbox.
-- [ ] part `page`: The form page that holds the heading, the sections, and the actions.
+- [x] part `page`: The form page that holds the heading, the sections, and the actions.
 
 ### `bx-check-your-answers`: for every reader
 
