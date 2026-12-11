@@ -13,6 +13,7 @@ import { leftOutOf } from '../builder/builders/prefix/left-out.ts';
 import { values } from '../src/generated/values.ts';
 import { readSamples } from './samples.ts';
 import { readSheet } from './sheet.ts';
+import { readShow } from './show.ts';
 import type { Sheet } from './sheet.ts';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
@@ -33,19 +34,22 @@ beforeAll(async () => {
   const source = path.join(ROOT, 'src');
   sheet = readSheet(DIST, await readSamples(source, leftOutOf(values.brand, path.join(source, 'components'))));
   await Promise.all(TARGETS.map((target) => writePage(target, sheet, path.join(PAGES, target), { root: ROOT, angularPackages: ANGULAR_PACKAGES })));
-  const browser = await chromium.launch();
+  const show = readShow(process.env);
+  const browser = await chromium.launch({ headless: !show.watched, slowMo: show.pause });
   try {
-    const loaded = await Promise.all(TARGETS.map((target) => loadPage(browser, { page: path.join(PAGES, target), dist: DIST, samples: sheet.samples.map((sample) => ({ settings: sample.settings, inner: sample.inner })) })));
-    TARGETS.forEach((target, index) => reports.set(target, given(loaded[index])));
+    const samples = sheet.samples.map((sample) => ({ settings: sample.settings, inner: sample.inner }));
+    const load = (target: Target): Promise<PageReport> => loadPage(browser, { page: path.join(PAGES, target), dist: DIST, samples, watched: show.watched });
+    if (show.watched) for (const target of TARGETS) reports.set(target, await load(target));
+    else (await Promise.all(TARGETS.map(load))).forEach((report, index) => reports.set(given(TARGETS[index]), report));
   } finally {
     await browser.close();
     removeInside(ROOT, PAGES);
   }
 });
 
-const given = (report: PageReport | undefined): PageReport => {
-  if (report === undefined) throw new Error('A page gave no report');
-  return report;
+const given = (target: Target | undefined): Target => {
+  if (target === undefined) throw new Error('A report has no page');
+  return target;
 };
 
 describe.each(TARGETS)('the contact sheet loaded with %s', (target) => {
@@ -76,5 +80,11 @@ describe.each(TARGETS)('the contact sheet loaded with %s', (target) => {
 
   it('draws something for every sample', () => {
     expect(reportOf(target).samplesThatDrawNothing).toEqual([]);
+  });
+
+  it('shows each modal window of the samples alone, inside the window of the browser, and closes it', () => {
+    expect(reportOf(target).modals.length).toBeGreaterThan(0);
+    expect(reportOf(target).modals).toEqual(reportOf('plain').modals);
+    expect(reportOf(target).modalsNotShown).toEqual([]);
   });
 });
