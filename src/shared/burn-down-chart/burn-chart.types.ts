@@ -13,12 +13,19 @@ export interface BurnEnd {
   v: number;
 }
 
-// An end of a line with the place of its label, and whether the label shows.
+// The place of an end label: where its text is anchored, its baseline, and how it is anchored.
+export interface BurnLabelPlace {
+  x: number;
+  y: number;
+  anchor: 'start' | 'middle';
+}
+
+// An end of a line at the height `ly`, with the place of its label, or null when the label does not show.
 export interface BurnLabelled {
   l: BurnLine;
   end: BurnEnd;
   ly: number;
-  show: boolean;
+  place: BurnLabelPlace | null;
 }
 
 // What renderPlot measures once and the parts of the drawing share.
@@ -37,7 +44,6 @@ export interface BurnFrame {
   y: (v: number) => number;
   ticks: number[];
   fmtTick: (v: number) => string;
-  labelOf: (v: number) => string;
   lines: BurnLine[];
   actual: BurnLine[];
   labelled: BurnLabelled[];

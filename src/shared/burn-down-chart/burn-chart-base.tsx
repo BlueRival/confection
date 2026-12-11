@@ -10,7 +10,7 @@ import { GLYPH, formatValue, linearScale, niceTicks, tickFormat } from '../chart
 import type { ChartPoint, ChartReading, ChartRow } from '../chart.helpers';
 import { LONG, SHORT, dateAxisLabels, tickColumn, time } from '../chart-parts/chart-parts';
 import { nth } from '../chart-parts/chart-parts.labels';
-import { FONT, burnPath, idealValues, labelEnds, lastEnd } from './burn-chart.helpers';
+import { FONT, burnPath, burnRuns, idealValues, labelEnds, lastEnd } from './burn-chart.helpers';
 import type { BurnFrame, BurnLine } from './burn-chart.types';
 
 export abstract class BxBurnChartBase extends BxChart {
@@ -101,6 +101,9 @@ export abstract class BxBurnChartBase extends BxChart {
     );
   }
 
+  // The text of an end label.
+  private labelOf(v: number): string { return formatValue(v, { ...this.fmt, compact: Math.abs(v) >= 10000 }); }
+
   // Measures the drawing: the ticks, the room at the sides, and the pixel of every date and value. Null when there is nothing to draw.
   private measure(w: number, plotH: number): BurnFrame | null {
     const dates = this.dates;
@@ -111,7 +114,7 @@ export abstract class BxBurnChartBase extends BxChart {
     const ticks = niceTicks(0, Math.max(1, ...all), Math.max(2, Math.round(plotH / 64)));
     const fmtTick = tickFormat(ticks, this.fmt);
     const left = tickColumn(ticks, fmtTick);
-    const labelOf = (v: number): string => formatValue(v, { ...this.fmt, compact: Math.abs(v) >= 10000 });
+    const labelOf = (v: number): string => this.labelOf(v);
     const actual = lines.filter((l) => l.type !== 'ideal');
     const ends = actual.flatMap((l) => { const end = lastEnd(l.values); return end ? [{ l, end }] : []; });
     const right = Math.max(40, Math.ceil(Math.max(0, ...ends.map((e) => labelOf(e.end.v).length)) * FONT * GLYPH) + 24);
@@ -121,7 +124,10 @@ export abstract class BxBurnChartBase extends BxChart {
     const xMin = nth(ts, 0);
     const xMax = nth(ts, -1);
     const x = (t: number): number => left + 8 + ((t - xMin) / (xMax - xMin || 1)) * (w - right - left - 8);
-    return { prefix: this.prefix, w, plotH, left, right, top, bottom, base: y(nth(ticks, 0)), ts, xs: ts.map(x), x, y, ticks, fmtTick, labelOf, lines, actual, labelled: labelEnds(ends, y) };
+    const xs = ts.map(x);
+    const base = y(nth(ticks, 0));
+    const labelled = labelEnds(ends, { xs, y, labelOf, paths: lines.flatMap((l) => burnRuns(l, xs, y)), bounds: { x0: left, y0: 0, x1: w, y1: base } });
+    return { prefix: this.prefix, w, plotH, left, right, top, bottom, base, ts, xs, x, y, ticks, fmtTick, lines, actual, labelled };
   }
 
   private renderTicks(f: BurnFrame): VNode[] {
@@ -149,10 +155,10 @@ export abstract class BxBurnChartBase extends BxChart {
   }
 
   private renderEnds(f: BurnFrame): VNode[] {
-    return f.labelled.map(({ l, end, ly, show }) => (
+    return f.labelled.map(({ l, end, ly, place }) => (
       <Fragment>
         {this.renderDot(l, nth(f.xs, end.i), ly, f.prefix)}
-        {show ? <text class="bx-chart-axis__value" x={nth(f.xs, end.i) + 12} y={ly} dy="0.32em" pointer-events="none">{f.labelOf(end.v)}</text> : null}
+        {place ? <text class="bx-chart-axis__value" x={place.x} y={place.y} text-anchor={place.anchor} pointer-events="none">{this.labelOf(end.v)}</text> : null}
       </Fragment>
     ));
   }
