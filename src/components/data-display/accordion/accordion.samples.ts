@@ -4,7 +4,7 @@ const item = (heading: string, body: string, open = false): string => `<bx-accor
 
 const FAQ = [
   item('Who can request a project?', 'Any employee of a tenant can start a request. The request needs an approver from the tenant, usually the chief technology officer or a delegate.', true),
-  item('What does a project include?', 'Each project comes with a billing link, a service account for Terraform, the default network, and read-only access for your team.'),
+  item('What does a project include?', 'Each project comes with a billing link, a service account for automation, the default network, and read-only access for your team.'),
   item('How long does a request take?', 'Most requests finish in 3 business days after the approver signs off.'),
   item('Who pays for the project?', 'The tenant pays through its existing cost center. Enter the cost center on the request form.'),
 ].join('');

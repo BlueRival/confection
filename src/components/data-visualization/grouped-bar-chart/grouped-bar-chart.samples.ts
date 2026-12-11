@@ -19,10 +19,10 @@ export const samples: readonly Sample[] = [
     tag: 'bx-grouped-bar-chart',
     settings: {
       label: 'Spend by service', format: 'currency', size: 'lg', categoryLabel: 'Project',
-      series: [{ key: 'compute', label: 'Compute' }, { key: 'storage', label: 'Storage' }, { key: 'network', label: 'Networking' }, { key: 'bigquery', label: 'Analytics' }],
+      series: [{ key: 'compute', label: 'Compute' }, { key: 'storage', label: 'Storage' }, { key: 'network', label: 'Networking' }, { key: 'warehouse', label: 'Analytics' }],
       data: rows([
-        { compute: 31200, storage: 9800, network: 5100, bigquery: 12180 }, { compute: 22400, storage: 8300, network: 4200, bigquery: 8590 }, { compute: 38600, storage: 14700, network: 6900, bigquery: 13710 },
-        { compute: 14100, storage: 6200, network: 3300, bigquery: 6290 }, { compute: 11800, storage: 4400, network: 2800, bigquery: 5010 },
+        { compute: 31200, storage: 9800, network: 5100, warehouse: 12180 }, { compute: 22400, storage: 8300, network: 4200, warehouse: 8590 }, { compute: 38600, storage: 14700, network: 6900, warehouse: 13710 },
+        { compute: 14100, storage: 6200, network: 3300, warehouse: 6290 }, { compute: 11800, storage: 4400, network: 2800, warehouse: 5010 },
       ]),
       summary: 'Compute is the largest cost in every project.',
     },
