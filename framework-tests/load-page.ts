@@ -122,21 +122,25 @@ interface ModalStep {
   readonly shown: number | null;
   /** The settings that open the window of the component at the place `shown`. */
   readonly opens: Readonly<Record<string, unknown>>;
-  /** True makes the change; false only tells whether the page is in that state. */
-  readonly act: boolean;
+  /**
+   * What the step does: `open` gives the component at the place `shown` the settings that open its window, `opened` tells whether that window is
+   * there, `close` closes every other window, and `read` tells whether the page is in the state asked for.
+   */
+  readonly act: 'open' | 'opened' | 'close' | 'read';
 }
 interface ModalState {
   readonly places: number[];
   /** For each place, the settings that open its window. */
   readonly opens: Readonly<Record<string, unknown>>[];
-  readonly title: string;
+  /** The name of the sample of each place. */
+  readonly titles: string[];
   readonly shown: boolean;
 }
 
 // Runs in the page. The components of the samples at the places `hosts` each show a modal window, which a component inside them may draw. The one
 // at the place `shown` is to show its window and every other is to have none. To close a window it is cancelled, the way the Escape key does; to
-// open one, its component gets the settings of its sample again. The answer is null until the page is in that state. With no `hosts` nothing
-// changes, and the answer tells which places show a modal window.
+// open one, its component gets the settings of its sample again. The answer is null until the page is in the state that the step asks for. With
+// no `hosts` nothing changes, and the answer tells which places show a modal window.
 function modalStep(to: ModalStep): ModalState | null {
   const modalIn = (host: HTMLElement | undefined): HTMLDialogElement | null => {
     const left: (ShadowRoot | null)[] = [host?.shadowRoot ?? null];
@@ -165,29 +169,43 @@ function modalStep(to: ModalStep): ModalState | null {
   const cancel = (modal: HTMLDialogElement | null): void => {
     if (modal?.dispatchEvent(new Event('cancel', { cancelable: true })) === true) modal.close();
   };
-  if (to.act) to.hosts.forEach((place) => (place === to.shown ? Object.assign(holders[place] ?? {}, to.opens) : cancel(modalIn(holders[place]))));
-  if (to.hosts.some((place) => (modalIn(holders[place]) !== null) !== (place === to.shown))) return null;
+  const others = to.hosts.filter((place) => place !== to.shown);
+  if (to.act === 'open' && to.shown !== null) Object.assign(holders[to.shown] ?? {}, to.opens);
+  if (to.act === 'close') others.forEach((place) => cancel(modalIn(holders[place])));
+  if (to.shown !== null && modalIn(holders[to.shown]) === null) return null;
+  if (to.act !== 'opened' && others.some((place) => modalIn(holders[place]) !== null)) return null;
   const box = to.shown === null ? null : (modalIn(holders[to.shown])?.getBoundingClientRect() ?? null);
   return {
     places: holders.map((_holder, place) => place),
     opens: to.hosts.length === 0 ? holders.map(settingsOf) : [],
-    title: sectionOf(holders[to.shown ?? -1])?.title ?? '',
+    titles: holders.map((holder) => sectionOf(holder)?.title ?? ''),
     shown: box !== null && box.width > 0 && box.height > 0 && box.top >= 0 && box.left >= 0 && box.bottom <= innerHeight && box.right <= innerWidth,
   };
 }
 
-// Opens each modal window of the samples alone, then closes it, and tells which ones were not drawn inside the window of the browser. A window
-// that does not open or close is a step that hangs, and Playwright's own limit ends the wait.
-async function showModals(page: Page, samples: readonly SampleSettings[]): Promise<Pick<PageReport, 'modals' | 'modalsNotShown'>> {
+// Tells which samples show a modal window when the page has loaded, and closes those windows. Where the page is the one that shows each of them
+// alone, it opens each in turn and tells which ones were not drawn inside the window of the browser. A window that does not open or close is a
+// step that hangs, and Playwright's own limit ends the wait.
+// A browser works through the whole page when its first modal window opens and when its last one closes, which takes about a tenth of a second
+// on a page of this size. So the next window opens before the one before it closes, and the page has no modal window only once, at the end.
+async function showModals(page: Page, at: PageToLoad): Promise<Pick<PageReport, 'modals' | 'modalsNotShown'>> {
   const set = async (step: Omit<ModalStep, 'act'>): Promise<ModalState> => {
-    await page.evaluate(modalStep, { ...step, act: true });
-    return Object(await (await page.waitForFunction(modalStep, { ...step, act: false })).jsonValue());
+    const doing = (act: ModalStep['act']): ModalStep => ({ ...step, act });
+    if (step.shown !== null) {
+      await page.evaluate(modalStep, doing('open'));
+      await page.waitForFunction(modalStep, doing('opened'));
+    }
+    await page.evaluate(modalStep, doing('close'));
+    return Object(await (await page.waitForFunction(modalStep, doing('read'))).jsonValue());
   };
-  const { places, opens } = await set({ samples, hosts: [], shown: null, opens: {} });
-  const seen: ModalState[] = [];
-  for (const place of places) seen.push(await set({ samples: [], hosts: places, shown: place, opens: opens[place] ?? {} }));
+  const { places, opens, titles } = await set({ samples: at.samples, hosts: [], shown: null, opens: {} });
+  const modalsNotShown: string[] = [];
+  for (const place of at.modalsAlone ? places : []) {
+    const state = await set({ samples: [], hosts: places, shown: place, opens: opens[place] ?? {} });
+    if (!state.shown) modalsNotShown.push(titles[place] ?? '');
+  }
   await set({ samples: [], hosts: places, shown: null, opens: {} });
-  return { modals: seen.map((one) => one.title), modalsNotShown: seen.filter((one) => !one.shown).map((one) => one.title) };
+  return { modals: titles, modalsNotShown };
 }
 
 // Whether every sample came to be inside its room. The page gives a sample its room after each time one of its components draws, so the wait
@@ -215,6 +233,8 @@ export interface PageToLoad {
   readonly dist: string;
   readonly samples: readonly SampleSettings[];
   readonly watched: boolean;
+  /** Whether each modal window of the samples is shown alone. The window is the library's own and the same on every page, so one page does it. */
+  readonly modalsAlone: boolean;
 }
 
 /** Loads the page in a tab of its own and reports what it came to. */
@@ -228,7 +248,7 @@ export async function loadPage(browser: Browser, at: PageToLoad): Promise<PageRe
     const errors = collectErrors(page);
     await page.goto(`${ORIGIN}/`, { waitUntil: 'load' });
     const read: unknown = await page.evaluate(readPage, at.samples);
-    const modals = await showModals(page, at.samples);
+    const modals = await showModals(page, at);
     const samplesThatLeaveTheirRoom = (await hasRooms(page)) ? [] : z.array(z.string()).parse(await page.evaluate(SAMPLES_OUT_OF_ROOM));
     if (at.watched) await walk(page);
     return pageReportSchema.parse({ ...Object(read), ...modals, samplesThatLeaveTheirRoom, errors });

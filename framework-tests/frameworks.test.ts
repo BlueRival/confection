@@ -22,6 +22,9 @@ const DIST = path.join(ROOT, 'dist');
 const PAGES = path.join(ROOT, '.frameworks', String(process.pid));
 const ANGULAR_PACKAGES = path.join(ROOT, 'wrappers', 'angular', 'node_modules');
 
+// The page that shows each modal window of the samples alone. The window is the library's own and the same on every page, so one page does it.
+const MODALS_ALONE: Target = 'plain';
+
 let sheet: Sheet;
 const reports = new Map<Target, PageReport>();
 const reportOf = (target: Target): PageReport => {
@@ -38,7 +41,7 @@ beforeAll(async () => {
   const browser = await chromium.launch({ headless: !show.watched, slowMo: show.pause });
   try {
     const samples = sheet.samples.map((sample) => ({ settings: sample.settings, inner: sample.inner }));
-    const load = (target: Target): Promise<PageReport> => loadPage(browser, { page: path.join(PAGES, target), dist: DIST, samples, watched: show.watched });
+    const load = (target: Target): Promise<PageReport> => loadPage(browser, { page: path.join(PAGES, target), dist: DIST, samples, watched: show.watched, modalsAlone: target === MODALS_ALONE });
     if (show.watched) for (const target of TARGETS) reports.set(target, await load(target));
     else (await Promise.all(TARGETS.map(load))).forEach((report, index) => reports.set(given(TARGETS[index]), report));
   } finally {
@@ -86,9 +89,12 @@ describe.each(TARGETS)('the contact sheet loaded with %s', (target) => {
     expect(reportOf(target).samplesThatLeaveTheirRoom).toEqual([]);
   });
 
-  it('shows each modal window of the samples alone, inside the window of the browser, and closes it', () => {
+  it('opens the modal windows of the samples that have one, the same ones as every other page', () => {
     expect(reportOf(target).modals.length).toBeGreaterThan(0);
-    expect(reportOf(target).modals).toEqual(reportOf('plain').modals);
-    expect(reportOf(target).modalsNotShown).toEqual([]);
+    expect(reportOf(target).modals).toEqual(reportOf(MODALS_ALONE).modals);
   });
+});
+
+it('shows each modal window of the samples alone, inside the window of the browser, and closes it', () => {
+  expect(reportOf(MODALS_ALONE).modalsNotShown).toEqual([]);
 });
