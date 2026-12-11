@@ -56,7 +56,7 @@ export const samples: readonly Sample[] = [
       option: {
         tooltip: {},
         visualMap: { min: 0, max: 24, type: 'continuous', left: 0, top: 0, orient: 'horizontal', itemWidth: 16, itemHeight: 160, text: ['24 deployments', '0'] },
-        calendar: { range: ['2026-07-01', '2026-10-31'], cellSize: ['auto', 22], top: 56, left: 48, right: 16, yearLabel: { show: false }, dayLabel: { firstDay: 0 } },
+        calendar: { range: ['2026-07-01', '2026-10-31'], cellSize: ['auto', 19], top: 56, left: 48, right: 16, yearLabel: { show: false }, dayLabel: { firstDay: 0 } },
         series: [{ type: 'heatmap', coordinateSystem: 'calendar', data: DEPLOYS }],
       },
     },
