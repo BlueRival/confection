@@ -4,7 +4,7 @@ const MONTHS = ['Nov', 'Dec', 'Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', '
 const PROJECTS = ['Records team', 'Orders', 'Storefront', 'Booking'];
 const TICKETS = PROJECTS.map((_, a) => MONTHS.map((__, m) => 40 + a * 14 + m * (2 + a) + ((a * 7 + m * 5) % 12)));
 
-const SERVICES = ['Compute Engine', 'Cloud Run', 'BigQuery', 'Cloud Storage', 'Networking'];
+const SERVICES = ['Virtual machines', 'Containers', 'Data warehouse', 'Object storage', 'Networking'];
 const SPEND: Record<string, number[]> = {
   'Records team': [41200, 28600, 36400, 12800, 9700], Orders: [33800, 19400, 27100, 9900, 8300], Storefront: [52600, 24300, 31500, 21800, 14200],
   Booking: [47300, 31800, 38900, 16200, 12600], Platform: [29400, 22100, 18700, 14300, 18900],
@@ -34,7 +34,7 @@ export const samples: readonly Sample[] = [
     name: 'Spend flow, large, color start 3',
     tag: 'bx-echart',
     settings: {
-      heading: 'Monthly cloud spend from 5 projects to 5 services, October 2026', description: 'Compute Engine and BigQuery took the largest shares of the October bill.', colorStart: 3, height: 'lg',
+      heading: 'Monthly cloud spend from 5 projects to 5 services, October 2026', description: 'Virtual machines and Data warehouse took the largest shares of the October bill.', colorStart: 3, height: 'lg',
       table: { columns: ['Project', ...SERVICES, 'Total'], rows: Object.entries(SPEND).map(([p, v]) => [p, ...v.map(dollars), dollars(v.reduce((a, b) => a + b, 0))]) },
       option: {
         tooltip: { trigger: 'item' },
