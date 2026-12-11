@@ -61,12 +61,20 @@ const sheetHtml = (sheet: Sheet, sample: (one: SheetSample, index: number) => st
   ].join('\n');
 const asWritten = (html: string): string => html;
 
+// The end of the script of every page: it gives the components inside each sample the settings that an attribute cannot hold. The component is
+// found inside the section of its sample, by its attribute data-inner.
+const setInner = (sheet: Sheet): string => `const inner = ${JSON.stringify(sheet.samples.map((sample) => sample.inner))};
+[...document.querySelectorAll('[data-sheet="sample"]')].forEach((section, index) => {
+  for (const [name, values] of Object.entries(inner[index] ?? {})) Object.assign(section.querySelector('[data-inner="' + name + '"]') ?? {}, values);
+});
+`;
+
 const plainSource = (sheet: Sheet): string => `import { defineAll } from '${PACKAGE}/define-all';
 defineAll();
 document.getElementById('sheet').innerHTML = ${JSON.stringify(sheetHtml(sheet, sampleHtml((sample, index) => `${sample.tag} id="${sampleId(index)}"`, asWritten)))};
 const settings = ${JSON.stringify(sheet.samples.map((sample) => sample.settings))};
 settings.forEach((one, index) => Object.assign(document.getElementById('sample-' + index) ?? {}, one));
-`;
+${setInner(sheet)}`;
 
 // The children of a component in a script: a word for the slot with no name, and an element for each slot with a name. \`make\` is the function of the
 // framework that makes an element.
@@ -91,7 +99,7 @@ ${sheet.components.map((one) => `  e(library.${wrapperName(one.tag)}, ${settings
   }),
 ];
 flushSync(() => createRoot(document.getElementById('sheet')).render(items));
-`;
+${setInner(sheet)}`;
 
 const vueSource = (sheet: Sheet): string => `import { createApp, h } from 'vue';
 import * as library from '${PACKAGE}/vue';
@@ -107,7 +115,7 @@ ${sheet.components.map((one) => `  h(library.${wrapperName(one.tag)}, ${settings
   }),
 ];
 createApp({ render: items }).mount('#sheet');
-`;
+${setInner(sheet)}`;
 
 // In an Angular template each setting of a sample is bound to its value, which the component of the page holds, and the characters that a template
 // reads as its own syntax are written as character references.
@@ -126,7 +134,7 @@ const Sheet = Component({ selector: 'main', imports: wrappers, template: ${JSON.
   },
 );
 await bootstrapApplication(Sheet, { providers: [provideZonelessChangeDetection()] });
-`;
+${setInner(sheet)}`;
 
 const SOURCES: Readonly<Record<Target, (sheet: Sheet) => string>> = { plain: plainSource, react: reactSource, vue: vueSource, angular: angularSource };
 
