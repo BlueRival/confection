@@ -9,6 +9,7 @@ import { loadPage } from './load-page.ts';
 import type { PageReport } from './load-page.ts';
 import { TARGETS, writePage } from './pages.ts';
 import type { Target } from './pages.ts';
+import { readSamples } from './samples.ts';
 import { readSheet } from './sheet.ts';
 import type { Sheet } from './sheet.ts';
 
@@ -26,12 +27,12 @@ const reportOf = (target: Target): PageReport => {
 };
 
 beforeAll(async () => {
-  sheet = readSheet(DIST);
+  sheet = readSheet(DIST, await readSamples(path.join(ROOT, 'src')));
   removeInside(ROOT, PAGES);
   await Promise.all(TARGETS.map((target) => writePage(target, sheet, path.join(PAGES, target), { root: ROOT, angularPackages: ANGULAR_PACKAGES })));
   const browser = await chromium.launch();
   try {
-    const loaded = await Promise.all(TARGETS.map((target) => loadPage(browser, { page: path.join(PAGES, target), dist: DIST })));
+    const loaded = await Promise.all(TARGETS.map((target) => loadPage(browser, { page: path.join(PAGES, target), dist: DIST, settings: sheet.samples.map((sample) => sample.settings) })));
     TARGETS.forEach((target, index) => reports.set(target, given(loaded[index])));
   } finally {
     await browser.close();
@@ -48,8 +49,8 @@ describe.each(TARGETS)('the contact sheet loaded with %s', (target) => {
     expect(reportOf(target).errors).toEqual([]);
   });
 
-  it('holds every token, every component, and every class of the sheet', () => {
-    expect(reportOf(target).counts).toEqual({ token: sheet.tokens.length, component: sheet.components.length, class: sheet.classes.length });
+  it('holds every token, every component, every class, and every sample of the sheet', () => {
+    expect(reportOf(target).counts).toEqual({ token: sheet.tokens.length, component: sheet.components.length, class: sheet.classes.length, sample: sheet.samples.length });
   });
 
   it('gives every token a value', () => {
@@ -63,5 +64,13 @@ describe.each(TARGETS)('the contact sheet loaded with %s', (target) => {
 
   it('gives every class of the stylesheet a box on the page', () => {
     expect(reportOf(target).classesWithNoBox).toEqual([]);
+  });
+
+  it('sets every setting of every sample on its component', () => {
+    expect(reportOf(target).settingsNotSet).toEqual([]);
+  });
+
+  it('draws something for every sample', () => {
+    expect(reportOf(target).samplesThatDrawNothing).toEqual([]);
   });
 });

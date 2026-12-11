@@ -87,6 +87,11 @@ describe('a config with another prefix and other color families', () => {
     expect(fs.existsSync(at('lean', '.build', 'src', 'components', 'actions', 'button', 'button.spec.ts'))).toBe(false);
   });
 
+  it('leaves the files of samples out of the copy', () => {
+    expect(fs.existsSync(at('lean', 'src', 'components', 'actions', 'button', 'button.samples.ts'))).toBe(true);
+    expect(fs.existsSync(at('lean', '.build', 'src', 'components', 'actions', 'button', 'button.samples.ts'))).toBe(false);
+  });
+
   it('leaves out the official banner, and the tag types that the Stencil build writes', () => {
     expect(fs.existsSync(at('lean', '.build', 'src', 'components', 'brand-identity', 'official-banner'))).toBe(false);
     expect(fs.existsSync(at('lean', '.build', 'src', 'components.d.ts'))).toBe(false);

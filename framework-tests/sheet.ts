@@ -1,16 +1,18 @@
 // The contact sheet: one page that holds everything the built library has, each once. Every token is applied to a line of text, every component is
 // there with a word in each of its slots and a label where it takes one, and every class of the stylesheet of the elements is on an element of its own. The list is read from the
-// built library in dist, so the sheet follows whatever was built.
+// built library in dist, so the sheet follows whatever was built. After them come the samples of the elements: each element as a page would use it.
 import fs from 'node:fs';
 import path from 'node:path';
 import { z } from 'zod';
+import { sheetSamplesSchema } from './samples.ts';
+import type { SheetSample } from './samples.ts';
 
 /** The list of components that the build writes, as far as the sheet reads it. */
 const docsSchema = z.object({ components: z.array(z.object({ tag: z.string(), slots: z.array(z.object({ name: z.string() })), props: z.array(z.object({ name: z.string() })) })).min(1) });
 
 const componentSchema = z.object({ tag: z.string(), slots: z.array(z.string()).readonly(), labelled: z.boolean() }).readonly();
 /** What the sheet shows: the custom properties of the tokens, the components with the names of their slots, and the classes of the stylesheet. */
-export const sheetSchema = z.object({ prefix: z.string().min(1), tokens: z.array(z.string()).min(1).readonly(), components: z.array(componentSchema).min(1).readonly(), classes: z.array(z.string()).readonly() }).readonly();
+export const sheetSchema = z.object({ prefix: z.string().min(1), tokens: z.array(z.string()).min(1).readonly(), components: z.array(componentSchema).min(1).readonly(), classes: z.array(z.string()).readonly(), samples: sheetSamplesSchema }).readonly();
 export type Sheet = z.infer<typeof sheetSchema>;
 export type SheetComponent = z.infer<typeof componentSchema>;
 
@@ -31,8 +33,8 @@ function rootProperties(css: string, prefix: string): string[] {
   return unique(rules.flatMap((rule) => [...(rule[2] ?? '').matchAll(property)].map((found) => found[1] ?? '')));
 }
 
-/** Reads the sheet of the built library in the folder `dist`. */
-export function readSheet(dist: string): Sheet {
+/** Reads the sheet of the built library in the folder `dist`, with the samples of the elements. */
+export function readSheet(dist: string, samples: readonly SheetSample[]): Sheet {
   const read = (file: string): string => fs.readFileSync(path.join(dist, file), 'utf8');
   const docs = docsSchema.parse(JSON.parse(read('docs.json')));
   const prefix = (docs.components[0]?.tag ?? '').split('-')[0] ?? '';
@@ -45,6 +47,7 @@ export function readSheet(dist: string): Sheet {
     tokens,
     components: docs.components.map((component) => ({ tag: component.tag, slots: component.slots.map((slot) => slot.name), labelled: component.props.some((prop) => prop.name === LABEL) })),
     classes: unique(blocks).filter((name) => !tags.has(name)),
+    samples,
   });
 }
 

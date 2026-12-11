@@ -9,6 +9,7 @@ import { promisify } from 'node:util';
 import { buildLibrary } from '../builder/build-library.ts';
 import { parseConfig } from '../builder/config/parse-config.ts';
 import { removeInside } from '../builder/pipeline/remove-tree.ts';
+import { SAMPLES_END } from './sample.ts';
 import { ROOT, SOURCE, SPEC_COMPILED, SPEC_END, SPEC_ROOT, SPEC_SOURCE } from './spec-root.ts';
 
 const COMPILER = path.join(ROOT, 'node_modules', '.bin', 'stencil');
@@ -22,7 +23,7 @@ const run = promisify(execFile);
 function copySource(): void {
   removeInside(ROOT, SPEC_SOURCE);
   removeInside(ROOT, path.join(SPEC_ROOT, '.build'));
-  fs.cpSync(SOURCE, SPEC_SOURCE, { recursive: true, filter: (from) => from !== path.join(SOURCE, 'generated') && !from.endsWith(SPEC_END) });
+  fs.cpSync(SOURCE, SPEC_SOURCE, { recursive: true, filter: (from) => from !== path.join(SOURCE, 'generated') && !from.endsWith(SPEC_END) && !from.endsWith(SAMPLES_END) });
   fs.writeFileSync(path.join(SPEC_ROOT, 'tsconfig.json'), `${JSON.stringify(TSCONFIG, null, 2)}\n`);
 }
 

@@ -38,8 +38,9 @@ import type { TemplateFiles } from './builders/email/email-templates.ts';
 import { readEmailTemplates } from './builders/email/read-email-templates.ts';
 
 
-// How the name of a spec file ends. A spec file tests the source and is not part of what a build compiles.
-const SPEC_FILE_END = '.spec.ts';
+// How the names of the files end that are beside the source and are not part of what a build compiles: a spec file tests the source, and a file of
+// samples holds the element as a page would use it.
+const BESIDE_THE_SOURCE = ['.spec.ts', '.samples.ts'];
 
 // The prefix the source of the library is written with.
 const SOURCE_PREFIX = 'bx';
@@ -86,7 +87,7 @@ function prepareSource(at: Folders, names: Names, brand: LeftOutSource): void {
   if (names.prefix === SOURCE_PREFIX && !hasRenames(names.families) && !hasTermRenames(names.terms) && !leavesOut(brand)) return;
   const copy = path.join(at.work, 'src');
   const leftOut = leftOutOf(brand, at.components);
-  copySource(at.source, copy, { rename: (text) => renamed(text, names), renamePath: (relative) => renameTermPath(relative, names.terms), asIs: at.generated, isLeftOut: (file) => file === at.tagTypes || file.endsWith(SPEC_FILE_END) || leftOut(file) });
+  copySource(at.source, copy, { rename: (text) => renamed(text, names), renamePath: (relative) => renameTermPath(relative, names.terms), asIs: at.generated, isLeftOut: (file) => file === at.tagTypes || BESIDE_THE_SOURCE.some((end) => file.endsWith(end)) || leftOut(file) });
   fs.writeFileSync(path.join(at.work, 'tsconfig.json'), `${JSON.stringify({ extends: '../tsconfig.json', include: ['src'], exclude: [] }, null, 2)}\n`);
   fs.writeFileSync(at.sourceChoice, `${JSON.stringify({ srcDir: path.relative(at.root, copy), tsconfig: path.relative(at.root, path.join(at.work, 'tsconfig.json')) })}\n`);
 }

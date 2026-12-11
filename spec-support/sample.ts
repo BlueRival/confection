@@ -1,0 +1,33 @@
+// A sample of an element: the element as a page would use it, with settings and content that are made up and always the same. Each element has a
+// file of samples beside its source, with three of them, each a different use of the element. The samples are data only, so any page can show them.
+import { z } from 'zod';
+
+/** How the name of a file of samples ends. */
+export const SAMPLES_END = '.samples.ts';
+/** How many samples each element has. */
+export const SAMPLES_OF_AN_ELEMENT = 3;
+
+const valueSchema = z.json();
+/** A value of a setting: anything that is data. */
+export type SampleValue = z.infer<typeof valueSchema>;
+
+/**
+ * One sample. With a tag it is one component: the settings are set on it and the HTML is its content. With no tag the HTML is the whole sample,
+ * which is how an element that is only classes of the stylesheet is shown.
+ */
+export const sampleSchema = z
+  .object({
+    name: z.string().min(1),
+    tag: z
+      .string()
+      .regex(/^[a-z]+(-[a-z0-9]+)+$/)
+      .optional(),
+    settings: z.record(z.string(), valueSchema).optional(),
+    html: z.string(),
+  })
+  .strict()
+  .readonly();
+export type Sample = z.infer<typeof sampleSchema>;
+
+/** The samples of one element, as its file gives them. */
+export const samplesSchema = z.array(sampleSchema).length(SAMPLES_OF_AN_ELEMENT).readonly();
