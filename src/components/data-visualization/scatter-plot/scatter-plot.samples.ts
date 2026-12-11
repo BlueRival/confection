@@ -31,7 +31,7 @@ export const samples: readonly Sample[] = [
   {
     name: 'Two teams, small, with a legend that switches groups',
     tag: 'bx-scatter-plot',
-    settings: { ...AXES, label: 'Open findings and monthly spend by project, October 2026', size: 'sm', interactiveLegend: true, groups: GROUPS.slice(0, 2).map((g, i) => (i === 1 ? { key: 'billing', label: 'Billing' } : g)), data: TWO, summary: 'Billing projects have fewer findings for the same spend.' },
+    settings: { ...AXES, label: 'Open findings and monthly spend by project, October 2026', size: 'sm', interactiveLegend: true, groups: GROUPS.slice(0, 2).map((g, i) => (i === 1 ? { key: 'billing', label: 'Billing' } : g)), data: TWO, summary: 'In both teams, projects with more spend have more open findings.' },
     html: '',
   },
   {

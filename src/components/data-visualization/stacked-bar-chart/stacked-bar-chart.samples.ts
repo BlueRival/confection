@@ -17,7 +17,7 @@ const SPEND = [
 const TWO = SPEND.map((d) => ({ label: d.label, values: { compute: d.values.compute, storage: d.values.storage } }));
 
 export const samples: readonly Sample[] = [
-  { name: 'Spend by service, largest first', tag: 'bx-stacked-bar-chart', settings: { label: 'Spend by team and service, October 2026', format: 'currency', categoryLabel: 'Team', series: SERVICES, data: SPEND, sort: 'total', summary: 'Records team spent the most, $74,000 of $229,000.' }, html: '' },
+  { name: 'Spend by service, largest first', tag: 'bx-stacked-bar-chart', settings: { label: 'Spend by team and service, October 2026', format: 'currency', categoryLabel: 'Team', series: SERVICES, data: SPEND, sort: 'total', summary: 'Records team spent the most, $73,910 of $229,580.' }, html: '' },
   { name: 'Compute and storage, data order, small', tag: 'bx-stacked-bar-chart', settings: { label: 'Compute and storage spend by team, October 2026', format: 'currency', size: 'sm', categoryLabel: 'Team', series: SERVICES.slice(0, 2), data: TWO, sort: 'none', summary: 'Compute is the larger part of the two for every team.' }, html: '' },
   { name: 'Spend by service, large', tag: 'bx-stacked-bar-chart', settings: { label: 'Spend by team and service, October 2026', format: 'currency', size: 'lg', categoryLabel: 'Team', series: SERVICES.slice(0, 4), data: SPEND, sort: 'total', summary: 'Analytics is the second largest service for most teams.' }, html: '' },
 ];

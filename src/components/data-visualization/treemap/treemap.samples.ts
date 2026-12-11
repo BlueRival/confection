@@ -14,7 +14,7 @@ const MORE = { ...TEAMS, Search: [['Analytics', 5200], ['Object storage', 3100],
 export const samples: readonly Sample[] = [
   { name: 'Spend by team and service', tag: 'bx-treemap', settings: { label: 'Spend by team and service, October 2026', format: 'currency', itemLabel: 'Team and service', valueLabel: 'Spend', data: groups(TEAMS), summary: 'Storefront spent $73,900 of the $207,400 total.' }, html: '' },
   {
-    name: 'Twelve teams, the smallest combined as Other',
+    name: 'Ten teams, the smallest combined as Other',
     tag: 'bx-treemap',
     settings: { label: 'Spend by team and service, October 2026', format: 'currency', size: 'lg', itemLabel: 'Team and service', valueLabel: 'Spend', data: groups(MORE), summary: 'The 7 largest teams are shown by name. The smallest are combined as Other.' },
     html: '',

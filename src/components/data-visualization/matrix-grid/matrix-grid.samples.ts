@@ -12,7 +12,7 @@ const CONTROLS = [
   { key: 'backup', label: 'Backups tested in 2026', pattern: 'pmuumn', notes: { storefront: 'No restore test has been recorded in 2026.', billing: 'No restore test has been recorded in 2026.' } as Record<string, string> },
   { key: 'network', label: 'Network segmentation', pattern: 'mmmmpm' },
   { key: 'private', label: 'Private service access', pattern: 'mmnmmn' },
-  { key: 'classify', label: 'Data classification', pattern: 'upmupm' },
+  { key: 'classify', label: 'Data classification', pattern: 'mpmupm' },
 ];
 const CODE: Record<string, string> = { m: 'met', p: 'partial', u: 'unmet', n: 'na' };
 const cells = (controls: typeof CONTROLS, projects: typeof PROJECTS) => controls.flatMap((c) => projects.map((p) => ({
@@ -24,7 +24,7 @@ export const samples: readonly Sample[] = [
   {
     name: 'Eight controls, six projects',
     tag: 'bx-matrix-grid',
-    settings: { label: 'Compliance controls by project, October 2026', rowLabel: 'Control', rows: lines(CONTROLS), columns: PROJECTS, data: cells(CONTROLS, PROJECTS), summary: 'Multi-factor sign-in is in place everywhere. Backups are the weakest control, with 2 projects not implemented.' },
+    settings: { label: 'Compliance controls by project, October 2026', rowLabel: 'Control', rows: lines(CONTROLS), columns: PROJECTS, data: cells(CONTROLS, PROJECTS), summary: 'Multi-factor sign-in is in place everywhere. Backups are the weakest control: 2 projects have not implemented them.' },
     html: '',
   },
   {

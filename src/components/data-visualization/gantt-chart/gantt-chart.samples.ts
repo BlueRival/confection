@@ -17,7 +17,7 @@ const TASKS: Array<{ [key: string]: SampleValue }> = [
   { id: 'l3', phase: 'landing', label: 'Set up identity and access', start: '2026-05-04', end: '2026-06-26', progress: 100, dependsOn: ['l1'] },
   { id: 'l4', phase: 'landing', label: 'Security review of the landing zone', start: '2026-06-29', end: '2026-07-24', progress: 100, dependsOn: ['l2', 'l3'] },
   { id: 'w1a', phase: 'wave1', label: 'Move the invoices database', start: '2026-08-03', end: '2026-09-18', progress: 100, dependsOn: ['l4'] },
-  { id: 'w1b', phase: 'wave1', label: 'Move the storefront portal', start: '2026-08-24', end: '2026-11-13', progress: 70, dependsOn: ['l4'] },
+  { id: 'w1b', phase: 'wave1', label: 'Move the storefront portal', start: '2026-08-24', end: '2026-11-13', progress: 85, dependsOn: ['l4'] },
   { id: 'w1c', phase: 'wave1', label: 'Rehearse the cutover', start: '2026-11-16', end: '2026-11-25', progress: 0, dependsOn: ['w1b'] },
   { id: 'w1d', phase: 'wave1', label: 'Wave 1 go-live', start: '2026-12-07', milestone: true, dependsOn: ['w1c'] },
   { id: 'w2a', phase: 'wave2', label: 'Move the order application', start: '2027-01-11', end: '2027-04-02', progress: 0, dependsOn: ['w1d'] },
@@ -32,7 +32,7 @@ export const samples: readonly Sample[] = [
   {
     name: 'Migration plan with 5 phases',
     tag: 'bx-gantt-chart',
-    settings: { label: 'Workload migration plan, 2026 to 2027', today: '2026-10-31', phases: PHASES, tasks: TASKS, summary: 'Wave 1 is on schedule: the storefront portal is 70% complete and the Wave 1 go-live is December 7, 2026. Wave 2 starts January 11, 2027.' },
+    settings: { label: 'Workload migration plan, 2026 to 2027', today: '2026-10-31', phases: PHASES, tasks: TASKS, summary: 'Wave 1 is on schedule: the storefront portal is 85% complete and the Wave 1 go-live is December 7, 2026. Wave 2 starts January 11, 2027.' },
     html: '',
   },
   {
@@ -44,7 +44,7 @@ export const samples: readonly Sample[] = [
   {
     name: 'One phase, no groups',
     tag: 'bx-gantt-chart',
-    settings: { label: 'Wave 1 tasks', today: '2026-10-31', tasks: WAVE1, summary: 'The invoices database move is done. The storefront portal is 70% complete.' },
+    settings: { label: 'Wave 1 tasks', today: '2026-10-31', tasks: WAVE1, summary: 'The invoices database move is done. The storefront portal is 85% complete.' },
     html: '',
   },
 ];

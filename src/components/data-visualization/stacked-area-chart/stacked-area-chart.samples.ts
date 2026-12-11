@@ -12,9 +12,10 @@ const SPEND = Array.from({ length: 30 }, (_, i) => ({
     network: Math.round(190 + WAVE[(i + 7) % WAVE.length]! / 4),
   },
 }));
+// October 17, 2026 is a Saturday, so the first two days of each week of this data are the weekend.
 const SESSIONS = Array.from({ length: 14 }, (_, i) => ({
   date: day(i + 17),
-  values: { desktop: Math.round(3300 + WAVE[i % WAVE.length]! * 18 - (i % 7 > 4 ? 1700 : 0)), phone: Math.round(1500 + WAVE[(i + 3) % WAVE.length]! * 10 - (i % 7 > 4 ? 600 : 0)), tablet: Math.round(380 + WAVE[(i + 6) % WAVE.length]! * 2) },
+  values: { desktop: Math.round(3300 + WAVE[i % WAVE.length]! * 8 - (i % 7 < 2 ? 1700 : 0)), phone: Math.round(1500 + WAVE[(i + 3) % WAVE.length]! * 4 - (i % 7 < 2 ? 600 : 0)), tablet: Math.round(380 + WAVE[(i + 6) % WAVE.length]! * 2) },
 }));
 const GAP = Array.from({ length: 12 }, (_, i) => ({ date: day(i + 1), values: { compute: 1000 + 12 * i, analytics: i === 5 ? null : 380 + 6 * i, storage: 340 + 2 * i } }));
 
