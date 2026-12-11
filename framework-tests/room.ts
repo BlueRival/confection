@@ -1,0 +1,50 @@
+// The room of a sample on a page of the contact sheet. A sample must hold everything it draws, so that an open menu, calendar, or tooltip does not
+// cover the sample beside it. The page uses this to make the room, and the tests use it to check that each sample has it, so both read one rule.
+
+/** How far what a sample draws reaches outside its section, in pixels, on each side. Zero or less is inside. */
+export interface Room {
+  top: number;
+  left: number;
+  right: number;
+  bottom: number;
+}
+
+/**
+ * Runs in the page. Measures one section of a sample. What flows below the section counts through its scroll height. What a component places
+ * outside the flow, such as an open menu, counts by where it is, because a menu may open upward or toward the start.
+ */
+export function roomNeeded(section: HTMLElement): Room {
+  const box = section.getBoundingClientRect();
+  // The margins of the section are part of its room: the page widens them for what opens upward or to a side.
+  const style = getComputedStyle(section);
+  const room = { top: box.top - parseFloat(style.marginTop), left: box.left - parseFloat(style.marginLeft), right: box.right + parseFloat(style.marginRight) };
+  const need = { top: 0, left: 0, right: 0, bottom: section.scrollHeight - section.clientHeight };
+  // Every component inside the section, at any depth: a component may draw its menu through another component inside itself.
+  const roots: ShadowRoot[] = [];
+  const open: ParentNode[] = [section];
+  for (let from = open.pop(); from !== undefined; from = open.pop()) {
+    for (const one of from.querySelectorAll('*')) {
+      if (one.shadowRoot === null) continue;
+      roots.push(one.shadowRoot);
+      open.push(one.shadowRoot);
+    }
+  }
+  // Only what is taken out of the flow can leave the section without making it taller. What is fixed to the window is placed against the
+  // window, not against the sample, so it is left out.
+  for (const root of roots) {
+    for (const one of root.querySelectorAll('*')) {
+      if (getComputedStyle(one).position !== 'absolute' || !one.checkVisibility({ visibilityProperty: true, opacityProperty: true })) continue;
+      const at = one.getBoundingClientRect();
+      // What a component parks above or beside the page until it has the focus, such as a skip link, cannot be seen and covers nothing.
+      if (at.width <= 1 || at.height <= 1 || at.bottom + scrollY < 0 || at.right + scrollX < 0) continue;
+      need.top = Math.max(need.top, room.top - at.top);
+      need.left = Math.max(need.left, room.left - at.left);
+      need.right = Math.max(need.right, at.right - room.right);
+      need.bottom = Math.max(need.bottom, at.bottom - box.bottom);
+    }
+  }
+  return need;
+}
+
+/** An expression for the page: the titles of the samples that do not hold what they draw. One pixel is allowed for rounding. */
+export const SAMPLES_OUT_OF_ROOM = `[...document.querySelectorAll('[data-sheet="sample"]')].filter((one) => Object.values((${roomNeeded.toString()})(one)).some((side) => side > 1)).map((one) => one.title)`;
