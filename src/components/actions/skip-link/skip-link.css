@@ -21,7 +21,9 @@
     text-underline-offset: 0.25em;
     box-shadow: var(--bx-elevation-3);
     transform: translateY(-150%);
-    transition: transform var(--bx-motion-duration-fast) var(--bx-motion-easing-enter);
+    /* The link is parked above the top of the window. A page shown inside another page has no such top, so the link is also clear until it has the focus. */
+    opacity: 0;
+    transition: transform var(--bx-motion-duration-fast) var(--bx-motion-easing-enter), opacity var(--bx-motion-duration-fast) var(--bx-motion-easing-enter);
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
@@ -34,6 +36,7 @@
   .bx-skip-link:focus,
   .bx-skip-link--visible {
     transform: none;
+    opacity: 1;
     outline: var(--bx-focus-ring-width) solid var(--bx-color-text-on-brand);
     outline-offset: calc(-1 * var(--bx-space-100));
   }
