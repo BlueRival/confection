@@ -71,6 +71,17 @@ async function readPage(settings: readonly Readonly<Record<string, unknown>>[]):
   await document.fonts.ready;
   // An element that takes room, wherever it is: one that is kept off the page until it has the focus still counts.
   const hasSize = (one: Element): boolean => one.getBoundingClientRect().width > 0 && one.getBoundingClientRect().height > 0;
+  // Every element inside one, with what each component draws inside itself.
+  const within = (top: Element): Element[] => {
+    const found: Element[] = [];
+    const left: (Element | ShadowRoot)[] = [top];
+    for (let at = left.pop(); at !== undefined; at = left.pop()) {
+      const below = [...at.querySelectorAll('*')];
+      found.push(...below);
+      left.push(...below.flatMap((one) => (one.shadowRoot === null ? [] : [one.shadowRoot])));
+    }
+    return found;
+  };
   const hasBox = (one: HTMLElement): boolean => one.getClientRects().length > 0 || getComputedStyle(one).display === 'none' || getComputedStyle(one).display === 'contents';
   return {
     counts: { token: all('token').length, component: all('component').length, class: all('class').length, sample: all('sample').length },
@@ -84,7 +95,7 @@ async function readPage(settings: readonly Readonly<Record<string, unknown>>[]):
         .filter(([name, value]) => JSON.stringify(Object(section.firstElementChild)[name]) !== JSON.stringify(value))
         .map(([name]) => `${section.title}: ${name}`),
     ),
-    samplesThatDrawNothing: all('sample').filter((one) => ![...one.querySelectorAll('*')].some(hasSize)).map((one) => one.title),
+    samplesThatDrawNothing: all('sample').filter((one) => !within(one).some(hasSize)).map((one) => one.title),
   };
 }
 
