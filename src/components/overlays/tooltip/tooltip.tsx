@@ -2,6 +2,7 @@
 import { Component, Element, Method, Prop, State, h } from '@stencil/core';
 import { whenDrawn } from '../../../shared/drawn';
 import { resolveTarget } from './tooltip.helpers';
+import { inWindow, opensAbove } from '../../../shared/popup';
 
 /**
  * A short text that appears when a trigger is hovered or focused. Put the trigger in the default slot. The text is
@@ -108,7 +109,8 @@ export class BxTooltip {
     const height = bubble.offsetHeight;
     const width = bubble.offsetWidth;
     const room = { below: window.innerHeight - box.bottom, above: box.top };
-    this._above = this.placement === 'top' ? room.above >= height || room.above > room.below : room.below < height && room.above > room.below;
+    // A tooltip whose trigger is outside the window keeps the side that `placement` names.
+    this._above = this.placement === 'top' ? !inWindow(box) || room.above >= height || room.above > room.below : opensAbove(box, height);
     const viewport = document.documentElement.clientWidth;
     const centered = box.left + box.width / 2 - width / 2;
     let align = 'center';

@@ -23,7 +23,7 @@ export const samples: readonly Sample[] = [
   {
     name: 'With a compliance floor and a legend that hides teams',
     tag: 'bx-bubble-chart',
-    settings: { ...COMMON, label: 'Workload spend, compliance score, and users, October 2026', groups: GROUPS, data: WORKLOADS, size: 'lg', interactiveLegend: true, references: [{ axis: 'y', value: 90, label: 'Compliance floor, 90%', variant: 'threshold' }], summary: '4 workloads are under the 90% compliance floor.' },
+    settings: { ...COMMON, label: 'Workload spend, compliance score, and users, October 2026', groups: GROUPS, data: WORKLOADS, size: 'lg', interactiveLegend: true, references: [{ axis: 'y', value: 90, label: 'Compliance floor, 90%', variant: 'threshold' }], summary: '5 workloads are under the 90% compliance floor.' },
     html: '',
   },
   { name: 'One team, small', tag: 'bx-bubble-chart', settings: { ...COMMON, label: 'Records team workloads, October 2026', groups: [], data: WORKLOADS.filter((w) => w.group === 'records'), size: 'sm', summary: 'The storefront portal has the most users.' }, html: '' },

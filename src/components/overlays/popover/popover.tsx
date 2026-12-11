@@ -6,6 +6,7 @@ import { whenDrawn } from '../../../shared/drawn';
 import { canFocus, hasBox } from '../../../shared/focus';
 import { toPixels } from './popover.helpers';
 import { resizeObserver } from '../../../shared/observers';
+import { opensAbove } from '../../../shared/popup';
 
 const MIN_BLOCK = 120;
 
@@ -164,7 +165,7 @@ export class BxPopover {
     this.bxClose.emit({ reason });
   }
 
-  // Chooses above or below, caps the panel to the room available, and shifts it sideways until it fits the window.
+  // Chooses above or below (below for a trigger that is outside the window), caps the panel to the room available, and shifts it sideways until it fits the window.
   private place(): void {
     const panel = this.panel();
     const wrapper = this.host.shadowRoot?.querySelector('.bx-popover');
@@ -186,7 +187,7 @@ export class BxPopover {
     panel.style.setProperty('--_shift', `${Math.round(clamped - ideal)}px`);
     const below = window.innerHeight - box.bottom - gap - edge;
     const above = box.top - gap - edge;
-    this._above = height > below && above > below;
+    this._above = opensAbove(box, height + gap + edge);
     panel.style.setProperty('--_max-block', `${Math.max(MIN_BLOCK, this._above ? above : below)}px`);
   }
 

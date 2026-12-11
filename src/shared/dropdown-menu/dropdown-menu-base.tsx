@@ -6,6 +6,7 @@ import { applyDefaults } from '../defaults';
 import { Icon } from '../icon/icon';
 import { TYPEAHEAD_MS, typeahead } from '../typeahead';
 import type { DropdownMenuItem } from './dropdown-menu.types';
+import { opensAbove } from '../popup';
 
 let nextId = 0;
 
@@ -81,7 +82,7 @@ export abstract class BxDropdownMenuBase {
     return [...(this.host.shadowRoot?.querySelectorAll<HTMLElement>('[role="menuitem"]') ?? [])];
   }
 
-  // Opens below and at the start edge. Flips above when there is no room below and more room above. Aligns to the
+  // Opens below and at the start edge. Flips above when there is no room below and more room above, for a trigger that is in the window. Aligns to the
   // end edge when the menu would run past the right side of the window.
   private place(): void {
     const menu = this.host.shadowRoot?.querySelector<HTMLElement>('.bx-dropdown-menu__menu');
@@ -94,8 +95,7 @@ export abstract class BxDropdownMenuBase {
     const width = menu.offsetWidth;
     // The gap between the trigger and the menu comes from the CSS, whichever side the menu is on now.
     const gap = this._above ? -(menu.offsetTop + height) : menu.offsetTop - parent.offsetHeight;
-    const below = window.innerHeight - box.bottom;
-    this._above = height + gap > below && box.top > below;
+    this._above = opensAbove(box, height + gap);
     const overflowsEnd = box.left + width > window.innerWidth;
     const fitsEnd = box.right - width >= 0;
     this._end = this.align === 'end' ? fitsEnd : overflowsEnd && fitsEnd;
