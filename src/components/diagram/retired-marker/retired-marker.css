@@ -7,7 +7,7 @@
   /* The hatch pattern lines are drawn over the node. The node label stays readable under them. */
   .bx-retired-marker__hatch {
     fill: none;
-    stroke: var(--bx-color-border-strong);
+    stroke: var(--bx-color-border-default);
     stroke-width: var(--bx-border-width-thin);
   }
 
