@@ -6,9 +6,9 @@ const TEAMS: SampleValue = [
   { value: 'support', label: 'Support team' },
 ];
 const REGIONS: SampleValue = [
-  { group: 'Central', options: [{ value: 'us-central1', label: 'us-central1 (Iowa)' }] },
-  { group: 'East', options: [{ value: 'us-east4', label: 'us-east4 (Northern Virginia)' }, { value: 'us-east5', label: 'us-east5 (Columbus)' }] },
-  { group: 'West', options: [{ value: 'us-west1', label: 'us-west1 (Oregon)' }, { value: 'us-west3', label: 'us-west3 (Salt Lake City)', disabled: true }] },
+  { group: 'Central', options: [{ value: 'central-1', label: 'Central 1' }] },
+  { group: 'East', options: [{ value: 'east-1', label: 'East 1' }, { value: 'east-2', label: 'East 2' }] },
+  { group: 'West', options: [{ value: 'west-1', label: 'West 1' }, { value: 'west-2', label: 'West 2', disabled: true }] },
 ];
 
 export const samples: readonly Sample[] = [

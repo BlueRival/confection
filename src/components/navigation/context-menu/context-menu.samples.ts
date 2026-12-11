@@ -9,7 +9,7 @@ const items: SampleValue[] = [
 ];
 
 export const samples: readonly Sample[] = [
-  { name: 'Menu with five actions on a row', tag: 'bx-context-menu', settings: { items, label: 'File actions' }, html: '<p data-context="file-1">Right click this row: budget-2026.csv</p>' },
-  { name: 'Menu with a short list', tag: 'bx-context-menu', settings: { items: items.slice(0, 2) }, html: '<p data-context="note-1">Meeting notes</p>' },
-  { name: 'Menu closed, opens by right click', tag: 'bx-context-menu', settings: { items, label: 'Row actions' }, html: '<p data-context="row-1">Right click this row to open the menu: Invoice 1001</p>' },
+  { name: 'Menu with five actions, opens by right click', tag: 'bx-context-menu', settings: { items, label: 'File actions' }, html: '<p data-context="file-1">Right click this row to open the menu: budget-2026.csv</p>' },
+  { name: 'Menu with a short list, opens by right click', tag: 'bx-context-menu', settings: { items: items.slice(0, 2) }, html: '<p data-context="note-1">Right click this row to open the menu: Meeting notes</p>' },
+  { name: 'Menu on an invoice row, opens by right click', tag: 'bx-context-menu', settings: { items, label: 'Row actions' }, html: '<p data-context="row-1">Right click this row to open the menu: Invoice 1001</p>' },
 ];

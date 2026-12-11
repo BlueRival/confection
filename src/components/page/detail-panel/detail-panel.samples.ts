@@ -7,7 +7,7 @@ export const samples: readonly Sample[] = [
     name: 'Details as a list',
     tag: 'bx-detail-panel',
     settings: { heading: 'Project details' },
-    html: `<bx-key-value-list variant="bordered">${row('Project ID', 'records-storefront-prod')}${row('Team', 'Records team')}${row('Folder', 'Records / Storefront')}${row('Region', 'us-central1')}</bx-key-value-list>`,
+    html: `<bx-key-value-list variant="bordered">${row('Project ID', 'records-storefront-prod')}${row('Team', 'Records team')}${row('Folder', 'Records / Storefront')}${row('Region', 'central-1')}</bx-key-value-list>`,
   },
   {
     name: 'Budget with a link and progress',

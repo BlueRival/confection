@@ -2,7 +2,7 @@ import type { Sample } from '../../../../spec-support/sample.ts';
 
 export const samples: readonly Sample[] = [
   {
-    name: 'Open findings by project, 8 parts',
+    name: 'Open findings by 8 projects, the 2 smallest drawn as Other',
     tag: 'bx-donut-chart',
     settings: {
       label: 'Open findings by project', centerLabel: 'Open findings', categoryLabel: 'Project', valueLabel: 'Findings',
