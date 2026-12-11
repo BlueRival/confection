@@ -15,6 +15,12 @@ describe('export-button', () => {
     expect(host.classList.contains('hydrated')).toBe(true);
   });
 
+  it('names every format by what the file is, never by a product', async () => {
+    const host = await mount('<bx-export-button open></bx-export-button>');
+    const names = [...(host.shadowRoot?.querySelectorAll('[role="menuitem"]') ?? [])].map((one) => one.textContent?.trim());
+    expect(names).toEqual(['CSV (.csv)', 'Spreadsheet (.xlsx)', 'PDF (.pdf)']);
+  });
+
   it('reads only custom properties that exist', () => {
     expect(undefinedProperties(import.meta.dirname)).toEqual([]);
   });
