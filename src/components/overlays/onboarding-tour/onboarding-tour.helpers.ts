@@ -1,4 +1,4 @@
-// Helpers of the onboarding tour: the focused element, and the conversion of a computed length.
+// Helpers of the onboarding tour: the focused element, the conversion of a computed length, and a box measured from a frame.
 
 // The focused element, looking through shadow roots.
 export const deepActiveElement = (): Element | null => {
@@ -12,3 +12,23 @@ export const toPixels = (text: string): number => {
   const value = parseFloat(text);
   return text.trim().endsWith('rem') ? value * parseFloat(getComputedStyle(document.documentElement).fontSize) : value;
 };
+
+/** Where something is, measured from the top left corner of a frame. */
+export interface Box {
+  readonly top: number;
+  readonly left: number;
+  readonly right: number;
+  readonly bottom: number;
+  readonly width: number;
+  readonly height: number;
+}
+
+// The place of a box of the window, measured from the corner of the frame instead.
+export const within = (frame: DOMRect, box: DOMRect): Box => ({
+  top: box.top - frame.top,
+  left: box.left - frame.left,
+  right: box.right - frame.left,
+  bottom: box.bottom - frame.top,
+  width: box.width,
+  height: box.height,
+});
