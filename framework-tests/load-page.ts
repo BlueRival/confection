@@ -9,6 +9,12 @@ import { PACKAGE_PATH } from './pages.ts';
 const ORIGIN = 'http://sheet.test';
 const TYPES: Readonly<Record<string, string>> = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.woff2': 'font/woff2', '.json': 'application/json' };
 
+/** The settings of one sample: of its own component, and of the components inside it by name. */
+export interface SampleSettings {
+  readonly settings: Readonly<Record<string, unknown>>;
+  readonly inner: Readonly<Record<string, Readonly<Record<string, unknown>>>>;
+}
+
 /** What a page came to. Each list names the things that failed, so an empty list is a pass. */
 export const pageReportSchema = z.object({
   errors: z.array(z.string()),
@@ -52,7 +58,7 @@ function collectErrors(page: Page): string[] {
 
 // Runs in the page, after its script has run. Resolves when every component on the sheet that is defined has rendered, which each marks with a
 // class on itself, then reads the sheet.
-async function readPage(settings: readonly Readonly<Record<string, unknown>>[]): Promise<unknown> {
+async function readPage(samples: readonly SampleSettings[]): Promise<unknown> {
   const all = (kind: string): HTMLElement[] => [...document.querySelectorAll<HTMLElement>(`[data-sheet="${kind}"]`)];
   const defined = (one: HTMLElement): boolean => customElements.get(one.localName) !== undefined;
   // Every component on the page: the ones of the sheet, and the ones in the samples, which may be inside one another.
@@ -89,25 +95,29 @@ async function readPage(settings: readonly Readonly<Record<string, unknown>>[]):
     componentsNotDefined: components().filter((one) => !defined(one)).map((one) => one.localName),
     componentsNotRendered: components().filter((one) => defined(one) && !one.classList.contains('hydrated')).map((one) => one.localName),
     classesWithNoBox: all('class').filter((one) => !hasBox(one)).map((one) => one.className),
-    // The settings of each sample that its component does not hold: the section of a sample holds its component first.
+    // The settings of each sample that its component does not hold: the section of a sample holds its component first, and a component inside is
+    // found by its attribute data-inner.
     settingsNotSet: all('sample').flatMap((section, index) =>
-      Object.entries(settings[index] ?? {})
-        .filter(([name, value]) => JSON.stringify(Object(section.firstElementChild)[name]) !== JSON.stringify(value))
-        .map(([name]) => `${section.title}: ${name}`),
+      [['', samples[index]?.settings ?? {}] as const, ...Object.entries(samples[index]?.inner ?? {})].flatMap(([inner, settings]) => {
+        const component = inner === '' ? section.firstElementChild : section.querySelector(`[data-inner="${inner}"]`);
+        return Object.entries(settings)
+          .filter(([name, value]) => JSON.stringify(Object(component)[name]) !== JSON.stringify(value))
+          .map(([name]) => `${section.title}: ${inner === '' ? '' : `${inner}: `}${name}`);
+      }),
     ),
     samplesThatDrawNothing: all('sample').filter((one) => !within(one).some(hasSize)).map((one) => one.title),
   };
 }
 
-/** Loads the page in the folder `page` in a tab of its own, with the built library from the folder `dist`, and reports what it came to. `settings` are the settings of each sample of the sheet, in its order. */
-export async function loadPage(browser: Browser, at: { readonly page: string; readonly dist: string; readonly settings: readonly Readonly<Record<string, unknown>>[] }): Promise<PageReport> {
+/** Loads the page in the folder `page` in a tab of its own, with the built library from the folder `dist`, and reports what it came to. `samples` are the settings of each sample of the sheet, in its order. */
+export async function loadPage(browser: Browser, at: { readonly page: string; readonly dist: string; readonly samples: readonly SampleSettings[] }): Promise<PageReport> {
   const context = await browser.newContext();
   try {
     await context.route(`${ORIGIN}/**`, answer(at.page, at.dist));
     const page = await context.newPage();
     const errors = collectErrors(page);
     await page.goto(`${ORIGIN}/`, { waitUntil: 'load' });
-    const read: unknown = await page.evaluate(readPage, at.settings);
+    const read: unknown = await page.evaluate(readPage, at.samples);
     return pageReportSchema.parse({ ...Object(read), errors });
   } finally {
     await context.close();

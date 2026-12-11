@@ -24,6 +24,8 @@ export const sampleSchema = z
       .optional(),
     settings: z.record(z.string(), valueSchema).optional(),
     html: z.string(),
+    /** The settings of components inside the HTML that are lists or objects, which an attribute cannot hold: by the value of the attribute data-inner of the component. */
+    inner: z.record(z.string(), z.record(z.string(), valueSchema)).optional(),
   })
   .strict()
   .readonly();

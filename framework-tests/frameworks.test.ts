@@ -32,7 +32,7 @@ beforeAll(async () => {
   await Promise.all(TARGETS.map((target) => writePage(target, sheet, path.join(PAGES, target), { root: ROOT, angularPackages: ANGULAR_PACKAGES })));
   const browser = await chromium.launch();
   try {
-    const loaded = await Promise.all(TARGETS.map((target) => loadPage(browser, { page: path.join(PAGES, target), dist: DIST, settings: sheet.samples.map((sample) => sample.settings) })));
+    const loaded = await Promise.all(TARGETS.map((target) => loadPage(browser, { page: path.join(PAGES, target), dist: DIST, samples: sheet.samples.map((sample) => ({ settings: sample.settings, inner: sample.inner })) })));
     TARGETS.forEach((target, index) => reports.set(target, given(loaded[index])));
   } finally {
     await browser.close();
