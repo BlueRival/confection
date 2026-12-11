@@ -18,4 +18,4 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] the classes of its parts: `__canvas`, `__circle`, `__number`
+- [x] the classes of its parts: `__canvas`, `__circle`, `__number`

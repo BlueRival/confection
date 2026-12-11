@@ -18,5 +18,5 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] modifier `.bx-signature-block--approval`
-- [ ] the classes of its parts: `__closing`, `__date`, `__name`, `__office`, `__signer`, `__signers`, `__space`, `__title`
+- [x] modifier `.bx-signature-block--approval`
+- [x] the classes of its parts: `__closing`, `__date`, `__name`, `__office`, `__signer`, `__signers`, `__space`, `__title`

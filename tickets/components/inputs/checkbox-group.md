@@ -19,31 +19,31 @@ in the commit.
 
 ### `bx-checkbox-group`: settings
 
-- [ ] `disabled` (`boolean`, default `false`): what it changes; the attribute `disabled`, which the component writes back
-- [ ] `error` (`string`, default `''`): what it changes; the attribute `error`, which the component writes back
-- [ ] `hideLabel` (`boolean`, default `false`): what it changes; the attribute `hide-label`
-- [ ] `hint` (`string`, default `''`): what it changes; the attribute `hint`
-- [ ] `inline` (`boolean`, default `false`): what it changes; the attribute `inline`, which the component writes back
-- [ ] `label` (`string`, default `''`): what it changes; the attribute `label`
+- [x] `disabled` (`boolean`, default `false`): what it changes; the attribute `disabled`, which the component writes back
+- [x] `error` (`string`, default `''`): what it changes; the attribute `error`, which the component writes back
+- [x] `hideLabel` (`boolean`, default `false`): what it changes; the attribute `hide-label`
+- [x] `hint` (`string`, default `''`): what it changes; the attribute `hint`
+- [x] `inline` (`boolean`, default `false`): what it changes; the attribute `inline`, which the component writes back
+- [x] `label` (`string`, default `''`): what it changes; the attribute `label`
 - [ ] `name` (`string`, default `''`): what it changes; the attribute `name`, which the component writes back
 - [ ] `optional` (`boolean`, default `false`): what it changes; the attribute `optional`, which the component writes back
 - [ ] `options` (`CheckboxGroupOption[]`, default `[]`): what it changes
 - [ ] `required` (`boolean`, default `false`): what it changes; the attribute `required`, which the component writes back
-- [ ] `selectAll` (`boolean`, default `false`): what it changes; the attribute `select-all`, which the component writes back
+- [x] `selectAll` (`boolean`, default `false`): what it changes; the attribute `select-all`, which the component writes back
 - [ ] `selectAllLabel` (`string`, default `'Select all'`): what it changes; the attribute `select-all-label`
 - [ ] `value` (`string[]`, default `[]`): what it changes; the attribute `value`
 
 ### `bx-checkbox-group`: parts
 
-- [ ] part `box`: A drawn box.
-- [ ] part `group`: The fieldset.
-- [ ] part `hint`: An option hint.
-- [ ] part `input`: A native checkbox.
-- [ ] part `label`: An option label.
+- [x] part `box`: A drawn box.
+- [x] part `group`: The fieldset.
+- [x] part `hint`: An option hint.
+- [x] part `input`: A native checkbox.
+- [x] part `label`: An option label.
 - [ ] part `legend`: The legend, from the `label` property.
-- [ ] part `option`: One option row.
-- [ ] part `options`: The list of options.
-- [ ] part `select-all`: The row that holds the select all option.
+- [x] part `option`: One option row.
+- [x] part `options`: The list of options.
+- [x] part `select-all`: The row that holds the select all option.
 
 ### `bx-checkbox-group`: for every reader
 
@@ -52,6 +52,6 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] modifier `.bx-checkbox-group--error`
-- [ ] modifier `.bx-checkbox-group__options--inline`
-- [ ] the classes of its parts: `__body`, `__options`, `__options--inline`, `__select-all`
+- [x] modifier `.bx-checkbox-group--error`
+- [x] modifier `.bx-checkbox-group__options--inline`
+- [x] the classes of its parts: `__body`, `__options`, `__options--inline`, `__select-all`

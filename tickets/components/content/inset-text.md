@@ -18,4 +18,4 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] modifier `.bx-inset-text--brand`
+- [x] modifier `.bx-inset-text--brand`

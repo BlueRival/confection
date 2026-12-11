@@ -20,9 +20,9 @@ in the commit.
 ### `bx-no-results-state`: settings
 
 - [ ] `filters` (`string[]`, default `[]`): what it changes
-- [ ] `headingLevel` (`number`, default `2`): what it changes; the attribute `heading-level`, which the component writes back
-- [ ] `noun` (`string`, default `'results'`): what it changes; the attribute `noun`
-- [ ] `query` (`string`, default `''`): what it changes; the attribute `query`
+- [x] `headingLevel` (`number`, default `2`): what it changes; the attribute `heading-level`, which the component writes back
+- [x] `noun` (`string`, default `'results'`): what it changes; the attribute `noun`
+- [x] `query` (`string`, default `''`): what it changes; the attribute `query`
 - [ ] `searched` (`string`, default `''`): what it changes; the attribute `searched`
 - [ ] `suggestions` (`string[]`, default `[]`): what it changes
 
@@ -32,18 +32,18 @@ in the commit.
 
 ### `bx-no-results-state`: slots
 
-- [ ] slot `actions`: Extra buttons beside the Clear button.
+- [x] slot `actions`: Extra buttons beside the Clear button.
 
 ### `bx-no-results-state`: parts
 
-- [ ] part `actions`: The actions row.
-- [ ] part `art`: The circle that holds the search icon.
-- [ ] part `base`: The no results state.
-- [ ] part `clear`: The Clear button.
-- [ ] part `query`: The query inside the title.
-- [ ] part `suggestions`: The list of fixes.
-- [ ] part `text`: The sentence that names the filters, or what was searched.
-- [ ] part `title`: The heading element.
+- [x] part `actions`: The actions row.
+- [x] part `art`: The circle that holds the search icon.
+- [x] part `base`: The no results state.
+- [x] part `clear`: The Clear button.
+- [x] part `query`: The query inside the title.
+- [x] part `suggestions`: The list of fixes.
+- [x] part `text`: The sentence that names the filters, or what was searched.
+- [x] part `title`: The heading element.
 
 ### `bx-no-results-state`: for every reader
 

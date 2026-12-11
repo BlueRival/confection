@@ -18,4 +18,4 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] modifier `.bx-skip-link--visible`
+- [x] modifier `.bx-skip-link--visible`

@@ -19,25 +19,25 @@ in the commit.
 
 ### `bx-site-identifier`: settings
 
-- [ ] `account` (`string`, default `''`): what it changes; the attribute `account`
+- [x] `account` (`string`, default `''`): what it changes; the attribute `account`
 - [ ] `links` (`IdentifierLink[]`, default `[]`): what it changes
-- [ ] `product` (`string`, default `''`): what it changes; the attribute `product`
-- [ ] `statement` (`string`, default `''`): what it changes; the attribute `statement`
+- [x] `product` (`string`, default `''`): what it changes; the attribute `product`
+- [x] `statement` (`string`, default `''`): what it changes; the attribute `statement`
 
 ### `bx-site-identifier`: slots
 
-- [ ] slot `logo`: An `img` with the logo, supplied by the consumer and used as supplied.
+- [x] slot `logo`: An `img` with the logo, supplied by the consumer and used as supplied.
 
 ### `bx-site-identifier`: parts
 
-- [ ] part `account`: The account name.
-- [ ] part `base`: The site identifier block.
-- [ ] part `identity`: The row that holds the logo, the account name, and the product.
-- [ ] part `inner`: The column that holds the identity, the links, and the statement.
-- [ ] part `link`: One link.
-- [ ] part `links`: The list of links.
-- [ ] part `product`: The parent or product name, when `product` is set.
-- [ ] part `statement`: The official-site statement, when `statement` is set.
+- [x] part `account`: The account name.
+- [x] part `base`: The site identifier block.
+- [x] part `identity`: The row that holds the logo, the account name, and the product.
+- [x] part `inner`: The column that holds the identity, the links, and the statement.
+- [x] part `link`: One link.
+- [x] part `links`: The list of links.
+- [x] part `product`: The parent or product name, when `product` is set.
+- [x] part `statement`: The official-site statement, when `statement` is set.
 
 ### `bx-site-identifier`: for every reader
 

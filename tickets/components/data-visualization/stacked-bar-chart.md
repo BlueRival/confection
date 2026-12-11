@@ -19,17 +19,17 @@ in the commit.
 
 ### `bx-stacked-bar-chart`: settings
 
-- [ ] `categoryLabel` (`string`, default `'Category'`): what it changes; the attribute `category-label`
+- [x] `categoryLabel` (`string`, default `'Category'`): what it changes; the attribute `category-label`
 - [ ] `data` (`ChartRow[]`, default `[]`): what it changes
-- [ ] `format` (`string`, default `'number'`): what it changes; the attribute `format`
-- [ ] `hideTable` (`boolean`, default `false`): what it changes; the attribute `hide-table`
-- [ ] `label` (`string`, default `''`): what it changes; the attribute `label`
+- [x] `format` (`string`, default `'number'`): what it changes; the attribute `format`
+- [x] `hideTable` (`boolean`, default `false`): what it changes; the attribute `hide-table`
+- [x] `label` (`string`, default `''`): what it changes; the attribute `label`
 - [ ] `series` (`StackSeries[]`, default `[]`): what it changes
 - [ ] `size` (`string`, default `'md'`): what it changes; the attribute `size`, which the component writes back
-- [ ] `skeletonActive` (`boolean`, default `false`): what it changes; the attribute `skeleton-active`, which the component writes back
+- [x] `skeletonActive` (`boolean`, default `false`): what it changes; the attribute `skeleton-active`, which the component writes back
 - [ ] `sort` (`string`, default `'total'`): what it changes; the attribute `sort`
-- [ ] `summary` (`string`, default `''`): what it changes; the attribute `summary`
-- [ ] `unit` (`string`, default `''`): what it changes; the attribute `unit`
+- [x] `summary` (`string`, default `''`): what it changes; the attribute `summary`
+- [x] `unit` (`string`, default `''`): what it changes; the attribute `unit`
 
 ### `bx-stacked-bar-chart`: events
 
@@ -41,10 +41,10 @@ in the commit.
 
 ### `bx-stacked-bar-chart`: parts
 
-- [ ] part `figure`: The figure that holds the legend, the plot, the summary, and the data table.
-- [ ] part `legend`: The list of series.
-- [ ] part `plot`: The focusable plot area.
-- [ ] part `table`: The data table disclosure.
+- [x] part `figure`: The figure that holds the legend, the plot, the summary, and the data table.
+- [x] part `legend`: The list of series.
+- [x] part `plot`: The focusable plot area.
+- [x] part `table`: The data table disclosure.
 - [ ] part `tooltip`: The tooltip.
 
 ### `bx-stacked-bar-chart`: for every reader
@@ -77,7 +77,7 @@ in the commit.
 - [ ] modifier `.bx-stacked-bar-chart__segment--severity-high`
 - [ ] modifier `.bx-stacked-bar-chart__segment--severity-low`
 - [ ] modifier `.bx-stacked-bar-chart__segment--severity-medium`
-- [ ] modifier `.bx-stacked-bar-chart__segment-label--dark`
+- [x] modifier `.bx-stacked-bar-chart__segment-label--dark`
 - [ ] modifier `.bx-stacked-bar-chart__segment-label--severity-critical`
 - [ ] modifier `.bx-stacked-bar-chart__segment-label--severity-high`
 - [ ] modifier `.bx-stacked-bar-chart__segment-label--severity-low`

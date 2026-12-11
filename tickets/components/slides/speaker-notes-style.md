@@ -18,5 +18,5 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] modifier `.bx-speaker-notes-style--large`
-- [ ] the classes of its parts: `__cue`, `__heading`, `__paragraph`
+- [x] modifier `.bx-speaker-notes-style--large`
+- [x] the classes of its parts: `__cue`, `__heading`, `__paragraph`

@@ -19,18 +19,18 @@ in the commit.
 
 ### `bx-calendar`: settings
 
-- [ ] `end` (`string`, default `''`): what it changes; the attribute `end`, which the component writes back
+- [x] `end` (`string`, default `''`): what it changes; the attribute `end`, which the component writes back
 - [ ] `isDateDisabled` (`((iso: string) => boolean) | null`, default `null`): what it changes
-- [ ] `max` (`string`, default `''`): what it changes; the attribute `max`
-- [ ] `min` (`string`, default `''`): what it changes; the attribute `min`
-- [ ] `months` (`number`, default `1`): what it changes; the attribute `months`, which the component writes back
-- [ ] `plain` (`boolean`, default `false`): what it changes; the attribute `plain`, which the component writes back
-- [ ] `range` (`boolean`, default `false`): what it changes; the attribute `range`, which the component writes back
-- [ ] `start` (`string`, default `''`): what it changes; the attribute `start`, which the component writes back
-- [ ] `timeZone` (`string`, default `''`): what it changes; the attribute `time-zone`
-- [ ] `today` (`string`, default `''`): what it changes; the attribute `today`
-- [ ] `value` (`string`, default `''`): what it changes; the attribute `value`, which the component writes back
-- [ ] `view` (`string`, default `''`): what it changes; the attribute `view`
+- [x] `max` (`string`, default `''`): what it changes; the attribute `max`
+- [x] `min` (`string`, default `''`): what it changes; the attribute `min`
+- [x] `months` (`number`, default `1`): what it changes; the attribute `months`, which the component writes back
+- [x] `plain` (`boolean`, default `false`): what it changes; the attribute `plain`, which the component writes back
+- [x] `range` (`boolean`, default `false`): what it changes; the attribute `range`, which the component writes back
+- [x] `start` (`string`, default `''`): what it changes; the attribute `start`, which the component writes back
+- [x] `timeZone` (`string`, default `''`): what it changes; the attribute `time-zone`
+- [x] `today` (`string`, default `''`): what it changes; the attribute `today`
+- [x] `value` (`string`, default `''`): what it changes; the attribute `value`, which the component writes back
+- [x] `view` (`string`, default `''`): what it changes; the attribute `view`
 
 ### `bx-calendar`: events
 
@@ -43,14 +43,14 @@ in the commit.
 
 ### `bx-calendar`: parts
 
-- [ ] part `calendar`: The surface around the months.
-- [ ] part `day`: One date cell.
-- [ ] part `grid`: The table of days.
-- [ ] part `header`: The month heading row.
-- [ ] part `month`: One month with its heading and grid.
-- [ ] part `nav-button`: The previous month and next month buttons.
-- [ ] part `title`: The month and year.
-- [ ] part `weekday`: A weekday column heading.
+- [x] part `calendar`: The surface around the months.
+- [x] part `day`: One date cell.
+- [x] part `grid`: The table of days.
+- [x] part `header`: The month heading row.
+- [x] part `month`: One month with its heading and grid.
+- [x] part `nav-button`: The previous month and next month buttons.
+- [x] part `title`: The month and year.
+- [x] part `weekday`: A weekday column heading.
 
 ### `bx-calendar`: for every reader
 
@@ -59,12 +59,12 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] modifier `.bx-calendar--plain`
-- [ ] modifier `.bx-calendar__cell--empty`
-- [ ] modifier `.bx-calendar__cell--inside`
+- [x] modifier `.bx-calendar--plain`
+- [x] modifier `.bx-calendar__cell--empty`
+- [x] modifier `.bx-calendar__cell--inside`
 - [ ] modifier `.bx-calendar__cell--preview`
-- [ ] modifier `.bx-calendar__cell--range-end`
-- [ ] modifier `.bx-calendar__cell--range-start`
-- [ ] modifier `.bx-calendar__cell--today`
+- [x] modifier `.bx-calendar__cell--range-end`
+- [x] modifier `.bx-calendar__cell--range-start`
+- [x] modifier `.bx-calendar__cell--today`
 - [ ] the classes of its parts: `__cell`, `__cell--empty`, `__cell--inside`, `__cell--preview`, `__cell--range-end`, `__cell--range-start`, `__cell--today`, `__day`, `__grid`, `__header`, `__month`, `__months`, `__nav`, `__nav-icon`, `__title`, `__weekday`
 - [ ] the states it styles by attribute: `aria-disabled`, `aria-selected`

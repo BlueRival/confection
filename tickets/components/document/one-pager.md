@@ -18,5 +18,5 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] modifier `.bx-one-pager__sections--two-column`
-- [ ] the classes of its parts: `__body`, `__contact`, `__contact-label`, `__contact-value`, `__contacts`, `__header`, `__lead`, `__logo`, `__section`, `__section-body`, `__section-heading`, `__sections`, `__sections--two-column`, `__title`, `__type-label`
+- [x] modifier `.bx-one-pager__sections--two-column`
+- [x] the classes of its parts: `__body`, `__contact`, `__contact-label`, `__contact-value`, `__contacts`, `__header`, `__lead`, `__logo`, `__section`, `__section-body`, `__section-heading`, `__sections`, `__sections--two-column`, `__title`, `__type-label`

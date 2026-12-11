@@ -19,16 +19,16 @@ in the commit.
 
 ### `bx-confidence-indicator`: settings
 
-- [ ] `detail` (`string`, default `''`): what it changes; the attribute `detail`
-- [ ] `level` (`string`, default `'medium'`): what it changes; the attribute `level`, which the component writes back
+- [x] `detail` (`string`, default `''`): what it changes; the attribute `detail`
+- [x] `level` (`string`, default `'medium'`): what it changes; the attribute `level`, which the component writes back
 
 ### `bx-confidence-indicator`: parts
 
-- [ ] part `base`: The indicator.
-- [ ] part `detail`: The basis of the estimate, when `detail` is set.
-- [ ] part `label`: The level in words, such as "High confidence".
-- [ ] part `segment`: One segment.
-- [ ] part `segments`: The group of 3 segments, hidden from assistive technology.
+- [x] part `base`: The indicator.
+- [x] part `detail`: The basis of the estimate, when `detail` is set.
+- [x] part `label`: The level in words, such as "High confidence".
+- [x] part `segment`: One segment.
+- [x] part `segments`: The group of 3 segments, hidden from assistive technology.
 
 ### `bx-confidence-indicator`: for every reader
 
@@ -37,7 +37,7 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] modifier `.bx-confidence-indicator--high`
-- [ ] modifier `.bx-confidence-indicator--low`
-- [ ] modifier `.bx-confidence-indicator--medium`
-- [ ] the classes of its parts: `__detail`, `__label`, `__segment`, `__segments`
+- [x] modifier `.bx-confidence-indicator--high`
+- [x] modifier `.bx-confidence-indicator--low`
+- [x] modifier `.bx-confidence-indicator--medium`
+- [x] the classes of its parts: `__detail`, `__label`, `__segment`, `__segments`

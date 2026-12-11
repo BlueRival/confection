@@ -19,13 +19,13 @@ in the commit.
 
 ### `bx-official-banner`: settings
 
-- [ ] `open` (`boolean`, default `false`): what it changes; the attribute `open`, which the component writes back
+- [x] `open` (`boolean`, default `false`): what it changes; the attribute `open`, which the component writes back
 
 ### `bx-official-banner`: parts
 
-- [ ] part `banner`: The section that holds the whole banner.
-- [ ] part `content`: The explanation.
-- [ ] part `summary`: The native summary that opens the explanation.
+- [x] part `banner`: The section that holds the whole banner.
+- [x] part `content`: The explanation.
+- [x] part `summary`: The native summary that opens the explanation.
 
 ### `bx-official-banner`: for every reader
 
@@ -34,4 +34,4 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] the classes of its parts: `__body`, `__content`, `__details`, `__domain`, `__heading`, `__icon`, `__inner`, `__item`, `__summary`, `__text`, `__toggle`
+- [x] the classes of its parts: `__body`, `__content`, `__details`, `__domain`, `__heading`, `__icon`, `__inner`, `__item`, `__summary`, `__text`, `__toggle`

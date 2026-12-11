@@ -19,21 +19,21 @@ in the commit.
 
 ### `bx-progress-bar`: settings
 
-- [ ] `label` (`string`, default `''`): what it changes; the attribute `label`
-- [ ] `max` (`number`, default `100`): what it changes; the attribute `max`
-- [ ] `min` (`number`, default `0`): what it changes; the attribute `min`
+- [x] `label` (`string`, default `''`): what it changes; the attribute `label`
+- [x] `max` (`number`, default `100`): what it changes; the attribute `max`
+- [x] `min` (`number`, default `0`): what it changes; the attribute `min`
 - [ ] `size` (`string`, default `'md'`): what it changes; the attribute `size`, which the component writes back
-- [ ] `value` (`null | number | undefined`): what it changes; the attribute `value`
-- [ ] `valueText` (`string`, default `''`): what it changes; the attribute `value-text`
+- [x] `value` (`null | number | undefined`): what it changes; the attribute `value`
+- [x] `valueText` (`string`, default `''`): what it changes; the attribute `value-text`
 - [ ] `variant` (`string`, default `'default'`): what it changes; the attribute `variant`, which the component writes back
 
 ### `bx-progress-bar`: parts
 
-- [ ] part `container`: The label, value text, and bar together.
-- [ ] part `fill`: The filled part of the track.
-- [ ] part `label`: The label above the bar.
-- [ ] part `track`: The bar track. It carries the progressbar role.
-- [ ] part `value-text`: The value text above the bar.
+- [x] part `container`: The label, value text, and bar together.
+- [x] part `fill`: The filled part of the track.
+- [x] part `label`: The label above the bar.
+- [x] part `track`: The bar track. It carries the progressbar role.
+- [x] part `value-text`: The value text above the bar.
 
 ### `bx-progress-bar`: for every reader
 
@@ -42,8 +42,8 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] modifier `.bx-progress-bar--error`
-- [ ] modifier `.bx-progress-bar--indeterminate`
-- [ ] modifier `.bx-progress-bar--sm`
-- [ ] modifier `.bx-progress-bar--success`
-- [ ] the classes of its parts: `__fill`, `__header`, `__label`, `__track`, `__value-icon`, `__value-text`
+- [x] modifier `.bx-progress-bar--error`
+- [x] modifier `.bx-progress-bar--indeterminate`
+- [x] modifier `.bx-progress-bar--sm`
+- [x] modifier `.bx-progress-bar--success`
+- [x] the classes of its parts: `__fill`, `__header`, `__label`, `__track`, `__value-icon`, `__value-text`

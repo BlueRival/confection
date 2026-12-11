@@ -19,12 +19,12 @@ in the commit.
 
 ### `bx-code-block`: settings
 
-- [ ] `bare` (`boolean`, default `false`): what it changes; the attribute `bare`, which the component writes back
-- [ ] `fileName` (`string`, default `''`): what it changes; the attribute `file-name`
-- [ ] `language` (`string`, default `''`): what it changes; the attribute `language`
+- [x] `bare` (`boolean`, default `false`): what it changes; the attribute `bare`, which the component writes back
+- [x] `fileName` (`string`, default `''`): what it changes; the attribute `file-name`
+- [x] `language` (`string`, default `''`): what it changes; the attribute `language`
 - [ ] `maxLines` (`number`, default `0`): what it changes; the attribute `max-lines`
-- [ ] `noCopy` (`boolean`, default `false`): what it changes; the attribute `no-copy`, which the component writes back
-- [ ] `syntax` (`string`, default `''`): what it changes; the attribute `syntax`
+- [x] `noCopy` (`boolean`, default `false`): what it changes; the attribute `no-copy`, which the component writes back
+- [x] `syntax` (`string`, default `''`): what it changes; the attribute `syntax`
 
 ### `bx-code-block`: methods
 
@@ -36,15 +36,15 @@ in the commit.
 
 ### `bx-code-block`: parts
 
-- [ ] part `base`: The figure.
-- [ ] part `code`: The `code` element that holds the text.
-- [ ] part `copy`: The copy button.
-- [ ] part `file`: The file name, in the code type, on one line. When it does not fit beside the language and the copy button it is cut at its start and begins with an ellipsis, and its full name is its accessible name and its title. Not drawn with `bare`.
-- [ ] part `header`: The bar that holds the file name, the language, and the copy button. Not drawn with `bare`.
-- [ ] part `language`: The language, by its plain name, on one line, never shortened.
+- [x] part `base`: The figure.
+- [x] part `code`: The `code` element that holds the text.
+- [x] part `copy`: The copy button.
+- [x] part `file`: The file name, in the code type, on one line. When it does not fit beside the language and the copy button it is cut at its start and begins with an ellipsis, and its full name is its accessible name and its title. Not drawn with `bare`.
+- [x] part `header`: The bar that holds the file name, the language, and the copy button. Not drawn with `bare`.
+- [x] part `language`: The language, by its plain name, on one line, never shortened.
 - [ ] part `more`: The row under the code that holds the button that shows all lines. Drawn only when the code has more lines than `max-lines`.
-- [ ] part `pre`: The scroll region, a `pre` element that takes keyboard focus.
-- [ ] part `status`: The visually hidden region that announces "Copied".
+- [x] part `pre`: The scroll region, a `pre` element that takes keyboard focus.
+- [x] part `status`: The visually hidden region that announces "Copied".
 - [ ] part `toggle`: The button that shows all lines, and then the first lines again.
 
 ### `bx-code-block`: for every reader
@@ -54,15 +54,15 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] modifier `.bx-code-block--bare`
-- [ ] modifier `.bx-code-block__syntax--attribute`
+- [x] modifier `.bx-code-block--bare`
+- [x] modifier `.bx-code-block__syntax--attribute`
 - [ ] modifier `.bx-code-block__syntax--comment`
-- [ ] modifier `.bx-code-block__syntax--function`
+- [x] modifier `.bx-code-block__syntax--function`
 - [ ] modifier `.bx-code-block__syntax--keyword`
 - [ ] modifier `.bx-code-block__syntax--number`
 - [ ] modifier `.bx-code-block__syntax--property`
-- [ ] modifier `.bx-code-block__syntax--punctuation`
-- [ ] modifier `.bx-code-block__syntax--string`
+- [x] modifier `.bx-code-block__syntax--punctuation`
+- [x] modifier `.bx-code-block__syntax--string`
 - [ ] modifier `.bx-code-block__syntax--tag`
 - [ ] the classes of its parts: `__code`, `__copy`, `__file`, `__header`, `__language`, `__more`, `__pre`, `__status`, `__syntax`, `__syntax--attribute`, `__syntax--comment`, `__syntax--function`, `__syntax--keyword`, `__syntax--number`, `__syntax--property`, `__syntax--punctuation`, `__syntax--string`, `__syntax--tag`
 - [ ] the states it styles by attribute: `data-copied`

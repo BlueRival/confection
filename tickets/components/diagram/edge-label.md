@@ -18,6 +18,6 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] modifier `.bx-edge-label--on-subtle`
+- [x] modifier `.bx-edge-label--on-subtle`
 - [ ] modifier `.bx-edge-label--on-surface`
-- [ ] the classes of its parts: `__canvas`, `__plate`, `__text`
+- [x] the classes of its parts: `__canvas`, `__plate`, `__text`

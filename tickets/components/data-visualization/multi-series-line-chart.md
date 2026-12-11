@@ -27,8 +27,8 @@ in the commit.
 - [ ] `max` (`number | undefined`): what it changes; the attribute `max`
 - [ ] `min` (`number | undefined`): what it changes; the attribute `min`
 - [ ] `series` (`LineSeries[]`, default `[]`): what it changes
-- [ ] `size` (`string`, default `'md'`): what it changes; the attribute `size`, which the component writes back
-- [ ] `skeletonActive` (`boolean`, default `false`): what it changes; the attribute `skeleton-active`, which the component writes back
+- [x] `size` (`string`, default `'md'`): what it changes; the attribute `size`, which the component writes back
+- [x] `skeletonActive` (`boolean`, default `false`): what it changes; the attribute `skeleton-active`, which the component writes back
 - [ ] `summary` (`string`, default `''`): what it changes; the attribute `summary`
 
 ### `bx-multi-series-line-chart`: methods
@@ -37,11 +37,11 @@ in the commit.
 
 ### `bx-multi-series-line-chart`: parts
 
-- [ ] part `base`: The chart, or the grid of panels.
-- [ ] part `chart`: The line chart, when there is one chart.
-- [ ] part `panel`: One panel of small multiples.
-- [ ] part `panel-chart`: The line chart of one panel.
-- [ ] part `title`: The name of the series, above a panel.
+- [x] part `base`: The chart, or the grid of panels.
+- [x] part `chart`: The line chart, when there is one chart.
+- [x] part `panel`: One panel of small multiples.
+- [x] part `panel-chart`: The line chart of one panel.
+- [x] part `title`: The name of the series, above a panel.
 
 ### `bx-multi-series-line-chart`: for every reader
 
@@ -50,4 +50,4 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] the classes of its parts: `__panel`, `__title`
+- [x] the classes of its parts: `__panel`, `__title`

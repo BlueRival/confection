@@ -19,16 +19,16 @@ in the commit.
 
 ### `bx-ordered-list`: settings
 
-- [ ] `nested` (`boolean`, default `false`): what it changes; the attribute `nested`, which the component writes back
+- [x] `nested` (`boolean`, default `false`): what it changes; the attribute `nested`, which the component writes back
 - [ ] `variant` (`string`, default `'default'`): what it changes; the attribute `variant`, which the component writes back
 
 ### `bx-ordered-list`: slots
 
-- [ ] the default slot: The list items: `li` elements. An item may hold a nested `bx-ordered-list`.
+- [x] the default slot: The list items: `li` elements. An item may hold a nested `bx-ordered-list`.
 
 ### `bx-ordered-list`: parts
 
-- [ ] part `base`: The list, an `ol` element.
+- [x] part `base`: The list, an `ol` element.
 
 ### `bx-ordered-list`: for every reader
 
@@ -37,7 +37,7 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] modifier `.bx-ordered-list--nested`
+- [x] modifier `.bx-ordered-list--nested`
 - [ ] modifier `.bx-ordered-list--plain`
-- [ ] modifier `.bx-ordered-list--spaced`
+- [x] modifier `.bx-ordered-list--spaced`
 - [ ] the classes of its parts: `__item`

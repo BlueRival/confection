@@ -19,28 +19,28 @@ in the commit.
 
 ### `bx-date-input`: settings
 
-- [ ] `autocomplete` (`string`, default `''`): what it changes; the attribute `autocomplete`
-- [ ] `disabled` (`boolean`, default `false`): what it changes; the attribute `disabled`, which the component writes back
-- [ ] `error` (`string`, default `''`): what it changes; the attribute `error`, which the component writes back
-- [ ] `hideLabel` (`boolean`, default `false`): what it changes; the attribute `hide-label`
-- [ ] `hint` (`string`, default `''`): what it changes; the attribute `hint`
-- [ ] `label` (`string`, default `''`): what it changes; the attribute `label`
+- [x] `autocomplete` (`string`, default `''`): what it changes; the attribute `autocomplete`
+- [x] `disabled` (`boolean`, default `false`): what it changes; the attribute `disabled`, which the component writes back
+- [x] `error` (`string`, default `''`): what it changes; the attribute `error`, which the component writes back
+- [x] `hideLabel` (`boolean`, default `false`): what it changes; the attribute `hide-label`
+- [x] `hint` (`string`, default `''`): what it changes; the attribute `hint`
+- [x] `label` (`string`, default `''`): what it changes; the attribute `label`
 - [ ] `max` (`string`, default `''`): what it changes; the attribute `max`
 - [ ] `min` (`string`, default `''`): what it changes; the attribute `min`
 - [ ] `name` (`string`, default `''`): what it changes; the attribute `name`, which the component writes back
-- [ ] `optional` (`boolean`, default `false`): what it changes; the attribute `optional`, which the component writes back
+- [x] `optional` (`boolean`, default `false`): what it changes; the attribute `optional`, which the component writes back
 - [ ] `required` (`boolean`, default `false`): what it changes; the attribute `required`, which the component writes back
 - [ ] `value` (`string`, default `''`): what it changes; the attribute `value`
 
 ### `bx-date-input`: parts
 
-- [ ] part `day`: The day field and its label.
-- [ ] part `fields`: The row of 3 fields.
-- [ ] part `group`: The fieldset.
-- [ ] part `input`: A native input.
+- [x] part `day`: The day field and its label.
+- [x] part `fields`: The row of 3 fields.
+- [x] part `group`: The fieldset.
+- [x] part `input`: A native input.
 - [ ] part `legend`: The legend, from the `label` property.
-- [ ] part `month`: The month field and its label.
-- [ ] part `year`: The year field and its label.
+- [x] part `month`: The month field and its label.
+- [x] part `year`: The year field and its label.
 
 ### `bx-date-input`: for every reader
 
@@ -49,7 +49,7 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] modifier `.bx-date-input__item--day`
-- [ ] modifier `.bx-date-input__item--month`
-- [ ] modifier `.bx-date-input__item--year`
-- [ ] the classes of its parts: `__body`, `__fields`, `__input`, `__item`, `__item--day`, `__item--month`, `__item--year`, `__label`
+- [x] modifier `.bx-date-input__item--day`
+- [x] modifier `.bx-date-input__item--month`
+- [x] modifier `.bx-date-input__item--year`
+- [x] the classes of its parts: `__body`, `__fields`, `__input`, `__item`, `__item--day`, `__item--month`, `__item--year`, `__label`

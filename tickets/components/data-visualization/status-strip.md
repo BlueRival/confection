@@ -23,11 +23,11 @@ in the commit.
 - [ ] `emptyHeading` (`string`, default `'No status history yet'`): what it changes; the attribute `empty-heading`
 - [ ] `emptyText` (`string`, default `''`): what it changes; the attribute `empty-text`
 - [ ] `format` (`string`, default `'number'`): what it changes; the attribute `format`
-- [ ] `hideTable` (`boolean`, default `false`): what it changes; the attribute `hide-table`
-- [ ] `label` (`string`, default `''`): what it changes; the attribute `label`
+- [x] `hideTable` (`boolean`, default `false`): what it changes; the attribute `hide-table`
+- [x] `label` (`string`, default `''`): what it changes; the attribute `label`
 - [ ] `size` (`string`, default `'md'`): what it changes; the attribute `size`, which the component writes back
-- [ ] `skeletonActive` (`boolean`, default `false`): what it changes; the attribute `skeleton-active`, which the component writes back
-- [ ] `summary` (`string`, default `''`): what it changes; the attribute `summary`
+- [x] `skeletonActive` (`boolean`, default `false`): what it changes; the attribute `skeleton-active`, which the component writes back
+- [x] `summary` (`string`, default `''`): what it changes; the attribute `summary`
 - [ ] `unit` (`string`, default `''`): what it changes; the attribute `unit`
 
 ### `bx-status-strip`: events
@@ -40,10 +40,10 @@ in the commit.
 
 ### `bx-status-strip`: parts
 
-- [ ] part `figure`: The figure that holds the legend, the strip, the summary, and the data table.
-- [ ] part `legend`: The key of the statuses.
-- [ ] part `plot`: The focusable strip.
-- [ ] part `table`: The data table disclosure.
+- [x] part `figure`: The figure that holds the legend, the strip, the summary, and the data table.
+- [x] part `legend`: The key of the statuses.
+- [x] part `plot`: The focusable strip.
+- [x] part `table`: The data table disclosure.
 - [ ] part `tooltip`: The tooltip.
 
 ### `bx-status-strip`: for every reader
@@ -53,8 +53,8 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] modifier `.bx-status-strip__block--degraded`
-- [ ] modifier `.bx-status-strip__block--nodata`
-- [ ] modifier `.bx-status-strip__block--operational`
-- [ ] modifier `.bx-status-strip__block--outage`
+- [x] modifier `.bx-status-strip__block--degraded`
+- [x] modifier `.bx-status-strip__block--nodata`
+- [x] modifier `.bx-status-strip__block--operational`
+- [x] modifier `.bx-status-strip__block--outage`
 - [ ] the classes of its parts: `__active`, `__block`, `__block--degraded`, `__block--nodata`, `__block--operational`, `__block--outage`, `__key`

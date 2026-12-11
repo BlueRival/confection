@@ -19,20 +19,20 @@ in the commit.
 
 ### `bx-period-picker`: settings
 
-- [ ] `disabled` (`boolean`, default `false`): what it changes; the attribute `disabled`, which the component writes back
-- [ ] `end` (`string`, default `''`): what it changes; the attribute `end`, which the component writes back
-- [ ] `error` (`string`, default `''`): what it changes; the attribute `error`, which the component writes back
-- [ ] `hideLabel` (`boolean`, default `false`): what it changes; the attribute `hide-label`
-- [ ] `hideStatement` (`boolean`, default `false`): what it changes; the attribute `hide-statement`, which the component writes back
-- [ ] `hint` (`string`, default `spaced('The', values.brand.adjective, 'fiscal year starts', `${values.fiscal.startMonth} 1.`)`): what it changes; the attribute `hint`
-- [ ] `label` (`string`, default `'Period'`): what it changes; the attribute `label`
+- [x] `disabled` (`boolean`, default `false`): what it changes; the attribute `disabled`, which the component writes back
+- [x] `end` (`string`, default `''`): what it changes; the attribute `end`, which the component writes back
+- [x] `error` (`string`, default `''`): what it changes; the attribute `error`, which the component writes back
+- [x] `hideLabel` (`boolean`, default `false`): what it changes; the attribute `hide-label`
+- [x] `hideStatement` (`boolean`, default `false`): what it changes; the attribute `hide-statement`, which the component writes back
+- [x] `hint` (`string`, default `spaced('The', values.brand.adjective, 'fiscal year starts', `${values.fiscal.startMonth} 1.`)`): what it changes; the attribute `hint`
+- [x] `label` (`string`, default `'Period'`): what it changes; the attribute `label`
 - [ ] `name` (`string`, default `''`): what it changes; the attribute `name`, which the component writes back
-- [ ] `optional` (`boolean`, default `false`): what it changes; the attribute `optional`, which the component writes back
-- [ ] `preset` (`string`, default `'last-30-days'`): what it changes; the attribute `preset`, which the component writes back
+- [x] `optional` (`boolean`, default `false`): what it changes; the attribute `optional`, which the component writes back
+- [x] `preset` (`string`, default `'last-30-days'`): what it changes; the attribute `preset`, which the component writes back
 - [ ] `required` (`boolean`, default `false`): what it changes; the attribute `required`, which the component writes back
-- [ ] `start` (`string`, default `''`): what it changes; the attribute `start`, which the component writes back
+- [x] `start` (`string`, default `''`): what it changes; the attribute `start`, which the component writes back
 - [ ] `timeZone` (`string`, default `''`): what it changes; the attribute `time-zone`
-- [ ] `today` (`string`, default `''`): what it changes; the attribute `today`
+- [x] `today` (`string`, default `''`): what it changes; the attribute `today`
 - [ ] `value` (`string`, default `''`): what it changes; the attribute `value`
 
 ### `bx-period-picker`: events
@@ -42,12 +42,12 @@ in the commit.
 
 ### `bx-period-picker`: parts
 
-- [ ] part `apply`: The "Apply period" button.
-- [ ] part `controls`: The panel that holds the select and the custom range.
-- [ ] part `field`: The form field around the label, hint, controls, and statement.
-- [ ] part `range`: The custom date range picker.
-- [ ] part `select`: The native select.
-- [ ] part `statement`: The period in words.
+- [x] part `apply`: The "Apply period" button.
+- [x] part `controls`: The panel that holds the select and the custom range.
+- [x] part `field`: The form field around the label, hint, controls, and statement.
+- [x] part `range`: The custom date range picker.
+- [x] part `select`: The native select.
+- [x] part `statement`: The period in words.
 
 ### `bx-period-picker`: for every reader
 
@@ -56,4 +56,4 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] the classes of its parts: `__controls`, `__custom`, `__heading`, `__select`, `__statement`
+- [x] the classes of its parts: `__controls`, `__custom`, `__heading`, `__select`, `__statement`

@@ -18,5 +18,5 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] modifier `.bx-start-and-end-node--end`
-- [ ] the classes of its parts: `__canvas`, `__label`, `__shape`
+- [x] modifier `.bx-start-and-end-node--end`
+- [x] the classes of its parts: `__canvas`, `__label`, `__shape`

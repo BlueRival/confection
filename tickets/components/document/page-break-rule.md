@@ -18,9 +18,9 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] modifier `.bx-page-break-rule--annotated`
-- [ ] modifier `.bx-page-break-rule--end-page`
-- [ ] modifier `.bx-page-break-rule--keep-together`
-- [ ] modifier `.bx-page-break-rule--keep-with-next`
-- [ ] modifier `.bx-page-break-rule--start-new-page`
-- [ ] the classes of its parts: `__marker`
+- [x] modifier `.bx-page-break-rule--annotated`
+- [x] modifier `.bx-page-break-rule--end-page`
+- [x] modifier `.bx-page-break-rule--keep-together`
+- [x] modifier `.bx-page-break-rule--keep-with-next`
+- [x] modifier `.bx-page-break-rule--start-new-page`
+- [x] the classes of its parts: `__marker`

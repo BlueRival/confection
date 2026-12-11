@@ -19,18 +19,18 @@ in the commit.
 
 ### `bx-button-group`: settings
 
-- [ ] `label` (`string`, default `''`): what it changes; the attribute `label`
+- [x] `label` (`string`, default `''`): what it changes; the attribute `label`
 - [ ] `orientation` (`string`, default `'horizontal'`): what it changes; the attribute `orientation`, which the component writes back
-- [ ] `toolbar` (`boolean`, default `false`): what it changes; the attribute `toolbar`, which the component writes back
+- [x] `toolbar` (`boolean`, default `false`): what it changes; the attribute `toolbar`, which the component writes back
 - [ ] `variant` (`string`, default `'attached'`): what it changes; the attribute `variant`, which the component writes back
 
 ### `bx-button-group`: slots
 
-- [ ] the default slot: The buttons.
+- [x] the default slot: The buttons.
 
 ### `bx-button-group`: parts
 
-- [ ] part `group`: The element with the `group` or `toolbar` role that holds the buttons.
+- [x] part `group`: The element with the `group` or `toolbar` role that holds the buttons.
 
 ### `bx-button-group`: for every reader
 
@@ -39,8 +39,8 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] modifier `.bx-button-group--attached`
+- [x] modifier `.bx-button-group--attached`
 - [ ] modifier `.bx-button-group--stack-narrow`
 - [ ] modifier `.bx-button-group--stacked`
-- [ ] modifier `.bx-button-group--vertical`
+- [x] modifier `.bx-button-group--vertical`
 - [ ] the classes of its parts: `__item`

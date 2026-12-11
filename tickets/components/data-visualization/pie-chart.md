@@ -19,17 +19,17 @@ in the commit.
 
 ### `bx-pie-chart`: settings
 
-- [ ] `categoryLabel` (`string`, default `'Category'`): what it changes; the attribute `category-label`
+- [x] `categoryLabel` (`string`, default `'Category'`): what it changes; the attribute `category-label`
 - [ ] `centerLabel` (`string`, default `'Total'`): what it changes; the attribute `center-label`
 - [ ] `data` (`ChartRow[]`, default `[]`): what it changes
 - [ ] `format` (`string`, default `'number'`): what it changes; the attribute `format`
-- [ ] `hideTable` (`boolean`, default `false`): what it changes; the attribute `hide-table`
-- [ ] `label` (`string`, default `''`): what it changes; the attribute `label`
+- [x] `hideTable` (`boolean`, default `false`): what it changes; the attribute `hide-table`
+- [x] `label` (`string`, default `''`): what it changes; the attribute `label`
 - [ ] `size` (`string`, default `'md'`): what it changes; the attribute `size`, which the component writes back
-- [ ] `skeletonActive` (`boolean`, default `false`): what it changes; the attribute `skeleton-active`, which the component writes back
-- [ ] `summary` (`string`, default `''`): what it changes; the attribute `summary`
-- [ ] `unit` (`string`, default `''`): what it changes; the attribute `unit`
-- [ ] `valueLabel` (`string`, default `'Value'`): what it changes; the attribute `value-label`
+- [x] `skeletonActive` (`boolean`, default `false`): what it changes; the attribute `skeleton-active`, which the component writes back
+- [x] `summary` (`string`, default `''`): what it changes; the attribute `summary`
+- [x] `unit` (`string`, default `''`): what it changes; the attribute `unit`
+- [x] `valueLabel` (`string`, default `'Value'`): what it changes; the attribute `value-label`
 
 ### `bx-pie-chart`: events
 
@@ -41,10 +41,10 @@ in the commit.
 
 ### `bx-pie-chart`: parts
 
-- [ ] part `figure`: The figure that holds the pie, the legend, the summary, and the data table.
-- [ ] part `legend`: The list of parts with values and shares.
-- [ ] part `plot`: The focusable pie.
-- [ ] part `table`: The data table disclosure.
+- [x] part `figure`: The figure that holds the pie, the legend, the summary, and the data table.
+- [x] part `legend`: The list of parts with values and shares.
+- [x] part `plot`: The focusable pie.
+- [x] part `table`: The data table disclosure.
 - [ ] part `tooltip`: The tooltip.
 
 ### `bx-pie-chart`: for every reader
@@ -54,5 +54,5 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] modifier `.bx-pie-chart__label--dark`
+- [x] modifier `.bx-pie-chart__label--dark`
 - [ ] the classes of its parts: `__label`, `__label--dark`, `__slice`

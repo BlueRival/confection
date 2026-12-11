@@ -19,15 +19,15 @@ in the commit.
 
 ### `bx-summary-card`: settings
 
-- [ ] `eyebrow` (`string`, default `''`): what it changes; the attribute `eyebrow`
-- [ ] `heading` (`string`, default `''`): what it changes; the attribute `heading`
-- [ ] `headingLevel` (`number`, default `3`): what it changes; the attribute `heading-level`, which the component writes back
-- [ ] `href` (`string`, default `''`): what it changes; the attribute `href`
-- [ ] `linkText` (`string`, default `''`): what it changes; the attribute `link-text`
+- [x] `eyebrow` (`string`, default `''`): what it changes; the attribute `eyebrow`
+- [x] `heading` (`string`, default `''`): what it changes; the attribute `heading`
+- [x] `headingLevel` (`number`, default `3`): what it changes; the attribute `heading-level`, which the component writes back
+- [x] `href` (`string`, default `''`): what it changes; the attribute `href`
+- [x] `linkText` (`string`, default `''`): what it changes; the attribute `link-text`
 - [ ] `rows` (`SummaryRow[]`, default `[]`): what it changes
-- [ ] `skeletonActive` (`boolean`, default `false`): what it changes; the attribute `skeleton-active`, which the component writes back
+- [x] `skeletonActive` (`boolean`, default `false`): what it changes; the attribute `skeleton-active`, which the component writes back
 - [ ] `skeletonRows` (`number`, default `5`): what it changes; the attribute `skeleton-rows`
-- [ ] `variant` (`string`, default `'outlined'`): what it changes; the attribute `variant`, which the component writes back
+- [x] `variant` (`string`, default `'outlined'`): what it changes; the attribute `variant`, which the component writes back
 
 ### `bx-summary-card`: methods
 
@@ -35,18 +35,18 @@ in the commit.
 
 ### `bx-summary-card`: parts
 
-- [ ] part `base`: The card surface.
-- [ ] part `eyebrow`: The category line above the heading.
-- [ ] part `footer`: The region that holds the link.
-- [ ] part `header`: The region that holds the eyebrow and the heading.
-- [ ] part `icon`: The arrow icon at the end of the link.
-- [ ] part `label`: The label of a row.
-- [ ] part `link`: The link to the full record.
-- [ ] part `row`: One label and one value.
-- [ ] part `rows`: The description list that holds the rows.
-- [ ] part `skeleton`: 
-- [ ] part `title`: The heading element.
-- [ ] part `value`: The value of a row.
+- [x] part `base`: The card surface.
+- [x] part `eyebrow`: The category line above the heading.
+- [x] part `footer`: The region that holds the link.
+- [x] part `header`: The region that holds the eyebrow and the heading.
+- [x] part `icon`: The arrow icon at the end of the link.
+- [x] part `label`: The label of a row.
+- [x] part `link`: The link to the full record.
+- [x] part `row`: One label and one value.
+- [x] part `rows`: The description list that holds the rows.
+- [x] part `skeleton`: 
+- [x] part `title`: The heading element.
+- [x] part `value`: The value of a row.
 
 ### `bx-summary-card`: for every reader
 
@@ -55,4 +55,4 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] the classes of its parts: `__footer`, `__icon`, `__label`, `__link`, `__link-skeleton`, `__row`, `__rows`, `__value`
+- [x] the classes of its parts: `__footer`, `__icon`, `__label`, `__link`, `__link-skeleton`, `__row`, `__rows`, `__value`

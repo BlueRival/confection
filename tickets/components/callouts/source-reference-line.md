@@ -19,19 +19,19 @@ in the commit.
 
 ### `bx-source-reference-line`: settings
 
-- [ ] `href` (`string`, default `''`): what it changes; the attribute `href`
-- [ ] `icon` (`boolean`, default `false`): what it changes; the attribute `icon`, which the component writes back
-- [ ] `label` (`string`, default `''`): what it changes; the attribute `label`
-- [ ] `reference` (`string`, default `''`): what it changes; the attribute `reference`
-- [ ] `ruled` (`boolean`, default `false`): what it changes; the attribute `ruled`, which the component writes back
+- [x] `href` (`string`, default `''`): what it changes; the attribute `href`
+- [x] `icon` (`boolean`, default `false`): what it changes; the attribute `icon`, which the component writes back
+- [x] `label` (`string`, default `''`): what it changes; the attribute `label`
+- [x] `reference` (`string`, default `''`): what it changes; the attribute `reference`
+- [x] `ruled` (`boolean`, default `false`): what it changes; the attribute `ruled`, which the component writes back
 
 ### `bx-source-reference-line`: parts
 
-- [ ] part `base`: The line.
-- [ ] part `icon`: The document icon.
-- [ ] part `label`: The word that says what the reference is.
-- [ ] part `link`: The link, when `href` is set.
-- [ ] part `reference`: The cite element that holds the reference.
+- [x] part `base`: The line.
+- [x] part `icon`: The document icon.
+- [x] part `label`: The word that says what the reference is.
+- [x] part `link`: The link, when `href` is set.
+- [x] part `reference`: The cite element that holds the reference.
 
 ### `bx-source-reference-line`: for every reader
 
@@ -40,5 +40,5 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] modifier `.bx-source-reference-line--ruled`
-- [ ] the classes of its parts: `__icon`, `__label`, `__reference`
+- [x] modifier `.bx-source-reference-line--ruled`
+- [x] the classes of its parts: `__icon`, `__label`, `__reference`

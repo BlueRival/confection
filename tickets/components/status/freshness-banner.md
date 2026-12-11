@@ -19,25 +19,25 @@ in the commit.
 
 ### `bx-freshness-banner`: settings
 
-- [ ] `datetime` (`string`, default `''`): what it changes; the attribute `datetime`
+- [x] `datetime` (`string`, default `''`): what it changes; the attribute `datetime`
 - [ ] `detail` (`string`, default `''`): what it changes; the attribute `detail`
-- [ ] `interval` (`string`, default `''`): what it changes; the attribute `interval`
-- [ ] `label` (`string`, default `''`): what it changes; the attribute `label`
+- [x] `interval` (`string`, default `''`): what it changes; the attribute `interval`
+- [x] `label` (`string`, default `''`): what it changes; the attribute `label`
 - [ ] `late` (`string`, default `'The update is late.'`): what it changes; the attribute `late`
-- [ ] `stale` (`boolean`, default `false`): what it changes; the attribute `stale`, which the component writes back
+- [x] `stale` (`boolean`, default `false`): what it changes; the attribute `stale`, which the component writes back
 
 ### `bx-freshness-banner`: slots
 
-- [ ] slot `action`: A button or a link that acts on the stale data, such as "Refresh now".
+- [x] slot `action`: A button or a link that acts on the stale data, such as "Refresh now".
 
 ### `bx-freshness-banner`: parts
 
-- [ ] part `action`: The region that holds the action.
-- [ ] part `base`: The banner surface.
-- [ ] part `content`: The region that holds the message and the detail.
-- [ ] part `detail`: What is late and what the user should do, for the stale banner.
-- [ ] part `icon`: The clock for fresh data, or the warning triangle for stale data.
-- [ ] part `message`: The sentence with the time of the last update.
+- [x] part `action`: The region that holds the action.
+- [x] part `base`: The banner surface.
+- [x] part `content`: The region that holds the message and the detail.
+- [x] part `detail`: What is late and what the user should do, for the stale banner.
+- [x] part `icon`: The clock for fresh data, or the warning triangle for stale data.
+- [x] part `message`: The sentence with the time of the last update.
 
 ### `bx-freshness-banner`: for every reader
 
@@ -46,5 +46,5 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] modifier `.bx-freshness-banner--stale`
-- [ ] the classes of its parts: `__action`, `__content`, `__detail`, `__icon`, `__message`
+- [x] modifier `.bx-freshness-banner--stale`
+- [x] the classes of its parts: `__action`, `__content`, `__detail`, `__icon`, `__message`

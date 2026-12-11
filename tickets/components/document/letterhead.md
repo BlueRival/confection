@@ -18,5 +18,5 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] modifier `.bx-letterhead--preview`
-- [ ] the classes of its parts: `__body`, `__header`, `__logo`, `__page`, `__rule`, `__sender`
+- [x] modifier `.bx-letterhead--preview`
+- [x] the classes of its parts: `__body`, `__header`, `__logo`, `__page`, `__rule`, `__sender`

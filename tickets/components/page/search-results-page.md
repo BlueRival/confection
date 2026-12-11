@@ -19,17 +19,17 @@ in the commit.
 
 ### `bx-search-results-page`: settings
 
-- [ ] `countText` (`string`, default `''`): what it changes; the attribute `count-text`
+- [x] `countText` (`string`, default `''`): what it changes; the attribute `count-text`
 - [ ] `eyebrow` (`string`, default `''`): what it changes; the attribute `eyebrow`
 - [ ] `filterLabel` (`string`, default `'Filter by type'`): what it changes; the attribute `filter-label`
 - [ ] `heading` (`string`, default `''`): what it changes; the attribute `heading`
-- [ ] `headingLevel` (`number`, default `1`): what it changes; the attribute `heading-level`, which the component writes back
+- [x] `headingLevel` (`number`, default `1`): what it changes; the attribute `heading-level`, which the component writes back
 - [ ] `noResultsHeading` (`string`, default `''`): what it changes; the attribute `no-results-heading`
 - [ ] `noResultsText` (`string`, default `''`): what it changes; the attribute `no-results-text`
 - [ ] `query` (`string`, default `''`): what it changes; the attribute `query`
-- [ ] `searchLabel` (`string`, default `'Search'`): what it changes; the attribute `search-label`
+- [x] `searchLabel` (`string`, default `'Search'`): what it changes; the attribute `search-label`
 - [ ] `selectLabel` (`string`, default `'Show'`): what it changes; the attribute `select-label`
-- [ ] `start` (`number`, default `1`): what it changes; the attribute `start`
+- [x] `start` (`number`, default `1`): what it changes; the attribute `start`
 - [ ] `type` (`string`, default `'all'`): what it changes; the attribute `type`, which the component writes back
 - [ ] `types` (`SearchType[]`, default `[]`): what it changes
 
@@ -41,29 +41,29 @@ in the commit.
 ### `bx-search-results-page`: slots
 
 - [ ] the default slot: The results, as `bx-search-result` tags.
-- [ ] slot `empty`: The guidance for a search that found nothing. When it has content, the page draws the empty state around it and does not draw the filter, the list, or the pagination.
-- [ ] slot `pagination`: The pagination for the results. It is not drawn when the page has no results.
+- [x] slot `empty`: The guidance for a search that found nothing. When it has content, the page draws the empty state around it and does not draw the filter, the list, or the pagination.
+- [x] slot `pagination`: The pagination for the results. It is not drawn when the page has no results.
 
 ### `bx-search-results-page`: parts
 
-- [ ] part `base`: The page.
-- [ ] part `count`: The status line with the number of results.
-- [ ] part `field`: The region that holds the search field.
-- [ ] part `filter-select`: The region of the type select, drawn below the wide range.
-- [ ] part `filters`: The region of the type radio group, drawn from the wide range.
-- [ ] part `guidance`: The region that holds the guidance.
-- [ ] part `header`: The page header with the eyebrow and the title.
-- [ ] part `layout`: The grid of the filter and the results.
-- [ ] part `list`: The ordered list of results.
-- [ ] part `match`: A marked query word.
-- [ ] part `no-results`: The empty state.
-- [ ] part `pagination`: The region of the pagination.
-- [ ] part `path`: The path of a result.
-- [ ] part `result`: One result.
-- [ ] part `results`: The region of the count and the list.
-- [ ] part `search`: The search form.
-- [ ] part `snippet`: The snippet of a result.
-- [ ] part `title`: The title of a result, a heading that holds the link.
+- [x] part `base`: The page.
+- [x] part `count`: The status line with the number of results.
+- [x] part `field`: The region that holds the search field.
+- [x] part `filter-select`: The region of the type select, drawn below the wide range.
+- [x] part `filters`: The region of the type radio group, drawn from the wide range.
+- [x] part `guidance`: The region that holds the guidance.
+- [x] part `header`: The page header with the eyebrow and the title.
+- [x] part `layout`: The grid of the filter and the results.
+- [x] part `list`: The ordered list of results.
+- [x] part `match`: A marked query word.
+- [x] part `no-results`: The empty state.
+- [x] part `pagination`: The region of the pagination.
+- [x] part `path`: The path of a result.
+- [x] part `result`: One result.
+- [x] part `results`: The region of the count and the list.
+- [x] part `search`: The search form.
+- [x] part `snippet`: The snippet of a result.
+- [x] part `title`: The title of a result, a heading that holds the link.
 
 ### `bx-search-results-page`: for every reader
 
@@ -85,5 +85,5 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] modifier `.bx-search-results-page__results--full`
+- [x] modifier `.bx-search-results-page__results--full`
 - [ ] the classes of its parts: `__count`, `__field`, `__filter-select`, `__filters`, `__filters-legend`, `__guidance`, `__layout`, `__list`, `__match`, `__path`, `__result`, `__results`, `__results--full`, `__search`, `__snippet`, `__title`

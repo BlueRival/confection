@@ -18,7 +18,7 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] modifier `.bx-report-section--opening`
+- [x] modifier `.bx-report-section--opening`
 - [ ] modifier `.bx-report-section__heading--level-2`
 - [ ] modifier `.bx-report-section__heading--level-3`
 - [ ] the classes of its parts: `__conclusion`, `__evidence`, `__eyebrow`, `__heading`, `__heading--level-2`, `__heading--level-3`, `__next-step`, `__source`, `__subsection`, `__subsections`

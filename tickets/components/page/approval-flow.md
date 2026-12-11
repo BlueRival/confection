@@ -19,13 +19,13 @@ in the commit.
 
 ### `bx-approval-flow`: settings
 
-- [ ] `activityHeading` (`string`, default `'Activity'`): what it changes; the attribute `activity-heading`
+- [x] `activityHeading` (`string`, default `'Activity'`): what it changes; the attribute `activity-heading`
 - [ ] `events` (`ApprovalEvent[]`, default `[]`): what it changes
-- [ ] `headingLevel` (`number`, default `2`): what it changes; the attribute `heading-level`, which the component writes back
-- [ ] `nextWhen` (`string`, default `''`): what it changes; the attribute `next-when`
-- [ ] `nextWho` (`string`, default `''`): what it changes; the attribute `next-who`
-- [ ] `number` (`string`, default `''`): what it changes; the attribute `number`
-- [ ] `state` (`string`, default `'Draft'`): what it changes; the attribute `state`, which the component writes back
+- [x] `headingLevel` (`number`, default `2`): what it changes; the attribute `heading-level`, which the component writes back
+- [x] `nextWhen` (`string`, default `''`): what it changes; the attribute `next-when`
+- [x] `nextWho` (`string`, default `''`): what it changes; the attribute `next-who`
+- [x] `number` (`string`, default `''`): what it changes; the attribute `number`
+- [x] `state` (`string`, default `'Draft'`): what it changes; the attribute `state`, which the component writes back
 
 ### `bx-approval-flow`: events
 
@@ -34,18 +34,18 @@ in the commit.
 
 ### `bx-approval-flow`: slots
 
-- [ ] the default slot: The summary beside the flow, such as a card with the request details. Add the stages as `bx-approval-stage` tags.
+- [x] the default slot: The summary beside the flow, such as a card with the request details. Add the stages as `bx-approval-stage` tags.
 
 ### `bx-approval-flow`: parts
 
 - [ ] part `action`: One action button.
 - [ ] part `actions`: The row of actions.
-- [ ] part `activity`: The region that holds the activity heading and list.
-- [ ] part `activity-title`: The heading of the activity list.
-- [ ] part `base`: The layout that holds the flow, the activity, and the summary.
-- [ ] part `card`: The card around the flow.
-- [ ] part `event`: One event.
-- [ ] part `events`: The list of events, newest first.
+- [x] part `activity`: The region that holds the activity heading and list.
+- [x] part `activity-title`: The heading of the activity list.
+- [x] part `base`: The layout that holds the flow, the activity, and the summary.
+- [x] part `card`: The card around the flow.
+- [x] part `event`: One event.
+- [x] part `events`: The list of events, newest first.
 - [ ] part `flow`: The flow: the header, the tracker, the next step, and the actions.
 - [ ] part `header`: The region that holds the request number and the status pill.
 - [ ] part `marker`: The marker of a stage.
@@ -56,9 +56,9 @@ in the commit.
 - [ ] part `stage`: One stage.
 - [ ] part `stage-detail`: The detail line of a stage.
 - [ ] part `stage-name`: The name of a stage, with hidden text that gives its state.
-- [ ] part `status`: The polite status region that announces a new state.
+- [x] part `status`: The polite status region that announces a new state.
 - [ ] part `status-pill`: The pill that names the state.
-- [ ] part `summary`: The region that holds the default slot.
+- [x] part `summary`: The region that holds the default slot.
 - [ ] part `tracker`: The ordered list of the stages.
 
 ### `bx-approval-flow`: for every reader

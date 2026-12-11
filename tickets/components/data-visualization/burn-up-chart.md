@@ -20,15 +20,15 @@ in the commit.
 ### `bx-burn-up-chart`: settings
 
 - [ ] `data` (`ChartRow[]`, default `[]`): what it changes
-- [ ] `dateLabel` (`string`, default `'Date'`): what it changes; the attribute `date-label`
-- [ ] `doneLabel` (`string`, default `'Completed'`): what it changes; the attribute `done-label`
+- [x] `dateLabel` (`string`, default `'Date'`): what it changes; the attribute `date-label`
+- [x] `doneLabel` (`string`, default `'Completed'`): what it changes; the attribute `done-label`
 - [ ] `format` (`string`, default `'number'`): what it changes; the attribute `format`
-- [ ] `hideTable` (`boolean`, default `false`): what it changes; the attribute `hide-table`
-- [ ] `label` (`string`, default `''`): what it changes; the attribute `label`
+- [x] `hideTable` (`boolean`, default `false`): what it changes; the attribute `hide-table`
+- [x] `label` (`string`, default `''`): what it changes; the attribute `label`
 - [ ] `size` (`string`, default `'md'`): what it changes; the attribute `size`, which the component writes back
-- [ ] `skeletonActive` (`boolean`, default `false`): what it changes; the attribute `skeleton-active`, which the component writes back
-- [ ] `summary` (`string`, default `''`): what it changes; the attribute `summary`
-- [ ] `unit` (`string`, default `''`): what it changes; the attribute `unit`
+- [x] `skeletonActive` (`boolean`, default `false`): what it changes; the attribute `skeleton-active`, which the component writes back
+- [x] `summary` (`string`, default `''`): what it changes; the attribute `summary`
+- [x] `unit` (`string`, default `''`): what it changes; the attribute `unit`
 
 ### `bx-burn-up-chart`: events
 
@@ -40,10 +40,10 @@ in the commit.
 
 ### `bx-burn-up-chart`: parts
 
-- [ ] part `figure`: The figure that holds the legend, the plot, the summary, and the data table.
-- [ ] part `legend`: The key to the completed line, the scope line, and the ideal line.
-- [ ] part `plot`: The focusable plot area.
-- [ ] part `table`: The data table disclosure.
+- [x] part `figure`: The figure that holds the legend, the plot, the summary, and the data table.
+- [x] part `legend`: The key to the completed line, the scope line, and the ideal line.
+- [x] part `plot`: The focusable plot area.
+- [x] part `table`: The data table disclosure.
 - [ ] part `tooltip`: The tooltip.
 
 ### `bx-burn-up-chart`: for every reader
@@ -59,5 +59,5 @@ in the commit.
 - [ ] modifier `.bx-burn-up-chart__key--s2`
 - [ ] modifier `.bx-burn-up-chart__line--ideal`
 - [ ] modifier `.bx-burn-up-chart__line--s2`
-- [ ] modifier `.bx-burn-up-chart__swatch--ideal`
+- [x] modifier `.bx-burn-up-chart__swatch--ideal`
 - [ ] the classes of its parts: `__crosshair`, `__dot`, `__dot--s2`, `__key--ideal`, `__key--s1`, `__key--s2`, `__line`, `__line--ideal`, `__line--s2`, `__ring`, `__swatch--ideal`, `__tooltip-row`

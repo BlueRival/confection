@@ -19,26 +19,26 @@ in the commit.
 
 ### `bx-password-input`: settings
 
-- [ ] `autocomplete` (`string | undefined`, default `'current-password'`): what it changes; the attribute `autocomplete`
-- [ ] `disabled` (`boolean`, default `false`): what it changes; the attribute `disabled`, which the component writes back
-- [ ] `error` (`string`, default `''`): what it changes; the attribute `error`, which the component writes back
-- [ ] `hideLabel` (`boolean`, default `false`): what it changes; the attribute `hide-label`
-- [ ] `hint` (`string`, default `''`): what it changes; the attribute `hint`
-- [ ] `label` (`string`, default `''`): what it changes; the attribute `label`
-- [ ] `maxlength` (`number | undefined`): what it changes; the attribute `maxlength`
-- [ ] `minlength` (`number | undefined`): what it changes; the attribute `minlength`
-- [ ] `name` (`string`, default `''`): what it changes; the attribute `name`, which the component writes back
+- [x] `autocomplete` (`string | undefined`, default `'current-password'`): what it changes; the attribute `autocomplete`
+- [x] `disabled` (`boolean`, default `false`): what it changes; the attribute `disabled`, which the component writes back
+- [x] `error` (`string`, default `''`): what it changes; the attribute `error`, which the component writes back
+- [x] `hideLabel` (`boolean`, default `false`): what it changes; the attribute `hide-label`
+- [x] `hint` (`string`, default `''`): what it changes; the attribute `hint`
+- [x] `label` (`string`, default `''`): what it changes; the attribute `label`
+- [x] `maxlength` (`number | undefined`): what it changes; the attribute `maxlength`
+- [x] `minlength` (`number | undefined`): what it changes; the attribute `minlength`
+- [x] `name` (`string`, default `''`): what it changes; the attribute `name`, which the component writes back
 - [ ] `optional` (`boolean`, default `false`): what it changes; the attribute `optional`, which the component writes back
-- [ ] `required` (`boolean`, default `false`): what it changes; the attribute `required`, which the component writes back
-- [ ] `shown` (`boolean`, default `false`): what it changes; the attribute `shown`, which the component writes back
+- [x] `required` (`boolean`, default `false`): what it changes; the attribute `required`, which the component writes back
+- [x] `shown` (`boolean`, default `false`): what it changes; the attribute `shown`, which the component writes back
 - [ ] `value` (`string`, default `''`): what it changes; the attribute `value`
 
 ### `bx-password-input`: parts
 
-- [ ] part `field`: The form field around the label, hint, error, and input.
-- [ ] part `group`: The row that holds the input and the Show button.
-- [ ] part `input`: The native input.
-- [ ] part `toggle`: The Show or Hide button.
+- [x] part `field`: The form field around the label, hint, error, and input.
+- [x] part `group`: The row that holds the input and the Show button.
+- [x] part `input`: The native input.
+- [x] part `toggle`: The Show or Hide button.
 
 ### `bx-password-input`: for every reader
 
@@ -47,4 +47,4 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] the classes of its parts: `__input`, `__toggle`
+- [x] the classes of its parts: `__input`, `__toggle`

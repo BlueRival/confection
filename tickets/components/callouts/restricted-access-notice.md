@@ -19,29 +19,29 @@ in the commit.
 
 ### `bx-restricted-access-notice`: settings
 
-- [ ] `contact` (`string`, default `''`): what it changes; the attribute `contact`
-- [ ] `label` (`string`, default `''`): what it changes; the attribute `label`
-- [ ] `request` (`boolean`, default `false`): what it changes; the attribute `request`, which the component writes back
-- [ ] `sourceHref` (`string`, default `''`): what it changes; the attribute `source-href`
-- [ ] `sourceText` (`string`, default `''`): what it changes; the attribute `source-text`
-- [ ] `statement` (`string`, default `''`): what it changes; the attribute `statement`
+- [x] `contact` (`string`, default `''`): what it changes; the attribute `contact`
+- [x] `label` (`string`, default `''`): what it changes; the attribute `label`
+- [x] `request` (`boolean`, default `false`): what it changes; the attribute `request`, which the component writes back
+- [x] `sourceHref` (`string`, default `''`): what it changes; the attribute `source-href`
+- [x] `sourceText` (`string`, default `''`): what it changes; the attribute `source-text`
+- [x] `statement` (`string`, default `''`): what it changes; the attribute `statement`
 - [ ] `variant` (`string`, default `'page'`): what it changes; the attribute `variant`, which the component writes back
 
 ### `bx-restricted-access-notice`: slots
 
-- [ ] the default slot: Extra content below the notice, such as the acknowledgment form of an export.
+- [x] the default slot: Extra content below the notice, such as the acknowledgment form of an export.
 
 ### `bx-restricted-access-notice`: parts
 
-- [ ] part `base`: The notice.
-- [ ] part `contact`: The line that says how to ask for access and who answers questions.
-- [ ] part `content`: The region that holds the label, the statement, the source, and the contact.
-- [ ] part `extra`: The region that holds the default slot.
-- [ ] part `icon`: The lock icon.
-- [ ] part `label`: The short name of the restriction.
+- [x] part `base`: The notice.
+- [x] part `contact`: The line that says how to ask for access and who answers questions.
+- [x] part `content`: The region that holds the label, the statement, the source, and the contact.
+- [x] part `extra`: The region that holds the default slot.
+- [x] part `icon`: The lock icon.
+- [x] part `label`: The short name of the restriction.
 - [ ] part `marker`: The lock and the word "Restricted" of the `marker` variant.
-- [ ] part `source`: The line that holds the policy link.
-- [ ] part `statement`: Who may use the content and what they must not do.
+- [x] part `source`: The line that holds the policy link.
+- [x] part `statement`: Who may use the content and what they must not do.
 
 ### `bx-restricted-access-notice`: for every reader
 
@@ -51,5 +51,5 @@ in the commit.
 ### Stylesheet
 
 - [ ] modifier `.bx-restricted-access-notice--document`
-- [ ] modifier `.bx-restricted-access-notice--section`
+- [x] modifier `.bx-restricted-access-notice--section`
 - [ ] the classes of its parts: `__acknowledge`, `__contact`, `__content`, `__document-label`, `__icon`, `__label`, `__marker`, `__marker-icon`, `__source`, `__statement`

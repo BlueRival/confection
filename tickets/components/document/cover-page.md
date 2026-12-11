@@ -18,5 +18,5 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] modifier `.bx-cover-page--brand`
-- [ ] the classes of its parts: `__body`, `__eyebrow`, `__fact`, `__facts`, `__label`, `__logo`, `__subtitle`, `__title`, `__title-area`, `__value`
+- [x] modifier `.bx-cover-page--brand`
+- [x] the classes of its parts: `__body`, `__eyebrow`, `__fact`, `__facts`, `__label`, `__logo`, `__subtitle`, `__title`, `__title-area`, `__value`

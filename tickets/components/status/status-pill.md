@@ -18,7 +18,7 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] modifier `.bx-status-pill--error`
-- [ ] modifier `.bx-status-pill--info`
-- [ ] modifier `.bx-status-pill--success`
-- [ ] modifier `.bx-status-pill--warning`
+- [x] modifier `.bx-status-pill--error`
+- [x] modifier `.bx-status-pill--info`
+- [x] modifier `.bx-status-pill--success`
+- [x] modifier `.bx-status-pill--warning`

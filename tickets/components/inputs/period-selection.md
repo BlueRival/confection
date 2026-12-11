@@ -20,13 +20,13 @@ in the commit.
 ### `bx-period-selection`: settings
 
 - [ ] `from` (`string`, default `''`): what it changes; the attribute `from`
-- [ ] `headingLevel` (`number`, default `2`): what it changes; the attribute `heading-level`, which the component writes back
-- [ ] `label` (`string`, default `'Reporting period'`): what it changes; the attribute `label`
+- [x] `headingLevel` (`number`, default `2`): what it changes; the attribute `heading-level`, which the component writes back
+- [x] `label` (`string`, default `'Reporting period'`): what it changes; the attribute `label`
 - [ ] `period` (`string`, default `'last30'`): what it changes; the attribute `period`, which the component writes back
 - [ ] `presets` (`PeriodPreset[]`, default `[ { value: 'last7', label: 'Last 7 days' }, { value: 'last30', label: 'Last 30 days' }, { value: 'month', label: 'This month' }, { value: 'last-month', label: 'Last month' }, { value: 'fiscal', label: 'This fiscal year' }, { value: 'custom', label: 'Custom range' }, ]`): what it changes
 - [ ] `timeZone` (`string`, default `''`): what it changes; the attribute `time-zone`
 - [ ] `to` (`string`, default `''`): what it changes; the attribute `to`
-- [ ] `today` (`string`, default `''`): what it changes; the attribute `today`
+- [x] `today` (`string`, default `''`): what it changes; the attribute `today`
 
 ### `bx-period-selection`: events
 
@@ -34,19 +34,19 @@ in the commit.
 
 ### `bx-period-selection`: slots
 
-- [ ] the default slot: The data under the controls: the numbers, chart, or table that the period controls.
+- [x] the default slot: The data under the controls: the numbers, chart, or table that the period controls.
 
 ### `bx-period-selection`: parts
 
-- [ ] part `apply`: The Apply period button.
-- [ ] part `base`: The outer container.
-- [ ] part `controls`: The panel that holds the select, the date fields, and the button.
-- [ ] part `data`: The region that holds the data.
+- [x] part `apply`: The Apply period button.
+- [x] part `base`: The outer container.
+- [x] part `controls`: The panel that holds the select, the date fields, and the button.
+- [x] part `data`: The region that holds the data.
 - [ ] part `error-summary`: The summary of the problems in a custom range.
-- [ ] part `range-fields`: The From and To fields and the Apply period button.
-- [ ] part `select`: The period select.
-- [ ] part `statement`: The period in words, as a heading.
-- [ ] part `status`: The live region that announces the new period.
+- [x] part `range-fields`: The From and To fields and the Apply period button.
+- [x] part `select`: The period select.
+- [x] part `statement`: The period in words, as a heading.
+- [x] part `status`: The live region that announces the new period.
 
 ### `bx-period-selection`: for every reader
 
@@ -55,5 +55,5 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] modifier `.bx-period-selection__field--select`
-- [ ] the classes of its parts: `__actions`, `__controls`, `__data`, `__detail`, `__field`, `__field--select`, `__range`, `__statement`
+- [x] modifier `.bx-period-selection__field--select`
+- [x] the classes of its parts: `__actions`, `__controls`, `__data`, `__detail`, `__field`, `__field--select`, `__range`, `__statement`

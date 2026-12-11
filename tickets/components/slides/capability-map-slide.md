@@ -18,18 +18,18 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] modifier `.bx-capability-map-slide__cell--building`
-- [ ] modifier `.bx-capability-map-slide__cell--in-production`
-- [ ] modifier `.bx-capability-map-slide__cell--not-planned`
-- [ ] modifier `.bx-capability-map-slide__cell--planned`
-- [ ] modifier `.bx-capability-map-slide__map--cols-2`
-- [ ] modifier `.bx-capability-map-slide__map--cols-3`
-- [ ] modifier `.bx-capability-map-slide__map--cols-4`
-- [ ] modifier `.bx-capability-map-slide__status--building`
-- [ ] modifier `.bx-capability-map-slide__status--in-production`
-- [ ] modifier `.bx-capability-map-slide__status--not-planned`
-- [ ] modifier `.bx-capability-map-slide__swatch--building`
-- [ ] modifier `.bx-capability-map-slide__swatch--in-production`
-- [ ] modifier `.bx-capability-map-slide__swatch--not-planned`
-- [ ] modifier `.bx-capability-map-slide__swatch--planned`
-- [ ] the classes of its parts: `__cell`, `__cell--building`, `__cell--in-production`, `__cell--not-planned`, `__cell--planned`, `__cells`, `__domain`, `__domain-header`, `__legend`, `__legend-item`, `__map`, `__map--cols-2`, `__map--cols-3`, `__map--cols-4`, `__name`, `__status`, `__status--building`, `__status--in-production`, `__status--not-planned`, `__swatch`, `__swatch--building`, `__swatch--in-production`, `__swatch--not-planned`, `__swatch--planned`
+- [x] modifier `.bx-capability-map-slide__cell--building`
+- [x] modifier `.bx-capability-map-slide__cell--in-production`
+- [x] modifier `.bx-capability-map-slide__cell--not-planned`
+- [x] modifier `.bx-capability-map-slide__cell--planned`
+- [x] modifier `.bx-capability-map-slide__map--cols-2`
+- [x] modifier `.bx-capability-map-slide__map--cols-3`
+- [x] modifier `.bx-capability-map-slide__map--cols-4`
+- [x] modifier `.bx-capability-map-slide__status--building`
+- [x] modifier `.bx-capability-map-slide__status--in-production`
+- [x] modifier `.bx-capability-map-slide__status--not-planned`
+- [x] modifier `.bx-capability-map-slide__swatch--building`
+- [x] modifier `.bx-capability-map-slide__swatch--in-production`
+- [x] modifier `.bx-capability-map-slide__swatch--not-planned`
+- [x] modifier `.bx-capability-map-slide__swatch--planned`
+- [x] the classes of its parts: `__cell`, `__cell--building`, `__cell--in-production`, `__cell--not-planned`, `__cell--planned`, `__cells`, `__domain`, `__domain-header`, `__legend`, `__legend-item`, `__map`, `__map--cols-2`, `__map--cols-3`, `__map--cols-4`, `__name`, `__status`, `__status--building`, `__status--in-production`, `__status--not-planned`, `__swatch`, `__swatch--building`, `__swatch--in-production`, `__swatch--not-planned`, `__swatch--planned`

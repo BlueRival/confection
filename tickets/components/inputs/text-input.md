@@ -19,33 +19,33 @@ in the commit.
 
 ### `bx-text-input`: settings
 
-- [ ] `autocomplete` (`string | undefined`): what it changes; the attribute `autocomplete`
-- [ ] `disabled` (`boolean`, default `false`): what it changes; the attribute `disabled`, which the component writes back
-- [ ] `error` (`string`, default `''`): what it changes; the attribute `error`, which the component writes back
-- [ ] `hideLabel` (`boolean`, default `false`): what it changes; the attribute `hide-label`
-- [ ] `hint` (`string`, default `''`): what it changes; the attribute `hint`
-- [ ] `inputmode` (`string | undefined`): what it changes; the attribute `inputmode`
-- [ ] `label` (`string`, default `''`): what it changes; the attribute `label`
-- [ ] `maxlength` (`number | undefined`): what it changes; the attribute `maxlength`
-- [ ] `minlength` (`number | undefined`): what it changes; the attribute `minlength`
-- [ ] `name` (`string`, default `''`): what it changes; the attribute `name`, which the component writes back
+- [x] `autocomplete` (`string | undefined`): what it changes; the attribute `autocomplete`
+- [x] `disabled` (`boolean`, default `false`): what it changes; the attribute `disabled`, which the component writes back
+- [x] `error` (`string`, default `''`): what it changes; the attribute `error`, which the component writes back
+- [x] `hideLabel` (`boolean`, default `false`): what it changes; the attribute `hide-label`
+- [x] `hint` (`string`, default `''`): what it changes; the attribute `hint`
+- [x] `inputmode` (`string | undefined`): what it changes; the attribute `inputmode`
+- [x] `label` (`string`, default `''`): what it changes; the attribute `label`
+- [x] `maxlength` (`number | undefined`): what it changes; the attribute `maxlength`
+- [x] `minlength` (`number | undefined`): what it changes; the attribute `minlength`
+- [x] `name` (`string`, default `''`): what it changes; the attribute `name`, which the component writes back
 - [ ] `optional` (`boolean`, default `false`): what it changes; the attribute `optional`, which the component writes back
-- [ ] `pattern` (`string | undefined`): what it changes; the attribute `pattern`
-- [ ] `placeholder` (`string | undefined`): what it changes; the attribute `placeholder`
-- [ ] `prefix` (`string | undefined`): what it changes; the attribute `prefix`
-- [ ] `readonly` (`boolean`, default `false`): what it changes; the attribute `readonly`, which the component writes back
-- [ ] `required` (`boolean`, default `false`): what it changes; the attribute `required`, which the component writes back
+- [x] `pattern` (`string | undefined`): what it changes; the attribute `pattern`
+- [x] `placeholder` (`string | undefined`): what it changes; the attribute `placeholder`
+- [x] `prefix` (`string | undefined`): what it changes; the attribute `prefix`
+- [x] `readonly` (`boolean`, default `false`): what it changes; the attribute `readonly`, which the component writes back
+- [x] `required` (`boolean`, default `false`): what it changes; the attribute `required`, which the component writes back
 - [ ] `size` (`string`, default `'md'`): what it changes; the attribute `size`
-- [ ] `spellcheck` (`string | undefined`): what it changes; the attribute `spellcheck`
-- [ ] `suffix` (`string | undefined`): what it changes; the attribute `suffix`
-- [ ] `type` (`string`, default `'text'`): what it changes; the attribute `type`
+- [x] `spellcheck` (`string | undefined`): what it changes; the attribute `spellcheck`
+- [x] `suffix` (`string | undefined`): what it changes; the attribute `suffix`
+- [x] `type` (`string`, default `'text'`): what it changes; the attribute `type`
 - [ ] `value` (`string`, default `''`): what it changes; the attribute `value`
-- [ ] `width` (`string | undefined`): what it changes; the attribute `width`
+- [x] `width` (`string | undefined`): what it changes; the attribute `width`
 
 ### `bx-text-input`: parts
 
-- [ ] part `field`: The form field around the label, hint, error, and input.
-- [ ] part `input`: The native input.
+- [x] part `field`: The form field around the label, hint, error, and input.
+- [x] part `input`: The native input.
 
 ### `bx-text-input`: for every reader
 
@@ -54,11 +54,11 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] modifier `.bx-text-input--has-prefix`
-- [ ] modifier `.bx-text-input--has-suffix`
-- [ ] modifier `.bx-text-input--sm`
-- [ ] modifier `.bx-text-input--width-10`
+- [x] modifier `.bx-text-input--has-prefix`
+- [x] modifier `.bx-text-input--has-suffix`
+- [x] modifier `.bx-text-input--sm`
+- [x] modifier `.bx-text-input--width-10`
 - [ ] modifier `.bx-text-input--width-20`
 - [ ] modifier `.bx-text-input--width-5`
-- [ ] the classes of its parts: `__prefix`, `__suffix`, `__wrapper`
+- [x] the classes of its parts: `__prefix`, `__suffix`, `__wrapper`
 - [ ] the states it styles by attribute: `aria-invalid`

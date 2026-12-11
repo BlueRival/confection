@@ -18,4 +18,4 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] the classes of its parts: `__link`, `__separator`, `__text`
+- [x] the classes of its parts: `__link`, `__separator`, `__text`

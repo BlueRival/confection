@@ -20,8 +20,8 @@ in the commit.
 ### `bx-context-menu`: settings
 
 - [ ] `items` (`DropdownMenuItem[]`, default `[]`): what it changes
-- [ ] `label` (`string`, default `'Actions'`): what it changes; the attribute `label`
-- [ ] `open` (`boolean`, default `false`): what it changes; the attribute `open`, which the component writes back
+- [x] `label` (`string`, default `'Actions'`): what it changes; the attribute `label`
+- [x] `open` (`boolean`, default `false`): what it changes; the attribute `open`, which the component writes back
 
 ### `bx-context-menu`: events
 
@@ -30,13 +30,13 @@ in the commit.
 
 ### `bx-context-menu`: slots
 
-- [ ] the default slot: The content whose rows or items open the menu.
+- [x] the default slot: The content whose rows or items open the menu.
 
 ### `bx-context-menu`: parts
 
-- [ ] part `divider`: A line between groups of items.
-- [ ] part `item`: One menu item.
-- [ ] part `menu`: The raised list of items.
+- [x] part `divider`: A line between groups of items.
+- [x] part `item`: One menu item.
+- [x] part `menu`: The raised list of items.
 
 ### `bx-context-menu`: for every reader
 
@@ -45,4 +45,4 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] the classes of its parts: `__menu`
+- [x] the classes of its parts: `__menu`

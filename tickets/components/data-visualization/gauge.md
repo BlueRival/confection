@@ -21,16 +21,16 @@ in the commit.
 
 - [ ] `bands` (`GaugeBand[]`, default `[]`): what it changes
 - [ ] `data` (`ChartRow[]`, default `[]`): what it changes
-- [ ] `format` (`string`, default `'number'`): what it changes; the attribute `format`
-- [ ] `hideTable` (`boolean`, default `false`): what it changes; the attribute `hide-table`
-- [ ] `label` (`string`, default `''`): what it changes; the attribute `label`
+- [x] `format` (`string`, default `'number'`): what it changes; the attribute `format`
+- [x] `hideTable` (`boolean`, default `false`): what it changes; the attribute `hide-table`
+- [x] `label` (`string`, default `''`): what it changes; the attribute `label`
 - [ ] `max` (`number`, default `100`): what it changes; the attribute `max`
 - [ ] `min` (`number`, default `0`): what it changes; the attribute `min`
 - [ ] `size` (`string`, default `'md'`): what it changes; the attribute `size`, which the component writes back
-- [ ] `skeletonActive` (`boolean`, default `false`): what it changes; the attribute `skeleton-active`, which the component writes back
-- [ ] `summary` (`string`, default `''`): what it changes; the attribute `summary`
-- [ ] `unit` (`string`, default `''`): what it changes; the attribute `unit`
-- [ ] `value` (`number`, default `0`): what it changes; the attribute `value`
+- [x] `skeletonActive` (`boolean`, default `false`): what it changes; the attribute `skeleton-active`, which the component writes back
+- [x] `summary` (`string`, default `''`): what it changes; the attribute `summary`
+- [x] `unit` (`string`, default `''`): what it changes; the attribute `unit`
+- [x] `value` (`number`, default `0`): what it changes; the attribute `value`
 
 ### `bx-gauge`: events
 
@@ -42,10 +42,10 @@ in the commit.
 
 ### `bx-gauge`: parts
 
-- [ ] part `figure`: The figure that holds the legend, the plot, the summary, and the data table.
-- [ ] part `legend`: The bands, each with its range.
-- [ ] part `plot`: The focusable plot area.
-- [ ] part `table`: The data table disclosure.
+- [x] part `figure`: The figure that holds the legend, the plot, the summary, and the data table.
+- [x] part `legend`: The bands, each with its range.
+- [x] part `plot`: The focusable plot area.
+- [x] part `table`: The data table disclosure.
 - [ ] part `tooltip`: The tooltip.
 
 ### `bx-gauge`: for every reader
@@ -59,8 +59,8 @@ in the commit.
 - [ ] modifier `.bx-gauge__band--bad`
 - [ ] modifier `.bx-gauge__band--caution`
 - [ ] modifier `.bx-gauge__band--good`
-- [ ] modifier `.bx-gauge__key--bad`
-- [ ] modifier `.bx-gauge__key--caution`
-- [ ] modifier `.bx-gauge__key--good`
+- [x] modifier `.bx-gauge__key--bad`
+- [x] modifier `.bx-gauge__key--caution`
+- [x] modifier `.bx-gauge__key--good`
 - [ ] modifier `.bx-gauge__key--neutral`
 - [ ] the classes of its parts: `__band`, `__band--active`, `__band--bad`, `__band--caution`, `__band--good`, `__band-name`, `__key--bad`, `__key--caution`, `__key--good`, `__key--neutral`, `__marker`, `__marker-ring`, `__reading`

@@ -19,15 +19,15 @@ in the commit.
 
 ### `bx-split-button`: settings
 
-- [ ] `align` (`string`, default `'start'`): what it changes; the attribute `align`, which the component writes back
-- [ ] `disabled` (`boolean`, default `false`): what it changes; the attribute `disabled`, which the component writes back
-- [ ] `iconStart` (`IconName`): what it changes; the attribute `icon-start`
+- [x] `align` (`string`, default `'start'`): what it changes; the attribute `align`, which the component writes back
+- [x] `disabled` (`boolean`, default `false`): what it changes; the attribute `disabled`, which the component writes back
+- [x] `iconStart` (`IconName`): what it changes; the attribute `icon-start`
 - [ ] `items` (`MenuItem[]`, default `[]`): what it changes
-- [ ] `loading` (`boolean`, default `false`): what it changes; the attribute `loading`, which the component writes back
-- [ ] `menuLabel` (`string`, default `'More actions'`): what it changes; the attribute `menu-label`
-- [ ] `open` (`boolean`, default `false`): what it changes; the attribute `open`, which the component writes back
-- [ ] `size` (`string`, default `'md'`): what it changes; the attribute `size`, which the component writes back
-- [ ] `variant` (`string`, default `'primary'`): what it changes; the attribute `variant`, which the component writes back
+- [x] `loading` (`boolean`, default `false`): what it changes; the attribute `loading`, which the component writes back
+- [x] `menuLabel` (`string`, default `'More actions'`): what it changes; the attribute `menu-label`
+- [x] `open` (`boolean`, default `false`): what it changes; the attribute `open`, which the component writes back
+- [x] `size` (`string`, default `'md'`): what it changes; the attribute `size`, which the component writes back
+- [x] `variant` (`string`, default `'primary'`): what it changes; the attribute `variant`, which the component writes back
 
 ### `bx-split-button`: events
 
@@ -35,16 +35,16 @@ in the commit.
 
 ### `bx-split-button`: slots
 
-- [ ] the default slot: The label of the main button.
+- [x] the default slot: The label of the main button.
 
 ### `bx-split-button`: parts
 
-- [ ] part `container`: The wrapper that the menu is positioned against.
-- [ ] part `divider`: A line between groups of items.
-- [ ] part `item`: One menu item.
-- [ ] part `main`: The main action button.
-- [ ] part `menu`: The raised list of items.
-- [ ] part `toggle`: The button that opens the menu.
+- [x] part `container`: The wrapper that the menu is positioned against.
+- [x] part `divider`: A line between groups of items.
+- [x] part `item`: One menu item.
+- [x] part `main`: The main action button.
+- [x] part `menu`: The raised list of items.
+- [x] part `toggle`: The button that opens the menu.
 
 ### `bx-split-button`: for every reader
 
@@ -55,11 +55,11 @@ in the commit.
 
 - [ ] modifier `.bx-split-button--above`
 - [ ] modifier `.bx-split-button--end`
-- [ ] modifier `.bx-split-button--lg`
-- [ ] modifier `.bx-split-button--open`
-- [ ] modifier `.bx-split-button--primary`
-- [ ] modifier `.bx-split-button--secondary`
-- [ ] modifier `.bx-split-button--sm`
-- [ ] modifier `.bx-split-button__item--warning`
-- [ ] the classes of its parts: `__chevron`, `__divider`, `__group`, `__icon`, `__item`, `__item--warning`, `__main`, `__menu`, `__toggle`
+- [x] modifier `.bx-split-button--lg`
+- [x] modifier `.bx-split-button--open`
+- [x] modifier `.bx-split-button--primary`
+- [x] modifier `.bx-split-button--secondary`
+- [x] modifier `.bx-split-button--sm`
+- [x] modifier `.bx-split-button__item--warning`
+- [x] the classes of its parts: `__chevron`, `__divider`, `__group`, `__icon`, `__item`, `__item--warning`, `__main`, `__menu`, `__toggle`
 - [ ] the states it styles by attribute: `aria-disabled`

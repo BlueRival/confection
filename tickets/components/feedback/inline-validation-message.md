@@ -23,14 +23,14 @@ in the commit.
 
 ### `bx-inline-validation-message`: slots
 
-- [ ] the default slot: The message: the problem and the fix, in one sentence.
+- [x] the default slot: The message: the problem and the fix, in one sentence.
 
 ### `bx-inline-validation-message`: parts
 
-- [ ] part `base`: The message line.
-- [ ] part `icon`: The status icon.
-- [ ] part `prefix`: The visually hidden word that names the type, "Error: " or "Success: ".
-- [ ] part `text`: The message text, with its hidden prefix.
+- [x] part `base`: The message line.
+- [x] part `icon`: The status icon.
+- [x] part `prefix`: The visually hidden word that names the type, "Error: " or "Success: ".
+- [x] part `text`: The message text, with its hidden prefix.
 
 ### `bx-inline-validation-message`: for every reader
 
@@ -39,5 +39,5 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] modifier `.bx-inline-validation-message--success`
-- [ ] the classes of its parts: `__icon`
+- [x] modifier `.bx-inline-validation-message--success`
+- [x] the classes of its parts: `__icon`

@@ -20,25 +20,25 @@ in the commit.
 ### `bx-chart-page`: settings
 
 - [ ] `eyebrow` (`string`, default `''`): what it changes; the attribute `eyebrow`
-- [ ] `filterLabel` (`string`, default `'Filters'`): what it changes; the attribute `filter-label`
+- [x] `filterLabel` (`string`, default `'Filters'`): what it changes; the attribute `filter-label`
 - [ ] `heading` (`string`, default `''`): what it changes; the attribute `heading`
-- [ ] `headingLevel` (`number`, default `1`): what it changes; the attribute `heading-level`, which the component writes back
+- [x] `headingLevel` (`number`, default `1`): what it changes; the attribute `heading-level`, which the component writes back
 - [ ] `lead` (`string`, default `''`): what it changes; the attribute `lead`
-- [ ] `statement` (`string`, default `''`): what it changes; the attribute `statement`
+- [x] `statement` (`string`, default `''`): what it changes; the attribute `statement`
 
 ### `bx-chart-page`: slots
 
-- [ ] the default slot: The charts, as `bx-chart-page-item` tags.
-- [ ] slot `filters`: The filter controls. They apply to every chart on the page.
+- [x] the default slot: The charts, as `bx-chart-page-item` tags.
+- [x] slot `filters`: The filter controls. They apply to every chart on the page.
 
 ### `bx-chart-page`: parts
 
-- [ ] part `base`: The page. It is a container, so its columns follow its own width.
-- [ ] part `filters`: The filter form.
-- [ ] part `grid`: The grid of charts.
-- [ ] part `header`: The page header.
-- [ ] part `statement`: The heading that says which period and scope the charts show.
-- [ ] part `status`: The live region that announces a change of the statement.
+- [x] part `base`: The page. It is a container, so its columns follow its own width.
+- [x] part `filters`: The filter form.
+- [x] part `grid`: The grid of charts.
+- [x] part `header`: The page header.
+- [x] part `statement`: The heading that says which period and scope the charts show.
+- [x] part `status`: The live region that announces a change of the statement.
 
 ### `bx-chart-page`: for every reader
 
@@ -60,4 +60,4 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] the classes of its parts: `__filters`, `__grid`, `__statement`
+- [x] the classes of its parts: `__filters`, `__grid`, `__statement`

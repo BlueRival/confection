@@ -18,6 +18,6 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] modifier `.bx-phase-tag--alpha`
-- [ ] modifier `.bx-phase-tag--beta`
+- [x] modifier `.bx-phase-tag--alpha`
+- [x] modifier `.bx-phase-tag--beta`
 - [ ] modifier `.bx-phase-tag--pilot`

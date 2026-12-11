@@ -19,23 +19,23 @@ in the commit.
 
 ### `bx-chart-empty-state`: settings
 
-- [ ] `heading` (`string`, default `'No data for this period'`): what it changes; the attribute `heading`
-- [ ] `icon` (`IconName`, default `'chart'`): what it changes; the attribute `icon`
-- [ ] `level` (`number`, default `3`): what it changes; the attribute `level`
-- [ ] `size` (`string`, default `'md'`): what it changes; the attribute `size`, which the component writes back
-- [ ] `text` (`string`, default `''`): what it changes; the attribute `text`
+- [x] `heading` (`string`, default `'No data for this period'`): what it changes; the attribute `heading`
+- [x] `icon` (`IconName`, default `'chart'`): what it changes; the attribute `icon`
+- [x] `level` (`number`, default `3`): what it changes; the attribute `level`
+- [x] `size` (`string`, default `'md'`): what it changes; the attribute `size`, which the component writes back
+- [x] `text` (`string`, default `''`): what it changes; the attribute `text`
 
 ### `bx-chart-empty-state`: slots
 
-- [ ] slot `actions`: One primary action that fills the chart, and optionally a tertiary link to help.
+- [x] slot `actions`: One primary action that fills the chart, and optionally a tertiary link to help.
 
 ### `bx-chart-empty-state`: parts
 
-- [ ] part `actions`: The actions row.
-- [ ] part `art`: The circle that holds the icon.
-- [ ] part `empty`: The container.
-- [ ] part `text`: The explanation.
-- [ ] part `title`: The heading.
+- [x] part `actions`: The actions row.
+- [x] part `art`: The circle that holds the icon.
+- [x] part `empty`: The container.
+- [x] part `text`: The explanation.
+- [x] part `title`: The heading.
 
 ### `bx-chart-empty-state`: for every reader
 
@@ -44,6 +44,6 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] modifier `.bx-chart-empty-state--lg`
-- [ ] modifier `.bx-chart-empty-state--sm`
-- [ ] the classes of its parts: `__actions`, `__art`, `__icon`, `__title`
+- [x] modifier `.bx-chart-empty-state--lg`
+- [x] modifier `.bx-chart-empty-state--sm`
+- [x] the classes of its parts: `__actions`, `__art`, `__icon`, `__title`

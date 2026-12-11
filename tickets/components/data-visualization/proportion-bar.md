@@ -19,19 +19,19 @@ in the commit.
 
 ### `bx-proportion-bar`: settings
 
-- [ ] `categoryLabel` (`string`, default `'Part'`): what it changes; the attribute `category-label`
+- [x] `categoryLabel` (`string`, default `'Part'`): what it changes; the attribute `category-label`
 - [ ] `data` (`ChartRow[]`, default `[]`): what it changes
 - [ ] `dense` (`boolean`, default `false`): what it changes; the attribute `dense`, which the component writes back
 - [ ] `form` (`string`, default `'tall'`): what it changes; the attribute `form`, which the component writes back
-- [ ] `format` (`string`, default `'number'`): what it changes; the attribute `format`
-- [ ] `hideLegend` (`boolean`, default `false`): what it changes; the attribute `hide-legend`
-- [ ] `hideTable` (`boolean`, default `false`): what it changes; the attribute `hide-table`
-- [ ] `label` (`string`, default `''`): what it changes; the attribute `label`
+- [x] `format` (`string`, default `'number'`): what it changes; the attribute `format`
+- [x] `hideLegend` (`boolean`, default `false`): what it changes; the attribute `hide-legend`
+- [x] `hideTable` (`boolean`, default `false`): what it changes; the attribute `hide-table`
+- [x] `label` (`string`, default `''`): what it changes; the attribute `label`
 - [ ] `size` (`string`, default `'md'`): what it changes; the attribute `size`, which the component writes back
-- [ ] `skeletonActive` (`boolean`, default `false`): what it changes; the attribute `skeleton-active`, which the component writes back
-- [ ] `summary` (`string`, default `''`): what it changes; the attribute `summary`
-- [ ] `unit` (`string`, default `''`): what it changes; the attribute `unit`
-- [ ] `valueLabel` (`string`, default `'Value'`): what it changes; the attribute `value-label`
+- [x] `skeletonActive` (`boolean`, default `false`): what it changes; the attribute `skeleton-active`, which the component writes back
+- [x] `summary` (`string`, default `''`): what it changes; the attribute `summary`
+- [x] `unit` (`string`, default `''`): what it changes; the attribute `unit`
+- [x] `valueLabel` (`string`, default `'Value'`): what it changes; the attribute `value-label`
 
 ### `bx-proportion-bar`: events
 
@@ -43,10 +43,10 @@ in the commit.
 
 ### `bx-proportion-bar`: parts
 
-- [ ] part `figure`: The figure that holds the legend, the bar, the summary, and the data table.
-- [ ] part `legend`: The list of part names.
-- [ ] part `plot`: The focusable bar.
-- [ ] part `table`: The data table disclosure.
+- [x] part `figure`: The figure that holds the legend, the bar, the summary, and the data table.
+- [x] part `legend`: The list of part names.
+- [x] part `plot`: The focusable bar.
+- [x] part `table`: The data table disclosure.
 - [ ] part `tooltip`: The tooltip.
 
 ### `bx-proportion-bar`: for every reader
@@ -56,7 +56,7 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] modifier `.bx-proportion-bar__label--dark`
+- [x] modifier `.bx-proportion-bar__label--dark`
 - [ ] modifier `.bx-proportion-bar__label--severity-critical`
 - [ ] modifier `.bx-proportion-bar__label--severity-high`
 - [ ] modifier `.bx-proportion-bar__label--severity-low`

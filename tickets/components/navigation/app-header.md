@@ -19,12 +19,12 @@ in the commit.
 
 ### `bx-app-header`: settings
 
-- [ ] `accountName` (`string`, default `''`): what it changes; the attribute `account-name`
-- [ ] `hideBrandBand` (`boolean`, default `false`): what it changes; the attribute `hide-brand-band`, which the component writes back
-- [ ] `href` (`string | undefined`): what it changes; the attribute `href`
-- [ ] `menuLabel` (`string`, default `'Menu'`): what it changes; the attribute `menu-label`
-- [ ] `menuOpen` (`boolean`, default `false`): what it changes; the attribute `menu-open`, which the component writes back
-- [ ] `serviceName` (`string`, default `''`): what it changes; the attribute `service-name`
+- [x] `accountName` (`string`, default `''`): what it changes; the attribute `account-name`
+- [x] `hideBrandBand` (`boolean`, default `false`): what it changes; the attribute `hide-brand-band`, which the component writes back
+- [x] `href` (`string | undefined`): what it changes; the attribute `href`
+- [x] `menuLabel` (`string`, default `'Menu'`): what it changes; the attribute `menu-label`
+- [x] `menuOpen` (`boolean`, default `false`): what it changes; the attribute `menu-open`, which the component writes back
+- [x] `serviceName` (`string`, default `''`): what it changes; the attribute `service-name`
 - [ ] `variant` (`string`, default `'default'`): what it changes; the attribute `variant`, which the component writes back
 
 ### `bx-app-header`: events
@@ -33,19 +33,19 @@ in the commit.
 
 ### `bx-app-header`: slots
 
-- [ ] slot `actions`: Buttons for the user menu and help.
-- [ ] slot `logo`: An img with the logo, supplied by the consumer and used as supplied. Use the mark on a light surface and the lockup on a dark one.
-- [ ] slot `navigation`: The main sections, normally a `bx-primary-navigation` with `variant="on-brand"`.
-- [ ] slot `search`: A search field.
+- [x] slot `actions`: Buttons for the user menu and help.
+- [x] slot `logo`: An img with the logo, supplied by the consumer and used as supplied. Use the mark on a light surface and the lockup on a dark one.
+- [x] slot `navigation`: The main sections, normally a `bx-primary-navigation` with `variant="on-brand"`.
+- [x] slot `search`: A search field.
 
 ### `bx-app-header`: parts
 
-- [ ] part `band`: The brand band along the top edge.
-- [ ] part `bar`: The bar that holds the content.
-- [ ] part `header`: The native header element.
-- [ ] part `identity`: The account and service name, a link when `href` is set.
-- [ ] part `menu-button`: The button that opens the navigation panel.
-- [ ] part `navigation`: The wrapper of the navigation slot, which is the panel below the wide range.
+- [x] part `band`: The brand band along the top edge.
+- [x] part `bar`: The bar that holds the content.
+- [x] part `header`: The native header element.
+- [x] part `identity`: The account and service name, a link when `href` is set.
+- [x] part `menu-button`: The button that opens the navigation panel.
+- [x] part `navigation`: The wrapper of the navigation slot, which is the panel below the wide range.
 
 ### `bx-app-header`: for every reader
 
@@ -54,7 +54,7 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] modifier `.bx-app-header--collapsible`
-- [ ] modifier `.bx-app-header--light`
-- [ ] modifier `.bx-app-header--menu-open`
+- [x] modifier `.bx-app-header--collapsible`
+- [x] modifier `.bx-app-header--light`
+- [x] modifier `.bx-app-header--menu-open`
 - [ ] the classes of its parts: `__account`, `__action`, `__actions`, `__bar`, `__icon`, `__identity`, `__inner`, `__logo`, `__logo-slot`, `__menu-button`, `__navigation`, `__search`, `__service`, `__start`

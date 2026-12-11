@@ -20,18 +20,18 @@ in the commit.
 ### `bx-kpi-strip`: settings
 
 - [ ] `items` (`StatBlockData[]`, default `[]`): what it changes
-- [ ] `period` (`string`, default `''`): what it changes; the attribute `period`
+- [x] `period` (`string`, default `''`): what it changes; the attribute `period`
 
 ### `bx-kpi-strip`: slots
 
-- [ ] the default slot: The stat blocks, as `bx-stat-block` tags.
+- [x] the default slot: The stat blocks, as `bx-stat-block` tags.
 
 ### `bx-kpi-strip`: parts
 
-- [ ] part `base`: The strip. It is a container, so its columns follow its own width.
-- [ ] part `item`: One item of the `items` property.
-- [ ] part `items`: The list that holds the items.
-- [ ] part `period`: The period that all items share.
+- [x] part `base`: The strip. It is a container, so its columns follow its own width.
+- [x] part `item`: One item of the `items` property.
+- [x] part `items`: The list that holds the items.
+- [x] part `period`: The period that all items share.
 
 ### `bx-kpi-strip`: for every reader
 
@@ -40,4 +40,4 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] the classes of its parts: `__item`, `__items`, `__period`
+- [x] the classes of its parts: `__item`, `__items`, `__period`

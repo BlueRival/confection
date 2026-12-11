@@ -20,25 +20,25 @@ in the commit.
 ### `bx-checkbox`: settings
 
 - [ ] `checked` (`boolean`, default `false`): what it changes; the attribute `checked`, which the component writes back
-- [ ] `disabled` (`boolean`, default `false`): what it changes; the attribute `disabled`, which the component writes back
-- [ ] `error` (`string`, default `''`): what it changes; the attribute `error`, which the component writes back
-- [ ] `hideLabel` (`boolean`, default `false`): what it changes; the attribute `hide-label`
-- [ ] `hint` (`string`, default `''`): what it changes; the attribute `hint`
+- [x] `disabled` (`boolean`, default `false`): what it changes; the attribute `disabled`, which the component writes back
+- [x] `error` (`string`, default `''`): what it changes; the attribute `error`, which the component writes back
+- [x] `hideLabel` (`boolean`, default `false`): what it changes; the attribute `hide-label`
+- [x] `hint` (`string`, default `''`): what it changes; the attribute `hint`
 - [ ] `indeterminate` (`boolean`, default `false`): what it changes; the attribute `indeterminate`, which the component writes back
-- [ ] `label` (`string`, default `''`): what it changes; the attribute `label`
+- [x] `label` (`string`, default `''`): what it changes; the attribute `label`
 - [ ] `name` (`string`, default `''`): what it changes; the attribute `name`, which the component writes back
-- [ ] `optional` (`boolean`, default `false`): what it changes; the attribute `optional`, which the component writes back
-- [ ] `required` (`boolean`, default `false`): what it changes; the attribute `required`, which the component writes back
+- [x] `optional` (`boolean`, default `false`): what it changes; the attribute `optional`, which the component writes back
+- [x] `required` (`boolean`, default `false`): what it changes; the attribute `required`, which the component writes back
 - [ ] `value` (`string`, default `'on'`): what it changes; the attribute `value`
 
 ### `bx-checkbox`: parts
 
-- [ ] part `box`: The drawn box.
-- [ ] part `field`: The form field around the error and the checkbox row.
-- [ ] part `hint`: The hint under the label.
-- [ ] part `input`: The native checkbox.
-- [ ] part `label`: The label.
-- [ ] part `row`: The row that holds the box, the label, and the hint.
+- [x] part `box`: The drawn box.
+- [x] part `field`: The form field around the error and the checkbox row.
+- [x] part `hint`: The hint under the label.
+- [x] part `input`: The native checkbox.
+- [x] part `label`: The label.
+- [x] part `row`: The row that holds the box, the label, and the hint.
 
 ### `bx-checkbox`: for every reader
 
@@ -47,7 +47,7 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] modifier `.bx-checkbox__icon--check`
-- [ ] modifier `.bx-checkbox__icon--minus`
-- [ ] the classes of its parts: `__box`, `__hint`, `__icon`, `__icon--check`, `__icon--minus`, `__input`, `__label`, `__optional`
+- [x] modifier `.bx-checkbox__icon--check`
+- [x] modifier `.bx-checkbox__icon--minus`
+- [x] the classes of its parts: `__box`, `__hint`, `__icon`, `__icon--check`, `__icon--minus`, `__input`, `__label`, `__optional`
 - [ ] the states it styles by attribute: `aria-invalid`

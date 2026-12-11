@@ -19,12 +19,12 @@ in the commit.
 
 ### `bx-stepper`: settings
 
-- [ ] `current` (`number`, default `1`): what it changes; the attribute `current`
-- [ ] `errorStep` (`number`, default `0`): what it changes; the attribute `error-step`
-- [ ] `label` (`string`, default `'Progress'`): what it changes; the attribute `label`
-- [ ] `noLinks` (`boolean`, default `false`): what it changes; the attribute `no-links`, which the component writes back
+- [x] `current` (`number`, default `1`): what it changes; the attribute `current`
+- [x] `errorStep` (`number`, default `0`): what it changes; the attribute `error-step`
+- [x] `label` (`string`, default `'Progress'`): what it changes; the attribute `label`
+- [x] `noLinks` (`boolean`, default `false`): what it changes; the attribute `no-links`, which the component writes back
 - [ ] `steps` (`StepperStep[]`, default `[]`): what it changes
-- [ ] `vertical` (`boolean`, default `false`): what it changes; the attribute `vertical`, which the component writes back
+- [x] `vertical` (`boolean`, default `false`): what it changes; the attribute `vertical`, which the component writes back
 
 ### `bx-stepper`: slots
 
@@ -32,12 +32,12 @@ in the commit.
 
 ### `bx-stepper`: parts
 
-- [ ] part `base`: The ordered list, and the container that the narrow range responds to.
-- [ ] part `label`: The name of the step.
-- [ ] part `link`: The link inside the label of a completed step or a step with errors.
-- [ ] part `marker`: The circle that shows the state of the step.
-- [ ] part `status`: The word for the state of the step.
-- [ ] part `step`: One step.
+- [x] part `base`: The ordered list, and the container that the narrow range responds to.
+- [x] part `label`: The name of the step.
+- [x] part `link`: The link inside the label of a completed step or a step with errors.
+- [x] part `marker`: The circle that shows the state of the step.
+- [x] part `status`: The word for the state of the step.
+- [x] part `step`: One step.
 
 ### `bx-stepper`: for every reader
 
@@ -59,9 +59,9 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] modifier `.bx-stepper--vertical`
-- [ ] modifier `.bx-stepper__step--current`
-- [ ] modifier `.bx-stepper__step--done`
-- [ ] modifier `.bx-stepper__step--error`
-- [ ] modifier `.bx-stepper__step--upcoming`
-- [ ] the classes of its parts: `__label`, `__link`, `__marker`, `__marker-icon`, `__status`, `__step`, `__step--current`, `__step--done`, `__step--error`, `__step--upcoming`
+- [x] modifier `.bx-stepper--vertical`
+- [x] modifier `.bx-stepper__step--current`
+- [x] modifier `.bx-stepper__step--done`
+- [x] modifier `.bx-stepper__step--error`
+- [x] modifier `.bx-stepper__step--upcoming`
+- [x] the classes of its parts: `__label`, `__link`, `__marker`, `__marker-icon`, `__status`, `__step`, `__step--current`, `__step--done`, `__step--error`, `__step--upcoming`

@@ -24,12 +24,12 @@ in the commit.
 - [ ] `emptyHeading` (`string`, default `'No tasks in this plan'`): what it changes; the attribute `empty-heading`
 - [ ] `emptyText` (`string`, default `''`): what it changes; the attribute `empty-text`
 - [ ] `format` (`string`, default `'number'`): what it changes; the attribute `format`
-- [ ] `hideTable` (`boolean`, default `false`): what it changes; the attribute `hide-table`
-- [ ] `label` (`string`, default `''`): what it changes; the attribute `label`
+- [x] `hideTable` (`boolean`, default `false`): what it changes; the attribute `hide-table`
+- [x] `label` (`string`, default `''`): what it changes; the attribute `label`
 - [ ] `phases` (`GanttPhase[]`, default `[]`): what it changes
 - [ ] `size` (`string`, default `'md'`): what it changes; the attribute `size`, which the component writes back
-- [ ] `skeletonActive` (`boolean`, default `false`): what it changes; the attribute `skeleton-active`, which the component writes back
-- [ ] `summary` (`string`, default `''`): what it changes; the attribute `summary`
+- [x] `skeletonActive` (`boolean`, default `false`): what it changes; the attribute `skeleton-active`, which the component writes back
+- [x] `summary` (`string`, default `''`): what it changes; the attribute `summary`
 - [ ] `tasks` (`GanttTask[]`, default `[]`): what it changes
 - [ ] `today` (`string`, default `''`): what it changes; the attribute `today`
 - [ ] `unit` (`string`, default `''`): what it changes; the attribute `unit`
@@ -44,11 +44,11 @@ in the commit.
 
 ### `bx-gantt-chart`: parts
 
-- [ ] part `figure`: The figure that holds the legend, the plot, the summary, and the data table.
-- [ ] part `legend`: The legend of the phases.
-- [ ] part `plot`: The focusable plot area.
+- [x] part `figure`: The figure that holds the legend, the plot, the summary, and the data table.
+- [x] part `legend`: The legend of the phases.
+- [x] part `plot`: The focusable plot area.
 - [ ] part `reference-line`: The line that marks today.
-- [ ] part `table`: The data table disclosure.
+- [x] part `table`: The data table disclosure.
 - [ ] part `tooltip`: The tooltip.
 
 ### `bx-gantt-chart`: for every reader
@@ -60,8 +60,8 @@ in the commit.
 
 - [ ] modifier `.bx-gantt-chart__group-label--band`
 - [ ] modifier `.bx-gantt-chart__range--outside`
-- [ ] modifier `.bx-gantt-chart__swatch--diamond`
-- [ ] modifier `.bx-gantt-chart__swatch--neutral`
+- [x] modifier `.bx-gantt-chart__swatch--diamond`
+- [x] modifier `.bx-gantt-chart__swatch--neutral`
 - [ ] modifier `.bx-gantt-chart__task--s2`
 - [ ] modifier `.bx-gantt-chart__task--s3`
 - [ ] modifier `.bx-gantt-chart__task--s4`

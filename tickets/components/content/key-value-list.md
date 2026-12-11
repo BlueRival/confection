@@ -20,9 +20,9 @@ in the commit.
 ### `bx-key-value-list`: settings
 
 - [ ] `rows` (`KeyValueRow[]`, default `[]`): what it changes
-- [ ] `skeletonActive` (`boolean`, default `false`): what it changes; the attribute `skeleton-active`, which the component writes back
+- [x] `skeletonActive` (`boolean`, default `false`): what it changes; the attribute `skeleton-active`, which the component writes back
 - [ ] `skeletonRows` (`number`, default `5`): what it changes; the attribute `skeleton-rows`
-- [ ] `variant` (`string`, default `'default'`): what it changes; the attribute `variant`, which the component writes back
+- [x] `variant` (`string`, default `'default'`): what it changes; the attribute `variant`, which the component writes back
 
 ### `bx-key-value-list`: methods
 
@@ -34,11 +34,11 @@ in the commit.
 
 ### `bx-key-value-list`: parts
 
-- [ ] part `base`: The list, a `dl` element.
-- [ ] part `key`: The label of a pair, a `dt` element.
-- [ ] part `row`: One pair of a label and a value.
-- [ ] part `skeleton`: 
-- [ ] part `value`: The value, a `dd` element.
+- [x] part `base`: The list, a `dl` element.
+- [x] part `key`: The label of a pair, a `dt` element.
+- [x] part `row`: One pair of a label and a value.
+- [x] part `skeleton`: 
+- [x] part `value`: The value, a `dd` element.
 
 ### `bx-key-value-list`: for every reader
 
@@ -60,7 +60,7 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] modifier `.bx-key-value-list--bordered`
-- [ ] modifier `.bx-key-value-list--inline`
-- [ ] the classes of its parts: `__key`, `__row`, `__value`
+- [x] modifier `.bx-key-value-list--bordered`
+- [x] modifier `.bx-key-value-list--inline`
+- [x] the classes of its parts: `__key`, `__row`, `__value`
 - [ ] the states it styles by attribute: `data-whole`

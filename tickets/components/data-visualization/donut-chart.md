@@ -19,17 +19,17 @@ in the commit.
 
 ### `bx-donut-chart`: settings
 
-- [ ] `categoryLabel` (`string`, default `'Category'`): what it changes; the attribute `category-label`
+- [x] `categoryLabel` (`string`, default `'Category'`): what it changes; the attribute `category-label`
 - [ ] `centerLabel` (`string`, default `'Total'`): what it changes; the attribute `center-label`
 - [ ] `data` (`ChartRow[]`, default `[]`): what it changes
 - [ ] `format` (`string`, default `'number'`): what it changes; the attribute `format`
-- [ ] `hideTable` (`boolean`, default `false`): what it changes; the attribute `hide-table`
-- [ ] `label` (`string`, default `''`): what it changes; the attribute `label`
+- [x] `hideTable` (`boolean`, default `false`): what it changes; the attribute `hide-table`
+- [x] `label` (`string`, default `''`): what it changes; the attribute `label`
 - [ ] `size` (`string`, default `'md'`): what it changes; the attribute `size`, which the component writes back
-- [ ] `skeletonActive` (`boolean`, default `false`): what it changes; the attribute `skeleton-active`, which the component writes back
-- [ ] `summary` (`string`, default `''`): what it changes; the attribute `summary`
-- [ ] `unit` (`string`, default `''`): what it changes; the attribute `unit`
-- [ ] `valueLabel` (`string`, default `'Value'`): what it changes; the attribute `value-label`
+- [x] `skeletonActive` (`boolean`, default `false`): what it changes; the attribute `skeleton-active`, which the component writes back
+- [x] `summary` (`string`, default `''`): what it changes; the attribute `summary`
+- [x] `unit` (`string`, default `''`): what it changes; the attribute `unit`
+- [x] `valueLabel` (`string`, default `'Value'`): what it changes; the attribute `value-label`
 
 ### `bx-donut-chart`: events
 
@@ -41,10 +41,10 @@ in the commit.
 
 ### `bx-donut-chart`: parts
 
-- [ ] part `figure`: The figure that holds the ring, the legend, the summary, and the data table.
-- [ ] part `legend`: The list of parts with values and shares.
-- [ ] part `plot`: The focusable ring.
-- [ ] part `table`: The data table disclosure.
+- [x] part `figure`: The figure that holds the ring, the legend, the summary, and the data table.
+- [x] part `legend`: The list of parts with values and shares.
+- [x] part `plot`: The focusable ring.
+- [x] part `table`: The data table disclosure.
 - [ ] part `tooltip`: The tooltip.
 
 ### `bx-donut-chart`: for every reader
@@ -64,5 +64,5 @@ in the commit.
 - [ ] modifier `.bx-donut-chart__segment--s6`
 - [ ] modifier `.bx-donut-chart__segment--s7`
 - [ ] modifier `.bx-donut-chart__segment--s8`
-- [ ] modifier `.bx-donut-chart__swatch--other`
+- [x] modifier `.bx-donut-chart__swatch--other`
 - [ ] the classes of its parts: `__body`, `__center-label`, `__item`, `__item--active`, `__legend`, `__plot`, `__segment`, `__segment--active`, `__segment--other`, `__segment--s2`, `__segment--s3`, `__segment--s4`, `__segment--s5`, `__segment--s6`, `__segment--s7`, `__segment--s8`, `__share`, `__swatch--other`, `__total`

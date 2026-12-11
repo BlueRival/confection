@@ -19,15 +19,15 @@ in the commit.
 
 ### `bx-spinner`: settings
 
-- [ ] `label` (`string`, default `'Loading'`): what it changes; the attribute `label`
-- [ ] `showLabel` (`boolean`, default `false`): what it changes; the attribute `show-label`, which the component writes back
+- [x] `label` (`string`, default `'Loading'`): what it changes; the attribute `label`
+- [x] `showLabel` (`boolean`, default `false`): what it changes; the attribute `show-label`, which the component writes back
 - [ ] `size` (`string`, default `'md'`): what it changes; the attribute `size`, which the component writes back
 
 ### `bx-spinner`: parts
 
-- [ ] part `container`: The ring and the label together.
-- [ ] part `label`: The text label. Visually hidden unless `show-label` is set, and visible under reduced motion.
-- [ ] part `ring`: The turning ring.
+- [x] part `container`: The ring and the label together.
+- [x] part `label`: The text label. Visually hidden unless `show-label` is set, and visible under reduced motion.
+- [x] part `ring`: The turning ring.
 
 ### `bx-spinner`: for every reader
 
@@ -36,7 +36,7 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] modifier `.bx-spinner--lg`
-- [ ] modifier `.bx-spinner--sm`
-- [ ] modifier `.bx-spinner__label--hidden`
-- [ ] the classes of its parts: `__label`, `__label--hidden`, `__ring`
+- [x] modifier `.bx-spinner--lg`
+- [x] modifier `.bx-spinner--sm`
+- [x] modifier `.bx-spinner__label--hidden`
+- [x] the classes of its parts: `__label`, `__label--hidden`, `__ring`

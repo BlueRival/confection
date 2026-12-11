@@ -20,18 +20,18 @@ in the commit.
 ### `bx-ranked-bar-list`: settings
 
 - [ ] `items` (`RankedBarItem[]`, default `[]`): what it changes
-- [ ] `label` (`string`, default `''`): what it changes; the attribute `label`
-- [ ] `numbered` (`boolean`, default `false`): what it changes; the attribute `numbered`, which the component writes back
+- [x] `label` (`string`, default `''`): what it changes; the attribute `label`
+- [x] `numbered` (`boolean`, default `false`): what it changes; the attribute `numbered`, which the component writes back
 - [ ] `size` (`string`, default `'medium'`): what it changes; the attribute `size`, which the component writes back
 
 ### `bx-ranked-bar-list`: parts
 
-- [ ] part `bar`: The full-width track, hidden from assistive technology.
-- [ ] part `base`: The ordered list.
-- [ ] part `fill`: The proportional part of the bar.
-- [ ] part `item`: One item.
-- [ ] part `label`: The name of the item.
-- [ ] part `value`: The figure of the item.
+- [x] part `bar`: The full-width track, hidden from assistive technology.
+- [x] part `base`: The ordered list.
+- [x] part `fill`: The proportional part of the bar.
+- [x] part `item`: One item.
+- [x] part `label`: The name of the item.
+- [x] part `value`: The figure of the item.
 
 ### `bx-ranked-bar-list`: for every reader
 
@@ -40,6 +40,6 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] modifier `.bx-ranked-bar-list--numbered`
-- [ ] modifier `.bx-ranked-bar-list--sm`
-- [ ] the classes of its parts: `__bar`, `__fill`, `__item`, `__label`, `__value`
+- [x] modifier `.bx-ranked-bar-list--numbered`
+- [x] modifier `.bx-ranked-bar-list--sm`
+- [x] the classes of its parts: `__bar`, `__fill`, `__item`, `__label`, `__value`

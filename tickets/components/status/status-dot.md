@@ -19,15 +19,15 @@ in the commit.
 
 ### `bx-status-dot`: settings
 
-- [ ] `detail` (`string`, default `''`): what it changes; the attribute `detail`
-- [ ] `label` (`string`, default `''`): what it changes; the attribute `label`
-- [ ] `tone` (`string`, default `'neutral'`): what it changes; the attribute `tone`, which the component writes back
+- [x] `detail` (`string`, default `''`): what it changes; the attribute `detail`
+- [x] `label` (`string`, default `''`): what it changes; the attribute `label`
+- [x] `tone` (`string`, default `'neutral'`): what it changes; the attribute `tone`, which the component writes back
 
 ### `bx-status-dot`: parts
 
-- [ ] part `base`: The inline element that holds the dot, the label, and the detail.
-- [ ] part `detail`: The cause or the time, when `detail` is set.
-- [ ] part `label`: The state word.
+- [x] part `base`: The inline element that holds the dot, the label, and the detail.
+- [x] part `detail`: The cause or the time, when `detail` is set.
+- [x] part `label`: The state word.
 
 ### `bx-status-dot`: for every reader
 
@@ -36,8 +36,8 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] modifier `.bx-status-dot--error`
+- [x] modifier `.bx-status-dot--error`
 - [ ] modifier `.bx-status-dot--info`
-- [ ] modifier `.bx-status-dot--success`
-- [ ] modifier `.bx-status-dot--warning`
-- [ ] the classes of its parts: `__detail`, `__label`
+- [x] modifier `.bx-status-dot--success`
+- [x] modifier `.bx-status-dot--warning`
+- [x] the classes of its parts: `__detail`, `__label`

@@ -18,7 +18,7 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] modifier `.bx-kpi-slide__grid--3`
-- [ ] modifier `.bx-kpi-slide__grid--4`
-- [ ] modifier `.bx-kpi-slide__grid--6`
-- [ ] the classes of its parts: `__cell`, `__grid`, `__grid--3`, `__grid--4`, `__grid--6`
+- [x] modifier `.bx-kpi-slide__grid--3`
+- [x] modifier `.bx-kpi-slide__grid--4`
+- [x] modifier `.bx-kpi-slide__grid--6`
+- [x] the classes of its parts: `__cell`, `__grid`, `__grid--3`, `__grid--4`, `__grid--6`

@@ -19,12 +19,12 @@ in the commit.
 
 ### `bx-error-state`: settings
 
-- [ ] `heading` (`string`, default `''`): what it changes; the attribute `heading`
-- [ ] `headingLevel` (`null | number`, default `null`): what it changes; the attribute `heading-level`
-- [ ] `reference` (`string`, default `''`): what it changes; the attribute `reference`
-- [ ] `retrying` (`boolean`, default `false`): what it changes; the attribute `retrying`, which the component writes back
+- [x] `heading` (`string`, default `''`): what it changes; the attribute `heading`
+- [x] `headingLevel` (`null | number`, default `null`): what it changes; the attribute `heading-level`
+- [x] `reference` (`string`, default `''`): what it changes; the attribute `reference`
+- [x] `retrying` (`boolean`, default `false`): what it changes; the attribute `retrying`, which the component writes back
 - [ ] `statusHref` (`string`, default `'#status'`): what it changes; the attribute `status-href`
-- [ ] `time` (`string`, default `''`): what it changes; the attribute `time`
+- [x] `time` (`string`, default `''`): what it changes; the attribute `time`
 - [ ] `variant` (`string`, default `'region'`): what it changes; the attribute `variant`, which the component writes back
 
 ### `bx-error-state`: events
@@ -33,19 +33,19 @@ in the commit.
 
 ### `bx-error-state`: slots
 
-- [ ] the default slot: The text: whether the data is safe and what the user can do.
+- [x] the default slot: The text: whether the data is safe and what the user can do.
 
 ### `bx-error-state`: parts
 
-- [ ] part `actions`: The actions row.
-- [ ] part `art`: The circle that holds the error icon.
-- [ ] part `base`: The error state.
-- [ ] part `code`: The reference code.
-- [ ] part `reference`: The line that holds the reference code and the time.
-- [ ] part `retry`: The Try again button.
-- [ ] part `status`: The Check service status link.
-- [ ] part `text`: The text region.
-- [ ] part `title`: The heading element.
+- [x] part `actions`: The actions row.
+- [x] part `art`: The circle that holds the error icon.
+- [x] part `base`: The error state.
+- [x] part `code`: The reference code.
+- [x] part `reference`: The line that holds the reference code and the time.
+- [x] part `retry`: The Try again button.
+- [x] part `status`: The Check service status link.
+- [x] part `text`: The text region.
+- [x] part `title`: The heading element.
 
 ### `bx-error-state`: for every reader
 
@@ -54,5 +54,5 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] modifier `.bx-error-state--page`
-- [ ] the classes of its parts: `__art`, `__code`, `__reference`
+- [x] modifier `.bx-error-state--page`
+- [x] the classes of its parts: `__art`, `__code`, `__reference`

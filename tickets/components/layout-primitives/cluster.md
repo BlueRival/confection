@@ -19,8 +19,8 @@ in the commit.
 ### Stylesheet
 
 - [ ] modifier `.bx-cluster--baseline`
-- [ ] modifier `.bx-cluster--between`
-- [ ] modifier `.bx-cluster--end`
+- [x] modifier `.bx-cluster--between`
+- [x] modifier `.bx-cluster--end`
 - [ ] modifier `.bx-cluster--loose`
 - [ ] modifier `.bx-cluster--nowrap`
-- [ ] modifier `.bx-cluster--tight`
+- [x] modifier `.bx-cluster--tight`

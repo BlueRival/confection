@@ -19,21 +19,21 @@ in the commit.
 
 ### `bx-pull-quote`: settings
 
-- [ ] `centered` (`boolean`, default `false`): what it changes; the attribute `centered`, which the component writes back
-- [ ] `detail` (`string`, default `''`): what it changes; the attribute `detail`
-- [ ] `name` (`string`, default `''`): what it changes; the attribute `name`
+- [x] `centered` (`boolean`, default `false`): what it changes; the attribute `centered`, which the component writes back
+- [x] `detail` (`string`, default `''`): what it changes; the attribute `detail`
+- [x] `name` (`string`, default `''`): what it changes; the attribute `name`
 
 ### `bx-pull-quote`: slots
 
-- [ ] the default slot: The excerpt, 25 words or fewer, which also appears in the page text.
+- [x] the default slot: The excerpt, 25 words or fewer, which also appears in the page text.
 
 ### `bx-pull-quote`: parts
 
-- [ ] part `base`: The figure that holds the excerpt and its source.
-- [ ] part `cite`: The name.
-- [ ] part `detail`: The detail under the name.
-- [ ] part `quote`: The blockquote element.
-- [ ] part `source`: The line that names who said it.
+- [x] part `base`: The figure that holds the excerpt and its source.
+- [x] part `cite`: The name.
+- [x] part `detail`: The detail under the name.
+- [x] part `quote`: The blockquote element.
+- [x] part `source`: The line that names who said it.
 
 ### `bx-pull-quote`: for every reader
 
@@ -42,5 +42,5 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] modifier `.bx-pull-quote--centered`
-- [ ] the classes of its parts: `__cite`, `__source`, `__text`
+- [x] modifier `.bx-pull-quote--centered`
+- [x] the classes of its parts: `__cite`, `__source`, `__text`

@@ -18,4 +18,4 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] modifier `.bx-container--flush`
+- [x] modifier `.bx-container--flush`

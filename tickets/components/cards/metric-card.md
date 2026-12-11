@@ -19,33 +19,33 @@ in the commit.
 
 ### `bx-metric-card`: settings
 
-- [ ] `context` (`string`, default `''`): what it changes; the attribute `context`
-- [ ] `delta` (`string`, default `''`): what it changes; the attribute `delta`
-- [ ] `direction` (`string`, default `'none'`): what it changes; the attribute `direction`
-- [ ] `href` (`string`, default `''`): what it changes; the attribute `href`
-- [ ] `label` (`string`, default `''`): what it changes; the attribute `label`
-- [ ] `linkText` (`string`, default `''`): what it changes; the attribute `link-text`
-- [ ] `sentiment` (`string`, default `'neutral'`): what it changes; the attribute `sentiment`
-- [ ] `value` (`string`, default `''`): what it changes; the attribute `value`
-- [ ] `variant` (`string`, default `'outlined'`): what it changes; the attribute `variant`, which the component writes back
+- [x] `context` (`string`, default `''`): what it changes; the attribute `context`
+- [x] `delta` (`string`, default `''`): what it changes; the attribute `delta`
+- [x] `direction` (`string`, default `'none'`): what it changes; the attribute `direction`
+- [x] `href` (`string`, default `''`): what it changes; the attribute `href`
+- [x] `label` (`string`, default `''`): what it changes; the attribute `label`
+- [x] `linkText` (`string`, default `''`): what it changes; the attribute `link-text`
+- [x] `sentiment` (`string`, default `'neutral'`): what it changes; the attribute `sentiment`
+- [x] `value` (`string`, default `''`): what it changes; the attribute `value`
+- [x] `variant` (`string`, default `'outlined'`): what it changes; the attribute `variant`, which the component writes back
 
 ### `bx-metric-card`: slots
 
-- [ ] slot `chart`: A sparkline drawn as an inline svg with a text alternative, across the full width of the card.
+- [x] slot `chart`: A sparkline drawn as an inline svg with a text alternative, across the full width of the card.
 
 ### `bx-metric-card`: parts
 
-- [ ] part `base`: The card surface.
-- [ ] part `change`: The line that holds the delta and the context.
-- [ ] part `chart`: The region that holds the chart.
-- [ ] part `context`: What the change is compared with.
-- [ ] part `delta`: The size and direction of the change.
-- [ ] part `footer`: The region that holds the link.
-- [ ] part `icon`: The arrow icon at the end of the link.
-- [ ] part `label`: What the figure measures.
-- [ ] part `link`: The link to the report.
-- [ ] part `stat`: The stat block that holds the figure.
-- [ ] part `value`: The figure.
+- [x] part `base`: The card surface.
+- [x] part `change`: The line that holds the delta and the context.
+- [x] part `chart`: The region that holds the chart.
+- [x] part `context`: What the change is compared with.
+- [x] part `delta`: The size and direction of the change.
+- [x] part `footer`: The region that holds the link.
+- [x] part `icon`: The arrow icon at the end of the link.
+- [x] part `label`: What the figure measures.
+- [x] part `link`: The link to the report.
+- [x] part `stat`: The stat block that holds the figure.
+- [x] part `value`: The figure.
 
 ### `bx-metric-card`: for every reader
 

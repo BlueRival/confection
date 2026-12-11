@@ -19,28 +19,28 @@ in the commit.
 
 ### `bx-textarea`: settings
 
-- [ ] `autocomplete` (`string | undefined`): what it changes; the attribute `autocomplete`
+- [x] `autocomplete` (`string | undefined`): what it changes; the attribute `autocomplete`
 - [ ] `characterCount` (`boolean`, default `false`): what it changes; the attribute `character-count`, which the component writes back
-- [ ] `disabled` (`boolean`, default `false`): what it changes; the attribute `disabled`, which the component writes back
-- [ ] `error` (`string`, default `''`): what it changes; the attribute `error`, which the component writes back
-- [ ] `hideLabel` (`boolean`, default `false`): what it changes; the attribute `hide-label`
-- [ ] `hint` (`string`, default `''`): what it changes; the attribute `hint`
-- [ ] `label` (`string`, default `''`): what it changes; the attribute `label`
-- [ ] `maxlength` (`number | undefined`): what it changes; the attribute `maxlength`
-- [ ] `name` (`string`, default `''`): what it changes; the attribute `name`, which the component writes back
+- [x] `disabled` (`boolean`, default `false`): what it changes; the attribute `disabled`, which the component writes back
+- [x] `error` (`string`, default `''`): what it changes; the attribute `error`, which the component writes back
+- [x] `hideLabel` (`boolean`, default `false`): what it changes; the attribute `hide-label`
+- [x] `hint` (`string`, default `''`): what it changes; the attribute `hint`
+- [x] `label` (`string`, default `''`): what it changes; the attribute `label`
+- [x] `maxlength` (`number | undefined`): what it changes; the attribute `maxlength`
+- [x] `name` (`string`, default `''`): what it changes; the attribute `name`, which the component writes back
 - [ ] `optional` (`boolean`, default `false`): what it changes; the attribute `optional`, which the component writes back
-- [ ] `placeholder` (`string | undefined`): what it changes; the attribute `placeholder`
-- [ ] `readonly` (`boolean`, default `false`): what it changes; the attribute `readonly`, which the component writes back
-- [ ] `required` (`boolean`, default `false`): what it changes; the attribute `required`, which the component writes back
-- [ ] `rows` (`number`, default `5`): what it changes; the attribute `rows`
-- [ ] `spellcheck` (`string | undefined`): what it changes; the attribute `spellcheck`
+- [x] `placeholder` (`string | undefined`): what it changes; the attribute `placeholder`
+- [x] `readonly` (`boolean`, default `false`): what it changes; the attribute `readonly`, which the component writes back
+- [x] `required` (`boolean`, default `false`): what it changes; the attribute `required`, which the component writes back
+- [x] `rows` (`number`, default `5`): what it changes; the attribute `rows`
+- [x] `spellcheck` (`string | undefined`): what it changes; the attribute `spellcheck`
 - [ ] `value` (`string`, default `''`): what it changes; the attribute `value`
 
 ### `bx-textarea`: parts
 
-- [ ] part `count`: The visible character count.
-- [ ] part `field`: The form field around the label, hint, error, textarea, and count.
-- [ ] part `textarea`: The native textarea.
+- [x] part `count`: The visible character count.
+- [x] part `field`: The form field around the label, hint, error, textarea, and count.
+- [x] part `textarea`: The native textarea.
 
 ### `bx-textarea`: for every reader
 

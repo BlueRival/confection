@@ -18,5 +18,5 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] modifier `.bx-title-slide--brand`
+- [x] modifier `.bx-title-slide--brand`
 - [ ] the classes of its parts: `__logo`, `__meta`, `__top`

@@ -19,11 +19,11 @@ in the commit.
 
 ### `bx-modal-dialog`: settings
 
-- [ ] `alert` (`boolean`, default `false`): what it changes; the attribute `alert`, which the component writes back
-- [ ] `heading` (`string`, default `''`): what it changes; the attribute `heading`
-- [ ] `open` (`boolean`, default `false`): what it changes; the attribute `open`, which the component writes back
+- [x] `alert` (`boolean`, default `false`): what it changes; the attribute `alert`, which the component writes back
+- [x] `heading` (`string`, default `''`): what it changes; the attribute `heading`
+- [x] `open` (`boolean`, default `false`): what it changes; the attribute `open`, which the component writes back
 - [ ] `persistent` (`boolean`, default `false`): what it changes; the attribute `persistent`, which the component writes back
-- [ ] `size` (`string`, default `'md'`): what it changes; the attribute `size`, which the component writes back
+- [x] `size` (`string`, default `'md'`): what it changes; the attribute `size`, which the component writes back
 
 ### `bx-modal-dialog`: events
 
@@ -37,18 +37,18 @@ in the commit.
 
 ### `bx-modal-dialog`: slots
 
-- [ ] the default slot: The dialog body.
-- [ ] slot `footer`: The dialog actions.
+- [x] the default slot: The dialog body.
+- [x] slot `footer`: The dialog actions.
 
 ### `bx-modal-dialog`: parts
 
-- [ ] part `body`: The scrolling body.
-- [ ] part `close-button`: The close icon button.
-- [ ] part `dialog`: The native dialog element.
-- [ ] part `footer`: The footer with the actions.
-- [ ] part `header`: The header with the heading and the close button.
-- [ ] part `heading`: The heading.
-- [ ] part `surface`: The visible window.
+- [x] part `body`: The scrolling body.
+- [x] part `close-button`: The close icon button.
+- [x] part `dialog`: The native dialog element.
+- [x] part `footer`: The footer with the actions.
+- [x] part `header`: The header with the heading and the close button.
+- [x] part `heading`: The heading.
+- [x] part `surface`: The visible window.
 
 ### `bx-modal-dialog`: for every reader
 
@@ -57,7 +57,7 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] modifier `.bx-modal-dialog--lg`
-- [ ] modifier `.bx-modal-dialog--md`
-- [ ] modifier `.bx-modal-dialog--sm`
-- [ ] the classes of its parts: `__body`, `__close`, `__close-icon`, `__footer`, `__frame`, `__header`, `__heading`, `__surface`
+- [x] modifier `.bx-modal-dialog--lg`
+- [x] modifier `.bx-modal-dialog--md`
+- [x] modifier `.bx-modal-dialog--sm`
+- [x] the classes of its parts: `__body`, `__close`, `__close-icon`, `__footer`, `__frame`, `__header`, `__heading`, `__surface`

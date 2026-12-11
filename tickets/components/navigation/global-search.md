@@ -19,17 +19,17 @@ in the commit.
 
 ### `bx-global-search`: settings
 
-- [ ] `action` (`string`, default `''`): what it changes; the attribute `action`
-- [ ] `disabled` (`boolean`, default `false`): what it changes; the attribute `disabled`, which the component writes back
-- [ ] `filter` (`boolean`, default `true`): what it changes; the attribute `filter`
-- [ ] `label` (`string`, default `spaced('Search', values.brand.name, values.brand.serviceName)`): what it changes; the attribute `label`
-- [ ] `minChars` (`number`, default `2`): what it changes; the attribute `min-chars`
-- [ ] `name` (`string`, default `'q'`): what it changes; the attribute `name`
-- [ ] `open` (`boolean`, default `false`): what it changes; the attribute `open`, which the component writes back
-- [ ] `placeholder` (`string`, default `'Projects, budgets'`): what it changes; the attribute `placeholder`
-- [ ] `showLabel` (`boolean`, default `false`): what it changes; the attribute `show-label`, which the component writes back
+- [x] `action` (`string`, default `''`): what it changes; the attribute `action`
+- [x] `disabled` (`boolean`, default `false`): what it changes; the attribute `disabled`, which the component writes back
+- [x] `filter` (`boolean`, default `true`): what it changes; the attribute `filter`
+- [x] `label` (`string`, default `spaced('Search', values.brand.name, values.brand.serviceName)`): what it changes; the attribute `label`
+- [x] `minChars` (`number`, default `2`): what it changes; the attribute `min-chars`
+- [x] `name` (`string`, default `'q'`): what it changes; the attribute `name`
+- [x] `open` (`boolean`, default `false`): what it changes; the attribute `open`, which the component writes back
+- [x] `placeholder` (`string`, default `'Projects, budgets'`): what it changes; the attribute `placeholder`
+- [x] `showLabel` (`boolean`, default `false`): what it changes; the attribute `show-label`, which the component writes back
 - [ ] `suggestions` (`SearchSuggestion[]`, default `[]`): what it changes
-- [ ] `value` (`string`, default `''`): what it changes; the attribute `value`
+- [x] `value` (`string`, default `''`): what it changes; the attribute `value`
 
 ### `bx-global-search`: events
 
@@ -39,14 +39,14 @@ in the commit.
 
 ### `bx-global-search`: parts
 
-- [ ] part `field`: The bordered area around the input and button.
-- [ ] part `form`: The search form.
-- [ ] part `group`: One group of suggestions of a type.
-- [ ] part `input`: The combobox input.
-- [ ] part `label`: The field label.
-- [ ] part `option`: One suggestion.
-- [ ] part `popup`: The listbox of suggestions.
-- [ ] part `submit`: The search button.
+- [x] part `field`: The bordered area around the input and button.
+- [x] part `form`: The search form.
+- [x] part `group`: One group of suggestions of a type.
+- [x] part `input`: The combobox input.
+- [x] part `label`: The field label.
+- [x] part `option`: One suggestion.
+- [x] part `popup`: The listbox of suggestions.
+- [x] part `submit`: The search button.
 
 ### `bx-global-search`: for every reader
 
@@ -55,6 +55,6 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] modifier `.bx-global-search--open`
-- [ ] the classes of its parts: `__all`, `__all-icon`, `__empty`, `__field`, `__group`, `__group-label`, `__icon`, `__input`, `__label`, `__option`, `__option-detail`, `__option-title`, `__popup`, `__submit`
+- [x] modifier `.bx-global-search--open`
+- [x] the classes of its parts: `__all`, `__all-icon`, `__empty`, `__field`, `__group`, `__group-label`, `__icon`, `__input`, `__label`, `__option`, `__option-detail`, `__option-title`, `__popup`, `__submit`
 - [ ] the states it styles by attribute: `aria-selected`

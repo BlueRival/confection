@@ -19,9 +19,9 @@ in the commit.
 
 ### `bx-link-list`: settings
 
-- [ ] `compact` (`boolean`, default `false`): what it changes; the attribute `compact`, which the component writes back
-- [ ] `heading` (`string`, default `''`): what it changes; the attribute `heading`
-- [ ] `headingLevel` (`number`, default `2`): what it changes; the attribute `heading-level`, which the component writes back
+- [x] `compact` (`boolean`, default `false`): what it changes; the attribute `compact`, which the component writes back
+- [x] `heading` (`string`, default `''`): what it changes; the attribute `heading`
+- [x] `headingLevel` (`number`, default `2`): what it changes; the attribute `heading-level`, which the component writes back
 - [ ] `links` (`LinkListLink[]`, default `[]`): what it changes
 
 ### `bx-link-list`: slots
@@ -30,12 +30,12 @@ in the commit.
 
 ### `bx-link-list`: parts
 
-- [ ] part `base`: The `nav` element.
-- [ ] part `description`: The line under a link that says what is behind it.
-- [ ] part `item`: One list item, an `li` element.
-- [ ] part `link`: The link.
-- [ ] part `list`: The list of links, a `ul` element.
-- [ ] part `title`: The heading, at `heading-level`.
+- [x] part `base`: The `nav` element.
+- [x] part `description`: The line under a link that says what is behind it.
+- [x] part `item`: One list item, an `li` element.
+- [x] part `link`: The link.
+- [x] part `list`: The list of links, a `ul` element.
+- [x] part `title`: The heading, at `heading-level`.
 
 ### `bx-link-list`: for every reader
 
@@ -59,5 +59,5 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] modifier `.bx-link-list--compact`
-- [ ] the classes of its parts: `__description`, `__icon`, `__item`, `__link`, `__list`, `__title`
+- [x] modifier `.bx-link-list--compact`
+- [x] the classes of its parts: `__description`, `__icon`, `__item`, `__link`, `__list`, `__title`

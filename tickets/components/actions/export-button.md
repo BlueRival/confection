@@ -19,15 +19,15 @@ in the commit.
 
 ### `bx-export-button`: settings
 
-- [ ] `align` (`string`, default `'start'`): what it changes; the attribute `align`, which the component writes back
-- [ ] `disabled` (`boolean`, default `false`): what it changes; the attribute `disabled`, which the component writes back
+- [x] `align` (`string`, default `'start'`): what it changes; the attribute `align`, which the component writes back
+- [x] `disabled` (`boolean`, default `false`): what it changes; the attribute `disabled`, which the component writes back
 - [ ] `formats` (`ExportFormat[]`, default `[...DEFAULTS.formats]`): what it changes
 - [ ] `items` (`MenuItem[]`, default `[]`): what it changes
-- [ ] `label` (`string`, default `'Export'`): what it changes; the attribute `label`
-- [ ] `loading` (`boolean`, default `false`): what it changes; the attribute `loading`, which the component writes back
-- [ ] `open` (`boolean`, default `false`): what it changes; the attribute `open`, which the component writes back
-- [ ] `size` (`string`, default `'md'`): what it changes; the attribute `size`, which the component writes back
-- [ ] `variant` (`string`, default `'secondary'`): what it changes; the attribute `variant`, which the component writes back
+- [x] `label` (`string`, default `'Export'`): what it changes; the attribute `label`
+- [x] `loading` (`boolean`, default `false`): what it changes; the attribute `loading`, which the component writes back
+- [x] `open` (`boolean`, default `false`): what it changes; the attribute `open`, which the component writes back
+- [x] `size` (`string`, default `'md'`): what it changes; the attribute `size`, which the component writes back
+- [x] `variant` (`string`, default `'secondary'`): what it changes; the attribute `variant`, which the component writes back
 
 ### `bx-export-button`: events
 
@@ -36,10 +36,10 @@ in the commit.
 
 ### `bx-export-button`: parts
 
-- [ ] part `container`: The wrapper that the menu is positioned against.
-- [ ] part `item`: One format.
-- [ ] part `menu`: The raised list of formats.
-- [ ] part `trigger`: The button.
+- [x] part `container`: The wrapper that the menu is positioned against.
+- [x] part `item`: One format.
+- [x] part `menu`: The raised list of formats.
+- [x] part `trigger`: The button.
 
 ### `bx-export-button`: for every reader
 
@@ -48,6 +48,6 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] modifier `.bx-export-button--busy`
-- [ ] modifier `.bx-export-button--open`
-- [ ] the classes of its parts: `__chevron`
+- [x] modifier `.bx-export-button--busy`
+- [x] modifier `.bx-export-button--open`
+- [x] the classes of its parts: `__chevron`

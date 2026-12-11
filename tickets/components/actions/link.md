@@ -19,20 +19,20 @@ in the commit.
 
 ### `bx-link`: settings
 
-- [ ] `arrow` (`boolean`, default `false`): what it changes; the attribute `arrow`, which the component writes back
-- [ ] `external` (`boolean`, default `false`): what it changes; the attribute `external`, which the component writes back
-- [ ] `href` (`string`, default `''`): what it changes; the attribute `href`
+- [x] `arrow` (`boolean`, default `false`): what it changes; the attribute `arrow`, which the component writes back
+- [x] `external` (`boolean`, default `false`): what it changes; the attribute `external`, which the component writes back
+- [x] `href` (`string`, default `''`): what it changes; the attribute `href`
 - [ ] `variant` (`string`, default `'default'`): what it changes; the attribute `variant`, which the component writes back
 
 ### `bx-link`: slots
 
-- [ ] the default slot: The link text. It names the destination.
+- [x] the default slot: The link text. It names the destination.
 
 ### `bx-link`: parts
 
-- [ ] part `base`: The native `a` element.
-- [ ] part `hidden-text`: The visually hidden text "(opens in a new tab)".
-- [ ] part `icon`: The trailing arrow or external-site icon.
+- [x] part `base`: The native `a` element.
+- [x] part `hidden-text`: The visually hidden text "(opens in a new tab)".
+- [x] part `icon`: The trailing arrow or external-site icon.
 
 ### `bx-link`: for every reader
 
@@ -41,8 +41,8 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] modifier `.bx-link--external`
+- [x] modifier `.bx-link--external`
 - [ ] modifier `.bx-link--on-brand`
-- [ ] modifier `.bx-link--standalone`
+- [x] modifier `.bx-link--standalone`
 - [ ] modifier `.bx-link--subtle`
-- [ ] the classes of its parts: `__icon`
+- [x] the classes of its parts: `__icon`

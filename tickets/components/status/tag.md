@@ -19,16 +19,16 @@ in the commit.
 
 ### `bx-tag`: settings
 
-- [ ] `color` (`string`, default `''`): what it changes; the attribute `color`, which the component writes back
-- [ ] `iconName` (`IconName | ''`, default `''`): what it changes; the attribute `icon-name`
-- [ ] `label` (`string`, default `''`): what it changes; the attribute `label`
+- [x] `color` (`string`, default `''`): what it changes; the attribute `color`, which the component writes back
+- [x] `iconName` (`IconName | ''`, default `''`): what it changes; the attribute `icon-name`
+- [x] `label` (`string`, default `''`): what it changes; the attribute `label`
 - [ ] `variant` (`string`, default `'neutral'`): what it changes; the attribute `variant`, which the component writes back
 
 ### `bx-tag`: parts
 
-- [ ] part `base`: The outlined label.
-- [ ] part `icon`: The leading icon, when `icon-name` is set.
-- [ ] part `label`: The category name.
+- [x] part `base`: The outlined label.
+- [x] part `icon`: The leading icon, when `icon-name` is set.
+- [x] part `label`: The category name.
 
 ### `bx-tag`: for every reader
 
@@ -37,6 +37,6 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] modifier `.bx-tag--brand`
-- [ ] the classes of its parts: `__icon`, `__label`
+- [x] modifier `.bx-tag--brand`
+- [x] the classes of its parts: `__icon`, `__label`
 - [ ] the states it styles by attribute: `data-color`

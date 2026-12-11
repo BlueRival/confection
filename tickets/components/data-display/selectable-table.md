@@ -19,25 +19,25 @@ in the commit.
 
 ### `bx-selectable-table`: settings
 
-- [ ] `caption` (`string`, default `''`): what it changes; the attribute `caption`
+- [x] `caption` (`string`, default `''`): what it changes; the attribute `caption`
 - [ ] `columns` (`DataColumn[]`, default `[]`): what it changes
-- [ ] `density` (`string`, default `'comfortable'`): what it changes; the attribute `density`, which the component writes back
-- [ ] `emptyMessage` (`string`, default `'No items to show.'`): what it changes; the attribute `empty-message`
-- [ ] `hideCaption` (`boolean`, default `false`): what it changes; the attribute `hide-caption`, which the component writes back
-- [ ] `itemName` (`string`, default `'rows'`): what it changes; the attribute `item-name`
-- [ ] `loading` (`boolean`, default `false`): what it changes; the attribute `loading`, which the component writes back
+- [x] `density` (`string`, default `'comfortable'`): what it changes; the attribute `density`, which the component writes back
+- [x] `emptyMessage` (`string`, default `'No items to show.'`): what it changes; the attribute `empty-message`
+- [x] `hideCaption` (`boolean`, default `false`): what it changes; the attribute `hide-caption`, which the component writes back
+- [x] `itemName` (`string`, default `'rows'`): what it changes; the attribute `item-name`
+- [x] `loading` (`boolean`, default `false`): what it changes; the attribute `loading`, which the component writes back
 - [ ] `rows` (`DataRow[]`, default `[]`): what it changes
-- [ ] `selectable` (`boolean`, default `true`): what it changes; the attribute `selectable`, which the component writes back
+- [x] `selectable` (`boolean`, default `true`): what it changes; the attribute `selectable`, which the component writes back
 - [ ] `selectedIds` (`(string | number)[]`, default `[]`): what it changes
-- [ ] `serverSide` (`boolean`, default `false`): what it changes; the attribute `server-side`, which the component writes back
-- [ ] `skeletonActive` (`boolean`, default `false`): what it changes; the attribute `skeleton-active`, which the component writes back
-- [ ] `skeletonRows` (`number`, default `5`): what it changes; the attribute `skeleton-rows`
-- [ ] `sortDirection` (`string`, default `'none'`): what it changes; the attribute `sort-direction`, which the component writes back
-- [ ] `sortKey` (`string`, default `''`): what it changes; the attribute `sort-key`, which the component writes back
+- [x] `serverSide` (`boolean`, default `false`): what it changes; the attribute `server-side`, which the component writes back
+- [x] `skeletonActive` (`boolean`, default `false`): what it changes; the attribute `skeleton-active`, which the component writes back
+- [x] `skeletonRows` (`number`, default `5`): what it changes; the attribute `skeleton-rows`
+- [x] `sortDirection` (`string`, default `'none'`): what it changes; the attribute `sort-direction`, which the component writes back
+- [x] `sortKey` (`string`, default `''`): what it changes; the attribute `sort-key`, which the component writes back
 - [ ] `sortedRows` (`DataRow[]`, default `[]`): what it changes
-- [ ] `stickyFirstColumn` (`boolean`, default `false`): what it changes; the attribute `sticky-first-column`, which the component writes back
-- [ ] `stickyHeader` (`boolean`, default `false`): what it changes; the attribute `sticky-header`, which the component writes back
-- [ ] `striped` (`boolean`, default `false`): what it changes; the attribute `striped`, which the component writes back
+- [x] `stickyFirstColumn` (`boolean`, default `false`): what it changes; the attribute `sticky-first-column`, which the component writes back
+- [x] `stickyHeader` (`boolean`, default `false`): what it changes; the attribute `sticky-header`, which the component writes back
+- [x] `striped` (`boolean`, default `false`): what it changes; the attribute `striped`, which the component writes back
 
 ### `bx-selectable-table`: events
 
@@ -51,16 +51,16 @@ in the commit.
 
 ### `bx-selectable-table`: slots
 
-- [ ] slot `bulk-actions`: Buttons for actions on the selected rows. Shown in the bulk bar while rows are selected.
-- [ ] slot `footer`: Content below the table, such as `bx-pagination`.
-- [ ] slot `toolbar`: Search and filters above the table.
+- [x] slot `bulk-actions`: Buttons for actions on the selected rows. Shown in the bulk bar while rows are selected.
+- [x] slot `footer`: Content below the table, such as `bx-pagination`.
+- [x] slot `toolbar`: Search and filters above the table.
 
 ### `bx-selectable-table`: parts
 
-- [ ] part `base`: The outer block of the data table.
-- [ ] part `checkbox`: A selection checkbox.
-- [ ] part `row`: A body row.
-- [ ] part `summary`: The text "2 of 12 projects selected" below the table.
+- [x] part `base`: The outer block of the data table.
+- [x] part `checkbox`: A selection checkbox.
+- [x] part `row`: A body row.
+- [x] part `summary`: The text "2 of 12 projects selected" below the table.
 
 ### `bx-selectable-table`: for every reader
 
@@ -69,4 +69,4 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] the classes of its parts: `__summary`
+- [x] the classes of its parts: `__summary`

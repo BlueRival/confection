@@ -18,6 +18,6 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] modifier `.bx-table-totals-row--compact`
-- [ ] modifier `.bx-table-totals-row--subtotal`
+- [x] modifier `.bx-table-totals-row--compact`
+- [x] modifier `.bx-table-totals-row--subtotal`
 - [ ] the classes of its parts: `__cell`, `__label`, `__value`

@@ -19,21 +19,21 @@ in the commit.
 
 ### `bx-disclosure`: settings
 
-- [ ] `boxed` (`boolean`, default `false`): what it changes; the attribute `boxed`, which the component writes back
-- [ ] `name` (`string`, default `''`): what it changes; the attribute `name`
+- [x] `boxed` (`boolean`, default `false`): what it changes; the attribute `boxed`, which the component writes back
+- [x] `name` (`string`, default `''`): what it changes; the attribute `name`
 - [ ] `open` (`boolean`, default `false`): what it changes; the attribute `open`, which the component writes back
-- [ ] `summary` (`string`, default `''`): what it changes; the attribute `summary`
+- [x] `summary` (`string`, default `''`): what it changes; the attribute `summary`
 
 ### `bx-disclosure`: slots
 
-- [ ] the default slot: The content that shows when the disclosure is open.
+- [x] the default slot: The content that shows when the disclosure is open.
 
 ### `bx-disclosure`: parts
 
-- [ ] part `base`: The native details element.
-- [ ] part `content`: The block that shows when open.
-- [ ] part `icon`: The chevron.
-- [ ] part `summary`: The summary that opens and closes it.
+- [x] part `base`: The native details element.
+- [x] part `content`: The block that shows when open.
+- [x] part `icon`: The chevron.
+- [x] part `summary`: The summary that opens and closes it.
 
 ### `bx-disclosure`: for every reader
 
@@ -42,6 +42,6 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] modifier `.bx-disclosure--animated`
-- [ ] modifier `.bx-disclosure--boxed`
-- [ ] the classes of its parts: `__content`, `__icon`, `__summary`
+- [x] modifier `.bx-disclosure--animated`
+- [x] modifier `.bx-disclosure--boxed`
+- [x] the classes of its parts: `__content`, `__icon`, `__summary`

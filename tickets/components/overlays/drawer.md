@@ -19,11 +19,11 @@ in the commit.
 
 ### `bx-drawer`: settings
 
-- [ ] `heading` (`string`, default `''`): what it changes; the attribute `heading`
-- [ ] `open` (`boolean`, default `false`): what it changes; the attribute `open`, which the component writes back
+- [x] `heading` (`string`, default `''`): what it changes; the attribute `heading`
+- [x] `open` (`boolean`, default `false`): what it changes; the attribute `open`, which the component writes back
 - [ ] `persistent` (`boolean`, default `false`): what it changes; the attribute `persistent`, which the component writes back
-- [ ] `placement` (`string`, default `'end'`): what it changes; the attribute `placement`, which the component writes back
-- [ ] `size` (`string`, default `'md'`): what it changes; the attribute `size`, which the component writes back
+- [x] `placement` (`string`, default `'end'`): what it changes; the attribute `placement`, which the component writes back
+- [x] `size` (`string`, default `'md'`): what it changes; the attribute `size`, which the component writes back
 
 ### `bx-drawer`: events
 
@@ -37,18 +37,18 @@ in the commit.
 
 ### `bx-drawer`: slots
 
-- [ ] the default slot: The drawer body.
-- [ ] slot `footer`: The drawer actions.
+- [x] the default slot: The drawer body.
+- [x] slot `footer`: The drawer actions.
 
 ### `bx-drawer`: parts
 
-- [ ] part `body`: The scrolling body.
-- [ ] part `close-button`: The close icon button.
-- [ ] part `dialog`: The native dialog element.
-- [ ] part `footer`: The footer with the actions.
-- [ ] part `header`: The header with the heading and the close button.
-- [ ] part `heading`: The heading.
-- [ ] part `surface`: The visible panel.
+- [x] part `body`: The scrolling body.
+- [x] part `close-button`: The close icon button.
+- [x] part `dialog`: The native dialog element.
+- [x] part `footer`: The footer with the actions.
+- [x] part `header`: The header with the heading and the close button.
+- [x] part `heading`: The heading.
+- [x] part `surface`: The visible panel.
 
 ### `bx-drawer`: for every reader
 
@@ -57,8 +57,8 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] modifier `.bx-drawer--lg`
-- [ ] modifier `.bx-drawer--md`
-- [ ] modifier `.bx-drawer--sm`
-- [ ] modifier `.bx-drawer--start`
-- [ ] the classes of its parts: `__body`, `__close`, `__close-icon`, `__footer`, `__frame`, `__header`, `__heading`, `__surface`
+- [x] modifier `.bx-drawer--lg`
+- [x] modifier `.bx-drawer--md`
+- [x] modifier `.bx-drawer--sm`
+- [x] modifier `.bx-drawer--start`
+- [x] the classes of its parts: `__body`, `__close`, `__close-icon`, `__footer`, `__frame`, `__header`, `__heading`, `__surface`

@@ -19,34 +19,34 @@ in the commit.
 
 ### `bx-access-explainer-page`: settings
 
-- [ ] `eyebrow` (`string`, default `''`): what it changes; the attribute `eyebrow`
-- [ ] `heading` (`string`, default `''`): what it changes; the attribute `heading`
-- [ ] `headingLevel` (`number`, default `1`): what it changes; the attribute `heading-level`, which the component writes back
-- [ ] `reviewed` (`string`, default `''`): what it changes; the attribute `reviewed`
-- [ ] `showContents` (`boolean`, default `false`): what it changes; the attribute `show-contents`, which the component writes back
-- [ ] `summary` (`string`, default `''`): what it changes; the attribute `summary`
+- [x] `eyebrow` (`string`, default `''`): what it changes; the attribute `eyebrow`
+- [x] `heading` (`string`, default `''`): what it changes; the attribute `heading`
+- [x] `headingLevel` (`number`, default `1`): what it changes; the attribute `heading-level`, which the component writes back
+- [x] `reviewed` (`string`, default `''`): what it changes; the attribute `reviewed`
+- [x] `showContents` (`boolean`, default `false`): what it changes; the attribute `show-contents`, which the component writes back
+- [x] `summary` (`string`, default `''`): what it changes; the attribute `summary`
 
 ### `bx-access-explainer-page`: slots
 
 - [ ] the default slot: The sections, as `bx-access-explainer-section` tags.
-- [ ] slot `actions`: The Request access button.
-- [ ] slot `breadcrumb`: The trail to the page, a `bx-breadcrumb`.
+- [x] slot `actions`: The Request access button.
+- [x] slot `breadcrumb`: The trail to the page, a `bx-breadcrumb`.
 
 ### `bx-access-explainer-page`: parts
 
-- [ ] part `actions`: The row of the button and the review date.
-- [ ] part `base`: The page. It is a container, so its columns follow the width of the main region.
-- [ ] part `body`: The area that holds the contents list and the sections.
-- [ ] part `breadcrumb`: The region of the breadcrumb.
-- [ ] part `contents`: The column of the "On this page" list.
-- [ ] part `eyebrow`: The line above the title.
-- [ ] part `header`: The region of the eyebrow, the title, the summary, and the actions.
-- [ ] part `reviewed`: The line that gives the date the rules were last reviewed.
-- [ ] part `section`: One section.
-- [ ] part `section-title`: The heading of a section.
-- [ ] part `sections`: The column of the sections.
-- [ ] part `summary`: The summary of who can get access.
-- [ ] part `title`: The heading element of the page.
+- [x] part `actions`: The row of the button and the review date.
+- [x] part `base`: The page. It is a container, so its columns follow the width of the main region.
+- [x] part `body`: The area that holds the contents list and the sections.
+- [x] part `breadcrumb`: The region of the breadcrumb.
+- [x] part `contents`: The column of the "On this page" list.
+- [x] part `eyebrow`: The line above the title.
+- [x] part `header`: The region of the eyebrow, the title, the summary, and the actions.
+- [x] part `reviewed`: The line that gives the date the rules were last reviewed.
+- [x] part `section`: One section.
+- [x] part `section-title`: The heading of a section.
+- [x] part `sections`: The column of the sections.
+- [x] part `summary`: The summary of who can get access.
+- [x] part `title`: The heading element of the page.
 
 ### `bx-access-explainer-page`: for every reader
 
@@ -69,5 +69,5 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] modifier `.bx-access-explainer-page__body--single`
+- [x] modifier `.bx-access-explainer-page__body--single`
 - [ ] the classes of its parts: `__actions`, `__body`, `__body--single`, `__contents`, `__header`, `__limits`, `__section`, `__sections`, `__step-action`, `__step-detail`, `__step-meta`, `__steps`, `__summary`, `__system`, `__system-link`, `__systems`, `__text`

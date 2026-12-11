@@ -18,11 +18,11 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] modifier `.bx-icon--brand`
-- [ ] modifier `.bx-icon--error`
-- [ ] modifier `.bx-icon--info`
-- [ ] modifier `.bx-icon--lg`
-- [ ] modifier `.bx-icon--sm`
-- [ ] modifier `.bx-icon--success`
-- [ ] modifier `.bx-icon--warning`
-- [ ] modifier `.bx-icon--xl`
+- [x] modifier `.bx-icon--brand`
+- [x] modifier `.bx-icon--error`
+- [x] modifier `.bx-icon--info`
+- [x] modifier `.bx-icon--lg`
+- [x] modifier `.bx-icon--sm`
+- [x] modifier `.bx-icon--success`
+- [x] modifier `.bx-icon--warning`
+- [x] modifier `.bx-icon--xl`

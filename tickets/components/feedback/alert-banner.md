@@ -19,9 +19,9 @@ in the commit.
 
 ### `bx-alert-banner`: settings
 
-- [ ] `dismissible` (`boolean`, default `false`): what it changes; the attribute `dismissible`, which the component writes back
-- [ ] `heading` (`string`, default `''`): what it changes; the attribute `heading`
-- [ ] `live` (`boolean`, default `false`): what it changes; the attribute `live`, which the component writes back
+- [x] `dismissible` (`boolean`, default `false`): what it changes; the attribute `dismissible`, which the component writes back
+- [x] `heading` (`string`, default `''`): what it changes; the attribute `heading`
+- [x] `live` (`boolean`, default `false`): what it changes; the attribute `live`, which the component writes back
 - [ ] `variant` (`string`, default `'info'`): what it changes; the attribute `variant`, which the component writes back
 
 ### `bx-alert-banner`: events
@@ -30,17 +30,17 @@ in the commit.
 
 ### `bx-alert-banner`: slots
 
-- [ ] the default slot: The message body.
-- [ ] slot `actions`: Links or buttons for the next step.
+- [x] the default slot: The message body.
+- [x] slot `actions`: Links or buttons for the next step.
 
 ### `bx-alert-banner`: parts
 
-- [ ] part `actions`: The actions row.
-- [ ] part `body`: The message body.
-- [ ] part `container`: The banner surface.
-- [ ] part `dismiss`: The dismiss button.
-- [ ] part `heading`: The title text.
-- [ ] part `icon`: The variant icon.
+- [x] part `actions`: The actions row.
+- [x] part `body`: The message body.
+- [x] part `container`: The banner surface.
+- [x] part `dismiss`: The dismiss button.
+- [x] part `heading`: The title text.
+- [x] part `icon`: The variant icon.
 
 ### `bx-alert-banner`: for every reader
 
@@ -50,7 +50,7 @@ in the commit.
 ### Stylesheet
 
 - [ ] modifier `.bx-alert-banner--emergency`
-- [ ] modifier `.bx-alert-banner--error`
+- [x] modifier `.bx-alert-banner--error`
 - [ ] modifier `.bx-alert-banner--success`
-- [ ] modifier `.bx-alert-banner--warning`
-- [ ] the classes of its parts: `__actions`, `__body`, `__content`, `__dismiss`, `__dismiss-icon`, `__icon`, `__message`, `__title`
+- [x] modifier `.bx-alert-banner--warning`
+- [x] the classes of its parts: `__actions`, `__body`, `__content`, `__dismiss`, `__dismiss-icon`, `__icon`, `__message`, `__title`

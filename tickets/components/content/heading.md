@@ -18,7 +18,7 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] modifier `.bx-heading--display-lg`
+- [x] modifier `.bx-heading--display-lg`
 - [ ] modifier `.bx-heading--display-md`
 - [ ] modifier `.bx-heading--display-sm`
 - [ ] modifier `.bx-heading--headline-lg`
@@ -26,4 +26,4 @@ in the commit.
 - [ ] modifier `.bx-heading--headline-sm`
 - [ ] modifier `.bx-heading--title-lg`
 - [ ] modifier `.bx-heading--title-md`
-- [ ] modifier `.bx-heading--title-sm`
+- [x] modifier `.bx-heading--title-sm`

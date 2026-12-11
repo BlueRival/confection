@@ -18,6 +18,6 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] modifier `.bx-diagram-legend--stacked`
-- [ ] modifier `.bx-diagram-legend__list--columns`
+- [x] modifier `.bx-diagram-legend--stacked`
+- [x] modifier `.bx-diagram-legend__list--columns`
 - [ ] the classes of its parts: `__canvas`, `__group`, `__item`, `__label`, `__list`, `__list--columns`, `__symbol`, `__title`

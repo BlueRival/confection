@@ -20,7 +20,7 @@ in the commit.
 ### `bx-settings-screen`: settings
 
 - [ ] `group` (`string`, default `''`): what it changes; the attribute `group`, which the component writes back
-- [ ] `navLabel` (`string`, default `'Settings groups'`): what it changes; the attribute `nav-label`
+- [x] `navLabel` (`string`, default `'Settings groups'`): what it changes; the attribute `nav-label`
 
 ### `bx-settings-screen`: events
 
@@ -36,9 +36,9 @@ in the commit.
 
 ### `bx-settings-screen`: parts
 
-- [ ] part `base`: The screen.
-- [ ] part `nav`: The region of the navigation.
-- [ ] part `sections`: The column of sections.
+- [x] part `base`: The screen.
+- [x] part `nav`: The region of the navigation.
+- [x] part `sections`: The column of sections.
 
 ### `bx-settings-screen`: for every reader
 

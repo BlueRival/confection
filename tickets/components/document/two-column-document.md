@@ -18,7 +18,7 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] modifier `.bx-two-column-document__body--first`
-- [ ] modifier `.bx-two-column-document__columns--rule`
-- [ ] modifier `.bx-two-column-document__heading--lead`
+- [x] modifier `.bx-two-column-document__body--first`
+- [x] modifier `.bx-two-column-document__columns--rule`
+- [x] modifier `.bx-two-column-document__heading--lead`
 - [ ] the classes of its parts: `__article`, `__body`, `__body--first`, `__classification`, `__columns`, `__columns--rule`, `__heading`, `__heading--lead`, `__issue`, `__issue-row`, `__lead`, `__logo`, `__masthead`, `__name`, `__spanning`, `__subheading`

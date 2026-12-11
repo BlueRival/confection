@@ -19,27 +19,27 @@ in the commit.
 
 ### `bx-key-insight-box`: settings
 
-- [ ] `figure` (`string`, default `''`): what it changes; the attribute `figure`
-- [ ] `heading` (`string`, default `''`): what it changes; the attribute `heading`
-- [ ] `headingLevel` (`number`, default `3`): what it changes; the attribute `heading-level`, which the component writes back
-- [ ] `label` (`string`, default `''`): what it changes; the attribute `label`
-- [ ] `source` (`string`, default `''`): what it changes; the attribute `source`
-- [ ] `strong` (`boolean`, default `false`): what it changes; the attribute `strong`, which the component writes back
+- [x] `figure` (`string`, default `''`): what it changes; the attribute `figure`
+- [x] `heading` (`string`, default `''`): what it changes; the attribute `heading`
+- [x] `headingLevel` (`number`, default `3`): what it changes; the attribute `heading-level`, which the component writes back
+- [x] `label` (`string`, default `''`): what it changes; the attribute `label`
+- [x] `source` (`string`, default `''`): what it changes; the attribute `source`
+- [x] `strong` (`boolean`, default `false`): what it changes; the attribute `strong`, which the component writes back
 
 ### `bx-key-insight-box`: slots
 
-- [ ] the default slot: The supporting text: 1 to 2 sentences.
+- [x] the default slot: The supporting text: 1 to 2 sentences.
 
 ### `bx-key-insight-box`: parts
 
-- [ ] part `base`: The box surface.
-- [ ] part `body`: The supporting text region.
-- [ ] part `figure`: The large figure.
-- [ ] part `label`: The short label above the finding.
-- [ ] part `main`: The region that holds the figure and the text.
-- [ ] part `source`: The source line.
-- [ ] part `text`: The region that holds the finding, the supporting text, and the source.
-- [ ] part `title`: The finding, drawn as a heading.
+- [x] part `base`: The box surface.
+- [x] part `body`: The supporting text region.
+- [x] part `figure`: The large figure.
+- [x] part `label`: The short label above the finding.
+- [x] part `main`: The region that holds the figure and the text.
+- [x] part `source`: The source line.
+- [x] part `text`: The region that holds the finding, the supporting text, and the source.
+- [x] part `title`: The finding, drawn as a heading.
 
 ### `bx-key-insight-box`: for every reader
 
@@ -48,6 +48,6 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] modifier `.bx-key-insight-box--strong`
-- [ ] modifier `.bx-key-insight-box__main--with-figure`
-- [ ] the classes of its parts: `__body`, `__figure`, `__label`, `__main`, `__main--with-figure`, `__source`, `__text`, `__title`
+- [x] modifier `.bx-key-insight-box--strong`
+- [x] modifier `.bx-key-insight-box__main--with-figure`
+- [x] the classes of its parts: `__body`, `__figure`, `__label`, `__main`, `__main--with-figure`, `__source`, `__text`, `__title`

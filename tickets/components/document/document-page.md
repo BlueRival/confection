@@ -20,6 +20,6 @@ in the commit.
 
 - [ ] modifier `.bx-document-page--compact-margins`
 - [ ] modifier `.bx-document-page--inset-band`
-- [ ] modifier `.bx-document-page--narrow-margins`
-- [ ] modifier `.bx-document-page--tabloid`
+- [x] modifier `.bx-document-page--narrow-margins`
+- [x] modifier `.bx-document-page--tabloid`
 - [ ] the classes of its parts: `__band`, `__body`, `__canvas`, `__figure`, `__figure-list`, `__figures`, `__figures-period`, `__footer`, `__header`

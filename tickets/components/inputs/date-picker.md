@@ -19,23 +19,23 @@ in the commit.
 
 ### `bx-date-picker`: settings
 
-- [ ] `disabled` (`boolean`, default `false`): what it changes; the attribute `disabled`, which the component writes back
-- [ ] `error` (`string`, default `''`): what it changes; the attribute `error`, which the component writes back
-- [ ] `example` (`string`, default `'07/01/2026'`): what it changes; the attribute `example`
-- [ ] `fullWidth` (`boolean`, default `false`): what it changes; the attribute `full-width`, which the component writes back
-- [ ] `hideLabel` (`boolean`, default `false`): what it changes; the attribute `hide-label`
-- [ ] `hint` (`string`, default `''`): what it changes; the attribute `hint`
+- [x] `disabled` (`boolean`, default `false`): what it changes; the attribute `disabled`, which the component writes back
+- [x] `error` (`string`, default `''`): what it changes; the attribute `error`, which the component writes back
+- [x] `example` (`string`, default `'07/01/2026'`): what it changes; the attribute `example`
+- [x] `fullWidth` (`boolean`, default `false`): what it changes; the attribute `full-width`, which the component writes back
+- [x] `hideLabel` (`boolean`, default `false`): what it changes; the attribute `hide-label`
+- [x] `hint` (`string`, default `''`): what it changes; the attribute `hint`
 - [ ] `isDateDisabled` (`((iso: string) => boolean) | null`, default `null`): what it changes
-- [ ] `label` (`string`, default `''`): what it changes; the attribute `label`
-- [ ] `max` (`string`, default `''`): what it changes; the attribute `max`
+- [x] `label` (`string`, default `''`): what it changes; the attribute `label`
+- [x] `max` (`string`, default `''`): what it changes; the attribute `max`
 - [ ] `min` (`string`, default `''`): what it changes; the attribute `min`
-- [ ] `name` (`string`, default `''`): what it changes; the attribute `name`, which the component writes back
-- [ ] `open` (`boolean`, default `false`): what it changes; the attribute `open`, which the component writes back
-- [ ] `optional` (`boolean`, default `false`): what it changes; the attribute `optional`, which the component writes back
-- [ ] `required` (`boolean`, default `false`): what it changes; the attribute `required`, which the component writes back
+- [x] `name` (`string`, default `''`): what it changes; the attribute `name`, which the component writes back
+- [x] `open` (`boolean`, default `false`): what it changes; the attribute `open`, which the component writes back
+- [x] `optional` (`boolean`, default `false`): what it changes; the attribute `optional`, which the component writes back
+- [x] `required` (`boolean`, default `false`): what it changes; the attribute `required`, which the component writes back
 - [ ] `timeZone` (`string`, default `''`): what it changes; the attribute `time-zone`
 - [ ] `today` (`string`, default `''`): what it changes; the attribute `today`
-- [ ] `value` (`string`, default `''`): what it changes; the attribute `value`
+- [x] `value` (`string`, default `''`): what it changes; the attribute `value`
 
 ### `bx-date-picker`: methods
 
@@ -44,11 +44,11 @@ in the commit.
 
 ### `bx-date-picker`: parts
 
-- [ ] part `button`: The button that opens the calendar.
-- [ ] part `calendar`: The calendar.
-- [ ] part `field`: The form field around the label, hint, error, and input.
-- [ ] part `input`: The native text input.
-- [ ] part `popup`: The popup that holds the calendar.
+- [x] part `button`: The button that opens the calendar.
+- [x] part `calendar`: The calendar.
+- [x] part `field`: The form field around the label, hint, error, and input.
+- [x] part `input`: The native text input.
+- [x] part `popup`: The popup that holds the calendar.
 
 ### `bx-date-picker`: for every reader
 
@@ -59,7 +59,7 @@ in the commit.
 
 - [ ] modifier `.bx-date-picker--above`
 - [ ] modifier `.bx-date-picker--end`
-- [ ] modifier `.bx-date-picker--full-width`
-- [ ] modifier `.bx-date-picker--open`
-- [ ] the classes of its parts: `__button`, `__field`, `__footer`, `__icon`, `__input`, `__popup`
+- [x] modifier `.bx-date-picker--full-width`
+- [x] modifier `.bx-date-picker--open`
+- [x] the classes of its parts: `__button`, `__field`, `__footer`, `__icon`, `__input`, `__popup`
 - [ ] the states it styles by attribute: `aria-expanded`

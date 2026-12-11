@@ -18,8 +18,8 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] modifier `.bx-grid--cols-2`
-- [ ] modifier `.bx-grid--cols-3`
-- [ ] modifier `.bx-grid--cols-4`
-- [ ] modifier `.bx-grid--loose`
-- [ ] modifier `.bx-grid--tight`
+- [x] modifier `.bx-grid--cols-2`
+- [x] modifier `.bx-grid--cols-3`
+- [x] modifier `.bx-grid--cols-4`
+- [x] modifier `.bx-grid--loose`
+- [x] modifier `.bx-grid--tight`

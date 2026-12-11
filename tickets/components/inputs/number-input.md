@@ -19,30 +19,30 @@ in the commit.
 
 ### `bx-number-input`: settings
 
-- [ ] `autocomplete` (`string | undefined`): what it changes; the attribute `autocomplete`
-- [ ] `disabled` (`boolean`, default `false`): what it changes; the attribute `disabled`, which the component writes back
-- [ ] `error` (`string`, default `''`): what it changes; the attribute `error`, which the component writes back
-- [ ] `hideLabel` (`boolean`, default `false`): what it changes; the attribute `hide-label`
-- [ ] `hint` (`string`, default `''`): what it changes; the attribute `hint`
-- [ ] `integer` (`boolean`, default `false`): what it changes; the attribute `integer`, which the component writes back
-- [ ] `label` (`string`, default `''`): what it changes; the attribute `label`
+- [x] `autocomplete` (`string | undefined`): what it changes; the attribute `autocomplete`
+- [x] `disabled` (`boolean`, default `false`): what it changes; the attribute `disabled`, which the component writes back
+- [x] `error` (`string`, default `''`): what it changes; the attribute `error`, which the component writes back
+- [x] `hideLabel` (`boolean`, default `false`): what it changes; the attribute `hide-label`
+- [x] `hint` (`string`, default `''`): what it changes; the attribute `hint`
+- [x] `integer` (`boolean`, default `false`): what it changes; the attribute `integer`, which the component writes back
+- [x] `label` (`string`, default `''`): what it changes; the attribute `label`
 - [ ] `max` (`number | undefined`): what it changes; the attribute `max`
 - [ ] `min` (`number | undefined`): what it changes; the attribute `min`
-- [ ] `name` (`string`, default `''`): what it changes; the attribute `name`, which the component writes back
+- [x] `name` (`string`, default `''`): what it changes; the attribute `name`, which the component writes back
 - [ ] `optional` (`boolean`, default `false`): what it changes; the attribute `optional`, which the component writes back
-- [ ] `placeholder` (`string | undefined`): what it changes; the attribute `placeholder`
-- [ ] `prefix` (`string | undefined`): what it changes; the attribute `prefix`
-- [ ] `readonly` (`boolean`, default `false`): what it changes; the attribute `readonly`, which the component writes back
-- [ ] `required` (`boolean`, default `false`): what it changes; the attribute `required`, which the component writes back
+- [x] `placeholder` (`string | undefined`): what it changes; the attribute `placeholder`
+- [x] `prefix` (`string | undefined`): what it changes; the attribute `prefix`
+- [x] `readonly` (`boolean`, default `false`): what it changes; the attribute `readonly`, which the component writes back
+- [x] `required` (`boolean`, default `false`): what it changes; the attribute `required`, which the component writes back
 - [ ] `size` (`string`, default `'md'`): what it changes; the attribute `size`
-- [ ] `suffix` (`string | undefined`): what it changes; the attribute `suffix`
+- [x] `suffix` (`string | undefined`): what it changes; the attribute `suffix`
 - [ ] `value` (`string`, default `''`): what it changes; the attribute `value`
-- [ ] `width` (`string | undefined`): what it changes; the attribute `width`
+- [x] `width` (`string | undefined`): what it changes; the attribute `width`
 
 ### `bx-number-input`: parts
 
-- [ ] part `field`: The form field around the label, hint, error, and input.
-- [ ] part `input`: The native input.
+- [x] part `field`: The form field around the label, hint, error, and input.
+- [x] part `input`: The native input.
 
 ### `bx-number-input`: what it listens for
 

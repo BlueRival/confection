@@ -21,12 +21,12 @@ in the commit.
 
 - [ ] `color` (`number`, default `1`): what it changes; the attribute `color`
 - [ ] `data` (`MiniBarInput[]`, default `[]`): what it changes
-- [ ] `decorative` (`boolean`, default `false`): what it changes; the attribute `decorative`
+- [x] `decorative` (`boolean`, default `false`): what it changes; the attribute `decorative`
 - [ ] `emphasizeLast` (`boolean`, default `false`): what it changes; the attribute `emphasize-last`
 - [ ] `format` (`string`, default `'number'`): what it changes; the attribute `format`
-- [ ] `label` (`string`, default `''`): what it changes; the attribute `label`
-- [ ] `skeletonActive` (`boolean`, default `false`): what it changes; the attribute `skeleton-active`, which the component writes back
-- [ ] `unit` (`string`, default `''`): what it changes; the attribute `unit`
+- [x] `label` (`string`, default `''`): what it changes; the attribute `label`
+- [x] `skeletonActive` (`boolean`, default `false`): what it changes; the attribute `skeleton-active`, which the component writes back
+- [x] `unit` (`string`, default `''`): what it changes; the attribute `unit`
 
 ### `bx-mini-bars`: methods
 
@@ -34,7 +34,7 @@ in the commit.
 
 ### `bx-mini-bars`: parts
 
-- [ ] part `svg`: The drawing.
+- [x] part `svg`: The drawing.
 
 ### `bx-mini-bars`: for every reader
 

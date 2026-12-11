@@ -18,5 +18,5 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] modifier `.bx-nested-container--inset`
-- [ ] the classes of its parts: `__canvas`, `__frame`, `__label`
+- [x] modifier `.bx-nested-container--inset`
+- [x] the classes of its parts: `__canvas`, `__frame`, `__label`

@@ -21,13 +21,13 @@ in the commit.
 
 - [ ] `data` (`ChartRow[]`, default `[]`): what it changes
 - [ ] `format` (`string`, default `'number'`): what it changes; the attribute `format`
-- [ ] `hideTable` (`boolean`, default `false`): what it changes; the attribute `hide-table`
-- [ ] `label` (`string`, default `''`): what it changes; the attribute `label`
+- [x] `hideTable` (`boolean`, default `false`): what it changes; the attribute `hide-table`
+- [x] `label` (`string`, default `''`): what it changes; the attribute `label`
 - [ ] `size` (`string`, default `'md'`): what it changes; the attribute `size`, which the component writes back
-- [ ] `skeletonActive` (`boolean`, default `false`): what it changes; the attribute `skeleton-active`, which the component writes back
-- [ ] `summary` (`string`, default `''`): what it changes; the attribute `summary`
-- [ ] `unit` (`string`, default `''`): what it changes; the attribute `unit`
-- [ ] `valueLabel` (`string`, default `'Value'`): what it changes; the attribute `value-label`
+- [x] `skeletonActive` (`boolean`, default `false`): what it changes; the attribute `skeleton-active`, which the component writes back
+- [x] `summary` (`string`, default `''`): what it changes; the attribute `summary`
+- [x] `unit` (`string`, default `''`): what it changes; the attribute `unit`
+- [x] `valueLabel` (`string`, default `'Value'`): what it changes; the attribute `value-label`
 
 ### `bx-choropleth-map`: events
 
@@ -39,10 +39,10 @@ in the commit.
 
 ### `bx-choropleth-map`: parts
 
-- [ ] part `figure`: The figure that holds the legend, the map, the summary, and the data table.
-- [ ] part `legend`: The color classes and their ranges.
-- [ ] part `plot`: The focusable map area.
-- [ ] part `table`: The data table disclosure.
+- [x] part `figure`: The figure that holds the legend, the map, the summary, and the data table.
+- [x] part `legend`: The color classes and their ranges.
+- [x] part `plot`: The focusable map area.
+- [x] part `table`: The data table disclosure.
 - [ ] part `tooltip`: The tooltip.
 
 ### `bx-choropleth-map`: for every reader
@@ -52,16 +52,16 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] modifier `.bx-choropleth-map__key--b1`
-- [ ] modifier `.bx-choropleth-map__key--b2`
-- [ ] modifier `.bx-choropleth-map__key--b3`
-- [ ] modifier `.bx-choropleth-map__key--b4`
-- [ ] modifier `.bx-choropleth-map__key--b5`
-- [ ] modifier `.bx-choropleth-map__key--b6`
-- [ ] modifier `.bx-choropleth-map__key--b7`
-- [ ] modifier `.bx-choropleth-map__key--b8`
-- [ ] modifier `.bx-choropleth-map__key--b9`
-- [ ] modifier `.bx-choropleth-map__key--empty`
+- [x] modifier `.bx-choropleth-map__key--b1`
+- [x] modifier `.bx-choropleth-map__key--b2`
+- [x] modifier `.bx-choropleth-map__key--b3`
+- [x] modifier `.bx-choropleth-map__key--b4`
+- [x] modifier `.bx-choropleth-map__key--b5`
+- [x] modifier `.bx-choropleth-map__key--b6`
+- [x] modifier `.bx-choropleth-map__key--b7`
+- [x] modifier `.bx-choropleth-map__key--b8`
+- [x] modifier `.bx-choropleth-map__key--b9`
+- [x] modifier `.bx-choropleth-map__key--empty`
 - [ ] modifier `.bx-choropleth-map__label--b1`
 - [ ] modifier `.bx-choropleth-map__label--b2`
 - [ ] modifier `.bx-choropleth-map__label--b3`

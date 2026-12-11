@@ -18,6 +18,6 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] modifier `.bx-corner-badge--attention`
-- [ ] modifier `.bx-corner-badge--new`
-- [ ] the classes of its parts: `__canvas`, `__plate`, `__text`
+- [x] modifier `.bx-corner-badge--attention`
+- [x] modifier `.bx-corner-badge--new`
+- [x] the classes of its parts: `__canvas`, `__plate`, `__text`

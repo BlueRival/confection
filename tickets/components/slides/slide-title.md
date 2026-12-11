@@ -18,7 +18,7 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] modifier `.bx-slide-title--preview`
-- [ ] modifier `.bx-slide-title--section-slide`
-- [ ] modifier `.bx-slide-title--title-slide`
-- [ ] the classes of its parts: `__body`, `__eyebrow`, `__heading`, `__subtitle`, `__title`
+- [x] modifier `.bx-slide-title--preview`
+- [x] modifier `.bx-slide-title--section-slide`
+- [x] modifier `.bx-slide-title--title-slide`
+- [x] the classes of its parts: `__body`, `__eyebrow`, `__heading`, `__subtitle`, `__title`

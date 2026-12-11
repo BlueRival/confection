@@ -18,5 +18,5 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] modifier `.bx-brand-band--thick`
-- [ ] modifier `.bx-brand-band--thin`
+- [x] modifier `.bx-brand-band--thick`
+- [x] modifier `.bx-brand-band--thin`

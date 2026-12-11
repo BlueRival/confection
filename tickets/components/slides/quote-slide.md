@@ -18,4 +18,4 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] the classes of its parts: `__attribution`, `__body`, `__quote`, `__statement`
+- [x] the classes of its parts: `__attribution`, `__body`, `__quote`, `__statement`

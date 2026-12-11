@@ -19,35 +19,35 @@ in the commit.
 
 ### `bx-incident-communication`: settings
 
-- [ ] `action` (`string`, default `''`): what it changes; the attribute `action`
+- [x] `action` (`string`, default `''`): what it changes; the attribute `action`
 - [ ] `affected` (`AffectedService[]`, default `[]`): what it changes
-- [ ] `eyebrow` (`string`, default `''`): what it changes; the attribute `eyebrow`
-- [ ] `heading` (`string`, default `''`): what it changes; the attribute `heading`
-- [ ] `headingLevel` (`number`, default `2`): what it changes; the attribute `heading-level`, which the component writes back
-- [ ] `nextUpdate` (`string`, default `''`): what it changes; the attribute `next-update`
-- [ ] `nextUpdateDatetime` (`string`, default `''`): what it changes; the attribute `next-update-datetime`
-- [ ] `stage` (`string`, default `''`): what it changes; the attribute `stage`, which the component writes back
+- [x] `eyebrow` (`string`, default `''`): what it changes; the attribute `eyebrow`
+- [x] `heading` (`string`, default `''`): what it changes; the attribute `heading`
+- [x] `headingLevel` (`number`, default `2`): what it changes; the attribute `heading-level`, which the component writes back
+- [x] `nextUpdate` (`string`, default `''`): what it changes; the attribute `next-update`
+- [x] `nextUpdateDatetime` (`string`, default `''`): what it changes; the attribute `next-update-datetime`
+- [x] `stage` (`string`, default `''`): what it changes; the attribute `stage`, which the component writes back
 - [ ] `updates` (`IncidentUpdate[]`, default `[]`): what it changes
 
 ### `bx-incident-communication`: slots
 
-- [ ] the default slot: Links in the side column, such as "View service status".
+- [x] the default slot: Links in the side column, such as "View service status".
 
 ### `bx-incident-communication`: parts
 
-- [ ] part `action`: The block that says what to do now.
-- [ ] part `affected`: The list of affected services.
-- [ ] part `base`: The entry.
-- [ ] part `eyebrow`: The line above the title.
-- [ ] part `header`: The row that holds the eyebrow, the title, and the stage pill.
-- [ ] part `links`: The region that holds the default slot.
-- [ ] part `main`: The main column.
-- [ ] part `next`: The line with the time of the next update.
-- [ ] part `side`: The side column.
-- [ ] part `status`: A status pill: the stage in the header, the stage of an update, or the status of a service.
-- [ ] part `title`: The heading element.
-- [ ] part `update`: One update.
-- [ ] part `updates`: The ordered list of updates, newest first.
+- [x] part `action`: The block that says what to do now.
+- [x] part `affected`: The list of affected services.
+- [x] part `base`: The entry.
+- [x] part `eyebrow`: The line above the title.
+- [x] part `header`: The row that holds the eyebrow, the title, and the stage pill.
+- [x] part `links`: The region that holds the default slot.
+- [x] part `main`: The main column.
+- [x] part `next`: The line with the time of the next update.
+- [x] part `side`: The side column.
+- [x] part `status`: A status pill: the stage in the header, the stage of an update, or the status of a service.
+- [x] part `title`: The heading element.
+- [x] part `update`: One update.
+- [x] part `updates`: The ordered list of updates, newest first.
 
 ### `bx-incident-communication`: for every reader
 
@@ -56,8 +56,8 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] modifier `.bx-incident-communication__update--current`
-- [ ] modifier `.bx-incident-communication__update--error`
-- [ ] modifier `.bx-incident-communication__update--success`
-- [ ] modifier `.bx-incident-communication__update--warning`
-- [ ] the classes of its parts: `__action`, `__action-text`, `__action-title`, `__affected`, `__header`, `__heading`, `__label`, `__layout`, `__main`, `__next`, `__service`, `__side`, `__text`, `__time`, `__title`, `__update`, `__update--current`, `__update--error`, `__update--success`, `__update--warning`, `__update-head`, `__updates`
+- [x] modifier `.bx-incident-communication__update--current`
+- [x] modifier `.bx-incident-communication__update--error`
+- [x] modifier `.bx-incident-communication__update--success`
+- [x] modifier `.bx-incident-communication__update--warning`
+- [x] the classes of its parts: `__action`, `__action-text`, `__action-title`, `__affected`, `__header`, `__heading`, `__label`, `__layout`, `__main`, `__next`, `__service`, `__side`, `__text`, `__time`, `__title`, `__update`, `__update--current`, `__update--error`, `__update--success`, `__update--warning`, `__update-head`, `__updates`

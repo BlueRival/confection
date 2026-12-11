@@ -18,5 +18,5 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] modifier `.bx-layer-stack-slide__layer--focus`
-- [ ] the classes of its parts: `__description`, `__layer`, `__layer--focus`, `__name`, `__owner`, `__stack`, `__tag`
+- [x] modifier `.bx-layer-stack-slide__layer--focus`
+- [x] the classes of its parts: `__description`, `__layer`, `__layer--focus`, `__name`, `__owner`, `__stack`, `__tag`

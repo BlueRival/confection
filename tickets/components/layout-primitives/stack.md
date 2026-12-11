@@ -19,5 +19,5 @@ in the commit.
 ### Stylesheet
 
 - [ ] modifier `.bx-stack--loose`
-- [ ] modifier `.bx-stack--section`
-- [ ] modifier `.bx-stack--tight`
+- [x] modifier `.bx-stack--section`
+- [x] modifier `.bx-stack--tight`

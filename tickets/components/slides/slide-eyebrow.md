@@ -18,6 +18,6 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] modifier `.bx-slide-eyebrow--on-brand`
-- [ ] modifier `.bx-slide-eyebrow--ruled`
-- [ ] the classes of its parts: `__index`, `__label`
+- [x] modifier `.bx-slide-eyebrow--on-brand`
+- [x] modifier `.bx-slide-eyebrow--ruled`
+- [x] the classes of its parts: `__index`, `__label`

@@ -18,11 +18,11 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] modifier `.bx-skeleton-shape--bar`
-- [ ] modifier `.bx-skeleton-shape--block`
-- [ ] modifier `.bx-skeleton-shape--circle`
-- [ ] modifier `.bx-skeleton-shape--medium`
-- [ ] modifier `.bx-skeleton-shape--panel`
-- [ ] modifier `.bx-skeleton-shape--short`
-- [ ] modifier `.bx-skeleton-shape--title`
-- [ ] modifier `.bx-skeleton-shape--value`
+- [x] modifier `.bx-skeleton-shape--bar`
+- [x] modifier `.bx-skeleton-shape--block`
+- [x] modifier `.bx-skeleton-shape--circle`
+- [x] modifier `.bx-skeleton-shape--medium`
+- [x] modifier `.bx-skeleton-shape--panel`
+- [x] modifier `.bx-skeleton-shape--short`
+- [x] modifier `.bx-skeleton-shape--title`
+- [x] modifier `.bx-skeleton-shape--value`

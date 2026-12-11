@@ -18,9 +18,9 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] modifier `.bx-service-node--highlighted`
+- [x] modifier `.bx-service-node--highlighted`
 - [ ] modifier `.bx-service-node__status--error`
 - [ ] modifier `.bx-service-node__status--info`
-- [ ] modifier `.bx-service-node__status--success`
-- [ ] modifier `.bx-service-node__status--warning`
+- [x] modifier `.bx-service-node__status--success`
+- [x] modifier `.bx-service-node__status--warning`
 - [ ] the classes of its parts: `__canvas`, `__detail`, `__label`, `__shape`, `__status--error`, `__status--info`, `__status--success`, `__status--warning`, `__status-icon`, `__status-text`

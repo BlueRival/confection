@@ -18,8 +18,8 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] modifier `.bx-findings-summary__chart-fill--critical`
-- [ ] modifier `.bx-findings-summary__chart-fill--high`
-- [ ] modifier `.bx-findings-summary__chart-fill--low`
-- [ ] modifier `.bx-findings-summary__chart-fill--medium`
-- [ ] the classes of its parts: `__chart`, `__chart-bar`, `__chart-fill`, `__chart-fill--critical`, `__chart-fill--high`, `__chart-fill--low`, `__chart-fill--medium`, `__chart-item`, `__chart-label`, `__chart-value`, `__note`, `__overdue`, `__scope`, `__severity-table`, `__top-findings`, `__total`
+- [x] modifier `.bx-findings-summary__chart-fill--critical`
+- [x] modifier `.bx-findings-summary__chart-fill--high`
+- [x] modifier `.bx-findings-summary__chart-fill--low`
+- [x] modifier `.bx-findings-summary__chart-fill--medium`
+- [x] the classes of its parts: `__chart`, `__chart-bar`, `__chart-fill`, `__chart-fill--critical`, `__chart-fill--high`, `__chart-fill--low`, `__chart-fill--medium`, `__chart-item`, `__chart-label`, `__chart-value`, `__note`, `__overdue`, `__scope`, `__severity-table`, `__top-findings`, `__total`

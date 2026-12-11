@@ -19,12 +19,12 @@ in the commit.
 
 ### `bx-video-embed`: settings
 
-- [ ] `description` (`string`, default `''`): what it changes; the attribute `description`
-- [ ] `duration` (`string`, default `''`): what it changes; the attribute `duration`
-- [ ] `heading` (`string`, default `''`): what it changes; the attribute `heading`
-- [ ] `headingLevel` (`number`, default `3`): what it changes; the attribute `heading-level`, which the component writes back
-- [ ] `transcript` (`string`, default `''`): what it changes; the attribute `transcript`
-- [ ] `transcriptHref` (`string`, default `'#'`): what it changes; the attribute `transcript-href`
+- [x] `description` (`string`, default `''`): what it changes; the attribute `description`
+- [x] `duration` (`string`, default `''`): what it changes; the attribute `duration`
+- [x] `heading` (`string`, default `''`): what it changes; the attribute `heading`
+- [x] `headingLevel` (`number`, default `3`): what it changes; the attribute `heading-level`, which the component writes back
+- [x] `transcript` (`string`, default `''`): what it changes; the attribute `transcript`
+- [x] `transcriptHref` (`string`, default `'#'`): what it changes; the attribute `transcript-href`
 
 ### `bx-video-embed`: slots
 
@@ -32,15 +32,15 @@ in the commit.
 
 ### `bx-video-embed`: parts
 
-- [ ] part `base`: The figure.
-- [ ] part `caption`: The region that holds the title, the description, and the transcript link.
-- [ ] part `description`: The description.
-- [ ] part `duration`: The length of the video.
-- [ ] part `frame`: The 16 by 9 area.
-- [ ] part `play`: The play mark.
-- [ ] part `poster`: The region shown when no player is supplied.
-- [ ] part `title`: The heading element.
-- [ ] part `transcript`: The transcript link.
+- [x] part `base`: The figure.
+- [x] part `caption`: The region that holds the title, the description, and the transcript link.
+- [x] part `description`: The description.
+- [x] part `duration`: The length of the video.
+- [x] part `frame`: The 16 by 9 area.
+- [x] part `play`: The play mark.
+- [x] part `poster`: The region shown when no player is supplied.
+- [x] part `title`: The heading element.
+- [x] part `transcript`: The transcript link.
 
 ### `bx-video-embed`: for every reader
 

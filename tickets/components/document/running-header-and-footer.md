@@ -18,5 +18,5 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] modifier `.bx-running-header-and-footer--preview`
-- [ ] the classes of its parts: `__body`, `__end`, `__footer`, `__header`, `__start`
+- [x] modifier `.bx-running-header-and-footer--preview`
+- [x] the classes of its parts: `__body`, `__end`, `__footer`, `__header`, `__start`

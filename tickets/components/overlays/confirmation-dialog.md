@@ -19,12 +19,12 @@ in the commit.
 
 ### `bx-confirmation-dialog`: settings
 
-- [ ] `cancelLabel` (`string`, default `'Cancel'`): what it changes; the attribute `cancel-label`
-- [ ] `confirmLabel` (`string`, default `'Confirm'`): what it changes; the attribute `confirm-label`
+- [x] `cancelLabel` (`string`, default `'Cancel'`): what it changes; the attribute `cancel-label`
+- [x] `confirmLabel` (`string`, default `'Confirm'`): what it changes; the attribute `confirm-label`
 - [ ] `heading` (`string`, default `''`): what it changes; the attribute `heading`
-- [ ] `message` (`string`, default `''`): what it changes; the attribute `message`
-- [ ] `open` (`boolean`, default `false`): what it changes; the attribute `open`, which the component writes back
-- [ ] `requireText` (`string`, default `''`): what it changes; the attribute `require-text`
+- [x] `message` (`string`, default `''`): what it changes; the attribute `message`
+- [x] `open` (`boolean`, default `false`): what it changes; the attribute `open`, which the component writes back
+- [x] `requireText` (`string`, default `''`): what it changes; the attribute `require-text`
 - [ ] `variant` (`string`, default `'default'`): what it changes; the attribute `variant`, which the component writes back
 
 ### `bx-confirmation-dialog`: events
@@ -42,7 +42,7 @@ in the commit.
 - [ ] part `cancel-button`: The cancel button.
 - [ ] part `confirm-button`: The confirm button.
 - [ ] part `confirm-text`: The field for the required text.
-- [ ] part `dialog`: The modal dialog.
+- [x] part `dialog`: The modal dialog.
 - [ ] part `message`: The message text.
 
 ### `bx-confirmation-dialog`: for every reader

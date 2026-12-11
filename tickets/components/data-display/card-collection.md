@@ -21,11 +21,11 @@ in the commit.
 
 - [ ] `cards` (`CollectionCard[]`, default `[]`): what it changes
 - [ ] `emptyMessage` (`string`, default `'Nothing to show.'`): what it changes; the attribute `empty-message`
-- [ ] `label` (`string`, default `''`): what it changes; the attribute `label`
-- [ ] `noun` (`string`, default `'items'`): what it changes; the attribute `noun`
+- [x] `label` (`string`, default `''`): what it changes; the attribute `label`
+- [x] `noun` (`string`, default `'items'`): what it changes; the attribute `noun`
 - [ ] `nounSingular` (`string`, default `''`): what it changes; the attribute `noun-singular`
-- [ ] `serverSide` (`boolean`, default `false`): what it changes; the attribute `server-side`, which the component writes back
-- [ ] `sort` (`string`, default `''`): what it changes; the attribute `sort`, which the component writes back
+- [x] `serverSide` (`boolean`, default `false`): what it changes; the attribute `server-side`, which the component writes back
+- [x] `sort` (`string`, default `''`): what it changes; the attribute `sort`, which the component writes back
 - [ ] `sortOptions` (`SortOption[]`, default `[]`): what it changes
 
 ### `bx-card-collection`: events
@@ -34,13 +34,13 @@ in the commit.
 
 ### `bx-card-collection`: parts
 
-- [ ] part `card`: One card.
-- [ ] part `count`: The count of cards.
-- [ ] part `empty`: The message shown when there are no cards.
-- [ ] part `header`: The row with the count and the sort control.
-- [ ] part `link`: The title link of a card.
-- [ ] part `list`: The list of cards.
-- [ ] part `sort`: The sort select.
+- [x] part `card`: One card.
+- [x] part `count`: The count of cards.
+- [x] part `empty`: The message shown when there are no cards.
+- [x] part `header`: The row with the count and the sort control.
+- [x] part `link`: The title link of a card.
+- [x] part `list`: The list of cards.
+- [x] part `sort`: The sort select.
 
 ### `bx-card-collection`: for every reader
 
@@ -49,4 +49,4 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] the classes of its parts: `__card`, `__count`, `__empty`, `__header`, `__item`, `__link`, `__list`, `__sort`, `__sort-field`, `__sort-label`
+- [x] the classes of its parts: `__card`, `__count`, `__empty`, `__header`, `__item`, `__link`, `__list`, `__sort`, `__sort-field`, `__sort-label`

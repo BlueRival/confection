@@ -19,17 +19,17 @@ in the commit.
 
 ### `bx-icon-button`: settings
 
-- [ ] `disabled` (`boolean`, default `false`): what it changes; the attribute `disabled`, which the component writes back
-- [ ] `href` (`string | undefined`): what it changes; the attribute `href`
-- [ ] `icon` (`IconName`, default `'info'`): what it changes; the attribute `icon`
-- [ ] `label` (`string`, default `''`): what it changes; the attribute `label`
-- [ ] `noTooltip` (`boolean`, default `false`): what it changes; the attribute `no-tooltip`, which the component writes back
+- [x] `disabled` (`boolean`, default `false`): what it changes; the attribute `disabled`, which the component writes back
+- [x] `href` (`string | undefined`): what it changes; the attribute `href`
+- [x] `icon` (`IconName`, default `'info'`): what it changes; the attribute `icon`
+- [x] `label` (`string`, default `''`): what it changes; the attribute `label`
+- [x] `noTooltip` (`boolean`, default `false`): what it changes; the attribute `no-tooltip`, which the component writes back
 - [ ] `pressed` (`boolean`, default `false`): what it changes; the attribute `pressed`, which the component writes back
-- [ ] `size` (`string`, default `'md'`): what it changes; the attribute `size`, which the component writes back
+- [x] `size` (`string`, default `'md'`): what it changes; the attribute `size`, which the component writes back
 - [ ] `target` (`string | undefined`): what it changes; the attribute `target`
-- [ ] `toggle` (`boolean`, default `false`): what it changes; the attribute `toggle`, which the component writes back
-- [ ] `tooltipPlacement` (`string`, default `'bottom'`): what it changes; the attribute `tooltip-placement`
-- [ ] `variant` (`string`, default `'secondary'`): what it changes; the attribute `variant`, which the component writes back
+- [x] `toggle` (`boolean`, default `false`): what it changes; the attribute `toggle`, which the component writes back
+- [x] `tooltipPlacement` (`string`, default `'bottom'`): what it changes; the attribute `tooltip-placement`
+- [x] `variant` (`string`, default `'secondary'`): what it changes; the attribute `variant`, which the component writes back
 
 ### `bx-icon-button`: events
 

@@ -18,4 +18,4 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] modifier `.bx-slide-number--on-brand`
+- [x] modifier `.bx-slide-number--on-brand`

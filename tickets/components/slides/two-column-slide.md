@@ -18,5 +18,5 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] modifier `.bx-two-column-slide__list--numbered`
-- [ ] the classes of its parts: `__column`, `__columns`, `__figure`, `__heading`, `__item`, `__list`, `__list--numbered`
+- [x] modifier `.bx-two-column-slide__list--numbered`
+- [x] the classes of its parts: `__column`, `__columns`, `__figure`, `__heading`, `__item`, `__list`, `__list--numbered`

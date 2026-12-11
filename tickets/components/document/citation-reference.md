@@ -18,5 +18,5 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] modifier `.bx-citation-reference__marker--raised`
-- [ ] the classes of its parts: `__backlink`, `__detail`, `__entry`, `__heading`, `__list`, `__marker`, `__marker--raised`, `__title`, `__url`
+- [x] modifier `.bx-citation-reference__marker--raised`
+- [x] the classes of its parts: `__backlink`, `__detail`, `__entry`, `__heading`, `__list`, `__marker`, `__marker--raised`, `__title`, `__url`

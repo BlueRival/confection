@@ -19,10 +19,10 @@ in the commit.
 
 ### `bx-task-list`: settings
 
-- [ ] `headingLevel` (`number`, default `2`): what it changes; the attribute `heading-level`, which the component writes back
+- [x] `headingLevel` (`number`, default `2`): what it changes; the attribute `heading-level`, which the component writes back
 - [ ] `sections` (`TaskSection[]`, default `[]`): what it changes
 - [ ] `submitHeading` (`string`, default `''`): what it changes; the attribute `submit-heading`
-- [ ] `submitLabel` (`string`, default `''`): what it changes; the attribute `submit-label`
+- [x] `submitLabel` (`string`, default `''`): what it changes; the attribute `submit-label`
 
 ### `bx-task-list`: events
 
@@ -35,21 +35,21 @@ in the commit.
 
 ### `bx-task-list`: parts
 
-- [ ] part `base`: The task list.
-- [ ] part `heading`: The numbered heading of a section.
-- [ ] part `hint`: The hint under the name of a task.
-- [ ] part `items`: The list of tasks of a section.
-- [ ] part `link`: The link of a task.
-- [ ] part `name`: The name of a task.
-- [ ] part `number`: The number of a section.
-- [ ] part `progress`: The sentence with the counts. It is a polite live region.
-- [ ] part `section`: A group of tasks.
-- [ ] part `status`: The status of a task.
-- [ ] part `submit`: The final section.
-- [ ] part `submit-button`: The submit button.
-- [ ] part `submit-heading`: The heading of the final section.
-- [ ] part `submit-text`: The text that says when the button is available.
-- [ ] part `task`: One task row.
+- [x] part `base`: The task list.
+- [x] part `heading`: The numbered heading of a section.
+- [x] part `hint`: The hint under the name of a task.
+- [x] part `items`: The list of tasks of a section.
+- [x] part `link`: The link of a task.
+- [x] part `name`: The name of a task.
+- [x] part `number`: The number of a section.
+- [x] part `progress`: The sentence with the counts. It is a polite live region.
+- [x] part `section`: A group of tasks.
+- [x] part `status`: The status of a task.
+- [x] part `submit`: The final section.
+- [x] part `submit-button`: The submit button.
+- [x] part `submit-heading`: The heading of the final section.
+- [x] part `submit-text`: The text that says when the button is available.
+- [x] part `task`: One task row.
 
 ### `bx-task-list`: for every reader
 
@@ -58,5 +58,5 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] modifier `.bx-task-list__name--blocked`
+- [x] modifier `.bx-task-list__name--blocked`
 - [ ] the classes of its parts: `__body`, `__heading`, `__hint`, `__items`, `__link`, `__name`, `__name--blocked`, `__number`, `__page`, `__progress`, `__section`, `__status`, `__submit`, `__submit-text`, `__task`, `__task-page`

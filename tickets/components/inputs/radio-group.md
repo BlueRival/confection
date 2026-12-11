@@ -19,28 +19,28 @@ in the commit.
 
 ### `bx-radio-group`: settings
 
-- [ ] `disabled` (`boolean`, default `false`): what it changes; the attribute `disabled`, which the component writes back
-- [ ] `error` (`string`, default `''`): what it changes; the attribute `error`, which the component writes back
-- [ ] `hideLabel` (`boolean`, default `false`): what it changes; the attribute `hide-label`
-- [ ] `hint` (`string`, default `''`): what it changes; the attribute `hint`
-- [ ] `inline` (`boolean`, default `false`): what it changes; the attribute `inline`, which the component writes back
-- [ ] `label` (`string`, default `''`): what it changes; the attribute `label`
+- [x] `disabled` (`boolean`, default `false`): what it changes; the attribute `disabled`, which the component writes back
+- [x] `error` (`string`, default `''`): what it changes; the attribute `error`, which the component writes back
+- [x] `hideLabel` (`boolean`, default `false`): what it changes; the attribute `hide-label`
+- [x] `hint` (`string`, default `''`): what it changes; the attribute `hint`
+- [x] `inline` (`boolean`, default `false`): what it changes; the attribute `inline`, which the component writes back
+- [x] `label` (`string`, default `''`): what it changes; the attribute `label`
 - [ ] `name` (`string`, default `''`): what it changes; the attribute `name`, which the component writes back
 - [ ] `optional` (`boolean`, default `false`): what it changes; the attribute `optional`, which the component writes back
 - [ ] `options` (`RadioOption[]`, default `[]`): what it changes
-- [ ] `required` (`boolean`, default `false`): what it changes; the attribute `required`, which the component writes back
+- [x] `required` (`boolean`, default `false`): what it changes; the attribute `required`, which the component writes back
 - [ ] `value` (`string`, default `''`): what it changes; the attribute `value`
 
 ### `bx-radio-group`: parts
 
-- [ ] part `circle`: A drawn circle.
-- [ ] part `group`: The fieldset.
-- [ ] part `hint`: An option hint.
-- [ ] part `input`: A native radio button.
-- [ ] part `label`: An option label.
+- [x] part `circle`: A drawn circle.
+- [x] part `group`: The fieldset.
+- [x] part `hint`: An option hint.
+- [x] part `input`: A native radio button.
+- [x] part `label`: An option label.
 - [ ] part `legend`: The legend, from the `label` property.
-- [ ] part `option`: One option row.
-- [ ] part `options`: The list of options.
+- [x] part `option`: One option row.
+- [x] part `options`: The list of options.
 
 ### `bx-radio-group`: for every reader
 
@@ -49,6 +49,6 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] modifier `.bx-radio-group--error`
-- [ ] modifier `.bx-radio-group__options--inline`
-- [ ] the classes of its parts: `__body`, `__circle`, `__hint`, `__input`, `__label`, `__option`, `__options`, `__options--inline`
+- [x] modifier `.bx-radio-group--error`
+- [x] modifier `.bx-radio-group__options--inline`
+- [x] the classes of its parts: `__body`, `__circle`, `__hint`, `__input`, `__label`, `__option`, `__options`, `__options--inline`

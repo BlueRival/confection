@@ -20,7 +20,7 @@ in the commit.
 ### `bx-error-summary`: settings
 
 - [ ] `errors` (`{ href: string; message: string; }[]`, default `[]`): what it changes
-- [ ] `heading` (`string`, default `'There is a problem'`): what it changes; the attribute `heading`
+- [x] `heading` (`string`, default `'There is a problem'`): what it changes; the attribute `heading`
 
 ### `bx-error-summary`: events
 
@@ -32,10 +32,10 @@ in the commit.
 
 ### `bx-error-summary`: parts
 
-- [ ] part `heading`: The heading.
-- [ ] part `link`: One error link.
-- [ ] part `list`: The list of errors.
-- [ ] part `summary`: The box. It has the alert role and takes focus.
+- [x] part `heading`: The heading.
+- [x] part `link`: One error link.
+- [x] part `list`: The list of errors.
+- [x] part `summary`: The box. It has the alert role and takes focus.
 
 ### `bx-error-summary`: for every reader
 
@@ -44,4 +44,4 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] the classes of its parts: `__header`, `__heading`, `__icon`, `__link`, `__list`
+- [x] the classes of its parts: `__header`, `__heading`, `__icon`, `__link`, `__list`

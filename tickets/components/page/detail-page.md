@@ -19,35 +19,35 @@ in the commit.
 
 ### `bx-detail-page`: settings
 
-- [ ] `eyebrow` (`string`, default `''`): what it changes; the attribute `eyebrow`
-- [ ] `heading` (`string`, default `''`): what it changes; the attribute `heading`
-- [ ] `headingLevel` (`number`, default `1`): what it changes; the attribute `heading-level`, which the component writes back
-- [ ] `status` (`string`, default `''`): what it changes; the attribute `status`
-- [ ] `statusVariant` (`string`, default `'neutral'`): what it changes; the attribute `status-variant`
+- [x] `eyebrow` (`string`, default `''`): what it changes; the attribute `eyebrow`
+- [x] `heading` (`string`, default `''`): what it changes; the attribute `heading`
+- [x] `headingLevel` (`number`, default `1`): what it changes; the attribute `heading-level`, which the component writes back
+- [x] `status` (`string`, default `''`): what it changes; the attribute `status`
+- [x] `statusVariant` (`string`, default `'neutral'`): what it changes; the attribute `status-variant`
 - [ ] `tab` (`number`, default `0`): what it changes; the attribute `tab`, which the component writes back
 
 ### `bx-detail-page`: slots
 
-- [ ] the default slot: The sections of the record: a `bx-tabs` with 1 `bx-tabs-panel` for each tab. Each panel holds `bx-detail-panel` tags.
-- [ ] slot `actions`: The actions on the record: 1 primary action, then a `bx-dropdown-menu` for the rest.
-- [ ] slot `breadcrumb`: The path to the record, a `bx-breadcrumb`.
-- [ ] slot `message`: The result of an action, a `bx-alert-banner` that says it in 1 sentence.
-- [ ] slot `summary`: The key facts under the header, a `bx-key-value-list` with `variant="inline"`.
+- [x] the default slot: The sections of the record: a `bx-tabs` with 1 `bx-tabs-panel` for each tab. Each panel holds `bx-detail-panel` tags.
+- [x] slot `actions`: The actions on the record: 1 primary action, then a `bx-dropdown-menu` for the rest.
+- [x] slot `breadcrumb`: The path to the record, a `bx-breadcrumb`.
+- [x] slot `message`: The result of an action, a `bx-alert-banner` that says it in 1 sentence.
+- [x] slot `summary`: The key facts under the header, a `bx-key-value-list` with `variant="inline"`.
 
 ### `bx-detail-page`: parts
 
-- [ ] part `actions`: The region of the actions.
-- [ ] part `base`: The page.
-- [ ] part `breadcrumb`: The region of the breadcrumb.
-- [ ] part `content`: The region of the tabs.
-- [ ] part `eyebrow`: The line above the title.
-- [ ] part `header`: The header.
-- [ ] part `message`: The region of the message.
-- [ ] part `status`: The status of the record, a status pill.
-- [ ] part `summary`: The region of the key facts.
-- [ ] part `title`: The title, a heading.
-- [ ] part `title-row`: The row of the title and the status.
-- [ ] part `titles`: The group of the eyebrow and the title row.
+- [x] part `actions`: The region of the actions.
+- [x] part `base`: The page.
+- [x] part `breadcrumb`: The region of the breadcrumb.
+- [x] part `content`: The region of the tabs.
+- [x] part `eyebrow`: The line above the title.
+- [x] part `header`: The header.
+- [x] part `message`: The region of the message.
+- [x] part `status`: The status of the record, a status pill.
+- [x] part `summary`: The region of the key facts.
+- [x] part `title`: The title, a heading.
+- [x] part `title-row`: The row of the title and the status.
+- [x] part `titles`: The group of the eyebrow and the title row.
 
 ### `bx-detail-page`: for every reader
 

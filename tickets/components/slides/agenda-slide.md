@@ -18,5 +18,5 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] modifier `.bx-agenda-slide__layout--panel`
-- [ ] the classes of its parts: `__layout`, `__layout--panel`, `__panel`, `__panel-heading`, `__panel-text`, `__rows`
+- [x] modifier `.bx-agenda-slide__layout--panel`
+- [x] the classes of its parts: `__layout`, `__layout--panel`, `__panel`, `__panel-heading`, `__panel-text`, `__rows`

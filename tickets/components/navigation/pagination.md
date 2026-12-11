@@ -20,15 +20,15 @@ in the commit.
 ### `bx-pagination`: settings
 
 - [ ] `current` (`number`, default `1`): what it changes; the attribute `current`
-- [ ] `hrefTemplate` (`string | undefined`): what it changes; the attribute `href-template`
-- [ ] `label` (`string`, default `'Pagination'`): what it changes; the attribute `label`
+- [x] `hrefTemplate` (`string | undefined`): what it changes; the attribute `href-template`
+- [x] `label` (`string`, default `'Pagination'`): what it changes; the attribute `label`
 - [ ] `noun` (`string`, default `'results'`): what it changes; the attribute `noun`
-- [ ] `page` (`number`, default `1`): what it changes; the attribute `page`, which the component writes back
+- [x] `page` (`number`, default `1`): what it changes; the attribute `page`, which the component writes back
 - [ ] `pageSize` (`number | undefined`): what it changes; the attribute `page-size`
 - [ ] `pageSizeOptions` (`number[] | string | undefined`): what it changes; the attribute `page-size-options`
 - [ ] `pages` (`number`, default `1`): what it changes; the attribute `pages`
 - [ ] `totalItems` (`number | undefined`): what it changes; the attribute `total-items`
-- [ ] `totalPages` (`number | undefined`): what it changes; the attribute `total-pages`
+- [x] `totalPages` (`number | undefined`): what it changes; the attribute `total-pages`
 
 ### `bx-pagination`: events
 
@@ -37,15 +37,15 @@ in the commit.
 
 ### `bx-pagination`: parts
 
-- [ ] part `current`: The current page control.
-- [ ] part `ellipsis`: The "..." where pages are left out.
-- [ ] part `nav`: The navigation landmark.
-- [ ] part `next`: The next page control.
-- [ ] part `page`: A page number control.
-- [ ] part `page-size`: The page size select.
-- [ ] part `previous`: The previous page control.
-- [ ] part `status`: The "Page 3 of 12" text of the narrow range.
-- [ ] part `summary`: The "Showing 21 to 40 of 236 results" text.
+- [x] part `current`: The current page control.
+- [x] part `ellipsis`: The "..." where pages are left out.
+- [x] part `nav`: The navigation landmark.
+- [x] part `next`: The next page control.
+- [x] part `page`: A page number control.
+- [x] part `page-size`: The page size select.
+- [x] part `previous`: The previous page control.
+- [x] part `status`: The "Page 3 of 12" text of the narrow range.
+- [x] part `summary`: The "Showing 21 to 40 of 236 results" text.
 
 ### `bx-pagination`: for every reader
 
@@ -54,8 +54,8 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] modifier `.bx-pagination__item--ellipsis`
-- [ ] modifier `.bx-pagination__item--page`
-- [ ] modifier `.bx-pagination__item--status`
-- [ ] the classes of its parts: `__bar`, `__control`, `__ellipsis`, `__icon`, `__info`, `__item`, `__item--ellipsis`, `__item--page`, `__item--status`, `__list`, `__nav`, `__page`, `__page-size`, `__page-size-label`, `__select`, `__select-wrapper`, `__summary`
+- [x] modifier `.bx-pagination__item--ellipsis`
+- [x] modifier `.bx-pagination__item--page`
+- [x] modifier `.bx-pagination__item--status`
+- [x] the classes of its parts: `__bar`, `__control`, `__ellipsis`, `__icon`, `__info`, `__item`, `__item--ellipsis`, `__item--page`, `__item--status`, `__list`, `__nav`, `__page`, `__page-size`, `__page-size-label`, `__select`, `__select-wrapper`, `__summary`
 - [ ] the states it styles by attribute: `aria-current`, `aria-disabled`

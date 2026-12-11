@@ -19,14 +19,14 @@ in the commit.
 
 ### `bx-back-link`: settings
 
-- [ ] `href` (`string`, default `'#'`): what it changes; the attribute `href`
-- [ ] `parent` (`string`, default `''`): what it changes; the attribute `parent`
+- [x] `href` (`string`, default `'#'`): what it changes; the attribute `href`
+- [x] `parent` (`string`, default `''`): what it changes; the attribute `parent`
 
 ### `bx-back-link`: parts
 
-- [ ] part `base`: The link.
-- [ ] part `icon`: The arrow before the text.
-- [ ] part `text`: The text, "Back to" and the name of the parent page.
+- [x] part `base`: The link.
+- [x] part `icon`: The arrow before the text.
+- [x] part `text`: The text, "Back to" and the name of the parent page.
 
 ### `bx-back-link`: for every reader
 
@@ -35,4 +35,4 @@ in the commit.
 
 ### Stylesheet
 
-- [ ] the classes of its parts: `__icon`, `__text`
+- [x] the classes of its parts: `__icon`, `__text`
