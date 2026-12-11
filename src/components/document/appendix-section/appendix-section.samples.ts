@@ -17,7 +17,7 @@ export const samples: readonly Sample[] = [
       <tr class="bx-table__row"><th scope="row" class="bx-table__cell bx-table__cell--row-header">transit-intake-prod</th><td class="bx-table__cell">Transit agency</td><td class="bx-table__cell bx-numeric-cell">35,900</td><td class="bx-table__cell bx-numeric-cell">37,600</td><td class="bx-table__cell bx-numeric-cell">up 4.7 percent</td></tr>
       <tr class="bx-table__row"><th scope="row" class="bx-table__cell bx-table__cell--row-header">water-meters-prod</th><td class="bx-table__cell">Water utility</td><td class="bx-table__cell bx-numeric-cell">29,700</td><td class="bx-table__cell bx-numeric-cell">36,100</td><td class="bx-table__cell bx-numeric-cell">up 21.5 percent</td></tr>
     </tbody>
-    <tfoot class="bx-table__foot"><tr class="bx-table__row"><th scope="row" class="bx-table__cell bx-table__cell--row-header">Total, 8 projects</th><td class="bx-table__cell"></td><td class="bx-table__cell bx-numeric-cell">524,300</td><td class="bx-table__cell bx-numeric-cell">572,600</td><td class="bx-table__cell bx-numeric-cell">up 9.2 percent</td></tr></tfoot>
+    <tfoot class="bx-table__foot"><tr class="bx-table__row"><th scope="row" class="bx-table__cell bx-table__cell--row-header">Total, 8 projects</th><td class="bx-table__cell"></td><td class="bx-table__cell bx-numeric-cell">525,000</td><td class="bx-table__cell bx-numeric-cell">572,600</td><td class="bx-table__cell bx-numeric-cell">up 9.1 percent</td></tr></tfoot>
   </table>
 </div></div><p class="bx-appendix-section__notes">Sorted by Q3 2026 cost, highest first.</p><p class="bx-appendix-section__source">Source: Billing export, dataset billing_export, read 2026-10-02.</p></section>`,
   },

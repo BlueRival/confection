@@ -16,7 +16,7 @@ export const samples: readonly Sample[] = [
   {
     name: 'Stored data that only grows, large',
     tag: 'bx-area-chart',
-    settings: { label: 'Records data lake size, October 2026', format: 'number', unit: 'TB', size: 'lg', series: [{ key: 'tb', label: 'Stored data', slot: 2 }], data: STORED, summary: 'The records data lake grew from 412 TB to 505 TB in October 2026.' },
+    settings: { label: 'Records data lake size, October 2026', format: 'number', unit: 'TB', size: 'lg', series: [{ key: 'tb', label: 'Stored data', slot: 2 }], data: STORED, summary: 'The records data lake grew from 412 TB to 507 TB in October 2026.' },
     html: '',
   },
   {
