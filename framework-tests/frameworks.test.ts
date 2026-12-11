@@ -26,6 +26,9 @@ const ANGULAR_PACKAGES = path.join(ROOT, 'wrappers', 'angular', 'node_modules');
 // The window and the colors are the library's own, so one page does them.
 const ALONE: Target = 'plain';
 
+// The dark theme changes colors only, so one page shows it: the plain page, with the system of the reader asking for dark.
+let dark: PageReport;
+
 let sheet: Sheet;
 const reports = new Map<Target, PageReport>();
 const reportOf = (target: Target): PageReport => {
@@ -42,9 +45,16 @@ beforeAll(async () => {
   const browser = await chromium.launch({ headless: !show.watched, slowMo: show.pause });
   try {
     const samples = sheet.samples.map((sample) => ({ settings: sample.settings, inner: sample.inner }));
-    const load = (target: Target): Promise<PageReport> => loadPage(browser, { page: path.join(PAGES, target), dist: DIST, samples, watched: show.watched, alone: target === ALONE });
-    if (show.watched) for (const target of TARGETS) reports.set(target, await load(target));
-    else (await Promise.all(TARGETS.map(load))).forEach((report, index) => reports.set(given(TARGETS[index]), report));
+    const load = (target: Target, scheme: 'light' | 'dark' = 'light'): Promise<PageReport> =>
+      loadPage(browser, { page: path.join(PAGES, target), dist: DIST, samples, watched: show.watched, alone: target === ALONE, scheme });
+    if (show.watched) {
+      for (const target of TARGETS) reports.set(target, await load(target));
+      dark = await load(ALONE, 'dark');
+    } else {
+      const [light, darkPage] = await Promise.all([Promise.all(TARGETS.map((target) => load(target))), load(ALONE, 'dark')]);
+      light.forEach((report, index) => reports.set(given(TARGETS[index]), report));
+      dark = darkPage;
+    }
   } finally {
     await browser.close();
     removeInside(ROOT, PAGES);
@@ -103,4 +113,23 @@ it('shows each modal window of the samples alone, inside the window of the brows
 it('draws every text that is meant to be read with enough contrast against what is behind it', () => {
   expect(reportOf(ALONE).textsChecked).toBeGreaterThan(0);
   expect(reportOf(ALONE).textsBelowContrast).toEqual([]);
+});
+
+describe('the contact sheet in the dark theme', () => {
+  it('shows the dark theme', () => {
+    expect(dark.background).not.toEqual(reportOf(ALONE).background);
+  });
+
+  it('has no error of any kind', () => {
+    expect(dark.errors).toEqual([]);
+  });
+
+  it('shows each modal window of the samples alone, inside the window of the browser, and closes it', () => {
+    expect(dark.modalsNotShown).toEqual([]);
+  });
+
+  it('draws every text that is meant to be read with enough contrast against what is behind it', () => {
+    expect(dark.textsChecked).toBeGreaterThan(0);
+    expect(dark.textsBelowContrast).toEqual([]);
+  });
 });
