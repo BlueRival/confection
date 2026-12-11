@@ -16,6 +16,37 @@ describe('toast', () => {
     expect(host.classList.contains('hydrated')).toBe(true);
   });
 
+  // A page built with a framework sets the properties after the toast has joined the page.
+  it('closes after a duration that is set once it is on the page', async () => {
+    const host = await mount<HTMLElement & { duration: number }>('<bx-toast duration="0"></bx-toast>');
+    const closed = new Promise<string>((resolve) => host.addEventListener('bx-close', (event) => resolve((event as CustomEvent<{ reason: string }>).detail.reason), { once: true }));
+    host.duration = 1;
+    expect(await closed).toBe('timeout');
+  });
+
+  // A page script sets the properties in the same turn in which the toast joins the page, before its first render.
+  it('closes after a duration that is set in the turn in which it joins the page', async () => {
+    const host = Object.assign(document.createElement('bx-toast'), { duration: 6000 });
+    const closed = new Promise<string>((resolve) => host.addEventListener('bx-close', (event) => resolve((event as CustomEvent<{ reason: string }>).detail.reason), { once: true }));
+    document.body.replaceChildren(host);
+    Object.assign(host, { duration: 1 });
+    expect(await closed).toBe('timeout');
+  });
+
+  it('stays when it becomes an error once it is on the page', async () => {
+    await mount('<bx-toast duration="0"></bx-toast><bx-toast duration="0"></bx-toast>');
+    const [first, second] = [...document.querySelectorAll<HTMLElement & { duration: number; variant: string }>('bx-toast')];
+    if (first === undefined || second === undefined) throw new Error('The page has no two toasts');
+    const closed: Element[] = [];
+    first.addEventListener('bx-close', () => closed.push(first));
+    const secondClosed = new Promise<void>((resolve) => second.addEventListener('bx-close', () => resolve(), { once: true }));
+    first.duration = 1;
+    first.variant = 'error';
+    second.duration = 2;
+    await secondClosed;
+    expect(closed).toEqual([]);
+  });
+
   it('reads only custom properties that exist', () => {
     expect(undefinedProperties(import.meta.dirname)).toEqual([]);
   });

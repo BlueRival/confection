@@ -77,6 +77,19 @@ export class BxToast {
   @Watch('variant')
   onVariantChange(): void {
     this.applyRole();
+    this.arm();
+  }
+
+  // A duration that arrives once the toast is on the page starts the time again, from that duration.
+  @Watch('duration')
+  onDurationChange(): void {
+    this.remaining = this.duration;
+    this.arm();
+  }
+
+  // The first render has the properties that a page set in the turn in which the toast joined it. No watcher runs for those.
+  componentDidLoad(): void {
+    this.onDurationChange();
   }
 
   componentDidRender(): void {
