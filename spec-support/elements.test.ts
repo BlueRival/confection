@@ -3,6 +3,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { BASE, COMPONENTS, TICKETS, libraryElements } from './elements.ts';
+import { SAMPLES_END } from './sample.ts';
 import { ROOT, SPEC_END } from './spec-root.ts';
 
 const elements = libraryElements();
@@ -44,6 +45,12 @@ describe('the elements of the library', () => {
   it('each have one spec file, and there is no other spec file', () => {
     const found = SEARCHED.flatMap(filesUnder).filter((file) => file.endsWith(SPEC_END)).sort();
     expect(found).toEqual(elements.map((element) => element.spec).sort());
+  });
+
+  it('each have one file of samples when they are a component, and there is no other file of samples', () => {
+    const found = SEARCHED.flatMap(filesUnder).filter((file) => file.endsWith(SAMPLES_END)).sort();
+    const components = elements.filter((element) => element.kind === 'component');
+    expect(found).toEqual(components.map((element) => path.join(element.at, `${element.name}${SAMPLES_END}`)).sort());
   });
 
   it('each have one ticket, and there is no other ticket', () => {
