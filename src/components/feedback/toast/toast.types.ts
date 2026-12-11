@@ -1,9 +1,12 @@
-/** The settings of a toast made by `showToast`. `duration` is in milliseconds; 0 keeps the toast until the user closes it. */
+/**
+ * The settings of a toast made by `showToast`. `duration` is in milliseconds; 0 keeps the toast until the user closes it.
+ * `onAction` runs when the user presses the action button.
+ */
 export interface ToastOptions {
   message?: string;
   variant?: string;
   actionLabel?: string;
-  onAction?: (event: MouseEvent) => void;
+  onAction?: () => void;
   duration?: number;
 }
 

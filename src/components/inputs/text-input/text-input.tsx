@@ -40,9 +40,9 @@ export class BxTextInput extends BxFormControl {
   /** Shows the value and blocks changes to it. */
   @Prop({ reflect: true }) readonly = false;
   /** Short text shown before the value, such as a currency sign. */
-  @Prop() prefix?: string;
+  @Prop() prefixText?: string;
   /** Short text shown after the value, such as a unit. */
-  @Prop() suffix?: string;
+  @Prop() suffixText?: string;
   /** The width of the input, as a number of characters the design system supports. */
   @Prop() width?: string;
   /** The height of the input: sm or md. */
@@ -64,8 +64,8 @@ export class BxTextInput extends BxFormControl {
       'bx-text-input': true,
       'bx-text-input--sm': this.size === 'sm',
       [`bx-text-input--width-${this.width}`]: Boolean(this.width),
-      'bx-text-input--has-prefix': Boolean(this.prefix),
-      'bx-text-input--has-suffix': Boolean(this.suffix),
+      'bx-text-input--has-prefix': Boolean(this.prefixText),
+      'bx-text-input--has-suffix': Boolean(this.suffixText),
     };
   }
 
@@ -82,7 +82,7 @@ export class BxTextInput extends BxFormControl {
   }
 
   render() {
-    const wrapped = this.prefix || this.suffix;
+    const wrapped = this.prefixText || this.suffixText;
     return (
       <div part="field" class={{ 'bx-form-field': true, 'bx-form-field--error': Boolean(this.shownError) }}>
         {this.renderLabel()}
@@ -90,9 +90,9 @@ export class BxTextInput extends BxFormControl {
         {this.renderError()}
         {wrapped ? (
           <div class="bx-text-input__wrapper">
-            {this.prefix && <span class="bx-text-input__prefix" aria-hidden="true">{this.prefix}</span>}
+            {this.prefixText && <span class="bx-text-input__prefix" aria-hidden="true">{this.prefixText}</span>}
             {this.input()}
-            {this.suffix && <span class="bx-text-input__suffix" aria-hidden="true">{this.suffix}</span>}
+            {this.suffixText && <span class="bx-text-input__suffix" aria-hidden="true">{this.suffixText}</span>}
           </div>
         ) : this.input()}
       </div>

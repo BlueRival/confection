@@ -7,7 +7,7 @@ import type { Config } from '@stencil/core';
 export const config: Config = {
   namespace: 'library',
   srcDir: '.spec/src',
-  tsconfig: '.spec/tsconfig.json',
+  tsconfig: 'tsconfig.spec.json',
   cacheDir: '.spec/.stencil',
   validateTypes: false,
   minifyJs: false,

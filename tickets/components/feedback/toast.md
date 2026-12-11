@@ -22,7 +22,6 @@ in the commit.
 - [x] `actionLabel` (`string`, default `''`): what it changes; the attribute `action-label`
 - [ ] `duration` (`number`, default `6000`): what it changes; the attribute `duration`
 - [x] `leaving` (`boolean`, default `false`): what it changes; the attribute `leaving`, which the component writes back
-- [ ] `onAction` (`((event: MouseEvent) => void) | undefined`): what it changes
 - [x] `variant` (`string`, default `'info'`): what it changes; the attribute `variant`, which the component writes back
 
 ### `bx-toast`: events

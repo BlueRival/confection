@@ -11,7 +11,7 @@ of an element lists the tests of its spec file: the ones written, and the ones t
   under a path.
 - A new element gets its folder, its spec file, and its ticket in the same commit.
 
-On 2026-12-11: 358 elements, 3989 tests written, 2262 tests to write. To count again:
+On 2026-12-11: 358 elements, 3989 tests written, 2261 tests to write. To count again:
 `grep -rc -e '- \[ \]' tickets | awk -F: '{ sum += $2 } END { print sum }'`.
 
 ## Token groups (18)
@@ -253,7 +253,7 @@ On 2026-12-11: 358 elements, 3989 tests written, 2262 tests to write. To count a
 | feedback/skeleton-loader | [tickets/components/feedback/skeleton-loader.md](tickets/components/feedback/skeleton-loader.md) | 12 | 11 |
 | feedback/spinner | [tickets/components/feedback/spinner.md](tickets/components/feedback/spinner.md) | 12 | 3 |
 | feedback/status-indicator | [tickets/components/feedback/status-indicator.md](tickets/components/feedback/status-indicator.md) | 18 | 4 |
-| feedback/toast | [tickets/components/feedback/toast.md](tickets/components/feedback/toast.md) | 19 | 10 |
+| feedback/toast | [tickets/components/feedback/toast.md](tickets/components/feedback/toast.md) | 19 | 9 |
 | frameworks/cell-grid | [tickets/components/frameworks/cell-grid.md](tickets/components/frameworks/cell-grid.md) | 27 | 21 |
 | frameworks/marker | [tickets/components/frameworks/marker.md](tickets/components/frameworks/marker.md) | 2 | 17 |
 | inputs/address-entry | [tickets/components/inputs/address-entry.md](tickets/components/inputs/address-entry.md) | 17 | 7 |

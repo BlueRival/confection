@@ -46,9 +46,9 @@ export class BxNumberInput extends BxFormControl {
   /** Shows the value and blocks changes to it. */
   @Prop({ reflect: true }) readonly = false;
   /** Short text shown before the value, such as a currency sign. */
-  @Prop() prefix?: string;
+  @Prop() prefixText?: string;
   /** Short text shown after the value, such as a unit. */
-  @Prop() suffix?: string;
+  @Prop() suffixText?: string;
   /** The width of the input, as a number of characters the design system supports. */
   @Prop() width?: string;
   /** The height of the input: sm or md. */
@@ -133,8 +133,8 @@ export class BxNumberInput extends BxFormControl {
       'bx-number-input': true,
       'bx-text-input--sm': this.size === 'sm',
       [`bx-text-input--width-${this.width}`]: Boolean(this.width),
-      'bx-text-input--has-prefix': Boolean(this.prefix),
-      'bx-text-input--has-suffix': Boolean(this.suffix),
+      'bx-text-input--has-prefix': Boolean(this.prefixText),
+      'bx-text-input--has-suffix': Boolean(this.suffixText),
     };
   }
 
@@ -155,11 +155,11 @@ export class BxNumberInput extends BxFormControl {
         {this.renderLabel()}
         {this.renderHint()}
         {this.renderError()}
-        {this.prefix || this.suffix ? (
+        {this.prefixText || this.suffixText ? (
           <div class="bx-text-input__wrapper">
-            {this.prefix ? <span class="bx-text-input__prefix" aria-hidden="true">{this.prefix}</span> : null}
+            {this.prefixText ? <span class="bx-text-input__prefix" aria-hidden="true">{this.prefixText}</span> : null}
             {this.input()}
-            {this.suffix ? <span class="bx-text-input__suffix" aria-hidden="true">{this.suffix}</span> : null}
+            {this.suffixText ? <span class="bx-text-input__suffix" aria-hidden="true">{this.suffixText}</span> : null}
           </div>
         ) : this.input()}
       </div>

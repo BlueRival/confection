@@ -68,8 +68,13 @@ describe('a config with the names of the source and every item', () => {
 
 describe('a config with another prefix and other color families', () => {
   it('compiles a copy of the source, which the Stencil build is told of', () => {
-    expect(JSON.parse(text('lean', '.build', 'source.json'))).toEqual({ srcDir: path.join('.build', 'src'), tsconfig: path.join('.build', 'tsconfig.json') });
-    expect(JSON.parse(text('lean', '.build', 'tsconfig.json'))).toEqual({ extends: '../tsconfig.json', include: ['src'], exclude: [] });
+    expect(JSON.parse(text('lean', '.build', 'source.json'))).toEqual({ srcDir: path.join('.build', 'src'), tsconfig: 'tsconfig.build.json' });
+  });
+
+  // Stencil reads each entry of "include" as a path from the root of the library, and warns when none is the source folder it compiles.
+  it('tells the Stencil build of a tsconfig whose include is the folder of the copy', () => {
+    const tsconfig: unknown = JSON.parse(fs.readFileSync(path.join(import.meta.dirname, '..', 'tsconfig.build.json'), 'utf8'));
+    expect(tsconfig).toEqual({ extends: './tsconfig.json', include: [path.join('.build', 'src')], exclude: [] });
   });
 
   it('gives the lines that the engines report', () => {

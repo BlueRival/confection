@@ -31,11 +31,11 @@ in the commit.
 - [x] `name` (`string`, default `''`): what it changes; the attribute `name`, which the component writes back
 - [ ] `optional` (`boolean`, default `false`): what it changes; the attribute `optional`, which the component writes back
 - [x] `placeholder` (`string | undefined`): what it changes; the attribute `placeholder`
-- [x] `prefix` (`string | undefined`): what it changes; the attribute `prefix`
+- [x] `prefixText` (`string | undefined`): what it changes; the attribute `prefix-text`
 - [x] `readonly` (`boolean`, default `false`): what it changes; the attribute `readonly`, which the component writes back
 - [x] `required` (`boolean`, default `false`): what it changes; the attribute `required`, which the component writes back
 - [ ] `size` (`string`, default `'md'`): what it changes; the attribute `size`
-- [x] `suffix` (`string | undefined`): what it changes; the attribute `suffix`
+- [x] `suffixText` (`string | undefined`): what it changes; the attribute `suffix-text`
 - [ ] `value` (`string`, default `''`): what it changes; the attribute `value`
 - [x] `width` (`string | undefined`): what it changes; the attribute `width`
 

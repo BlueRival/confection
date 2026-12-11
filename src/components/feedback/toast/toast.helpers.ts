@@ -40,8 +40,9 @@ function place(region: Element, toast: Element): void {
  * the order they were shown.
  */
 export function showToast({ message, variant = 'info', actionLabel = '', onAction, duration = DEFAULT_DURATION }: ToastOptions = {}): HTMLElement & ToastApi {
-  const toast = Object.assign(document.createElement('bx-toast'), { variant, actionLabel, onAction, duration });
+  const toast = Object.assign(document.createElement('bx-toast'), { variant, actionLabel, duration });
   toast.textContent = message ?? '';
+  if (onAction) toast.addEventListener('bx-action', () => onAction());
   if (!isToast(toast)) throw new Error('bx-toast is not defined on this page');
   const region = regionOfPage();
   const waiting = priming.get(region);

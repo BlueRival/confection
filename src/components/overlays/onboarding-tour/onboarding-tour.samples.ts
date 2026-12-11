@@ -4,7 +4,7 @@ import type { Sample, SampleValue } from '../../../../spec-support/sample.ts';
 const page = (id: string): string =>
   '<div style="display: grid; gap: var(--bx-space-400); justify-items: start; align-content: start; min-block-size: 30rem">' +
   `<div id="tour-${id}-search"><bx-search-input label="Search projects"></bx-search-input></div>` +
-  `<div id="tour-${id}-budget"><bx-number-input label="Budget alert, in dollars" prefix="$" width="10" value="50,000"></bx-number-input></div>` +
+  `<div id="tour-${id}-budget"><bx-number-input label="Budget alert, in dollars" prefix-text="$" width="10" value="50,000"></bx-number-input></div>` +
   `<div id="tour-${id}-findings"><bx-stat-block label="Open findings" value="24"></bx-stat-block></div>` +
   `<div id="tour-${id}-export"><bx-button variant="secondary">Export the findings</bx-button></div>` +
   '</div><bx-onboarding-tour data-inner="tour"></bx-onboarding-tour>';
