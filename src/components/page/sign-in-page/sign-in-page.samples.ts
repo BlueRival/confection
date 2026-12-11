@@ -23,6 +23,6 @@ export const samples: readonly Sample[] = [
     name: 'Redirecting after sign in',
     tag: 'bx-sign-in-page',
     settings: { heading: 'Sign in to the cloud platform', headingLevel: 2, redirecting: true, redirectingText: 'Taking you to the work sign-in service', skipLabel: 'Skip to the sign-in button' },
-    html: 'Use your work email address.<bx-error-callout slot="notice" heading="Sign-in failed">Try again, or contact the support team if the problem continues.</bx-error-callout>',
+    html: 'Use your work email address.',
   },
 ];

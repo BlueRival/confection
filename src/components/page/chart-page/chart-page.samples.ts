@@ -50,7 +50,7 @@ export const samples: readonly Sample[] = [
     html: [
       select('period', 'Period', 'The last day is October 30, 2026.'),
       select('team', 'Team'),
-      item(card('Daily spend compared with the budget', '2 days in this period went over the daily budget.', lineChart('daily'), 'a'), true),
+      item(card('Daily spend compared with the budget', 'Daily spend stayed under the daily budget.', lineChart('daily'), 'a'), true),
       item(card('Spend by service', 'Compute is the largest service.', hbar('service'), 'b')),
       item(card('Spend by environment', 'Production is 61 percent of spend.', donut('environment'), 'c')),
       item(card('Open findings by severity', '3 critical findings need a fix by November 6, 2026.', bar('findings'), 'd', 'As of October 30, 2026')),
@@ -71,7 +71,7 @@ export const samples: readonly Sample[] = [
     name: 'No filters, two charts',
     tag: 'bx-chart-page',
     settings: { heading: 'Spend by environment', headingLevel: 2, statement: 'September 2026, production and test' },
-    html: [item(card('Storefront spend', 'Storefront spend grew 6 percent.', lineChart('single', true), 'f', 'September 2026')), item(card('Spend by environment', 'Test is a fifth of spend.', donut('split'), 'g', 'September 2026'))].join(''),
+    html: [item(card('Storefront spend', 'Storefront spend grew 6 percent.', lineChart('single', true), 'f', 'October 2026')), item(card('Spend by environment', 'Test is a fifth of spend.', donut('split'), 'g', 'September 2026'))].join(''),
     inner: {
       single: { series: ONE_SERIES, data: ONE },
       split: { data: BY_ENVIRONMENT },
@@ -82,7 +82,7 @@ export const samples: readonly Sample[] = [
     name: 'Custom filters label',
     tag: 'bx-chart-page',
     settings: { eyebrow: 'Security', heading: 'Open findings', lead: 'Findings that are open in the storefront projects.', filterLabel: 'Choose what to show', statement: 'As of October 30, 2026' },
-    html: [select('severity', 'Severity'), item(card('Findings by severity', '84 findings are open.', bar('open'), 'h', 'As of October 30, 2026'), true)].join(''),
+    html: [select('severity', 'Severity'), item(card('Findings by severity', '125 findings are open.', bar('open'), 'h', 'As of October 30, 2026'), true)].join(''),
     inner: { severity: { options: SEVERITIES, value: 'all' }, open: { data: FINDINGS }, ...menus('h') },
   },
 ];

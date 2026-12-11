@@ -2,10 +2,10 @@ import type { Sample, SampleValue } from '../../../../spec-support/sample.ts';
 
 const result = (type: string, heading: string, path: string, snippet: string): string => `<bx-search-result type="${type}" heading="${heading}" href="#${heading.toLowerCase().replace(/[^a-z0-9]+/g, '-')}" path="${path}" snippet="${snippet}"></bx-search-result>`;
 const TYPES: SampleValue = [
-  { value: 'all', label: 'All types (5)' },
-  { value: 'Guide', label: 'Guides (2)' },
-  { value: 'Standard', label: 'Standards (2)' },
-  { value: 'News', label: 'News (1)' },
+  { value: 'all', label: 'All types (12)' },
+  { value: 'Guide', label: 'Guides (5)' },
+  { value: 'Standard', label: 'Standards (4)' },
+  { value: 'News', label: 'News (3)' },
 ];
 const RESULTS = [
   result('Standard', 'Firewall rule standard', 'Guides / Security / Network', 'Every firewall rule has a named owner, a ticket number, and a review date.'),

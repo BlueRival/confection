@@ -31,7 +31,7 @@ export const samples: readonly Sample[] = [
   {
     name: 'Spend by service, small',
     tag: 'bx-pie-chart',
-    settings: { label: 'Spend by service', format: 'currency', size: 'sm', data: SERVICES, categoryLabel: 'Service', valueLabel: 'Spend, October 2026', summary: 'Compute was 1,200 of the 3,180 spent.' },
+    settings: { label: 'Spend by service', format: 'currency', size: 'sm', data: SERVICES, categoryLabel: 'Service', valueLabel: 'Spend, October 2026', summary: 'Compute was $31,200 of the $53,180 spent.' },
     html: '',
   },
   {
