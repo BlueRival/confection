@@ -1,9 +1,10 @@
 // Implements components/onboarding-tour/spec.md, spec version 0.1.0. Renders the css-elements onboarding tour inside
-// its shadow root: a ring over the target and a fixed panel beside it.
+// its shadow root: a layer fixed over the window, with a ring over the target and a panel beside it.
 import { Component, Element, Event, Method, Prop, State, h } from '@stencil/core';
 import type { EventEmitter } from '@stencil/core';
 import { applyDefaults } from '../../../shared/defaults';
-import { deepActiveElement, toPixels } from './onboarding-tour.helpers';
+import { deepActiveElement, toPixels, within } from './onboarding-tour.helpers';
+import type { Box } from './onboarding-tour.helpers';
 import type { TourStep } from './onboarding-tour.types';
 
 let nextId = 0;
@@ -234,8 +235,8 @@ export class BxOnboardingTour {
     if (returnTo?.isConnected && returnTo instanceof HTMLElement) returnTo.focus({ preventScroll: true });
   }
 
-  // The room on each side of the target, inside the window edges.
-  private roomAround(box: DOMRect, { edge, gap, rtl, width, height }: Metrics): Record<string, number> {
+  // The room on each side of the target, inside the edges of the layer.
+  private roomAround(box: Box, { edge, gap, rtl, width, height }: Metrics): Record<string, number> {
     return {
       bottom: height - box.bottom - gap - edge,
       top: box.top - gap - edge,
@@ -252,25 +253,27 @@ export class BxOnboardingTour {
     return order.find(fits) ?? ((room['bottom'] ?? 0) >= (room['top'] ?? 0) ? 'bottom' : 'top');
   }
 
-  // Draws the ring over the target and puts the panel on the first side with room. The panel is then kept inside the window.
+  // Draws the ring over the target and puts the panel on the first side with room. The panel is then kept inside the layer. Every place is
+  // measured from the corner of the layer: that is the corner of the window, or of a part of the page that holds what is fixed inside it.
   private place(): void {
     const panel = this.panel();
     const ring = this.host.shadowRoot?.querySelector<HTMLElement>('.bx-onboarding-tour__ring');
     const wrapper = this.host.shadowRoot?.querySelector('.bx-onboarding-tour');
     if (!panel || !ring || !wrapper) return;
     const style = getComputedStyle(wrapper);
+    const frame = wrapper.getBoundingClientRect();
     const metrics: Metrics = {
       edge: toPixels(style.getPropertyValue('--_edge')),
       gap: toPixels(style.getPropertyValue('--_gap')),
       rtl: style.direction === 'rtl',
-      width: window.innerWidth,
-      height: window.innerHeight,
+      width: frame.width,
+      height: frame.height,
     };
     panel.style.setProperty('--_max-inline', `${metrics.width - 2 * metrics.edge}px`);
     panel.style.setProperty('--_max-block', `${metrics.height - 2 * metrics.edge}px`);
     const target = this.targetElement;
     if (!target) return;
-    const box = target.getBoundingClientRect();
+    const box = within(frame, target.getBoundingClientRect());
     ring.style.setProperty('--_ring-top', `${box.top}px`);
     ring.style.setProperty('--_ring-left', `${box.left}px`);
     ring.style.setProperty('--_ring-width', `${box.width}px`);
@@ -279,7 +282,7 @@ export class BxOnboardingTour {
     this.positionPanel(panel, box, metrics);
   }
 
-  private positionPanel(panel: HTMLElement, box: DOMRect, metrics: Metrics): void {
+  private positionPanel(panel: HTMLElement, box: Box, metrics: Metrics): void {
     const { edge, gap, rtl, width, height } = metrics;
     const w = panel.offsetWidth;
     const h = panel.offsetHeight;

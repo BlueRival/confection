@@ -1,15 +1,20 @@
-/* Implements components/onboarding-tour/spec.md, spec version 0.1.0. The panel and the ring are fixed to the window
-   and placed by the component from the target's position. */
+/* Implements components/onboarding-tour/spec.md, spec version 0.1.0. One layer is fixed over the window. The ring and
+   the panel are placed inside it by the component, from the target's position. */
 @layer bx.elements {
+  /* The layer takes no pointer events, so the page under it stays usable. */
   .bx-onboarding-tour {
     --_edge: var(--bx-space-200);
     --_gap: var(--bx-space-200);
+
+    position: fixed;
+    z-index: var(--bx-z-overlay);
+    inset: 0;
+    pointer-events: none;
   }
 
   /* The ring sits over the target and does not take pointer events, so the target stays usable. */
   .bx-onboarding-tour__ring {
-    position: fixed;
-    z-index: var(--bx-z-overlay);
+    position: absolute;
     inset-block-start: var(--_ring-top, 0);
     left: var(--_ring-left, 0);
     inline-size: var(--_ring-width, 0);
@@ -31,8 +36,8 @@
   }
 
   .bx-onboarding-tour__panel {
-    position: fixed;
-    z-index: var(--bx-z-overlay);
+    position: absolute;
+    pointer-events: auto;
     inset-block-start: var(--_top, 0);
     left: var(--_left, 0);
     display: flex;
@@ -56,7 +61,7 @@
     outline-offset: calc(var(--bx-focus-ring-width) * -1);
   }
 
-  /* A step with no target is centered in the window. */
+  /* A step with no target is centered in the layer. */
   .bx-onboarding-tour__panel--centered {
     inset: 0;
     left: 0;
