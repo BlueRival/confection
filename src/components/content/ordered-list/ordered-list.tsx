@@ -3,7 +3,9 @@ import { Component, Element, Prop, h } from '@stencil/core';
 
 /**
  * An ordered list shows items in a sequence. The items are the `li` elements between the tags. A nested list is
- * another `bx-ordered-list` with `nested`, placed inside an item.
+ * another `bx-ordered-list` with `nested`, placed inside an item. In HTML that a browser reads, write the nested list
+ * as `<ol class="bx-ordered-list bx-ordered-list--nested">`: the browser ends an item at the first `li` inside any
+ * element that is not a list.
  *
  * @slot - The list items: `li` elements. An item may hold a nested `bx-ordered-list`.
  * @part base - The list, an `ol` element.

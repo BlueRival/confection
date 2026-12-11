@@ -3,7 +3,9 @@ import { Component, Element, Prop, h } from '@stencil/core';
 
 /**
  * An unordered list shows items that have no sequence. The items are the `li` elements between the tags. A nested list is
- * another `bx-unordered-list` with `nested`, placed inside an item.
+ * another `bx-unordered-list` with `nested`, placed inside an item. In HTML that a browser reads, write the nested list
+ * as `<ul class="bx-unordered-list bx-unordered-list--nested">`: the browser ends an item at the first `li` inside any
+ * element that is not a list.
  *
  * @slot - The list items: `li` elements. An item may hold a nested `bx-unordered-list`.
  * @part base - The list, a `ul` element.
