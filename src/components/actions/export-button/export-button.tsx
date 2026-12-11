@@ -9,7 +9,7 @@ import { BxMenuButtonBase } from '../../../shared/split-button/split-button-base
 import type { MenuItem } from '../../../shared/split-button/split-button.types';
 import type { ExportFormat } from './export-button.types';
 
-const LABELS: Readonly<Record<string, string>> = { csv: 'CSV (.csv)', xlsx: 'Excel (.xlsx)', pdf: 'PDF (.pdf)' };
+const LABELS: Readonly<Record<string, string>> = { csv: 'CSV (.csv)', xlsx: 'Spreadsheet (.xlsx)', pdf: 'PDF (.pdf)' };
 const labelOf = (format: string | undefined): string => LABELS[String(format)] ?? String(format).toUpperCase();
 
 // The defaults of the settings that hold a list: a setting that is not given takes its default (shared/defaults.ts).
