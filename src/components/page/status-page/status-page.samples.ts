@@ -1,4 +1,4 @@
-import type { Sample } from '../../../../spec-support/sample.ts';
+import type { Sample, SampleValue } from '../../../../spec-support/sample.ts';
 
 const service = (name: string, description: string, state: string): string => `<bx-status-service name="${name}" description="${description}" state="${state}"></bx-status-service>`;
 const services = (states: Record<string, string>): string =>
@@ -12,7 +12,9 @@ const services = (states: Record<string, string>): string =>
     .join('');
 const notice = (kind: string, heading: string, stage: string, when: string, text: string, datetime = ''): string => `<bx-status-notice kind="${kind}" heading="${heading}" stage="${stage}" when="${when}"${datetime ? ` datetime="${datetime}"` : ''} href="#notice">${text}</bx-status-notice>`;
 const MAINTENANCE = notice('maintenance', 'Portal database upgrade', 'Scheduled', 'Saturday, November 14, 2026, 6:00 to 9:00 a.m. UTC', 'The portal and the request form are unavailable. Running workloads are not affected.');
-const HISTORY = '<table slot="history"><caption>Uptime and incidents by service, past 90 days</caption><thead><tr><th scope="col">Service</th><th scope="col">Uptime</th><th scope="col">Incidents</th></tr></thead><tbody><tr><td>Project requests</td><td>99.71%</td><td>3</td></tr><tr><td>Approvals</td><td>99.93%</td><td>1</td></tr><tr><td>Containers hosting</td><td>99.88%</td><td>2</td></tr><tr><td>Cloud VPN</td><td>99.97%</td><td>1</td></tr></tbody></table><a slot="history-link" href="#incident-history">View every incident from the past 90 days</a>';
+const HISTORY = '<bx-table slot="history" data-inner="history" stacked caption="Uptime and incidents by service, past 90 days" label="Past 90 days, scrollable"></bx-table><a slot="history-link" href="#incident-history">View every incident from the past 90 days</a>';
+const HISTORY_COLUMNS: SampleValue = [{ label: 'Service' }, { label: 'Uptime', numeric: true }, { label: 'Incidents', numeric: true }];
+const HISTORY_ROWS: SampleValue = [['Project requests', '99.71%', '3'], ['Approvals', '99.93%', '1'], ['Containers hosting', '99.88%', '2'], ['Cloud VPN', '99.97%', '1']];
 
 export const samples: readonly Sample[] = [
   {
@@ -20,6 +22,7 @@ export const samples: readonly Sample[] = [
     tag: 'bx-status-page',
     settings: { eyebrow: 'Cloud platform', heading: 'Service status', summary: 'No incidents are open. Planned maintenance is listed below.' },
     html: '<span slot="lead">Checked at <time datetime="2026-10-30T14:30:00Z">14:30 UTC</time>. Checks run every 5 minutes.</span>' + MAINTENANCE + services({}) + HISTORY,
+    inner: { history: { columns: HISTORY_COLUMNS, rows: HISTORY_ROWS } },
   },
   {
     name: 'Outage with an incident',

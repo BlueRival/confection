@@ -1,7 +1,20 @@
 import type { Sample, SampleValue } from '../../../../spec-support/sample.ts';
 
-const SUMMARY = '<bx-key-value-list slot="summary" variant="bordered"><bx-key-value-list-row label="Request">REQ-2026-0412</bx-key-value-list-row><bx-key-value-list-row label="Asks for">A new Test project, storefront-test</bx-key-value-list-row><bx-key-value-list-row label="Requested by">Dana Ortiz</bx-key-value-list-row><bx-key-value-list-row label="Monthly budget">$12,000</bx-key-value-list-row></bx-key-value-list>';
-const DECISION = '<form slot="decision" class="bx-stack"><fieldset class="bx-stack"><legend>Decision</legend><label><input type="radio" name="decision" value="approve"> Approve</label><label><input type="radio" name="decision" value="return"> Return for changes</label><label><input type="radio" name="decision" value="reject"> Reject</label></fieldset><bx-textarea name="reason" label="Reason for the requester" hint="Say what must change." rows="4"></bx-textarea><bx-button type="submit" variant="primary">Submit decision</bx-button></form>';
+const SUMMARY = '<bx-key-value-list slot="summary" data-inner="summary" variant="bordered"></bx-key-value-list>';
+const SUMMARY_ROWS: SampleValue = [
+  { label: 'Request', value: 'REQ-2026-0412' },
+  { label: 'Asks for', value: 'A new Test project, storefront-test' },
+  { label: 'Requested by', value: 'Dana Ortiz' },
+  { label: 'Monthly budget', value: '$12,000' },
+  { label: 'Submitted', value: 'October 30, 2026' },
+];
+const OPTIONS: SampleValue = [
+  { value: 'approve', label: 'Approve', hint: 'The platform team creates the project within 2 business days.' },
+  { value: 'return', label: 'Return for changes', hint: 'The requester edits the request and submits it again.' },
+  { value: 'reject', label: 'Reject', hint: 'The request is closed.' },
+];
+const DECISION = (choice: string): string => `<form slot="decision" class="bx-stack"><bx-radio-group data-inner="decision-${choice || 'none'}" name="decision" label="Decision" required></bx-radio-group><bx-textarea name="reason" label="Reason for the requester" hint="Say what must change." rows="4"></bx-textarea><bx-button type="submit" variant="primary">Submit decision</bx-button></form>`;
+const inner = (name: string, choice: string): Record<string, Record<string, SampleValue>> => ({ summary: { rows: SUMMARY_ROWS }, [name]: { options: OPTIONS, value: choice } });
 const EVIDENCE: SampleValue = [
   { name: 'Budget code', result: 'Passed', detail: 'Code 2410-REC-8812 is active for fiscal year 2027.' },
   { name: 'Project name', result: 'Passed', detail: 'storefront-test follows the naming standard.' },
@@ -10,7 +23,7 @@ const EVIDENCE: SampleValue = [
 ];
 
 export const samples: readonly Sample[] = [
-  { name: 'Summary, evidence, and decision', tag: 'bx-review-decision', settings: { summaryHeading: 'Request summary', decisionHeading: 'Your decision', evidence: EVIDENCE }, html: SUMMARY + DECISION },
-  { name: 'Summary and decision only', tag: 'bx-review-decision', settings: { summaryHeading: 'Request summary', decisionHeading: 'Your decision', headingLevel: 3 }, html: SUMMARY + DECISION },
-  { name: 'Decision recorded', tag: 'bx-review-decision', settings: { summaryHeading: 'Request summary', result: 'returned', resultHeading: 'Request REQ-2026-0412 is returned', resultText: 'Dana Ortiz receives an email with your reason and can submit the request again by Monday, November 16, 2026.' }, html: SUMMARY + '<bx-button slot="result-actions" variant="secondary" href="#approvals">Back to approvals</bx-button>' },
+  { name: 'Summary, evidence, and decision', tag: 'bx-review-decision', settings: { summaryHeading: 'Request summary', decisionHeading: 'Your decision', evidence: EVIDENCE }, html: SUMMARY + DECISION('none'), inner: inner('decision-none', '') },
+  { name: 'Summary and decision only', tag: 'bx-review-decision', settings: { summaryHeading: 'Request summary', decisionHeading: 'Your decision', headingLevel: 3 }, html: SUMMARY + DECISION('return'), inner: inner('decision-return', 'return') },
+  { name: 'Decision recorded', tag: 'bx-review-decision', settings: { summaryHeading: 'Request summary', result: 'returned', resultHeading: 'Request REQ-2026-0412 is returned', resultText: 'Dana Ortiz receives an email with your reason and can submit the request again by Monday, November 16, 2026.' }, inner: { summary: { rows: SUMMARY_ROWS } }, html: SUMMARY + '<bx-button slot="result-actions" variant="secondary" href="#approvals">Back to approvals</bx-button>' },
 ];

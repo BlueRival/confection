@@ -1,10 +1,33 @@
-import type { Sample } from '../../../../spec-support/sample.ts';
+import type { Sample, SampleValue } from '../../../../spec-support/sample.ts';
 
-const CONTROLS = '<bx-text-input slot="search" name="q" type="search" label="Search projects" value="storefront"></bx-text-input><select class="bx-select" name="environment" aria-label="Environment"><option value="">All environments</option><option value="Production" selected>Production</option><option value="Test">Test</option></select>';
-const SEARCH_ONLY = '<bx-text-input slot="search" name="q" type="search" label="Search projects"></bx-text-input>';
+const TEAMS: SampleValue = [{ value: 'records', label: 'Records team' }, { value: 'billing', label: 'Billing team' }, { value: 'platform', label: 'Platform team' }, { value: 'support', label: 'Support team' }];
+const ENVIRONMENTS: SampleValue = [{ value: '', label: 'All environments' }, { value: 'Production', label: 'Production' }, { value: 'Test', label: 'Test' }, { value: 'Development', label: 'Development' }];
+const STATUSES: SampleValue = [{ value: '', label: 'All statuses' }, { value: 'paid', label: 'Paid' }, { value: 'due', label: 'Due' }, { value: 'late', label: 'Late' }];
+const search = (label: string, value = ''): string => `<bx-text-input slot="search" name="q" type="search" label="${label}"${value ? ` value="${value}"` : ''}></bx-text-input>`;
+const TEAM = '<bx-multiselect data-inner="team" name="team" label="Team" noun="teams" placeholder="All teams"></bx-multiselect>';
+const ENVIRONMENT = '<bx-select data-inner="environment" name="environment" label="Environment"></bx-select>';
+const STATUS = '<bx-select data-inner="status" name="status" label="Status"></bx-select>';
 
 export const samples: readonly Sample[] = [
-  { name: 'Search and a filter in use', tag: 'bx-filter-bar', settings: { noun: 'projects', count: 12, total: 36 }, html: CONTROLS },
-  { name: 'Only search, no filter active', tag: 'bx-filter-bar', settings: { noun: 'projects', count: 36, total: 36 }, html: SEARCH_ONLY },
-  { name: 'Another noun, few results', tag: 'bx-filter-bar', settings: { noun: 'invoices', count: 3, total: 48 }, html: CONTROLS.replace('Search projects', 'Search invoices') },
+  {
+    name: 'Search and filters in use',
+    tag: 'bx-filter-bar',
+    settings: { noun: 'projects', count: 12, total: 36 },
+    html: search('Search projects', 'storefront') + TEAM + ENVIRONMENT,
+    inner: { team: { options: TEAMS, values: ['records', 'billing'] }, environment: { options: ENVIRONMENTS, value: 'Production' } },
+  },
+  {
+    name: 'Only search, no filter active',
+    tag: 'bx-filter-bar',
+    settings: { noun: 'projects', count: 36, total: 36 },
+    html: search('Search projects') + TEAM + ENVIRONMENT,
+    inner: { team: { options: TEAMS, values: [] }, environment: { options: ENVIRONMENTS, value: '' } },
+  },
+  {
+    name: 'Another noun, few results',
+    tag: 'bx-filter-bar',
+    settings: { noun: 'invoices', count: 3, total: 48 },
+    html: search('Search invoices', 'INV-2026') + STATUS,
+    inner: { status: { options: STATUSES, value: 'late' } },
+  },
 ];
