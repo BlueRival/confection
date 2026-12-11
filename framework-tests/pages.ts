@@ -7,6 +7,7 @@ import { build } from 'esbuild';
 import type { Plugin } from 'esbuild';
 import { z } from 'zod';
 import { DEFAULT_SLOT, LABEL, wrapperName } from './sheet.ts';
+import type { SheetSample } from './samples.ts';
 import type { Sheet, SheetComponent } from './sheet.ts';
 
 export const TARGETS = ['plain', 'react', 'vue', 'angular'] as const;
@@ -23,6 +24,11 @@ const indexHtml = (target: Target): string => `<!doctype html>
 <meta charset="utf-8">
 <title>Contact sheet: ${target}</title>
 ${SHEETS.map((sheet) => `<link rel="stylesheet" href="${PACKAGE_PATH}/${sheet}">`).join('\n')}
+<style>
+/* Each sample has its name above it, so a person who looks at the page knows what each one shows. */
+[data-sheet="sample"] { display: block; margin: 0 1rem 2rem; }
+[data-sheet="sample"]::before { content: attr(title); display: block; margin-bottom: 0.5rem; font: 0.75rem/1.4 monospace; }
+</style>
 </head>
 <body>
 <main id="sheet"></main>
@@ -34,16 +40,32 @@ ${SHEETS.map((sheet) => `<link rel="stylesheet" href="${PACKAGE_PATH}/${sheet}">
 // The sheet as HTML. The plain page and the Angular page both write it: in Angular it is the template, where each tag is a wrapper.
 const slotHtml = (slot: string): string => (slot === DEFAULT_SLOT ? 'content' : `<span slot="${slot}">${slot}</span>`);
 const componentHtml = ({ tag, slots, labelled }: SheetComponent): string => `<${tag} data-sheet="component"${labelled ? ` ${LABEL}="${LABEL}"` : ''}>${slots.map(slotHtml).join('')}</${tag}>`;
-const sheetHtml = (sheet: Sheet): string =>
+/** The id of the component of a sample on a page, by the place of the sample on the sheet. */
+const sampleId = (index: number): string => `sample-${index}`;
+const sampleTitle = (sample: SheetSample): string => `${sample.element}: ${sample.name}`;
+// A sample as HTML: a section with the component in it, or with the HTML of the sample alone. `open` writes the start of the component, which is
+// where the pages differ: the plain page sets the settings from its script, and the Angular page binds each one.
+type OpenTag = (sample: SheetSample, index: number) => string;
+const sampleHtml =
+  (open: OpenTag, content: (html: string) => string) =>
+  (sample: SheetSample, index: number): string => {
+    const inside = sample.tag === undefined ? content(sample.html) : `<${open(sample, index)}>${content(sample.html)}</${sample.tag}>`;
+    return `<section data-sheet="sample" title="${sampleTitle(sample)}">${inside}</section>`;
+  };
+const sheetHtml = (sheet: Sheet, sample: (one: SheetSample, index: number) => string): string =>
   [
     ...sheet.tokens.map((token) => `<p data-sheet="token" style="--applied: var(${token})">${token}</p>`),
     ...sheet.components.map(componentHtml),
     ...sheet.classes.map((name) => `<div data-sheet="class" class="${name}">${name}</div>`),
+    ...sheet.samples.map(sample),
   ].join('\n');
+const asWritten = (html: string): string => html;
 
 const plainSource = (sheet: Sheet): string => `import { defineAll } from '${PACKAGE}/define-all';
 defineAll();
-document.getElementById('sheet').innerHTML = ${JSON.stringify(sheetHtml(sheet))};
+document.getElementById('sheet').innerHTML = ${JSON.stringify(sheetHtml(sheet, sampleHtml((sample, index) => `${sample.tag} id="${sampleId(index)}"`, asWritten)))};
+const settings = ${JSON.stringify(sheet.samples.map((sample) => sample.settings))};
+settings.forEach((one, index) => Object.assign(document.getElementById('sample-' + index) ?? {}, one));
 `;
 
 // The children of a component in a script: a word for the slot with no name, and an element for each slot with a name. \`make\` is the function of the
@@ -57,10 +79,16 @@ import { flushSync } from 'react-dom';
 import { createRoot } from 'react-dom/client';
 import * as library from '${PACKAGE}/react';
 const sheet = ${JSON.stringify(sheet)};
+const wrapperName = (tag) => tag.split('-').map((word) => word.charAt(0).toUpperCase() + word.slice(1)).join('');
 const items = [
   ...sheet.tokens.map((token) => e('p', { 'key': token, 'data-sheet': 'token', 'style': { '--applied': 'var(' + token + ')' } }, token)),
 ${sheet.components.map((one) => `  e(library.${wrapperName(one.tag)}, ${settings(one)}, ${slotCalls(one.slots, 'e')}),`).join('\n')}
   ...sheet.classes.map((name) => e('div', { 'key': name, 'data-sheet': 'class', 'className': name }, name)),
+  ...sheet.samples.map((sample, index) => {
+    const content = { dangerouslySetInnerHTML: { __html: sample.html } };
+    const section = { 'key': 'sample-' + index, 'data-sheet': 'sample', 'title': sample.element + ': ' + sample.name };
+    return sample.tag === undefined ? e('section', { ...section, ...content }) : e('section', section, e(library[wrapperName(sample.tag)], { ...sample.settings, ...content }));
+  }),
 ];
 flushSync(() => createRoot(document.getElementById('sheet')).render(items));
 `;
@@ -68,20 +96,35 @@ flushSync(() => createRoot(document.getElementById('sheet')).render(items));
 const vueSource = (sheet: Sheet): string => `import { createApp, h } from 'vue';
 import * as library from '${PACKAGE}/vue';
 const sheet = ${JSON.stringify(sheet)};
+const wrapperName = (tag) => tag.split('-').map((word) => word.charAt(0).toUpperCase() + word.slice(1)).join('');
 const items = () => [
   ...sheet.tokens.map((token) => h('p', { 'key': token, 'data-sheet': 'token', 'style': { '--applied': 'var(' + token + ')' } }, token)),
 ${sheet.components.map((one) => `  h(library.${wrapperName(one.tag)}, ${settings(one)}, () => [${slotCalls(one.slots, 'h')}]),`).join('\n')}
   ...sheet.classes.map((name) => h('div', { 'key': name, 'data-sheet': 'class', 'class': name }, name)),
+  ...sheet.samples.map((sample, index) => {
+    const section = { 'key': 'sample-' + index, 'data-sheet': 'sample', 'title': sample.element + ': ' + sample.name };
+    return sample.tag === undefined ? h('section', { ...section, innerHTML: sample.html }) : h('section', section, [h(library[wrapperName(sample.tag)], { ...sample.settings, innerHTML: sample.html })]);
+  }),
 ];
 createApp({ render: items }).mount('#sheet');
 `;
+
+// In an Angular template each setting of a sample is bound to its value, which the component of the page holds, and the characters that a template
+// reads as its own syntax are written as character references.
+const angularOpen: OpenTag = (sample, index) => [sample.tag ?? '', ...Object.keys(sample.settings).map((name) => `[${name}]="settings[${index}]['${name}']"`)].join(' ');
+const ANGULAR_SYNTAX: Readonly<Record<string, string>> = { '{': '&#123;', '}': '&#125;', '@': '&#64;' };
+const angularText = (html: string): string => html.replace(/[{}@]/g, (character) => ANGULAR_SYNTAX[character] ?? character);
 
 const angularSource = (sheet: Sheet): string => `import '@angular/compiler';
 import { Component, provideZonelessChangeDetection } from '@angular/core';
 import { bootstrapApplication } from '@angular/platform-browser';
 import * as library from '${PACKAGE}/angular';
 const wrappers = Object.values(library).filter((one) => typeof one === 'function' && 'ɵcmp' in one);
-const Sheet = Component({ selector: 'main', imports: wrappers, template: ${JSON.stringify(sheetHtml(sheet))} })(class Sheet {});
+const Sheet = Component({ selector: 'main', imports: wrappers, template: ${JSON.stringify(sheetHtml(sheet, sampleHtml(angularOpen, angularText)))} })(
+  class Sheet {
+    settings = ${JSON.stringify(sheet.samples.map((sample) => sample.settings))};
+  },
+);
 await bootstrapApplication(Sheet, { providers: [provideZonelessChangeDetection()] });
 `;
 

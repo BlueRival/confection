@@ -12,11 +12,13 @@ const TYPES: Readonly<Record<string, string>> = { '.html': 'text/html', '.js': '
 /** What a page came to. Each list names the things that failed, so an empty list is a pass. */
 export const pageReportSchema = z.object({
   errors: z.array(z.string()),
-  counts: z.object({ token: z.number(), component: z.number(), class: z.number() }),
+  counts: z.object({ token: z.number(), component: z.number(), class: z.number(), sample: z.number() }),
   tokensWithNoValue: z.array(z.string()),
   componentsNotDefined: z.array(z.string()),
   componentsNotRendered: z.array(z.string()),
   classesWithNoBox: z.array(z.string()),
+  samplesThatDrawNothing: z.array(z.string()),
+  settingsNotSet: z.array(z.string()),
 });
 export type PageReport = z.infer<typeof pageReportSchema>;
 
@@ -50,10 +52,12 @@ function collectErrors(page: Page): string[] {
 
 // Runs in the page, after its script has run. Resolves when every component on the sheet that is defined has rendered, which each marks with a
 // class on itself, then reads the sheet.
-async function readPage(): Promise<unknown> {
+async function readPage(settings: readonly Readonly<Record<string, unknown>>[]): Promise<unknown> {
   const all = (kind: string): HTMLElement[] => [...document.querySelectorAll<HTMLElement>(`[data-sheet="${kind}"]`)];
   const defined = (one: HTMLElement): boolean => customElements.get(one.localName) !== undefined;
-  const pending = (): boolean => all('component').some((one) => defined(one) && !one.classList.contains('hydrated'));
+  // Every component on the page: the ones of the sheet, and the ones in the samples, which may be inside one another.
+  const components = (): HTMLElement[] => [...document.querySelectorAll<HTMLElement>('[data-sheet="component"], [data-sheet="sample"] *')].filter((one) => one.localName.includes('-'));
+  const pending = (): boolean => components().some((one) => defined(one) && !one.classList.contains('hydrated'));
   if (pending()) {
     await new Promise<void>((resolve) => {
       const observer = new MutationObserver(() => {
@@ -65,25 +69,34 @@ async function readPage(): Promise<unknown> {
     });
   }
   await document.fonts.ready;
+  // An element that takes room, wherever it is: one that is kept off the page until it has the focus still counts.
+  const hasSize = (one: Element): boolean => one.getBoundingClientRect().width > 0 && one.getBoundingClientRect().height > 0;
   const hasBox = (one: HTMLElement): boolean => one.getClientRects().length > 0 || getComputedStyle(one).display === 'none' || getComputedStyle(one).display === 'contents';
   return {
-    counts: { token: all('token').length, component: all('component').length, class: all('class').length },
+    counts: { token: all('token').length, component: all('component').length, class: all('class').length, sample: all('sample').length },
     tokensWithNoValue: all('token').filter((one) => getComputedStyle(one).getPropertyValue('--applied').trim() === '').map((one) => one.textContent ?? ''),
-    componentsNotDefined: all('component').filter((one) => !defined(one)).map((one) => one.localName),
-    componentsNotRendered: all('component').filter((one) => defined(one) && !one.classList.contains('hydrated')).map((one) => one.localName),
+    componentsNotDefined: components().filter((one) => !defined(one)).map((one) => one.localName),
+    componentsNotRendered: components().filter((one) => defined(one) && !one.classList.contains('hydrated')).map((one) => one.localName),
     classesWithNoBox: all('class').filter((one) => !hasBox(one)).map((one) => one.className),
+    // The settings of each sample that its component does not hold: the section of a sample holds its component first.
+    settingsNotSet: all('sample').flatMap((section, index) =>
+      Object.entries(settings[index] ?? {})
+        .filter(([name, value]) => JSON.stringify(Object(section.firstElementChild)[name]) !== JSON.stringify(value))
+        .map(([name]) => `${section.title}: ${name}`),
+    ),
+    samplesThatDrawNothing: all('sample').filter((one) => ![...one.querySelectorAll('*')].some(hasSize)).map((one) => one.title),
   };
 }
 
-/** Loads the page in the folder `page` in a tab of its own, with the built library from the folder `dist`, and reports what it came to. */
-export async function loadPage(browser: Browser, at: { readonly page: string; readonly dist: string }): Promise<PageReport> {
+/** Loads the page in the folder `page` in a tab of its own, with the built library from the folder `dist`, and reports what it came to. `settings` are the settings of each sample of the sheet, in its order. */
+export async function loadPage(browser: Browser, at: { readonly page: string; readonly dist: string; readonly settings: readonly Readonly<Record<string, unknown>>[] }): Promise<PageReport> {
   const context = await browser.newContext();
   try {
     await context.route(`${ORIGIN}/**`, answer(at.page, at.dist));
     const page = await context.newPage();
     const errors = collectErrors(page);
     await page.goto(`${ORIGIN}/`, { waitUntil: 'load' });
-    const read: unknown = await page.evaluate(readPage);
+    const read: unknown = await page.evaluate(readPage, at.settings);
     return pageReportSchema.parse({ ...Object(read), errors });
   } finally {
     await context.close();
