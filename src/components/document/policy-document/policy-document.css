@@ -1,8 +1,11 @@
 /* Implements layouts/policy-document/spec.md, spec version 0.1.0. */
 @layer bx.elements {
-  /* Numbers come from the list counters of nested ordered lists. A page that continues the policy starts its list of
-     sections at the next number, so section and clause numbers continue from page to page. */
+  /* Each level has a counter of its own, and a number is put together from them. A browser puts a 0 in front of
+     counters() for a list inside a container, so the numbers do not come from the counters of the lists themselves.
+     A page that continues the policy gives the number of its first section in --bx-policy-document-first-section,
+     beside the start attribute of the list, so section and clause numbers continue from page to page. */
   .bx-policy-document__sections {
+    counter-reset: bx-policy-section calc(var(--bx-policy-document-first-section, 1) - 1);
     display: flex;
     flex-direction: column;
     gap: var(--bx-space-300);
@@ -75,6 +78,7 @@
   /* A section. Its number comes from a counter and is drawn before the heading. */
   /* A section stays a list item so that it counts. */
   .bx-policy-document__section {
+    counter-increment: bx-policy-section;
     display: list-item;
     min-width: 0;
   }
@@ -93,13 +97,14 @@
   }
 
   .bx-policy-document__heading::before {
-    content: counter(list-item);
+    content: counter(bx-policy-section);
     flex: none;
     min-inline-size: var(--bx-space-600);
     color: var(--bx-color-text-brand);
   }
 
   .bx-policy-document__clauses {
+    counter-reset: bx-policy-clause;
     display: flex;
     flex-direction: column;
     gap: var(--bx-space-150);
@@ -110,13 +115,14 @@
 
   /* A clause has a hanging indent: the number at 36 pt and the text at 72 pt from the start of the section. */
   .bx-policy-document__clause {
+    counter-increment: bx-policy-clause;
     position: relative;
     padding-inline-start: var(--bx-space-600);
     break-inside: avoid;
   }
 
   .bx-policy-document__clause::before {
-    content: counters(list-item, ".");
+    content: counter(bx-policy-section) "." counter(bx-policy-clause);
     position: absolute;
     inset-inline-start: 0;
     color: var(--bx-color-text-brand);
@@ -125,6 +131,7 @@
   }
 
   .bx-policy-document__subclauses {
+    counter-reset: bx-policy-subclause;
     display: flex;
     flex-direction: column;
     gap: var(--bx-space-100);
@@ -134,12 +141,13 @@
   }
 
   .bx-policy-document__subclause {
+    counter-increment: bx-policy-subclause;
     position: relative;
     padding-inline-start: var(--bx-space-600);
   }
 
   .bx-policy-document__subclause::before {
-    content: counters(list-item, ".");
+    content: counter(bx-policy-section) "." counter(bx-policy-clause) "." counter(bx-policy-subclause);
     position: absolute;
     inset-inline-start: 0;
     color: var(--bx-color-text-brand);
