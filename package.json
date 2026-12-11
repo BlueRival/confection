@@ -26,6 +26,7 @@
     "test:coverage": "vitest run --coverage",
     "test:packaging": "vitest run --config vitest.library.config.ts",
     "test:frameworks": "vitest run --config vitest.frameworks.config.ts",
+    "test:frameworks:show": "SHEET_SHOW=1 vitest run --config vitest.frameworks.config.ts",
     "test:elements": "vitest run --config vitest.spec.config.ts",
     "install:angular-tools": "npm --prefix wrappers/angular ci",
     "build:all": "npm run -s build:before && stencil build --config stencil.hydrate.config.ts && npm run -s build:after",

@@ -25,6 +25,8 @@ export const pageReportSchema = z.object({
   classesWithNoBox: z.array(z.string()),
   samplesThatDrawNothing: z.array(z.string()),
   settingsNotSet: z.array(z.string()),
+  modals: z.array(z.string()),
+  modalsNotShown: z.array(z.string()),
 });
 export type PageReport = z.infer<typeof pageReportSchema>;
 
@@ -109,8 +111,58 @@ async function readPage(samples: readonly SampleSettings[]): Promise<unknown> {
   };
 }
 
-/** Loads the page in the folder `page` in a tab of its own, with the built library from the folder `dist`, and reports what it came to. `samples` are the settings of each sample of the sheet, in its order. */
-export async function loadPage(browser: Browser, at: { readonly page: string; readonly dist: string; readonly samples: readonly SampleSettings[] }): Promise<PageReport> {
+// Runs in the page. Among the components of the samples that hold a dialog, the ones at the places `hosts` are open or closed by their setting
+// `open`: the one at the place `shown` is opened and every other is closed. Resolves when each dialog is in that state. With no `hosts` it changes
+// nothing and tells which places hold a dialog that is open as a modal window.
+async function setModals(to: { readonly hosts: readonly number[]; readonly shown: number | null }): Promise<{ places: number[]; title: string; shown: boolean }> {
+  const holders = [...document.querySelectorAll<HTMLElement>('[data-sheet="sample"] *')].filter((one) => one.shadowRoot?.querySelector('dialog') != null);
+  const dialogAt = (place: number): HTMLDialogElement => Object(holders[place]?.shadowRoot?.querySelector('dialog'));
+  const settled = (): boolean => to.hosts.every((place) => dialogAt(place).matches(':modal') === (place === to.shown));
+  to.hosts.forEach((place) => Object.assign(holders[place] ?? {}, { open: place === to.shown }));
+  if (!settled()) {
+    await new Promise<void>((resolve) => {
+      const observer = new MutationObserver(() => {
+        if (!settled()) return;
+        observer.disconnect();
+        resolve();
+      });
+      to.hosts.forEach((place) => observer.observe(dialogAt(place), { attributes: true, attributeFilter: ['open'] }));
+    });
+  }
+  const box = to.shown === null ? null : dialogAt(to.shown).getBoundingClientRect();
+  return {
+    places: holders.flatMap((_holder, place) => (dialogAt(place).matches(':modal') ? [place] : [])),
+    title: to.shown === null ? '' : (holders[to.shown]?.closest<HTMLElement>('[data-sheet="sample"]')?.title ?? ''),
+    shown: box !== null && box.width > 0 && box.height > 0 && box.top >= 0 && box.left >= 0 && box.bottom <= innerHeight && box.right <= innerWidth,
+  };
+}
+
+// Opens each modal window of the samples alone, then closes it, and tells which ones were not drawn inside the window of the browser.
+async function showModals(page: Page): Promise<Pick<PageReport, 'modals' | 'modalsNotShown'>> {
+  const { places } = await page.evaluate(setModals, { hosts: [], shown: null });
+  const seen: { title: string; shown: boolean }[] = [];
+  for (const place of places) seen.push(await page.evaluate(setModals, { hosts: places, shown: place }));
+  await page.evaluate(setModals, { hosts: places, shown: null });
+  return { modals: seen.map((one) => one.title), modalsNotShown: seen.filter((one) => !one.shown).map((one) => one.title) };
+}
+
+// Brings each sample into view in turn, for a person who watches.
+async function walk(page: Page): Promise<void> {
+  const samples = page.locator('[data-sheet="sample"]');
+  const count = await samples.count();
+  for (let index = 0; index < count; index += 1) await samples.nth(index).scrollIntoViewIfNeeded();
+}
+
+/** One page to load: its folder, the folder of the built library, the settings of each sample of the sheet in its order, and whether a person watches. */
+export interface PageToLoad {
+  readonly page: string;
+  readonly dist: string;
+  readonly samples: readonly SampleSettings[];
+  readonly watched: boolean;
+}
+
+/** Loads the page in a tab of its own and reports what it came to. */
+export async function loadPage(browser: Browser, at: PageToLoad): Promise<PageReport> {
   const context = await browser.newContext();
   try {
     await context.route(`${ORIGIN}/**`, answer(at.page, at.dist));
@@ -118,7 +170,9 @@ export async function loadPage(browser: Browser, at: { readonly page: string; re
     const errors = collectErrors(page);
     await page.goto(`${ORIGIN}/`, { waitUntil: 'load' });
     const read: unknown = await page.evaluate(readPage, at.samples);
-    return pageReportSchema.parse({ ...Object(read), errors });
+    const modals = await showModals(page);
+    if (at.watched) await walk(page);
+    return pageReportSchema.parse({ ...Object(read), ...modals, errors });
   } finally {
     await context.close();
   }
