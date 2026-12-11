@@ -36,7 +36,8 @@ export function list<Item extends z.ZodType>(item: Item, { min, max }: Size = {}
   const bound = (kind: 'needs' | 'allows') => (issue: { readonly input?: unknown }): string => {
     const count = Array.isArray(issue.input) ? issue.input.length : 0;
     const exactly = min !== undefined && min === max;
-    return kind === 'needs' ? `needs ${exactly ? 'exactly' : 'at least'} ${min} items, has ${count}` : `allows ${exactly ? 'exactly' : 'at most'} ${max} items, has ${count}`;
+    const items = (n: number | undefined): string => `${n} ${n === 1 ? 'item' : 'items'}`;
+    return kind === 'needs' ? `needs ${exactly ? 'exactly' : 'at least'} ${items(min)}, has ${count}` : `allows ${exactly ? 'exactly' : 'at most'} ${items(max)}, has ${count}`;
   };
   let schema = z.array(item, { error: wrongKind('a list') });
   if (min !== undefined) schema = schema.min(min, { error: bound('needs') });
