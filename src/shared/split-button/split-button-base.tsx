@@ -6,6 +6,7 @@ import { applyDefaults } from '../defaults';
 import { Icon } from '../icon/icon';
 import { TYPEAHEAD_MS, typeahead } from '../typeahead';
 import type { MenuItem } from './split-button.types';
+import { opensAbove } from '../popup';
 
 let nextId = 0;
 
@@ -89,7 +90,7 @@ export abstract class BxMenuButtonBase {
     return `${this.uid}-menu`;
   }
 
-  // Opens below and at the start edge. Flips above when there is no room below and more room above. Aligns to the end
+  // Opens below and at the start edge. Flips above when there is no room below and more room above, for a trigger that is in the window. Aligns to the end
   // edge when the menu would run past the right side of the window.
   private place(): void {
     const root = this.host.shadowRoot;
@@ -103,8 +104,7 @@ export abstract class BxMenuButtonBase {
     const height = menu.offsetHeight;
     const width = menu.offsetWidth;
     const gap = this._above ? -(menu.offsetTop + height) : menu.offsetTop - parent.offsetHeight;
-    const below = window.innerHeight - box.bottom;
-    this._above = height + gap > below && box.top > below;
+    this._above = opensAbove(box, height + gap);
     const overflowsEnd = box.left + width > window.innerWidth;
     const fitsEnd = box.right - width >= 0;
     this._end = this.align === 'end' ? fitsEnd : overflowsEnd && fitsEnd;

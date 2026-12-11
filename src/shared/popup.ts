@@ -8,14 +8,19 @@ export interface PopupPlacement {
   end: boolean;
 }
 
+/** Whether any part of the box is in the window. An anchor outside the window has no side a person sees, so a surface keeps its usual side there. */
+export const inWindow = (box: DOMRect): boolean => box.bottom > 0 && box.top < window.innerHeight;
+
+/** Whether a surface that needs this height opens above its anchor: the anchor is in the window, there is no room for the surface below, and there is more room above. */
+export const opensAbove = (box: DOMRect, needed: number): boolean => {
+  const below = window.innerHeight - box.bottom;
+  return inWindow(box) && needed > below && box.top > below;
+};
+
 export const placePopup = (popup: HTMLElement, anchor: Element): PopupPlacement => {
   const box = anchor.getBoundingClientRect();
-  const height = popup.offsetHeight + GAP;
   const width = popup.offsetWidth;
-  const below = window.innerHeight - box.bottom;
-  // An anchor outside the window has no side a person sees, so the surface keeps its usual side, below.
-  const seen = box.bottom > 0 && box.top < window.innerHeight;
-  const above = seen && height > below && box.top > below;
+  const above = opensAbove(box, popup.offsetHeight + GAP);
   const end = box.left + width > window.innerWidth && box.right - width >= 0;
   return { above, end };
 };

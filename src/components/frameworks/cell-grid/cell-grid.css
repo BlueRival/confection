@@ -212,8 +212,12 @@
   }
 
   .bx-cell-grid[aria-disabled="true"] {
-    opacity: var(--bx-opacity-disabled);
     pointer-events: none;
+  }
+
+  /* A locked grid dims its cells and its labels. The notice over it is a message to read, so it keeps its full strength. */
+  .bx-cell-grid[aria-disabled="true"] :is(.bx-cell-grid__row, .bx-cell-grid__column, .bx-cell-grid__labels) {
+    opacity: var(--bx-opacity-disabled);
   }
 
   /* The mini grid has no labels and no overlay. */

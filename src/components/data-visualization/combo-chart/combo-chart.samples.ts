@@ -12,13 +12,13 @@ export const samples: readonly Sample[] = [
   {
     name: 'Findings opened and closed, large',
     tag: 'bx-combo-chart',
-    settings: { label: 'Security findings opened and closed each month, 2026', format: 'number', size: 'lg', categoryLabel: 'Month', series: [{ key: 'opened', label: 'Opened', type: 'bar', slot: 3 }, { key: 'closed', label: 'Closed', type: 'line', slot: 2 }], data: rows([['May', 64, 41], ['Jun', 58, 52], ['Jul', 71, 66], ['Aug', 49, 63], ['Sep', 52, 74], ['Oct', 47, 69]], 'opened', 'closed'), summary: 'Since August the team has closed more findings than it found each month.' },
+    settings: { label: 'Security findings opened and closed each month, 2026', format: 'number', size: 'lg', categoryLabel: 'Month', series: [{ key: 'opened', label: 'Opened', type: 'bar', slot: 3 }, { key: 'closed', label: 'Closed', type: 'line', slot: 2 }], data: rows([['May', 64, 41], ['Jun', 58, 52], ['Jul', 71, 66], ['Aug', 49, 63], ['Sep', 52, 74], ['Oct', 47, 69]], 'opened', 'closed'), summary: 'From August on, more findings were closed than opened each month.' },
     html: '',
   },
   {
-    name: 'Conversion rate, small',
+    name: 'Visits and sign-ups, small',
     tag: 'bx-combo-chart',
-    settings: { label: 'Visits and conversion rate by quarter', format: 'number', size: 'sm', hideTable: true, categoryLabel: 'Quarter', series: [{ key: 'visits', label: 'Visits (thousands)', type: 'bar' }, { key: 'rate', label: 'Conversion rate', type: 'line' }], data: rows([['Q1', 120, 2.1], ['Q2', 135, 2.4], ['Q3', 150, 2.2], ['Q4', 182, 3.1]], 'visits', 'rate'), summary: 'Visits grew every quarter and conversion peaked in Q4.' },
+    settings: { label: 'Visits and sign-ups by quarter, in thousands', format: 'number', size: 'sm', hideTable: true, categoryLabel: 'Quarter', series: [{ key: 'visits', label: 'Visits (thousands)', type: 'bar' }, { key: 'signups', label: 'Sign-ups (thousands)', type: 'line' }], data: rows([['Q1', 120, 48], ['Q2', 135, 61], ['Q3', 150, 55], ['Q4', 182, 92]], 'visits', 'signups'), summary: 'Visits grew every quarter. Sign-ups fell in Q3 and were highest in Q4.' },
     html: '',
   },
 ];
