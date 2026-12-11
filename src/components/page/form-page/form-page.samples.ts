@@ -13,6 +13,6 @@ export const samples: readonly Sample[] = [
     name: 'A step with progress and saved notice',
     tag: 'bx-form-page',
     settings: { eyebrow: 'Step 3 of 4', heading: 'Add a budget alert', headingLevel: 2 },
-    html: '<bx-button slot="nav" variant="tertiary" icon-start="arrow-left">Back</bx-button><bx-progress-bar slot="progress" size="sm" label="Request progress" value="50" value-text="50 percent complete"></bx-progress-bar><div slot="status" role="status"><bx-success-callout heading="Budget alert saved">The project owners receive an email at 90 percent of the monthly budget.</bx-success-callout></div>' + fields + actions,
+    html: '<bx-button slot="nav" variant="tertiary" icon-start="arrow-left">Back</bx-button><bx-progress-bar slot="progress" size="sm" label="Request progress" value="50" value-text="2 of 4 steps complete"></bx-progress-bar><div slot="status" role="status"><bx-success-callout heading="Budget alert saved">The project owners receive an email at 90 percent of the monthly budget.</bx-success-callout></div>' + fields + actions,
   },
 ];
