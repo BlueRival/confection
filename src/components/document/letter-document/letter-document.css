@@ -24,9 +24,12 @@
     break-inside: avoid;
   }
 
-  /* The digital variant marks the place of the signature field. A signed PDF holds the field, so it does not print. */
+  /* The digital variant marks the place of the signature field. A signed PDF holds the field, so it does not print. The frame stands clear of the name, and it is
+     moved out by the same distance, so the name stays in line with the text of the letter. */
   .bx-letter-document__signature-field {
     inline-size: 60%;
+    margin-inline-start: calc(-1 * (var(--bx-space-150) + var(--bx-border-width-thin)));
+    padding: var(--bx-space-150);
     border: var(--bx-border-width-thin) dashed var(--bx-color-border-strong);
     border-radius: var(--bx-radius-sm);
   }
