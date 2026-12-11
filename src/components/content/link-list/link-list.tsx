@@ -31,6 +31,7 @@ interface DrawnLink {
  * @part item - One list item, an `li` element.
  * @part link - The link.
  * @part description - The line under a link that says what is behind it.
+ * @part icon - Each icon it shows.
  */
 @Component({
   tag: 'bx-link-list',

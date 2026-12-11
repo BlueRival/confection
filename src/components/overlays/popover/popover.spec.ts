@@ -3,6 +3,8 @@ import { opensAbove } from '../../../../spec-support/layout.ts';
 import { mount } from '../../../../spec-support/mount.ts';
 import { undefinedProperties } from '../../../../spec-support/sheets.ts';
 import './popover.tsx';
+import { checkContract } from '../../../../spec-support/contract.ts';
+import { samples } from './popover.samples.ts';
 
 const TAGS = ['bx-popover'];
 
@@ -33,4 +35,8 @@ describe('where a popover opens', () => {
     const open = (): Promise<HTMLElement> => mount(`<bx-popover heading="Project owner" trigger-label="Details" placement="${placement}" open>The team owns the project.</bx-popover>`);
     expect(await opensAbove(open, top, { surface: 'bx-popover__panel', above: 'bx-popover--above' })).toBe(above);
   });
+});
+
+checkContract(import.meta.dirname, samples, {
+  classes: ['bx-popover--above'],
 });

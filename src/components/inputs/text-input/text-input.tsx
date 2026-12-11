@@ -8,6 +8,7 @@ import { liveValue } from '../../../shared/live';
  *
  * @part field - The form field around the label, hint, error, and input.
  * @part input - The native input.
+ * @part icon - Each icon it shows.
  */
 @Component({
   tag: 'bx-text-input',

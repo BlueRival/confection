@@ -12,6 +12,7 @@ import { liveValue } from '../../../shared/live';
  * @part group - The row that holds the input and the Show button.
  * @part input - The native input.
  * @part toggle - The Show or Hide button.
+ * @part icon - Each icon it shows.
  */
 @Component({
   tag: 'bx-password-input',

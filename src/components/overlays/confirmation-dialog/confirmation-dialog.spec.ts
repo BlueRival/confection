@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { mount } from '../../../../spec-support/mount.ts';
 import { undefinedProperties } from '../../../../spec-support/sheets.ts';
 import './confirmation-dialog.tsx';
+import { checkContract } from '../../../../spec-support/contract.ts';
+import { samples } from './confirmation-dialog.samples.ts';
 
 const TAGS = ['bx-confirmation-dialog'];
 
@@ -18,4 +20,13 @@ describe('confirmation-dialog', () => {
   it('reads only custom properties that exist', () => {
     expect(undefinedProperties(import.meta.dirname)).toEqual([]);
   });
+});
+
+checkContract(import.meta.dirname, samples, {
+  parts: ['cancel-button', 'confirm-button', 'confirm-text', 'message'],
+  settings: ['heading', 'variant'],
+  classes: [
+    'bx-confirmation-dialog__confirm-text', 'bx-confirmation-dialog__content', 'bx-confirmation-dialog__icon', 'bx-confirmation-dialog__message',
+    'bx-confirmation-dialog__summary',
+  ],
 });

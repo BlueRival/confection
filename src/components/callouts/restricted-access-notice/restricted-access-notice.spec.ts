@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { mount } from '../../../../spec-support/mount.ts';
 import { undefinedProperties } from '../../../../spec-support/sheets.ts';
 import './restricted-access-notice.tsx';
+import { checkContract } from '../../../../spec-support/contract.ts';
+import { samples } from './restricted-access-notice.samples.ts';
 
 const TAGS = ['bx-restricted-access-notice'];
 
@@ -18,4 +20,13 @@ describe('restricted-access-notice', () => {
   it('reads only custom properties that exist', () => {
     expect(undefinedProperties(import.meta.dirname)).toEqual([]);
   });
+});
+
+checkContract(import.meta.dirname, samples, {
+  parts: ['marker'],
+  settings: ['variant'],
+  classes: [
+    'bx-restricted-access-notice--document', 'bx-restricted-access-notice__document-label', 'bx-restricted-access-notice__marker',
+    'bx-restricted-access-notice__marker-icon',
+  ],
 });

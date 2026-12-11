@@ -43,6 +43,7 @@ const DEFAULTS = {
  * @part card-link - The link of a card. It covers the whole card.
  * @part card-count - The line that says how many pages are inside.
  * @part footer - The closing sentence.
+ * @part icon - Each icon it shows.
  */
 @Component({
   tag: 'bx-section-landing-page',

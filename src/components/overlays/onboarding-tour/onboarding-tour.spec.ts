@@ -2,6 +2,8 @@ import { describe, expect, it, vi } from 'vitest';
 import { mount, rendered } from '../../../../spec-support/mount.ts';
 import { undefinedProperties } from '../../../../spec-support/sheets.ts';
 import './onboarding-tour.tsx';
+import { checkContract } from '../../../../spec-support/contract.ts';
+import { samples } from './onboarding-tour.samples.ts';
 
 const TAGS = ['bx-onboarding-tour'];
 
@@ -35,4 +37,11 @@ describe('onboarding-tour', () => {
   it('reads only custom properties that exist', () => {
     expect(undefinedProperties(import.meta.dirname)).toEqual([]);
   });
+});
+
+checkContract(import.meta.dirname, samples, {
+  classes: [
+    'bx-onboarding-tour', 'bx-onboarding-tour__actions', 'bx-onboarding-tour__body', 'bx-onboarding-tour__count', 'bx-onboarding-tour__heading',
+    'bx-onboarding-tour__panel', 'bx-onboarding-tour__panel--centered', 'bx-onboarding-tour__ring', 'bx-onboarding-tour__skip',
+  ],
 });

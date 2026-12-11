@@ -6,6 +6,7 @@ import { labelsOffTheirFill, seriesWithoutLabelColor } from '../../../../spec-su
 import { undefinedProperties } from '../../../../spec-support/sheets.ts';
 import { samples } from './proportion-bar.samples.ts';
 import './proportion-bar.tsx';
+import { checkContract } from '../../../../spec-support/contract.ts';
 
 const TAGS = ['bx-proportion-bar'];
 
@@ -36,4 +37,20 @@ describe('the labels inside the fills of bx-proportion-bar', () => {
   it('take the label color of their series', () => {
     expect(seriesWithoutLabelColor(path.join(import.meta.dirname, 'proportion-bar.css'), 'bx-proportion-bar__label')).toEqual([]);
   });
+});
+
+checkContract(import.meta.dirname, samples, {
+  parts: ['tooltip'],
+  settings: ['dense', 'form', 'size'],
+  classes: [
+    'bx-proportion-bar__label', 'bx-proportion-bar__label--other', 'bx-proportion-bar__label--s1', 'bx-proportion-bar__label--s2',
+    'bx-proportion-bar__label--s3', 'bx-proportion-bar__label--s4', 'bx-proportion-bar__label--s5', 'bx-proportion-bar__label--s6',
+    'bx-proportion-bar__label--s7', 'bx-proportion-bar__label--s8', 'bx-proportion-bar__label--severity-critical',
+    'bx-proportion-bar__label--severity-high', 'bx-proportion-bar__label--severity-low', 'bx-proportion-bar__label--severity-medium',
+    'bx-proportion-bar__segment', 'bx-proportion-bar__segment--active', 'bx-proportion-bar__segment--other', 'bx-proportion-bar__segment--s2',
+    'bx-proportion-bar__segment--s3', 'bx-proportion-bar__segment--s4', 'bx-proportion-bar__segment--s5', 'bx-proportion-bar__segment--s6',
+    'bx-proportion-bar__segment--s7', 'bx-proportion-bar__segment--s8', 'bx-proportion-bar__segment--severity-critical',
+    'bx-proportion-bar__segment--severity-high', 'bx-proportion-bar__segment--severity-low', 'bx-proportion-bar__segment--severity-medium',
+    'bx-proportion-bar__swatch--other',
+  ],
 });

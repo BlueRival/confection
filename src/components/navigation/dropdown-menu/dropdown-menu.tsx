@@ -15,6 +15,7 @@ import { BxDropdownMenuBase } from '../../../shared/dropdown-menu/dropdown-menu-
  * @part menu - The raised list of items.
  * @part item - One menu item.
  * @part divider - A line between groups of items.
+ * @part icon - Each icon it shows.
  */
 @Component({
   tag: 'bx-dropdown-menu',

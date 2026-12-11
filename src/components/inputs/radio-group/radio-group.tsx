@@ -27,6 +27,7 @@ export interface RadioOption {
  * @part circle - A drawn circle.
  * @part label - An option label.
  * @part hint - An option hint.
+ * @part icon - Each icon it shows.
  */
 @Component({
   tag: 'bx-radio-group',

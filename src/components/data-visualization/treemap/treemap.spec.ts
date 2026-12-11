@@ -6,6 +6,7 @@ import { labelsOffTheirFill, seriesWithoutLabelColor } from '../../../../spec-su
 import { undefinedProperties } from '../../../../spec-support/sheets.ts';
 import { samples } from './treemap.samples.ts';
 import './treemap.tsx';
+import { checkContract } from '../../../../spec-support/contract.ts';
 
 const TAGS = ['bx-treemap'];
 
@@ -36,4 +37,15 @@ describe('the labels inside the fills of bx-treemap', () => {
   it('take the label color of their series', () => {
     expect(seriesWithoutLabelColor(path.join(import.meta.dirname, 'treemap.css'), 'bx-treemap__label')).toEqual([]);
   });
+});
+
+checkContract(import.meta.dirname, samples, {
+  parts: ['tooltip'],
+  settings: ['size'],
+  classes: [
+    'bx-treemap__amount', 'bx-treemap__label--other', 'bx-treemap__label--s1', 'bx-treemap__label--s2', 'bx-treemap__label--s3',
+    'bx-treemap__label--s4', 'bx-treemap__label--s5', 'bx-treemap__label--s6', 'bx-treemap__label--s7', 'bx-treemap__label--s8', 'bx-treemap__name',
+    'bx-treemap__tile', 'bx-treemap__tile--active', 'bx-treemap__tile--other', 'bx-treemap__tile--s2', 'bx-treemap__tile--s3', 'bx-treemap__tile--s4',
+    'bx-treemap__tile--s5', 'bx-treemap__tile--s6', 'bx-treemap__tile--s7', 'bx-treemap__tile--s8',
+  ],
 });

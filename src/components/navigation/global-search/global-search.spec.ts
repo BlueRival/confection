@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { mount } from '../../../../spec-support/mount.ts';
 import { undefinedProperties } from '../../../../spec-support/sheets.ts';
 import './global-search.tsx';
+import { checkContract } from '../../../../spec-support/contract.ts';
+import { samples } from './global-search.samples.ts';
 
 const TAGS = ['bx-global-search'];
 
@@ -19,3 +21,5 @@ describe('global-search', () => {
     expect(undefinedProperties(import.meta.dirname)).toEqual([]);
   });
 });
+
+checkContract(import.meta.dirname, samples);

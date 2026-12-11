@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { mount } from '../../../../spec-support/mount.ts';
 import { undefinedProperties } from '../../../../spec-support/sheets.ts';
 import './error-state.tsx';
+import { checkContract } from '../../../../spec-support/contract.ts';
+import { samples } from './error-state.samples.ts';
 
 const TAGS = ['bx-error-state'];
 
@@ -18,4 +20,8 @@ describe('error-state', () => {
   it('reads only custom properties that exist', () => {
     expect(undefinedProperties(import.meta.dirname)).toEqual([]);
   });
+});
+
+checkContract(import.meta.dirname, samples, {
+  settings: ['statusHref', 'variant'],
 });

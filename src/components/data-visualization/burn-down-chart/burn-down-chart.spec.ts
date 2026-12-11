@@ -3,6 +3,8 @@ import { boxesStruck, drawChart, drawnRuns, valueLabelBoxes } from '../../../../
 import { mount } from '../../../../spec-support/mount.ts';
 import { undefinedProperties } from '../../../../spec-support/sheets.ts';
 import './burn-down-chart.tsx';
+import { checkContract } from '../../../../spec-support/contract.ts';
+import { samples } from './burn-down-chart.samples.ts';
 
 const TAGS = ['bx-burn-down-chart'];
 
@@ -29,4 +31,14 @@ describe('the end label of a burn-down chart', () => {
     const labels = valueLabelBoxes(root);
     expect([labels.length, boxesStruck(labels, drawnRuns(root, '.bx-burn-down-chart__line'))]).toEqual([1, 0]);
   });
+});
+
+checkContract(import.meta.dirname, samples, {
+  parts: ['tooltip'],
+  settings: ['format', 'size'],
+  classes: [
+    'bx-burn-down-chart__crosshair', 'bx-burn-down-chart__dot', 'bx-burn-down-chart__dot--s2', 'bx-burn-down-chart__key--ideal',
+    'bx-burn-down-chart__key--s1', 'bx-burn-down-chart__key--s2', 'bx-burn-down-chart__line', 'bx-burn-down-chart__line--ideal',
+    'bx-burn-down-chart__line--s2', 'bx-burn-down-chart__ring', 'bx-burn-down-chart__tooltip-row',
+  ],
 });

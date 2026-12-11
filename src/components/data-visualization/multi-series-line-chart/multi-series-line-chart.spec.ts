@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { mount } from '../../../../spec-support/mount.ts';
 import { undefinedProperties } from '../../../../spec-support/sheets.ts';
 import './multi-series-line-chart.tsx';
+import { checkContract } from '../../../../spec-support/contract.ts';
+import { samples } from './multi-series-line-chart.samples.ts';
 
 const TAGS = ['bx-multi-series-line-chart'];
 
@@ -18,4 +20,8 @@ describe('multi-series-line-chart', () => {
   it('reads only custom properties that exist', () => {
     expect(undefinedProperties(import.meta.dirname)).toEqual([]);
   });
+});
+
+checkContract(import.meta.dirname, samples, {
+  settings: ['format', 'headingLevel', 'label', 'layout', 'max', 'min', 'summary'],
 });

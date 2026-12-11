@@ -3,6 +3,8 @@ import { mount } from '../../../../spec-support/mount.ts';
 import { undefinedProperties } from '../../../../spec-support/sheets.ts';
 import { lockScroll, unlockScroll } from '../../../shared/scroll-lock.ts';
 import './modal-dialog.tsx';
+import { checkContract } from '../../../../spec-support/contract.ts';
+import { samples } from './modal-dialog.samples.ts';
 
 const TAGS = ['bx-modal-dialog'];
 
@@ -45,4 +47,8 @@ describe('the scroll lock of the page', () => {
     unlockScroll();
     expect([one, locked()]).toEqual([true, false]);
   });
+});
+
+checkContract(import.meta.dirname, samples, {
+  settings: ['persistent'],
 });

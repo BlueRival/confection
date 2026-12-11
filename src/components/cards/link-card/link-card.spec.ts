@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { mount } from '../../../../spec-support/mount.ts';
 import { undefinedProperties } from '../../../../spec-support/sheets.ts';
 import './link-card.tsx';
+import { checkContract } from '../../../../spec-support/contract.ts';
+import { samples } from './link-card.samples.ts';
 
 const TAGS = ['bx-link-card'];
 
@@ -19,3 +21,5 @@ describe('link-card', () => {
     expect(undefinedProperties(import.meta.dirname)).toEqual([]);
   });
 });
+
+checkContract(import.meta.dirname, samples);

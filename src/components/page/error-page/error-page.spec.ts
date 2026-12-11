@@ -3,6 +3,8 @@ import { mount } from '../../../../spec-support/mount.ts';
 import { undefinedProperties } from '../../../../spec-support/sheets.ts';
 import './error-page-help-item.tsx';
 import './error-page.tsx';
+import { checkContract } from '../../../../spec-support/contract.ts';
+import { samples } from './error-page.samples.ts';
 
 const TAGS = ['bx-error-page', 'bx-error-page-help-item'];
 
@@ -19,4 +21,8 @@ describe('error-page', () => {
   it('reads only custom properties that exist', () => {
     expect(undefinedProperties(import.meta.dirname)).toEqual([]);
   });
+});
+
+checkContract(import.meta.dirname, samples, {
+  settings: ['time'],
 });

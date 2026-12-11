@@ -28,6 +28,8 @@ import { BxDataTableBase } from '../../../shared/data-table/data-table-base';
  * @part checkbox - A selection checkbox.
  * @part empty - The empty state cell.
  * @part footer - The footer area.
+ * @part head - The header row group.
+ * @part icon - Each icon it shows.
  */
 @Component({
   tag: 'bx-data-table',

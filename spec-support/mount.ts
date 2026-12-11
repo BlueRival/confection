@@ -16,9 +16,15 @@ function ready(host: Element): Promise<void> {
   });
 }
 
-/** Puts the HTML in the page, waits until every custom element at its top that is defined has rendered, and gives the first element. */
-export async function mount<Host extends HTMLElement = HTMLElement>(html: string): Promise<Host> {
-  document.body.innerHTML = html;
+/**
+ * Puts the HTML in the page, waits until every custom element at its top that is defined has rendered, and gives the first element. The setup, when
+ * given, runs on the elements before they join the page, so their first render already has the settings it gives them.
+ */
+export async function mount<Host extends HTMLElement = HTMLElement>(html: string, setup?: (holder: Element) => void): Promise<Host> {
+  const holder = document.createElement('div');
+  holder.innerHTML = html;
+  setup?.(holder);
+  document.body.replaceChildren(...holder.childNodes);
   const defined = [...document.body.children].filter((child) => customElements.get(child.localName) !== undefined);
   await Promise.all(defined.map(ready));
   const first = document.body.firstElementChild;

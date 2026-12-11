@@ -16,6 +16,7 @@ import { mutationObserver } from '../../../shared/observers';
  * @part item - One level of the trail.
  * @part link - The link to a parent level.
  * @part current - The last item, the current page.
+ * @part icon - Each icon it shows.
  */
 @Component({
   tag: 'bx-breadcrumb',

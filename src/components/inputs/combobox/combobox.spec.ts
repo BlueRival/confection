@@ -3,6 +3,8 @@ import { mount } from '../../../../spec-support/mount.ts';
 import { undefinedProperties } from '../../../../spec-support/sheets.ts';
 import './combobox.tsx';
 import { placePopup } from '../../../shared/popup';
+import { checkContract } from '../../../../spec-support/contract.ts';
+import { samples } from './combobox.samples.ts';
 
 const TAGS = ['bx-combobox'];
 
@@ -42,4 +44,13 @@ describe('where the list of a combobox opens', () => {
   ])('opens $where: above is $above', ({ top, above }) => {
     expect(placed(top).above).toBe(above);
   });
+});
+
+checkContract(import.meta.dirname, samples, {
+  parts: ['message'],
+  settings: ['debounce', 'filterErrorText', 'loadingText', 'name', 'noResultsText', 'optional', 'valueLabel'],
+  classes: [
+    'bx-combobox--above', 'bx-combobox__checkbox', 'bx-combobox__message', 'bx-combobox__option--active', 'bx-combobox__option--multiple',
+    'bx-combobox__option-hint',
+  ],
 });

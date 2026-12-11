@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { mount } from '../../../../spec-support/mount.ts';
 import { undefinedProperties } from '../../../../spec-support/sheets.ts';
 import './skeleton-loader.tsx';
+import { checkContract } from '../../../../spec-support/contract.ts';
+import { samples } from './skeleton-loader.samples.ts';
 
 const TAGS = ['bx-skeleton-loader'];
 
@@ -18,4 +20,11 @@ describe('skeleton-loader', () => {
   it('reads only custom properties that exist', () => {
     expect(undefinedProperties(import.meta.dirname)).toEqual([]);
   });
+});
+
+checkContract(import.meta.dirname, samples, {
+  parts: ['block', 'circle', 'content'],
+  slots: [''],
+  settings: ['label', 'loadedLabel', 'preset'],
+  classes: ['bx-skeleton-loader__card', 'bx-skeleton-loader__layout--rows', 'bx-skeleton-loader__lines'],
 });

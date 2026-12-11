@@ -3,6 +3,8 @@ import { mount } from '../../../../spec-support/mount.ts';
 import { undefinedProperties } from '../../../../spec-support/sheets.ts';
 import './form-step.tsx';
 import './multi-step-form.tsx';
+import { checkContract } from '../../../../spec-support/contract.ts';
+import { samples } from './multi-step-form.samples.ts';
 
 const TAGS = ['bx-multi-step-form', 'bx-form-step'];
 
@@ -19,4 +21,10 @@ describe('multi-step-form', () => {
   it('reads only custom properties that exist', () => {
     expect(undefinedProperties(import.meta.dirname)).toEqual([]);
   });
+});
+
+checkContract(import.meta.dirname, samples, {
+  slots: ['', 'done', 'saved'],
+  settings: ['backLabel', 'heading', 'progressLabel', 'resumeLabel', 'savedHeading', 'stepLabel', 'view'],
+  classes: ['bx-multi-step-form__back'],
 });

@@ -13,6 +13,7 @@ const isNumber = (value: number | null | undefined): value is number => value !=
  * @part value-text - The value text above the bar.
  * @part track - The bar track. It carries the progressbar role.
  * @part fill - The filled part of the track.
+ * @part icon - Each icon it shows.
  */
 @Component({
   tag: 'bx-progress-bar',

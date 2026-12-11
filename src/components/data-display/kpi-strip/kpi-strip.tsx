@@ -20,6 +20,13 @@ const DEFAULTS = {
  * @part period - The period that all items share.
  * @part items - The list that holds the items.
  * @part item - One item of the `items` property.
+ * @part context - What the change of an item is compared with.
+ * @part delta - The change of an item, with its direction mark and hidden direction text.
+ * @part footer - The row of an item that holds the change and the context.
+ * @part label - What the number of an item counts or measures. It holds the link when the item has an `href`.
+ * @part link - The link of an item, drawn with its `href`.
+ * @part unit - The unit after the number of an item.
+ * @part value - The number of an item and its unit.
  */
 @Component({
   tag: 'bx-kpi-strip',

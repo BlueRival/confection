@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { mount } from '../../../../spec-support/mount.ts';
 import { undefinedProperties } from '../../../../spec-support/sheets.ts';
 import './progress-bar.tsx';
+import { checkContract } from '../../../../spec-support/contract.ts';
+import { samples } from './progress-bar.samples.ts';
 
 const TAGS = ['bx-progress-bar'];
 
@@ -18,4 +20,8 @@ describe('progress-bar', () => {
   it('reads only custom properties that exist', () => {
     expect(undefinedProperties(import.meta.dirname)).toEqual([]);
   });
+});
+
+checkContract(import.meta.dirname, samples, {
+  settings: ['size', 'variant'],
 });

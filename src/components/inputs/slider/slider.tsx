@@ -17,6 +17,7 @@ import { liveValue } from '../../../shared/live';
  * @part input - The native range input.
  * @part number - The number field, when `show-input` is set.
  * @part scale - The lowest and highest values under the track.
+ * @part icon - Each icon it shows.
  */
 @Component({
   tag: 'bx-slider',

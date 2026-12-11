@@ -32,6 +32,7 @@ const DEFAULTS = { values: [] as string[] };
  * @part option - One option.
  * @part message - The loading and no-results message.
  * @part count - The visible count of chosen options.
+ * @part icon - Each icon it shows.
  */
 @Component({
   tag: 'bx-multiselect',

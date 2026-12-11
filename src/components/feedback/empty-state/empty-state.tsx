@@ -16,6 +16,7 @@ import { SlotWatcher } from '../../../shared/slots';
  * @part title - The heading element.
  * @part text - The text region.
  * @part actions - The actions row.
+ * @part icon - Each icon it shows.
  */
 @Component({
   tag: 'bx-empty-state',

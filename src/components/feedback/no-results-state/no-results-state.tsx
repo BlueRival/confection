@@ -29,6 +29,7 @@ const DEFAULTS = { filters: [] as string[], suggestions: [] as string[] };
  * @part suggestions - The list of fixes.
  * @part actions - The actions row.
  * @part clear - The Clear button.
+ * @part icon - Each icon it shows.
  */
 @Component({
   tag: 'bx-no-results-state',

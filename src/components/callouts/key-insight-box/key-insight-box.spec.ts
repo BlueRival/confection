@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { mount } from '../../../../spec-support/mount.ts';
 import { undefinedProperties } from '../../../../spec-support/sheets.ts';
 import './key-insight-box.tsx';
+import { checkContract } from '../../../../spec-support/contract.ts';
+import { samples } from './key-insight-box.samples.ts';
 
 const TAGS = ['bx-key-insight-box'];
 
@@ -19,3 +21,5 @@ describe('key-insight-box', () => {
     expect(undefinedProperties(import.meta.dirname)).toEqual([]);
   });
 });
+
+checkContract(import.meta.dirname, samples);

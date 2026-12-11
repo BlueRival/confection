@@ -13,6 +13,7 @@ import { Icon } from '../../../shared/icon/icon';
  * @part heading - The heading.
  * @part list - The list of errors.
  * @part link - One error link.
+ * @part icon - Each icon it shows.
  */
 @Component({
   tag: 'bx-error-summary',

@@ -15,6 +15,7 @@ import { THEME_OPTIONS, THEME_VALUES, applyTheme, isStored, storedOrNull } from 
  * @part legend - The legend, "Theme" by default.
  * @part option - One radio option with its label.
  * @part input - The native radio input.
+ * @part icon - Each icon it shows.
  */
 @Component({
   tag: 'bx-theme-toggle',

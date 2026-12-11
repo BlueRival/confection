@@ -19,6 +19,7 @@ import { LARGEST, bubbleKey } from './bubble-chart.parts';
  * @part plot - The focusable plot area.
  * @part tooltip - The tooltip.
  * @part table - The data table disclosure.
+ * @part size-key - The key that shows what the bubble sizes mean.
  */
 @Component({
   tag: 'bx-bubble-chart',

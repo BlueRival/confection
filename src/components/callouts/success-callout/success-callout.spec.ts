@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { mount } from '../../../../spec-support/mount.ts';
 import { undefinedProperties } from '../../../../spec-support/sheets.ts';
 import './success-callout.tsx';
+import { checkContract } from '../../../../spec-support/contract.ts';
+import { samples } from './success-callout.samples.ts';
 
 const TAGS = ['bx-success-callout'];
 
@@ -19,3 +21,5 @@ describe('success-callout', () => {
     expect(undefinedProperties(import.meta.dirname)).toEqual([]);
   });
 });
+
+checkContract(import.meta.dirname, samples);

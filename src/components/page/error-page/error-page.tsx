@@ -29,6 +29,7 @@ import { helpIcon } from './error-page.helpers';
  * @part help-text - The line under the help heading.
  * @part help-list - The list of ways to get help.
  * @part help-item - One way to get help.
+ * @part icon - Each icon it shows.
  */
 @Component({
   tag: 'bx-error-page',

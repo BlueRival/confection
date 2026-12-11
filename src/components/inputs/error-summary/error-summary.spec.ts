@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { mount } from '../../../../spec-support/mount.ts';
 import { undefinedProperties } from '../../../../spec-support/sheets.ts';
 import './error-summary.tsx';
+import { checkContract } from '../../../../spec-support/contract.ts';
+import { samples } from './error-summary.samples.ts';
 
 const TAGS = ['bx-error-summary'];
 
@@ -19,3 +21,5 @@ describe('error-summary', () => {
     expect(undefinedProperties(import.meta.dirname)).toEqual([]);
   });
 });
+
+checkContract(import.meta.dirname, samples);

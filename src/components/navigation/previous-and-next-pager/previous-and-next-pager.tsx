@@ -15,6 +15,7 @@ const ICONS = 'bx-previous-and-next-pager__icon';
  * @part next - The next link. It also has the part `link`.
  * @part direction - The word "Previous" or "Next" with its arrow.
  * @part title - The title of the target page.
+ * @part icon - Each icon it shows.
  */
 @Component({
   tag: 'bx-previous-and-next-pager',

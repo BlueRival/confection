@@ -16,6 +16,8 @@ import { Icon } from '../../../shared/icon/icon';
  * @part state - The "On" or "Off" text.
  * @part track - The drawn track.
  * @part thumb - The drawn thumb.
+ * @part field - The block around the switch and its error message.
+ * @part icon - Each icon it shows.
  */
 @Component({
   tag: 'bx-switch',

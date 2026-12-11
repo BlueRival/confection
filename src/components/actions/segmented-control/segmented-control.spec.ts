@@ -3,6 +3,8 @@ import { mount } from '../../../../spec-support/mount.ts';
 import { undefinedProperties } from '../../../../spec-support/sheets.ts';
 import './segmented-control-option.tsx';
 import './segmented-control.tsx';
+import { checkContract } from '../../../../spec-support/contract.ts';
+import { samples } from './segmented-control.samples.ts';
 
 const TAGS = ['bx-segmented-control', 'bx-segmented-control-option'];
 
@@ -19,4 +21,9 @@ describe('segmented-control', () => {
   it('reads only custom properties that exist', () => {
     expect(undefinedProperties(import.meta.dirname)).toEqual([]);
   });
+});
+
+checkContract(import.meta.dirname, samples, {
+  settings: ['name', 'size'],
+  classes: ['bx-segmented-control--lg'],
 });

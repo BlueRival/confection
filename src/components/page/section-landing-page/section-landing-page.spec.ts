@@ -4,6 +4,8 @@ import { undefinedProperties } from '../../../../spec-support/sheets.ts';
 import './section-landing-card.tsx';
 import './section-landing-group.tsx';
 import './section-landing-page.tsx';
+import { checkContract } from '../../../../spec-support/contract.ts';
+import { samples } from './section-landing-page.samples.ts';
 
 const TAGS = ['bx-section-landing-page', 'bx-section-landing-card', 'bx-section-landing-group'];
 
@@ -20,4 +22,8 @@ describe('section-landing-page', () => {
   it('reads only custom properties that exist', () => {
     expect(undefinedProperties(import.meta.dirname)).toEqual([]);
   });
+});
+
+checkContract(import.meta.dirname, samples, {
+  slots: [''],
 });

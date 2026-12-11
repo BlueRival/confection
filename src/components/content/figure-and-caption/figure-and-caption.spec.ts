@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { mount } from '../../../../spec-support/mount.ts';
 import { undefinedProperties } from '../../../../spec-support/sheets.ts';
 import './figure-and-caption.tsx';
+import { checkContract } from '../../../../spec-support/contract.ts';
+import { samples } from './figure-and-caption.samples.ts';
 
 const TAGS = ['bx-figure-and-caption'];
 
@@ -19,3 +21,5 @@ describe('figure-and-caption', () => {
     expect(undefinedProperties(import.meta.dirname)).toEqual([]);
   });
 });
+
+checkContract(import.meta.dirname, samples);

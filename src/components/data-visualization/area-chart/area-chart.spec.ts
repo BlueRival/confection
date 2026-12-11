@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { mount } from '../../../../spec-support/mount.ts';
 import { undefinedProperties } from '../../../../spec-support/sheets.ts';
 import './area-chart.tsx';
+import { checkContract } from '../../../../spec-support/contract.ts';
+import { samples } from './area-chart.samples.ts';
 
 const TAGS = ['bx-area-chart'];
 
@@ -18,4 +20,9 @@ describe('area-chart', () => {
   it('reads only custom properties that exist', () => {
     expect(undefinedProperties(import.meta.dirname)).toEqual([]);
   });
+});
+
+checkContract(import.meta.dirname, samples, {
+  parts: ['tooltip'],
+  settings: ['area', 'hideLegend', 'max', 'min', 'size'],
 });

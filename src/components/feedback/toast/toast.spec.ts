@@ -3,6 +3,8 @@ import { mount } from '../../../../spec-support/mount.ts';
 import { undefinedProperties } from '../../../../spec-support/sheets.ts';
 import './toast-region.tsx';
 import './toast.tsx';
+import { checkContract } from '../../../../spec-support/contract.ts';
+import { samples } from './toast.samples.ts';
 
 const TAGS = ['bx-toast', 'bx-toast-region'];
 
@@ -50,4 +52,9 @@ describe('toast', () => {
   it('reads only custom properties that exist', () => {
     expect(undefinedProperties(import.meta.dirname)).toEqual([]);
   });
+});
+
+checkContract(import.meta.dirname, samples, {
+  settings: ['duration'],
+  classes: ['bx-toast--warning'],
 });

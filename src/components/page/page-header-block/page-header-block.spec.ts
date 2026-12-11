@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { mount } from '../../../../spec-support/mount.ts';
 import { undefinedProperties } from '../../../../spec-support/sheets.ts';
 import './page-header-block.tsx';
+import { checkContract } from '../../../../spec-support/contract.ts';
+import { samples } from './page-header-block.samples.ts';
 
 const TAGS = ['bx-page-header-block'];
 
@@ -18,4 +20,8 @@ describe('page-header-block', () => {
   it('reads only custom properties that exist', () => {
     expect(undefinedProperties(import.meta.dirname)).toEqual([]);
   });
+});
+
+checkContract(import.meta.dirname, samples, {
+  slots: [''],
 });

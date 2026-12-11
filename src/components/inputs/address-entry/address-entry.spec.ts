@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { mount } from '../../../../spec-support/mount.ts';
 import { undefinedProperties } from '../../../../spec-support/sheets.ts';
 import './address-entry.tsx';
+import { checkContract } from '../../../../spec-support/contract.ts';
+import { samples } from './address-entry.samples.ts';
 
 const TAGS = ['bx-address-entry'];
 
@@ -18,4 +20,8 @@ describe('address-entry', () => {
   it('reads only custom properties that exist', () => {
     expect(undefinedProperties(import.meta.dirname)).toEqual([]);
   });
+});
+
+checkContract(import.meta.dirname, samples, {
+  settings: ['errors', 'name', 'values'],
 });

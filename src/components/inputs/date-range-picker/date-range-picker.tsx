@@ -33,6 +33,7 @@ interface Problems {
  * @part button - A button that opens the calendar.
  * @part popup - The popup that holds the calendar.
  * @part calendar - The calendar.
+ * @part icon - Each icon it shows.
  */
 @Component({
   tag: 'bx-date-range-picker',

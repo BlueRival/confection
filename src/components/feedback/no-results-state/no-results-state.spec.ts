@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { mount } from '../../../../spec-support/mount.ts';
 import { undefinedProperties } from '../../../../spec-support/sheets.ts';
 import './no-results-state.tsx';
+import { checkContract } from '../../../../spec-support/contract.ts';
+import { samples } from './no-results-state.samples.ts';
 
 const TAGS = ['bx-no-results-state'];
 
@@ -18,4 +20,9 @@ describe('no-results-state', () => {
   it('reads only custom properties that exist', () => {
     expect(undefinedProperties(import.meta.dirname)).toEqual([]);
   });
+});
+
+checkContract(import.meta.dirname, samples, {
+  settings: ['searched'],
+  classes: ['bx-no-results-state__heading'],
 });

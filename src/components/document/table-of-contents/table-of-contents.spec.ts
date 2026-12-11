@@ -2,6 +2,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { undefinedProperties } from '../../../../spec-support/sheets.ts';
+import { checkContract } from '../../../../spec-support/contract.ts';
+import { samples } from './table-of-contents.samples.ts';
 
 const sheet = fs.readFileSync(path.join(import.meta.dirname, 'table-of-contents.css'), 'utf8');
 
@@ -14,3 +16,5 @@ describe('table-of-contents', () => {
     expect(undefinedProperties(import.meta.dirname)).toEqual([]);
   });
 });
+
+checkContract(import.meta.dirname, samples);

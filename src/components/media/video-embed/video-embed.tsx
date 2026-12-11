@@ -20,6 +20,7 @@ import { SlotWatcher } from '../../../shared/slots';
  * @part title - The heading element.
  * @part description - The description.
  * @part transcript - The transcript link.
+ * @part icon - Each icon it shows.
  */
 @Component({
   tag: 'bx-video-embed',

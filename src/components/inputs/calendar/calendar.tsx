@@ -39,6 +39,7 @@ interface DayState {
  * @part grid - The table of days.
  * @part weekday - A weekday column heading.
  * @part day - One date cell.
+ * @part icon - Each icon it shows.
  */
 @Component({
   tag: 'bx-calendar',

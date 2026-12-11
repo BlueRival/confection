@@ -13,6 +13,7 @@ import type { IconName } from '../../../shared/icon/icon-paths';
  * @part title - The heading.
  * @part text - The explanation.
  * @part actions - The actions row.
+ * @part icon - Each icon it shows.
  */
 @Component({
   tag: 'bx-chart-empty-state',

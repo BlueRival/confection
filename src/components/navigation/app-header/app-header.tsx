@@ -20,6 +20,7 @@ import { SlotWatcher } from '../../../shared/slots';
  * @part identity - The account and service name, a link when `href` is set.
  * @part menu-button - The button that opens the navigation panel.
  * @part navigation - The wrapper of the navigation slot, which is the panel below the wide range.
+ * @part icon - Each icon it shows.
  */
 @Component({
   tag: 'bx-app-header',

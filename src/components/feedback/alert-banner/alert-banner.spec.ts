@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { mount } from '../../../../spec-support/mount.ts';
 import { undefinedProperties } from '../../../../spec-support/sheets.ts';
 import './alert-banner.tsx';
+import { checkContract } from '../../../../spec-support/contract.ts';
+import { samples } from './alert-banner.samples.ts';
 
 const TAGS = ['bx-alert-banner'];
 
@@ -18,4 +20,9 @@ describe('alert-banner', () => {
   it('reads only custom properties that exist', () => {
     expect(undefinedProperties(import.meta.dirname)).toEqual([]);
   });
+});
+
+checkContract(import.meta.dirname, samples, {
+  settings: ['variant'],
+  classes: ['bx-alert-banner--emergency', 'bx-alert-banner--success'],
 });

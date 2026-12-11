@@ -22,6 +22,7 @@ import { formatTime, pad, parseTime, toMinutes } from './time-picker.helpers';
  * @part popup - The popup that holds the list.
  * @part listbox - The list of times.
  * @part option - One time.
+ * @part icon - Each icon it shows.
  */
 @Component({
   tag: 'bx-time-picker',

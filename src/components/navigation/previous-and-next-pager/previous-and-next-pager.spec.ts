@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { mount } from '../../../../spec-support/mount.ts';
 import { undefinedProperties } from '../../../../spec-support/sheets.ts';
 import './previous-and-next-pager.tsx';
+import { checkContract } from '../../../../spec-support/contract.ts';
+import { samples } from './previous-and-next-pager.samples.ts';
 
 const TAGS = ['bx-previous-and-next-pager'];
 
@@ -19,3 +21,5 @@ describe('previous-and-next-pager', () => {
     expect(undefinedProperties(import.meta.dirname)).toEqual([]);
   });
 });
+
+checkContract(import.meta.dirname, samples);

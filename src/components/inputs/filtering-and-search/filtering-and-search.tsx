@@ -37,6 +37,7 @@ interface PendingFocus {
  * @part clear-all - The Clear all button.
  * @part count - The result count.
  * @part results - The region that holds the default slot.
+ * @part icon - Each icon it shows.
  */
 @Component({
   tag: 'bx-filtering-and-search',

@@ -40,6 +40,7 @@ function compareCards(a: { card: CollectionCard; index: number }, b: { card: Col
  * @part card - One card.
  * @part link - The title link of a card.
  * @part empty - The message shown when there are no cards.
+ * @part icon - Each icon it shows.
  */
 @Component({
   tag: 'bx-card-collection',

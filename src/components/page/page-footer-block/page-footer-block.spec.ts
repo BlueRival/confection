@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { mount } from '../../../../spec-support/mount.ts';
 import { undefinedProperties } from '../../../../spec-support/sheets.ts';
 import './page-footer-block.tsx';
+import { checkContract } from '../../../../spec-support/contract.ts';
+import { samples } from './page-footer-block.samples.ts';
 
 const TAGS = ['bx-page-footer-block'];
 
@@ -18,4 +20,8 @@ describe('page-footer-block', () => {
   it('reads only custom properties that exist', () => {
     expect(undefinedProperties(import.meta.dirname)).toEqual([]);
   });
+});
+
+checkContract(import.meta.dirname, samples, {
+  settings: ['account'],
 });

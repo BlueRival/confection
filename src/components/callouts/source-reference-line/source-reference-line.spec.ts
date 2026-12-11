@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { mount } from '../../../../spec-support/mount.ts';
 import { undefinedProperties } from '../../../../spec-support/sheets.ts';
 import './source-reference-line.tsx';
+import { checkContract } from '../../../../spec-support/contract.ts';
+import { samples } from './source-reference-line.samples.ts';
 
 const TAGS = ['bx-source-reference-line'];
 
@@ -19,3 +21,5 @@ describe('source-reference-line', () => {
     expect(undefinedProperties(import.meta.dirname)).toEqual([]);
   });
 });
+
+checkContract(import.meta.dirname, samples);

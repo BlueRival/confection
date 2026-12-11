@@ -18,6 +18,7 @@ const format = (n: number): string => n.toLocaleString('en-US', { maximumFractio
  * @fires change - When the user commits a change.
  * @part field - The form field around the label, hint, error, and input.
  * @part input - The native input.
+ * @part icon - Each icon it shows.
  */
 @Component({
   tag: 'bx-number-input',

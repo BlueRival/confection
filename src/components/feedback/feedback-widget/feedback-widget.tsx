@@ -17,6 +17,7 @@ const HINT = 'Do not include personal information such as your password or payme
  * @part comment - The comment field.
  * @part send - The Send feedback button.
  * @part thanks - The thank-you message.
+ * @part icon - Each icon it shows.
  */
 @Component({
   tag: 'bx-feedback-widget',

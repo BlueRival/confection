@@ -20,6 +20,7 @@ const isItem = (node: Node): node is ItemElement => node instanceof HTMLElement 
  * @part base - The list that holds the items.
  * @part controls - The row that holds the show all control.
  * @part toggle-all - The show all and hide all button.
+ * @part icon - Each icon it shows.
  */
 @Component({
   tag: 'bx-accordion',

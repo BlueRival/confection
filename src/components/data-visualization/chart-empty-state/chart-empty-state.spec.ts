@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { mount } from '../../../../spec-support/mount.ts';
 import { undefinedProperties } from '../../../../spec-support/sheets.ts';
 import './chart-empty-state.tsx';
+import { checkContract } from '../../../../spec-support/contract.ts';
+import { samples } from './chart-empty-state.samples.ts';
 
 const TAGS = ['bx-chart-empty-state'];
 
@@ -19,3 +21,5 @@ describe('chart-empty-state', () => {
     expect(undefinedProperties(import.meta.dirname)).toEqual([]);
   });
 });
+
+checkContract(import.meta.dirname, samples);

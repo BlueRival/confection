@@ -3,6 +3,8 @@ import { mount } from '../../../../spec-support/mount.ts';
 import { undefinedProperties } from '../../../../spec-support/sheets.ts';
 import './chart-page-item.tsx';
 import './chart-page.tsx';
+import { checkContract } from '../../../../spec-support/contract.ts';
+import { samples } from './chart-page.samples.ts';
 
 const TAGS = ['bx-chart-page', 'bx-chart-page-item'];
 
@@ -19,4 +21,8 @@ describe('chart-page', () => {
   it('reads only custom properties that exist', () => {
     expect(undefinedProperties(import.meta.dirname)).toEqual([]);
   });
+});
+
+checkContract(import.meta.dirname, samples, {
+  settings: ['eyebrow', 'heading', 'lead'],
 });

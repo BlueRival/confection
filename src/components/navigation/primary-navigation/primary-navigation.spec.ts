@@ -2,6 +2,8 @@ import { describe, expect, it } from 'vitest';
 import { mount } from '../../../../spec-support/mount.ts';
 import { undefinedProperties } from '../../../../spec-support/sheets.ts';
 import './primary-navigation.tsx';
+import { checkContract } from '../../../../spec-support/contract.ts';
+import { samples } from './primary-navigation.samples.ts';
 
 const TAGS = ['bx-primary-navigation'];
 
@@ -18,4 +20,9 @@ describe('primary-navigation', () => {
   it('reads only custom properties that exist', () => {
     expect(undefinedProperties(import.meta.dirname)).toEqual([]);
   });
+});
+
+checkContract(import.meta.dirname, samples, {
+  settings: ['variant'],
+  classes: ['bx-primary-navigation--on-brand'],
 });

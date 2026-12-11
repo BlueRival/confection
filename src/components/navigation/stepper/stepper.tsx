@@ -18,6 +18,7 @@ const STATUS: Readonly<Record<string, string>> = { done: 'Completed', current: '
  * @part label - The name of the step.
  * @part link - The link inside the label of a completed step or a step with errors.
  * @part status - The word for the state of the step.
+ * @part icon - Each icon it shows.
  */
 @Component({
   tag: 'bx-stepper',

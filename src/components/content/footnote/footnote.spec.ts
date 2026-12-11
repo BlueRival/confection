@@ -4,6 +4,8 @@ import { undefinedProperties } from '../../../../spec-support/sheets.ts';
 import './footnote-item.tsx';
 import './footnote-ref.tsx';
 import './footnote.tsx';
+import { checkContract } from '../../../../spec-support/contract.ts';
+import { samples } from './footnote.samples.ts';
 
 const TAGS = ['bx-footnote', 'bx-footnote-item', 'bx-footnote-ref'];
 
@@ -20,4 +22,8 @@ describe('footnote', () => {
   it('reads only custom properties that exist', () => {
     expect(undefinedProperties(import.meta.dirname)).toEqual([]);
   });
+});
+
+checkContract(import.meta.dirname, samples, {
+  classes: ['bx-footnote__backlink', 'bx-footnote__item', 'bx-footnote__ref', 'bx-footnote__text'],
 });

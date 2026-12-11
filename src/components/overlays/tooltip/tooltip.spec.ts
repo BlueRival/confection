@@ -3,6 +3,8 @@ import { opensAbove } from '../../../../spec-support/layout.ts';
 import { mount } from '../../../../spec-support/mount.ts';
 import { undefinedProperties } from '../../../../spec-support/sheets.ts';
 import './tooltip.tsx';
+import { checkContract } from '../../../../spec-support/contract.ts';
+import { samples } from './tooltip.samples.ts';
 
 const TAGS = ['bx-tooltip'];
 
@@ -30,4 +32,9 @@ describe('where a tooltip opens', () => {
     const open = (): Promise<HTMLElement> => mount(`<bx-tooltip text="Exports the findings" placement="${placement}" open><button>Export</button></bx-tooltip>`);
     expect(await opensAbove(open, top, { surface: 'bx-tooltip__bubble', above: 'bx-tooltip--above' })).toBe(above);
   });
+});
+
+checkContract(import.meta.dirname, samples, {
+  settings: ['delay', 'disabled', 'placement'],
+  classes: ['bx-tooltip--align-end', 'bx-tooltip--align-start'],
 });
