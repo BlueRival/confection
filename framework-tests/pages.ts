@@ -6,6 +6,7 @@ import path from 'node:path';
 import { build } from 'esbuild';
 import type { Plugin } from 'esbuild';
 import { z } from 'zod';
+import { roomNeeded } from './room.ts';
 import { DEFAULT_SLOT, LABEL, wrapperName } from './sheet.ts';
 import type { SheetSample } from './samples.ts';
 import type { Sheet, SheetComponent } from './sheet.ts';
@@ -28,11 +29,11 @@ ${SHEETS.map((sheet) => `<link rel="stylesheet" href="${PACKAGE_PATH}/${sheet}">
 /* Each sample is a room of its own: what it fixes to the window stays inside it, and the script of the page makes it as tall as what it draws,
    so an open menu or calendar does not cover the next sample. It is also the container that the components measure their width against, as the
    region of a page that holds them is. */
-[data-sheet="sample"] { display: block; margin: 0 1rem 2rem; container-type: inline-size; }
+[data-sheet="sample"] { display: block; box-sizing: border-box; margin: 0 1rem 2rem; container-type: inline-size; }
 /* A component of the bare list that fixes itself to the window stays on the sheet, where the list has it. */
 #sheet, [data-sheet="component"] { contain: layout; }
-/* Each sample has its name above it, so a person who looks at the page knows what each one shows. */
-[data-sheet="sample"]::before { content: attr(title); display: block; margin-bottom: 0.5rem; font: 0.75rem/1.4 monospace; }
+/* Each sample has its name above it, so a person who looks at the page knows what each one shows. The name stays above what opens upward. */
+[data-sheet="sample"]::before { content: attr(title); display: block; position: relative; top: calc(-1 * var(--room-above, 0px)); margin-bottom: 0.5rem; font: 0.75rem/1.4 monospace; }
 </style>
 </head>
 <body>
@@ -66,14 +67,31 @@ const sheetHtml = (sheet: Sheet, sample: (one: SheetSample, index: number) => st
   ].join('\n');
 const asWritten = (html: string): string => html;
 
-// Makes each sample as tall as everything it draws, in the frame after a component draws and after the fonts load. A component marks its first
-// drawing with a class on itself; from then on, what it draws inside itself is watched too, because a component may draw again. A sample only grows: all heights are read first and then written, so the page is laid out once.
+// Gives each sample room for everything it draws, in the frame after a component draws and after the fonts load. A component marks its first
+// drawing with a class on itself; from then on, what it draws inside itself is watched too, because a component may draw again. A sample only
+// grows: every sample is measured first and then written, so the page is laid out once.
 const MAKE_ROOM = `let roomAsked = false;
+const roomNeeded = ${roomNeeded.toString()};
+const NAME_ROOM = 60;
+const grown = (now, more) => parseFloat(now) + more + 'px';
 const makeRoom = () => {
   roomAsked = false;
   const sections = [...document.querySelectorAll('[data-sheet="sample"]')];
-  const heights = sections.map((section) => (section.scrollHeight > section.clientHeight ? section.scrollHeight : null));
-  sections.forEach((section, index) => { if (heights[index] !== null) section.style.minHeight = heights[index] + 'px'; });
+  const needs = sections.map((section) => ({ ...roomNeeded(section), height: section.offsetHeight }));
+  sections.forEach((section, index) => {
+    const { top, left, right, bottom, height } = needs[index];
+    const margin = getComputedStyle(section);
+    if (top > 0) {
+      // One more line of room, for the name of the sample above what opened upward.
+      section.style.marginTop = grown(margin.marginTop, top + NAME_ROOM);
+      section.style.setProperty('--room-above', section.style.marginTop);
+    }
+    if (left > 0) section.style.marginLeft = grown(margin.marginLeft, left);
+    if (right > 0) section.style.marginRight = grown(margin.marginRight, right);
+    if (bottom > 0) section.style.minHeight = height + bottom + 'px';
+  });
+  // What is placed against the middle of its sample moves when the sample grows, so the samples are measured again until none needs more.
+  if (needs.some(({ top, left, right, bottom }) => top > 0 || left > 0 || right > 0 || bottom > 0)) askForRoom();
 };
 const askForRoom = () => {
   if (roomAsked) return;

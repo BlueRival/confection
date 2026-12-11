@@ -6,6 +6,7 @@ import { errors as playwrightErrors } from 'playwright';
 import type { Browser, Page, Route } from 'playwright';
 import { z } from 'zod';
 import { PACKAGE_PATH } from './pages.ts';
+import { SAMPLES_OUT_OF_ROOM } from './room.ts';
 
 const ORIGIN = 'http://sheet.test';
 const TYPES: Readonly<Record<string, string>> = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.woff2': 'font/woff2', '.json': 'application/json' };
@@ -189,15 +190,11 @@ async function showModals(page: Page, samples: readonly SampleSettings[]): Promi
   return { modals: seen.map((one) => one.title), modalsNotShown: seen.filter((one) => !one.shown).map((one) => one.title) };
 }
 
-// Runs in the page. The samples that leave their room: something they draw, such as an open menu, reaches below their section, where the next
-// sample is.
-const samplesOutOfRoom = (): string[] => [...document.querySelectorAll<HTMLElement>('[data-sheet="sample"]')].filter((one) => one.scrollHeight > one.clientHeight + 1).map((one) => one.title);
-
 // Whether every sample came to be inside its room. The page gives a sample its room after each time one of its components draws, so the wait
 // ends when the last one has. A sample that never fits is a step that hangs, and Playwright's own limit ends the wait.
 async function hasRooms(page: Page): Promise<boolean> {
   try {
-    await page.waitForFunction(() => [...document.querySelectorAll<HTMLElement>('[data-sheet="sample"]')].every((one) => one.scrollHeight <= one.clientHeight + 1));
+    await page.waitForFunction(`${SAMPLES_OUT_OF_ROOM}.length === 0`);
     return true;
   } catch (error) {
     if (error instanceof playwrightErrors.TimeoutError) return false;
@@ -230,7 +227,7 @@ export async function loadPage(browser: Browser, at: PageToLoad): Promise<PageRe
     await page.goto(`${ORIGIN}/`, { waitUntil: 'load' });
     const read: unknown = await page.evaluate(readPage, at.samples);
     const modals = await showModals(page, at.samples);
-    const samplesThatLeaveTheirRoom = (await hasRooms(page)) ? [] : await page.evaluate(samplesOutOfRoom);
+    const samplesThatLeaveTheirRoom = (await hasRooms(page)) ? [] : z.array(z.string()).parse(await page.evaluate(SAMPLES_OUT_OF_ROOM));
     if (at.watched) await walk(page);
     return pageReportSchema.parse({ ...Object(read), ...modals, samplesThatLeaveTheirRoom, errors });
   } finally {
