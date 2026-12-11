@@ -15,7 +15,7 @@ const GROUPED: SampleValue = [
 ];
 
 export const samples: readonly Sample[] = [
-  { name: 'Two teams chosen', tag: 'bx-multiselect', settings: { label: 'Teams with access', hint: 'Choose every team that needs to see this project.', noun: 'teams', options: TEAMS, values: ['records', 'platform'], required: true }, html: '' },
-  { name: 'Open with groups', tag: 'bx-multiselect', settings: { label: 'Teams', noun: 'teams', options: GROUPED, values: ['billing'], open: true }, html: '' },
-  { name: 'Empty with an error', tag: 'bx-multiselect', settings: { label: 'Teams with access', noun: 'teams', options: TEAMS, values: [], placeholder: 'Search teams', error: 'Choose at least 1 team', required: true, open: true }, html: '' },
+  { name: 'Two teams chosen', tag: 'bx-multiselect', settings: { label: 'Teams with access', hint: 'Choose every team that needs to see this project.', noun: 'teams', nounOne: 'team', options: TEAMS, values: ['records', 'platform'], required: true }, html: '' },
+  { name: 'Open with groups', tag: 'bx-multiselect', settings: { label: 'Teams', noun: 'teams', nounOne: 'team', options: GROUPED, values: ['billing'], open: true }, html: '' },
+  { name: 'Empty with an error', tag: 'bx-multiselect', settings: { label: 'Teams with access', noun: 'teams', nounOne: 'team', options: TEAMS, values: [], placeholder: 'Search teams', error: 'Choose at least 1 team', required: true, open: true }, html: '' },
 ];

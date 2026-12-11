@@ -51,6 +51,8 @@ export class BxMultiselect extends BxComboboxBase {
   @Prop({ mutable: true }) values: string[] = [];
   /** A word for the chosen options, such as "files". The visible count then reads "3 files selected". */
   @Prop() noun = '';
+  /** The word for one chosen option, such as "file". One chosen option then reads "1 file selected". Without it, one chosen option reads "1 selected". */
+  @Prop() nounOne = '';
 
   private readonly labels = new Map<string, string>();
   private defaultValues: string[] = [];
@@ -109,7 +111,8 @@ export class BxMultiselect extends BxComboboxBase {
 
   private get countText(): string {
     const n = this.values.length;
-    return n ? `${n} ${this.noun || 'selected'}${this.noun ? ' selected' : ''}` : '';
+    const noun = n === 1 ? this.nounOne : this.noun;
+    return n ? `${n} ${noun ? `${noun} ` : ''}selected` : '';
   }
 
   private announceChange(message: string): void {
