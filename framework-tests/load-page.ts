@@ -2,6 +2,7 @@
 // The page has an address of its own that no server answers: each request is answered here, from the folder of the page or from the built library.
 import fs from 'node:fs';
 import path from 'node:path';
+import { errors as playwrightErrors } from 'playwright';
 import type { Browser, Page, Route } from 'playwright';
 import { z } from 'zod';
 import { PACKAGE_PATH } from './pages.ts';
@@ -24,6 +25,7 @@ export const pageReportSchema = z.object({
   componentsNotRendered: z.array(z.string()),
   classesWithNoBox: z.array(z.string()),
   samplesThatDrawNothing: z.array(z.string()),
+  samplesThatLeaveTheirRoom: z.array(z.string()),
   settingsNotSet: z.array(z.string()),
   modals: z.array(z.string()),
   modalsNotShown: z.array(z.string()),
@@ -146,6 +148,22 @@ async function showModals(page: Page): Promise<Pick<PageReport, 'modals' | 'moda
   return { modals: seen.map((one) => one.title), modalsNotShown: seen.filter((one) => !one.shown).map((one) => one.title) };
 }
 
+// Runs in the page. The samples that leave their room: something they draw, such as an open menu, reaches below their section, where the next
+// sample is.
+const samplesOutOfRoom = (): string[] => [...document.querySelectorAll<HTMLElement>('[data-sheet="sample"]')].filter((one) => one.scrollHeight > one.clientHeight + 1).map((one) => one.title);
+
+// Whether every sample came to be inside its room. The page gives a sample its room after each time one of its components draws, so the wait
+// ends when the last one has. A sample that never fits is a step that hangs, and Playwright's own limit ends the wait.
+async function hasRooms(page: Page): Promise<boolean> {
+  try {
+    await page.waitForFunction(() => [...document.querySelectorAll<HTMLElement>('[data-sheet="sample"]')].every((one) => one.scrollHeight <= one.clientHeight + 1));
+    return true;
+  } catch (error) {
+    if (error instanceof playwrightErrors.TimeoutError) return false;
+    throw error;
+  }
+}
+
 // Brings each sample into view in turn, for a person who watches.
 async function walk(page: Page): Promise<void> {
   const samples = page.locator('[data-sheet="sample"]');
@@ -171,8 +189,9 @@ export async function loadPage(browser: Browser, at: PageToLoad): Promise<PageRe
     await page.goto(`${ORIGIN}/`, { waitUntil: 'load' });
     const read: unknown = await page.evaluate(readPage, at.samples);
     const modals = await showModals(page);
+    const samplesThatLeaveTheirRoom = (await hasRooms(page)) ? [] : await page.evaluate(samplesOutOfRoom);
     if (at.watched) await walk(page);
-    return pageReportSchema.parse({ ...Object(read), ...modals, errors });
+    return pageReportSchema.parse({ ...Object(read), ...modals, samplesThatLeaveTheirRoom, errors });
   } finally {
     await context.close();
   }
