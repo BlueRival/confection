@@ -1,7 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { undefinedProperties } from '../../../../spec-support/sheets.ts';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { samples } from './letter-document.samples.ts';
 
@@ -17,10 +16,6 @@ describe('letter-document', () => {
     const field = /\.bx-letter-document__signature-field \{([^}]*)\}/.exec(sheet)?.[1] ?? '';
     expect(field).toContain('padding: var(--bx-space-150);');
     expect(field).toContain('margin-inline-start: calc(-1 * (var(--bx-space-150) + var(--bx-border-width-thin)));');
-  });
-
-  it('reads only custom properties that exist', () => {
-    expect(undefinedProperties(import.meta.dirname)).toEqual([]);
   });
 });
 

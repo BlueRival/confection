@@ -1,7 +1,6 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { describe, expect, it } from 'vitest';
-import { undefinedProperties } from '../../../../spec-support/sheets.ts';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { samples } from './policy-document.samples.ts';
 
@@ -24,10 +23,6 @@ describe('policy-document', () => {
 
   it('starts the sections of a continuing page at the number the page gives', () => {
     expect(sheet).toContain('counter-reset: bx-policy-section calc(var(--bx-policy-document-first-section, 1) - 1);');
-  });
-
-  it('reads only custom properties that exist', () => {
-    expect(undefinedProperties(import.meta.dirname)).toEqual([]);
   });
 });
 

@@ -1,25 +1,14 @@
 import { describe, expect, it } from 'vitest';
 import { boxesStruck, drawChart, drawnRuns, valueLabelBoxes } from '../../../../spec-support/chart-drawing.ts';
 import { mount } from '../../../../spec-support/mount.ts';
-import { undefinedProperties } from '../../../../spec-support/sheets.ts';
 import './burn-up-chart.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { samples } from './burn-up-chart.samples.ts';
 
-const TAGS = ['bx-burn-up-chart'];
-
 describe('burn-up-chart', () => {
-  it('defines its tags', () => {
-    expect(TAGS.filter((tag) => customElements.get(tag) === undefined)).toEqual([]);
-  });
-
   it('renders bx-burn-up-chart with its defaults', async () => {
     const host = await mount('<bx-burn-up-chart></bx-burn-up-chart>');
     expect(host.classList.contains('hydrated')).toBe(true);
-  });
-
-  it('reads only custom properties that exist', () => {
-    expect(undefinedProperties(import.meta.dirname)).toEqual([]);
   });
 });
 

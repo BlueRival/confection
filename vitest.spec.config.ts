@@ -9,6 +9,14 @@ export default defineConfig({
     globalSetup: ['spec-support/global-setup.ts'],
     fileParallelism: true,
     maxWorkers: os.availableParallelism(),
+    // The compiled components count for the source file they were compiled from, through their source maps.
+    coverage: {
+      provider: 'v8',
+      include: ['.spec/compiled/**/*.js', 'src/**/*.ts'],
+      exclude: ['src/**/*.spec.ts', 'src/**/*.samples.ts', 'src/**/*.d.ts', 'src/generated/**'],
+      reporter: ['text-summary', 'json-summary', 'json'],
+      reportsDirectory: 'coverage/elements',
+    },
     projects: [
       { plugins: [stencilSource()], test: { name: 'source', include: ['src/**/*.spec.ts'], environment: 'happy-dom', setupFiles: ['spec-support/setup.ts'] } },
       { test: { name: 'builder', include: ['builder/**/*.spec.ts', 'spec-support/**/*.test.ts', 'framework-tests/**/*.spec.ts'], environment: 'node' } },

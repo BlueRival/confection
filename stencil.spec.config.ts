@@ -12,7 +12,7 @@ export const config: Config = {
   validateTypes: false,
   minifyJs: false,
   minifyCss: false,
-  sourceMap: false,
+  sourceMap: true,
   buildEs5: false,
   outputTargets: [
     { type: 'docs-json', file: '.spec/docs.json' },
