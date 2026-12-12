@@ -10,6 +10,10 @@ export default defineConfig({
     globalSetup: ['spec-support/global-setup.ts'],
     fileParallelism: true,
     maxWorkers: os.availableParallelism(),
+    // Each spec file gets a fresh page and fresh modules in a worker that stays. A new worker and a new DOM for each file took more than half of the run.
+    // This pool holds the modules of every file it ran, so a worker that passes the limit is replaced.
+    pool: 'vmThreads',
+    vmMemoryLimit: '1GB',
     // The compiled components count for the source file they were compiled from, through their source maps.
     coverage: {
       provider: 'v8',

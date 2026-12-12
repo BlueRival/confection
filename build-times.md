@@ -6,7 +6,7 @@ than 5 percent, in either direction, has a theory of its cause. A theory is an i
 
 | Batch | Item | Work | Estimate | Start | End | Actual | Difference | Theory |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| Step 0 | 28 | test time: first run after a change under 60 s | 15 | | | | | |
+| Step 0 | 28 | test time: first run after a change under 60 s | 15 | 2026-12-12 14:01 | 2026-12-12 14:05 | 3.7 | -75% | The cause was one setting: measuring each stage once showed that starting a worker and a DOM for each of 326 spec files took over half of the element tests. The estimate left room for several rounds of changes. First run after a change: 65 to 67 s before, 45.7 s after (measured). |
 | Batch A | 1 | one-time-code-input | 10 | | | | | |
 | Batch A | 2 | date-time-picker | 15 | | | | | |
 | Batch A | 3 | time-range-picker | 9 | | | | | |
