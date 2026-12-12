@@ -1,4 +1,5 @@
 /* Implements components/slide-frame/spec.md, spec version 0.1.0. */
+/** A slide frame is the 16:9 canvas of one slide, with a brand band, a header, a body, a source line, and a footer. */
 @layer bx.elements {
   /* The frame is the container for the slide. It keeps 16:9 as its minimum shape and grows when the content is taller. */
   .bx-slide-frame {

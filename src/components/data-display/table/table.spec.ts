@@ -12,5 +12,6 @@ describe('table', () => {
 });
 
 checkContract(import.meta.dirname, samples, {
+  parts: ['skeleton'],
   settings: ['skeletonRows', 'subtotal'],
 });

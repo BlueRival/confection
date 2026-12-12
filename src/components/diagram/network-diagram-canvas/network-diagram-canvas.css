@@ -1,4 +1,5 @@
 /* Implements layouts/network-diagram-canvas/spec.md, spec version 0.1.0. */
+/** The network diagram canvas shows sites and networks as boundaries, with the links between them labeled by type and capacity. */
 @layer bx.elements {
   /* A sheet scales as one unit with its frame. Below 62em the sheet keeps that size and the frame scrolls sideways. */
   .bx-network-diagram-canvas {

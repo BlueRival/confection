@@ -1,4 +1,5 @@
 /* Implements components/container/spec.md, spec version 0.1.0. */
+/** A container limits content to the maximum content width, centers it, and keeps the page margin at its sides. */
 @layer bx.elements {
   .bx-container {
     container-type: inline-size;

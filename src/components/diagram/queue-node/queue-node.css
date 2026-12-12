@@ -1,4 +1,5 @@
 /* Implements components/queue-node/spec.md, spec version 0.1.0. */
+/** A queue node is a horizontal cylinder that stands for a queue or message channel. */
 @layer bx.elements {
   .bx-queue-node {
     color: var(--bx-color-text-primary);

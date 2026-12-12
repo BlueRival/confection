@@ -1,4 +1,5 @@
 /* Implements components/stack/spec.md, spec version 0.1.0. */
+/** A stack places its children in one column with an equal gap between each child. */
 @layer bx.elements {
   .bx-stack {
     display: flex;

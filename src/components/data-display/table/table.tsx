@@ -43,6 +43,7 @@ const DEFAULTS = {
  * @part cell - A data cell.
  * @part foot - The group that holds the totals row.
  * @part totals - The totals row.
+ * @part skeleton - The placeholder shapes, drawn while the data loads.
  */
 @Component({
   tag: 'bx-table',

@@ -1,4 +1,5 @@
 /* Implements components/document-control-block/spec.md, spec version 0.1.0. */
+/** A document control block states the identifier, version, status, owner, and dates of a document in a ruled grid of facts. */
 @layer bx.elements {
   .bx-document-control-block {
     container-type: inline-size;

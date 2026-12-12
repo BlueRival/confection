@@ -1,4 +1,5 @@
 /* Implements components/section-heading/spec.md, spec version 0.1.0. */
+/** A section heading opens a section of a page or document. */
 @layer bx.elements {
   .bx-section-heading {
     color: var(--bx-color-text-primary);

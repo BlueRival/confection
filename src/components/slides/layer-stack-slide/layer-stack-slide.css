@@ -1,4 +1,5 @@
 /* Implements layouts/layer-stack-slide/spec.md, spec version 0.1.0. */
+/** The layer stack slide shows 3 to 5 layers as horizontal bars from the most specific layer at the top to the most foundational at the bottom, with the owner of each layer. */
 @layer bx.elements {
   /* The bars are stacked with 16 px between them on the 1920 px canvas. */
   .bx-layer-stack-slide__stack {

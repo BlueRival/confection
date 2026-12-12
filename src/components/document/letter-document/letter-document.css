@@ -1,4 +1,5 @@
 /* Implements layouts/letter-document/spec.md, spec version 0.1.0. */
+/** A letter document is a US Letter page with a letterhead, a date, an address block, a subject line, a body, and a signature, for correspondence to one recipient. */
 @layer bx.elements {
   /* Page 1 has no running header. The letterhead sits 36 pt from the top, 5.8824 percent of the sheet width. */
   .bx-letter-document__body {

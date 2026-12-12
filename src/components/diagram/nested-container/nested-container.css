@@ -1,4 +1,5 @@
 /* Implements components/nested-container/spec.md, spec version 0.1.0. */
+/** A nested container is a filled container inside a boundary that groups related nodes, such as the nodes of one project. */
 @layer bx.elements {
   .bx-nested-container {
     color: var(--bx-color-text-secondary);

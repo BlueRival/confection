@@ -1,4 +1,5 @@
 /* Implements layouts/timeline-slide/spec.md, spec version 0.1.0. */
+/** The timeline slide shows 3 to 6 milestones along one horizontal time axis, each with a date, a name, and a status. */
 @layer bx.elements {
   /* The phase bands group milestones. On narrow screens they are a list above the timeline. */
   .bx-timeline-slide__phases {

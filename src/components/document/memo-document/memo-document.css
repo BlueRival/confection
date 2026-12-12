@@ -1,4 +1,5 @@
 /* Implements layouts/memo-document/spec.md, spec version 0.1.0. */
+/** A memo document is a short internal document of 1 or 2 pages with To, From, Date, and Subject lines followed by the message. */
 @layer bx.elements {
   /* The logo row starts 36 pt from the top, 5.8824 percent of the sheet width. */
   .bx-memo-document__body {

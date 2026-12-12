@@ -1,4 +1,5 @@
 /* Implements components/brand-band/spec.md, spec version 0.2.0. */
+/** A brand band is a strip of the brand colors along an edge of a surface that marks the surface as official. */
 @layer bx.elements {
   .bx-brand-band {
     display: block;

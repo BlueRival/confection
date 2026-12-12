@@ -1,4 +1,5 @@
 /* Implements components/big-number-block/spec.md, spec version 0.1.0. */
+/** A big number block shows one very large figure with its label and its comparison for use on a slide. */
 @layer bx.elements {
   .bx-big-number-block {
     display: flex;

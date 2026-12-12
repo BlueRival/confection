@@ -1,4 +1,5 @@
 /* Implements components/paragraph/spec.md, spec version 0.1.0. */
+/** A paragraph is a block of running text with spacing between paragraphs and styles for links, code, and strong text inside it. */
 @layer bx.elements {
   .bx-paragraph + .bx-paragraph {
     margin-block-start: var(--bx-space-200);

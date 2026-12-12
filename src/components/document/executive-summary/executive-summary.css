@@ -1,4 +1,5 @@
 /* Implements layouts/executive-summary/spec.md, spec version 0.1.0. */
+/** An executive summary gives a reader who has 2 minutes the conclusion, the 3 or 4 numbers behind it, and the decision needed, on one page. */
 @layer bx.elements {
   /* The summary fills one page. The meta line sits at the bottom of the text area. */
   .bx-executive-summary {

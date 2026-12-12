@@ -1,4 +1,5 @@
 /* Implements components/document-page/spec.md, spec version 0.1.0. */
+/** A document page is the frame of one sheet of paper, with its size, margins, running header slot, body region, and running footer slot. */
 @layer bx.elements {
   /* The canvas is the surface behind one or more sheets. */
   .bx-document-page__canvas {

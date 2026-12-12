@@ -1,4 +1,5 @@
 /* Implements components/phase-tag/spec.md, spec version 0.1.0. */
+/** A phase tag is a short label that states a service is in alpha, beta, or pilot, so users know it is not yet finished. */
 @layer bx.elements {
   /* The tag names the phase in words. The color only supports the word. The default phase is beta. */
   .bx-phase-tag {

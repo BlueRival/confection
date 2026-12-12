@@ -1,4 +1,5 @@
 /* Implements components/chart-data-table/spec.md, spec version 0.1.0. */
+/** A chart data table lists the values behind a chart as a table, behind a link under the chart. */
 @layer bx.elements {
   .bx-chart-data-table__toggle {
     inline-size: fit-content;

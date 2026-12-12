@@ -1,4 +1,5 @@
 /* Implements components/revision-history-table/spec.md, spec version 0.1.0. */
+/** A revision history table lists the approved versions of a document with the date, the change, and the approver of each. */
 @layer bx.elements {
   .bx-revision-history-table {
     display: flex;

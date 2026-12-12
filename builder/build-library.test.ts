@@ -6,6 +6,8 @@ import path from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { buildLibrary } from './build-library.ts';
 import { finishLibrary } from './finish-library.ts';
+import { libraryDescriptionSchema, sourceItemsSchema } from './boundaries/library-description.ts';
+import { stencilDocsSchema } from './boundaries/stencil-docs.ts';
 import { parseConfig } from './config/parse-config.ts';
 import { fixtureConfig } from './fixtures/token-pipeline.ts';
 
@@ -154,10 +156,41 @@ describe('a config with words of its own', () => {
   });
 });
 
+const itemsOf = (name: string) => sourceItemsSchema.parse(JSON.parse(text(name, '.build', 'items.json')));
+const itemOf = (name: string, id: string) => itemsOf(name).items.find((item) => item.id === id);
+
+describe('the items that the step before the build hands on', () => {
+  it('are every item of the source, and without the official banner for a config that leaves it out', () => {
+    const left = (name: string): string[] => itemsOf(name).items.map((item) => item.id);
+    expect(left('source').filter((id) => !left('lean').includes(id))).toEqual(['official-banner']);
+  });
+
+  it('carry the prefix of the config in their classes and their samples', () => {
+    expect(itemsOf('lean').prefix).toBe('lnx');
+    expect(itemOf('lean', 'heading')?.classes.blocks).toEqual(['lnx-heading']);
+    expect(JSON.stringify(itemsOf('lean'))).not.toMatch(/\bbx-[a-z]/);
+  });
+
+  it('carry the classes of every rule that the build writes, with those of the base styles beside the items', () => {
+    const scale = [...text('source', 'src', 'generated', 'heatmap-info-scale.css').matchAll(/\.(bx-[\w-]+)/g)].map((found) => found[1]);
+    expect(scale.length).toBe(9);
+    expect(itemOf('source', 'heatmap')?.classes.variants).toEqual(expect.arrayContaining(scale));
+    expect(itemsOf('lean').baseClasses.blocks).toEqual(['lnx-whole']);
+  });
+
+  it('carry the words of the config in their id and in the settings of their samples', () => {
+    const identifier = itemOf('public', 'county-identifier');
+    expect(identifier?.title).toBe('County identifier');
+    expect(identifier?.samples[0]?.tag).toBe('ec-county-identifier');
+    expect(Object.keys(identifier?.samples[0]?.settings ?? {})).toContain('department');
+  });
+});
+
 // The step after the Stencil build, on the root of the config with its own words. What the Stencil build writes is stood in for by the few files that the
 // step reads; the edits it makes to them are tested as text where they are defined.
 describe('the step after the Stencil build', () => {
   const REACT = ["import type { StencilReactComponent, EventName } from '@stencil/react-output-target/runtime';", 'export const EcButton: StencilReactComponent<EcButtonElement, EcButtonEvents, Components.EcButton> = /*@__PURE__*/ createComponent<EcButtonElement, EcButtonEvents, Components.EcButton>({', "    tagName: 'ec-button',", '    elementClass: EcButtonElement,', '});', ''].join('\n');
+  const DOCS = stencilDocsSchema.parse({ components: [{ filePath: '.build/src/components/actions/button/button.tsx', tag: 'ec-button', docs: 'Starts an action.', props: [], events: [], methods: [], slots: [], parts: [], dependencies: [] }], typeLibrary: {} });
   const built = new Map([
     ['dist/components/index.d.ts', "export { EcButton, defineCustomElement as defineCustomElementEcButton } from './ec-button.js';\n"],
     ['dist/components/ec-button.d.ts', 'interface EcButton extends Components.EcButton, HTMLElement {}\n'],
@@ -171,7 +204,17 @@ describe('the step after the Stencil build', () => {
       fs.mkdirSync(path.dirname(at('public', file)), { recursive: true });
       fs.writeFileSync(at('public', file), content);
     }
+    // The mock of the list of components holds the button, so the items that the step is handed are the button and one that is only classes.
+    const { items, ...rest } = itemsOf('public');
+    fs.writeFileSync(at('public', '.build', 'items.json'), JSON.stringify({ ...rest, items: items.filter((item) => ['button', 'heading'].includes(item.id)) }));
+    fs.writeFileSync(at('public', 'dist', 'docs.json'), JSON.stringify(DOCS));
     await finishLibrary(at('public'));
+  });
+
+  it('writes the description of the library, with the items and their components', () => {
+    const { prefix, items } = libraryDescriptionSchema.parse(JSON.parse(text('public', 'dist', 'library.json')));
+    expect(prefix).toBe('ec');
+    expect(items.map((item) => [item.id, item.description, item.components.map((component) => component.tag)])).toEqual([['button', 'Starts an action.', ['ec-button']], ['heading', expect.stringMatching(/^A heading is /), []]]);
   });
 
   it('writes the module that registers every component, and gives the entry the types of the tags', () => {

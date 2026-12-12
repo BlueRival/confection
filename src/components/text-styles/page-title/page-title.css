@@ -1,4 +1,5 @@
 /* Implements components/page-title/spec.md, spec version 0.1.0. */
+/** A page title is the single top-level title of a page or document. */
 @layer bx.elements {
   .bx-page-title {
     color: var(--bx-color-text-primary);

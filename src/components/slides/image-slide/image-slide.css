@@ -1,4 +1,5 @@
 /* Implements layouts/image-slide/spec.md, spec version 0.1.0. */
+/** The image slide presents one photograph or screenshot with a title that states what it shows and a caption with credit. */
 @layer bx.elements {
   .bx-image-slide__figure {
     display: flex;

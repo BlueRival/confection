@@ -1,4 +1,5 @@
 /* Implements components/agenda-item/spec.md, spec version 0.1.0. */
+/** An agenda item is a numbered row that names one part of a presentation and the time it takes. */
 @layer bx.elements {
   .bx-agenda-item {
     display: grid;

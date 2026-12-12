@@ -1,4 +1,5 @@
 /* Implements components/decision-request/spec.md, spec version 0.1.0. */
+/** A decision request tells a leader which decision is needed, by when, which options exist, and which option the author recommends. */
 @layer bx.elements {
   .bx-decision-request {
     display: flex;

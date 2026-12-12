@@ -1,4 +1,5 @@
 /* Implements layouts/two-column-document/spec.md, spec version 0.1.0. */
+/** A two-column document is a US Letter document whose body text runs in 2 columns under a single-column masthead. */
 @layer bx.elements {
   /* Page 1 starts the logo 30 pt from the top, 4.902 percent of the sheet width. */
   .bx-two-column-document__body {

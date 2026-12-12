@@ -1,4 +1,5 @@
 /* Implements components/cluster/spec.md, spec version 0.1.0. */
+/** A cluster places its children in a row that wraps onto more lines when it runs out of width. */
 @layer bx.elements {
   .bx-cluster {
     display: flex;

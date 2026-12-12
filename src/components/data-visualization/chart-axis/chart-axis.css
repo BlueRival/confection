@@ -1,4 +1,5 @@
 /* Implements components/chart-axis/spec.md, spec version 0.1.0. */
+/** A chart axis draws the tick labels, gridlines, baseline, category labels, and value labels that a chart shares. */
 @layer bx.elements {
   .bx-chart-axis {
     display: flex;

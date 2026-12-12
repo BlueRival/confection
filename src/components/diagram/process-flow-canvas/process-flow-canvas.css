@@ -1,4 +1,5 @@
 /* Implements layouts/process-flow-canvas/spec.md, spec version 0.1.0. */
+/** The process flow canvas holds one flowchart of steps and decisions that runs from a start node to one or more end nodes. */
 @layer bx.elements {
   /* A sheet scales as one unit with its frame. Below 62em the sheet keeps that size and the frame scrolls sideways. */
   .bx-process-flow-canvas {

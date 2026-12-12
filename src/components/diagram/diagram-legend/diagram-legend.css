@@ -1,4 +1,5 @@
 /* Implements components/diagram-legend/spec.md, spec version 0.1.0. */
+/** A diagram legend is a key that shows each node kind, connector kind, boundary, and marker that a diagram uses, with the same symbol as the diagram. */
 @layer bx.elements {
   .bx-diagram-legend {
     display: flex;

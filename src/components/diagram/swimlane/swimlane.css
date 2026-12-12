@@ -1,4 +1,5 @@
 /* Implements components/swimlane/spec.md, spec version 0.1.0. */
+/** A swimlane is a labeled band that groups the steps of a process by their owner. */
 @layer bx.elements {
   .bx-swimlane {
     color: var(--bx-color-text-secondary);

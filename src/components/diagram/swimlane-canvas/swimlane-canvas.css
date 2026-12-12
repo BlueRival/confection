@@ -1,4 +1,5 @@
 /* Implements layouts/swimlane-canvas/spec.md, spec version 0.1.0. */
+/** The swimlane canvas divides a process into horizontal lanes, one for each owner, so that every step sits with the team that performs it. */
 @layer bx.elements {
   /* A sheet scales as one unit with its frame. Below 62em the sheet keeps that size and the frame scrolls sideways. */
   .bx-swimlane-canvas {

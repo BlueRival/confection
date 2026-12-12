@@ -1,4 +1,5 @@
 /* Implements components/unavailable-connector/spec.md, spec version 0.1.0. */
+/** An unavailable connector is a connector that shows a path that does not carry traffic, in neutral color when it was closed on purpose and in the error color when it broke or is blocked. */
 @layer bx.elements {
   .bx-unavailable-connector {
     fill: none;

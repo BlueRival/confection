@@ -36,7 +36,7 @@ export class BxErrorSummary {
     return (this.errors ?? []).length > 0;
   }
 
-  // Moves focus to the summary box. The page calls this after a failed submit that leaves the same summary in place.
+  /** Moves focus to the summary box. The page calls this after a failed submit that leaves the same summary in place. */
   @Method()
   async focusSummary(): Promise<void> {
     this.host.shadowRoot?.querySelector<HTMLElement>('[part="summary"]')?.focus();

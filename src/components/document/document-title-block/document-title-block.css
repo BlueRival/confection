@@ -1,4 +1,5 @@
 /* Implements components/document-title-block/spec.md, spec version 0.1.0. */
+/** A document title block is the title area of a report cover or first page that shows the brand band, the account, the title, the subtitle, and the document facts. */
 @layer bx.elements {
   .bx-document-title-block {
     display: flex;

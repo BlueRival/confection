@@ -1,4 +1,5 @@
 /* Implements components/slide-number/spec.md, spec version 0.1.0. */
+/** A slide number shows the position of a slide in the deck, at the end of the footer line. */
 @layer bx.elements {
   .bx-slide-number {
     margin: 0;

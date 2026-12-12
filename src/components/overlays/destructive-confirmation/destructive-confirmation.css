@@ -1,4 +1,5 @@
 /* Implements components/destructive-confirmation/spec.md, spec version 0.1.0. */
+/** A destructive confirmation sets the safeguard for an action that removes data or access: undo when the action is reversible, a confirmation dialog when it is not, and a typed name when it removes a production resource. */
 @layer bx.elements {
   .bx-destructive-confirmation__list {
     display: flex;

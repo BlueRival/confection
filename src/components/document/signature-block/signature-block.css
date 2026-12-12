@@ -1,4 +1,5 @@
 /* Implements components/signature-block/spec.md, spec version 0.1.0. */
+/** A signature block holds the closing, the space for a signature, and the typed name, title, and organization of each signer. */
 @layer bx.elements {
   .bx-signature-block {
     container-type: inline-size;

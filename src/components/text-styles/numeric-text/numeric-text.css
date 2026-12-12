@@ -1,4 +1,5 @@
 /* Implements components/numeric-text/spec.md, spec version 0.1.0. */
+/** Numeric text is right-aligned text with equal-width digits, so that numbers in a column line up by place value. */
 @layer bx.elements {
   .bx-numeric-text {
     color: var(--bx-color-text-primary);

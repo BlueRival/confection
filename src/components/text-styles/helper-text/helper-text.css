@@ -1,4 +1,5 @@
 /* Implements components/helper-text/spec.md, spec version 0.1.0. */
+/** Helper text is muted small text under a heading or a field that explains what to enter or what the content means. */
 @layer bx.elements {
   .bx-helper-text {
     max-inline-size: 60ch;

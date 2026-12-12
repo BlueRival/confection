@@ -1,4 +1,5 @@
 /* Implements components/email-footer-with-legal-text/spec.md, spec version 0.1.0. */
+/** An email footer is the last block of an email: the reason the recipient got it, the account name and address, links, and the legal text. */
 @layer bx.elements {
   /* An email cell. Only properties that mail clients support appear here. */
   .bx-email-footer-with-legal-text {

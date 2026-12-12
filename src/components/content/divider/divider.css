@@ -1,4 +1,5 @@
 /* Implements components/divider/spec.md, spec version 0.1.0. */
+/** A divider is a horizontal line that separates content. */
 @layer bx.elements {
   .bx-divider {
     inline-size: 100%;

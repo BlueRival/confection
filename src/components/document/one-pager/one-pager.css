@@ -1,4 +1,5 @@
 /* Implements layouts/one-pager/spec.md, spec version 0.1.0. */
+/** A one-pager is a single US Letter page that summarizes one topic with a header band, key facts, short sections, and contacts. */
 @layer bx.elements {
   /* The header row starts 30 pt from the top, 4.902 percent of the sheet width. The body ends above the footer line. */
   .bx-one-pager__body {

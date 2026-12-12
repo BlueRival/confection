@@ -1,4 +1,5 @@
 /* Implements components/table-of-contents/spec.md, spec version 0.1.0. */
+/** A table of contents lists the headings of a document with the page on which each one starts. */
 @layer bx.elements {
   .bx-table-of-contents {
     display: flex;

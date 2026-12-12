@@ -1,4 +1,5 @@
 /* Implements components/slide-eyebrow/spec.md, spec version 0.1.0. */
+/** A slide eyebrow is the small label above a slide title that names the section or the audience. */
 @layer bx.elements {
   .bx-slide-eyebrow {
     display: flex;

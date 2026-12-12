@@ -1,4 +1,5 @@
 /* Implements components/inset-text/spec.md, spec version 0.1.0. */
+/** Inset text sets a passage in from the margin with a start border to mark a related aside. */
 @layer bx.elements {
   .bx-inset-text {
     display: flex;

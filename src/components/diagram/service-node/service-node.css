@@ -1,4 +1,5 @@
 /* Implements components/service-node/spec.md, spec version 0.1.0. */
+/** A service node is a rounded box that stands for one running system or service in a diagram. */
 @layer bx.elements {
   .bx-service-node {
     color: var(--bx-color-text-primary);

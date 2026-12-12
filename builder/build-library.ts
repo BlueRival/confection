@@ -1,11 +1,15 @@
 // The step before the Stencil build: from a config it makes the token files with the engines and writes what the components import, in src/generated,
-// the fonts and the types of the email module in the work folder, and, for a config whose names are not the names of the source, the copy of the
+// the fonts, the types of the email module and the items of the library in the work folder, and, for a config whose names are not the names of the source, the copy of the
 // source that the Stencil build compiles. Every folder it writes is under the root given.
 import fs from 'node:fs';
 import path from 'node:path';
 import type { Config } from './config/schema.ts';
 import { elementsSheet } from './builders/elements/elements-sheet.ts';
 import { readItemSheets } from './builders/elements/read-item-sheets.ts';
+import { classesOf } from './builders/describe/source-items.ts';
+import { readSourceItems } from './builders/describe/read-source-items.ts';
+import { SOURCE_ITEMS_FILE } from './boundaries/library-description.ts';
+import type { SourceItems } from './boundaries/library-description.ts';
 import { copySource } from './builders/prefix/copy-source.ts';
 import { hasTermRenames, renameTermPath, renameTerms } from './builders/prefix/rename-terms.ts';
 import type { Terms } from './builders/prefix/rename-terms.ts';
@@ -22,7 +26,7 @@ import { codeColorsCss, surfaceTokenOf } from './builders/palette/code-colors.ts
 import { buildTokens } from './builders/tokens/build-tokens.ts';
 import type { TokenOutputs } from './builders/tokens/build-tokens.ts';
 import { bandImageRule } from './builders/values/band-image.ts';
-import { INFO_SCALE_SHEET, infoScaleSheet } from './builders/values/scale-alias.ts';
+import { INFO_SCALE_ITEM, INFO_SCALE_SHEET, infoScaleSheet } from './builders/values/scale-alias.ts';
 import { ICON_SHEET, iconSheet, readIconStyle } from './builders/icons/icon-sheet.ts';
 import { ICON_PATHS } from '../src/shared/icon/icon-paths.ts';
 import { FONTS_FOLDER, fontFamiliesOf, writeFonts } from './builders/fonts/font-files.ts';
@@ -143,14 +147,17 @@ export async function buildLibrary(root: string, config: Config): Promise<readon
   const palette = buildPalette(tokens.data, { prefix: config.prefix, choicesText: registry.text(PALETTE_CHOICES_FILE) });
   const css = await tokenSheet(at, config, { data: tokens.data, outputs, palette, registry });
   const infoScale = infoScaleSheet(values, config.prefix);
-  const sheets = readItemSheets(at.components, leftOutOf(values.brand, at.components));
+  const isLeftOut = leftOutOf(values.brand, at.components);
+  const sheets = readItemSheets(at.components, isLeftOut);
   const names: Names = { prefix: config.prefix, families: renamesOf(tokens.data), terms: config.terms };
   const inNames = (text: string): string => renamed(text, names);
   const elements = (await transform(elementsSheet({ prefix: config.prefix, tokens: css, base: inNames(sheets.base), items: [...sheets.items.map(inNames), infoScale] }), { loader: 'css', minify: true })).code;
   const emails = emailLayouts(at, config, values.band.count);
   const icons = iconSheet(config.prefix, Object.entries(ICON_PATHS), readIconStyle(outputs.light));
   writeAll(at.generated, new Map([['tokens.css', css], ['elements.css', elements], ['custom-media.css', outputs.customMedia], ['tokens.mjs', outputs.mjs], ['tokens.d.mts', outputs.dts], ['values.ts', valuesModule(values)], ['palette-shadow.css', palette.shadowCss], [INFO_SCALE_SHEET, infoScale], [ICON_SHEET, icons], ['palette.ts', paletteModule(palette.offered)], ['email-templates.ts', emailTemplatesModule(emails)]]));
-  writeAll(at.work, new Map([['email/index.d.ts', emailModuleTypes(emails)], [SOURCE_MAPS, sourceMapsTsconfig(config.sourceMaps)], [MINIFY, `${JSON.stringify({ minify: config.minify })}\n`]]));
+  const written = new Map([[INFO_SCALE_ITEM, infoScale]]);
+  const described: SourceItems = { prefix: config.prefix, baseClasses: classesOf([inNames(sheets.base)], config.prefix), items: await readSourceItems(at.components, { prefix: config.prefix, rename: inNames, renamePath: (relative) => renameTermPath(relative, config.terms), isLeftOut, written }) };
+  writeAll(at.work, new Map([[SOURCE_ITEMS_FILE, JSON.stringify(described)], ['email/index.d.ts', emailModuleTypes(emails)], [SOURCE_MAPS, sourceMapsTsconfig(config.sourceMaps)], [MINIFY, `${JSON.stringify({ minify: config.minify })}\n`]]));
   writeFonts(fontFamiliesOf(tokens.data), path.join(STOCK_FOLDER, 'fonts'), path.join(at.work, FONTS_FOLDER));
   prepareSource(at, names, values.brand, config.obfuscate);
   return tokens.report;

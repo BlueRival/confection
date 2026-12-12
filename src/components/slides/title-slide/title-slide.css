@@ -1,4 +1,5 @@
 /* Implements layouts/title-slide/spec.md, spec version 0.1.0. */
+/** The title slide is the first slide of a deck and states the deck title, a one-sentence description, the presenter, the date, and the status of the deck. */
 @layer bx.elements {
   /* The top row holds the logo slot at the left and the status tag at the right. Its side padding matches the frame. */
   .bx-title-slide__top {

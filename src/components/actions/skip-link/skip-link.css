@@ -1,4 +1,5 @@
 /* Implements components/skip-link/spec.md, spec version 0.1.0. */
+/** A skip link lets a keyboard user jump past the repeated header and navigation to the main content of the page. */
 @layer bx.elements {
   .bx-skip-link {
     position: absolute;

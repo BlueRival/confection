@@ -1,4 +1,5 @@
 /* Implements layouts/quote-slide/spec.md, spec version 0.1.0. */
+/** The quote slide shows one statement in large type, either a key message of the deck or a quotation with its speaker. */
 @layer bx.elements {
   .bx-quote-slide__body {
     justify-content: center;

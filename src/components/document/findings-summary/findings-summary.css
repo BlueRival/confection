@@ -1,4 +1,5 @@
 /* Implements components/findings-summary/spec.md, spec version 0.1.0. */
+/** A findings summary shows how many findings exist at each severity, how that changed since the last period, and which findings are overdue. */
 @layer bx.elements {
   .bx-findings-summary {
     display: flex;

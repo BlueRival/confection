@@ -1,4 +1,5 @@
 /* Implements components/start-and-end-node/spec.md, spec version 0.1.0. */
+/** A start and end node is a rounded node that marks where a flow begins or ends. */
 @layer bx.elements {
   .bx-start-and-end-node {
     color: var(--bx-color-text-primary);

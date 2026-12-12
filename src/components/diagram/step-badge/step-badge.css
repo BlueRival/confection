@@ -1,4 +1,5 @@
 /* Implements components/step-badge/spec.md, spec version 0.1.0. */
+/** A step badge is a numbered circle on a connector that matches an entry in a numbered flow list. */
 @layer bx.elements {
   .bx-step-badge {
     color: var(--bx-color-text-inverse);

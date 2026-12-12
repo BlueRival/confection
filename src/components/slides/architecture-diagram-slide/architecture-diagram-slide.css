@@ -1,4 +1,5 @@
 /* Implements layouts/architecture-diagram-slide/spec.md, spec version 0.1.0. */
+/** The architecture diagram slide shows one simplified diagram of at most 9 nodes with numbered steps, a step list, and a legend under a title that states what the diagram proves. */
 @layer bx.elements {
   /* 1 column on narrow screens. With the step list, from the wide range: the diagram takes 2 of 3 parts and the steps 1. */
   .bx-architecture-diagram-slide__layout {
