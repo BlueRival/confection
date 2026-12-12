@@ -1,5 +1,5 @@
 import { describe, expect, it, vi } from 'vitest';
-import { mount } from '../../../../spec-support/mount.ts';
+import { mount, rendered } from '../../../../spec-support/mount.ts';
 import './global-search.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
@@ -143,6 +143,23 @@ describe('global-search', () => {
     expect(textsOf(raw.host, '[role="status"]')).toEqual(['4 suggestions available']);
     const off = await search({ value: 'budget', disabled: true });
     expect([off.input.disabled, inside<HTMLButtonElement>(off.host, 'button').disabled]).toEqual([true, true]);
+  });
+
+  it('follows what the page changes while the list is open: the count read aloud, and no option stays active', async () => {
+    const { host, input, active } = await search({ value: 'budget', open: true });
+    const status = (): string | undefined => textsOf(host, '[role="status"]')[0];
+    const change = async (name: string, value: unknown): Promise<string | undefined> => {
+      await press(input, 'ArrowDown');
+      Reflect.set(host, name, value);
+      await rendered();
+      expect(active()).toBeUndefined();
+      return status();
+    };
+    expect(status()).toBe('3 suggestions available');
+    expect(await change('value', 'review')).toBe('1 suggestion available');
+    expect(await change('filter', false)).toBe('4 suggestions available');
+    expect(await change('suggestions', FOUND.slice(0, 1))).toBe('1 suggestion available');
+    expect(await change('open', false)).toBe('');
   });
 });
 
