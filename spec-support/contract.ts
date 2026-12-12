@@ -5,7 +5,7 @@
 // show fails, so the list stays true. A setting it names has a value that changes nothing in the first sample.
 import fs from 'node:fs';
 import path from 'node:path';
-import { beforeAll, describe, expect, it } from 'vitest';
+import { beforeAll, describe, expect, it, vi } from 'vitest';
 import { z } from 'zod';
 import { rendered } from './mount.ts';
 import { mountSample } from './mount-sample.ts';
@@ -174,7 +174,13 @@ export function checkContract(folder: string, samples: readonly Sample[], except
   let seen: Seen = { byTag: new Map(), settings: new Map() };
   describe('what it promises', () => {
     beforeAll(async () => {
-      seen = await see(samples);
+      // No timer of a component runs while it is read: a message that closes after a time would be read before or after it, as the machine is fast or slow.
+      vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+      try {
+        seen = await see(samples);
+      } finally {
+        vi.useRealTimers();
+      }
     });
     for (const sample of firstOfEachTag(samples)) {
       const tag = sample.tag ?? '';
