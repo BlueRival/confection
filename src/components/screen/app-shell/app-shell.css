@@ -10,7 +10,7 @@
     color: var(--bx-color-text-primary);
   }
 
-  /* Official banner and app header. The banner scrolls away. The header sticks from the default range. */
+  /* A banner of the site, if it has one, and the app header. The banner scrolls away. The header sticks from the default range. */
   .bx-app-shell__header {
     position: relative;
     z-index: var(--bx-z-sticky);

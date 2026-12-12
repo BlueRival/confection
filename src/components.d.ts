@@ -7,14 +7,15 @@
 import { HTMLStencilElement, JSXBase } from "@stencil/core/internal";
 import { AddressErrors, AddressValues } from "./components/inputs/address-entry/address-entry.types";
 import { FooterLink, FooterSection } from "./components/navigation/app-footer/app-footer.types";
-import { ApprovalEvent } from "./components/page/approval-flow/approval-flow.types";
+import { ApprovalEvent, ApprovalState } from "./components/page/approval-flow/approval-flow.types";
 import { ChartRow } from "./shared/chart.helpers";
+import { ButtonVariant, CardVariant, ChangeDirection, ChangeSentiment, ConfirmationVariant, MenuAlign, MenuButtonVariant, NumberFormat, Size, SortOrder, ToastVariant } from "./shared/setting-types";
 import { LineAnnotation, LineSeries } from "./shared/line-chart/line-chart.types";
 import { ChartReference } from "./components/data-visualization/reference-line/reference-line.types";
 import { BarAnnotation } from "./shared/bar-chart/bar-chart.types";
 import { BreadcrumbLevel } from "./components/navigation/breadcrumb/breadcrumb.types";
 import { ScatterGroupInput, ScatterNote, ScatterReference } from "./shared/scatter-plot/scatter-plot.types";
-import { ButtonSize, ButtonType, ButtonVariant } from "./components/actions/button/button";
+import { ButtonType } from "./components/actions/button/button";
 import { IconName } from "./shared/icon/icon-paths";
 import { CalendarSelectDetail, DateDisabled } from "./components/inputs/calendar/calendar.types";
 import { CollectionCard, SortOption } from "./components/data-display/card-collection/card-collection.types";
@@ -25,7 +26,7 @@ import { BarLineSeries } from "./shared/combo-chart/combo-chart.types";
 import { ComboEntry, ComboFilter } from "./shared/combobox/combobox.types";
 import { ConfirmationLink } from "./components/page/confirmation-page/confirmation-page.types";
 import { DropdownMenuItem } from "./shared/dropdown-menu/dropdown-menu.types";
-import { DataColumn, DataRow, SelectedIds } from "./shared/data-table/data-table.types";
+import { DataColumn, DataRow, SelectedIds, SortDirection } from "./shared/data-table/data-table.types";
 import { RangeEnd } from "./components/inputs/date-range-picker/date-range-picker.types";
 import { DrillChange, DrillFilter, DrillLevel } from "./components/data-display/drill-down/drill-down.types";
 import { EchartTable, OptionObject } from "./components/data-visualization/echart/echart.types";
@@ -39,6 +40,7 @@ import { GaugeBand } from "./components/data-visualization/gauge/gauge.types";
 import { SearchSuggestion } from "./components/navigation/global-search/global-search.types";
 import { BarSeries } from "./components/data-visualization/grouped-bar-chart/grouped-bar-chart.types";
 import { HeatLine } from "./components/data-visualization/heatmap/heatmap.types";
+import { InfoScale } from "./generated/values";
 import { HomeNewsItem, HomeTask } from "./components/page/home-page/home-page.types";
 import { HorizontalBarPointFocus } from "./components/data-visualization/horizontal-bar-chart/horizontal-bar-chart.types";
 import { InPageItem } from "./components/navigation/in-page-navigation/in-page-navigation.types";
@@ -49,14 +51,16 @@ import { StatBlockData } from "./shared/stat-block/stat-block.types";
 import { Language } from "./components/navigation/language-selector/language-selector.types";
 import { LegendItem as LegendItem1 } from "./components/data-display/legend/legend.types";
 import { LinkListLink } from "./components/content/link-list/link-list.types";
+import { ListAndDetailView } from "./components/screen/list-and-detail/list-and-detail.types";
 import { Politeness } from "./shared/live-region-announcer/live-region-announcer.types";
 import { MatrixLine, MatrixStatus } from "./components/data-visualization/matrix-grid/matrix-grid.types";
 import { MiniBarInput } from "./components/data-visualization/mini-bars/mini-bars.types";
-import { StepError } from "./components/page/multi-step-form/multi-step-form.types";
+import { FormView, StepError } from "./components/page/multi-step-form/multi-step-form.types";
 import { TourStep } from "./components/overlays/onboarding-tour/onboarding-tour.types";
 import { FooterGroup } from "./components/page/page-footer-block/page-footer-block.types";
 import { HeaderLink } from "./components/page/page-header-block/page-header-block.types";
 import { SparkValue } from "./shared/sparkline/sparkline.types";
+import { PeriodPickerPreset } from "./components/inputs/period-picker/period-picker.helpers";
 import { PeriodPreset } from "./components/inputs/period-selection/period-selection.types";
 import { PrimaryNavigationItem } from "./components/navigation/primary-navigation/primary-navigation.types";
 import { ProcessListStep } from "./components/content/process-list/process-list.types";
@@ -77,17 +81,19 @@ import { StepperStep } from "./components/navigation/stepper/stepper.types";
 import { SummaryRow } from "./components/cards/summary-card/summary-card.types";
 import { TableCell, TableColumn } from "./components/data-display/table/table.types";
 import { TaskSection } from "./components/data-display/task-list/task-list.types";
+import { ThemeChoice } from "./shared/theme-toggle/theme-toggle.helpers";
 import { TreeNode } from "./components/data-display/tree-view/tree-view.types";
 export { AddressErrors, AddressValues } from "./components/inputs/address-entry/address-entry.types";
 export { FooterLink, FooterSection } from "./components/navigation/app-footer/app-footer.types";
-export { ApprovalEvent } from "./components/page/approval-flow/approval-flow.types";
+export { ApprovalEvent, ApprovalState } from "./components/page/approval-flow/approval-flow.types";
 export { ChartRow } from "./shared/chart.helpers";
+export { ButtonVariant, CardVariant, ChangeDirection, ChangeSentiment, ConfirmationVariant, MenuAlign, MenuButtonVariant, NumberFormat, Size, SortOrder, ToastVariant } from "./shared/setting-types";
 export { LineAnnotation, LineSeries } from "./shared/line-chart/line-chart.types";
 export { ChartReference } from "./components/data-visualization/reference-line/reference-line.types";
 export { BarAnnotation } from "./shared/bar-chart/bar-chart.types";
 export { BreadcrumbLevel } from "./components/navigation/breadcrumb/breadcrumb.types";
 export { ScatterGroupInput, ScatterNote, ScatterReference } from "./shared/scatter-plot/scatter-plot.types";
-export { ButtonSize, ButtonType, ButtonVariant } from "./components/actions/button/button";
+export { ButtonType } from "./components/actions/button/button";
 export { IconName } from "./shared/icon/icon-paths";
 export { CalendarSelectDetail, DateDisabled } from "./components/inputs/calendar/calendar.types";
 export { CollectionCard, SortOption } from "./components/data-display/card-collection/card-collection.types";
@@ -98,7 +104,7 @@ export { BarLineSeries } from "./shared/combo-chart/combo-chart.types";
 export { ComboEntry, ComboFilter } from "./shared/combobox/combobox.types";
 export { ConfirmationLink } from "./components/page/confirmation-page/confirmation-page.types";
 export { DropdownMenuItem } from "./shared/dropdown-menu/dropdown-menu.types";
-export { DataColumn, DataRow, SelectedIds } from "./shared/data-table/data-table.types";
+export { DataColumn, DataRow, SelectedIds, SortDirection } from "./shared/data-table/data-table.types";
 export { RangeEnd } from "./components/inputs/date-range-picker/date-range-picker.types";
 export { DrillChange, DrillFilter, DrillLevel } from "./components/data-display/drill-down/drill-down.types";
 export { EchartTable, OptionObject } from "./components/data-visualization/echart/echart.types";
@@ -112,6 +118,7 @@ export { GaugeBand } from "./components/data-visualization/gauge/gauge.types";
 export { SearchSuggestion } from "./components/navigation/global-search/global-search.types";
 export { BarSeries } from "./components/data-visualization/grouped-bar-chart/grouped-bar-chart.types";
 export { HeatLine } from "./components/data-visualization/heatmap/heatmap.types";
+export { InfoScale } from "./generated/values";
 export { HomeNewsItem, HomeTask } from "./components/page/home-page/home-page.types";
 export { HorizontalBarPointFocus } from "./components/data-visualization/horizontal-bar-chart/horizontal-bar-chart.types";
 export { InPageItem } from "./components/navigation/in-page-navigation/in-page-navigation.types";
@@ -122,14 +129,16 @@ export { StatBlockData } from "./shared/stat-block/stat-block.types";
 export { Language } from "./components/navigation/language-selector/language-selector.types";
 export { LegendItem as LegendItem1 } from "./components/data-display/legend/legend.types";
 export { LinkListLink } from "./components/content/link-list/link-list.types";
+export { ListAndDetailView } from "./components/screen/list-and-detail/list-and-detail.types";
 export { Politeness } from "./shared/live-region-announcer/live-region-announcer.types";
 export { MatrixLine, MatrixStatus } from "./components/data-visualization/matrix-grid/matrix-grid.types";
 export { MiniBarInput } from "./components/data-visualization/mini-bars/mini-bars.types";
-export { StepError } from "./components/page/multi-step-form/multi-step-form.types";
+export { FormView, StepError } from "./components/page/multi-step-form/multi-step-form.types";
 export { TourStep } from "./components/overlays/onboarding-tour/onboarding-tour.types";
 export { FooterGroup } from "./components/page/page-footer-block/page-footer-block.types";
 export { HeaderLink } from "./components/page/page-header-block/page-header-block.types";
 export { SparkValue } from "./shared/sparkline/sparkline.types";
+export { PeriodPickerPreset } from "./components/inputs/period-picker/period-picker.helpers";
 export { PeriodPreset } from "./components/inputs/period-selection/period-selection.types";
 export { PrimaryNavigationItem } from "./components/navigation/primary-navigation/primary-navigation.types";
 export { ProcessListStep } from "./components/content/process-list/process-list.types";
@@ -150,6 +159,7 @@ export { StepperStep } from "./components/navigation/stepper/stepper.types";
 export { SummaryRow } from "./components/cards/summary-card/summary-card.types";
 export { TableCell, TableColumn } from "./components/data-display/table/table.types";
 export { TaskSection } from "./components/data-display/task-list/task-list.types";
+export { ThemeChoice } from "./shared/theme-toggle/theme-toggle.helpers";
 export { TreeNode } from "./components/data-display/tree-view/tree-view.types";
 export namespace Components {
     /**
@@ -333,7 +343,7 @@ export namespace Components {
           * The kind of message: info, success, warning, error, or emergency.
           * @default 'info'
          */
-        "variant": string;
+        "variant": Variant;
     }
     /**
      * The bottom of an application: the brand band, columns of links, the site identifier with the standard
@@ -369,7 +379,7 @@ export namespace Components {
           * The look of the footer: default or light.
           * @default 'default'
          */
-        "variant": string;
+        "variant": 'default' | 'light';
     }
     /**
      * The top of an application: the brand band, the account and service name, navigation, search, and actions.
@@ -410,7 +420,7 @@ export namespace Components {
           * The look of the header: default or light.
           * @default 'default'
          */
-        "variant": string;
+        "variant": 'default' | 'light';
     }
     /**
      * The app shell is the frame of an application screen: the skip link, a banner, the app header, the side
@@ -424,7 +434,7 @@ export namespace Components {
           * How much space a row takes.
           * @default 'default'
          */
-        "density": string;
+        "density": 'default' | 'compact';
         /**
           * The accessible name of the supporting pane.
           * @default 'Supporting information'
@@ -483,7 +493,7 @@ export namespace Components {
           * The status of the request: Draft, Submitted, In review, Approved, Returned, or Rejected.
           * @default 'Draft'
          */
-        "state": string;
+        "state": ApprovalState;
     }
     /**
      * One stage of a `bx-approval-flow`. It draws nothing itself: the flow draws it in the tracker, with the marker that
@@ -531,7 +541,7 @@ export namespace Components {
           * How a value is written: as a number, a percent, or an amount of money.
           * @default 'number'
          */
-        "format": string;
+        "format": NumberFormat;
         /**
           * Leaves out the legend.
           * @default false
@@ -574,7 +584,7 @@ export namespace Components {
           * The height of the chart: sm, md, or lg.
           * @default 'md'
          */
-        "size": string;
+        "size": Size;
         /**
           * Sets the flag of this component. `skeleton(true)` is this component alone, with the parts it draws itself. `skeleton(true, { cascade: true })` is also every component placed inside it. `skeleton(false, { cascade: true })` says this component and what is placed inside it are loaded, whatever is above. `skeleton(false)` removes the flag of this component, and it follows what is above again.
          */
@@ -626,7 +636,7 @@ export namespace Components {
           * The size of the circle: sm, md, or lg.
           * @default 'md'
          */
-        "size": string;
+        "size": Size;
     }
     /**
      * A back link returns to the parent page. The text is "Back to" and the `parent` attribute, so the link names where
@@ -674,7 +684,7 @@ export namespace Components {
           * How a value is written: as a number, a percent, or an amount of money.
           * @default 'number'
          */
-        "format": string;
+        "format": NumberFormat;
         /**
           * Leaves out the table of the data under the chart.
           * @default false
@@ -689,7 +699,7 @@ export namespace Components {
           * Which value labels show over the bars: auto, all, or none.
           * @default 'auto'
          */
-        "labels": string;
+        "labels": 'auto' | 'all' | 'none';
         /**
           * Reference lines to draw across the chart, each with a value and a label.
           * @default []
@@ -699,7 +709,7 @@ export namespace Components {
           * The height of the chart: sm, md, or lg.
           * @default 'md'
          */
-        "size": string;
+        "size": Size;
         /**
           * Sets the flag of this component. `skeleton(true)` is this component alone, with the parts it draws itself. `skeleton(true, { cascade: true })` is also every component placed inside it. `skeleton(false, { cascade: true })` says this component and what is placed inside it are loaded, whatever is above. `skeleton(false)` removes the flag of this component, and it follows what is above again.
          */
@@ -805,7 +815,7 @@ export namespace Components {
           * How a value is written: as a number, a percent, or an amount of money.
           * @default 'number'
          */
-        "format": string;
+        "format": NumberFormat;
         /**
           * The name of the group column in the table of the data.
           * @default 'Group'
@@ -850,12 +860,12 @@ export namespace Components {
           * The height of the chart: sm, md, or lg.
           * @default 'md'
          */
-        "size": string;
+        "size": Size;
         /**
           * How a size value is written: as a number, an amount of money, or a percent.
           * @default 'number'
          */
-        "sizeFormat": string;
+        "sizeFormat": NumberFormat;
         /**
           * The name of what the area of a bubble shows.
           * @default 'Size'
@@ -889,7 +899,7 @@ export namespace Components {
           * How a value of the horizontal axis is written.
           * @default 'number'
          */
-        "xFormat": string;
+        "xFormat": NumberFormat;
         /**
           * The name of the horizontal axis.
           * @default 'X'
@@ -927,7 +937,7 @@ export namespace Components {
           * How a value is written: as a number, a percent, or an amount of money.
           * @default 'number'
          */
-        "format": string;
+        "format": NumberFormat;
         /**
           * Leaves out the table of the data under the chart.
           * @default false
@@ -947,7 +957,7 @@ export namespace Components {
           * The height of the chart: sm, md, or lg.
           * @default 'md'
          */
-        "size": string;
+        "size": Size;
         /**
           * Sets the flag of this component. `skeleton(true)` is this component alone, with the parts it draws itself. `skeleton(true, { cascade: true })` is also every component placed inside it. `skeleton(false, { cascade: true })` says this component and what is placed inside it are loaded, whatever is above. `skeleton(false)` removes the flag of this component, and it follows what is above again.
          */
@@ -999,7 +1009,7 @@ export namespace Components {
           * How a value is written: as a number, a percent, or an amount of money.
           * @default 'number'
          */
-        "format": string;
+        "format": NumberFormat;
         /**
           * Leaves out the table of the data under the chart.
           * @default false
@@ -1014,7 +1024,7 @@ export namespace Components {
           * The height of the chart: sm, md, or lg.
           * @default 'md'
          */
-        "size": string;
+        "size": Size;
         /**
           * Sets the flag of this component. `skeleton(true)` is this component alone, with the parts it draws itself. `skeleton(true, { cascade: true })` is also every component placed inside it. `skeleton(false, { cascade: true })` says this component and what is placed inside it are loaded, whatever is above. `skeleton(false)` removes the flag of this component, and it follows what is above again.
          */
@@ -1078,7 +1088,7 @@ export namespace Components {
           * The height of the button.
           * @default 'md'
          */
-        "size": ButtonSize;
+        "size": Size;
         /**
           * Where the link opens, as the target of a link.
          */
@@ -1114,7 +1124,7 @@ export namespace Components {
           * The direction of the buttons: horizontal or vertical.
           * @default 'horizontal'
          */
-        "orientation": string;
+        "orientation": 'horizontal' | 'vertical';
         /**
           * Makes the group a toolbar: 1 Tab stop for the whole group, and the arrow keys move between the buttons.
           * @default false
@@ -1124,7 +1134,7 @@ export namespace Components {
           * How the buttons sit: attached or spaced.
           * @default 'attached'
          */
-        "variant": string;
+        "variant": 'attached' | 'spaced';
     }
     /**
      * A month grid for choosing one date or a range of dates. Follows the Date Picker Dialog pattern of the WAI-ARIA
@@ -1219,7 +1229,7 @@ export namespace Components {
           * The kind of message: info, success, neutral, or brand.
           * @default 'info'
          */
-        "variant": string;
+        "variant": 'info' | 'success' | 'neutral' | 'brand';
     }
     /**
      * A card groups the content about one subject inside a bounded surface. The heading, eyebrow, and meta line are
@@ -1263,10 +1273,10 @@ export namespace Components {
          */
         "skeletonActive": boolean;
         /**
-          * The look of the surface: outlined, or another variant of the card.
+          * The look of the surface.
           * @default 'outlined'
          */
-        "variant": string;
+        "variant": CardVariant;
     }
     /**
      * A responsive grid of summary or link cards with a count and an optional sort.
@@ -1328,7 +1338,7 @@ export namespace Components {
           * Which parts can be chosen: none, cells, or columns.
           * @default 'none'
          */
-        "available": string;
+        "available": 'none' | 'cells' | 'columns';
         /**
           * Draws the grid on the brand surface.
           * @default false
@@ -1504,7 +1514,7 @@ export namespace Components {
           * The size of the message: sm, md, or lg.
           * @default 'md'
          */
-        "size": string;
+        "size": Size;
         /**
           * The explanation of why the chart is empty.
           * @default ''
@@ -1846,7 +1856,7 @@ export namespace Components {
           * How a value is written: as a number, a percent, or an amount of money.
           * @default 'number'
          */
-        "format": string;
+        "format": NumberFormat;
         /**
           * Leaves out the table of the data under the chart.
           * @default false
@@ -1861,7 +1871,7 @@ export namespace Components {
           * The height of the chart: sm, md, or lg.
           * @default 'md'
          */
-        "size": string;
+        "size": Size;
         /**
           * Sets the flag of this component. `skeleton(true)` is this component alone, with the parts it draws itself. `skeleton(true, { cascade: true })` is also every component placed inside it. `skeleton(false, { cascade: true })` says this component and what is placed inside it are loaded, whatever is above. `skeleton(false)` removes the flag of this component, and it follows what is above again.
          */
@@ -1959,7 +1969,7 @@ export namespace Components {
           * How a value is written: as a number, a percent, or an amount of money.
           * @default 'number'
          */
-        "format": string;
+        "format": NumberFormat;
         /**
           * Leaves out the table of the data under the chart.
           * @default false
@@ -1979,7 +1989,7 @@ export namespace Components {
           * The height of the chart: sm, md, or lg.
           * @default 'md'
          */
-        "size": string;
+        "size": Size;
         /**
           * Sets the flag of this component. `skeleton(true)` is this component alone, with the parts it draws itself. `skeleton(true, { cascade: true })` is also every component placed inside it. `skeleton(false, { cascade: true })` says this component and what is placed inside it are loaded, whatever is above. `skeleton(false)` removes the flag of this component, and it follows what is above again.
          */
@@ -2016,7 +2026,7 @@ export namespace Components {
           * Which edge of the button the panel lines up with: start or end.
           * @default 'start'
          */
-        "align": string;
+        "align": MenuAlign;
         /**
           * The columns to show, as a list.
           * @default []
@@ -2069,7 +2079,7 @@ export namespace Components {
           * How a value is written: as a number, a percent, or an amount of money.
           * @default 'number'
          */
-        "format": string;
+        "format": NumberFormat;
         /**
           * Leaves out the table of the data under the chart.
           * @default false
@@ -2089,7 +2099,7 @@ export namespace Components {
           * The height of the chart: sm, md, or lg.
           * @default 'md'
          */
-        "size": string;
+        "size": Size;
         /**
           * Sets the flag of this component. `skeleton(true)` is this component alone, with the parts it draws itself. `skeleton(true, { cascade: true })` is also every component placed inside it. `skeleton(false, { cascade: true })` says this component and what is placed inside it are loaded, whatever is above. `skeleton(false)` removes the flag of this component, and it follows what is above again.
          */
@@ -2230,7 +2240,7 @@ export namespace Components {
           * How much to trust the estimate: high, medium, or low.
           * @default 'medium'
          */
-        "level": string;
+        "level": 'high' | 'medium' | 'low';
     }
     /**
      * A confidential label states the handling level of a page, a report, or an export, in words and with a lock icon.
@@ -2247,7 +2257,7 @@ export namespace Components {
           * The handling level: confidential or restricted.
           * @default 'confidential'
          */
-        "level": string;
+        "level": 'confidential' | 'restricted';
         /**
           * The handling instruction.
           * @default ''
@@ -2304,7 +2314,7 @@ export namespace Components {
           * The look of the dialog: default, or warning, which adds a warning icon and a warning confirm button.
           * @default 'default'
          */
-        "variant": string;
+        "variant": ConfirmationVariant;
     }
     /**
      * A confirmation page tells the user that a task is done, gives the reference number, and says what happens next. The
@@ -2392,10 +2402,10 @@ export namespace Components {
          */
         "phone": string;
         /**
-          * The look of the surface: outlined, or another variant of the card.
+          * The look of the surface.
           * @default 'outlined'
          */
-        "variant": string;
+        "variant": CardVariant;
     }
     /**
      * A menu of actions that opens on a row or item by right click, Shift+F10, or the Menu key. It is a shortcut: every
@@ -2462,12 +2472,12 @@ export namespace Components {
           * The height of the button.
           * @default 'md'
          */
-        "size": string;
+        "size": Size;
         /**
           * The state of the button: idle, copied, or failed.
           * @default 'idle'
          */
-        "state": string;
+        "state": 'idle' | 'copied' | 'failed';
         /**
           * A CSS selector of the element whose text is copied, when no value is set.
           * @default ''
@@ -2482,7 +2492,7 @@ export namespace Components {
           * How much the button stands out.
           * @default 'secondary'
          */
-        "variant": string;
+        "variant": 'secondary' | 'tertiary';
     }
     /**
      * A count pill shows a number in a small rounded shape beside a heading, a tab, or a navigation item. The number and
@@ -2503,7 +2513,7 @@ export namespace Components {
           * The color of the pill: neutral, brand, or error.
           * @default 'neutral'
          */
-        "tone": string;
+        "tone": 'neutral' | 'brand' | 'error';
     }
     /**
      * A create resource flow takes the reader from the primary button of a list, through a form, to the new item in the
@@ -2554,7 +2564,7 @@ export namespace Components {
           * Where the form opens: modal or page.
           * @default 'modal'
          */
-        "form": string;
+        "form": 'modal' | 'page';
         /**
           * The text of the heading.
           * @default ''
@@ -2593,7 +2603,7 @@ export namespace Components {
           * The view that is shown: list or form.
           * @default 'list'
          */
-        "view": string;
+        "view": 'list' | 'form';
     }
     /**
      * A dashboard shows the state of a service in one screen: a page header with its controls, a strip of key figures, and
@@ -2664,7 +2674,7 @@ export namespace Components {
           * How many of the 12 columns of the page the card spans: 4, 6, 8, or 12.
           * @default '12'
          */
-        "span": string;
+        "span": '4' | '6' | '8' | '12';
     }
     /**
      * A data table shows rows of records in sortable columns, with optional row selection and bulk actions.
@@ -2693,7 +2703,7 @@ export namespace Components {
           * How much space a row takes: comfortable or compact.
           * @default 'comfortable'
          */
-        "density": string;
+        "density": 'comfortable' | 'compact';
         /**
           * The text shown when there are no rows.
           * @default 'No items to show.'
@@ -2747,7 +2757,7 @@ export namespace Components {
           * The direction of the sort: ascending, descending, or none.
           * @default 'none'
          */
-        "sortDirection": string;
+        "sortDirection": SortDirection;
         /**
           * The key of the column the rows are sorted by.
           * @default ''
@@ -3105,17 +3115,17 @@ export namespace Components {
           * Where the figure went: increase, decrease, or none.
           * @default 'none'
          */
-        "direction": string;
+        "direction": ChangeDirection;
         /**
           * Whether the change is good or bad: positive, negative, or neutral.
           * @default 'neutral'
          */
-        "sentiment": string;
+        "sentiment": ChangeSentiment;
         /**
           * The size of the indicator: medium or small.
           * @default 'medium'
          */
-        "size": string;
+        "size": 'medium' | 'small';
     }
     /**
      * A detail page shows 1 record in full: a breadcrumb, a header with the name of the record, its status, and its
@@ -3150,7 +3160,7 @@ export namespace Components {
           * The tone of the status: success, warning, error, info, or neutral.
           * @default 'neutral'
          */
-        "statusVariant": string;
+        "statusVariant": 'success' | 'warning' | 'error' | 'info' | 'neutral';
         /**
           * The number of the selected tab, counted from 0.
           * @default 0
@@ -3221,7 +3231,7 @@ export namespace Components {
           * How a value is written: as a number, a percent, or an amount of money.
           * @default 'percent'
          */
-        "format": string;
+        "format": NumberFormat;
         /**
           * Leaves out the table of the data under the chart.
           * @default false
@@ -3246,7 +3256,7 @@ export namespace Components {
           * The height of the chart: sm, md, or lg.
           * @default 'md'
          */
-        "size": string;
+        "size": Size;
         /**
           * Sets the flag of this component. `skeleton(true)` is this component alone, with the parts it draws itself. `skeleton(true, { cascade: true })` is also every component placed inside it. `skeleton(false, { cascade: true })` says this component and what is placed inside it are loaded, whatever is above. `skeleton(false)` removes the flag of this component, and it follows what is above again.
          */
@@ -3260,7 +3270,7 @@ export namespace Components {
           * The order of the bars: value (largest increase first) or none (the order of the data).
           * @default 'value'
          */
-        "sort": string;
+        "sort": 'value' | 'none';
         /**
           * One sentence that says what the content shows.
           * @default ''
@@ -3302,7 +3312,7 @@ export namespace Components {
           * How a value is written: as a number, a percent, or an amount of money.
           * @default 'number'
          */
-        "format": string;
+        "format": NumberFormat;
         /**
           * Leaves out the table of the data under the chart.
           * @default false
@@ -3317,7 +3327,7 @@ export namespace Components {
           * The height of the chart: sm, md, or lg.
           * @default 'md'
          */
-        "size": string;
+        "size": Size;
         /**
           * Sets the flag of this component. `skeleton(true)` is this component alone, with the parts it draws itself. `skeleton(true, { cascade: true })` is also every component placed inside it. `skeleton(false, { cascade: true })` says this component and what is placed inside it are loaded, whatever is above. `skeleton(false)` removes the flag of this component, and it follows what is above again.
          */
@@ -3363,7 +3373,7 @@ export namespace Components {
           * The look of the marker: label (inline), banner (the full width of its container), or lg (larger type for a cover).
           * @default 'label'
          */
-        "variant": string;
+        "variant": 'label' | 'banner' | 'lg';
     }
     /**
      * A side panel that slides in from the start or end edge and blocks the page until it closes. It uses the native
@@ -3395,7 +3405,7 @@ export namespace Components {
           * The edge the drawer slides in from: start or end.
           * @default 'end'
          */
-        "placement": string;
+        "placement": 'start' | 'end';
         /**
           * Opens the drawer.
          */
@@ -3404,7 +3414,7 @@ export namespace Components {
           * The width of the panel: sm, md, or lg.
           * @default 'md'
          */
-        "size": string;
+        "size": Size;
     }
     /**
      * A drill-down is the frame of a page that a figure opens: the breadcrumb of the levels passed through, the title of the
@@ -3483,7 +3493,7 @@ export namespace Components {
           * The edge of the trigger that the menu lines up with: start or end.
           * @default 'start'
          */
-        "align": string;
+        "align": MenuAlign;
         /**
           * Turns the menu off: it cannot be used and the keyboard skips it.
           * @default false
@@ -3513,12 +3523,12 @@ export namespace Components {
           * The size of the button that opens the menu: sm, md, or lg.
           * @default 'md'
          */
-        "size": string;
+        "size": Size;
         /**
           * The look of the button that opens the menu: primary, secondary, or tertiary.
           * @default 'secondary'
          */
-        "variant": string;
+        "variant": MenuButtonVariant;
     }
     /**
      * A chart drawn with Apache ECharts for large zoomable data, flows (Sankey), calendar heatmaps, and graphs. The
@@ -3548,7 +3558,7 @@ export namespace Components {
           * The height of the chart: sm, md, or lg.
           * @default 'md'
          */
-        "height": string;
+        "height": Size;
         /**
           * Leaves out the heading. It stays in the accessible name.
           * @default false
@@ -3710,7 +3720,7 @@ export namespace Components {
           * The kind of error: `region` for one area of a page, or `page` for the whole page.
           * @default 'region'
          */
-        "variant": string;
+        "variant": 'region' | 'page';
     }
     /**
      * A box at the top of a form that lists every error, each as a link to its field. It takes focus when errors
@@ -3724,6 +3734,9 @@ export namespace Components {
           * @default []
          */
         "errors": Array<{ href: string; message: string }>;
+        /**
+          * Moves focus to the summary box. The page calls this after a failed submit that leaves the same summary in place.
+         */
         "focusSummary": () => Promise<void>;
         /**
           * The text of the heading.
@@ -3770,7 +3783,7 @@ export namespace Components {
           * The edge of the trigger that the menu lines up with.
           * @default 'start'
          */
-        "align": string;
+        "align": MenuAlign;
         /**
           * Blocks the button and the menu.
           * @default false
@@ -3805,12 +3818,12 @@ export namespace Components {
           * The height of the button.
           * @default 'md'
          */
-        "size": string;
+        "size": Size;
         /**
           * How much the button stands out.
           * @default 'secondary'
          */
-        "variant": string;
+        "variant": MenuButtonVariant;
     }
     /**
      * Asks "Was this page helpful?" with Yes and No buttons, then collects an optional comment. It fires `bx-feedback` and
@@ -3822,12 +3835,12 @@ export namespace Components {
           * The answer that was chosen: yes or no.
           * @default ''
          */
-        "answer": string;
+        "answer": '' | 'yes' | 'no';
         /**
           * Which answers lead to a comment field: no, both, or none.
           * @default 'no'
          */
-        "commentOn": string;
+        "commentOn": 'no' | 'both' | 'none';
         /**
           * The most characters the comment accepts.
           * @default 500
@@ -3846,7 +3859,7 @@ export namespace Components {
           * The step of the widget: initial, comment, or sent.
           * @default 'initial'
          */
-        "state": string;
+        "state": 'initial' | 'comment' | 'sent';
     }
     /**
      * A fieldset groups the fields that answer one question or belong together under one legend. The legend, hint, and
@@ -3885,7 +3898,7 @@ export namespace Components {
           * The look of the legend: normal, or page-heading to draw it as the heading of the page.
           * @default 'normal'
          */
-        "size": string;
+        "size": 'normal' | 'page-heading';
     }
     /**
      * A figure and caption pair a chart, image, or diagram with a caption that says what it shows. The picture is the
@@ -4255,7 +4268,7 @@ export namespace Components {
           * How old the data is: fresh, stale, or failed.
           * @default 'fresh'
          */
-        "state": string;
+        "state": 'fresh' | 'stale' | 'failed';
         /**
           * The time as the text to show.
           * @default ''
@@ -4294,7 +4307,7 @@ export namespace Components {
           * How a value is written: as a number, a percent, or an amount of money.
           * @default 'number'
          */
-        "format": string;
+        "format": NumberFormat;
         /**
           * Leaves out the table of the data under the chart.
           * @default false
@@ -4314,7 +4327,7 @@ export namespace Components {
           * The height of the chart: sm, md, or lg.
           * @default 'md'
          */
-        "size": string;
+        "size": Size;
         /**
           * Sets the flag of this component. `skeleton(true)` is this component alone, with the parts it draws itself. `skeleton(true, { cascade: true })` is also every component placed inside it. `skeleton(false, { cascade: true })` says this component and what is placed inside it are loaded, whatever is above. `skeleton(false)` removes the flag of this component, and it follows what is above again.
          */
@@ -4366,7 +4379,7 @@ export namespace Components {
           * How a value is written: as a number, a percent, or an amount of money.
           * @default 'number'
          */
-        "format": string;
+        "format": NumberFormat;
         /**
           * Leaves out the table of the data under the chart.
           * @default false
@@ -4391,7 +4404,7 @@ export namespace Components {
           * The height of the chart: sm, md, or lg.
           * @default 'md'
          */
-        "size": string;
+        "size": Size;
         /**
           * Sets the flag of this component. `skeleton(true)` is this component alone, with the parts it draws itself. `skeleton(true, { cascade: true })` is also every component placed inside it. `skeleton(false, { cascade: true })` says this component and what is placed inside it are loaded, whatever is above. `skeleton(false)` removes the flag of this component, and it follows what is above again.
          */
@@ -4512,7 +4525,7 @@ export namespace Components {
           * How a value is written: as a number, a percent, or an amount of money.
           * @default 'number'
          */
-        "format": string;
+        "format": NumberFormat;
         /**
           * Leaves out the table of the data under the chart.
           * @default false
@@ -4527,7 +4540,7 @@ export namespace Components {
           * Which value labels show over the bars: auto, all, or none.
           * @default 'auto'
          */
-        "labels": string;
+        "labels": 'auto' | 'all' | 'none';
         /**
           * Reference lines to draw across the chart, each with a value and a label.
           * @default []
@@ -4542,7 +4555,7 @@ export namespace Components {
           * The height of the chart: sm, md, or lg.
           * @default 'md'
          */
-        "size": string;
+        "size": Size;
         /**
           * Sets the flag of this component. `skeleton(true)` is this component alone, with the parts it draws itself. `skeleton(true, { cascade: true })` is also every component placed inside it. `skeleton(false, { cascade: true })` says this component and what is placed inside it are loaded, whatever is above. `skeleton(false)` removes the flag of this component, and it follows what is above again.
          */
@@ -4600,7 +4613,7 @@ export namespace Components {
           * How a value is written: as a number, a percent, or an amount of money.
           * @default 'number'
          */
-        "format": string;
+        "format": NumberFormat;
         /**
           * Leaves out the table of the data under the chart.
           * @default false
@@ -4633,12 +4646,12 @@ export namespace Components {
           * The color scale: blue, the scale of the info color, or red.
           * @default 'blue'
          */
-        "scale": string;
+        "scale": 'blue' | InfoScale | 'red';
         /**
           * The height of the chart: sm, md, or lg.
           * @default 'md'
          */
-        "size": string;
+        "size": Size;
         /**
           * Sets the flag of this component. `skeleton(true)` is this component alone, with the parts it draws itself. `skeleton(true, { cascade: true })` is also every component placed inside it. `skeleton(false, { cascade: true })` says this component and what is placed inside it are loaded, whatever is above. `skeleton(false)` removes the flag of this component, and it follows what is above again.
          */
@@ -4700,7 +4713,7 @@ export namespace Components {
           * How a value is written: as a number, a percent, or an amount of money.
           * @default 'number'
          */
-        "format": string;
+        "format": NumberFormat;
         /**
           * Leaves out the table of the data under the chart.
           * @default false
@@ -4728,7 +4741,7 @@ export namespace Components {
           * The height of the chart: sm, md, or lg.
           * @default 'md'
          */
-        "size": string;
+        "size": Size;
         /**
           * Sets the flag of this component. `skeleton(true)` is this component alone, with the parts it draws itself. `skeleton(true, { cascade: true })` is also every component placed inside it. `skeleton(false, { cascade: true })` says this component and what is placed inside it are loaded, whatever is above. `skeleton(false)` removes the flag of this component, and it follows what is above again.
          */
@@ -4855,7 +4868,7 @@ export namespace Components {
           * How a value is written: as a number, a percent, or an amount of money.
           * @default 'number'
          */
-        "format": string;
+        "format": NumberFormat;
         /**
           * Leaves out the table of the data under the chart.
           * @default false
@@ -4870,7 +4883,7 @@ export namespace Components {
           * The height of the chart: sm, md, or lg.
           * @default 'md'
          */
-        "size": string;
+        "size": Size;
         /**
           * Sets the flag of this component. `skeleton(true)` is this component alone, with the parts it draws itself. `skeleton(true, { cascade: true })` is also every component placed inside it. `skeleton(false, { cascade: true })` says this component and what is placed inside it are loaded, whatever is above. `skeleton(false)` removes the flag of this component, and it follows what is above again.
          */
@@ -4884,7 +4897,7 @@ export namespace Components {
           * The order of the bars: value (largest first) or none (the order of the data).
           * @default 'value'
          */
-        "sort": string;
+        "sort": 'value' | 'none';
         /**
           * One sentence that says what the content shows.
           * @default ''
@@ -4942,7 +4955,7 @@ export namespace Components {
           * The size of the button.
           * @default 'md'
          */
-        "size": string;
+        "size": Size;
         /**
           * Where the link opens, as the target of a link.
          */
@@ -4956,12 +4969,12 @@ export namespace Components {
           * Where the tooltip opens: top or bottom.
           * @default 'bottom'
          */
-        "tooltipPlacement": string;
+        "tooltipPlacement": 'top' | 'bottom';
         /**
           * How much the button stands out.
           * @default 'secondary'
          */
-        "variant": string;
+        "variant": ButtonVariant;
     }
     /**
      * An image sets a picture in a frame with a fixed aspect ratio, and an optional caption under it. The picture is the
@@ -4978,7 +4991,7 @@ export namespace Components {
           * The corners of the frame: rounded or square.
           * @default 'rounded'
          */
-        "corners": string;
+        "corners": 'rounded' | 'square';
         /**
           * Draws a border around the frame.
           * @default false
@@ -4988,7 +5001,7 @@ export namespace Components {
           * The shape of the frame, as width x height: 16x9, 4x3, 3x2, 1x1, or 21x9.
           * @default '16x9'
          */
-        "ratio": string;
+        "ratio": '16x9' | '4x3' | '3x2' | '1x1' | '21x9';
     }
     /**
      * A list titled "On this page" that links to the sections of the page and marks the section in view.
@@ -5072,7 +5085,7 @@ export namespace Components {
           * The stage of the incident: Investigating, Identified, Monitoring, or Resolved.
           * @default ''
          */
-        "stage": string;
+        "stage": '' | 'Investigating' | 'Identified' | 'Monitoring' | 'Resolved';
         /**
           * The updates, newest first, each with a stage, a time, and a text.
           * @default []
@@ -5149,7 +5162,7 @@ export namespace Components {
           * Where the value sits: table-cell, key-value-row, or heading.
           * @default 'table-cell'
          */
-        "variant": string;
+        "variant": 'table-cell' | 'key-value-row' | 'heading';
     }
     /**
      * An inline message states one short fact or result inside a card, a panel, or a table cell. The sentence is the
@@ -5171,12 +5184,12 @@ export namespace Components {
           * The live region role: `status`, or `alert` for an error. Set it when the message appears after the page has loaded.
           * @default ''
          */
-        "live": string;
+        "live": '' | 'status' | 'alert';
         /**
           * The kind of message: info, success, warning, or error.
           * @default 'info'
          */
-        "variant": string;
+        "variant": 'info' | 'success' | 'warning' | 'error';
     }
     /**
      * An inline validation message states what is wrong with one answer and how to fix it, next to that answer. The
@@ -5187,7 +5200,7 @@ export namespace Components {
           * The kind of message: error or success.
           * @default 'error'
          */
-        "variant": string;
+        "variant": 'error' | 'success';
     }
     /**
      * A legend whose items switch series on and off. Each item is a toggle button with aria-pressed. A series keeps its
@@ -5285,7 +5298,7 @@ export namespace Components {
           * The look of the list: default, bordered, or inline.
           * @default 'default'
          */
-        "variant": string;
+        "variant": 'default' | 'bordered' | 'inline';
     }
     /**
      * One pair of a `bx-key-value-list`. It draws nothing itself: the list draws it.
@@ -5368,12 +5381,12 @@ export namespace Components {
           * The direction of the entries: horizontal or vertical.
           * @default 'horizontal'
          */
-        "layout": string;
+        "layout": 'horizontal' | 'vertical';
         /**
           * The shape of the swatches: square, line, or dot.
           * @default 'square'
          */
-        "shape": string;
+        "shape": 'square' | 'line' | 'dot';
         /**
           * Shows the value of each entry after its label.
           * @default false
@@ -5413,7 +5426,7 @@ export namespace Components {
           * How a value is written: as a number, a percent, or an amount of money.
           * @default 'number'
          */
-        "format": string;
+        "format": NumberFormat;
         /**
           * Leaves out the legend.
           * @default false
@@ -5456,7 +5469,7 @@ export namespace Components {
           * The height of the chart: sm, md, or lg.
           * @default 'md'
          */
-        "size": string;
+        "size": Size;
         /**
           * Sets the flag of this component. `skeleton(true)` is this component alone, with the parts it draws itself. `skeleton(true, { cascade: true })` is also every component placed inside it. `skeleton(false, { cascade: true })` says this component and what is placed inside it are loaded, whatever is above. `skeleton(false)` removes the flag of this component, and it follows what is above again.
          */
@@ -5502,7 +5515,7 @@ export namespace Components {
           * How the link looks: default, standalone, subtle, or on-brand.
           * @default 'default'
          */
-        "variant": string;
+        "variant": 'default' | 'standalone' | 'subtle' | 'on-brand';
     }
     /**
      * A link card is a card whose whole surface is one link. The heading is the link text, and the address is the `href`
@@ -5540,10 +5553,10 @@ export namespace Components {
          */
         "href": string;
         /**
-          * The look of the surface: outlined, or another variant of the card.
+          * The look of the surface.
           * @default 'outlined'
          */
-        "variant": string;
+        "variant": CardVariant;
     }
     /**
      * A link list shows several links to related pages under a heading. Each link is a `bx-link-list-item` between the
@@ -5652,7 +5665,7 @@ export namespace Components {
           * The pane shown below the wide range: list or detail.
           * @default 'list'
          */
-        "view": string;
+        "view": ListAndDetailView;
     }
     /**
      * One record of a `bx-list-and-detail`. It draws nothing itself: the layout draws it as an option of the list. The
@@ -5746,7 +5759,7 @@ export namespace Components {
           * The layout of the placeholder shapes: cards, table, or detail.
           * @default 'cards'
          */
-        "shape": string;
+        "shape": 'cards' | 'table' | 'detail';
     }
     /**
      * A grid of rows and columns with a symbol and a status name in each cell, such as the state of each compliance control
@@ -5780,7 +5793,7 @@ export namespace Components {
           * How a value is written: as a number, a percent, or an amount of money.
           * @default 'number'
          */
-        "format": string;
+        "format": NumberFormat;
         /**
           * Leaves out the table of the data under the chart.
           * @default false
@@ -5805,7 +5818,7 @@ export namespace Components {
           * The height of the chart: sm, md, or lg.
           * @default 'md'
          */
-        "size": string;
+        "size": Size;
         /**
           * Sets the flag of this component. `skeleton(true)` is this component alone, with the parts it draws itself. `skeleton(true, { cascade: true })` is also every component placed inside it. `skeleton(false, { cascade: true })` says this component and what is placed inside it are loaded, whatever is above. `skeleton(false)` removes the flag of this component, and it follows what is above again.
          */
@@ -5843,7 +5856,7 @@ export namespace Components {
           * The edge of the trigger that the menu lines up with: start or end.
           * @default 'start'
          */
-        "align": string;
+        "align": MenuAlign;
         /**
           * Turns the menu off: it cannot be used and the keyboard skips it.
           * @default false
@@ -5878,12 +5891,12 @@ export namespace Components {
           * The size of the button that opens the menu: sm, md, or lg.
           * @default 'md'
          */
-        "size": string;
+        "size": Size;
         /**
           * The look of the button that opens the menu: primary, secondary, or tertiary.
           * @default 'secondary'
          */
-        "variant": string;
+        "variant": MenuButtonVariant;
     }
     /**
      * A chart that shows progress toward a target as a row for each measure: a track, a fill up to the value, and a tick at
@@ -5911,7 +5924,7 @@ export namespace Components {
           * How a value is written: as a number, a percent, or an amount of money.
           * @default 'number'
          */
-        "format": string;
+        "format": NumberFormat;
         /**
           * Leaves out the table of the data under the chart.
           * @default false
@@ -5931,7 +5944,7 @@ export namespace Components {
           * The height of the chart: sm, md, or lg.
           * @default 'md'
          */
-        "size": string;
+        "size": Size;
         /**
           * Sets the flag of this component. `skeleton(true)` is this component alone, with the parts it draws itself. `skeleton(true, { cascade: true })` is also every component placed inside it. `skeleton(false, { cascade: true })` says this component and what is placed inside it are loaded, whatever is above. `skeleton(false)` removes the flag of this component, and it follows what is above again.
          */
@@ -5976,12 +5989,12 @@ export namespace Components {
           * The size of the meter: medium or small.
           * @default 'medium'
          */
-        "size": string;
+        "size": 'medium' | 'small';
         /**
           * The state of the meter: normal, warning, or error.
           * @default 'normal'
          */
-        "state": string;
+        "state": 'normal' | 'warning' | 'error';
         /**
           * The line that names the state. It is drawn for a warning or an error.
           * @default ''
@@ -6013,7 +6026,7 @@ export namespace Components {
           * The direction of the change: increase, decrease, or none.
           * @default 'none'
          */
-        "direction": string;
+        "direction": ChangeDirection;
         /**
           * The address the link opens.
           * @default ''
@@ -6033,17 +6046,17 @@ export namespace Components {
           * Whether the change is good or bad: positive, negative, or neutral.
           * @default 'neutral'
          */
-        "sentiment": string;
+        "sentiment": ChangeSentiment;
         /**
           * The figure.
           * @default ''
          */
         "value": string;
         /**
-          * The look of the surface: outlined, or another variant of the card.
+          * The look of the surface.
           * @default 'outlined'
          */
-        "variant": string;
+        "variant": CardVariant;
     }
     /**
      * A tiny bar series with no axes, for a table cell or a tile. Its size comes from its container: the height is 1.5em of
@@ -6075,7 +6088,7 @@ export namespace Components {
           * How a value is written: as a number, a percent, or an amount of money.
           * @default 'number'
          */
-        "format": string;
+        "format": NumberFormat;
         /**
           * The accessible name of the item, read by a screen reader.
           * @default ''
@@ -6134,7 +6147,7 @@ export namespace Components {
           * The width of the window: sm, md, or lg.
           * @default 'md'
          */
-        "size": string;
+        "size": Size;
     }
     /**
      * A multi-series line chart compares up to 4 series over time in one line chart, and shows a row of small line charts,
@@ -6152,7 +6165,7 @@ export namespace Components {
           * How a value is written: as a number, a percent, or an amount of money.
           * @default 'number'
          */
-        "format": string;
+        "format": NumberFormat;
         /**
           * The level of the heading, from 1 to 6, that fits the outline of the page.
           * @default 3
@@ -6167,7 +6180,7 @@ export namespace Components {
           * One chart with all series, or a grid of small charts: auto (one chart for up to 4 series), single, or multiples.
           * @default 'auto'
          */
-        "layout": string;
+        "layout": 'auto' | 'single' | 'multiples';
         /**
           * The highest value of the value axis.
          */
@@ -6185,7 +6198,7 @@ export namespace Components {
           * The height of each chart: sm, md, or lg.
           * @default 'md'
          */
-        "size": string;
+        "size": Size;
         /**
           * Sets the flag of this component. `skeleton(true)` is this component alone, with the parts it draws itself. `skeleton(true, { cascade: true })` is also every component placed inside it. `skeleton(false, { cascade: true })` says this component and what is placed inside it are loaded, whatever is above. `skeleton(false)` removes the flag of this component, and it follows what is above again.
          */
@@ -6278,7 +6291,7 @@ export namespace Components {
           * The page shown: step, review, saved, or done.
           * @default 'step'
          */
-        "view": string;
+        "view": FormView;
     }
     /**
      * A combobox that chooses several options. The chosen options show as removable tags inside the field. The list stays
@@ -6350,6 +6363,11 @@ export namespace Components {
           * @default ''
          */
         "noun": string;
+        /**
+          * The word for one chosen option, such as "file". One chosen option then reads "1 file selected". Without it, one chosen option reads "1 selected".
+          * @default ''
+         */
+        "nounOne": string;
         /**
           * Whether the item is open.
           * @default false
@@ -6495,7 +6513,7 @@ export namespace Components {
         /**
           * Short text shown before the value, such as a currency sign.
          */
-        "prefix"?: string;
+        "prefixText"?: string;
         /**
           * Shows the value and blocks changes to it.
           * @default false
@@ -6510,11 +6528,11 @@ export namespace Components {
           * The height of the input: sm or md.
           * @default 'md'
          */
-        "size": string;
+        "size": 'sm' | 'md';
         /**
           * Short text shown after the value, such as a unit.
          */
-        "suffix"?: string;
+        "suffixText"?: string;
         /**
           * The current value, sent with the form under the name.
           * @default ''
@@ -6524,19 +6542,6 @@ export namespace Components {
           * The width of the input, as a number of characters the design system supports.
          */
         "width"?: string;
-    }
-    /**
-     * A strip at the top of a page that tells a visitor the site is a real official website. A disclosure explains
-     * how to tell: official sites use the site domain, and secure sites use HTTPS. This helps a
-     * visitor avoid a fake sign-in page.
-     * @fires toggle - When the explanation opens or closes. The event bubbles and is composed.
-     */
-    interface BxOfficialBanner {
-        /**
-          * Whether the explanation is open.
-          * @default false
-         */
-        "open": boolean;
     }
     /**
      * A sequence of tips anchored to elements on the page. Use it rarely: it must be started by the user ("Take a tour"),
@@ -6596,7 +6601,9 @@ export namespace Components {
     }
     /**
      * An ordered list shows items in a sequence. The items are the `li` elements between the tags. A nested list is
-     * another `bx-ordered-list` with `nested`, placed inside an item.
+     * another `bx-ordered-list` with `nested`, placed inside an item. In HTML that a browser reads, write the nested list
+     * as `<ol class="bx-ordered-list bx-ordered-list--nested">`: the browser ends an item at the first `li` inside any
+     * element that is not a list.
      */
     interface BxOrderedList {
         /**
@@ -6608,7 +6615,7 @@ export namespace Components {
           * The look of the list: default, plain, or spaced.
           * @default 'default'
          */
-        "variant": string;
+        "variant": 'default' | 'plain' | 'spaced';
     }
     /**
      * A page footer block ends a read-only page: columns of links on a subtle surface, the site identifier, and a
@@ -6848,7 +6855,7 @@ export namespace Components {
           * How a value is written: as a number, a percent, or an amount of money.
           * @default 'percent'
          */
-        "format": string;
+        "format": NumberFormat;
         /**
           * The accessible name of the item, read by a screen reader.
           * @default ''
@@ -6858,7 +6865,7 @@ export namespace Components {
           * The size of the sparkline: md, or lg for 3em by 12em.
           * @default 'md'
          */
-        "size": string;
+        "size": 'md' | 'lg';
         /**
           * Sets the flag of this component. `skeleton(true)` is this component alone, with the parts it draws itself. `skeleton(true, { cascade: true })` is also every component placed inside it. `skeleton(false, { cascade: true })` says this component and what is placed inside it are loaded, whatever is above. `skeleton(false)` removes the flag of this component, and it follows what is above again.
          */
@@ -6940,7 +6947,7 @@ export namespace Components {
           * The chosen preset: last-7-days, last-30-days, this-month, last-month, this-fiscal-year, last-fiscal-year, or custom.
           * @default 'last-30-days'
          */
-        "preset": string;
+        "preset": PeriodPickerPreset;
         /**
           * Marks the field as one that must be answered.
           * @default false
@@ -7046,7 +7053,7 @@ export namespace Components {
           * How a value is written: as a number, a percent, or an amount of money.
           * @default 'number'
          */
-        "format": string;
+        "format": NumberFormat;
         /**
           * Leaves out the table of the data under the chart.
           * @default false
@@ -7061,7 +7068,7 @@ export namespace Components {
           * The height of the chart: sm, md, or lg.
           * @default 'md'
          */
-        "size": string;
+        "size": Size;
         /**
           * Sets the flag of this component. `skeleton(true)` is this component alone, with the parts it draws itself. `skeleton(true, { cascade: true })` is also every component placed inside it. `skeleton(false, { cascade: true })` says this component and what is placed inside it are loaded, whatever is above. `skeleton(false)` removes the flag of this component, and it follows what is above again.
          */
@@ -7123,7 +7130,7 @@ export namespace Components {
           * Where the panel lines up with the trigger: start, center, or end.
           * @default 'start'
          */
-        "placement": string;
+        "placement": 'start' | 'center' | 'end';
         /**
           * Opens the popover.
          */
@@ -7184,7 +7191,7 @@ export namespace Components {
           * The look of the navigation: default or on-brand.
           * @default 'default'
          */
-        "variant": string;
+        "variant": 'default' | 'on-brand';
     }
     /**
      * A button that opens the browser print dialog. It does not print itself. The page needs a print stylesheet.
@@ -7257,7 +7264,7 @@ export namespace Components {
           * The height of the bar: sm or md.
           * @default 'md'
          */
-        "size": string;
+        "size": 'sm' | 'md';
         /**
           * How much is done, between `min` and `max`. Leave it out when the amount is not known.
          */
@@ -7271,7 +7278,7 @@ export namespace Components {
           * The kind of bar: default, success, or error.
           * @default 'default'
          */
-        "variant": string;
+        "variant": 'default' | 'success' | 'error';
     }
     /**
      * One bar split into parts that add up to a whole. The thin form sits beside figures and prints no text. The tall form
@@ -7298,12 +7305,12 @@ export namespace Components {
           * The form of the bar: tall (prints the share of each part) or thin (prints no text).
           * @default 'tall'
          */
-        "form": string;
+        "form": 'tall' | 'thin';
         /**
           * How a value is written: as a number, a percent, or an amount of money.
           * @default 'number'
          */
-        "format": string;
+        "format": NumberFormat;
         /**
           * Leaves out the legend.
           * @default false
@@ -7323,7 +7330,7 @@ export namespace Components {
           * The height of the chart: sm, md, or lg.
           * @default 'md'
          */
-        "size": string;
+        "size": Size;
         /**
           * Sets the flag of this component. `skeleton(true)` is this component alone, with the parts it draws itself. `skeleton(true, { cascade: true })` is also every component placed inside it. `skeleton(false, { cascade: true })` says this component and what is placed inside it are loaded, whatever is above. `skeleton(false)` removes the flag of this component, and it follows what is above again.
          */
@@ -7393,7 +7400,7 @@ export namespace Components {
           * How a value is written: as a number, a percent, or an amount of money.
           * @default 'number'
          */
-        "format": string;
+        "format": NumberFormat;
         /**
           * Leaves out the table of the data under the chart.
           * @default false
@@ -7417,7 +7424,7 @@ export namespace Components {
           * The height of the chart: sm, md, or lg.
           * @default 'md'
          */
-        "size": string;
+        "size": Size;
         /**
           * Sets the flag of this component. `skeleton(true)` is this component alone, with the parts it draws itself. `skeleton(true, { cascade: true })` is also every component placed inside it. `skeleton(false, { cascade: true })` says this component and what is placed inside it are loaded, whatever is above. `skeleton(false)` removes the flag of this component, and it follows what is above again.
          */
@@ -7526,7 +7533,7 @@ export namespace Components {
           * The size of the list: medium or small.
           * @default 'medium'
          */
-        "size": string;
+        "size": 'medium' | 'small';
     }
     /**
      * A restricted access notice tells users that content has legal limits on who may see or use it, and what the user
@@ -7569,7 +7576,7 @@ export namespace Components {
           * The form of the notice: page, section, export, document, or marker.
           * @default 'page'
          */
-        "variant": string;
+        "variant": 'page' | 'section' | 'export' | 'document' | 'marker';
     }
     /**
      * A review decision is the screen where a reviewer reads a request and its evidence, records one decision with a reason,
@@ -7602,7 +7609,7 @@ export namespace Components {
           * The decision that was recorded: approved, returned, or rejected. When set, it replaces the decision panel.
           * @default ''
          */
-        "result": string;
+        "result": '' | 'approved' | 'returned' | 'rejected';
         /**
           * The heading of the recorded decision.
           * @default ''
@@ -7648,7 +7655,7 @@ export namespace Components {
           * The size of the ring: sm, md, or lg.
           * @default 'md'
          */
-        "size": string;
+        "size": Size;
         /**
           * The part of the whole that is done, in the same unit as max.
           * @default 0
@@ -7682,7 +7689,7 @@ export namespace Components {
           * How a value is written: as a number, a percent, or an amount of money.
           * @default 'number'
          */
-        "format": string;
+        "format": NumberFormat;
         /**
           * The first quarter shown, such as 2026-Q4. The default is the earliest start.
           * @default ''
@@ -7712,7 +7719,7 @@ export namespace Components {
           * The height of the chart: sm, md, or lg.
           * @default 'md'
          */
-        "size": string;
+        "size": Size;
         /**
           * Sets the flag of this component. `skeleton(true)` is this component alone, with the parts it draws itself. `skeleton(true, { cascade: true })` is also every component placed inside it. `skeleton(false, { cascade: true })` says this component and what is placed inside it are loaded, whatever is above. `skeleton(false)` removes the flag of this component, and it follows what is above again.
          */
@@ -7774,7 +7781,7 @@ export namespace Components {
           * How a value is written: as a number, a percent, or an amount of money.
           * @default 'number'
          */
-        "format": string;
+        "format": NumberFormat;
         /**
           * The name of the group column in the table of the data.
           * @default 'Group'
@@ -7819,7 +7826,7 @@ export namespace Components {
           * The height of the chart: sm, md, or lg.
           * @default 'md'
          */
-        "size": string;
+        "size": Size;
         /**
           * Sets the flag of this component. `skeleton(true)` is this component alone, with the parts it draws itself. `skeleton(true, { cascade: true })` is also every component placed inside it. `skeleton(false, { cascade: true })` says this component and what is placed inside it are loaded, whatever is above. `skeleton(false)` removes the flag of this component, and it follows what is above again.
          */
@@ -7843,7 +7850,7 @@ export namespace Components {
           * How a value of the horizontal axis is written.
           * @default 'number'
          */
-        "xFormat": string;
+        "xFormat": NumberFormat;
         /**
           * The name of the horizontal axis.
           * @default 'X'
@@ -7948,7 +7955,7 @@ export namespace Components {
           * The height of the input: sm or md.
           * @default 'md'
          */
-        "size": string;
+        "size": 'sm' | 'md';
         /**
           * The current value, sent with the form under the name.
           * @default ''
@@ -8188,7 +8195,7 @@ export namespace Components {
           * The size of the control: sm, md, or lg.
           * @default 'md'
          */
-        "size": string;
+        "size": Size;
         /**
           * The value of the chosen option.
           * @default ''
@@ -8288,7 +8295,7 @@ export namespace Components {
           * The height of the control: sm or md.
           * @default 'md'
          */
-        "size": string;
+        "size": 'sm' | 'md';
         /**
           * The current value, sent with the form under the name.
           * @default ''
@@ -8320,7 +8327,7 @@ export namespace Components {
           * How much space a row takes: comfortable or compact.
           * @default 'comfortable'
          */
-        "density": string;
+        "density": 'comfortable' | 'compact';
         /**
           * The text shown when there are no rows.
           * @default 'No items to show.'
@@ -8379,7 +8386,7 @@ export namespace Components {
           * The direction of the sort: ascending, descending, or none.
           * @default 'none'
          */
-        "sortDirection": string;
+        "sortDirection": SortDirection;
         /**
           * The key of the column the rows are sorted by.
           * @default ''
@@ -8648,7 +8655,7 @@ export namespace Components {
           * The built-in layout: text, card, list, or table-rows.
           * @default 'text'
          */
-        "preset": string;
+        "preset": 'text' | 'card' | 'list' | 'table-rows';
     }
     /**
      * A control that picks a number on a track between a lowest and a highest value. It shows the chosen value and can
@@ -8793,7 +8800,7 @@ export namespace Components {
           * How a value is written: as a number, a percent, or an amount of money.
           * @default 'number'
          */
-        "format": string;
+        "format": NumberFormat;
         /**
           * The accessible name of the item, read by a screen reader.
           * @default ''
@@ -8832,7 +8839,7 @@ export namespace Components {
           * The size of the ring: sm, md, or lg.
           * @default 'md'
          */
-        "size": string;
+        "size": Size;
     }
     /**
      * A primary action joined to a menu of related actions. The main button fires the native `click` event on the host.
@@ -8846,7 +8853,7 @@ export namespace Components {
           * The edge of the trigger that the menu lines up with.
           * @default 'start'
          */
-        "align": string;
+        "align": MenuAlign;
         /**
           * Blocks the button and the menu.
           * @default false
@@ -8880,12 +8887,12 @@ export namespace Components {
           * The height of the button.
           * @default 'md'
          */
-        "size": string;
+        "size": Size;
         /**
           * How much the button stands out.
           * @default 'primary'
          */
-        "variant": string;
+        "variant": MenuButtonVariant;
     }
     /**
      * A split panel screen shows a panel beside the main content, so a reader works in the main content while the panel
@@ -8953,7 +8960,7 @@ export namespace Components {
           * Where the panel sits at the wide range: side or bottom.
           * @default 'side'
          */
-        "variant": string;
+        "variant": 'side' | 'bottom';
     }
     /**
      * The control in the main content of a split panel screen that opens the panel, such as a project name in a table. It
@@ -9004,7 +9011,7 @@ export namespace Components {
           * How a value is written: as a number, a percent, or an amount of money.
           * @default 'number'
          */
-        "format": string;
+        "format": NumberFormat;
         /**
           * Leaves out the legend.
           * @default false
@@ -9047,7 +9054,7 @@ export namespace Components {
           * The height of the chart: sm, md, or lg.
           * @default 'md'
          */
-        "size": string;
+        "size": Size;
         /**
           * Sets the flag of this component. `skeleton(true)` is this component alone, with the parts it draws itself. `skeleton(true, { cascade: true })` is also every component placed inside it. `skeleton(false, { cascade: true })` says this component and what is placed inside it are loaded, whatever is above. `skeleton(false)` removes the flag of this component, and it follows what is above again.
          */
@@ -9087,7 +9094,7 @@ export namespace Components {
           * How a value is written: as a number, a percent, or an amount of money.
           * @default 'number'
          */
-        "format": string;
+        "format": NumberFormat;
         /**
           * Leaves out the table of the data under the chart.
           * @default false
@@ -9107,7 +9114,7 @@ export namespace Components {
           * The height of the chart: sm, md, or lg.
           * @default 'md'
          */
-        "size": string;
+        "size": Size;
         /**
           * Sets the flag of this component. `skeleton(true)` is this component alone, with the parts it draws itself. `skeleton(true, { cascade: true })` is also every component placed inside it. `skeleton(false, { cascade: true })` says this component and what is placed inside it are loaded, whatever is above. `skeleton(false)` removes the flag of this component, and it follows what is above again.
          */
@@ -9121,7 +9128,7 @@ export namespace Components {
           * The order of the bars: total (largest first) or none (the order of the data).
           * @default 'total'
          */
-        "sort": string;
+        "sort": 'total' | 'none';
         /**
           * One sentence that says what the content shows.
           * @default ''
@@ -9153,7 +9160,7 @@ export namespace Components {
           * How a value is written: as a number, a percent, or an amount of money.
           * @default 'number'
          */
-        "format": string;
+        "format": NumberFormat;
         /**
           * Leaves out the table of the data under the chart.
           * @default false
@@ -9173,7 +9180,7 @@ export namespace Components {
           * The height of the chart: sm, md, or lg.
           * @default 'md'
          */
-        "size": string;
+        "size": Size;
         /**
           * Sets the flag of this component. `skeleton(true)` is this component alone, with the parts it draws itself. `skeleton(true, { cascade: true })` is also every component placed inside it. `skeleton(false, { cascade: true })` says this component and what is placed inside it are loaded, whatever is above. `skeleton(false)` removes the flag of this component, and it follows what is above again.
          */
@@ -9187,7 +9194,7 @@ export namespace Components {
           * The order of the columns: total (largest first) or none (the order of the data).
           * @default 'none'
          */
-        "sort": string;
+        "sort": 'total' | 'none';
         /**
           * One sentence that says what the content shows.
           * @default ''
@@ -9224,7 +9231,7 @@ export namespace Components {
           * Where the figure went: increase, decrease, or none.
           * @default 'none'
          */
-        "direction": string;
+        "direction": ChangeDirection;
         /**
           * The address the link opens.
           * @default ''
@@ -9239,12 +9246,12 @@ export namespace Components {
           * Whether the change is good or bad: positive, negative, or neutral.
           * @default 'neutral'
          */
-        "sentiment": string;
+        "sentiment": ChangeSentiment;
         /**
           * The size of the block: medium or large.
           * @default 'medium'
          */
-        "size": string;
+        "size": 'medium' | 'large';
         /**
           * The unit after the number.
           * @default ''
@@ -9300,12 +9307,12 @@ export namespace Components {
           * The state of the service: Operational, Degraded, Outage, Maintenance, or Unknown.
           * @default 'Unknown'
          */
-        "state": string;
+        "state": 'Operational' | 'Degraded' | 'Outage' | 'Maintenance' | 'Unknown';
         /**
-          * The look of the surface: outlined, or another variant of the card.
+          * The look of the surface.
           * @default 'outlined'
          */
-        "variant": string;
+        "variant": CardVariant;
     }
     /**
      * A status dot places a small colored circle before a word that states a state. The state word and the detail are
@@ -9326,7 +9333,7 @@ export namespace Components {
           * The color of the dot: neutral, success, warning, error, or info.
           * @default 'neutral'
          */
-        "tone": string;
+        "tone": 'neutral' | 'success' | 'warning' | 'error' | 'info';
     }
     /**
      * The current state of one service or item as a glyph and a word. A change after the first render is announced
@@ -9352,7 +9359,7 @@ export namespace Components {
           * The state: operational, degraded, outage, maintenance, or unknown.
           * @default 'unknown'
          */
-        "status": string;
+        "status": 'operational' | 'degraded' | 'outage' | 'maintenance' | 'unknown';
     }
     /**
      * One notice of a `bx-status-page`: an active incident or a planned maintenance. It draws nothing itself: the page draws
@@ -9379,7 +9386,7 @@ export namespace Components {
           * The kind of notice: incident or maintenance.
           * @default ''
          */
-        "kind": string;
+        "kind": '' | 'incident' | 'maintenance';
         /**
           * The word in the status of the notice, such as "Monitoring".
           * @default ''
@@ -9441,7 +9448,7 @@ export namespace Components {
           * The state of the service: Operational, Degraded, Outage, or Maintenance.
           * @default ''
          */
-        "state": string;
+        "state": '' | 'Operational' | 'Degraded' | 'Outage' | 'Maintenance';
     }
     /**
      * A row of small blocks, one for each day, that shows the status of a service over time, such as 90 days of uptime.
@@ -9469,7 +9476,7 @@ export namespace Components {
           * How a value is written: as a number, a percent, or an amount of money.
           * @default 'number'
          */
-        "format": string;
+        "format": NumberFormat;
         /**
           * Leaves out the table of the data under the chart.
           * @default false
@@ -9484,7 +9491,7 @@ export namespace Components {
           * The height of the chart: sm, md, or lg.
           * @default 'md'
          */
-        "size": string;
+        "size": Size;
         /**
           * Sets the flag of this component. `skeleton(true)` is this component alone, with the parts it draws itself. `skeleton(true, { cascade: true })` is also every component placed inside it. `skeleton(false, { cascade: true })` says this component and what is placed inside it are loaded, whatever is above. `skeleton(false)` removes the flag of this component, and it follows what is above again.
          */
@@ -9613,10 +9620,10 @@ export namespace Components {
          */
         "skeletonRows": number;
         /**
-          * The look of the surface: outlined, or another variant of the card.
+          * The look of the surface.
           * @default 'outlined'
          */
-        "variant": string;
+        "variant": CardVariant;
     }
     /**
      * A setting that is on or off and takes effect at once. The label sits to the left of the track, with an optional
@@ -9789,7 +9796,7 @@ export namespace Components {
           * The look of the tabs and their panels: default or contained.
           * @default 'default'
          */
-        "variant": string;
+        "variant": 'default' | 'contained';
     }
     /**
      * One panel of a `bx-tabs`. Its `label` names the tab that shows it. The panel is the tab panel in the
@@ -9813,7 +9820,7 @@ export namespace Components {
           * The look of the panel: default or contained.
           * @default 'default'
          */
-        "variant": string;
+        "variant": 'default' | 'contained';
     }
     /**
      * A tag names the category of an item, such as a service or an owner. The label, the variant, the palette color, and
@@ -9839,7 +9846,7 @@ export namespace Components {
           * The look of the tag: neutral or brand.
           * @default 'neutral'
          */
-        "variant": string;
+        "variant": 'neutral' | 'brand';
     }
     /**
      * A task list shows the tasks of one piece of work in numbered sections, with a status for each task, a count of the
@@ -9943,7 +9950,7 @@ export namespace Components {
         /**
           * Short text shown before the value, such as a currency sign.
          */
-        "prefix"?: string;
+        "prefixText"?: string;
         /**
           * Shows the value and blocks changes to it.
           * @default false
@@ -9958,7 +9965,7 @@ export namespace Components {
           * The height of the input: sm or md.
           * @default 'md'
          */
-        "size": string;
+        "size": 'sm' | 'md';
         /**
           * Whether the browser checks spelling in the field.
          */
@@ -9966,7 +9973,7 @@ export namespace Components {
         /**
           * Short text shown after the value, such as a unit.
          */
-        "suffix"?: string;
+        "suffixText"?: string;
         /**
           * The type of the native input, such as text, email, or tel.
           * @default 'text'
@@ -10091,7 +10098,7 @@ export namespace Components {
           * The chosen theme: light, dark, or system.
           * @default ''
          */
-        "value": string;
+        "value": '' | ThemeChoice;
     }
     /**
      * A chart that shows the items completed in each week as columns, with a rolling average line on the same scale.
@@ -10120,7 +10127,7 @@ export namespace Components {
           * How a value is written: as a number, a percent, or an amount of money.
           * @default 'number'
          */
-        "format": string;
+        "format": NumberFormat;
         /**
           * Leaves out the table of the data under the chart.
           * @default false
@@ -10145,7 +10152,7 @@ export namespace Components {
           * The height of the chart: sm, md, or lg.
           * @default 'md'
          */
-        "size": string;
+        "size": Size;
         /**
           * Sets the flag of this component. `skeleton(true)` is this component alone, with the parts it draws itself. `skeleton(true, { cascade: true })` is also every component placed inside it. `skeleton(false, { cascade: true })` says this component and what is placed inside it are loaded, whatever is above. `skeleton(false)` removes the flag of this component, and it follows what is above again.
          */
@@ -10318,14 +10325,10 @@ export namespace Components {
          */
         "leaving": boolean;
         /**
-          * A function called when the action of the toast is chosen.
-         */
-        "onAction"?: (event: MouseEvent) => void;
-        /**
           * The kind of message: info, success, warning, or error. An error toast never closes by itself.
           * @default 'info'
          */
-        "variant": string;
+        "variant": ToastVariant;
     }
     /**
      * The container that holds every visible toast. The `showToast` function of `toast.helpers` creates one on `document.body`.
@@ -10367,7 +10370,7 @@ export namespace Components {
           * Where the bubble opens: bottom, or top. The bubble flips when there is no room.
           * @default 'bottom'
          */
-        "placement": string;
+        "placement": 'top' | 'bottom';
         /**
           * Opens the bubble now, without the delay.
          */
@@ -10423,7 +10426,7 @@ export namespace Components {
           * How a value is written: as a number, a percent, or an amount of money.
           * @default 'number'
          */
-        "format": string;
+        "format": NumberFormat;
         /**
           * Leaves out the table of the data under the chart.
           * @default false
@@ -10443,7 +10446,7 @@ export namespace Components {
           * The height of the chart: sm, md, or lg.
           * @default 'md'
          */
-        "size": string;
+        "size": Size;
         /**
           * Sets the flag of this component. `skeleton(true)` is this component alone, with the parts it draws itself. `skeleton(true, { cascade: true })` is also every component placed inside it. `skeleton(false, { cascade: true })` says this component and what is placed inside it are loaded, whatever is above. `skeleton(false)` removes the flag of this component, and it follows what is above again.
          */
@@ -10471,7 +10474,9 @@ export namespace Components {
     }
     /**
      * An unordered list shows items that have no sequence. The items are the `li` elements between the tags. A nested list is
-     * another `bx-unordered-list` with `nested`, placed inside an item.
+     * another `bx-unordered-list` with `nested`, placed inside an item. In HTML that a browser reads, write the nested list
+     * as `<ul class="bx-unordered-list bx-unordered-list--nested">`: the browser ends an item at the first `li` inside any
+     * element that is not a list.
      */
     interface BxUnorderedList {
         /**
@@ -10483,7 +10488,7 @@ export namespace Components {
           * The look of the list: default, plain, or spaced.
           * @default 'default'
          */
-        "variant": string;
+        "variant": 'default' | 'plain' | 'spaced';
     }
     /**
      * The account button of the app header. It opens a menu with the name and account of the signed-in person and their
@@ -10500,7 +10505,7 @@ export namespace Components {
           * The edge of the trigger that the menu lines up with: start or end.
           * @default 'end'
          */
-        "align": string;
+        "align": MenuAlign;
         /**
           * Hides the name beside the avatar. The name stays as the accessible name.
           * @default false
@@ -10540,12 +10545,12 @@ export namespace Components {
           * The size of the button that opens the menu: sm, md, or lg.
           * @default 'md'
          */
-        "size": string;
+        "size": Size;
         /**
           * The look of the button that opens the menu: primary, secondary, or tertiary.
           * @default 'tertiary'
          */
-        "variant": string;
+        "variant": MenuButtonVariant;
     }
     /**
      * A video embed shows a video in a 16 by 9 frame, with its title, a short description, and a link to the transcript
@@ -10616,7 +10621,7 @@ export namespace Components {
           * How a value is written: as a number, a percent, or an amount of money.
           * @default 'number'
          */
-        "format": string;
+        "format": NumberFormat;
         /**
           * Leaves out the table of the data under the chart.
           * @default false
@@ -10631,7 +10636,7 @@ export namespace Components {
           * The height of the chart: sm, md, or lg.
           * @default 'md'
          */
-        "size": string;
+        "size": Size;
         /**
           * Sets the flag of this component. `skeleton(true)` is this component alone, with the parts it draws itself. `skeleton(true, { cascade: true })` is also every component placed inside it. `skeleton(false, { cascade: true })` says this component and what is placed inside it are loaded, whatever is above. `skeleton(false)` removes the flag of this component, and it follows what is above again.
          */
@@ -11181,7 +11186,7 @@ declare global {
     };
     interface HTMLBxApprovalFlowElementEventMap {
         "bx-action": { action: string };
-        "bx-state-change": { state: string; previous: string; action: string };
+        "bx-state-change": { state: ApprovalState; previous: ApprovalState; action: string };
     }
     /**
      * An approval flow shows a request moving from submission through review to a decision, with its status, who acts
@@ -11456,7 +11461,7 @@ declare global {
         new (): HTMLBxCardElement;
     };
     interface HTMLBxCardCollectionElementEventMap {
-        "bx-sort": { value: string; key: string | undefined; direction: string | undefined };
+        "bx-sort": { value: string; key: string | undefined; direction: SortOrder | undefined };
     }
     /**
      * A responsive grid of summary or link cards with a count and an optional sort.
@@ -11961,7 +11966,7 @@ declare global {
     };
     interface HTMLBxDataTableElementEventMap {
         "bx-selection-change": { ids: SelectedIds };
-        "bx-sort": { key: string; direction: string };
+        "bx-sort": { key: string; direction: SortDirection };
     }
     /**
      * A data table shows rows of records in sortable columns, with optional row selection and bulk actions.
@@ -13037,7 +13042,7 @@ declare global {
     };
     interface HTMLBxListAndDetailElementEventMap {
         "bx-select": { value: string };
-        "bx-view-change": { view: string };
+        "bx-view-change": { view: ListAndDetailView };
     }
     /**
      * A list and a detail side by side: a list of records on one side and the selected record on the other. Below the wide
@@ -13260,7 +13265,7 @@ declare global {
     interface HTMLBxMultiStepFormElementEventMap {
         "bx-continue": { step: number };
         "bx-save": { step: number };
-        "bx-step-change": { step: number; view: string; returning: boolean };
+        "bx-step-change": { step: number; view: FormView; returning: boolean };
     }
     /**
      * A multi-step form splits a long request into short steps with a visible position, a way back, and a final review. The
@@ -13349,18 +13354,6 @@ declare global {
         prototype: HTMLBxNumberInputElement;
         new (): HTMLBxNumberInputElement;
     };
-    /**
-     * A strip at the top of a page that tells a visitor the site is a real official website. A disclosure explains
-     * how to tell: official sites use the site domain, and secure sites use HTTPS. This helps a
-     * visitor avoid a fake sign-in page.
-     * @fires toggle - When the explanation opens or closes. The event bubbles and is composed.
-     */
-    interface HTMLBxOfficialBannerElement extends Components.BxOfficialBanner, HTMLStencilElement {
-    }
-    var HTMLBxOfficialBannerElement: {
-        prototype: HTMLBxOfficialBannerElement;
-        new (): HTMLBxOfficialBannerElement;
-    };
     interface HTMLBxOnboardingTourElementEventMap {
         "bx-step-change": { index: number; previousIndex: number; count: number; step: TourStep | undefined };
         "bx-complete": { count: number };
@@ -13393,7 +13386,9 @@ declare global {
     };
     /**
      * An ordered list shows items in a sequence. The items are the `li` elements between the tags. A nested list is
-     * another `bx-ordered-list` with `nested`, placed inside an item.
+     * another `bx-ordered-list` with `nested`, placed inside an item. In HTML that a browser reads, write the nested list
+     * as `<ol class="bx-ordered-list bx-ordered-list--nested">`: the browser ends an item at the first `li` inside any
+     * element that is not a list.
      */
     interface HTMLBxOrderedListElement extends Components.BxOrderedList, HTMLStencilElement {
     }
@@ -13485,7 +13480,7 @@ declare global {
         new (): HTMLBxPercentSparklineElement;
     };
     interface HTMLBxPeriodPickerElementEventMap {
-        "bx-period-change": { start: string; end: string; label: string; preset: string };
+        "bx-period-change": { start: string; end: string; label: string; preset: PeriodPickerPreset };
         "bx-period-invalid": { errors: Array<{ field: string; message: string }> };
     }
     /**
@@ -13978,7 +13973,7 @@ declare global {
     };
     interface HTMLBxSelectableTableElementEventMap {
         "bx-selection-change": { ids: SelectedIds };
-        "bx-sort": { key: string; direction: string };
+        "bx-sort": { key: string; direction: SortDirection };
     }
     /**
      * A data table with a checkbox on each row and a summary of how many rows are selected. It is a `bx-data-table` with row
@@ -14565,7 +14560,7 @@ declare global {
         new (): HTMLBxTextareaElement;
     };
     interface HTMLBxThemeToggleElementEventMap {
-        "bx-theme-change": { value: string; resolved: string };
+        "bx-theme-change": { value: ThemeChoice; resolved: 'light' | 'dark' };
     }
     /**
      * A group of 3 choices that sets the page theme: light, dark, or the setting of the device. It sets `data-theme` on
@@ -14731,7 +14726,9 @@ declare global {
     };
     /**
      * An unordered list shows items that have no sequence. The items are the `li` elements between the tags. A nested list is
-     * another `bx-unordered-list` with `nested`, placed inside an item.
+     * another `bx-unordered-list` with `nested`, placed inside an item. In HTML that a browser reads, write the nested list
+     * as `<ul class="bx-unordered-list bx-unordered-list--nested">`: the browser ends an item at the first `li` inside any
+     * element that is not a list.
      */
     interface HTMLBxUnorderedListElement extends Components.BxUnorderedList, HTMLStencilElement {
     }
@@ -14944,7 +14941,6 @@ declare global {
         "bx-multiselect": HTMLBxMultiselectElement;
         "bx-no-results-state": HTMLBxNoResultsStateElement;
         "bx-number-input": HTMLBxNumberInputElement;
-        "bx-official-banner": HTMLBxOfficialBannerElement;
         "bx-onboarding-tour": HTMLBxOnboardingTourElement;
         "bx-ordered-list": HTMLBxOrderedListElement;
         "bx-page-footer-block": HTMLBxPageFooterBlockElement;
@@ -15227,7 +15223,7 @@ declare namespace LocalJSX {
           * The kind of message: info, success, warning, error, or emergency.
           * @default 'info'
          */
-        "variant"?: string;
+        "variant"?: Variant;
     }
     /**
      * The bottom of an application: the brand band, columns of links, the site identifier with the standard
@@ -15263,7 +15259,7 @@ declare namespace LocalJSX {
           * The look of the footer: default or light.
           * @default 'default'
          */
-        "variant"?: string;
+        "variant"?: 'default' | 'light';
     }
     /**
      * The top of an application: the brand band, the account and service name, navigation, search, and actions.
@@ -15308,7 +15304,7 @@ declare namespace LocalJSX {
           * The look of the header: default or light.
           * @default 'default'
          */
-        "variant"?: string;
+        "variant"?: 'default' | 'light';
     }
     /**
      * The app shell is the frame of an application screen: the skip link, a banner, the app header, the side
@@ -15322,7 +15318,7 @@ declare namespace LocalJSX {
           * How much space a row takes.
           * @default 'default'
          */
-        "density"?: string;
+        "density"?: 'default' | 'compact';
         /**
           * The accessible name of the supporting pane.
           * @default 'Supporting information'
@@ -15384,12 +15380,12 @@ declare namespace LocalJSX {
         /**
           * The element changed its own state after an action. `detail` is `{ state, previous, action }`.
          */
-        "onBx-state-change"?: (event: BxApprovalFlowCustomEvent<{ state: string; previous: string; action: string }>) => void;
+        "onBx-state-change"?: (event: BxApprovalFlowCustomEvent<{ state: ApprovalState; previous: ApprovalState; action: string }>) => void;
         /**
           * The status of the request: Draft, Submitted, In review, Approved, Returned, or Rejected.
           * @default 'Draft'
          */
-        "state"?: string;
+        "state"?: ApprovalState;
     }
     /**
      * One stage of a `bx-approval-flow`. It draws nothing itself: the flow draws it in the tracker, with the marker that
@@ -15437,7 +15433,7 @@ declare namespace LocalJSX {
           * How a value is written: as a number, a percent, or an amount of money.
           * @default 'number'
          */
-        "format"?: string;
+        "format"?: NumberFormat;
         /**
           * Leaves out the legend.
           * @default false
@@ -15484,7 +15480,7 @@ declare namespace LocalJSX {
           * The height of the chart: sm, md, or lg.
           * @default 'md'
          */
-        "size"?: string;
+        "size"?: Size;
         /**
           * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
           * @default false
@@ -15532,7 +15528,7 @@ declare namespace LocalJSX {
           * The size of the circle: sm, md, or lg.
           * @default 'md'
          */
-        "size"?: string;
+        "size"?: Size;
     }
     /**
      * A back link returns to the parent page. The text is "Back to" and the `parent` attribute, so the link names where
@@ -15580,7 +15576,7 @@ declare namespace LocalJSX {
           * How a value is written: as a number, a percent, or an amount of money.
           * @default 'number'
          */
-        "format"?: string;
+        "format"?: NumberFormat;
         /**
           * Leaves out the table of the data under the chart.
           * @default false
@@ -15595,7 +15591,7 @@ declare namespace LocalJSX {
           * Which value labels show over the bars: auto, all, or none.
           * @default 'auto'
          */
-        "labels"?: string;
+        "labels"?: 'auto' | 'all' | 'none';
         /**
           * When a bar becomes the active reading, by pointer or keyboard. detail: { index, label, value }.
          */
@@ -15609,7 +15605,7 @@ declare namespace LocalJSX {
           * The height of the chart: sm, md, or lg.
           * @default 'md'
          */
-        "size"?: string;
+        "size"?: Size;
         /**
           * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
           * @default false
@@ -15711,7 +15707,7 @@ declare namespace LocalJSX {
           * How a value is written: as a number, a percent, or an amount of money.
           * @default 'number'
          */
-        "format"?: string;
+        "format"?: NumberFormat;
         /**
           * The name of the group column in the table of the data.
           * @default 'Group'
@@ -15760,12 +15756,12 @@ declare namespace LocalJSX {
           * The height of the chart: sm, md, or lg.
           * @default 'md'
          */
-        "size"?: string;
+        "size"?: Size;
         /**
           * How a size value is written: as a number, an amount of money, or a percent.
           * @default 'number'
          */
-        "sizeFormat"?: string;
+        "sizeFormat"?: NumberFormat;
         /**
           * The name of what the area of a bubble shows.
           * @default 'Size'
@@ -15795,7 +15791,7 @@ declare namespace LocalJSX {
           * How a value of the horizontal axis is written.
           * @default 'number'
          */
-        "xFormat"?: string;
+        "xFormat"?: NumberFormat;
         /**
           * The name of the horizontal axis.
           * @default 'X'
@@ -15833,7 +15829,7 @@ declare namespace LocalJSX {
           * How a value is written: as a number, a percent, or an amount of money.
           * @default 'number'
          */
-        "format"?: string;
+        "format"?: NumberFormat;
         /**
           * Leaves out the table of the data under the chart.
           * @default false
@@ -15857,7 +15853,7 @@ declare namespace LocalJSX {
           * The height of the chart: sm, md, or lg.
           * @default 'md'
          */
-        "size"?: string;
+        "size"?: Size;
         /**
           * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
           * @default false
@@ -15905,7 +15901,7 @@ declare namespace LocalJSX {
           * How a value is written: as a number, a percent, or an amount of money.
           * @default 'number'
          */
-        "format"?: string;
+        "format"?: NumberFormat;
         /**
           * Leaves out the table of the data under the chart.
           * @default false
@@ -15924,7 +15920,7 @@ declare namespace LocalJSX {
           * The height of the chart: sm, md, or lg.
           * @default 'md'
          */
-        "size"?: string;
+        "size"?: Size;
         /**
           * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
           * @default false
@@ -15988,7 +15984,7 @@ declare namespace LocalJSX {
           * The height of the button.
           * @default 'md'
          */
-        "size"?: ButtonSize;
+        "size"?: Size;
         /**
           * Where the link opens, as the target of a link.
          */
@@ -16024,7 +16020,7 @@ declare namespace LocalJSX {
           * The direction of the buttons: horizontal or vertical.
           * @default 'horizontal'
          */
-        "orientation"?: string;
+        "orientation"?: 'horizontal' | 'vertical';
         /**
           * Makes the group a toolbar: 1 Tab stop for the whole group, and the arrow keys move between the buttons.
           * @default false
@@ -16034,7 +16030,7 @@ declare namespace LocalJSX {
           * How the buttons sit: attached or spaced.
           * @default 'attached'
          */
-        "variant"?: string;
+        "variant"?: 'attached' | 'spaced';
     }
     /**
      * A month grid for choosing one date or a range of dates. Follows the Date Picker Dialog pattern of the WAI-ARIA
@@ -16125,7 +16121,7 @@ declare namespace LocalJSX {
           * The kind of message: info, success, neutral, or brand.
           * @default 'info'
          */
-        "variant"?: string;
+        "variant"?: 'info' | 'success' | 'neutral' | 'brand';
     }
     /**
      * A card groups the content about one subject inside a bounded surface. The heading, eyebrow, and meta line are
@@ -16165,10 +16161,10 @@ declare namespace LocalJSX {
          */
         "skeletonActive"?: boolean;
         /**
-          * The look of the surface: outlined, or another variant of the card.
+          * The look of the surface.
           * @default 'outlined'
          */
-        "variant"?: string;
+        "variant"?: CardVariant;
     }
     /**
      * A responsive grid of summary or link cards with a count and an optional sort.
@@ -16205,7 +16201,7 @@ declare namespace LocalJSX {
         /**
           * The user chose a sort option. `detail` is `{ value, key, direction }`.
          */
-        "onBx-sort"?: (event: BxCardCollectionCustomEvent<{ value: string; key: string | undefined; direction: string | undefined }>) => void;
+        "onBx-sort"?: (event: BxCardCollectionCustomEvent<{ value: string; key: string | undefined; direction: SortOrder | undefined }>) => void;
         /**
           * Leaves sorting and filtering to the server and only announces what the reader asked for.
           * @default false
@@ -16234,7 +16230,7 @@ declare namespace LocalJSX {
           * Which parts can be chosen: none, cells, or columns.
           * @default 'none'
          */
-        "available"?: string;
+        "available"?: 'none' | 'cells' | 'columns';
         /**
           * Draws the grid on the brand surface.
           * @default false
@@ -16410,7 +16406,7 @@ declare namespace LocalJSX {
           * The size of the message: sm, md, or lg.
           * @default 'md'
          */
-        "size"?: string;
+        "size"?: Size;
         /**
           * The explanation of why the chart is empty.
           * @default ''
@@ -16768,7 +16764,7 @@ declare namespace LocalJSX {
           * How a value is written: as a number, a percent, or an amount of money.
           * @default 'number'
          */
-        "format"?: string;
+        "format"?: NumberFormat;
         /**
           * Leaves out the table of the data under the chart.
           * @default false
@@ -16787,7 +16783,7 @@ declare namespace LocalJSX {
           * The height of the chart: sm, md, or lg.
           * @default 'md'
          */
-        "size"?: string;
+        "size"?: Size;
         /**
           * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
           * @default false
@@ -16877,7 +16873,7 @@ declare namespace LocalJSX {
           * How a value is written: as a number, a percent, or an amount of money.
           * @default 'number'
          */
-        "format"?: string;
+        "format"?: NumberFormat;
         /**
           * Leaves out the table of the data under the chart.
           * @default false
@@ -16901,7 +16897,7 @@ declare namespace LocalJSX {
           * The height of the chart: sm, md, or lg.
           * @default 'md'
          */
-        "size"?: string;
+        "size"?: Size;
         /**
           * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
           * @default false
@@ -16934,7 +16930,7 @@ declare namespace LocalJSX {
           * Which edge of the button the panel lines up with: start or end.
           * @default 'start'
          */
-        "align"?: string;
+        "align"?: MenuAlign;
         /**
           * The columns to show, as a list.
           * @default []
@@ -16991,7 +16987,7 @@ declare namespace LocalJSX {
           * How a value is written: as a number, a percent, or an amount of money.
           * @default 'number'
          */
-        "format"?: string;
+        "format"?: NumberFormat;
         /**
           * Leaves out the table of the data under the chart.
           * @default false
@@ -17015,7 +17011,7 @@ declare namespace LocalJSX {
           * The height of the chart: sm, md, or lg.
           * @default 'md'
          */
-        "size"?: string;
+        "size"?: Size;
         /**
           * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
           * @default false
@@ -17160,7 +17156,7 @@ declare namespace LocalJSX {
           * How much to trust the estimate: high, medium, or low.
           * @default 'medium'
          */
-        "level"?: string;
+        "level"?: 'high' | 'medium' | 'low';
     }
     /**
      * A confidential label states the handling level of a page, a report, or an export, in words and with a lock icon.
@@ -17177,7 +17173,7 @@ declare namespace LocalJSX {
           * The handling level: confidential or restricted.
           * @default 'confidential'
          */
-        "level"?: string;
+        "level"?: 'confidential' | 'restricted';
         /**
           * The handling instruction.
           * @default ''
@@ -17234,7 +17230,7 @@ declare namespace LocalJSX {
           * The look of the dialog: default, or warning, which adds a warning icon and a warning confirm button.
           * @default 'default'
          */
-        "variant"?: string;
+        "variant"?: ConfirmationVariant;
     }
     /**
      * A confirmation page tells the user that a task is done, gives the reference number, and says what happens next. The
@@ -17322,10 +17318,10 @@ declare namespace LocalJSX {
          */
         "phone"?: string;
         /**
-          * The look of the surface: outlined, or another variant of the card.
+          * The look of the surface.
           * @default 'outlined'
          */
-        "variant"?: string;
+        "variant"?: CardVariant;
     }
     /**
      * A menu of actions that opens on a row or item by right click, Shift+F10, or the Menu key. It is a shortcut: every
@@ -17404,12 +17400,12 @@ declare namespace LocalJSX {
           * The height of the button.
           * @default 'md'
          */
-        "size"?: string;
+        "size"?: Size;
         /**
           * The state of the button: idle, copied, or failed.
           * @default 'idle'
          */
-        "state"?: string;
+        "state"?: 'idle' | 'copied' | 'failed';
         /**
           * A CSS selector of the element whose text is copied, when no value is set.
           * @default ''
@@ -17424,7 +17420,7 @@ declare namespace LocalJSX {
           * How much the button stands out.
           * @default 'secondary'
          */
-        "variant"?: string;
+        "variant"?: 'secondary' | 'tertiary';
     }
     /**
      * A count pill shows a number in a small rounded shape beside a heading, a tab, or a navigation item. The number and
@@ -17445,7 +17441,7 @@ declare namespace LocalJSX {
           * The color of the pill: neutral, brand, or error.
           * @default 'neutral'
          */
-        "tone"?: string;
+        "tone"?: 'neutral' | 'brand' | 'error';
     }
     /**
      * A create resource flow takes the reader from the primary button of a list, through a form, to the new item in the
@@ -17492,7 +17488,7 @@ declare namespace LocalJSX {
           * Where the form opens: modal or page.
           * @default 'modal'
          */
-        "form"?: string;
+        "form"?: 'modal' | 'page';
         /**
           * The text of the heading.
           * @default ''
@@ -17543,7 +17539,7 @@ declare namespace LocalJSX {
           * The view that is shown: list or form.
           * @default 'list'
          */
-        "view"?: string;
+        "view"?: 'list' | 'form';
     }
     /**
      * A dashboard shows the state of a service in one screen: a page header with its controls, a strip of key figures, and
@@ -17614,7 +17610,7 @@ declare namespace LocalJSX {
           * How many of the 12 columns of the page the card spans: 4, 6, 8, or 12.
           * @default '12'
          */
-        "span"?: string;
+        "span"?: '4' | '6' | '8' | '12';
     }
     /**
      * A data table shows rows of records in sortable columns, with optional row selection and bulk actions.
@@ -17639,7 +17635,7 @@ declare namespace LocalJSX {
           * How much space a row takes: comfortable or compact.
           * @default 'comfortable'
          */
-        "density"?: string;
+        "density"?: 'comfortable' | 'compact';
         /**
           * The text shown when there are no rows.
           * @default 'No items to show.'
@@ -17662,7 +17658,7 @@ declare namespace LocalJSX {
         /**
           * The user changed the sort. `detail.key` is the column key and `detail.direction` is `ascending`, `descending`, or `none`. With `server-side`, the consumer replaces `rows`.
          */
-        "onBx-sort"?: (event: BxDataTableCustomEvent<{ key: string; direction: string }>) => void;
+        "onBx-sort"?: (event: BxDataTableCustomEvent<{ key: string; direction: SortDirection }>) => void;
         /**
           * The rows to show, as a list.
           * @default []
@@ -17697,7 +17693,7 @@ declare namespace LocalJSX {
           * The direction of the sort: ascending, descending, or none.
           * @default 'none'
          */
-        "sortDirection"?: string;
+        "sortDirection"?: SortDirection;
         /**
           * The key of the column the rows are sorted by.
           * @default ''
@@ -18043,17 +18039,17 @@ declare namespace LocalJSX {
           * Where the figure went: increase, decrease, or none.
           * @default 'none'
          */
-        "direction"?: string;
+        "direction"?: ChangeDirection;
         /**
           * Whether the change is good or bad: positive, negative, or neutral.
           * @default 'neutral'
          */
-        "sentiment"?: string;
+        "sentiment"?: ChangeSentiment;
         /**
           * The size of the indicator: medium or small.
           * @default 'medium'
          */
-        "size"?: string;
+        "size"?: 'medium' | 'small';
     }
     /**
      * A detail page shows 1 record in full: a breadcrumb, a header with the name of the record, its status, and its
@@ -18088,7 +18084,7 @@ declare namespace LocalJSX {
           * The tone of the status: success, warning, error, info, or neutral.
           * @default 'neutral'
          */
-        "statusVariant"?: string;
+        "statusVariant"?: 'success' | 'warning' | 'error' | 'info' | 'neutral';
         /**
           * The number of the selected tab, counted from 0.
           * @default 0
@@ -18159,7 +18155,7 @@ declare namespace LocalJSX {
           * How a value is written: as a number, a percent, or an amount of money.
           * @default 'percent'
          */
-        "format"?: string;
+        "format"?: NumberFormat;
         /**
           * Leaves out the table of the data under the chart.
           * @default false
@@ -18188,7 +18184,7 @@ declare namespace LocalJSX {
           * The height of the chart: sm, md, or lg.
           * @default 'md'
          */
-        "size"?: string;
+        "size"?: Size;
         /**
           * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
           * @default false
@@ -18198,7 +18194,7 @@ declare namespace LocalJSX {
           * The order of the bars: value (largest increase first) or none (the order of the data).
           * @default 'value'
          */
-        "sort"?: string;
+        "sort"?: 'value' | 'none';
         /**
           * One sentence that says what the content shows.
           * @default ''
@@ -18240,7 +18236,7 @@ declare namespace LocalJSX {
           * How a value is written: as a number, a percent, or an amount of money.
           * @default 'number'
          */
-        "format"?: string;
+        "format"?: NumberFormat;
         /**
           * Leaves out the table of the data under the chart.
           * @default false
@@ -18259,7 +18255,7 @@ declare namespace LocalJSX {
           * The height of the chart: sm, md, or lg.
           * @default 'md'
          */
-        "size"?: string;
+        "size"?: Size;
         /**
           * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
           * @default false
@@ -18301,7 +18297,7 @@ declare namespace LocalJSX {
           * The look of the marker: label (inline), banner (the full width of its container), or lg (larger type for a cover).
           * @default 'label'
          */
-        "variant"?: string;
+        "variant"?: 'label' | 'banner' | 'lg';
     }
     /**
      * A side panel that slides in from the start or end edge and blocks the page until it closes. It uses the native
@@ -18337,12 +18333,12 @@ declare namespace LocalJSX {
           * The edge the drawer slides in from: start or end.
           * @default 'end'
          */
-        "placement"?: string;
+        "placement"?: 'start' | 'end';
         /**
           * The width of the panel: sm, md, or lg.
           * @default 'md'
          */
-        "size"?: string;
+        "size"?: Size;
     }
     /**
      * A drill-down is the frame of a page that a figure opens: the breadcrumb of the levels passed through, the title of the
@@ -18433,7 +18429,7 @@ declare namespace LocalJSX {
           * The edge of the trigger that the menu lines up with: start or end.
           * @default 'start'
          */
-        "align"?: string;
+        "align"?: MenuAlign;
         /**
           * Turns the menu off: it cannot be used and the keyboard skips it.
           * @default false
@@ -18467,12 +18463,12 @@ declare namespace LocalJSX {
           * The size of the button that opens the menu: sm, md, or lg.
           * @default 'md'
          */
-        "size"?: string;
+        "size"?: Size;
         /**
           * The look of the button that opens the menu: primary, secondary, or tertiary.
           * @default 'secondary'
          */
-        "variant"?: string;
+        "variant"?: MenuButtonVariant;
     }
     /**
      * A chart drawn with Apache ECharts for large zoomable data, flows (Sankey), calendar heatmaps, and graphs. The
@@ -18502,7 +18498,7 @@ declare namespace LocalJSX {
           * The height of the chart: sm, md, or lg.
           * @default 'md'
          */
-        "height"?: string;
+        "height"?: Size;
         /**
           * Leaves out the heading. It stays in the accessible name.
           * @default false
@@ -18668,7 +18664,7 @@ declare namespace LocalJSX {
           * The kind of error: `region` for one area of a page, or `page` for the whole page.
           * @default 'region'
          */
-        "variant"?: string;
+        "variant"?: 'region' | 'page';
     }
     /**
      * A box at the top of a form that lists every error, each as a link to its field. It takes focus when errors
@@ -18731,7 +18727,7 @@ declare namespace LocalJSX {
           * The edge of the trigger that the menu lines up with.
           * @default 'start'
          */
-        "align"?: string;
+        "align"?: MenuAlign;
         /**
           * Blocks the button and the menu.
           * @default false
@@ -18774,12 +18770,12 @@ declare namespace LocalJSX {
           * The height of the button.
           * @default 'md'
          */
-        "size"?: string;
+        "size"?: Size;
         /**
           * How much the button stands out.
           * @default 'secondary'
          */
-        "variant"?: string;
+        "variant"?: MenuButtonVariant;
     }
     /**
      * Asks "Was this page helpful?" with Yes and No buttons, then collects an optional comment. It fires `bx-feedback` and
@@ -18791,12 +18787,12 @@ declare namespace LocalJSX {
           * The answer that was chosen: yes or no.
           * @default ''
          */
-        "answer"?: string;
+        "answer"?: '' | 'yes' | 'no';
         /**
           * Which answers lead to a comment field: no, both, or none.
           * @default 'no'
          */
-        "commentOn"?: string;
+        "commentOn"?: 'no' | 'both' | 'none';
         /**
           * The most characters the comment accepts.
           * @default 500
@@ -18815,7 +18811,7 @@ declare namespace LocalJSX {
           * The step of the widget: initial, comment, or sent.
           * @default 'initial'
          */
-        "state"?: string;
+        "state"?: 'initial' | 'comment' | 'sent';
     }
     /**
      * A fieldset groups the fields that answer one question or belong together under one legend. The legend, hint, and
@@ -18854,7 +18850,7 @@ declare namespace LocalJSX {
           * The look of the legend: normal, or page-heading to draw it as the heading of the page.
           * @default 'normal'
          */
-        "size"?: string;
+        "size"?: 'normal' | 'page-heading';
     }
     /**
      * A figure and caption pair a chart, image, or diagram with a caption that says what it shows. The picture is the
@@ -19232,7 +19228,7 @@ declare namespace LocalJSX {
           * How old the data is: fresh, stale, or failed.
           * @default 'fresh'
          */
-        "state"?: string;
+        "state"?: 'fresh' | 'stale' | 'failed';
         /**
           * The time as the text to show.
           * @default ''
@@ -19271,7 +19267,7 @@ declare namespace LocalJSX {
           * How a value is written: as a number, a percent, or an amount of money.
           * @default 'number'
          */
-        "format"?: string;
+        "format"?: NumberFormat;
         /**
           * Leaves out the table of the data under the chart.
           * @default false
@@ -19295,7 +19291,7 @@ declare namespace LocalJSX {
           * The height of the chart: sm, md, or lg.
           * @default 'md'
          */
-        "size"?: string;
+        "size"?: Size;
         /**
           * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
           * @default false
@@ -19343,7 +19339,7 @@ declare namespace LocalJSX {
           * How a value is written: as a number, a percent, or an amount of money.
           * @default 'number'
          */
-        "format"?: string;
+        "format"?: NumberFormat;
         /**
           * Leaves out the table of the data under the chart.
           * @default false
@@ -19372,7 +19368,7 @@ declare namespace LocalJSX {
           * The height of the chart: sm, md, or lg.
           * @default 'md'
          */
-        "size"?: string;
+        "size"?: Size;
         /**
           * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
           * @default false
@@ -19501,7 +19497,7 @@ declare namespace LocalJSX {
           * How a value is written: as a number, a percent, or an amount of money.
           * @default 'number'
          */
-        "format"?: string;
+        "format"?: NumberFormat;
         /**
           * Leaves out the table of the data under the chart.
           * @default false
@@ -19516,7 +19512,7 @@ declare namespace LocalJSX {
           * Which value labels show over the bars: auto, all, or none.
           * @default 'auto'
          */
-        "labels"?: string;
+        "labels"?: 'auto' | 'all' | 'none';
         /**
           * When a bar becomes the active reading, by pointer or keyboard. detail: { index, label, value }.
          */
@@ -19535,7 +19531,7 @@ declare namespace LocalJSX {
           * The height of the chart: sm, md, or lg.
           * @default 'md'
          */
-        "size"?: string;
+        "size"?: Size;
         /**
           * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
           * @default false
@@ -19589,7 +19585,7 @@ declare namespace LocalJSX {
           * How a value is written: as a number, a percent, or an amount of money.
           * @default 'number'
          */
-        "format"?: string;
+        "format"?: NumberFormat;
         /**
           * Leaves out the table of the data under the chart.
           * @default false
@@ -19626,12 +19622,12 @@ declare namespace LocalJSX {
           * The color scale: blue, the scale of the info color, or red.
           * @default 'blue'
          */
-        "scale"?: string;
+        "scale"?: 'blue' | InfoScale | 'red';
         /**
           * The height of the chart: sm, md, or lg.
           * @default 'md'
          */
-        "size"?: string;
+        "size"?: Size;
         /**
           * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
           * @default false
@@ -19689,7 +19685,7 @@ declare namespace LocalJSX {
           * How a value is written: as a number, a percent, or an amount of money.
           * @default 'number'
          */
-        "format"?: string;
+        "format"?: NumberFormat;
         /**
           * Leaves out the table of the data under the chart.
           * @default false
@@ -19721,7 +19717,7 @@ declare namespace LocalJSX {
           * The height of the chart: sm, md, or lg.
           * @default 'md'
          */
-        "size"?: string;
+        "size"?: Size;
         /**
           * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
           * @default false
@@ -19844,7 +19840,7 @@ declare namespace LocalJSX {
           * How a value is written: as a number, a percent, or an amount of money.
           * @default 'number'
          */
-        "format"?: string;
+        "format"?: NumberFormat;
         /**
           * Leaves out the table of the data under the chart.
           * @default false
@@ -19863,7 +19859,7 @@ declare namespace LocalJSX {
           * The height of the chart: sm, md, or lg.
           * @default 'md'
          */
-        "size"?: string;
+        "size"?: Size;
         /**
           * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
           * @default false
@@ -19873,7 +19869,7 @@ declare namespace LocalJSX {
           * The order of the bars: value (largest first) or none (the order of the data).
           * @default 'value'
          */
-        "sort"?: string;
+        "sort"?: 'value' | 'none';
         /**
           * One sentence that says what the content shows.
           * @default ''
@@ -19935,7 +19931,7 @@ declare namespace LocalJSX {
           * The size of the button.
           * @default 'md'
          */
-        "size"?: string;
+        "size"?: Size;
         /**
           * Where the link opens, as the target of a link.
          */
@@ -19949,12 +19945,12 @@ declare namespace LocalJSX {
           * Where the tooltip opens: top or bottom.
           * @default 'bottom'
          */
-        "tooltipPlacement"?: string;
+        "tooltipPlacement"?: 'top' | 'bottom';
         /**
           * How much the button stands out.
           * @default 'secondary'
          */
-        "variant"?: string;
+        "variant"?: ButtonVariant;
     }
     /**
      * An image sets a picture in a frame with a fixed aspect ratio, and an optional caption under it. The picture is the
@@ -19971,7 +19967,7 @@ declare namespace LocalJSX {
           * The corners of the frame: rounded or square.
           * @default 'rounded'
          */
-        "corners"?: string;
+        "corners"?: 'rounded' | 'square';
         /**
           * Draws a border around the frame.
           * @default false
@@ -19981,7 +19977,7 @@ declare namespace LocalJSX {
           * The shape of the frame, as width x height: 16x9, 4x3, 3x2, 1x1, or 21x9.
           * @default '16x9'
          */
-        "ratio"?: string;
+        "ratio"?: '16x9' | '4x3' | '3x2' | '1x1' | '21x9';
     }
     /**
      * A list titled "On this page" that links to the sections of the page and marks the section in view.
@@ -20069,7 +20065,7 @@ declare namespace LocalJSX {
           * The stage of the incident: Investigating, Identified, Monitoring, or Resolved.
           * @default ''
          */
-        "stage"?: string;
+        "stage"?: '' | 'Investigating' | 'Identified' | 'Monitoring' | 'Resolved';
         /**
           * The updates, newest first, each with a stage, a time, and a text.
           * @default []
@@ -20142,7 +20138,7 @@ declare namespace LocalJSX {
           * Where the value sits: table-cell, key-value-row, or heading.
           * @default 'table-cell'
          */
-        "variant"?: string;
+        "variant"?: 'table-cell' | 'key-value-row' | 'heading';
     }
     /**
      * An inline message states one short fact or result inside a card, a panel, or a table cell. The sentence is the
@@ -20164,12 +20160,12 @@ declare namespace LocalJSX {
           * The live region role: `status`, or `alert` for an error. Set it when the message appears after the page has loaded.
           * @default ''
          */
-        "live"?: string;
+        "live"?: '' | 'status' | 'alert';
         /**
           * The kind of message: info, success, warning, or error.
           * @default 'info'
          */
-        "variant"?: string;
+        "variant"?: 'info' | 'success' | 'warning' | 'error';
     }
     /**
      * An inline validation message states what is wrong with one answer and how to fix it, next to that answer. The
@@ -20180,7 +20176,7 @@ declare namespace LocalJSX {
           * The kind of message: error or success.
           * @default 'error'
          */
-        "variant"?: string;
+        "variant"?: 'error' | 'success';
     }
     /**
      * A legend whose items switch series on and off. Each item is a toggle button with aria-pressed. A series keeps its
@@ -20278,7 +20274,7 @@ declare namespace LocalJSX {
           * The look of the list: default, bordered, or inline.
           * @default 'default'
          */
-        "variant"?: string;
+        "variant"?: 'default' | 'bordered' | 'inline';
     }
     /**
      * One pair of a `bx-key-value-list`. It draws nothing itself: the list draws it.
@@ -20365,12 +20361,12 @@ declare namespace LocalJSX {
           * The direction of the entries: horizontal or vertical.
           * @default 'horizontal'
          */
-        "layout"?: string;
+        "layout"?: 'horizontal' | 'vertical';
         /**
           * The shape of the swatches: square, line, or dot.
           * @default 'square'
          */
-        "shape"?: string;
+        "shape"?: 'square' | 'line' | 'dot';
         /**
           * Shows the value of each entry after its label.
           * @default false
@@ -20410,7 +20406,7 @@ declare namespace LocalJSX {
           * How a value is written: as a number, a percent, or an amount of money.
           * @default 'number'
          */
-        "format"?: string;
+        "format"?: NumberFormat;
         /**
           * Leaves out the legend.
           * @default false
@@ -20457,7 +20453,7 @@ declare namespace LocalJSX {
           * The height of the chart: sm, md, or lg.
           * @default 'md'
          */
-        "size"?: string;
+        "size"?: Size;
         /**
           * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
           * @default false
@@ -20499,7 +20495,7 @@ declare namespace LocalJSX {
           * How the link looks: default, standalone, subtle, or on-brand.
           * @default 'default'
          */
-        "variant"?: string;
+        "variant"?: 'default' | 'standalone' | 'subtle' | 'on-brand';
     }
     /**
      * A link card is a card whose whole surface is one link. The heading is the link text, and the address is the `href`
@@ -20537,10 +20533,10 @@ declare namespace LocalJSX {
          */
         "href"?: string;
         /**
-          * The look of the surface: outlined, or another variant of the card.
+          * The look of the surface.
           * @default 'outlined'
          */
-        "variant"?: string;
+        "variant"?: CardVariant;
     }
     /**
      * A link list shows several links to related pages under a heading. Each link is a `bx-link-list-item` between the
@@ -20637,7 +20633,7 @@ declare namespace LocalJSX {
         /**
           * The view changed below the wide range. The detail holds `view`, `list` or `detail`.
          */
-        "onBx-view-change"?: (event: BxListAndDetailCustomEvent<{ view: string }>) => void;
+        "onBx-view-change"?: (event: BxListAndDetailCustomEvent<{ view: ListAndDetailView }>) => void;
         /**
           * The value of the selected item.
           * @default ''
@@ -20657,7 +20653,7 @@ declare namespace LocalJSX {
           * The pane shown below the wide range: list or detail.
           * @default 'list'
          */
-        "view"?: string;
+        "view"?: ListAndDetailView;
     }
     /**
      * One record of a `bx-list-and-detail`. It draws nothing itself: the layout draws it as an option of the list. The
@@ -20751,7 +20747,7 @@ declare namespace LocalJSX {
           * The layout of the placeholder shapes: cards, table, or detail.
           * @default 'cards'
          */
-        "shape"?: string;
+        "shape"?: 'cards' | 'table' | 'detail';
     }
     /**
      * A grid of rows and columns with a symbol and a status name in each cell, such as the state of each compliance control
@@ -20785,7 +20781,7 @@ declare namespace LocalJSX {
           * How a value is written: as a number, a percent, or an amount of money.
           * @default 'number'
          */
-        "format"?: string;
+        "format"?: NumberFormat;
         /**
           * Leaves out the table of the data under the chart.
           * @default false
@@ -20814,7 +20810,7 @@ declare namespace LocalJSX {
           * The height of the chart: sm, md, or lg.
           * @default 'md'
          */
-        "size"?: string;
+        "size"?: Size;
         /**
           * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
           * @default false
@@ -20848,7 +20844,7 @@ declare namespace LocalJSX {
           * The edge of the trigger that the menu lines up with: start or end.
           * @default 'start'
          */
-        "align"?: string;
+        "align"?: MenuAlign;
         /**
           * Turns the menu off: it cannot be used and the keyboard skips it.
           * @default false
@@ -20887,12 +20883,12 @@ declare namespace LocalJSX {
           * The size of the button that opens the menu: sm, md, or lg.
           * @default 'md'
          */
-        "size"?: string;
+        "size"?: Size;
         /**
           * The look of the button that opens the menu: primary, secondary, or tertiary.
           * @default 'secondary'
          */
-        "variant"?: string;
+        "variant"?: MenuButtonVariant;
     }
     /**
      * A chart that shows progress toward a target as a row for each measure: a track, a fill up to the value, and a tick at
@@ -20920,7 +20916,7 @@ declare namespace LocalJSX {
           * How a value is written: as a number, a percent, or an amount of money.
           * @default 'number'
          */
-        "format"?: string;
+        "format"?: NumberFormat;
         /**
           * Leaves out the table of the data under the chart.
           * @default false
@@ -20944,7 +20940,7 @@ declare namespace LocalJSX {
           * The height of the chart: sm, md, or lg.
           * @default 'md'
          */
-        "size"?: string;
+        "size"?: Size;
         /**
           * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
           * @default false
@@ -20985,12 +20981,12 @@ declare namespace LocalJSX {
           * The size of the meter: medium or small.
           * @default 'medium'
          */
-        "size"?: string;
+        "size"?: 'medium' | 'small';
         /**
           * The state of the meter: normal, warning, or error.
           * @default 'normal'
          */
-        "state"?: string;
+        "state"?: 'normal' | 'warning' | 'error';
         /**
           * The line that names the state. It is drawn for a warning or an error.
           * @default ''
@@ -21022,7 +21018,7 @@ declare namespace LocalJSX {
           * The direction of the change: increase, decrease, or none.
           * @default 'none'
          */
-        "direction"?: string;
+        "direction"?: ChangeDirection;
         /**
           * The address the link opens.
           * @default ''
@@ -21042,17 +21038,17 @@ declare namespace LocalJSX {
           * Whether the change is good or bad: positive, negative, or neutral.
           * @default 'neutral'
          */
-        "sentiment"?: string;
+        "sentiment"?: ChangeSentiment;
         /**
           * The figure.
           * @default ''
          */
         "value"?: string;
         /**
-          * The look of the surface: outlined, or another variant of the card.
+          * The look of the surface.
           * @default 'outlined'
          */
-        "variant"?: string;
+        "variant"?: CardVariant;
     }
     /**
      * A tiny bar series with no axes, for a table cell or a tile. Its size comes from its container: the height is 1.5em of
@@ -21084,7 +21080,7 @@ declare namespace LocalJSX {
           * How a value is written: as a number, a percent, or an amount of money.
           * @default 'number'
          */
-        "format"?: string;
+        "format"?: NumberFormat;
         /**
           * The accessible name of the item, read by a screen reader.
           * @default ''
@@ -21139,7 +21135,7 @@ declare namespace LocalJSX {
           * The width of the window: sm, md, or lg.
           * @default 'md'
          */
-        "size"?: string;
+        "size"?: Size;
     }
     /**
      * A multi-series line chart compares up to 4 series over time in one line chart, and shows a row of small line charts,
@@ -21157,7 +21153,7 @@ declare namespace LocalJSX {
           * How a value is written: as a number, a percent, or an amount of money.
           * @default 'number'
          */
-        "format"?: string;
+        "format"?: NumberFormat;
         /**
           * The level of the heading, from 1 to 6, that fits the outline of the page.
           * @default 3
@@ -21172,7 +21168,7 @@ declare namespace LocalJSX {
           * One chart with all series, or a grid of small charts: auto (one chart for up to 4 series), single, or multiples.
           * @default 'auto'
          */
-        "layout"?: string;
+        "layout"?: 'auto' | 'single' | 'multiples';
         /**
           * The highest value of the value axis.
          */
@@ -21190,7 +21186,7 @@ declare namespace LocalJSX {
           * The height of each chart: sm, md, or lg.
           * @default 'md'
          */
-        "size"?: string;
+        "size"?: Size;
         /**
           * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
           * @default false
@@ -21251,7 +21247,7 @@ declare namespace LocalJSX {
         /**
           * The tag moved to another step or page. The detail holds `step`, `view`, and `returning`.
          */
-        "onBx-step-change"?: (event: BxMultiStepFormCustomEvent<{ step: number; view: string; returning: boolean }>) => void;
+        "onBx-step-change"?: (event: BxMultiStepFormCustomEvent<{ step: number; view: FormView; returning: boolean }>) => void;
         /**
           * The accessible name of the progress indicator.
           * @default 'Progress'
@@ -21291,7 +21287,7 @@ declare namespace LocalJSX {
           * The page shown: step, review, saved, or done.
           * @default 'step'
          */
-        "view"?: string;
+        "view"?: FormView;
     }
     /**
      * A combobox that chooses several options. The chosen options show as removable tags inside the field. The list stays
@@ -21367,6 +21363,11 @@ declare namespace LocalJSX {
           * @default ''
          */
         "noun"?: string;
+        /**
+          * The word for one chosen option, such as "file". One chosen option then reads "1 file selected". Without it, one chosen option reads "1 selected".
+          * @default ''
+         */
+        "nounOne"?: string;
         /**
           * When the `filter` function fails. `detail.text` is the failure message and `detail.error` is the error.
          */
@@ -21524,7 +21525,7 @@ declare namespace LocalJSX {
         /**
           * Short text shown before the value, such as a currency sign.
          */
-        "prefix"?: string;
+        "prefixText"?: string;
         /**
           * Shows the value and blocks changes to it.
           * @default false
@@ -21539,11 +21540,11 @@ declare namespace LocalJSX {
           * The height of the input: sm or md.
           * @default 'md'
          */
-        "size"?: string;
+        "size"?: 'sm' | 'md';
         /**
           * Short text shown after the value, such as a unit.
          */
-        "suffix"?: string;
+        "suffixText"?: string;
         /**
           * The current value, sent with the form under the name.
           * @default ''
@@ -21553,19 +21554,6 @@ declare namespace LocalJSX {
           * The width of the input, as a number of characters the design system supports.
          */
         "width"?: string;
-    }
-    /**
-     * A strip at the top of a page that tells a visitor the site is a real official website. A disclosure explains
-     * how to tell: official sites use the site domain, and secure sites use HTTPS. This helps a
-     * visitor avoid a fake sign-in page.
-     * @fires toggle - When the explanation opens or closes. The event bubbles and is composed.
-     */
-    interface BxOfficialBanner {
-        /**
-          * Whether the explanation is open.
-          * @default false
-         */
-        "open"?: boolean;
     }
     /**
      * A sequence of tips anchored to elements on the page. Use it rarely: it must be started by the user ("Take a tour"),
@@ -21609,7 +21597,9 @@ declare namespace LocalJSX {
     }
     /**
      * An ordered list shows items in a sequence. The items are the `li` elements between the tags. A nested list is
-     * another `bx-ordered-list` with `nested`, placed inside an item.
+     * another `bx-ordered-list` with `nested`, placed inside an item. In HTML that a browser reads, write the nested list
+     * as `<ol class="bx-ordered-list bx-ordered-list--nested">`: the browser ends an item at the first `li` inside any
+     * element that is not a list.
      */
     interface BxOrderedList {
         /**
@@ -21621,7 +21611,7 @@ declare namespace LocalJSX {
           * The look of the list: default, plain, or spaced.
           * @default 'default'
          */
-        "variant"?: string;
+        "variant"?: 'default' | 'plain' | 'spaced';
     }
     /**
      * A page footer block ends a read-only page: columns of links on a subtle surface, the site identifier, and a
@@ -21873,7 +21863,7 @@ declare namespace LocalJSX {
           * How a value is written: as a number, a percent, or an amount of money.
           * @default 'percent'
          */
-        "format"?: string;
+        "format"?: NumberFormat;
         /**
           * The accessible name of the item, read by a screen reader.
           * @default ''
@@ -21883,7 +21873,7 @@ declare namespace LocalJSX {
           * The size of the sparkline: md, or lg for 3em by 12em.
           * @default 'md'
          */
-        "size"?: string;
+        "size"?: 'md' | 'lg';
         /**
           * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
           * @default false
@@ -21959,7 +21949,7 @@ declare namespace LocalJSX {
         /**
           * When a new period applies. `detail` is `{ start, end, label, preset }`, where `start` and `end` are ISO dates and `label` is the period in words, such as "October 1, 2026 to October 30, 2026 (this month)".
          */
-        "onBx-period-change"?: (event: BxPeriodPickerCustomEvent<{ start: string; end: string; label: string; preset: string }>) => void;
+        "onBx-period-change"?: (event: BxPeriodPickerCustomEvent<{ start: string; end: string; label: string; preset: PeriodPickerPreset }>) => void;
         /**
           * When the user chooses "Apply period" and the custom range has a problem. `detail.errors` lists `{ field, message }`.
          */
@@ -21973,7 +21963,7 @@ declare namespace LocalJSX {
           * The chosen preset: last-7-days, last-30-days, this-month, last-month, this-fiscal-year, last-fiscal-year, or custom.
           * @default 'last-30-days'
          */
-        "preset"?: string;
+        "preset"?: PeriodPickerPreset;
         /**
           * Marks the field as one that must be answered.
           * @default false
@@ -22083,7 +22073,7 @@ declare namespace LocalJSX {
           * How a value is written: as a number, a percent, or an amount of money.
           * @default 'number'
          */
-        "format"?: string;
+        "format"?: NumberFormat;
         /**
           * Leaves out the table of the data under the chart.
           * @default false
@@ -22102,7 +22092,7 @@ declare namespace LocalJSX {
           * The height of the chart: sm, md, or lg.
           * @default 'md'
          */
-        "size"?: string;
+        "size"?: Size;
         /**
           * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
           * @default false
@@ -22164,7 +22154,7 @@ declare namespace LocalJSX {
           * Where the panel lines up with the trigger: start, center, or end.
           * @default 'start'
          */
-        "placement"?: string;
+        "placement"?: 'start' | 'center' | 'end';
         /**
           * The text of the default trigger button.
           * @default 'Open'
@@ -22221,7 +22211,7 @@ declare namespace LocalJSX {
           * The look of the navigation: default or on-brand.
           * @default 'default'
          */
-        "variant"?: string;
+        "variant"?: 'default' | 'on-brand';
     }
     /**
      * A button that opens the browser print dialog. It does not print itself. The page needs a print stylesheet.
@@ -22298,7 +22288,7 @@ declare namespace LocalJSX {
           * The height of the bar: sm or md.
           * @default 'md'
          */
-        "size"?: string;
+        "size"?: 'sm' | 'md';
         /**
           * How much is done, between `min` and `max`. Leave it out when the amount is not known.
          */
@@ -22312,7 +22302,7 @@ declare namespace LocalJSX {
           * The kind of bar: default, success, or error.
           * @default 'default'
          */
-        "variant"?: string;
+        "variant"?: 'default' | 'success' | 'error';
     }
     /**
      * One bar split into parts that add up to a whole. The thin form sits beside figures and prints no text. The tall form
@@ -22339,12 +22329,12 @@ declare namespace LocalJSX {
           * The form of the bar: tall (prints the share of each part) or thin (prints no text).
           * @default 'tall'
          */
-        "form"?: string;
+        "form"?: 'tall' | 'thin';
         /**
           * How a value is written: as a number, a percent, or an amount of money.
           * @default 'number'
          */
-        "format"?: string;
+        "format"?: NumberFormat;
         /**
           * Leaves out the legend.
           * @default false
@@ -22368,7 +22358,7 @@ declare namespace LocalJSX {
           * The height of the chart: sm, md, or lg.
           * @default 'md'
          */
-        "size"?: string;
+        "size"?: Size;
         /**
           * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
           * @default false
@@ -22434,7 +22424,7 @@ declare namespace LocalJSX {
           * How a value is written: as a number, a percent, or an amount of money.
           * @default 'number'
          */
-        "format"?: string;
+        "format"?: NumberFormat;
         /**
           * Leaves out the table of the data under the chart.
           * @default false
@@ -22462,7 +22452,7 @@ declare namespace LocalJSX {
           * The height of the chart: sm, md, or lg.
           * @default 'md'
          */
-        "size"?: string;
+        "size"?: Size;
         /**
           * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
           * @default false
@@ -22571,7 +22561,7 @@ declare namespace LocalJSX {
           * The size of the list: medium or small.
           * @default 'medium'
          */
-        "size"?: string;
+        "size"?: 'medium' | 'small';
     }
     /**
      * A restricted access notice tells users that content has legal limits on who may see or use it, and what the user
@@ -22614,7 +22604,7 @@ declare namespace LocalJSX {
           * The form of the notice: page, section, export, document, or marker.
           * @default 'page'
          */
-        "variant"?: string;
+        "variant"?: 'page' | 'section' | 'export' | 'document' | 'marker';
     }
     /**
      * A review decision is the screen where a reviewer reads a request and its evidence, records one decision with a reason,
@@ -22647,7 +22637,7 @@ declare namespace LocalJSX {
           * The decision that was recorded: approved, returned, or rejected. When set, it replaces the decision panel.
           * @default ''
          */
-        "result"?: string;
+        "result"?: '' | 'approved' | 'returned' | 'rejected';
         /**
           * The heading of the recorded decision.
           * @default ''
@@ -22693,7 +22683,7 @@ declare namespace LocalJSX {
           * The size of the ring: sm, md, or lg.
           * @default 'md'
          */
-        "size"?: string;
+        "size"?: Size;
         /**
           * The part of the whole that is done, in the same unit as max.
           * @default 0
@@ -22727,7 +22717,7 @@ declare namespace LocalJSX {
           * How a value is written: as a number, a percent, or an amount of money.
           * @default 'number'
          */
-        "format"?: string;
+        "format"?: NumberFormat;
         /**
           * The first quarter shown, such as 2026-Q4. The default is the earliest start.
           * @default ''
@@ -22761,7 +22751,7 @@ declare namespace LocalJSX {
           * The height of the chart: sm, md, or lg.
           * @default 'md'
          */
-        "size"?: string;
+        "size"?: Size;
         /**
           * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
           * @default false
@@ -22819,7 +22809,7 @@ declare namespace LocalJSX {
           * How a value is written: as a number, a percent, or an amount of money.
           * @default 'number'
          */
-        "format"?: string;
+        "format"?: NumberFormat;
         /**
           * The name of the group column in the table of the data.
           * @default 'Group'
@@ -22868,7 +22858,7 @@ declare namespace LocalJSX {
           * The height of the chart: sm, md, or lg.
           * @default 'md'
          */
-        "size"?: string;
+        "size"?: Size;
         /**
           * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
           * @default false
@@ -22888,7 +22878,7 @@ declare namespace LocalJSX {
           * How a value of the horizontal axis is written.
           * @default 'number'
          */
-        "xFormat"?: string;
+        "xFormat"?: NumberFormat;
         /**
           * The name of the horizontal axis.
           * @default 'X'
@@ -23005,7 +22995,7 @@ declare namespace LocalJSX {
           * The height of the input: sm or md.
           * @default 'md'
          */
-        "size"?: string;
+        "size"?: 'sm' | 'md';
         /**
           * The current value, sent with the form under the name.
           * @default ''
@@ -23257,7 +23247,7 @@ declare namespace LocalJSX {
           * The size of the control: sm, md, or lg.
           * @default 'md'
          */
-        "size"?: string;
+        "size"?: Size;
         /**
           * The value of the chosen option.
           * @default ''
@@ -23361,7 +23351,7 @@ declare namespace LocalJSX {
           * The height of the control: sm or md.
           * @default 'md'
          */
-        "size"?: string;
+        "size"?: 'sm' | 'md';
         /**
           * The current value, sent with the form under the name.
           * @default ''
@@ -23389,7 +23379,7 @@ declare namespace LocalJSX {
           * How much space a row takes: comfortable or compact.
           * @default 'comfortable'
          */
-        "density"?: string;
+        "density"?: 'comfortable' | 'compact';
         /**
           * The text shown when there are no rows.
           * @default 'No items to show.'
@@ -23417,7 +23407,7 @@ declare namespace LocalJSX {
         /**
           * The user changed the sort. `detail.key` is the column key and `detail.direction` is `ascending`, `descending`, or `none`. With `server-side`, the consumer replaces `rows`.
          */
-        "onBx-sort"?: (event: BxSelectableTableCustomEvent<{ key: string; direction: string }>) => void;
+        "onBx-sort"?: (event: BxSelectableTableCustomEvent<{ key: string; direction: SortDirection }>) => void;
         /**
           * The rows to show, as a list.
           * @default []
@@ -23452,7 +23442,7 @@ declare namespace LocalJSX {
           * The direction of the sort: ascending, descending, or none.
           * @default 'none'
          */
-        "sortDirection"?: string;
+        "sortDirection"?: SortDirection;
         /**
           * The key of the column the rows are sorted by.
           * @default ''
@@ -23725,7 +23715,7 @@ declare namespace LocalJSX {
           * The built-in layout: text, card, list, or table-rows.
           * @default 'text'
          */
-        "preset"?: string;
+        "preset"?: 'text' | 'card' | 'list' | 'table-rows';
     }
     /**
      * A control that picks a number on a track between a lowest and a highest value. It shows the chosen value and can
@@ -23874,7 +23864,7 @@ declare namespace LocalJSX {
           * How a value is written: as a number, a percent, or an amount of money.
           * @default 'number'
          */
-        "format"?: string;
+        "format"?: NumberFormat;
         /**
           * The accessible name of the item, read by a screen reader.
           * @default ''
@@ -23909,7 +23899,7 @@ declare namespace LocalJSX {
           * The size of the ring: sm, md, or lg.
           * @default 'md'
          */
-        "size"?: string;
+        "size"?: Size;
     }
     /**
      * A primary action joined to a menu of related actions. The main button fires the native `click` event on the host.
@@ -23923,7 +23913,7 @@ declare namespace LocalJSX {
           * The edge of the trigger that the menu lines up with.
           * @default 'start'
          */
-        "align"?: string;
+        "align"?: MenuAlign;
         /**
           * Blocks the button and the menu.
           * @default false
@@ -23961,12 +23951,12 @@ declare namespace LocalJSX {
           * The height of the button.
           * @default 'md'
          */
-        "size"?: string;
+        "size"?: Size;
         /**
           * How much the button stands out.
           * @default 'primary'
          */
-        "variant"?: string;
+        "variant"?: MenuButtonVariant;
     }
     /**
      * A split panel screen shows a panel beside the main content, so a reader works in the main content while the panel
@@ -24042,7 +24032,7 @@ declare namespace LocalJSX {
           * Where the panel sits at the wide range: side or bottom.
           * @default 'side'
          */
-        "variant"?: string;
+        "variant"?: 'side' | 'bottom';
     }
     /**
      * The control in the main content of a split panel screen that opens the panel, such as a project name in a table. It
@@ -24093,7 +24083,7 @@ declare namespace LocalJSX {
           * How a value is written: as a number, a percent, or an amount of money.
           * @default 'number'
          */
-        "format"?: string;
+        "format"?: NumberFormat;
         /**
           * Leaves out the legend.
           * @default false
@@ -24140,7 +24130,7 @@ declare namespace LocalJSX {
           * The height of the chart: sm, md, or lg.
           * @default 'md'
          */
-        "size"?: string;
+        "size"?: Size;
         /**
           * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
           * @default false
@@ -24176,7 +24166,7 @@ declare namespace LocalJSX {
           * How a value is written: as a number, a percent, or an amount of money.
           * @default 'number'
          */
-        "format"?: string;
+        "format"?: NumberFormat;
         /**
           * Leaves out the table of the data under the chart.
           * @default false
@@ -24200,7 +24190,7 @@ declare namespace LocalJSX {
           * The height of the chart: sm, md, or lg.
           * @default 'md'
          */
-        "size"?: string;
+        "size"?: Size;
         /**
           * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
           * @default false
@@ -24210,7 +24200,7 @@ declare namespace LocalJSX {
           * The order of the bars: total (largest first) or none (the order of the data).
           * @default 'total'
          */
-        "sort"?: string;
+        "sort"?: 'total' | 'none';
         /**
           * One sentence that says what the content shows.
           * @default ''
@@ -24242,7 +24232,7 @@ declare namespace LocalJSX {
           * How a value is written: as a number, a percent, or an amount of money.
           * @default 'number'
          */
-        "format"?: string;
+        "format"?: NumberFormat;
         /**
           * Leaves out the table of the data under the chart.
           * @default false
@@ -24266,7 +24256,7 @@ declare namespace LocalJSX {
           * The height of the chart: sm, md, or lg.
           * @default 'md'
          */
-        "size"?: string;
+        "size"?: Size;
         /**
           * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
           * @default false
@@ -24276,7 +24266,7 @@ declare namespace LocalJSX {
           * The order of the columns: total (largest first) or none (the order of the data).
           * @default 'none'
          */
-        "sort"?: string;
+        "sort"?: 'total' | 'none';
         /**
           * One sentence that says what the content shows.
           * @default ''
@@ -24313,7 +24303,7 @@ declare namespace LocalJSX {
           * Where the figure went: increase, decrease, or none.
           * @default 'none'
          */
-        "direction"?: string;
+        "direction"?: ChangeDirection;
         /**
           * The address the link opens.
           * @default ''
@@ -24328,12 +24318,12 @@ declare namespace LocalJSX {
           * Whether the change is good or bad: positive, negative, or neutral.
           * @default 'neutral'
          */
-        "sentiment"?: string;
+        "sentiment"?: ChangeSentiment;
         /**
           * The size of the block: medium or large.
           * @default 'medium'
          */
-        "size"?: string;
+        "size"?: 'medium' | 'large';
         /**
           * The unit after the number.
           * @default ''
@@ -24389,12 +24379,12 @@ declare namespace LocalJSX {
           * The state of the service: Operational, Degraded, Outage, Maintenance, or Unknown.
           * @default 'Unknown'
          */
-        "state"?: string;
+        "state"?: 'Operational' | 'Degraded' | 'Outage' | 'Maintenance' | 'Unknown';
         /**
-          * The look of the surface: outlined, or another variant of the card.
+          * The look of the surface.
           * @default 'outlined'
          */
-        "variant"?: string;
+        "variant"?: CardVariant;
     }
     /**
      * A status dot places a small colored circle before a word that states a state. The state word and the detail are
@@ -24415,7 +24405,7 @@ declare namespace LocalJSX {
           * The color of the dot: neutral, success, warning, error, or info.
           * @default 'neutral'
          */
-        "tone"?: string;
+        "tone"?: 'neutral' | 'success' | 'warning' | 'error' | 'info';
     }
     /**
      * The current state of one service or item as a glyph and a word. A change after the first render is announced
@@ -24441,7 +24431,7 @@ declare namespace LocalJSX {
           * The state: operational, degraded, outage, maintenance, or unknown.
           * @default 'unknown'
          */
-        "status"?: string;
+        "status"?: 'operational' | 'degraded' | 'outage' | 'maintenance' | 'unknown';
     }
     /**
      * One notice of a `bx-status-page`: an active incident or a planned maintenance. It draws nothing itself: the page draws
@@ -24468,7 +24458,7 @@ declare namespace LocalJSX {
           * The kind of notice: incident or maintenance.
           * @default ''
          */
-        "kind"?: string;
+        "kind"?: '' | 'incident' | 'maintenance';
         /**
           * The word in the status of the notice, such as "Monitoring".
           * @default ''
@@ -24530,7 +24520,7 @@ declare namespace LocalJSX {
           * The state of the service: Operational, Degraded, Outage, or Maintenance.
           * @default ''
          */
-        "state"?: string;
+        "state"?: '' | 'Operational' | 'Degraded' | 'Outage' | 'Maintenance';
     }
     /**
      * A row of small blocks, one for each day, that shows the status of a service over time, such as 90 days of uptime.
@@ -24558,7 +24548,7 @@ declare namespace LocalJSX {
           * How a value is written: as a number, a percent, or an amount of money.
           * @default 'number'
          */
-        "format"?: string;
+        "format"?: NumberFormat;
         /**
           * Leaves out the table of the data under the chart.
           * @default false
@@ -24577,7 +24567,7 @@ declare namespace LocalJSX {
           * The height of the chart: sm, md, or lg.
           * @default 'md'
          */
-        "size"?: string;
+        "size"?: Size;
         /**
           * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
           * @default false
@@ -24698,10 +24688,10 @@ declare namespace LocalJSX {
          */
         "skeletonRows"?: number;
         /**
-          * The look of the surface: outlined, or another variant of the card.
+          * The look of the surface.
           * @default 'outlined'
          */
-        "variant"?: string;
+        "variant"?: CardVariant;
     }
     /**
      * A setting that is on or off and takes effect at once. The label sits to the left of the track, with an optional
@@ -24878,7 +24868,7 @@ declare namespace LocalJSX {
           * The look of the tabs and their panels: default or contained.
           * @default 'default'
          */
-        "variant"?: string;
+        "variant"?: 'default' | 'contained';
     }
     /**
      * One panel of a `bx-tabs`. Its `label` names the tab that shows it. The panel is the tab panel in the
@@ -24902,7 +24892,7 @@ declare namespace LocalJSX {
           * The look of the panel: default or contained.
           * @default 'default'
          */
-        "variant"?: string;
+        "variant"?: 'default' | 'contained';
     }
     /**
      * A tag names the category of an item, such as a service or an owner. The label, the variant, the palette color, and
@@ -24928,7 +24918,7 @@ declare namespace LocalJSX {
           * The look of the tag: neutral or brand.
           * @default 'neutral'
          */
-        "variant"?: string;
+        "variant"?: 'neutral' | 'brand';
     }
     /**
      * A task list shows the tasks of one piece of work in numbered sections, with a status for each task, a count of the
@@ -25040,7 +25030,7 @@ declare namespace LocalJSX {
         /**
           * Short text shown before the value, such as a currency sign.
          */
-        "prefix"?: string;
+        "prefixText"?: string;
         /**
           * Shows the value and blocks changes to it.
           * @default false
@@ -25055,7 +25045,7 @@ declare namespace LocalJSX {
           * The height of the input: sm or md.
           * @default 'md'
          */
-        "size"?: string;
+        "size"?: 'sm' | 'md';
         /**
           * Whether the browser checks spelling in the field.
          */
@@ -25063,7 +25053,7 @@ declare namespace LocalJSX {
         /**
           * Short text shown after the value, such as a unit.
          */
-        "suffix"?: string;
+        "suffixText"?: string;
         /**
           * The type of the native input, such as text, email, or tel.
           * @default 'text'
@@ -25186,7 +25176,7 @@ declare namespace LocalJSX {
         /**
           * The theme changed. `detail.value` is `light`, `dark`, or `system`. `detail.resolved` is `light` or `dark`, the theme in effect.
          */
-        "onBx-theme-change"?: (event: BxThemeToggleCustomEvent<{ value: string; resolved: string }>) => void;
+        "onBx-theme-change"?: (event: BxThemeToggleCustomEvent<{ value: ThemeChoice; resolved: 'light' | 'dark' }>) => void;
         /**
           * The key under which the choice is kept in the browser.
           * @default 'bx-theme'
@@ -25196,7 +25186,7 @@ declare namespace LocalJSX {
           * The chosen theme: light, dark, or system.
           * @default ''
          */
-        "value"?: string;
+        "value"?: '' | ThemeChoice;
     }
     /**
      * A chart that shows the items completed in each week as columns, with a rolling average line on the same scale.
@@ -25225,7 +25215,7 @@ declare namespace LocalJSX {
           * How a value is written: as a number, a percent, or an amount of money.
           * @default 'number'
          */
-        "format"?: string;
+        "format"?: NumberFormat;
         /**
           * Leaves out the table of the data under the chart.
           * @default false
@@ -25254,7 +25244,7 @@ declare namespace LocalJSX {
           * The height of the chart: sm, md, or lg.
           * @default 'md'
          */
-        "size"?: string;
+        "size"?: Size;
         /**
           * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
           * @default false
@@ -25427,10 +25417,6 @@ declare namespace LocalJSX {
          */
         "leaving"?: boolean;
         /**
-          * A function called when the action of the toast is chosen.
-         */
-        "onAction"?: (event: MouseEvent) => void;
-        /**
           * When the user presses the action button.
          */
         "onBx-action"?: (event: BxToastCustomEvent<void>) => void;
@@ -25442,7 +25428,7 @@ declare namespace LocalJSX {
           * The kind of message: info, success, warning, or error. An error toast never closes by itself.
           * @default 'info'
          */
-        "variant"?: string;
+        "variant"?: ToastVariant;
     }
     /**
      * The container that holds every visible toast. The `showToast` function of `toast.helpers` creates one on `document.body`.
@@ -25480,7 +25466,7 @@ declare namespace LocalJSX {
           * Where the bubble opens: bottom, or top. The bubble flips when there is no room.
           * @default 'bottom'
          */
-        "placement"?: string;
+        "placement"?: 'top' | 'bottom';
         /**
           * The text in the bubble.
           * @default ''
@@ -25540,7 +25526,7 @@ declare namespace LocalJSX {
           * How a value is written: as a number, a percent, or an amount of money.
           * @default 'number'
          */
-        "format"?: string;
+        "format"?: NumberFormat;
         /**
           * Leaves out the table of the data under the chart.
           * @default false
@@ -25564,7 +25550,7 @@ declare namespace LocalJSX {
           * The height of the chart: sm, md, or lg.
           * @default 'md'
          */
-        "size"?: string;
+        "size"?: Size;
         /**
           * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
           * @default false
@@ -25588,7 +25574,9 @@ declare namespace LocalJSX {
     }
     /**
      * An unordered list shows items that have no sequence. The items are the `li` elements between the tags. A nested list is
-     * another `bx-unordered-list` with `nested`, placed inside an item.
+     * another `bx-unordered-list` with `nested`, placed inside an item. In HTML that a browser reads, write the nested list
+     * as `<ul class="bx-unordered-list bx-unordered-list--nested">`: the browser ends an item at the first `li` inside any
+     * element that is not a list.
      */
     interface BxUnorderedList {
         /**
@@ -25600,7 +25588,7 @@ declare namespace LocalJSX {
           * The look of the list: default, plain, or spaced.
           * @default 'default'
          */
-        "variant"?: string;
+        "variant"?: 'default' | 'plain' | 'spaced';
     }
     /**
      * The account button of the app header. It opens a menu with the name and account of the signed-in person and their
@@ -25617,7 +25605,7 @@ declare namespace LocalJSX {
           * The edge of the trigger that the menu lines up with: start or end.
           * @default 'end'
          */
-        "align"?: string;
+        "align"?: MenuAlign;
         /**
           * Hides the name beside the avatar. The name stays as the accessible name.
           * @default false
@@ -25661,12 +25649,12 @@ declare namespace LocalJSX {
           * The size of the button that opens the menu: sm, md, or lg.
           * @default 'md'
          */
-        "size"?: string;
+        "size"?: Size;
         /**
           * The look of the button that opens the menu: primary, secondary, or tertiary.
           * @default 'tertiary'
          */
-        "variant"?: string;
+        "variant"?: MenuButtonVariant;
     }
     /**
      * A video embed shows a video in a 16 by 9 frame, with its title, a short description, and a link to the transcript
@@ -25737,7 +25725,7 @@ declare namespace LocalJSX {
           * How a value is written: as a number, a percent, or an amount of money.
           * @default 'number'
          */
-        "format"?: string;
+        "format"?: NumberFormat;
         /**
           * Leaves out the table of the data under the chart.
           * @default false
@@ -25756,7 +25744,7 @@ declare namespace LocalJSX {
           * The height of the chart: sm, md, or lg.
           * @default 'md'
          */
-        "size"?: string;
+        "size"?: Size;
         /**
           * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
           * @default false
@@ -25805,7 +25793,7 @@ declare namespace LocalJSX {
         "disabled": boolean;
     }
     interface BxAlertBannerAttributes {
-        "variant": string;
+        "variant": Variant;
         "heading": string;
         "dismissible": boolean;
         "live": boolean;
@@ -25813,25 +25801,25 @@ declare namespace LocalJSX {
     interface BxAppFooterAttributes {
         "accountName": string;
         "copyright": string;
-        "variant": string;
+        "variant": 'default' | 'light';
         "hideBrandBand": boolean;
     }
     interface BxAppHeaderAttributes {
         "serviceName": string;
         "accountName": string;
         "href": string;
-        "variant": string;
+        "variant": 'default' | 'light';
         "hideBrandBand": boolean;
         "menuLabel": string;
         "menuOpen": boolean;
     }
     interface BxAppShellAttributes {
-        "density": string;
+        "density": 'default' | 'compact';
         "skipLabel": string;
         "paneLabel": string;
     }
     interface BxApprovalFlowAttributes {
-        "state": string;
+        "state": ApprovalState;
         "number": string;
         "nextWho": string;
         "nextWhen": string;
@@ -25846,9 +25834,9 @@ declare namespace LocalJSX {
         "skeletonActive": boolean;
         "label": string;
         "summary": string;
-        "format": string;
+        "format": NumberFormat;
         "unit": string;
-        "size": string;
+        "size": Size;
         "hideTable": boolean;
         "min": number;
         "max": number;
@@ -25858,7 +25846,7 @@ declare namespace LocalJSX {
     }
     interface BxAvatarAttributes {
         "name": string;
-        "size": string;
+        "size": Size;
         "color": string;
         "neutral": boolean;
         "decorative": boolean;
@@ -25871,12 +25859,12 @@ declare namespace LocalJSX {
         "skeletonActive": boolean;
         "label": string;
         "summary": string;
-        "format": string;
+        "format": NumberFormat;
         "unit": string;
-        "size": string;
+        "size": Size;
         "hideTable": boolean;
         "color": number;
-        "labels": string;
+        "labels": 'auto' | 'all' | 'none';
         "categoryLabel": string;
         "valueLabel": string;
     }
@@ -25895,13 +25883,13 @@ declare namespace LocalJSX {
         "skeletonActive": boolean;
         "label": string;
         "summary": string;
-        "format": string;
+        "format": NumberFormat;
         "unit": string;
-        "size": string;
+        "size": Size;
         "hideTable": boolean;
         "xLabel": string;
         "yLabel": string;
-        "xFormat": string;
+        "xFormat": NumberFormat;
         "xUnit": string;
         "nameLabel": string;
         "groupLabel": string;
@@ -25909,16 +25897,16 @@ declare namespace LocalJSX {
         "emptyHeading": string;
         "emptyText": string;
         "sizeLabel": string;
-        "sizeFormat": string;
+        "sizeFormat": NumberFormat;
         "sizeUnit": string;
     }
     interface BxBurnDownChartAttributes {
         "skeletonActive": boolean;
         "label": string;
         "summary": string;
-        "format": string;
+        "format": NumberFormat;
         "unit": string;
-        "size": string;
+        "size": Size;
         "hideTable": boolean;
         "dateLabel": string;
         "total": number;
@@ -25928,16 +25916,16 @@ declare namespace LocalJSX {
         "skeletonActive": boolean;
         "label": string;
         "summary": string;
-        "format": string;
+        "format": NumberFormat;
         "unit": string;
-        "size": string;
+        "size": Size;
         "hideTable": boolean;
         "dateLabel": string;
         "doneLabel": string;
     }
     interface BxButtonAttributes {
         "variant": ButtonVariant;
-        "size": ButtonSize;
+        "size": Size;
         "type": ButtonType;
         "href": string;
         "target": string;
@@ -25953,8 +25941,8 @@ declare namespace LocalJSX {
     interface BxButtonGroupAttributes {
         "label": string;
         "toolbar": boolean;
-        "orientation": string;
-        "variant": string;
+        "orientation": 'horizontal' | 'vertical';
+        "variant": 'attached' | 'spaced';
     }
     interface BxCalendarAttributes {
         "value": string;
@@ -25970,12 +25958,12 @@ declare namespace LocalJSX {
         "plain": boolean;
     }
     interface BxCalloutAttributes {
-        "variant": string;
+        "variant": 'info' | 'success' | 'neutral' | 'brand';
         "heading": string;
     }
     interface BxCardAttributes {
         "skeletonActive": boolean;
-        "variant": string;
+        "variant": CardVariant;
         "horizontal": boolean;
         "eyebrow": string;
         "heading": string;
@@ -25999,7 +25987,7 @@ declare namespace LocalJSX {
         "spaced": boolean;
         "mini": boolean;
         "locked": boolean;
-        "available": string;
+        "available": 'none' | 'cells' | 'columns';
         "labels": boolean;
         "scrim": string;
         "label": string;
@@ -26031,7 +26019,7 @@ declare namespace LocalJSX {
         "heading": string;
         "text": string;
         "icon": IconName;
-        "size": string;
+        "size": Size;
         "level": number;
     }
     interface BxChartPageAttributes {
@@ -26103,9 +26091,9 @@ declare namespace LocalJSX {
         "skeletonActive": boolean;
         "label": string;
         "summary": string;
-        "format": string;
+        "format": NumberFormat;
         "unit": string;
-        "size": string;
+        "size": Size;
         "hideTable": boolean;
         "valueLabel": string;
     }
@@ -26121,9 +26109,9 @@ declare namespace LocalJSX {
         "skeletonActive": boolean;
         "label": string;
         "summary": string;
-        "format": string;
+        "format": NumberFormat;
         "unit": string;
-        "size": string;
+        "size": Size;
         "hideTable": boolean;
         "color": number;
         "categoryLabel": string;
@@ -26131,7 +26119,7 @@ declare namespace LocalJSX {
     }
     interface BxColumnChooserAttributes {
         "label": string;
-        "align": string;
+        "align": MenuAlign;
         "iconOnly": boolean;
         "open": boolean;
     }
@@ -26139,9 +26127,9 @@ declare namespace LocalJSX {
         "skeletonActive": boolean;
         "label": string;
         "summary": string;
-        "format": string;
+        "format": NumberFormat;
         "unit": string;
-        "size": string;
+        "size": Size;
         "hideTable": boolean;
         "categoryLabel": string;
     }
@@ -26164,11 +26152,11 @@ declare namespace LocalJSX {
         "open": boolean;
     }
     interface BxConfidenceIndicatorAttributes {
-        "level": string;
+        "level": 'high' | 'medium' | 'low';
         "detail": string;
     }
     interface BxConfidentialLabelAttributes {
-        "level": string;
+        "level": 'confidential' | 'restricted';
         "note": string;
         "block": boolean;
     }
@@ -26178,7 +26166,7 @@ declare namespace LocalJSX {
         "message": string;
         "confirmLabel": string;
         "cancelLabel": string;
-        "variant": string;
+        "variant": ConfirmationVariant;
         "requireText": string;
     }
     interface BxConfirmationPageAttributes {
@@ -26190,7 +26178,7 @@ declare namespace LocalJSX {
         "nextHeading": string;
     }
     interface BxContactCardAttributes {
-        "variant": string;
+        "variant": CardVariant;
         "eyebrow": string;
         "heading": string;
         "headingLevel": number;
@@ -26207,21 +26195,21 @@ declare namespace LocalJSX {
         "value": string;
         "target": string;
         "label": string;
-        "variant": string;
-        "size": string;
+        "variant": 'secondary' | 'tertiary';
+        "size": Size;
         "iconOnly": boolean;
         "inline": boolean;
         "disabled": boolean;
         "duration": number;
-        "state": string;
+        "state": 'idle' | 'copied' | 'failed';
     }
     interface BxCountPillAttributes {
         "count": string;
-        "tone": string;
+        "tone": 'neutral' | 'brand' | 'error';
         "counts": string;
     }
     interface BxCreateResourceFlowAttributes {
-        "form": string;
+        "form": 'modal' | 'page';
         "heading": string;
         "headingLevel": number;
         "eyebrow": string;
@@ -26230,7 +26218,7 @@ declare namespace LocalJSX {
         "cancelLabel": string;
         "listLabel": string;
         "countText": string;
-        "view": string;
+        "view": 'list' | 'form';
         "busy": boolean;
         "status": string;
     }
@@ -26240,7 +26228,7 @@ declare namespace LocalJSX {
         "headingLevel": number;
     }
     interface BxDashboardCardAttributes {
-        "span": string;
+        "span": '4' | '6' | '8' | '12';
         "heading": string;
         "headingLevel": number;
         "freshness": string;
@@ -26259,11 +26247,11 @@ declare namespace LocalJSX {
         "striped": boolean;
         "loading": boolean;
         "skeletonRows": number;
-        "density": string;
+        "density": 'comfortable' | 'compact';
         "emptyMessage": string;
         "serverSide": boolean;
         "sortKey": string;
-        "sortDirection": string;
+        "sortDirection": SortDirection;
     }
     interface BxDateInputAttributes {
         "label": string;
@@ -26323,9 +26311,9 @@ declare namespace LocalJSX {
         "open": boolean;
     }
     interface BxDeltaIndicatorAttributes {
-        "direction": string;
-        "sentiment": string;
-        "size": string;
+        "direction": ChangeDirection;
+        "sentiment": ChangeSentiment;
+        "size": 'medium' | 'small';
         "amount": string;
     }
     interface BxDetailPageAttributes {
@@ -26333,7 +26321,7 @@ declare namespace LocalJSX {
         "heading": string;
         "headingLevel": number;
         "status": string;
-        "statusVariant": string;
+        "statusVariant": 'success' | 'warning' | 'error' | 'info' | 'neutral';
         "tab": number;
     }
     interface BxDetailPanelAttributes {
@@ -26351,10 +26339,10 @@ declare namespace LocalJSX {
         "label": string;
         "summary": string;
         "unit": string;
-        "size": string;
+        "size": Size;
         "hideTable": boolean;
-        "format": string;
-        "sort": string;
+        "format": NumberFormat;
+        "sort": 'value' | 'none';
         "categoryLabel": string;
         "valueLabel": string;
         "positiveLabel": string;
@@ -26364,9 +26352,9 @@ declare namespace LocalJSX {
         "skeletonActive": boolean;
         "label": string;
         "summary": string;
-        "format": string;
+        "format": NumberFormat;
         "unit": string;
-        "size": string;
+        "size": Size;
         "hideTable": boolean;
         "centerLabel": string;
         "categoryLabel": string;
@@ -26375,14 +26363,14 @@ declare namespace LocalJSX {
     interface BxDraftMarkerAttributes {
         "label": string;
         "detail": string;
-        "variant": string;
+        "variant": 'label' | 'banner' | 'lg';
     }
     interface BxDrawerAttributes {
         "open": boolean;
         "heading": string;
-        "size": string;
+        "size": Size;
         "persistent": boolean;
-        "placement": string;
+        "placement": 'start' | 'end';
     }
     interface BxDrillDownAttributes {
         "heading": string;
@@ -26396,9 +26384,9 @@ declare namespace LocalJSX {
     }
     interface BxDropdownMenuAttributes {
         "label": string;
-        "variant": string;
-        "size": string;
-        "align": string;
+        "variant": MenuButtonVariant;
+        "size": Size;
+        "align": MenuAlign;
         "iconOnly": boolean;
         "disabled": boolean;
         "open": boolean;
@@ -26407,7 +26395,7 @@ declare namespace LocalJSX {
         "heading": string;
         "description": string;
         "colorStart": number;
-        "height": string;
+        "height": Size;
         "hideHeading": boolean;
     }
     interface BxEmptyStateAttributes {
@@ -26433,7 +26421,7 @@ declare namespace LocalJSX {
         "iconName": string;
     }
     interface BxErrorStateAttributes {
-        "variant": string;
+        "variant": 'region' | 'page';
         "heading": string;
         "headingLevel": number | null;
         "reference": string;
@@ -26450,24 +26438,24 @@ declare namespace LocalJSX {
         "hint": string;
     }
     interface BxExportButtonAttributes {
-        "size": string;
-        "align": string;
+        "size": Size;
+        "align": MenuAlign;
         "disabled": boolean;
         "loading": boolean;
         "open": boolean;
-        "variant": string;
+        "variant": MenuButtonVariant;
         "label": string;
     }
     interface BxFeedbackWidgetAttributes {
         "question": string;
-        "commentOn": string;
+        "commentOn": 'no' | 'both' | 'none';
         "maxlength": number;
-        "state": string;
-        "answer": string;
+        "state": 'initial' | 'comment' | 'sent';
+        "answer": '' | 'yes' | 'no';
     }
     interface BxFieldsetAttributes {
         "legend": string;
-        "size": string;
+        "size": 'normal' | 'page-heading';
         "hint": string;
         "error": string;
         "headingLevel": number;
@@ -26545,16 +26533,16 @@ declare namespace LocalJSX {
         "label": string;
         "time": string;
         "datetime": string;
-        "state": string;
+        "state": 'fresh' | 'stale' | 'failed';
         "note": string;
     }
     interface BxGanttChartAttributes {
         "skeletonActive": boolean;
         "label": string;
         "summary": string;
-        "format": string;
+        "format": NumberFormat;
         "unit": string;
-        "size": string;
+        "size": Size;
         "hideTable": boolean;
         "today": string;
         "dependencies": boolean;
@@ -26565,9 +26553,9 @@ declare namespace LocalJSX {
         "skeletonActive": boolean;
         "label": string;
         "summary": string;
-        "format": string;
+        "format": NumberFormat;
         "unit": string;
-        "size": string;
+        "size": Size;
         "hideTable": boolean;
         "value": number;
         "min": number;
@@ -26589,12 +26577,12 @@ declare namespace LocalJSX {
         "skeletonActive": boolean;
         "label": string;
         "summary": string;
-        "format": string;
+        "format": NumberFormat;
         "unit": string;
-        "size": string;
+        "size": Size;
         "hideTable": boolean;
         "color": number;
-        "labels": string;
+        "labels": 'auto' | 'all' | 'none';
         "categoryLabel": string;
         "valueLabel": string;
     }
@@ -26602,11 +26590,11 @@ declare namespace LocalJSX {
         "skeletonActive": boolean;
         "label": string;
         "summary": string;
-        "format": string;
+        "format": NumberFormat;
         "unit": string;
-        "size": string;
+        "size": Size;
         "hideTable": boolean;
-        "scale": string;
+        "scale": 'blue' | InfoScale | 'red';
         "min": number;
         "max": number;
         "valueLabel": string;
@@ -26618,9 +26606,9 @@ declare namespace LocalJSX {
         "skeletonActive": boolean;
         "label": string;
         "summary": string;
-        "format": string;
+        "format": NumberFormat;
         "unit": string;
-        "size": string;
+        "size": Size;
         "hideTable": boolean;
         "color": number;
         "binWidth": number;
@@ -26648,31 +26636,31 @@ declare namespace LocalJSX {
         "skeletonActive": boolean;
         "label": string;
         "summary": string;
-        "format": string;
+        "format": NumberFormat;
         "unit": string;
-        "size": string;
+        "size": Size;
         "hideTable": boolean;
         "color": number;
-        "sort": string;
+        "sort": 'value' | 'none';
         "categoryLabel": string;
         "valueLabel": string;
     }
     interface BxIconButtonAttributes {
         "icon": IconName;
         "label": string;
-        "variant": string;
-        "size": string;
+        "variant": ButtonVariant;
+        "size": Size;
         "toggle": boolean;
         "pressed": boolean;
         "href": string;
         "target": string;
         "disabled": boolean;
         "noTooltip": boolean;
-        "tooltipPlacement": string;
+        "tooltipPlacement": 'top' | 'bottom';
     }
     interface BxImageAttributes {
-        "ratio": string;
-        "corners": string;
+        "ratio": '16x9' | '4x3' | '3x2' | '1x1' | '21x9';
+        "corners": 'rounded' | 'square';
         "framed": boolean;
         "caption": string;
     }
@@ -26686,13 +26674,13 @@ declare namespace LocalJSX {
         "heading": string;
         "headingLevel": number;
         "eyebrow": string;
-        "stage": string;
+        "stage": '' | 'Investigating' | 'Identified' | 'Monitoring' | 'Resolved';
         "action": string;
         "nextUpdate": string;
         "nextUpdateDatetime": string;
     }
     interface BxInlineEditAttributes {
-        "variant": string;
+        "variant": 'table-cell' | 'key-value-row' | 'heading';
         "fieldLabel": string;
         "rowName": string;
         "value": string;
@@ -26704,13 +26692,13 @@ declare namespace LocalJSX {
         "saving": boolean;
     }
     interface BxInlineMessageAttributes {
-        "variant": string;
+        "variant": 'info' | 'success' | 'warning' | 'error';
         "action": string;
         "actionHref": string;
-        "live": string;
+        "live": '' | 'status' | 'alert';
     }
     interface BxInlineValidationMessageAttributes {
-        "variant": string;
+        "variant": 'error' | 'success';
     }
     interface BxInteractiveLegendAttributes {
         "label": string;
@@ -26726,7 +26714,7 @@ declare namespace LocalJSX {
     }
     interface BxKeyValueListAttributes {
         "skeletonActive": boolean;
-        "variant": string;
+        "variant": 'default' | 'bordered' | 'inline';
         "skeletonRows": number;
     }
     interface BxKeyValueListRowAttributes {
@@ -26742,8 +26730,8 @@ declare namespace LocalJSX {
         "storageKey": string;
     }
     interface BxLegendAttributes {
-        "layout": string;
-        "shape": string;
+        "layout": 'horizontal' | 'vertical';
+        "shape": 'square' | 'line' | 'dot';
         "showValues": boolean;
         "label": string;
     }
@@ -26751,9 +26739,9 @@ declare namespace LocalJSX {
         "skeletonActive": boolean;
         "label": string;
         "summary": string;
-        "format": string;
+        "format": NumberFormat;
         "unit": string;
-        "size": string;
+        "size": Size;
         "hideTable": boolean;
         "area": boolean;
         "min": number;
@@ -26763,12 +26751,12 @@ declare namespace LocalJSX {
     }
     interface BxLinkAttributes {
         "href": string;
-        "variant": string;
+        "variant": 'default' | 'standalone' | 'subtle' | 'on-brand';
         "external": boolean;
         "arrow": boolean;
     }
     interface BxLinkCardAttributes {
-        "variant": string;
+        "variant": CardVariant;
         "eyebrow": string;
         "heading": string;
         "headingLevel": number;
@@ -26792,7 +26780,7 @@ declare namespace LocalJSX {
         "summary": string;
         "label": string;
         "selected": string;
-        "view": string;
+        "view": ListAndDetailView;
         "backLabel": string;
         "detailEyebrow": string;
         "emptyText": string;
@@ -26812,7 +26800,7 @@ declare namespace LocalJSX {
         "filtersLabel": string;
     }
     interface BxLoadingStateAttributes {
-        "shape": string;
+        "shape": 'cards' | 'table' | 'detail';
         "loading": boolean;
         "label": string;
     }
@@ -26820,18 +26808,18 @@ declare namespace LocalJSX {
         "skeletonActive": boolean;
         "label": string;
         "summary": string;
-        "format": string;
+        "format": NumberFormat;
         "unit": string;
-        "size": string;
+        "size": Size;
         "hideTable": boolean;
         "rowLabel": string;
         "emptyHeading": string;
         "emptyText": string;
     }
     interface BxMenuButtonAttributes {
-        "variant": string;
-        "size": string;
-        "align": string;
+        "variant": MenuButtonVariant;
+        "size": Size;
+        "align": MenuAlign;
         "iconOnly": boolean;
         "disabled": boolean;
         "open": boolean;
@@ -26842,9 +26830,9 @@ declare namespace LocalJSX {
         "skeletonActive": boolean;
         "label": string;
         "summary": string;
-        "format": string;
+        "format": NumberFormat;
         "unit": string;
-        "size": string;
+        "size": Size;
         "hideTable": boolean;
         "max": number;
         "color": number;
@@ -26855,16 +26843,16 @@ declare namespace LocalJSX {
         "label": string;
         "value": string;
         "percent": number;
-        "state": string;
-        "size": string;
+        "state": 'normal' | 'warning' | 'error';
+        "size": 'medium' | 'small';
         "status": string;
     }
     interface BxMetricCardAttributes {
-        "variant": string;
+        "variant": CardVariant;
         "label": string;
         "value": string;
-        "direction": string;
-        "sentiment": string;
+        "direction": ChangeDirection;
+        "sentiment": ChangeSentiment;
         "delta": string;
         "context": string;
         "linkText": string;
@@ -26873,7 +26861,7 @@ declare namespace LocalJSX {
     interface BxMiniBarsAttributes {
         "skeletonActive": boolean;
         "label": string;
-        "format": string;
+        "format": NumberFormat;
         "unit": string;
         "color": number;
         "emphasizeLast": boolean;
@@ -26882,26 +26870,26 @@ declare namespace LocalJSX {
     interface BxModalDialogAttributes {
         "open": boolean;
         "heading": string;
-        "size": string;
+        "size": Size;
         "persistent": boolean;
         "alert": boolean;
     }
     interface BxMultiSeriesLineChartAttributes {
         "skeletonActive": boolean;
         "label": string;
-        "format": string;
-        "size": string;
+        "format": NumberFormat;
+        "size": Size;
         "summary": string;
         "min": number;
         "max": number;
-        "layout": string;
+        "layout": 'auto' | 'single' | 'multiples';
         "headingLevel": number;
     }
     interface BxMultiStepFormAttributes {
         "heading": string;
         "headingLevel": number;
         "step": number;
-        "view": string;
+        "view": FormView;
         "returning": boolean;
         "stepLabel": string;
         "progressLabel": string;
@@ -26929,6 +26917,7 @@ declare namespace LocalJSX {
         "debounce": number;
         "open": boolean;
         "noun": string;
+        "nounOne": string;
     }
     interface BxNoResultsStateAttributes {
         "noun": string;
@@ -26952,20 +26941,17 @@ declare namespace LocalJSX {
         "placeholder": string;
         "autocomplete": string;
         "readonly": boolean;
-        "prefix": string;
-        "suffix": string;
+        "prefixText": string;
+        "suffixText": string;
         "width": string;
-        "size": string;
-    }
-    interface BxOfficialBannerAttributes {
-        "open": boolean;
+        "size": 'sm' | 'md';
     }
     interface BxOnboardingTourAttributes {
         "open": boolean;
         "index": number;
     }
     interface BxOrderedListAttributes {
-        "variant": string;
+        "variant": 'default' | 'plain' | 'spaced';
         "nested": boolean;
     }
     interface BxPageFooterBlockAttributes {
@@ -27018,9 +27004,9 @@ declare namespace LocalJSX {
         "color": number;
         "area": boolean;
         "decorative": boolean;
-        "format": string;
+        "format": NumberFormat;
         "target": number;
-        "size": string;
+        "size": 'md' | 'lg';
     }
     interface BxPeriodPickerAttributes {
         "error": string;
@@ -27032,7 +27018,7 @@ declare namespace LocalJSX {
         "value": string;
         "label": string;
         "hint": string;
-        "preset": string;
+        "preset": PeriodPickerPreset;
         "start": string;
         "end": string;
         "today": string;
@@ -27052,9 +27038,9 @@ declare namespace LocalJSX {
         "skeletonActive": boolean;
         "label": string;
         "summary": string;
-        "format": string;
+        "format": NumberFormat;
         "unit": string;
-        "size": string;
+        "size": Size;
         "hideTable": boolean;
         "centerLabel": string;
         "categoryLabel": string;
@@ -27064,7 +27050,7 @@ declare namespace LocalJSX {
         "open": boolean;
         "heading": string;
         "label": string;
-        "placement": string;
+        "placement": 'start' | 'center' | 'end';
         "closable": boolean;
         "triggerLabel": string;
     }
@@ -27077,7 +27063,7 @@ declare namespace LocalJSX {
     }
     interface BxPrimaryNavigationAttributes {
         "label": string;
-        "variant": string;
+        "variant": 'default' | 'on-brand';
     }
     interface BxPrintThisPageAttributes {
         "label": string;
@@ -27096,18 +27082,18 @@ declare namespace LocalJSX {
         "value": number | null;
         "min": number;
         "max": number;
-        "variant": string;
-        "size": string;
+        "variant": 'default' | 'success' | 'error';
+        "size": 'sm' | 'md';
     }
     interface BxProportionBarAttributes {
         "skeletonActive": boolean;
         "label": string;
         "summary": string;
-        "format": string;
+        "format": NumberFormat;
         "unit": string;
-        "size": string;
+        "size": Size;
         "hideTable": boolean;
-        "form": string;
+        "form": 'tall' | 'thin';
         "dense": boolean;
         "hideLegend": boolean;
         "categoryLabel": string;
@@ -27122,9 +27108,9 @@ declare namespace LocalJSX {
         "skeletonActive": boolean;
         "label": string;
         "summary": string;
-        "format": string;
+        "format": NumberFormat;
         "unit": string;
-        "size": string;
+        "size": Size;
         "hideTable": boolean;
         "max": number;
         "categoryLabel": string;
@@ -27144,10 +27130,10 @@ declare namespace LocalJSX {
     interface BxRankedBarListAttributes {
         "label": string;
         "numbered": boolean;
-        "size": string;
+        "size": 'medium' | 'small';
     }
     interface BxRestrictedAccessNoticeAttributes {
-        "variant": string;
+        "variant": 'page' | 'section' | 'export' | 'document' | 'marker';
         "label": string;
         "statement": string;
         "sourceText": string;
@@ -27160,7 +27146,7 @@ declare namespace LocalJSX {
         "evidenceHeading": string;
         "decisionHeading": string;
         "headingLevel": number;
-        "result": string;
+        "result": '' | 'approved' | 'returned' | 'rejected';
         "resultHeading": string;
         "resultText": string;
     }
@@ -27169,16 +27155,16 @@ declare namespace LocalJSX {
         "max": number;
         "label": string;
         "caption": string;
-        "size": string;
+        "size": Size;
         "color": number;
     }
     interface BxRoadmapChartAttributes {
         "skeletonActive": boolean;
         "label": string;
         "summary": string;
-        "format": string;
+        "format": NumberFormat;
         "unit": string;
-        "size": string;
+        "size": Size;
         "hideTable": boolean;
         "from": string;
         "to": string;
@@ -27190,13 +27176,13 @@ declare namespace LocalJSX {
         "skeletonActive": boolean;
         "label": string;
         "summary": string;
-        "format": string;
+        "format": NumberFormat;
         "unit": string;
-        "size": string;
+        "size": Size;
         "hideTable": boolean;
         "xLabel": string;
         "yLabel": string;
-        "xFormat": string;
+        "xFormat": NumberFormat;
         "xUnit": string;
         "nameLabel": string;
         "groupLabel": string;
@@ -27222,7 +27208,7 @@ declare namespace LocalJSX {
         "placeholder": string;
         "autocomplete": string;
         "clearLabel": string;
-        "size": string;
+        "size": 'sm' | 'md';
     }
     interface BxSearchResultAttributes {
         "type": string;
@@ -27265,7 +27251,7 @@ declare namespace LocalJSX {
         "value": string;
         "label": string;
         "name": string;
-        "size": string;
+        "size": Size;
         "fullWidth": boolean;
         "disabled": boolean;
     }
@@ -27285,7 +27271,7 @@ declare namespace LocalJSX {
         "hideLabel": boolean;
         "value": string;
         "placeholder": string;
-        "size": string;
+        "size": 'sm' | 'md';
         "autocomplete": string;
         "open": boolean;
     }
@@ -27298,11 +27284,11 @@ declare namespace LocalJSX {
         "striped": boolean;
         "loading": boolean;
         "skeletonRows": number;
-        "density": string;
+        "density": 'comfortable' | 'compact';
         "emptyMessage": string;
         "serverSide": boolean;
         "sortKey": string;
-        "sortDirection": string;
+        "sortDirection": SortDirection;
         "selectable": boolean;
         "itemName": string;
     }
@@ -27349,7 +27335,7 @@ declare namespace LocalJSX {
     }
     interface BxSkeletonLoaderAttributes {
         "loading": boolean;
-        "preset": string;
+        "preset": 'text' | 'card' | 'list' | 'table-rows';
         "label": string;
         "loadedLabel": string;
     }
@@ -27380,7 +27366,7 @@ declare namespace LocalJSX {
     interface BxSparklineAttributes {
         "skeletonActive": boolean;
         "label": string;
-        "format": string;
+        "format": NumberFormat;
         "unit": string;
         "color": number;
         "area": boolean;
@@ -27388,13 +27374,13 @@ declare namespace LocalJSX {
     }
     interface BxSpinnerAttributes {
         "label": string;
-        "size": string;
+        "size": Size;
         "showLabel": boolean;
     }
     interface BxSplitButtonAttributes {
-        "variant": string;
-        "size": string;
-        "align": string;
+        "variant": MenuButtonVariant;
+        "size": Size;
+        "align": MenuAlign;
         "disabled": boolean;
         "loading": boolean;
         "open": boolean;
@@ -27402,7 +27388,7 @@ declare namespace LocalJSX {
         "menuLabel": string;
     }
     interface BxSplitPanelScreenAttributes {
-        "variant": string;
+        "variant": 'side' | 'bottom';
         "open": boolean;
         "size": number;
         "loading": boolean;
@@ -27422,9 +27408,9 @@ declare namespace LocalJSX {
         "skeletonActive": boolean;
         "label": string;
         "summary": string;
-        "format": string;
+        "format": NumberFormat;
         "unit": string;
-        "size": string;
+        "size": Size;
         "hideTable": boolean;
         "area": boolean;
         "min": number;
@@ -27436,42 +27422,42 @@ declare namespace LocalJSX {
         "skeletonActive": boolean;
         "label": string;
         "summary": string;
-        "format": string;
+        "format": NumberFormat;
         "unit": string;
-        "size": string;
+        "size": Size;
         "hideTable": boolean;
-        "sort": string;
+        "sort": 'total' | 'none';
         "categoryLabel": string;
     }
     interface BxStackedColumnChartAttributes {
         "skeletonActive": boolean;
         "label": string;
         "summary": string;
-        "format": string;
+        "format": NumberFormat;
         "unit": string;
-        "size": string;
+        "size": Size;
         "hideTable": boolean;
-        "sort": string;
+        "sort": 'total' | 'none';
         "categoryLabel": string;
     }
     interface BxStatBlockAttributes {
         "label": string;
         "value": string;
         "unit": string;
-        "size": string;
+        "size": 'medium' | 'large';
         "centered": boolean;
-        "direction": string;
-        "sentiment": string;
+        "direction": ChangeDirection;
+        "sentiment": ChangeSentiment;
         "delta": string;
         "context": string;
         "href": string;
     }
     interface BxStatusCardAttributes {
-        "variant": string;
+        "variant": CardVariant;
         "eyebrow": string;
         "heading": string;
         "headingLevel": number;
-        "state": string;
+        "state": 'Operational' | 'Degraded' | 'Outage' | 'Maintenance' | 'Unknown';
         "detail": string;
         "freshness": string;
         "datetime": string;
@@ -27480,16 +27466,16 @@ declare namespace LocalJSX {
     interface BxStatusDotAttributes {
         "label": string;
         "detail": string;
-        "tone": string;
+        "tone": 'neutral' | 'success' | 'warning' | 'error' | 'info';
     }
     interface BxStatusIndicatorAttributes {
-        "status": string;
+        "status": 'operational' | 'degraded' | 'outage' | 'maintenance' | 'unknown';
         "name": string;
         "label": string;
         "detail": string;
     }
     interface BxStatusNoticeAttributes {
-        "kind": string;
+        "kind": '' | 'incident' | 'maintenance';
         "heading": string;
         "stage": string;
         "when": string;
@@ -27505,15 +27491,15 @@ declare namespace LocalJSX {
     interface BxStatusServiceAttributes {
         "name": string;
         "description": string;
-        "state": string;
+        "state": '' | 'Operational' | 'Degraded' | 'Outage' | 'Maintenance';
     }
     interface BxStatusStripAttributes {
         "skeletonActive": boolean;
         "label": string;
         "summary": string;
-        "format": string;
+        "format": NumberFormat;
         "unit": string;
-        "size": string;
+        "size": Size;
         "hideTable": boolean;
         "emptyHeading": string;
         "emptyText": string;
@@ -27533,7 +27519,7 @@ declare namespace LocalJSX {
     }
     interface BxSummaryCardAttributes {
         "skeletonActive": boolean;
-        "variant": string;
+        "variant": CardVariant;
         "eyebrow": string;
         "heading": string;
         "headingLevel": number;
@@ -27569,18 +27555,18 @@ declare namespace LocalJSX {
     }
     interface BxTabsAttributes {
         "selected": number;
-        "variant": string;
+        "variant": 'default' | 'contained';
         "label": string;
     }
     interface BxTabsPanelAttributes {
         "label": string;
         "badge": string;
         "disabled": boolean;
-        "variant": string;
+        "variant": 'default' | 'contained';
     }
     interface BxTagAttributes {
         "label": string;
-        "variant": string;
+        "variant": 'neutral' | 'brand';
         "color": string;
         "iconName": IconName | '';
     }
@@ -27607,10 +27593,10 @@ declare namespace LocalJSX {
         "minlength": number;
         "pattern": string;
         "readonly": boolean;
-        "prefix": string;
-        "suffix": string;
+        "prefixText": string;
+        "suffixText": string;
         "width": string;
-        "size": string;
+        "size": 'sm' | 'md';
         "spellcheck": string;
     }
     interface BxTextareaAttributes {
@@ -27632,7 +27618,7 @@ declare namespace LocalJSX {
         "readonly": boolean;
     }
     interface BxThemeToggleAttributes {
-        "value": string;
+        "value": '' | ThemeChoice;
         "label": string;
         "compact": boolean;
         "storageKey": string;
@@ -27641,9 +27627,9 @@ declare namespace LocalJSX {
         "skeletonActive": boolean;
         "label": string;
         "summary": string;
-        "format": string;
+        "format": NumberFormat;
         "unit": string;
-        "size": string;
+        "size": Size;
         "hideTable": boolean;
         "averageWeeks": number;
         "itemLabel": string;
@@ -27673,14 +27659,14 @@ declare namespace LocalJSX {
         "zoneName": string;
     }
     interface BxToastAttributes {
-        "variant": string;
+        "variant": ToastVariant;
         "actionLabel": string;
         "duration": number;
         "leaving": boolean;
     }
     interface BxTooltipAttributes {
         "text": string;
-        "placement": string;
+        "placement": 'top' | 'bottom';
         "delay": number;
         "disabled": boolean;
         "decorative": boolean;
@@ -27694,25 +27680,25 @@ declare namespace LocalJSX {
         "skeletonActive": boolean;
         "label": string;
         "summary": string;
-        "format": string;
+        "format": NumberFormat;
         "unit": string;
-        "size": string;
+        "size": Size;
         "hideTable": boolean;
         "itemLabel": string;
         "valueLabel": string;
     }
     interface BxUnorderedListAttributes {
-        "variant": string;
+        "variant": 'default' | 'plain' | 'spaced';
         "nested": boolean;
     }
     interface BxUserMenuAttributes {
         "label": string;
-        "size": string;
+        "size": Size;
         "iconOnly": boolean;
         "disabled": boolean;
         "open": boolean;
-        "align": string;
-        "variant": string;
+        "align": MenuAlign;
+        "variant": MenuButtonVariant;
         "name": string;
         "account": string;
         "avatarOnly": boolean;
@@ -27732,9 +27718,9 @@ declare namespace LocalJSX {
         "skeletonActive": boolean;
         "label": string;
         "summary": string;
-        "format": string;
+        "format": NumberFormat;
         "unit": string;
-        "size": string;
+        "size": Size;
         "hideTable": boolean;
         "categoryLabel": string;
     }
@@ -27878,7 +27864,6 @@ declare namespace LocalJSX {
         "bx-multiselect": Omit<BxMultiselect, keyof BxMultiselectAttributes> & { [K in keyof BxMultiselect & keyof BxMultiselectAttributes]?: BxMultiselect[K] } & { [K in keyof BxMultiselect & keyof BxMultiselectAttributes as `attr:${K}`]?: BxMultiselectAttributes[K] } & { [K in keyof BxMultiselect & keyof BxMultiselectAttributes as `prop:${K}`]?: BxMultiselect[K] };
         "bx-no-results-state": Omit<BxNoResultsState, keyof BxNoResultsStateAttributes> & { [K in keyof BxNoResultsState & keyof BxNoResultsStateAttributes]?: BxNoResultsState[K] } & { [K in keyof BxNoResultsState & keyof BxNoResultsStateAttributes as `attr:${K}`]?: BxNoResultsStateAttributes[K] } & { [K in keyof BxNoResultsState & keyof BxNoResultsStateAttributes as `prop:${K}`]?: BxNoResultsState[K] };
         "bx-number-input": Omit<BxNumberInput, keyof BxNumberInputAttributes> & { [K in keyof BxNumberInput & keyof BxNumberInputAttributes]?: BxNumberInput[K] } & { [K in keyof BxNumberInput & keyof BxNumberInputAttributes as `attr:${K}`]?: BxNumberInputAttributes[K] } & { [K in keyof BxNumberInput & keyof BxNumberInputAttributes as `prop:${K}`]?: BxNumberInput[K] };
-        "bx-official-banner": Omit<BxOfficialBanner, keyof BxOfficialBannerAttributes> & { [K in keyof BxOfficialBanner & keyof BxOfficialBannerAttributes]?: BxOfficialBanner[K] } & { [K in keyof BxOfficialBanner & keyof BxOfficialBannerAttributes as `attr:${K}`]?: BxOfficialBannerAttributes[K] } & { [K in keyof BxOfficialBanner & keyof BxOfficialBannerAttributes as `prop:${K}`]?: BxOfficialBanner[K] };
         "bx-onboarding-tour": Omit<BxOnboardingTour, keyof BxOnboardingTourAttributes> & { [K in keyof BxOnboardingTour & keyof BxOnboardingTourAttributes]?: BxOnboardingTour[K] } & { [K in keyof BxOnboardingTour & keyof BxOnboardingTourAttributes as `attr:${K}`]?: BxOnboardingTourAttributes[K] } & { [K in keyof BxOnboardingTour & keyof BxOnboardingTourAttributes as `prop:${K}`]?: BxOnboardingTour[K] };
         "bx-ordered-list": Omit<BxOrderedList, keyof BxOrderedListAttributes> & { [K in keyof BxOrderedList & keyof BxOrderedListAttributes]?: BxOrderedList[K] } & { [K in keyof BxOrderedList & keyof BxOrderedListAttributes as `attr:${K}`]?: BxOrderedListAttributes[K] } & { [K in keyof BxOrderedList & keyof BxOrderedListAttributes as `prop:${K}`]?: BxOrderedList[K] };
         "bx-page-footer-block": Omit<BxPageFooterBlock, keyof BxPageFooterBlockAttributes> & { [K in keyof BxPageFooterBlock & keyof BxPageFooterBlockAttributes]?: BxPageFooterBlock[K] } & { [K in keyof BxPageFooterBlock & keyof BxPageFooterBlockAttributes as `attr:${K}`]?: BxPageFooterBlockAttributes[K] } & { [K in keyof BxPageFooterBlock & keyof BxPageFooterBlockAttributes as `prop:${K}`]?: BxPageFooterBlock[K] };
@@ -28957,13 +28942,6 @@ declare module "@stencil/core" {
              */
             "bx-number-input": LocalJSX.IntrinsicElements["bx-number-input"] & JSXBase.HTMLAttributes<HTMLBxNumberInputElement>;
             /**
-             * A strip at the top of a page that tells a visitor the site is a real official website. A disclosure explains
-             * how to tell: official sites use the site domain, and secure sites use HTTPS. This helps a
-             * visitor avoid a fake sign-in page.
-             * @fires toggle - When the explanation opens or closes. The event bubbles and is composed.
-             */
-            "bx-official-banner": LocalJSX.IntrinsicElements["bx-official-banner"] & JSXBase.HTMLAttributes<HTMLBxOfficialBannerElement>;
-            /**
              * A sequence of tips anchored to elements on the page. Use it rarely: it must be started by the user ("Take a tour"),
              * or on a first visit with a dismissal that the consumer stores. Each step is
              * `{ target, heading, body, placement }`. `target` is a CSS selector or an element and is optional: a step without a
@@ -28977,7 +28955,9 @@ declare module "@stencil/core" {
             "bx-onboarding-tour": LocalJSX.IntrinsicElements["bx-onboarding-tour"] & JSXBase.HTMLAttributes<HTMLBxOnboardingTourElement>;
             /**
              * An ordered list shows items in a sequence. The items are the `li` elements between the tags. A nested list is
-             * another `bx-ordered-list` with `nested`, placed inside an item.
+             * another `bx-ordered-list` with `nested`, placed inside an item. In HTML that a browser reads, write the nested list
+             * as `<ol class="bx-ordered-list bx-ordered-list--nested">`: the browser ends an item at the first `li` inside any
+             * element that is not a list.
              */
             "bx-ordered-list": LocalJSX.IntrinsicElements["bx-ordered-list"] & JSXBase.HTMLAttributes<HTMLBxOrderedListElement>;
             /**
@@ -29555,7 +29535,9 @@ declare module "@stencil/core" {
             "bx-treemap": LocalJSX.IntrinsicElements["bx-treemap"] & JSXBase.HTMLAttributes<HTMLBxTreemapElement>;
             /**
              * An unordered list shows items that have no sequence. The items are the `li` elements between the tags. A nested list is
-             * another `bx-unordered-list` with `nested`, placed inside an item.
+             * another `bx-unordered-list` with `nested`, placed inside an item. In HTML that a browser reads, write the nested list
+             * as `<ul class="bx-unordered-list bx-unordered-list--nested">`: the browser ends an item at the first `li` inside any
+             * element that is not a list.
              */
             "bx-unordered-list": LocalJSX.IntrinsicElements["bx-unordered-list"] & JSXBase.HTMLAttributes<HTMLBxUnorderedListElement>;
             /**

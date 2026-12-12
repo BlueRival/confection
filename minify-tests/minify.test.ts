@@ -43,7 +43,7 @@ beforeAll(async () => {
   await run(path.join(PROJECT, 'node_modules', '.bin', 'stencil'), ['build'], { cwd: ROOT });
   await finishLibrary(ROOT);
 
-  sheet = readSheet(DIST, await readSamples(path.join(ROOT, 'src'), () => false));
+  sheet = readSheet(DIST, await readSamples(path.join(ROOT, 'src')));
   const page = path.join(ROOT, 'page');
   await writePage('plain', sheet, page, { root: ROOT, angularPackages: '' });
   const browser = await chromium.launch();

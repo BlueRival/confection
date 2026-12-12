@@ -5,7 +5,7 @@ import path from 'node:path';
 import { listFiles } from '../../pipeline/sorted-files.ts';
 import { isRenamed } from './rename.ts';
 
-/** How the copy is made: `rename` gives the text of a script or a stylesheet in the names of the config. The files under `asIs` already have those names. `isLeftOut` is true for a file of an item that the config is built without; it is not copied. */
+/** How the copy is made: `rename` gives the text of a script or a stylesheet in the names of the config. The files under `asIs` already have those names. `isLeftOut` is true for a file that the build does not compile; it is not copied. */
 export interface CopyRules {
   readonly rename: (text: string) => string;
   /** The place of a file in the copy, from its place in the source. */

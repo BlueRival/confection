@@ -14,13 +14,12 @@ import { classesOf, descriptionIn, renameSample, titleOf } from './source-items.
 
 const moduleSchema = z.object({ samples: samplesSchema });
 
-/** How the items are given: the prefix and the names of the config, and which files belong to an item that the config is built without. */
+/** How the items are given: the prefix and the names of the config. */
 export interface ItemRules {
   readonly prefix: string;
   readonly rename: (text: string) => string;
   /** The place of a file in the names of the config, from its place in the source. */
   readonly renamePath: (relative: string) => string;
-  readonly isLeftOut: (file: string) => boolean;
   /** The stylesheets that the build writes for an item, beside those of the source, by the id of the item. */
   readonly written: ReadonlyMap<string, string>;
   /** The names of the tokens, by the custom property of each. */
@@ -42,4 +41,4 @@ async function readItem(componentsDir: string, file: string, { prefix, rename, r
 
 /** Every item under `componentsDir`, in the order of the paths. */
 export const readSourceItems = (componentsDir: string, rules: ItemRules): Promise<readonly SourceItem[]> =>
-  Promise.all(listFiles(componentsDir, (file) => file.endsWith(SAMPLES_END) && !rules.isLeftOut(file)).map((file) => readItem(componentsDir, file, rules)));
+  Promise.all(listFiles(componentsDir, (file) => file.endsWith(SAMPLES_END)).map((file) => readItem(componentsDir, file, rules)));

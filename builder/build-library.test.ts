@@ -32,7 +32,7 @@ async function build(name: string, config: ReturnType<typeof parseConfig>): Prom
   reports.set(name, await buildLibrary(root, config));
 }
 
-// A config with the names of the source and every item: nothing in it asks for a copy of the source.
+// A config with the names of the source: nothing in it asks for a copy of the source.
 const IN_SOURCE_NAMES = { color: { seeds: { from: 'keys', keys: [{ hex: '#2557D6', name: 'blue' }, { hex: '#C2255C', name: 'pink' }] } }, brand: { officialSite: true, site: 'example.gov' } };
 
 beforeAll(async () => {
@@ -84,14 +84,10 @@ describe('the minified and the obfuscated library', () => {
   });
 });
 
-describe('a config with the names of the source and every item', () => {
+describe('a config with the names of the source', () => {
   it('compiles the source itself', () => {
     expect(fs.existsSync(at('source', '.build', 'source.json'))).toBe(false);
     expect(fs.existsSync(at('source', '.build', 'src'))).toBe(false);
-  });
-
-  it('has the official banner in the stylesheet of the classes', () => {
-    expect(text('source', 'src', 'generated', 'elements.css')).toContain('.bx-official-banner');
   });
 });
 
@@ -133,10 +129,8 @@ describe('a config with another prefix and other color families', () => {
     expect(fs.existsSync(at('lean', '.build', 'src', 'components', 'actions', 'button', 'button.samples.ts'))).toBe(false);
   });
 
-  it('leaves out the official banner, and the tag types that the Stencil build writes', () => {
-    expect(fs.existsSync(at('lean', '.build', 'src', 'components', 'brand-identity', 'official-banner'))).toBe(false);
+  it('leaves the tag types that the Stencil build writes out of the copy', () => {
     expect(fs.existsSync(at('lean', '.build', 'src', 'components.d.ts'))).toBe(false);
-    expect(text('lean', 'src', 'generated', 'elements.css')).not.toContain('official-banner');
   });
 });
 
@@ -165,10 +159,10 @@ const itemsOf = (name: string) => sourceItemsSchema.parse(JSON.parse(text(name, 
 const itemOf = (name: string, id: string) => itemsOf(name).items.find((item) => item.id === id);
 
 describe('the items that the step before the build hands on', () => {
-  it('are every item of the source, and without the official banner for a config that leaves it out', () => {
-    const left = (name: string): string[] => itemsOf(name).items.map((item) => item.id);
-    const inLean = new Set(left('lean'));
-    expect(left('source').filter((id) => !inLean.has(id))).toEqual(['official-banner']);
+  it('are the same items for every config', () => {
+    const idsOf = (name: string): string[] => itemsOf(name).items.map((item) => item.id);
+    expect(idsOf('source').length).toBeGreaterThan(0);
+    expect(idsOf('lean')).toEqual(idsOf('source'));
   });
 
   it('carry the prefix of the config in their classes and their samples', () => {

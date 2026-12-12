@@ -2,10 +2,7 @@
 // name the factory's code gives the value (`office.cell-padding`, `office.canvas`). A template declares its roles in `.factory/token-roles.json`, and the
 // factory reads the token names from there, so that its code names no token of the product. This is the one definition of the file: the factory's mock
 // template and the real template are both tested against it. The file grows one area at a time; today it holds the roles of the Office service, the token engines, the agent files, and the specimens.
-import fs from 'node:fs';
-import path from 'node:path';
 import { z } from 'zod';
-import { BuilderError, messageOf } from './builder-error.ts';
 import { parsedJson } from './schemas.ts';
 
 /** The file of the token roles, below the template. */
@@ -103,13 +100,3 @@ export const tokenOf = (roles: TokenRoles, name: TokenRoleName): string => roles
 
 /** The token roles as a typed value, from their text. Text that is not JSON, or data that does not parse, is a builder error that names the file and the problem. */
 export const parseTokenRoles = (text: string): TokenRoles => parsedJson(tokenRolesSchema, text, TOKEN_ROLES_FILE);
-
-/** The token roles of the template in `templateDir`. A file that is missing, is not JSON, or does not parse is a builder error that names the file. */
-export function loadTokenRoles(templateDir: string): TokenRoles {
-  try {
-    return parseTokenRoles(fs.readFileSync(path.join(templateDir, TOKEN_ROLES_FILE), 'utf8'));
-  } catch (error) {
-    if (error instanceof BuilderError) throw error;
-    throw new BuilderError(`${TOKEN_ROLES_FILE}: ${messageOf(error)}`);
-  }
-}

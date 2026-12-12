@@ -76,7 +76,7 @@ each spec file.
 | --- | --- |
 | base | [tickets/base/base.md](tickets/base/base.md) |
 
-## Components and layouts (325)
+## Components and layouts (324)
 
 | Element | Ticket |
 | --- | --- |
@@ -92,7 +92,6 @@ each spec file.
 | brand-identity/brand-band | [tickets/components/brand-identity/brand-band.md](tickets/components/brand-identity/brand-band.md) |
 | brand-identity/confidential-label | [tickets/components/brand-identity/confidential-label.md](tickets/components/brand-identity/confidential-label.md) |
 | brand-identity/exit-this-page | [tickets/components/brand-identity/exit-this-page.md](tickets/components/brand-identity/exit-this-page.md) |
-| brand-identity/official-banner | [tickets/components/brand-identity/official-banner.md](tickets/components/brand-identity/official-banner.md) |
 | brand-identity/phase-tag | [tickets/components/brand-identity/phase-tag.md](tickets/components/brand-identity/phase-tag.md) |
 | brand-identity/print-this-page | [tickets/components/brand-identity/print-this-page.md](tickets/components/brand-identity/print-this-page.md) |
 | brand-identity/site-identifier | [tickets/components/brand-identity/site-identifier.md](tickets/components/brand-identity/site-identifier.md) |

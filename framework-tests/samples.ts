@@ -12,14 +12,11 @@ export const sheetSamplesSchema = z.array(sheetSampleSchema).readonly();
 
 const moduleSchema = z.object({ samples: samplesSchema });
 
-/**
- * Reads every file of samples under the folder `source`, in the order of their paths. `leftOut` is the test for a file of an item that the built
- * library is without: a sheet shows no sample of such an item.
- */
-export async function readSamples(source: string, leftOut: (file: string) => boolean): Promise<readonly SheetSample[]> {
+/** Reads every file of samples under the folder `source`, in the order of their paths. */
+export async function readSamples(source: string): Promise<readonly SheetSample[]> {
   const files = fs
     .readdirSync(source, { recursive: true, encoding: 'utf8' })
-    .filter((file) => file.endsWith(SAMPLES_END) && !leftOut(path.join(source, file)))
+    .filter((file) => file.endsWith(SAMPLES_END))
     .sort();
   const read = await Promise.all(files.map(async (file) => ({ file, module: moduleSchema.parse(await import(pathToFileURL(path.join(source, file)).href)) })));
   return read.flatMap(({ file, module }) => module.samples.map((sample) => ({ element: path.basename(file, SAMPLES_END), name: sample.name, tag: sample.tag, settings: sample.settings ?? {}, html: sample.html, inner: sample.inner ?? {} })));

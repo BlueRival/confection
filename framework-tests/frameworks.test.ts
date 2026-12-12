@@ -9,8 +9,6 @@ import { loadPage } from './load-page.ts';
 import type { PageReport } from './load-page.ts';
 import { TARGETS, writePage } from './pages.ts';
 import type { Target } from './pages.ts';
-import { leftOutOf } from '../builder/builders/prefix/left-out.ts';
-import { values } from '../src/generated/values.ts';
 import { readSamples } from './samples.ts';
 import { readSheet } from './sheet.ts';
 import { readShow } from './show.ts';
@@ -39,7 +37,7 @@ const reportOf = (target: Target): PageReport => {
 
 beforeAll(async () => {
   const source = path.join(ROOT, 'src');
-  sheet = readSheet(DIST, await readSamples(source, leftOutOf(values.brand, path.join(source, 'components'))));
+  sheet = readSheet(DIST, await readSamples(source));
   await Promise.all(TARGETS.map((target) => writePage(target, sheet, path.join(PAGES, target), { root: ROOT, angularPackages: ANGULAR_PACKAGES })));
   const show = readShow(process.env);
   const browser = await chromium.launch({ headless: !show.watched, slowMo: show.pause });
