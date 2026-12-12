@@ -110,7 +110,7 @@ function chooseFamilies(primary: Family, others: readonly Family[], choices: Cod
 
 /**
  * The token of each kind of code on `surface`. The neutral family gives the comment (the step with the least contrast that is readable) and the punctuation (a
- * step between the comment and the plain text that has the contrast of the punctuation); the other families give the seven kinds that have a hue. A palette with no readable
+ * step between the comment and the strongest step, which is the one of plain text, that has the contrast of the punctuation); the other families give the seven kinds that have a hue. A palette with no readable
  * colored family gives those kinds the most readable neutral step. It fails when the palette has no neutral family.
  */
 export function syntaxColors(palette: SyntaxPalette, surface: string, choices: CodeColorChoices): SyntaxColors {
@@ -121,8 +121,7 @@ export function syntaxColors(palette: SyntaxPalette, surface: string, choices: C
   const strongest = byRatio.at(-1);
   if (strongest === undefined) throw new BuilderError(`The neutral family ${palette.neutral} has no steps.`);
   const comment = byRatio.find((one) => one.ratio >= choices.readable) ?? strongest;
-  const plain = neutral.find((one) => one.step === choices.plainStep) ?? strongest;
-  const punctuation = byRatio.find((one) => one.ratio >= choices.punctuationReadable && one.ratio > comment.ratio && one.ratio < plain.ratio) ?? byRatio.find((one) => one.ratio >= choices.punctuationReadable) ?? strongest;
+  const punctuation = byRatio.find((one) => one.ratio >= choices.punctuationReadable && one.ratio > comment.ratio && one.ratio < strongest.ratio) ?? byRatio.find((one) => one.ratio >= choices.punctuationReadable) ?? strongest;
 
   const colored = palette.families.filter((family) => family.name !== palette.neutral).flatMap((family) => readableFamily(family, surface, choices.readable) ?? []);
   const primary = colored.find((family) => family.name === palette.primary) ?? colored[0];

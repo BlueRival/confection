@@ -267,6 +267,12 @@ describe('normalizeConfig type', () => {
     expect(failure(config)).toBe(message);
   });
 
+  it('stops on a family of the stock that lists no weights', () => {
+    const fonts = registry.json('fonts.json') as { families: Record<string, object> };
+    const stock = { ...registry, json: (file: string) => (file === 'fonts.json' ? { ...fonts, families: { ...fonts.families, Inter: { ...fonts.families['Inter'], weights: [] } } } : registry.json(file)) };
+    expect(() => normalizeConfig(base, context, stock)).toThrow('families.Inter.weights');
+  });
+
   it('stops on the removed size scale order', () => {
     const type: Config['type'] = { ...base.type, ...{ sizeScaleOrder: 'trailing' } };
     expect(failure({ ...base, type })).toBe('config.type.sizeScaleOrder: moved to compat.fontSizeOrder');

@@ -3,6 +3,7 @@ import { parseConfig } from '../../config/parse-config.ts';
 import type { Config } from '../../config/schema.ts';
 import { STOCK_FOLDER } from '../../pipeline/stock-folder.ts';
 import { deriveExplicit, fillFamilies } from './derive.ts';
+import { contrast } from './color.ts';
 import { registryOf } from './registry.ts';
 
 const registry = registryOf(STOCK_FOLDER);
@@ -161,6 +162,14 @@ describe('deriveExplicit harmony of the made accent', () => {
 
   it('turns the other way in the analogous harmony when the first way lands in a zone that a role uses', () => {
     expect(derive([{ hex: '#65389F', name: 'plum' }]).report).toContain('Accent: blue, a color derived from the primary by the analogous harmony, at hue 270, #3549AD.');
+  });
+});
+
+describe('deriveExplicit made accent of a primary with no hue to anchor a family', () => {
+  it('has the chroma of the other made colors and not the near gray of the primary', () => {
+    const line = derive([{ hex: '#F2F2E6', name: 'cream' }]).report.find((one) => one.startsWith('Accent: ')) ?? '';
+    const accent = /#[0-9A-F]{6}/.exec(line)?.[0] ?? '#FFFFFF';
+    expect(contrast(accent, '#FFFFFF')).toBeGreaterThanOrEqual(4.5);
   });
 });
 

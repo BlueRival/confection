@@ -92,11 +92,15 @@ export const color = section({
   } else {
     if (value.seeds.from === 'keys' && !value.seeds.keys) report(['seeds'], 'seeds.from is "keys", so seeds.keys is required');
     const count = value.seeds.keys?.length;
+    for (const [role, given] of Object.entries(value.roles ?? {})) {
+      if (typeof given !== 'string' || !given.startsWith('seed:') || SEED_ROLES.some((one) => one === role)) continue;
+      report(['roles', role], `${role} cannot point at a key color. The roles that can: ${SEED_ROLES.join(', ')}`);
+    }
     for (const role of SEED_ROLES) {
       const given = value.roles?.[role];
       if (typeof given !== 'string' || !given.startsWith('seed:')) continue;
-      const n = Number(given.slice('seed:'.length));
-      if (!Number.isInteger(n) || n < 1 || (count !== undefined && n > count)) {
+      const n = Number(/^seed:(\d+)$/.exec(given)?.[1] ?? 0);
+      if (n < 1 || (count !== undefined && n > count)) {
         report(['roles', role], `"${given}" is not a key color. Use seed:1${count === undefined ? '' : ` to seed:${count}`}, or a key color name`);
       }
     }

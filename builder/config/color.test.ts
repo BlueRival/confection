@@ -111,6 +111,8 @@ describe('roles that point at a key color', () => {
     ['a number that is not whole', 'seed:1.5', 'seed:1 to seed:2'],
     ['text after the colon', 'seed:blue', 'seed:1 to seed:2'],
     ['nothing after the colon', 'seed:', 'seed:1 to seed:2'],
+    ['a space before the number', 'seed: 2', 'seed:1 to seed:2'],
+    ['a number in another notation', 'seed:1e0', 'seed:1 to seed:2'],
   ])('refuses %s', (_what, given, range) => {
     expect(problems(derived({ roles: { warning: given } }))).toEqual([{ path: 'roles.warning', message: `"${given}" is not a key color. Use ${range}, or a key color name` }]);
   });
@@ -121,8 +123,10 @@ describe('roles that point at a key color', () => {
     ]);
   });
 
-  it('lets a role that is not a seed role hold seed:text unchecked', () => {
-    expect(problems(derived({ roles: { primary: 'seed:9' } }))).toEqual([]);
+  it.each(['primary', 'gradientEnd'])('refuses a key color for %s, which the derived form gives no choice of', (role) => {
+    expect(problems(derived({ roles: { [role]: 'seed:1' } }))).toEqual([
+      { path: `roles.${role}`, message: `${role} cannot point at a key color. The roles that can: accent, info, success, warning, error, visited` },
+    ]);
   });
 });
 

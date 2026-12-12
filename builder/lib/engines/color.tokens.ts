@@ -45,6 +45,13 @@ const variantSchema = z.object({ variant: z.string() }).catchall(wordSchema).rea
 const specSchema = z.union([wordSchema, variantSchema]);
 type Spec = z.infer<typeof specSchema>;
 
+/** The fills that a value names for its text color. */
+const fillsOfWord = (word: string | OnSpec): readonly string[] => (typeof word === 'string' ? [] : word.on);
+const fillsOf = (spec: Spec): readonly string[] => {
+  if (typeof spec === 'string') return [];
+  return 'variant' in spec ? Object.values(spec).flatMap(fillsOfWord) : fillsOfWord(spec);
+};
+
 /** The description of a token: a text, or the texts by the option of the roles that a variant names. */
 const textVariantSchema = z.object({ variant: z.string() }).catchall(z.string()).readonly();
 const descriptionSchema = z.union([z.string(), textVariantSchema]);
@@ -65,18 +72,33 @@ type Entry = z.infer<typeof entrySchema>;
 const categoricalSchema = z
   .object({ group: z.literal('categorical'), names: z.array(z.string()).readonly(), light: z.string(), dark: z.string(), desc: z.string(), labels: z.string(), labelDesc: z.string() })
   .readonly();
+const sameSteps = (group: { readonly light: readonly unknown[]; readonly dark: readonly unknown[] }): boolean => group.light.length === group.dark.length;
+const SAME_STEPS = 'light and dark need the same number of steps';
 const sequentialSchema = z
   .object({ group: z.literal('sequential'), roles: z.array(z.string()).readonly(), light: z.array(z.number()).readonly(), dark: z.array(z.number()).readonly(), desc: z.string(), descDark: z.string() })
+  .refine(sameSteps, SAME_STEPS)
   .readonly();
 const divergingSchema = z
   .object({ group: z.literal('diverging'), from: z.string(), to: z.string(), light: z.array(z.string()).readonly(), dark: z.array(z.string()).readonly(), desc: z.string() })
+  .refine(sameSteps, SAME_STEPS)
   .readonly();
 const bandGroupSchema = z.object({ group: z.literal('band') }).readonly();
 const groupSchema = z.discriminatedUnion('group', [categoricalSchema, sequentialSchema, divergingSchema, bandGroupSchema]);
 type Group = z.infer<typeof groupSchema>;
 
 /** The role table (template/design-system/stock/semantic-roles.json): the tokens and the groups of tokens. */
-const registrySchema = z.object({ tokens: z.array(z.union([entrySchema, groupSchema])).readonly() }).readonly();
+const registrySchema = z
+  .object({ tokens: z.array(z.union([entrySchema, groupSchema])).readonly() })
+  .superRefine(({ tokens }, context) => {
+    const entries = tokens.filter((token) => 'path' in token);
+    const paths = new Set(entries.map((entry) => entry.path));
+    for (const entry of entries) {
+      for (const fill of [entry.light, entry.dark].flatMap(fillsOf)) {
+        if (!paths.has(fill)) context.addIssue({ code: 'custom', message: `${entry.path} is a text color on ${fill}, which is no token of the table` });
+      }
+    }
+  })
+  .readonly();
 
 /** The alpha of the backdrop behind modal content, from the token of it. */
 const opacitySchema = z.object({ opacity: z.object({ scrim: z.object({ $value: z.number() }) }) });
@@ -351,7 +373,7 @@ function settled(values: ReadonlyMap<string, Value>, path: string): Value {
   return value;
 }
 
-// The text color on fills is chosen by contrast, once the values of the fills are known: the fills that are tokens of this table.
+// The text color on fills is chosen by contrast, once the values of the fills are known. A fill that the config leaves out (its `when`) is not counted.
 function fillHexes(on: OnSpec, values: ReadonlyMap<string, Value>, ctx: Context): string[] {
   return on.on.flatMap((path) => {
     const found = values.get(path);
