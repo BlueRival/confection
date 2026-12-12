@@ -34,7 +34,8 @@ beforeAll(async () => {
   base = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'build-library-')));
   await build('source', parseConfig({ color: { seeds: { from: 'keys', keys: [{ hex: '#2557D6', name: 'blue' }, { hex: '#C2255C', name: 'pink' }] } }, brand: { officialSite: true, site: 'example.gov' } }));
   await build('lean', { ...fixtureConfig('lean'), sourceMaps: false });
-  await build('public', parseConfig({ ...JSON.parse(fs.readFileSync(path.join(import.meta.dirname, 'fixtures', 'public.json'), 'utf8')), brand: { officialSite: false } }));
+  await build('hidden', parseConfig({ obfuscate: true, sourceMaps: false }));
+  await build('public', parseConfig({ minify: false, ...JSON.parse(fs.readFileSync(path.join(import.meta.dirname, 'fixtures', 'public.json'), 'utf8')), brand: { officialSite: false } }));
 });
 afterAll(() => {
   fs.rmSync(base, { recursive: true });
@@ -60,6 +61,20 @@ describe('the source maps', () => {
 
   it('are on for a config that does not name them, and off for a config that turns them off', () => {
     expect([mapsOf('source'), mapsOf('lean')]).toEqual([{ compilerOptions: { sourceMap: true, inlineSources: true } }, { compilerOptions: {} }]);
+  });
+});
+
+describe('the minified and the obfuscated library', () => {
+  it('tells the Stencil build to minify the scripts, as a config that does not name it wants', () => {
+    expect(JSON.parse(text('source', '.build', 'minify.json'))).toEqual({ minify: true });
+  });
+
+  it('compiles a copy of the source with no private name in it, for a config that asks for an obfuscated library', () => {
+    expect(JSON.parse(text('hidden', '.build', 'source.json'))).toEqual({ srcDir: path.join('.build', 'src'), tsconfig: 'tsconfig.build.json' });
+    const scripts = fs.readdirSync(at('hidden', '.build', 'src'), { recursive: true, encoding: 'utf8' }).filter((file) => /\.tsx?$/.test(file));
+    const declared = scripts.flatMap((file) => [...text('hidden', '.build', 'src', file).matchAll(/^\s*(?:@\w+\([^)]*\) )?private (?!static )(?:\w+ )*(\w+)/gm)].map((found) => found[1] ?? ''));
+    expect(declared.length).toBeGreaterThan(0);
+    expect(declared.filter((name) => !/^_[0-9a-f]{8}$/.test(name))).toEqual([]);
   });
 });
 
@@ -173,6 +188,10 @@ describe('the step after the Stencil build', () => {
     expect(Object.keys(email).length).toBeGreaterThan(0);
     expect(text('public', 'dist', 'email', 'index.js')).toContain('footer.department');
     expect(text('public', 'dist', 'email', 'index.d.ts')).toBe(text('public', '.build', 'email', 'index.d.ts'));
+  });
+
+  it('writes the email module as a script that can be read, for a config that turns minifying off', () => {
+    expect(text('public', 'dist', 'email', 'index.js').split('\n').length).toBeGreaterThan(100);
   });
 
   it('delivers the fonts and the token values', () => {

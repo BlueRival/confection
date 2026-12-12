@@ -8,3 +8,4 @@ src/generated/
 coverage/
 .spec/
 .frameworks/
+.minify/

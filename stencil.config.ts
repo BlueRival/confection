@@ -32,6 +32,9 @@ function wantsSourceMaps(): boolean {
   return Reflect.get(Object(Reflect.get(Object(written), 'compilerOptions')), 'sourceMap') === true;
 }
 
+// Whether the config asks for minified scripts, as the builder tells it. The stylesheets are minified always, for the reason below.
+const wantsMinified = (): boolean => Reflect.get(Object(JSON.parse(fs.readFileSync('.build/minify.json', 'utf8'))), 'minify') === true;
+
 // Stencil's own CSS parser fails without a word on an @media rule nested in an @layer, and then leaves the whole stylesheet as written. esbuild
 // minifies each stylesheet before Stencil reads it.
 // The id of a stylesheet that a component imports carries the component in a query, as in button.css?tag=bx-button.
@@ -49,6 +52,7 @@ export const config: Config = {
   namespace: 'library',
   ...chosenSource(),
   sourceMap: wantsSourceMaps(),
+  minifyJs: wantsMinified(),
   outputTargets: [
     { type: 'dist-custom-elements', customElementsExportBehavior: 'single-export-module', externalRuntime: false, generateTypeDeclarations: true,
       copy: [{ src: 'generated/tokens.css', dest: 'dist/components/tokens.css' }, { src: 'generated/custom-media.css', dest: 'dist/components/custom-media.css' },

@@ -47,6 +47,8 @@ describe('a wrong config', () => {
     ['a color that is not a hex color', { color: { seeds: { from: 'keys', keys: [{ hex: 'red' }] } } }, 'color.seeds.keys.0.hex: expected a hex color such as "#2E6FD8", got "red".'],
     ['a key color with no hex', { color: { seeds: { from: 'keys', keys: [{ name: 'red' }] } } }, 'color.seeds.keys.0: missing required key "hex" in color.seeds.keys.0'],
     ['both ways to give colors', { color: { brand: [{ name: 'red', hex: '#AD2F22' }], seeds: { from: 'keys', keys: [{ hex: '#2D6A4F' }] } } }, 'color.seeds: color uses both the explicit lists (brand, families) and seeds.'],
+    ['an obfuscated library with source maps', { obfuscate: true }, 'obfuscate: obfuscate needs sourceMaps: false'],
+    ['an obfuscated library that is not minified', { obfuscate: true, sourceMaps: false, minify: false }, 'obfuscate: obfuscate needs minify: true'],
     ['explicit colors with no families', { color: { brand: [{ name: 'red', hex: '#AD2F22' }] } }, 'color: missing required key "families" in color (or use color.seeds instead)'],
   ])('with %s is told what is wrong', (_what, raw, message) => {
     expect(problemsOf(raw)).toContain(message);
