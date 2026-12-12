@@ -3,12 +3,69 @@ import { mount } from '../../../../spec-support/mount.ts';
 import './matrix-grid.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { checkReading } from '../../../../spec-support/chart-reading.ts';
+import { mountElement } from '../../../../spec-support/mount-sample.ts';
+import { allInside, heard, inside, press, textsOf } from '../../../../spec-support/user.ts';
 import { samples } from './matrix-grid.samples.ts';
 
 describe('matrix-grid', () => {
   it('renders bx-matrix-grid with its defaults', async () => {
     const host = await mount('<bx-matrix-grid></bx-matrix-grid>');
     expect(host.classList.contains('hydrated')).toBe(true);
+  });
+
+  const LINES = { rows: [{ key: 'a', label: 'Alpha' }, { key: 'b', label: 'Beta' }], columns: [{ key: 'x', label: 'North' }, { key: 'y', label: 'South' }] };
+  const DATA = [{ row: 'a', column: 'x', status: 'met', note: '' }, { row: 'a', column: 'y', status: 'partial', note: 'Half done.' }, { row: 'b', column: 'x', status: 'unknown', note: '' }];
+  const live = (host: HTMLElement): string => textsOf(host, '[aria-live="polite"]').join('');
+
+  it('tells a screen reader the status and note of each cell, "No status" for a cell with none, and moves by row with the down arrow', async () => {
+    const host = await mountElement('bx-matrix-grid', { ...LINES, data: DATA });
+    const plot = inside(host, '[part="plot"]');
+    const told = heard(host, 'bx-point-focus');
+    const steps: string[] = [];
+    for (const key of ['ArrowRight', 'ArrowRight', 'ArrowDown', 'ArrowLeft', 'ArrowUp']) {
+      await press(plot, key);
+      steps.push(live(host));
+    }
+    expect(steps).toEqual(['Alpha, North: Implemented', 'Alpha, South: Partly implemented. Half done.', 'Beta, South: No status', 'Beta, North: No status', 'Alpha, North: Implemented']);
+    expect(told).toEqual([
+      { index: 0, row: 'a', column: 'x', status: 'met', note: '' }, { index: 1, row: 'a', column: 'y', status: 'partial', note: 'Half done.' },
+      { index: 3, row: 'b', column: 'y', status: null, note: '' }, { index: 2, row: 'b', column: 'x', status: 'unknown', note: '' }, { index: 0, row: 'a', column: 'x', status: 'met', note: '' },
+    ]);
+  });
+
+  it('writes the table with one row for each row, the status names, and "No status" where a cell has no known status', async () => {
+    const host = await mountElement('bx-matrix-grid', { ...LINES, data: DATA, rowLabel: 'Control' });
+    expect(textsOf(host, 'thead th')).toEqual(['Control', 'North', 'South']);
+    expect(textsOf(host, 'tbody th, tbody td')).toEqual(['Alpha', 'Implemented', 'Partly implemented', 'Beta', 'No status', 'No status']);
+  });
+
+  it('shows the empty state with the given heading, and no key or table, when there are no rows or no columns', async () => {
+    const none = await mountElement('bx-matrix-grid', { rows: [], columns: LINES.columns, data: [], emptyHeading: 'No controls', emptyText: 'Add one.' });
+    expect(Reflect.get(inside(none, 'bx-chart-empty-state'), 'heading')).toBe('No controls');
+    expect(allInside(none, '[part="legend"], [part="plot"], [part="table"]')).toHaveLength(0);
+    const noColumns = await mountElement('bx-matrix-grid', { rows: LINES.rows, columns: [], data: [] });
+    expect(Reflect.get(inside(noColumns, 'bx-chart-empty-state'), 'heading')).toBe('Nothing to compare yet');
+  });
+
+  it('keys and reads the custom statuses, and falls back to the default statuses when the list is empty', async () => {
+    const custom = await mountElement('bx-matrix-grid', { ...LINES, data: [{ row: 'a', column: 'x', status: 'ok' }], statuses: [{ key: 'ok', label: 'Fine', short: 'OK', tone: 'good', shape: 'circle' }] });
+    expect(textsOf(custom, '.bx-legend__label')).toEqual(['Fine']);
+    await press(inside(custom, '[part="plot"]'), 'ArrowRight');
+    expect(live(custom)).toBe('Alpha, North: Fine');
+    const empty = await mountElement('bx-matrix-grid', { ...LINES, data: DATA, statuses: [] });
+    expect(textsOf(empty, '.bx-legend__label')).toEqual(['Implemented', 'Partly implemented', 'Not implemented', 'Not applicable']);
+  });
+
+  it('sends the event once for each move, and not when the key changes nothing or the data loses the cell', async () => {
+    const host = await mountElement('bx-matrix-grid', { ...LINES, data: DATA });
+    const plot = inside(host, '[part="plot"]');
+    const told = heard(host, 'bx-point-focus');
+    await press(plot, ['Home', 'Home', 'Tab', 'x']);
+    expect(told).toHaveLength(1);
+    await press(plot, 'End');
+    expect(told).toHaveLength(2);
+    await press(plot, 'Escape');
+    expect([told.length, live(host)]).toEqual([2, '']);
   });
 
   checkReading(samples, { atEnd: 'stays', keepsPlaces: true });

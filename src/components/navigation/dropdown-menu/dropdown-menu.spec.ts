@@ -1,14 +1,168 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { opensAbove } from '../../../../spec-support/layout.ts';
 import { mount } from '../../../../spec-support/mount.ts';
 import './dropdown-menu.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
+import { mountElement } from '../../../../spec-support/mount-sample.ts';
+import { allInside, click, heard, inside, leave, point, press, textsOf } from '../../../../spec-support/user.ts';
 import { samples } from './dropdown-menu.samples.ts';
 
 describe('dropdown-menu', () => {
   it('renders bx-dropdown-menu with its defaults', async () => {
     const host = await mount('<bx-dropdown-menu></bx-dropdown-menu>');
     expect(host.classList.contains('hydrated')).toBe(true);
+  });
+});
+
+const ITEMS = [
+  { label: 'Rename', value: 'rename' }, { label: 'Remove', disabled: true }, { label: 'Open docs', value: 'docs', href: '#docs' },
+  { label: 'Delete', value: 'delete', warning: true, divider: true },
+];
+
+interface MenuHost extends HTMLElement { open: boolean; items: unknown[] }
+
+// The menu with its trigger, and the text of the item that has the focus.
+async function menu(settings: Record<string, unknown> = {}): Promise<{ host: MenuHost; trigger: HTMLElement; list: HTMLElement; focused: () => string | undefined }> {
+  const host = await mountElement<MenuHost>('bx-dropdown-menu', { label: 'Actions', items: ITEMS, ...settings });
+  const focused = (): string | undefined => host.shadowRoot?.activeElement?.textContent?.trim();
+  return { host, trigger: inside(host, '[part="trigger"]'), list: inside(host, '[role="menu"]'), focused };
+}
+
+afterEach(() => { vi.useRealTimers(); });
+
+describe('how a person uses a dropdown menu', () => {
+  it('opens from the trigger with the arrow keys and puts the focus on the first or last item', async () => {
+    const { host, trigger, focused } = await menu();
+    await press(trigger, 'ArrowDown');
+    expect([host.open, focused()]).toEqual([true, 'Rename']);
+    await press(trigger, 'Escape');
+    await press(trigger, 'ArrowUp');
+    expect([host.open, focused()]).toEqual([true, 'Delete']);
+    expect((await press(trigger, 'ArrowDown')).defaultPrevented).toBe(true);
+  });
+
+  it('moves the focus through the items by key, wraps at both ends, and goes to the first and last', async () => {
+    const { trigger, list, focused } = await menu();
+    await press(trigger, 'ArrowDown');
+    const steps: Array<string | undefined> = [];
+    for (const key of ['ArrowDown', 'ArrowDown', 'ArrowDown', 'ArrowDown', 'ArrowUp', 'End', 'Home']) {
+      await press(inside(list, '[role="menuitem"]'), key);
+      steps.push(focused());
+    }
+    expect(steps).toEqual(['Remove', 'Open docs', 'Delete', 'Rename', 'Delete', 'Delete', 'Rename']);
+  });
+
+  it('goes to the item that the typed letters start, and forgets the letters after half a second', async () => {
+    const { trigger, list, focused } = await menu();
+    await press(trigger, 'ArrowDown');
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+    const item = inside(list, '[role="menuitem"]');
+    await press(item, 'd');
+    expect(focused()).toBe('Delete');
+    await press(item, 'o');
+    expect(focused()).toBe('Delete');
+    vi.advanceTimersByTime(600);
+    await press(item, 'o');
+    expect(focused()).toBe('Open docs');
+    await press(item, 'z');
+    expect(focused()).toBe('Open docs');
+  });
+
+  it('closes with Escape from the trigger and from an item, and the focus goes back to the trigger', async () => {
+    const { host, trigger, list } = await menu();
+    await press(trigger, 'ArrowDown');
+    await press(trigger, 'Escape');
+    expect([host.open, host.shadowRoot?.activeElement === trigger]).toEqual([false, false]);
+    await press(trigger, 'ArrowDown');
+    await press(inside(list, '[role="menuitem"]'), 'Escape');
+    expect([host.open, host.shadowRoot?.activeElement === trigger]).toEqual([false, true]);
+  });
+
+  it('closes with Tab and leaves the focus alone, and closes when the focus or a press goes outside', async () => {
+    const { host, trigger, list } = await menu();
+    const item = inside(list, '[role="menuitem"]');
+    await press(trigger, 'ArrowDown');
+    expect((await press(item, 'Tab')).defaultPrevented).toBe(false);
+    expect(host.open).toBe(false);
+    await click(trigger);
+    await leave(item, trigger);
+    expect(host.open).toBe(true);
+    await leave(item, document.body);
+    expect(host.open).toBe(false);
+    await click(trigger);
+    await point(inside(host, '[part="menu"]'), 'pointerdown');
+    expect(host.open).toBe(true);
+    await point(document.body, 'pointerdown');
+    expect(host.open).toBe(false);
+  });
+});
+
+describe('what a dropdown menu tells the page', () => {
+  it('tells the page the value of the chosen item once, closes, and puts the focus on the trigger', async () => {
+    const { host, trigger, list } = await menu();
+    const chosen = heard(host, 'bx-select');
+    await click(trigger);
+    await click(allInside(list, '[role="menuitem"]')[0]!);
+    expect([chosen, host.open, host.shadowRoot?.activeElement === trigger]).toEqual([[{ value: 'rename' }], false, true]);
+    host.items = [{ label: 'Archive' }];
+    await click(trigger);
+    await click(inside(list, '[role="menuitem"]'));
+    expect(chosen).toEqual([{ value: 'rename' }, { value: 'Archive' }]);
+  });
+
+  it('says nothing and stays open when a disabled item is clicked', async () => {
+    const { host, trigger, list } = await menu();
+    const chosen = heard(host, 'bx-select');
+    await click(trigger);
+    const disabled = allInside(list, '[role="menuitem"]')[1]!;
+    expect(disabled.getAttribute('aria-disabled')).toBe('true');
+    expect((await click(disabled)).defaultPrevented).toBe(true);
+    expect([chosen, host.open]).toEqual([[], true]);
+  });
+
+  it('shows an item with a link as a link, and a space on it follows the link', async () => {
+    const { host, trigger, list } = await menu();
+    const chosen = heard(host, 'bx-select');
+    await click(trigger);
+    const link = inside(list, 'a[role="menuitem"]');
+    expect(link.getAttribute('href')).toBe('#docs');
+    const clicks = heard(link, 'click');
+    await press(link, ' ');
+    expect([clicks.length, chosen]).toEqual([1, [{ value: 'docs' }]]);
+    expect(host.open).toBe(false);
+  });
+});
+
+describe('what a screen reader is told by a dropdown menu', () => {
+  it('says whether the menu is open, which list it controls, and what names it', async () => {
+    const { host, trigger, list } = await menu();
+    expect([trigger.getAttribute('aria-haspopup'), trigger.getAttribute('aria-expanded')]).toEqual(['menu', 'false']);
+    expect(trigger.getAttribute('aria-controls')).toBe(list.id);
+    expect(list.getAttribute('aria-labelledby')).toBe(trigger.id);
+    await click(trigger);
+    expect(trigger.getAttribute('aria-expanded')).toBe('true');
+    await click(trigger);
+    expect([host.open, trigger.getAttribute('aria-expanded')]).toEqual([false, 'false']);
+    expect([textsOf(host, '[part="trigger"]'), trigger.hasAttribute('aria-label')]).toEqual([['Actions'], false]);
+    expect(allInside(host, '[role="separator"]')).toHaveLength(1);
+    expect(inside(host, '.bx-dropdown-menu__item--warning').textContent).toBe('Delete');
+    const icon = await menu({ iconOnly: true });
+    expect([icon.trigger.getAttribute('aria-label'), textsOf(icon.host, '[part="trigger"] span')]).toEqual(['Actions', []]);
+  });
+});
+
+describe('what the settings of a dropdown menu change', () => {
+  it('cannot be opened by click or key while disabled, and opens with no items to an empty list', async () => {
+    const off = await menu({ disabled: true });
+    await click(off.trigger);
+    await press(off.trigger, 'ArrowDown');
+    expect([off.host.open, off.trigger.hasAttribute('disabled')]).toEqual([false, true]);
+    const { host, trigger, list } = await menu({ items: [] });
+    await press(trigger, 'ArrowDown');
+    expect([host.open, allInside(host, '[role="menuitem"]')]).toEqual([true, []]);
+    await press(list, 'ArrowDown');
+    await press(list, 'End');
+    expect(host.open).toBe(true);
   });
 });
 

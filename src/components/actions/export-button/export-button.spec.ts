@@ -1,7 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { mount } from '../../../../spec-support/mount.ts';
+import { mount, rendered } from '../../../../spec-support/mount.ts';
 import './export-button.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
+import { mountElement } from '../../../../spec-support/mount-sample.ts';
+import { allInside, click, heard, inside, press, textsOf } from '../../../../spec-support/user.ts';
 import { samples } from './export-button.samples.ts';
 
 describe('export-button', () => {
@@ -14,6 +16,61 @@ describe('export-button', () => {
     const host = await mount('<bx-export-button open></bx-export-button>');
     const names = [...(host.shadowRoot?.querySelectorAll('[role="menuitem"]') ?? [])].map((one) => one.textContent?.trim());
     expect(names).toEqual(['CSV (.csv)', 'Spreadsheet (.xlsx)', 'PDF (.pdf)']);
+  });
+});
+
+interface ExportHost extends HTMLElement { open: boolean }
+
+const exporter = (settings: Record<string, unknown> = {}): Promise<ExportHost> => mountElement<ExportHost>('bx-export-button', settings);
+
+describe('what an export button does differently from a split button', () => {
+  it('asks for the chosen format once, and sends bx-export in place of bx-select, when it has several formats', async () => {
+    const host = await exporter({ formats: ['csv', { value: 'json', label: 'JSON lines' }, 'xls'] });
+    const [asked, selected, clicks] = [heard(host, 'bx-export'), heard(host, 'bx-select'), heard(host, 'click')];
+    const trigger = inside(host, '[part="trigger"]');
+    expect([trigger.getAttribute('aria-haspopup'), trigger.getAttribute('aria-expanded'), textsOf(host, '[part="trigger"] span')]).toEqual(['menu', 'false', ['Export']]);
+    expect(textsOf(host, '[role="menuitem"]')).toEqual(['CSV (.csv)', 'JSON lines', 'XLS']);
+    await press(trigger, 'ArrowUp');
+    expect([host.open, host.shadowRoot?.activeElement?.textContent]).toEqual([true, 'XLS']);
+    await click(allInside(host, '[role="menuitem"]')[1]!);
+    expect([asked, selected, clicks, host.open]).toEqual([[{ format: 'json' }], [], [], false]);
+  });
+
+  it('exports at once and has no menu with one format, and names the format on the button', async () => {
+    const host = await exporter({ formats: ['xlsx'] });
+    const asked = heard(host, 'bx-export');
+    const trigger = inside(host, '[part="trigger"]');
+    expect([textsOf(host, '[part="trigger"] span'), allInside(host, '[role="menu"]'), trigger.hasAttribute('aria-haspopup')]).toEqual([['Export Spreadsheet'], [], false]);
+    await press(trigger, 'ArrowDown');
+    expect([host.open, asked]).toEqual([false, []]);
+    await click(trigger);
+    expect([asked, host.open]).toEqual([[{ format: 'xlsx' }], false]);
+  });
+
+  it('asks for nothing from a button that is disabled or loading, and says that it is preparing the file', async () => {
+    const host = await exporter({ formats: ['csv'] });
+    const asked = heard(host, 'bx-export');
+    const trigger = inside(host, '[part="trigger"]');
+    expect(document.querySelector('bx-live-region-announcer')).toBeNull();
+    Reflect.set(host, 'loading', true);
+    await rendered();
+    await click(trigger);
+    expect([asked, trigger.getAttribute('aria-busy'), trigger.getAttribute('aria-disabled'), textsOf(host, '.bx-visually-hidden-text')]).toEqual([[], 'true', 'true', ['Preparing export']]);
+    expect(document.querySelector('bx-live-region-announcer')).not.toBeNull();
+    Reflect.set(host, 'loading', false);
+    Reflect.set(host, 'disabled', true);
+    await rendered();
+    await click(trigger);
+    expect(asked).toEqual([]);
+  });
+
+  it('closes an open menu when loading starts, and shows the formats by default when none are given', async () => {
+    const host = await exporter({ open: true, formats: undefined });
+    expect(textsOf(host, '[role="menuitem"]')).toHaveLength(3);
+    Reflect.set(host, 'loading', true);
+    await rendered();
+    await rendered();
+    expect(host.open).toBe(false);
   });
 });
 

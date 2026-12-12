@@ -59,8 +59,8 @@ export class BxCharacterCount {
   // The field is the element named by `for`, or the field inside the slot.
   private findField(): Element | null {
     if (this.for) {
-      const root = this.host.getRootNode();
-      return root instanceof Document || root instanceof ShadowRoot ? root.getElementById(this.for) : null;
+      // The root of an element that is on a page is the document or a shadow root.
+      return this.host.isConnected ? (this.host.getRootNode() as Document | ShadowRoot).getElementById(this.for) : null;
     }
     const slotted = this.host.shadowRoot?.querySelector('slot')?.assignedElements({ flatten: true }) ?? [];
     for (const el of slotted) {
