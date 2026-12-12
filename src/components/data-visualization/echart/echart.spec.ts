@@ -11,6 +11,4 @@ describe('echart', () => {
   });
 });
 
-checkContract(import.meta.dirname, samples, {
-  settings: ['colorStart', 'height'],
-});
+checkContract(import.meta.dirname, samples);

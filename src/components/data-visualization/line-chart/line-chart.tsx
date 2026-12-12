@@ -14,6 +14,8 @@ import { BxLineChartBase } from '../../../shared/line-chart/line-chart-base';
  * @part figure - The figure that holds the legend, the plot, the summary, and the data table.
  * @part legend - The legend of 2 or more series.
  * @part plot - The focusable plot area.
+ * @part reference-line - A reference line.
+ * @part annotation - An annotation.
  * @part tooltip - The tooltip.
  * @part table - The data table disclosure.
  */

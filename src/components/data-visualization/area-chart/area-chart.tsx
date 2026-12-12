@@ -10,6 +10,8 @@ import { BxLineChartBase } from '../../../shared/line-chart/line-chart-base';
  * @fires bx-point-focus - When a date becomes the active reading, by pointer or keyboard. detail: { index, date, values }.
  * @part figure - The figure that holds the plot, the summary, and the data table.
  * @part plot - The focusable plot area.
+ * @part reference-line - A reference line.
+ * @part annotation - An annotation.
  * @part tooltip - The tooltip.
  * @part table - The data table disclosure.
  */

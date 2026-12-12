@@ -3,6 +3,7 @@ import { barBoxes, barsUnder, drawChart, noteBox, referenceLabelEnd } from '../.
 import { mount } from '../../../../spec-support/mount.ts';
 import './bar-chart.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
+import { checkReading } from '../../../../spec-support/chart-reading.ts';
 import { samples } from './bar-chart.samples.ts';
 
 describe('bar-chart', () => {
@@ -10,6 +11,8 @@ describe('bar-chart', () => {
     const host = await mount('<bx-bar-chart></bx-bar-chart>');
     expect(host.classList.contains('hydrated')).toBe(true);
   });
+
+  checkReading(samples);
 });
 
 // The last bar is the only one that rises above the line at 40.
@@ -39,9 +42,8 @@ describe('the labels of a bar chart', () => {
 
 checkContract(import.meta.dirname, samples, {
   parts: ['tooltip'],
-  settings: ['color', 'labels', 'size'],
-  classes: [
-    'bx-bar-chart__bar', 'bx-bar-chart__bar--active', 'bx-bar-chart__bar--s2', 'bx-bar-chart__bar--s3', 'bx-bar-chart__bar--s4',
+  settings: ['size'],
+  classes: ['bx-bar-chart__bar--active', 'bx-bar-chart__bar--s3',
     'bx-bar-chart__bar--s5', 'bx-bar-chart__bar--s6', 'bx-bar-chart__bar--s7', 'bx-bar-chart__bar--s8',
   ],
 });

@@ -29,7 +29,7 @@ export const samples: readonly Sample[] = [
   {
     name: 'With a gap in the data, small',
     tag: 'bx-line-chart',
-    settings: { label: 'Daily spend, October 2026', format: 'currency', size: 'sm', series: [{ key: 'storefront', label: 'Storefront' }, { key: 'booking', label: 'Booking', slot: 3 }], data: GAP, summary: 'Booking has no data from October 13 to 15.' },
+    settings: { label: 'Daily spend, October 2026', format: 'currency', size: 'sm', series: [{ key: 'storefront', label: 'Storefront' }, { key: 'booking', label: 'Booking', slot: 3 }], data: GAP, annotations: [{ date: day(10), series: 'booking', text: 'Booking was closed' }], summary: 'Booking has no data from October 13 to 15.' },
     html: '',
   },
 ];

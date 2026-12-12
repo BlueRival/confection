@@ -3,6 +3,7 @@ import { barBoxes, barsUnder, drawChart, noteBox, referenceLabelEnd } from '../.
 import { mount } from '../../../../spec-support/mount.ts';
 import './column-chart.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
+import { checkReading } from '../../../../spec-support/chart-reading.ts';
 import { samples } from './column-chart.samples.ts';
 
 describe('column-chart', () => {
@@ -10,6 +11,8 @@ describe('column-chart', () => {
     const host = await mount('<bx-column-chart></bx-column-chart>');
     expect(host.classList.contains('hydrated')).toBe(true);
   });
+
+  checkReading(samples);
 });
 
 // The last bar is the only one that rises above the line at 40.
@@ -31,9 +34,7 @@ describe('the labels of a column chart', () => {
 
 checkContract(import.meta.dirname, samples, {
   parts: ['tooltip'],
-  settings: ['color', 'size'],
-  classes: [
-    'bx-column-chart__bar', 'bx-column-chart__bar--active', 'bx-column-chart__bar--s2', 'bx-column-chart__bar--s3', 'bx-column-chart__bar--s4',
-    'bx-column-chart__bar--s5', 'bx-column-chart__bar--s6', 'bx-column-chart__bar--s7', 'bx-column-chart__bar--s8', 'bx-column-chart__value',
+  settings: ['size'],
+  classes: ['bx-column-chart__bar--active', 'bx-column-chart__bar--s3', 'bx-column-chart__bar--s4', 'bx-column-chart__bar--s6', 'bx-column-chart__bar--s7', 'bx-column-chart__bar--s8',
   ],
 });

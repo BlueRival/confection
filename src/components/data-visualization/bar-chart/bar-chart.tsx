@@ -10,6 +10,8 @@ import { BxBarChartBase } from '../../../shared/bar-chart/bar-chart-base';
  * @fires bx-point-focus - When a bar becomes the active reading, by pointer or keyboard. detail: { index, label, value }.
  * @part figure - The figure that holds the plot, the summary, and the data table.
  * @part plot - The focusable plot area.
+ * @part reference-line - A reference line.
+ * @part annotation - An annotation.
  * @part tooltip - The tooltip.
  * @part table - The data table disclosure.
  */

@@ -3,6 +3,7 @@ import { drawChart } from '../../../../spec-support/chart-drawing.ts';
 import { mount } from '../../../../spec-support/mount.ts';
 import './radar-chart.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
+import { checkReading } from '../../../../spec-support/chart-reading.ts';
 import { samples } from './radar-chart.samples.ts';
 
 describe('radar-chart', () => {
@@ -10,6 +11,8 @@ describe('radar-chart', () => {
     const host = await mount('<bx-radar-chart></bx-radar-chart>');
     expect(host.classList.contains('hydrated')).toBe(true);
   });
+
+  checkReading(samples);
 });
 
 describe('the ring values of a radar chart', () => {
@@ -26,10 +29,9 @@ describe('the ring values of a radar chart', () => {
 
 checkContract(import.meta.dirname, samples, {
   parts: ['tooltip'],
-  settings: ['format', 'max', 'size'],
-  classes: [
-    'bx-radar-chart__area', 'bx-radar-chart__area--s2', 'bx-radar-chart__dot', 'bx-radar-chart__dot--s2', 'bx-radar-chart__key--s1',
-    'bx-radar-chart__key--s2', 'bx-radar-chart__note', 'bx-radar-chart__ring', 'bx-radar-chart__ring-dot', 'bx-radar-chart__spoke',
-    'bx-radar-chart__spoke--active', 'bx-radar-chart__tick', 'bx-radar-chart__tooltip-row',
+  settings: ['format', 'size'],
+  classes: ['bx-radar-chart__key--s1',
+    'bx-radar-chart__key--s2', 'bx-radar-chart__note',
+    'bx-radar-chart__spoke--active', 'bx-radar-chart__tooltip-row',
   ],
 });

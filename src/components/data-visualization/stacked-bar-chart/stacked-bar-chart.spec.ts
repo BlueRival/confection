@@ -6,12 +6,15 @@ import { labelsOffTheirFill, seriesWithoutLabelColor } from '../../../../spec-su
 import { samples } from './stacked-bar-chart.samples.ts';
 import './stacked-bar-chart.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
+import { checkReading } from '../../../../spec-support/chart-reading.ts';
 
 describe('stacked-bar-chart', () => {
   it('renders bx-stacked-bar-chart with its defaults', async () => {
     const host = await mount('<bx-stacked-bar-chart></bx-stacked-bar-chart>');
     expect(host.classList.contains('hydrated')).toBe(true);
   });
+
+  checkReading(samples);
 });
 
 // A label inside a fill is small text. The palette has a label color for each series color, which reaches 4.5:1 on it.
@@ -35,13 +38,9 @@ checkContract(import.meta.dirname, samples, {
     'bx-stacked-bar-chart__key', 'bx-stacked-bar-chart__key--s2', 'bx-stacked-bar-chart__key--s3', 'bx-stacked-bar-chart__key--s4',
     'bx-stacked-bar-chart__key--s5', 'bx-stacked-bar-chart__key--s6', 'bx-stacked-bar-chart__key--s7', 'bx-stacked-bar-chart__key--s8',
     'bx-stacked-bar-chart__key--severity-critical', 'bx-stacked-bar-chart__key--severity-high', 'bx-stacked-bar-chart__key--severity-low',
-    'bx-stacked-bar-chart__key--severity-medium', 'bx-stacked-bar-chart__segment', 'bx-stacked-bar-chart__segment--active',
-    'bx-stacked-bar-chart__segment--s2', 'bx-stacked-bar-chart__segment--s3', 'bx-stacked-bar-chart__segment--s4',
-    'bx-stacked-bar-chart__segment--s5', 'bx-stacked-bar-chart__segment--s6', 'bx-stacked-bar-chart__segment--s7',
+    'bx-stacked-bar-chart__key--severity-medium', 'bx-stacked-bar-chart__segment--active', 'bx-stacked-bar-chart__segment--s6', 'bx-stacked-bar-chart__segment--s7',
     'bx-stacked-bar-chart__segment--s8', 'bx-stacked-bar-chart__segment--severity-critical', 'bx-stacked-bar-chart__segment--severity-high',
-    'bx-stacked-bar-chart__segment--severity-low', 'bx-stacked-bar-chart__segment--severity-medium', 'bx-stacked-bar-chart__segment-label',
-    'bx-stacked-bar-chart__segment-label--s1', 'bx-stacked-bar-chart__segment-label--s2', 'bx-stacked-bar-chart__segment-label--s3',
-    'bx-stacked-bar-chart__segment-label--s4', 'bx-stacked-bar-chart__segment-label--s5', 'bx-stacked-bar-chart__segment-label--s6',
+    'bx-stacked-bar-chart__segment--severity-low', 'bx-stacked-bar-chart__segment--severity-medium', 'bx-stacked-bar-chart__segment-label--s3', 'bx-stacked-bar-chart__segment-label--s5', 'bx-stacked-bar-chart__segment-label--s6',
     'bx-stacked-bar-chart__segment-label--s7', 'bx-stacked-bar-chart__segment-label--s8', 'bx-stacked-bar-chart__segment-label--severity-critical',
     'bx-stacked-bar-chart__segment-label--severity-high', 'bx-stacked-bar-chart__segment-label--severity-low',
     'bx-stacked-bar-chart__segment-label--severity-medium', 'bx-stacked-bar-chart__tip', 'bx-stacked-bar-chart__tip-row',

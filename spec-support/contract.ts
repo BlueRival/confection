@@ -7,7 +7,8 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { z } from 'zod';
-import { mount, rendered } from './mount.ts';
+import { rendered } from './mount.ts';
+import { mountSample } from './mount-sample.ts';
 import type { Sample } from './sample.ts';
 import { undefinedProperties } from './sheets.ts';
 import { SPEC_ROOT } from './spec-root.ts';
@@ -66,21 +67,6 @@ function shown(host: HTMLElement, without = ''): Shown {
   const slots = new Set(shadow === null ? [] : [...shadow.querySelectorAll('slot')].map((slot) => slot.getAttribute('name') ?? ''));
   const attributes = [...host.attributes].filter((one) => one.name !== without).map((one) => `${one.name}=${one.value}`);
   return { parts: namesIn(host, roots, 'part'), slots, classes: new Set([...host.classList, ...namesIn(host, roots, 'class')]), text: `${attributes.join(' ')}|${shadow?.innerHTML ?? ''}|${host.innerHTML}` };
-}
-
-// Puts the sample on the page with its settings, and with the settings of the components inside it, and waits until it has rendered them.
-async function mountSample(sample: Sample): Promise<HTMLElement> {
-  const html = sample.tag === undefined ? `<div>${sample.html}</div>` : `<${sample.tag}>${sample.html}</${sample.tag}>`;
-  const host = await mount(html, (holder) => {
-    const top = holder.firstElementChild;
-    for (const [name, value] of Object.entries(sample.settings ?? {})) if (top !== null) Reflect.set(top, name, value);
-    for (const [inner, settings] of Object.entries(sample.inner ?? {})) {
-      const component = holder.querySelector(`[data-inner="${inner}"]`);
-      for (const [name, value] of Object.entries(settings)) if (component !== null) Reflect.set(component, name, value);
-    }
-  });
-  await rendered();
-  return host;
 }
 
 /** The values a setting can be changed to that are not its value now: each value it lists, the other of a yes or no, or a changed number or text. */
@@ -156,6 +142,9 @@ function allShown(seen: Seen): Shown[] {
 
 const declaredOnly = (names: readonly string[] | undefined, declared: readonly string[]): string[] => (names ?? []).filter((name) => declared.includes(name)).sort();
 
+// What a missing value looks like once it is written into the page.
+const BROKEN = /.{0,30}(?:\bNaN\b|\bundefined\b|\[object Object\]|\bInfinity\b|\bInvalid Date\b).{0,10}/g;
+
 // The parts and the slots that the samples of one component do not show although it declares them, and the parts they show that it does not declare.
 // The docs list a part they find in the render even when no @part line declares it, with an empty description, so only a described name is declared.
 function checkNames(component: Component, seen: readonly Shown[], exceptions: Exceptions): void {
@@ -165,8 +154,9 @@ function checkNames(component: Component, seen: readonly Shown[], exceptions: Ex
   expect({
     partsNotShown: missing(parts, shownParts),
     partsNotDeclared: missing(shownParts, new Set(parts)),
+    brokenValues: [...new Set(seen.flatMap((one) => one.text.match(BROKEN) ?? []))],
     slotsNotShown: missing(slots, union(seen.map((one) => one.slots))),
-  }).toEqual({ partsNotShown: declaredOnly(exceptions.parts, parts), partsNotDeclared: [], slotsNotShown: declaredOnly(exceptions.slots, slots) });
+  }).toEqual({ partsNotShown: declaredOnly(exceptions.parts, parts), partsNotDeclared: [], brokenValues: [], slotsNotShown: declaredOnly(exceptions.slots, slots) });
 }
 
 // The settings with a value that changes nothing in the first sample of the component.
