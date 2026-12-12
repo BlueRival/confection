@@ -8,9 +8,12 @@ import { DESCRIPTION_FILE, SOURCE_ITEMS_FILE, sourceItemsSchema } from './bounda
 import { stencilDocsSchema } from './boundaries/stencil-docs.ts';
 import { namedOutputs } from './builders/angular/outputs.ts';
 import { describeLibrary } from './builders/describe/describe-library.ts';
+import { declarationsIn } from './builders/describe/nested-types.ts';
+import type { Declarations } from './builders/describe/nested-types.ts';
 import { htmlElementTypes } from './builders/react/element-types.ts';
 import { elementInterface, globalElementInterfaces } from './builders/register/element-interface.ts';
 import { DEFINE_ALL_TYPES, defineAllModule, defineNames } from './builders/register/define-all.ts';
+import { listFiles } from './pipeline/sorted-files.ts';
 
 // The wrappers of the frameworks read the types of the settings of every tag from the entry of the library.
 const TAG_TYPES = "export type * from '../types/components';\n";
@@ -60,11 +63,18 @@ async function writeEmail(root: string): Promise<void> {
   fs.copyFileSync(path.join(root, '.build', 'email', 'index.d.ts'), path.join(email, 'index.d.ts'));
 }
 
+const TYPES_END = '.d.ts';
+
+// The exported types of the types files of the library, by the place of each file.
+function readDeclarations(folder: string): Declarations {
+  return new Map(listFiles(folder, (file) => file.endsWith(TYPES_END)).map((file) => [path.relative(folder, file).slice(0, -TYPES_END.length), declarationsIn(fs.readFileSync(file, 'utf8'))]));
+}
+
 // The description of the library: the items that the step before the build wrote, with the components that the Stencil build lists.
 function writeDescription(root: string): void {
   const items = sourceItemsSchema.parse(JSON.parse(fs.readFileSync(path.join(root, '.build', SOURCE_ITEMS_FILE), 'utf8')));
   const docs = stencilDocsSchema.parse(JSON.parse(fs.readFileSync(path.join(root, 'dist', 'docs.json'), 'utf8')));
-  fs.writeFileSync(path.join(root, 'dist', DESCRIPTION_FILE), `${JSON.stringify(describeLibrary(items, docs), null, 2)}\n`);
+  fs.writeFileSync(path.join(root, 'dist', DESCRIPTION_FILE), `${JSON.stringify(describeLibrary(items, docs, readDeclarations(path.join(root, 'dist', 'types'))), null, 2)}\n`);
 }
 
 /** Finishes the library that the Stencil build wrote under the root. */

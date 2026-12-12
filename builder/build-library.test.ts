@@ -176,6 +176,7 @@ describe('the items that the step before the build hands on', () => {
     expect(scale.length).toBe(9);
     expect(itemOf('source', 'heatmap')?.classes.variants).toEqual(expect.arrayContaining(scale));
     expect(itemsOf('lean').baseClasses.blocks).toEqual(['lnx-whole']);
+    expect(itemsOf('lean').icons).toEqual(expect.arrayContaining(['menu', 'search']));
   });
 
   it('carry the words of the config in their id and in the settings of their samples', () => {

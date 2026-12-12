@@ -156,7 +156,7 @@ export async function buildLibrary(root: string, config: Config): Promise<readon
   const icons = iconSheet(config.prefix, Object.entries(ICON_PATHS), readIconStyle(outputs.light));
   writeAll(at.generated, new Map([['tokens.css', css], ['elements.css', elements], ['custom-media.css', outputs.customMedia], ['tokens.mjs', outputs.mjs], ['tokens.d.mts', outputs.dts], ['values.ts', valuesModule(values)], ['palette-shadow.css', palette.shadowCss], [INFO_SCALE_SHEET, infoScale], [ICON_SHEET, icons], ['palette.ts', paletteModule(palette.offered)], ['email-templates.ts', emailTemplatesModule(emails)]]));
   const written = new Map([[INFO_SCALE_ITEM, infoScale]]);
-  const described: SourceItems = { prefix: config.prefix, baseClasses: classesOf([inNames(sheets.base)], config.prefix), items: await readSourceItems(at.components, { prefix: config.prefix, rename: inNames, renamePath: (relative) => renameTermPath(relative, config.terms), isLeftOut, written }) };
+  const described: SourceItems = { prefix: config.prefix, baseClasses: classesOf([inNames(sheets.base)], config.prefix), icons: Object.keys(ICON_PATHS), items: await readSourceItems(at.components, { prefix: config.prefix, rename: inNames, renamePath: (relative) => renameTermPath(relative, config.terms), isLeftOut, written }) };
   writeAll(at.work, new Map([[SOURCE_ITEMS_FILE, JSON.stringify(described)], ['email/index.d.ts', emailModuleTypes(emails)], [SOURCE_MAPS, sourceMapsTsconfig(config.sourceMaps)], [MINIFY, `${JSON.stringify({ minify: config.minify })}\n`]]));
   writeFonts(fontFamiliesOf(tokens.data), path.join(STOCK_FOLDER, 'fonts'), path.join(at.work, FONTS_FOLDER));
   prepareSource(at, names, values.brand, config.obfuscate);

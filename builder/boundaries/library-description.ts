@@ -63,8 +63,8 @@ const itemFields = { id: textSchema, title: textSchema, category: textSchema, cl
 export const itemSchema = z.object({ ...itemFields, description: textSchema, components: z.array(componentSchema).readonly() }).strict().readonly();
 export type Item = z.infer<typeof itemSchema>;
 
-/** What is true of the whole library. The base classes are those of the base styles, which belong to no item. */
-const libraryFields = { prefix: textSchema, baseClasses: classesSchema };
+/** What is true of the whole library. The base classes are those of the base styles, which belong to no item. The icons are the names that a setting of the type IconName takes. */
+const libraryFields = { prefix: textSchema, baseClasses: classesSchema, icons: z.array(textSchema).min(1).readonly() };
 
 export const libraryDescriptionSchema = z.object({ ...libraryFields, items: z.array(itemSchema).min(1).readonly() }).strict().readonly();
 export type LibraryDescription = z.infer<typeof libraryDescriptionSchema>;
