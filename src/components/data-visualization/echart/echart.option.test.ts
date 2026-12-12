@@ -37,6 +37,25 @@ describe('the option that is drawn', () => {
 
 });
 
+describe('an option for several widths', () => {
+  it('has its base drawn in full, and each media option only in the parts it changes, all without color settings', () => {
+    const built = buildOption({
+      baseOption: { legend: { data: ['a'] }, series: [{ type: 'line', color: 'red' }] },
+      media: [{ query: { maxWidth: 400 }, option: { legend: { show: false }, visualMap: { min: 0 } } }],
+    }, ctx());
+    expect(built.removedColors).toBe(true);
+    expect(built.option.baseOption).toMatchObject({ animation: true, legend: { data: ['a'], itemHeight: T.thick }, series: [{ type: 'line' }] });
+    expect(built.option.media).toEqual([{ query: { maxWidth: 400 }, option: { legend: { show: false }, visualMap: [{ min: 0, inRange: { color: T.sequential } }] } }]);
+    expect(built.room).toBeGreaterThan(0);
+  });
+
+  it('gives each of several legends the key of a line, and a legend beside bars the usual key', () => {
+    const legends = (type: string): unknown => buildOption({ legend: [{ left: 0 }, { right: 0, itemHeight: 9 }], series: [{ type }] }, ctx()).option.legend;
+    expect(legends('line')).toEqual([{ left: 0, itemHeight: T.thick }, { right: 0, itemHeight: 9 }]);
+    expect(legends('bar')).toEqual([{ left: 0 }, { right: 0, itemHeight: 9 }]);
+  });
+});
+
 describe('the room for the legend and the zoom slider', () => {
   const names = Array.from({ length: 12 }, (_, i) => `Series number ${i}`);
 
