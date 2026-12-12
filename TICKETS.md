@@ -76,7 +76,7 @@ each spec file.
 | --- | --- |
 | base | [tickets/base/base.md](tickets/base/base.md) |
 
-## Components and layouts (327)
+## Components and layouts (328)
 
 | Element | Ticket |
 | --- | --- |
@@ -269,6 +269,7 @@ each spec file.
 | inputs/character-count | [tickets/components/inputs/character-count.md](tickets/components/inputs/character-count.md) |
 | inputs/checkbox | [tickets/components/inputs/checkbox.md](tickets/components/inputs/checkbox.md) |
 | inputs/checkbox-group | [tickets/components/inputs/checkbox-group.md](tickets/components/inputs/checkbox-group.md) |
+| inputs/clock-face | [tickets/components/inputs/clock-face.md](tickets/components/inputs/clock-face.md) |
 | inputs/combobox | [tickets/components/inputs/combobox.md](tickets/components/inputs/combobox.md) |
 | inputs/date-input | [tickets/components/inputs/date-input.md](tickets/components/inputs/date-input.md) |
 | inputs/date-picker | [tickets/components/inputs/date-picker.md](tickets/components/inputs/date-picker.md) |

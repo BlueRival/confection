@@ -10,7 +10,7 @@ than 5 percent, in either direction, has a theory of its cause. A theory is an i
 | Batch A | 1 | one-time-code-input | 10 | 2026-12-12 14:05 | 2026-12-12 14:12 | 6.7 | -33% | The first design and its tests took about 3 minutes, as fast as past tickets. The rest went to writing the script that shows an element in Chromium, which later items reuse, and to two faults only the browser showed: 8 boxes were wider than a small phone, and the field was still invalid when it said the code was complete. |
 | Batch A | 2 | date-time-picker | 15 | 2026-12-12 14:12 | 2026-12-12 14:21 | 9.2 | -38% | Interrupted: the time includes the design review the user asked for in between and a pause of the session. Extra work inside it: the time rules moved to shared code, and a form reset that left unreadable text was fixed in three existing pickers. |
 | Batch A | 3 | time-range-picker | 9 | 2026-12-12 14:21 | 2026-12-12 14:25 | 4.0 | -55% | The shared base for a pair of pickers was built in item 2, so this item was one small class, its tests, and its guidance. |
-| Batch A | 4 | clock-face | 15 | | | | | |
+| Batch A | 4 | clock-face | 15 | 2026-12-12 14:25 | 2026-12-12 14:37 | 11.6 | -23% | Half of the estimate was for dial layout and keyboard use, which worked on the first run. The calendar and the segmented control gave the pattern and the a.m./p.m. part ready made. |
 | Batch A | A | batch check: full run, contact sheet, review | 8 | | | | | |
 | Batch B | 27 | primary-navigation: dropdown panels | 13 | | | | | |
 | Batch B | 12 | primary-navigation: overflow menu | 13 | | | | | |

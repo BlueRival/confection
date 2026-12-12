@@ -20,6 +20,7 @@ import { IconName } from "./shared/icon/icon-paths";
 import { CalendarSelectDetail, DateDisabled } from "./components/inputs/calendar/calendar.types";
 import { CollectionCard, SortOption } from "./components/data-display/card-collection/card-collection.types";
 import { CheckboxGroupOption } from "./components/inputs/checkbox-group/checkbox-group.types";
+import { ClockFaceSelectDetail, MinuteStep } from "./components/inputs/clock-face/clock-face.types";
 import { ColumnAnnotation } from "./components/data-visualization/column-chart/column-chart.types";
 import { ChooserColumn } from "./components/data-display/column-chooser/column-chooser.types";
 import { BarLineSeries } from "./shared/combo-chart/combo-chart.types";
@@ -99,6 +100,7 @@ export { IconName } from "./shared/icon/icon-paths";
 export { CalendarSelectDetail, DateDisabled } from "./components/inputs/calendar/calendar.types";
 export { CollectionCard, SortOption } from "./components/data-display/card-collection/card-collection.types";
 export { CheckboxGroupOption } from "./components/inputs/checkbox-group/checkbox-group.types";
+export { ClockFaceSelectDetail, MinuteStep } from "./components/inputs/clock-face/clock-face.types";
 export { ColumnAnnotation } from "./components/data-visualization/column-chart/column-chart.types";
 export { ChooserColumn } from "./components/data-display/column-chooser/column-chooser.types";
 export { BarLineSeries } from "./shared/combo-chart/combo-chart.types";
@@ -1898,6 +1900,45 @@ export namespace Components {
           * @default 'Value'
          */
         "valueLabel": string;
+    }
+    /**
+     * A clock for choosing a time of day. The person chooses the hour on the dial, then the minute. The numbers are a
+     * `role="listbox"` with one tab stop, and the arrow keys move around the dial.
+     * `value` holds the time as hh:mm in 24 hours, such as `14:30`. It stays empty until both the hour and the minute are
+     * chosen.
+     * @fires bx-select - When the user chooses a time. `detail.value` is the time as hh:mm in 24 hours.
+     */
+    interface BxClockFace {
+        /**
+          * The accessible name of the clock.
+          * @default 'Time'
+         */
+        "label": string;
+        /**
+          * The latest time that can be chosen, as hh:mm in 24 hours.
+          * @default '23:59'
+         */
+        "max": string;
+        /**
+          * The earliest time that can be chosen, as hh:mm in 24 hours.
+          * @default '00:00'
+         */
+        "min": string;
+        /**
+          * Draws the clock without its own border and padding, for use inside a popup.
+          * @default false
+         */
+        "plain": boolean;
+        /**
+          * The minutes between two numbers of the minute dial: 5, 10, 15, or 30.
+          * @default 5
+         */
+        "step": MinuteStep;
+        /**
+          * The chosen time, as hh:mm in 24 hours. Empty when no time is chosen.
+          * @default ''
+         */
+        "value": string;
     }
     /**
      * A code block shows code or a command as text that scrolls inside itself, with a header that names the file and the
@@ -11000,6 +11041,10 @@ export interface BxChoroplethMapCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLBxChoroplethMapElement;
 }
+export interface BxClockFaceCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLBxClockFaceElement;
+}
 export interface BxColumnChartCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLBxColumnChartElement;
@@ -11945,6 +11990,30 @@ declare global {
     var HTMLBxChoroplethMapElement: {
         prototype: HTMLBxChoroplethMapElement;
         new (): HTMLBxChoroplethMapElement;
+    };
+    interface HTMLBxClockFaceElementEventMap {
+        "bx-select": ClockFaceSelectDetail;
+    }
+    /**
+     * A clock for choosing a time of day. The person chooses the hour on the dial, then the minute. The numbers are a
+     * `role="listbox"` with one tab stop, and the arrow keys move around the dial.
+     * `value` holds the time as hh:mm in 24 hours, such as `14:30`. It stays empty until both the hour and the minute are
+     * chosen.
+     * @fires bx-select - When the user chooses a time. `detail.value` is the time as hh:mm in 24 hours.
+     */
+    interface HTMLBxClockFaceElement extends Components.BxClockFace, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLBxClockFaceElementEventMap>(type: K, listener: (this: HTMLBxClockFaceElement, ev: BxClockFaceCustomEvent<HTMLBxClockFaceElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLBxClockFaceElementEventMap>(type: K, listener: (this: HTMLBxClockFaceElement, ev: BxClockFaceCustomEvent<HTMLBxClockFaceElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLBxClockFaceElement: {
+        prototype: HTMLBxClockFaceElement;
+        new (): HTMLBxClockFaceElement;
     };
     /**
      * A code block shows code or a command as text that scrolls inside itself, with a header that names the file and the
@@ -15165,6 +15234,7 @@ declare global {
         "bx-checkbox": HTMLBxCheckboxElement;
         "bx-checkbox-group": HTMLBxCheckboxGroupElement;
         "bx-choropleth-map": HTMLBxChoroplethMapElement;
+        "bx-clock-face": HTMLBxClockFaceElement;
         "bx-code-block": HTMLBxCodeBlockElement;
         "bx-column-chart": HTMLBxColumnChartElement;
         "bx-column-chooser": HTMLBxColumnChooserElement;
@@ -17128,6 +17198,49 @@ declare namespace LocalJSX {
           * @default 'Value'
          */
         "valueLabel"?: string;
+    }
+    /**
+     * A clock for choosing a time of day. The person chooses the hour on the dial, then the minute. The numbers are a
+     * `role="listbox"` with one tab stop, and the arrow keys move around the dial.
+     * `value` holds the time as hh:mm in 24 hours, such as `14:30`. It stays empty until both the hour and the minute are
+     * chosen.
+     * @fires bx-select - When the user chooses a time. `detail.value` is the time as hh:mm in 24 hours.
+     */
+    interface BxClockFace {
+        /**
+          * The accessible name of the clock.
+          * @default 'Time'
+         */
+        "label"?: string;
+        /**
+          * The latest time that can be chosen, as hh:mm in 24 hours.
+          * @default '23:59'
+         */
+        "max"?: string;
+        /**
+          * The earliest time that can be chosen, as hh:mm in 24 hours.
+          * @default '00:00'
+         */
+        "min"?: string;
+        /**
+          * When the user chooses a time. `detail.value` is the time as hh:mm in 24 hours.
+         */
+        "onBx-select"?: (event: BxClockFaceCustomEvent<ClockFaceSelectDetail>) => void;
+        /**
+          * Draws the clock without its own border and padding, for use inside a popup.
+          * @default false
+         */
+        "plain"?: boolean;
+        /**
+          * The minutes between two numbers of the minute dial: 5, 10, 15, or 30.
+          * @default 5
+         */
+        "step"?: MinuteStep;
+        /**
+          * The chosen time, as hh:mm in 24 hours. Empty when no time is chosen.
+          * @default ''
+         */
+        "value"?: string;
     }
     /**
      * A code block shows code or a command as text that scrolls inside itself, with a header that names the file and the
@@ -26705,6 +26818,14 @@ declare namespace LocalJSX {
         "hideTable": boolean;
         "valueLabel": string;
     }
+    interface BxClockFaceAttributes {
+        "value": string;
+        "label": string;
+        "min": string;
+        "max": string;
+        "step": MinuteStep;
+        "plain": boolean;
+    }
     interface BxCodeBlockAttributes {
         "fileName": string;
         "language": string;
@@ -28429,6 +28550,7 @@ declare namespace LocalJSX {
         "bx-checkbox": Omit<BxCheckbox, keyof BxCheckboxAttributes> & { [K in keyof BxCheckbox & keyof BxCheckboxAttributes]?: BxCheckbox[K] } & { [K in keyof BxCheckbox & keyof BxCheckboxAttributes as `attr:${K}`]?: BxCheckboxAttributes[K] } & { [K in keyof BxCheckbox & keyof BxCheckboxAttributes as `prop:${K}`]?: BxCheckbox[K] };
         "bx-checkbox-group": Omit<BxCheckboxGroup, keyof BxCheckboxGroupAttributes> & { [K in keyof BxCheckboxGroup & keyof BxCheckboxGroupAttributes]?: BxCheckboxGroup[K] } & { [K in keyof BxCheckboxGroup & keyof BxCheckboxGroupAttributes as `attr:${K}`]?: BxCheckboxGroupAttributes[K] } & { [K in keyof BxCheckboxGroup & keyof BxCheckboxGroupAttributes as `prop:${K}`]?: BxCheckboxGroup[K] };
         "bx-choropleth-map": Omit<BxChoroplethMap, keyof BxChoroplethMapAttributes> & { [K in keyof BxChoroplethMap & keyof BxChoroplethMapAttributes]?: BxChoroplethMap[K] } & { [K in keyof BxChoroplethMap & keyof BxChoroplethMapAttributes as `attr:${K}`]?: BxChoroplethMapAttributes[K] } & { [K in keyof BxChoroplethMap & keyof BxChoroplethMapAttributes as `prop:${K}`]?: BxChoroplethMap[K] };
+        "bx-clock-face": Omit<BxClockFace, keyof BxClockFaceAttributes> & { [K in keyof BxClockFace & keyof BxClockFaceAttributes]?: BxClockFace[K] } & { [K in keyof BxClockFace & keyof BxClockFaceAttributes as `attr:${K}`]?: BxClockFaceAttributes[K] } & { [K in keyof BxClockFace & keyof BxClockFaceAttributes as `prop:${K}`]?: BxClockFace[K] };
         "bx-code-block": Omit<BxCodeBlock, keyof BxCodeBlockAttributes> & { [K in keyof BxCodeBlock & keyof BxCodeBlockAttributes]?: BxCodeBlock[K] } & { [K in keyof BxCodeBlock & keyof BxCodeBlockAttributes as `attr:${K}`]?: BxCodeBlockAttributes[K] } & { [K in keyof BxCodeBlock & keyof BxCodeBlockAttributes as `prop:${K}`]?: BxCodeBlock[K] };
         "bx-column-chart": Omit<BxColumnChart, keyof BxColumnChartAttributes> & { [K in keyof BxColumnChart & keyof BxColumnChartAttributes]?: BxColumnChart[K] } & { [K in keyof BxColumnChart & keyof BxColumnChartAttributes as `attr:${K}`]?: BxColumnChartAttributes[K] } & { [K in keyof BxColumnChart & keyof BxColumnChartAttributes as `prop:${K}`]?: BxColumnChart[K] };
         "bx-column-chooser": Omit<BxColumnChooser, keyof BxColumnChooserAttributes> & { [K in keyof BxColumnChooser & keyof BxColumnChooserAttributes]?: BxColumnChooser[K] } & { [K in keyof BxColumnChooser & keyof BxColumnChooserAttributes as `attr:${K}`]?: BxColumnChooserAttributes[K] } & { [K in keyof BxColumnChooser & keyof BxColumnChooserAttributes as `prop:${K}`]?: BxColumnChooser[K] };
@@ -28894,6 +29016,14 @@ declare module "@stencil/core" {
              * @fires bx-point-focus - When a state becomes the active reading, by pointer or keyboard. detail: { index, state, value }.
              */
             "bx-choropleth-map": LocalJSX.IntrinsicElements["bx-choropleth-map"] & JSXBase.HTMLAttributes<HTMLBxChoroplethMapElement>;
+            /**
+             * A clock for choosing a time of day. The person chooses the hour on the dial, then the minute. The numbers are a
+             * `role="listbox"` with one tab stop, and the arrow keys move around the dial.
+             * `value` holds the time as hh:mm in 24 hours, such as `14:30`. It stays empty until both the hour and the minute are
+             * chosen.
+             * @fires bx-select - When the user chooses a time. `detail.value` is the time as hh:mm in 24 hours.
+             */
+            "bx-clock-face": LocalJSX.IntrinsicElements["bx-clock-face"] & JSXBase.HTMLAttributes<HTMLBxClockFaceElement>;
             /**
              * A code block shows code or a command as text that scrolls inside itself, with a header that names the file and the
              * language and a button that copies the code. The code is the text between the tags. The file name, the language (the
