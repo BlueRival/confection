@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { mount, rendered } from '../../../../spec-support/mount.ts';
 import './button-group.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
@@ -19,9 +19,12 @@ async function toolbar(settings: Record<string, unknown> = {}, html = THREE): Pr
 // Presses a key on a button of the group. The DOM of the specs does not send an event of a slotted button through the slot, as a browser does, so the
 // path of the event is given the button in front of it.
 async function press(button: HTMLElement, key: string): Promise<KeyboardEvent> {
-  const event = new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true, composed: true });
-  const through = event.composedPath.bind(event);
-  Object.defineProperty(event, 'composedPath', { value: () => [button, ...through()] });
+  return through(button, new KeyboardEvent('keydown', { key, bubbles: true, cancelable: true, composed: true }));
+}
+
+async function through<Sent extends Event>(button: HTMLElement, event: Sent): Promise<Sent> {
+  const path = event.composedPath.bind(event);
+  Object.defineProperty(event, 'composedPath', { value: () => [button, ...path()] });
   const slot = inside(button.parentElement!, 'slot');
   return send(slot, event);
 }
@@ -78,6 +81,54 @@ describe('button-group', () => {
     await rendered();
     await rendered();
     expect(stops(buttons)).toEqual(['0', '-1', '-1', '-1']);
+  });
+  it('moves the Tab stop to a button that takes the focus, and ignores focus when it is not a toolbar', async () => {
+    const { buttons } = await toolbar();
+    await through(buttons[2]!, new FocusEvent('focusin', { bubbles: true, composed: true }));
+    expect(stops(buttons)).toEqual(['-1', '-1', '0', '-1']);
+    const plain = await toolbar({ toolbar: false });
+    await through(plain.buttons[2]!, new FocusEvent('focusin', { bubbles: true, composed: true }));
+    expect(stops(plain.buttons)).toEqual([null, null, null, null]);
+  });
+
+  it('swaps the left and right arrows on a right-to-left page', async () => {
+    const { host, buttons } = await toolbar({}, '<button id="a">One</button><button id="c">Three</button>');
+    host.style.direction = 'rtl';
+    await press(buttons[0]!, 'ArrowLeft');
+    expect(document.activeElement).toBe(buttons[1]);
+    const right = await press(buttons[1]!, 'ArrowRight');
+    expect([right.defaultPrevented, document.activeElement]).toEqual([true, buttons[0]]);
+  });
+
+  it('skips a hidden button, keeps one that only has aria-disabled, and moves the stop off a button that becomes disabled', async () => {
+    const { buttons } = await toolbar({}, '<button id="a">One</button><button id="b" hidden>Two</button><button id="c" aria-disabled="true">Three</button>');
+    await press(buttons[0]!, 'ArrowRight');
+    expect(document.activeElement).toBe(buttons[2]);
+    buttons[2]!.setAttribute('disabled', '');
+    await rendered();
+    await rendered();
+    await press(buttons[0]!, 'ArrowRight');
+    expect(document.activeElement).toBe(buttons[0]);
+    expect(stops(buttons)).toEqual(['0', '-1', '-1']);
+  });
+
+  it('stacks its buttons when they do not fit, and then the up and down keys move', async () => {
+    const wide = vi.spyOn(Element.prototype, 'scrollWidth', 'get').mockReturnValue(1500);
+    try {
+      const { host, buttons } = await toolbar({}, '<button id="a">One</button><button id="c">Three</button>');
+      const group = inside(host, '[part="group"]');
+      expect([group.classList.contains('bx-button-group--stacked'), group.getAttribute('aria-orientation')]).toEqual([true, 'vertical']);
+      await press(buttons[0]!, 'ArrowDown');
+      expect(document.activeElement).toBe(buttons[1]);
+    } finally {
+      wide.mockRestore();
+    }
+  });
+
+  it('does nothing and does not fail when no button is enabled', async () => {
+    const { buttons } = await toolbar({}, '<button disabled>One</button><button disabled>Two</button>');
+    const event = await press(buttons[0]!, 'Home');
+    expect([event.defaultPrevented, stops(buttons)]).toEqual([true, ['-1', '-1']]);
   });
 });
 

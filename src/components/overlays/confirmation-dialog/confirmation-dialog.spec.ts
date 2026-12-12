@@ -1,6 +1,7 @@
 import { describe, expect, it, vi } from 'vitest';
 import { mount, rendered } from '../../../../spec-support/mount.ts';
 import './confirmation-dialog.tsx';
+import { confirmDialog } from '../../../shared/confirmation-dialog/confirmation-dialog.helpers.ts';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { click, enter, heard, inside, press, textsOf } from '../../../../spec-support/user.ts';
@@ -92,6 +93,23 @@ describe('confirmation-dialog', () => {
     expect([Reflect.get(part(host, 'confirm-button'), 'variant'), host.shadowRoot?.querySelector('.bx-confirmation-dialog__icon') === null]).toEqual(['warning', false]);
     const plain = await asking();
     expect([Reflect.get(part(plain.host, 'confirm-button'), 'variant'), plain.host.shadowRoot?.querySelector('.bx-confirmation-dialog__icon') === null]).toEqual(['primary', true]);
+  });
+});
+
+describe('confirmDialog', () => {
+  it('opens a dialog with the given words, answers yes or no, and leaves nothing on the page', async () => {
+    for (const [button, answer] of [['confirm-button', true], ['cancel-button', false]] as const) {
+      const words = { heading: 'Delete project', message: 'This cannot be undone.', confirmLabel: 'Delete', cancelLabel: 'Keep' };
+      const answered = confirmDialog(words);
+      const dialog = document.body.querySelector<ConfirmHost>('bx-confirmation-dialog');
+      if (!dialog) throw new Error('no dialog on the page');
+      await vi.waitFor(() => expect(inside(inside(dialog, 'bx-modal-dialog'), 'dialog').hasAttribute('open')).toBe(true));
+      expect([...textsOf(dialog, '[part="confirm-button"]'), ...textsOf(dialog, '[part="cancel-button"]')]).toEqual(['Delete', 'Keep']);
+      expect([Reflect.get(dialog, 'heading'), Reflect.get(dialog, 'message')]).toEqual([words.heading, words.message]);
+      await click(part(dialog, button));
+      expect(await answered).toBe(answer);
+      expect(document.body.querySelector('bx-confirmation-dialog')).toBeNull();
+    }
   });
 });
 
