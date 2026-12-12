@@ -26,10 +26,18 @@ export abstract class BxFormControl extends BxField {
     this.value = this.defaultValue;
   }
 
-
   formStateRestoreCallback(state: string | null): void {
     this.value = state ?? '';
   }
+
+  // Enter submits the form, as it does in a native single-line input. A native input inside a shadow root does not
+  // reach its host's form, so the host submits it.
+  readonly submitOnEnter = (event: KeyboardEvent): void => {
+    if (event.key !== 'Enter' || event.isComposing || !this.form) return;
+    event.preventDefault();
+    this.internals.setFormValue(this.formValue);
+    this.form.requestSubmit();
+  };
 
   // Native input events cross the shadow boundary; change events do not, so the host fires its own.
   // The form value updates at once, so a form submitted in the same task sees the new value.
