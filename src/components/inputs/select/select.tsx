@@ -4,6 +4,7 @@ import { AttachInternals, Component, Element, Prop, State, h } from '@stencil/co
 import type { VNode } from '@stencil/core';
 import { BxFormControl } from '../../../shared/form-control';
 import { Icon } from '../../../shared/icon/icon';
+import { opensAbove } from '../../../shared/popup';
 import { entriesOf, matchIndex, nearestEnabled } from './select.helpers';
 import type { SelectEntry, SelectItem } from './select.types';
 
@@ -163,7 +164,7 @@ export class BxSelect extends BxFormControl {
     const height = listbox.offsetHeight;
     const below = window.innerHeight - box.bottom - gap - edge;
     const above = box.top - gap - edge;
-    const up = height > below && above > below;
+    const up = opensAbove(box, height + gap + edge);
     const room = up ? above : below;
     Object.assign(listbox.style, {
       maxBlockSize: `${Math.max(room, 0)}px`,

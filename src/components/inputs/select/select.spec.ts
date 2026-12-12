@@ -1,7 +1,8 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { mount, rendered } from '../../../../spec-support/mount.ts';
 import './select.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
+import { placeBoxes } from '../../../../spec-support/layout.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { internalsOf } from '../../../../spec-support/setup.ts';
 import { allInside, click, heard, inside, leave, point, press } from '../../../../spec-support/user.ts';
@@ -135,6 +136,23 @@ describe('select', () => {
     const { host, control } = await fruit();
     await click(inside(host, 'label'));
     expect(host.shadowRoot?.activeElement).toBe(control);
+  });
+
+  // The window is 800 pixels tall, the control 40 and the list 300. The list keeps 8 pixels from the control.
+  it.each([
+    { where: 'under the control, with room there', top: 100, list: '148px' },
+    { where: 'above the control, with more room there', top: 700, list: '392px' },
+    { where: 'under a control that is below the window', top: 5000, list: '5048px' },
+  ])('opens the list $where', async ({ top, list }) => {
+    const { restore } = placeBoxes({ '[role="combobox"]': [16, top, 200, 40], '[role="listbox"]': [0, 0, 200, 300] });
+    vi.spyOn(window, 'getComputedStyle').mockReturnValue(Object({ fontSize: '16px', getPropertyValue: () => '8px' }));
+    try {
+      const { host } = await fruit({ open: true });
+      expect(inside(host, '[role="listbox"]').style.top).toBe(list);
+    } finally {
+      vi.restoreAllMocks();
+      restore();
+    }
   });
 });
 
