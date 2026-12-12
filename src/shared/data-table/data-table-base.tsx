@@ -362,7 +362,7 @@ export abstract class BxDataTableBase extends BxSkeletonElement {
     const count = this.selectedIds.length;
     if (!this.selectable || count === 0) return null;
     return (
-      <div class="bx-data-table__bulk" part="bulk-bar">
+      <div key="bulk" class="bx-data-table__bulk" part="bulk-bar">
         <span class="bx-data-table__bulk-count">{count} selected</span>
         <div class="bx-data-table__bulk-actions"><slot name="bulk-actions"></slot></div>
         <button type="button" class="bx-button bx-button--tertiary bx-button--sm bx-data-table__bulk-clear"
@@ -404,12 +404,12 @@ export abstract class BxDataTableBase extends BxSkeletonElement {
     };
     return (
       <div class={blockClasses} part="base">
-        <div class={{ 'bx-data-table__toolbar': true, 'bx-data-table__toolbar--empty': !this.hasToolbar }} part="toolbar">
+        <div key="toolbar" class={{ 'bx-data-table__toolbar': true, 'bx-data-table__toolbar--empty': !this.hasToolbar }} part="toolbar">
           <slot name="toolbar" onSlotchange={this.handleToolbarSlot}></slot>
         </div>
         {this.renderBulkBar()}
-        <div class="bx-visually-hidden-text" role="status" aria-live="polite">{this.loading ? 'Loading' : this.status}</div>
-        <div class={frameClasses} part="frame">
+        <div key="status" class="bx-visually-hidden-text" role="status" aria-live="polite">{this.loading ? 'Loading' : this.status}</div>
+        <div key="frame" class={frameClasses} part="frame">
           <div class="bx-data-table__scroller" part="scroller" role="region" tabindex={0}
             aria-labelledby={this.caption ? this.captionId : undefined}
             aria-label={this.caption ? undefined : 'Data table'}
@@ -417,7 +417,7 @@ export abstract class BxDataTableBase extends BxSkeletonElement {
             {this.renderTable(compact)}
           </div>
         </div>
-        <div class={{ 'bx-data-table__footer': true, 'bx-data-table__footer--empty': !this.hasFooter }} part="footer">
+        <div key="footer" class={{ 'bx-data-table__footer': true, 'bx-data-table__footer--empty': !this.hasFooter }} part="footer">
           <slot name="footer" onSlotchange={this.handleFooterSlot}></slot>
         </div>
       </div>

@@ -86,14 +86,14 @@ export class BxSlider extends BxFormControl {
     this.draft = null;
   };
 
-  // The number field takes text. A valid number inside the range moves the thumb at once.
+  // The number field takes text. A valid number inside the range moves the thumb at once. The page
+  // hears the native input event of the field, so this sends no second one.
   private readonly handleNumberInput = (event: Event): void => {
     this.draft = (event.target as HTMLInputElement).value;
     const n = Number(this.draft.replaceAll(',', ''));
     if (this.draft.trim() && !Number.isNaN(n) && n >= this.min && n <= this.max) {
       this.value = String(n);
       this.internals.setFormValue(this.formValue);
-      this.host.dispatchEvent(new Event('input', { bubbles: true, composed: true }));
     }
   };
 

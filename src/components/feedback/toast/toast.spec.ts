@@ -1,12 +1,24 @@
-import { describe, expect, it } from 'vitest';
-import { mount, ready } from '../../../../spec-support/mount.ts';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { mount, ready, rendered } from '../../../../spec-support/mount.ts';
 import './toast-region.tsx';
 import './toast.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
+import { mountElement } from '../../../../spec-support/mount-sample.ts';
+import { click, heard, inside, point, send, textsOf } from '../../../../spec-support/user.ts';
 import { samples } from './toast.samples.ts';
 import { showToast } from './toast.helpers.ts';
 
+interface ToastHost extends HTMLElement { duration: number; variant: string; leaving: boolean; dismiss(reason?: string): Promise<void> }
+
+// A toast that stays until it is told otherwise, with the closes it has told the page about.
+async function toast(settings: Record<string, unknown> = {}): Promise<{ host: ToastHost; closes: unknown[] }> {
+  const host = await mountElement<ToastHost>('bx-toast', { duration: 0, ...settings }, 'Saved');
+  return { host, closes: heard(host, 'bx-close') };
+}
+
 describe('toast', () => {
+  afterEach(() => { vi.useRealTimers(); });
+
   it('renders bx-toast with its defaults', async () => {
     const host = await mount('<bx-toast></bx-toast>');
     expect(host.classList.contains('hydrated')).toBe(true);
@@ -52,6 +64,81 @@ describe('toast', () => {
     if (!button) throw new Error('The toast has no action button');
     button.click();
     expect(pressed).toEqual(['undo']);
+  });
+
+  it('is a polite status, an error is an assertive alert, and a change of variant changes the role', async () => {
+    const { host } = await toast();
+    const roles = (): Array<string | null> => ['role', 'aria-live', 'aria-atomic'].map((name) => host.getAttribute(name));
+    const first = roles();
+    host.variant = 'error';
+    const second = roles();
+    host.variant = 'success';
+    expect([first, second, roles()]).toEqual([['status', 'polite', 'true'], ['alert', null, 'true'], ['status', 'polite', 'true']]);
+    await send(host, new Event('x'));
+    expect(textsOf(host, '.bx-visually-hidden-text')).toEqual(['Success:']);
+  });
+
+  it('closes by itself after its duration with the reason timeout, and an error stays', async () => {
+    const { host, closes } = await toast();
+    const error = await toast({ variant: 'error' });
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'Date'] });
+    host.duration = 5000;
+    error.host.duration = 5000;
+    await vi.advanceTimersByTimeAsync(4999);
+    expect(closes).toEqual([]);
+    await vi.advanceTimersByTimeAsync(1);
+    expect([closes, error.closes]).toEqual([[{ reason: 'timeout' }], []]);
+  });
+
+  it('stops its time while the pointer is over it, and goes on with what was left', async () => {
+    const { host, closes } = await toast();
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'Date'] });
+    host.duration = 5000;
+    await vi.advanceTimersByTimeAsync(3000);
+    await point(host, 'mouseenter');
+    await vi.advanceTimersByTimeAsync(10000);
+    expect(closes).toEqual([]);
+    await point(host, 'mouseleave');
+    await vi.advanceTimersByTimeAsync(1999);
+    expect(closes).toEqual([]);
+    await vi.advanceTimersByTimeAsync(1);
+    expect(closes).toEqual([{ reason: 'timeout' }]);
+  });
+
+  it('closes once with the close button, once with the action button after it tells the page, and once with dismiss', async () => {
+    const withAction = await toast({ actionLabel: 'Undo' });
+    const actions = heard(withAction.host, 'bx-action');
+    await click(inside(withAction.host, '[part="action"]'));
+    expect([actions, withAction.closes, withAction.host.leaving]).toEqual([[null], [{ reason: 'action' }], true]);
+    await click(inside(withAction.host, '[part="close"]'));
+    await withAction.host.dismiss();
+    expect(withAction.closes).toHaveLength(1);
+    const plain = await toast();
+    expect(plain.host.shadowRoot?.querySelector('[part="action"]')).toBeNull();
+    await click(inside(plain.host, '[part="close"]'));
+    expect(plain.closes).toEqual([{ reason: 'close-button' }]);
+    const other = await toast();
+    void other.host.dismiss('method');
+    await rendered();
+    expect(other.closes).toEqual([{ reason: 'method' }]);
+  });
+
+  it('leaves the page when its way out has finished', async () => {
+    const { host } = await toast();
+    await host.dismiss();
+    expect(host.isConnected).toBe(false);
+  });
+
+  it('removes the oldest toast with the reason limit when a fourth one is shown, and shows an unknown variant as info', async () => {
+    document.body.replaceChildren();
+    const shown = ['one', 'two', 'three'].map((message) => showToast({ message, duration: 0, variant: message === 'one' ? 'odd' : 'info' }));
+    await Promise.all(shown.map(ready));
+    const closes = shown.map((one) => heard(one, 'bx-close'));
+    expect(inside(shown[0] as HTMLElement, '.bx-toast').className).toBe('bx-toast');
+    const fourth = showToast({ message: 'four', duration: 0 });
+    await ready(fourth);
+    await vi.waitFor(() => expect(closes[0]).toEqual([{ reason: 'limit' }]));
+    expect(closes.slice(1)).toEqual([[], []]);
   });
 });
 

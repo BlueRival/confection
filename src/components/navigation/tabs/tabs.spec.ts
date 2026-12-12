@@ -3,12 +3,90 @@ import { mount } from '../../../../spec-support/mount.ts';
 import './tabs-panel.tsx';
 import './tabs.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
+import { mountSample } from '../../../../spec-support/mount-sample.ts';
+import type { Sample, SampleValue } from '../../../../spec-support/sample.ts';
+import { allInside, click, heard, inside, press, textsOf } from '../../../../spec-support/user.ts';
 import { samples } from './tabs.samples.ts';
+
+const panel = (label: string, settings = ''): string => `<bx-tabs-panel label="${label}"${settings}>Text of ${label}</bx-tabs-panel>`;
+const sampleOf = (panels: string[], settings: Record<string, SampleValue> = {}): Sample => ({ name: 'tabs', tag: 'bx-tabs', settings, html: panels.join('') });
+
+interface TabsHost extends HTMLElement { selected: number }
+
+// Tabs One, Two (disabled), Three, Four.
+const four = (settings: Record<string, SampleValue> = {}): Promise<TabsHost> =>
+  mountSample(sampleOf([panel('One'), panel('Two', ' disabled'), panel('Three'), panel('Four')], settings)) as Promise<TabsHost>;
+const tabsOf = (host: HTMLElement): HTMLElement[] => allInside(host, '[role="tab"]');
+const shownPanels = (host: HTMLElement): string[] => [...host.children].filter((one) => !(one as HTMLElement).hidden).map((one) => one.getAttribute('label') ?? '');
 
 describe('tabs', () => {
   it('renders bx-tabs with its defaults', async () => {
     const host = await mount('<bx-tabs></bx-tabs>');
     expect(host.classList.contains('hydrated')).toBe(true);
+  });
+
+  it('moves with the arrow keys, Home and End, skips a disabled tab, and focuses the tab it reaches', async () => {
+    const host = await four();
+    const steps: number[] = [];
+    for (const key of ['ArrowRight', 'ArrowRight', 'ArrowRight', 'ArrowRight', 'ArrowLeft', 'End', 'Home']) {
+      await press(tabsOf(host)[host.selected]!, key);
+      steps.push(host.selected);
+    }
+    expect(steps).toEqual([2, 3, 0, 2, 0, 3, 0]);
+    expect(host.shadowRoot?.activeElement).toBe(tabsOf(host)[0]);
+  });
+
+  it('tells the page once for each change of tab, with the new index', async () => {
+    const host = await four();
+    const changes = heard(host, 'bx-tab-change');
+    const tabs = tabsOf(host);
+    await click(tabs[2]!);
+    await click(tabs[2]!);
+    await click(tabs[1]!);
+    await press(tabsOf(host)[2]!, 'End');
+    expect(changes).toEqual([{ index: 2 }, { index: 3 }]);
+    expect(host.selected).toBe(3);
+  });
+
+  it('shows only the panel of the selected tab, and tells a screen reader which tab is selected', async () => {
+    const host = await four();
+    expect(shownPanels(host)).toEqual(['One']);
+    await click(tabsOf(host)[3]!);
+    expect(shownPanels(host)).toEqual(['Four']);
+    expect(tabsOf(host).map((tab) => [tab.getAttribute('aria-selected'), tab.getAttribute('tabindex'), tab.getAttribute('aria-disabled')])).toEqual([
+      ['false', '-1', null], ['false', '-1', 'true'], ['false', '-1', null], ['true', '0', null],
+    ]);
+    expect(host.children[3]?.getAttribute('role')).toBe('tabpanel');
+    expect(host.children[3]?.getAttribute('aria-label')).toBe('Four');
+  });
+
+  it('starts on the first enabled tab when the selected one is disabled or missing', async () => {
+    const disabledFirst = await mountSample(sampleOf([panel('One', ' disabled'), panel('Two')], { selected: 0 })) as TabsHost;
+    expect([disabledFirst.selected, shownPanels(disabledFirst)]).toEqual([1, ['Two']]);
+    const missing = await mountSample(sampleOf([panel('One'), panel('Two')], { selected: 5 })) as TabsHost;
+    expect([missing.selected, shownPanels(missing)]).toEqual([0, ['One']]);
+  });
+
+  it('redraws a tab when its panel changes its count, state or label', async () => {
+    const host = await four({ label: 'Sections' });
+    const [one, two] = [host.children[0]!, host.children[1]!];
+    one.setAttribute('badge', '7');
+    await click(host);
+    expect(textsOf(host, '[role="tab"]')).toEqual(['One7', 'Two', 'Three', 'Four']);
+    two.removeAttribute('disabled');
+    await click(host);
+    expect(tabsOf(host).map((tab) => tab.getAttribute('aria-disabled'))).toEqual([null, null, null, null]);
+    one.setAttribute('label', 'Uno');
+    await click(host);
+    expect(textsOf(host, '[role="tab"]')[0]).toBe('Uno7');
+    expect([one.getAttribute('aria-label'), inside(host, '[role="tablist"]').getAttribute('aria-label')]).toEqual(['Uno', 'Sections']);
+  });
+
+  it('gives the look of the tabs to its panels, and shows no tab when it has no panels', async () => {
+    const host = await four({ variant: 'contained' });
+    expect([...host.children].map((one) => one.getAttribute('variant'))).toEqual(['contained', 'contained', 'contained', 'contained']);
+    const empty = await mountSample(sampleOf([])) as TabsHost;
+    expect(tabsOf(empty)).toHaveLength(0);
   });
 });
 
