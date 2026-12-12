@@ -17,6 +17,8 @@ export default defineConfig({
       exclude: ['src/**/*.spec.ts', 'src/**/*.test.ts', 'src/**/*.samples.ts', 'src/**/*.d.ts', 'src/generated/**'],
       reporter: ['text-summary', 'json-summary', 'json'],
       reportsDirectory: 'coverage/elements',
+      // The floors only go up: when the coverage improves, the floor moves with it.
+      thresholds: { statements: 98.2, branches: 90.2, functions: 98.2, lines: 99.2 },
     },
     projects: [
       { plugins: [stencilSource()], test: { name: 'source', include: ['src/**/*.spec.ts'], environment: 'happy-dom', setupFiles: ['spec-support/setup.ts'] } },

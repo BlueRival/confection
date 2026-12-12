@@ -30,11 +30,14 @@ async function build(name: string, config: ReturnType<typeof parseConfig>): Prom
   reports.set(name, await buildLibrary(root, config));
 }
 
+// A config with the names of the source and every item: nothing in it asks for a copy of the source.
+const IN_SOURCE_NAMES = { color: { seeds: { from: 'keys', keys: [{ hex: '#2557D6', name: 'blue' }, { hex: '#C2255C', name: 'pink' }] } }, brand: { officialSite: true, site: 'example.gov' } };
+
 beforeAll(async () => {
   base = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'build-library-')));
-  await build('source', parseConfig({ color: { seeds: { from: 'keys', keys: [{ hex: '#2557D6', name: 'blue' }, { hex: '#C2255C', name: 'pink' }] } }, brand: { officialSite: true, site: 'example.gov' } }));
+  await build('source', parseConfig(IN_SOURCE_NAMES));
   await build('lean', { ...fixtureConfig('lean'), sourceMaps: false });
-  await build('hidden', parseConfig({ obfuscate: true, sourceMaps: false }));
+  await build('hidden', parseConfig({ ...IN_SOURCE_NAMES, obfuscate: true, sourceMaps: false }));
   await build('public', parseConfig({ minify: false, ...JSON.parse(fs.readFileSync(path.join(import.meta.dirname, 'fixtures', 'public.json'), 'utf8')), brand: { officialSite: false } }));
 });
 afterAll(() => {
@@ -65,8 +68,9 @@ describe('the source maps', () => {
 });
 
 describe('the minified and the obfuscated library', () => {
-  it('tells the Stencil build to minify the scripts, as a config that does not name it wants', () => {
+  it('tells the Stencil build whether to minify the scripts: yes, unless the config turns it off', () => {
     expect(JSON.parse(text('source', '.build', 'minify.json'))).toEqual({ minify: true });
+    expect(JSON.parse(text('public', '.build', 'minify.json'))).toEqual({ minify: false });
   });
 
   it('compiles a copy of the source with no private name in it, for a config that asks for an obfuscated library', () => {
@@ -191,7 +195,7 @@ describe('the step after the Stencil build', () => {
   });
 
   it('writes the email module as a script that can be read, for a config that turns minifying off', () => {
-    expect(text('public', 'dist', 'email', 'index.js').split('\n').length).toBeGreaterThan(100);
+    expect(text('public', 'dist', 'email', 'index.js')).toMatch(/^ {2}return /m);
   });
 
   it('delivers the fonts and the token values', () => {

@@ -29,6 +29,7 @@
     "test:frameworks:show": "SHEET_SHOW=1 vitest run --config vitest.frameworks.config.ts",
     "test:minify": "vitest run --config vitest.minify.config.ts",
     "test:elements": "vitest run --config vitest.spec.config.ts",
+    "test:elements:coverage": "vitest run --config vitest.spec.config.ts --coverage",
     "install:angular-tools": "npm --prefix wrappers/angular ci",
     "build:all": "npm run -s build:before && stencil build --config stencil.hydrate.config.ts && npm run -s build:after",
     "build:before": "node builder/build.ts",

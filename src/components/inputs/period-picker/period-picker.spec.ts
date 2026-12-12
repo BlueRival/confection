@@ -55,6 +55,14 @@ describe('period-picker', () => {
     expect([host.start, host.end, statement(host)]).toEqual(['2026-10-01', '2026-10-14', 'October 1, 2026 to October 14, 2026 (this month)']);
   });
 
+  it('goes back to the preset of the page, with its dates, when the form is reset', async () => {
+    const host = await mount<PeriodHost>('<bx-period-picker today="2026-10-14" preset="last-month"></bx-period-picker>');
+    await choosePreset(host, 'last-7-days');
+    Reflect.apply(Reflect.get(host, 'formResetCallback') as () => void, host, []);
+    await rendered();
+    expect([host.preset, host.start, host.end, inside<HTMLSelectElement>(host, 'select').value]).toEqual(['last-month', '2026-09-01', '2026-09-30', 'last-month']);
+  });
+
   it('shows the custom range only for the custom preset, and applies nothing until "Apply period" is chosen', async () => {
     const host = await period();
     const changes = heard(host, 'bx-period-change');

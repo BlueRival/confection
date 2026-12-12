@@ -42,6 +42,11 @@ describe('checkbox-group', () => {
     expect(boxes.map((b) => (b as HTMLInputElement).checked)).toEqual([true, false, false]);
   });
 
+  it('reads the checked values from the value attribute, a list with commas', async () => {
+    const host = await mount<GroupHost>('<bx-checkbox-group label="Environments" name="env" value="dev, prod,"></bx-checkbox-group>');
+    expect([host.value, sent(host)]).toEqual([['dev', 'prod'], ['dev', 'prod']]);
+  });
+
   it('sends nothing without a name, goes back to the first value on reset, and takes back a saved state', async () => {
     const nameless = await envs({});
     expect(internalsOf(nameless.host).value).toBeNull();

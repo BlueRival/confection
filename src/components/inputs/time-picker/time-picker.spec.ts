@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { mount } from '../../../../spec-support/mount.ts';
+import { mount, rendered } from '../../../../spec-support/mount.ts';
 import './time-picker.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
@@ -31,6 +31,17 @@ describe('time-picker', () => {
     expect(textsOf(host, '[role="option"]')).toEqual(['8:00 a.m.', '8:15 a.m.', '8:30 a.m.', '8:45 a.m.', '9:00 a.m.']);
     const odd = await picker({ step: 20, min: '11:30', max: '13:00', open: true });
     expect(textsOf(odd.host, '[role="option"]')).toEqual(['11:30 a.m.', '12:00 p.m.', '12:30 p.m.', '1:00 p.m.']);
+  });
+
+  it('goes back to the time of the page when the form is reset', async () => {
+    const host = await mount<TimeHost>('<bx-time-picker label="Start" value="09:00"></bx-time-picker>');
+    const input = inside<HTMLInputElement>(host, 'input');
+    await enter(input, '2:30 pm');
+    await press(input, 'Enter');
+    expect(host.value).toBe('14:30');
+    Reflect.apply(Reflect.get(host, 'formResetCallback') as () => void, host, []);
+    await rendered();
+    expect([host.value, input.value, internalsOf(host).value]).toEqual(['09:00', '9:00 a.m.', '09:00']);
   });
 
   it('opens on the time nearest the value with the arrow keys, and keeps the list whole while the user types', async () => {
