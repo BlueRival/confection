@@ -4,8 +4,8 @@ export interface LegendItem {
   key: string;
   label: string;
   slot?: number;
-  shape?: string;
-  tone?: string;
+  shape?: 'square' | 'dot' | 'line' | 'triangle' | 'diamond';
+  tone?: 'neutral';
   value?: string;
 }
 

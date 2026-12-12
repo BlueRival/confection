@@ -42,7 +42,8 @@ export function buildValues(config: Config, data: unknown): LibraryValues {
   });
 }
 
-/** The text of src/generated/values.ts. The type is written out, so the type check of a component does not depend on the config. */
+/** The text of src/generated/values.ts. The type of the values is written out, so the type check of a component does not depend on the config. The one name that
+ *  a setting can take from the config, the scale of the info color, is a type of its own. */
 export function valuesModule(values: LibraryValues): string {
   return [
     '// The values of the config that components read. Written by the builder; do not edit.',
@@ -53,6 +54,8 @@ export function valuesModule(values: LibraryValues): string {
     '  readonly place: { readonly region: string; readonly postalCode: string };',
     '  readonly fiscal: { readonly startMonth: string; readonly startMonthNumber: number };',
     '}',
+    '/** The scale of the info color. */',
+    `export type InfoScale = '${values.scales.info}';`,
     `export const values: LibraryValues = ${JSON.stringify(values, null, 2)};`,
     '',
   ].join('\n');

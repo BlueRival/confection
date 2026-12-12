@@ -7,6 +7,7 @@ import type { FormatOptions } from '../../../shared/chart.helpers';
 import { BxScatterPlotBase } from '../../../shared/scatter-plot/scatter-plot-base';
 import type { ScatterItem } from '../../../shared/scatter-plot/scatter-plot.types';
 import { LARGEST, bubbleKey } from './bubble-chart.parts';
+import type { NumberFormat } from '../../../shared/setting-types';
 
 /**
  * A chart that plots each item by two numbers and sizes it by a third. `data` is [{ id, label, x, y, size, group }].
@@ -38,7 +39,7 @@ export class BxBubbleChart extends BxScatterPlotBase {
   /** The name of what the area of a bubble shows. */
   @Prop() sizeLabel = 'Size';
   /** How a size value is written: as a number, an amount of money, or a percent. */
-  @Prop() sizeFormat = 'number';
+  @Prop() sizeFormat: NumberFormat = 'number';
   /** The unit written after a size value. */
   @Prop() sizeUnit = '';
 

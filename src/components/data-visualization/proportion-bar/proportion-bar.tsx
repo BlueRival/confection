@@ -34,7 +34,7 @@ export class BxProportionBar extends BxChart {
   @Element() host!: HTMLElement;
 
   /** The form of the bar: tall (prints the share of each part) or thin (prints no text). */
-  @Prop({ reflect: true }) form = 'tall';
+  @Prop({ reflect: true }) form: 'tall' | 'thin' = 'tall';
   /** Makes the thin form thinner. */
   @Prop({ reflect: true }) dense = false;
   /** Leaves out the legend. */

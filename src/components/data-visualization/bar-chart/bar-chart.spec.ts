@@ -19,6 +19,11 @@ describe('bar-chart', () => {
 const DATA = ['North', 'South', 'East', 'West', 'Center', 'Coast', 'Hills', 'Plains'].map((label, i) => ({ label, value: i === 7 ? 48 : 30 }));
 
 describe('the labels of a bar chart', () => {
+  it('shows the value of the highest bar only when there are more than six bars and labels is auto', async () => {
+    const root = await drawChart('bx-bar-chart', { data: DATA, labels: 'auto' });
+    expect([...root.querySelectorAll('.bx-chart-axis__value')].map((one) => one.textContent)).toEqual(['48']);
+  });
+
   // Every bar is as tall as the bar with the note, so no side of its point is free of bars.
   it('puts the box of a note where it lies over no bar', async () => {
     const root = await drawChart('bx-bar-chart', { data: DATA.map((one) => ({ ...one, value: 48 })), annotations: [{ label: 'Plains', text: 'Data backfill' }] });
@@ -41,8 +46,8 @@ describe('the labels of a bar chart', () => {
 });
 
 checkContract(import.meta.dirname, samples, {
+  settings: ['labels'],
   parts: ['tooltip'],
-  settings: ['size'],
   classes: ['bx-bar-chart__bar--active', 'bx-bar-chart__bar--s3',
     'bx-bar-chart__bar--s5', 'bx-bar-chart__bar--s6', 'bx-bar-chart__bar--s7', 'bx-bar-chart__bar--s8',
   ],

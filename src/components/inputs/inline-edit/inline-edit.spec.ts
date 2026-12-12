@@ -151,5 +151,5 @@ describe('inline-edit', () => {
 });
 
 checkContract(import.meta.dirname, samples, {
-  settings: ['error', 'headingLevel', 'note', 'saving', 'variant'],
+  settings: ['error', 'headingLevel', 'note', 'saving'],
 });

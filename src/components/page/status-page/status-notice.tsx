@@ -17,7 +17,7 @@ export class BxStatusNotice {
   @Element() host!: HTMLElement;
 
   /** The kind of notice: incident or maintenance. */
-  @Prop() kind = '';
+  @Prop() kind: '' | 'incident' | 'maintenance' = '';
   /** The text of the heading. */
   @Prop() heading = '';
   /** The word in the status of the notice, such as "Monitoring". */

@@ -92,5 +92,5 @@ describe('search-input', () => {
 });
 
 checkContract(import.meta.dirname, samples, {
-  settings: ['clearLabel', 'size'],
+  settings: ['clearLabel'],
 });

@@ -12,6 +12,4 @@ describe('link', () => {
 });
 
 checkContract(import.meta.dirname, samples, {
-  settings: ['variant'],
-  classes: ['bx-link--on-brand', 'bx-link--subtle'],
 });

@@ -5,6 +5,7 @@ import { headingTag } from '../../../shared/heading';
 import { Icon } from '../../../shared/icon/icon';
 import { ChildItems, SlotWatcher, itemText } from '../../../shared/slots';
 import { isMoveKey, targetValue } from './list-and-detail.helpers';
+import type { ListAndDetailView } from './list-and-detail.types';
 
 /**
  * A list and a detail side by side: a list of records on one side and the selected record on the other. Below the wide
@@ -49,7 +50,7 @@ export class BxListAndDetail {
   /** The reader chose a record, with the pointer or the keyboard. The detail holds `value`. */
   @Event({ eventName: 'bx-select', bubbles: true, composed: true, cancelable: false }) bxSelect!: EventEmitter<{ value: string }>;
   /** The view changed below the wide range. The detail holds `view`, `list` or `detail`. */
-  @Event({ eventName: 'bx-view-change', bubbles: true, composed: true, cancelable: false }) bxViewChange!: EventEmitter<{ view: string }>;
+  @Event({ eventName: 'bx-view-change', bubbles: true, composed: true, cancelable: false }) bxViewChange!: EventEmitter<{ view: ListAndDetailView }>;
 
   /** The text of the heading. */
   @Prop() heading = '';
@@ -62,7 +63,7 @@ export class BxListAndDetail {
   /** The value of the selected item. */
   @Prop({ reflect: true, mutable: true }) selected = '';
   /** The pane shown below the wide range: list or detail. */
-  @Prop({ reflect: true, mutable: true }) view = 'list';
+  @Prop({ reflect: true, mutable: true }) view: ListAndDetailView = 'list';
   /** The text of the link that goes back. */
   @Prop() backLabel = 'Back to the list';
   /** A short line above the heading of the detail pane. */
@@ -116,7 +117,7 @@ export class BxListAndDetail {
     forceUpdate(this.host);
   }
 
-  private setView(view: string): void {
+  private setView(view: ListAndDetailView): void {
     if (view === this.view) return;
     this.view = view;
     this.bxViewChange.emit({ view });

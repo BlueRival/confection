@@ -78,7 +78,7 @@ export class BxSkeletonLoader {
   /** Shows the placeholder shapes in place of the content. */
   @Prop({ reflect: true }) loading = false;
   /** The built-in layout: text, card, list, or table-rows. */
-  @Prop({ reflect: true }) preset = 'text';
+  @Prop({ reflect: true }) preset: 'text' | 'card' | 'list' | 'table-rows' = 'text';
   /** The message announced when loading starts. */
   @Prop() label = 'Loading';
   /** The message announced when loading ends. */

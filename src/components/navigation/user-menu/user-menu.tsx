@@ -4,6 +4,7 @@ import { Component, Element, Prop, h } from '@stencil/core';
 import { BxDropdownMenuBase } from '../../../shared/dropdown-menu/dropdown-menu-base';
 import { Icon } from '../../../shared/icon/icon';
 import type { DropdownMenuItem } from '../../../shared/dropdown-menu/dropdown-menu.types';
+import type { MenuAlign, MenuButtonVariant } from '../../../shared/setting-types';
 
 const DEFAULT_ITEMS: DropdownMenuItem[] = [
   { label: 'Settings', value: 'settings' },
@@ -35,9 +36,9 @@ export class BxUserMenu extends BxDropdownMenuBase {
   @Element() host!: HTMLElement;
 
   /** The edge of the trigger that the menu lines up with: start or end. */
-  @Prop({ reflect: true }) override align = 'end';
+  @Prop({ reflect: true }) override align: MenuAlign = 'end';
   /** The look of the button that opens the menu: primary, secondary, or tertiary. */
-  @Prop({ reflect: true }) override variant = 'tertiary';
+  @Prop({ reflect: true }) override variant: MenuButtonVariant = 'tertiary';
   /** The entries to show, as a list. */
   @Prop({ mutable: true }) override items: DropdownMenuItem[] = DEFAULT_ITEMS;
   /** The name of the signed-in person. The initials and the identity block come from it. */

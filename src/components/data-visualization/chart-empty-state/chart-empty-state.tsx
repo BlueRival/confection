@@ -2,6 +2,7 @@
 import { Component, Element, Prop, h } from '@stencil/core';
 import { Icon } from '../../../shared/icon/icon';
 import type { IconName } from '../../../shared/icon/icon-paths';
+import type { Size } from '../../../shared/setting-types';
 
 /**
  * The message a chart shows in its own place when it has no data. It states the fact, says why the chart is empty, and
@@ -33,7 +34,7 @@ export class BxChartEmptyState {
   /** The name of the icon in the circle. */
   @Prop() icon: IconName = 'chart';
   /** The size of the message: sm, md, or lg. */
-  @Prop({ reflect: true }) size = 'md';
+  @Prop({ reflect: true }) size: Size = 'md';
   /** The level of the heading, from 2 to 6. */
   @Prop() level = 3;
 

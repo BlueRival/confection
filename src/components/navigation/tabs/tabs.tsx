@@ -28,7 +28,7 @@ export class BxTabs {
   /** The position of the selected tab, counted from 0. */
   @Prop({ reflect: true, mutable: true }) selected = 0;
   /** The look of the tabs and their panels: default or contained. */
-  @Prop({ reflect: true }) variant = 'default';
+  @Prop({ reflect: true }) variant: 'default' | 'contained' = 'default';
   /** The accessible name of the list of tabs. */
   @Prop() label?: string;
 

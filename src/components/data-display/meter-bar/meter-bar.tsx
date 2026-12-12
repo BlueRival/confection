@@ -29,9 +29,9 @@ export class BxMeterBar {
   /** The used part of the limit, from 0 to 100. */
   @Prop() percent = 0;
   /** The state of the meter: normal, warning, or error. */
-  @Prop({ reflect: true }) state = 'normal';
+  @Prop({ reflect: true }) state: 'normal' | 'warning' | 'error' = 'normal';
   /** The size of the meter: medium or small. */
-  @Prop({ reflect: true }) size = 'medium';
+  @Prop({ reflect: true }) size: 'medium' | 'small' = 'medium';
   /** The line that names the state. It is drawn for a warning or an error. */
   @Prop() status = '';
 

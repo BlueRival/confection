@@ -28,5 +28,5 @@ describe('how an error state is used', () => {
 });
 
 checkContract(import.meta.dirname, samples, {
-  settings: ['statusHref', 'variant'],
+  settings: ['statusHref'],
 });

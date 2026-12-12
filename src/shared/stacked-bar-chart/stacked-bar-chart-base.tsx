@@ -28,7 +28,7 @@ export abstract class BxStackedBarChartBase extends BxChart {
   /** The series to draw, each with its name and values. */
   @Prop() series: StackSeries[] = [];
   /** The order of the bars: total (largest first) or none (the order of the data). */
-  @Prop() sort = 'total';
+  @Prop() sort: 'total' | 'none' = 'total';
   /** The name of the category column in the table of the data. */
   @Prop() categoryLabel = 'Category';
   /** When a bar becomes the active reading, by pointer or keyboard. detail: { index, label, value, values }. */

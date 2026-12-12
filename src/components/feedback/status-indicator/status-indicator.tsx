@@ -39,7 +39,7 @@ const PULSE_MS = 1100;
 })
 export class BxStatusIndicator {
   /** The state: operational, degraded, outage, maintenance, or unknown. */
-  @Prop({ reflect: true }) status = 'unknown';
+  @Prop({ reflect: true }) status: 'operational' | 'degraded' | 'outage' | 'maintenance' | 'unknown' = 'unknown';
   /** The name of the service or item. */
   @Prop() name = '';
   /** Replaces the word of the status. */

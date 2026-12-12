@@ -2,6 +2,7 @@
 import { Component, Prop } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { statBlockTemplate } from '../../../shared/stat-block/stat-block.helpers';
+import type { ChangeDirection, ChangeSentiment } from '../../../shared/setting-types';
 
 /**
  * A stat block shows one number with its label, and optionally its change and what the change is compared with. The
@@ -30,13 +31,13 @@ export class BxStatBlock {
   /** The unit after the number. */
   @Prop() unit = '';
   /** The size of the block: medium or large. */
-  @Prop({ reflect: true }) size = 'medium';
+  @Prop({ reflect: true }) size: 'medium' | 'large' = 'medium';
   /** Centers the content of the block. */
   @Prop({ reflect: true }) centered = false;
   /** Where the figure went: increase, decrease, or none. */
-  @Prop({ reflect: true }) direction = 'none';
+  @Prop({ reflect: true }) direction: ChangeDirection = 'none';
   /** Whether the change is good or bad: positive, negative, or neutral. */
-  @Prop({ reflect: true }) sentiment = 'neutral';
+  @Prop({ reflect: true }) sentiment: ChangeSentiment = 'neutral';
   /** The change, as text. */
   @Prop() delta = '';
   /** What the change is compared with. */

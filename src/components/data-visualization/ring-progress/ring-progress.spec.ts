@@ -11,11 +11,8 @@ describe('ring-progress', () => {
   });
 });
 
-checkContract(import.meta.dirname, samples, {
-  settings: ['size'],
-  classes: [
+checkContract(import.meta.dirname, samples, { classes: [
     'bx-ring-progress__arc--s3', 'bx-ring-progress__arc--s4', 'bx-ring-progress__arc--s5', 'bx-ring-progress__arc--s6', 'bx-ring-progress__arc--s7',
     'bx-ring-progress__arc--s8', 'bx-ring-progress__track--s4', 'bx-ring-progress__track--s5', 'bx-ring-progress__track--s6',
     'bx-ring-progress__track--s7', 'bx-ring-progress__track--s8',
-  ],
-});
+  ] });

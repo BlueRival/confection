@@ -53,5 +53,4 @@ describe('stacked-column-chart by a person', () => {
 
 checkContract(import.meta.dirname, samples, {
   parts: ['tooltip'],
-  settings: ['size'],
 });

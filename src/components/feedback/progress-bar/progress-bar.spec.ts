@@ -11,6 +11,4 @@ describe('progress-bar', () => {
   });
 });
 
-checkContract(import.meta.dirname, samples, {
-  settings: ['size', 'variant'],
-});
+checkContract(import.meta.dirname, samples);

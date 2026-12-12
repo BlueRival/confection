@@ -4,6 +4,7 @@ import { Icon } from '../../../shared/icon/icon';
 import { isIconName, segmentsOf, stepIndex } from './segmented-control.helpers';
 import type { Segment, SegmentOption } from './segmented-control.types';
 import { mutationObserver } from '../../../shared/observers';
+import type { Size } from '../../../shared/setting-types';
 
 // The slot only collects the option elements, so it is hidden. A slot element has no `hidden` setting in the JSX types.
 const HIDDEN = { hidden: true };
@@ -41,7 +42,7 @@ export class BxSegmentedControl {
   /** The name the value is sent under with a form. */
   @Prop() name?: string;
   /** The size of the control: sm, md, or lg. */
-  @Prop({ reflect: true }) size = 'md';
+  @Prop({ reflect: true }) size: Size = 'md';
   /** Fills the width of its container. */
   @Prop({ reflect: true }) fullWidth = false;
   /** Blocks the whole control. */

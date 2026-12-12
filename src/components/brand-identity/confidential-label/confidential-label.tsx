@@ -23,7 +23,7 @@ export class BxConfidentialLabel {
   @Element() host!: HTMLElement;
 
   /** The handling level: confidential or restricted. */
-  @Prop({ reflect: true }) level = 'confidential';
+  @Prop({ reflect: true }) level: 'confidential' | 'restricted' = 'confidential';
   /** The handling instruction. */
   @Prop() note = '';
   /** Spans the width of the page or the section. */

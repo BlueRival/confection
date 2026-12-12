@@ -11,7 +11,4 @@ describe('ordered-list', () => {
   });
 });
 
-checkContract(import.meta.dirname, samples, {
-  settings: ['variant'],
-  classes: ['bx-ordered-list--plain', 'bx-ordered-list__item'],
-});
+checkContract(import.meta.dirname, samples, { classes: ['bx-ordered-list__item'] });

@@ -44,7 +44,7 @@ export class BxSplitPanelScreen {
   @Event({ eventName: 'bx-resize', bubbles: true, composed: true, cancelable: false }) bxResize!: EventEmitter<{ size: number }>;
 
   /** Where the panel sits at the wide range: side or bottom. */
-  @Prop({ reflect: true }) variant = 'side';
+  @Prop({ reflect: true }) variant: 'side' | 'bottom' = 'side';
   /** Whether the panel is shown. */
   @Prop({ reflect: true, mutable: true }) open = false;
   /** The size of the panel, as a percent of the layout. */

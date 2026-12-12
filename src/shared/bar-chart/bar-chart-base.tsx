@@ -23,7 +23,7 @@ export abstract class BxBarChartBase extends BxChart {
   /** The categorical color of the bars, from 1 to 8. */
   @Prop() color = 1;
   /** Which value labels show over the bars: auto, all, or none. */
-  @Prop() labels = 'auto';
+  @Prop() labels: 'auto' | 'all' | 'none' = 'auto';
   /** Reference lines to draw across the chart, each with a value and a label. */
   @Prop() references: ChartReference[] = [];
   /** Notes to place on the chart, each at a data point. */

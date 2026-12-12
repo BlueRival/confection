@@ -23,7 +23,7 @@ export class BxConfidenceIndicator {
   @Element() host!: HTMLElement;
 
   /** How much to trust the estimate: high, medium, or low. */
-  @Prop({ reflect: true }) level = 'medium';
+  @Prop({ reflect: true }) level: 'high' | 'medium' | 'low' = 'medium';
   /** The basis of the estimate. */
   @Prop() detail = '';
 

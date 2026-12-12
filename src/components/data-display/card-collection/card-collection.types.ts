@@ -1,7 +1,9 @@
+import type { SortOrder, StatusTone } from '../../../shared/setting-types';
+
 /** The status of one card: a label and an optional tone of the status pill. */
 export interface CardStatus {
   readonly label: string;
-  readonly tone?: string;
+  readonly tone?: StatusTone;
 }
 
 /** One card of a card collection. */
@@ -22,5 +24,5 @@ export interface SortOption {
   readonly value: string;
   readonly label: string;
   readonly key: string;
-  readonly direction?: string;
+  readonly direction?: SortOrder;
 }

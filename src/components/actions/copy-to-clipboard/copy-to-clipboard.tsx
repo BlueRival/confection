@@ -6,6 +6,7 @@ import { Icon } from '../../../shared/icon/icon';
 import type { IconName } from '../../../shared/icon/icon-paths';
 import { marked } from '../../../shared/text-kinds';
 import { announce } from '../../../shared/live-region-announcer/live-region-announcer.helpers';
+import type { Size } from '../../../shared/setting-types';
 
 const COPIED = 'Copied';
 const FAILED = 'Could not copy';
@@ -57,9 +58,9 @@ export class BxCopyToClipboard {
   /** The text of the button while it is at rest. */
   @Prop() label = 'Copy';
   /** How much the button stands out. */
-  @Prop({ reflect: true }) variant = 'secondary';
+  @Prop({ reflect: true }) variant: 'secondary' | 'tertiary' = 'secondary';
   /** The height of the button. */
-  @Prop({ reflect: true }) size = 'md';
+  @Prop({ reflect: true }) size: Size = 'md';
   /** Shows the icon alone. The label becomes the accessible name. */
   @Prop({ reflect: true }) iconOnly = false;
   /** Shows the value next to the button. */
@@ -69,7 +70,7 @@ export class BxCopyToClipboard {
   /** How long the result shows before the button returns to rest, in milliseconds. */
   @Prop() duration = 2000;
   /** The state of the button: idle, copied, or failed. */
-  @Prop({ reflect: true, mutable: true }) state = 'idle';
+  @Prop({ reflect: true, mutable: true }) state: 'idle' | 'copied' | 'failed' = 'idle';
 
   /** After the text reaches the clipboard. `detail.value` is the copied text. */
   @Event({ eventName: 'bx-copy', bubbles: true, composed: true, cancelable: false }) bxCopy!: EventEmitter<{ value: string }>;

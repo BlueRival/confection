@@ -205,6 +205,6 @@ describe('select', () => {
 });
 
 checkContract(import.meta.dirname, samples, {
-  settings: ['autocomplete', 'name', 'optional', 'size'],
+  settings: ['autocomplete', 'name', 'optional'],
   classes: ['bx-select__item--active', 'bx-select__option'],
 });

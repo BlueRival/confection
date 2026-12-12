@@ -155,6 +155,6 @@ describe('create resource flow behavior', () => {
 
 checkContract(import.meta.dirname, samples, {
   parts: ['primary-button'],
-  settings: ['eyebrow', 'form', 'heading', 'lead', 'listLabel', 'view'],
+  settings: ['eyebrow', 'heading', 'lead', 'listLabel'],
   classes: ['bx-create-resource-flow__errors', 'bx-create-resource-flow__new-badge', 'bx-create-resource-flow__row--new'],
 });

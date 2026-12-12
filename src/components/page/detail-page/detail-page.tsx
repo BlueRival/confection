@@ -52,7 +52,7 @@ export class BxDetailPage {
   /** The words of the status beside the title. */
   @Prop() status = '';
   /** The tone of the status: success, warning, error, info, or neutral. */
-  @Prop() statusVariant = 'neutral';
+  @Prop() statusVariant: 'success' | 'warning' | 'error' | 'info' | 'neutral' = 'neutral';
   /** The number of the selected tab, counted from 0. */
   @Prop({ reflect: true, mutable: true }) tab = 0;
 

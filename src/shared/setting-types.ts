@@ -1,0 +1,43 @@
+// The fixed values of the settings that several components share. A setting that one component has lists its values where it is declared.
+
+/** Small, medium or large. */
+export type Size = 'sm' | 'md' | 'lg';
+
+/** How a value is written: as a number, as a percent, or as an amount of money. */
+export type NumberFormat = 'number' | 'percent' | 'currency';
+
+/** The edge of the trigger that a menu lines up with. */
+export type MenuAlign = 'start' | 'end';
+
+/** How much the button that opens a menu stands out. */
+export type MenuButtonVariant = 'primary' | 'secondary' | 'tertiary';
+
+/** The look of the surface of a card. */
+export type CardVariant = 'outlined' | 'elevated' | 'subtle' | 'accent';
+
+/** Where a figure went. */
+export type ChangeDirection = 'increase' | 'decrease' | 'none';
+
+/** Whether a change is good or bad. */
+export type ChangeSentiment = 'positive' | 'negative' | 'neutral';
+
+/** The meaning of a status pill. */
+export type StatusTone = 'neutral' | 'success' | 'warning' | 'error' | 'info';
+
+/** The meaning of a range or a cell of a chart. */
+export type ChartTone = 'good' | 'caution' | 'bad' | 'neutral';
+
+/** How safe the action of a confirmation dialog is. */
+export type ConfirmationVariant = 'default' | 'warning';
+
+/** The state of a service. */
+export type ServiceState = 'Operational' | 'Degraded' | 'Outage' | 'Maintenance';
+
+/** The order in which a list is sorted. */
+export type SortOrder = 'ascending' | 'descending';
+
+/** The meaning of a toast. */
+export type ToastVariant = 'info' | 'success' | 'warning' | 'error';
+
+/** The look of a button. */
+export type ButtonVariant = 'primary' | 'secondary' | 'tertiary' | 'warning' | 'accent';

@@ -36,7 +36,7 @@ export class BxErrorState {
   @Element() host!: HTMLElement;
 
   /** The kind of error: `region` for one area of a page, or `page` for the whole page. */
-  @Prop({ reflect: true }) variant = 'region';
+  @Prop({ reflect: true }) variant: 'region' | 'page' = 'region';
   /** The title of the error state. */
   @Prop() heading = '';
   /** The level of the heading, from 1 to 6, that fits the outline of the page. */

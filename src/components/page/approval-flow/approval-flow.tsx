@@ -7,7 +7,7 @@ import { Icon } from '../../../shared/icon/icon';
 import { ChildItems, SlotWatcher, itemText } from '../../../shared/slots';
 import { confirmDialog } from '../../../shared/confirmation-dialog/confirmation-dialog.helpers';
 import { ACTIONS, MARKER_ICON, MARKER_WORD, MARKS, RESULT, TONES } from './approval-flow.helpers';
-import type { ApprovalEvent, StageMark } from './approval-flow.types';
+import type { ApprovalEvent, ApprovalState, StageMark } from './approval-flow.types';
 
 // The defaults of the settings that hold a list: a setting that is not given takes its default (shared/defaults.ts).
 const DEFAULTS = {
@@ -67,10 +67,10 @@ export class BxApprovalFlow {
   /** The requester selected an action. `detail.action` is `submit`, `delete`, `withdraw`, `resubmit`, or `restart`. */
   @Event({ eventName: 'bx-action', bubbles: true, composed: true, cancelable: false }) bxAction!: EventEmitter<{ action: string }>;
   /** The element changed its own state after an action. `detail` is `{ state, previous, action }`. */
-  @Event({ eventName: 'bx-state-change', bubbles: true, composed: true, cancelable: false }) bxStateChange!: EventEmitter<{ state: string; previous: string; action: string }>;
+  @Event({ eventName: 'bx-state-change', bubbles: true, composed: true, cancelable: false }) bxStateChange!: EventEmitter<{ state: ApprovalState; previous: ApprovalState; action: string }>;
 
   /** The status of the request: Draft, Submitted, In review, Approved, Returned, or Rejected. */
-  @Prop({ reflect: true, mutable: true }) state = 'Draft';
+  @Prop({ reflect: true, mutable: true }) state: ApprovalState = 'Draft';
   /** The number of the request. */
   @Prop() number = '';
   /** Who acts next. */
@@ -121,7 +121,7 @@ export class BxApprovalFlow {
     if (next) this.change(next, action);
   }
 
-  private change(state: string, action: string): void {
+  private change(state: ApprovalState, action: string): void {
     const previous = this.state;
     this.state = state;
     this.announcement = `Request status: ${state}.`;

@@ -49,7 +49,6 @@ describe('the names of the axes of a radar chart', () => {
 
 checkContract(import.meta.dirname, samples, {
   parts: ['tooltip'],
-  settings: ['format', 'size'],
   classes: ['bx-radar-chart__key--s1',
     'bx-radar-chart__key--s2', 'bx-radar-chart__note',
     'bx-radar-chart__spoke--active', 'bx-radar-chart__tooltip-row',

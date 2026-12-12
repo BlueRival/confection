@@ -39,7 +39,6 @@ describe('histogram by a person', () => {
 
 checkContract(import.meta.dirname, samples, {
   parts: ['tooltip'],
-  settings: ['format', 'size'],
   classes: ['bx-histogram__bar--active', 'bx-histogram__bar--s4', 'bx-histogram__bar--s6', 'bx-histogram__bar--s7', 'bx-histogram__bar--s8',
   ],
 });

@@ -71,7 +71,7 @@ describe('choropleth-map', () => {
 
 checkContract(import.meta.dirname, samples, {
   parts: ['tooltip'],
-  settings: ['format', 'size'],
+  settings: ['size'],
   classes: ['bx-choropleth-map__label--b1', 'bx-choropleth-map__outline', 'bx-choropleth-map__tile--b1',
   ],
 });

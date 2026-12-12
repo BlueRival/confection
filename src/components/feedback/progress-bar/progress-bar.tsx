@@ -36,9 +36,9 @@ export class BxProgressBar {
   /** The highest value. */
   @Prop() max = 100;
   /** The kind of bar: default, success, or error. */
-  @Prop({ reflect: true }) variant = 'default';
+  @Prop({ reflect: true }) variant: 'default' | 'success' | 'error' = 'default';
   /** The height of the bar: sm or md. */
-  @Prop({ reflect: true }) size = 'md';
+  @Prop({ reflect: true }) size: 'sm' | 'md' = 'md';
 
   // The filled share of the track, from 0 to 100.
   private percent(): number {

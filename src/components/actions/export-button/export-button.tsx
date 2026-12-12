@@ -8,6 +8,7 @@ import { announce } from '../../../shared/live-region-announcer/live-region-anno
 import { BxMenuButtonBase } from '../../../shared/split-button/split-button-base';
 import type { MenuItem } from '../../../shared/split-button/split-button.types';
 import type { ExportFormat } from './export-button.types';
+import type { MenuButtonVariant } from '../../../shared/setting-types';
 
 const LABELS: Readonly<Record<string, string>> = { csv: 'CSV (.csv)', xlsx: 'Spreadsheet (.xlsx)', pdf: 'PDF (.pdf)' };
 const labelOf = (format: string | undefined): string => LABELS[String(format)] ?? String(format).toUpperCase();
@@ -39,7 +40,7 @@ export class BxExportButton extends BxMenuButtonBase {
   @Element() host!: HTMLElement;
 
   /** How much the button stands out. */
-  @Prop({ reflect: true }) override variant = 'secondary';
+  @Prop({ reflect: true }) override variant: MenuButtonVariant = 'secondary';
   /** The file formats offered, such as csv, xlsx, or pdf. With one format the button has no menu. */
   @Prop({ mutable: true }) formats: ExportFormat[] = [...DEFAULTS.formats];
   /** The text of the button. */

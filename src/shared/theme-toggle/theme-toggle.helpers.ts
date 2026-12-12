@@ -1,6 +1,10 @@
 // The choices of the theme toggle and what the browser storage holds for it.
-export const THEME_OPTIONS: readonly (readonly [string, string])[] = [['light', 'Light'], ['dark', 'Dark'], ['system', 'System']];
-export const THEME_VALUES: readonly string[] = THEME_OPTIONS.map(([value]) => value);
+/** A theme that the user can choose. */
+export type ThemeChoice = 'light' | 'dark' | 'system';
+
+export const THEME_OPTIONS: readonly (readonly [ThemeChoice, string])[] = [['light', 'Light'], ['dark', 'Dark'], ['system', 'System']];
+/** The choice with this name, if it is one. */
+export const themeNamed = (name: string | null): ThemeChoice | undefined => THEME_OPTIONS.find(([value]) => value === name)?.[0];
 
 // What the storage of the browser holds under a key, or null when the browser refuses the storage (private mode, a frame of another origin).
 export const storedOrNull = (key: string): string | null => {

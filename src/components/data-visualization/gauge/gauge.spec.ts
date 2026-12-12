@@ -47,7 +47,6 @@ describe('gauge by a person', () => {
 
 checkContract(import.meta.dirname, samples, {
   parts: ['tooltip'],
-  settings: ['size'],
   classes: ['bx-gauge__band--active',
     'bx-gauge__key--neutral',
   ],

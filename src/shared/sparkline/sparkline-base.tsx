@@ -8,6 +8,7 @@ import { PAD, lastNumber, linePath, numbersOf } from './sparkline.helpers';
 import { endMarks, lineMarks, sparkSvg } from './sparkline.parts';
 import type { SparkValue } from './sparkline.types';
 import { resizeObserver } from '../observers';
+import type { NumberFormat } from '../setting-types';
 
 export abstract class BxSparklineBase extends BxSkeletonElement {
   protected override skeletonKind = 'line' as const;
@@ -17,7 +18,7 @@ export abstract class BxSparklineBase extends BxSkeletonElement {
   /** The accessible name of the item, read by a screen reader. */
   @Prop() label = '';
   /** How a value is written: as a number, a percent, or an amount of money. */
-  @Prop() format = 'number';
+  @Prop() format: NumberFormat = 'number';
   /** The unit written after a value. */
   @Prop() unit = '';
   /** The categorical color of the line, from 1 to 8. */

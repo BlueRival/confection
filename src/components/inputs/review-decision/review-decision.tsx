@@ -65,7 +65,7 @@ export class BxReviewDecision {
   /** The level of the heading, from 1 to 6, that fits the outline of the page. */
   @Prop({ reflect: true }) headingLevel = 2;
   /** The decision that was recorded: approved, returned, or rejected. When set, it replaces the decision panel. */
-  @Prop({ reflect: true }) result = '';
+  @Prop({ reflect: true }) result: '' | 'approved' | 'returned' | 'rejected' = '';
   /** The heading of the recorded decision. */
   @Prop() resultHeading = '';
   /** The paragraph under the heading of the recorded decision. */

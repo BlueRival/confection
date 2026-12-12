@@ -12,5 +12,5 @@ describe('freshness-timestamp', () => {
 });
 
 checkContract(import.meta.dirname, samples, {
-  settings: ['note', 'state'],
+  settings: ['note'],
 });

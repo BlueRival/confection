@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { mount } from '../../../../spec-support/mount.ts';
+import { mount, rendered } from '../../../../spec-support/mount.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
+import { mockResizes } from '../../../../spec-support/observers.ts';
 import { click, inside, rootOf } from '../../../../spec-support/user.ts';
 import './code-block.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
@@ -57,6 +58,24 @@ describe('a code block', () => {
     expect([codeOf(host), toggle.textContent, toggle.getAttribute('aria-expanded')]).toEqual(['one\n  two\nthree', 'Show fewer lines', 'true']);
     await click(toggle);
     expect(codeOf(host)).toBe('one\n  two');
+  });
+
+  it('shows the new code when the page changes it', async () => {
+    const host = await mountElement('bx-code-block', {}, 'old');
+    host.textContent = 'new';
+    await vi.waitFor(() => expect(codeOf(host)).toBe('new'));
+    await rendered();
+  });
+
+  it('cuts the file name again when its box becomes narrow, and then gives the whole name as its title', async () => {
+    const resized = mockResizes();
+    const host = await mountElement('bx-code-block', { fileName: 'folder/settings.json' }, 'a');
+    const file = inside(host, '[part="file"]');
+    expect([file.textContent, file.title]).toEqual(['folder/settings.json', '']);
+    Object.defineProperty(file, 'clientWidth', { value: 10 });
+    Object.defineProperty(file, 'scrollWidth', { get: () => file.textContent.length });
+    await resized();
+    expect([file.textContent, file.title, file.getAttribute('aria-label')]).toEqual([`${ELLIPSIS}gs.json`, 'folder/settings.json', 'folder/settings.json']);
   });
 
   it('has no button for more lines when every line shows', async () => {

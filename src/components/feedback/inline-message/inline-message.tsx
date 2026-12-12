@@ -29,13 +29,13 @@ const LIVE = ['status', 'alert'];
 })
 export class BxInlineMessage {
   /** The kind of message: info, success, warning, or error. */
-  @Prop({ reflect: true }) variant = 'info';
+  @Prop({ reflect: true }) variant: 'info' | 'success' | 'warning' | 'error' = 'info';
   /** The text of the action link. */
   @Prop() action = '';
   /** The address of the action link. */
   @Prop() actionHref = '#';
   /** The live region role: `status`, or `alert` for an error. Set it when the message appears after the page has loaded. */
-  @Prop({ reflect: true }) live = '';
+  @Prop({ reflect: true }) live: '' | 'status' | 'alert' = '';
 
   render() {
     const variant = PREFIXES[this.variant] ? this.variant : 'info';

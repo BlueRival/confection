@@ -7,6 +7,7 @@ import { Icon } from '../icon/icon';
 import { TYPEAHEAD_MS, typeahead } from '../typeahead';
 import type { DropdownMenuItem } from './dropdown-menu.types';
 import { opensAbove } from '../popup';
+import type { MenuAlign, MenuButtonVariant, Size } from '../setting-types';
 
 let nextId = 0;
 
@@ -21,11 +22,11 @@ export abstract class BxDropdownMenuBase {
   /** The text of the button that opens the menu. */
   @Prop() label = 'Actions';
   /** The look of the button that opens the menu: primary, secondary, or tertiary. */
-  @Prop({ reflect: true }) variant = 'secondary';
+  @Prop({ reflect: true }) variant: MenuButtonVariant = 'secondary';
   /** The size of the button that opens the menu: sm, md, or lg. */
-  @Prop({ reflect: true }) size = 'md';
+  @Prop({ reflect: true }) size: Size = 'md';
   /** The edge of the trigger that the menu lines up with: start or end. */
-  @Prop({ reflect: true }) align = 'start';
+  @Prop({ reflect: true }) align: MenuAlign = 'start';
   /** Shows an icon in place of the label. The label stays as the accessible name. */
   @Prop({ reflect: true }) iconOnly = false;
   /** Turns the menu off: it cannot be used and the keyboard skips it. */

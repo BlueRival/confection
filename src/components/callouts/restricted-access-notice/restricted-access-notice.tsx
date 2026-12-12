@@ -34,7 +34,7 @@ export class BxRestrictedAccessNotice {
   @Element() host!: HTMLElement;
 
   /** The form of the notice: page, section, export, document, or marker. */
-  @Prop({ reflect: true }) variant = 'page';
+  @Prop({ reflect: true }) variant: 'page' | 'section' | 'export' | 'document' | 'marker' = 'page';
   /** The short name of the restriction. */
   @Prop() label = '';
   /** Who may use the content and what they must not do. */

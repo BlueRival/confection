@@ -47,7 +47,6 @@ describe('meter-and-progress-chart by a person', () => {
 
 checkContract(import.meta.dirname, samples, {
   parts: ['tooltip'],
-  settings: ['size'],
   classes: ['bx-meter-and-progress-chart__fill--active', 'bx-meter-and-progress-chart__fill--s4', 'bx-meter-and-progress-chart__fill--s5',
     'bx-meter-and-progress-chart__fill--s6', 'bx-meter-and-progress-chart__fill--s7', 'bx-meter-and-progress-chart__fill--s8',
     'bx-meter-and-progress-chart__track--s4', 'bx-meter-and-progress-chart__track--s5', 'bx-meter-and-progress-chart__track--s6',

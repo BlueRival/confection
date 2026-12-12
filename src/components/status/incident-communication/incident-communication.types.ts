@@ -1,4 +1,5 @@
 // The lists of a bx-incident-communication.
+import type { ServiceState } from '../../../shared/setting-types';
 
 /** One update of an incident. */
 export interface IncidentUpdate {
@@ -15,6 +16,5 @@ export interface IncidentUpdate {
 /** One service that the incident affects. */
 export interface AffectedService {
   readonly name: string;
-  /** Operational, Degraded, Outage, or Maintenance. */
-  readonly status: string;
+  readonly status: ServiceState;
 }

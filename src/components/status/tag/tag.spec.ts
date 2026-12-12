@@ -11,6 +11,4 @@ describe('tag', () => {
   });
 });
 
-checkContract(import.meta.dirname, samples, {
-  settings: ['variant'],
-});
+checkContract(import.meta.dirname, samples);

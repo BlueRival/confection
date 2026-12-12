@@ -1,5 +1,5 @@
 // What every component promises in its docs, checked the same way for each one from its samples, in three tests: the parts and the slots it declares
-// are rendered and no other part is; each setting changes what it renders, and nothing fails while its data is missing; each class of its stylesheets is used, and each custom property they read
+// are rendered and no other part is; each setting changes what it renders, and nothing fails while its data is missing or for a value it does not list; each class of its stylesheets is used, and each custom property they read
 // exists. A failure names every part, slot, setting, class or property that is wrong.
 // A spec file calls checkContract once. What its samples cannot show, it names in the exceptions and tests itself; an exception that the samples do
 // show fails, so the list stays true. A setting it names has a value that changes nothing in the first sample.
@@ -107,19 +107,25 @@ async function settingResult(sample: Sample, setting: Setting): Promise<SettingR
 
 const holdsData = (setting: Setting): boolean => setting.values.every((one) => !['string', 'number', 'boolean'].includes(one.type));
 
-/** Sets every data setting (a list, an object, or a function) of the sample to nothing in turn, as a page does before its data has come. Gives each setting that fails or writes a broken value. */
-export async function failuresWithoutData(sample: Sample, settings: readonly Setting[]): Promise<string[]> {
+// The values a page can give a setting that the setting does not list: no data before the data has come, and a word outside the fixed set, which an attribute can hold.
+function unlistedValues(setting: Setting): unknown[] {
+  if (holdsData(setting)) return [undefined, null];
+  return setting.values.some((one) => one.value !== undefined) ? ['unlisted'] : [];
+}
+
+/** Sets each setting of the sample in turn to each value that it does not list. Gives each setting that fails or writes a broken value. */
+async function failuresWithUnlistedValues(sample: Sample, settings: readonly Setting[]): Promise<string[]> {
   const failed: string[] = [];
   const errors = vi.spyOn(console, 'error').mockImplementation(() => {});
-  for (const { name } of settings.filter(holdsData)) {
-    for (const nothing of [undefined, null]) {
+  for (const setting of settings) {
+    for (const value of unlistedValues(setting)) {
       errors.mockClear();
       const host = await mountSample(sample);
-      Reflect.set(host, name, nothing);
+      Reflect.set(host, setting.name, value);
       await rendered();
       const [error] = errors.mock.calls;
       const [broken] = shown(host).text.match(BROKEN) ?? [];
-      if (error !== undefined || broken !== undefined) failed.push(`${name} as ${String(nothing)}: ${broken ?? String(error)}`);
+      if (error !== undefined || broken !== undefined) failed.push(`${setting.name} as ${String(value)}: ${broken ?? String(error)}`);
     }
   }
   errors.mockRestore();
@@ -130,18 +136,18 @@ export async function failuresWithoutData(sample: Sample, settings: readonly Set
 interface Seen {
   readonly byTag: Map<string, Shown[]>;
   readonly settings: Map<string, SettingResult>;
-  readonly withoutData: Map<string, string[]>;
+  readonly failures: Map<string, string[]>;
 }
 
 async function see(samples: readonly Sample[]): Promise<Seen> {
-  const seen: Seen = { byTag: new Map(), settings: new Map(), withoutData: new Map() };
+  const seen: Seen = { byTag: new Map(), settings: new Map(), failures: new Map() };
   for (const sample of samples) {
     const tag = sample.tag ?? '';
     seen.byTag.set(tag, [...(seen.byTag.get(tag) ?? []), shown(await mountSample(sample))]);
   }
   for (const sample of firstOfEachTag(samples)) {
     for (const setting of componentOf(sample.tag ?? '').props) seen.settings.set(`${sample.tag ?? ''} ${setting.name}`, await settingResult(sample, setting));
-    seen.withoutData.set(sample.tag ?? '', await failuresWithoutData(sample, componentOf(sample.tag ?? '').props));
+    seen.failures.set(sample.tag ?? '', await failuresWithUnlistedValues(sample, componentOf(sample.tag ?? '').props));
   }
   return seen;
 }
@@ -194,7 +200,7 @@ function checkSettings(component: Component, resultOf: (name: string) => Setting
  * something the samples cannot show; the spec file of the element tests it itself.
  */
 export function checkContract(folder: string, samples: readonly Sample[], exceptions: Exceptions = {}): void {
-  let seen: Seen = { byTag: new Map(), settings: new Map(), withoutData: new Map() };
+  let seen: Seen = { byTag: new Map(), settings: new Map(), failures: new Map() };
   describe('what it promises', () => {
     beforeAll(async () => {
       // No timer of a component runs while it is read: a message that closes after a time would be read before or after it, as the machine is fast or slow.
@@ -212,8 +218,8 @@ export function checkContract(folder: string, samples: readonly Sample[], except
         checkNames(component, seen.byTag.get(tag) ?? [], exceptions);
       });
       if (component.props.length === 0) continue;
-      it(`<${tag}> renders each value of each setting differently, and draws without its data`, () => {
-        expect(seen.withoutData.get(tag)).toEqual([]);
+      it(`<${tag}> renders each value of each setting differently, and draws with no data or an unknown value`, () => {
+        expect(seen.failures.get(tag)).toEqual([]);
         checkSettings(component, (name) => seen.settings.get(`${tag} ${name}`) ?? emptyResult(), exceptions);
       });
     }

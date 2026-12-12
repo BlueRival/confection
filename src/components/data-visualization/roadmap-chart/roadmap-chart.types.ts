@@ -4,14 +4,17 @@ export interface RoadmapLane {
   label: string;
 }
 
-// One bar: `start` and `end` are quarters such as `2026-Q4`, and `status` is `planned`, `in-progress`, or `done`.
+/** How far an initiative is. */
+export type RoadmapStatus = 'planned' | 'in-progress' | 'done';
+
+// One bar: `start` and `end` are quarters such as `2026-Q4`, and a bar without a `status` is planned.
 export interface RoadmapInitiative {
   id: string;
   label: string;
   lane: string;
   start: string;
   end: string;
-  status?: string;
+  status?: RoadmapStatus;
 }
 
 // The initiatives of one lane's sub-rows: each placed on the first sub-row where it does not overlap.
@@ -38,7 +41,7 @@ export interface RoadmapBar {
   bh: number;
   y: number;
   i: number;
-  status: string;
+  status: RoadmapStatus;
   lines: string[];
   showStatus: boolean;
   textTop: number;

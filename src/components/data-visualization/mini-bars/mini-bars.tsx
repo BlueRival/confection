@@ -9,6 +9,7 @@ import { barMark, baseline } from './mini-bars.marks';
 import type { BarsLayout } from './mini-bars.marks';
 import type { MiniBarInput } from './mini-bars.types';
 import { resizeObserver } from '../../../shared/observers';
+import type { NumberFormat } from '../../../shared/setting-types';
 
 /**
  * A tiny bar series with no axes, for a table cell or a tile. Its size comes from its container: the height is 1.5em of
@@ -35,7 +36,7 @@ export class BxMiniBars extends BxSkeletonElement {
   /** The accessible name of the item, read by a screen reader. */
   @Prop() label = '';
   /** How a value is written: as a number, a percent, or an amount of money. */
-  @Prop() format = 'number';
+  @Prop() format: NumberFormat = 'number';
   /** The unit written after a value. */
   @Prop() unit = '';
   /** The categorical color of the bars, from 1 to 8. */

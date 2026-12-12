@@ -41,7 +41,7 @@ describe('the drawing of mini-bars', () => {
 });
 
 checkContract(import.meta.dirname, samples, {
-  settings: ['color', 'emphasizeLast', 'format'],
+  settings: ['color', 'emphasizeLast'],
   classes: [
     'bx-mini-bars', 'bx-mini-bars__bar', 'bx-mini-bars__bar--muted', 'bx-mini-bars__bar--s2', 'bx-mini-bars__bar--s3', 'bx-mini-bars__bar--s4',
     'bx-mini-bars__bar--s5', 'bx-mini-bars__bar--s6', 'bx-mini-bars__bar--s7', 'bx-mini-bars__bar--s8', 'bx-mini-bars__baseline',

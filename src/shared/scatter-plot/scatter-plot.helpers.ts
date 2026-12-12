@@ -1,8 +1,9 @@
 import type { ChartRow } from '../chart.helpers';
-import type { MarkAt, ScatterGroup, ScatterGroupInput, ScatterItem, ScatterLegendItem } from './scatter-plot.types';
+import type { LegendItem } from '../../components/data-visualization/interactive-legend/interactive-legend.types';
+import type { MarkAt, ScatterGroup, ScatterGroupInput, ScatterItem, ScatterShape } from './scatter-plot.types';
 
 export const FONT = 12;
-export const SHAPES = ['circle', 'square', 'triangle', 'diamond'];
+export const SHAPES: readonly ScatterShape[] = ['circle', 'square', 'triangle', 'diamond'];
 // A pointer within this many pixels of a mark reads the nearest mark.
 export const REACH = 36;
 // How far a mark reaches past its radius: the diamond does, by 2 px.
@@ -41,5 +42,5 @@ export function nearestMark(marks: readonly MarkAt[], x: number, y: number): num
   return best;
 }
 
-export const legendItemsOf = (list: readonly ScatterGroup[]): ScatterLegendItem[] =>
+export const legendItemsOf = (list: readonly ScatterGroup[]): LegendItem[] =>
   list.map((g) => ({ key: g.key, label: g.label, slot: g.slot, shape: g.shape === 'circle' ? 'dot' : g.shape, tone: g.other ? 'neutral' : undefined }));

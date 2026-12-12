@@ -11,6 +11,4 @@ describe('delta-indicator', () => {
   });
 });
 
-checkContract(import.meta.dirname, samples, {
-  settings: ['size'],
-});
+checkContract(import.meta.dirname, samples);

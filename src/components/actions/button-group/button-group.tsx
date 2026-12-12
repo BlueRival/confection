@@ -25,9 +25,9 @@ export class BxButtonGroup {
   /** Makes the group a toolbar: 1 Tab stop for the whole group, and the arrow keys move between the buttons. */
   @Prop({ reflect: true }) toolbar = false;
   /** The direction of the buttons: horizontal or vertical. */
-  @Prop({ reflect: true }) orientation = 'horizontal';
+  @Prop({ reflect: true }) orientation: 'horizontal' | 'vertical' = 'horizontal';
   /** How the buttons sit: attached or spaced. */
-  @Prop({ reflect: true }) variant = 'attached';
+  @Prop({ reflect: true }) variant: 'attached' | 'spaced' = 'attached';
 
   @State() private stacked = false;
 

@@ -8,6 +8,7 @@ import { formatValue, wrapLabel, GLYPH } from '../../../shared/chart.helpers';
 import { gridIndex, textWidth, thinEvery, LABEL_GAP, AXIS_GLYPH } from '../../../shared/chart-parts/chart-parts';
 import { FONT, GAP, HEADER, ROW, scaleNameOf, stepOf } from './heatmap.helpers';
 import type { HeatLayout, HeatLine, HeatPoint } from './heatmap.types';
+import type { InfoScale } from '../../../generated/values';
 
 /**
  * A grid whose cells are tinted by value, such as spend for each account in each month. `rows` and `columns` are
@@ -40,7 +41,7 @@ export class BxHeatmap extends BxChart {
   /** The columns to show, as a list of { key, label, short }. */
   @Prop() columns: HeatLine[] = [];
   /** The color scale: blue, the scale of the info color, or red. */
-  @Prop({ reflect: true }) scale = 'blue';
+  @Prop({ reflect: true }) scale: 'blue' | InfoScale | 'red' = 'blue';
   /** The lowest value. */
   @Prop() min?: number;
   /** The highest value. */

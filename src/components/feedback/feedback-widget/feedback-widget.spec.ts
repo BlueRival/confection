@@ -58,6 +58,5 @@ describe('how a person gives feedback', () => {
 
 checkContract(import.meta.dirname, samples, {
   parts: ['thanks'],
-  settings: ['answer', 'commentOn', 'maxlength', 'state'],
-  classes: ['bx-feedback-widget--sent', 'bx-feedback-widget__thanks', 'bx-feedback-widget__thanks-icon'],
+  settings: ['commentOn', 'maxlength'],
 });

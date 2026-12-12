@@ -35,7 +35,7 @@ export class BxAlertBanner {
   @Element() host!: HTMLElement;
 
   /** The kind of message: info, success, warning, error, or emergency. */
-  @Prop({ reflect: true }) variant = 'info';
+  @Prop({ reflect: true }) variant: Variant = 'info';
   /** The title of the message. */
   @Prop() heading = '';
   /** Shows a button that dismisses the banner. */

@@ -107,6 +107,15 @@ describe('the description of the library', () => {
     expect(nameless).toEqual([]);
   });
 
+  it('lists the values of every setting that takes one of a fixed set', () => {
+    // A setting with one of these names picks a look or a place that the library draws. Any other text would draw nothing of its own.
+    const FIXED = new Set(['align', 'density', 'direction', 'format', 'layout', 'orientation', 'placement', 'scale', 'sentiment', 'size', 'tone', 'variant']);
+    const settings = described().items.flatMap((item) => item.components).flatMap(({ tag, properties }) => properties.map((property) => ({ tag, ...property })));
+    const fixed = settings.filter(({ name, type }) => FIXED.has(name) && type !== 'number');
+    expect(fixed.length).toBeGreaterThan(0);
+    expect(fixed.filter(({ values = [] }) => values.length < 2).map(({ tag, name, type }) => `${tag} ${name}: ${type}`)).toEqual([]);
+  });
+
   it('says nothing of the machine or the tools that built it', () => {
     expect(read(path.join(DIST, DESCRIPTION_FILE))).not.toMatch(/\.build\/|\/src\/|"timestamp"|compiler|stencil/i);
   });

@@ -63,7 +63,7 @@ export class BxCellGrid {
   /** Fades the grid and turns its cells and columns off. */
   @Prop({ reflect: true }) locked = false;
   /** Which parts can be chosen: none, cells, or columns. */
-  @Prop({ reflect: true }) available = 'none';
+  @Prop({ reflect: true }) available: 'none' | 'cells' | 'columns' = 'none';
   /** Shows the numbers of the columns under the grid. */
   @Prop({ reflect: true }) labels = false;
   /** A message over the dimmed grid, shown while the grid cannot be used. */

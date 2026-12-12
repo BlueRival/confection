@@ -3,7 +3,8 @@
 import { Component, Element, Event, Prop, h } from '@stencil/core';
 import type { EventEmitter } from '@stencil/core';
 import { Icon } from '../../../shared/icon/icon';
-import { THEME_OPTIONS, THEME_VALUES, applyTheme, isStored, storedOrNull } from '../../../shared/theme-toggle/theme-toggle.helpers';
+import { THEME_OPTIONS, applyTheme, isStored, storedOrNull, themeNamed } from '../../../shared/theme-toggle/theme-toggle.helpers';
+import type { ThemeChoice } from '../../../shared/theme-toggle/theme-toggle.helpers';
 
 /**
  * A group of 3 choices that sets the page theme: light, dark, or the setting of the device. It sets `data-theme` on
@@ -26,7 +27,7 @@ export class BxThemeToggle {
   @Element() host!: HTMLElement;
 
   /** The chosen theme: light, dark, or system. */
-  @Prop({ reflect: true, mutable: true }) value = '';
+  @Prop({ reflect: true, mutable: true }) value: '' | ThemeChoice = '';
   /** The text of the legend. */
   @Prop() label = 'Theme';
   /** Hides the legend and draws the options closer together. */
@@ -34,27 +35,27 @@ export class BxThemeToggle {
   /** The key under which the choice is kept in the browser. */
   @Prop() storageKey = 'bx-theme';
   /** The theme changed. `detail.value` is `light`, `dark`, or `system`. `detail.resolved` is `light` or `dark`, the theme in effect. */
-  @Event({ eventName: 'bx-theme-change', bubbles: true, composed: true, cancelable: false }) bxThemeChange!: EventEmitter<{ value: string; resolved: string }>;
+  @Event({ eventName: 'bx-theme-change', bubbles: true, composed: true, cancelable: false }) bxThemeChange!: EventEmitter<{ value: ThemeChoice; resolved: 'light' | 'dark' }>;
 
   private readonly uid = `bx-theme-toggle-${Math.random().toString(36).slice(2, 8)}`;
 
   connectedCallback(): void {
-    const stored = storedOrNull(this.storageKey);
-    if (stored !== null && THEME_VALUES.includes(stored)) {
+    const stored = themeNamed(storedOrNull(this.storageKey));
+    if (stored) {
       this.value = stored;
       applyTheme(stored);
-    } else if (!THEME_VALUES.includes(this.value)) {
+    } else if (!themeNamed(this.value)) {
       const current = document.documentElement.dataset.theme;
       this.value = current === 'light' || current === 'dark' ? current : 'system';
     }
   }
 
-  private resolved(): string {
-    if (this.value !== 'system') return this.value;
+  private resolved(): 'light' | 'dark' {
+    if (this.value === 'light' || this.value === 'dark') return this.value;
     return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
   }
 
-  private choose(value: string): void {
+  private choose(value: ThemeChoice): void {
     if (value === this.value) return;
     this.value = value;
     applyTheme(value);
@@ -62,7 +63,7 @@ export class BxThemeToggle {
     this.bxThemeChange.emit({ value, resolved: this.resolved() });
   }
 
-  private renderOption([value, text]: readonly [string, string]) {
+  private renderOption([value, text]: readonly [ThemeChoice, string]) {
     return (
       <label part="option" class={{ 'bx-theme-toggle__option': true, 'bx-theme-toggle__option--selected': this.value === value }}>
         <input part="input" class="bx-theme-toggle__input" type="radio" name={this.uid} value={value}

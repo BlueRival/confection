@@ -38,7 +38,7 @@ export class BxAppShell {
   @Element() host!: HTMLElement;
 
   /** How much space a row takes. */
-  @Prop({ reflect: true }) density = 'default';
+  @Prop({ reflect: true }) density: 'default' | 'compact' = 'default';
   /** The text of the link that skips to the main content. */
   @Prop() skipLabel = 'Skip to main content';
   /** The accessible name of the supporting pane. */

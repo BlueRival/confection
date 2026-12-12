@@ -11,6 +11,4 @@ describe('status-dot', () => {
   });
 });
 
-checkContract(import.meta.dirname, samples, {
-  classes: ['bx-status-dot--info'],
-});
+checkContract(import.meta.dirname, samples);

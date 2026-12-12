@@ -6,6 +6,7 @@ import type { VNode } from '@stencil/core';
 import { applyDefaults } from '../../../shared/defaults';
 import { Icon } from '../../../shared/icon/icon';
 import type { CollectionCard, SortOption } from './card-collection.types';
+import type { SortOrder } from '../../../shared/setting-types';
 
 const collator = new Intl.Collator(undefined, { numeric: true, sensitivity: 'base' });
 
@@ -71,7 +72,7 @@ export class BxCardCollection {
   @Prop() label = '';
 
   /** The user chose a sort option. `detail` is `{ value, key, direction }`. */
-  @Event({ eventName: 'bx-sort', bubbles: true, composed: true, cancelable: false }) bxSort!: EventEmitter<{ value: string; key: string | undefined; direction: string | undefined }>;
+  @Event({ eventName: 'bx-sort', bubbles: true, composed: true, cancelable: false }) bxSort!: EventEmitter<{ value: string; key: string | undefined; direction: SortOrder | undefined }>;
 
   componentWillRender(): void {
     applyDefaults<BxCardCollection>(this, DEFAULTS);

@@ -33,7 +33,7 @@ describe('the labels inside the fills of bx-pie-chart', () => {
 
 checkContract(import.meta.dirname, samples, {
   parts: ['tooltip'],
-  settings: ['centerLabel', 'format', 'size'],
+  settings: ['centerLabel'],
   classes: ['bx-pie-chart__label--s5', 'bx-pie-chart__label--s6', 'bx-pie-chart__label--s7', 'bx-pie-chart__label--s8',
   ],
 });

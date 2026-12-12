@@ -43,5 +43,4 @@ describe('how a status indicator tells a change', () => {
 
 checkContract(import.meta.dirname, samples, {
   parts: ['glyph'],
-  classes: ['bx-status-indicator--maintenance'],
 });

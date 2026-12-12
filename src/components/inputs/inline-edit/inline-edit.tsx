@@ -47,7 +47,7 @@ export class BxInlineEdit {
   @Element() host!: HTMLElement;
 
   /** Where the value sits: table-cell, key-value-row, or heading. */
-  @Prop({ reflect: true }) variant = 'table-cell';
+  @Prop({ reflect: true }) variant: 'table-cell' | 'key-value-row' | 'heading' = 'table-cell';
   /** The name of the field, used in the labels of the button and the editor. */
   @Prop() fieldLabel = '';
   /** The name of the row the value belongs to, added to the labels of the button and the editor. */

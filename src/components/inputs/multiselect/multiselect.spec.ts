@@ -122,6 +122,13 @@ describe('multiselect', () => {
     await rendered();
     expect([host.values, sent()]).toEqual([['apple', 'cherry'], ['apple', 'cherry']]);
   });
+
+  it('keeps its choices when the browser gives back the saved state of the form', async () => {
+    const { host, sent } = await fruit({ values: ['apple'] });
+    Reflect.apply(Reflect.get(host, 'formStateRestoreCallback'), host, ['cherry']);
+    await rendered();
+    expect([host.value, host.values, sent()]).toEqual(['', ['apple'], ['apple']]);
+  });
 });
 
 checkContract(import.meta.dirname, samples, {

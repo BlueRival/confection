@@ -1,4 +1,5 @@
 import type { ChartPoint } from '../../../shared/chart.helpers';
+import type { ChartTone } from '../../../shared/setting-types';
 
 // A row or a column of the grid: the key that the data refers to, and its name.
 export interface MatrixLine {
@@ -11,8 +12,8 @@ export interface MatrixStatus {
   key: string;
   label: string;
   short: string;
-  tone: string;
-  shape: string;
+  tone: ChartTone;
+  shape: 'circle' | 'triangle' | 'square' | 'dash';
 }
 
 // One cell in reading order: `label` is the column, `series` the row, and `r` and `c` their positions.

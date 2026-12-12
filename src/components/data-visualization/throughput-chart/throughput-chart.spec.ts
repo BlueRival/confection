@@ -16,7 +16,6 @@ describe('throughput-chart', () => {
 
 checkContract(import.meta.dirname, samples, {
   parts: ['tooltip'],
-  settings: ['format', 'size'],
   classes: ['bx-throughput-chart__bar--active', 'bx-throughput-chart__bar--s2', 'bx-throughput-chart__bar--s3',
     'bx-throughput-chart__bar--s4', 'bx-throughput-chart__bar--s5', 'bx-throughput-chart__bar--s6', 'bx-throughput-chart__bar--s7',
     'bx-throughput-chart__bar--s8', 'bx-throughput-chart__dot--s3',

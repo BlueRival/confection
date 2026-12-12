@@ -46,7 +46,7 @@ export class BxPopover {
   /** The accessible name of the panel when it has no heading. */
   @Prop() label = '';
   /** Where the panel lines up with the trigger: start, center, or end. */
-  @Prop({ reflect: true }) placement = 'start';
+  @Prop({ reflect: true }) placement: 'start' | 'center' | 'end' = 'start';
   /** Shows a close button in the header. */
   @Prop({ reflect: true }) closable = false;
   /** The text of the default trigger button. */

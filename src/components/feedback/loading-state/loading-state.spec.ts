@@ -32,6 +32,4 @@ describe('how a loading state shows loading', () => {
   });
 });
 
-checkContract(import.meta.dirname, samples, {
-  settings: ['shape'],
-});
+checkContract(import.meta.dirname, samples);

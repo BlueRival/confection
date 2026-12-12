@@ -27,7 +27,7 @@ export class BxCallout {
   @Element() host!: HTMLElement;
 
   /** The kind of message: info, success, neutral, or brand. */
-  @Prop({ reflect: true }) variant = 'info';
+  @Prop({ reflect: true }) variant: 'info' | 'success' | 'neutral' | 'brand' = 'info';
   /** The title of the callout. */
   @Prop() heading = '';
 

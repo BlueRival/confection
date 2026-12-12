@@ -11,7 +11,4 @@ describe('avatar', () => {
   });
 });
 
-checkContract(import.meta.dirname, samples, {
-  settings: ['size'],
-  classes: ['bx-avatar__image'],
-});
+checkContract(import.meta.dirname, samples, { classes: ['bx-avatar__image'] });

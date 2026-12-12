@@ -33,7 +33,6 @@ describe('the labels inside the fills of bx-treemap', () => {
 
 checkContract(import.meta.dirname, samples, {
   parts: ['tooltip'],
-  settings: ['size'],
   classes: ['bx-treemap__label--other', 'bx-treemap__label--s8', 'bx-treemap__tile--active',
   ],
 });

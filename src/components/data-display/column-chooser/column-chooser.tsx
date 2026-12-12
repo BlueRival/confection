@@ -6,6 +6,7 @@ import type { VNode } from '@stencil/core';
 import { applyDefaults } from '../../../shared/defaults';
 import { Icon } from '../../../shared/icon/icon';
 import type { ChooserColumn } from './column-chooser.types';
+import type { MenuAlign } from '../../../shared/setting-types';
 
 let nextId = 0;
 
@@ -50,7 +51,7 @@ export class BxColumnChooser {
   /** The text of the button that opens the list. The accessible name when only the icon shows. */
   @Prop() label = 'Columns';
   /** Which edge of the button the panel lines up with: start or end. */
-  @Prop({ reflect: true }) align = 'start';
+  @Prop({ reflect: true }) align: MenuAlign = 'start';
   /** Shows only the icon on the button. */
   @Prop({ reflect: true }) iconOnly = false;
   /** Whether the panel is open. */

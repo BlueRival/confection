@@ -3,6 +3,7 @@ import { Component, Element, Prop, h, Event } from '@stencil/core';
 import type { EventEmitter } from '@stencil/core';
 import { Icon } from '../../../shared/icon/icon';
 import type { IconName } from '../../../shared/icon/icon-paths';
+import type { ButtonVariant, Size } from '../../../shared/setting-types';
 
 /**
  * A button that shows only an icon. It needs a `label`: the label is the accessible name and the text of the tooltip
@@ -30,9 +31,9 @@ export class BxIconButton {
   /** The accessible name of the button. It is also the text of the tooltip. */
   @Prop() label = '';
   /** How much the button stands out. */
-  @Prop({ reflect: true }) variant = 'secondary';
+  @Prop({ reflect: true }) variant: ButtonVariant = 'secondary';
   /** The size of the button. */
-  @Prop({ reflect: true }) size = 'md';
+  @Prop({ reflect: true }) size: Size = 'md';
   /** Makes the button keep an on and off state in `pressed`. */
   @Prop({ reflect: true }) toggle = false;
   /** Whether a toggle button is on. */
@@ -46,7 +47,7 @@ export class BxIconButton {
   /** Hides the tooltip. */
   @Prop({ reflect: true }) noTooltip = false;
   /** Where the tooltip opens: top or bottom. */
-  @Prop() tooltipPlacement = 'bottom';
+  @Prop() tooltipPlacement: 'top' | 'bottom' = 'bottom';
 
   /** When the user changes a toggle button. `detail.pressed` is the new state. */
   @Event({ eventName: 'bx-toggle', bubbles: true, composed: true, cancelable: false }) bxToggle!: EventEmitter<{ pressed: boolean }>;

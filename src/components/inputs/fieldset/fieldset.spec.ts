@@ -36,5 +36,5 @@ describe('how a fieldset acts on its fields', () => {
 });
 
 checkContract(import.meta.dirname, samples, {
-  settings: ['headingLevel', 'size'],
+  settings: ['headingLevel'],
 });

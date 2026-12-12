@@ -87,6 +87,5 @@ describe('segmented-control', () => {
 });
 
 checkContract(import.meta.dirname, samples, {
-  settings: ['name', 'size'],
-  classes: ['bx-segmented-control--lg'],
+  settings: ['name'],
 });

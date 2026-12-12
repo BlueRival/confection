@@ -3,3 +3,6 @@ export interface StepError {
   href: string;
   message: string;
 }
+
+/** The page that a multi-step form shows. */
+export type FormView = 'step' | 'review' | 'saved' | 'done';

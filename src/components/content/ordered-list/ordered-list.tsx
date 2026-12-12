@@ -19,7 +19,7 @@ export class BxOrderedList {
   @Element() host!: HTMLElement;
 
   /** The look of the list: default, plain, or spaced. */
-  @Prop({ reflect: true }) variant = 'default';
+  @Prop({ reflect: true }) variant: 'default' | 'plain' | 'spaced' = 'default';
   /** Marks a list that sits inside another list. */
   @Prop({ reflect: true }) nested = false;
 

@@ -7,6 +7,7 @@ import { headingTag } from '../../../shared/heading';
 import { BxSkeletonElement } from '../../../shared/skeleton';
 import type { LineSeries } from '../../../shared/line-chart/line-chart.types';
 import { MAX_SINGLE, sharedRange } from './multi-series-line-chart.helpers';
+import type { NumberFormat, Size } from '../../../shared/setting-types';
 
 /**
  * A multi-series line chart compares up to 4 series over time in one line chart, and shows a row of small line charts,
@@ -36,9 +37,9 @@ export class BxMultiSeriesLineChart extends BxSkeletonElement {
   /** The accessible name of the item, read by a screen reader. */
   @Prop() label = '';
   /** How a value is written: as a number, a percent, or an amount of money. */
-  @Prop() format = 'number';
+  @Prop() format: NumberFormat = 'number';
   /** The height of each chart: sm, md, or lg. */
-  @Prop({ reflect: true }) size = 'md';
+  @Prop({ reflect: true }) size: Size = 'md';
   /** One sentence that says what the content shows. */
   @Prop() summary = '';
   /** The lowest value of the value axis. */
@@ -46,7 +47,7 @@ export class BxMultiSeriesLineChart extends BxSkeletonElement {
   /** The highest value of the value axis. */
   @Prop() max?: number;
   /** One chart with all series, or a grid of small charts: auto (one chart for up to 4 series), single, or multiples. */
-  @Prop({ reflect: true }) layout = 'auto';
+  @Prop({ reflect: true }) layout: 'auto' | 'single' | 'multiples' = 'auto';
   /** The level of the heading, from 1 to 6, that fits the outline of the page. */
   @Prop({ reflect: true }) headingLevel = 3;
   /** The series to draw, each with its name and values. */

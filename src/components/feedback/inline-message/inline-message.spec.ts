@@ -12,6 +12,5 @@ describe('inline-message', () => {
 });
 
 checkContract(import.meta.dirname, samples, {
-  settings: ['actionHref', 'live', 'variant'],
-  classes: ['bx-inline-message--warning'],
+  settings: ['actionHref'],
 });

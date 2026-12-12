@@ -26,7 +26,7 @@ export class BxTooltip {
   /** The text in the bubble. */
   @Prop() text = '';
   /** Where the bubble opens: bottom, or top. The bubble flips when there is no room. */
-  @Prop({ reflect: true }) placement = 'bottom';
+  @Prop({ reflect: true }) placement: 'top' | 'bottom' = 'bottom';
   /** How long the pointer or focus must stay, in milliseconds, before the bubble opens. */
   @Prop() delay = 500;
   /** Stops the bubble from opening. */

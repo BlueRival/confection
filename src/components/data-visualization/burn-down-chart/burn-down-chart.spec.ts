@@ -27,7 +27,6 @@ describe('the end label of a burn-down chart', () => {
 
 checkContract(import.meta.dirname, samples, {
   parts: ['tooltip'],
-  settings: ['format', 'size'],
   classes: [
     'bx-burn-down-chart__crosshair', 'bx-burn-down-chart__dot--s2', 'bx-burn-down-chart__key--ideal',
     'bx-burn-down-chart__key--s1', 'bx-burn-down-chart__key--s2',

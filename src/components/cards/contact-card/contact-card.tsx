@@ -4,6 +4,7 @@ import type { VNode } from '@stencil/core';
 import { headingTag } from '../../../shared/heading';
 import { Icon } from '../../../shared/icon/icon';
 import { marked } from '../../../shared/text-kinds';
+import type { CardVariant } from '../../../shared/setting-types';
 
 /**
  * A contact card shows how to reach a team or a role: an email address, a phone number, and the hours when someone
@@ -32,8 +33,8 @@ import { marked } from '../../../shared/text-kinds';
 export class BxContactCard {
   @Element() host!: HTMLElement;
 
-  /** The look of the surface: outlined, or another variant of the card. */
-  @Prop({ reflect: true }) variant = 'outlined';
+  /** The look of the surface. */
+  @Prop({ reflect: true }) variant: CardVariant = 'outlined';
   /** The line above the heading, usually the organization. */
   @Prop() eyebrow = '';
   /** The team or role name. */

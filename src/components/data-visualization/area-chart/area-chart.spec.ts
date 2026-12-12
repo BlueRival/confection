@@ -37,5 +37,5 @@ describe('area-chart by a person', () => {
 
 checkContract(import.meta.dirname, samples, {
   parts: ['tooltip'],
-  settings: ['area', 'hideLegend', 'size'],
+  settings: ['area', 'hideLegend'],
 });

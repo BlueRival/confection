@@ -60,7 +60,7 @@ export class BxIncidentCommunication {
   /** A short line above the heading that names the category. */
   @Prop() eyebrow = '';
   /** The stage of the incident: Investigating, Identified, Monitoring, or Resolved. */
-  @Prop({ reflect: true }) stage = '';
+  @Prop({ reflect: true }) stage: '' | 'Investigating' | 'Identified' | 'Monitoring' | 'Resolved' = '';
   /** What users should do now. Shown only when set. */
   @Prop() action = '';
   /** The time of the next update, as the text to show. */

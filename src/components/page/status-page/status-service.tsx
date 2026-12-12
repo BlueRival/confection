@@ -18,7 +18,7 @@ export class BxStatusService {
   /** A short description of the service. */
   @Prop() description = '';
   /** The state of the service: Operational, Degraded, Outage, or Maintenance. */
-  @Prop() state = '';
+  @Prop() state: '' | 'Operational' | 'Degraded' | 'Outage' | 'Maintenance' = '';
 
   componentDidRender(): void {
     redrawParent(this.host);

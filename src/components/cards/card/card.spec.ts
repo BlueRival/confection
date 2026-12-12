@@ -18,5 +18,5 @@ describe('card', () => {
 });
 
 checkContract(import.meta.dirname, samples, {
-  classes: ['bx-card--subtle', 'bx-card__body--text'],
+  classes: ['bx-card__body--text'],
 });

@@ -163,5 +163,4 @@ describe('toast', () => {
 
 checkContract(import.meta.dirname, samples, {
   settings: ['duration'],
-  classes: ['bx-toast--warning'],
 });

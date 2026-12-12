@@ -33,7 +33,7 @@ describe('the labels inside the fills of bx-proportion-bar', () => {
 
 checkContract(import.meta.dirname, samples, {
   parts: ['tooltip'],
-  settings: ['dense', 'form', 'size'],
+  settings: ['dense', 'size'],
   classes: ['bx-proportion-bar__label--other', 'bx-proportion-bar__label--s5', 'bx-proportion-bar__label--s6',
     'bx-proportion-bar__label--s7', 'bx-proportion-bar__label--s8', 'bx-proportion-bar__label--severity-critical',
     'bx-proportion-bar__label--severity-high', 'bx-proportion-bar__label--severity-low', 'bx-proportion-bar__label--severity-medium', 'bx-proportion-bar__segment--active', 'bx-proportion-bar__segment--s6',

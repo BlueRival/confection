@@ -13,6 +13,7 @@ import type { Box } from '../chart-parts/chart-parts.labels';
 import { MARK_REACH, groupFor, groupListOf, itemsOf, legendItemsOf, nearestMark } from './scatter-plot.helpers';
 import { groupLegend, scatterMark } from './scatter-plot.parts';
 import type { MarkAt, ScatterFrame, ScatterGroup, ScatterGroupInput, ScatterItem, ScatterNote, ScatterReference } from './scatter-plot.types';
+import type { NumberFormat } from '../setting-types';
 
 // The defaults of the settings that hold a list: a setting that is not given takes its default (shared/defaults.ts).
 const DEFAULTS = { groups: [] as ScatterGroupInput[], references: [] as ScatterReference[], annotations: [] as ScatterNote[], hidden: [] as string[] };
@@ -31,7 +32,7 @@ export abstract class BxScatterPlotBase extends BxChart {
   /** The name of the vertical axis. */
   @Prop() yLabel = 'Y';
   /** How a value of the horizontal axis is written. */
-  @Prop() xFormat = 'number';
+  @Prop() xFormat: NumberFormat = 'number';
   /** The unit written after a value of the horizontal axis. */
   @Prop() xUnit = '';
   /** The name of the column of point names in the table of the data. */

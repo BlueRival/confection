@@ -50,7 +50,7 @@ export class BxAppFooter {
   /** The copyright line. */
   @Prop() copyright = '';
   /** The look of the footer: default or light. */
-  @Prop({ reflect: true }) variant = 'default';
+  @Prop({ reflect: true }) variant: 'default' | 'light' = 'default';
   /** Hides the brand band. */
   @Prop({ reflect: true }) hideBrandBand = false;
 

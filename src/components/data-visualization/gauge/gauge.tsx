@@ -7,7 +7,7 @@ import { BxChart } from '../../../shared/chart';
 import { formatValue } from '../../../shared/chart.helpers';
 import type { ChartPoint, ChartReading } from '../../../shared/chart.helpers';
 import { applyDefaults } from '../../../shared/defaults';
-import { RADIUS, THICKNESS, SIDE, TOP, BELOW, GAP, TONES } from './gauge.helpers';
+import { RADIUS, THICKNESS, SIDE, TOP, BELOW, GAP, toneNamed } from './gauge.helpers';
 import type { GaugeBand, GaugeDial } from './gauge.types';
 
 // The defaults of the settings that hold a list: a setting that is not given takes its default (shared/defaults.ts).
@@ -66,8 +66,8 @@ export class BxGauge extends BxChart {
   override get height(): number { return Math.round(this.radius + TOP + BELOW); }
 
   private get ranges(): GaugeBand[] {
-    const list = (this.bands ?? []).length ? this.bands : [{ from: this.min, to: this.max, label: 'Range', tone: 'neutral' }];
-    return list.map((b) => ({ ...b, tone: TONES.includes(b.tone ?? '') ? b.tone : 'neutral' }));
+    const list: readonly GaugeBand[] = (this.bands ?? []).length ? this.bands : [{ from: this.min, to: this.max, label: 'Range', tone: 'neutral' }];
+    return list.map((b) => ({ ...b, tone: toneNamed(b.tone) }));
   }
 
   // The band that holds the value. A value on the edge of two bands belongs to the higher one.

@@ -164,7 +164,4 @@ describe('button-group', () => {
   });
 });
 
-checkContract(import.meta.dirname, samples, {
-  settings: ['orientation', 'variant'],
-  classes: ['bx-button-group--stack-narrow', 'bx-button-group--stacked', 'bx-button-group__item'],
-});
+checkContract(import.meta.dirname, samples, { classes: ['bx-button-group--stack-narrow', 'bx-button-group--stacked', 'bx-button-group__item'] });

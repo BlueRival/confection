@@ -64,7 +64,7 @@ const SHAPES: Readonly<Record<string, () => VNode>> = {
 })
 export class BxLoadingState {
   /** The layout of the placeholder shapes: cards, table, or detail. */
-  @Prop({ reflect: true }) shape = 'cards';
+  @Prop({ reflect: true }) shape: 'cards' | 'table' | 'detail' = 'cards';
   /** Shows the placeholder shapes in place of the content. Set it while the request runs. */
   @Prop({ reflect: true }) loading = false;
   /** What is loading, as a message for screen readers. */

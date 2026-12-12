@@ -4,6 +4,7 @@ import type { VNode } from '@stencil/core';
 import { headingTag } from '../../../shared/heading';
 import { BxSkeletonElement, skeletonOf } from '../../../shared/skeleton';
 import { SlotWatcher } from '../../../shared/slots';
+import type { CardVariant } from '../../../shared/setting-types';
 
 /**
  * A card groups the content about one subject inside a bounded surface. The heading, eyebrow, and meta line are
@@ -35,8 +36,8 @@ import { SlotWatcher } from '../../../shared/slots';
 export class BxCard extends BxSkeletonElement {
   @Element() host!: HTMLElement;
 
-  /** The look of the surface: outlined, or another variant of the card. */
-  @Prop({ reflect: true }) variant = 'outlined';
+  /** The look of the surface. */
+  @Prop({ reflect: true }) variant: CardVariant = 'outlined';
   /** Puts the media at the start of the card instead of the top. */
   @Prop({ reflect: true }) horizontal = false;
   /** The category line above the heading. */

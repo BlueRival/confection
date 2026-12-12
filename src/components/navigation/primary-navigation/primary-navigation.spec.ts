@@ -12,6 +12,4 @@ describe('primary-navigation', () => {
 });
 
 checkContract(import.meta.dirname, samples, {
-  settings: ['variant'],
-  classes: ['bx-primary-navigation--on-brand'],
 });

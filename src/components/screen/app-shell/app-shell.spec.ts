@@ -37,6 +37,6 @@ describe('app shell behavior', () => {
 checkContract(import.meta.dirname, samples, {
   parts: ['banner'],
   slots: ['banner'],
-  settings: ['density', 'paneLabel'],
+  settings: ['paneLabel'],
   classes: ['bx-app-shell__actions', 'bx-app-shell__page-header', 'bx-app-shell__titles'],
 });

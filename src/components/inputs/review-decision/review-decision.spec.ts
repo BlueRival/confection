@@ -37,5 +37,5 @@ describe('how a review decision shows a decision', () => {
 
 checkContract(import.meta.dirname, samples, {
   settings: ['resultHeading', 'resultText'],
-  classes: ['bx-review-decision__page', 'bx-review-decision__result--rejected'],
+  classes: ['bx-review-decision__page'],
 });

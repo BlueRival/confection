@@ -115,5 +115,5 @@ describe('number-input', () => {
 });
 
 checkContract(import.meta.dirname, samples, {
-  settings: ['max', 'min', 'optional', 'size', 'value'],
+  settings: ['max', 'min', 'optional', 'value'],
 });
