@@ -1,0 +1,41 @@
+## When to use
+
+- A page, card, or table row has 3 or more related actions and only room for one control, such as "View details", "Export", and "Delete project" on a table row.
+- A secondary action set belongs next to a primary action, such as "More actions" next to "Save".
+
+## When not to use
+
+- There is 1 action, or 2 actions that fit on the screen: use `button` or `button-group`.
+- The user chooses a value for a form field: use `select`.
+- The items go to other pages as site navigation: use navigation links or `tabs`.
+- The list is long, needs search, or holds more than 10 items: use a `combobox` or a dedicated page.
+- The content is not a list of actions, such as a form or a description: use `popover`.
+
+## Content rules
+
+1. The trigger label names the group: "Actions", "More actions", "Export". An icon-only trigger has an accessible name that names the object: "Actions for storefront-prod".
+2. Each item starts with a verb and names the result: "View details", "Export CSV", "Delete project".
+3. Use sentence case and no final period. Keep the label to 1 to 4 words.
+4. Put the most used items first and destructive items last, below a divider.
+5. Use at most 7 items. Use an icon on every item or on none.
+6. A destructive item opens a `confirmation-dialog`. The menu does not delete on its own.
+
+## Accessibility
+
+- 1.4.1 Use of color: a warning item has a label that names the destructive result, and sits below a divider.
+- 1.4.3 Contrast (minimum): item text meets 4.5:1 on `color.background.surface-raised` in every state, in both modes.
+- 1.4.13 Content on hover or focus: the menu opens on activation only, stays open until dismissed, and Escape closes it.
+- 2.1.1 Keyboard: every action works from the keyboard.
+- 2.4.3 Focus order: focus moves into the menu on open and returns to the trigger on Escape and on choosing an item.
+- 2.4.7 Focus visible: the focus ring sits inside the item and meets 3:1.
+- 2.5.8 Target size (minimum): the trigger and every item are at least 40 px tall.
+- 4.1.2 Name, role, value: the trigger sets `aria-haspopup="menu"`, `aria-expanded`, and `aria-controls`. The menu has `role="menu"` and is named by the trigger. Items have `role="menuitem"`. A disabled item sets `aria-disabled`.
+- ARIA pattern: Menu Button (WAI-ARIA Authoring Practices).
+
+## Related items
+
+- `button`: the trigger is a button.
+- `button-group`, `split-button`: related actions that stay visible.
+- `select`: the user chooses a value for a field.
+- `confirmation-dialog`: confirms a destructive item.
+- `table`: row actions sit in the last column of a table.

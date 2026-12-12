@@ -1,0 +1,39 @@
+## When to use
+
+- Show records that a reader compares across columns, such as service workloads by account with cost and status.
+- Show a short list of figures with a total, such as monthly cost by account.
+- Publish tabular data in a document or on a page, where each cell has a column name and a row name.
+
+## When not to use
+
+- A table that a reader sorts, filters, selects from, or pages through: use the interactive `data-table` component.
+- A single figure with its change: use `stat-block`.
+- Layout of page content: use `grid` or `stack`. A table holds data only.
+- A trend or a comparison across time: use a chart.
+
+## Content rules
+
+1. The caption names the subject and the period: "Service workloads by account, October 2026". It has no final period.
+2. A column name is 1 to 3 words in sentence case. It names the data and puts the unit in the name when every cell shares it: "Monthly cost (USD)".
+3. A cell holds one value. Write numbers with digit grouping and the same number of decimals down a column.
+4. An empty cell is empty. Do not write "N/A" or a dash unless the reader needs to know the value is missing.
+5. The footer row states a total or a count and says which: "Total, 5 workloads".
+6. The name of the wrapper repeats the caption and adds "scrollable". The `label` attribute replaces it.
+
+## Accessibility
+
+- 1.3.1 Info and relationships: the table draws a `caption`, `th` with `scope`, and `td`. In the stacked form it repeats the table roles on each element, because a block display removes table semantics in some browsers.
+- 1.4.1 Use of color: a status in a cell is given by text and a shape (`status-pill`), never by color alone. Stripes carry no meaning.
+- 1.4.3 Contrast (minimum): header text meets 4.5:1 on `color.background.surface-subtle` in both modes.
+- 1.4.10 Reflow: the wrapper scrolls a wide table inside itself, so the page does not scroll in 2 directions at 320 CSS pixels. The scroll region is focusable, so a keyboard user can scroll it (2.1.1 Keyboard).
+- 1.4.4 Resize text and 1.4.12 Text spacing: cells grow with their text.
+- ARIA pattern: none for the table. The wrapper is a labelled region.
+
+## Related items
+
+- `numeric-cell`: the end-aligned style of a cell that holds a number. A column with `numeric` set uses it.
+- `table-caption`: the caption and its note. The `caption` and `caption-note` attributes draw it.
+- `table-totals-row`: the totals row. The `totals-label` attribute and the `totals` property draw it.
+- `status-pill`: a status in a cell.
+- `data-table`: the interactive table.
+- `delta-indicator`: the change in a figure, for use in a cell.

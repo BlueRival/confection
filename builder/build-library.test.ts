@@ -199,7 +199,7 @@ describe('the items that the step before the build hands on', () => {
   it('carry their guidance in the words of the config, and none when the source has none', () => {
     expect(itemOf('public', 'app-footer')?.guidance?.relatedItems).toContain('`county-identifier`');
     expect(itemOf('source', 'app-footer')?.guidance?.relatedItems).toContain('`site-identifier`');
-    expect(itemOf('source', 'heading')).not.toHaveProperty('guidance');
+    expect(itemOf('source', 'dashboard')).not.toHaveProperty('guidance');
   });
 
   it('carry the words of the config in their id and in the settings of their samples', () => {

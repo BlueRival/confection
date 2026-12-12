@@ -35,7 +35,7 @@ async function readItem(componentsDir: string, file: string, { prefix, rename, r
   // The stylesheet of the host element of a component has no class of a page, and it reads tokens.
   const hostSheets = sheetsOf((one) => one.endsWith(HOST_SHEET));
   const { samples } = moduleSchema.parse(await import(pathToFileURL(file).href));
-  const [guidance] = listFiles(folder, (one) => one.endsWith(GUIDANCE_END)).map((one) => parseGuidance(fs.readFileSync(one, 'utf8'), path.basename(one), rename));
+  const [guidance] = listFiles(folder, (one) => one.endsWith(GUIDANCE_END)).map((one) => parseGuidance(fs.readFileSync(one, 'utf8'), rename));
   const description = sheets.map(descriptionIn).find((text) => text !== undefined);
   return sourceItemSchema.parse({ id, title: titleOf(id), category, ...(description !== undefined && { description }), classes: classesOf(sheets, prefix), tokens: tokenUsesOf([...sheets, ...hostSheets], tokens), samples: samples.map((sample) => renameSample(sample, rename)), ...(guidance && { guidance }) });
 }
