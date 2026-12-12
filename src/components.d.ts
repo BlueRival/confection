@@ -57,6 +57,7 @@ import { MatrixLine, MatrixStatus } from "./components/data-visualization/matrix
 import { MiniBarInput } from "./components/data-visualization/mini-bars/mini-bars.types";
 import { FormView, StepError } from "./components/page/multi-step-form/multi-step-form.types";
 import { TourStep } from "./components/overlays/onboarding-tour/onboarding-tour.types";
+import { CodeCharacters } from "./components/inputs/one-time-code-input/one-time-code-input.helpers";
 import { FooterGroup } from "./components/page/page-footer-block/page-footer-block.types";
 import { HeaderLink } from "./components/page/page-header-block/page-header-block.types";
 import { SparkValue } from "./shared/sparkline/sparkline.types";
@@ -135,6 +136,7 @@ export { MatrixLine, MatrixStatus } from "./components/data-visualization/matrix
 export { MiniBarInput } from "./components/data-visualization/mini-bars/mini-bars.types";
 export { FormView, StepError } from "./components/page/multi-step-form/multi-step-form.types";
 export { TourStep } from "./components/overlays/onboarding-tour/onboarding-tour.types";
+export { CodeCharacters } from "./components/inputs/one-time-code-input/one-time-code-input.helpers";
 export { FooterGroup } from "./components/page/page-footer-block/page-footer-block.types";
 export { HeaderLink } from "./components/page/page-header-block/page-header-block.types";
 export { SparkValue } from "./shared/sparkline/sparkline.types";
@@ -6598,6 +6600,70 @@ export namespace Components {
           * @default []
          */
         "steps": TourStep[];
+    }
+    /**
+     * A field for a security code that is sent to a person, with one box for each character. It is one native input, so a phone can fill it from a
+     * message, a whole code can be pasted, and a screen reader reads one field. Spaces, hyphens, and characters the code cannot have are taken out.
+     * @fires input - Native input event, on each change to the code.
+     * @fires change - When the user commits a change.
+     * @fires bx-complete - When the last character of the code is filled in. `detail.value` is the code.
+     */
+    interface BxOneTimeCodeInput {
+        /**
+          * Which characters the code can have.
+          * @default 'digits'
+         */
+        "characters": CodeCharacters;
+        /**
+          * Blocks the field.
+          * @default false
+         */
+        "disabled": boolean;
+        /**
+          * States the problem and the fix. Makes the field invalid.
+          * @default ''
+         */
+        "error": string;
+        /**
+          * Hides the label visually. It stays available to screen readers.
+          * @default false
+         */
+        "hideLabel": boolean;
+        /**
+          * Help text under the label.
+          * @default ''
+         */
+        "hint": string;
+        /**
+          * The text of the label.
+          * @default ''
+         */
+        "label": string;
+        /**
+          * How many characters the code has.
+          * @default 6
+         */
+        "length": number;
+        /**
+          * The name the value is sent under with a form.
+          * @default ''
+         */
+        "name": string;
+        /**
+          * Adds "(optional)" to the label.
+          * @default false
+         */
+        "optional": boolean;
+        /**
+          * Marks the field as one that must be answered.
+          * @default false
+         */
+        "required": boolean;
+        /**
+          * The current value, sent with the form under the name.
+          * @default ''
+         */
+        "value": string;
     }
     /**
      * An ordered list shows items in a sequence. The items are the `li` elements between the tags. A nested list is
@@ -13385,6 +13451,19 @@ declare global {
         new (): HTMLBxOnboardingTourElement;
     };
     /**
+     * A field for a security code that is sent to a person, with one box for each character. It is one native input, so a phone can fill it from a
+     * message, a whole code can be pasted, and a screen reader reads one field. Spaces, hyphens, and characters the code cannot have are taken out.
+     * @fires input - Native input event, on each change to the code.
+     * @fires change - When the user commits a change.
+     * @fires bx-complete - When the last character of the code is filled in. `detail.value` is the code.
+     */
+    interface HTMLBxOneTimeCodeInputElement extends Components.BxOneTimeCodeInput, HTMLStencilElement {
+    }
+    var HTMLBxOneTimeCodeInputElement: {
+        prototype: HTMLBxOneTimeCodeInputElement;
+        new (): HTMLBxOneTimeCodeInputElement;
+    };
+    /**
      * An ordered list shows items in a sequence. The items are the `li` elements between the tags. A nested list is
      * another `bx-ordered-list` with `nested`, placed inside an item. In HTML that a browser reads, write the nested list
      * as `<ol class="bx-ordered-list bx-ordered-list--nested">`: the browser ends an item at the first `li` inside any
@@ -14942,6 +15021,7 @@ declare global {
         "bx-no-results-state": HTMLBxNoResultsStateElement;
         "bx-number-input": HTMLBxNumberInputElement;
         "bx-onboarding-tour": HTMLBxOnboardingTourElement;
+        "bx-one-time-code-input": HTMLBxOneTimeCodeInputElement;
         "bx-ordered-list": HTMLBxOrderedListElement;
         "bx-page-footer-block": HTMLBxPageFooterBlockElement;
         "bx-page-header": HTMLBxPageHeaderElement;
@@ -21596,6 +21676,74 @@ declare namespace LocalJSX {
         "steps"?: TourStep[];
     }
     /**
+     * A field for a security code that is sent to a person, with one box for each character. It is one native input, so a phone can fill it from a
+     * message, a whole code can be pasted, and a screen reader reads one field. Spaces, hyphens, and characters the code cannot have are taken out.
+     * @fires input - Native input event, on each change to the code.
+     * @fires change - When the user commits a change.
+     * @fires bx-complete - When the last character of the code is filled in. `detail.value` is the code.
+     */
+    interface BxOneTimeCodeInput {
+        /**
+          * Which characters the code can have.
+          * @default 'digits'
+         */
+        "characters"?: CodeCharacters;
+        /**
+          * Blocks the field.
+          * @default false
+         */
+        "disabled"?: boolean;
+        /**
+          * States the problem and the fix. Makes the field invalid.
+          * @default ''
+         */
+        "error"?: string;
+        /**
+          * The `id` of a `<form>` element to associate this element with.
+         */
+        "form"?: string;
+        /**
+          * Hides the label visually. It stays available to screen readers.
+          * @default false
+         */
+        "hideLabel"?: boolean;
+        /**
+          * Help text under the label.
+          * @default ''
+         */
+        "hint"?: string;
+        /**
+          * The text of the label.
+          * @default ''
+         */
+        "label"?: string;
+        /**
+          * How many characters the code has.
+          * @default 6
+         */
+        "length"?: number;
+        /**
+          * The name the value is sent under with a form.
+          * @default ''
+         */
+        "name"?: string;
+        /**
+          * Adds "(optional)" to the label.
+          * @default false
+         */
+        "optional"?: boolean;
+        /**
+          * Marks the field as one that must be answered.
+          * @default false
+         */
+        "required"?: boolean;
+        /**
+          * The current value, sent with the form under the name.
+          * @default ''
+         */
+        "value"?: string;
+    }
+    /**
      * An ordered list shows items in a sequence. The items are the `li` elements between the tags. A nested list is
      * another `bx-ordered-list` with `nested`, placed inside an item. In HTML that a browser reads, write the nested list
      * as `<ol class="bx-ordered-list bx-ordered-list--nested">`: the browser ends an item at the first `li` inside any
@@ -26950,6 +27098,19 @@ declare namespace LocalJSX {
         "open": boolean;
         "index": number;
     }
+    interface BxOneTimeCodeInputAttributes {
+        "label": string;
+        "hint": string;
+        "error": string;
+        "name": string;
+        "required": boolean;
+        "disabled": boolean;
+        "optional": boolean;
+        "hideLabel": boolean;
+        "value": string;
+        "length": number;
+        "characters": CodeCharacters;
+    }
     interface BxOrderedListAttributes {
         "variant": 'default' | 'plain' | 'spaced';
         "nested": boolean;
@@ -27865,6 +28026,7 @@ declare namespace LocalJSX {
         "bx-no-results-state": Omit<BxNoResultsState, keyof BxNoResultsStateAttributes> & { [K in keyof BxNoResultsState & keyof BxNoResultsStateAttributes]?: BxNoResultsState[K] } & { [K in keyof BxNoResultsState & keyof BxNoResultsStateAttributes as `attr:${K}`]?: BxNoResultsStateAttributes[K] } & { [K in keyof BxNoResultsState & keyof BxNoResultsStateAttributes as `prop:${K}`]?: BxNoResultsState[K] };
         "bx-number-input": Omit<BxNumberInput, keyof BxNumberInputAttributes> & { [K in keyof BxNumberInput & keyof BxNumberInputAttributes]?: BxNumberInput[K] } & { [K in keyof BxNumberInput & keyof BxNumberInputAttributes as `attr:${K}`]?: BxNumberInputAttributes[K] } & { [K in keyof BxNumberInput & keyof BxNumberInputAttributes as `prop:${K}`]?: BxNumberInput[K] };
         "bx-onboarding-tour": Omit<BxOnboardingTour, keyof BxOnboardingTourAttributes> & { [K in keyof BxOnboardingTour & keyof BxOnboardingTourAttributes]?: BxOnboardingTour[K] } & { [K in keyof BxOnboardingTour & keyof BxOnboardingTourAttributes as `attr:${K}`]?: BxOnboardingTourAttributes[K] } & { [K in keyof BxOnboardingTour & keyof BxOnboardingTourAttributes as `prop:${K}`]?: BxOnboardingTour[K] };
+        "bx-one-time-code-input": Omit<BxOneTimeCodeInput, keyof BxOneTimeCodeInputAttributes> & { [K in keyof BxOneTimeCodeInput & keyof BxOneTimeCodeInputAttributes]?: BxOneTimeCodeInput[K] } & { [K in keyof BxOneTimeCodeInput & keyof BxOneTimeCodeInputAttributes as `attr:${K}`]?: BxOneTimeCodeInputAttributes[K] } & { [K in keyof BxOneTimeCodeInput & keyof BxOneTimeCodeInputAttributes as `prop:${K}`]?: BxOneTimeCodeInput[K] };
         "bx-ordered-list": Omit<BxOrderedList, keyof BxOrderedListAttributes> & { [K in keyof BxOrderedList & keyof BxOrderedListAttributes]?: BxOrderedList[K] } & { [K in keyof BxOrderedList & keyof BxOrderedListAttributes as `attr:${K}`]?: BxOrderedListAttributes[K] } & { [K in keyof BxOrderedList & keyof BxOrderedListAttributes as `prop:${K}`]?: BxOrderedList[K] };
         "bx-page-footer-block": Omit<BxPageFooterBlock, keyof BxPageFooterBlockAttributes> & { [K in keyof BxPageFooterBlock & keyof BxPageFooterBlockAttributes]?: BxPageFooterBlock[K] } & { [K in keyof BxPageFooterBlock & keyof BxPageFooterBlockAttributes as `attr:${K}`]?: BxPageFooterBlockAttributes[K] } & { [K in keyof BxPageFooterBlock & keyof BxPageFooterBlockAttributes as `prop:${K}`]?: BxPageFooterBlock[K] };
         "bx-page-header": Omit<BxPageHeader, keyof BxPageHeaderAttributes> & { [K in keyof BxPageHeader & keyof BxPageHeaderAttributes]?: BxPageHeader[K] } & { [K in keyof BxPageHeader & keyof BxPageHeaderAttributes as `attr:${K}`]?: BxPageHeaderAttributes[K] } & { [K in keyof BxPageHeader & keyof BxPageHeaderAttributes as `prop:${K}`]?: BxPageHeader[K] };
@@ -28953,6 +29115,14 @@ declare module "@stencil/core" {
              * step shown.
              */
             "bx-onboarding-tour": LocalJSX.IntrinsicElements["bx-onboarding-tour"] & JSXBase.HTMLAttributes<HTMLBxOnboardingTourElement>;
+            /**
+             * A field for a security code that is sent to a person, with one box for each character. It is one native input, so a phone can fill it from a
+             * message, a whole code can be pasted, and a screen reader reads one field. Spaces, hyphens, and characters the code cannot have are taken out.
+             * @fires input - Native input event, on each change to the code.
+             * @fires change - When the user commits a change.
+             * @fires bx-complete - When the last character of the code is filled in. `detail.value` is the code.
+             */
+            "bx-one-time-code-input": LocalJSX.IntrinsicElements["bx-one-time-code-input"] & JSXBase.HTMLAttributes<HTMLBxOneTimeCodeInputElement>;
             /**
              * An ordered list shows items in a sequence. The items are the `li` elements between the tags. A nested list is
              * another `bx-ordered-list` with `nested`, placed inside an item. In HTML that a browser reads, write the nested list

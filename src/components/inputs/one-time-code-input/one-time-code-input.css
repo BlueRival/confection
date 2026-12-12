@@ -1,0 +1,85 @@
+/* One native input lies over the boxes. Its letters are spaced so that each one stands in the middle of its box, so the text, the caret, and a
+   selection are the browser's own. A code is written from left to right in every language. */
+@layer bx.elements {
+  /* The boxes are as wide as a control is tall, and narrower where the field has less room than that, such as 8 boxes on a small phone. */
+  .bx-one-time-code-input {
+    /* The element sets this to the number of characters of the code. */
+    --bx-one-time-code-input-length: 6;
+    --bx-one-time-code-input-gap: var(--bx-space-100);
+
+    container-type: inline-size;
+    contain-intrinsic-inline-size: calc(var(--bx-one-time-code-input-length) * (var(--bx-size-control-md) + var(--bx-one-time-code-input-gap)) - var(--bx-one-time-code-input-gap));
+  }
+
+  .bx-one-time-code-input__boxes {
+    --bx-one-time-code-input-box: min(var(--bx-size-control-md), (100cqi + var(--bx-one-time-code-input-gap)) / var(--bx-one-time-code-input-length) - var(--bx-one-time-code-input-gap));
+    --bx-one-time-code-input-step: calc(var(--bx-one-time-code-input-box) + var(--bx-one-time-code-input-gap));
+
+    position: relative;
+    display: flex;
+    gap: var(--bx-one-time-code-input-gap);
+    inline-size: fit-content;
+    direction: ltr;
+  }
+
+  .bx-one-time-code-input__box {
+    box-sizing: border-box;
+    flex: none;
+    inline-size: var(--bx-one-time-code-input-box);
+    block-size: var(--bx-size-control-lg);
+    border: var(--bx-border-width-thin) solid var(--bx-color-control-border);
+    border-radius: var(--bx-radius-control);
+    background: var(--bx-color-control-background);
+  }
+
+  /* The input is one step wider than the boxes, so the space after the last character never makes it scroll. */
+  .bx-one-time-code-input__input {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    box-sizing: border-box;
+    inline-size: calc(100% + var(--bx-one-time-code-input-step));
+    margin: 0;
+    padding: 0;
+    padding-inline-start: calc((var(--bx-one-time-code-input-box) - 1ch) / 2);
+    border: 0;
+    outline: none;
+    background: transparent;
+    color: var(--bx-color-text-primary);
+    font-family: var(--bx-type-code-md-font-family);
+    font-weight: var(--bx-font-weight-semibold);
+    font-size: var(--bx-type-body-lg-font-size);
+    letter-spacing: calc(var(--bx-one-time-code-input-step) - 1ch);
+  }
+
+  .bx-one-time-code-input__boxes:hover .bx-one-time-code-input__box {
+    border-color: var(--bx-color-control-border-hover);
+  }
+
+  .bx-one-time-code-input:focus-within .bx-one-time-code-input__box {
+    border-color: var(--bx-color-border-focus);
+    outline: var(--bx-focus-ring-width) solid var(--bx-focus-ring-color);
+    outline-offset: 0;
+  }
+
+  .bx-form-field--error .bx-one-time-code-input__box {
+    border-color: var(--bx-color-border-error);
+    box-shadow: inset 0 0 0 1px var(--bx-color-border-error);
+  }
+
+  .bx-one-time-code-input--disabled .bx-one-time-code-input__box {
+    border-color: var(--bx-color-control-border-disabled);
+    background: var(--bx-color-control-background-disabled);
+  }
+
+  .bx-one-time-code-input--disabled .bx-one-time-code-input__input {
+    cursor: not-allowed;
+    color: var(--bx-color-text-disabled);
+  }
+
+  @media (forced-colors: active) {
+    .bx-form-field--error .bx-one-time-code-input__box {
+      border-style: double;
+    }
+  }
+}

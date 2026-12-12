@@ -50,15 +50,6 @@ export class BxTextInput extends BxFormControl {
   /** Whether the browser checks spelling in the field. */
   @Prop() spellcheck?: string;
 
-  // Enter submits the form, as it does in a native single-line input. A native input inside a shadow root does not
-  // reach its host's form, so the host submits it.
-  private readonly handleKeydown = (event: KeyboardEvent): void => {
-    if (event.key !== 'Enter' || event.isComposing || !this.form) return;
-    event.preventDefault();
-    this.internals.setFormValue(this.formValue);
-    this.form.requestSubmit();
-  };
-
   private classes(): Record<string, boolean> {
     return {
       'bx-text-input': true,
@@ -77,7 +68,7 @@ export class BxTextInput extends BxFormControl {
         pattern={this.pattern || undefined} spellcheck={this.spellcheck || undefined}
         required={this.required} disabled={this.disabled} readOnly={this.readonly}
         aria-invalid={this.shownError ? 'true' : undefined} aria-describedby={this.describedBy}
-        onInput={this.handleInput} onChange={this.handleChange} onKeyDown={this.handleKeydown} />
+        onInput={this.handleInput} onChange={this.handleChange} onKeyDown={this.submitOnEnter} />
     );
   }
 

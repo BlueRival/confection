@@ -1,0 +1,98 @@
+// A field for a code that a person receives and types once. It renders the form field and one native input inside its shadow root.
+import { AttachInternals, Component, Element, Prop, h } from '@stencil/core';
+import { BxFormControl } from '../../../shared/form-control';
+import { liveValue } from '../../../shared/live';
+import { codeIn, codeLength } from './one-time-code-input.helpers';
+import type { CodeCharacters } from './one-time-code-input.helpers';
+
+/**
+ * A field for a security code that is sent to a person, with one box for each character. It is one native input, so a phone can fill it from a
+ * message, a whole code can be pasted, and a screen reader reads one field. Spaces, hyphens, and characters the code cannot have are taken out.
+ *
+ * @fires input - Native input event, on each change to the code.
+ * @fires change - When the user commits a change.
+ * @fires bx-complete - When the last character of the code is filled in. `detail.value` is the code.
+ * @part field - The form field around the label, hint, error, and input.
+ * @part control - The box around the input and the boxes.
+ * @part input - The native input.
+ * @part box - The box drawn for one character.
+ * @part icon - Each icon it shows.
+ */
+@Component({
+  tag: 'bx-one-time-code-input',
+  styleUrls: [
+    '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../form-field/form-field.css',
+    '../../feedback/inline-validation-message/inline-validation-message.css', 'one-time-code-input.css', 'one-time-code-input.host.css',
+  ],
+  shadow: { delegatesFocus: true },
+  formAssociated: true,
+})
+export class BxOneTimeCodeInput extends BxFormControl {
+  @Element() host!: HTMLElement;
+  @AttachInternals() internals!: ElementInternals;
+
+  /** How many characters the code has. */
+  @Prop() length = 6;
+  /** Which characters the code can have. */
+  @Prop() characters: CodeCharacters = 'digits';
+
+  private get boxes(): number {
+    return codeLength(this.length);
+  }
+
+  // Keeps the characters of the code and puts the caret back after the same character. The new text goes into the native input here, because a
+  // render changes nothing when the characters that were typed are all taken out.
+  private readonly handleCode = (event: InputEvent): void => {
+    const input = event.target as HTMLInputElement;
+    const before = input.value.slice(0, input.selectionStart ?? input.value.length);
+    const caret = codeIn(before, this.characters, this.boxes).length;
+    const last = this.value;
+    const code = codeIn(input.value, this.characters, this.boxes);
+    if (input.value !== code) {
+      input.value = code;
+      input.setSelectionRange(caret, caret);
+    }
+    this.handleInput(event);
+    if (code !== last && code.length === this.boxes) this.sayComplete(code);
+  };
+
+  // The validity is brought up to date first, not at the next render, so a page can submit its form on this event.
+  private sayComplete(code: string): void {
+    this.syncValidity();
+    this.host.dispatchEvent(new CustomEvent('bx-complete', { detail: { value: code }, bubbles: true, composed: true }));
+  }
+
+  override syncValidity(): void {
+    const control = this.control;
+    if (!control) return;
+    const kind = this.characters === 'letters-and-digits' ? 'character' : 'digit';
+    if (this.error) this.internals.setValidity({ customError: true }, this.error, control);
+    else if (this.required && !this.value) this.internals.setValidity({ valueMissing: true }, `Enter the ${this.boxes} ${kind} code`, control);
+    else if (this.value && this.value.length < this.boxes) this.internals.setValidity({ tooShort: true }, `Enter all ${this.boxes} ${kind}s of the code`, control);
+    else this.internals.setValidity({});
+  }
+
+  private renderBoxes() {
+    return Array.from({ length: this.boxes }, (_, index) => <span key={index} part="box" class="bx-one-time-code-input__box" aria-hidden="true" />);
+  }
+
+  render() {
+    return (
+      <div part="field" class={{ 'bx-form-field': true, 'bx-form-field--error': Boolean(this.shownError) }}>
+        {this.renderLabel()}
+        {this.renderHint()}
+        {this.renderError()}
+        <div part="control" class={{ 'bx-one-time-code-input': true, 'bx-one-time-code-input--disabled': this.disabled }} style={{ '--bx-one-time-code-input-length': String(this.boxes) }}>
+          <div class="bx-one-time-code-input__boxes">
+            {this.renderBoxes()}
+            <input part="input" id="control" class="bx-one-time-code-input__input" type="text" name={this.name || undefined}
+              value={this.value} ref={liveValue(this.value)} autocomplete="one-time-code" autocapitalize="off" spellcheck={false}
+              inputMode={this.characters === 'letters-and-digits' ? 'text' : 'numeric'} required={this.required} disabled={this.disabled}
+              aria-invalid={this.shownError ? 'true' : undefined} aria-describedby={this.describedBy}
+              onInput={this.handleCode} onChange={this.handleChange} onKeyDown={this.submitOnEnter} />
+          </div>
+        </div>
+      </div>
+    );
+  }
+}

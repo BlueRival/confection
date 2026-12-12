@@ -76,7 +76,7 @@ each spec file.
 | --- | --- |
 | base | [tickets/base/base.md](tickets/base/base.md) |
 
-## Components and layouts (324)
+## Components and layouts (325)
 
 | Element | Ticket |
 | --- | --- |
@@ -282,6 +282,7 @@ each spec file.
 | inputs/inline-edit | [tickets/components/inputs/inline-edit.md](tickets/components/inputs/inline-edit.md) |
 | inputs/multiselect | [tickets/components/inputs/multiselect.md](tickets/components/inputs/multiselect.md) |
 | inputs/number-input | [tickets/components/inputs/number-input.md](tickets/components/inputs/number-input.md) |
+| inputs/one-time-code-input | [tickets/components/inputs/one-time-code-input.md](tickets/components/inputs/one-time-code-input.md) |
 | inputs/password-input | [tickets/components/inputs/password-input.md](tickets/components/inputs/password-input.md) |
 | inputs/period-picker | [tickets/components/inputs/period-picker.md](tickets/components/inputs/period-picker.md) |
 | inputs/period-selection | [tickets/components/inputs/period-selection.md](tickets/components/inputs/period-selection.md) |
