@@ -104,7 +104,7 @@ export class BxStatusCard {
         <div class="bx-card__content">
           {this.renderHeader()}
           {this.renderStatus()}
-          {this.slots.has() ? <div part="body" class="bx-card__body"><slot></slot></div> : null}
+          {this.slots.has() ? <div part="body" class={{ 'bx-card__body': true, 'bx-card__body--text': this.slots.hasText() }}><slot></slot></div> : null}
           {this.renderFooter()}
         </div>
       </article>

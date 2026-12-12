@@ -177,7 +177,7 @@ export class BxAddressEntry {
         <bx-error-summary part="error-summary" errors={this.summary}></bx-error-summary>
         <fieldset part="group" class="bx-form-field" disabled={this.disabled} onInput={this.handleField} onChange={this.handleChange}>
           <legend part="legend" class="bx-form-field__label bx-address-entry__legend">{this.legend}{this.optionalAddress
-            ? <span class="bx-form-field__optional">(optional)</span> : null}</legend>
+            ? [' ', <span class="bx-form-field__optional">(optional)</span>] : null}</legend>
           <div class="bx-address-entry__fields">
             {FIELDS.map((field) => this.renderField(field))}
           </div>

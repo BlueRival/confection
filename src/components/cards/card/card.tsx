@@ -89,7 +89,7 @@ export class BxCard extends BxSkeletonElement {
         {this.slots.has('media') ? <div part="media" class="bx-card__media"><slot name="media"></slot></div> : null}
         <div class="bx-card__content">
           {this.renderHeader()}
-          {this.slots.has() ? <div part="body" class="bx-card__body"><slot></slot></div> : null}
+          {this.slots.has() ? <div part="body" class={{ 'bx-card__body': true, 'bx-card__body--text': this.slots.hasText() }}><slot></slot></div> : null}
           {this.slots.has('footer') ? <footer part="footer" class="bx-card__footer"><slot name="footer"></slot></footer> : null}
         </div>
       </article>

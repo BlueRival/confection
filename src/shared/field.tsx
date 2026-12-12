@@ -80,7 +80,7 @@ export abstract class BxField {
 
   // The label, hint, and error that sit above every control, in the form-field structure.
   renderLabel(tag: 'label' | 'legend' = 'label'): VNode {
-    const optional = this.optional && !this.required ? <span class="bx-form-field__optional">(optional)</span> : null;
+    const optional = this.optional && !this.required ? [' ', <span class="bx-form-field__optional">(optional)</span>] : null;
     const classes = `bx-form-field__label${this.hideLabel ? ' bx-visually-hidden-text' : ''}`;
     return tag === 'legend'
       ? <legend class={classes}>{this.label}{optional}</legend>
@@ -91,9 +91,10 @@ export abstract class BxField {
     return this.hint ? <p class="bx-form-field__hint" id="hint">{this.hint}</p> : null;
   }
 
+  // Chromium takes the role of paragraph away from a `p` that is a flex box. Without the role a screen reader leaves the error out when it reads the group.
   renderError(): VNode | null {
     return this.shownError ? (
-      <p class="bx-inline-validation-message" id="error">
+      <p role="paragraph" class="bx-inline-validation-message" id="error">
         <Icon name="error" class="bx-inline-validation-message__icon" />
         <span class="bx-visually-hidden-text">Error: </span>{this.shownError}
       </p>

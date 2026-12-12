@@ -236,7 +236,7 @@ export class BxDateRangePicker extends BxField {
 
   private message(id: string, text: string): VNode | null {
     return text ? (
-      <p class="bx-inline-validation-message" id={id}>
+      <p role="paragraph" class="bx-inline-validation-message" id={id}>
         <Icon name="error" class="bx-inline-validation-message__icon" />
         <span class="bx-visually-hidden-text">Error: </span>{text}
       </p>
@@ -351,10 +351,11 @@ export class BxDateRangePicker extends BxField {
   };
 
   // Problems show once focus leaves the whole control, so the user can finish both fields first.
+  // The calendar closes when the focus moves to another element of the page. Focus that goes to nothing, as when a screen reader moves on, leaves it open.
   private readonly handleFocusout = (event: FocusEvent): void => {
     const next = event.relatedTarget;
     const inside = next instanceof Node && Boolean(this.host.shadowRoot?.contains(next));
-    if (this.open && !inside) this.closePopup();
+    if (this.open && !inside && next instanceof Node) this.closePopup();
     if (!inside) this._touched = true;
   };
 

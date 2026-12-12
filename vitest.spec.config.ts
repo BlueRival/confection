@@ -22,7 +22,7 @@ export default defineConfig({
     },
     projects: [
       { plugins: [stencilSource()], test: { name: 'source', include: ['src/**/*.spec.ts'], environment: 'happy-dom', setupFiles: ['spec-support/setup.ts'] } },
-      { plugins: [generatedSource()], test: { name: 'builder', include: ['src/**/*.test.ts', 'builder/**/*.spec.ts', 'spec-support/**/*.test.ts', 'framework-tests/**/*.spec.ts'], environment: 'node' } },
+      { plugins: [generatedSource()], test: { name: 'builder', include: ['src/**/*.test.ts', 'builder/**/*.spec.ts', 'spec-support/**/*.test.ts', 'framework-tests/**/*.spec.ts', 'screen-reader-tests/**/*.spec.ts'], environment: 'node' } },
     ],
   },
 });

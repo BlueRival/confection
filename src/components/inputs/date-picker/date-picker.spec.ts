@@ -96,6 +96,8 @@ describe('date-picker', () => {
     expect(host.open).toBe(false);
     await click(button);
     await leave(button);
+    expect(host.open, 'the focus went to nothing, as when a screen reader moves on or the window is left').toBe(true);
+    await leave(button, document.body);
     expect(host.open).toBe(false);
   });
 

@@ -14,7 +14,7 @@
   }
 
   .bx-table-slide__focus-tag {
-    margin-inline-end: var(--bx-space-100);
+    margin-inline-end: var(--bx-space-050);
     padding: var(--bx-space-025) var(--bx-space-100);
     background: var(--bx-color-background-brand);
     border-radius: var(--bx-radius-sm);

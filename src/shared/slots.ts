@@ -8,6 +8,8 @@ export const isSlot = (node: unknown): node is HTMLSlotElement => typeof HTMLSlo
 const ELEMENT = 1;
 const TEXT = 3;
 
+const isWords = (node: Node): boolean => node.nodeType === TEXT && (node.textContent ?? '').trim() !== '';
+
 // Tells a component which of its slots hold content, so it draws a region only when the region has something in it.
 // A component creates one watcher: `private readonly slots = new SlotWatcher(() => this.host);`, and calls
 // `this.slots.connect()` in connectedCallback and `this.slots.disconnect()` in disconnectedCallback. In render(),
@@ -37,7 +39,12 @@ export class SlotWatcher {
   has(name = ''): boolean {
     return [...this.hostOf().childNodes].some((node) => (node instanceof Element
       ? (node.getAttribute('slot') ?? '') === name
-      : node.nodeType === TEXT && !name && (node.textContent ?? '').trim() !== ''));
+      : !name && isWords(node)));
+  }
+
+  /** Whether the default slot holds text of its own, outside any element. Such content is a sentence and flows as one; other content is a list of blocks. */
+  hasText(): boolean {
+    return [...this.hostOf().childNodes].some(isWords);
   }
 }
 

@@ -115,6 +115,14 @@ it('draws every text that is meant to be read with enough contrast against what 
   expect(reportOf(ALONE).textsBelowContrast).toEqual([]);
 });
 
+it('keeps a sentence given to a component together when it has a link or a bold word in it', () => {
+  expect(reportOf(ALONE).brokenSentences).toEqual([]);
+});
+
+it('has a space between two words on a line that look apart, so a screen reader does not read them as one', () => {
+  expect(reportOf(ALONE).wordsReadAsOne).toEqual([]);
+});
+
 describe('the contact sheet in the dark theme', () => {
   it('shows the dark theme', () => {
     expect(dark.background).not.toEqual(reportOf(ALONE).background);

@@ -65,6 +65,11 @@
     border-inline-start: var(--bx-border-width-thick) solid var(--bx-color-border-default);
   }
 
+  /* Text with a link or a bold word in it stays one sentence. In a column each piece would take a row of its own. */
+  .bx-disclosure__content--text {
+    display: block;
+  }
+
   .bx-disclosure--boxed {
     border: var(--bx-border-width-thin) solid var(--bx-color-border-default);
     border-radius: var(--bx-radius-container);

@@ -3,6 +3,7 @@
 import { Component, Element, Prop, h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { Icon } from '../../../shared/icon/icon';
+import { SlotWatcher } from '../../../shared/slots';
 
 /**
  * A single heading that shows and hides one block of content. It wraps the native `details` element and adds the
@@ -32,6 +33,16 @@ export class BxDisclosure {
   /** A name shared by disclosures of which only one is open at a time. */
   @Prop() name = '';
 
+  private readonly slots = new SlotWatcher(() => this.host);
+
+  connectedCallback(): void {
+    this.slots.connect();
+  }
+
+  disconnectedCallback(): void {
+    this.slots.disconnect();
+  }
+
   // Fires `toggle` with `detail.open` as the new state.
   private readonly handleToggle = (event: Event): void => {
     const open = (event.target as HTMLDetailsElement).open;
@@ -47,7 +58,7 @@ export class BxDisclosure {
         <summary part="summary" class="bx-disclosure__summary">
           <span>{this.summary}</span><Icon name="chevron-down" class="bx-disclosure__icon" />
         </summary>
-        <div part="content" class="bx-disclosure__content"><slot></slot></div>
+        <div part="content" class={{ 'bx-disclosure__content': true, 'bx-disclosure__content--text': this.slots.hasText() }}><slot></slot></div>
       </details>
     );
   }

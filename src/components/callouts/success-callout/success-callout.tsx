@@ -44,7 +44,7 @@ export class BxSuccessCallout {
         <Icon name="success" class="bx-callout__icon" />
         <div class="bx-callout__content">
           {this.heading ? <p part="title" id="title" class="bx-callout__title">{this.heading}</p> : null}
-          <div part="body" class="bx-callout__body"><slot></slot></div>
+          <div part="body" class={{ 'bx-callout__body': true, 'bx-callout__body--text': this.slots.hasText() }}><slot></slot></div>
           {this.slots.has('actions') ? <div part="actions" class="bx-callout__actions"><slot name="actions"></slot></div> : null}
         </div>
       </div>

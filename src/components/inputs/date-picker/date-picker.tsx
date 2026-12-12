@@ -121,7 +121,7 @@ export class BxDatePicker extends BxFormControl {
   override renderError(): VNode | null {
     const message = this.shownError;
     return message ? (
-      <p class="bx-inline-validation-message" id="error">
+      <p role="paragraph" class="bx-inline-validation-message" id="error">
         <Icon name="error" class="bx-inline-validation-message__icon" />
         <span class="bx-visually-hidden-text">Error: </span>{message}
       </p>
@@ -214,10 +214,10 @@ export class BxDatePicker extends BxFormControl {
     }
   };
 
+  // The calendar closes when the focus moves to another element of the page. Focus that goes to nothing, as when a screen reader moves on, leaves it open.
   private readonly handleFocusout = (event: FocusEvent): void => {
     const next = event.relatedTarget;
-    const inside = next instanceof Node && Boolean(this.host.shadowRoot?.contains(next));
-    if (this.open && !inside) this.closePopup();
+    if (this.open && next instanceof Node && !this.host.shadowRoot?.contains(next)) this.closePopup();
   };
 
   private readonly handleToggle = (): void => {

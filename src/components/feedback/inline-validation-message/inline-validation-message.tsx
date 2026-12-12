@@ -29,7 +29,7 @@ export class BxInlineValidationMessage {
   render() {
     const variant = this.variant === 'success' ? 'success' : 'error';
     return (
-      <p part="base" class={{ 'bx-inline-validation-message': true, 'bx-inline-validation-message--success': variant === 'success' }}>
+      <p part="base" role="paragraph" class={{ 'bx-inline-validation-message': true, 'bx-inline-validation-message--success': variant === 'success' }}>
         <Icon name={variant} class="bx-inline-validation-message__icon" />
         <span part="text"><span part="prefix" class="bx-visually-hidden-text">{PREFIXES[variant]}</span><slot></slot></span>
       </p>

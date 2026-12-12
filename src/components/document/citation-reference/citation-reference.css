@@ -1,5 +1,12 @@
 /* Implements components/citation-reference/spec.md, spec version 0.1.0. */
 @layer bx.elements {
+  /* The number of a source, such as [1], as the text of the document names it. */
+  @counter-style bx-citation-reference {
+    system: extends decimal;
+    prefix: "[";
+    suffix: "]";
+  }
+
   .bx-citation-reference {
     display: flex;
     flex-direction: column;
@@ -24,6 +31,7 @@
 
   .bx-citation-reference__entry {
     display: list-item;
+    list-style: bx-citation-reference;
     padding-inline-start: var(--bx-space-100);
     color: var(--bx-color-text-primary);
     font-family: var(--bx-type-body-md-font-family);
@@ -38,7 +46,6 @@
   }
 
   .bx-citation-reference__entry::marker {
-    content: "[" counter(list-item) "]";
     color: var(--bx-color-text-secondary);
     font-weight: var(--bx-font-weight-semibold);
     font-variant-numeric: tabular-nums;

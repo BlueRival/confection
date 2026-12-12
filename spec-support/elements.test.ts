@@ -70,6 +70,13 @@ describe('the elements of the library', () => {
     expect(sources.flatMap(reachesInto)).toEqual([]);
   });
 
+  // Chromium takes the role of paragraph away from a `p` that is a flex box in a shadow root, and a screen reader then leaves the message out.
+  it('give each message of a wrong field the role of a paragraph', () => {
+    const messages = filesUnder('src').filter((file) => file.endsWith('.tsx')).flatMap((file) => fs.readFileSync(path.join(ROOT, file), 'utf8').match(/<p\b[^>]*bx-inline-validation-message[ "'][^>]*>/g) ?? []);
+    expect(messages).not.toEqual([]);
+    expect(messages.filter((tag) => !tag.includes(' role="paragraph"'))).toEqual([]);
+  });
+
   it('have nothing loose beside their folders', () => {
     const groups = fs.readdirSync(path.join(ROOT, COMPONENTS), { withFileTypes: true }).filter((group) => path.join(COMPONENTS, group.name) !== BASE);
     const inGroups = groups.filter((group) => group.isDirectory()).flatMap((group) => fs.readdirSync(path.join(ROOT, COMPONENTS, group.name), { withFileTypes: true }).filter((entry) => !entry.isDirectory()).map((entry) => path.join(group.name, entry.name)));

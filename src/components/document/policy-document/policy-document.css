@@ -75,7 +75,8 @@
     min-width: 0;
   }
 
-  /* A section. Its number comes from a counter and is drawn before the heading. */
+  /* A section. Its number comes from a counter and is drawn before the heading. Every number of the policy stands in the line of its text, with a tab
+     after it that ends at the start of the text: a screen reader leaves out a number that is placed or is a box of its own. */
   /* A section stays a list item so that it counts. */
   .bx-policy-document__section {
     counter-increment: bx-policy-section;
@@ -84,8 +85,9 @@
   }
 
   .bx-policy-document__heading {
-    display: flex;
-    gap: var(--bx-space-150);
+    --_number: calc(var(--bx-space-600) + var(--bx-space-150));
+    padding-inline-start: var(--_number);
+    text-indent: calc(-1 * var(--_number));
     color: var(--bx-color-text-primary);
     font-family: var(--bx-type-headline-md-font-family);
     font-weight: var(--bx-type-headline-md-font-weight);
@@ -97,9 +99,9 @@
   }
 
   .bx-policy-document__heading::before {
-    content: counter(bx-policy-section);
-    flex: none;
-    min-inline-size: var(--bx-space-600);
+    content: counter(bx-policy-section) "\9";
+    white-space: pre;
+    tab-size: var(--_number);
     color: var(--bx-color-text-brand);
   }
 
@@ -116,15 +118,15 @@
   /* A clause has a hanging indent: the number at 36 pt and the text at 72 pt from the start of the section. */
   .bx-policy-document__clause {
     counter-increment: bx-policy-clause;
-    position: relative;
     padding-inline-start: var(--bx-space-600);
+    text-indent: calc(-1 * var(--bx-space-600));
     break-inside: avoid;
   }
 
   .bx-policy-document__clause::before {
-    content: counter(bx-policy-section) "." counter(bx-policy-clause);
-    position: absolute;
-    inset-inline-start: 0;
+    content: counter(bx-policy-section) "." counter(bx-policy-clause) "\9";
+    white-space: pre;
+    tab-size: var(--bx-space-600);
     color: var(--bx-color-text-brand);
     font-weight: var(--bx-font-weight-semibold);
     font-variant-numeric: tabular-nums;
@@ -142,14 +144,14 @@
 
   .bx-policy-document__subclause {
     counter-increment: bx-policy-subclause;
-    position: relative;
     padding-inline-start: var(--bx-space-600);
+    text-indent: calc(-1 * var(--bx-space-600));
   }
 
   .bx-policy-document__subclause::before {
-    content: counter(bx-policy-section) "." counter(bx-policy-clause) "." counter(bx-policy-subclause);
-    position: absolute;
-    inset-inline-start: 0;
+    content: counter(bx-policy-section) "." counter(bx-policy-clause) "." counter(bx-policy-subclause) "\9";
+    white-space: pre;
+    tab-size: var(--bx-space-600);
     color: var(--bx-color-text-brand);
     font-weight: var(--bx-font-weight-semibold);
     font-variant-numeric: tabular-nums;

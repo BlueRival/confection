@@ -10,6 +10,14 @@ describe('citation-reference', () => {
   it('styles the class bx-citation-reference', () => {
     expect(sheet).toMatch(/\.bx-citation-reference(?![a-z0-9-])/);
   });
+
+  // The text of a document names its sources by number. A browser gives a screen reader the number of a counter style, and not a number that a
+  // marker gets from `content`.
+  it('numbers the sources with a counter style, so that a screen reader says the number', () => {
+    expect(sheet).toMatch(/@counter-style bx-citation-reference \{[^}]*prefix: "\[";[^}]*suffix: "\]";/);
+    expect(sheet).toContain('list-style: bx-citation-reference;');
+    expect(sheet).not.toContain('content:');
+  });
 });
 
 checkContract(import.meta.dirname, samples);

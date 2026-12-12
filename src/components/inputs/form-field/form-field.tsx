@@ -108,7 +108,7 @@ export class BxFormField {
 
   private renderError() {
     return this.error ? (
-      <p part="error" class="bx-inline-validation-message" id="error">
+      <p part="error" role="paragraph" class="bx-inline-validation-message" id="error">
         <Icon name="error" class="bx-inline-validation-message__icon" />
         <span class="bx-visually-hidden-text">Error: </span>{this.error}
       </p>
@@ -122,7 +122,7 @@ export class BxFormField {
         role={this.group ? 'group' : undefined} aria-labelledby={this.group ? 'label' : undefined}
         aria-describedby={this.group && describedBy ? describedBy : undefined}>
         <div part="label" class="bx-form-field__label" id="label" onClick={this.focusControl}>
-          {this.label}{this.optional ? <span part="optional" class="bx-form-field__optional">(optional)</span> : null}
+          {this.label}{this.optional ? [' ', <span part="optional" class="bx-form-field__optional">(optional)</span>] : null}
         </div>
         {this.hint ? <p part="hint" class="bx-form-field__hint" id="hint">{this.hint}</p> : null}
         {this.renderError()}
