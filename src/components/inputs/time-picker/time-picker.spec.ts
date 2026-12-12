@@ -26,6 +26,19 @@ describe('time-picker', () => {
     expect(host.classList.contains('hydrated')).toBe(true);
   });
 
+  it('tells another element what is wrong before it shows it, and a form reset clears text that is not a time', async () => {
+    const { host, input } = await picker();
+    const problem = async (): Promise<string> => (host as unknown as { getProblem(): Promise<string> }).getProblem();
+    await enter(input, 'noonish');
+    expect(await problem()).not.toBe('');
+    expect(textsOf(host, '.bx-inline-validation-message')).toEqual([]);
+    await leave(input);
+    expect(textsOf(host, '.bx-inline-validation-message')).toHaveLength(1);
+    (host as unknown as { formResetCallback(): void }).formResetCallback();
+    await rendered();
+    expect([input.value, await problem(), textsOf(host, '.bx-inline-validation-message')]).toEqual(['', '', []]);
+  });
+
   it('lists the times from min to max at each step, and uses 30 minutes for a step that is not 15, 30, or 60', async () => {
     const { host } = await picker({ step: 15, min: '08:00', max: '09:00', open: true });
     expect(textsOf(host, '[role="option"]')).toEqual(['8:00 a.m.', '8:15 a.m.', '8:30 a.m.', '8:45 a.m.', '9:00 a.m.']);

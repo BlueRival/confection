@@ -260,6 +260,7 @@ export class BxDateRangePicker extends BxField {
   formResetCallback(): void {
     this.start = this.defaults.start;
     this.end = this.defaults.end;
+    for (const which of ['start', 'end'] as const) this.setText(which, isValidISO(this.date(which)) ? formatUS(this.date(which)) : '');
     this._touched = false;
   }
 

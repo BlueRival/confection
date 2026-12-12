@@ -7,8 +7,8 @@ than 5 percent, in either direction, has a theory of its cause. A theory is an i
 | Batch | Item | Work | Estimate | Start | End | Actual | Difference | Theory |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | Step 0 | 28 | test time: first run after a change under 60 s | 15 | 2026-12-12 14:01 | 2026-12-12 14:05 | 3.7 | -75% | The cause was one setting: measuring each stage once showed that starting a worker and a DOM for each of 326 spec files took over half of the element tests. The estimate left room for several rounds of changes. First run after a change: 65 to 67 s before, 45.7 s after (measured). |
-| Batch A | 1 | one-time-code-input | 10 | | | | | |
-| Batch A | 2 | date-time-picker | 15 | | | | | |
+| Batch A | 1 | one-time-code-input | 10 | 2026-12-12 14:05 | 2026-12-12 14:12 | 6.7 | -33% | The first design and its tests took about 3 minutes, as fast as past tickets. The rest went to writing the script that shows an element in Chromium, which later items reuse, and to two faults only the browser showed: 8 boxes were wider than a small phone, and the field was still invalid when it said the code was complete. |
+| Batch A | 2 | date-time-picker | 15 | 2026-12-12 14:12 | 2026-12-12 14:21 | 9.2 | -38% | Interrupted: the time includes the design review the user asked for in between and a pause of the session. Extra work inside it: the time rules moved to shared code, and a form reset that left unreadable text was fixed in three existing pickers. |
 | Batch A | 3 | time-range-picker | 9 | | | | | |
 | Batch A | 4 | clock-face | 15 | | | | | |
 | Batch A | A | batch check: full run, contact sheet, review | 8 | | | | | |

@@ -1,10 +1,10 @@
 // A text field for a time of day, with a list of times. It renders the form field, the text input, the combobox, and the time picker inside its shadow root.
-import { AttachInternals, Component, Element, Prop, State, h } from '@stencil/core';
+import { AttachInternals, Component, Element, Method, Prop, State, h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { Icon } from '../../../shared/icon/icon';
 import { BxComboboxBase } from '../../../shared/combobox/combobox-base';
 import type { ActiveStart, ComboOption } from '../../../shared/combobox/combobox.types';
-import { formatTime, pad, parseTime, toMinutes } from './time-picker.helpers';
+import { formatTime, pad, parseTime, toMinutes } from '../../../shared/times';
 
 /**
  * A text field for a time of day, with a list of times every 15, 30, or 60 minutes. The user types a time such as
@@ -142,6 +142,12 @@ export class BxTimePicker extends BxComboboxBase {
     return '';
   }
 
+  /** What is wrong with the typed time, in words that state the fix. It is empty when nothing is wrong. It shows nothing and moves no focus. */
+  @Method()
+  async getProblem(): Promise<string> {
+    return this.currentProblem;
+  }
+
   override componentWillRender(): void {
     if (this.value !== this.seenValue && !this.editing && this.value !== this.committed) this.committed = this.value;
     super.componentWillRender();
@@ -196,6 +202,8 @@ export class BxTimePicker extends BxComboboxBase {
 
   override formResetCallback(): void {
     this.value = this.defaultTime;
+    this.editing = false;
+    this._text = this.textFor(this.defaultTime);
     this._problem = '';
     this.committed = this.defaultTime;
   }
