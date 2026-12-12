@@ -1,10 +1,10 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { opensAbove } from '../../../../spec-support/layout.ts';
+import { opensAbove, placeBoxes } from '../../../../spec-support/layout.ts';
 import { mount, rendered } from '../../../../spec-support/mount.ts';
 import './tooltip.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
-import { inside, point, press } from '../../../../spec-support/user.ts';
+import { inside, point, press, sendThroughSlot } from '../../../../spec-support/user.ts';
 import { samples } from './tooltip.samples.ts';
 
 interface TooltipHost extends HTMLElement { open: boolean; text: string; show: () => Promise<void>; hide: () => Promise<void> }
@@ -40,6 +40,23 @@ describe('using a tooltip', () => {
     await wait(1);
     expect(host.open).toBe(true);
     await point(container, 'mouseleave');
+    expect(host.open).toBe(false);
+  });
+
+  it('opens for the focus of a keyboard, and not for the focus of a mouse click', async () => {
+    const { host, container, button } = await around({ delay: 0 });
+    let byKeyboard = false;
+    Object.defineProperty(button, 'matches', { value: () => byKeyboard });
+    const focused = async (): Promise<boolean> => {
+      vi.useFakeTimers();
+      void sendThroughSlot(button, container, new FocusEvent('focusin'));
+      await wait(0);
+      return host.open;
+    };
+    expect(await focused()).toBe(false);
+    byKeyboard = true;
+    expect(await focused()).toBe(true);
+    await sendThroughSlot(button, container, new FocusEvent('focusout'));
     expect(host.open).toBe(false);
   });
 
@@ -108,6 +125,26 @@ describe('using a tooltip', () => {
 });
 
 describe('where a tooltip opens', () => {
+  it.each([
+    { where: 'centered on a trigger with room on both sides', left: 600, width: 80, page: 1280, direction: 'ltr', align: 'center' },
+    { where: 'from the left edge of a trigger at the left edge', left: 10, width: 40, page: 1280, direction: 'ltr', align: 'start' },
+    { where: 'from the right edge of a trigger at the right edge', left: 1240, width: 30, page: 1280, direction: 'ltr', align: 'end' },
+    { where: 'from the left edge, which is the end of a page that reads from the right', left: 10, width: 40, page: 1280, direction: 'rtl', align: 'end' },
+    { where: 'in a window narrower than the bubble, from the side nearer to the trigger', left: 120, width: 20, page: 150, direction: 'ltr', align: 'end' },
+  ])('opens $where', async ({ left, width, page, direction, align }) => {
+    const { restore } = placeBoxes({ '.bx-tooltip': [left, 100, width, 40], '.bx-tooltip__bubble': [0, 0, 200, 30] }, page);
+    vi.spyOn(window, 'getComputedStyle').mockReturnValue({ direction, getPropertyValue: () => '' } as unknown as CSSStyleDeclaration);
+    try {
+      const { host } = await around({ open: true });
+      await rendered();
+      const classes = inside(host, '.bx-tooltip').classList;
+      expect(['start', 'end'].find((side) => classes.contains(`bx-tooltip--align-${side}`)) ?? 'center').toBe(align);
+    } finally {
+      restore();
+      vi.restoreAllMocks();
+    }
+  });
+
   it.each([
     { where: 'near the bottom of the window, with more room above', placement: 'bottom', top: 700, above: true },
     { where: 'below the window, where a person sees neither side', placement: 'bottom', top: 5000, above: false },

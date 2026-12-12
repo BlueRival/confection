@@ -55,3 +55,12 @@ export function heard(host: EventTarget, name: string): unknown[] {
   host.addEventListener(name, (event) => details.push(event instanceof CustomEvent ? event.detail : null));
   return details;
 }
+
+/**
+ * Sends an event from an element in a slot to the element of the component that hears it. In a browser the event passes through the slot on its way up. In the page
+ * of a spec file it does not, so it is sent where it is heard, with the path it would have.
+ */
+export function sendThroughSlot<Sent extends Event>(from: Element, heardBy: Element, event: Sent): Promise<Sent> {
+  Object.defineProperty(event, 'composedPath', { value: () => [from, heardBy] });
+  return send(heardBy, event);
+}

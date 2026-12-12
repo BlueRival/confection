@@ -1,9 +1,10 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { placeBoxes } from '../../../../spec-support/layout.ts';
 import { mount, rendered } from '../../../../spec-support/mount.ts';
 import './onboarding-tour.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
-import { allInside, click, heard, inside, press, textsOf } from '../../../../spec-support/user.ts';
+import { allInside, click, heard, inside, press, send, textsOf } from '../../../../spec-support/user.ts';
 import { samples } from './onboarding-tour.samples.ts';
 
 interface TourHost extends HTMLElement {
@@ -146,6 +147,37 @@ describe('onboarding-tour', () => {
     const ring = host.shadowRoot?.querySelector<HTMLElement>('.bx-onboarding-tour__ring');
     measure.mockRestore();
     expect([ring?.style.getPropertyValue('--_ring-top'), ring?.style.getPropertyValue('--_ring-left')]).toEqual(['120px', '100px']);
+  });
+
+  // The window is 1280 by 800 pixels, the panel is 300 by 200, and the edge and the gap that the tour reads from its styles are 8 pixels.
+  it.each([
+    { where: 'below its target', placement: 'bottom', left: 500, top: 300, direction: 'ltr', at: ['400px', '348px'] },
+    { where: 'above its target', placement: 'top', left: 500, top: 300, direction: 'ltr', at: ['400px', '92px'] },
+    { where: 'beside its target, at the end', placement: 'end', left: 500, top: 300, direction: 'ltr', at: ['608px', '220px'] },
+    { where: 'beside its target, at the start', placement: 'start', left: 500, top: 300, direction: 'ltr', at: ['192px', '220px'] },
+    { where: 'at the end, which is the left side of a page that reads from the right', placement: 'end', left: 500, top: 300, direction: 'rtl', at: ['192px', '220px'] },
+    { where: 'at the opposite side when the side asked for has no room', placement: 'end', left: 1100, top: 300, direction: 'ltr', at: ['792px', '220px'] },
+    { where: 'above a target at the bottom of the window', placement: 'bottom', left: 500, top: 700, direction: 'ltr', at: ['400px', '492px'] },
+    { where: 'inside the window when its target is at the edge', placement: 'bottom', left: 0, top: 300, direction: 'ltr', at: ['8px', '348px'] },
+  ])('puts the panel $where', async ({ placement, left, top, direction, at }) => {
+    const layout = placeBoxes({ '.bx-onboarding-tour': [0, 0, 1280, 800], '.bx-onboarding-tour__panel': [0, 0, 300, 200], '#find': [left, top, 100, 40] });
+    vi.spyOn(window, 'getComputedStyle').mockReturnValue({ direction, fontSize: '16px', getPropertyValue: () => '8px' } as unknown as CSSStyleDeclaration);
+    try {
+      const { host } = await tour();
+      host.steps = [{ target: document.querySelector('#find'), heading: 'Find', body: 'Search the projects.', placement }];
+      await host.start();
+      await rendered();
+      await rendered();
+      const panel = inside(host, '[role="dialog"]');
+      const corner = (): string[] => ['--_left', '--_top'].map((name) => panel.style.getPropertyValue(name));
+      expect(corner()).toEqual(at);
+      layout.places['#find'] = [500, 200, 100, 40];
+      await send(window, new Event('scroll'));
+      expect(corner()).not.toEqual(at);
+    } finally {
+      layout.restore();
+      vi.restoreAllMocks();
+    }
   });
 });
 
