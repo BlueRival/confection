@@ -7,7 +7,6 @@ export const libraryValuesSchema = z.object({
     name: z.string(),
     formalName: z.string(),
     adjective: z.string(),
-    site: z.string(),
     officialSite: z.boolean(),
     // What an official site is, after the words "An official": "Example website", or "website of the Example Office".
     officialWebsite: z.string(),

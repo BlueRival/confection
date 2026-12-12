@@ -3,13 +3,11 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { beforeAll, describe, expect, it } from 'vitest';
-import { leftOutOf } from '../builder/builders/prefix/left-out.ts';
 import { removeInside } from '../builder/pipeline/remove-tree.ts';
 import { writePage } from '../framework-tests/pages.ts';
 import { readSamples } from '../framework-tests/samples.ts';
 import type { SheetSample } from '../framework-tests/samples.ts';
 import { readSheet } from '../framework-tests/sheet.ts';
-import { values } from '../src/generated/values.ts';
 import { buildImage, listen } from './container.ts';
 import { PASSED_OVER, SAYS_NOTHING } from './exceptions.ts';
 import { readPageSchema, walkedPageSchema } from './heard.ts';
@@ -38,7 +36,7 @@ let walked: ReadonlyMap<string, readonly string[]>;
 
 beforeAll(async () => {
   const source = path.join(ROOT, 'src');
-  samples = await readSamples(source, leftOutOf(values.brand, path.join(source, 'components')));
+  samples = await readSamples(source);
   const sheet = readSheet(DIST, samples);
   const write = (name: string, some: readonly SheetSample[]): Promise<void> =>
     writePage('plain', { ...sheet, samples: some, tokens: [], components: [], classes: [] }, path.join(PAGES, name), { root: ROOT, angularPackages: '' });

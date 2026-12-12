@@ -12,13 +12,13 @@ export const brand = section({
   reference: text().optional(),
   // The name as an adjective, as in "the Example fiscal year". Without it the name is used.
   adjective: text().optional(),
-  // The domain of the brand's sites, such as example.com.
+  // The domain of the brand's sites, such as example.com. No component reads it; a config may state it.
   site: siteName().optional(),
-  // True for a brand whose sites carry a banner that says the site is official.
+  // True for a brand whose footers say that the site is official.
   officialSite: flag().default(false),
   // The label of the legal link in a footer.
   footerLink: text().default('Terms'),
-}).refine((value) => !value.officialSite || Boolean(value.site), { path: ['site'], message: 'a brand with officialSite needs the domain of its sites' });
+});
 
 const word = () => pattern(/^[a-z]+( [a-z]+)*$/, 'lower case words with one space between them, such as service account');
 

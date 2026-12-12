@@ -6,9 +6,6 @@ import type { Segment, SegmentOption } from './segmented-control.types';
 import { mutationObserver } from '../../../shared/observers';
 import type { Size } from '../../../shared/setting-types';
 
-// The slot only collects the option elements, so it is hidden. A slot element has no `hidden` setting in the JSX types.
-const HIDDEN = { hidden: true };
-
 /**
  * A set of mutually exclusive options shown as joined segments, for switching a view or a mode, such as List, Board, and
  * Calendar. Put one `bx-segmented-control-option` inside it for each option, or set `options`. Follows the Radio Group
@@ -143,10 +140,6 @@ export class BxSegmentedControl {
     if (next >= 0 && target) this.choose(target.value, true);
   };
 
-  private readonly handleSlotChange = (): void => {
-    this.collect();
-  };
-
   private renderSegment(segment: Segment, index: number, selected: number, tabStop: number) {
     const off = segment.disabled || this.disabled;
     const narrow = Boolean(segment.icon);
@@ -176,7 +169,7 @@ export class BxSegmentedControl {
       <div part="container" class={classes} role="radiogroup" aria-label={this.label || undefined}
         aria-disabled={this.disabled ? 'true' : undefined} onKeyDown={this.handleKeydown}>
         {segments.map((segment, i) => this.renderSegment(segment, i, selected, tabStop))}
-        <slot {...HIDDEN} onSlotchange={this.handleSlotChange}></slot>
+        <span hidden><slot></slot></span>
       </div>
     );
   }

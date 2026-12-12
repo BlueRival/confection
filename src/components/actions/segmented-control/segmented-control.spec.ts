@@ -74,7 +74,7 @@ describe('segmented-control', () => {
     expect([host.value, changes.length, group.getAttribute('aria-disabled'), segments.map((s) => s.getAttribute('tabindex'))]).toEqual(['week', 0, 'true', ['-1', '-1', '-1']]);
   });
 
-  it('takes its options from the setting, with the label as the value, and follows options added inside it', async () => {
+  it('takes its options from the setting, with the label as the value', async () => {
     const host = await mountElement<SegmentedHost>('bx-segmented-control', { label: 'View', options: [{ label: 'List' }, { value: 'b', label: 'Board', icon: 'chart' }] });
     expect(allInside(host, '[role="radio"]').map((s) => s.getAttribute('aria-label') ?? s.textContent)).toEqual(['List', 'Board']);
     await click(allInside(host, '[role="radio"]')[0]!);
@@ -83,6 +83,17 @@ describe('segmented-control', () => {
     expect(allInside(empty, '[role="radio"]')).toHaveLength(0);
     await press(inside(empty, '[role="radiogroup"]'), 'ArrowRight');
     expect(empty.value).toBe('');
+  });
+
+  it('shows an option that a page adds inside it later, and lets it be chosen', async () => {
+    const { host } = await period();
+    const added = Object.assign(document.createElement('bx-segmented-control-option'), { value: 'year', textContent: 'Year' });
+    host.append(added);
+    await rendered();
+    const segments = allInside(host, '[role="radio"]');
+    expect(segments).toHaveLength(4);
+    await click(segments[3]!);
+    expect(host.value).toBe('year');
   });
 });
 

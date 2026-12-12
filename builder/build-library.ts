@@ -13,8 +13,6 @@ import type { SourceItems } from './boundaries/library-description.ts';
 import { copySource } from './builders/prefix/copy-source.ts';
 import { hasTermRenames, renameTermPath, renameTerms } from './builders/prefix/rename-terms.ts';
 import type { Terms } from './builders/prefix/rename-terms.ts';
-import { leavesOut, leftOutOf } from './builders/prefix/left-out.ts';
-import type { LeftOutSource } from './builders/prefix/left-out.ts';
 import { hideNames } from './builders/obfuscate/hide-names.ts';
 import { renamePrefix } from './builders/prefix/rename.ts';
 import { hasRenames, renameFamilies, renamesOf } from './builders/prefix/rename-families.ts';
@@ -93,14 +91,13 @@ interface Names {
 // The text of a source file or a stylesheet in the names of a config: its words, then its color families, then its prefix.
 const renamed = (text: string, names: Names): string => renamePrefix(renameFamilies(renameTerms(text, names.terms), names.families), SOURCE_PREFIX, names.prefix);
 
-// The source that the Stencil build compiles. A config with the prefix, the color families and the words of the source, and with every item, compiles
-// the source. Any other config, and one that asks for an obfuscated library, compiles a copy of it, in the work folder, in its own names and without
-// the items it leaves out, and with the tsconfig that takes the copy. The generated files are written in the names of the config, so they are copied as they are.
-function prepareSource(at: Folders, names: Names, brand: LeftOutSource, obfuscate: boolean): void {
-  if (!obfuscate && names.prefix === SOURCE_PREFIX && !hasRenames(names.families) && !hasTermRenames(names.terms) && !leavesOut(brand)) return;
+// The source that the Stencil build compiles. A config with the prefix, the color families and the words of the source compiles the
+// source. Any other config, and one that asks for an obfuscated library, compiles a copy of it, in the work folder, in its own names, and with the
+// tsconfig that takes the copy. The generated files are written in the names of the config, so they are copied as they are.
+function prepareSource(at: Folders, names: Names, obfuscate: boolean): void {
+  if (!obfuscate && names.prefix === SOURCE_PREFIX && !hasRenames(names.families) && !hasTermRenames(names.terms)) return;
   const copy = path.join(at.work, 'src');
-  const leftOut = leftOutOf(brand, at.components);
-  copySource(at.source, copy, { rename: (text) => (obfuscate ? hideNames(renamed(text, names)) : renamed(text, names)), renamePath: (relative) => renameTermPath(relative, names.terms), asIs: at.generated, isLeftOut: (file) => file === at.tagTypes || BESIDE_THE_SOURCE.some((end) => file.endsWith(end)) || leftOut(file) });
+  copySource(at.source, copy, { rename: (text) => (obfuscate ? hideNames(renamed(text, names)) : renamed(text, names)), renamePath: (relative) => renameTermPath(relative, names.terms), asIs: at.generated, isLeftOut: (file) => file === at.tagTypes || BESIDE_THE_SOURCE.some((end) => file.endsWith(end)) });
   fs.writeFileSync(at.sourceChoice, `${JSON.stringify({ srcDir: path.relative(at.root, copy), tsconfig: COPY_TSCONFIG })}\n`);
 }
 
@@ -149,8 +146,7 @@ export async function buildLibrary(root: string, config: Config): Promise<readon
   // The custom properties of a config as one minified stylesheet: the tokens, the picture of the band, the palette, and the colors of code.
   const css = (await transform(outputs.css + bandImageRule(bandImage) + palette.css + codeColorsCss(codeColors), { loader: 'css', minify: true })).code;
   const infoScale = infoScaleSheet(values, config.prefix);
-  const isLeftOut = leftOutOf(values.brand, at.components);
-  const sheets = readItemSheets(at.components, isLeftOut);
+  const sheets = readItemSheets(at.components);
   const names: Names = { prefix: config.prefix, families: renamesOf(tokens.data), terms: config.terms };
   const inNames = (text: string): string => renamed(text, names);
   const elements = (await transform(elementsSheet({ prefix: config.prefix, tokens: css, base: inNames(sheets.base), items: [...sheets.items.map(inNames), infoScale] }), { loader: 'css', minify: true })).code;
@@ -167,10 +163,10 @@ export async function buildLibrary(root: string, config: Config): Promise<readon
     palette: palette.colors,
     codeColors: describeCodeColors(codeColors),
     ...(bandImage && { bandImage }),
-    items: await readSourceItems(at.components, { prefix: config.prefix, rename: inNames, renamePath: (relative) => renameTermPath(relative, config.terms), isLeftOut, written, tokens: tokenNames }),
+    items: await readSourceItems(at.components, { prefix: config.prefix, rename: inNames, renamePath: (relative) => renameTermPath(relative, config.terms), written, tokens: tokenNames }),
   };
   writeAll(at.work, new Map([[SOURCE_ITEMS_FILE, JSON.stringify(described)], ['email/index.d.ts', emailModuleTypes(emails)], [SOURCE_MAPS, sourceMapsTsconfig(config.sourceMaps)], [MINIFY, `${JSON.stringify({ minify: config.minify })}\n`]]));
   writeFonts(fontFamiliesOf(tokens.data), path.join(STOCK_FOLDER, 'fonts'), path.join(at.work, FONTS_FOLDER));
-  prepareSource(at, names, values.brand, config.obfuscate);
+  prepareSource(at, names, config.obfuscate);
   return tokens.report;
 }
