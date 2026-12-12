@@ -4,7 +4,7 @@ import { Component, Element, Fragment, Prop, h, Event } from '@stencil/core';
 import type { EventEmitter } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { BxChart } from '../../../shared/chart';
-import { formatValue, niceTicks } from '../../../shared/chart.helpers';
+import { formatValue, niceTicks, tickFormat } from '../../../shared/chart.helpers';
 import type { ChartReading } from '../../../shared/chart.helpers';
 import { BY_NAME, COLS, MAX_BINS, MAX_CELL, READING, ROWS, STEPS } from './choropleth-map.helpers';
 import type { StatePoint, StateTile, ValueClasses } from './choropleth-map.types';
@@ -129,10 +129,8 @@ export class BxChoroplethMap extends BxChart {
     const { edges, steps } = this.classes;
     if (!edges.length) return null;
     const missing = this.points.some((p) => p.value === null);
-    const range = (k: number): string => {
-      const compact = Math.abs(edges[k + 1] ?? 0) >= 10000;
-      return `${formatValue(edges[k], { ...this.fmt, compact })} to ${formatValue(edges[k + 1], { ...this.fmt, compact })}`;
-    };
+    const edgeText = tickFormat(edges, this.fmt);
+    const range = (k: number): string => `${edgeText(edges[k] ?? Number.NaN)} to ${edgeText(edges[k + 1] ?? Number.NaN)}`;
     return (
       <ul class="bx-legend" part="legend" role="list" aria-label="Value classes">
         {steps.map((step, k) => <li class="bx-legend__item">

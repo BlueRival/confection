@@ -63,7 +63,6 @@ export class BxMeterAndProgressChart extends BxChart {
 
   // "On target" or how far below or above, in the unit of the value. A percent measure counts in points.
   private status(p: MeterPoint): string {
-    if (!p.target) return '';
     const gap = Math.abs(p.value - p.target);
     if (gap === 0) return 'On target';
     const amount = this.format === 'percent' ? `${formatValue(gap, { format: 'number', digits: 1 })} points` : formatValue(gap, this.fmt);
@@ -72,15 +71,15 @@ export class BxMeterAndProgressChart extends BxChart {
 
   protected override get tableColumns(): string[] { return [this.categoryLabel, this.valueLabel, 'Target', 'Share of target']; }
   protected override get tableRows(): string[][] {
-    return this.points.map((p) => [p.label, formatValue(p.value, this.fmt), formatValue(p.target, this.fmt),
-      p.target ? formatValue((p.value / p.target) * 100, { format: 'percent', digits: 0 }) : 'No target']);
+    return this.points.map((p) => [p.label, formatValue(p.value, this.fmt),
+      ...(p.target ? [formatValue(p.target, this.fmt), formatValue((p.value / p.target) * 100, { format: 'percent', digits: 0 })] : ['No target', 'No target'])]);
   }
 
   protected override reading(i: number = this.active): ChartReading | null {
     const p = this.points[i];
     if (!p) return null;
-    const status = this.status(p);
-    return { value: formatValue(p.value, this.fmt), label: `${p.label}, target ${formatValue(p.target, this.fmt)}${status ? `, ${status.replace(/^On/, 'on')}` : ''}` };
+    const target = p.target ? `target ${formatValue(p.target, this.fmt)}, ${this.status(p).replace(/^On/, 'on')}` : 'no target';
+    return { value: formatValue(p.value, this.fmt), label: `${p.label}, ${target}` };
   }
 
   // The tooltip opens under the row, because the rows are too close to the top of the plot to hold it above. The base class placement is not used.

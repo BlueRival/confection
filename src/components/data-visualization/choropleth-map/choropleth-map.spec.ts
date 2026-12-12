@@ -50,6 +50,8 @@ describe('choropleth-map', () => {
     const full = STATES_WITH(5);
     const withAll = await mountElement('bx-choropleth-map', { data: full });
     expect(textsOf(withAll, '.bx-legend__label')).toEqual(['0 to 1', '1 to 2', '2 to 3', '3 to 4', '4 to 5']);
+    const rates = await mountElement('bx-choropleth-map', { data: STATES_WITH(0.5) });
+    expect(textsOf(rates, '.bx-legend__label')).toEqual(['0 to 0.1', '0.1 to 0.2', '0.2 to 0.3', '0.3 to 0.4', '0.4 to 0.5']);
     const some = await mountElement('bx-choropleth-map', { data: [{ state: 'Ohio', value: -10 }, { state: 'Utah', value: 30 }] });
     const labels = textsOf(some, '.bx-legend__label');
     expect(labels[0]).toMatch(/^-10 to /);

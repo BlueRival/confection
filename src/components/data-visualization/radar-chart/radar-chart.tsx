@@ -4,7 +4,7 @@ import { Component, Element, Fragment, Prop, h, Event } from '@stencil/core';
 import type { EventEmitter } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { BxChart } from '../../../shared/chart';
-import { niceTicks, formatValue } from '../../../shared/chart.helpers';
+import { niceTicks, formatValue, tickFormat } from '../../../shared/chart.helpers';
 import type { ChartPoint, ChartReading, ChartRow } from '../../../shared/chart.helpers';
 import { applyDefaults } from '../../../shared/defaults';
 import { wrapOrCut, labelBox, keepClear, AXIS_GLYPH } from '../../../shared/chart-parts/chart-parts';
@@ -166,7 +166,7 @@ export class BxRadarChart extends BxChart {
     const outer = nth(ticks, -1);
     const at = (i: number, r: number): [number, number] => [cx + r * Math.cos(angle(i)), cy + r * Math.sin(angle(i))];
     const radius = (v: number): number => (Math.min(Math.max(v, 0), outer) / outer) * R;
-    const fmtTick = (t: number): string => formatValue(t, { ...this.fmt, compact: t >= 10000 });
+    const fmtTick = tickFormat(ticks, this.fmt);
     // The scale numbers start beside the top spoke at the height of their rings, clear of the points on the spoke, over the shapes, with a halo. The outer ones come
     // first, and one that would touch another is left out.
     const outerFirst = [...ticks].reverse();

@@ -8,6 +8,12 @@ import type { TaskItem, TaskSection } from './task-list.types';
 
 const TONE: Record<string, string> = { 'Not started': 'neutral', 'In progress': 'info', Completed: 'success' };
 
+/** What the submit part says: what is left to do, or that everything is done. */
+function submitText(total: number, remaining: number): string {
+  if (total === 1) return remaining ? 'Complete the task to submit.' : 'The task is complete.';
+  return remaining ? `Complete all ${total} tasks to submit. ${remaining} ${remaining === 1 ? 'remains' : 'remain'}.` : `All ${total} tasks are complete.`;
+}
+
 // The defaults of the settings that hold a list: a setting that is not given takes its default (shared/defaults.ts).
 const DEFAULTS = {
   sections: [] as TaskSection[],
@@ -134,8 +140,7 @@ export class BxTaskList {
     return (
       <section part="submit" class="bx-task-list__submit" aria-labelledby={this.submitHeading ? 'submit' : undefined}>
         {this.submitHeading ? <Heading part="submit-heading" class="bx-section-heading" id="submit">{this.submitHeading}</Heading> : null}
-        <p part="submit-text" class="bx-task-list__submit-text">{remaining
-          ? `Complete all ${total} tasks to submit. ${remaining} remain.` : `All ${total} tasks are complete.`}</p>
+        <p part="submit-text" class="bx-task-list__submit-text">{submitText(total, remaining)}</p>
         <bx-button part="submit-button" disabled={remaining > 0} onClick={this.handleSubmit}>{this.submitLabel}</bx-button>
       </section>
     );
@@ -146,7 +151,7 @@ export class BxTaskList {
     const done = tasks.filter((task) => task.status === 'Completed').length;
     return (
       <div part="base" class="bx-task-list">
-        <p part="progress" class="bx-task-list__progress" role="status">You have completed {done} of {tasks.length} tasks.</p>
+        <p part="progress" class="bx-task-list__progress" role="status">You have completed {done} of {tasks.length} {tasks.length === 1 ? 'task' : 'tasks'}.</p>
         {this.sections.map((section, index) => this.renderSection(section, index))}
         {this.submitLabel ? this.renderSubmit(tasks.length, tasks.length - done) : null}
       </div>

@@ -4,6 +4,13 @@
 // spec-support/global-setup.ts runs this compile.
 import type { Config } from '@stencil/core';
 
+// A package that a component uses, such as the chart engine, stays an import in the compiled module, so a spec file can put a mock in its place.
+const isPackage = (id: string): boolean => /^[a-z@]/.test(id) && !id.startsWith('@stencil/');
+const packagesStayImports = {
+  name: 'packages-stay-imports',
+  resolveId: (id: string, importer: string | undefined) => (importer !== undefined && isPackage(id) ? { id, external: true } : null),
+};
+
 export const config: Config = {
   namespace: 'library',
   srcDir: '.spec/src',
@@ -18,5 +25,6 @@ export const config: Config = {
     { type: 'docs-json', file: '.spec/docs.json' },
     { type: 'dist-custom-elements', dir: '.spec/compiled', customElementsExportBehavior: 'auto-define-custom-elements', externalRuntime: true, generateTypeDeclarations: false },
   ],
+  rollupPlugins: { before: [packagesStayImports] },
   extras: { additionalTagTransformers: true },
 };

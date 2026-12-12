@@ -23,7 +23,7 @@ export function niceTicks(min: number, max: number, count = 5): number[] {
   const start = Math.floor(min / step) * step;
   const end = Math.ceil(top / step) * step;
   const ticks: number[] = [];
-  for (let v = start; v <= end + step / 2; v += step) ticks.push(Math.round(v / step) * step);
+  for (let v = start; v <= end + step / 2; v += step) ticks.push(Math.round(v / step) * step + 0); // + 0 turns the -0 of a rounded step into 0
   return ticks;
 }
 
@@ -77,11 +77,25 @@ const formatterFor = (options: Intl.NumberFormatOptions): Intl.NumberFormat => {
 // The cents of one US dollar, as digits (ISO 4217). formatValue writes US dollars only.
 const CURRENCY_DIGITS = 2;
 
+// The digits a small number shows, counted from its first digit that is not zero: 12.3, 1.25, 0.125.
+const SMALL_NUMBER_DIGITS = 3;
+// The most decimals a value shows.
+const VALUE_DIGITS = 6;
+
+// The decimals of a value when the chart names none. A value of 100 or more is written whole. A smaller one keeps its decimals, so 0.5 never
+// reads 1. Dollars show their cents or none.
+function valueDigits(value: number, format: string): number {
+  const size = Math.abs(value);
+  if (size >= 100 || Number.isInteger(value)) return 0;
+  if (format === 'currency') return CURRENCY_DIGITS;
+  return Math.min(VALUE_DIGITS, SMALL_NUMBER_DIGITS - 1 - Math.floor(Math.log10(size)));
+}
+
 // Formats a value for labels, tooltips, and tables. format: number, currency (US dollars), or percent (the value is
 // already in percent). compact uses 12.4K and $4.2M. unit is appended with a space.
 export function formatValue(value: number | null | undefined, { format = 'number', compact = false, unit = '', digits }: FormatOptions = {}): string {
   if (value === null || value === undefined || Number.isNaN(value)) return 'No data';
-  const max = digits ?? (compact ? 1 : format === 'percent' ? 1 : 0);
+  const max = digits ?? (compact || format === 'percent' ? 1 : valueDigits(value, format));
   // The minimum fraction digits are always given. Left out, the engine takes them from the style and the notation, and engines of different
   // ages differ for a compact currency ($20.0K or $20K). Dollars in standard notation show their cents up to `max` ($5.0 with 1 digit, $5.00
   // with 2). Every other text shows only the digits it has, so a compact figure reads $20K and 4.2M.
@@ -92,10 +106,26 @@ export function formatValue(value: number | null | undefined, { format = 'number
   return unit ? `${out} ${unit}` : out;
 }
 
-// Tick labels share one style per axis: compact when the axis reaches 10,000.
+// The size of the unit a compact text counts in: 1,000 for 12.4K, 1,000,000 for 4.2M.
+const compactUnit = (v: number): number => [1e12, 1e9, 1e6, 1e3].find((unit) => Math.abs(v) >= unit) ?? 1;
+
+// The most decimals a tick label shows.
+const TICK_DIGITS = 6;
+
+// The fewest decimals that write every tick as the value it stands at, so no two ticks share a label.
+function tickDigits(ticks: readonly number[], compact: boolean): number {
+  const shown = ticks.map((t) => (compact ? t / compactUnit(t) : t));
+  let digits = 0;
+  while (digits < TICK_DIGITS && shown.some((v) => Math.abs(v - Number(v.toFixed(digits))) > 1e-9)) digits += 1;
+  return digits;
+}
+
+// Tick labels share one style per axis: compact when the axis reaches 10,000. Dollars with cents show both digits of the cents.
 export const tickFormat = (ticks: readonly number[], opts: FormatOptions = {}): ((v: number) => string) => {
   const compact = Math.max(...ticks.map((t) => Math.abs(t))) >= 10000;
-  return (v) => formatValue(v, { ...opts, compact, digits: compact ? 1 : undefined });
+  const needed = tickDigits(ticks, compact);
+  const digits = opts.format === 'currency' && !compact && needed > 0 ? Math.max(CURRENCY_DIGITS, needed) : needed;
+  return (v) => formatValue(v, { ...opts, compact, digits });
 };
 
 // Splits a category label into at most 2 lines that fit `chars` characters each, with an ellipsis when it is longer.

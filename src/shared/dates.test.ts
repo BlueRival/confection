@@ -1,0 +1,54 @@
+// Calendar math, the current date in a time zone, and the reading of typed dates.
+import { describe, expect, it } from 'vitest';
+import { addDays, addMonths, checkText, daysBetween, formatFull, isValidISO, parseUS, startOfWeek, todayIn, todayOf } from './dates.ts';
+
+describe('calendar math', () => {
+  it('crosses the end of a month, a year, and February in a leap year, and keeps the last day of a shorter month', () => {
+    expect([addDays('2026-12-31', 1), addDays('2028-02-28', 1), addDays('2027-02-28', 1), addDays('2026-03-01', -1)]).toEqual(['2027-01-01', '2028-02-29', '2027-03-01', '2026-02-28']);
+    expect([addMonths('2026-01-31', 1), addMonths('2028-01-31', 1), addMonths('2026-12-15', 1), addMonths('2026-01-15', -1)]).toEqual(['2026-02-28', '2028-02-29', '2027-01-15', '2025-12-15']);
+  });
+
+  it('counts each day once across a daylight saving change, and starts the week on Sunday', () => {
+    expect([daysBetween('2026-03-07', '2026-03-09'), daysBetween('2026-11-02', '2026-10-31')]).toEqual([2, -2]);
+    expect([startOfWeek('2026-10-30'), startOfWeek('2026-11-01')]).toEqual(['2026-10-25', '2026-11-01']);
+  });
+
+  it('refuses text that is not an ISO date', () => {
+    expect(() => addDays('10/30/2026', 1)).toThrow(new TypeError('Not an ISO date: 10/30/2026'));
+    expect(['2026-02-29', '2028-02-29', '2026-13-01', '', null].map(isValidISO)).toEqual([false, true, false, false, false]);
+  });
+});
+
+describe('the current date', () => {
+  it('is the date in the named time zone, which can be a day ahead or behind, and in the zone of the reader for a name that is no time zone', () => {
+    const now = new Date('2026-10-31T02:00:00Z');
+    expect([todayIn('America/Denver', now), todayIn('UTC', now), todayIn('Asia/Tokyo', new Date('2026-10-31T16:00:00Z'))]).toEqual(['2026-10-30', '2026-10-31', '2026-11-01']);
+    expect(todayIn('Not/AZone', now)).toBe(todayIn(null, now));
+  });
+
+  it('is the date the page gives when that is a real date', () => {
+    expect(todayOf('2026-10-30')).toBe('2026-10-30');
+    expect(todayOf('2026-02-30', 'UTC')).toBe(todayIn('UTC'));
+  });
+});
+
+describe('a typed date', () => {
+  it('is read with one-digit parts, with "-" or "." between them, and as an ISO date, and is empty when it is not a real date', () => {
+    expect(['10/30/2026', '7/4/2026', ' 7-4-2026 ', '7.4.2026', '2026-10-30'].map(parseUS)).toEqual(['2026-10-30', '2026-07-04', '2026-07-04', '2026-07-04', '2026-10-30']);
+    expect(['02/30/2026', '13/01/2026', 'tomorrow', '10/30/26', '', null].map(parseUS)).toEqual(['', '', '', '', '', '']);
+  });
+
+  it('gets the message for its own problem, accepts both limits themselves, and has no problem when it is empty', () => {
+    const limits = { min: '2026-10-05', max: '2026-10-30', isDateDisabled: (iso: string) => iso === '2026-10-12' };
+    const problem = (text: string): string => checkText(text, limits).problem;
+    expect(problem('10/04/2026')).toBe('Enter a date on or after 10/05/2026');
+    expect(problem('10/31/2026')).toBe('Enter a date on or before 10/30/2026');
+    expect(problem('10/12/2026')).toBe('October 12, 2026 is not available. Enter a different date.');
+    expect(problem('soon')).toBe('Enter a real date in the format MM/DD/YYYY, for example 07/01/2026');
+    expect([checkText('10/05/2026', limits), checkText('10/30/2026', limits), checkText(' ', limits)]).toEqual([{ value: '2026-10-05', problem: '' }, { value: '2026-10-30', problem: '' }, { value: '', problem: '' }]);
+  });
+
+  it('is written in words with its weekday, and as nothing when it is no date', () => {
+    expect([formatFull('2026-10-30'), formatFull('soon'), formatFull(null)]).toEqual(['Friday, October 30, 2026', '', '']);
+  });
+});
