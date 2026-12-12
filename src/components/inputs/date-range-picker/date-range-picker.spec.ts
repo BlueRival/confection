@@ -1,13 +1,128 @@
 import { describe, expect, it } from 'vitest';
-import { mount } from '../../../../spec-support/mount.ts';
+import { mount, rendered } from '../../../../spec-support/mount.ts';
 import './date-range-picker.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
+import { mountElement } from '../../../../spec-support/mount-sample.ts';
+import { internalsOf } from '../../../../spec-support/setup.ts';
+import { click, enter, heard, inside, leave, press, textsOf } from '../../../../spec-support/user.ts';
 import { samples } from './date-range-picker.samples.ts';
+
+interface RangeHost extends HTMLElement {
+  start: string; end: string; open: boolean;
+  show(which?: 'start' | 'end'): Promise<void>; close(options?: { restoreFocus?: boolean }): Promise<void>;
+  validate(options?: { focus?: boolean }): Promise<boolean>; getProblems(): Promise<{ start: string; end: string }>;
+}
+
+// A range picker with a fixed today, and the parts of it that a person uses.
+async function range(settings: Record<string, unknown> = {}): Promise<{ host: RangeHost; start: HTMLInputElement; end: HTMLInputElement }> {
+  const host = await mountElement<RangeHost>('bx-date-range-picker', { label: 'Stay', today: '2026-10-14', ...settings });
+  return { host, start: inside<HTMLInputElement>(host, '#start'), end: inside<HTMLInputElement>(host, '#end') };
+}
+
+const day = (host: HTMLElement, date: string): HTMLElement => inside(inside(host, 'bx-calendar'), `[data-date="${date}"]`);
+// Chooses a date in the calendar with Enter, as the keyboard does.
+const choose = (host: HTMLElement, date: string): Promise<KeyboardEvent> => press(day(host, date), 'Enter');
+const errorsOf = (host: HTMLElement): string[] => textsOf(host, '.bx-inline-validation-message');
+const status = (host: HTMLElement): string => textsOf(host, '[role="status"]')[0] ?? '';
 
 describe('date-range-picker', () => {
   it('renders bx-date-range-picker with its defaults', async () => {
     const host = await mount('<bx-date-range-picker></bx-date-range-picker>');
     expect(host.classList.contains('hydrated')).toBe(true);
+  });
+
+  it('takes the typed dates as the start and the end, tells the page, and submits both under the names', async () => {
+    const { host, start, end } = await range({ name: 'stay' });
+    const inputs = heard(host, 'input');
+    await enter(start, '10/20/2026');
+    await enter(end, '10/25/2026');
+    expect([host.start, host.end, start.value, end.value, inputs.length]).toEqual(['2026-10-20', '2026-10-25', '10/20/2026', '10/25/2026', 2]);
+    expect([...(internalsOf(host).value as FormData).entries()]).toEqual([['stay-start', '2026-10-20'], ['stay-end', '2026-10-25']]);
+    const named = await range({ startName: 'from', endName: 'to', start: '2026-11-02', end: '2026-11-20' });
+    expect([...(internalsOf(named.host).value as FormData).keys()]).toEqual(['from', 'to']);
+  });
+
+  it('says what is wrong after the control is left: a wrong date, an end before the start, a range that is too long', async () => {
+    const { host, start, end } = await range({ min: '2026-10-10', maxDays: 7 });
+    await enter(start, '13/45/2026');
+    expect(errorsOf(host)).toEqual([]);
+    await leave(start);
+    expect(errorsOf(host)).toEqual(['Error: Enter a real date in the format MM/DD/YYYY, for example 07/01/2026']);
+    await enter(start, '10/20/2026');
+    await enter(end, '10/19/2026');
+    expect(errorsOf(host)).toEqual(['Error: The end date must be on or after the start date']);
+    expect(internalsOf(host).validationMessage).toBe('The end date must be on or after the start date');
+    await enter(end, '10/27/2026');
+    expect(errorsOf(host)).toEqual(['Error: The range cannot be longer than 7 days. Choose a shorter range.']);
+    await enter(end, '10/26/2026');
+    await enter(start, '10/09/2026');
+    expect([errorsOf(host), host.start]).toEqual([['Error: Enter a date on or after 10/10/2026'], '']);
+    await enter(start, '10/20/2026');
+    expect([errorsOf(host), internalsOf(host).validationMessage]).toEqual([[], '']);
+  });
+
+  it('shows the message of the latest date instead of the default one', async () => {
+    const { host, end } = await range({ max: '2026-10-30', maxMessage: 'Choose an end in October' });
+    await enter(end, '11/02/2026');
+    await leave(end);
+    expect(errorsOf(host)).toEqual(['Error: Choose an end in October']);
+  });
+
+  it('validates with its method: shows the problems, moves the focus to the first one, and answers whether the range is acceptable', async () => {
+    const { host, start, end } = await range({ required: true });
+    expect(internalsOf(host).validationMessage).toBe('Enter a start date and an end date');
+    expect(await host.getProblems()).toEqual({ start: '', end: '' });
+    expect(await host.validate({ focus: false })).toBe(false);
+    await rendered();
+    expect(await host.getProblems()).toEqual({ start: 'Enter a start date in the format MM/DD/YYYY, for example 07/01/2026', end: 'Enter an end date in the format MM/DD/YYYY, for example 07/01/2026' });
+    expect(errorsOf(host)).toHaveLength(2);
+    await host.validate();
+    await rendered();
+    expect(host.shadowRoot?.activeElement).toBe(start);
+    await enter(start, '10/20/2026');
+    await host.validate();
+    await rendered();
+    expect(host.shadowRoot?.activeElement).toBe(end);
+    await enter(end, '10/21/2026');
+    expect([await host.validate(), internalsOf(host).validationMessage, errorsOf(host)]).toEqual([true, '', []]);
+  });
+
+  it('opens from the field that Alt+Arrow Down is pressed in, moves the focus into the calendar, and closes with Escape and the focus on that button', async () => {
+    const { host, end } = await range({ start: '2026-10-20', end: '2026-10-22' });
+    const endButton = inside(host, '.bx-date-range-picker__item--end .bx-date-picker__button');
+    await press(end, 'ArrowDown');
+    expect(host.open).toBe(false);
+    await press(end, 'ArrowDown', { altKey: true });
+    await rendered();
+    expect([host.open, endButton.getAttribute('aria-expanded'), inside(host, 'bx-calendar').shadowRoot?.activeElement]).toEqual([true, 'true', day(host, '2026-10-20')]);
+    await press(inside(host, 'bx-calendar'), 'Escape');
+    expect([host.open, host.shadowRoot?.activeElement]).toEqual([false, endButton]);
+  });
+
+  it('chooses a range in the calendar: the first date sets the start and keeps it open, the second sets the end, tells the page once, and closes', async () => {
+    const { host, start, end } = await range();
+    const [inputs, changes] = [heard(host, 'input'), heard(host, 'change')];
+    await click(inside(host, '.bx-date-range-picker__item--start .bx-date-picker__button'));
+    expect(status(host)).toBe('Choose a start date, then an end date.');
+    await choose(host, '2026-10-20');
+    expect([host.start, host.end, start.value, host.open, inputs.length, changes.length]).toEqual(['2026-10-20', '', '10/20/2026', true, 1, 0]);
+    expect(status(host)).toBe('Start date October 20, 2026. Choose an end date.');
+    await choose(host, '2026-10-24');
+    expect([host.start, host.end, end.value, host.open, inputs.length, changes.length]).toEqual(['2026-10-20', '2026-10-24', '10/24/2026', false, 2, 1]);
+    expect(internalsOf(host).value).toBeNull();
+  });
+
+  it('puts the dates back when it closes before an end date is chosen, and does not open when it is disabled', async () => {
+    const { host, start } = await range({ start: '2026-10-05', end: '2026-10-08' });
+    await host.show();
+    await choose(host, '2026-10-20');
+    expect([host.start, host.end]).toEqual(['2026-10-20', '']);
+    await host.close();
+    await rendered();
+    expect([host.start, host.end, start.value, host.open]).toEqual(['2026-10-05', '2026-10-08', '10/05/2026', false]);
+    const off = await range({ disabled: true });
+    await off.host.show('end');
+    expect(off.host.open).toBe(false);
   });
 });
 

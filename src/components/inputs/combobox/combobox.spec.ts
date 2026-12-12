@@ -1,14 +1,172 @@
-import { describe, expect, it } from 'vitest';
-import { mount } from '../../../../spec-support/mount.ts';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { mount, rendered } from '../../../../spec-support/mount.ts';
 import './combobox.tsx';
 import { placePopup } from '../../../shared/popup';
 import { checkContract } from '../../../../spec-support/contract.ts';
+import { mountElement } from '../../../../spec-support/mount-sample.ts';
+import { internalsOf } from '../../../../spec-support/setup.ts';
+import { click, enter, heard, inside, leave, point, press, textsOf } from '../../../../spec-support/user.ts';
 import { samples } from './combobox.samples.ts';
+
+const FRUIT = [
+  { value: 'apple', label: 'Apple' }, { value: 'banana', label: 'Banana', disabled: true }, { value: 'cherry', label: 'Cherry' }, { value: 'citron', label: 'Citron' },
+];
+
+interface ComboHost extends HTMLElement { value: string; open: boolean; filter: ((query: string) => unknown) | null }
+
+// The combobox of four fruits, its input, the option that a screen reader is told is active, and what the status region says.
+async function fruit(settings: Record<string, unknown> = {}): Promise<{ host: ComboHost; input: HTMLInputElement; active: () => string | undefined; said: () => string }> {
+  const host = await mountElement<ComboHost>('bx-combobox', { label: 'Fruit', options: FRUIT, ...settings });
+  const input = inside<HTMLInputElement>(host, 'input');
+  const active = (): string | undefined => {
+    const id = input.getAttribute('aria-activedescendant');
+    return id === null ? undefined : inside(host, `#${id} .bx-combobox__option-label`).textContent;
+  };
+  return { host, input, active, said: () => inside(host, '[role="status"]').textContent };
+}
+
+afterEach(() => {
+  vi.useRealTimers();
+  vi.restoreAllMocks();
+});
 
 describe('combobox', () => {
   it('renders bx-combobox with its defaults', async () => {
     const host = await mount('<bx-combobox></bx-combobox>');
     expect(host.classList.contains('hydrated')).toBe(true);
+  });
+
+  it('narrows the list to the typed text, highlights the first match, and announces the count', async () => {
+    const { host, input, active, said } = await fruit();
+    await enter(input, 'c');
+    expect([host.open, textsOf(host, '[role="option"]'), active(), said()]).toEqual([true, ['Cherry', 'Citron'], 'Cherry', '2 results available']);
+    await enter(input, 'cit');
+    expect([textsOf(host, '[role="option"]'), said()]).toEqual([['Citron'], '1 result available']);
+    await enter(input, 'zzz');
+    expect([textsOf(host, '[role="option"]'), textsOf(host, '.bx-combobox__message'), said(), active()]).toEqual([[], ['No results found'], 'No results found', undefined]);
+  });
+
+  it('opens and moves with the arrow keys, wraps at the ends, and skips a disabled option', async () => {
+    const { host, input, active } = await fruit();
+    const steps: Array<string | undefined> = [];
+    for (const key of ['ArrowDown', 'ArrowDown', 'ArrowDown', 'ArrowDown', 'ArrowUp']) {
+      await press(input, key);
+      steps.push(active());
+    }
+    expect(steps).toEqual(['Apple', 'Cherry', 'Citron', 'Apple', 'Citron']);
+    await press(input, 'ArrowUp', { altKey: true });
+    expect([host.open, active()]).toEqual([false, undefined]);
+    await press(input, 'ArrowUp');
+    expect([host.open, active()]).toEqual([true, 'Citron']);
+    await press(input, 'Escape');
+    await press(input, 'ArrowDown', { altKey: true });
+    expect([host.open, active()]).toEqual([true, undefined]);
+  });
+
+  it('chooses the active option with Enter, tells the page once, and does nothing when the list is closed', async () => {
+    const { host, input } = await fruit();
+    const [inputs, changes] = [heard(host, 'input'), heard(host, 'change')];
+    await press(input, ['ArrowDown', 'ArrowDown', 'Enter']);
+    expect([host.value, host.open, input.value, internalsOf(host).value]).toEqual(['cherry', false, 'Cherry', 'cherry']);
+    expect([inputs.length, changes.length]).toEqual([1, 1]);
+    await press(input, ['ArrowDown', 'Enter']);
+    expect([host.value, inputs.length, changes.length]).toEqual(['cherry', 1, 1]);
+    await press(input, 'Enter');
+    expect([host.open, changes.length]).toEqual([false, 1]);
+  });
+
+  it('closes with Escape and keeps the value, and a second Escape clears the field and tells the page', async () => {
+    const { host, input } = await fruit({ value: 'apple' });
+    const changes = heard(host, 'change');
+    await press(input, ['ArrowDown', 'ArrowDown', 'Escape']);
+    expect([host.open, host.value, input.value, changes.length]).toEqual([false, 'apple', 'Apple', 0]);
+    const second = await press(input, 'Escape');
+    expect([host.value, input.value, changes.length, internalsOf(host).value, second.defaultPrevented]).toEqual(['', '', 1, '', true]);
+  });
+
+  it('chooses the typed text that names an option when focus leaves, clears the value for empty text, and reverts other text', async () => {
+    const { host, input } = await fruit({ value: 'apple' });
+    const changes = heard(host, 'change');
+    await enter(input, 'CHERRY');
+    await leave(input);
+    expect([host.value, input.value, host.open, changes.length]).toEqual(['cherry', 'Cherry', false, 1]);
+    await enter(input, 'banana');
+    await leave(input);
+    expect([host.value, input.value, changes.length]).toEqual(['cherry', 'Cherry', 1]);
+    await enter(input, 'che');
+    await press(input, 'Tab');
+    expect([host.value, input.value, host.open, changes.length]).toEqual(['cherry', 'Cherry', false, 1]);
+    await enter(input, '  ');
+    await leave(input);
+    expect([host.value, input.value, changes.length]).toEqual(['', '', 2]);
+  });
+
+  it('closes and commits the text on a press outside, and stays open for a press inside', async () => {
+    const { host, input } = await fruit();
+    await enter(input, 'citron');
+    await point(inside(host, '.bx-combobox__popup'), 'pointerdown');
+    expect([host.open, host.value]).toEqual([true, '']);
+    await point(document.body, 'pointerdown');
+    expect([host.open, host.value, input.value]).toEqual([false, 'citron', 'Citron']);
+  });
+
+  it('chooses a clicked option but not a disabled one, and does not open when it is disabled', async () => {
+    const { host, input } = await fruit({ required: true });
+    expect(internalsOf(host).validationMessage).toBe('Choose an option');
+    await click(inside(host, '.bx-combobox__toggle'));
+    const [, banana, cherry] = [...host.shadowRoot!.querySelectorAll<HTMLElement>('[role="option"]')];
+    await click(banana!);
+    expect([host.value, host.open]).toEqual(['', true]);
+    await click(cherry!);
+    expect([host.value, host.open, internalsOf(host).validationMessage]).toEqual(['cherry', false, '']);
+    const off = await fruit({ disabled: true });
+    await press(off.input, 'ArrowDown');
+    expect(off.host.open).toBe(false);
+  });
+
+  it('asks the filter function once after the delay, shows loading, and the newest request wins', async () => {
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+    const answers = new Map<string, (found: unknown) => void>();
+    const asked: string[] = [];
+    const filter = (query: string): Promise<unknown> => new Promise((resolve) => { asked.push(query); answers.set(query, resolve); });
+    const { host, input } = await fruit({ filter, options: [], debounce: 100 });
+    await enter(input, 'a');
+    await enter(input, 'ap');
+    await vi.advanceTimersByTimeAsync(99);
+    expect(asked).toEqual([]);
+    await vi.advanceTimersByTimeAsync(1);
+    await rendered();
+    expect([asked, textsOf(host, '.bx-combobox__message')]).toEqual([['ap'], ['Loading results']]);
+    await enter(input, 'ch');
+    await vi.advanceTimersByTimeAsync(100);
+    answers.get('ch')?.([{ value: 'cherry', label: 'Cherry' }]);
+    await vi.advanceTimersByTimeAsync(0);
+    answers.get('ap')?.([{ value: 'apple', label: 'Apple' }]);
+    await vi.advanceTimersByTimeAsync(0);
+    await rendered();
+    expect([textsOf(host, '[role="option"]'), textsOf(host, '.bx-combobox__message')]).toEqual([['Cherry'], []]);
+  });
+
+  it('shows the failure text, tells the page with bx-filter-error, and tries again on the next key', async () => {
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+    const error = new Error('offline');
+    const log = vi.spyOn(console, 'error').mockImplementation(() => undefined);
+    let down = true;
+    const filter = (): Promise<unknown> => (down ? Promise.reject(error) : Promise.resolve([{ value: 'apple', label: 'Apple' }]));
+    const { host, input, said } = await fruit({ filter, options: [], debounce: 10 });
+    const failures = heard(host, 'bx-filter-error');
+    await enter(input, 'a');
+    await vi.advanceTimersByTimeAsync(10);
+    await rendered();
+    const text = 'Results could not be loaded. Try again.';
+    expect(log).toHaveBeenCalledTimes(1);
+    expect(failures).toEqual([{ text, error }]);
+    expect([textsOf(host, '.bx-combobox__message'), textsOf(host, '[role="option"]'), said()]).toEqual([[text], [], text]);
+    down = false;
+    await enter(input, 'ap');
+    await vi.advanceTimersByTimeAsync(10);
+    await rendered();
+    expect([textsOf(host, '.bx-combobox__message'), textsOf(host, '[role="option"]'), failures.length]).toEqual([[], ['Apple'], 1]);
   });
 });
 
