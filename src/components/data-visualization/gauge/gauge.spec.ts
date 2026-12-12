@@ -5,7 +5,7 @@ import { checkContract } from '../../../../spec-support/contract.ts';
 import { checkReading, readKeys } from '../../../../spec-support/chart-reading.ts';
 import { samples } from './gauge.samples.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
-import { textsOf } from '../../../../spec-support/user.ts';
+import { allInside, inside, point, textsOf } from '../../../../spec-support/user.ts';
 
 describe('gauge', () => {
   it('renders bx-gauge with its defaults', async () => {
@@ -24,6 +24,15 @@ describe('gauge by a person', () => {
     const { texts, told } = await readKeys(host, ['ArrowRight', 'ArrowRight', 'ArrowRight', 'Home']);
     expect(texts).toEqual(['Current value, in the Watch band: 82%', 'On track band: 0% to 70%', 'Watch band: 70% to 100%', 'Current value, in the Watch band: 82%']);
     expect(told[1]).toEqual({ index: 1, label: 'On track band', value: 0 });
+  });
+
+  it('reads the current value when the pointer is on the marker, and a band when the pointer is on the band', async () => {
+    const host = await mountElement('bx-gauge', { value: 82, min: 0, max: 100, format: 'percent', bands: BANDS });
+    const reading = (): string => textsOf(host, '.bx-chart-tooltip').join('');
+    await point(inside(host, '.bx-gauge__marker-ring'), 'pointerenter');
+    expect(reading()).toContain('82%');
+    await point(allInside(host, '.bx-gauge__band')[0]!, 'pointerenter');
+    expect(reading()).toContain('0% to 70%');
   });
 
   it('moves the reading to the band of the new value, and reads a value in the first band as that band', async () => {

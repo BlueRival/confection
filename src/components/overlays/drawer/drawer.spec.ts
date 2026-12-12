@@ -87,6 +87,11 @@ describe('drawer', () => {
     Object.defineProperties(body, { scrollHeight: { value: 900 }, clientHeight: { value: 400 } });
     await resize();
     expect(said()).toEqual(['0', 'region', 'heading']);
+    inside(host, '.bx-drawer__close').focus();
+    host.querySelector('button')?.remove();
+    host.querySelector('input')?.remove();
+    await press(inside(host, '.bx-drawer__close'), 'Tab', { shiftKey: true });
+    expect(host.shadowRoot?.activeElement).toBe(body);
   });
 
   it('lets the page scroll again when it is taken off the page while it is open', async () => {

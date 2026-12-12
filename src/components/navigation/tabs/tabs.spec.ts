@@ -36,6 +36,18 @@ describe('tabs', () => {
     expect(host.shadowRoot?.activeElement).toBe(tabsOf(host)[0]);
   });
 
+  it('moves the other way with the arrow keys on a page that reads from right to left, and leaves other keys to the page', async () => {
+    const host = await four();
+    host.style.direction = 'rtl';
+    const steps: number[] = [];
+    for (const key of ['ArrowLeft', 'ArrowLeft', 'ArrowRight']) {
+      await press(tabsOf(host)[host.selected]!, key);
+      steps.push(host.selected);
+    }
+    const down = await press(tabsOf(host)[host.selected]!, 'ArrowDown');
+    expect([steps, host.selected, down.defaultPrevented]).toEqual([[2, 3, 2], 2, false]);
+  });
+
   it('tells the page once for each change of tab, with the new index', async () => {
     const host = await four();
     const changes = heard(host, 'bx-tab-change');

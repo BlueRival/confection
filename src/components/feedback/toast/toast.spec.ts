@@ -105,6 +105,25 @@ describe('toast', () => {
     expect(closes).toEqual([{ reason: 'timeout' }]);
   });
 
+  it('stops its time while the focus is in it, also when the focus moves from one of its buttons to the other', async () => {
+    const { host, closes } = await toast({ actionLabel: 'Undo' });
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'Date'] });
+    host.duration = 5000;
+    await vi.advanceTimersByTimeAsync(3000);
+    const within = vi.spyOn(host, 'matches').mockReturnValue(true);
+    host.dispatchEvent(new FocusEvent('focusin'));
+    await vi.advanceTimersByTimeAsync(10000);
+    host.dispatchEvent(new FocusEvent('focusout'));
+    await vi.advanceTimersByTimeAsync(10000);
+    expect(closes).toEqual([]);
+    within.mockReturnValue(false);
+    host.dispatchEvent(new FocusEvent('focusout'));
+    await vi.advanceTimersByTimeAsync(1990);
+    expect(closes).toEqual([]);
+    await vi.advanceTimersByTimeAsync(20);
+    expect([closes, within.mock.calls]).toEqual([[{ reason: 'timeout' }], [[':focus-within'], [':focus-within']]]);
+  });
+
   it('closes once with the close button, once with the action button after it tells the page, and once with dismiss', async () => {
     const withAction = await toast({ actionLabel: 'Undo' });
     const actions = heard(withAction.host, 'bx-action');

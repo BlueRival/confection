@@ -1,10 +1,10 @@
-import { describe, expect, it } from 'vitest';
-import { mount } from '../../../../spec-support/mount.ts';
+import { describe, expect, it, vi } from 'vitest';
+import { mount, rendered } from '../../../../spec-support/mount.ts';
 import './date-input.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { internalsOf } from '../../../../spec-support/setup.ts';
-import { enter, heard, inside, leave, send, textsOf } from '../../../../spec-support/user.ts';
+import { enter, heard, inside, leave, press, send, textsOf } from '../../../../spec-support/user.ts';
 import { samples } from './date-input.samples.ts';
 
 interface DateInputHost extends HTMLElement { value: string }
@@ -109,6 +109,23 @@ describe('date-input', () => {
     expect(changes).toHaveLength(1);
     const off = await dateInput({ disabled: true });
     expect([off.month.disabled, off.day.disabled, off.year.disabled]).toEqual([true, true, true]);
+  });
+
+  it('submits its form on Enter with the date typed so far, but not while the person composes a character', async () => {
+    const form = document.createElement('form');
+    const submit = vi.spyOn(form, 'requestSubmit').mockImplementation(() => undefined);
+    const fields = await dateInput({ name: 'birth' });
+    document.body.append(form);
+    form.append(fields.host);
+    await rendered();
+    await enter(fields.month, '4');
+    await enter(fields.day, '27');
+    await enter(fields.year, '1984');
+    await press(fields.year, 'Enter', { isComposing: true });
+    await press(fields.year, '5');
+    expect(submit).not.toHaveBeenCalled();
+    const entered = await press(fields.year, 'Enter');
+    expect([submit.mock.calls.length, entered.defaultPrevented, internalsOf(fields.host).value]).toEqual([1, true, '1984-04-27']);
   });
 
   it('names the three fields for browser autofill when it is a birth date', async () => {
