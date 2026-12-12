@@ -40,14 +40,10 @@ export class BxDisclosure {
     this.host.dispatchEvent(new CustomEvent('toggle', { detail: { open }, bubbles: true, composed: true }));
   };
 
-  private readonly liveOpen = (details?: HTMLElement): void => {
-    if (details && 'open' in details && details.open !== this.open) details.open = this.open;
-  };
-
   render(): VNode {
     const classes = { 'bx-disclosure': true, 'bx-disclosure--animated': true, 'bx-disclosure--boxed': this.boxed };
     return (
-      <details part="base" class={classes} name={this.name || undefined} ref={this.liveOpen} onToggle={this.handleToggle}>
+      <details part="base" class={classes} name={this.name || undefined} open={this.open} onToggle={this.handleToggle}>
         <summary part="summary" class="bx-disclosure__summary">
           <span>{this.summary}</span><Icon name="chevron-down" class="bx-disclosure__icon" />
         </summary>

@@ -14,9 +14,9 @@ export interface StackPart {
   color: number | string;
 }
 
-// One part of a bar: its series, and its value.
+// One part of a bar: its series, and its value, which is null when the data has none.
 export interface Segment extends StackPart {
-  value: number;
+  value: number | null;
 }
 
 // One bar: its category, its total, and its parts.

@@ -25,6 +25,14 @@ describe('the ring values of a radar chart', () => {
     expect(ticks).toEqual(ticks.map(() => ['start', 10]));
     expect(ticks.length).toBeGreaterThan(1);
   });
+
+  it('show the decimals of a scale below 1, so no two rings have the same value', async () => {
+    const data = ['Identity', 'Network', 'Data'].map((label) => ({ label, values: { score: 0.8 } }));
+    const root = await drawChart('bx-radar-chart', { data, series: [{ key: 'score', label: 'Score' }] });
+    const texts = [...root.querySelectorAll('.bx-radar-chart__tick')].map((tick) => tick.textContent);
+    expect(texts[0]).toBe('0.8');
+    expect(new Set(texts).size).toBe(texts.length);
+  });
 });
 
 checkContract(import.meta.dirname, samples, {

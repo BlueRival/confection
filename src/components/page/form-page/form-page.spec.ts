@@ -1,13 +1,48 @@
-import { describe, expect, it } from 'vitest';
-import { mount } from '../../../../spec-support/mount.ts';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { mount, rendered } from '../../../../spec-support/mount.ts';
 import './form-page.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
+import { mountElement } from '../../../../spec-support/mount-sample.ts';
+import { inside } from '../../../../spec-support/user.ts';
 import { samples } from './form-page.samples.ts';
 
 describe('form-page', () => {
   it('renders bx-form-page with its defaults', async () => {
     const host = await mount('<bx-form-page></bx-form-page>');
     expect(host.classList.contains('hydrated')).toBe(true);
+  });
+});
+
+describe('form page behavior', () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  // Mounts the page with two action buttons, the second one made full width by its author. Gives the page and a way to set its width.
+  async function withActions(): Promise<{ host: HTMLElement; buttons: Element[]; resizeTo: (width: number) => Promise<void> }> {
+    let notify: ResizeObserverCallback = () => {};
+    vi.stubGlobal('ResizeObserver', class { constructor(callback: ResizeObserverCallback) { notify = callback; } observe(): void {} unobserve(): void {} disconnect(): void {} });
+    let width = 600;
+    const host = await mountElement('bx-form-page', { heading: 'Form' }, '<bx-button slot="actions">Save</bx-button><bx-button slot="actions" full-width>Cancel</bx-button><a slot="actions" href="#x">Link</a>');
+    host.getBoundingClientRect = () => ({ width } as DOMRect);
+    return { host, buttons: [...host.querySelectorAll('bx-button')], resizeTo: async (next) => { width = next; notify([], {} as ResizeObserver); await rendered(); } };
+  }
+
+  it('makes the action buttons full width below 480 pixels and lets go again when the page is wide, but keeps a width the author gave', async () => {
+    const { buttons, resizeTo } = await withActions();
+    const full = () => buttons.map((button) => button.hasAttribute('full-width'));
+    await resizeTo(600);
+    expect(full()).toEqual([false, true]);
+    await resizeTo(479);
+    expect(full()).toEqual([true, true]);
+    await resizeTo(480);
+    expect(full()).toEqual([false, true]);
+  });
+
+  it('moves the focus to the heading with focusHeading, and draws the aside only when it has content', async () => {
+    const host = await mountElement<HTMLElement & { focusHeading: () => Promise<void> }>('bx-form-page', { heading: 'Form', asideHeading: '' }, '<p slot="aside">Help</p>');
+    await host.focusHeading();
+    expect([host.shadowRoot?.activeElement === inside(host, '[part="title"]'), inside(host, '[part="aside"]').getAttribute('aria-label')]).toEqual([true, 'Help']);
+    const bare = await mountElement('bx-form-page', { heading: 'Form' });
+    expect(bare.shadowRoot?.querySelector('[part="aside"]')).toBeNull();
   });
 });
 

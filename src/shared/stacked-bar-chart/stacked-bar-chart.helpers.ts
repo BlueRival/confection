@@ -14,19 +14,22 @@ export const partsOf = (series: readonly StackSeries[]): StackPart[] => series.m
 // The bars in display order, largest total first unless sort is "none".
 export function stackPoints(data: readonly ChartRow[], parts: readonly StackPart[], sort: string): StackPoint[] {
   const rows = data.map((d): StackPoint => {
-    const segments: Segment[] = parts.map((p) => ({ ...p, value: Math.max(0, d.values?.[p.key] ?? 0) }));
-    return { label: d.label ?? '', value: segments.reduce((sum, s) => sum + s.value, 0), segments };
+    const segments: Segment[] = parts.map((p) => {
+      const value = d.values?.[p.key];
+      return { ...p, value: typeof value === 'number' ? Math.max(0, value) : null };
+    });
+    return { label: d.label ?? '', value: segments.reduce((sum, s) => sum + (s.value ?? 0), 0), segments };
   });
   return sort === 'none' ? rows : rows.sort((a, b) => b.value - a.value);
 }
 
 // The parts of a bar that have a value, each with the values it runs from and to, from the start of the bar.
 export function spansOf(point: StackPoint): StackSpan[] {
-  const shown = point.segments.filter((s) => s.value > 0);
+  const shown = point.segments.filter((s) => (s.value ?? 0) > 0);
   let cum = 0;
   return shown.map((segment, index) => {
     const from = cum;
-    cum += segment.value;
+    cum += segment.value ?? 0;
     return { segment, from, to: cum, index, count: shown.length };
   });
 }

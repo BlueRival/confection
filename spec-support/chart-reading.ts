@@ -71,3 +71,17 @@ export function checkReading(samples: readonly Sample[], { plot = '[part="plot"]
     expect(reading()).toBe('');
   });
 }
+
+/** Presses each key on the plot, and gives the live text after each key and every bx-point-focus detail. */
+export async function readKeys(host: HTMLElement, keys: readonly string[]): Promise<{ texts: string[]; told: unknown[] }> {
+  const told = heard(host, 'bx-point-focus');
+  const texts: string[] = [];
+  for (const key of keys) {
+    await press(inside(host, '[part="plot"]'), key);
+    texts.push(textsOf(host, '[aria-live="polite"]').join(''));
+  }
+  return { texts, told };
+}
+
+/** The index of each bx-point-focus detail. */
+export const indexesOf = (told: readonly unknown[]): unknown[] => told.map((detail) => Reflect.get(detail as object, 'index'));
