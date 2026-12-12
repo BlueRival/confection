@@ -10477,6 +10477,110 @@ export namespace Components {
         "zoneName": string;
     }
     /**
+     * A start and an end time on one day, in one group, such as opening hours or a room booking. Both fields accept typing,
+     * and each has a list to choose from. The list of end times begins at the start time. The control submits two values,
+     * such as `09:30` and `17:00`.
+     * @fires input - When the user types, or chooses a time.
+     * @fires change - When the user commits a time, by leaving its field or by choosing it.
+     */
+    interface BxTimeRangePicker {
+        /**
+          * Blocks the field.
+          * @default false
+         */
+        "disabled": boolean;
+        /**
+          * The end time, as hh:mm in 24 hours, such as 17:00.
+          * @default ''
+         */
+        "end": string;
+        /**
+          * The label of the end field.
+          * @default 'End'
+         */
+        "endLabel": string;
+        /**
+          * The name the end time is sent under with a form. The default is the name followed by "-end".
+          * @default ''
+         */
+        "endName": string;
+        /**
+          * States the problem and the fix. Makes the field invalid.
+          * @default ''
+         */
+        "error": string;
+        /**
+          * Hides the label visually. It stays available to screen readers.
+          * @default false
+         */
+        "hideLabel": boolean;
+        /**
+          * Help text under the label.
+          * @default ''
+         */
+        "hint": string;
+        /**
+          * The text of the label.
+          * @default ''
+         */
+        "label": string;
+        /**
+          * The latest time that can be chosen, as hh:mm in 24 hours.
+          * @default '23:59'
+         */
+        "max": string;
+        /**
+          * The earliest time that can be chosen, as hh:mm in 24 hours.
+          * @default '00:00'
+         */
+        "min": string;
+        /**
+          * The name the value is sent under with a form.
+          * @default ''
+         */
+        "name": string;
+        /**
+          * Adds "(optional)" to the label.
+          * @default false
+         */
+        "optional": boolean;
+        /**
+          * Marks the field as one that must be answered.
+          * @default false
+         */
+        "required": boolean;
+        /**
+          * The start time, as hh:mm in 24 hours, such as 09:30.
+          * @default ''
+         */
+        "start": string;
+        /**
+          * The label of the start field.
+          * @default 'Start'
+         */
+        "startLabel": string;
+        /**
+          * The name the start time is sent under with a form. The default is the name followed by "-start".
+          * @default ''
+         */
+        "startName": string;
+        /**
+          * The minutes between the times in the lists: 15, 30, or 60.
+          * @default 30
+         */
+        "step": number;
+        /**
+          * The short label of the time zone, shown in both fields, such as "UTC".
+          * @default ''
+         */
+        "zone": string;
+        /**
+          * The long name of the time zone, such as "Central European Time".
+          * @default ''
+         */
+        "zoneName": string;
+    }
+    /**
      * A short message about an action that just happened. Create one with the `showToast` function of `toast.helpers`, or
      * place `bx-toast` in a `bx-toast-region`.
      * @fires bx-action - When the user presses the action button.
@@ -14835,6 +14939,19 @@ declare global {
         prototype: HTMLBxTimePickerElement;
         new (): HTMLBxTimePickerElement;
     };
+    /**
+     * A start and an end time on one day, in one group, such as opening hours or a room booking. Both fields accept typing,
+     * and each has a list to choose from. The list of end times begins at the start time. The control submits two values,
+     * such as `09:30` and `17:00`.
+     * @fires input - When the user types, or chooses a time.
+     * @fires change - When the user commits a time, by leaving its field or by choosing it.
+     */
+    interface HTMLBxTimeRangePickerElement extends Components.BxTimeRangePicker, HTMLStencilElement {
+    }
+    var HTMLBxTimeRangePickerElement: {
+        prototype: HTMLBxTimeRangePickerElement;
+        new (): HTMLBxTimeRangePickerElement;
+    };
     interface HTMLBxToastElementEventMap {
         "bx-action": void;
         "bx-close": { reason: string };
@@ -15227,6 +15344,7 @@ declare global {
         "bx-theme-toggle": HTMLBxThemeToggleElement;
         "bx-throughput-chart": HTMLBxThroughputChartElement;
         "bx-time-picker": HTMLBxTimePickerElement;
+        "bx-time-range-picker": HTMLBxTimeRangePickerElement;
         "bx-toast": HTMLBxToastElement;
         "bx-toast-region": HTMLBxToastRegionElement;
         "bx-tooltip": HTMLBxTooltipElement;
@@ -25777,6 +25895,114 @@ declare namespace LocalJSX {
         "zoneName"?: string;
     }
     /**
+     * A start and an end time on one day, in one group, such as opening hours or a room booking. Both fields accept typing,
+     * and each has a list to choose from. The list of end times begins at the start time. The control submits two values,
+     * such as `09:30` and `17:00`.
+     * @fires input - When the user types, or chooses a time.
+     * @fires change - When the user commits a time, by leaving its field or by choosing it.
+     */
+    interface BxTimeRangePicker {
+        /**
+          * Blocks the field.
+          * @default false
+         */
+        "disabled"?: boolean;
+        /**
+          * The end time, as hh:mm in 24 hours, such as 17:00.
+          * @default ''
+         */
+        "end"?: string;
+        /**
+          * The label of the end field.
+          * @default 'End'
+         */
+        "endLabel"?: string;
+        /**
+          * The name the end time is sent under with a form. The default is the name followed by "-end".
+          * @default ''
+         */
+        "endName"?: string;
+        /**
+          * States the problem and the fix. Makes the field invalid.
+          * @default ''
+         */
+        "error"?: string;
+        /**
+          * The `id` of a `<form>` element to associate this element with.
+         */
+        "form"?: string;
+        /**
+          * Hides the label visually. It stays available to screen readers.
+          * @default false
+         */
+        "hideLabel"?: boolean;
+        /**
+          * Help text under the label.
+          * @default ''
+         */
+        "hint"?: string;
+        /**
+          * The text of the label.
+          * @default ''
+         */
+        "label"?: string;
+        /**
+          * The latest time that can be chosen, as hh:mm in 24 hours.
+          * @default '23:59'
+         */
+        "max"?: string;
+        /**
+          * The earliest time that can be chosen, as hh:mm in 24 hours.
+          * @default '00:00'
+         */
+        "min"?: string;
+        /**
+          * The name the value is sent under with a form.
+          * @default ''
+         */
+        "name"?: string;
+        /**
+          * Adds "(optional)" to the label.
+          * @default false
+         */
+        "optional"?: boolean;
+        /**
+          * Marks the field as one that must be answered.
+          * @default false
+         */
+        "required"?: boolean;
+        /**
+          * The start time, as hh:mm in 24 hours, such as 09:30.
+          * @default ''
+         */
+        "start"?: string;
+        /**
+          * The label of the start field.
+          * @default 'Start'
+         */
+        "startLabel"?: string;
+        /**
+          * The name the start time is sent under with a form. The default is the name followed by "-start".
+          * @default ''
+         */
+        "startName"?: string;
+        /**
+          * The minutes between the times in the lists: 15, 30, or 60.
+          * @default 30
+         */
+        "step"?: number;
+        /**
+          * The short label of the time zone, shown in both fields, such as "UTC".
+          * @default ''
+         */
+        "zone"?: string;
+        /**
+          * The long name of the time zone, such as "Central European Time".
+          * @default ''
+         */
+        "zoneName"?: string;
+    }
+    /**
      * A short message about an action that just happened. Create one with the `showToast` function of `toast.helpers`, or
      * place `bx-toast` in a `bx-toast-region`.
      * @fires bx-action - When the user presses the action button.
@@ -28073,6 +28299,27 @@ declare namespace LocalJSX {
         "zone": string;
         "zoneName": string;
     }
+    interface BxTimeRangePickerAttributes {
+        "label": string;
+        "hint": string;
+        "error": string;
+        "name": string;
+        "required": boolean;
+        "disabled": boolean;
+        "optional": boolean;
+        "hideLabel": boolean;
+        "start": string;
+        "end": string;
+        "startLabel": string;
+        "endLabel": string;
+        "startName": string;
+        "endName": string;
+        "min": string;
+        "max": string;
+        "step": number;
+        "zone": string;
+        "zoneName": string;
+    }
     interface BxToastAttributes {
         "variant": ToastVariant;
         "actionLabel": string;
@@ -28361,6 +28608,7 @@ declare namespace LocalJSX {
         "bx-theme-toggle": Omit<BxThemeToggle, keyof BxThemeToggleAttributes> & { [K in keyof BxThemeToggle & keyof BxThemeToggleAttributes]?: BxThemeToggle[K] } & { [K in keyof BxThemeToggle & keyof BxThemeToggleAttributes as `attr:${K}`]?: BxThemeToggleAttributes[K] } & { [K in keyof BxThemeToggle & keyof BxThemeToggleAttributes as `prop:${K}`]?: BxThemeToggle[K] };
         "bx-throughput-chart": Omit<BxThroughputChart, keyof BxThroughputChartAttributes> & { [K in keyof BxThroughputChart & keyof BxThroughputChartAttributes]?: BxThroughputChart[K] } & { [K in keyof BxThroughputChart & keyof BxThroughputChartAttributes as `attr:${K}`]?: BxThroughputChartAttributes[K] } & { [K in keyof BxThroughputChart & keyof BxThroughputChartAttributes as `prop:${K}`]?: BxThroughputChart[K] };
         "bx-time-picker": Omit<BxTimePicker, keyof BxTimePickerAttributes> & { [K in keyof BxTimePicker & keyof BxTimePickerAttributes]?: BxTimePicker[K] } & { [K in keyof BxTimePicker & keyof BxTimePickerAttributes as `attr:${K}`]?: BxTimePickerAttributes[K] } & { [K in keyof BxTimePicker & keyof BxTimePickerAttributes as `prop:${K}`]?: BxTimePicker[K] };
+        "bx-time-range-picker": Omit<BxTimeRangePicker, keyof BxTimeRangePickerAttributes> & { [K in keyof BxTimeRangePicker & keyof BxTimeRangePickerAttributes]?: BxTimeRangePicker[K] } & { [K in keyof BxTimeRangePicker & keyof BxTimeRangePickerAttributes as `attr:${K}`]?: BxTimeRangePickerAttributes[K] } & { [K in keyof BxTimeRangePicker & keyof BxTimeRangePickerAttributes as `prop:${K}`]?: BxTimeRangePicker[K] };
         "bx-toast": Omit<BxToast, keyof BxToastAttributes> & { [K in keyof BxToast & keyof BxToastAttributes]?: BxToast[K] } & { [K in keyof BxToast & keyof BxToastAttributes as `attr:${K}`]?: BxToastAttributes[K] } & { [K in keyof BxToast & keyof BxToastAttributes as `prop:${K}`]?: BxToast[K] };
         "bx-toast-region": BxToastRegion;
         "bx-tooltip": Omit<BxTooltip, keyof BxTooltipAttributes> & { [K in keyof BxTooltip & keyof BxTooltipAttributes]?: BxTooltip[K] } & { [K in keyof BxTooltip & keyof BxTooltipAttributes as `attr:${K}`]?: BxTooltipAttributes[K] } & { [K in keyof BxTooltip & keyof BxTooltipAttributes as `prop:${K}`]?: BxTooltip[K] };
@@ -29933,6 +30181,14 @@ declare module "@stencil/core" {
              * @fires change - When the user commits a time, by choosing one or by leaving the field.
              */
             "bx-time-picker": LocalJSX.IntrinsicElements["bx-time-picker"] & JSXBase.HTMLAttributes<HTMLBxTimePickerElement>;
+            /**
+             * A start and an end time on one day, in one group, such as opening hours or a room booking. Both fields accept typing,
+             * and each has a list to choose from. The list of end times begins at the start time. The control submits two values,
+             * such as `09:30` and `17:00`.
+             * @fires input - When the user types, or chooses a time.
+             * @fires change - When the user commits a time, by leaving its field or by choosing it.
+             */
+            "bx-time-range-picker": LocalJSX.IntrinsicElements["bx-time-range-picker"] & JSXBase.HTMLAttributes<HTMLBxTimeRangePickerElement>;
             /**
              * A short message about an action that just happened. Create one with the `showToast` function of `toast.helpers`, or
              * place `bx-toast` in a `bx-toast-region`.
