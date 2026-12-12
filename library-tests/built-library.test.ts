@@ -96,6 +96,17 @@ describe('the description of the library', () => {
     expect([...new Set(used)].filter((name) => !named.has(name))).toEqual([]);
   });
 
+  it('holds the declaration of every type that a declaration in it names, but for those of the browser and of TypeScript', () => {
+    // The list of icons is in the description itself, as names.
+    const OUTSIDE = new Set(['Array', 'Element', 'Function', 'ICON_PATHS', 'Map', 'Node', 'Omit', 'Partial', 'Promise', 'Readonly', 'ReadonlyArray', 'Record', 'VNode']);
+    const nameless = described().items.flatMap((item) => item.components).flatMap(({ tag, types }) => {
+      const own = new Set(types.map((type) => type.name));
+      const named = types.flatMap(({ declaration }) => declaration.replace(/\/\*[\s\S]*?\*\/|\/\/.*|'[^'\n]*'/g, '').match(/\b[A-Z]\w*/g) ?? []);
+      return [...new Set(named)].filter((name) => !own.has(name) && !OUTSIDE.has(name)).map((name) => `${tag}: ${name}`);
+    });
+    expect(nameless).toEqual([]);
+  });
+
   it('says nothing of the machine or the tools that built it', () => {
     expect(read(path.join(DIST, DESCRIPTION_FILE))).not.toMatch(/\.build\/|\/src\/|"timestamp"|compiler|stencil/i);
   });
