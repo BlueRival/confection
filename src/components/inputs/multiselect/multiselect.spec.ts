@@ -69,6 +69,29 @@ describe('multiselect', () => {
     expect([host.values, textsOf(host, '.bx-multiselect__tag-label'), textsOf(host, '.bx-multiselect__count'), changes.length]).toEqual([[], [], [], 3]);
   });
 
+  it('moves the focus between the tags with the arrow keys, and back to the field from the last one', async () => {
+    const { host, input } = await fruit({ values: ['apple', 'cherry'] });
+    const focused = (): string | null | undefined => host.shadowRoot?.activeElement?.getAttribute('aria-label') ?? host.shadowRoot?.activeElement?.localName;
+    const steps: Array<string | null | undefined> = [];
+    input.focus();
+    input.setSelectionRange(0, 0);
+    for (const key of ['ArrowLeft', 'ArrowLeft', 'ArrowLeft', 'ArrowRight', 'ArrowRight']) {
+      await press(host.shadowRoot!.activeElement!, key);
+      steps.push(focused());
+    }
+    expect(steps).toEqual(['Remove Cherry', 'Remove Apple', 'Remove Apple', 'Remove Cherry', 'input']);
+  });
+
+  it('goes back to the field when a person types on a tag, and leaves Tab and Escape to the page', async () => {
+    const { host, input } = await fruit({ values: ['apple'] });
+    const tag = inside(host, '[aria-label="Remove Apple"]');
+    tag.focus();
+    expect([(await press(tag, 'Tab')).defaultPrevented, (await press(tag, 'Escape')).defaultPrevented, (await press(tag, 'F5')).defaultPrevented]).toEqual([false, false, false]);
+    expect(host.shadowRoot?.activeElement).toBe(tag);
+    await press(tag, 'c');
+    expect([host.shadowRoot?.activeElement === input, host.values]).toEqual([true, ['apple']]);
+  });
+
   it('narrows the list as the user types, and drops text that was not chosen when focus leaves', async () => {
     const { host, input } = await fruit({ values: ['apple'] });
     const changes = heard(host, 'change');
