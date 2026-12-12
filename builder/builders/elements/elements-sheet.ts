@@ -2,7 +2,7 @@
 // the stylesheet of every item. What it is made of is decided here, without a file. The edge that reads the files is read-item-sheets.ts.
 
 /** The stylesheet that a component sets on its own host element. It is not part of the classes. */
-const HOST_SHEET = '.host.css';
+export const HOST_SHEET = '.host.css';
 
 /** True for the stylesheet of an item: a css file outside the base folder that is not the host stylesheet of a component. */
 export const isItemStylesheet = (file: string, baseDir: string): boolean => file.endsWith('.css') && !file.endsWith(HOST_SHEET) && !file.startsWith(baseDir);

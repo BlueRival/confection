@@ -7,7 +7,8 @@ import { SAMPLES_END, samplesSchema } from '../../../spec-support/sample.ts';
 import { sourceItemSchema } from '../../boundaries/library-description.ts';
 import type { SourceItem } from '../../boundaries/library-description.ts';
 import { listFiles } from '../../pipeline/sorted-files.ts';
-import { isItemStylesheet } from '../elements/elements-sheet.ts';
+import { HOST_SHEET, isItemStylesheet } from '../elements/elements-sheet.ts';
+import { tokenUsesOf } from './token-uses.ts';
 import { classesOf, descriptionIn, renameSample, titleOf } from './source-items.ts';
 
 const moduleSchema = z.object({ samples: samplesSchema });
@@ -21,15 +22,20 @@ export interface ItemRules {
   readonly isLeftOut: (file: string) => boolean;
   /** The stylesheets that the build writes for an item, beside those of the source, by the id of the item. */
   readonly written: ReadonlyMap<string, string>;
+  /** The names of the tokens, by the custom property of each. */
+  readonly tokens: ReadonlyMap<string, string>;
 }
 
-async function readItem(componentsDir: string, file: string, { prefix, rename, renamePath, written }: ItemRules): Promise<SourceItem> {
+async function readItem(componentsDir: string, file: string, { prefix, rename, renamePath, written, tokens }: ItemRules): Promise<SourceItem> {
   const folder = path.dirname(file);
   const [category = '', id = ''] = renamePath(path.relative(componentsDir, folder)).split(path.sep);
-  const sheets = listFiles(folder, (one) => isItemStylesheet(one, path.join(componentsDir, 'base'))).map((one) => rename(fs.readFileSync(one, 'utf8')));
+  const sheetsOf = (accept: (one: string) => boolean): string[] => listFiles(folder, accept).map((one) => rename(fs.readFileSync(one, 'utf8')));
+  const sheets = [...sheetsOf((one) => isItemStylesheet(one, path.join(componentsDir, 'base'))), written.get(id) ?? ''];
+  // The stylesheet of the host element of a component has no class of a page, and it reads tokens.
+  const hostSheets = sheetsOf((one) => one.endsWith(HOST_SHEET));
   const { samples } = moduleSchema.parse(await import(pathToFileURL(file).href));
   const description = sheets.map(descriptionIn).find((text) => text !== undefined);
-  return sourceItemSchema.parse({ id, title: titleOf(id), category, ...(description !== undefined && { description }), classes: classesOf([...sheets, written.get(id) ?? ''], prefix), samples: samples.map((sample) => renameSample(sample, rename)) });
+  return sourceItemSchema.parse({ id, title: titleOf(id), category, ...(description !== undefined && { description }), classes: classesOf(sheets, prefix), tokens: tokenUsesOf([...sheets, ...hostSheets], tokens), samples: samples.map((sample) => renameSample(sample, rename)) });
 }
 
 /** Every item under `componentsDir`, in the order of the paths. */

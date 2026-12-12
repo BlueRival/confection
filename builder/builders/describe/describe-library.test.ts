@@ -10,9 +10,12 @@ const items = sourceItemsSchema.parse({
   prefix: 'zz',
   baseClasses: NONE,
   icons: ['menu'],
+  tokens: [{ name: 'space.4', property: '--zz-space-4', type: 'dimension', description: 'A space.', light: { value: '16px' }, dark: { value: '16px' } }],
+  palette: [],
+  codeColors: [{ kind: 'comment', property: '--zz-code-block-syntax-comment', light: { value: '#555555' }, dark: { value: '#AAAAAA' } }],
   items: [
-    { id: 'tabs', title: 'Tabs', category: 'navigation', classes: NONE, samples },
-    { id: 'divider', title: 'Divider', category: 'content', description: 'A line.', classes: { ...NONE, blocks: ['zz-divider'] }, samples },
+    { id: 'tabs', title: 'Tabs', category: 'navigation', classes: NONE, tokens: [{ name: 'space.4', uses: 2, properties: ['gap'] }], samples },
+    { id: 'divider', title: 'Divider', category: 'content', description: 'A line.', classes: { ...NONE, blocks: ['zz-divider'] }, tokens: [], samples },
   ],
 });
 
@@ -26,6 +29,12 @@ const describeTabs = (changes: object) => describeWith(docsOf({ ...component, ..
 const settingOf = (changes: object) => describeTabs({ props: [{ ...prop, ...changes }] })?.components[0]?.properties[0];
 
 describe('describeLibrary', () => {
+  it('hands on the custom properties of the library, and the tokens that an item reads', () => {
+    const { tokens, palette, codeColors, items: [tabs] } = describeWith(docsOf(component));
+    expect({ tokens, palette, codeColors }).toEqual({ tokens: items.tokens, palette: items.palette, codeColors: items.codeColors });
+    expect(tabs?.tokens).toEqual(items.items[0]?.tokens);
+  });
+
   it('gives an item its components, the one named after it first, and takes its description from that one', () => {
     const [tabs] = describeWith(docsOf(panel, component)).items;
     expect(tabs?.components.map((one) => one.tag)).toEqual(['zz-tabs', 'zz-tabs-panel']);

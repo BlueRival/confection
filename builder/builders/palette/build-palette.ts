@@ -1,11 +1,12 @@
 // The palette step of the library: it makes the palette colors (the values of the `color` setting of tag, avatar and legend) from the ramps and the
 // meaning colors of a config. This file is the edge that reads the data of the token engines. What the palette is, is decided in palette-rules.ts.
 import { z } from 'zod';
+import type { PaletteColor } from '../../boundaries/token-description.ts';
 import { PALETTE_CHOICES_FILE, parsePaletteChoices } from '../../boundaries/palette-choices.ts';
 import { BuilderError } from '../../pipeline/builder-error.ts';
 import type { Mode } from '../../services/token-values.ts';
 import { choosePalette, paletteCss } from './palette-rules.ts';
-import type { HexOf } from './palette-rules.ts';
+import type { HexOf, Palette, Resolved } from './palette-rules.ts';
 
 /** The roles whose families are the hues of the palette, in the order of its names. */
 const PALETTE_ROLES = ['error', 'primary', 'visited', 'success', 'warning', 'accent', 'info', 'neutral'] as const;
@@ -49,11 +50,12 @@ const hexOfData = (data: EngineData): HexOf => (mode: Mode, tokenPath: string) =
   return found;
 };
 
-/** What the palette step makes: the rules for a page, the rules for a shadow root, the names it offers, and the names of the primary and the neutral family. */
+/** What the palette step makes: the rules for a page, the rules for a shadow root, the names it offers with their colors, and the names of the primary and the neutral family. */
 export interface PaletteOutput {
   readonly css: string;
   readonly shadowCss: string;
   readonly offered: readonly string[];
+  readonly colors: readonly PaletteColor[];
   readonly primary: string;
   readonly neutral: string;
 }
@@ -63,13 +65,25 @@ export interface PaletteOutput {
 const shadowRules = (offered: readonly string[], prefix: string): string =>
   offered.map((name) => `[data-color="${name}"]{${PARTS.map((part) => `--${prefix}-palette-${part}:var(--${prefix}-palette-${name}-${part})`).join(';')}}`).join('\n');
 
+const partsOf = ({ background, foreground, border, icon }: Resolved) => ({ background, foreground, border, icon });
+
+// The colors of every name in both themes. The palette has its names in the same order in each.
+function colorsOf({ rules }: Palette): PaletteColor[] {
+  const dark = new Map(rules.dark.map(({ name, colors }) => [name, colors]));
+  return rules.light.map(({ name, colors }) => {
+    const inDark = dark.get(name);
+    if (inDark === undefined) throw new BuilderError(`The dark theme has no palette color ${name}`);
+    return { name, light: partsOf(colors), dark: partsOf(inDark) };
+  });
+}
+
 /** The palette of a config. `data` is the data that generateTokens gives back, and `choicesText` is the text of stock/palette.json. */
 export function buildPalette(data: unknown, { prefix, choicesText }: { readonly prefix: string; readonly choicesText: string }): PaletteOutput {
   const engine = engineDataSchema.parse(data);
   const choices = parsePaletteChoices(choicesText);
   const hues = PALETTE_ROLES.map((role) => engine.fam[role].name);
   const palette = choosePalette(hues, { hexOf: hexOfData(engine), neutral: engine.fam.neutral.name, choices });
-  return { css: paletteCss(palette, { prefix, header: choices.header }), shadowCss: shadowRules(palette.offered, prefix), offered: palette.offered, primary: engine.fam.primary.name, neutral: engine.fam.neutral.name };
+  return { css: paletteCss(palette, { prefix, header: choices.header }), shadowCss: shadowRules(palette.offered, prefix), offered: palette.offered, colors: colorsOf(palette), primary: engine.fam.primary.name, neutral: engine.fam.neutral.name };
 }
 
 export { PALETTE_CHOICES_FILE };

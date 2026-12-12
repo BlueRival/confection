@@ -15,6 +15,8 @@ export const tokenSchema = z
     /** The names of its groups and its own. */
     path: z.array(z.string()).readonly(),
     $type: z.string(),
+    /** What the token is for. */
+    $description: z.string(),
     /** The value with its aliases followed. */
     $value: z.unknown(),
     /** The extensions of the token by name: the system's own are under its prefix. */
@@ -51,7 +53,7 @@ const HEADER = 'The design tokens of this design system.';
 const GENERIC_FAMILIES = new Set(['serif', 'sans-serif', 'monospace', 'system-ui', 'cursive', 'fantasy']);
 
 /** The properties of a typography token, in the order that its entries are written, with the name of each as a token member. */
-const TYPE_PROPS = [
+export const TYPE_PROPS = [
   ['fontFamily', 'font-family'],
   ['fontWeight', 'font-weight'],
   ['fontSize', 'font-size'],
