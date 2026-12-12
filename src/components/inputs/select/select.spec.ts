@@ -5,7 +5,7 @@ import { checkContract } from '../../../../spec-support/contract.ts';
 import { placeBoxes } from '../../../../spec-support/layout.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { internalsOf } from '../../../../spec-support/setup.ts';
-import { allInside, click, heard, inside, leave, point, press } from '../../../../spec-support/user.ts';
+import { allInside, click, heard, inside, leave, point, press, send } from '../../../../spec-support/user.ts';
 import { samples } from './select.samples.ts';
 
 const FRUIT = [
@@ -120,6 +120,54 @@ describe('select', () => {
     Reflect.set(host, 'error', '');
     await rendered();
     expect(internalsOf(host).validationMessage).toBe('');
+  });
+
+  it('goes to the next option that starts with a letter when the letter is typed again', async () => {
+    const { control, active } = await fruit();
+    await press(control, 'ArrowDown');
+    const steps: Array<string | undefined> = [];
+    for (const key of ['c', 'c', 'c']) {
+      await press(control, key);
+      steps.push(active());
+    }
+    expect(steps).toEqual(['Cherry', 'Citron', 'Cherry']);
+  });
+
+  it('keeps the focus in the control while an option is pressed', async () => {
+    const { host, control } = await fruit();
+    await click(control);
+    expect((await point(allInside(host, '[role="option"]')[2]!, 'mousedown')).defaultPrevented).toBe(true);
+  });
+
+  it('scrolls its list, down and up, until the active option is in view', async () => {
+    const { host, control } = await fruit();
+    const list = inside(host, '[role="listbox"]');
+    Object.defineProperty(list, 'clientHeight', { value: 50 });
+    allInside(host, '[role="option"]').forEach((option, index) => {
+      Object.defineProperties(option, { offsetTop: { value: index * 30 }, offsetHeight: { value: 30 } });
+    });
+    const tops: number[] = [];
+    for (const key of ['ArrowDown', 'End', 'Home']) {
+      await press(control, key);
+      tops.push(list.scrollTop);
+    }
+    expect(tops).toEqual([0, 70, 0]);
+  });
+
+  it.each(['scroll', 'resize'])('moves its open list with the control on a %s of the window', async (name) => {
+    const { host, control } = await fruit();
+    const { places, restore } = placeBoxes({ '[role="combobox"]': [16, 100, 200, 40], '[role="listbox"]': [0, 0, 200, 300] });
+    vi.spyOn(window, 'getComputedStyle').mockReturnValue(Object({ fontSize: '16px', getPropertyValue: () => '8px' }));
+    try {
+      await click(control);
+      places['[role="combobox"]'] = [36, 60, 200, 40];
+      await send(window, new Event(name));
+      const { left, top } = inside(host, '[role="listbox"]').style;
+      expect([left, top]).toEqual(['36px', '108px']);
+    } finally {
+      vi.restoreAllMocks();
+      restore();
+    }
   });
 
   it('makes the option under the pointer active', async () => {

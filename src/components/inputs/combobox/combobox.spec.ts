@@ -201,6 +201,24 @@ describe('where the list of a combobox opens', () => {
     expect([host.open, toggle.getAttribute('aria-expanded')]).toEqual([false, 'false']);
   });
 
+  it('keeps the focus in the field while the toggle button or an option is pressed', async () => {
+    const { host } = await fruit({ open: true });
+    const pressed = [inside(host, '.bx-combobox__toggle'), allInside(host, '[role="option"]')[0]!];
+    for (const target of pressed) expect((await point(target, 'mousedown')).defaultPrevented).toBe(true);
+  });
+
+  it('makes no option active when every option is disabled', async () => {
+    const { input, active } = await fruit({ options: FRUIT.map((one) => ({ ...one, disabled: true })) });
+    await press(input, ['ArrowDown', 'ArrowDown', 'ArrowUp']);
+    expect(active()).toBeUndefined();
+  });
+
+  it('shows the hint of an option, and finds the option by it', async () => {
+    const { host, input } = await fruit({ options: [{ value: 'apple', label: 'Apple', hint: 'Grown here' }, { value: 'cherry', label: 'Cherry' }] });
+    await enter(input, 'grown');
+    expect([textsOf(host, '.bx-combobox__option-label'), textsOf(host, '.bx-combobox__option-hint')]).toEqual([['Apple'], ['Grown here']]);
+  });
+
   it('submits the form when Enter is pressed with the list closed, with the typed name chosen first', async () => {
     const form = await mount<HTMLFormElement>('<form><bx-combobox label="Fruit"></bx-combobox></form>');
     const host = inside(form, 'bx-combobox') as ComboHost;

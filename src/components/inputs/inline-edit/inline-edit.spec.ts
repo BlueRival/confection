@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import './inline-edit.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
-import { click, inside, press, send, textsOf } from '../../../../spec-support/user.ts';
+import { click, heard, inside, press, send, textsOf } from '../../../../spec-support/user.ts';
 import { mount, rendered } from '../../../../spec-support/mount.ts';
 import { samples } from './inline-edit.samples.ts';
 
@@ -64,6 +64,29 @@ describe('inline-edit', () => {
     editor.value = '88';
     await click(inside(host, '[part="cancel"]'));
     expect([host.editing, editor.value, cancelled.length]).toEqual([false, '60', 2]);
+  });
+
+  it('saves with Enter in the editor, and not while a person composes a letter or on a button', async () => {
+    const { host, editor } = await budget({ editing: true });
+    const saved = heard(host, 'bx-save');
+    const enterFrom = (from: Element, more: KeyboardEventInit = {}): Promise<KeyboardEvent> => {
+      const event = new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true, ...more });
+      Object.defineProperty(event, 'target', { value: from });
+      return send(inside(host, 'form'), event);
+    };
+    await enterFrom(editor, { isComposing: true });
+    await enterFrom(inside(host, '[part="cancel"]'));
+    expect(saved).toEqual([]);
+    expect((await enterFrom(editor)).defaultPrevented).toBe(true);
+    expect(saved).toEqual([{ value: '60' }]);
+  });
+
+  it.each([{ variant: 'table-cell', size: 'sm' }, { variant: 'heading', size: 'md' }])('gives its editor the size $size in a $variant, and locks it while it is saving', async ({ variant, size }) => {
+    const { host, editor } = await budget({ variant });
+    for (const [name, value] of [['readonly', false], ['size', 'lg']] as const) Object.defineProperty(editor, name, { value, writable: true });
+    Object.assign(host, { editing: true, saving: true });
+    await settled();
+    expect([Reflect.get(editor, 'readonly'), Reflect.get(editor, 'size')]).toEqual([true, size]);
   });
 
   it('does nothing while it is saving, and shows the error of the page in the editor', async () => {
