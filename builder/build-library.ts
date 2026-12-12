@@ -11,6 +11,7 @@ import { hasTermRenames, renameTermPath, renameTerms } from './builders/prefix/r
 import type { Terms } from './builders/prefix/rename-terms.ts';
 import { leavesOut, leftOutOf } from './builders/prefix/left-out.ts';
 import type { LeftOutSource } from './builders/prefix/left-out.ts';
+import { hideNames } from './builders/obfuscate/hide-names.ts';
 import { renamePrefix } from './builders/prefix/rename.ts';
 import { hasRenames, renameFamilies, renamesOf } from './builders/prefix/rename-families.ts';
 import type { Renames } from './builders/prefix/rename-families.ts';
@@ -48,6 +49,8 @@ const SOURCE_PREFIX = 'bx';
 const COPY_TSCONFIG = 'tsconfig.build.json';
 // What tells every compiler whether to write source maps. The tsconfigs of the wrappers extend it; the Stencil build and the step after it read it.
 const SOURCE_MAPS = 'source-maps.tsconfig.json';
+// What tells the Stencil build and the step after it whether to minify the scripts.
+const MINIFY = 'minify.json';
 const sourceMapsTsconfig = (on: boolean): string => `${JSON.stringify({ compilerOptions: on ? { sourceMap: true, inlineSources: true } : {} })}\n`;
 
 /** The folders and files of a build under the root of the library. */
@@ -86,13 +89,13 @@ interface Names {
 const renamed = (text: string, names: Names): string => renamePrefix(renameFamilies(renameTerms(text, names.terms), names.families), SOURCE_PREFIX, names.prefix);
 
 // The source that the Stencil build compiles. A config with the prefix, the color families and the words of the source, and with every item, compiles
-// the source. Any other config compiles a copy of it, in the work folder, in its own names and without the items it leaves out, and with the tsconfig
-// that takes the copy. The generated files are written in the names of the config, so they are copied as they are.
-function prepareSource(at: Folders, names: Names, brand: LeftOutSource): void {
-  if (names.prefix === SOURCE_PREFIX && !hasRenames(names.families) && !hasTermRenames(names.terms) && !leavesOut(brand)) return;
+// the source. Any other config, and one that asks for an obfuscated library, compiles a copy of it, in the work folder, in its own names and without
+// the items it leaves out, and with the tsconfig that takes the copy. The generated files are written in the names of the config, so they are copied as they are.
+function prepareSource(at: Folders, names: Names, brand: LeftOutSource, obfuscate: boolean): void {
+  if (!obfuscate && names.prefix === SOURCE_PREFIX && !hasRenames(names.families) && !hasTermRenames(names.terms) && !leavesOut(brand)) return;
   const copy = path.join(at.work, 'src');
   const leftOut = leftOutOf(brand, at.components);
-  copySource(at.source, copy, { rename: (text) => renamed(text, names), renamePath: (relative) => renameTermPath(relative, names.terms), asIs: at.generated, isLeftOut: (file) => file === at.tagTypes || BESIDE_THE_SOURCE.some((end) => file.endsWith(end)) || leftOut(file) });
+  copySource(at.source, copy, { rename: (text) => (obfuscate ? hideNames(renamed(text, names)) : renamed(text, names)), renamePath: (relative) => renameTermPath(relative, names.terms), asIs: at.generated, isLeftOut: (file) => file === at.tagTypes || BESIDE_THE_SOURCE.some((end) => file.endsWith(end)) || leftOut(file) });
   fs.writeFileSync(at.sourceChoice, `${JSON.stringify({ srcDir: path.relative(at.root, copy), tsconfig: COPY_TSCONFIG })}\n`);
 }
 
@@ -147,8 +150,8 @@ export async function buildLibrary(root: string, config: Config): Promise<readon
   const emails = emailLayouts(at, config, values.band.count);
   const icons = iconSheet(config.prefix, Object.entries(ICON_PATHS), readIconStyle(outputs.light));
   writeAll(at.generated, new Map([['tokens.css', css], ['elements.css', elements], ['custom-media.css', outputs.customMedia], ['tokens.mjs', outputs.mjs], ['tokens.d.mts', outputs.dts], ['values.ts', valuesModule(values)], ['palette-shadow.css', palette.shadowCss], [INFO_SCALE_SHEET, infoScale], [ICON_SHEET, icons], ['palette.ts', paletteModule(palette.offered)], ['email-templates.ts', emailTemplatesModule(emails)]]));
-  writeAll(at.work, new Map([['email/index.d.ts', emailModuleTypes(emails)], [SOURCE_MAPS, sourceMapsTsconfig(config.sourceMaps)]]));
+  writeAll(at.work, new Map([['email/index.d.ts', emailModuleTypes(emails)], [SOURCE_MAPS, sourceMapsTsconfig(config.sourceMaps)], [MINIFY, `${JSON.stringify({ minify: config.minify })}\n`]]));
   writeFonts(fontFamiliesOf(tokens.data), path.join(STOCK_FOLDER, 'fonts'), path.join(at.work, FONTS_FOLDER));
-  prepareSource(at, names, values.brand);
+  prepareSource(at, names, values.brand, config.obfuscate);
   return tokens.report;
 }

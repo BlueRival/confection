@@ -29,6 +29,11 @@ const keys = {
   fiscal: fiscal.prefault({}),
   // Whether every compiled script comes with a source map, which shows the source of the library in the tools of a browser.
   sourceMaps: z.boolean().default(true),
+  // Whether the compiled scripts of the components and of the email module are written as short as they can be. Off, they can be read.
+  minify: z.boolean().default(true),
+  // Whether the names that only the inside of the library uses are replaced by codes. It needs scripts that are minified and have no source map, because
+  // a source map holds the source with every name in it.
+  obfuscate: z.boolean().default(false),
 };
 
 /** A band stop that names a brand color starts with this, then the name. */
@@ -42,6 +47,8 @@ export const configSchema = section(keys, { notAMap: 'the config must be a map o
       context.addIssue({ code: 'custom', path: ['signature', 'band', 'stops', index], message: `"${name}" is not in color.brand (${brandNames.join(', ')})` });
     }
   });
+  if (config.obfuscate && config.sourceMaps) context.addIssue({ code: 'custom', path: ['obfuscate'], message: 'obfuscate needs sourceMaps: false, because a source map holds the source' });
+  if (config.obfuscate && !config.minify) context.addIssue({ code: 'custom', path: ['obfuscate'], message: 'obfuscate needs minify: true, because a script that is not minified keeps its names' });
 }, whenValid);
 
 /** A config, after its defaults are filled in. */

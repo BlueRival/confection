@@ -17,6 +17,9 @@ const sourceChoiceSchema = z.object({ srcDir: z.string() });
 /** What tells every compiler whether to write source maps. */
 const sourceMapsSchema = z.object({ compilerOptions: z.object({ sourceMap: z.boolean().default(false) }) });
 
+/** What tells whether to minify the scripts. */
+const minifySchema = z.object({ minify: z.boolean() });
+
 // A file with its text changed by `change`.
 function rewrite(file: string, change: (text: string) => string): void {
   fs.writeFileSync(file, change(fs.readFileSync(file, 'utf8')));
@@ -49,7 +52,8 @@ async function writeEmail(root: string): Promise<void> {
   const source = fs.existsSync(choice) ? sourceChoiceSchema.parse(JSON.parse(fs.readFileSync(choice, 'utf8'))).srcDir : 'src';
   const email = path.join(root, 'dist', 'email');
   const { sourceMap } = sourceMapsSchema.parse(JSON.parse(fs.readFileSync(path.join(root, '.build', 'source-maps.tsconfig.json'), 'utf8'))).compilerOptions;
-  await build({ entryPoints: [path.join(root, source, 'email', 'index.ts')], bundle: true, minify: true, sourcemap: sourceMap, format: 'esm', platform: 'neutral', outfile: path.join(email, 'index.js'), tsconfigRaw: {}, logLevel: 'warning' });
+  const { minify } = minifySchema.parse(JSON.parse(fs.readFileSync(path.join(root, '.build', 'minify.json'), 'utf8')));
+  await build({ entryPoints: [path.join(root, source, 'email', 'index.ts')], bundle: true, minify, sourcemap: sourceMap, format: 'esm', platform: 'neutral', outfile: path.join(email, 'index.js'), tsconfigRaw: {}, logLevel: 'warning' });
   fs.copyFileSync(path.join(root, '.build', 'email', 'index.d.ts'), path.join(email, 'index.d.ts'));
 }
 

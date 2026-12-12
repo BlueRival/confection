@@ -27,6 +27,6 @@
   },
   "include": [
     "**/*.ts",
-    "../library-tests/**/*.ts", "../framework-tests/**/*.ts"
+    "../library-tests/**/*.ts", "../framework-tests/**/*.ts", "../minify-tests/minify.test.ts"
   ]
 }
