@@ -40,6 +40,12 @@ describe('the colors of code', () => {
     expect(painted('class="icon" hidden', 'html')).toEqual(['attribute class', 'string "icon"']);
   });
 
+  it('leave the quotes and the braces in a sentence as text', () => {
+    expect(painted('<p>Say "yes" or a="b" }} now</p>', 'html')).toEqual(['tag p', 'tag p']);
+    expect(painted('<p>a="b"</p>', 'html')).toEqual(['tag p', 'tag p']);
+    expect(painted('x = <p>a="b"</p>;', 'tsx')).toEqual(['tag p', 'tag p']);
+  });
+
   it('paint a stylesheet, and tell a property from a selector', () => {
     expect(painted('@media (width > 40em) {\n  a:hover { color: var(--ink, #fff) !important; /* b */ margin: -1.5rem; }\n}', 'css')).toEqual([
       'keyword @media', 'number 40em', 'property color', 'function var', 'property --ink', 'number #fff', 'keyword !important', 'comment /* b */', 'property margin', 'number -1.5rem',

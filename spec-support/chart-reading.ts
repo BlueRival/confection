@@ -1,7 +1,7 @@
 // How every chart is read with the keyboard, checked the same way for each one: the arrow keys go through its values in order, the tooltip and the
 // text for a screen reader say the same value, and Escape hides it. A
 // reading of a value that is no longer in the data goes away.
-import { expect, it } from 'vitest';
+import { expect, it, vi } from 'vitest';
 import { rendered } from './mount.ts';
 import { mountSample } from './mount-sample.ts';
 import type { Sample } from './sample.ts';
@@ -25,7 +25,7 @@ function placesIn(host: HTMLElement, plot: string): Array<{ mark: HTMLElement; c
   return allInside(host, `${plot} svg, ${plot} svg *`).flatMap((mark) => places.map((place) => ({ mark, ...place })));
 }
 
-/** Two tests: the first sample of a chart is read with the keyboard, and with a pointer. */
+/** Three tests: the first sample of a chart is read with the keyboard, and with a pointer, and every sample is drawn with unusual data. */
 export function checkReading(samples: readonly Sample[], { plot = '[part="plot"]', atEnd = 'starts again', keepsPlaces = false }: Reading = {}): void {
   it('reads its values with the arrow keys, and shows none after Escape or when the value is gone', async () => {
     const [sample] = samples;
@@ -70,6 +70,55 @@ export function checkReading(samples: readonly Sample[], { plot = '[part="plot"]
     await point(inside(host, plot), 'pointerleave');
     expect(reading()).toBe('');
   });
+
+  it('draws data with a missing, zero or negative value, and a single row', async () => {
+    const broken: string[] = [];
+    for (const sample of samples) broken.push(...(await brokenBy(sample, plot)).map((found) => `${sample.name}: ${found}`));
+    expect(broken).toEqual([]);
+  });
+}
+
+const isRow = (row: unknown): row is Record<string, unknown> => typeof row === 'object' && row !== null && !Array.isArray(row);
+
+// The row with the change made to its value, or to each of its values when it has several.
+function withValues(row: unknown, change: (value: unknown) => unknown): unknown {
+  if (!isRow(row)) return typeof row === 'number' ? change(row) : row;
+  const values = isRow(row['values']) ? { values: Object.fromEntries(Object.entries(row['values']).map(([key, value]) => [key, change(value)])) } : {};
+  return { ...row, ...('value' in row ? { value: change(row['value']) } : {}), ...values };
+}
+
+const negative = (value: unknown): unknown => (typeof value === 'number' ? -value : value);
+
+// The data a page may have besides the usual: each by name, made from the data of a sample.
+const UNUSUAL: Readonly<Record<string, (data: readonly unknown[]) => unknown[]>> = {
+  'the first value is missing': (data) => data.map((row, i) => (i === 0 ? withValues(row, () => null) : row)),
+  'the last value is missing': (data) => data.map((row, i) => (i === data.length - 1 ? withValues(row, () => null) : row)),
+  'every value is missing': (data) => data.map((row) => withValues(row, () => null)),
+  'every value is zero': (data) => data.map((row) => withValues(row, () => 0)),
+  'values are negative': (data) => data.map((row, i) => (i % 2 === 0 ? withValues(row, negative) : row)),
+  'there is one row': (data) => data.slice(0, 1),
+};
+
+// What a value that could not be computed looks like in the drawing.
+const BROKEN = /.{0,40}(?:\bNaN\b|\bundefined\b|\bInfinity\b).{0,10}/;
+
+/** The unusual data that the chart of the sample does not draw, or draws with a place or a text that could not be computed, also while its first value is read. */
+export async function brokenBy(sample: Sample, plot: string): Promise<string[]> {
+  const data = sample.settings?.['data'];
+  if (!Array.isArray(data)) return [];
+  const errors = vi.spyOn(console, 'error').mockImplementation(() => {});
+  const broken: string[] = [];
+  for (const [name, change] of Object.entries(UNUSUAL)) {
+    errors.mockClear();
+    const host = await mountSample(sample, { data: change(data) });
+    const area = allInside(host, plot)[0];
+    if (area !== undefined) await press(area, 'ArrowRight');
+    const [error] = errors.mock.calls;
+    const found = error === undefined ? BROKEN.exec(host.shadowRoot?.innerHTML ?? '')?.[0] : String(error);
+    if (found !== undefined) broken.push(`${name}: ${found}`);
+  }
+  errors.mockRestore();
+  return broken;
 }
 
 /** Presses each key on the plot, and gives the live text after each key and every bx-point-focus detail. */

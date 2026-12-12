@@ -124,7 +124,7 @@ export abstract class BxBarLineChartBase extends BxChart {
     const f: BarLineFrame = {
       prefix: this.prefix, w, plotH, left, right, top, bottom, ticks, fmtTick, labelOf, x, y, bars, lines, ends, endYs, endOffset, markW, groupW,
       every: thinEvery(rows.map((r) => textWidth(this.axisText(r.label), FONT, AXIS_GLYPH)), x.band),
-      barValues: single ? rows.map((r) => valueOf(r, single)) : [], barLabels: new Set<number>(),
+      barValues: rows.map((r) => (single ? valueOf(r, single) : null)), barLabels: new Set<number>(),
     };
     const endBoxes = ends.map(({ end }, n) => valueBox({ x: x.center(end.i) + endOffset, y: (endYs[n] ?? 0) + 0.32 * VALUE_FONT, text: labelOf(end.v) }));
     const linePaths = lines.map((s) => pathsOf(rows, s, (i) => x.center(i), y));
