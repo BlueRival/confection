@@ -1,4 +1,5 @@
 /* Implements layouts/agenda-slide/spec.md, spec version 0.1.0. */
+/** The agenda slide lists the 3 to 6 parts of a presentation in order, with the time for each, and states what the meeting must decide. */
 @layer bx.elements {
   /* 1 column on narrow screens. With the purpose panel, from the wide range: rows at the left and the panel at the right. */
   .bx-agenda-slide__layout {

@@ -1,4 +1,5 @@
 /* Implements components/decision-node/spec.md, spec version 0.1.0. */
+/** A decision node is a diamond where a flow branches on the answer to a question. */
 @layer bx.elements {
   .bx-decision-node {
     color: var(--bx-color-text-primary);

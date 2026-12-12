@@ -1,4 +1,5 @@
 /* Implements components/boundary/spec.md, spec version 0.1.0. */
+/** A boundary is a dashed region that groups nodes inside one trust or ownership zone. */
 @layer bx.elements {
   .bx-boundary {
     color: var(--bx-color-text-secondary);

@@ -1,10 +1,13 @@
 // The step after the Stencil build: it adds to the built library the module that registers every component in one call, the types the wrappers of the
-// frameworks need, the email module, the fonts, and the token values. Every file it reads and writes is under the root given.
+// frameworks need, the email module, the fonts, the token values, and the description of the library. Every file it reads and writes is under the root given.
 import fs from 'node:fs';
 import { build } from 'esbuild';
 import path from 'node:path';
 import { z } from 'zod';
+import { DESCRIPTION_FILE, SOURCE_ITEMS_FILE, sourceItemsSchema } from './boundaries/library-description.ts';
+import { stencilDocsSchema } from './boundaries/stencil-docs.ts';
 import { namedOutputs } from './builders/angular/outputs.ts';
+import { describeLibrary } from './builders/describe/describe-library.ts';
 import { htmlElementTypes } from './builders/react/element-types.ts';
 import { elementInterface, globalElementInterfaces } from './builders/register/element-interface.ts';
 import { DEFINE_ALL_TYPES, defineAllModule, defineNames } from './builders/register/define-all.ts';
@@ -57,12 +60,20 @@ async function writeEmail(root: string): Promise<void> {
   fs.copyFileSync(path.join(root, '.build', 'email', 'index.d.ts'), path.join(email, 'index.d.ts'));
 }
 
+// The description of the library: the items that the step before the build wrote, with the components that the Stencil build lists.
+function writeDescription(root: string): void {
+  const items = sourceItemsSchema.parse(JSON.parse(fs.readFileSync(path.join(root, '.build', SOURCE_ITEMS_FILE), 'utf8')));
+  const docs = stencilDocsSchema.parse(JSON.parse(fs.readFileSync(path.join(root, 'dist', 'docs.json'), 'utf8')));
+  fs.writeFileSync(path.join(root, 'dist', DESCRIPTION_FILE), `${JSON.stringify(describeLibrary(items, docs), null, 2)}\n`);
+}
+
 /** Finishes the library that the Stencil build wrote under the root. */
 export async function finishLibrary(root: string): Promise<void> {
   const output = path.join(root, 'dist', 'components');
   writeRegister(output);
   writeTypes(root, output);
   await writeEmail(root);
+  writeDescription(root);
   // The fonts of the package: the stylesheet of the font faces and the font files, as the step before the build wrote them.
   fs.cpSync(path.join(root, '.build', 'fonts'), path.join(root, 'dist', 'fonts'), { recursive: true });
   // The token values of both themes as a module of the package, with its types.

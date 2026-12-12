@@ -1,4 +1,5 @@
 /* Implements layouts/appendix-slide/spec.md, spec version 0.1.0. */
+/** The appendix slide holds supporting detail, such as a full table or a chart data table, after the closing slide and is reached by a direct jump. */
 @layer bx.elements {
   /* The appendix holds more content at the same type size as the main slides, so the table uses the compact cell padding
      and restates the body size. This file sorts after the table file. */

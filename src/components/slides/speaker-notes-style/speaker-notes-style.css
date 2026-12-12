@@ -1,4 +1,5 @@
 /* Implements components/speaker-notes-style/spec.md, spec version 0.1.0. */
+/** The speaker notes style is the text style of the notes that accompany a slide and that the audience does not see. */
 @layer bx.elements {
   .bx-speaker-notes-style {
     display: flex;

@@ -1,4 +1,5 @@
 /* Implements components/grid/spec.md, spec version 0.1.0. */
+/** A grid places its children in equal columns, and reduces the number of columns as its container narrows. */
 @layer bx.elements {
   .bx-grid {
     display: grid;

@@ -1,4 +1,5 @@
 /* Implements components/data-store-node/spec.md, spec version 0.1.0. */
+/** A data store node is a cylinder that stands for a database or storage. */
 @layer bx.elements {
   .bx-data-store-node {
     color: var(--bx-color-text-primary);

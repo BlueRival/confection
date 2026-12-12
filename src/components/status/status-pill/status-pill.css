@@ -1,4 +1,5 @@
 /* Implements components/status-pill/spec.md, spec version 0.1.0. */
+/** A status pill states the health of a system in one word, with a leading shape that gives the same meaning without color. */
 @layer bx.elements {
   .bx-status-pill {
     display: inline-flex;

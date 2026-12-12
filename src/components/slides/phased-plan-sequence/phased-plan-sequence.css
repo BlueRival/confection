@@ -1,4 +1,5 @@
 /* Implements layouts/phased-plan-sequence/spec.md, spec version 0.1.0. */
+/** The phased plan sequence is a timeline slide followed by one slide for each phase, drawn on the same structure, with the parts that are new and the parts reused from earlier phases marked. */
 @layer bx.elements {
   /* The phase stack is anchored to the bottom, so that a part keeps its position when later phases add parts above it. */
   .bx-phased-plan-sequence__stack {

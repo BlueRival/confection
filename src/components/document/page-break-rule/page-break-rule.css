@@ -1,4 +1,5 @@
 /* Implements components/page-break-rule/spec.md, spec version 0.1.0. */
+/** A page break rule decides where the content of a printed document may and may not break across pages. */
 @layer bx.elements {
   .bx-page-break-rule {
     display: flow-root;

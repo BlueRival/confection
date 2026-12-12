@@ -1,4 +1,5 @@
 /* Implements components/eyebrow-label/spec.md, spec version 0.1.0. */
+/** An eyebrow label is a short uppercase line above a title that names the section or category the title belongs to. */
 @layer bx.elements {
   .bx-eyebrow-label {
     color: var(--bx-color-text-brand);

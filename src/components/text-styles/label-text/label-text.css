@@ -1,4 +1,5 @@
 /* Implements components/label-text/spec.md, spec version 0.1.0. */
+/** Label text is short bold text that names a control, a value, or a tag. */
 @layer bx.elements {
   .bx-label-text {
     max-inline-size: 40ch;

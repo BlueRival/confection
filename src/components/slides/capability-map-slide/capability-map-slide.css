@@ -1,4 +1,5 @@
 /* Implements layouts/capability-map-slide/spec.md, spec version 0.1.0. */
+/** The capability map slide groups capabilities into 2 to 4 domains and states the status of each capability with a shape and a word. */
 @layer bx.elements {
   /* 1 column on narrow screens. From the wide range: one column for each domain. */
   .bx-capability-map-slide__map {

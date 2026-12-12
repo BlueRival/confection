@@ -1,4 +1,5 @@
 /* Implements layouts/table-slide/spec.md, spec version 0.1.0. */
+/** The table slide presents one table of up to 6 rows and 5 columns under a title that states what the table shows. */
 @layer bx.elements {
   /* The table sets its own type size, so the slide sizes are restated here. This file sorts after the table file. */
   .bx-table-slide__table {

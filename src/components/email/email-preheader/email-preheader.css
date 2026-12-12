@@ -1,4 +1,5 @@
 /* Implements components/email-preheader/spec.md, spec version 0.1.0. */
+/** An email preheader is hidden text at the start of an email that an inbox shows beside the subject. */
 @layer bx.elements {
   /* The preheader is hidden in the email. Its text shows beside the subject in an inbox. The build adds the
      padding characters that keep body text out of the preview. */

@@ -1,4 +1,5 @@
 /* Implements components/bidirectional-connector/spec.md, spec version 0.1.0. */
+/** A bidirectional connector is a solid connector with an arrowhead at both ends. */
 @layer bx.elements {
   .bx-bidirectional-connector {
     fill: none;

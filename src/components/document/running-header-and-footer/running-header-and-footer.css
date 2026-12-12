@@ -1,4 +1,5 @@
 /* Implements components/running-header-and-footer/spec.md, spec version 0.1.0. */
+/** A running header and footer is the thin row at the top and the thin row at the bottom of a printed page that repeat the document title, the section, the classification, and the page number. */
 @layer bx.elements {
   .bx-running-header-and-footer {
     display: flex;

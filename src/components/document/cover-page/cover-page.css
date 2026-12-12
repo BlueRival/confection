@@ -1,4 +1,5 @@
 /* Implements layouts/cover-page/spec.md, spec version 0.1.0. */
+/** A cover page is the first page of a report, with the document title, the account, the document facts, the logo, and the brand band. */
 @layer bx.elements {
   /* The cover body starts 48 pt from the top, which is 7.8431 percent of the sheet width, and ends 72 pt above the
      bottom edge. */

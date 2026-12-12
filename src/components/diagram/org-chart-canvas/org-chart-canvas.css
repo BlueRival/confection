@@ -1,4 +1,5 @@
 /* Implements layouts/org-chart-canvas/spec.md, spec version 0.1.0. */
+/** The org chart canvas shows roles and the reporting lines between them as a tree that reads from the top down. */
 @layer bx.elements {
   /* A sheet scales as one unit with its frame. Below 48em the sheet keeps that size and the frame scrolls sideways. */
   .bx-org-chart-canvas {

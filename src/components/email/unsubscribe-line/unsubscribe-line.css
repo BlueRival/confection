@@ -1,4 +1,5 @@
 /* Implements components/unsubscribe-line/spec.md, spec version 0.1.0. */
+/** An unsubscribe line is the last line of an email that lets the recipient stop receiving the messages. */
 @layer bx.elements {
   /* An email cell. Only properties that mail clients support appear here. */
   .bx-unsubscribe-line {

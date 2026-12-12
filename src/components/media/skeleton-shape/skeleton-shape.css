@@ -1,4 +1,5 @@
 /* Implements components/skeleton-shape/spec.md, spec version 0.1.0. */
+/** A skeleton shape is a gray block that holds the place of content that is loading, in the size of that content. */
 @layer bx.elements {
   /* A placeholder for content that is loading. The default shape is one line of body text. The shimmer is a slow
      gradient band that moves across the shape. */

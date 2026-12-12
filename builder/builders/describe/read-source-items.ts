@@ -1,0 +1,37 @@
+// The edge of the description of the library: it reads every item from the source, by its file of samples, and gives it in the names of a config.
+import fs from 'node:fs';
+import path from 'node:path';
+import { pathToFileURL } from 'node:url';
+import { z } from 'zod';
+import { SAMPLES_END, samplesSchema } from '../../../spec-support/sample.ts';
+import { sourceItemSchema } from '../../boundaries/library-description.ts';
+import type { SourceItem } from '../../boundaries/library-description.ts';
+import { listFiles } from '../../pipeline/sorted-files.ts';
+import { isItemStylesheet } from '../elements/elements-sheet.ts';
+import { classesOf, descriptionIn, renameSample, titleOf } from './source-items.ts';
+
+const moduleSchema = z.object({ samples: samplesSchema });
+
+/** How the items are given: the prefix and the names of the config, and which files belong to an item that the config is built without. */
+export interface ItemRules {
+  readonly prefix: string;
+  readonly rename: (text: string) => string;
+  /** The place of a file in the names of the config, from its place in the source. */
+  readonly renamePath: (relative: string) => string;
+  readonly isLeftOut: (file: string) => boolean;
+  /** The stylesheets that the build writes for an item, beside those of the source, by the id of the item. */
+  readonly written: ReadonlyMap<string, string>;
+}
+
+async function readItem(componentsDir: string, file: string, { prefix, rename, renamePath, written }: ItemRules): Promise<SourceItem> {
+  const folder = path.dirname(file);
+  const [category = '', id = ''] = renamePath(path.relative(componentsDir, folder)).split(path.sep);
+  const sheets = listFiles(folder, (one) => isItemStylesheet(one, path.join(componentsDir, 'base'))).map((one) => rename(fs.readFileSync(one, 'utf8')));
+  const { samples } = moduleSchema.parse(await import(pathToFileURL(file).href));
+  const description = sheets.map(descriptionIn).find((text) => text !== undefined);
+  return sourceItemSchema.parse({ id, title: titleOf(id), category, ...(description !== undefined && { description }), classes: classesOf([...sheets, written.get(id) ?? ''], prefix), samples: samples.map((sample) => renameSample(sample, rename)) });
+}
+
+/** Every item under `componentsDir`, in the order of the paths. */
+export const readSourceItems = (componentsDir: string, rules: ItemRules): Promise<readonly SourceItem[]> =>
+  Promise.all(listFiles(componentsDir, (file) => file.endsWith(SAMPLES_END) && !rules.isLeftOut(file)).map((file) => readItem(componentsDir, file, rules)));

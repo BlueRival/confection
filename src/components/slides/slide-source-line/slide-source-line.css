@@ -1,4 +1,5 @@
 /* Implements components/slide-source-line/spec.md, spec version 0.1.0. */
+/** A slide source line is a small line at the bottom of a slide that names the source and the date of its figures. */
 @layer bx.elements {
   .bx-slide-source-line {
     margin: 0;

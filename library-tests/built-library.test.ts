@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { z } from 'zod';
+import { DESCRIPTION_FILE, libraryDescriptionSchema } from '../builder/boundaries/library-description.ts';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
 const DIST = path.join(ROOT, 'dist');
@@ -74,6 +75,29 @@ describe('the files of the package', () => {
 
   it('has the same prefix on every component', () => {
     expect(tags.filter((tag) => !tag.startsWith(`${prefix}-`))).toEqual([]);
+  });
+});
+
+describe('the description of the library', () => {
+  const described = () => libraryDescriptionSchema.parse(JSON.parse(read(path.join(DIST, DESCRIPTION_FILE))));
+
+  it('holds every component of the library once, under an item, with the prefix of the library', () => {
+    const { prefix: stated, items } = described();
+    expect(stated).toBe(prefix);
+    expect(items.flatMap((item) => item.components.map((component) => component.tag)).sort()).toEqual([...tags].sort());
+  });
+
+  it('holds every class that a page can use: each class of the stylesheet of the elements belongs to an item or to the base styles', () => {
+    const { baseClasses, items } = described();
+    const named = new Set([baseClasses, ...items.map((item) => item.classes)].flatMap((classes) => [...classes.blocks, ...classes.elements, ...classes.variants]));
+    const sheet = read(path.join(COMPONENTS, 'elements.css')).replace(/\/\*[\s\S]*?\*\//g, '');
+    const used = [...sheet.matchAll(new RegExp(`\\.(${prefix}-[A-Za-z0-9_-]+)`, 'g'))].map((found) => found[1] ?? '');
+    expect(used.length).toBeGreaterThan(0);
+    expect([...new Set(used)].filter((name) => !named.has(name))).toEqual([]);
+  });
+
+  it('says nothing of the machine or the tools that built it', () => {
+    expect(read(path.join(DIST, DESCRIPTION_FILE))).not.toMatch(/\.build\/|\/src\/|"timestamp"|compiler|stencil/i);
   });
 });
 

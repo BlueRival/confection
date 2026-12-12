@@ -1,4 +1,5 @@
 /* Implements components/badge/spec.md, spec version 0.1.0. */
+/** A badge shows a count or one short status word on or beside another element. */
 @layer bx.elements {
   .bx-badge {
     display: inline-flex;

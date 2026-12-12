@@ -1,4 +1,5 @@
 /* Implements components/annotation-note/spec.md, spec version 0.1.0. */
+/** An annotation note is a short note attached to part of a diagram. */
 @layer bx.elements {
   .bx-annotation-note {
     color: var(--bx-color-text-secondary);

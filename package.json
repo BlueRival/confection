@@ -56,6 +56,7 @@
       "types": "./dist/components/define-all.d.ts",
       "import": "./dist/components/define-all.js"
     },
+    "./library.json": "./dist/library.json",
     "./tokens.css": "./dist/components/tokens.css",
     "./custom-media.css": "./dist/components/custom-media.css",
     "./elements.css": "./dist/components/elements.css",

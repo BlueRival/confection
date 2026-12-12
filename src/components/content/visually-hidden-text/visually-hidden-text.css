@@ -1,4 +1,5 @@
 /* Implements components/visually-hidden-text/spec.md, spec version 0.1.0. */
+/** Visually hidden text is read by screen readers and other assistive technology and is not shown on screen. */
 @layer bx.elements {
   .bx-visually-hidden-text:not(:focus):not(:active) {
     position: absolute;

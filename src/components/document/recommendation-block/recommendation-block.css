@@ -1,4 +1,5 @@
 /* Implements components/recommendation-block/spec.md, spec version 0.1.0. */
+/** A recommendation block states one action, who does it, by when, and why. */
 @layer bx.elements {
   .bx-recommendation-block {
     display: flex;

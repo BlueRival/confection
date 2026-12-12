@@ -1,4 +1,5 @@
 /* Implements components/table-totals-row/spec.md, spec version 0.1.0. */
+/** A table totals row closes a table with the total or subtotal of its numeric columns. */
 @layer bx.elements {
   /* The row sets its borders on itself, which the collapsed borders of the table draw. */
   .bx-table-totals-row {

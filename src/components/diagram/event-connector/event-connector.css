@@ -1,4 +1,5 @@
 /* Implements components/event-connector/spec.md, spec version 0.1.0. */
+/** An event connector is a dashed arrow that shows one node starting, calling, or controlling another. */
 @layer bx.elements {
   .bx-event-connector {
     fill: none;

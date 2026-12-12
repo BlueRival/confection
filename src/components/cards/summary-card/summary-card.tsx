@@ -22,6 +22,7 @@ import type { SummaryRow } from './summary-card.types';
  * @part footer - The region that holds the link.
  * @part link - The link to the full record.
  * @part icon - The arrow icon at the end of the link.
+ * @part skeleton - The placeholder shapes, drawn while the data loads.
  */
 @Component({
   tag: 'bx-summary-card',

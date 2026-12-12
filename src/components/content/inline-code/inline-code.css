@@ -1,4 +1,5 @@
 /* Implements components/inline-code/spec.md, spec version 0.1.0. */
+/** Inline code sets a short literal, such as a command, a file name, or a value, in monospace type inside a sentence. */
 @layer bx.elements {
   .bx-inline-code {
     padding: 0.1em var(--bx-space-050);

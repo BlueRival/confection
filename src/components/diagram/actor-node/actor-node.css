@@ -1,4 +1,5 @@
 /* Implements components/actor-node/spec.md, spec version 0.1.0. */
+/** An actor node is a rounded box with a person icon that stands for a person or a group of people who use the system. */
 @layer bx.elements {
   .bx-actor-node {
     color: var(--bx-color-text-primary);

@@ -1,4 +1,5 @@
 /* Implements components/process-node/spec.md, spec version 0.1.0. */
+/** A process node is a rectangle that stands for one step in a flow. */
 @layer bx.elements {
   .bx-process-node {
     color: var(--bx-color-text-primary);

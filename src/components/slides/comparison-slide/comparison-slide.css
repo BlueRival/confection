@@ -1,4 +1,5 @@
 /* Implements layouts/comparison-slide/spec.md, spec version 0.1.0. */
+/** The comparison slide judges 2 or 3 options against the same 4 criteria in an aligned grid and marks the recommended option. */
 @layer bx.elements {
   /* The grid is a stacked table: 1 block for each criterion on narrow screens, and a table from the wide range. */
   .bx-comparison-slide__grid {

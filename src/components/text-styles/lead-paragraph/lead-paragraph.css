@@ -1,4 +1,5 @@
 /* Implements components/lead-paragraph/spec.md, spec version 0.1.0. */
+/** A lead paragraph is the first paragraph under a title, and it states the point of the page. */
 @layer bx.elements {
   .bx-lead-paragraph {
     max-inline-size: 60ch;

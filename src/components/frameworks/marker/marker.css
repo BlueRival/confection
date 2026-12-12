@@ -1,4 +1,5 @@
 /* Implements components/marker/spec.md, spec version 0.1.0. */
+/** A marker is a disc, a square, or a letter in one participant's color that shows whose a place is. */
 @layer bx.elements {
   /* The color knob is the only place a variant gets its color from. An application re-points the knob in its own
      stylesheet and every variant follows. The private properties let a variant change a value without a selector chain. */

@@ -1,4 +1,5 @@
 /* Implements components/chart-with-table-fallback/spec.md, spec version 0.1.0. */
+/** A chart with table fallback gives a chart a text summary, a data table one action away, values that the keyboard can reach, and a way to tell each series apart without color. */
 @layer bx.elements {
   .bx-chart-with-table-fallback {
     display: flex;

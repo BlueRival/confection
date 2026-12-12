@@ -1,4 +1,5 @@
 /* Implements components/section-number/spec.md, spec version 0.1.0. */
+/** A section number is the number that stands before a heading or a clause so that other text can cite it. */
 @layer bx.elements {
   /* The number takes the family and size of the heading or clause that holds it. */
   .bx-section-number {

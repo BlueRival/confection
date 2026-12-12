@@ -7,6 +7,8 @@ const STEPS = 9;
 
 /** The name of the stylesheet among the generated files. */
 export const INFO_SCALE_SHEET = 'heatmap-info-scale.css';
+/** The id of the item that the rules belong to. */
+export const INFO_SCALE_ITEM = 'heatmap';
 
 /** The nine rules, in the elements layer. */
 export function infoScaleSheet(values: LibraryValues, prefix: string): string {

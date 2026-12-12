@@ -1,4 +1,5 @@
 /* Implements components/external-system-node/spec.md, spec version 0.1.0. */
+/** An external system node is a box that stands for a system outside the diagram owner's control. */
 @layer bx.elements {
   .bx-external-system-node {
     color: var(--bx-color-text-primary);

@@ -83,6 +83,7 @@ describe('skeleton mode, through key-value-list', () => {
 });
 
 checkContract(import.meta.dirname, samples, {
+  parts: ['skeleton'],
   slots: [''],
   settings: ['skeletonRows'],
 });

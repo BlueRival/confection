@@ -25,6 +25,7 @@ const DEFAULTS = {
  * @part row - One pair of a label and a value.
  * @part key - The label of a pair, a `dt` element.
  * @part value - The value, a `dd` element.
+ * @part skeleton - The placeholder shapes, drawn while the data loads.
  */
 @Component({
   tag: 'bx-key-value-list',

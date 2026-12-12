@@ -1,4 +1,5 @@
 /* Implements components/retired-marker/spec.md, spec version 0.1.0. */
+/** A retired marker is a hatch and a tag that show a node is retired. */
 @layer bx.elements {
   .bx-retired-marker {
     color: var(--bx-color-text-secondary);

@@ -1,4 +1,5 @@
 /* Implements components/reference-line/spec.md, spec version 0.1.0. */
+/** A reference line marks one fixed value or one date across a chart, such as a budget, a limit, or today, so a reader sees how the data compares with it. */
 @layer bx.elements {
   .bx-reference-line__line {
     stroke: var(--bx-color-border-strong);

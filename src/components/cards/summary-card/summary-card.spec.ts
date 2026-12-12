@@ -12,5 +12,6 @@ describe('summary-card', () => {
 });
 
 checkContract(import.meta.dirname, samples, {
+  parts: ['skeleton'],
   settings: ['skeletonRows'],
 });

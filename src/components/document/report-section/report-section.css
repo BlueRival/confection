@@ -1,4 +1,5 @@
 /* Implements components/report-section/spec.md, spec version 0.1.0. */
+/** A report section states one topic with a heading, a one-sentence conclusion, the evidence for it, and the next step. */
 @layer bx.elements {
   .bx-report-section {
     display: flex;

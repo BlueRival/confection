@@ -1,4 +1,5 @@
 /* Implements components/address-block/spec.md, spec version 0.1.0. */
+/** An address block shows a name and a mailing address as short lines of text. */
 @layer bx.elements {
   .bx-address-block {
     display: flex;

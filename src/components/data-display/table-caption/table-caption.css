@@ -1,4 +1,5 @@
 /* Implements components/table-caption/spec.md, spec version 0.1.0. */
+/** A table caption names a table and, when needed, adds a note about its units, period, or source. */
 @layer bx.elements {
   .bx-table-caption {
     padding: var(--bx-space-200) var(--bx-space-200) var(--bx-space-150);

@@ -1,4 +1,5 @@
 /* Implements components/severity-swatch/spec.md, spec version 0.1.0. */
+/** A severity swatch places a shape and a color before the word that states a severity level. */
 @layer bx.elements {
   .bx-severity-swatch {
     --_swatch: var(--bx-color-severity-low);

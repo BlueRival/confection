@@ -1,4 +1,5 @@
 /* Implements layouts/chart-slide/spec.md, spec version 0.1.0. */
+/** The chart slide presents one chart under a title that states its finding, with direct labels, an annotation, and a source. */
 @layer bx.elements {
   /* 1 column on narrow screens. From the wide range with an annotation: the chart takes 5 of 7 parts and the annotation 2. */
   .bx-chart-slide__layout {

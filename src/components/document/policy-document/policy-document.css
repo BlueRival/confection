@@ -1,4 +1,5 @@
 /* Implements layouts/policy-document/spec.md, spec version 0.1.0. */
+/** A policy document is a numbered document that states a rule, its scope, who owns it, and when it takes effect. */
 @layer bx.elements {
   /* Each level has a counter of its own, and a number is put together from them. A browser puts a 0 in front of
      counters() for a list inside a container, so the numbers do not come from the counters of the lists themselves.

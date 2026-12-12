@@ -1,4 +1,5 @@
 /* Implements components/slide-title/spec.md, spec version 0.1.0. */
+/** A slide title is the title area of a slide on a 16:9 canvas that shows the brand band, an optional eyebrow, the title, and an optional subtitle. */
 @layer bx.elements {
   .bx-slide-title {
     display: flex;

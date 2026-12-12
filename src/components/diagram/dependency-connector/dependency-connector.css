@@ -1,4 +1,5 @@
 /* Implements components/dependency-connector/spec.md, spec version 0.1.0. */
+/** A dependency connector is a dotted arrow that shows one node needs another to work. */
 @layer bx.elements {
   .bx-dependency-connector {
     fill: none;
