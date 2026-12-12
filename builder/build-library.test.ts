@@ -33,7 +33,7 @@ async function build(name: string, config: ReturnType<typeof parseConfig>): Prom
 beforeAll(async () => {
   base = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'build-library-')));
   await build('source', parseConfig({ color: { seeds: { from: 'keys', keys: [{ hex: '#2557D6', name: 'blue' }, { hex: '#C2255C', name: 'pink' }] } }, brand: { officialSite: true, site: 'example.gov' } }));
-  await build('lean', fixtureConfig('lean'));
+  await build('lean', { ...fixtureConfig('lean'), sourceMaps: false });
   await build('public', parseConfig({ ...JSON.parse(fs.readFileSync(path.join(import.meta.dirname, 'fixtures', 'public.json'), 'utf8')), brand: { officialSite: false } }));
 });
 afterAll(() => {
@@ -52,6 +52,14 @@ describe.each(['source', 'lean', 'public'])('the build of the config %s', (name)
 
   it('leaves nothing of an earlier build in the output folder', () => {
     expect(fs.existsSync(at(name, 'dist'))).toBe(false);
+  });
+});
+
+describe('the source maps', () => {
+  const mapsOf = (name: string): unknown => JSON.parse(text(name, '.build', 'source-maps.tsconfig.json'));
+
+  it('are on for a config that does not name them, and off for a config that turns them off', () => {
+    expect([mapsOf('source'), mapsOf('lean')]).toEqual([{ compilerOptions: { sourceMap: true, inlineSources: true } }, { compilerOptions: {} }]);
   });
 });
 
@@ -87,9 +95,11 @@ describe('a config with another prefix and other color families', () => {
     expect(text('lean', '.build', 'src', 'generated', 'tokens.css')).toBe(text('lean', 'src', 'generated', 'tokens.css'));
   });
 
-  it('leaves the spec files out of the copy', () => {
-    expect(fs.existsSync(at('lean', 'src', 'components', 'actions', 'button', 'button.spec.ts'))).toBe(true);
-    expect(fs.existsSync(at('lean', '.build', 'src', 'components', 'actions', 'button', 'button.spec.ts'))).toBe(false);
+  it('leaves the spec files and the test files out of the copy', () => {
+    const tests = (folder: string): string[] => fs.readdirSync(folder, { recursive: true, encoding: 'utf8' }).filter((file) => /\.(spec|test)\.ts$/.test(file));
+    expect(tests(at('lean', 'src')).some((file) => file.endsWith('.test.ts'))).toBe(true);
+    expect(tests(at('lean', 'src')).some((file) => file.endsWith('.spec.ts'))).toBe(true);
+    expect(tests(at('lean', '.build', 'src'))).toEqual([]);
   });
 
   it('leaves the files of samples out of the copy', () => {

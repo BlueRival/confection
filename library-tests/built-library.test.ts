@@ -16,6 +16,14 @@ const renderedSchema = z.object({ html: z.string(), diagnostics: z.array(z.objec
 const hydrateSchema = z.object({ renderToString: z.custom<(html: string, options: { fullDocument: boolean }) => Promise<unknown>>((value) => typeof value === 'function') });
 const packageSchema = z.object({ exports: z.record(z.string(), z.union([z.string(), z.record(z.string(), z.string())])) });
 
+/** Whether the build was asked for source maps, as the builder tells the compilers. */
+const sourceMapsSchema = z.object({ compilerOptions: z.object({ sourceMap: z.boolean().default(false) }) });
+const mapSchema = z.object({ sources: z.array(z.string()), sourcesContent: z.array(z.string()).default([]), mappings: z.string() });
+/** The modules that the build writes itself, as they are delivered: they are their own source. */
+const WRITTEN_WHOLE = ['define-all.js', 'tokens.js'];
+/** A module that only hands on what another module exports has nothing of the source to show, so its map is empty. */
+const handsOn = (script: string): boolean => !/\bclass\b|\bfunction\b|=>/.test(script);
+
 const read = (file: string): string => fs.readFileSync(file, 'utf8');
 const pascal = (tag: string): string => tag.split('-').map((word) => word.charAt(0).toUpperCase() + word.slice(1)).join('');
 
@@ -48,6 +56,20 @@ describe('the files of the package', () => {
     const missing = offered.filter((file) => !file.includes('*') && !fs.existsSync(path.join(ROOT, file)));
     expect(offered.length).toBeGreaterThan(0);
     expect(missing).toEqual([]);
+  });
+
+  // The script for a server is not here: Stencil writes no map for it, and does not minify it.
+  it('has a source map with the text of the source for every compiled script, or for none when the config turns them off', () => {
+    const on = sourceMapsSchema.parse(JSON.parse(read(path.join(ROOT, '.build', 'source-maps.tsconfig.json')))).compilerOptions.sourceMap;
+    const scripts = ['components', 'react', 'vue', 'angular', 'email'].flatMap((folder) => fs.readdirSync(path.join(DIST, folder)).filter((name) => /\.m?js$/.test(name) && !WRITTEN_WHOLE.includes(name)).map((name) => path.join(DIST, folder, name)));
+    const mapOf = (file: string): z.infer<typeof mapSchema> | undefined => (fs.existsSync(`${file}.map`) ? mapSchema.parse(JSON.parse(read(`${file}.map`))) : undefined);
+    const complete = (file: string): boolean => {
+      const map = mapOf(file);
+      return map !== undefined && (map.mappings !== '' || handsOn(read(file))) && map.sourcesContent.length === map.sources.length && read(file).trimEnd().endsWith(`//# sourceMappingURL=${path.basename(file)}.map`);
+    };
+    const wrong = scripts.filter((file) => (on ? !complete(file) : mapOf(file) !== undefined || read(file).includes('sourceMappingURL=')));
+    expect(scripts.length).toBeGreaterThan(tags.length);
+    expect(wrong.map((file) => path.relative(DIST, file))).toEqual([]);
   });
 
   it('has the same prefix on every component', () => {

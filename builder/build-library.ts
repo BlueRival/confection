@@ -38,14 +38,17 @@ import type { TemplateFiles } from './builders/email/email-templates.ts';
 import { readEmailTemplates } from './builders/email/read-email-templates.ts';
 
 
-// How the names of the files end that are beside the source and are not part of what a build compiles: a spec file tests the source, and a file of
+// How the names of the files end that are beside the source and are not part of what a build compiles: a spec file and a test file test the source, and a file of
 // samples holds the element as a page would use it.
-const BESIDE_THE_SOURCE = ['.spec.ts', '.samples.ts'];
+const BESIDE_THE_SOURCE = ['.spec.ts', '.test.ts', '.samples.ts'];
 
 // The prefix the source of the library is written with.
 const SOURCE_PREFIX = 'bx';
 // The tsconfig that compiles the copy of the source. It sits in the root of the library, so Stencil and TypeScript read its "include" alike.
 const COPY_TSCONFIG = 'tsconfig.build.json';
+// What tells every compiler whether to write source maps. The tsconfigs of the wrappers extend it; the Stencil build and the step after it read it.
+const SOURCE_MAPS = 'source-maps.tsconfig.json';
+const sourceMapsTsconfig = (on: boolean): string => `${JSON.stringify({ compilerOptions: on ? { sourceMap: true, inlineSources: true } : {} })}\n`;
 
 /** The folders and files of a build under the root of the library. */
 function foldersOf(root: string) {
@@ -144,7 +147,7 @@ export async function buildLibrary(root: string, config: Config): Promise<readon
   const emails = emailLayouts(at, config, values.band.count);
   const icons = iconSheet(config.prefix, Object.entries(ICON_PATHS), readIconStyle(outputs.light));
   writeAll(at.generated, new Map([['tokens.css', css], ['elements.css', elements], ['custom-media.css', outputs.customMedia], ['tokens.mjs', outputs.mjs], ['tokens.d.mts', outputs.dts], ['values.ts', valuesModule(values)], ['palette-shadow.css', palette.shadowCss], [INFO_SCALE_SHEET, infoScale], [ICON_SHEET, icons], ['palette.ts', paletteModule(palette.offered)], ['email-templates.ts', emailTemplatesModule(emails)]]));
-  writeAll(at.work, new Map([['email/index.d.ts', emailModuleTypes(emails)]]));
+  writeAll(at.work, new Map([['email/index.d.ts', emailModuleTypes(emails)], [SOURCE_MAPS, sourceMapsTsconfig(config.sourceMaps)]]));
   writeFonts(fontFamiliesOf(tokens.data), path.join(STOCK_FOLDER, 'fonts'), path.join(at.work, FONTS_FOLDER));
   prepareSource(at, names, values.brand);
   return tokens.report;

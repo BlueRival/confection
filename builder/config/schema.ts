@@ -27,6 +27,8 @@ const keys = {
   terms: terms.prefault({}),
   place: place.prefault({}),
   fiscal: fiscal.prefault({}),
+  // Whether every compiled script comes with a source map, which shows the source of the library in the tools of a browser.
+  sourceMaps: z.boolean().default(true),
 };
 
 /** A band stop that names a brand color starts with this, then the name. */

@@ -1,4 +1,5 @@
 {
+  "extends": "../../.build/source-maps.tsconfig.json",
   "compilerOptions": {
     "target": "es2022",
     "module": "es2022",
