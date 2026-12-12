@@ -50,6 +50,10 @@ Object.defineProperty(HTMLElement.prototype, 'attachInternals', {
   },
 });
 
+// The page computes no layout. Every element says it is as wide as a page, so a drawing that follows the width of its element is drawn.
+export const PAGE_WIDTH = 900;
+Object.defineProperty(HTMLElement.prototype, 'clientWidth', { configurable: true, get: () => PAGE_WIDTH });
+
 afterEach(() => {
   document.body.replaceChildren();
 });

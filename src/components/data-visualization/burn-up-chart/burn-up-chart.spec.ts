@@ -3,6 +3,7 @@ import { boxesStruck, drawChart, drawnRuns, valueLabelBoxes } from '../../../../
 import { mount } from '../../../../spec-support/mount.ts';
 import './burn-up-chart.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
+import { checkReading } from '../../../../spec-support/chart-reading.ts';
 import { samples } from './burn-up-chart.samples.ts';
 
 describe('burn-up-chart', () => {
@@ -10,6 +11,8 @@ describe('burn-up-chart', () => {
     const host = await mount('<bx-burn-up-chart></bx-burn-up-chart>');
     expect(host.classList.contains('hydrated')).toBe(true);
   });
+
+  checkReading(samples);
 });
 
 const DATES = Array.from({ length: 26 }, (_, i) => `2026-10-${String(5 + i).padStart(2, '0')}`);
@@ -30,8 +33,8 @@ checkContract(import.meta.dirname, samples, {
   parts: ['tooltip'],
   settings: ['format', 'size'],
   classes: [
-    'bx-burn-up-chart__crosshair', 'bx-burn-up-chart__dot', 'bx-burn-up-chart__dot--s2', 'bx-burn-up-chart__key--ideal', 'bx-burn-up-chart__key--s1',
-    'bx-burn-up-chart__key--s2', 'bx-burn-up-chart__line', 'bx-burn-up-chart__line--ideal', 'bx-burn-up-chart__line--s2', 'bx-burn-up-chart__ring',
+    'bx-burn-up-chart__crosshair', 'bx-burn-up-chart__key--ideal', 'bx-burn-up-chart__key--s1',
+    'bx-burn-up-chart__key--s2',
     'bx-burn-up-chart__tooltip-row',
   ],
 });

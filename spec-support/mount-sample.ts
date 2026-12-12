@@ -1,0 +1,18 @@
+// How a spec file puts a sample of an element on the page.
+import { mount, rendered } from './mount.ts';
+import type { Sample } from './sample.ts';
+
+/** Puts the sample on the page with its settings, changed as given, and with the settings of the components inside it, and waits until it has rendered them. */
+export async function mountSample(sample: Sample, changes: Readonly<Record<string, unknown>> = {}): Promise<HTMLElement> {
+  const html = sample.tag === undefined ? `<div>${sample.html}</div>` : `<${sample.tag}>${sample.html}</${sample.tag}>`;
+  const host = await mount(html, (holder) => {
+    const top = holder.firstElementChild;
+    for (const [name, value] of Object.entries({ ...sample.settings, ...changes })) if (top !== null) Reflect.set(top, name, value);
+    for (const [inner, settings] of Object.entries(sample.inner ?? {})) {
+      const component = holder.querySelector(`[data-inner="${inner}"]`);
+      for (const [name, value] of Object.entries(settings)) if (component !== null) Reflect.set(component, name, value);
+    }
+  });
+  await rendered();
+  return host;
+}
