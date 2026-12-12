@@ -1,11 +1,11 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { mount, rendered } from '../../../../spec-support/mount.ts';
 import './text-input.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { samples } from './text-input.samples.ts';
 import { internalsOf } from '../../../../spec-support/setup.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
-import { enter, inside, send } from '../../../../spec-support/user.ts';
+import { enter, inside, press, send } from '../../../../spec-support/user.ts';
 
 describe('text-input', () => {
   it('renders bx-text-input with its defaults', async () => {
@@ -53,6 +53,22 @@ describe('how a text field works in a form', () => {
     call(host, 'formDisabledCallback', true);
     await rendered();
     expect([internalsOf(host).validity, field.hasAttribute('aria-invalid'), field.hasAttribute('disabled')]).toEqual([{}, false, true]);
+  });
+
+  it('submits its form on Enter with the value typed so far, but not while the person composes a character', async () => {
+    const form = document.createElement('form');
+    const requested = vi.spyOn(form, 'requestSubmit').mockImplementation(() => undefined);
+    const host = await mountElement('bx-text-input', { name: 'city' });
+    document.body.append(form);
+    form.append(host);
+    await rendered();
+    const field = inside<HTMLInputElement>(host, 'input');
+    await enter(field, 'Denver');
+    const composing = await press(field, 'Enter', { isComposing: true });
+    const letter = await press(field, 'a');
+    expect([requested.mock.calls.length, composing.defaultPrevented, letter.defaultPrevented]).toEqual([0, false, false]);
+    const entered = await press(field, 'Enter');
+    expect([requested.mock.calls.length, entered.defaultPrevented, internalsOf(host).value]).toEqual([1, true, 'Denver']);
   });
 
   it('is invalid while it is required and empty', async () => {

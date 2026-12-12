@@ -80,4 +80,17 @@ describe('the colors of code', () => {
       for (let end = 0; end <= code.length; end++) painted(code.slice(0, end), language);
     }
   });
+
+  it('paint the script between double braces in the text of a page, and leave braces that are never closed as text', () => {
+    expect(painted('<p>{{ x.go() }} {{ y.run(</p>', 'html')).toEqual(['tag p', 'function go', 'tag p']);
+  });
+
+  it('end a tag that is cut off by the next tag, so the next tag keeps its colors', () => {
+    expect(painted('<a <b>x</b>', 'html')).toEqual(['tag a', 'tag b', 'tag b']);
+  });
+
+  it('paint a command with a quoted text, a command inside $( ), and a command after &&, and take a dollar sign inside a line for text', () => {
+    expect(painted("echo 'x y' && ls $(pwd)", 'shell')).toEqual(['function echo', `string 'x y'`, 'function ls', 'function pwd']);
+    expect(painted('echo a $ b', 'shell')).toEqual(['function echo']);
+  });
 });
