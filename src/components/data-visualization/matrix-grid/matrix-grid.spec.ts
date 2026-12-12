@@ -3,8 +3,9 @@ import { mount } from '../../../../spec-support/mount.ts';
 import './matrix-grid.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { checkReading } from '../../../../spec-support/chart-reading.ts';
+import { drawChart } from '../../../../spec-support/chart-drawing.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
-import { allInside, heard, inside, press, textsOf } from '../../../../spec-support/user.ts';
+import { allInside, heard, inside, point, press, textsOf } from '../../../../spec-support/user.ts';
 import { samples } from './matrix-grid.samples.ts';
 
 describe('matrix-grid', () => {
@@ -66,6 +67,28 @@ describe('matrix-grid', () => {
     expect(told).toHaveLength(2);
     await press(plot, 'Escape');
     expect([told.length, live(host)]).toEqual([2, '']);
+  });
+
+  it('reads the cell that the pointer is over, and none when the pointer is over a label', async () => {
+    const host = await mountElement('bx-matrix-grid', { ...LINES, data: DATA });
+    const area = inside(host, '.bx-chart-axis__hit');
+    await point(area, 'pointermove', { clientX: 890, clientY: Number(area.getAttribute('height')) - 5 });
+    expect(live(host)).toBe('Beta, South: No status');
+    await point(area, 'pointermove', { clientX: 10, clientY: Number(area.getAttribute('height')) - 5 });
+    expect(live(host)).toBe('');
+  });
+
+  it('turns the column labels to read upward when they do not fit, with no label over its neighbor', async () => {
+    const columns = Array.from({ length: 30 }, (_, i) => ({ key: `c${i}`, label: `Requirement number ${i + 1}` }));
+    const root = await drawChart('bx-matrix-grid', { rows: LINES.rows, columns, data: [] }, 400);
+    const turned = [...root.querySelectorAll('.bx-chart-axis__category[transform]')];
+    const places = turned.map((label) => Number(label.getAttribute('x')));
+    expect(turned.length).toBeGreaterThan(1);
+    expect(turned.length).toBeLessThan(30);
+    expect(turned.every((label) => label.getAttribute('transform')?.startsWith('rotate(-90 '))).toBe(true);
+    expect(Math.min(...places.slice(1).map((x, i) => x - (places[i] ?? 0)))).toBeGreaterThanOrEqual(13);
+    const wide = await drawChart('bx-matrix-grid', { ...LINES, data: DATA });
+    expect(wide.querySelectorAll('.bx-chart-axis__category[transform]')).toHaveLength(0);
   });
 
   checkReading(samples, { atEnd: 'stays', keepsPlaces: true });

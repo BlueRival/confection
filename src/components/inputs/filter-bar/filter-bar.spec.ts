@@ -169,6 +169,14 @@ describe('filter-bar', () => {
     expect(inside(host, '[slot="footer"]').textContent).toBe('Show 1 result');
   });
 
+  it('names a chosen value by its label also when its options are in groups, and by the value itself when it has no option', async () => {
+    const { host, team } = await bar();
+    Reflect.set(team, 'options', [{ label: 'Finance', options: TEAMS }]);
+    Reflect.set(team, 'values', ['billing', 'gone']);
+    await settle(send(team, new Event('change', { bubbles: true })));
+    expect(tags(host)).toEqual(['team: Billing team', 'team: gone']);
+  });
+
   it('stops telling the page once it is removed from the page', async () => {
     const { host, search } = await bar();
     const changes = heard(host, 'bx-filters-change');

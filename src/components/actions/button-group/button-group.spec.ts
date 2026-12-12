@@ -3,6 +3,7 @@ import { mount, rendered } from '../../../../spec-support/mount.ts';
 import './button-group.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
+import { mockResizes } from '../../../../spec-support/observers.ts';
 import { inside, send } from '../../../../spec-support/user.ts';
 import { samples } from './button-group.samples.ts';
 
@@ -123,6 +124,37 @@ describe('button-group', () => {
     } finally {
       wide.mockRestore();
     }
+  });
+
+  it('goes back to a row when the page has room again', async () => {
+    const resize = mockResizes();
+    const wide = vi.spyOn(Element.prototype, 'scrollWidth', 'get').mockReturnValue(1500);
+    const room = vi.spyOn(document.body, 'clientWidth', 'get').mockReturnValue(1400);
+    try {
+      const { host } = await toolbar();
+      const stacked = (): boolean => inside(host, '[part="group"]').classList.contains('bx-button-group--stacked');
+      host.parentElement!.style.padding = '0px';
+      await resize();
+      expect(stacked()).toBe(true);
+      room.mockReturnValue(1500);
+      await resize();
+      expect(stacked()).toBe(false);
+    } finally {
+      wide.mockRestore();
+      room.mockRestore();
+      vi.unstubAllGlobals();
+    }
+  });
+
+  it('gives a button that is added later its place in the arrow key order', async () => {
+    const { host, buttons } = await toolbar({}, '<button id="a">One</button>');
+    host.insertAdjacentHTML('beforeend', '<button id="b">Two</button>');
+    await send(inside(host, 'slot'), new Event('slotchange'));
+    await rendered();
+    const added = host.querySelector<HTMLElement>('#b')!;
+    expect(stops([...buttons, added])).toEqual(['0', '-1']);
+    await press(buttons[0]!, 'ArrowRight');
+    expect(document.activeElement).toBe(added);
   });
 
   it('does nothing and does not fail when no button is enabled', async () => {
