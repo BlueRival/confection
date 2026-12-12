@@ -1,0 +1,43 @@
+# Build times: estimate and actual
+
+Minutes of wall-clock time for each piece of work, from its start to the commit in which it is tested and done. Time spent waiting for an answer
+is left out. The estimates were committed before the work started and are never edited. Difference = (actual - estimate) / estimate. A difference of more
+than 5 percent, in either direction, has a theory of its cause. A theory is an inference unless it says what was measured.
+
+| Batch | Item | Work | Estimate | Start | End | Actual | Difference | Theory |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| Step 0 | 28 | test time: first run after a change under 60 s | 15 | | | | | |
+| Batch A | 1 | one-time-code-input | 10 | | | | | |
+| Batch A | 2 | date-time-picker | 15 | | | | | |
+| Batch A | 3 | time-range-picker | 9 | | | | | |
+| Batch A | 4 | clock-face | 15 | | | | | |
+| Batch A | A | batch check: full run, contact sheet, review | 8 | | | | | |
+| Batch B | 27 | primary-navigation: dropdown panels | 13 | | | | | |
+| Batch B | 12 | primary-navigation: overflow menu | 13 | | | | | |
+| Batch B | 10 | menubar | 16 | | | | | |
+| Batch B | 9 | command-palette | 13 | | | | | |
+| Batch B | 11 | bottom-navigation | 6 | | | | | |
+| Batch B | 13 | floating-action-button | 5 | | | | | |
+| Batch B | 14 | speed-dial | 8 | | | | | |
+| Batch B | B | batch check | 8 | | | | | |
+| Batch C | 8 | floating labels | 11 | | | | | |
+| Batch C | 7 | password-strength | 8 | | | | | |
+| Batch C | 5 | rating-input | 9 | | | | | |
+| Batch C | 6 | transfer-list | 13 | | | | | |
+| Batch C | C | batch check | 8 | | | | | |
+| Batch D | 20 | keyboard-key | 4 | | | | | |
+| Batch D | 18 | timeline | 6 | | | | | |
+| Batch D | 19 | hover-card | 9 | | | | | |
+| Batch D | 17 | masonry | 11 | | | | | |
+| Batch D | 16 | image-gallery | 6 | | | | | |
+| Batch D | 15 | carousel | 13 | | | | | |
+| Batch D | D | batch check | 8 | | | | | |
+| Batch E | 26 | range-bar-chart | 9 | | | | | |
+| Batch E | 23 | candlestick-chart | 9 | | | | | |
+| Batch E | 24a | funnel-chart | 8 | | | | | |
+| Batch E | 24b | pyramid-chart | 6 | | | | | |
+| Batch E | 25a | radial-bar-chart | 11 | | | | | |
+| Batch E | 25b | radial-line-chart | 8 | | | | | |
+| Batch E | E | batch check | 8 | | | | | |
+
+Total estimate: 319 minutes.
