@@ -26,18 +26,29 @@ function chosenSource(): { srcDir: string; tsconfig?: string } {
   return { srcDir, tsconfig };
 }
 
+// Whether the config asks for source maps, as the builder tells every compiler. Stencil writes none by itself outside its development mode.
+function wantsSourceMaps(): boolean {
+  const written: unknown = JSON.parse(fs.readFileSync('.build/source-maps.tsconfig.json', 'utf8'));
+  return Reflect.get(Object(Reflect.get(Object(written), 'compilerOptions')), 'sourceMap') === true;
+}
+
 // Stencil's own CSS parser fails without a word on an @media rule nested in an @layer, and then leaves the whole stylesheet as written. esbuild
 // minifies each stylesheet before Stencil reads it.
 // The id of a stylesheet that a component imports carries the component in a query, as in button.css?tag=bx-button.
 const isStylesheet = (id: string): boolean => (id.split('?')[0] ?? '').endsWith('.css');
 const minifyCss = {
   name: 'minify-css',
-  transform: async (sourceText: string, id: string) => (isStylesheet(id) ? { code: (await transform(sourceText, { loader: 'css', minify: true })).code, id } : null),
+  transform: async (sourceText: string, id: string) => {
+    if (!isStylesheet(id)) return null;
+    const { code, map } = await transform(sourceText, { loader: 'css', minify: true, sourcemap: 'external', sourcefile: id });
+    return { code, map, id };
+  },
 };
 
 export const config: Config = {
   namespace: 'library',
   ...chosenSource(),
+  sourceMap: wantsSourceMaps(),
   outputTargets: [
     { type: 'dist-custom-elements', customElementsExportBehavior: 'single-export-module', externalRuntime: false, generateTypeDeclarations: true,
       copy: [{ src: 'generated/tokens.css', dest: 'dist/components/tokens.css' }, { src: 'generated/custom-media.css', dest: 'dist/components/custom-media.css' },
