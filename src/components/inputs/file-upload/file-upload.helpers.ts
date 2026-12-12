@@ -17,7 +17,7 @@ const TYPE_NAMES: Record<string, string> = {
 
 export const sizeText = (bytes: number): string => {
   if (bytes < 1024) return `${bytes} bytes`;
-  if (bytes < MB) return `${Math.round(bytes / 1024)} KB`;
+  if (Math.round(bytes / 1024) < 1024) return `${Math.round(bytes / 1024)} KB`;
   return `${(bytes / MB).toFixed(bytes < 10 * MB ? 1 : 0)} MB`;
 };
 

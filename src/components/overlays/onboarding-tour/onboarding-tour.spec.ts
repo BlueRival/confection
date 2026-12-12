@@ -93,6 +93,11 @@ describe('onboarding-tour', () => {
     await host.back();
     await rendered();
     expect(host.index).toBe(1);
+    await host.next();
+    await rendered();
+    expect(host.index).toBe(2);
+    await host.back();
+    await rendered();
     await host.skip();
     await host.start();
     await host.finish();
