@@ -10,8 +10,9 @@ import { samples } from './split-panel-screen.samples.ts';
 
 interface PanelHost extends HTMLElement { open: boolean; size: number; loading: boolean }
 
+// A test with two panels states the layout twice. The last one is taken away first, so each puts back what it found.
 const restores: Array<() => void> = [];
-afterEach(() => restores.splice(0).forEach((restore) => restore()));
+afterEach(() => restores.splice(0).reverse().forEach((restore) => restore()));
 
 // A panel of this width in pixels, whose keyboard step is 10 pixels.
 async function panel(settings: Record<string, unknown> = {}, html = ''): Promise<{ host: PanelHost; divider: HTMLElement }> {

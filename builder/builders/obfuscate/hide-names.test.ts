@@ -12,6 +12,13 @@ describe('hideNames', () => {
     expect(hideNames('  private readonly measure = 1;\n')).toContain(String(measure));
   });
 
+  it('gives a private member its code where it is taken out of this by its name, and keeps the name of the variable', () => {
+    const [, measure, load] = /private (\w+) = 1;\n {2}private (\w+)/.exec(hideNames('  private measure = 1;\n  private load = 2;\n')) ?? [];
+    const read = (line: string): string => hideNames(`  private measure = 1;\n  private load = 2;\n${line}`).split('\n')[2] ?? '';
+    expect(read('const { measure, value, load: first } = this;')).toBe(`const { ${measure}: measure, value, ${load}: first } = this;`);
+    expect(read('const { measure } = box;')).toBe('const { measure } = box;');
+  });
+
   it('leaves the same word alone where it is not that member', () => {
     const rest = 'box.measure(measure); <p part="measure">{this.measureAll}</p>; // measure\n';
     expect(hideNames(`  private measure = 1;\n${rest}`).endsWith(rest)).toBe(true);
