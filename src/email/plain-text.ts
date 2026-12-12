@@ -11,6 +11,10 @@ const decode = (text: string): string =>
     .replace(/&#(\d+);/g, (_match, code: string) => String.fromCharCode(Number(code)))
     .replace(/&([a-z]+);/gi, (match, name: string) => ENTITIES[name.toLowerCase()] ?? match);
 
+// Text that is put back into the HTML: its signs become entities again, so that no later step takes them for markup.
+const encode = (text: string): string => text.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+
+// The words of a piece of HTML, as a person reads them.
 const squash = (text: string): string => decode(text.replace(/<[^>]+>/g, ' ')).replace(/\s+/g, ' ').trim();
 
 // Wraps one line at the width. A list item keeps a hanging indent. A word longer than the width stays whole.
@@ -46,21 +50,21 @@ const links = (html: string): string =>
   html.replace(/<a\s([^>]*?)href="([^"]*)"([^>]*)>([\s\S]*?)<\/a>/gi, (_match, before: string, href: string, after: string, inner: string) => {
     const text = squash(inner);
     const url = decode(href).replace(/^mailto:/i, '');
-    if (/data-button/.test(before + after)) return `\n${text}:\n${url}\n\n`;
-    return !text || text === url ? url : `${text} (${url})`;
+    if (/data-button/.test(before + after)) return encode(`\n${text}:\n${url}\n\n`);
+    return encode(!text || text === url ? url : `${text} (${url})`);
   });
 
 // Headings are underlined with hyphens of the same length as the longest line.
 const headings = (html: string): string =>
   html.replace(/<h([1-6])[^>]*>([\s\S]*?)<\/h\1>/gi, (_match, _level: string, inner: string) => {
     const lines = wrapLine(squash(inner));
-    return `\n\n${lines.join('\n')}\n${'-'.repeat(Math.max(...lines.map((line) => line.length)))}\n\n`;
+    return `\n\n${encode(lines.join('\n'))}\n${'-'.repeat(Math.max(...lines.map((line) => line.length)))}\n\n`;
   });
 
 // A table row with a row header and one value becomes "Label: value". Then the blocks become line breaks, and the tags go.
 const blocks = (html: string): string =>
   html
-    .replace(/<tr[^>]*>\s*<th[^>]*>([\s\S]*?)<\/th>\s*<td[^>]*>([\s\S]*?)<\/td>\s*<\/tr>/gi, (_match, label: string, value: string) => `\n${squash(label)}: ${squash(value)}`)
+    .replace(/<tr[^>]*>\s*<th[^>]*>([\s\S]*?)<\/th>\s*<td[^>]*>([\s\S]*?)<\/td>\s*<\/tr>/gi, (_match, label: string, value: string) => encode(`\n${squash(label)}: ${squash(value)}`))
     .replace(/<p[^>]*data-tight[^>]*>([\s\S]*?)<\/p>/gi, '\n$1\n')
     .replace(/<br\s*\/?>/gi, '\n').replace(/<\/p>/gi, '\n\n').replace(/<\/table>/gi, '\n\n').replace(/<\/(div|tr|td|th)>/gi, '\n')
     .replace(/<[^>]+>/g, '');
@@ -73,7 +77,7 @@ export function toPlainText(html: string): string {
   // Text that only the plain-text version has. It is set aside so that its line breaks survive.
   const only: string[] = [];
   const marked = html.replace(/<!--text:skip-->[\s\S]*?<!--\/text:skip-->/g, '').replace(/<!--text:only([\s\S]*?)-->/g, (_match, body: string) => {
-    only.push(body.replace(/^\n|\n$/g, ''));
+    only.push(decode(body.replace(/^\n|\n$/g, '')));
     return `${only.length - 1}`;
   });
   const text = decode(blocks(headings(links(lists(withoutHidden(marked)))))).replace(/(\d+)/g, (_match, i: string) => `\n${only[Number(i)] ?? ''}\n`);

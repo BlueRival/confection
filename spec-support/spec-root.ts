@@ -17,3 +17,5 @@ export const SPEC_TOKEN_FILES = path.join(SPEC_ROOT, '.build', 'foundations', 't
 export const PREFIX = 'bx';
 /** How the name of a spec file ends. */
 export const SPEC_END = '.spec.ts';
+/** How the name of the test of a module ends that is no element itself. */
+export const TEST_END = '.test.ts';

@@ -42,6 +42,7 @@ function placeTag(sigil: string, body: string, stack: SectionNode[], top: Sectio
     openSection(body, stack, top);
   } else if (sigil === '/') {
     if (stack.length === 1) throw new Error(`Unexpected {{/${body}}}`);
+    if (top.type !== body) throw new Error(`{{/${body}}} closes {{#${top.type}}}`);
     stack.pop();
   } else if (body === 'else') {
     if (top.type !== 'if') throw new Error('{{else}} outside {{#if}}');
