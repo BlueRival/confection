@@ -16,3 +16,7 @@ export async function mountSample(sample: Sample, changes: Readonly<Record<strin
   await rendered();
   return host;
 }
+
+/** Puts one element of the page with these settings, and this HTML in it, and waits until it has rendered. */
+export const mountElement = <Host extends HTMLElement = HTMLElement>(tag: string, settings: Readonly<Record<string, unknown>> = {}, html = ''): Promise<Host> =>
+  mountSample({ name: tag, tag, html }, settings) as Promise<Host>;
