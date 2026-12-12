@@ -3,6 +3,7 @@
 // config. It holds nothing of how the library was made: no time, no version of a tool, and no path.
 import { z } from 'zod';
 import { samplesSchema } from '../../spec-support/sample.ts';
+import { customPropertyFields, tokenUseSchema } from './token-description.ts';
 
 /** The name of the file in the folder of the built library. */
 export const DESCRIPTION_FILE = 'library.json';
@@ -57,14 +58,15 @@ export type Component = z.infer<typeof componentSchema>;
 const classesSchema = z.object({ blocks: z.array(textSchema).readonly(), elements: z.array(textSchema).readonly(), variants: z.array(textSchema).readonly() }).strict().readonly();
 export type Classes = z.infer<typeof classesSchema>;
 
-const itemFields = { id: textSchema, title: textSchema, category: textSchema, classes: classesSchema, samples: samplesSchema };
+/** What both steps know of an item. The tokens are those that its own stylesheets read, the most used first. */
+const itemFields = { id: textSchema, title: textSchema, category: textSchema, classes: classesSchema, tokens: z.array(tokenUseSchema).readonly(), samples: samplesSchema };
 
 /** One item of the library. An item with no component is classes of the stylesheet of the elements. */
 export const itemSchema = z.object({ ...itemFields, description: textSchema, components: z.array(componentSchema).readonly() }).strict().readonly();
 export type Item = z.infer<typeof itemSchema>;
 
 /** What is true of the whole library. The base classes are those of the base styles, which belong to no item. The icons are the names that a setting of the type IconName takes. */
-const libraryFields = { prefix: textSchema, baseClasses: classesSchema, icons: z.array(textSchema).min(1).readonly() };
+const libraryFields = { prefix: textSchema, baseClasses: classesSchema, icons: z.array(textSchema).min(1).readonly(), ...customPropertyFields };
 
 export const libraryDescriptionSchema = z.object({ ...libraryFields, items: z.array(itemSchema).min(1).readonly() }).strict().readonly();
 export type LibraryDescription = z.infer<typeof libraryDescriptionSchema>;

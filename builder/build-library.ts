@@ -22,10 +22,11 @@ import type { Renames } from './builders/prefix/rename-families.ts';
 import { CODE_COLOR_CHOICES_FILE, parseCodeColorChoices } from './boundaries/code-color-choices.ts';
 import { buildPalette, PALETTE_CHOICES_FILE } from './builders/palette/build-palette.ts';
 import type { PaletteOutput } from './builders/palette/build-palette.ts';
-import { codeColorsCss, surfaceTokenOf } from './builders/palette/code-colors.ts';
+import { codeColorsCss, describeCodeColors, surfaceTokenOf } from './builders/palette/code-colors.ts';
+import type { CodeColorsSource } from './builders/palette/code-colors.ts';
 import { buildTokens } from './builders/tokens/build-tokens.ts';
 import type { TokenOutputs } from './builders/tokens/build-tokens.ts';
-import { bandImageRule } from './builders/values/band-image.ts';
+import { bandImageOf, bandImageRule } from './builders/values/band-image.ts';
 import { INFO_SCALE_ITEM, INFO_SCALE_SHEET, infoScaleSheet } from './builders/values/scale-alias.ts';
 import { ICON_SHEET, iconSheet, readIconStyle } from './builders/icons/icon-sheet.ts';
 import { ICON_PATHS } from '../src/shared/icon/icon-paths.ts';
@@ -112,18 +113,16 @@ function writeAll(folder: string, files: ReadonlyMap<string, string>): string[] 
   });
 }
 
-// The custom properties of a config as one minified stylesheet: the tokens, the picture of the band, the palette, and the colors of code.
-async function tokenSheet(at: Folders, config: Config, made: { readonly data: unknown; readonly outputs: TokenOutputs; readonly palette: PaletteOutput; readonly registry: Registry }): Promise<string> {
-  const { data, outputs, palette, registry } = made;
-  const codeColors = codeColorsCss({
-    prefix: config.prefix,
+// What the colors of code are made from: the palette, the values of the tokens, and the surface that the stylesheet of the code block names.
+function codeColorsSource(at: Folders, prefix: string, { outputs, palette, registry }: { readonly outputs: TokenOutputs; readonly palette: PaletteOutput; readonly registry: Registry }): CodeColorsSource {
+  return {
+    prefix,
     roles: { primary: palette.primary, neutral: palette.neutral },
     surface: surfaceTokenOf(fs.readFileSync(at.codeBlockSheet, 'utf8'), SOURCE_PREFIX, Object.keys(outputs.light)),
     light: outputs.light,
     dark: outputs.dark,
     choices: parseCodeColorChoices(registry.text(CODE_COLOR_CHOICES_FILE)),
-  });
-  return (await transform(outputs.css + bandImageRule(data, config.prefix) + palette.css + codeColors, { loader: 'css', minify: true })).code;
+  };
 }
 
 // The email layouts of a config: the templates of the source in its words, each with its shared parts put in.
@@ -145,7 +144,10 @@ export async function buildLibrary(root: string, config: Config): Promise<readon
   removeInside(at.root, at.generated);
   const values = buildValues(config, tokens.data);
   const palette = buildPalette(tokens.data, { prefix: config.prefix, choicesText: registry.text(PALETTE_CHOICES_FILE) });
-  const css = await tokenSheet(at, config, { data: tokens.data, outputs, palette, registry });
+  const codeColors = codeColorsSource(at, config.prefix, { outputs, palette, registry });
+  const bandImage = bandImageOf(tokens.data, config.prefix);
+  // The custom properties of a config as one minified stylesheet: the tokens, the picture of the band, the palette, and the colors of code.
+  const css = (await transform(outputs.css + bandImageRule(bandImage) + palette.css + codeColorsCss(codeColors), { loader: 'css', minify: true })).code;
   const infoScale = infoScaleSheet(values, config.prefix);
   const isLeftOut = leftOutOf(values.brand, at.components);
   const sheets = readItemSheets(at.components, isLeftOut);
@@ -156,7 +158,17 @@ export async function buildLibrary(root: string, config: Config): Promise<readon
   const icons = iconSheet(config.prefix, Object.entries(ICON_PATHS), readIconStyle(outputs.light));
   writeAll(at.generated, new Map([['tokens.css', css], ['elements.css', elements], ['custom-media.css', outputs.customMedia], ['tokens.mjs', outputs.mjs], ['tokens.d.mts', outputs.dts], ['values.ts', valuesModule(values)], ['palette-shadow.css', palette.shadowCss], [INFO_SCALE_SHEET, infoScale], [ICON_SHEET, icons], ['palette.ts', paletteModule(palette.offered)], ['email-templates.ts', emailTemplatesModule(emails)]]));
   const written = new Map([[INFO_SCALE_ITEM, infoScale]]);
-  const described: SourceItems = { prefix: config.prefix, baseClasses: classesOf([inNames(sheets.base)], config.prefix), icons: Object.keys(ICON_PATHS), items: await readSourceItems(at.components, { prefix: config.prefix, rename: inNames, renamePath: (relative) => renameTermPath(relative, config.terms), isLeftOut, written }) };
+  const tokenNames = new Map(outputs.described.map(({ name, property }) => [property, name]));
+  const described: SourceItems = {
+    prefix: config.prefix,
+    baseClasses: classesOf([inNames(sheets.base)], config.prefix),
+    icons: Object.keys(ICON_PATHS),
+    tokens: outputs.described,
+    palette: palette.colors,
+    codeColors: describeCodeColors(codeColors),
+    ...(bandImage && { bandImage }),
+    items: await readSourceItems(at.components, { prefix: config.prefix, rename: inNames, renamePath: (relative) => renameTermPath(relative, config.terms), isLeftOut, written, tokens: tokenNames }),
+  };
   writeAll(at.work, new Map([[SOURCE_ITEMS_FILE, JSON.stringify(described)], ['email/index.d.ts', emailModuleTypes(emails)], [SOURCE_MAPS, sourceMapsTsconfig(config.sourceMaps)], [MINIFY, `${JSON.stringify({ minify: config.minify })}\n`]]));
   writeFonts(fontFamiliesOf(tokens.data), path.join(STOCK_FOLDER, 'fonts'), path.join(at.work, FONTS_FOLDER));
   prepareSource(at, names, values.brand, config.obfuscate);

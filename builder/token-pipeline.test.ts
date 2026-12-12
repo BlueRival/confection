@@ -10,9 +10,9 @@ import { parseCodeColorChoices, CODE_COLOR_CHOICES_FILE } from './boundaries/cod
 import { fontFamiliesOf } from './builders/fonts/font-files.ts';
 import { ICON_SHEET, iconSheet, readIconStyle } from './builders/icons/icon-sheet.ts';
 import { PALETTE_CHOICES_FILE, buildPalette } from './builders/palette/build-palette.ts';
-import { codeColorsCss } from './builders/palette/code-colors.ts';
+import { codeColorsCss, describeCodeColors } from './builders/palette/code-colors.ts';
 import { renamesOf } from './builders/prefix/rename-families.ts';
-import { bandImageRule } from './builders/values/band-image.ts';
+import { bandImageOf, bandImageRule } from './builders/values/band-image.ts';
 import { buildValues } from './builders/values/build-values.ts';
 import { fixtureConfig, runTokens } from './fixtures/token-pipeline.ts';
 import type { TokenRun } from './fixtures/token-pipeline.ts';
@@ -74,26 +74,52 @@ describe.each(CASES)('a config with $name', ({ name, prefix, fontFolders, primar
     expect(palette.primary).toBe(primary);
     expect(palette.offered.length).toBeGreaterThan(0);
     expect(palette.css).toContain(`--${prefix}-palette-background:`);
+    expect(palette.colors.map((color) => color.name)).toEqual(palette.offered);
+    // The stylesheet sets the light colors first, then the dark ones.
+    const inCss = (name: string, part: string): (string | undefined)[] => [...palette.css.matchAll(new RegExp(`--${prefix}-palette-${name}-${part}: ([^;]+);`, 'g'))].map((found) => found[1]).slice(0, 2);
+    for (const { name: color, light, dark } of palette.colors) {
+      expect([light.background, dark.background]).toEqual(inCss(color, 'background'));
+      expect([light.foreground, dark.foreground]).toEqual(inCss(color, 'foreground'));
+    }
+  });
+
+  it('describes every token with the values of both themes, and an alias that has the value it points at', () => {
+    const { described, light, dark } = runOf(name).outputs;
+    expect(Object.fromEntries(described.map((token) => [token.name, token.light.value]))).toEqual(light);
+    expect(Object.fromEntries(described.map((token) => [token.name, token.dark.value]))).toEqual(dark);
+    const pointing = described.filter((token) => token.light.alias !== undefined);
+    expect(pointing.length).toBeGreaterThan(100);
+    // A space is written in rem, and a token that points at one in px. The default text size of a page makes them the same length.
+    const inPx = (value = ''): string => value.replace(/^([\d.]+)rem$/, (_, size: string) => `${Number(size) * 16}px`);
+    expect(pointing.filter((token) => inPx(light[token.light.alias ?? '']) !== inPx(token.light.value)).map((token) => token.name)).toEqual([]);
   });
 
   it('gives the colors of code from the palette and the token values', () => {
     const run = runOf(name);
     const palette = buildPalette(run.data, { prefix, choicesText: registry.text(PALETTE_CHOICES_FILE) });
-    const css = codeColorsCss({
+    const source = {
       prefix,
       roles: { primary: palette.primary, neutral: palette.neutral },
       surface: 'color.background.surface-sunken',
       light: run.outputs.light,
       dark: run.outputs.dark,
       choices: parseCodeColorChoices(registry.text(CODE_COLOR_CHOICES_FILE)),
-    });
-    expect(css).toContain(`--${prefix}-`);
+    };
+    const css = codeColorsCss(source);
+    const described = describeCodeColors(source);
+    expect(described.length).toBeGreaterThan(0);
+    for (const { property, light, dark } of described) {
+      const [inLight, inDark] = [...css.matchAll(new RegExp(`${property}: var\\((--[^)]+)\\)`, 'g'))].map((found) => found[1]);
+      const propertyOf = (alias = ''): string => `--${prefix}-${alias.replaceAll('.', '-')}`;
+      expect([propertyOf(light.alias), propertyOf(dark.alias)]).toEqual([inLight, inDark]);
+      expect([light.value, dark.value]).toEqual([run.outputs.light[light.alias ?? ''], run.outputs.dark[dark.alias ?? '']]);
+    }
   });
 
   it('gives the picture of the band with one stop for each band color', () => {
     const run = runOf(name);
     const { band } = buildValues(run.config, run.data);
-    const stops = bandImageRule(run.data, prefix).match(/signature-band-\d+/g) ?? [];
+    const stops = bandImageRule(bandImageOf(run.data, prefix)).match(/signature-band-\d+/g) ?? [];
     expect(stops).toHaveLength(band.count);
   });
 

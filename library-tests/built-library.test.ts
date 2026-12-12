@@ -96,6 +96,16 @@ describe('the description of the library', () => {
     expect([...new Set(used)].filter((name) => !named.has(name))).toEqual([]);
   });
 
+  it('holds every custom property that the stylesheet of the tokens sets, and no other', () => {
+    const { tokens, palette, codeColors, bandImage } = described();
+    const parts = palette.flatMap(({ name, light }) => Object.keys(light).map((part) => `--${prefix}-palette-${name}-${part}`));
+    const held = [...tokens, ...codeColors, ...(bandImage ? [bandImage] : [])].map((one) => one.property);
+    // The four properties with no name of a color are what the attribute data-color sets on one element.
+    const onElement = ['background', 'foreground', 'border', 'icon'].map((part) => `--${prefix}-palette-${part}`);
+    const set = [...read(path.join(COMPONENTS, 'tokens.css')).matchAll(/(?<=[{;])(--[\w-]+):/g)].map((found) => found[1] ?? '');
+    expect([...held, ...parts, ...onElement].sort()).toEqual([...new Set(set)].sort());
+  });
+
   it('holds the declaration of every type that a declaration in it names, but for those of the browser and of TypeScript', () => {
     // The list of icons is in the description itself, as names.
     const OUTSIDE = new Set(['Array', 'Element', 'Function', 'ICON_PATHS', 'Map', 'Node', 'Omit', 'Partial', 'Promise', 'Readonly', 'ReadonlyArray', 'Record', 'VNode']);

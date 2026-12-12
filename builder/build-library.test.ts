@@ -162,7 +162,8 @@ const itemOf = (name: string, id: string) => itemsOf(name).items.find((item) => 
 describe('the items that the step before the build hands on', () => {
   it('are every item of the source, and without the official banner for a config that leaves it out', () => {
     const left = (name: string): string[] => itemsOf(name).items.map((item) => item.id);
-    expect(left('source').filter((id) => !left('lean').includes(id))).toEqual(['official-banner']);
+    const inLean = new Set(left('lean'));
+    expect(left('source').filter((id) => !inLean.has(id))).toEqual(['official-banner']);
   });
 
   it('carry the prefix of the config in their classes and their samples', () => {
@@ -177,6 +178,17 @@ describe('the items that the step before the build hands on', () => {
     expect(itemOf('source', 'heatmap')?.classes.variants).toEqual(expect.arrayContaining(scale));
     expect(itemsOf('lean').baseClasses.blocks).toEqual(['lnx-whole']);
     expect(itemsOf('lean').icons).toEqual(expect.arrayContaining(['menu', 'search']));
+  });
+
+  it('carry the tokens that their stylesheets read, by the names of the config, with those of the host element and of the rules that the build writes', () => {
+    const names = (name: string, id: string): string[] => (itemOf(name, id)?.tokens ?? []).map((token) => token.name);
+    expect(itemOf('lean', 'button')?.tokens.find((token) => token.name === 'color.action.primary.background')?.properties).toContain('background');
+    const known = new Set(itemsOf('lean').tokens.map((token) => token.name));
+    expect(itemsOf('lean').items.flatMap((item) => item.tokens).filter((token) => !known.has(token.name))).toEqual([]);
+    expect(names('source', 'heatmap').some((token) => token.startsWith('color.dataviz.'))).toBe(true);
+    const host = fs.readFileSync(path.join(SOURCE, 'components', 'data-display', 'drill-down', 'drill-down.host.css'), 'utf8');
+    const read = [...host.matchAll(/var\(--bx-([\w-]+)/g)].map((found) => found[1]);
+    expect(names('source', 'drill-down').map((token) => token.replaceAll('.', '-'))).toEqual(expect.arrayContaining(read));
   });
 
   it('carry the words of the config in their id and in the settings of their samples', () => {

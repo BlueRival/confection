@@ -6,9 +6,11 @@ import { z } from 'zod';
 import { tokenValuesSchema } from '../../boundaries/token-values.ts';
 import type { TokenValues } from '../../boundaries/token-values.ts';
 import { BuilderError } from '../../pipeline/builder-error.ts';
+import type { CodeColor } from '../../boundaries/token-description.ts';
 import { SYNTAX_KINDS, codeColorChoicesSchema } from '../../boundaries/code-color-choices.ts';
+import type { SyntaxKind } from '../../boundaries/code-color-choices.ts';
 import { syntaxColors, syntaxPaletteOf } from '../../services/syntax-colors.ts';
-import type { SyntaxColors } from '../../services/syntax-colors.ts';
+import type { SyntaxColors, SyntaxToken } from '../../services/syntax-colors.ts';
 
 /** What the stylesheet is made from: the prefix, the names of the primary and the neutral family, the token of the surface of the block, the resolved tokens of each theme, and what the design system decides about the colors of code. */
 export const codeColorsSourceSchema = z
@@ -28,13 +30,29 @@ export function surfaceTokenOf(css: string, prefix: string, tokenPaths: Iterable
   return found;
 }
 
+const propertyOf = (prefix: string, kind: SyntaxKind): string => `--${prefix}-code-block-syntax-${kind}`;
+
 const properties = (prefix: string, colors: SyntaxColors): string[] =>
-  SYNTAX_KINDS.map((kind) => `--${prefix}-code-block-syntax-${kind}: var(--${prefix}-color-${colors[kind].family}-${colors[kind].step});`);
+  SYNTAX_KINDS.map((kind) => `${propertyOf(prefix, kind)}: var(--${prefix}-color-${colors[kind].family}-${colors[kind].step});`);
 
 function colorsOn(source: CodeColorsSource, tokens: TokenValues): SyntaxColors {
   const surface = tokens[source.surface];
   if (surface === undefined) throw new BuilderError(`The tokens have no ${source.surface}, the surface of the code block.`);
   return syntaxColors(syntaxPaletteOf(tokens, source.roles), surface, source.choices);
+}
+
+function valueIn(tokens: TokenValues, { family, step }: SyntaxToken): CodeColor['light'] {
+  const alias = `color.${family}.${step}`;
+  const value = tokens[alias];
+  if (value === undefined) throw new BuilderError(`The tokens have no ${alias}, a color of the code.`);
+  return { value, alias };
+}
+
+/** The colors as data: for each kind of code its custom property, and in each theme the color and the token it is. */
+export function describeCodeColors(source: CodeColorsSource): readonly CodeColor[] {
+  const light = colorsOn(source, source.light);
+  const dark = colorsOn(source, source.dark);
+  return SYNTAX_KINDS.map((kind) => ({ kind, property: propertyOf(source.prefix, kind), light: valueIn(source.light, light[kind]), dark: valueIn(source.dark, dark[kind]) }));
 }
 
 const indent = (lines: readonly string[], by: number): string[] => lines.map((line) => `${' '.repeat(by)}${line}`);
