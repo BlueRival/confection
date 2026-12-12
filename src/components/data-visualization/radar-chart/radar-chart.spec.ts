@@ -1,25 +1,14 @@
 import { describe, expect, it } from 'vitest';
 import { drawChart } from '../../../../spec-support/chart-drawing.ts';
 import { mount } from '../../../../spec-support/mount.ts';
-import { undefinedProperties } from '../../../../spec-support/sheets.ts';
 import './radar-chart.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { samples } from './radar-chart.samples.ts';
 
-const TAGS = ['bx-radar-chart'];
-
 describe('radar-chart', () => {
-  it('defines its tags', () => {
-    expect(TAGS.filter((tag) => customElements.get(tag) === undefined)).toEqual([]);
-  });
-
   it('renders bx-radar-chart with its defaults', async () => {
     const host = await mount('<bx-radar-chart></bx-radar-chart>');
     expect(host.classList.contains('hydrated')).toBe(true);
-  });
-
-  it('reads only custom properties that exist', () => {
-    expect(undefinedProperties(import.meta.dirname)).toEqual([]);
   });
 });
 

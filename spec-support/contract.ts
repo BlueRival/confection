@@ -1,13 +1,15 @@
-// What every component promises in its docs, checked the same way for each one from its samples: the parts and the slots it declares are rendered and
-// no other part is, each setting changes what it renders, and each class of its stylesheet is used.
+// What every component promises in its docs, checked the same way for each one from its samples, in three tests: the parts and the slots it declares
+// are rendered and no other part is; each setting changes what it renders; each class of its stylesheets is used, and each custom property they read
+// exists. A failure names every part, slot, setting, class or property that is wrong.
 // A spec file calls checkContract once. What its samples cannot show, it names in the exceptions and tests itself; an exception that the samples do
-// show fails, so the list stays true.
+// show fails, so the list stays true. A setting it names has a value that changes nothing in the first sample.
 import fs from 'node:fs';
 import path from 'node:path';
 import { beforeAll, describe, expect, it } from 'vitest';
 import { z } from 'zod';
 import { mount, rendered } from './mount.ts';
 import type { Sample } from './sample.ts';
+import { undefinedProperties } from './sheets.ts';
 import { SPEC_ROOT } from './spec-root.ts';
 
 const valueSchema = z.object({ type: z.string(), value: z.string().optional() });
@@ -152,36 +154,26 @@ function allShown(seen: Seen): Shown[] {
   return [...[...seen.byTag.values()].flat(), ...[...seen.settings.values()].flatMap((result) => result.after)];
 }
 
-function describeNames(kind: 'parts' | 'slots', component: Component, shownOf: () => readonly Shown[], excepted: readonly string[]): void {
-  // The docs list a part they find in the render even when no @part line declares it, with an empty description, so only a described name is declared.
-  const declared = component[kind].filter((one) => one.docs !== '').map((one) => one.name);
-  const word = kind === 'parts' ? 'part' : 'slot';
-  it(`renders each ${word} it declares in its samples`, () => {
-    expect(missing(declared, union(shownOf().map((one) => one[kind])))).toEqual(excepted.filter((name) => declared.includes(name)).sort());
-  });
-  if (kind === 'parts') {
-    it('renders no part that it does not declare', () => {
-      expect(missing(union(shownOf().map((one) => one.parts)), new Set(declared))).toEqual([]);
-    });
-  }
+const declaredOnly = (names: readonly string[] | undefined, declared: readonly string[]): string[] => (names ?? []).filter((name) => declared.includes(name)).sort();
+
+// The parts and the slots that the samples of one component do not show although it declares them, and the parts they show that it does not declare.
+// The docs list a part they find in the render even when no @part line declares it, with an empty description, so only a described name is declared.
+function checkNames(component: Component, seen: readonly Shown[], exceptions: Exceptions): void {
+  const parts = component.parts.filter((one) => one.docs !== '').map((one) => one.name);
+  const slots = component.slots.filter((one) => one.docs !== '').map((one) => one.name);
+  const shownParts = union(seen.map((one) => one.parts));
+  expect({
+    partsNotShown: missing(parts, shownParts),
+    partsNotDeclared: missing(shownParts, new Set(parts)),
+    slotsNotShown: missing(slots, union(seen.map((one) => one.slots))),
+  }).toEqual({ partsNotShown: declaredOnly(exceptions.parts, parts), partsNotDeclared: [], slotsNotShown: declaredOnly(exceptions.slots, slots) });
 }
 
-function describeSettings(component: Component, resultOf: (name: string) => SettingResult, excepted: readonly string[]): void {
-  for (const setting of component.props) {
-    const label = `setting ${setting.name}`;
-    if (excepted.includes(setting.name)) {
-      it(`${label} has a value that changes nothing its first sample shows, so the spec file tests it`, () => {
-        const result = resultOf(setting.name);
-        expect(result.after.some((one) => one.text === result.before.text)).toBe(true);
-      });
-      continue;
-    }
-    if (otherValues(setting, undefined).length === 0) continue;
-    it(`${label} changes what it renders, for each value`, () => {
-      const result = resultOf(setting.name);
-      expect(result.after.filter((one) => one.text === result.before.text).length).toBe(0);
-    });
-  }
+// The settings with a value that changes nothing in the first sample of the component.
+function checkSettings(component: Component, resultOf: (name: string) => SettingResult, exceptions: Exceptions): void {
+  const names = component.props.map((setting) => setting.name);
+  const changesNothing = names.filter((name) => resultOf(name).after.some((one) => one.text === resultOf(name).before.text));
+  expect({ changesNothing: changesNothing.sort() }).toEqual({ changesNothing: declaredOnly(exceptions.settings, names) });
 }
 
 /**
@@ -197,14 +189,17 @@ export function checkContract(folder: string, samples: readonly Sample[], except
     for (const sample of firstOfEachTag(samples)) {
       const tag = sample.tag ?? '';
       const component = componentOf(tag);
-      describe(`<${tag}>`, () => {
-        describeNames('parts', component, () => seen.byTag.get(tag) ?? [], exceptions.parts ?? []);
-        describeNames('slots', component, () => seen.byTag.get(tag) ?? [], exceptions.slots ?? []);
-        describeSettings(component, (name) => seen.settings.get(`${tag} ${name}`) ?? emptyResult(), exceptions.settings ?? []);
+      it(`<${tag}> renders the parts and the slots it declares, and no other part`, () => {
+        checkNames(component, seen.byTag.get(tag) ?? [], exceptions);
+      });
+      if (component.props.length === 0) continue;
+      it(`<${tag}> renders each value of each setting differently`, () => {
+        checkSettings(component, (name) => seen.settings.get(`${tag} ${name}`) ?? emptyResult(), exceptions);
       });
     }
-    it('uses each class of its stylesheet', () => {
-      expect(missing(sheetClasses(folder), union(allShown(seen).map((one) => one.classes)))).toEqual([...(exceptions.classes ?? [])].sort());
+    it('has stylesheets whose classes are all used and whose custom properties all exist', () => {
+      const classesNotUsed = missing(sheetClasses(folder), union(allShown(seen).map((one) => one.classes)));
+      expect({ classesNotUsed, propertiesNotDefined: undefinedProperties(folder) }).toEqual({ classesNotUsed: [...(exceptions.classes ?? [])].sort(), propertiesNotDefined: [] });
     });
   });
 }

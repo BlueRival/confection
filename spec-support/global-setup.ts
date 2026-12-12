@@ -6,6 +6,7 @@ import { createHash } from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import { promisify } from 'node:util';
+import { z } from 'zod';
 import { buildLibrary } from '../builder/build-library.ts';
 import { parseConfig } from '../builder/config/parse-config.ts';
 import { removeInside } from '../builder/pipeline/remove-tree.ts';
@@ -35,10 +36,24 @@ function sourceMark(): string {
 
 const textOrNothing = (file: string): string | undefined => (fs.existsSync(file) ? fs.readFileSync(file, 'utf8') : undefined);
 
+// The source map of a compiled file names each source by its path from the root of the project, in the copy. A reader of the map takes a path from the
+// folder of the map, so each is rewritten as the path from there to the file of the source that was copied. Coverage then counts the source itself.
+const mapSchema = z.looseObject({ sources: z.array(z.string()) });
+function pointMapsAtSource(): void {
+  const copy = `${path.relative(ROOT, SPEC_SOURCE)}/`;
+  const source = `${path.relative(SPEC_COMPILED, SOURCE)}/`;
+  for (const name of fs.readdirSync(SPEC_COMPILED).filter((one) => one.endsWith('.js.map'))) {
+    const file = path.join(SPEC_COMPILED, name);
+    const map = mapSchema.parse(JSON.parse(fs.readFileSync(file, 'utf8')));
+    fs.writeFileSync(file, JSON.stringify({ ...map, sources: map.sources.map((one) => one.replace(copy, source)) }));
+  }
+}
+
 async function compile(mark: string): Promise<void> {
   removeInside(ROOT, SPEC_COMPILED);
   fs.rmSync(COMPILED_FROM, { force: true });
   await run(COMPILER, ['build', '--config', COMPILER_CONFIG], { cwd: ROOT });
+  pointMapsAtSource();
   fs.writeFileSync(COMPILED_FROM, mark);
 }
 

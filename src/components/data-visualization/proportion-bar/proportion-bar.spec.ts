@@ -3,25 +3,14 @@ import { describe, expect, it } from 'vitest';
 import { drawChart } from '../../../../spec-support/chart-drawing.ts';
 import { mount } from '../../../../spec-support/mount.ts';
 import { labelsOffTheirFill, seriesWithoutLabelColor } from '../../../../spec-support/series-labels.ts';
-import { undefinedProperties } from '../../../../spec-support/sheets.ts';
 import { samples } from './proportion-bar.samples.ts';
 import './proportion-bar.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 
-const TAGS = ['bx-proportion-bar'];
-
 describe('proportion-bar', () => {
-  it('defines its tags', () => {
-    expect(TAGS.filter((tag) => customElements.get(tag) === undefined)).toEqual([]);
-  });
-
   it('renders bx-proportion-bar with its defaults', async () => {
     const host = await mount('<bx-proportion-bar></bx-proportion-bar>');
     expect(host.classList.contains('hydrated')).toBe(true);
-  });
-
-  it('reads only custom properties that exist', () => {
-    expect(undefinedProperties(import.meta.dirname)).toEqual([]);
   });
 });
 
