@@ -27,8 +27,6 @@ export const codeColorChoicesSchema = z
     punctuationReadable: z.number().min(1).max(21),
     /** Two kinds of one family differ in OKLCH lightness by at least this, or they share a color. */
     lightnessGap: z.number().min(0).max(1),
-    /** The step of the neutral family that plain text has: the punctuation is quieter than it. */
-    plainStep: z.string().regex(/^\d+$/),
     /** The kinds that take the primary family. */
     primary: kindsSchema,
     /** The kinds that take another family, in the order the families are handed out. */

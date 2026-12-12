@@ -166,7 +166,7 @@ describe('syntaxColors with families that give few colors', () => {
 
   it('gives every hue kind the most readable neutral step when no colored family is readable', () => {
     const pale = { name: 'pale', steps: [{ step: '5', hex: '#F5F5F5' }, { step: '10', hex: '#EEEEEE' }] };
-    const result = syntaxColors({ ...grays(SCALE), families: [...grays(SCALE).families, pale] }, WHITE, { ...choices, plainStep: '70' });
+    const result = syntaxColors({ ...grays(SCALE), families: [...grays(SCALE).families, pale] }, WHITE, choices);
     expect(result).toEqual({
       comment: { family: 'gray', step: '50' }, keyword: { family: 'gray', step: '70' }, string: { family: 'gray', step: '70' }, number: { family: 'gray', step: '70' }, tag: { family: 'gray', step: '70' },
       attribute: { family: 'gray', step: '70' }, property: { family: 'gray', step: '70' }, function: { family: 'gray', step: '70' }, punctuation: { family: 'gray', step: '60' },
@@ -176,7 +176,7 @@ describe('syntaxColors with families that give few colors', () => {
   it('treats a colored family with no hue as hue 0 and still gives it the kinds', () => {
     const neutral = grays(SCALE);
     const ash = { name: 'ash', steps: [{ step: '50', hex: '#767676' }, { step: '70', hex: '#333333' }] };
-    const result = syntaxColors({ ...neutral, families: [...neutral.families, ash], primary: 'ash' }, WHITE, { ...choices, plainStep: '70' });
+    const result = syntaxColors({ ...neutral, families: [...neutral.families, ash], primary: 'ash' }, WHITE, choices);
     expect(Object.fromEntries(Object.entries(result).map(([kind, token]) => [kind, `${token.family}.${token.step}`]))).toEqual({
       comment: 'gray.50', keyword: 'ash.50', string: 'ash.70', number: 'ash.50', tag: 'ash.50', attribute: 'ash.50', property: 'ash.50', function: 'ash.50', punctuation: 'gray.60',
     });
@@ -184,35 +184,19 @@ describe('syntaxColors with families that give few colors', () => {
 });
 
 describe('syntaxColors of the neutral kinds', () => {
-  const on = (palette_: SyntaxPalette, plainStep: string) => syntaxColors(palette_, WHITE, { ...choices, plainStep });
-  const neutralOf = (result: ReturnType<typeof syntaxColors>) => [result.comment.step, result.punctuation.step];
+  const neutralOf = (steps: Readonly<Record<string, string>>): string[] => {
+    const { comment, punctuation } = syntaxColors(grays(steps), WHITE, choices);
+    return [comment.step, punctuation.step];
+  };
 
-  it('gives the comment the step with the least contrast that is readable and the punctuation one between it and the plain text', () => {
-    expect(neutralOf(on(grays(SCALE), '70'))).toEqual(['50', '60']);
-  });
-
-  it('gives the punctuation the least step that reaches its contrast when none lies between the comment and the plain text', () => {
-    expect(neutralOf(on(grays(SCALE), '50'))).toEqual(['50', '60']);
-  });
-
-  it('gives the punctuation a step above the comment when the comment already reaches the contrast of the punctuation', () => {
-    expect(neutralOf(on(grays(STRONG), '80'))).toEqual(['60', '70']);
-  });
-
-  it('gives the punctuation the comment when the comment reaches its contrast and no step lies between it and the plain text', () => {
-    expect(neutralOf(on(grays(STRONG), '70'))).toEqual(['60', '60']);
-  });
-
-  it('gives the punctuation the strongest step when no step reaches its contrast', () => {
-    expect(neutralOf(on(grays({ '5': '#F5F5F5', '50': '#767676' }), '5'))).toEqual(['50', '50']);
-  });
-
-  it('gives the comment the strongest step when no step is readable', () => {
-    expect(neutralOf(on(grays({ '5': '#F5F5F5', '30': '#BBBBBB' }), '5'))).toEqual(['30', '30']);
-  });
-
-  it('takes the strongest step as the plain text when the family has no step of that name', () => {
-    expect(neutralOf(on(grays(SCALE), '99'))).toEqual(['50', '60']);
+  it.each([
+    ['the comment the least readable step and the punctuation the next one that reaches its contrast', SCALE, ['50', '60']],
+    ['the punctuation a step above the comment when the comment already reaches its contrast', STRONG, ['60', '70']],
+    ['the punctuation the comment when the only other step is the one of the plain text', { '60': '#555555', '70': '#333333' }, ['60', '60']],
+    ['the punctuation the strongest step when no step reaches its contrast', { '5': '#F5F5F5', '50': '#767676' }, ['50', '50']],
+    ['the comment the strongest step when no step is readable', { '5': '#F5F5F5', '30': '#BBBBBB' }, ['30', '30']],
+  ])('gives %s', (_what, steps, expected) => {
+    expect(neutralOf(steps)).toEqual(expected);
   });
 });
 

@@ -325,7 +325,8 @@ function pickAccent({ seeds, primary, taken, harmony, zones, name, claim }: { se
   if (harmony === 'analogous' && taken.has(zones.of(hue).name) && !taken.has(zones.of(norm(primary.h - step)).name)) hue = norm(primary.h - step);
   const zone = zones.of(hue);
   const chroma = harmony === 'monochromatic' ? primary.c * 0.6 : primary.c;
-  const hex = hexFromOklch(primary.l, chroma, hue);
+  // A primary that is nearly gray has no color to turn, so its accent is a functional color.
+  const hex = primary.c < MIN_ACHROMATIC ? functionalHex('accent', hue, functionalChroma(seeds)) : hexFromOklch(primary.l, chroma, hue);
   const label = name(zone.name, zone.alt);
   return { name: label, hex, functional: true, zone, note: `accent: ${label}, a color derived from the primary by the ${harmony} harmony, at hue ${Math.round(hue)}, ${hex}.` };
 }

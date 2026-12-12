@@ -279,6 +279,17 @@ describe('a role table that does not fit the config', () => {
     expect(failureOf([entry('color.a', { variant: 'roles.darkCanvas', ink: 'white' })])).toBe('The semantic role table has no value for roles.darkCanvas as the config has it');
   });
 
+  it('refuses a text color on a fill that the table does not have', () => {
+    expect(failureOf([entry('color.fill', 'white'), entry('color.text', { on: ['color.fill', 'color.nowhere'] })])).toContain('color.text is a text color on color.nowhere, which is no token of the table');
+  });
+
+  it.each([
+    ['sequential', { group: 'sequential', roles: ['p'], light: [5, 10], dark: [5], desc: 'd', descDark: 'd' }],
+    ['diverging', { group: 'diverging', from: 'p', to: 'e', light: ['p.5', 'p.10'], dark: ['p.5'], desc: 'd' }],
+  ])('refuses a %s scale whose dark theme has fewer steps than its light theme', (_group, table) => {
+    expect(failureOf([table])).toContain('light and dark need the same number of steps');
+  });
+
   it('refuses a description variant with no text for the option that the config has', () => {
     expect(failureOf([entry('color.a', 'white', { variant: 'roles.darkCanvas', ink: 'text' })])).toBe('The semantic role table has no description of color.a for the config');
   });
@@ -292,7 +303,7 @@ describe('a role table that lacks tokens that the builder reads', () => {
 
   it('refuses a warning action state that is a text color chosen by contrast', () => {
     const states = ['background-hover', 'background-pressed'];
-    const table = [entry('color.action.warning.background', 'white'), ...states.map((name) => entry(`color.action.warning.${name}`, { on: ['color.a'] }))];
+    const table = [entry('color.a', 'white'), entry('color.action.warning.background', 'white'), ...states.map((name) => entry(`color.action.warning.${name}`, { on: ['color.a'] }))];
     expect(failureOf(table, [NAVY, YELLOW('#F2C94C')])).toBe('The semantic role table gives color.action.warning.background-hover no color of its own');
   });
 

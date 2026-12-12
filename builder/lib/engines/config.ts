@@ -82,7 +82,7 @@ const categorySchema = z.enum(CATEGORIES);
 const fontEntrySchema = z.object({
   category: categorySchema,
   system: z.boolean().optional(),
-  weights: z.array(z.number()).readonly(),
+  weights: z.array(z.number()).min(1).readonly(),
   italics: z.boolean(),
   license: z.string(),
   css2: z.string().optional(),
