@@ -4,7 +4,7 @@ import './heatmap.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { checkReading } from '../../../../spec-support/chart-reading.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
-import { allInside, heard, inside, press, textsOf } from '../../../../spec-support/user.ts';
+import { allInside, heard, inside, point, press, textsOf } from '../../../../spec-support/user.ts';
 import { samples } from './heatmap.samples.ts';
 
 describe('heatmap', () => {
@@ -70,6 +70,19 @@ describe('heatmap', () => {
     await press(plot, 'End');
     expect(live(host)).toBe('Records, Feb: No data');
     await press(plot, 'Escape');
+    expect(live(host)).toBe('');
+  });
+
+  it('reads the cell that the pointer is over, and none when the pointer is over a label', async () => {
+    const host = await mountElement('bx-heatmap', { ...AXES, data: [{ row: 'r2', column: 'feb', value: 2 }] });
+    const area = inside(host, '.bx-chart-axis__hit');
+    const bottom = Number(area.getAttribute('height'));
+    await point(area, 'pointermove', { clientX: 890, clientY: bottom - 5 });
+    expect(live(host)).toBe('Orders, Feb: 2');
+    await point(area, 'pointermove', { clientX: 10, clientY: bottom - 5 });
+    expect(live(host)).toBe('');
+    await point(area, 'pointerdown', { clientX: 890, clientY: bottom - 5 });
+    await point(area, 'pointermove', { clientX: 890, clientY: 2 });
     expect(live(host)).toBe('');
   });
 
