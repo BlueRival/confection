@@ -68,7 +68,6 @@ export class BxGlobalSearch {
   @Prop({ reflect: true, mutable: true }) open = false;
 
   @State() _active = -1;
-  @State() _status = '';
 
   private readonly uid = `bx-global-search-${++nextId}`;
 
@@ -91,22 +90,18 @@ export class BxGlobalSearch {
     return this.value.trim().length >= this.minChars;
   }
 
-  private announce(): void {
-    if (!this.open) {
-      this._status = '';
-      return;
-    }
-    const count = this.shown.length;
-    this._status = count ? `${count} ${count === 1 ? 'suggestion' : 'suggestions'} available` : 'No suggestions';
+  // What a screen reader hears about the list: how many suggestions it shows, and nothing while it is closed.
+  private status(count: number): string {
+    if (!this.open) return '';
+    return count ? `${count} ${count === 1 ? 'suggestion' : 'suggestions'} available` : 'No suggestions';
   }
 
-  componentWillLoad(): void {
-    if (this.open) this.announce();
-  }
-
+  // The same position in another list is another option, so none stays active.
   @Watch('suggestions')
-  suggestionsChanged(): void {
-    if (this.open) this.announce();
+  @Watch('value')
+  @Watch('filter')
+  forgetActive(): void {
+    this._active = -1;
   }
 
   private move(step: number): void {
@@ -114,7 +109,6 @@ export class BxGlobalSearch {
     if (!this.open) {
       if (!this.canOpen) return;
       this.open = true;
-      this.announce();
     }
     // The positions are -1 (the input text), then each option.
     const next = this._active + step;
@@ -143,9 +137,7 @@ export class BxGlobalSearch {
 
   private readonly handleInput = (event: Event): void => {
     this.value = (event.target as HTMLInputElement).value;
-    this._active = -1;
     this.open = this.canOpen;
-    this.announce();
     this.bxSearchInput.emit({ query: this.value });
   };
 
@@ -191,10 +183,7 @@ export class BxGlobalSearch {
   };
 
   private readonly handleFocusin = (): void => {
-    if (this.canOpen && !this.open) {
-      this.open = true;
-      this.announce();
-    }
+    if (this.canOpen) this.open = true;
   };
 
   private readonly handleFocusout = (event: FocusEvent): void => {
@@ -263,7 +252,7 @@ export class BxGlobalSearch {
           {this.renderGroups(shown)}
           {all ? this.renderOption(all, shown.length) : null}
         </div>
-        <div class="bx-visually-hidden-text" role="status" aria-live="polite">{this._status}</div>
+        <div class="bx-visually-hidden-text" role="status" aria-live="polite">{this.status(shown.length)}</div>
       </form>
     );
   }
