@@ -1,6 +1,11 @@
 // What every spec file starts with. The DOM of the spec files (happy-dom) has no form internals, so an element gets a mock of them: it keeps the value
 // and the validity that the element sets, and names the form the element is in. A spec reads them with internalsOf.
+import { BUILD } from '@stencil/core/internal/app-data';
 import { afterEach } from 'vitest';
+
+// The shared Stencil runtime of the spec files starts with two parts off that a build of the library turns on, because its components use them: the
+// conversion of an attribute to a setting (@AttrDeserialize) and form elements.
+Object.assign(BUILD, { deserializer: true, formAssociated: true });
 
 /** The mock of the form internals of one element: what the element set last. */
 export interface InternalsMock {

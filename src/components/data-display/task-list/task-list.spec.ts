@@ -43,6 +43,9 @@ describe('task-list', () => {
     expect(inside(host, 'bx-button').hasAttribute('disabled')).toBe(true);
     await host.focusTask('c');
     expect(host.shadowRoot?.activeElement).toBe(inside(host, 'a[data-task="c"]'));
+    host.sections = [{ heading: 'One', tasks: [{ id: 'a', name: 'A', status: 'Completed' }, { id: 'b', name: 'B', status: 'Not started' }] }];
+    await rendered();
+    expect(textsOf(host, '[part="submit-text"]')).toEqual(['Complete all 2 tasks to submit. 1 remains.']);
     host.sections = [{ heading: 'One', tasks: [{ id: 'a', name: 'A', status: 'Completed' }] }];
     await rendered();
     expect(textsOf(host, '[part="submit-text"]')).toEqual(['The task is complete.']);

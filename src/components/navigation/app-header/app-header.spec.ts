@@ -3,7 +3,7 @@ import { mount } from '../../../../spec-support/mount.ts';
 import './app-header.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
-import { allInside, click, heard, inside, leave, point, press, textsOf } from '../../../../spec-support/user.ts';
+import { allInside, click, heard, inside, leave, point, press, sendThroughSlot, textsOf } from '../../../../spec-support/user.ts';
 import { samples } from './app-header.samples.ts';
 
 interface HeaderHost extends HTMLElement { menuOpen: boolean }
@@ -54,6 +54,14 @@ describe('app-header', () => {
     expect([host.menuOpen, escape.defaultPrevented, host.shadowRoot?.activeElement]).toEqual([false, true, menuButton(host)]);
     expect((await press(host, 'Escape')).defaultPrevented).toBe(false);
     expect(toggles).toEqual([{ open: false }]);
+  });
+
+  it('closes when a link of the navigation is chosen, and stays open for what is not a link', async () => {
+    const host = await withMenu({ menuOpen: true });
+    await sendThroughSlot(host.querySelector('button')!, inside(host, '#navigation'), new MouseEvent('click'));
+    expect(host.menuOpen).toBe(true);
+    await sendThroughSlot(host.querySelector('a')!, inside(host, '#navigation'), new MouseEvent('click'));
+    expect(host.menuOpen).toBe(false);
   });
 
   it('closes on a press outside and when the focus leaves, and stays open for what is inside', async () => {
