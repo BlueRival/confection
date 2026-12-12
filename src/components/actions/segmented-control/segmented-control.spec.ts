@@ -3,12 +3,86 @@ import { mount } from '../../../../spec-support/mount.ts';
 import './segmented-control-option.tsx';
 import './segmented-control.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
+import { rendered } from '../../../../spec-support/mount.ts';
+import { mountElement } from '../../../../spec-support/mount-sample.ts';
+import { internalsOf } from '../../../../spec-support/setup.ts';
+import { allInside, click, heard, inside, press } from '../../../../spec-support/user.ts';
 import { samples } from './segmented-control.samples.ts';
+
+interface SegmentedHost extends HTMLElement { value: string }
+
+const OPTIONS = '<bx-segmented-control-option value="day">Day</bx-segmented-control-option><bx-segmented-control-option value="week">Week</bx-segmented-control-option><bx-segmented-control-option value="month" disabled>Month</bx-segmented-control-option>';
+
+// The control of three periods, the last one off, and its segments. 
+async function period(settings: Record<string, unknown> = {}): Promise<{ host: SegmentedHost; segments: HTMLElement[] }> {
+  const host = await mountElement<SegmentedHost>('bx-segmented-control', { label: 'Period', ...settings }, OPTIONS);
+  await rendered();
+  return { host, segments: allInside(host, '[role="radio"]') };
+}
 
 describe('segmented-control', () => {
   it('renders bx-segmented-control with its defaults', async () => {
     const host = await mount('<bx-segmented-control></bx-segmented-control>');
     expect(host.classList.contains('hydrated')).toBe(true);
+  });
+
+  it('moves the choice and the focus with the arrow keys, skips a disabled option, and wraps at the ends', async () => {
+    const { host, segments } = await period();
+    const seen: string[] = [];
+    for (const key of ['ArrowRight', 'ArrowRight', 'ArrowLeft', 'End', 'Home', 'ArrowUp', 'ArrowDown']) {
+      const event = await press(seen.length === 0 ? segments[0]! : host.shadowRoot?.activeElement ?? segments[0]!, key);
+      expect(event.defaultPrevented).toBe(true);
+      seen.push(`${host.value}`);
+    }
+    expect(seen).toEqual(['week', 'day', 'week', 'week', 'day', 'week', 'day']);
+    expect(host.shadowRoot?.activeElement).toBe(segments[0]);
+    expect((await press(segments[0]!, 'a')).defaultPrevented).toBe(false);
+  });
+
+  it('tells the page once for each change with the exact value, and not when the chosen option is chosen again', async () => {
+    const { host, segments } = await period();
+    const [inputs, changes] = [heard(host, 'input'), heard(host, 'change')];
+    await click(segments[1]!);
+    expect([host.value, inputs, changes]).toEqual(['week', [{ value: 'week' }], [{ value: 'week' }]]);
+    await click(segments[1]!);
+    await click(segments[2]!);
+    expect([inputs.length, changes.length, host.value]).toEqual([1, 1, 'week']);
+  });
+
+  it('says which option is chosen, which is the Tab stop, and which cannot be used', async () => {
+    const { host, segments } = await period();
+    const state = (): string[][] => segments.map((s) => [s.getAttribute('aria-checked') ?? '', s.getAttribute('tabindex') ?? '', s.getAttribute('aria-disabled') ?? '']);
+    expect(state()).toEqual([['false', '0', ''], ['false', '-1', ''], ['false', '-1', 'true']]);
+    await click(segments[0]!);
+    expect(state()).toEqual([['true', '0', ''], ['false', '-1', ''], ['false', '-1', 'true']]);
+    expect([inside(host, '[role="radiogroup"]').getAttribute('aria-label'), host.value]).toEqual(['Period', 'day']);
+  });
+
+  it('sends the chosen value with the form, goes back to the first value on reset, and blocks all when disabled', async () => {
+    const { host, segments } = await period({ value: 'week', name: 'period' });
+    expect(internalsOf(host).value).toBe('week');
+    await click(segments[0]!);
+    expect(internalsOf(host).value).toBe('day');
+    Reflect.apply(Reflect.get(host, 'formResetCallback') as () => void, host, []);
+    await rendered();
+    expect([host.value, internalsOf(host).value]).toEqual(['week', 'week']);
+    Reflect.apply(Reflect.get(host, 'formDisabledCallback') as (disabled: boolean) => void, host, [true]);
+    await rendered();
+    const [changes, group] = [heard(host, 'change'), inside(host, '[role="radiogroup"]')];
+    await click(segments[0]!);
+    await press(segments[1]!, 'ArrowRight');
+    expect([host.value, changes.length, group.getAttribute('aria-disabled'), segments.map((s) => s.getAttribute('tabindex'))]).toEqual(['week', 0, 'true', ['-1', '-1', '-1']]);
+  });
+
+  it('takes its options from the setting, with the label as the value, and follows options added inside it', async () => {
+    const host = await mountElement<SegmentedHost>('bx-segmented-control', { label: 'View', options: [{ label: 'List' }, { value: 'b', label: 'Board', icon: 'chart' }] });
+    expect(allInside(host, '[role="radio"]').map((s) => s.getAttribute('aria-label') ?? s.textContent)).toEqual(['List', 'Board']);
+    await click(allInside(host, '[role="radio"]')[0]!);
+    expect(host.value).toBe('List');
+    const empty = await mountElement<SegmentedHost>('bx-segmented-control', { label: 'None' });
+    expect(allInside(empty, '[role="radio"]')).toHaveLength(0);
+    await press(inside(empty, '[role="radiogroup"]'), 'ArrowRight');
+    expect(empty.value).toBe('');
   });
 });
 

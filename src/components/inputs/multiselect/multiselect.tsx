@@ -63,7 +63,11 @@ export class BxMultiselect extends BxComboboxBase {
   override connectedCallback(): void {
     super.connectedCallback();
     applyDefaults<BxMultiselect>(this, DEFAULTS);
-    this.defaultValues = [...this.values];
+    this.defaultValues = this.values.length ? [...this.values] : this.listOf(this.host.getAttribute('value') ?? '');
+  }
+
+  private listOf(text: string): string[] {
+    return text.split(',').map((v) => v.trim()).filter(Boolean);
   }
 
   protected override get multiple(): boolean { return true; }
@@ -89,7 +93,7 @@ export class BxMultiselect extends BxComboboxBase {
 
   override componentWillRender(): void {
     applyDefaults<BxMultiselect>(this, DEFAULTS);
-    if (this.value !== this.seenValue && this.value) this.values = this.value.split(',').map((v) => v.trim()).filter(Boolean);
+    if (this.value !== this.seenValue && this.value) this.values = this.listOf(this.value);
     super.componentWillRender();
   }
 

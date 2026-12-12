@@ -206,8 +206,8 @@ export class BxCalendar {
   private readonly handleClick = (event: MouseEvent): void => {
     const date = this.dateOf(event);
     if (!date) return;
-    this.select(date);
     this.cell(date)?.focus();
+    this.select(date);
   };
 
   private readonly handleHover = (event: PointerEvent): void => {

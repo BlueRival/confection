@@ -234,7 +234,7 @@ export class BxGlobalSearch {
     const types = [...new Set(shown.map((s) => s.type ?? ''))];
     let index = -1;
     return types.map((type, g) => (
-      <div part="group" class="bx-global-search__group" role="group" aria-labelledby={`${this.uid}-group-${g}`}>
+      <div part="group" class="bx-global-search__group" role="group" aria-labelledby={type ? `${this.uid}-group-${g}` : undefined}>
         {type ? <div id={`${this.uid}-group-${g}`} class="bx-global-search__group-label" role="presentation">{type}</div> : null}
         {shown.filter((s) => (s.type ?? '') === type).map((s) => this.renderOption(s, ++index))}
       </div>
