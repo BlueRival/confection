@@ -84,7 +84,7 @@ export class BxCheckbox extends BxFormControl {
   }
 
   render() {
-    const optional = this.optional && !this.required ? <span class="bx-checkbox__optional">(optional)</span> : null;
+    const optional = this.optional && !this.required ? [' ', <span class="bx-checkbox__optional">(optional)</span>] : null;
     return (
       <div part="field" class={{ 'bx-form-field': true, 'bx-form-field--error': Boolean(this.shownError) }}>
         {this.renderError()}

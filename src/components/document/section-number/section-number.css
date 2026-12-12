@@ -2,7 +2,7 @@
 @layer bx.elements {
   /* The number takes the family and size of the heading or clause that holds it. */
   .bx-section-number {
-    margin-inline-end: 0.4em;
+    margin-inline-end: 0.15em;
     color: var(--bx-color-text-brand);
     font-family: inherit;
     font-size: inherit;

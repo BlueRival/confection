@@ -95,7 +95,7 @@ export class BxFieldset {
 
   private renderError() {
     return this.error ? (
-      <p part="error" class="bx-inline-validation-message" id="error">
+      <p part="error" role="paragraph" class="bx-inline-validation-message" id="error">
         <Icon name="error" class="bx-inline-validation-message__icon" />
         <span class="bx-visually-hidden-text">Error: </span>{this.error}
       </p>

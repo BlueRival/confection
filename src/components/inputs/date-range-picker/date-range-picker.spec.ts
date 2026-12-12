@@ -162,6 +162,15 @@ describe('date-range-picker', () => {
     expect(host.open).toBe(false);
   });
 
+  it('closes when the focus moves to another element of the page, and stays open when the focus goes to nothing, as when a screen reader moves on', async () => {
+    const { host, start } = await range();
+    await host.show('start');
+    await leave(start);
+    expect(host.open).toBe(true);
+    await leave(start, document.body);
+    expect(host.open).toBe(false);
+  });
+
   it('names each button with its date, and opens the calendar from the end button', async () => {
     const { host } = await range({ start: '2026-10-20', end: '2026-10-25' });
     const buttons = allInside(host, '.bx-date-picker__button');

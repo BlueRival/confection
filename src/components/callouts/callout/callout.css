@@ -80,6 +80,11 @@
     text-wrap: pretty;
   }
 
+  /* Text with a link or a bold word in it stays one sentence. In a column each piece would take a row of its own. */
+  .bx-callout__body--text {
+    display: block;
+  }
+
   .bx-callout__actions {
     display: flex;
     flex-wrap: wrap;

@@ -73,7 +73,6 @@
   }
 
   .bx-checkbox__optional {
-    margin-inline-start: var(--bx-space-050);
     color: var(--bx-color-text-secondary);
   }
 

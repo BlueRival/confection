@@ -103,7 +103,7 @@ describe('checkbox-group', () => {
 
   it('says its name, hint, and error to a screen reader, and shows no checkbox when it has no options', async () => {
     const { host } = await envs({ label: 'Environments', hint: 'Choose some.', error: 'Pick one', optional: true });
-    expect(textsOf(host, 'legend')).toEqual(['Environments(optional)']);
+    expect(textsOf(host, 'legend')).toEqual(['Environments (optional)']);
     expect(inside(host, 'fieldset').getAttribute('aria-describedby')).toBe('hint error');
     expect(textsOf(host, '#error')).toEqual(['Error: Pick one']);
     const none = await envs({ options: [] });

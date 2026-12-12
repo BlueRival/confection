@@ -9,6 +9,8 @@ import { PACKAGE_PATH } from './pages.ts';
 import { SAMPLES_OUT_OF_ROOM } from './room.ts';
 import { textsBelowContrast } from './contrast.ts';
 import { contrastMath } from './contrast-math.ts';
+import { brokenSentences } from './broken-sentences.ts';
+import { wordsReadAsOne } from './joined-words.ts';
 
 const ORIGIN = 'http://sheet.test';
 const TYPES: Readonly<Record<string, string>> = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.woff2': 'font/woff2', '.json': 'application/json' };
@@ -34,6 +36,8 @@ export const pageReportSchema = z.object({
   modalsNotShown: z.array(z.string()),
   textsChecked: z.number(),
   textsBelowContrast: z.array(z.string()),
+  brokenSentences: z.array(z.string()),
+  wordsReadAsOne: z.array(z.string()),
   /** The background color of the page, which says which theme it shows. */
   background: z.string(),
 });
@@ -243,7 +247,7 @@ export interface PageToLoad {
   readonly dist: string;
   readonly samples: readonly SampleSettings[];
   readonly watched: boolean;
-  /** Whether this page does what comes out the same on every page: show each modal window alone, and read the contrast of every text. */
+  /** Whether this page does what comes out the same on every page: show each modal window alone, and read every text. */
   readonly alone: boolean;
   /** The color scheme the system of the reader asks for. The library follows it unless the page names a theme. */
   readonly scheme: 'light' | 'dark';
@@ -264,8 +268,10 @@ export async function loadPage(browser: Browser, at: PageToLoad): Promise<PageRe
     const samplesThatLeaveTheirRoom = (await hasRooms(page)) ? [] : z.array(z.string()).parse(await page.evaluate(SAMPLES_OUT_OF_ROOM));
     if (at.watched) await walk(page);
     const contrast = at.alone ? contrastSchema.parse(await page.evaluate(MEASURE_CONTRAST)) : { checked: 0, below: [] };
+    const joined: unknown = at.alone ? await page.evaluate(wordsReadAsOne) : [];
+    const broken: unknown = at.alone ? await page.evaluate(brokenSentences) : [];
     const background = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
-    return pageReportSchema.parse({ ...Object(read), ...modals, samplesThatLeaveTheirRoom, textsChecked: contrast.checked, textsBelowContrast: contrast.below, background, errors });
+    return pageReportSchema.parse({ ...Object(read), ...modals, samplesThatLeaveTheirRoom, textsChecked: contrast.checked, textsBelowContrast: contrast.below, wordsReadAsOne: joined, brokenSentences: broken, background, errors });
   } finally {
     await context.close();
   }

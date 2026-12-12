@@ -62,7 +62,7 @@ export class BxErrorCallout {
         <Icon name="error" class="bx-callout__icon" />
         <div class="bx-callout__content">
           {this.heading ? <p part="title" class="bx-callout__title">{this.heading}</p> : null}
-          {this.slots.has() ? <div part="body" class="bx-callout__body"><slot></slot></div> : null}
+          {this.slots.has() ? <div part="body" class={{ 'bx-callout__body': true, 'bx-callout__body--text': this.slots.hasText() }}><slot></slot></div> : null}
           {errors.length ? this.renderErrors(errors) : null}
           {this.slots.has('actions') ? <div part="actions" class="bx-callout__actions"><slot name="actions"></slot></div> : null}
         </div>

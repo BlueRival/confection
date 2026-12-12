@@ -26,7 +26,6 @@
   }
 
   .bx-form-field__optional {
-    margin-inline-start: var(--bx-space-050);
     color: var(--bx-color-text-secondary);
     font-weight: var(--bx-font-weight-regular);
   }

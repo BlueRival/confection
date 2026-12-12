@@ -209,7 +209,7 @@ export class BxFileUpload extends BxFormControl {
           <span>Remove<span class="bx-visually-hidden-text"> {name}</span></span>
         </button>
         {entry.error ? (
-          <p class="bx-inline-validation-message bx-file-upload__file-error">
+          <p role="paragraph" class="bx-inline-validation-message bx-file-upload__file-error">
             <Icon name="error" class="bx-inline-validation-message__icon" />
             <span class="bx-visually-hidden-text">Error: </span>{entry.error}
           </p>

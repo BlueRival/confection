@@ -102,7 +102,10 @@ const makeRoom = () => {
     // What is placed against the middle of its sample moves when the sample grows, so a sample that grew is measured again until it needs no more.
     if (top > 0 || left > 0 || right > 0 || bottom > 0) changed.add(section);
   });
-  if (changed.size > 0) askForRoom();
+  if (changed.size === 0) return;
+  // An open list is fixed in the window, and a component puts it beside its field again when the page scrolls. The samples moved without a scroll.
+  window.dispatchEvent(new Event('scroll'));
+  askForRoom();
 };
 // Asks for room in the next frame: for the samples of the nodes given, for every sample when a node is in none, and for the samples that just
 // grew when no node is given.

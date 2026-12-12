@@ -81,7 +81,7 @@ export class BxLinkCard {
       <article part="base" class={classes}>
         <div class="bx-card__content">
           {this.renderHeader()}
-          {this.slots.has() ? <div part="body" class="bx-card__body"><slot></slot></div> : null}
+          {this.slots.has() ? <div part="body" class={{ 'bx-card__body': true, 'bx-card__body--text': this.slots.hasText() }}><slot></slot></div> : null}
           {this.cue ? <span part="cue" class="bx-link-card__cue" aria-hidden="true">{this.cue}<Icon name="arrow-right" class="bx-link-card__icon" /></span> : null}
         </div>
       </article>
