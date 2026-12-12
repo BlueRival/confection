@@ -5,6 +5,7 @@ import { headingTag } from '../../../shared/heading';
 import { ICON_SPACE, Icon } from '../../../shared/icon/icon';
 import { NEW_TAB_ICON, NEW_TAB_REL, NEW_TAB_TARGET, NEW_TAB_TEXT } from '../../../shared/new-tab';
 import { SlotWatcher } from '../../../shared/slots';
+import type { CardVariant } from '../../../shared/setting-types';
 
 /**
  * A link card is a card whose whole surface is one link. The heading is the link text, and the address is the `href`
@@ -30,8 +31,8 @@ import { SlotWatcher } from '../../../shared/slots';
 export class BxLinkCard {
   @Element() host!: HTMLElement;
 
-  /** The look of the surface: outlined, or another variant of the card. */
-  @Prop({ reflect: true }) variant = 'outlined';
+  /** The look of the surface. */
+  @Prop({ reflect: true }) variant: CardVariant = 'outlined';
   /** The category line above the heading. */
   @Prop() eyebrow = '';
   /** The heading of the card. It is the text of the link. */

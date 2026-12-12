@@ -1,3 +1,5 @@
+import type { ChangeDirection, ChangeSentiment, StatusTone } from '../../../shared/setting-types';
+
 /** One column of a table. */
 export interface TableColumn {
   readonly label: string;
@@ -10,9 +12,9 @@ export interface TableColumn {
  */
 export type TableCell = string | number | null | undefined | {
   readonly text?: string;
-  readonly tone?: string;
-  readonly direction?: string;
-  readonly sentiment?: string;
+  readonly tone?: StatusTone;
+  readonly direction?: ChangeDirection;
+  readonly sentiment?: ChangeSentiment;
   readonly amount?: string;
   readonly href?: string;
   readonly slot?: string;

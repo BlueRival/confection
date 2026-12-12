@@ -41,9 +41,4 @@ describe('restricted-access-notice', () => {
 
 checkContract(import.meta.dirname, samples, {
   parts: ['marker'],
-  settings: ['variant'],
-  classes: [
-    'bx-restricted-access-notice--document', 'bx-restricted-access-notice__document-label', 'bx-restricted-access-notice__marker',
-    'bx-restricted-access-notice__marker-icon',
-  ],
 });

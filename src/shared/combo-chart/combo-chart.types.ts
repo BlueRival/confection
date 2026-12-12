@@ -4,7 +4,7 @@ import type { BandScale } from '../chart.helpers';
 export interface BarLineSeries {
   key: string;
   label: string;
-  type?: string;
+  type?: 'bar' | 'line';
   slot?: number;
 }
 

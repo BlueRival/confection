@@ -38,7 +38,7 @@ export class BxStackedColumnChart extends BxStackedBarChartBase {
   @Element() host!: HTMLElement;
 
   /** The order of the columns: total (largest first) or none (the order of the data). */
-  @Prop() override sort = 'none';
+  @Prop() override sort: 'total' | 'none' = 'none';
   /** The name of the date column in the table of the data. */
   @Prop() override categoryLabel = 'Date';
 

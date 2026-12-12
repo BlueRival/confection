@@ -47,7 +47,6 @@ describe('what a line chart shows beside its lines', () => {
 
 checkContract(import.meta.dirname, samples, {
   parts: ['tooltip'],
-  settings: ['size'],
   classes: ['bx-line-chart__area--s2', 'bx-line-chart__area--s3', 'bx-line-chart__area--s4', 'bx-line-chart__area--s5',
     'bx-line-chart__area--s6', 'bx-line-chart__area--s7', 'bx-line-chart__area--s8', 'bx-line-chart__crosshair', 'bx-line-chart__dot--s4', 'bx-line-chart__dot--s5', 'bx-line-chart__dot--s6',
     'bx-line-chart__dot--s7', 'bx-line-chart__dot--s8', 'bx-line-chart__key--s1', 'bx-line-chart__key--s2', 'bx-line-chart__key--s3',

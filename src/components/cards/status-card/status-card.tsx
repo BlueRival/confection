@@ -4,6 +4,7 @@ import type { VNode } from '@stencil/core';
 import { headingTag } from '../../../shared/heading';
 import { Icon } from '../../../shared/icon/icon';
 import { SlotWatcher } from '../../../shared/slots';
+import type { CardVariant } from '../../../shared/setting-types';
 
 const TONES: Readonly<Record<string, string>> = { Operational: 'success', Degraded: 'warning', Outage: 'error', Maintenance: 'info', Unknown: 'neutral' };
 
@@ -35,8 +36,8 @@ const TONES: Readonly<Record<string, string>> = { Operational: 'success', Degrad
 export class BxStatusCard {
   @Element() host!: HTMLElement;
 
-  /** The look of the surface: outlined, or another variant of the card. */
-  @Prop({ reflect: true }) variant = 'outlined';
+  /** The look of the surface. */
+  @Prop({ reflect: true }) variant: CardVariant = 'outlined';
   /** The category line above the heading. */
   @Prop() eyebrow = '';
   /** The name of the service. */
@@ -44,7 +45,7 @@ export class BxStatusCard {
   /** The level of the heading, from 1 to 6, that fits the outline of the page. */
   @Prop({ reflect: true }) headingLevel = 3;
   /** The state of the service: Operational, Degraded, Outage, Maintenance, or Unknown. */
-  @Prop({ reflect: true }) state = 'Unknown';
+  @Prop({ reflect: true }) state: 'Operational' | 'Degraded' | 'Outage' | 'Maintenance' | 'Unknown' = 'Unknown';
   /** A short phrase about the state. */
   @Prop() detail = '';
   /** The time of the last check, as text. Without it no freshness line is shown. */

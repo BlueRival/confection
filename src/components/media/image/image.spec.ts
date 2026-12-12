@@ -11,7 +11,4 @@ describe('image', () => {
   });
 });
 
-checkContract(import.meta.dirname, samples, {
-  settings: ['corners', 'ratio'],
-  classes: ['bx-image--1x1', 'bx-image--3x2', 'bx-image__img'],
-});
+checkContract(import.meta.dirname, samples, { classes: ['bx-image__img'] });

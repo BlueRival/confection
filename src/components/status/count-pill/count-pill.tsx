@@ -21,7 +21,7 @@ export class BxCountPill {
   /** The number to show, as text. */
   @Prop() count = '';
   /** The color of the pill: neutral, brand, or error. */
-  @Prop({ reflect: true }) tone = 'neutral';
+  @Prop({ reflect: true }) tone: 'neutral' | 'brand' | 'error' = 'neutral';
   /** The words for what the number counts, read by a screen reader and not shown. */
   @Prop() counts = '';
 

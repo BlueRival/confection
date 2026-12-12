@@ -3,7 +3,7 @@ import { mount, rendered } from '../../../../spec-support/mount.ts';
 import './global-search.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
-import { allInside, click, enter, heard, inside, leave, press, send, textsOf } from '../../../../spec-support/user.ts';
+import { allInside, click, enter, heard, inside, leave, point, press, send, textsOf } from '../../../../spec-support/user.ts';
 import { samples } from './global-search.samples.ts';
 
 const FOUND = [
@@ -132,6 +132,9 @@ describe('global-search', () => {
     await press(input, 'ArrowDown');
     const chosen = heard(host, 'bx-search-select');
     host.addEventListener('bx-search-select', (event) => event.preventDefault());
+    // A press on a suggestion leaves the focus in the field, or the list would close before the click.
+    const presses = await Promise.all(allInside(host, '[role="option"]').map((option) => point(option, 'pointerdown')));
+    expect(presses.map((one) => one.defaultPrevented)).toEqual([true, true, true, true]);
     await click(allInside(host, '[role="option"]')[2]!);
     expect(chosen).toEqual([{ label: 'Budget review', type: 'Meeting', href: '#budget-review' }]);
     expect(host.open).toBe(false);

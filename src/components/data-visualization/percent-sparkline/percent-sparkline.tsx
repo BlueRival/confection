@@ -7,6 +7,7 @@ import { BxSparklineBase } from '../../../shared/sparkline/sparkline-base';
 import { PAD, lastNumber, linePath } from '../../../shared/sparkline/sparkline.helpers';
 import { endMarks, lineMarks } from '../../../shared/sparkline/sparkline.parts';
 import type { SparkValue } from '../../../shared/sparkline/sparkline.types';
+import type { NumberFormat } from '../../../shared/setting-types';
 
 /**
  * A tiny line with no axes that shows a percentage over time. The scale always runs from 0 to 100, so the line's height
@@ -27,11 +28,11 @@ export class BxPercentSparkline extends BxSparklineBase {
   @Element() host!: HTMLElement;
 
   /** How a value is written: as a number, a percent, or an amount of money. */
-  @Prop() override format = 'percent';
+  @Prop() override format: NumberFormat = 'percent';
   /** A target to draw as a line across the scale, as a percent from 0 to 100. */
   @Prop() target?: number;
   /** The size of the sparkline: md, or lg for 3em by 12em. */
-  @Prop({ reflect: true }) size = 'md';
+  @Prop({ reflect: true }) size: 'md' | 'lg' = 'md';
 
   // "Backup success, last 30 days: from 96.4% to 99.1%, low 94.2%, high 99.9%, target 98%"
   protected override get accessibleName(): string {

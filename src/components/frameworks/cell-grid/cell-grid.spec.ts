@@ -32,6 +32,6 @@ describe('cell-grid', () => {
 
 checkContract(import.meta.dirname, samples, {
   slots: ['', 'overlay'],
-  settings: ['available', 'cellName', 'columnName', 'label'],
+  settings: ['cellName', 'columnName', 'label'],
   classes: ['bx-cell-grid__overlay--aligned'],
 });

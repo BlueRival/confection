@@ -5,5 +5,5 @@ export interface TourStep {
   readonly heading?: string;
   readonly body?: string;
   /** Where the panel sits against the target: bottom (default), top, start, or end. */
-  readonly placement?: string;
+  readonly placement?: 'bottom' | 'top' | 'start' | 'end';
 }

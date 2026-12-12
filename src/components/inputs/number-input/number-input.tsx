@@ -52,7 +52,7 @@ export class BxNumberInput extends BxFormControl {
   /** The width of the input, as a number of characters the design system supports. */
   @Prop() width?: string;
   /** The height of the input: sm or md. */
-  @Prop() size = 'md';
+  @Prop() size: 'sm' | 'md' = 'md';
 
   @State() touched = false;
 

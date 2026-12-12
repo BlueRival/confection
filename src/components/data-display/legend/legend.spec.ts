@@ -11,7 +11,4 @@ describe('legend', () => {
   });
 });
 
-checkContract(import.meta.dirname, samples, {
-  settings: ['layout', 'shape'],
-  classes: ['bx-legend__swatch--5', 'bx-legend__swatch--6', 'bx-legend__swatch--7', 'bx-legend__swatch--8'],
-});
+checkContract(import.meta.dirname, samples, { classes: ['bx-legend__swatch--5', 'bx-legend__swatch--6', 'bx-legend__swatch--7', 'bx-legend__swatch--8'] });

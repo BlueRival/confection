@@ -28,7 +28,7 @@ export class BxFreshnessTimestamp {
   /** The time in a form a program can read. */
   @Prop() datetime = '';
   /** How old the data is: fresh, stale, or failed. */
-  @Prop({ reflect: true }) state = 'fresh';
+  @Prop({ reflect: true }) state: 'fresh' | 'stale' | 'failed' = 'fresh';
   /** The state in words, shown for stale and failed. */
   @Prop() note = '';
 

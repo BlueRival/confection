@@ -16,7 +16,6 @@ describe('donut-chart', () => {
 
 checkContract(import.meta.dirname, samples, {
   parts: ['tooltip'],
-  settings: ['format', 'size'],
   classes: ['bx-donut-chart__item--active', 'bx-donut-chart__segment--active', 'bx-donut-chart__segment--s7', 'bx-donut-chart__segment--s8',
   ],
 });

@@ -50,6 +50,6 @@ describe('how a skeleton loader tells a screen reader', () => {
 checkContract(import.meta.dirname, samples, {
   parts: ['block', 'circle', 'content'],
   slots: [''],
-  settings: ['label', 'loadedLabel', 'preset'],
-  classes: ['bx-skeleton-loader__card', 'bx-skeleton-loader__layout--rows', 'bx-skeleton-loader__lines'],
+  settings: ['label', 'loadedLabel'],
+  classes: ['bx-skeleton-loader__layout--rows'],
 });

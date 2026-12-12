@@ -7,6 +7,7 @@ import { Icon } from '../icon/icon';
 import { TYPEAHEAD_MS, typeahead } from '../typeahead';
 import type { MenuItem } from './split-button.types';
 import { opensAbove } from '../popup';
+import type { MenuAlign, MenuButtonVariant, Size } from '../setting-types';
 
 let nextId = 0;
 
@@ -19,11 +20,11 @@ export abstract class BxMenuButtonBase {
   abstract host: HTMLElement;
 
   /** How much the button stands out. */
-  @Prop({ reflect: true }) variant = 'primary';
+  @Prop({ reflect: true }) variant: MenuButtonVariant = 'primary';
   /** The height of the button. */
-  @Prop({ reflect: true }) size = 'md';
+  @Prop({ reflect: true }) size: Size = 'md';
   /** The edge of the trigger that the menu lines up with. */
-  @Prop({ reflect: true }) align = 'start';
+  @Prop({ reflect: true }) align: MenuAlign = 'start';
   /** Blocks the button and the menu. */
   @Prop({ reflect: true }) disabled = false;
   /** Shows a spinner and blocks the button while an action runs. */

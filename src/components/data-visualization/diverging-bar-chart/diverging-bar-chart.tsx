@@ -10,6 +10,7 @@ import { fitTicks } from '../../../shared/chart-parts/chart-parts';
 import { nth } from '../../../shared/chart-parts/chart-parts.labels';
 import { FONT, LABEL_CHARS, ROW, TOP, AXIS_BAND, FEW_BARS, signed, leftBarPath } from './diverging-bar-chart.helpers';
 import type { DivergingPlot } from './diverging-bar-chart.types';
+import type { NumberFormat } from '../../../shared/setting-types';
 
 /**
  * A chart that compares a change across categories as horizontal bars that run right (increase) or left (decrease) from
@@ -36,9 +37,9 @@ export class BxDivergingBarChart extends BxChart {
   @Element() host!: HTMLElement;
 
   /** How a value is written: as a number, a percent, or an amount of money. */
-  @Prop() override format = 'percent';
+  @Prop() override format: NumberFormat = 'percent';
   /** The order of the bars: value (largest increase first) or none (the order of the data). */
-  @Prop() sort = 'value';
+  @Prop() sort: 'value' | 'none' = 'value';
   /** The name of the category column in the table of the data. */
   @Prop() categoryLabel = 'Category';
   /** The name of the value column in the table of the data. */

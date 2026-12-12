@@ -24,7 +24,7 @@ export class BxStatusDot {
   /** The cause or the time. */
   @Prop() detail = '';
   /** The color of the dot: neutral, success, warning, error, or info. */
-  @Prop({ reflect: true }) tone = 'neutral';
+  @Prop({ reflect: true }) tone: 'neutral' | 'success' | 'warning' | 'error' | 'info' = 'neutral';
 
   render() {
     const tone = TONES.includes(this.tone) ? this.tone : 'neutral';

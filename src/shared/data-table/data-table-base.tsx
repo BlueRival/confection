@@ -9,7 +9,7 @@ import { BxSkeletonElement, DEFAULT_SKELETON_ROWS, lineShape, skeletonColumns, s
 import type { SkeletonKind } from '../skeleton';
 import { marked } from '../text-kinds';
 import { cellClasses, dataTableCheckbox, sortRows, drawnCell } from './data-table.helpers';
-import type { DataColumn, DataRow, SelectedIds, SkeletonColumn } from './data-table.types';
+import type { DataColumn, DataRow, SelectedIds, SkeletonColumn, SortDirection } from './data-table.types';
 import { resizeObserver } from '../observers';
 
 const SKELETON_WIDTHS = ['', 'medium', 'short'];
@@ -42,7 +42,7 @@ export abstract class BxDataTableBase extends BxSkeletonElement {
   /** The number of rows that the skeleton draws while it is a skeleton. The default is 5. */
   @Prop() override skeletonRows = DEFAULT_SKELETON_ROWS;
   /** How much space a row takes: comfortable or compact. */
-  @Prop({ reflect: true }) density = 'comfortable';
+  @Prop({ reflect: true }) density: 'comfortable' | 'compact' = 'comfortable';
   /** The text shown when there are no rows. */
   @Prop() emptyMessage = 'No items to show.';
   /** Leaves sorting and filtering to the server and only announces what the reader asked for. */
@@ -50,7 +50,7 @@ export abstract class BxDataTableBase extends BxSkeletonElement {
   /** The key of the column the rows are sorted by. */
   @Prop({ mutable: true, reflect: true }) sortKey = '';
   /** The direction of the sort: ascending, descending, or none. */
-  @Prop({ mutable: true, reflect: true }) sortDirection = 'none';
+  @Prop({ mutable: true, reflect: true }) sortDirection: SortDirection = 'none';
   /** The ids of the selected rows. */
   @Prop({ mutable: true }) selectedIds: SelectedIds = [];
   /** The rows in display order. The table keeps it up to date. */
@@ -60,7 +60,7 @@ export abstract class BxDataTableBase extends BxSkeletonElement {
   @Event({ eventName: 'bx-selection-change', bubbles: true, composed: true, cancelable: false }) bxSelectionChange!: EventEmitter<{ ids: SelectedIds }>;
 
   /** The user changed the sort. `detail.key` is the column key and `detail.direction` is `ascending`, `descending`, or `none`. With `server-side`, the consumer replaces `rows`. */
-  @Event({ eventName: 'bx-sort', bubbles: true, composed: true, cancelable: false }) bxSort!: EventEmitter<{ key: string; direction: string }>;
+  @Event({ eventName: 'bx-sort', bubbles: true, composed: true, cancelable: false }) bxSort!: EventEmitter<{ key: string; direction: SortDirection }>;
 
   @State() hasToolbar = false;
   @State() hasFooter = false;
@@ -181,7 +181,7 @@ export abstract class BxDataTableBase extends BxSkeletonElement {
   // Cycles ascending, descending, none.
   private sort(column: DataColumn): void {
     const current = this.sortKey === column.key ? this.sortDirection : 'none';
-    const next: Record<string, string> = { none: 'ascending', ascending: 'descending', descending: 'none' };
+    const next: Readonly<Record<SortDirection, SortDirection>> = { none: 'ascending', ascending: 'descending', descending: 'none' };
     const direction = next[current] ?? 'ascending';
     this.sortKey = column.key;
     this.sortDirection = direction;

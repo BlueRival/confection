@@ -55,7 +55,7 @@ export class BxSelect extends BxFormControl {
   /** Text shown while no option is chosen. The list then starts with this entry. */
   @Prop() placeholder = '';
   /** The height of the control: sm or md. */
-  @Prop() size = 'md';
+  @Prop() size: 'sm' | 'md' = 'md';
   /** What the browser may fill in, as an autocomplete token. */
   @Prop() autocomplete?: string;
   /** Whether the item is open. */

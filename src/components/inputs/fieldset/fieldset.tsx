@@ -40,7 +40,7 @@ export class BxFieldset {
   /** The question or the name of the group. */
   @Prop() legend = '';
   /** The look of the legend: normal, or page-heading to draw it as the heading of the page. */
-  @Prop({ reflect: true }) size = 'normal';
+  @Prop({ reflect: true }) size: 'normal' | 'page-heading' = 'normal';
   /** The help the user needs before answering. */
   @Prop() hint = '';
   /** States the problem and the fix. Makes the field invalid. */

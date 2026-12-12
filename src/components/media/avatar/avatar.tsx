@@ -2,6 +2,7 @@
 import { Component, Element, Prop, h } from '@stencil/core';
 import { Icon } from '../../../shared/icon/icon';
 import { initialsOf } from './avatar.helpers';
+import type { Size } from '../../../shared/setting-types';
 
 /**
  * An avatar is a circle that stands for a person or an account. It shows the initials taken from `name`, or a person
@@ -25,7 +26,7 @@ export class BxAvatar {
   /** The name of the person or the account. The initials come from it. */
   @Prop() name = '';
   /** The size of the circle: sm, md, or lg. */
-  @Prop({ reflect: true }) size = 'md';
+  @Prop({ reflect: true }) size: Size = 'md';
   /** The name of a palette color, such as blue-20. */
   @Prop({ reflect: true }) color = '';
   /** Shows a person icon in place of initials. */

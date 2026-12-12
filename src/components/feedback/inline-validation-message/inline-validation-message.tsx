@@ -24,7 +24,7 @@ const PREFIXES: Readonly<Record<string, string>> = { error: 'Error: ', success: 
 })
 export class BxInlineValidationMessage {
   /** The kind of message: error or success. */
-  @Prop({ reflect: true }) variant = 'error';
+  @Prop({ reflect: true }) variant: 'error' | 'success' = 'error';
 
   render() {
     const variant = this.variant === 'success' ? 'success' : 'error';

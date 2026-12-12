@@ -8,12 +8,15 @@ export interface ScatterGroupInput {
   slot?: number;
 }
 
+// The marker shape of a group.
+export type ScatterShape = 'circle' | 'square' | 'triangle' | 'diamond';
+
 // A group as drawn: with its marker shape. The groups past the third are folded into one neutral "Other" with a diamond.
 export interface ScatterGroup {
   key: string;
   label: string;
   slot?: number;
-  shape: string;
+  shape: ScatterShape;
   other?: boolean;
   single?: boolean;
   members?: string[];
@@ -39,15 +42,6 @@ export interface ScatterItem {
   size?: number;
   group?: unknown;
   row: ChartRow;
-}
-
-// A mark of the legend of the interactive legend.
-export interface ScatterLegendItem {
-  key: string;
-  label: string;
-  slot?: number;
-  shape: string;
-  tone?: string;
 }
 
 // The position and radius of a mark, in px.

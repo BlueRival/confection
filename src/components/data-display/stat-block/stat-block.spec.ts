@@ -12,6 +12,4 @@ describe('stat-block', () => {
 });
 
 checkContract(import.meta.dirname, samples, {
-  settings: ['size'],
-  classes: ['bx-stat-block__delta--decrease'],
 });

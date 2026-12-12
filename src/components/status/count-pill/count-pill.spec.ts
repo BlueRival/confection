@@ -11,6 +11,4 @@ describe('count-pill', () => {
   });
 });
 
-checkContract(import.meta.dirname, samples, {
-  settings: ['tone'],
-});
+checkContract(import.meta.dirname, samples);

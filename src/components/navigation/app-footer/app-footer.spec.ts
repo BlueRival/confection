@@ -13,6 +13,5 @@ describe('app-footer', () => {
 
 checkContract(import.meta.dirname, samples, {
   slots: ['logo'],
-  settings: ['variant'],
   classes: ['bx-app-footer__logo'],
 });

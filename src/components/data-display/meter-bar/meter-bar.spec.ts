@@ -12,5 +12,5 @@ describe('meter-bar', () => {
 });
 
 checkContract(import.meta.dirname, samples, {
-  settings: ['size', 'state', 'status'],
+  settings: ['status'],
 });

@@ -42,7 +42,6 @@ describe('waterfall-chart by a person', () => {
 
 checkContract(import.meta.dirname, samples, {
   parts: ['tooltip'],
-  settings: ['size'],
   classes: ['bx-waterfall-chart__bar--active',
   ],
 });

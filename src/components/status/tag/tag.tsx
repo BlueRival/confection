@@ -22,7 +22,7 @@ export class BxTag {
   /** The category name. */
   @Prop() label = '';
   /** The look of the tag: neutral or brand. */
-  @Prop({ reflect: true }) variant = 'neutral';
+  @Prop({ reflect: true }) variant: 'neutral' | 'brand' = 'neutral';
   /** The name of a palette color, such as blue-20. */
   @Prop({ reflect: true }) color = '';
   /** The name of the icon before the label. */

@@ -3,6 +3,7 @@ import { Component, Element, Method, Prop, Watch, Event, h } from '@stencil/core
 import type { EventEmitter } from '@stencil/core';
 import { Icon } from '../../../shared/icon/icon';
 import type { IconName } from '../../../shared/icon/icon-paths';
+import type { ToastVariant } from '../../../shared/setting-types';
 
 const ICONS: Readonly<Record<string, IconName>> = { info: 'info', success: 'success', warning: 'warning', error: 'error' };
 const LABELS: Readonly<Record<string, string>> = { info: 'Information', success: 'Success', warning: 'Warning', error: 'Error' };
@@ -30,7 +31,7 @@ export class BxToast {
   @Element() host!: HTMLElement;
 
   /** The kind of message: info, success, warning, or error. An error toast never closes by itself. */
-  @Prop({ reflect: true }) variant = 'info';
+  @Prop({ reflect: true }) variant: ToastVariant = 'info';
   /** The text of the action button. Without it there is no action button. */
   @Prop() actionLabel = '';
   /** How long the toast stays, in milliseconds. 0 keeps it until the user closes it. */

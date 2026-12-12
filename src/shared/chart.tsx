@@ -12,6 +12,7 @@ import type { Box } from './label-boxes';
 import { HEIGHTS, NUMERIC_CELL, formatValue } from './chart.helpers';
 import type { ChartPoint, ChartReading, ChartRow, FormatOptions } from './chart.helpers';
 import { resizeObserver } from './observers';
+import type { NumberFormat, Size } from './setting-types';
 
 /**
  * Base class of every chart. A subclass sets `kind` (for the keyboard hint), implements `points` (the readable values,
@@ -27,11 +28,11 @@ export abstract class BxChart extends BxSkeletonElement {
   /** One sentence that says what the content shows. */
   @Prop() summary = '';
   /** How a value is written: as a number, a percent, or an amount of money. */
-  @Prop() format = 'number';
+  @Prop() format: NumberFormat = 'number';
   /** The unit written after a value. */
   @Prop() unit = '';
   /** The height of the chart: sm, md, or lg. */
-  @Prop({ reflect: true }) size = 'md';
+  @Prop({ reflect: true }) size: Size = 'md';
   /** Leaves out the table of the data under the chart. */
   @Prop() hideTable = false;
 

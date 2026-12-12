@@ -40,7 +40,7 @@ describe('scatter-plot', () => {
 
 checkContract(import.meta.dirname, samples, {
   parts: ['tooltip'],
-  settings: ['emptyHeading', 'emptyText', 'format', 'size'],
+  settings: ['emptyHeading', 'emptyText'],
   classes: [
     'bx-scatter-plot', 'bx-scatter-plot__active', 'bx-scatter-plot__mark--s4',
     'bx-scatter-plot__mark--s5', 'bx-scatter-plot__mark--s6', 'bx-scatter-plot__mark--s7', 'bx-scatter-plot__mark--s8',

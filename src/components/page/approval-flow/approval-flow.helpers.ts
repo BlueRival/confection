@@ -1,5 +1,5 @@
 import type { IconName } from '../../../shared/icon/icon-paths';
-import type { ApprovalAction, StageMark } from './approval-flow.types';
+import type { ApprovalAction, ApprovalState, StageMark } from './approval-flow.types';
 
 // The tone of the status pill for each state. Draft is the neutral tone, which has no modifier class.
 export const TONES: Readonly<Record<string, string>> = { Draft: '', Submitted: 'info', 'In review': 'info', Approved: 'success', Returned: 'warning', Rejected: 'error' };
@@ -26,4 +26,4 @@ export const ACTIONS: Readonly<Record<string, readonly ApprovalAction[]>> = {
 };
 
 // The state that an action leads to. Delete changes nothing in the flow, and withdraw asks first.
-export const RESULT: Readonly<Record<string, string>> = { submit: 'Submitted', resubmit: 'Submitted', restart: 'Draft' };
+export const RESULT: Readonly<Record<string, ApprovalState>> = { submit: 'Submitted', resubmit: 'Submitted', restart: 'Draft' };

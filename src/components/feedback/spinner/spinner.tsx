@@ -1,5 +1,6 @@
 // Implements components/spinner/spec.md, spec version 0.1.0. Renders the css-elements spinner inside its shadow root.
 import { Component, Element, Prop, h } from '@stencil/core';
+import type { Size } from '../../../shared/setting-types';
 
 /**
  * A turning ring that shows work in progress in a button-sized or small region. The host has `role="status"`.
@@ -19,7 +20,7 @@ export class BxSpinner {
   /** The text that names what is loading. */
   @Prop() label = 'Loading';
   /** The size of the ring: sm, md, or lg. */
-  @Prop({ reflect: true }) size = 'md';
+  @Prop({ reflect: true }) size: Size = 'md';
   /** Shows the label beside the ring. */
   @Prop({ reflect: true }) showLabel = false;
 

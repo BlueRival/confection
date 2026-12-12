@@ -113,6 +113,5 @@ describe('copy-to-clipboard', () => {
 });
 
 checkContract(import.meta.dirname, samples, {
-  settings: ['duration', 'size', 'state', 'target', 'value'],
-  classes: ['bx-copy-to-clipboard--lg', 'bx-copy-to-clipboard__button--failed'],
+  settings: ['duration', 'target', 'value'],
 });

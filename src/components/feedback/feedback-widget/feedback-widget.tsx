@@ -33,13 +33,13 @@ export class BxFeedbackWidget {
   /** The question the widget asks. */
   @Prop() question = 'Was this page helpful?';
   /** Which answers lead to a comment field: no, both, or none. */
-  @Prop() commentOn = 'no';
+  @Prop() commentOn: 'no' | 'both' | 'none' = 'no';
   /** The most characters the comment accepts. */
   @Prop() maxlength = 500;
   /** The step of the widget: initial, comment, or sent. */
-  @Prop({ mutable: true, reflect: true }) state = 'initial';
+  @Prop({ mutable: true, reflect: true }) state: 'initial' | 'comment' | 'sent' = 'initial';
   /** The answer that was chosen: yes or no. */
-  @Prop({ mutable: true, reflect: true }) answer = '';
+  @Prop({ mutable: true, reflect: true }) answer: '' | 'yes' | 'no' = '';
 
   @State() comment = '';
   /** When the user sends feedback. `detail` is `{ helpful: boolean, comment: string }`. */
@@ -62,7 +62,7 @@ export class BxFeedbackWidget {
     if (selector) this.host.shadowRoot?.querySelector<HTMLElement>(selector)?.focus();
   }
 
-  private choose(answer: string): void {
+  private choose(answer: 'yes' | 'no'): void {
     const wantsComment = this.commentOn === 'both' || (this.commentOn === 'no' && answer === 'no');
     this.answer = answer;
     if (!wantsComment) {
@@ -81,7 +81,7 @@ export class BxFeedbackWidget {
     forceUpdate(this.host);
   }
 
-  private renderChoice(answer: string, text: string) {
+  private renderChoice(answer: 'yes' | 'no', text: string) {
     const pressed = this.answer === answer;
     return (
       <button part="choice" type="button" class="bx-button bx-button--secondary bx-feedback-widget__choice"

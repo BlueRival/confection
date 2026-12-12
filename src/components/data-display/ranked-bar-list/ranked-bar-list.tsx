@@ -34,7 +34,7 @@ export class BxRankedBarList {
   /** Shows the rank number before each item. */
   @Prop({ reflect: true }) numbered = false;
   /** The size of the list: medium or small. */
-  @Prop({ reflect: true }) size = 'medium';
+  @Prop({ reflect: true }) size: 'medium' | 'small' = 'medium';
   /** The entries to show, as a list. */
   @Prop({ mutable: true }) items: RankedBarItem[] = [];
 

@@ -45,6 +45,4 @@ describe('how an alert banner is dismissed', () => {
 });
 
 checkContract(import.meta.dirname, samples, {
-  settings: ['variant'],
-  classes: ['bx-alert-banner--emergency', 'bx-alert-banner--success'],
 });

@@ -39,7 +39,7 @@ export class BxSearchInput extends BxFormControl {
   /** The accessible name of the button that clears the text. */
   @Prop() clearLabel = 'Clear search';
   /** The height of the input: sm or md. */
-  @Prop() size = 'md';
+  @Prop() size: 'sm' | 'md' = 'md';
   /** When the user presses Enter. The detail is `{ value }`. Cancel it to stop the form submitting. */
   @Event({ eventName: 'bx-search', bubbles: true, composed: true, cancelable: true }) bxSearch!: EventEmitter<{ value: string }>;
   /** When the user clears the field with the clear button or Escape. */

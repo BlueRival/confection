@@ -31,3 +31,6 @@ export type SelectedIds = Array<string | number>;
 
 /** What the skeleton needs of a column. A table that has no columns yet draws 3 columns that have only a label. */
 export type SkeletonColumn = Pick<DataColumn, 'label' | 'numeric' | 'align'>;
+
+/** The order in which the rows are sorted. */
+export type SortDirection = 'ascending' | 'descending' | 'none';

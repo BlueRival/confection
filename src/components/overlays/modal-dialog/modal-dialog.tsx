@@ -7,6 +7,7 @@ import { whenDrawn } from '../../../shared/drawn';
 import { canFocus, deepActiveElement } from '../../../shared/focus';
 import { lockScroll, unlockScroll } from '../../../shared/scroll-lock';
 import { resizeObserver } from '../../../shared/observers';
+import type { Size } from '../../../shared/setting-types';
 
 /**
  * A window that blocks the page until the user responds. It uses the native dialog element and `showModal()`.
@@ -37,7 +38,7 @@ export class BxModalDialog {
   /** The heading of the dialog. */
   @Prop() heading = '';
   /** The width of the window: sm, md, or lg. */
-  @Prop({ reflect: true }) size = 'md';
+  @Prop({ reflect: true }) size: Size = 'md';
   /** Keeps the dialog open when the user clicks the backdrop. */
   @Prop({ reflect: true }) persistent = false;
   /** Makes the dialog an alert that asks for a decision. */

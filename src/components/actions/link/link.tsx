@@ -24,7 +24,7 @@ export class BxLink {
   /** The address the link goes to. */
   @Prop() href = '';
   /** How the link looks: default, standalone, subtle, or on-brand. */
-  @Prop({ reflect: true }) variant = 'default';
+  @Prop({ reflect: true }) variant: 'default' | 'standalone' | 'subtle' | 'on-brand' = 'default';
   /** Opens the address in a new tab, shows the external-site icon, and names that in hidden text. */
   @Prop({ reflect: true }) external = false;
   /** Adds a trailing arrow. */

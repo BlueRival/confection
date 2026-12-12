@@ -29,7 +29,7 @@ import { ICON_SPACE, Icon } from '../../../shared/icon/icon';
 })
 export class BxDashboardCard {
   /** How many of the 12 columns of the page the card spans: 4, 6, 8, or 12. */
-  @Prop({ reflect: true }) span = '12';
+  @Prop({ reflect: true }) span: '4' | '6' | '8' | '12' = '12';
   /** The text of the heading. */
   @Prop() heading = '';
   /** The level of the heading, from 1 to 6, that fits the outline of the page. */

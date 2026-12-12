@@ -22,9 +22,9 @@ export class BxImage {
   @Element() host!: HTMLElement;
 
   /** The shape of the frame, as width x height: 16x9, 4x3, 3x2, 1x1, or 21x9. */
-  @Prop({ reflect: true }) ratio = '16x9';
+  @Prop({ reflect: true }) ratio: '16x9' | '4x3' | '3x2' | '1x1' | '21x9' = '16x9';
   /** The corners of the frame: rounded or square. */
-  @Prop({ reflect: true }) corners = 'rounded';
+  @Prop({ reflect: true }) corners: 'rounded' | 'square' = 'rounded';
   /** Draws a border around the frame. */
   @Prop({ reflect: true }) framed = false;
   /** The line under the picture. */

@@ -25,9 +25,9 @@ export class BxLegend {
   @Element() host!: HTMLElement;
 
   /** The direction of the entries: horizontal or vertical. */
-  @Prop({ reflect: true }) layout = 'horizontal';
+  @Prop({ reflect: true }) layout: 'horizontal' | 'vertical' = 'horizontal';
   /** The shape of the swatches: square, line, or dot. */
-  @Prop({ reflect: true }) shape = 'square';
+  @Prop({ reflect: true }) shape: 'square' | 'line' | 'dot' = 'square';
   /** Shows the value of each entry after its label. */
   @Prop({ reflect: true }) showValues = false;
   /** The accessible name of the legend, read by a screen reader. */

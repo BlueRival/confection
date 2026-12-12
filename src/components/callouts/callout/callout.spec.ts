@@ -21,6 +21,4 @@ describe('callout', () => {
 });
 
 checkContract(import.meta.dirname, samples, {
-  settings: ['variant'],
-  classes: ['bx-callout--brand'],
 });

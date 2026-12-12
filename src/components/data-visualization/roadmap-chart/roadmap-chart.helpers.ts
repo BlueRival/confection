@@ -1,7 +1,7 @@
 import { GLYPH } from '../../../shared/chart.helpers';
 import type { Box } from '../../../shared/label-boxes';
 import { AXIS_GLYPH, labelBox, time, todayString, wrapOrCut } from '../../../shared/chart-parts/chart-parts';
-import type { RoadmapBar, RoadmapBlock, RoadmapInitiative, RoadmapLane, RoadmapLaneRows, RoadmapLayout } from './roadmap-chart.types';
+import type { RoadmapBar, RoadmapBlock, RoadmapInitiative, RoadmapLane, RoadmapLaneRows, RoadmapLayout, RoadmapStatus } from './roadmap-chart.types';
 
 export const FONT = 13;
 export const HEADER = 64;
@@ -31,7 +31,7 @@ export const quarterLabel = (n: number): string => `Q${(n % 4) + 1} ${Math.floor
 export const drawnInitiatives = (lanes: readonly RoadmapLane[] | null | undefined, initiatives: readonly RoadmapInitiative[] | null | undefined): RoadmapInitiative[] =>
   (initiatives ?? []).filter((i) => (lanes ?? []).some((l) => l.key === i.lane));
 // The status an initiative is drawn with: one that is not known is planned.
-export const statusOf = (item: RoadmapInitiative): string => (item.status && STATUS[item.status] ? item.status : 'planned');
+export const statusOf = (item: RoadmapInitiative): RoadmapStatus => (item.status && STATUS[item.status] ? item.status : 'planned');
 // How many of the drawn initiatives have each status, as { done, 'in-progress', planned }.
 export const roadmapCounts = (lanes: readonly RoadmapLane[] | null | undefined, initiatives: readonly RoadmapInitiative[] | null | undefined): Record<string, number> => {
   const counts: Record<string, number> = { done: 0, 'in-progress': 0, planned: 0 };

@@ -162,5 +162,5 @@ describe('the drawing of an echart', () => {
 });
 
 checkContract(import.meta.dirname, samples, {
-  settings: ['colorStart', 'height'],
+  settings: ['colorStart'],
 });

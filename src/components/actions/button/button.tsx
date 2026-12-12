@@ -2,9 +2,8 @@
 import { AttachInternals, Component, Element, Prop, h } from '@stencil/core';
 import { Icon } from '../../../shared/icon/icon';
 import type { IconName } from '../../../shared/icon/icon-paths';
+import type { ButtonVariant, Size } from '../../../shared/setting-types';
 
-export type ButtonVariant = 'primary' | 'secondary' | 'tertiary' | 'warning' | 'accent';
-export type ButtonSize = 'sm' | 'md' | 'lg';
 export type ButtonType = 'button' | 'submit' | 'reset';
 
 /**
@@ -27,7 +26,7 @@ export class BxButton {
   /** How much the button stands out. */
   @Prop({ reflect: true }) variant: ButtonVariant = 'primary';
   /** The height of the button. */
-  @Prop({ reflect: true }) size: ButtonSize = 'md';
+  @Prop({ reflect: true }) size: Size = 'md';
   /** What the button does in a form: button, submit, or reset. */
   @Prop({ reflect: true }) type: ButtonType = 'button';
   /** Makes the button a link to this address. */

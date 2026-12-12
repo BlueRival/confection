@@ -3,6 +3,7 @@ import { Component, Element, Prop, h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { Icon } from '../../../shared/icon/icon';
 import { SlotWatcher } from '../../../shared/slots';
+import type { CardVariant, ChangeDirection, ChangeSentiment } from '../../../shared/setting-types';
 
 const HIDDEN: Readonly<Record<string, string>> = { increase: 'Increase of ', decrease: 'Decrease of ', none: 'No change, ' };
 
@@ -35,16 +36,16 @@ const HIDDEN: Readonly<Record<string, string>> = { increase: 'Increase of ', dec
 export class BxMetricCard {
   @Element() host!: HTMLElement;
 
-  /** The look of the surface: outlined, or another variant of the card. */
-  @Prop({ reflect: true }) variant = 'outlined';
+  /** The look of the surface. */
+  @Prop({ reflect: true }) variant: CardVariant = 'outlined';
   /** What the figure measures. */
   @Prop() label = '';
   /** The figure. */
   @Prop() value = '';
   /** The direction of the change: increase, decrease, or none. */
-  @Prop() direction = 'none';
+  @Prop() direction: ChangeDirection = 'none';
   /** Whether the change is good or bad: positive, negative, or neutral. */
-  @Prop() sentiment = 'neutral';
+  @Prop() sentiment: ChangeSentiment = 'neutral';
   /** The size of the change, such as +4%. */
   @Prop() delta = '';
   /** What the change is compared with, such as last month. */

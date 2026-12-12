@@ -2,5 +2,5 @@
 export interface ChartReference {
   value: number;
   label: string;
-  variant?: string;
+  variant?: 'target' | 'threshold' | 'today';
 }

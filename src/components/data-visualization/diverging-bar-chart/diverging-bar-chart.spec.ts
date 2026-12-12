@@ -39,7 +39,7 @@ describe('diverging-bar-chart by a person', () => {
 
 checkContract(import.meta.dirname, samples, {
   parts: ['tooltip'],
-  settings: ['size', 'sort'],
+  settings: ['sort'],
   classes: ['bx-diverging-bar-chart__bar--active',
   ],
 });

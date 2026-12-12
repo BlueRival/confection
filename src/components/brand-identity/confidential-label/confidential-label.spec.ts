@@ -11,6 +11,4 @@ describe('confidential-label', () => {
   });
 });
 
-checkContract(import.meta.dirname, samples, {
-  settings: ['level'],
-});
+checkContract(import.meta.dirname, samples);

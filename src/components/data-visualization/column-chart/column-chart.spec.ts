@@ -34,7 +34,6 @@ describe('the labels of a column chart', () => {
 
 checkContract(import.meta.dirname, samples, {
   parts: ['tooltip'],
-  settings: ['size'],
   classes: ['bx-column-chart__bar--active', 'bx-column-chart__bar--s3', 'bx-column-chart__bar--s4', 'bx-column-chart__bar--s6', 'bx-column-chart__bar--s7', 'bx-column-chart__bar--s8',
   ],
 });

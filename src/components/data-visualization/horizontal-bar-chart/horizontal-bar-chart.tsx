@@ -36,7 +36,7 @@ export class BxHorizontalBarChart extends BxChart {
   /** The categorical color of the bars, from 1 to 8. */
   @Prop() color = 1;
   /** The order of the bars: value (largest first) or none (the order of the data). */
-  @Prop() sort = 'value';
+  @Prop() sort: 'value' | 'none' = 'value';
   /** The name of the category column in the table of the data. */
   @Prop() categoryLabel = 'Category';
   /** The name of the value column in the table of the data. */

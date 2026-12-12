@@ -78,6 +78,6 @@ describe('how a text field works in a form', () => {
 });
 
 checkContract(import.meta.dirname, samples, {
-  settings: ['optional', 'size', 'value'],
+  settings: ['optional', 'value'],
   classes: ['bx-text-input--width-20', 'bx-text-input--width-5'],
 });

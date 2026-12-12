@@ -39,7 +39,7 @@ export class BxKeyValueList extends BxSkeletonElement {
   @Element() host!: HTMLElement;
 
   /** The look of the list: default, bordered, or inline. */
-  @Prop({ reflect: true }) variant = 'default';
+  @Prop({ reflect: true }) variant: 'default' | 'bordered' | 'inline' = 'default';
   /** The rows to show, as a list. */
   @Prop({ mutable: true }) rows: KeyValueRow[] = [];
   /** The number of rows that the skeleton draws while it is a skeleton. The default is 5. */

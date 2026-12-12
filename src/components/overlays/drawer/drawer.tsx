@@ -7,6 +7,7 @@ import { whenDrawn } from '../../../shared/drawn';
 import { canFocus, deepActiveElement } from '../../../shared/focus';
 import { lockScroll, unlockScroll } from '../../../shared/scroll-lock';
 import { resizeObserver } from '../../../shared/observers';
+import type { Size } from '../../../shared/setting-types';
 
 /**
  * A side panel that slides in from the start or end edge and blocks the page until it closes. It uses the native
@@ -38,11 +39,11 @@ export class BxDrawer {
   /** The heading of the drawer. */
   @Prop() heading = '';
   /** The width of the panel: sm, md, or lg. */
-  @Prop({ reflect: true }) size = 'md';
+  @Prop({ reflect: true }) size: Size = 'md';
   /** Keeps the drawer open when the user clicks the backdrop. */
   @Prop({ reflect: true }) persistent = false;
   /** The edge the drawer slides in from: start or end. */
-  @Prop({ reflect: true }) placement = 'end';
+  @Prop({ reflect: true }) placement: 'start' | 'end' = 'end';
 
   @State() hasFooter = false;
   @State() scrolls = false;

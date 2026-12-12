@@ -161,6 +161,14 @@ describe('file-upload', () => {
     await rendered();
     expect([names(host), said(host), allInside(host, '[part="file"]').length]).toEqual([[], '', 0]);
   });
+
+  it('keeps its files when the browser gives back the saved state of the form', async () => {
+    const host = await upload({ multiple: true });
+    await add(host, [report]);
+    Reflect.apply(Reflect.get(host, 'formStateRestoreCallback'), host, ['photo.png']);
+    await rendered();
+    expect([Reflect.get(host, 'value'), names(host)]).toEqual(['', ['report.pdf']]);
+  });
 });
 
 checkContract(import.meta.dirname, samples, {

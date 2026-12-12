@@ -16,7 +16,7 @@ describe('bubble-chart', () => {
 
 checkContract(import.meta.dirname, samples, {
   parts: ['tooltip'],
-  settings: ['emptyHeading', 'emptyText', 'size', 'sizeFormat'],
+  settings: ['emptyHeading', 'emptyText'],
   classes: ['bx-bubble-chart__bubble--other',
     'bx-bubble-chart__bubble--s4', 'bx-bubble-chart__bubble--s5', 'bx-bubble-chart__bubble--s6', 'bx-bubble-chart__bubble--s7',
     'bx-bubble-chart__bubble--s8',

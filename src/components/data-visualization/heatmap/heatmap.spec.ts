@@ -91,7 +91,7 @@ describe('heatmap', () => {
 
 checkContract(import.meta.dirname, samples, {
   parts: ['tooltip'],
-  settings: ['emptyHeading', 'emptyText', 'scale', 'size'],
+  settings: ['emptyHeading', 'emptyText'],
   classes: [
     'bx-heatmap', 'bx-heatmap__cell--active',
   ],

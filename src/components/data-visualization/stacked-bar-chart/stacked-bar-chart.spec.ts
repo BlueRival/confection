@@ -33,7 +33,6 @@ describe('the labels inside the fills of bx-stacked-bar-chart', () => {
 
 checkContract(import.meta.dirname, samples, {
   parts: ['tooltip'],
-  settings: ['size', 'sort'],
   classes: [
     'bx-stacked-bar-chart__key', 'bx-stacked-bar-chart__key--s2', 'bx-stacked-bar-chart__key--s3', 'bx-stacked-bar-chart__key--s4',
     'bx-stacked-bar-chart__key--s5', 'bx-stacked-bar-chart__key--s6', 'bx-stacked-bar-chart__key--s7', 'bx-stacked-bar-chart__key--s8',

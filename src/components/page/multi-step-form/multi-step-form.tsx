@@ -4,7 +4,7 @@ import type { EventEmitter, VNode } from '@stencil/core';
 import { whenDrawn } from '../../../shared/drawn';
 import { ChildItems, itemText } from '../../../shared/slots';
 import { callMethod, changedName, focusIn, submitsOnEnter } from './multi-step-form.helpers';
-import type { StepError } from './multi-step-form.types';
+import type { FormView, StepError } from './multi-step-form.types';
 
 /**
  * A multi-step form splits a long request into short steps with a visible position, a way back, and a final review. The
@@ -37,7 +37,7 @@ export class BxMultiStepForm {
   /** The reader chose the save button. Cancelable. The detail holds `step`. */
   @Event({ eventName: 'bx-save', bubbles: true, composed: true, cancelable: true }) bxSave!: EventEmitter<{ step: number }>;
   /** The tag moved to another step or page. The detail holds `step`, `view`, and `returning`. */
-  @Event({ eventName: 'bx-step-change', bubbles: true, composed: true, cancelable: false }) bxStepChange!: EventEmitter<{ step: number; view: string; returning: boolean }>;
+  @Event({ eventName: 'bx-step-change', bubbles: true, composed: true, cancelable: false }) bxStepChange!: EventEmitter<{ step: number; view: FormView; returning: boolean }>;
 
   /** The text of the heading. */
   @Prop() heading = '';
@@ -46,7 +46,7 @@ export class BxMultiStepForm {
   /** The number of the current step, counted from 0. */
   @Prop({ reflect: true, mutable: true }) step = 0;
   /** The page shown: step, review, saved, or done. */
-  @Prop({ reflect: true, mutable: true }) view = 'step';
+  @Prop({ reflect: true, mutable: true }) view: FormView = 'step';
   /** Marks a reader who came to change one answer, so the next step is the review. The reader came from a Change link: Continue and Back return to the review page. */
   @Prop({ reflect: true, mutable: true }) returning = false;
   /** The problems to show, as a list: `[{ href, message }]`, for the error summary. The page sets them. */
@@ -92,7 +92,7 @@ export class BxMultiStepForm {
   }
 
   // Shows another step or page. The reader's focus moves to the new heading, or to the field a Change link named.
-  private show(view: string, step = this.step, focusName = ''): void {
+  private show(view: FormView, step = this.step, focusName = ''): void {
     this.focusName = focusName;
     this.errors = [];
     this.view = view;

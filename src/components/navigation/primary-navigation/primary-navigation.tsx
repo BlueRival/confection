@@ -28,7 +28,7 @@ export class BxPrimaryNavigation {
   /** The accessible name of the navigation. */
   @Prop() label = 'Primary';
   /** The look of the navigation: default or on-brand. */
-  @Prop({ reflect: true }) variant = 'default';
+  @Prop({ reflect: true }) variant: 'default' | 'on-brand' = 'default';
 
   componentWillRender(): void {
     applyDefaults<BxPrimaryNavigation>(this, DEFAULTS);

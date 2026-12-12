@@ -23,7 +23,7 @@ export class BxTabsPanel {
   /** Turns the tab off: it cannot be used and the keyboard skips it. */
   @Prop({ reflect: true }) disabled = false;
   /** The look of the panel: default or contained. */
-  @Prop({ reflect: true }) variant = 'default';
+  @Prop({ reflect: true }) variant: 'default' | 'contained' = 'default';
 
   connectedCallback(): void {
     this.host.setAttribute('role', 'tabpanel');

@@ -11,7 +11,4 @@ describe('unordered-list', () => {
   });
 });
 
-checkContract(import.meta.dirname, samples, {
-  settings: ['variant'],
-  classes: ['bx-unordered-list--spaced', 'bx-unordered-list__item'],
-});
+checkContract(import.meta.dirname, samples, { classes: ['bx-unordered-list__item'] });

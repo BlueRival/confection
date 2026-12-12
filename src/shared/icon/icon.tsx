@@ -14,9 +14,12 @@ export interface IconProps {
 const STROKE = { strokeWidth: 'var(--bx-icon-stroke-width)', strokeLinecap: 'var(--bx-icon-line-cap)', strokeLinejoin: 'var(--bx-icon-line-join)' };
 
 // The shapes are SVG markup. Stencil writes every setting of an svg element as an attribute, so the markup is set on the element itself when
-// Stencil hands it over. An element is drawn once for each name, because a change of name sets the markup again.
+// Stencil hands it over. An element is drawn once for each name, because a change of name sets the markup again. An attribute can hold a name that
+// is no icon; that one draws nothing.
+const MARKUP: Readonly<Record<string, string | undefined>> = ICON_PATHS;
 const shapes = (name: IconName) => (element?: SVGElement): void => {
-  if (element && element.innerHTML !== ICON_PATHS[name]) element.innerHTML = ICON_PATHS[name];
+  const markup = MARKUP[name] ?? '';
+  if (element && element.innerHTML !== markup) element.innerHTML = markup;
 };
 
 /** The space between a text and the icon that follows it in the same line. Where an icon ends a link text, the link writes it before the icon. */

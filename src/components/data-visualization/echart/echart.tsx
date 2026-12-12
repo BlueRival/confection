@@ -17,6 +17,7 @@ import { buildOption, legendRoom, withZoom } from './echart.option';
 import { buildTheme, paletteOf, readTokens } from './echart.theme';
 import type { EchartTable, OptionObject } from './echart.types';
 import { mutationObserver, resizeObserver } from '../../../shared/observers';
+import type { Size } from '../../../shared/setting-types';
 
 use([
   LineChart, BarChart, SankeyChart, HeatmapChart, GraphChart,
@@ -60,7 +61,7 @@ export class BxEchart {
   /** The categorical color the series start at, from 1 to 8. */
   @Prop() colorStart = 1;
   /** The height of the chart: sm, md, or lg. */
-  @Prop({ reflect: true }) height = 'md';
+  @Prop({ reflect: true }) height: Size = 'md';
   /** Leaves out the heading. It stays in the accessible name. */
   @Prop() hideHeading = false;
   /** The table of the data under the chart: its columns and its rows. */

@@ -64,7 +64,7 @@ export class BxCreateResourceFlow {
   @Event({ eventName: 'bx-submit', bubbles: true, composed: true, cancelable: false }) bxSubmit!: EventEmitter<void>;
 
   /** Where the form opens: modal or page. */
-  @Prop({ reflect: true }) form = 'modal';
+  @Prop({ reflect: true }) form: 'modal' | 'page' = 'modal';
   /** The text of the heading. */
   @Prop() heading = '';
   /** The level of the heading, from 1 to 6, that fits the outline of the page. */
@@ -82,7 +82,7 @@ export class BxCreateResourceFlow {
   /** The text that states how many results there are. */
   @Prop() countText = '';
   /** The view that is shown: list or form. */
-  @Prop({ reflect: true, mutable: true }) view = 'list';
+  @Prop({ reflect: true, mutable: true }) view: 'list' | 'form' = 'list';
   /** Shows the create button of the form in its loading state while the page sends the data. */
   @Prop({ reflect: true }) busy = false;
   /** A message announced to screen readers politely, such as "Budget alert created. The list has 4 budget alerts." */

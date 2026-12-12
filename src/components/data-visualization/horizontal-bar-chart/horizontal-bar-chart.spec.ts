@@ -38,7 +38,6 @@ describe('horizontal-bar-chart by a person', () => {
 
 checkContract(import.meta.dirname, samples, {
   parts: ['tooltip'],
-  settings: ['size', 'sort'],
   classes: ['bx-horizontal-bar-chart__bar--active', 'bx-horizontal-bar-chart__bar--s3', 'bx-horizontal-bar-chart__bar--s5', 'bx-horizontal-bar-chart__bar--s6', 'bx-horizontal-bar-chart__bar--s7',
     'bx-horizontal-bar-chart__bar--s8',
   ],

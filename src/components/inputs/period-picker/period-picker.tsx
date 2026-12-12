@@ -7,7 +7,8 @@ import { BxFormControl } from '../../../shared/form-control';
 import { Icon } from '../../../shared/icon/icon';
 import { spaced } from '../../../shared/words';
 import { values } from '../../../generated/values';
-import { DEFAULT_PRESET, PRESETS, presetNote, resolvePreset } from './period-picker.helpers';
+import { DEFAULT_PRESET, PRESETS, presetNamed, presetNote, resolvePreset } from './period-picker.helpers';
+import type { PeriodPickerPreset } from './period-picker.helpers';
 
 /**
  * The reporting period control of the period selection pattern. The user picks a preset (Last 7 days, Last 30
@@ -48,7 +49,7 @@ export class BxPeriodPicker extends BxFormControl {
   /** Help text under the label. */
   @Prop() override hint = spaced('The', values.brand.adjective, 'fiscal year starts', `${values.fiscal.startMonth} 1.`);
   /** The chosen preset: last-7-days, last-30-days, this-month, last-month, this-fiscal-year, last-fiscal-year, or custom. */
-  @Prop({ reflect: true, mutable: true }) preset = DEFAULT_PRESET;
+  @Prop({ reflect: true, mutable: true }) preset: PeriodPickerPreset = DEFAULT_PRESET;
   /** The start date of the period, as year-month-day. */
   @Prop({ reflect: true, mutable: true }) start = '';
   /** The end date of the period, as year-month-day. */
@@ -63,7 +64,7 @@ export class BxPeriodPicker extends BxFormControl {
   @State() custom = false;
   @State() announcement = '';
   /** When a new period applies. `detail` is `{ start, end, label, preset }`, where `start` and `end` are ISO dates and `label` is the period in words, such as "October 1, 2026 to October 30, 2026 (this month)". */
-  @Event({ eventName: 'bx-period-change', bubbles: true, composed: true, cancelable: false }) bxPeriodChange!: EventEmitter<{ start: string; end: string; label: string; preset: string }>;
+  @Event({ eventName: 'bx-period-change', bubbles: true, composed: true, cancelable: false }) bxPeriodChange!: EventEmitter<{ start: string; end: string; label: string; preset: PeriodPickerPreset }>;
   /** When the user chooses "Apply period" and the custom range has a problem. `detail.errors` lists `{ field, message }`. */
   @Event({ eventName: 'bx-period-invalid', bubbles: true, composed: true, cancelable: false }) bxPeriodInvalid!: EventEmitter<{ errors: Array<{ field: string; message: string }> }>;
 
@@ -77,7 +78,7 @@ export class BxPeriodPicker extends BxFormControl {
 
   override connectedCallback(): void {
     super.connectedCallback();
-    this.defaultPreset = this.host.getAttribute('preset') ?? DEFAULT_PRESET;
+    this.defaultPreset = presetNamed(this.host.getAttribute('preset'));
   }
 
   componentWillLoad(): void {
@@ -91,7 +92,7 @@ export class BxPeriodPicker extends BxFormControl {
   resolve(): void {
     const first = !this.resolved;
     this.resolved = true;
-    const preset = PRESETS.some((p) => p.id === this.preset) ? this.preset : DEFAULT_PRESET;
+    const preset = presetNamed(this.preset);
     this.preset = preset;
     this.custom = preset === 'custom';
     const dates = resolvePreset(preset, this.todayDate());
@@ -150,7 +151,7 @@ export class BxPeriodPicker extends BxFormControl {
 
   // The watcher of the preset has set the dates by the time the assignment returns.
   private readonly handleSelect = (event: Event): void => {
-    const preset = (event.target as HTMLSelectElement).value;
+    const preset = presetNamed((event.target as HTMLSelectElement).value);
     this.preset = preset;
     this.value = preset;
     if (preset !== 'custom') this.apply();

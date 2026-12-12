@@ -6,6 +6,7 @@ import { ICON_SPACE, Icon } from '../../../shared/icon/icon';
 import { BxSkeletonElement, DEFAULT_SKELETON_ROWS, lineShape } from '../../../shared/skeleton';
 import type { SkeletonKind } from '../../../shared/skeleton';
 import type { SummaryRow } from './summary-card.types';
+import type { CardVariant } from '../../../shared/setting-types';
 
 /**
  * A summary card shows the key facts about one subject as a short list of labeled values, with an optional link to
@@ -35,8 +36,8 @@ import type { SummaryRow } from './summary-card.types';
 export class BxSummaryCard extends BxSkeletonElement {
   @Element() host!: HTMLElement;
 
-  /** The look of the surface: outlined, or another variant of the card. */
-  @Prop({ reflect: true }) variant = 'outlined';
+  /** The look of the surface. */
+  @Prop({ reflect: true }) variant: CardVariant = 'outlined';
   /** The category line above the heading. */
   @Prop() eyebrow = '';
   /** The heading of the card. */

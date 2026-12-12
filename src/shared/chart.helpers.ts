@@ -2,6 +2,7 @@
 // is in chart.tsx. Each chart renders its own marks and styles them with its own stylesheet; the axis, tooltip, and data table use the
 // chart-axis, chart-tooltip, and chart-data-table classes.
 import type { Box } from './label-boxes';
+import type { NumberFormat } from './setting-types';
 
 // ---- scales and ticks ----------------------------------------------------------------------------------------------
 
@@ -54,7 +55,7 @@ export function bandScale(count: number, [r0, r1]: readonly [number, number], { 
 // ---- number formats ------------------------------------------------------------------------------------------------
 
 export interface FormatOptions {
-  format?: string;
+  format?: NumberFormat;
   compact?: boolean;
   unit?: string;
   digits?: number;
@@ -84,7 +85,7 @@ const VALUE_DIGITS = 6;
 
 // The decimals of a value when the chart names none. A value of 100 or more is written whole. A smaller one keeps its decimals, so 0.5 never
 // reads 1. Dollars show their cents or none.
-function valueDigits(value: number, format: string): number {
+function valueDigits(value: number, format: NumberFormat): number {
   const size = Math.abs(value);
   if (size >= 100 || Number.isInteger(value)) return 0;
   if (format === 'currency') return CURRENCY_DIGITS;

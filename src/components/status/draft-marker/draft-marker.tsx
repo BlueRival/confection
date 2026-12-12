@@ -25,7 +25,7 @@ export class BxDraftMarker {
   /** The version or the date. */
   @Prop() detail = '';
   /** The look of the marker: label (inline), banner (the full width of its container), or lg (larger type for a cover). */
-  @Prop({ reflect: true }) variant = 'label';
+  @Prop({ reflect: true }) variant: 'label' | 'banner' | 'lg' = 'label';
 
   render() {
     const variant = VARIANTS.includes(this.variant) ? this.variant : 'label';

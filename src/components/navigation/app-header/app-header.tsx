@@ -40,7 +40,7 @@ export class BxAppHeader {
   /** The address the link opens. */
   @Prop() href?: string;
   /** The look of the header: default or light. */
-  @Prop({ reflect: true }) variant = 'default';
+  @Prop({ reflect: true }) variant: 'default' | 'light' = 'default';
   /** Hides the brand band along the top edge. */
   @Prop({ reflect: true }) hideBrandBand = false;
   /** The accessible name of the menu. */

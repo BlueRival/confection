@@ -1,6 +1,7 @@
 // Implements components/delta-indicator/spec.md, spec version 0.2.0. Renders the css-elements delta indicator inside its shadow root.
 import { Component, Prop, h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
+import type { ChangeDirection, ChangeSentiment } from '../../../shared/setting-types';
 
 const HIDDEN: Record<string, string> = { increase: 'Increase of ', decrease: 'Decrease of ', none: 'No change, ' };
 
@@ -19,11 +20,11 @@ const HIDDEN: Record<string, string> = { increase: 'Increase of ', decrease: 'De
 })
 export class BxDeltaIndicator {
   /** Where the figure went: increase, decrease, or none. */
-  @Prop({ reflect: true }) direction = 'none';
+  @Prop({ reflect: true }) direction: ChangeDirection = 'none';
   /** Whether the change is good or bad: positive, negative, or neutral. */
-  @Prop({ reflect: true }) sentiment = 'neutral';
+  @Prop({ reflect: true }) sentiment: ChangeSentiment = 'neutral';
   /** The size of the indicator: medium or small. */
-  @Prop({ reflect: true }) size = 'medium';
+  @Prop({ reflect: true }) size: 'medium' | 'small' = 'medium';
   /** The amount of the change, as text. */
   @Prop() amount = '';
 

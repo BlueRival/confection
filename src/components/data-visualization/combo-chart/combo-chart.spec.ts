@@ -41,7 +41,6 @@ describe('the bars of a combo chart', () => {
 
 checkContract(import.meta.dirname, samples, {
   parts: ['tooltip'],
-  settings: ['size'],
   classes: ['bx-combo-chart__bar--active', 'bx-combo-chart__bar--s2', 'bx-combo-chart__bar--s4',
     'bx-combo-chart__bar--s5', 'bx-combo-chart__bar--s6', 'bx-combo-chart__bar--s7', 'bx-combo-chart__bar--s8', 'bx-combo-chart__dot--s3', 'bx-combo-chart__dot--s4', 'bx-combo-chart__dot--s5', 'bx-combo-chart__dot--s6',
     'bx-combo-chart__dot--s7', 'bx-combo-chart__dot--s8', 'bx-combo-chart__key--bar', 'bx-combo-chart__key--s1', 'bx-combo-chart__key--s2',

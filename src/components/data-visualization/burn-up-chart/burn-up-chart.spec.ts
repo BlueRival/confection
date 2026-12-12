@@ -31,7 +31,6 @@ describe('the end labels of a burn-up chart', () => {
 
 checkContract(import.meta.dirname, samples, {
   parts: ['tooltip'],
-  settings: ['format', 'size'],
   classes: [
     'bx-burn-up-chart__crosshair', 'bx-burn-up-chart__key--ideal', 'bx-burn-up-chart__key--s1',
     'bx-burn-up-chart__key--s2',

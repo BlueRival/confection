@@ -11,6 +11,4 @@ describe('ranked-bar-list', () => {
   });
 });
 
-checkContract(import.meta.dirname, samples, {
-  settings: ['size'],
-});
+checkContract(import.meta.dirname, samples);

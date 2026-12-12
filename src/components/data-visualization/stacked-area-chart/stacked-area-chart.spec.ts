@@ -39,7 +39,7 @@ describe('stacked-area-chart by a person', () => {
 
 checkContract(import.meta.dirname, samples, {
   parts: ['tooltip'],
-  settings: ['area', 'max', 'min', 'size'],
+  settings: ['area', 'max', 'min'],
   classes: [
     'bx-stacked-area-chart__band--s5', 'bx-stacked-area-chart__band--s6', 'bx-stacked-area-chart__band--s7', 'bx-stacked-area-chart__band--s8',
     'bx-stacked-area-chart__key', 'bx-stacked-area-chart__key--s2', 'bx-stacked-area-chart__key--s3', 'bx-stacked-area-chart__key--s4',

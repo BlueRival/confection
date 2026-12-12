@@ -3,6 +3,7 @@
 import { Component, Element, Prop, h } from '@stencil/core';
 import { formatValue } from '../../../shared/chart.helpers';
 import { SIZES, DEFAULT_SIZE } from './ring-progress.helpers';
+import type { Size } from '../../../shared/setting-types';
 
 /**
  * One value of a whole as a ring that fills clockwise from the top, with the percent in the center and the name of
@@ -31,7 +32,7 @@ export class BxRingProgress {
   /** The amounts behind the percent, such as "41 of 50 systems". */
   @Prop() caption = '';
   /** The size of the ring: sm, md, or lg. */
-  @Prop({ reflect: true }) size = 'md';
+  @Prop({ reflect: true }) size: Size = 'md';
   /** The color slot of the ring, from 1 to 8. */
   @Prop() color = 1;
 
