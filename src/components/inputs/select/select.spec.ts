@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { mount } from '../../../../spec-support/mount.ts';
+import { mount, rendered } from '../../../../spec-support/mount.ts';
 import './select.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
@@ -91,6 +91,50 @@ describe('select', () => {
     await click(off.control);
     await press(off.control, 'ArrowDown');
     expect(off.host.open).toBe(false);
+  });
+
+  it('closes when the control is clicked again, and chooses the active option with Alt and ArrowUp', async () => {
+    const { host, control } = await fruit();
+    await click(control);
+    expect(host.open).toBe(true);
+    await click(control);
+    expect([host.open, host.value]).toEqual([false, 'apple']);
+    await press(control, ['ArrowDown', 'ArrowDown']);
+    await press(control, 'ArrowUp', { altKey: true });
+    expect([host.open, host.value]).toEqual([false, 'cherry']);
+  });
+
+  it('opens on Home and End with the first and the last enabled option active', async () => {
+    const { host, control, active } = await fruit();
+    await press(control, 'End');
+    expect([host.open, active()]).toEqual([true, 'Citron']);
+    await press(control, 'Escape');
+    await press(control, 'Home');
+    expect([host.open, active()]).toEqual([true, 'Apple']);
+  });
+
+  it('shows a given error as the validity, and drops it when the error is cleared', async () => {
+    const { host } = await fruit({ error: 'Not available' });
+    expect(internalsOf(host).validationMessage).toBe('Not available');
+    Reflect.set(host, 'error', '');
+    await rendered();
+    expect(internalsOf(host).validationMessage).toBe('');
+  });
+
+  it('makes the option under the pointer active', async () => {
+    const { host, control, active } = await fruit();
+    await click(control);
+    const [, banana, cherry] = allInside(host, '[role="option"]');
+    await point(banana!, 'mousemove');
+    expect(active()).toBe('Apple');
+    await point(cherry!, 'mousemove');
+    expect(active()).toBe('Cherry');
+  });
+
+  it('moves the focus to the control when its label is clicked', async () => {
+    const { host, control } = await fruit();
+    await click(inside(host, 'label'));
+    expect(host.shadowRoot?.activeElement).toBe(control);
   });
 });
 

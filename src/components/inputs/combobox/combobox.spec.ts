@@ -5,7 +5,7 @@ import { placePopup } from '../../../shared/popup';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { internalsOf } from '../../../../spec-support/setup.ts';
-import { click, enter, heard, inside, leave, point, press, textsOf } from '../../../../spec-support/user.ts';
+import { allInside, click, enter, heard, inside, leave, point, press, textsOf } from '../../../../spec-support/user.ts';
 import { samples } from './combobox.samples.ts';
 
 const FRUIT = [
@@ -190,6 +190,38 @@ describe('where the list of a combobox opens', () => {
     { where: 'above the window, where a person sees neither side', top: -500, above: false },
   ])('opens $where: above is $above', ({ top, above }) => {
     expect(placed(top).above).toBe(above);
+  });
+
+  it('opens and closes with the toggle button, and keeps the focus in the field', async () => {
+    const { host, input } = await fruit();
+    const toggle = inside(host, '.bx-combobox__toggle');
+    await click(toggle);
+    expect([host.open, toggle.getAttribute('aria-expanded'), input.getAttribute('aria-expanded')]).toEqual([true, 'true', 'true']);
+    await click(toggle);
+    expect([host.open, toggle.getAttribute('aria-expanded')]).toEqual([false, 'false']);
+  });
+
+  it('submits the form when Enter is pressed with the list closed, with the typed name chosen first', async () => {
+    const form = await mount<HTMLFormElement>('<form><bx-combobox label="Fruit"></bx-combobox></form>');
+    const host = inside(form, 'bx-combobox') as ComboHost;
+    Reflect.set(host, 'options', FRUIT);
+    await rendered();
+    const submit = vi.spyOn(form, 'requestSubmit').mockImplementation(() => undefined);
+    const input = inside<HTMLInputElement>(host, 'input');
+    await enter(input, 'Cherry');
+    await press(input, ['Escape', 'Enter']);
+    expect(submit).toHaveBeenCalledTimes(1);
+    expect(internalsOf(host).value).toBe('cherry');
+  });
+
+  it('makes the option under the pointer active, and shows a given error as the validity', async () => {
+    const { host, input, active } = await fruit({ error: 'Pick a fruit' });
+    expect(internalsOf(host).validationMessage).toBe('Pick a fruit');
+    await click(inside(host, '.bx-combobox__toggle'));
+    const options = allInside(host, '[role="option"]');
+    await point(options[2]!, 'mousemove');
+    expect(active()).toBe('Cherry');
+    expect(input.getAttribute('aria-activedescendant')).toBe(options[2]!.id);
   });
 });
 

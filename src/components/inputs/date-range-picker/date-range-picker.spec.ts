@@ -1,15 +1,16 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { mount, rendered } from '../../../../spec-support/mount.ts';
 import './date-range-picker.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { internalsOf } from '../../../../spec-support/setup.ts';
-import { click, enter, heard, inside, leave, press, textsOf } from '../../../../spec-support/user.ts';
+import { allInside, click, enter, heard, inside, leave, point, press, send, textsOf } from '../../../../spec-support/user.ts';
 import { samples } from './date-range-picker.samples.ts';
 
 interface RangeHost extends HTMLElement {
   start: string; end: string; open: boolean;
   show(which?: 'start' | 'end'): Promise<void>; close(options?: { restoreFocus?: boolean }): Promise<void>;
+  formResetCallback(): void;
   validate(options?: { focus?: boolean }): Promise<boolean>; getProblems(): Promise<{ start: string; end: string }>;
 }
 
@@ -123,6 +124,50 @@ describe('date-range-picker', () => {
     const off = await range({ disabled: true });
     await off.host.show('end');
     expect(off.host.open).toBe(false);
+  });
+
+  it('submits the form when Enter is pressed in a field, and a form reset puts back the dates it started with', async () => {
+    const form = await mount<HTMLFormElement>('<form><bx-date-range-picker label="Stay" start="2026-10-20" end="2026-10-25"></bx-date-range-picker></form>');
+    const host = inside(form, 'bx-date-range-picker') as RangeHost;
+    await rendered();
+    const submit = vi.spyOn(form, 'requestSubmit').mockImplementation(() => undefined);
+    const start = inside<HTMLInputElement>(host, '#start');
+    await press(start, 'Enter');
+    expect(submit).toHaveBeenCalledTimes(1);
+    await enter(start, '11/01/2026');
+    await enter(inside<HTMLInputElement>(host, '#end'), '11/05/2026');
+    expect([host.start, host.end]).toEqual(['2026-11-01', '2026-11-05']);
+    host.formResetCallback();
+    await rendered();
+    expect([host.start, host.end, start.value]).toEqual(['2026-10-20', '2026-10-25', '10/20/2026']);
+  });
+
+  it('tells the page of a change when a field is committed', async () => {
+    const { host, start } = await range();
+    const changes = heard(host, 'change');
+    await send(start, new Event('change', { bubbles: true }));
+    expect(changes).toHaveLength(1);
+  });
+
+  it('closes when a press lands outside, and when the button that opened it is clicked again', async () => {
+    const { host } = await range();
+    await host.show('start');
+    await rendered();
+    expect(host.open).toBe(true);
+    await point(document.body, 'pointerdown');
+    expect(host.open).toBe(false);
+    await click(inside(host, '.bx-date-picker__button'));
+    expect(host.open).toBe(true);
+    await click(inside(host, '.bx-date-picker__button'));
+    expect(host.open).toBe(false);
+  });
+
+  it('names each button with its date, and opens the calendar from the end button', async () => {
+    const { host } = await range({ start: '2026-10-20', end: '2026-10-25' });
+    const buttons = allInside(host, '.bx-date-picker__button');
+    expect(buttons.map((b) => b.getAttribute('aria-label'))).toEqual(['Choose start date, October 20, 2026', 'Choose end date, October 25, 2026']);
+    await click(buttons[1]!);
+    expect([host.open, buttons[1]!.getAttribute('aria-expanded'), buttons[0]!.getAttribute('aria-expanded')]).toEqual([true, 'true', 'true']);
   });
 });
 

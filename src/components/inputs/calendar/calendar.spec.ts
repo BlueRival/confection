@@ -3,7 +3,7 @@ import { mount, rendered } from '../../../../spec-support/mount.ts';
 import './calendar.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
-import { allInside, click, heard, inside, press, textsOf } from '../../../../spec-support/user.ts';
+import { allInside, click, heard, inside, point, press, textsOf } from '../../../../spec-support/user.ts';
 import { samples } from './calendar.samples.ts';
 
 interface CalendarHost extends HTMLElement { value: string; start: string; end: string; reveal(date?: string): Promise<void>; focusDate(): Promise<void> }
@@ -108,6 +108,31 @@ describe('calendar', () => {
     expect(textsOf(host, '.bx-calendar__title')).toEqual(['October 2026', 'November 2026']);
     await host.reveal('not a date');
     expect(tabStops(host)).toEqual(['2026-10-14']);
+  });
+
+  it('previews the range up to the date under the pointer while the end is not chosen, and drops the preview when the pointer leaves', async () => {
+    const host = await october({ range: true });
+    const previewed = (): Array<string | undefined> => allInside(host, '.bx-calendar__cell--range-start, .bx-calendar__cell--inside, .bx-calendar__cell--range-end').map((one) => one.dataset.date);
+    await point(cell(host, '2026-10-12'), 'pointerover');
+    expect(previewed()).toEqual([]);
+    await click(cell(host, '2026-10-10'));
+    await point(cell(host, '2026-10-12'), 'pointerover');
+    expect(previewed()).toEqual(['2026-10-10', '2026-10-11', '2026-10-12']);
+    await point(cell(host, '2026-10-12'), 'pointerleave');
+    expect(previewed()).toEqual([]);
+    await point(cell(host, '2026-10-08'), 'pointerover');
+    expect(previewed()).toEqual([]);
+  });
+
+  it('goes to the month that a new view names after the person moved on, and keeps the month when the view is emptied', async () => {
+    const host = await october();
+    await click(inside(host, '[aria-label="Next month"]'));
+    Reflect.set(host, 'view', '');
+    await rendered();
+    expect(title(host)).toBe('November 2026');
+    Reflect.set(host, 'view', '2027-03');
+    await rendered();
+    expect(title(host)).toBe('March 2027');
   });
 });
 
