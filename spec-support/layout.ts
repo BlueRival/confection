@@ -43,3 +43,24 @@ export async function opensAbove(mountOpen: () => Promise<HTMLElement>, top: num
     restore();
   }
 }
+
+/** The left edge, the top edge, the width and the height of a box, in pixels. */
+export type Place = readonly [left: number, top: number, width: number, height: number];
+
+/**
+ * Gives the page a window of 800 by 1280 pixels, or of the given width, and each element the box of the first selector that it matches. An element that no selector
+ * names has no size. A test may change `places` while it runs. `restore` takes the layout away.
+ */
+export function placeBoxes(places: Record<string, Place>, windowWidth = WINDOW.width): { places: Record<string, Place>; restore: Restore } {
+  const placeOf = (element: Element): Place => Object.entries(places).find(([selector]) => element.matches(selector))?.[1] ?? [0, 0, 0, 0];
+  const proto = HTMLElement.prototype;
+  const restores = [
+    define(window, 'innerHeight', { value: WINDOW.height }),
+    define(window, 'innerWidth', { value: windowWidth }),
+    define(document.documentElement, 'clientWidth', { value: windowWidth }),
+    define(proto, 'offsetWidth', { get(this: HTMLElement) { return placeOf(this)[2]; } }),
+    define(proto, 'offsetHeight', { get(this: HTMLElement) { return placeOf(this)[3]; } }),
+    define(Element.prototype, 'getBoundingClientRect', { value(this: Element) { return new DOMRect(...placeOf(this)); } }),
+  ];
+  return { places, restore: () => restores.forEach((restore) => restore()) };
+}

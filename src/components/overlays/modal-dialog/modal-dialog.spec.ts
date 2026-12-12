@@ -1,10 +1,11 @@
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { lockScroll, unlockScroll } from '../../../shared/scroll-lock.ts';
 import { mount } from '../../../../spec-support/mount.ts';
+import { mockResizes } from '../../../../spec-support/observers.ts';
 import './modal-dialog.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
-import { click, heard, inside, point, press, send } from '../../../../spec-support/user.ts';
+import { click, heard, inside, point, press, send, sendThroughSlot } from '../../../../spec-support/user.ts';
 import { samples } from './modal-dialog.samples.ts';
 
 interface DialogHost extends HTMLElement { open: boolean; show(): Promise<void>; close(reason?: string): Promise<void> }
@@ -18,6 +19,8 @@ async function dialogWith(settings: Record<string, unknown> = {}): Promise<{ hos
 }
 
 describe('modal-dialog', () => {
+  afterEach(() => vi.unstubAllGlobals());
+
   it('renders bx-modal-dialog with its defaults', async () => {
     const host = await mount('<bx-modal-dialog></bx-modal-dialog>');
     expect(host.classList.contains('hydrated')).toBe(true);
@@ -64,13 +67,36 @@ describe('modal-dialog', () => {
     expect([dialog.open, closes]).toEqual([true, []]);
   });
 
-  it('wraps Shift+Tab from the close button to the last action, and lets Tab move on from the close button', async () => {
+  it('keeps the focus inside: Shift+Tab wraps from the close button to the last action, Tab from the last action to the close button', async () => {
     const { host, dialog } = await dialogWith({ open: true });
     await vi.waitFor(() => expect(dialog.open).toBe(true));
     const close = inside(host, '.bx-modal-dialog__close');
     expect((await press(close, 'Tab')).defaultPrevented).toBe(false);
     const shiftTab = await press(close, 'Tab', { shiftKey: true });
     expect([shiftTab.defaultPrevented, document.activeElement]).toEqual([true, host.querySelector('button')]);
+    const tab = await sendThroughSlot(host.querySelector('button')!, dialog, new KeyboardEvent('keydown', { key: 'Tab', cancelable: true }));
+    expect([tab.defaultPrevented, host.shadowRoot?.activeElement === close]).toEqual([true, true]);
+  });
+
+  it('lets a person scroll a long body with the keyboard: the body takes the focus and has the name of the heading', async () => {
+    const resize = mockResizes();
+    const { host, dialog } = await dialogWith({ open: true });
+    await vi.waitFor(() => expect(dialog.open).toBe(true));
+    const body = inside(host, '[part="body"]');
+    const said = (): Array<string | null> => ['tabindex', 'role', 'aria-labelledby'].map((name) => body.getAttribute(name));
+    expect(said()).toEqual([null, null, null]);
+    Object.defineProperties(body, { scrollHeight: { value: 900 }, clientHeight: { value: 400 } });
+    await resize();
+    expect(said()).toEqual(['0', 'region', 'heading']);
+  });
+
+  it('lets the page scroll again when it is taken off the page while it is open', async () => {
+    const { host, dialog } = await dialogWith({ open: true });
+    await vi.waitFor(() => expect(dialog.open).toBe(true));
+    const locked = (): boolean => document.documentElement.hasAttribute('data-bx-scroll-locked');
+    expect(locked()).toBe(true);
+    host.remove();
+    expect(locked()).toBe(false);
   });
 
   it('tells a screen reader its heading and shows the footer only when it has actions', async () => {

@@ -1,10 +1,11 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { opensAbove } from '../../../../spec-support/layout.ts';
+import { opensAbove, placeBoxes, type Place } from '../../../../spec-support/layout.ts';
 import { mount, rendered } from '../../../../spec-support/mount.ts';
+import { mockResizes } from '../../../../spec-support/observers.ts';
 import './popover.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
-import { click, heard, inside, leave, point, press } from '../../../../spec-support/user.ts';
+import { click, heard, inside, leave, point, press, send } from '../../../../spec-support/user.ts';
 import { samples } from './popover.samples.ts';
 
 interface PopoverHost extends HTMLElement { open: boolean; show: () => Promise<void>; close: (reason?: string) => Promise<void> }
@@ -92,6 +93,13 @@ describe('using a popover', () => {
     expect(closes).toEqual([{ reason: 'method' }, { reason: 'done' }, { reason: 'method' }]);
   });
 
+  it('shows the footer only when it has something in it', async () => {
+    const { host } = await closed();
+    const bare = await mountElement<PopoverHost>('bx-popover', {}, 'Text');
+    const shown = async (one: HTMLElement): Promise<boolean> => { await send(inside(one, 'slot[name="footer"]'), new Event('slotchange')); return !inside(one, '[part="footer"]').hidden; };
+    expect([await shown(host), await shown(bare)]).toEqual([true, false]);
+  });
+
   it('names the panel by its heading, or by its label, and shows the close button only when asked', async () => {
     const titled = await closed({ closable: true, label: 'Ignored' });
     expect(titled.panel.getAttribute('aria-labelledby')).toBe(inside(titled.host, '[part="heading"]').id);
@@ -105,13 +113,66 @@ describe('using a popover', () => {
 
 // The page of a spec file loads no stylesheet, so the lengths that the popover reads from its styles are given here: every length it asks for is 8 pixels.
 describe('where a popover opens', () => {
-  afterEach(() => vi.restoreAllMocks());
+  let restore = (): void => {};
+  afterEach(() => {
+    vi.restoreAllMocks();
+    vi.unstubAllGlobals();
+    restore();
+  });
+
+  const styled = (direction: string): void => {
+    vi.spyOn(window, 'getComputedStyle').mockReturnValue({ direction, fontSize: '16px', getPropertyValue: () => '8px' } as unknown as CSSStyleDeclaration);
+  };
+
+  // An open popover with a panel of 300 by 200 pixels, its trigger in the given box, and the call that changes a box while it is open.
+  async function placed(placement: string, trigger: Place, direction = 'ltr'): Promise<{ host: PopoverHost; panel: HTMLElement; place: (selector: string, box: Place) => void }> {
+    styled(direction);
+    const layout = placeBoxes({ '.bx-popover': trigger, '.bx-popover__panel': [0, 0, 300, 200] });
+    restore = layout.restore;
+    const host = await mountElement<PopoverHost>('bx-popover', { heading: 'Project owner', placement, open: true }, CONTENT);
+    return { host, panel: inside(host, '[role="dialog"]'), place: (selector, box) => { layout.places[selector] = box; } };
+  }
+
+  it.each([
+    { where: 'a start panel near the right edge moves left', placement: 'start', left: 1200, direction: 'ltr', shift: '-228px' },
+    { where: 'an end panel near the left edge moves right', placement: 'end', left: 10, direction: 'ltr', shift: '238px' },
+    { where: 'a centered panel with room on both sides stays', placement: 'center', left: 640, direction: 'ltr', shift: '0px' },
+    { where: 'a start panel of a page that reads from the right lines up with the right edge of the trigger', placement: 'start', left: 10, direction: 'rtl', shift: '238px' },
+  ])('keeps the panel in the window: $where', async ({ placement, left, direction, shift }) => {
+    const { panel } = await placed(placement, [left, 100, 60, 40], direction);
+    expect(panel.style.getPropertyValue('--_shift')).toBe(shift);
+  });
+
+  it('is placed again when the page scrolls and when its content grows, for as long as it is open', async () => {
+    const resize = mockResizes();
+    const { host, place } = await placed('start', [100, 500, 60, 40]);
+    const above = (): boolean => inside(host, '[role="dialog"]').parentElement!.classList.contains('bx-popover--above');
+    expect(above()).toBe(false);
+    place('.bx-popover__panel', [0, 0, 300, 400]);
+    await resize();
+    expect(above()).toBe(true);
+    place('.bx-popover', [100, 50, 60, 40]);
+    await send(window, new Event('scroll'));
+    expect(above()).toBe(false);
+  });
+
+  it('moves the focus in and tells the page only when the panel is drawn', async () => {
+    const resize = mockResizes();
+    const { host, trigger, panel, opened } = await closed();
+    let isDrawn = false;
+    Object.defineProperty(panel, 'checkVisibility', { value: () => isDrawn });
+    await click(trigger);
+    expect([opened, document.activeElement === host.querySelector('a')]).toEqual([[], false]);
+    isDrawn = true;
+    await resize();
+    await vi.waitFor(() => expect([opened.length, document.activeElement === host.querySelector('a')]).toEqual([1, true]));
+  });
 
   it.each([
     { where: 'near the bottom of the window, with more room above', placement: 'start', top: 700, above: true },
     { where: 'below the window, where a person sees neither side', placement: 'start', top: 5000, above: false },
   ])('opens $where: above is $above', async ({ placement, top, above }) => {
-    vi.spyOn(window, 'getComputedStyle').mockReturnValue({ direction: 'ltr', fontSize: '16px', getPropertyValue: () => '8px' } as unknown as CSSStyleDeclaration);
+    styled('ltr');
     const open = (): Promise<HTMLElement> => mount(`<bx-popover heading="Project owner" trigger-label="Details" placement="${placement}" open>The team owns the project.</bx-popover>`);
     expect(await opensAbove(open, top, { surface: 'bx-popover__panel', above: 'bx-popover--above' })).toBe(above);
   });
