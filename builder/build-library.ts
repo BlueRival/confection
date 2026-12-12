@@ -46,7 +46,7 @@ import { readEmailTemplates } from './builders/email/read-email-templates.ts';
 
 // How the names of the files end that are beside the source and are not part of what a build compiles: a spec file and a test file test the source, and a file of
 // samples holds the element as a page would use it.
-const BESIDE_THE_SOURCE = ['.spec.ts', '.test.ts', '.samples.ts'];
+const BESIDE_THE_SOURCE = ['.spec.ts', '.test.ts', '.samples.ts', '.guidance.md'];
 
 // The prefix the source of the library is written with.
 const SOURCE_PREFIX = 'bx';

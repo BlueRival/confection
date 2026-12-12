@@ -123,6 +123,11 @@ describe('a config with another prefix and other color families', () => {
     expect(tests(at('lean', '.build', 'src'))).toEqual([]);
   });
 
+  it('leaves the files of guidance out of the copy', () => {
+    expect(fs.existsSync(at('lean', 'src', 'components', 'actions', 'button', 'button.guidance.md'))).toBe(true);
+    expect(fs.existsSync(at('lean', '.build', 'src', 'components', 'actions', 'button', 'button.guidance.md'))).toBe(false);
+  });
+
   it('leaves the files of samples out of the copy', () => {
     expect(fs.existsSync(at('lean', 'src', 'components', 'actions', 'button', 'button.samples.ts'))).toBe(true);
     expect(fs.existsSync(at('lean', '.build', 'src', 'components', 'actions', 'button', 'button.samples.ts'))).toBe(false);
@@ -189,6 +194,12 @@ describe('the items that the step before the build hands on', () => {
     const host = fs.readFileSync(path.join(SOURCE, 'components', 'data-display', 'drill-down', 'drill-down.host.css'), 'utf8');
     const read = [...host.matchAll(/var\(--bx-([\w-]+)/g)].map((found) => found[1]);
     expect(names('source', 'drill-down').map((token) => token.replaceAll('.', '-'))).toEqual(expect.arrayContaining(read));
+  });
+
+  it('carry their guidance in the words of the config, and none when the source has none', () => {
+    expect(itemOf('public', 'app-footer')?.guidance?.relatedItems).toContain('`county-identifier`');
+    expect(itemOf('source', 'app-footer')?.guidance?.relatedItems).toContain('`site-identifier`');
+    expect(itemOf('source', 'heading')).not.toHaveProperty('guidance');
   });
 
   it('carry the words of the config in their id and in the settings of their samples', () => {

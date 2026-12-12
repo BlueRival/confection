@@ -58,8 +58,12 @@ export type Component = z.infer<typeof componentSchema>;
 const classesSchema = z.object({ blocks: z.array(textSchema).readonly(), elements: z.array(textSchema).readonly(), variants: z.array(textSchema).readonly() }).strict().readonly();
 export type Classes = z.infer<typeof classesSchema>;
 
-/** What both steps know of an item. The tokens are those that its own stylesheets read, the most used first. */
-const itemFields = { id: textSchema, title: textSchema, category: textSchema, classes: classesSchema, tokens: z.array(tokenUseSchema).readonly(), samples: samplesSchema };
+/** When and how to use an item, as its authors say it. Each section is Markdown. */
+export const guidanceSchema = z.object({ whenToUse: textSchema, whenNotToUse: textSchema, contentRules: textSchema, accessibility: textSchema, relatedItems: textSchema }).strict().readonly();
+export type Guidance = z.infer<typeof guidanceSchema>;
+
+/** What both steps know of an item. The tokens are those that its own stylesheets read, the most used first. An item whose guidance is not written has none. */
+const itemFields = { id: textSchema, title: textSchema, category: textSchema, classes: classesSchema, tokens: z.array(tokenUseSchema).readonly(), samples: samplesSchema, guidance: guidanceSchema.optional() };
 
 /** One item of the library. An item with no component is classes of the stylesheet of the elements. */
 export const itemSchema = z.object({ ...itemFields, description: textSchema, components: z.array(componentSchema).readonly() }).strict().readonly();
