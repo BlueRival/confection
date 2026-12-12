@@ -75,7 +75,7 @@ export class BxGlobalSearch {
   private get shown(): SearchSuggestion[] {
     const query = this.value.trim().toLowerCase();
     if (query.length < this.minChars) return [];
-    let list = this.suggestions;
+    let list = this.suggestions ?? [];
     if (this.filter) list = list.filter((s) => `${s.label} ${s.description ?? ''}`.toLowerCase().includes(query));
     const types = [...new Set(list.map((s) => s.type ?? ''))];
     return types.flatMap((type) => list.filter((s) => (s.type ?? '') === type)).slice(0, MAX_SUGGESTIONS);

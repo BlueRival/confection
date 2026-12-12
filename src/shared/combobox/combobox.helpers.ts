@@ -2,7 +2,7 @@
 import type { ComboEntry, ComboOption } from './combobox.types';
 
 // A list of options that may hold groups, as { group, options: [...] } entries or as options with a `group` property.
-export const flatten = (options: readonly ComboEntry[] = []): ComboOption[] => options.flatMap((entry) => (
+export const flatten = (options: readonly ComboEntry[] | null | undefined): ComboOption[] => (options ?? []).flatMap((entry) => (
   'options' in entry ? entry.options.map((o) => ({ ...o, group: entry.group })) : [entry]
 ));
 
