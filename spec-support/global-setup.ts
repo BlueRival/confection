@@ -11,7 +11,7 @@ import { buildLibrary } from '../builder/build-library.ts';
 import { parseConfig } from '../builder/config/parse-config.ts';
 import { removeInside } from '../builder/pipeline/remove-tree.ts';
 import { SAMPLES_END } from './sample.ts';
-import { ROOT, SOURCE, SPEC_COMPILED, SPEC_END, SPEC_ROOT, SPEC_SOURCE } from './spec-root.ts';
+import { ROOT, SOURCE, SPEC_COMPILED, SPEC_END, SPEC_ROOT, SPEC_SOURCE, TEST_END } from './spec-root.ts';
 
 const COMPILER = path.join(ROOT, 'node_modules', '.bin', 'stencil');
 const COMPILER_CONFIG = 'stencil.spec.config.ts';
@@ -19,11 +19,11 @@ const COMPILER_CONFIG = 'stencil.spec.config.ts';
 const COMPILED_FROM = path.join(SPEC_ROOT, 'compiled-from.txt');
 const run = promisify(execFile);
 
-// The source without its spec files and without what the last build generated in it.
+// The source without its tests and without what the last build generated in it.
 function copySource(): void {
   removeInside(ROOT, SPEC_SOURCE);
   removeInside(ROOT, path.join(SPEC_ROOT, '.build'));
-  fs.cpSync(SOURCE, SPEC_SOURCE, { recursive: true, filter: (from) => from !== path.join(SOURCE, 'generated') && !from.endsWith(SPEC_END) && !from.endsWith(SAMPLES_END) });
+  fs.cpSync(SOURCE, SPEC_SOURCE, { recursive: true, filter: (from) => from !== path.join(SOURCE, 'generated') && !from.endsWith(SPEC_END) && !from.endsWith(TEST_END) && !from.endsWith(SAMPLES_END) });
 }
 
 // One value for the whole copy: the name and the content of every file in it, and the config of the compile.

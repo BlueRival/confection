@@ -3,7 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import type { Plugin } from 'vite';
-import { SOURCE, SPEC_COMPILED, SPEC_END } from './spec-root.ts';
+import { SOURCE, SPEC_COMPILED, SPEC_END, SPEC_GENERATED } from './spec-root.ts';
 
 // The tag that a component file gives its component.
 const TAG = /@Component\(\{\s*tag:\s*'([a-z0-9-]+)'/;
@@ -23,6 +23,20 @@ export function stencilSource(): Plugin {
       if (importer === undefined || !importer.endsWith(SPEC_END) || !source.startsWith('.') || !source.endsWith('.tsx')) return null;
       const file = path.resolve(path.dirname(importer), source);
       return file.startsWith(SOURCE + path.sep) ? compiledOf(file) : null;
+    },
+  };
+}
+
+/** The Vite plugin that gives a module of the source the files that were generated for the spec files, in place of those of the last build. */
+export function generatedSource(): Plugin {
+  const generated = path.join(SOURCE, 'generated') + path.sep;
+  return {
+    name: 'generated-source',
+    enforce: 'pre',
+    async resolveId(source, importer) {
+      if (importer === undefined || !source.startsWith('.')) return null;
+      const file = path.resolve(path.dirname(importer), source);
+      return file.startsWith(generated) ? this.resolve(path.join(SPEC_GENERATED, file.slice(generated.length)), importer, { skipSelf: true }) : null;
     },
   };
 }

@@ -15,5 +15,5 @@
     "skipLibCheck": true
   },
   "include": ["src"],
-  "exclude": ["src/**/*.spec.ts", "src/**/*.samples.ts"]
+  "exclude": ["src/**/*.spec.ts", "src/**/*.test.ts", "src/**/*.samples.ts"]
 }
