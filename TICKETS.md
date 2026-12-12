@@ -76,7 +76,7 @@ each spec file.
 | --- | --- |
 | base | [tickets/base/base.md](tickets/base/base.md) |
 
-## Components and layouts (325)
+## Components and layouts (326)
 
 | Element | Ticket |
 | --- | --- |
@@ -273,6 +273,7 @@ each spec file.
 | inputs/date-input | [tickets/components/inputs/date-input.md](tickets/components/inputs/date-input.md) |
 | inputs/date-picker | [tickets/components/inputs/date-picker.md](tickets/components/inputs/date-picker.md) |
 | inputs/date-range-picker | [tickets/components/inputs/date-range-picker.md](tickets/components/inputs/date-range-picker.md) |
+| inputs/date-time-picker | [tickets/components/inputs/date-time-picker.md](tickets/components/inputs/date-time-picker.md) |
 | inputs/error-summary | [tickets/components/inputs/error-summary.md](tickets/components/inputs/error-summary.md) |
 | inputs/fieldset | [tickets/components/inputs/fieldset.md](tickets/components/inputs/fieldset.md) |
 | inputs/file-upload | [tickets/components/inputs/file-upload.md](tickets/components/inputs/file-upload.md) |

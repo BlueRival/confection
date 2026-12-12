@@ -140,6 +140,11 @@ describe('date-range-picker', () => {
     host.formResetCallback();
     await rendered();
     expect([host.start, host.end, start.value]).toEqual(['2026-10-20', '2026-10-25', '10/20/2026']);
+    const empty = await range();
+    await enter(empty.start, 'soon');
+    empty.host.formResetCallback();
+    await rendered();
+    expect(empty.start.value).toBe('');
   });
 
   it('tells the page of a change when a field is committed', async () => {

@@ -156,6 +156,20 @@ export class BxDatePicker extends BxFormControl {
     }
   }
 
+  // A reset also clears text that gave no value, which a change of the value alone would not.
+  override formResetCallback(): void {
+    super.formResetCallback();
+    this.textOf = undefined;
+    this._text = '';
+    this._touched = false;
+  }
+
+  /** What is wrong with the typed date, in words that state the fix. It is empty when nothing is wrong. It shows nothing and moves no focus. */
+  @Method()
+  async getProblem(): Promise<string> {
+    return this.problem;
+  }
+
   /** Opens the calendar and moves focus into it, unless the field is disabled or the calendar is open. */
   @Method()
   async show(): Promise<void> {

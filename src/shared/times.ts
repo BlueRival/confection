@@ -1,4 +1,4 @@
-// Reading and writing times of day for the time picker.
+// Reading and writing times of day, for every element that takes one.
 
 export interface TimeReading {
   value: string;

@@ -2889,6 +2889,10 @@ export namespace Components {
          */
         "fullWidth": boolean;
         /**
+          * What is wrong with the typed date, in words that state the fix. It is empty when nothing is wrong. It shows nothing and moves no focus.
+         */
+        "getProblem": () => Promise<string>;
+        /**
           * Hides the label visually. It stays available to screen readers.
           * @default false
          */
@@ -3102,6 +3106,110 @@ export namespace Components {
           * @default ''
          */
         "value": string;
+    }
+    /**
+     * A date picker and a time picker in one group, for one moment such as the start of a maintenance window. Both accept
+     * typing, and each has a popup to choose from. The control submits one value, such as `2026-10-30T09:30`, and only when
+     * both the date and the time are there and within the limits.
+     * @fires input - When the user types, or chooses a date or a time.
+     * @fires change - When the user commits a date or a time, by leaving its field or by choosing it.
+     */
+    interface BxDateTimePicker {
+        /**
+          * The label of the date field.
+          * @default 'Date'
+         */
+        "dateLabel": string;
+        /**
+          * Blocks the field.
+          * @default false
+         */
+        "disabled": boolean;
+        /**
+          * States the problem and the fix. Makes the field invalid.
+          * @default ''
+         */
+        "error": string;
+        /**
+          * Hides the label visually. It stays available to screen readers.
+          * @default false
+         */
+        "hideLabel": boolean;
+        /**
+          * Help text under the label.
+          * @default ''
+         */
+        "hint": string;
+        /**
+          * A function that says whether a date cannot be chosen.
+          * @default null
+         */
+        "isDateDisabled": DateDisabled | null;
+        /**
+          * The text of the label.
+          * @default ''
+         */
+        "label": string;
+        /**
+          * The latest date and time that can be chosen, such as 2026-12-18T17:00.
+          * @default ''
+         */
+        "max": string;
+        /**
+          * The earliest date and time that can be chosen, such as 2026-10-30T09:00.
+          * @default ''
+         */
+        "min": string;
+        /**
+          * The name the value is sent under with a form.
+          * @default ''
+         */
+        "name": string;
+        /**
+          * Adds "(optional)" to the label.
+          * @default false
+         */
+        "optional": boolean;
+        /**
+          * Marks the field as one that must be answered.
+          * @default false
+         */
+        "required": boolean;
+        /**
+          * The minutes between the times in the list: 15, 30, or 60.
+          * @default 30
+         */
+        "step": number;
+        /**
+          * The label of the time field.
+          * @default 'Time'
+         */
+        "timeLabel": string;
+        /**
+          * The time zone that decides which day is today, as an IANA name.
+          * @default ''
+         */
+        "timeZone": string;
+        /**
+          * The date treated as today, as year-month-day. The default is the current date.
+          * @default ''
+         */
+        "today": string;
+        /**
+          * The date and time, as 2026-10-30T09:30 with the time in 24 hours. Empty until both are chosen.
+          * @default ''
+         */
+        "value": string;
+        /**
+          * The short label of the time zone, shown in the time field, such as "UTC".
+          * @default ''
+         */
+        "zone": string;
+        /**
+          * The long name of the time zone, such as "Central European Time".
+          * @default ''
+         */
+        "zoneName": string;
     }
     /**
      * A delta indicator shows how a figure changed: a direction mark, the amount, and hidden text that says the direction
@@ -10274,6 +10382,10 @@ export namespace Components {
          */
         "filterErrorText": string;
         /**
+          * What is wrong with the typed time, in words that state the fix. It is empty when nothing is wrong. It shows nothing and moves no focus.
+         */
+        "getProblem": () => Promise<string>;
+        /**
           * Hides the label visually. It stays available to screen readers.
           * @default false
          */
@@ -12095,6 +12207,19 @@ declare global {
     var HTMLBxDateRangePickerElement: {
         prototype: HTMLBxDateRangePickerElement;
         new (): HTMLBxDateRangePickerElement;
+    };
+    /**
+     * A date picker and a time picker in one group, for one moment such as the start of a maintenance window. Both accept
+     * typing, and each has a popup to choose from. The control submits one value, such as `2026-10-30T09:30`, and only when
+     * both the date and the time are there and within the limits.
+     * @fires input - When the user types, or chooses a date or a time.
+     * @fires change - When the user commits a date or a time, by leaving its field or by choosing it.
+     */
+    interface HTMLBxDateTimePickerElement extends Components.BxDateTimePicker, HTMLStencilElement {
+    }
+    var HTMLBxDateTimePickerElement: {
+        prototype: HTMLBxDateTimePickerElement;
+        new (): HTMLBxDateTimePickerElement;
     };
     /**
      * A delta indicator shows how a figure changed: a direction mark, the amount, and hidden text that says the direction
@@ -14943,6 +15068,7 @@ declare global {
         "bx-date-input": HTMLBxDateInputElement;
         "bx-date-picker": HTMLBxDatePickerElement;
         "bx-date-range-picker": HTMLBxDateRangePickerElement;
+        "bx-date-time-picker": HTMLBxDateTimePickerElement;
         "bx-delta-indicator": HTMLBxDeltaIndicatorElement;
         "bx-detail-page": HTMLBxDetailPageElement;
         "bx-detail-panel": HTMLBxDetailPanelElement;
@@ -18104,6 +18230,114 @@ declare namespace LocalJSX {
           * @default ''
          */
         "value"?: string;
+    }
+    /**
+     * A date picker and a time picker in one group, for one moment such as the start of a maintenance window. Both accept
+     * typing, and each has a popup to choose from. The control submits one value, such as `2026-10-30T09:30`, and only when
+     * both the date and the time are there and within the limits.
+     * @fires input - When the user types, or chooses a date or a time.
+     * @fires change - When the user commits a date or a time, by leaving its field or by choosing it.
+     */
+    interface BxDateTimePicker {
+        /**
+          * The label of the date field.
+          * @default 'Date'
+         */
+        "dateLabel"?: string;
+        /**
+          * Blocks the field.
+          * @default false
+         */
+        "disabled"?: boolean;
+        /**
+          * States the problem and the fix. Makes the field invalid.
+          * @default ''
+         */
+        "error"?: string;
+        /**
+          * The `id` of a `<form>` element to associate this element with.
+         */
+        "form"?: string;
+        /**
+          * Hides the label visually. It stays available to screen readers.
+          * @default false
+         */
+        "hideLabel"?: boolean;
+        /**
+          * Help text under the label.
+          * @default ''
+         */
+        "hint"?: string;
+        /**
+          * A function that says whether a date cannot be chosen.
+          * @default null
+         */
+        "isDateDisabled"?: DateDisabled | null;
+        /**
+          * The text of the label.
+          * @default ''
+         */
+        "label"?: string;
+        /**
+          * The latest date and time that can be chosen, such as 2026-12-18T17:00.
+          * @default ''
+         */
+        "max"?: string;
+        /**
+          * The earliest date and time that can be chosen, such as 2026-10-30T09:00.
+          * @default ''
+         */
+        "min"?: string;
+        /**
+          * The name the value is sent under with a form.
+          * @default ''
+         */
+        "name"?: string;
+        /**
+          * Adds "(optional)" to the label.
+          * @default false
+         */
+        "optional"?: boolean;
+        /**
+          * Marks the field as one that must be answered.
+          * @default false
+         */
+        "required"?: boolean;
+        /**
+          * The minutes between the times in the list: 15, 30, or 60.
+          * @default 30
+         */
+        "step"?: number;
+        /**
+          * The label of the time field.
+          * @default 'Time'
+         */
+        "timeLabel"?: string;
+        /**
+          * The time zone that decides which day is today, as an IANA name.
+          * @default ''
+         */
+        "timeZone"?: string;
+        /**
+          * The date treated as today, as year-month-day. The default is the current date.
+          * @default ''
+         */
+        "today"?: string;
+        /**
+          * The date and time, as 2026-10-30T09:30 with the time in 24 hours. Empty until both are chosen.
+          * @default ''
+         */
+        "value"?: string;
+        /**
+          * The short label of the time zone, shown in the time field, such as "UTC".
+          * @default ''
+         */
+        "zone"?: string;
+        /**
+          * The long name of the time zone, such as "Central European Time".
+          * @default ''
+         */
+        "zoneName"?: string;
     }
     /**
      * A delta indicator shows how a figure changed: a direction mark, the amount, and hidden text that says the direction
@@ -26458,6 +26692,26 @@ declare namespace LocalJSX {
         "example": string;
         "open": boolean;
     }
+    interface BxDateTimePickerAttributes {
+        "label": string;
+        "hint": string;
+        "error": string;
+        "name": string;
+        "required": boolean;
+        "disabled": boolean;
+        "optional": boolean;
+        "hideLabel": boolean;
+        "value": string;
+        "min": string;
+        "max": string;
+        "dateLabel": string;
+        "timeLabel": string;
+        "step": number;
+        "zone": string;
+        "zoneName": string;
+        "today": string;
+        "timeZone": string;
+    }
     interface BxDeltaIndicatorAttributes {
         "direction": ChangeDirection;
         "sentiment": ChangeSentiment;
@@ -27948,6 +28202,7 @@ declare namespace LocalJSX {
         "bx-date-input": Omit<BxDateInput, keyof BxDateInputAttributes> & { [K in keyof BxDateInput & keyof BxDateInputAttributes]?: BxDateInput[K] } & { [K in keyof BxDateInput & keyof BxDateInputAttributes as `attr:${K}`]?: BxDateInputAttributes[K] } & { [K in keyof BxDateInput & keyof BxDateInputAttributes as `prop:${K}`]?: BxDateInput[K] };
         "bx-date-picker": Omit<BxDatePicker, keyof BxDatePickerAttributes> & { [K in keyof BxDatePicker & keyof BxDatePickerAttributes]?: BxDatePicker[K] } & { [K in keyof BxDatePicker & keyof BxDatePickerAttributes as `attr:${K}`]?: BxDatePickerAttributes[K] } & { [K in keyof BxDatePicker & keyof BxDatePickerAttributes as `prop:${K}`]?: BxDatePicker[K] };
         "bx-date-range-picker": Omit<BxDateRangePicker, keyof BxDateRangePickerAttributes> & { [K in keyof BxDateRangePicker & keyof BxDateRangePickerAttributes]?: BxDateRangePicker[K] } & { [K in keyof BxDateRangePicker & keyof BxDateRangePickerAttributes as `attr:${K}`]?: BxDateRangePickerAttributes[K] } & { [K in keyof BxDateRangePicker & keyof BxDateRangePickerAttributes as `prop:${K}`]?: BxDateRangePicker[K] };
+        "bx-date-time-picker": Omit<BxDateTimePicker, keyof BxDateTimePickerAttributes> & { [K in keyof BxDateTimePicker & keyof BxDateTimePickerAttributes]?: BxDateTimePicker[K] } & { [K in keyof BxDateTimePicker & keyof BxDateTimePickerAttributes as `attr:${K}`]?: BxDateTimePickerAttributes[K] } & { [K in keyof BxDateTimePicker & keyof BxDateTimePickerAttributes as `prop:${K}`]?: BxDateTimePicker[K] };
         "bx-delta-indicator": Omit<BxDeltaIndicator, keyof BxDeltaIndicatorAttributes> & { [K in keyof BxDeltaIndicator & keyof BxDeltaIndicatorAttributes]?: BxDeltaIndicator[K] } & { [K in keyof BxDeltaIndicator & keyof BxDeltaIndicatorAttributes as `attr:${K}`]?: BxDeltaIndicatorAttributes[K] } & { [K in keyof BxDeltaIndicator & keyof BxDeltaIndicatorAttributes as `prop:${K}`]?: BxDeltaIndicator[K] };
         "bx-detail-page": Omit<BxDetailPage, keyof BxDetailPageAttributes> & { [K in keyof BxDetailPage & keyof BxDetailPageAttributes]?: BxDetailPage[K] } & { [K in keyof BxDetailPage & keyof BxDetailPageAttributes as `attr:${K}`]?: BxDetailPageAttributes[K] } & { [K in keyof BxDetailPage & keyof BxDetailPageAttributes as `prop:${K}`]?: BxDetailPage[K] };
         "bx-detail-panel": Omit<BxDetailPanel, keyof BxDetailPanelAttributes> & { [K in keyof BxDetailPanel & keyof BxDetailPanelAttributes]?: BxDetailPanel[K] } & { [K in keyof BxDetailPanel & keyof BxDetailPanelAttributes as `attr:${K}`]?: BxDetailPanelAttributes[K] } & { [K in keyof BxDetailPanel & keyof BxDetailPanelAttributes as `prop:${K}`]?: BxDetailPanel[K] };
@@ -28551,6 +28806,14 @@ declare module "@stencil/core" {
              * @fires change - When the user commits a start or an end date, by leaving a field or by choosing dates in the calendar.
              */
             "bx-date-range-picker": LocalJSX.IntrinsicElements["bx-date-range-picker"] & JSXBase.HTMLAttributes<HTMLBxDateRangePickerElement>;
+            /**
+             * A date picker and a time picker in one group, for one moment such as the start of a maintenance window. Both accept
+             * typing, and each has a popup to choose from. The control submits one value, such as `2026-10-30T09:30`, and only when
+             * both the date and the time are there and within the limits.
+             * @fires input - When the user types, or chooses a date or a time.
+             * @fires change - When the user commits a date or a time, by leaving its field or by choosing it.
+             */
+            "bx-date-time-picker": LocalJSX.IntrinsicElements["bx-date-time-picker"] & JSXBase.HTMLAttributes<HTMLBxDateTimePickerElement>;
             /**
              * A delta indicator shows how a figure changed: a direction mark, the amount, and hidden text that says the direction
              * in words. The direction says where the figure went. The sentiment says whether that is good or bad.

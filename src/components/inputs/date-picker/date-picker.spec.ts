@@ -24,6 +24,19 @@ describe('date-picker', () => {
     expect(host.classList.contains('hydrated')).toBe(true);
   });
 
+  it('tells another element what is wrong before it shows it, and a form reset clears text that is not a date', async () => {
+    const { host, field } = await picker();
+    const problem = async (): Promise<string> => (host as unknown as { getProblem(): Promise<string> }).getProblem();
+    await enter(field, '13/45/2026');
+    expect(await problem()).toBe('Enter a real date in the format MM/DD/YYYY, for example 07/01/2026');
+    expect(textsOf(host, '.bx-inline-validation-message')).toEqual([]);
+    await send(field, new Event('change', { bubbles: true }));
+    expect(textsOf(host, '.bx-inline-validation-message')).toHaveLength(1);
+    (host as unknown as { formResetCallback(): void }).formResetCallback();
+    await rendered();
+    expect([field.value, await problem(), textsOf(host, '.bx-inline-validation-message')]).toEqual(['', '', []]);
+  });
+
   it('takes the typed date as the value, tells the page, and does not rewrite what was typed', async () => {
     const { host, field } = await picker();
     const inputs = heard(host, 'input');
