@@ -27,7 +27,7 @@ than 5 percent, in either direction, has a theory of its cause. A theory is an i
 | Batch C | C | batch check | 8 | 2026-12-12 21:58 | 2026-12-12 22:02 | 3.6 | -55% | The full run found a fault from item 7: character-count and password-strength failed when a server draws them. It was fixed and everything ran again. The packaging tests now run with every item. |
 | Batch D | 20 | keyboard-key | 4 | 2026-12-12 22:02 | 2026-12-12 22:03 | 1.9 | -53% | The key is a style on the native kbd element with no behavior, so there was little to build or test. |
 | Batch D | 18 | timeline | 6 | 2026-12-12 22:03 | 2026-12-12 22:07 | 4.0 | -34% | The child tag, the slots and the list markup follow process-list, so only the line and the two layouts were new. |
-| Batch D | 19 | hover-card | 9 | | | | | |
+| Batch D | 19 | hover-card | 9 | 2026-12-12 22:07 | 2026-12-12 22:16 | 8.6 | -4% | The place in the window came from the popover. A first try that shifted the card made the page scroll sideways at 320, which cost about 2 minutes. |
 | Batch D | 17 | masonry | 11 | | | | | |
 | Batch D | 16 | image-gallery | 6 | | | | | |
 | Batch D | 15 | carousel | 13 | | | | | |

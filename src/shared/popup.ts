@@ -19,6 +19,10 @@ export const opensAbove = (box: DOMRect, needed: number): boolean => {
   return inWindow(box) && needed > below && box.top > below;
 };
 
+/** The left edge of a surface that is as near as it can be to the wanted one while the surface stays in the window, with the given room kept at each side. */
+export const leftInWindow = (wanted: number, width: number, edge: number): number =>
+  Math.min(Math.max(wanted, edge), Math.max(edge, window.innerWidth - edge - width));
+
 export const placePopup = (popup: HTMLElement, anchor: Element, align: MenuAlign = 'start', gap = GAP): PopupPlacement => {
   const box = anchor.getBoundingClientRect();
   const width = popup.offsetWidth;
