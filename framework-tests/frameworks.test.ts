@@ -7,10 +7,12 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import { removeInside } from '../builder/pipeline/remove-tree.ts';
 import { loadPage } from './load-page.ts';
 import type { PageReport } from './load-page.ts';
-import { TARGETS, writePage } from './pages.ts';
+import { TARGETS, writeNarrowPage, writePage } from './pages.ts';
 import type { Target } from './pages.ts';
 import { readSamples } from './samples.ts';
 import { readSheet } from './sheet.ts';
+import { WIDTHS, loadNarrowPage, samplesWithFaults } from './widths.ts';
+import type { WidthReport } from './widths.ts';
 import { readShow } from './show.ts';
 import type { Sheet } from './sheet.ts';
 
@@ -27,6 +29,9 @@ const ALONE: Target = 'plain';
 // The dark theme changes colors only, so one page shows it: the plain page, with the system of the reader asking for dark.
 let dark: PageReport;
 
+// The contact sheet of the elements that have had a fault at some width of the window, at each of the widths.
+let widths: WidthReport;
+
 let sheet: Sheet;
 const reports = new Map<Target, PageReport>();
 const reportOf = (target: Target): PageReport => {
@@ -38,7 +43,9 @@ const reportOf = (target: Target): PageReport => {
 beforeAll(async () => {
   const source = path.join(ROOT, 'src');
   sheet = readSheet(DIST, await readSamples(source));
-  await Promise.all(TARGETS.map((target) => writePage(target, sheet, path.join(PAGES, target), { root: ROOT, angularPackages: ANGULAR_PACKAGES })));
+  const roots = { root: ROOT, angularPackages: ANGULAR_PACKAGES };
+  const narrow = path.join(PAGES, 'widths');
+  await Promise.all([...TARGETS.map((target) => writePage(target, sheet, path.join(PAGES, target), roots)), writeNarrowPage(samplesWithFaults(sheet.samples), narrow, roots)]);
   const show = readShow(process.env);
   const browser = await chromium.launch({ headless: !show.watched, slowMo: show.pause });
   try {
@@ -48,10 +55,12 @@ beforeAll(async () => {
     if (show.watched) {
       for (const target of TARGETS) reports.set(target, await load(target));
       dark = await load(ALONE, 'dark');
+      widths = await loadNarrowPage(browser, { page: narrow, dist: DIST });
     } else {
-      const [light, darkPage] = await Promise.all([Promise.all(TARGETS.map((target) => load(target))), load(ALONE, 'dark')]);
+      const [light, darkPage, narrowPage] = await Promise.all([Promise.all(TARGETS.map((target) => load(target))), load(ALONE, 'dark'), loadNarrowPage(browser, { page: narrow, dist: DIST })]);
       light.forEach((report, index) => reports.set(given(TARGETS[index]), report));
       dark = darkPage;
+      widths = narrowPage;
     }
   } finally {
     await browser.close();
@@ -119,6 +128,16 @@ it('keeps a sentence given to a component together when it has a link or a bold 
 
 it('has a space between two words on a line that look apart, so a screen reader does not read them as one', () => {
   expect(reportOf(ALONE).wordsReadAsOne).toEqual([]);
+});
+
+describe('the contact sheet of the elements that have had a fault at some width', () => {
+  it('has no error of any kind', () => {
+    expect(widths.errors).toEqual([]);
+  });
+
+  it.each(WIDTHS)('runs nothing off the window and lets no two boxes touch at %i pixels', (width) => {
+    expect(widths.faults[String(width)]).toEqual([]);
+  });
 });
 
 describe('the contact sheet in the dark theme', () => {

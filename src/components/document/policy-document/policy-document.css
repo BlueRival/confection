@@ -106,10 +106,12 @@
     color: var(--bx-color-text-brand);
   }
 
-  /* On a phone the number stands closer to the heading, so that a long word still fits on the sheet. */
+  /* On a phone the heading is smaller and its number stands closer, so that a long word still fits on the sheet. */
   @container (max-width: 400px) {
     .bx-policy-document__heading {
-      --_number: var(--bx-space-400);
+      --_number: var(--bx-space-300);
+      font-size: var(--bx-type-title-lg-font-size);
+      line-height: var(--bx-type-title-lg-line-height);
     }
   }
 
