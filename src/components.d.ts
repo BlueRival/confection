@@ -88,6 +88,7 @@ import { SummaryRow } from "./components/cards/summary-card/summary-card.types";
 import { TableCell, TableColumn } from "./components/data-display/table/table.types";
 import { TaskSection } from "./components/data-display/task-list/task-list.types";
 import { ThemeChoice } from "./shared/theme-toggle/theme-toggle.helpers";
+import { TransferItem } from "./components/inputs/transfer-list/transfer-list.types";
 import { TreeNode } from "./components/data-display/tree-view/tree-view.types";
 export { AddressErrors, AddressValues } from "./components/inputs/address-entry/address-entry.types";
 export { FooterLink, FooterSection } from "./components/navigation/app-footer/app-footer.types";
@@ -172,6 +173,7 @@ export { SummaryRow } from "./components/cards/summary-card/summary-card.types";
 export { TableCell, TableColumn } from "./components/data-display/table/table.types";
 export { TaskSection } from "./components/data-display/task-list/task-list.types";
 export { ThemeChoice } from "./shared/theme-toggle/theme-toggle.helpers";
+export { TransferItem } from "./components/inputs/transfer-list/transfer-list.types";
 export { TreeNode } from "./components/data-display/tree-view/tree-view.types";
 export namespace Components {
     /**
@@ -1864,7 +1866,7 @@ export namespace Components {
          */
         "selectAllLabel": string;
         /**
-          * The values of the checked options. The attribute is a comma-separated list.
+          * The chosen values. The attribute is a comma-separated list.
           * @default []
          */
         "value": string[];
@@ -10998,6 +11000,74 @@ export namespace Components {
         "text": string;
     }
     /**
+     * Two lists: what the user can choose from, and what is chosen. The user checks items in one list and moves them to
+     * the other with a button. Nothing has to be dragged. The control submits every chosen value under its one `name`.
+     * @fires input - When items move from one list to the other.
+     * @fires change - When items move from one list to the other.
+     */
+    interface BxTransferList {
+        /**
+          * The heading of the list to choose from.
+          * @default 'Available'
+         */
+        "availableLabel": string;
+        /**
+          * The heading of the list of chosen items.
+          * @default 'Chosen'
+         */
+        "chosenLabel": string;
+        /**
+          * Blocks the field.
+          * @default false
+         */
+        "disabled": boolean;
+        /**
+          * States the problem and the fix. Makes the field invalid.
+          * @default ''
+         */
+        "error": string;
+        /**
+          * Hides the label visually. It stays available to screen readers.
+          * @default false
+         */
+        "hideLabel": boolean;
+        /**
+          * Help text under the label.
+          * @default ''
+         */
+        "hint": string;
+        /**
+          * Every item, each with a value, a label, and optionally a disabled flag that keeps it in its list.
+          * @default []
+         */
+        "items": TransferItem[];
+        /**
+          * The text of the label.
+          * @default ''
+         */
+        "label": string;
+        /**
+          * The name the value is sent under with a form.
+          * @default ''
+         */
+        "name": string;
+        /**
+          * Adds "(optional)" to the label.
+          * @default false
+         */
+        "optional": boolean;
+        /**
+          * Marks the field as one that must be answered.
+          * @default false
+         */
+        "required": boolean;
+        /**
+          * The chosen values. The attribute is a comma-separated list.
+          * @default []
+         */
+        "value": string[];
+    }
+    /**
      * A nested list that expands and collapses to browse a hierarchy, such as the folders and projects of the service
      * organization. It follows the Tree View pattern of the WAI-ARIA Authoring Practices, with single selection.
      * `nodes` is an array of `{ id, label, detail, icon, children }`. `expanded` is the array of expanded node ids.
@@ -15492,6 +15562,18 @@ declare global {
         prototype: HTMLBxTooltipElement;
         new (): HTMLBxTooltipElement;
     };
+    /**
+     * Two lists: what the user can choose from, and what is chosen. The user checks items in one list and moves them to
+     * the other with a button. Nothing has to be dragged. The control submits every chosen value under its one `name`.
+     * @fires input - When items move from one list to the other.
+     * @fires change - When items move from one list to the other.
+     */
+    interface HTMLBxTransferListElement extends Components.BxTransferList, HTMLStencilElement {
+    }
+    var HTMLBxTransferListElement: {
+        prototype: HTMLBxTransferListElement;
+        new (): HTMLBxTransferListElement;
+    };
     interface HTMLBxTreeViewElementEventMap {
         "bx-select": { id: string; node: TreeNode };
         "bx-toggle": { id: string; expanded: boolean };
@@ -15851,6 +15933,7 @@ declare global {
         "bx-toast": HTMLBxToastElement;
         "bx-toast-region": HTMLBxToastRegionElement;
         "bx-tooltip": HTMLBxTooltipElement;
+        "bx-transfer-list": HTMLBxTransferListElement;
         "bx-tree-view": HTMLBxTreeViewElement;
         "bx-treemap": HTMLBxTreemapElement;
         "bx-unordered-list": HTMLBxUnorderedListElement;
@@ -17587,7 +17670,7 @@ declare namespace LocalJSX {
          */
         "selectAllLabel"?: string;
         /**
-          * The values of the checked options. The attribute is a comma-separated list.
+          * The chosen values. The attribute is a comma-separated list.
           * @default []
          */
         "value"?: string[];
@@ -26925,6 +27008,78 @@ declare namespace LocalJSX {
         "text"?: string;
     }
     /**
+     * Two lists: what the user can choose from, and what is chosen. The user checks items in one list and moves them to
+     * the other with a button. Nothing has to be dragged. The control submits every chosen value under its one `name`.
+     * @fires input - When items move from one list to the other.
+     * @fires change - When items move from one list to the other.
+     */
+    interface BxTransferList {
+        /**
+          * The heading of the list to choose from.
+          * @default 'Available'
+         */
+        "availableLabel"?: string;
+        /**
+          * The heading of the list of chosen items.
+          * @default 'Chosen'
+         */
+        "chosenLabel"?: string;
+        /**
+          * Blocks the field.
+          * @default false
+         */
+        "disabled"?: boolean;
+        /**
+          * States the problem and the fix. Makes the field invalid.
+          * @default ''
+         */
+        "error"?: string;
+        /**
+          * The `id` of a `<form>` element to associate this element with.
+         */
+        "form"?: string;
+        /**
+          * Hides the label visually. It stays available to screen readers.
+          * @default false
+         */
+        "hideLabel"?: boolean;
+        /**
+          * Help text under the label.
+          * @default ''
+         */
+        "hint"?: string;
+        /**
+          * Every item, each with a value, a label, and optionally a disabled flag that keeps it in its list.
+          * @default []
+         */
+        "items"?: TransferItem[];
+        /**
+          * The text of the label.
+          * @default ''
+         */
+        "label"?: string;
+        /**
+          * The name the value is sent under with a form.
+          * @default ''
+         */
+        "name"?: string;
+        /**
+          * Adds "(optional)" to the label.
+          * @default false
+         */
+        "optional"?: boolean;
+        /**
+          * Marks the field as one that must be answered.
+          * @default false
+         */
+        "required"?: boolean;
+        /**
+          * The chosen values. The attribute is a comma-separated list.
+          * @default []
+         */
+        "value"?: string[];
+    }
+    /**
      * A nested list that expands and collapses to browse a hierarchy, such as the folders and projects of the service
      * organization. It follows the Tree View pattern of the WAI-ARIA Authoring Practices, with single selection.
      * `nodes` is an array of `{ id, label, detail, icon, children }`. `expanded` is the array of expanded node ids.
@@ -29237,6 +29392,19 @@ declare namespace LocalJSX {
         "decorative": boolean;
         "open": boolean;
     }
+    interface BxTransferListAttributes {
+        "label": string;
+        "hint": string;
+        "error": string;
+        "name": string;
+        "required": boolean;
+        "disabled": boolean;
+        "optional": boolean;
+        "hideLabel": boolean;
+        "value": string;
+        "availableLabel": string;
+        "chosenLabel": string;
+    }
     interface BxTreeViewAttributes {
         "selected": string;
         "label": string;
@@ -29523,6 +29691,7 @@ declare namespace LocalJSX {
         "bx-toast": Omit<BxToast, keyof BxToastAttributes> & { [K in keyof BxToast & keyof BxToastAttributes]?: BxToast[K] } & { [K in keyof BxToast & keyof BxToastAttributes as `attr:${K}`]?: BxToastAttributes[K] } & { [K in keyof BxToast & keyof BxToastAttributes as `prop:${K}`]?: BxToast[K] };
         "bx-toast-region": BxToastRegion;
         "bx-tooltip": Omit<BxTooltip, keyof BxTooltipAttributes> & { [K in keyof BxTooltip & keyof BxTooltipAttributes]?: BxTooltip[K] } & { [K in keyof BxTooltip & keyof BxTooltipAttributes as `attr:${K}`]?: BxTooltipAttributes[K] } & { [K in keyof BxTooltip & keyof BxTooltipAttributes as `prop:${K}`]?: BxTooltip[K] };
+        "bx-transfer-list": Omit<BxTransferList, keyof BxTransferListAttributes> & { [K in keyof BxTransferList & keyof BxTransferListAttributes]?: BxTransferList[K] } & { [K in keyof BxTransferList & keyof BxTransferListAttributes as `attr:${K}`]?: BxTransferListAttributes[K] } & { [K in keyof BxTransferList & keyof BxTransferListAttributes as `prop:${K}`]?: BxTransferList[K] };
         "bx-tree-view": Omit<BxTreeView, keyof BxTreeViewAttributes> & { [K in keyof BxTreeView & keyof BxTreeViewAttributes]?: BxTreeView[K] } & { [K in keyof BxTreeView & keyof BxTreeViewAttributes as `attr:${K}`]?: BxTreeViewAttributes[K] } & { [K in keyof BxTreeView & keyof BxTreeViewAttributes as `prop:${K}`]?: BxTreeView[K] };
         "bx-treemap": Omit<BxTreemap, keyof BxTreemapAttributes> & { [K in keyof BxTreemap & keyof BxTreemapAttributes]?: BxTreemap[K] } & { [K in keyof BxTreemap & keyof BxTreemapAttributes as `attr:${K}`]?: BxTreemapAttributes[K] } & { [K in keyof BxTreemap & keyof BxTreemapAttributes as `prop:${K}`]?: BxTreemap[K] };
         "bx-unordered-list": Omit<BxUnorderedList, keyof BxUnorderedListAttributes> & { [K in keyof BxUnorderedList & keyof BxUnorderedListAttributes]?: BxUnorderedList[K] } & { [K in keyof BxUnorderedList & keyof BxUnorderedListAttributes as `attr:${K}`]?: BxUnorderedListAttributes[K] } & { [K in keyof BxUnorderedList & keyof BxUnorderedListAttributes as `prop:${K}`]?: BxUnorderedList[K] };
@@ -31178,6 +31347,13 @@ declare module "@stencil/core" {
              * Set `decorative` when the text repeats the trigger's accessible name.
              */
             "bx-tooltip": LocalJSX.IntrinsicElements["bx-tooltip"] & JSXBase.HTMLAttributes<HTMLBxTooltipElement>;
+            /**
+             * Two lists: what the user can choose from, and what is chosen. The user checks items in one list and moves them to
+             * the other with a button. Nothing has to be dragged. The control submits every chosen value under its one `name`.
+             * @fires input - When items move from one list to the other.
+             * @fires change - When items move from one list to the other.
+             */
+            "bx-transfer-list": LocalJSX.IntrinsicElements["bx-transfer-list"] & JSXBase.HTMLAttributes<HTMLBxTransferListElement>;
             /**
              * A nested list that expands and collapses to browse a hierarchy, such as the folders and projects of the service
              * organization. It follows the Tree View pattern of the WAI-ARIA Authoring Practices, with single selection.
