@@ -12,6 +12,7 @@ import { ChartRow } from "./shared/chart.helpers";
 import { ButtonVariant, CardVariant, ChangeDirection, ChangeSentiment, ConfirmationVariant, MenuAlign, MenuButtonVariant, NumberFormat, Size, SortOrder, ToastVariant } from "./shared/setting-types";
 import { LineAnnotation, LineSeries } from "./shared/line-chart/line-chart.types";
 import { ChartReference } from "./components/data-visualization/reference-line/reference-line.types";
+import { GroupPerson } from "./components/media/avatar-group/avatar-group.types";
 import { BarAnnotation } from "./shared/bar-chart/bar-chart.types";
 import { BottomNavigationItem } from "./components/navigation/bottom-navigation/bottom-navigation.types";
 import { BreadcrumbLevel } from "./components/navigation/breadcrumb/breadcrumb.types";
@@ -105,6 +106,7 @@ export { ChartRow } from "./shared/chart.helpers";
 export { ButtonVariant, CardVariant, ChangeDirection, ChangeSentiment, ConfirmationVariant, MenuAlign, MenuButtonVariant, NumberFormat, Size, SortOrder, ToastVariant } from "./shared/setting-types";
 export { LineAnnotation, LineSeries } from "./shared/line-chart/line-chart.types";
 export { ChartReference } from "./components/data-visualization/reference-line/reference-line.types";
+export { GroupPerson } from "./components/media/avatar-group/avatar-group.types";
 export { BarAnnotation } from "./shared/bar-chart/bar-chart.types";
 export { BottomNavigationItem } from "./components/navigation/bottom-navigation/bottom-navigation.types";
 export { BreadcrumbLevel } from "./components/navigation/breadcrumb/breadcrumb.types";
@@ -636,8 +638,8 @@ export namespace Components {
         "unit": string;
     }
     /**
-     * An avatar is a circle that stands for a person or an account. It shows the initials taken from `name`, or a person
-     * icon with `neutral`. A named avatar is an image with the name as its label. Set `decorative` when the name is
+     * An avatar is a circle that stands for a person or an account. It shows the photo at `src`, the initials taken from
+     * `name`, or a person icon with `neutral`. A photo that does not load gives way to the initials or the icon. A named avatar is an image with the name as its label. Set `decorative` when the name is
      * written beside the avatar, so assistive technology reads the name once.
      * The palette color is `color`. The circle gets `data-color`, and the palette stylesheet maps it to the colors.
      */
@@ -664,6 +666,37 @@ export namespace Components {
         "neutral": boolean;
         /**
           * The size of the circle: sm, md, or lg.
+          * @default 'md'
+         */
+        "size": Size;
+        /**
+          * The address of a photo of the person. It is shown in place of the initials and the icon.
+          * @default ''
+         */
+        "src": string;
+    }
+    /**
+     * An avatar group shows several people in one short row of overlapping circles, such as the members of a team. When
+     * there are more people than `max`, the last circle holds the number of people who are not shown.
+     */
+    interface BxAvatarGroup {
+        /**
+          * The accessible name of the group, such as "Members of the project".
+          * @default ''
+         */
+        "label": string;
+        /**
+          * The largest number of people to show.
+          * @default 4
+         */
+        "max": number;
+        /**
+          * The people, the most important first.
+          * @default []
+         */
+        "people": GroupPerson[];
+        /**
+          * The size of the circles: sm, md, or lg.
           * @default 'md'
          */
         "size": Size;
@@ -12562,8 +12595,8 @@ declare global {
         new (): HTMLBxAreaChartElement;
     };
     /**
-     * An avatar is a circle that stands for a person or an account. It shows the initials taken from `name`, or a person
-     * icon with `neutral`. A named avatar is an image with the name as its label. Set `decorative` when the name is
+     * An avatar is a circle that stands for a person or an account. It shows the photo at `src`, the initials taken from
+     * `name`, or a person icon with `neutral`. A photo that does not load gives way to the initials or the icon. A named avatar is an image with the name as its label. Set `decorative` when the name is
      * written beside the avatar, so assistive technology reads the name once.
      * The palette color is `color`. The circle gets `data-color`, and the palette stylesheet maps it to the colors.
      */
@@ -12572,6 +12605,16 @@ declare global {
     var HTMLBxAvatarElement: {
         prototype: HTMLBxAvatarElement;
         new (): HTMLBxAvatarElement;
+    };
+    /**
+     * An avatar group shows several people in one short row of overlapping circles, such as the members of a team. When
+     * there are more people than `max`, the last circle holds the number of people who are not shown.
+     */
+    interface HTMLBxAvatarGroupElement extends Components.BxAvatarGroup, HTMLStencilElement {
+    }
+    var HTMLBxAvatarGroupElement: {
+        prototype: HTMLBxAvatarGroupElement;
+        new (): HTMLBxAvatarGroupElement;
     };
     /**
      * A back link returns to the parent page. The text is "Back to" and the `parent` attribute, so the link names where
@@ -16565,6 +16608,7 @@ declare global {
         "bx-approval-stage": HTMLBxApprovalStageElement;
         "bx-area-chart": HTMLBxAreaChartElement;
         "bx-avatar": HTMLBxAvatarElement;
+        "bx-avatar-group": HTMLBxAvatarGroupElement;
         "bx-back-link": HTMLBxBackLinkElement;
         "bx-bar-chart": HTMLBxBarChartElement;
         "bx-block-quote": HTMLBxBlockQuoteElement;
@@ -17270,8 +17314,8 @@ declare namespace LocalJSX {
         "unit"?: string;
     }
     /**
-     * An avatar is a circle that stands for a person or an account. It shows the initials taken from `name`, or a person
-     * icon with `neutral`. A named avatar is an image with the name as its label. Set `decorative` when the name is
+     * An avatar is a circle that stands for a person or an account. It shows the photo at `src`, the initials taken from
+     * `name`, or a person icon with `neutral`. A photo that does not load gives way to the initials or the icon. A named avatar is an image with the name as its label. Set `decorative` when the name is
      * written beside the avatar, so assistive technology reads the name once.
      * The palette color is `color`. The circle gets `data-color`, and the palette stylesheet maps it to the colors.
      */
@@ -17298,6 +17342,37 @@ declare namespace LocalJSX {
         "neutral"?: boolean;
         /**
           * The size of the circle: sm, md, or lg.
+          * @default 'md'
+         */
+        "size"?: Size;
+        /**
+          * The address of a photo of the person. It is shown in place of the initials and the icon.
+          * @default ''
+         */
+        "src"?: string;
+    }
+    /**
+     * An avatar group shows several people in one short row of overlapping circles, such as the members of a team. When
+     * there are more people than `max`, the last circle holds the number of people who are not shown.
+     */
+    interface BxAvatarGroup {
+        /**
+          * The accessible name of the group, such as "Members of the project".
+          * @default ''
+         */
+        "label"?: string;
+        /**
+          * The largest number of people to show.
+          * @default 4
+         */
+        "max"?: number;
+        /**
+          * The people, the most important first.
+          * @default []
+         */
+        "people"?: GroupPerson[];
+        /**
+          * The size of the circles: sm, md, or lg.
           * @default 'md'
          */
         "size"?: Size;
@@ -28883,10 +28958,16 @@ declare namespace LocalJSX {
     }
     interface BxAvatarAttributes {
         "name": string;
+        "src": string;
         "size": Size;
         "color": string;
         "neutral": boolean;
         "decorative": boolean;
+    }
+    interface BxAvatarGroupAttributes {
+        "max": number;
+        "size": Size;
+        "label": string;
     }
     interface BxBackLinkAttributes {
         "parent": string;
@@ -31007,6 +31088,7 @@ declare namespace LocalJSX {
         "bx-approval-stage": Omit<BxApprovalStage, keyof BxApprovalStageAttributes> & { [K in keyof BxApprovalStage & keyof BxApprovalStageAttributes]?: BxApprovalStage[K] } & { [K in keyof BxApprovalStage & keyof BxApprovalStageAttributes as `attr:${K}`]?: BxApprovalStageAttributes[K] } & { [K in keyof BxApprovalStage & keyof BxApprovalStageAttributes as `prop:${K}`]?: BxApprovalStage[K] };
         "bx-area-chart": Omit<BxAreaChart, keyof BxAreaChartAttributes> & { [K in keyof BxAreaChart & keyof BxAreaChartAttributes]?: BxAreaChart[K] } & { [K in keyof BxAreaChart & keyof BxAreaChartAttributes as `attr:${K}`]?: BxAreaChartAttributes[K] } & { [K in keyof BxAreaChart & keyof BxAreaChartAttributes as `prop:${K}`]?: BxAreaChart[K] };
         "bx-avatar": Omit<BxAvatar, keyof BxAvatarAttributes> & { [K in keyof BxAvatar & keyof BxAvatarAttributes]?: BxAvatar[K] } & { [K in keyof BxAvatar & keyof BxAvatarAttributes as `attr:${K}`]?: BxAvatarAttributes[K] } & { [K in keyof BxAvatar & keyof BxAvatarAttributes as `prop:${K}`]?: BxAvatar[K] };
+        "bx-avatar-group": Omit<BxAvatarGroup, keyof BxAvatarGroupAttributes> & { [K in keyof BxAvatarGroup & keyof BxAvatarGroupAttributes]?: BxAvatarGroup[K] } & { [K in keyof BxAvatarGroup & keyof BxAvatarGroupAttributes as `attr:${K}`]?: BxAvatarGroupAttributes[K] } & { [K in keyof BxAvatarGroup & keyof BxAvatarGroupAttributes as `prop:${K}`]?: BxAvatarGroup[K] };
         "bx-back-link": Omit<BxBackLink, keyof BxBackLinkAttributes> & { [K in keyof BxBackLink & keyof BxBackLinkAttributes]?: BxBackLink[K] } & { [K in keyof BxBackLink & keyof BxBackLinkAttributes as `attr:${K}`]?: BxBackLinkAttributes[K] } & { [K in keyof BxBackLink & keyof BxBackLinkAttributes as `prop:${K}`]?: BxBackLink[K] };
         "bx-bar-chart": Omit<BxBarChart, keyof BxBarChartAttributes> & { [K in keyof BxBarChart & keyof BxBarChartAttributes]?: BxBarChart[K] } & { [K in keyof BxBarChart & keyof BxBarChartAttributes as `attr:${K}`]?: BxBarChartAttributes[K] } & { [K in keyof BxBarChart & keyof BxBarChartAttributes as `prop:${K}`]?: BxBarChart[K] };
         "bx-block-quote": Omit<BxBlockQuote, keyof BxBlockQuoteAttributes> & { [K in keyof BxBlockQuote & keyof BxBlockQuoteAttributes]?: BxBlockQuote[K] } & { [K in keyof BxBlockQuote & keyof BxBlockQuoteAttributes as `attr:${K}`]?: BxBlockQuoteAttributes[K] } & { [K in keyof BxBlockQuote & keyof BxBlockQuoteAttributes as `prop:${K}`]?: BxBlockQuote[K] };
@@ -31343,12 +31425,17 @@ declare module "@stencil/core" {
              */
             "bx-area-chart": LocalJSX.IntrinsicElements["bx-area-chart"] & JSXBase.HTMLAttributes<HTMLBxAreaChartElement>;
             /**
-             * An avatar is a circle that stands for a person or an account. It shows the initials taken from `name`, or a person
-             * icon with `neutral`. A named avatar is an image with the name as its label. Set `decorative` when the name is
+             * An avatar is a circle that stands for a person or an account. It shows the photo at `src`, the initials taken from
+             * `name`, or a person icon with `neutral`. A photo that does not load gives way to the initials or the icon. A named avatar is an image with the name as its label. Set `decorative` when the name is
              * written beside the avatar, so assistive technology reads the name once.
              * The palette color is `color`. The circle gets `data-color`, and the palette stylesheet maps it to the colors.
              */
             "bx-avatar": LocalJSX.IntrinsicElements["bx-avatar"] & JSXBase.HTMLAttributes<HTMLBxAvatarElement>;
+            /**
+             * An avatar group shows several people in one short row of overlapping circles, such as the members of a team. When
+             * there are more people than `max`, the last circle holds the number of people who are not shown.
+             */
+            "bx-avatar-group": LocalJSX.IntrinsicElements["bx-avatar-group"] & JSXBase.HTMLAttributes<HTMLBxAvatarGroupElement>;
             /**
              * A back link returns to the parent page. The text is "Back to" and the `parent` attribute, so the link names where
              * it goes.

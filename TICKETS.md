@@ -319,6 +319,7 @@ each spec file.
 | layout-primitives/scroll-wrapper | [tickets/components/layout-primitives/scroll-wrapper.md](tickets/components/layout-primitives/scroll-wrapper.md) |
 | layout-primitives/stack | [tickets/components/layout-primitives/stack.md](tickets/components/layout-primitives/stack.md) |
 | media/avatar | [tickets/components/media/avatar.md](tickets/components/media/avatar.md) |
+| media/avatar-group | [tickets/components/media/avatar-group.md](tickets/components/media/avatar-group.md) |
 | media/icon | [tickets/components/media/icon.md](tickets/components/media/icon.md) |
 | media/image | [tickets/components/media/image.md](tickets/components/media/image.md) |
 | media/image-gallery | [tickets/components/media/image-gallery.md](tickets/components/media/image-gallery.md) |

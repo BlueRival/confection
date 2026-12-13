@@ -58,7 +58,7 @@ Total estimate: 319 minutes.
 
 | Batch | id | name | est | start | end | actual | delta | theory |
 |---|---|---|---|---|---|---|---|---|
-| Feature | P1 | avatar: photo, and a group of avatars | 8 | | | | | |
+| Feature | P1 | avatar: photo, and a group of avatars | 8 | 2026-12-13 07:16 | 2026-12-13 07:19 | 3.4 | -57% | The existing avatar already had the style and the rules for a photo, so only the group was new work; most of the time went into reading files after a restart of the session and into two small corrections of the look |
 | Feature | P2 | menus: headings, shortcut text, checkbox and radio items | 10 | | | | | |
 | Feature | P3 | menus: submenus | 8 | | | | | |
 | Feature | P4 | tag: remove button and click | 6 | | | | | |
