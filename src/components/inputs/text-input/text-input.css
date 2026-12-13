@@ -58,15 +58,53 @@
 
   /* Fixed widths for answers of a known length, such as a ZIP code. */
   .bx-text-input--width-5 {
-    max-inline-size: calc(5ch + var(--bx-space-300));
+    max-inline-size: calc(5ch + var(--bx-space-300) + var(--_icon-room, 0px) + var(--_clear-room, 0px));
   }
 
   .bx-text-input--width-10 {
-    max-inline-size: calc(10ch + var(--bx-space-300));
+    max-inline-size: calc(10ch + var(--bx-space-300) + var(--_icon-room, 0px) + var(--_clear-room, 0px));
   }
 
   .bx-text-input--width-20 {
-    max-inline-size: calc(20ch + var(--bx-space-300));
+    max-inline-size: calc(20ch + var(--bx-space-300) + var(--_icon-room, 0px) + var(--_clear-room, 0px));
+  }
+
+  .bx-text-input__box {
+    position: relative;
+    display: flex;
+    flex: 1;
+    align-items: center;
+    min-inline-size: 0;
+  }
+
+  /* The room inside the box for the icon and for the clear button. A fixed width grows by it, so the answer still fits. */
+  .bx-text-input--has-icon {
+    --_icon-room: calc(var(--bx-type-body-md-font-size) * 1.25 + var(--bx-space-100));
+    padding-inline-start: calc(var(--bx-space-150) + var(--_icon-room));
+  }
+
+  .bx-text-input--clearable {
+    --_clear-room: var(--bx-size-control-sm);
+    padding-inline-end: calc(var(--bx-space-050) + var(--_clear-room));
+  }
+
+  .bx-text-input__icon {
+    position: absolute;
+    inset-inline-start: var(--bx-space-150);
+    inline-size: calc(var(--bx-type-body-md-font-size) * 1.25);
+    block-size: calc(var(--bx-type-body-md-font-size) * 1.25);
+    color: var(--bx-color-text-secondary);
+    pointer-events: none;
+  }
+
+  .bx-text-input:disabled ~ .bx-text-input__icon {
+    color: var(--bx-color-text-disabled);
+  }
+
+  /* It is pulled back over the end of the input, so it stays inside a box of a fixed width too. */
+  .bx-text-input__clear {
+    flex: none;
+    margin-inline: calc(var(--bx-size-control-sm) * -1 - var(--bx-space-050)) var(--bx-space-050);
   }
 
   .bx-text-input__wrapper {
