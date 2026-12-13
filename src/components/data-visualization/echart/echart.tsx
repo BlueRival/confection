@@ -12,6 +12,7 @@ import {
 import { LegacyGridContainLabel, LabelLayout } from 'echarts/features';
 import { SVGRenderer } from 'echarts/renderers';
 import { NUMERIC_CELL } from '../../../shared/chart.helpers';
+import { fontsOnTheirWay, inTime, withoutFonts } from './echart.fonts';
 import { isRecord, list, rec } from './echart.helpers';
 import { buildOption, legendRoom, withZoom } from './echart.option';
 import { buildTheme, paletteOf, readTokens } from './echart.theme';
@@ -79,6 +80,8 @@ export class CfEchart {
   private box: HTMLDivElement | null = null;
   // True when the option or the color start changed, or nothing was drawn yet: the next drawing of the element draws the chart.
   private redraw = true;
+  // The fonts of the chart. While they are `coming` nothing is drawn. When they are `late` the chart is drawn without them, and again when they come.
+  private fonts: 'there' | 'coming' | 'late' = 'there';
   // The data table at the last drawing of it, and the values it was built from.
   private tableDrawn: { table: EchartTable | null; heading: string; node: VNode | null } | null = null;
   private resizeObserver?: ResizeObserver;
@@ -142,21 +145,54 @@ export class CfEchart {
   // The theme changed. The chart is drawn again with the colors of the new theme and keeps its zoom range.
   private retheme(): void {
     if (!this.chart) return;
-    this.zoom = list(this.chart.getOption().dataZoom).map((z) => ({ start: rec(z).start, end: rec(z).end }));
+    this.keepZoom();
     this.draw();
+  }
+
+  // Keeps the zoom range that the reader has now, for the next drawing.
+  private keepZoom(): void {
+    this.zoom = list(this.chart?.getOption().dataZoom).map((z) => ({ start: rec(z).start, end: rec(z).end }));
+  }
+
+  // Draws the chart now, or as soon as its fonts are there. With nothing to draw, or no width to draw in, the chart is removed, and the next fit draws it.
+  private draw(): void {
+    if (!this.option || !this.box?.clientWidth) {
+      this.dispose();
+      return;
+    }
+    if (this.fonts === 'coming') return;
+    const fonts = this.fonts === 'late' ? null : fontsOnTheirWay(this.option, readTokens(this.host));
+    if (fonts) void this.drawWith(fonts, this.option);
+    else this.show();
+  }
+
+  // Draws the chart when the fonts that this option needs are there. An option that was set in the meantime may need others, so it is drawn anew.
+  private async drawWith(fonts: Promise<unknown>, option: OptionObject): Promise<void> {
+    this.fonts = 'coming';
+    if (!(await inTime(fonts))) {
+      this.fonts = 'late';
+      if (this.host.isConnected) this.show();
+      await fonts;
+      this.keepZoom();
+    }
+    this.fonts = 'there';
+    if (!this.host.isConnected) return;
+    if (this.option === option) this.show();
+    else this.draw();
   }
 
   // Makes the chart show the option, in the colors of the tokens now. The chart is made once and keeps its instance after that: a new option
   // is given to it in place, so the library animates from the old picture to the new one. `notMerge` replaces the whole option, so nothing
   // of the old one is left (a series, an axis, or a legend that the new option has not). The theme is sent only when it changed (a color start,
-  // the page theme). With nothing to draw, or no width to draw in, the chart is removed, and the next fit draws it.
-  private draw(): void {
+  // the page theme).
+  private show(): void {
     const box = this.box;
     if (!box || !this.option || !box.clientWidth) {
       this.dispose();
       return;
     }
-    const t = readTokens(this.host);
+    const tokens = readTokens(this.host);
+    const t = this.fonts === 'late' ? withoutFonts(tokens) : tokens;
     const palette = paletteOf(t, this.colorStart);
     const theme = buildTheme(t, palette);
     const key = JSON.stringify(theme);

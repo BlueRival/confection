@@ -80,11 +80,94 @@ describe('the drawing of an echart', () => {
   afterEach(() => {
     vi.restoreAllMocks();
     vi.unstubAllGlobals();
+    Reflect.deleteProperty(document, 'fonts');
     document.documentElement.removeAttribute('data-theme');
   });
 
   // The calls the engine got since the last look.
   const calls = (): string[] => engine.calls.splice(0);
+
+  // The fonts of the page as a mock. `loaded` says whether they are there, and `done` ends the loading that the chart asked for.
+  function mockFonts(loaded: boolean, status = 'loaded'): { asked: string[]; done: () => Promise<void> } {
+    const asked: string[] = [];
+    let finish = (): void => {};
+    const loading = new Promise<void>((resolve) => { finish = resolve; });
+    const load = (font: string, text: string): Promise<void> => { asked.push(`${font} ${text}`); return loading; };
+    Object.defineProperty(document, 'fonts', { configurable: true, value: { check: () => loaded, load, [Symbol.iterator]: () => [{ status }].values() } });
+    const style = getComputedStyle(document.documentElement);
+    vi.spyOn(window, 'getComputedStyle').mockReturnValue(Object({ fontSize: style.fontSize, getPropertyValue: (name: string) => (name === '--cf-font-family-text' ? 'Brand' : '') }));
+    return { asked, done: async () => { finish(); await new Promise((resolve) => { setTimeout(resolve); }); } };
+  }
+
+  // The engine keeps every text width it measured, so a chart drawn before its font is there would keep the widths of another font.
+  it('draws only when the fonts of its texts are there, and draws the option of that moment', async () => {
+    const fonts = mockFonts(false);
+    const host = await mountElement('cf-echart', { option: OPTION });
+    expect(calls()).toEqual([]);
+    expect(fonts.asked[0]).toMatch(/Brand.*J/);
+    Reflect.set(host, 'option', { ...OPTION, xAxis: { data: ['Late'] } });
+    await rendered();
+    await fonts.done();
+    expect(calls()).toEqual(['init', 'setOption']);
+    expect(engine.options[0]?.xAxis).toMatchObject({ data: ['Late'] });
+  });
+
+  it('draws at once when its fonts are there', async () => {
+    mockFonts(true);
+    await mountElement('cf-echart', { option: OPTION });
+    expect(calls()).toEqual(['init', 'setOption']);
+  });
+
+  it('waits for a font that WebKit calls failed and there while it loads', async () => {
+    const fonts = mockFonts(true, 'error');
+    await mountElement('cf-echart', { option: OPTION });
+    expect(calls()).toEqual([]);
+    await fonts.done();
+    expect(calls()).toEqual(['init', 'setOption']);
+  });
+
+  it('is not drawn when it left the page while its fonts loaded', async () => {
+    const fonts = mockFonts(false);
+    const host = await mountElement('cf-echart', { option: OPTION });
+    host.remove();
+    await fonts.done();
+    expect(calls()).toEqual([]);
+  });
+
+  // The fonts have not come after three seconds.
+  async function passTheLimit(limit: { mock: { calls: unknown[][] } }): Promise<void> {
+    const [end] = limit.mock.calls.find(([, time]) => time === 3000) ?? [];
+    (end as () => void)();
+    await vi.waitFor(() => expect(engine.calls).toContain('setOption'));
+  }
+  const familyOf = (theme: unknown): unknown => (theme as { textStyle?: { fontFamily?: string } } | undefined)?.textStyle?.fontFamily;
+
+  it('draws without its fonts when they do not come in three seconds, and again with them when they come', async () => {
+    const fonts = mockFonts(false);
+    const limit = vi.spyOn(globalThis, 'setTimeout');
+    await mountElement('cf-echart', { option: OPTION });
+    expect(calls()).toEqual([]);
+    await passTheLimit(limit);
+    expect(calls()).toEqual(['init', 'setOption']);
+    engine.zoom = [{ start: 10, end: 40 }];
+    await fonts.done();
+    expect(calls()).toEqual(['setTheme', 'setOption']);
+    // The engine keeps the widths of each font list for all charts, so the widths of the first drawing are not under the list of the second.
+    expect(familyOf(engine.themes.at(-2))).not.toBe('Brand');
+    expect(familyOf(engine.themes.at(-1))).toBe('Brand');
+    expect(engine.options.at(-1)?.dataZoom).toMatchObject([{ start: 10, end: 40 }]);
+  });
+
+  it('shows a new option at once while its fonts are late', async () => {
+    mockFonts(false);
+    const limit = vi.spyOn(globalThis, 'setTimeout');
+    const host = await mountElement('cf-echart', { option: OPTION });
+    await passTheLimit(limit);
+    calls();
+    Reflect.set(host, 'option', { ...OPTION, xAxis: { data: ['Late'] } });
+    await rendered();
+    expect(calls()).toEqual(['setOption']);
+  });
 
   it('waits for a width, draws once, then only resizes, and keeps one chart when the option changes', async () => {
     width = 0;
