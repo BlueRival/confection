@@ -6,7 +6,7 @@ import { Icon } from '../../../shared/icon/icon';
 import type { IconName } from '../../../shared/icon/icon-paths';
 import { marked } from '../../../shared/text-kinds';
 
-type Variant = 'info' | 'success' | 'warning' | 'error' | 'emergency';
+type Variant = CfAlertBanner['variant'];
 
 const ICONS: Record<Variant, IconName> = { info: 'info', success: 'success', warning: 'warning', error: 'error', emergency: 'emergency' };
 const LABELS: Record<Variant, string> = { info: 'Information', success: 'Success', warning: 'Warning', error: 'Error', emergency: 'Emergency' };
@@ -35,7 +35,7 @@ export class CfAlertBanner {
   @Element() host!: HTMLElement;
 
   /** The kind of message: info, success, warning, error, or emergency. */
-  @Prop({ reflect: true }) variant: Variant = 'info';
+  @Prop({ reflect: true }) variant: 'info' | 'success' | 'warning' | 'error' | 'emergency' = 'info';
   /** The title of the message. */
   @Prop() heading = '';
   /** Shows a button that dismisses the banner. */
