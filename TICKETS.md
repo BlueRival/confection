@@ -76,7 +76,7 @@ each spec file.
 | --- | --- |
 | base | [tickets/base/base.md](tickets/base/base.md) |
 
-## Components and layouts (339)
+## Components and layouts (340)
 
 | Element | Ticket |
 | --- | --- |
@@ -308,6 +308,7 @@ each spec file.
 | layout-primitives/cluster | [tickets/components/layout-primitives/cluster.md](tickets/components/layout-primitives/cluster.md) |
 | layout-primitives/container | [tickets/components/layout-primitives/container.md](tickets/components/layout-primitives/container.md) |
 | layout-primitives/grid | [tickets/components/layout-primitives/grid.md](tickets/components/layout-primitives/grid.md) |
+| layout-primitives/masonry | [tickets/components/layout-primitives/masonry.md](tickets/components/layout-primitives/masonry.md) |
 | layout-primitives/scroll-wrapper | [tickets/components/layout-primitives/scroll-wrapper.md](tickets/components/layout-primitives/scroll-wrapper.md) |
 | layout-primitives/stack | [tickets/components/layout-primitives/stack.md](tickets/components/layout-primitives/stack.md) |
 | media/avatar | [tickets/components/media/avatar.md](tickets/components/media/avatar.md) |

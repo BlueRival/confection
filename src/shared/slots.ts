@@ -48,6 +48,13 @@ export class SlotWatcher {
   }
 }
 
+/** Gives each child the slot name of its place, and leaves a child that has it alone, so that naming again changes nothing. */
+export const nameSlots = (children: readonly Element[], nameOf: (index: number) => string): void => {
+  children.forEach((child, index) => {
+    if (child.getAttribute('slot') !== nameOf(index)) child.setAttribute('slot', nameOf(index));
+  });
+};
+
 // A parent tag that draws the items its child tags describe, such as `bx-key-value-list` with its rows. The parent
 // creates one: `private readonly items = new ChildItems(() => this.host, 'bx-key-value-list-row', 'row');`, and calls
 // `connect()` in connectedCallback and `disconnect()` in disconnectedCallback. In render(), `this.items.elements` is the
@@ -91,9 +98,7 @@ export class ChildItems {
   // The child tags, in order. Each one is given the slot name of its place, which is the one change this makes to the page.
   get elements(): Element[] {
     const list = [...this.hostOf().children].filter((child) => child.localName === this.tag);
-    list.forEach((child, index) => {
-      if (child.getAttribute('slot') !== this.slotName(index)) child.setAttribute('slot', this.slotName(index));
-    });
+    nameSlots(list, (index) => this.slotName(index));
     return list;
   }
 }
