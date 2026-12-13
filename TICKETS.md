@@ -76,7 +76,7 @@ each spec file.
 | --- | --- |
 | base | [tickets/base/base.md](tickets/base/base.md) |
 
-## Components and layouts (341)
+## Components and layouts (342)
 
 | Element | Ticket |
 | --- | --- |
@@ -305,6 +305,7 @@ each spec file.
 | inputs/time-picker | [tickets/components/inputs/time-picker.md](tickets/components/inputs/time-picker.md) |
 | inputs/time-range-picker | [tickets/components/inputs/time-range-picker.md](tickets/components/inputs/time-range-picker.md) |
 | inputs/transfer-list | [tickets/components/inputs/transfer-list.md](tickets/components/inputs/transfer-list.md) |
+| layout-primitives/carousel | [tickets/components/layout-primitives/carousel.md](tickets/components/layout-primitives/carousel.md) |
 | layout-primitives/cluster | [tickets/components/layout-primitives/cluster.md](tickets/components/layout-primitives/cluster.md) |
 | layout-primitives/container | [tickets/components/layout-primitives/container.md](tickets/components/layout-primitives/container.md) |
 | layout-primitives/grid | [tickets/components/layout-primitives/grid.md](tickets/components/layout-primitives/grid.md) |
