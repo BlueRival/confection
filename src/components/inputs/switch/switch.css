@@ -1,7 +1,9 @@
 /* Implements components/switch/spec.md, spec version 0.1.0. */
 @layer bx.elements {
   /* Markup order: input, label, hint, state text, track, thumb, icon. The input is invisible and covers the whole
-     row, so the row is the click target. The track, thumb, and icon are drawn in the last column. */
+     row, so the row is the click target. The track, thumb, and icon are drawn in the last column.
+     The row is as wide as its content, so the track stays beside its label. A container that stacks switches, such as
+     a settings section, sets --_switch-size to 100%, so the tracks line up at the end of the rows. */
   .bx-switch {
     position: relative;
     display: grid;
@@ -9,8 +11,9 @@
     column-gap: var(--bx-space-200);
     align-items: center;
     min-block-size: var(--bx-size-target-min);
+    inline-size: var(--_switch-size, fit-content);
     min-inline-size: 0;
-    max-inline-size: 60ch;
+    max-inline-size: var(--_switch-size, min(60ch, 100%));
     padding-block: var(--bx-space-050);
   }
 

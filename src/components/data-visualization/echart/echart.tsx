@@ -131,9 +131,12 @@ export class BxEchart {
   private fit(): void {
     const box = this.box;
     if (!box || !box.clientWidth) return;
-    if (!this.chart) this.draw();
-    else if (this.legendTop !== legendRoom(this.baseOption(), readTokens(this.host), box.clientWidth)) this.retheme();
-    else this.chart.resize();
+    if (!this.chart) {
+      this.draw();
+      return;
+    }
+    this.chart.resize();
+    if (this.legendTop !== legendRoom(this.baseOption(), readTokens(this.host), box.clientWidth)) this.retheme();
   }
 
   // The theme changed. The chart is drawn again with the colors of the new theme and keeps its zoom range.

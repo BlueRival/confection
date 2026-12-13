@@ -85,6 +85,7 @@
     border-collapse: collapse;
     table-layout: fixed;
     inline-size: calc(var(--bx-size-control-md) * 7);
+    max-inline-size: 100%;
   }
 
   .bx-calendar__weekday {
@@ -119,6 +120,7 @@
     align-items: center;
     justify-content: center;
     inline-size: calc(var(--bx-size-control-md) - var(--bx-space-050));
+    max-inline-size: 100%;
     block-size: 100%;
     margin-inline: auto;
     border: var(--bx-border-width-thick) solid transparent;

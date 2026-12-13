@@ -16,6 +16,7 @@
     display: none;
     flex-direction: column;
     inline-size: max-content;
+    text-align: start;
     min-inline-size: min(32ch, var(--_max-inline, 100%));
     max-inline-size: min(var(--_max-inline, 100%), 40ch);
     max-block-size: var(--_max-block, 24em);

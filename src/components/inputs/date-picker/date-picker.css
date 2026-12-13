@@ -74,7 +74,8 @@
     inset-block-start: calc(100% + var(--bx-space-050));
     inset-inline-start: 0;
     inline-size: max-content;
-    min-inline-size: calc(var(--bx-size-control-md) * 7 + var(--bx-space-400) + var(--bx-border-width-thin) * 2);
+    text-align: start;
+    min-inline-size: min(var(--bx-size-control-md) * 7 + var(--bx-space-400) + var(--bx-border-width-thin) * 2, 100vw - 2 * var(--bx-space-400));
     max-inline-size: 100%;
     padding: var(--bx-space-200);
     border: var(--bx-border-width-thin) solid var(--bx-color-border-default);

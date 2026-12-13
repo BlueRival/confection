@@ -66,6 +66,10 @@
     border-block-start: var(--bx-border-width-thin) solid var(--bx-color-border-subtle);
   }
 
+  .bx-settings-screen__group ::slotted(bx-switch) {
+    --_switch-size: 100%;
+  }
+
   .bx-settings-screen__group ::slotted(bx-switch:first-child),
   .bx-settings-screen__group ::slotted(bx-settings-row:first-child) {
     border-block-start: 0;

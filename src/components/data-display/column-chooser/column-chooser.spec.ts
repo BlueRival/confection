@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { mount } from '../../../../spec-support/mount.ts';
 import './column-chooser.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
+import { placeBoxes } from '../../../../spec-support/layout.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { allInside, click, heard, inside, leave, point, press, textsOf } from '../../../../spec-support/user.ts';
 import { samples } from './column-chooser.samples.ts';
@@ -90,6 +91,25 @@ describe('column-chooser', () => {
     const { host, trigger } = await chooser({ iconOnly: true, label: 'Choose columns', columns: undefined });
     expect([trigger.getAttribute('aria-label'), textsOf(host, '[part="trigger"]')]).toEqual(['Choose columns', ['']]);
     expect(textsOf(host, '[role="status"]')).toEqual(['0 of 0 columns shown']);
+  });
+});
+
+describe('the side a column chooser opens on', () => {
+  // A window 320 pixels wide and a panel of 250. The box of the button is what changes.
+  it.each([
+    { where: 'at the end edge, when the panel fits to its left', align: 'end', left: 200, end: true },
+    { where: 'at the start edge, when an end edge would cut the panel off', align: 'end', left: 16, end: false },
+    { where: 'at the start edge, when the panel fits to its right', align: 'start', left: 16, end: false },
+    { where: 'at the end edge, when a start edge would cut the panel off', align: 'start', left: 200, end: true },
+  ])('opens $where', async ({ align, left, end }) => {
+    const { restore } = placeBoxes({ '.bx-column-chooser__panel': [0, 0, 250, 300], '.bx-button': [left, 100, 100, 32] }, 320);
+    try {
+      const { host, trigger } = await chooser({ align });
+      await click(trigger);
+      expect(host.shadowRoot?.querySelector('.bx-column-chooser--end') !== null).toBe(end);
+    } finally {
+      restore();
+    }
   });
 });
 

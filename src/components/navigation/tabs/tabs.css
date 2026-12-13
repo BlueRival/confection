@@ -171,6 +171,11 @@
     padding-block: var(--bx-space-300);
   }
 
+  /* Bordered panels of a record stack with the same space as on a page without tabs. */
+  .bx-tabs__panel ::slotted(bx-detail-panel:not(:first-child)) {
+    margin-block-start: var(--bx-space-300);
+  }
+
   /* Contained: the tab bar sits on a card header and the selected tab joins the card body below it. */
   .bx-tabs--contained .bx-tabs__header {
     padding: var(--bx-space-100) var(--bx-space-100) 0;
