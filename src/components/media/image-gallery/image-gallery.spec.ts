@@ -96,6 +96,15 @@ describe('image-gallery', () => {
     expect([host.current, large(), changes, closes, textsOf(host, '[role="status"]')]).toEqual([0, undefined, [{ current: 0 }], [], ['']]);
   });
 
+  it('sends no event when the page itself closes the picture', async () => {
+    const { host, dialog } = await gallery({ current: 1 });
+    const changes = heard(host, 'bx-picture-change');
+    host.current = 0;
+    await rendered();
+    await rendered();
+    expect([dialog.open, changes]).toEqual([false, []]);
+  });
+
   it('shows captions in the list only when asked', async () => {
     expect(textsOf((await gallery()).host, 'li [part="caption"]')).toEqual([]);
     expect(textsOf((await gallery({ captions: true })).host, 'li [part="caption"]')).toEqual(['The harbor.', 'The market.']);

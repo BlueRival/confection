@@ -95,6 +95,19 @@ describe('bx-carousel', () => {
     expect(position(host)).toBe('1 to 3 of 4');
   });
 
+  it('waits for items that arrive after it, and needs no buttons for only one', async () => {
+    places['.bx-carousel__row'] = [0, 0, 90, 100];
+    const host = await withItems(0, {});
+    const seen = [position(host)];
+    for (const item of ['Item 1', 'Item 2']) {
+      host.insertAdjacentHTML('beforeend', `<p>${item}</p>`);
+      await rendered();
+      await resized();
+      seen.push(position(host));
+    }
+    expect(seen).toEqual([undefined, undefined, '1 of 2']);
+  });
+
   it('follows a swipe: the text, the buttons and one event for each change', async () => {
     const host = await withItems(8);
     const changes = heard(host, 'bx-items-change');
@@ -126,6 +139,15 @@ describe('bx-carousel', () => {
     expect(scrolls).toHaveBeenLastCalledWith({ left: 500 });
     await scrolledTo(host, 500);
     await scrolledTo(host, 110);
+    await click(inside(host, '[part=next-button]'));
+    expect(scrolls).toHaveBeenLastCalledWith({ left: 440 });
+  });
+
+  it('counts from where the reader stopped the scroll of a press', async () => {
+    const host = await withItems(8);
+    await click(inside(host, '[part=next-button]'));
+    await scrolledTo(host, 110);
+    inside(host, '[part=row]').dispatchEvent(new Event('scrollend'));
     await click(inside(host, '[part=next-button]'));
     expect(scrolls).toHaveBeenLastCalledWith({ left: 440 });
   });

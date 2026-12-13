@@ -152,6 +152,24 @@ describe('placing a hover card', () => {
       document.documentElement.style.direction = '';
     }
   });
+
+  it('moves back into a window that has become narrower, for as long as it is open', async () => {
+    const layout = placeBoxes({ '.bx-hover-card': [100, 100, 60, 20], '.bx-hover-card__card': CARD });
+    try {
+      const { host } = await card({ open: true });
+      const moved = (): string => inside(host, '[part=card]').style.getPropertyValue('--_left');
+      layout.places['.bx-hover-card'] = [1200, 100, 60, 20];
+      window.dispatchEvent(new Event('resize'));
+      expect(moved()).toBe('-236px');
+      await host.hide();
+      await rendered();
+      layout.places['.bx-hover-card'] = [100, 100, 60, 20];
+      window.dispatchEvent(new Event('resize'));
+      expect(moved()).toBe('-236px');
+    } finally {
+      layout.restore();
+    }
+  });
 });
 
 checkContract(import.meta.dirname, samples, { classes: ['bx-hover-card--above'], settings: ['delay'] });
