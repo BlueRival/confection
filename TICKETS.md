@@ -76,7 +76,7 @@ each spec file.
 | --- | --- |
 | base | [tickets/base/base.md](tickets/base/base.md) |
 
-## Components and layouts (344)
+## Components and layouts (345)
 
 | Element | Ticket |
 | --- | --- |
@@ -166,6 +166,7 @@ each spec file.
 | data-visualization/diverging-bar-chart | [tickets/components/data-visualization/diverging-bar-chart.md](tickets/components/data-visualization/diverging-bar-chart.md) |
 | data-visualization/donut-chart | [tickets/components/data-visualization/donut-chart.md](tickets/components/data-visualization/donut-chart.md) |
 | data-visualization/echart | [tickets/components/data-visualization/echart.md](tickets/components/data-visualization/echart.md) |
+| data-visualization/funnel-chart | [tickets/components/data-visualization/funnel-chart.md](tickets/components/data-visualization/funnel-chart.md) |
 | data-visualization/gantt-chart | [tickets/components/data-visualization/gantt-chart.md](tickets/components/data-visualization/gantt-chart.md) |
 | data-visualization/gauge | [tickets/components/data-visualization/gauge.md](tickets/components/data-visualization/gauge.md) |
 | data-visualization/grouped-bar-chart | [tickets/components/data-visualization/grouped-bar-chart.md](tickets/components/data-visualization/grouped-bar-chart.md) |

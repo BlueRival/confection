@@ -39,6 +39,7 @@ import { MenuItem } from "./shared/split-button/split-button.types";
 import { ExportFormat } from "./components/actions/export-button/export-button.types";
 import { FilterDetail } from "./components/inputs/filter-bar/filter-bar.types";
 import { AppliedFilter } from "./components/inputs/filtering-and-search/filtering-and-search.types";
+import { FunnelPointFocus } from "./components/data-visualization/funnel-chart/funnel-chart.types";
 import { GanttPhase, GanttPointFocus, GanttTask } from "./components/data-visualization/gantt-chart/gantt-chart.types";
 import { GaugeBand } from "./components/data-visualization/gauge/gauge.types";
 import { SearchSuggestion } from "./components/navigation/global-search/global-search.types";
@@ -128,6 +129,7 @@ export { MenuItem } from "./shared/split-button/split-button.types";
 export { ExportFormat } from "./components/actions/export-button/export-button.types";
 export { FilterDetail } from "./components/inputs/filter-bar/filter-bar.types";
 export { AppliedFilter } from "./components/inputs/filtering-and-search/filtering-and-search.types";
+export { FunnelPointFocus } from "./components/data-visualization/funnel-chart/funnel-chart.types";
 export { GanttPhase, GanttPointFocus, GanttTask } from "./components/data-visualization/gantt-chart/gantt-chart.types";
 export { GaugeBand } from "./components/data-visualization/gauge/gauge.types";
 export { SearchSuggestion } from "./components/navigation/global-search/global-search.types";
@@ -4648,6 +4650,73 @@ export namespace Components {
           * @default ''
          */
         "time": string;
+    }
+    /**
+     * A chart that shows how many remain at each stage of a process, as centered bars whose widths follow the values. `data` is
+     * [{ label, value }], first stage first. Each stage also shows its share of the first stage. A stage without a value has no bar and
+     * reads "No data".
+     * @fires bx-point-focus - When a stage becomes the active reading, by pointer or keyboard. detail: { index, label, value }.
+     */
+    interface BxFunnelChart {
+        /**
+          * The name of the column of stages in the table of the data.
+          * @default 'Stage'
+         */
+        "categoryLabel": string;
+        /**
+          * The categorical color of the bars, from 1 to 8.
+          * @default 1
+         */
+        "color": number;
+        /**
+          * The data to draw, as a list of rows.
+          * @default []
+         */
+        "data": ChartRow[];
+        /**
+          * How a value is written: as a number, a percent, or an amount of money.
+          * @default 'number'
+         */
+        "format": NumberFormat;
+        /**
+          * Leaves out the table of the data under the chart.
+          * @default false
+         */
+        "hideTable": boolean;
+        /**
+          * The accessible name of the item, read by a screen reader.
+          * @default ''
+         */
+        "label": string;
+        /**
+          * The height of the chart: sm, md, or lg.
+          * @default 'md'
+         */
+        "size": Size;
+        /**
+          * Sets the flag of this component. `skeleton(true)` is this component alone, with the parts it draws itself. `skeleton(true, { cascade: true })` is also every component placed inside it. `skeleton(false, { cascade: true })` says this component and what is placed inside it are loaded, whatever is above. `skeleton(false)` removes the flag of this component, and it follows what is above again.
+         */
+        "skeleton": (on: boolean, options?: { cascade?: boolean; }) => Promise<void>;
+        /**
+          * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
+          * @default false
+         */
+        "skeletonActive": boolean;
+        /**
+          * One sentence that says what the content shows.
+          * @default ''
+         */
+        "summary": string;
+        /**
+          * The unit written after a value.
+          * @default ''
+         */
+        "unit": string;
+        /**
+          * The name of the column of values in the table of the data.
+          * @default 'Value'
+         */
+        "valueLabel": string;
     }
     /**
      * A chart that shows tasks as horizontal bars on a date axis, grouped by phase, with today marked. `tasks` is
@@ -11811,6 +11880,10 @@ export interface BxFilteringAndSearchCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLBxFilteringAndSearchElement;
 }
+export interface BxFunnelChartCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLBxFunnelChartElement;
+}
 export interface BxGanttChartCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLBxGanttChartElement;
@@ -13729,6 +13802,29 @@ declare global {
     var HTMLBxFreshnessTimestampElement: {
         prototype: HTMLBxFreshnessTimestampElement;
         new (): HTMLBxFreshnessTimestampElement;
+    };
+    interface HTMLBxFunnelChartElementEventMap {
+        "bx-point-focus": FunnelPointFocus;
+    }
+    /**
+     * A chart that shows how many remain at each stage of a process, as centered bars whose widths follow the values. `data` is
+     * [{ label, value }], first stage first. Each stage also shows its share of the first stage. A stage without a value has no bar and
+     * reads "No data".
+     * @fires bx-point-focus - When a stage becomes the active reading, by pointer or keyboard. detail: { index, label, value }.
+     */
+    interface HTMLBxFunnelChartElement extends Components.BxFunnelChart, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLBxFunnelChartElementEventMap>(type: K, listener: (this: HTMLBxFunnelChartElement, ev: BxFunnelChartCustomEvent<HTMLBxFunnelChartElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLBxFunnelChartElementEventMap>(type: K, listener: (this: HTMLBxFunnelChartElement, ev: BxFunnelChartCustomEvent<HTMLBxFunnelChartElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLBxFunnelChartElement: {
+        prototype: HTMLBxFunnelChartElement;
+        new (): HTMLBxFunnelChartElement;
     };
     interface HTMLBxGanttChartElementEventMap {
         "bx-point-focus": GanttPointFocus;
@@ -16275,6 +16371,7 @@ declare global {
         "bx-form-step": HTMLBxFormStepElement;
         "bx-freshness-banner": HTMLBxFreshnessBannerElement;
         "bx-freshness-timestamp": HTMLBxFreshnessTimestampElement;
+        "bx-funnel-chart": HTMLBxFunnelChartElement;
         "bx-gantt-chart": HTMLBxGanttChartElement;
         "bx-gauge": HTMLBxGaugeElement;
         "bx-global-search": HTMLBxGlobalSearchElement;
@@ -20985,6 +21082,73 @@ declare namespace LocalJSX {
           * @default ''
          */
         "time"?: string;
+    }
+    /**
+     * A chart that shows how many remain at each stage of a process, as centered bars whose widths follow the values. `data` is
+     * [{ label, value }], first stage first. Each stage also shows its share of the first stage. A stage without a value has no bar and
+     * reads "No data".
+     * @fires bx-point-focus - When a stage becomes the active reading, by pointer or keyboard. detail: { index, label, value }.
+     */
+    interface BxFunnelChart {
+        /**
+          * The name of the column of stages in the table of the data.
+          * @default 'Stage'
+         */
+        "categoryLabel"?: string;
+        /**
+          * The categorical color of the bars, from 1 to 8.
+          * @default 1
+         */
+        "color"?: number;
+        /**
+          * The data to draw, as a list of rows.
+          * @default []
+         */
+        "data"?: ChartRow[];
+        /**
+          * How a value is written: as a number, a percent, or an amount of money.
+          * @default 'number'
+         */
+        "format"?: NumberFormat;
+        /**
+          * Leaves out the table of the data under the chart.
+          * @default false
+         */
+        "hideTable"?: boolean;
+        /**
+          * The accessible name of the item, read by a screen reader.
+          * @default ''
+         */
+        "label"?: string;
+        /**
+          * When a stage becomes the active reading, by pointer or keyboard. detail: { index, label, value }.
+         */
+        "onBx-point-focus"?: (event: BxFunnelChartCustomEvent<FunnelPointFocus>) => void;
+        /**
+          * The height of the chart: sm, md, or lg.
+          * @default 'md'
+         */
+        "size"?: Size;
+        /**
+          * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
+          * @default false
+         */
+        "skeletonActive"?: boolean;
+        /**
+          * One sentence that says what the content shows.
+          * @default ''
+         */
+        "summary"?: string;
+        /**
+          * The unit written after a value.
+          * @default ''
+         */
+        "unit"?: string;
+        /**
+          * The name of the column of values in the table of the data.
+          * @default 'Value'
+         */
+        "valueLabel"?: string;
     }
     /**
      * A chart that shows tasks as horizontal bars on a date axis, grouped by phase, with today marked. `tasks` is
@@ -28996,6 +29160,18 @@ declare namespace LocalJSX {
         "state": 'fresh' | 'stale' | 'failed';
         "note": string;
     }
+    interface BxFunnelChartAttributes {
+        "skeletonActive": boolean;
+        "label": string;
+        "summary": string;
+        "format": NumberFormat;
+        "unit": string;
+        "size": Size;
+        "hideTable": boolean;
+        "color": number;
+        "categoryLabel": string;
+        "valueLabel": string;
+    }
     interface BxGanttChartAttributes {
         "skeletonActive": boolean;
         "label": string;
@@ -30405,6 +30581,7 @@ declare namespace LocalJSX {
         "bx-form-step": Omit<BxFormStep, keyof BxFormStepAttributes> & { [K in keyof BxFormStep & keyof BxFormStepAttributes]?: BxFormStep[K] } & { [K in keyof BxFormStep & keyof BxFormStepAttributes as `attr:${K}`]?: BxFormStepAttributes[K] } & { [K in keyof BxFormStep & keyof BxFormStepAttributes as `prop:${K}`]?: BxFormStep[K] };
         "bx-freshness-banner": Omit<BxFreshnessBanner, keyof BxFreshnessBannerAttributes> & { [K in keyof BxFreshnessBanner & keyof BxFreshnessBannerAttributes]?: BxFreshnessBanner[K] } & { [K in keyof BxFreshnessBanner & keyof BxFreshnessBannerAttributes as `attr:${K}`]?: BxFreshnessBannerAttributes[K] } & { [K in keyof BxFreshnessBanner & keyof BxFreshnessBannerAttributes as `prop:${K}`]?: BxFreshnessBanner[K] };
         "bx-freshness-timestamp": Omit<BxFreshnessTimestamp, keyof BxFreshnessTimestampAttributes> & { [K in keyof BxFreshnessTimestamp & keyof BxFreshnessTimestampAttributes]?: BxFreshnessTimestamp[K] } & { [K in keyof BxFreshnessTimestamp & keyof BxFreshnessTimestampAttributes as `attr:${K}`]?: BxFreshnessTimestampAttributes[K] } & { [K in keyof BxFreshnessTimestamp & keyof BxFreshnessTimestampAttributes as `prop:${K}`]?: BxFreshnessTimestamp[K] };
+        "bx-funnel-chart": Omit<BxFunnelChart, keyof BxFunnelChartAttributes> & { [K in keyof BxFunnelChart & keyof BxFunnelChartAttributes]?: BxFunnelChart[K] } & { [K in keyof BxFunnelChart & keyof BxFunnelChartAttributes as `attr:${K}`]?: BxFunnelChartAttributes[K] } & { [K in keyof BxFunnelChart & keyof BxFunnelChartAttributes as `prop:${K}`]?: BxFunnelChart[K] };
         "bx-gantt-chart": Omit<BxGanttChart, keyof BxGanttChartAttributes> & { [K in keyof BxGanttChart & keyof BxGanttChartAttributes]?: BxGanttChart[K] } & { [K in keyof BxGanttChart & keyof BxGanttChartAttributes as `attr:${K}`]?: BxGanttChartAttributes[K] } & { [K in keyof BxGanttChart & keyof BxGanttChartAttributes as `prop:${K}`]?: BxGanttChart[K] };
         "bx-gauge": Omit<BxGauge, keyof BxGaugeAttributes> & { [K in keyof BxGauge & keyof BxGaugeAttributes]?: BxGauge[K] } & { [K in keyof BxGauge & keyof BxGaugeAttributes as `attr:${K}`]?: BxGaugeAttributes[K] } & { [K in keyof BxGauge & keyof BxGaugeAttributes as `prop:${K}`]?: BxGauge[K] };
         "bx-global-search": Omit<BxGlobalSearch, keyof BxGlobalSearchAttributes> & { [K in keyof BxGlobalSearch & keyof BxGlobalSearchAttributes]?: BxGlobalSearch[K] } & { [K in keyof BxGlobalSearch & keyof BxGlobalSearchAttributes as `attr:${K}`]?: BxGlobalSearchAttributes[K] } & { [K in keyof BxGlobalSearch & keyof BxGlobalSearchAttributes as `prop:${K}`]?: BxGlobalSearch[K] };
@@ -31275,6 +31452,13 @@ declare module "@stencil/core" {
              * of the data. The note is drawn for `stale` and `failed` only.
              */
             "bx-freshness-timestamp": LocalJSX.IntrinsicElements["bx-freshness-timestamp"] & JSXBase.HTMLAttributes<HTMLBxFreshnessTimestampElement>;
+            /**
+             * A chart that shows how many remain at each stage of a process, as centered bars whose widths follow the values. `data` is
+             * [{ label, value }], first stage first. Each stage also shows its share of the first stage. A stage without a value has no bar and
+             * reads "No data".
+             * @fires bx-point-focus - When a stage becomes the active reading, by pointer or keyboard. detail: { index, label, value }.
+             */
+            "bx-funnel-chart": LocalJSX.IntrinsicElements["bx-funnel-chart"] & JSXBase.HTMLAttributes<HTMLBxFunnelChartElement>;
             /**
              * A chart that shows tasks as horizontal bars on a date axis, grouped by phase, with today marked. `tasks` is
              * [{ id, label, phase, start, end, progress, dependsOn, milestone }], with dates as `YYYY-MM-DD`; a milestone has only a
