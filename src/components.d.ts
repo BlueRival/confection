@@ -4298,6 +4298,33 @@ export namespace Components {
         "searchPlaceholder": string;
     }
     /**
+     * A raised button for the one main action of a page. It stays in the bottom corner of the window while the page scrolls, and it takes its own room at the
+     * end of the page, so it never hides the last lines. Place it last in the page. It needs a `label`: the accessible name, and the text of the tooltip.
+     * With `href` it is a link that looks the same.
+     * @fires click - Native click.
+     */
+    interface BxFloatingActionButton {
+        /**
+          * Shows the label next to the icon.
+          * @default false
+         */
+        "extended": boolean;
+        /**
+          * Makes the button a link to this address.
+         */
+        "href"?: string;
+        /**
+          * The name of the icon to show.
+          * @default 'plus'
+         */
+        "icon": IconName;
+        /**
+          * The accessible name of the button. It is also the text of the tooltip, or the text next to the icon when `extended` is set.
+          * @default ''
+         */
+        "label": string;
+    }
+    /**
      * Footnotes list the notes that the reference marks in the running text point to. Each note is a `bx-footnote-item`
      * between the tags, with an `id` that the reference mark points to and a `reference` that is the `id` of its
      * reference mark. The heading is an attribute. The notes are numbered in the order they appear.
@@ -12990,6 +13017,18 @@ declare global {
         new (): HTMLBxFilteringAndSearchElement;
     };
     /**
+     * A raised button for the one main action of a page. It stays in the bottom corner of the window while the page scrolls, and it takes its own room at the
+     * end of the page, so it never hides the last lines. Place it last in the page. It needs a `label`: the accessible name, and the text of the tooltip.
+     * With `href` it is a link that looks the same.
+     * @fires click - Native click.
+     */
+    interface HTMLBxFloatingActionButtonElement extends Components.BxFloatingActionButton, HTMLStencilElement {
+    }
+    var HTMLBxFloatingActionButtonElement: {
+        prototype: HTMLBxFloatingActionButtonElement;
+        new (): HTMLBxFloatingActionButtonElement;
+    };
+    /**
      * Footnotes list the notes that the reference marks in the running text point to. Each note is a `bx-footnote-item`
      * between the tags, with an `id` that the reference mark points to and a `reference` that is the `id` of its
      * reference mark. The heading is an attribute. The notes are numbered in the order they appear.
@@ -15456,6 +15495,7 @@ declare global {
         "bx-file-upload": HTMLBxFileUploadElement;
         "bx-filter-bar": HTMLBxFilterBarElement;
         "bx-filtering-and-search": HTMLBxFilteringAndSearchElement;
+        "bx-floating-action-button": HTMLBxFloatingActionButtonElement;
         "bx-footnote": HTMLBxFootnoteElement;
         "bx-footnote-item": HTMLBxFootnoteItemElement;
         "bx-footnote-ref": HTMLBxFootnoteRefElement;
@@ -19824,6 +19864,33 @@ declare namespace LocalJSX {
           * @default ''
          */
         "searchPlaceholder"?: string;
+    }
+    /**
+     * A raised button for the one main action of a page. It stays in the bottom corner of the window while the page scrolls, and it takes its own room at the
+     * end of the page, so it never hides the last lines. Place it last in the page. It needs a `label`: the accessible name, and the text of the tooltip.
+     * With `href` it is a link that looks the same.
+     * @fires click - Native click.
+     */
+    interface BxFloatingActionButton {
+        /**
+          * Shows the label next to the icon.
+          * @default false
+         */
+        "extended"?: boolean;
+        /**
+          * Makes the button a link to this address.
+         */
+        "href"?: string;
+        /**
+          * The name of the icon to show.
+          * @default 'plus'
+         */
+        "icon"?: IconName;
+        /**
+          * The accessible name of the button. It is also the text of the tooltip, or the text next to the icon when `extended` is set.
+          * @default ''
+         */
+        "label"?: string;
     }
     /**
      * Footnotes list the notes that the reference marks in the running text point to. Each note is a `bx-footnote-item`
@@ -27528,6 +27595,12 @@ declare namespace LocalJSX {
         "doneLabel": string;
         "open": boolean;
     }
+    interface BxFloatingActionButtonAttributes {
+        "icon": IconName;
+        "label": string;
+        "extended": boolean;
+        "href": string;
+    }
     interface BxFootnoteAttributes {
         "heading": string;
         "headingLevel": number;
@@ -28890,6 +28963,7 @@ declare namespace LocalJSX {
         "bx-file-upload": Omit<BxFileUpload, keyof BxFileUploadAttributes> & { [K in keyof BxFileUpload & keyof BxFileUploadAttributes]?: BxFileUpload[K] } & { [K in keyof BxFileUpload & keyof BxFileUploadAttributes as `attr:${K}`]?: BxFileUploadAttributes[K] } & { [K in keyof BxFileUpload & keyof BxFileUploadAttributes as `prop:${K}`]?: BxFileUpload[K] };
         "bx-filter-bar": Omit<BxFilterBar, keyof BxFilterBarAttributes> & { [K in keyof BxFilterBar & keyof BxFilterBarAttributes]?: BxFilterBar[K] } & { [K in keyof BxFilterBar & keyof BxFilterBarAttributes as `attr:${K}`]?: BxFilterBarAttributes[K] } & { [K in keyof BxFilterBar & keyof BxFilterBarAttributes as `prop:${K}`]?: BxFilterBar[K] };
         "bx-filtering-and-search": Omit<BxFilteringAndSearch, keyof BxFilteringAndSearchAttributes> & { [K in keyof BxFilteringAndSearch & keyof BxFilteringAndSearchAttributes]?: BxFilteringAndSearch[K] } & { [K in keyof BxFilteringAndSearch & keyof BxFilteringAndSearchAttributes as `attr:${K}`]?: BxFilteringAndSearchAttributes[K] } & { [K in keyof BxFilteringAndSearch & keyof BxFilteringAndSearchAttributes as `prop:${K}`]?: BxFilteringAndSearch[K] };
+        "bx-floating-action-button": Omit<BxFloatingActionButton, keyof BxFloatingActionButtonAttributes> & { [K in keyof BxFloatingActionButton & keyof BxFloatingActionButtonAttributes]?: BxFloatingActionButton[K] } & { [K in keyof BxFloatingActionButton & keyof BxFloatingActionButtonAttributes as `attr:${K}`]?: BxFloatingActionButtonAttributes[K] } & { [K in keyof BxFloatingActionButton & keyof BxFloatingActionButtonAttributes as `prop:${K}`]?: BxFloatingActionButton[K] };
         "bx-footnote": Omit<BxFootnote, keyof BxFootnoteAttributes> & { [K in keyof BxFootnote & keyof BxFootnoteAttributes]?: BxFootnote[K] } & { [K in keyof BxFootnote & keyof BxFootnoteAttributes as `attr:${K}`]?: BxFootnoteAttributes[K] } & { [K in keyof BxFootnote & keyof BxFootnoteAttributes as `prop:${K}`]?: BxFootnote[K] };
         "bx-footnote-item": Omit<BxFootnoteItem, keyof BxFootnoteItemAttributes> & { [K in keyof BxFootnoteItem & keyof BxFootnoteItemAttributes]?: BxFootnoteItem[K] } & { [K in keyof BxFootnoteItem & keyof BxFootnoteItemAttributes as `attr:${K}`]?: BxFootnoteItemAttributes[K] } & { [K in keyof BxFootnoteItem & keyof BxFootnoteItemAttributes as `prop:${K}`]?: BxFootnoteItem[K] };
         "bx-footnote-ref": Omit<BxFootnoteRef, keyof BxFootnoteRefAttributes> & { [K in keyof BxFootnoteRef & keyof BxFootnoteRefAttributes]?: BxFootnoteRef[K] } & { [K in keyof BxFootnoteRef & keyof BxFootnoteRefAttributes as `attr:${K}`]?: BxFootnoteRefAttributes[K] } & { [K in keyof BxFootnoteRef & keyof BxFootnoteRefAttributes as `prop:${K}`]?: BxFootnoteRef[K] };
@@ -29686,6 +29760,13 @@ declare module "@stencil/core" {
              * @fires bx-clear-all - When the user chooses Clear all.
              */
             "bx-filtering-and-search": LocalJSX.IntrinsicElements["bx-filtering-and-search"] & JSXBase.HTMLAttributes<HTMLBxFilteringAndSearchElement>;
+            /**
+             * A raised button for the one main action of a page. It stays in the bottom corner of the window while the page scrolls, and it takes its own room at the
+             * end of the page, so it never hides the last lines. Place it last in the page. It needs a `label`: the accessible name, and the text of the tooltip.
+             * With `href` it is a link that looks the same.
+             * @fires click - Native click.
+             */
+            "bx-floating-action-button": LocalJSX.IntrinsicElements["bx-floating-action-button"] & JSXBase.HTMLAttributes<HTMLBxFloatingActionButtonElement>;
             /**
              * Footnotes list the notes that the reference marks in the running text point to. Each note is a `bx-footnote-item`
              * between the tags, with an `id` that the reference mark points to and a `reference` that is the `id` of its
