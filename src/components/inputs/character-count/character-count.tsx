@@ -32,7 +32,7 @@ export class BxCharacterCount {
   @State() fieldLimit: number | null = null;
   @State() announcement = '';
 
-  private readonly field = new FollowedField(this.host, (typed) => this.measure(typed));
+  private readonly field = new FollowedField(() => this.host, (typed) => this.measure(typed));
   private timer = 0;
 
   connectedCallback(): void {

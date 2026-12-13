@@ -49,7 +49,7 @@ export class BxPasswordStrength {
   @State() met: readonly boolean[] = [];
   @State() announcement = '';
 
-  private readonly field = new FollowedField(this.host, (typed) => this.check(typed));
+  private readonly field = new FollowedField(() => this.host, (typed) => this.check(typed));
   private timer = 0;
 
   connectedCallback(): void {

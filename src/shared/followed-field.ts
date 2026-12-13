@@ -6,8 +6,9 @@ export class FollowedField {
   element: Element | null = null;
   private readonly heard = (): void => this.onChange(true);
 
-  // `onChange` is told whether the user typed, or the field was only found.
-  constructor(private readonly host: HTMLElement, private readonly onChange: (typed: boolean) => void) {}
+  // `host` is a function because the host does not exist yet when a server draws the element. `onChange` is told whether
+  // the user typed, or the field was only found.
+  constructor(private readonly host: () => HTMLElement, private readonly onChange: (typed: boolean) => void) {}
 
   get value(): string {
     const value: unknown = this.element ? Reflect.get(this.element, 'value') : undefined;
@@ -32,11 +33,12 @@ export class FollowedField {
   }
 
   private find(id?: string): Element | null {
+    const host = this.host();
     if (id) {
       // The root of an element that is on a page is the document or a shadow root.
-      return this.host.isConnected ? (this.host.getRootNode() as Document | ShadowRoot).getElementById(id) : null;
+      return host.isConnected ? (host.getRootNode() as Document | ShadowRoot).getElementById(id) : null;
     }
-    for (const el of this.host.shadowRoot?.querySelector('slot')?.assignedElements({ flatten: true }) ?? []) {
+    for (const el of host.shadowRoot?.querySelector('slot')?.assignedElements({ flatten: true }) ?? []) {
       if (el.matches(`${FIELDS}, [name]`)) return el;
       const inner = el.querySelector(FIELDS);
       if (inner) return inner;
