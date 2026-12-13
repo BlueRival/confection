@@ -1,0 +1,55 @@
+@layer bx.elements {
+  /* The two ends of the diverging palette show direction and not good or bad. The body differs too: hollow for a rise, filled for a fall. */
+  .bx-candlestick-chart__candle--rise { color: var(--bx-color-dataviz-diverging-red-blue-8); }
+  .bx-candlestick-chart__candle--fall { color: var(--bx-color-dataviz-diverging-red-blue-2); }
+  .bx-candlestick-chart__candle--unchanged { color: var(--bx-color-status-neutral-solid); }
+
+  .bx-candlestick-chart__line,
+  .bx-candlestick-chart__body {
+    stroke: currentColor;
+    stroke-width: var(--bx-border-width-thick);
+  }
+
+  .bx-candlestick-chart__body { fill: currentColor; }
+  .bx-candlestick-chart__candle--rise .bx-candlestick-chart__body { fill: var(--bx-color-background-surface); }
+
+  .bx-candlestick-chart__key--rise {
+    border: var(--bx-border-width-thick) solid currentColor;
+    background: none;
+    color: var(--bx-color-dataviz-diverging-red-blue-8);
+  }
+
+  .bx-candlestick-chart__key--fall { color: var(--bx-color-dataviz-diverging-red-blue-2); }
+
+  .bx-candlestick-chart__key--unchanged {
+    block-size: var(--bx-border-width-heavy);
+    color: var(--bx-color-status-neutral-solid);
+  }
+
+  .bx-candlestick-chart__key { box-sizing: border-box; }
+
+  .bx-candlestick-chart__tip {
+    display: grid;
+    grid-template-columns: auto auto;
+    gap: var(--bx-space-025) var(--bx-space-200);
+    margin: var(--bx-space-050) 0 0;
+    padding-block-start: var(--bx-space-100);
+    border-block-start: var(--bx-border-width-thin) solid var(--bx-color-border-strong);
+    font-family: var(--bx-type-label-sm-font-family);
+    font-size: var(--bx-type-label-sm-font-size);
+    line-height: var(--bx-type-label-sm-line-height);
+  }
+
+  .bx-candlestick-chart__tip-value {
+    margin: 0;
+    font-weight: var(--bx-font-weight-semibold);
+    font-variant-numeric: tabular-nums;
+    text-align: end;
+  }
+
+  @media (forced-colors: active) {
+    .bx-candlestick-chart__candle { color: CanvasText; }
+    .bx-candlestick-chart__candle--rise .bx-candlestick-chart__body { fill: Canvas; }
+    .bx-candlestick-chart__key { color: CanvasText; }
+  }
+}
