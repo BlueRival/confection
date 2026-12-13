@@ -8,8 +8,8 @@
   .bx-edge-label__plate {
     fill: var(--bx-color-background-canvas);
     stroke: none;
-    rx: var(--bx-radius-sm);
-    ry: var(--bx-radius-sm);
+    rx: var(--bx-radius-detail);
+    ry: var(--bx-radius-detail);
   }
 
   .bx-edge-label--on-surface .bx-edge-label__plate {

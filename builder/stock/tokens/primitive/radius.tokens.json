@@ -40,6 +40,22 @@
       },
       "$description": "Very large surfaces that suit a rounder corner."
     },
+    "2xl": {
+      "$type": "dimension",
+      "$value": {
+        "value": 16,
+        "unit": "px"
+      },
+      "$description": "Controls and surfaces of a brand with round corners."
+    },
+    "3xl": {
+      "$type": "dimension",
+      "$value": {
+        "value": 24,
+        "unit": "px"
+      },
+      "$description": "Controls with fully rounded ends, and the surfaces that go with them."
+    },
     "pill": {
       "$type": "dimension",
       "$value": {

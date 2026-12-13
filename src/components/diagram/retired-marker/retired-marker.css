@@ -14,16 +14,16 @@
 
   .bx-retired-marker__overlay {
     stroke: none;
-    rx: var(--bx-radius-md);
-    ry: var(--bx-radius-md);
+    rx: min(var(--bx-radius-container), var(--bx-radius-lg));
+    ry: min(var(--bx-radius-container), var(--bx-radius-lg));
   }
 
   .bx-retired-marker__plate {
     fill: var(--bx-color-background-surface-sunken);
     stroke: var(--bx-color-border-strong);
     stroke-width: var(--bx-border-width-thin);
-    rx: var(--bx-radius-sm);
-    ry: var(--bx-radius-sm);
+    rx: var(--bx-radius-detail);
+    ry: var(--bx-radius-detail);
   }
 
   .bx-retired-marker__icon {

@@ -10,8 +10,8 @@
     stroke: var(--bx-color-border-strong);
     stroke-width: var(--bx-border-width-thin);
     stroke-dasharray: 6 4;
-    rx: var(--bx-radius-lg);
-    ry: var(--bx-radius-lg);
+    rx: min(var(--bx-radius-container), var(--bx-radius-lg));
+    ry: min(var(--bx-radius-container), var(--bx-radius-lg));
   }
 
   .bx-boundary--brand .bx-boundary__frame {

@@ -140,7 +140,8 @@
     block-size: 100%;
     fill: var(--bx-color-control-selected);
     stroke: var(--bx-color-control-selected);
-    stroke-width: 0.8;
+    stroke-width: var(--bx-border-width-thick);
+    vector-effect: non-scaling-stroke;
     pointer-events: none;
   }
 

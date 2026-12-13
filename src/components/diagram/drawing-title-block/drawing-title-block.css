@@ -6,7 +6,9 @@
     display: flex;
     flex-direction: column;
     min-width: 0;
+    overflow: clip;
     border: var(--bx-border-width-thin) solid var(--bx-color-border-default);
+    border-radius: var(--bx-radius-container);
     background: var(--bx-color-background-surface-subtle);
   }
 

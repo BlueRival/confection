@@ -10,7 +10,7 @@ import { buildRamps, rampsFile } from './color-ramps.tokens.ts';
 import { makePalette } from './palette.ts';
 import { buildSemanticColor } from './color.tokens.ts';
 import { shadowFile, elevationDarkFile } from './shadow.tokens.ts';
-import { shapeFile } from './shape.tokens.ts';
+import { borderFile, shapeFile } from './shape.tokens.ts';
 import { fontFile, typeFile, untestedReport, weightReport } from './fonts.ts';
 import { checkContrast, describeFailure } from './contrast.ts';
 import { buildData } from './data.ts';
@@ -53,21 +53,16 @@ type Semantic = ReturnType<typeof buildSemanticColor>;
 
 const DIR = TOKENS_FOLDER;
 const STATIC_FILES = [
-  'primitive/border', 'primitive/breakpoints-grid', 'primitive/color-chart', 'primitive/motion', 'primitive/opacity',
+  'primitive/breakpoints-grid', 'primitive/color-chart', 'primitive/motion', 'primitive/opacity',
   'primitive/radius', 'primitive/size', 'primitive/space', 'primitive/z', 'semantic/elevation.light', 'semantic/focus',
 ];
-
-// The heavy border is the width of the brand band and of accent edges. A brand without a band has the accent edges only, so its description leaves the band out.
-function registryText(cfg: NormalizedConfig, name: string, registry: Registry): string {
-  const text = registry.text(`tokens/${name}.tokens.json`);
-  return name === 'primitive/border' && cfg.band.stops.length === 0 ? text.replace('The brand band, and accent edges', 'Accent edges') : text;
-}
 
 function assembleFiles(cfg: NormalizedConfig, parts: Parts, from: { readonly semantic: Semantic; readonly registry: Registry }): Map<string, string> {
   const { semantic, registry } = from;
   const files = new Map<string, string>();
   const put = (name: string, text: string) => files.set(`${DIR}/${name}.tokens.json`, text);
-  for (const name of STATIC_FILES) put(name, registryText(cfg, name, registry));
+  for (const name of STATIC_FILES) put(name, registry.text(`tokens/${name}.tokens.json`));
+  put('primitive/border', toJson(borderFile(cfg, registry)));
   put('primitive/color-ramps', toJson(parts.rampsObj));
   put('primitive/color-brand', toJson(parts.brandObj));
   put('primitive/font', fontFile(cfg, registry));
