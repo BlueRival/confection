@@ -76,7 +76,7 @@ each spec file.
 | --- | --- |
 | base | [tickets/base/base.md](tickets/base/base.md) |
 
-## Components and layouts (346)
+## Components and layouts (347)
 
 | Element | Ticket |
 | --- | --- |
@@ -184,6 +184,7 @@ each spec file.
 | data-visualization/proportion-bar | [tickets/components/data-visualization/proportion-bar.md](tickets/components/data-visualization/proportion-bar.md) |
 | data-visualization/pyramid-chart | [tickets/components/data-visualization/pyramid-chart.md](tickets/components/data-visualization/pyramid-chart.md) |
 | data-visualization/radar-chart | [tickets/components/data-visualization/radar-chart.md](tickets/components/data-visualization/radar-chart.md) |
+| data-visualization/radial-bar-chart | [tickets/components/data-visualization/radial-bar-chart.md](tickets/components/data-visualization/radial-bar-chart.md) |
 | data-visualization/range-bar-chart | [tickets/components/data-visualization/range-bar-chart.md](tickets/components/data-visualization/range-bar-chart.md) |
 | data-visualization/reference-line | [tickets/components/data-visualization/reference-line.md](tickets/components/data-visualization/reference-line.md) |
 | data-visualization/ring-progress | [tickets/components/data-visualization/ring-progress.md](tickets/components/data-visualization/ring-progress.md) |
