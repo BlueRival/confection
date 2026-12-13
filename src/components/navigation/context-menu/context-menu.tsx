@@ -3,8 +3,9 @@
 import { Component, Element, Event, Prop, h } from '@stencil/core';
 import type { EventEmitter } from '@stencil/core';
 import { applyDefaults } from '../../../shared/defaults';
-import { Icon } from '../../../shared/icon/icon';
-import { TYPEAHEAD_MS, typeahead } from '../../../shared/typeahead';
+import { itemClasses, itemContent, itemDivider } from '../../../shared/dropdown-menu/menu-item';
+import { menuTyping, movedIndex, typesLetter } from '../../../shared/dropdown-menu/menu-keys';
+import type { MoveTarget } from '../../../shared/dropdown-menu/menu-keys';
 import type { DropdownMenuItem } from '../../../shared/dropdown-menu/dropdown-menu.types';
 
 let nextId = 0;
@@ -14,7 +15,6 @@ const DEFAULTS = { items: [] as DropdownMenuItem[] };
 
 // The DOM Element type, because the name Element is the Stencil decorator in this file.
 type DomElement = NonNullable<ReturnType<Document['elementFromPoint']>>;
-type MoveTarget = 'first' | 'last' | 'next' | 'previous';
 
 /**
  * A menu of actions that opens on a row or item by right click, Shift+F10, or the Menu key. It is a shortcut: every
@@ -53,8 +53,7 @@ export class BxContextMenu {
   private readonly uid = `bx-context-menu-${++nextId}`;
   private origin: DomElement | null = null;
   private context = '';
-  private typed = '';
-  private typedTimer: number | undefined;
+  private readonly typing = menuTyping();
   private pending: { clientX: number; clientY: number } | null = null;
 
   private readonly outside = (event: Event): void => {
@@ -149,18 +148,12 @@ export class BxContextMenu {
 
   private move(target: MoveTarget): void {
     const items = this.menuItems();
-    const current = this.activeIndex(items);
-    const next = { first: 0, last: items.length - 1, next: (current + 1) % items.length, previous: (current - 1 + items.length) % items.length }[target];
-    items[next]?.focus();
+    items[movedIndex(target, this.activeIndex(items), items.length)]?.focus();
   }
 
   private typeahead(key: string): void {
-    clearTimeout(this.typedTimer);
     const items = this.menuItems();
-    const { typed, index } = typeahead({ labels: items.map((item) => item.textContent ?? ''), current: this.activeIndex(items), key, typed: this.typed });
-    this.typed = typed;
-    this.typedTimer = window.setTimeout(() => { this.typed = ''; }, TYPEAHEAD_MS);
-    items[index]?.focus();
+    this.typing(items, this.activeIndex(items), key)?.focus();
   }
 
   private readonly handleMenuKeydown = (event: KeyboardEvent): void => {
@@ -173,7 +166,7 @@ export class BxContextMenu {
     else if (key === 'Tab') {
       this.close();
       return;
-    } else if (key.length === 1 && key !== ' ' && !event.ctrlKey && !event.metaKey && !event.altKey) this.typeahead(key);
+    } else if (typesLetter(event)) this.typeahead(key);
     else return;
     event.preventDefault();
   };
@@ -185,12 +178,11 @@ export class BxContextMenu {
   }
 
   private renderItem(item: DropdownMenuItem) {
-    const classes = { 'bx-dropdown-menu__item': true, 'bx-dropdown-menu__item--warning': Boolean(item.warning) };
     return [
-      item.divider ? <div part="divider" class="bx-dropdown-menu__divider" role="separator"></div> : null,
-      <button part="item" role="menuitem" type="button" class={classes} tabindex="-1" aria-disabled={item.disabled ? 'true' : undefined}
+      itemDivider(item),
+      <button part="item" role="menuitem" type="button" class={itemClasses(item)} tabindex="-1" aria-disabled={item.disabled ? 'true' : undefined}
         onClick={() => this.choose(item)}>
-        {item.icon ? <Icon name={item.icon} class="bx-dropdown-menu__icon" /> : null}<span>{item.label}</span>
+        {itemContent(item)}
       </button>,
     ];
   }

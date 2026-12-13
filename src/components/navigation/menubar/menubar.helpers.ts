@@ -1,0 +1,20 @@
+import type { MenubarItem } from './menubar.types';
+
+/** Where a submenu opens: after its entry, before it, or inside the menu when neither side has room. */
+export type SubmenuSide = 'after' | 'before' | 'inside';
+
+export interface SubmenuPlace {
+  readonly side: SubmenuSide;
+  /** The submenu ends level with its entry, because it would run past the bottom of the window from there down. */
+  readonly up: boolean;
+}
+
+export const opensSubmenu = (item: MenubarItem | undefined): boolean => Boolean(item && !item.disabled && item.items?.length);
+
+/** The place of a submenu of this size beside its entry. */
+export function placeSubmenu(entry: DOMRect, width: number, height: number): SubmenuPlace {
+  const up = entry.top + height > window.innerHeight && entry.bottom - height >= 0;
+  if (entry.right + width <= window.innerWidth) return { side: 'after', up };
+  if (entry.left - width >= 0) return { side: 'before', up };
+  return { side: 'inside', up: false };
+}

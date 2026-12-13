@@ -55,6 +55,7 @@ import { LinkListLink } from "./components/content/link-list/link-list.types";
 import { ListAndDetailView } from "./components/screen/list-and-detail/list-and-detail.types";
 import { Politeness } from "./shared/live-region-announcer/live-region-announcer.types";
 import { MatrixLine, MatrixStatus } from "./components/data-visualization/matrix-grid/matrix-grid.types";
+import { MenubarMenu } from "./components/navigation/menubar/menubar.types";
 import { MiniBarInput } from "./components/data-visualization/mini-bars/mini-bars.types";
 import { FormView, StepError } from "./components/page/multi-step-form/multi-step-form.types";
 import { TourStep } from "./components/overlays/onboarding-tour/onboarding-tour.types";
@@ -135,6 +136,7 @@ export { LinkListLink } from "./components/content/link-list/link-list.types";
 export { ListAndDetailView } from "./components/screen/list-and-detail/list-and-detail.types";
 export { Politeness } from "./shared/live-region-announcer/live-region-announcer.types";
 export { MatrixLine, MatrixStatus } from "./components/data-visualization/matrix-grid/matrix-grid.types";
+export { MenubarMenu } from "./components/navigation/menubar/menubar.types";
 export { MiniBarInput } from "./components/data-visualization/mini-bars/mini-bars.types";
 export { FormView, StepError } from "./components/page/multi-step-form/multi-step-form.types";
 export { TourStep } from "./components/overlays/onboarding-tour/onboarding-tour.types";
@@ -6050,6 +6052,25 @@ export namespace Components {
         "variant": MenuButtonVariant;
     }
     /**
+     * A row of menus that stays on the screen and holds the commands of an application, such as File, Edit and View. Follows the Menubar pattern of the WAI-ARIA
+     * Authoring Practices.
+     * Each entry of `menus` is `{ label, items }`. Each of its items is `{ label, value, icon, href, warning, disabled, divider, items }`. An item with `items` opens
+     * a submenu. `divider: true` draws a line above the item.
+     * @fires bx-select - When the user chooses an item. `detail.value` is the item's `value`, or its `label` when it has no value.
+     */
+    interface BxMenubar {
+        /**
+          * The accessible name of the bar.
+          * @default 'Commands'
+         */
+        "label": string;
+        /**
+          * The menus to show, as a list.
+          * @default []
+         */
+        "menus": MenubarMenu[];
+    }
+    /**
      * A chart that shows progress toward a target as a row for each measure: a track, a fill up to the value, and a tick at
      * the target. `data` is [{ label, value, target, color? }]. The track runs from 0 to `max`, which defaults to the larger
      * of the highest value and the highest target, rounded up to a clean number (100 when the format is percent).
@@ -11210,6 +11231,10 @@ export interface BxMenuButtonCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLBxMenuButtonElement;
 }
+export interface BxMenubarCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLBxMenubarElement;
+}
 export interface BxMeterAndProgressChartCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLBxMeterAndProgressChartElement;
@@ -13549,6 +13574,30 @@ declare global {
         prototype: HTMLBxMenuButtonElement;
         new (): HTMLBxMenuButtonElement;
     };
+    interface HTMLBxMenubarElementEventMap {
+        "bx-select": { value: string };
+    }
+    /**
+     * A row of menus that stays on the screen and holds the commands of an application, such as File, Edit and View. Follows the Menubar pattern of the WAI-ARIA
+     * Authoring Practices.
+     * Each entry of `menus` is `{ label, items }`. Each of its items is `{ label, value, icon, href, warning, disabled, divider, items }`. An item with `items` opens
+     * a submenu. `divider: true` draws a line above the item.
+     * @fires bx-select - When the user chooses an item. `detail.value` is the item's `value`, or its `label` when it has no value.
+     */
+    interface HTMLBxMenubarElement extends Components.BxMenubar, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLBxMenubarElementEventMap>(type: K, listener: (this: HTMLBxMenubarElement, ev: BxMenubarCustomEvent<HTMLBxMenubarElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLBxMenubarElementEventMap>(type: K, listener: (this: HTMLBxMenubarElement, ev: BxMenubarCustomEvent<HTMLBxMenubarElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLBxMenubarElement: {
+        prototype: HTMLBxMenubarElement;
+        new (): HTMLBxMenubarElement;
+    };
     interface HTMLBxMeterAndProgressChartElementEventMap {
         "bx-point-focus": { index: number; label: string; value: number; target: number };
     }
@@ -15339,6 +15388,7 @@ declare global {
         "bx-loading-state": HTMLBxLoadingStateElement;
         "bx-matrix-grid": HTMLBxMatrixGridElement;
         "bx-menu-button": HTMLBxMenuButtonElement;
+        "bx-menubar": HTMLBxMenubarElement;
         "bx-meter-and-progress-chart": HTMLBxMeterAndProgressChartElement;
         "bx-meter-bar": HTMLBxMeterBarElement;
         "bx-metric-card": HTMLBxMetricCardElement;
@@ -21450,6 +21500,29 @@ declare namespace LocalJSX {
           * @default 'secondary'
          */
         "variant"?: MenuButtonVariant;
+    }
+    /**
+     * A row of menus that stays on the screen and holds the commands of an application, such as File, Edit and View. Follows the Menubar pattern of the WAI-ARIA
+     * Authoring Practices.
+     * Each entry of `menus` is `{ label, items }`. Each of its items is `{ label, value, icon, href, warning, disabled, divider, items }`. An item with `items` opens
+     * a submenu. `divider: true` draws a line above the item.
+     * @fires bx-select - When the user chooses an item. `detail.value` is the item's `value`, or its `label` when it has no value.
+     */
+    interface BxMenubar {
+        /**
+          * The accessible name of the bar.
+          * @default 'Commands'
+         */
+        "label"?: string;
+        /**
+          * The menus to show, as a list.
+          * @default []
+         */
+        "menus"?: MenubarMenu[];
+        /**
+          * When the user chooses an item. `detail.value` is the item's `value`, or its `label` when it has no value.
+         */
+        "onBx-select"?: (event: BxMenubarCustomEvent<{ value: string }>) => void;
     }
     /**
      * A chart that shows progress toward a target as a row for each measure: a track, a fill up to the value, and a tick at
@@ -27604,6 +27677,9 @@ declare namespace LocalJSX {
         "label": string;
         "leadingIcon": IconName;
     }
+    interface BxMenubarAttributes {
+        "label": string;
+    }
     interface BxMeterAndProgressChartAttributes {
         "skeletonActive": boolean;
         "label": string;
@@ -28670,6 +28746,7 @@ declare namespace LocalJSX {
         "bx-loading-state": Omit<BxLoadingState, keyof BxLoadingStateAttributes> & { [K in keyof BxLoadingState & keyof BxLoadingStateAttributes]?: BxLoadingState[K] } & { [K in keyof BxLoadingState & keyof BxLoadingStateAttributes as `attr:${K}`]?: BxLoadingStateAttributes[K] } & { [K in keyof BxLoadingState & keyof BxLoadingStateAttributes as `prop:${K}`]?: BxLoadingState[K] };
         "bx-matrix-grid": Omit<BxMatrixGrid, keyof BxMatrixGridAttributes> & { [K in keyof BxMatrixGrid & keyof BxMatrixGridAttributes]?: BxMatrixGrid[K] } & { [K in keyof BxMatrixGrid & keyof BxMatrixGridAttributes as `attr:${K}`]?: BxMatrixGridAttributes[K] } & { [K in keyof BxMatrixGrid & keyof BxMatrixGridAttributes as `prop:${K}`]?: BxMatrixGrid[K] };
         "bx-menu-button": Omit<BxMenuButton, keyof BxMenuButtonAttributes> & { [K in keyof BxMenuButton & keyof BxMenuButtonAttributes]?: BxMenuButton[K] } & { [K in keyof BxMenuButton & keyof BxMenuButtonAttributes as `attr:${K}`]?: BxMenuButtonAttributes[K] } & { [K in keyof BxMenuButton & keyof BxMenuButtonAttributes as `prop:${K}`]?: BxMenuButton[K] };
+        "bx-menubar": Omit<BxMenubar, keyof BxMenubarAttributes> & { [K in keyof BxMenubar & keyof BxMenubarAttributes]?: BxMenubar[K] } & { [K in keyof BxMenubar & keyof BxMenubarAttributes as `attr:${K}`]?: BxMenubarAttributes[K] } & { [K in keyof BxMenubar & keyof BxMenubarAttributes as `prop:${K}`]?: BxMenubar[K] };
         "bx-meter-and-progress-chart": Omit<BxMeterAndProgressChart, keyof BxMeterAndProgressChartAttributes> & { [K in keyof BxMeterAndProgressChart & keyof BxMeterAndProgressChartAttributes]?: BxMeterAndProgressChart[K] } & { [K in keyof BxMeterAndProgressChart & keyof BxMeterAndProgressChartAttributes as `attr:${K}`]?: BxMeterAndProgressChartAttributes[K] } & { [K in keyof BxMeterAndProgressChart & keyof BxMeterAndProgressChartAttributes as `prop:${K}`]?: BxMeterAndProgressChart[K] };
         "bx-meter-bar": Omit<BxMeterBar, keyof BxMeterBarAttributes> & { [K in keyof BxMeterBar & keyof BxMeterBarAttributes]?: BxMeterBar[K] } & { [K in keyof BxMeterBar & keyof BxMeterBarAttributes as `attr:${K}`]?: BxMeterBarAttributes[K] } & { [K in keyof BxMeterBar & keyof BxMeterBarAttributes as `prop:${K}`]?: BxMeterBar[K] };
         "bx-metric-card": Omit<BxMetricCard, keyof BxMetricCardAttributes> & { [K in keyof BxMetricCard & keyof BxMetricCardAttributes]?: BxMetricCard[K] } & { [K in keyof BxMetricCard & keyof BxMetricCardAttributes as `attr:${K}`]?: BxMetricCardAttributes[K] } & { [K in keyof BxMetricCard & keyof BxMetricCardAttributes as `prop:${K}`]?: BxMetricCard[K] };
@@ -29701,6 +29778,14 @@ declare module "@stencil/core" {
              * @fires bx-select - When the user chooses an item. `detail.value` is the item's `value`, or its `label`.
              */
             "bx-menu-button": LocalJSX.IntrinsicElements["bx-menu-button"] & JSXBase.HTMLAttributes<HTMLBxMenuButtonElement>;
+            /**
+             * A row of menus that stays on the screen and holds the commands of an application, such as File, Edit and View. Follows the Menubar pattern of the WAI-ARIA
+             * Authoring Practices.
+             * Each entry of `menus` is `{ label, items }`. Each of its items is `{ label, value, icon, href, warning, disabled, divider, items }`. An item with `items` opens
+             * a submenu. `divider: true` draws a line above the item.
+             * @fires bx-select - When the user chooses an item. `detail.value` is the item's `value`, or its `label` when it has no value.
+             */
+            "bx-menubar": LocalJSX.IntrinsicElements["bx-menubar"] & JSXBase.HTMLAttributes<HTMLBxMenubarElement>;
             /**
              * A chart that shows progress toward a target as a row for each measure: a track, a fill up to the value, and a tick at
              * the target. `data` is [{ label, value, target, color? }]. The track runs from 0 to `max`, which defaults to the larger
