@@ -2352,11 +2352,28 @@ export namespace Components {
      * pending the list shows a loading message. When the function throws or the Promise rejects, the popup shows
      * `filter-error-text` and no list, the status region announces it, the element fires `bx-filter-error`, and the error is
      * written to the console. The next key tries again. A value that is not in `options` shows `value-label` until the user chooses another.
+     * With `allow-custom` the user may also keep the typed text as the value. The list then ends with a choice that takes the text as it
+     * stands, and leaving the field takes it too. Text that names an option always chooses that option.
      * @fires input - When the chosen option changes.
      * @fires change - When the user chooses an option, or clears the field.
      * @fires bx-filter-error - When the `filter` function fails. `detail.text` is the failure message and `detail.error` is the error.
      */
     interface BxCombobox {
+        /**
+          * Whether the typed text may be the value when it names no option.
+          * @default false
+         */
+        "allowCustom": boolean;
+        /**
+          * Shows a button that clears the field while it holds a value or text.
+          * @default false
+         */
+        "clearable": boolean;
+        /**
+          * With `allow-custom`, the choice that takes the typed text. `{text}` stands for the text.
+          * @default 'Use "{text}"'
+         */
+        "customText": string;
         /**
           * How long to wait after typing before searching, in milliseconds.
           * @default 250
@@ -13349,6 +13366,8 @@ declare global {
      * pending the list shows a loading message. When the function throws or the Promise rejects, the popup shows
      * `filter-error-text` and no list, the status region announces it, the element fires `bx-filter-error`, and the error is
      * written to the console. The next key tries again. A value that is not in `options` shows `value-label` until the user chooses another.
+     * With `allow-custom` the user may also keep the typed text as the value. The list then ends with a choice that takes the text as it
+     * stands, and leaving the field takes it too. Text that names an option always chooses that option.
      * @fires input - When the chosen option changes.
      * @fires change - When the user chooses an option, or clears the field.
      * @fires bx-filter-error - When the `filter` function fails. `detail.text` is the failure message and `detail.error` is the error.
@@ -19247,11 +19266,28 @@ declare namespace LocalJSX {
      * pending the list shows a loading message. When the function throws or the Promise rejects, the popup shows
      * `filter-error-text` and no list, the status region announces it, the element fires `bx-filter-error`, and the error is
      * written to the console. The next key tries again. A value that is not in `options` shows `value-label` until the user chooses another.
+     * With `allow-custom` the user may also keep the typed text as the value. The list then ends with a choice that takes the text as it
+     * stands, and leaving the field takes it too. Text that names an option always chooses that option.
      * @fires input - When the chosen option changes.
      * @fires change - When the user chooses an option, or clears the field.
      * @fires bx-filter-error - When the `filter` function fails. `detail.text` is the failure message and `detail.error` is the error.
      */
     interface BxCombobox {
+        /**
+          * Whether the typed text may be the value when it names no option.
+          * @default false
+         */
+        "allowCustom"?: boolean;
+        /**
+          * Shows a button that clears the field while it holds a value or text.
+          * @default false
+         */
+        "clearable"?: boolean;
+        /**
+          * With `allow-custom`, the choice that takes the typed text. `{text}` stands for the text.
+          * @default 'Use "{text}"'
+         */
+        "customText"?: string;
         /**
           * How long to wait after typing before searching, in milliseconds.
           * @default 250
@@ -29662,6 +29698,9 @@ declare namespace LocalJSX {
         "valueLabel": string;
         "debounce": number;
         "open": boolean;
+        "clearable": boolean;
+        "allowCustom": boolean;
+        "customText": string;
     }
     interface BxCommandPaletteAttributes {
         "open": boolean;
@@ -32059,6 +32098,8 @@ declare module "@stencil/core" {
              * pending the list shows a loading message. When the function throws or the Promise rejects, the popup shows
              * `filter-error-text` and no list, the status region announces it, the element fires `bx-filter-error`, and the error is
              * written to the console. The next key tries again. A value that is not in `options` shows `value-label` until the user chooses another.
+             * With `allow-custom` the user may also keep the typed text as the value. The list then ends with a choice that takes the text as it
+             * stands, and leaving the field takes it too. Text that names an option always chooses that option.
              * @fires input - When the chosen option changes.
              * @fires change - When the user chooses an option, or clears the field.
              * @fires bx-filter-error - When the `filter` function fails. `detail.text` is the failure message and `detail.error` is the error.
