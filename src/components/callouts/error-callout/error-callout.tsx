@@ -20,14 +20,14 @@ import type { ErrorCalloutEntry } from './error-callout.types';
  * @part actions - The actions row.
  */
 @Component({
-  tag: 'bx-error-callout',
+  tag: 'cf-error-callout',
   styleUrls: [
     '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../callout/callout.css',
     'error-callout.css', 'error-callout.host.css',
   ],
   shadow: true,
 })
-export class BxErrorCallout {
+export class CfErrorCallout {
   @Element() host!: HTMLElement;
 
   /** The title of the callout. */
@@ -49,8 +49,8 @@ export class BxErrorCallout {
 
   private renderErrors(errors: readonly ErrorCalloutEntry[]) {
     return (
-      <ul part="list" class="bx-error-callout__list">
-        {errors.map(({ href, text }) => <li><a part="link" class="bx-error-callout__link" href={href}>{text}</a></li>)}
+      <ul part="list" class="cf-error-callout__list">
+        {errors.map(({ href, text }) => <li><a part="link" class="cf-error-callout__link" href={href}>{text}</a></li>)}
       </ul>
     );
   }
@@ -58,13 +58,13 @@ export class BxErrorCallout {
   render() {
     const errors = this.errors || [];
     return (
-      <div part="base" class="bx-callout bx-error-callout" role={this.live ? 'alert' : 'note'}>
-        <Icon name="error" class="bx-callout__icon" />
-        <div class="bx-callout__content">
-          {this.heading ? <p part="title" class="bx-callout__title">{this.heading}</p> : null}
-          {this.slots.has() ? <div part="body" class={{ 'bx-callout__body': true, 'bx-callout__body--text': this.slots.hasText() }}><slot></slot></div> : null}
+      <div part="base" class="cf-callout cf-error-callout" role={this.live ? 'alert' : 'note'}>
+        <Icon name="error" class="cf-callout__icon" />
+        <div class="cf-callout__content">
+          {this.heading ? <p part="title" class="cf-callout__title">{this.heading}</p> : null}
+          {this.slots.has() ? <div part="body" class={{ 'cf-callout__body': true, 'cf-callout__body--text': this.slots.hasText() }}><slot></slot></div> : null}
           {errors.length ? this.renderErrors(errors) : null}
-          {this.slots.has('actions') ? <div part="actions" class="bx-callout__actions"><slot name="actions"></slot></div> : null}
+          {this.slots.has('actions') ? <div part="actions" class="cf-callout__actions"><slot name="actions"></slot></div> : null}
         </div>
       </div>
     );

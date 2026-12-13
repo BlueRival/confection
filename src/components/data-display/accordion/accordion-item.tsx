@@ -7,10 +7,10 @@ import { Icon } from '../../../shared/icon/icon';
 let nextId = 0;
 
 /**
- * An accordion item is a heading that opens and closes one section of content. Use it inside `bx-accordion`.
+ * An accordion item is a heading that opens and closes one section of content. Use it inside `cf-accordion`.
  *
  * @slot - The section content.
- * @fires bx-toggle - The section opened or closed. `detail.open` is the new state.
+ * @fires cf-toggle - The section opened or closed. `detail.open` is the new state.
  * @part item - The outer block.
  * @part heading - The heading element that holds the trigger.
  * @part trigger - The button that opens and closes the section.
@@ -19,11 +19,11 @@ let nextId = 0;
  * @part content - The padded content box.
  */
 @Component({
-  tag: 'bx-accordion-item',
+  tag: 'cf-accordion-item',
   styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'accordion.css', 'accordion.host.css'],
   shadow: true,
 })
-export class BxAccordionItem {
+export class CfAccordionItem {
   @Element() host!: HTMLElement;
 
   /** The text of the heading. */
@@ -32,11 +32,11 @@ export class BxAccordionItem {
   @Prop({ mutable: true, reflect: true }) open = false;
 
   /** The section opened or closed. `detail.open` is the new state. */
-  @Event({ eventName: 'bx-toggle', bubbles: true, composed: true, cancelable: false }) bxToggle!: EventEmitter<{ open: boolean }>;
+  @Event({ eventName: 'cf-toggle', bubbles: true, composed: true, cancelable: false }) cfToggle!: EventEmitter<{ open: boolean }>;
 
   private readonly uid = ++nextId;
 
-  /** Opens or closes the section. Pass `emit` to fire `bx-toggle`. */
+  /** Opens or closes the section. Pass `emit` to fire `cf-toggle`. */
   @Method()
   async setOpen(open: boolean, emit = false): Promise<void> {
     this.applyOpen(open, emit);
@@ -45,12 +45,12 @@ export class BxAccordionItem {
   private applyOpen(open: boolean, emit: boolean): void {
     if (this.open === open) return;
     this.open = open;
-    if (emit) this.bxToggle.emit({ open });
+    if (emit) this.cfToggle.emit({ open });
   }
 
   // The heading level, read from the parent accordion.
   private level(): number {
-    const parent = this.host.closest('bx-accordion');
+    const parent = this.host.closest('cf-accordion');
     const level = Number(parent ? Reflect.get(parent, 'headingLevel') : 0);
     return Math.min(6, Math.max(1, level || 3));
   }
@@ -61,17 +61,17 @@ export class BxAccordionItem {
     const triggerId = `trigger-${this.uid}`;
     const panelId = `panel-${this.uid}`;
     return (
-      <div class={{ 'bx-accordion__item': true, 'bx-accordion__item--open': this.open }} part="item">
-        <div class="bx-accordion__heading" role="heading" aria-level={this.level()} part="heading">
-          <button type="button" class="bx-accordion__trigger" part="trigger" id={triggerId}
+      <div class={{ 'cf-accordion__item': true, 'cf-accordion__item--open': this.open }} part="item">
+        <div class="cf-accordion__heading" role="heading" aria-level={this.level()} part="heading">
+          <button type="button" class="cf-accordion__trigger" part="trigger" id={triggerId}
             aria-expanded={this.open ? 'true' : 'false'} aria-controls={panelId} onClick={this.handleClick}>
-            <span class="bx-accordion__title">{this.heading}</span>
-            <Icon name="chevron-down" class="bx-accordion__icon" />
+            <span class="cf-accordion__title">{this.heading}</span>
+            <Icon name="chevron-down" class="cf-accordion__icon" />
           </button>
         </div>
-        <div class={{ 'bx-accordion__panel': true, 'bx-accordion__panel--collapsible': true, 'bx-accordion__panel--open': this.open }}
+        <div class={{ 'cf-accordion__panel': true, 'cf-accordion__panel--collapsible': true, 'cf-accordion__panel--open': this.open }}
           part="panel" id={panelId} role="region" aria-labelledby={triggerId}>
-          <div class="bx-accordion__clip"><div class="bx-accordion__content" part="content"><slot></slot></div></div>
+          <div class="cf-accordion__clip"><div class="cf-accordion__content" part="content"><slot></slot></div></div>
         </div>
       </div>
     );

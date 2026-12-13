@@ -20,14 +20,14 @@ import { Icon } from '../../../shared/icon/icon';
  * @part link - The link to the report.
  */
 @Component({
-  tag: 'bx-dashboard-card',
+  tag: 'cf-dashboard-card',
   styleUrls: [
     '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css',
     '../../cards/card/card.css', '../../cards/summary-card/summary-card.css', 'dashboard.css', 'dashboard-card.host.css',
   ],
   shadow: true,
 })
-export class BxDashboardCard {
+export class CfDashboardCard {
   /** How many of the 12 columns of the page the card spans: 4, 6, 8, or 12. */
   @Prop({ reflect: true }) span: '4' | '6' | '8' | '12' = '12';
   /** The text of the heading. */
@@ -48,8 +48,8 @@ export class BxDashboardCard {
   private renderFooter(): VNode | null {
     if (!this.linkLabel) return null;
     return (
-      <div part="footer" class="bx-dashboard__card-footer">
-        <a part="link" class="bx-summary-card__link" href={this.linkHref}>{this.linkLabel}<span class="bx-visually-hidden-text"> for {this.heading}</span><Icon name="arrow-right" class="bx-summary-card__icon" /></a>
+      <div part="footer" class="cf-dashboard__card-footer">
+        <a part="link" class="cf-summary-card__link" href={this.linkHref}>{this.linkLabel}<span class="cf-visually-hidden-text"> for {this.heading}</span><Icon name="arrow-right" class="cf-summary-card__icon" /></a>
       </div>
     );
   }
@@ -57,14 +57,14 @@ export class BxDashboardCard {
   render(): VNode {
     const Title = headingTag(this.headingLevel, 2);
     return (
-      <article part="base" class="bx-card bx-dashboard__card" aria-labelledby="title">
-        <div class="bx-dashboard__content">
-          <header part="header" class="bx-dashboard__card-header">
-            <Title part="title" class="bx-card__title" id="title">{this.heading}</Title>
-            {this.freshness ? <p part="freshness" class="bx-card__meta">{this.freshness}</p> : null}
+      <article part="base" class="cf-card cf-dashboard__card" aria-labelledby="title">
+        <div class="cf-dashboard__content">
+          <header part="header" class="cf-dashboard__card-header">
+            <Title part="title" class="cf-card__title" id="title">{this.heading}</Title>
+            {this.freshness ? <p part="freshness" class="cf-card__meta">{this.freshness}</p> : null}
           </header>
-          {this.message ? <p part="message" class="bx-dashboard__message">{this.message}</p> : null}
-          <div part="body" class="bx-dashboard__body" data-columns={this.columns > 1 ? String(this.columns) : undefined}><slot></slot></div>
+          {this.message ? <p part="message" class="cf-dashboard__message">{this.message}</p> : null}
+          <div part="body" class="cf-dashboard__body" data-columns={this.columns > 1 ? String(this.columns) : undefined}><slot></slot></div>
           {this.renderFooter()}
         </div>
       </article>

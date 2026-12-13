@@ -4,7 +4,7 @@
 import { Fragment, Prop, h, Event } from '@stencil/core';
 import type { EventEmitter } from '@stencil/core';
 import type { VNode } from '@stencil/core';
-import { BxChart } from '../chart';
+import { CfChart } from '../chart';
 import { formatValue, linearScale, niceTicks, tickFormat } from '../chart.helpers';
 import type { ChartPoint, ChartReading, FormatOptions } from '../chart.helpers';
 import { applyDefaults } from '../defaults';
@@ -18,7 +18,7 @@ import type { NumberFormat } from '../setting-types';
 // The defaults of the settings that hold a list: a setting that is not given takes its default (shared/defaults.ts).
 const DEFAULTS = { groups: [] as ScatterGroupInput[], references: [] as ScatterReference[], annotations: [] as ScatterNote[], hidden: [] as string[] };
 
-export abstract class BxScatterPlotBase extends BxChart {
+export abstract class CfScatterPlotBase extends CfChart {
   /** The groups of marks, each with a key, a label, and a categorical color. At most 3 are drawn apart. */
   @Prop({ mutable: true }) groups: ScatterGroupInput[] = [];
   /** Reference lines to draw across the chart, each with a value and a label. */
@@ -46,7 +46,7 @@ export abstract class BxScatterPlotBase extends BxChart {
   /** The text shown when there is nothing to show. */
   @Prop() emptyText = '';
   /** When a mark becomes the active reading, by pointer or keyboard. detail: { index, ...item }, the data item with its index. */
-  @Event({ eventName: 'bx-point-focus', bubbles: true, composed: true, cancelable: false }) bxPointFocus!: EventEmitter<Record<string, unknown>>;
+  @Event({ eventName: 'cf-point-focus', bubbles: true, composed: true, cancelable: false }) cfPointFocus!: EventEmitter<Record<string, unknown>>;
 
   protected override kind = 'Scatter plot';
 
@@ -55,7 +55,7 @@ export abstract class BxScatterPlotBase extends BxChart {
 
   // The defaults come first: the base class reads `points`, which reads `hidden`, while a point is read.
   override componentWillRender(): void {
-    applyDefaults<BxScatterPlotBase>(this, DEFAULTS);
+    applyDefaults<CfScatterPlotBase>(this, DEFAULTS);
     super.componentWillRender();
   }
 
@@ -95,13 +95,13 @@ export abstract class BxScatterPlotBase extends BxChart {
   override componentDidRender(): void {
     super.componentDidRender();
     if (this.activeChanged() && this.active >= 0) {
-      this.bxPointFocus.emit({ index: this.active, ...this.visible[this.active]?.row });
+      this.cfPointFocus.emit({ index: this.active, ...this.visible[this.active]?.row });
     }
   }
 
   // The nearest mark within reach becomes the active reading.
   private pick(event: PointerEvent): void {
-    const svgEl = this.host.shadowRoot?.querySelector('.bx-chart-axis__svg');
+    const svgEl = this.host.shadowRoot?.querySelector('.cf-chart-axis__svg');
     if (!svgEl || !this.marks.length) return;
     const box = svgEl.getBoundingClientRect();
     const best = nearestMark(this.marks, event.clientX - box.left, event.clientY - box.top);
@@ -124,8 +124,8 @@ export abstract class BxScatterPlotBase extends BxChart {
       // The list of hidden groups goes in by spread: the typing of a tag takes `hidden` as the boolean of every HTML element.
       const hiddenGroups: Record<string, unknown> = { hidden: this.hidden };
       return (
-        <div class="bx-scatter-plot__legend" part="legend">
-          <bx-interactive-legend label={`${this.groupLabel}s`} items={legendItemsOf(groups)} {...hiddenGroups} onBx-series-toggle={this.onToggleGroup}></bx-interactive-legend>
+        <div class="cf-scatter-plot__legend" part="legend">
+          <cf-interactive-legend label={`${this.groupLabel}s`} items={legendItemsOf(groups)} {...hiddenGroups} onCf-series-toggle={this.onToggleGroup}></cf-interactive-legend>
           {key}
         </div>
       );
@@ -135,7 +135,7 @@ export abstract class BxScatterPlotBase extends BxChart {
 
   override renderLoaded(): VNode {
     if (!this.hasData) {
-      return <bx-chart-empty-state size={this.size} heading={this.emptyHeading} text={this.emptyText} icon="chart"></bx-chart-empty-state>;
+      return <cf-chart-empty-state size={this.size} heading={this.emptyHeading} text={this.emptyText} icon="chart"></cf-chart-empty-state>;
     }
     return super.renderLoaded();
   }
@@ -146,13 +146,13 @@ export abstract class BxScatterPlotBase extends BxChart {
     const g = this.groupOf(p);
     const note = this.noteOf(p);
     return (
-      <div class="bx-chart-tooltip" part="tooltip" aria-hidden="true">
-        <span class="bx-chart-tooltip__value">{p.label}</span>
-        <span class="bx-chart-tooltip__label">{g.single ? '' : g.label}</span>
-        <span class="bx-chart-tooltip__label">{this.xLabel}: {formatValue(p.x, this.xFmt)}</span>
-        <span class="bx-chart-tooltip__label">{this.yLabel}: {formatValue(p.y, this.fmt)}</span>
-        {this.extras(p).map(([l, v]) => <span class="bx-chart-tooltip__label">{l}: {v}</span>)}
-        {note ? <span class="bx-chart-tooltip__label">{note}</span> : null}
+      <div class="cf-chart-tooltip" part="tooltip" aria-hidden="true">
+        <span class="cf-chart-tooltip__value">{p.label}</span>
+        <span class="cf-chart-tooltip__label">{g.single ? '' : g.label}</span>
+        <span class="cf-chart-tooltip__label">{this.xLabel}: {formatValue(p.x, this.xFmt)}</span>
+        <span class="cf-chart-tooltip__label">{this.yLabel}: {formatValue(p.y, this.fmt)}</span>
+        {this.extras(p).map(([l, v]) => <span class="cf-chart-tooltip__label">{l}: {v}</span>)}
+        {note ? <span class="cf-chart-tooltip__label">{note}</span> : null}
       </div>
     );
   }
@@ -194,21 +194,21 @@ export abstract class BxScatterPlotBase extends BxChart {
   private renderAxes(f: ScatterFrame): VNode {
     return (
       <Fragment>
-        <text class="bx-scatter-plot__axis-title" x="0" y="12">{this.yLabel}{this.unit ? ` (${this.unit})` : ''}</text>
+        <text class="cf-scatter-plot__axis-title" x="0" y="12">{this.yLabel}{this.unit ? ` (${this.unit})` : ''}</text>
         {f.yTicks.map((t) => (
           <Fragment>
-            <line class="bx-chart-axis__grid" x1={f.left} x2={f.w - f.right} y1={Math.round(f.y(t)) + 0.5} y2={Math.round(f.y(t)) + 0.5}></line>
-            <text class="bx-chart-axis__tick" x={f.left - 8} y={f.y(t)} dy="0.32em" text-anchor="end">{f.fmtY(t)}</text>
+            <line class="cf-chart-axis__grid" x1={f.left} x2={f.w - f.right} y1={Math.round(f.y(t)) + 0.5} y2={Math.round(f.y(t)) + 0.5}></line>
+            <text class="cf-chart-axis__tick" x={f.left - 8} y={f.y(t)} dy="0.32em" text-anchor="end">{f.fmtY(t)}</text>
           </Fragment>
         ))}
         {f.xTicks.map((t) => (
           <Fragment>
-            <line class="bx-chart-axis__grid" x1={Math.round(f.x(t)) + 0.5} x2={Math.round(f.x(t)) + 0.5} y1={f.top} y2={f.base}></line>
-            <text class="bx-chart-axis__tick" x={f.x(t)} y={f.base + 18} text-anchor="middle">{f.fmtX(t)}</text>
+            <line class="cf-chart-axis__grid" x1={Math.round(f.x(t)) + 0.5} x2={Math.round(f.x(t)) + 0.5} y1={f.top} y2={f.base}></line>
+            <text class="cf-chart-axis__tick" x={f.x(t)} y={f.base + 18} text-anchor="middle">{f.fmtX(t)}</text>
           </Fragment>
         ))}
-        <line class="bx-chart-axis__baseline" x1={f.left} x2={f.w - f.right} y1={Math.round(f.base) + 0.5} y2={Math.round(f.base) + 0.5}></line>
-        <text class="bx-scatter-plot__axis-title" x={(f.left + f.w - f.right) / 2} y={f.plotH - 8} text-anchor="middle">{this.xLabel}{this.xUnit ? ` (${this.xUnit})` : ''}</text>
+        <line class="cf-chart-axis__baseline" x1={f.left} x2={f.w - f.right} y1={Math.round(f.base) + 0.5} y2={Math.round(f.base) + 0.5}></line>
+        <text class="cf-scatter-plot__axis-title" x={(f.left + f.w - f.right) / 2} y={f.plotH - 8} text-anchor="middle">{this.xLabel}{this.xUnit ? ` (${this.xUnit})` : ''}</text>
       </Fragment>
     );
   }
@@ -225,7 +225,7 @@ export abstract class BxScatterPlotBase extends BxChart {
       .map((r) => referenceLabelAt({ at: Math.round(f.y(r.value)) + 0.5, from: f.left, to: f.w - f.right, text: r.label, taken }).box);
     const notes = (this.annotations ?? []).map((a) => ({ a, i: pts.findIndex((p) => p.id === a.id) })).filter(({ i }) => i >= 0);
     return (
-      <g class="bx-scatter-plot__annotations">{notes.map(({ a, i }) => {
+      <g class="cf-scatter-plot__annotations">{notes.map(({ a, i }) => {
         const p = pts[i];
         return p ? chartAnnotation({ x: f.x(p.x), y: f.y(p.y), text: a.text, bounds: [f.left, f.top, f.w - f.right, f.base], ring: this.radius(p) + 5,
           avoid: this.marks.filter((_, other) => other !== i).map(([mx, my, r]): [number, number, number] => [mx, my, r + MARK_REACH]), taken: [...tickBoxes, ...referenceBoxes] }) : null;
@@ -248,14 +248,14 @@ export abstract class BxScatterPlotBase extends BxChart {
     return (
       <Fragment>
         {this.renderAxes(f)}
-        <rect class="bx-chart-axis__hit" x={f.left - 8} y={f.top - 8} width={Math.max(0, f.w - f.right - f.left + 16)} height={f.base - f.top + 16}
+        <rect class="cf-chart-axis__hit" x={f.left - 8} y={f.top - 8} width={Math.max(0, f.w - f.right - f.left + 16)} height={f.base - f.top + 16}
           onPointerMove={(e: PointerEvent) => this.pick(e)} onPointerDown={(e: PointerEvent) => this.pick(e)}></rect>
         {refs.map((r) => this.renderReference(r, f, taken))}
         {order.map(({ p }) => this.mark(p, f.x(p.x), f.y(p.y)))}
         {active ? (
           <Fragment>
             {this.mark(active, f.x(active.x), f.y(active.y))}
-            <circle class="bx-scatter-plot__active" cx={f.x(active.x)} cy={f.y(active.y)} r={this.radius(active) + 5}></circle>
+            <circle class="cf-scatter-plot__active" cx={f.x(active.x)} cy={f.y(active.y)} r={this.radius(active) + 5}></circle>
           </Fragment>
         ) : null}
         {this.renderNotes(pts, f, tickBoxes, refs, taken)}

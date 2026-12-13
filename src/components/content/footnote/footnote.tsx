@@ -4,21 +4,21 @@ import { headingTag } from '../../../shared/heading';
 import { isSlot } from '../../../shared/slots';
 
 /**
- * Footnotes list the notes that the reference marks in the running text point to. Each note is a `bx-footnote-item`
+ * Footnotes list the notes that the reference marks in the running text point to. Each note is a `cf-footnote-item`
  * between the tags, with an `id` that the reference mark points to and a `reference` that is the `id` of its
  * reference mark. The heading is an attribute. The notes are numbered in the order they appear.
  *
- * @slot - The notes: `bx-footnote-item` elements.
+ * @slot - The notes: `cf-footnote-item` elements.
  * @part base - The notes section.
  * @part title - The heading, at `heading-level`.
  * @part list - The list of notes, an `ol` element.
  */
 @Component({
-  tag: 'bx-footnote',
+  tag: 'cf-footnote',
   styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'footnote.css', 'footnote.host.css'],
   shadow: true,
 })
-export class BxFootnote {
+export class CfFootnote {
   @Element() host!: HTMLElement;
 
   /** The text of the heading. */
@@ -36,9 +36,9 @@ export class BxFootnote {
   render() {
     const Heading = headingTag(this.headingLevel, 2);
     return (
-      <section part="base" class="bx-footnote" aria-labelledby={this.heading ? 'title' : undefined}>
-        {this.heading ? <Heading part="title" class="bx-footnote__title" id="title">{this.heading}</Heading> : null}
-        <ol part="list" class="bx-footnote__list" role="list"><slot onSlotchange={this.numberNotes}></slot></ol>
+      <section part="base" class="cf-footnote" aria-labelledby={this.heading ? 'title' : undefined}>
+        {this.heading ? <Heading part="title" class="cf-footnote__title" id="title">{this.heading}</Heading> : null}
+        <ol part="list" class="cf-footnote__list" role="list"><slot onSlotchange={this.numberNotes}></slot></ol>
       </section>
     );
   }

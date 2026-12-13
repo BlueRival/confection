@@ -7,8 +7,8 @@ import { samples } from './three-column-slide.samples.ts';
 const sheet = fs.readFileSync(path.join(import.meta.dirname, 'three-column-slide.css'), 'utf8');
 
 describe('three-column-slide', () => {
-  it('styles the class bx-three-column-slide', () => {
-    expect(sheet).toMatch(/\.bx-three-column-slide(?![a-z0-9-])/);
+  it('styles the class cf-three-column-slide', () => {
+    expect(sheet).toMatch(/\.cf-three-column-slide(?![a-z0-9-])/);
   });
 });
 

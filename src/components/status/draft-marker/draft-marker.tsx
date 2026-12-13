@@ -13,11 +13,11 @@ const VARIANTS = ['label', 'banner', 'lg'];
  * @part detail - The version or the date, when `detail` is set.
  */
 @Component({
-  tag: 'bx-draft-marker',
+  tag: 'cf-draft-marker',
   styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'draft-marker.css', 'draft-marker.host.css'],
   shadow: true,
 })
-export class BxDraftMarker {
+export class CfDraftMarker {
   @Element() host!: HTMLElement;
 
   /** The word that states the draft, such as "Draft". */
@@ -29,9 +29,9 @@ export class BxDraftMarker {
 
   render() {
     const variant = VARIANTS.includes(this.variant) ? this.variant : 'label';
-    const classes = { 'bx-draft-marker': true, [`bx-draft-marker--${variant}`]: variant !== 'label' };
+    const classes = { 'cf-draft-marker': true, [`cf-draft-marker--${variant}`]: variant !== 'label' };
     return (
-      <p part="base" class={classes}><span part="label" class="bx-draft-marker__label">{this.label}</span>{this.detail ? <span part="detail" class="bx-draft-marker__detail">{this.detail}</span> : null}</p>
+      <p part="base" class={classes}><span part="label" class="cf-draft-marker__label">{this.label}</span>{this.detail ? <span part="detail" class="cf-draft-marker__detail">{this.detail}</span> : null}</p>
     );
   }
 }

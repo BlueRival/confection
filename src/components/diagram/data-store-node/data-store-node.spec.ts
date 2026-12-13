@@ -7,8 +7,8 @@ import { samples } from './data-store-node.samples.ts';
 const sheet = fs.readFileSync(path.join(import.meta.dirname, 'data-store-node.css'), 'utf8');
 
 describe('data-store-node', () => {
-  it('styles the class bx-data-store-node', () => {
-    expect(sheet).toMatch(/\.bx-data-store-node(?![a-z0-9-])/);
+  it('styles the class cf-data-store-node', () => {
+    expect(sheet).toMatch(/\.cf-data-store-node(?![a-z0-9-])/);
   });
 });
 

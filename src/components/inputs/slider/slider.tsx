@@ -1,7 +1,7 @@
 // A control that picks a number on a track between a lowest and a highest value. It renders the form field, slider, and text input
 // inside its shadow root.
 import { AttachInternals, Component, Element, Prop, State, h } from '@stencil/core';
-import { BxFormControl } from '../../../shared/form-control';
+import { CfFormControl } from '../../../shared/form-control';
 import { liveValue } from '../../../shared/live';
 import { numberOf, onTrack, withUnit } from '../../../shared/slider/track';
 
@@ -20,7 +20,7 @@ import { numberOf, onTrack, withUnit } from '../../../shared/slider/track';
  * @part icon - Each icon it shows.
  */
 @Component({
-  tag: 'bx-slider',
+  tag: 'cf-slider',
   styleUrls: [
     '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../form-field/form-field.css',
     '../../feedback/inline-validation-message/inline-validation-message.css', '../text-input/text-input.css', 'slider.css', 'slider.host.css',
@@ -28,7 +28,7 @@ import { numberOf, onTrack, withUnit } from '../../../shared/slider/track';
   shadow: { delegatesFocus: true },
   formAssociated: true,
 })
-export class BxSlider extends BxFormControl {
+export class CfSlider extends CfFormControl {
   @Element() host!: HTMLElement;
   @AttachInternals() internals!: ElementInternals;
 
@@ -104,27 +104,27 @@ export class BxSlider extends BxFormControl {
   private renderNumber() {
     if (!this.showInput) return null;
     const input = (
-      <input part="number" class={{ 'bx-text-input': true, 'bx-slider__number': !this.unit, 'bx-text-input--has-suffix': Boolean(this.unit) }}
+      <input part="number" class={{ 'cf-text-input': true, 'cf-slider__number': !this.unit, 'cf-text-input--has-suffix': Boolean(this.unit) }}
         type="text" inputMode="decimal" autocomplete="off" aria-label={`${this.label}, exact value`}
         value={this.draft ?? String(this.number)} ref={liveValue(this.draft ?? String(this.number))} disabled={this.disabled}
         aria-invalid={this.shownError ? 'true' : undefined}
         onInput={this.handleNumberInput} onChange={this.handleNumberChange} />
     );
     return this.unit ? (
-      <div class="bx-text-input__wrapper bx-slider__number-wrapper">
+      <div class="cf-text-input__wrapper cf-slider__number-wrapper">
         {input}
-        <span class="bx-text-input__suffix" aria-hidden="true">{this.unit}</span>
+        <span class="cf-text-input__suffix" aria-hidden="true">{this.unit}</span>
       </div>
     ) : input;
   }
 
   private renderTrack(n: number) {
     return (
-      <div part="track" class="bx-slider__track">
-        <span class={{ 'bx-slider__rail': true, 'bx-slider__rail--disabled': this.disabled }} aria-hidden="true"></span>
-        <progress class={{ 'bx-slider__fill': true, 'bx-slider__fill--disabled': this.disabled }} aria-hidden="true" tabindex={-1}
+      <div part="track" class="cf-slider__track">
+        <span class={{ 'cf-slider__rail': true, 'cf-slider__rail--disabled': this.disabled }} aria-hidden="true"></span>
+        <progress class={{ 'cf-slider__fill': true, 'cf-slider__fill--disabled': this.disabled }} aria-hidden="true" tabindex={-1}
           max={this.max - this.min} value={n - this.min}></progress>
-        <input part="input" id="control" class="bx-slider__input" type="range"
+        <input part="input" id="control" class="cf-slider__input" type="range"
           min={this.min} max={this.max} step={this.step}
           value={String(n)} ref={liveValue(String(n))} disabled={this.disabled}
           aria-valuetext={this.text(n)} aria-invalid={this.shownError ? 'true' : undefined} aria-describedby={this.describedBy}
@@ -136,18 +136,18 @@ export class BxSlider extends BxFormControl {
   render() {
     const n = this.number;
     return (
-      <div part="field" class={{ 'bx-slider': true, 'bx-slider--error': Boolean(this.error) }}>
-        <div class="bx-slider__header">
+      <div part="field" class={{ 'cf-slider': true, 'cf-slider--error': Boolean(this.error) }}>
+        <div class="cf-slider__header">
           {this.renderLabel()}
-          <output part="value" class="bx-slider__value" htmlFor="control">{this.text(n)}</output>
+          <output part="value" class="cf-slider__value" htmlFor="control">{this.text(n)}</output>
         </div>
         {this.renderHint()}
         {this.renderError()}
-        <div class="bx-slider__row">
-          <div class="bx-slider__control">
+        <div class="cf-slider__row">
+          <div class="cf-slider__control">
             {this.renderTrack(n)}
             {this.hideScale ? null : (
-              <div part="scale" class="bx-slider__scale" aria-hidden="true"><span>{this.text(this.min)}</span><span>{this.text(this.max)}</span></div>
+              <div part="scale" class="cf-slider__scale" aria-hidden="true"><span>{this.text(this.min)}</span><span>{this.text(this.max)}</span></div>
             )}
           </div>
           {this.renderNumber()}

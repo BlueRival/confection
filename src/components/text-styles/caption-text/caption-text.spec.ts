@@ -7,8 +7,8 @@ import { samples } from './caption-text.samples.ts';
 const sheet = fs.readFileSync(path.join(import.meta.dirname, 'caption-text.css'), 'utf8');
 
 describe('caption-text', () => {
-  it('styles the class bx-caption-text', () => {
-    expect(sheet).toMatch(/\.bx-caption-text(?![a-z0-9-])/);
+  it('styles the class cf-caption-text', () => {
+    expect(sheet).toMatch(/\.cf-caption-text(?![a-z0-9-])/);
   });
 });
 

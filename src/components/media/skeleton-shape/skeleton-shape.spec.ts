@@ -7,8 +7,8 @@ import { samples } from './skeleton-shape.samples.ts';
 const sheet = fs.readFileSync(path.join(import.meta.dirname, 'skeleton-shape.css'), 'utf8');
 
 describe('skeleton-shape', () => {
-  it('styles the class bx-skeleton-shape', () => {
-    expect(sheet).toMatch(/\.bx-skeleton-shape(?![a-z0-9-])/);
+  it('styles the class cf-skeleton-shape', () => {
+    expect(sheet).toMatch(/\.cf-skeleton-shape(?![a-z0-9-])/);
   });
 });
 

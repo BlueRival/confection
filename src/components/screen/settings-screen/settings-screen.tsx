@@ -6,33 +6,33 @@ import { focusSectionHeading, linkOf, sectionName } from './settings-screen.help
 
 /**
  * A settings screen groups the settings of one subject into sections, with a navigation of the sections beside them.
- * The sections are `bx-settings-section` tags between the tags. The navigation is made from them: each section adds one
+ * The sections are `cf-settings-section` tags between the tags. The navigation is made from them: each section adds one
  * link, with its `heading` as the label and its `icon`. Choosing a link scrolls to the section and moves focus to its
  * heading. `group` names the section that is current.
  *
- * @slot - The sections, as `bx-settings-section` tags.
- * @fires bx-group-change - The reader chose a section in the navigation. The detail holds `group`.
+ * @slot - The sections, as `cf-settings-section` tags.
+ * @fires cf-group-change - The reader chose a section in the navigation. The detail holds `group`.
  * @part base - The screen.
  * @part nav - The region of the navigation.
  * @part sections - The column of sections.
  */
 @Component({
-  tag: 'bx-settings-screen',
+  tag: 'cf-settings-screen',
   styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'settings-screen.css', 'settings-screen.host.css'],
   shadow: true,
 })
-export class BxSettingsScreen {
+export class CfSettingsScreen {
   @Element() host!: HTMLElement;
 
   /** The reader chose a section in the navigation. The detail holds `group`. */
-  @Event({ eventName: 'bx-group-change', bubbles: true, composed: true, cancelable: false }) bxGroupChange!: EventEmitter<{ group: string }>;
+  @Event({ eventName: 'cf-group-change', bubbles: true, composed: true, cancelable: false }) cfGroupChange!: EventEmitter<{ group: string }>;
 
   /** The name of the section that is shown. */
   @Prop({ reflect: true, mutable: true }) group = '';
   /** The accessible name of the navigation of sections. */
   @Prop() navLabel = 'Settings groups';
 
-  private readonly items = new ChildItems(() => this.host, 'bx-settings-section', 'section');
+  private readonly items = new ChildItems(() => this.host, 'cf-settings-section', 'section');
 
   private readonly handleNav = (event: Event): void => {
     const link = event.composedPath().find((node): node is HTMLAnchorElement => node instanceof HTMLAnchorElement);
@@ -58,7 +58,7 @@ export class BxSettingsScreen {
 
   private showSection(name: string): void {
     this.group = name;
-    this.bxGroupChange.emit({ group: name });
+    this.cfGroupChange.emit({ group: name });
     const section = this.items.elements.find((item) => sectionName(item) === name);
     section?.scrollIntoView({ block: 'start' });
     if (section) focusSectionHeading(section);
@@ -67,11 +67,11 @@ export class BxSettingsScreen {
   render(): VNode {
     const sections = this.items.elements;
     return (
-      <div part="base" class="bx-settings-screen">
-        <div part="nav" class="bx-settings-screen__nav" onClick={this.handleNav}>
-          <bx-side-navigation label={this.navLabel} toggle-label={this.navLabel} items={sections.map((section) => linkOf(section, this.group))}></bx-side-navigation>
+      <div part="base" class="cf-settings-screen">
+        <div part="nav" class="cf-settings-screen__nav" onClick={this.handleNav}>
+          <cf-side-navigation label={this.navLabel} toggle-label={this.navLabel} items={sections.map((section) => linkOf(section, this.group))}></cf-side-navigation>
         </div>
-        <div part="sections" class="bx-settings-screen__sections">
+        <div part="sections" class="cf-settings-screen__sections">
           {sections.map((_, index) => <slot name={this.items.slotName(index)}></slot>)}
         </div>
       </div>

@@ -8,8 +8,8 @@ import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { textsOf } from '../../../../spec-support/user.ts';
 
 describe('stacked-area-chart', () => {
-  it('renders bx-stacked-area-chart with its defaults', async () => {
-    const host = await mount('<bx-stacked-area-chart></bx-stacked-area-chart>');
+  it('renders cf-stacked-area-chart with its defaults', async () => {
+    const host = await mount('<cf-stacked-area-chart></cf-stacked-area-chart>');
     expect(host.classList.contains('hydrated')).toBe(true);
   });
 
@@ -21,7 +21,7 @@ describe('stacked-area-chart by a person', () => {
   const DATA = [{ date: '2026-10-01', values: { a: 10, b: 5 } }, { date: '2026-10-02', values: { a: 0, b: 4 } }, { date: '2026-10-03', values: { a: 20 } }];
 
   it('reads each date with both series and their total, a zero as 0 and a missing value as "No data", and tells the page once for each move', async () => {
-    const host = await mountElement('bx-stacked-area-chart', { series: SERIES, data: DATA, format: 'number' });
+    const host = await mountElement('cf-stacked-area-chart', { series: SERIES, data: DATA, format: 'number' });
     const { texts, told } = await readKeys(host, ['ArrowRight', 'ArrowRight', 'ArrowRight', 'Home', 'End']);
     expect(texts).toEqual([
       'October 1, 2026: Alpha 10, Beta 5. Total 15', 'October 2, 2026: Alpha 0, Beta 4. Total 4', 'October 3, 2026: Alpha 20, Beta No data. Total 20',
@@ -31,7 +31,7 @@ describe('stacked-area-chart by a person', () => {
   });
 
   it('writes a total column in the table that adds the series of each date', async () => {
-    const host = await mountElement('bx-stacked-area-chart', { series: SERIES, data: DATA, format: 'number' });
+    const host = await mountElement('cf-stacked-area-chart', { series: SERIES, data: DATA, format: 'number' });
     expect(textsOf(host, 'thead th')).toEqual(['Date', 'Alpha', 'Beta', 'Total']);
     expect(textsOf(host, 'tbody tr').map((row) => row.replace(/^.*2026/, ''))).toEqual(['10515', '044', '20No data20']);
   });
@@ -41,9 +41,9 @@ checkContract(import.meta.dirname, samples, {
   parts: ['tooltip'],
   settings: ['area', 'max', 'min'],
   classes: [
-    'bx-stacked-area-chart__band--s5', 'bx-stacked-area-chart__band--s6', 'bx-stacked-area-chart__band--s7', 'bx-stacked-area-chart__band--s8',
-    'bx-stacked-area-chart__key', 'bx-stacked-area-chart__key--s2', 'bx-stacked-area-chart__key--s3', 'bx-stacked-area-chart__key--s4',
-    'bx-stacked-area-chart__key--s5', 'bx-stacked-area-chart__key--s6', 'bx-stacked-area-chart__key--s7', 'bx-stacked-area-chart__key--s8',
-    'bx-stacked-area-chart__tip', 'bx-stacked-area-chart__tip-row', 'bx-stacked-area-chart__tip-row--total', 'bx-stacked-area-chart__tip-value',
+    'cf-stacked-area-chart__band--s5', 'cf-stacked-area-chart__band--s6', 'cf-stacked-area-chart__band--s7', 'cf-stacked-area-chart__band--s8',
+    'cf-stacked-area-chart__key', 'cf-stacked-area-chart__key--s2', 'cf-stacked-area-chart__key--s3', 'cf-stacked-area-chart__key--s4',
+    'cf-stacked-area-chart__key--s5', 'cf-stacked-area-chart__key--s6', 'cf-stacked-area-chart__key--s7', 'cf-stacked-area-chart__key--s8',
+    'cf-stacked-area-chart__tip', 'cf-stacked-area-chart__tip-row', 'cf-stacked-area-chart__tip-row--total', 'cf-stacked-area-chart__tip-value',
   ],
 });

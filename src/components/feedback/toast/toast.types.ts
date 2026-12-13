@@ -12,7 +12,7 @@ export interface ToastOptions {
   duration?: number;
 }
 
-/** The part of a `bx-toast` that `showToast` uses. */
+/** The part of a `cf-toast` that `showToast` uses. */
 export interface ToastApi {
   readonly leaving: boolean;
   dismiss(reason?: string): Promise<void>;

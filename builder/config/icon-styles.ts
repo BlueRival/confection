@@ -1,7 +1,7 @@
 // The icon sets: one set of icon shapes drawn in one of seven styles, each with a plain name that says how it looks. Every icon shape is drawn once
-// (template/design-system/implementations/custom-elements/src/shared/icons.js) and a style only sets how the lines are drawn. The data is in
-// template/design-system/stock/icon-sets.json: the seven names, their styles, the set that a type category gets when the config names none, the descriptions of
-// the icon tokens, and the words of a page for the ends and joins. This file checks that file and gives it to the rest of the factory. Nothing is read when this file loads: the functions take the icon sets as their last argument (lib/engines/icon-sets.ts reads them from a registry).
+// (src/shared/icon) and a style only sets how the lines are drawn. The data is in
+// builder/stock/icon-sets.json: the seven names, their styles, the set that a type category gets when the config names none, the descriptions of
+// the icon tokens, and the words of a page for the ends and joins. This file checks that file and gives it to the rest of the builder. Nothing is read when this file loads: the functions take the icon sets as their last argument (lib/engines/icon-sets.ts reads them from a registry).
 // A style reaches the browser and the svg files as the token group `icon` (the font token file, a primitive), so nothing else repeats a value.
 import { z } from 'zod';
 import { BuilderError } from '../pipeline/builder-error.ts';

@@ -1,4 +1,4 @@
-// The one way the factory deletes a folder with what is in it. A path to delete is built from values, and a value that is empty or wrong can make it a
+// The one way the builder deletes a folder with what is in it. A path to delete is built from values, and a value that is empty or wrong can make it a
 // folder that was never meant: the folder above, a home folder, the root. So every such delete names a base folder that it must stay inside:
 //   1. the base folder is resolved to its real path (links and `..` followed), is a folder, and is at least 2 levels below the root;
 //   2. the target is resolved the same way: the real path of the folder it is in, and its own name;

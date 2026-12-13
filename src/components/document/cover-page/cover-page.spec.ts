@@ -7,8 +7,8 @@ import { samples } from './cover-page.samples.ts';
 const sheet = fs.readFileSync(path.join(import.meta.dirname, 'cover-page.css'), 'utf8');
 
 describe('cover-page', () => {
-  it('styles the class bx-cover-page', () => {
-    expect(sheet).toMatch(/\.bx-cover-page(?![a-z0-9-])/);
+  it('styles the class cf-cover-page', () => {
+    expect(sheet).toMatch(/\.cf-cover-page(?![a-z0-9-])/);
   });
 });
 

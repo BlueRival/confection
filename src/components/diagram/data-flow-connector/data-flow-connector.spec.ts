@@ -7,8 +7,8 @@ import { samples } from './data-flow-connector.samples.ts';
 const sheet = fs.readFileSync(path.join(import.meta.dirname, 'data-flow-connector.css'), 'utf8');
 
 describe('data-flow-connector', () => {
-  it('styles the class bx-data-flow-connector', () => {
-    expect(sheet).toMatch(/\.bx-data-flow-connector(?![a-z0-9-])/);
+  it('styles the class cf-data-flow-connector', () => {
+    expect(sheet).toMatch(/\.cf-data-flow-connector(?![a-z0-9-])/);
   });
 });
 

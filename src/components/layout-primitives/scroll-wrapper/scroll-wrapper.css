@@ -1,101 +1,101 @@
 /* Implements components/scroll-wrapper/spec.md, spec version 0.2.0. */
-@layer bx.elements {
-  .bx-scroll-wrapper {
+@layer cf.elements {
+  .cf-scroll-wrapper {
     display: flex;
     flex-direction: column;
-    gap: var(--bx-space-100);
+    gap: var(--cf-space-100);
     min-inline-size: 0;
   }
 
   /* The frame holds the scroller and the two edge shadows. It names the scroll timeline for both shadows. */
-  .bx-scroll-wrapper__frame {
+  .cf-scroll-wrapper__frame {
     position: relative;
     min-inline-size: 0;
-    timeline-scope: --bx-scroll-wrapper;
+    timeline-scope: --cf-scroll-wrapper;
   }
 
-  .bx-scroll-wrapper__scroller {
+  .cf-scroll-wrapper__scroller {
     overflow-x: auto;
     overflow-y: hidden;
     overscroll-behavior-x: contain;
-    scroll-timeline: --bx-scroll-wrapper inline;
+    scroll-timeline: --cf-scroll-wrapper inline;
   }
 
-  .bx-scroll-wrapper__scroller:focus-visible {
-    outline-offset: calc(-1 * var(--bx-focus-ring-width));
+  .cf-scroll-wrapper__scroller:focus-visible {
+    outline-offset: calc(-1 * var(--cf-focus-ring-width));
   }
 
   /* Edge shadows. Each one is hidden until the scroller has more content past that edge. */
-  .bx-scroll-wrapper__frame::before,
-  .bx-scroll-wrapper__frame::after {
+  .cf-scroll-wrapper__frame::before,
+  .cf-scroll-wrapper__frame::after {
     content: "";
     position: absolute;
     inset-block: 0;
-    inline-size: var(--bx-space-200);
+    inline-size: var(--cf-space-200);
     opacity: 0;
     pointer-events: none;
-    z-index: var(--bx-z-raised);
+    z-index: var(--cf-z-raised);
   }
 
-  .bx-scroll-wrapper__frame::before {
+  .cf-scroll-wrapper__frame::before {
     inset-inline-start: 0;
-    background: linear-gradient(to right, color-mix(in srgb, var(--bx-color-text-primary) 18%, transparent), transparent);
+    background: linear-gradient(to right, color-mix(in srgb, var(--cf-color-text-primary) 18%, transparent), transparent);
   }
 
-  .bx-scroll-wrapper__frame::after {
+  .cf-scroll-wrapper__frame::after {
     inset-inline-end: 0;
-    background: linear-gradient(to left, color-mix(in srgb, var(--bx-color-text-primary) 18%, transparent), transparent);
+    background: linear-gradient(to left, color-mix(in srgb, var(--cf-color-text-primary) 18%, transparent), transparent);
   }
 
-  .bx-scroll-wrapper__frame:dir(rtl)::before {
-    background: linear-gradient(to left, color-mix(in srgb, var(--bx-color-text-primary) 18%, transparent), transparent);
+  .cf-scroll-wrapper__frame:dir(rtl)::before {
+    background: linear-gradient(to left, color-mix(in srgb, var(--cf-color-text-primary) 18%, transparent), transparent);
   }
 
-  .bx-scroll-wrapper__frame:dir(rtl)::after {
-    background: linear-gradient(to right, color-mix(in srgb, var(--bx-color-text-primary) 18%, transparent), transparent);
+  .cf-scroll-wrapper__frame:dir(rtl)::after {
+    background: linear-gradient(to right, color-mix(in srgb, var(--cf-color-text-primary) 18%, transparent), transparent);
   }
 
   /* The scroll position drives the shadows. The start shadow fades in over the first stretch of scrolling. The end
      shadow fades out over the last stretch. With no overflow the timeline is inactive and both stay hidden. */
   @supports (animation-timeline: scroll()) {
-    .bx-scroll-wrapper__frame::before {
-      animation: bx-scroll-wrapper-reveal linear both;
-      animation-timeline: --bx-scroll-wrapper;
-      animation-range: 0 var(--bx-space-200);
+    .cf-scroll-wrapper__frame::before {
+      animation: cf-scroll-wrapper-reveal linear both;
+      animation-timeline: --cf-scroll-wrapper;
+      animation-range: 0 var(--cf-space-200);
     }
 
-    .bx-scroll-wrapper__frame::after {
-      animation: bx-scroll-wrapper-conceal linear both;
-      animation-timeline: --bx-scroll-wrapper;
-      animation-range: calc(100% - var(--bx-space-200)) 100%;
+    .cf-scroll-wrapper__frame::after {
+      animation: cf-scroll-wrapper-conceal linear both;
+      animation-timeline: --cf-scroll-wrapper;
+      animation-range: calc(100% - var(--cf-space-200)) 100%;
     }
   }
 
   /* Without scroll-driven animation, the shadows are backgrounds that scroll with the content. They show on a
      scroller whose content is transparent, such as a chart or a code sample. */
   @supports not (animation-timeline: scroll()) {
-    .bx-scroll-wrapper__scroller {
+    .cf-scroll-wrapper__scroller {
       background-image:
-        linear-gradient(to right, var(--bx-color-background-surface), transparent),
-        linear-gradient(to left, var(--bx-color-background-surface), transparent),
-        linear-gradient(to right, color-mix(in srgb, var(--bx-color-text-primary) 18%, transparent), transparent),
-        linear-gradient(to left, color-mix(in srgb, var(--bx-color-text-primary) 18%, transparent), transparent);
+        linear-gradient(to right, var(--cf-color-background-surface), transparent),
+        linear-gradient(to left, var(--cf-color-background-surface), transparent),
+        linear-gradient(to right, color-mix(in srgb, var(--cf-color-text-primary) 18%, transparent), transparent),
+        linear-gradient(to left, color-mix(in srgb, var(--cf-color-text-primary) 18%, transparent), transparent);
       background-position: 0 0, 100% 0, 0 0, 100% 0;
       background-repeat: no-repeat;
-      background-size: var(--bx-space-400) 100%, var(--bx-space-400) 100%, var(--bx-space-200) 100%, var(--bx-space-200) 100%;
+      background-size: var(--cf-space-400) 100%, var(--cf-space-400) 100%, var(--cf-space-200) 100%, var(--cf-space-200) 100%;
       background-attachment: local, local, scroll, scroll;
     }
   }
 
   /* A frame with a border and a surface, for content that has none of its own. */
-  .bx-scroll-wrapper--framed .bx-scroll-wrapper__frame {
+  .cf-scroll-wrapper--framed .cf-scroll-wrapper__frame {
     overflow: hidden;
-    background: var(--bx-color-background-surface);
-    border: var(--bx-border-width-thin) solid var(--bx-color-border-subtle);
-    border-radius: var(--bx-radius-container);
+    background: var(--cf-color-background-surface);
+    border: var(--cf-border-width-thin) solid var(--cf-color-border-subtle);
+    border-radius: var(--cf-radius-container);
   }
 
-  @keyframes bx-scroll-wrapper-reveal {
+  @keyframes cf-scroll-wrapper-reveal {
     from {
       opacity: 0;
     }
@@ -105,7 +105,7 @@
     }
   }
 
-  @keyframes bx-scroll-wrapper-conceal {
+  @keyframes cf-scroll-wrapper-conceal {
     from {
       opacity: 1;
     }
@@ -116,7 +116,7 @@
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .bx-scroll-wrapper__scroller {
+    .cf-scroll-wrapper__scroller {
       scroll-behavior: auto;
     }
   }

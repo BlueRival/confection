@@ -1,149 +1,149 @@
 /* Implements components/date-picker/spec.md, spec version 0.1.0. The field is a text input; the popup holds a calendar
    and sits on the field with position: absolute. */
-@layer bx.elements {
-  .bx-date-picker {
+@layer cf.elements {
+  .cf-date-picker {
     position: relative;
     display: block;
     min-inline-size: 0;
   }
 
   /* The field is as wide as a date, so the width shows the answer's length. */
-  .bx-date-picker__field {
+  .cf-date-picker__field {
     position: relative;
     display: flex;
     inline-size: 100%;
-    max-inline-size: calc(12ch + var(--bx-size-control-md) + var(--bx-space-400));
+    max-inline-size: calc(12ch + var(--cf-size-control-md) + var(--cf-space-400));
   }
 
-  .bx-date-picker--full-width .bx-date-picker__field {
+  .cf-date-picker--full-width .cf-date-picker__field {
     max-inline-size: none;
   }
 
-  .bx-date-picker__input {
-    padding-inline-end: calc(var(--bx-size-control-md) + var(--bx-space-050));
+  .cf-date-picker__input {
+    padding-inline-end: calc(var(--cf-size-control-md) + var(--cf-space-050));
   }
 
-  .bx-date-picker__button {
+  .cf-date-picker__button {
     position: absolute;
-    inset-block: var(--bx-space-025);
-    inset-inline-end: var(--bx-space-025);
+    inset-block: var(--cf-space-025);
+    inset-inline-end: var(--cf-space-025);
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    inline-size: calc(var(--bx-size-control-md) - var(--bx-space-050));
+    inline-size: calc(var(--cf-size-control-md) - var(--cf-space-050));
     margin: 0;
     padding: 0;
     border: 0;
-    border-radius: var(--bx-radius-control);
+    border-radius: var(--cf-radius-control);
     background: transparent;
-    color: var(--bx-color-text-secondary);
+    color: var(--cf-color-text-secondary);
     cursor: pointer;
-    transition: background-color var(--bx-motion-duration-fast) var(--bx-motion-easing-standard);
+    transition: background-color var(--cf-motion-duration-fast) var(--cf-motion-easing-standard);
   }
 
-  .bx-date-picker__button:hover {
-    background: color-mix(in srgb, currentColor calc(var(--bx-opacity-state-hover) * 100%), transparent);
-    color: var(--bx-color-text-primary);
+  .cf-date-picker__button:hover {
+    background: color-mix(in srgb, currentColor calc(var(--cf-opacity-state-hover) * 100%), transparent);
+    color: var(--cf-color-text-primary);
   }
 
-  .bx-date-picker__button:active {
-    background: color-mix(in srgb, currentColor calc(var(--bx-opacity-state-pressed) * 100%), transparent);
+  .cf-date-picker__button:active {
+    background: color-mix(in srgb, currentColor calc(var(--cf-opacity-state-pressed) * 100%), transparent);
   }
 
-  .bx-date-picker__button[aria-expanded="true"] {
-    background: var(--bx-color-state-selected);
-    color: var(--bx-color-text-brand);
+  .cf-date-picker__button[aria-expanded="true"] {
+    background: var(--cf-color-state-selected);
+    color: var(--cf-color-text-brand);
   }
 
-  .bx-date-picker__button[disabled] {
+  .cf-date-picker__button[disabled] {
     background: transparent;
-    color: var(--bx-color-text-disabled);
+    color: var(--cf-color-text-disabled);
     cursor: not-allowed;
   }
 
-  .bx-date-picker__icon {
+  .cf-date-picker__icon {
     inline-size: 1.25em;
     block-size: 1.25em;
   }
 
   /* A closed popup is display none, so it is out of the layout, the Tab order, and the accessibility tree. Display
      changes at the end of the exit motion. */
-  .bx-date-picker__popup {
+  .cf-date-picker__popup {
     position: absolute;
-    z-index: var(--bx-z-dropdown);
-    inset-block-start: calc(100% + var(--bx-space-050));
+    z-index: var(--cf-z-dropdown);
+    inset-block-start: calc(100% + var(--cf-space-050));
     inset-inline-start: 0;
     inline-size: max-content;
     text-align: start;
-    min-inline-size: min(var(--bx-size-control-md) * 7 + var(--bx-space-400) + var(--bx-border-width-thin) * 2, 100vw - 2 * var(--bx-space-400));
+    min-inline-size: min(var(--cf-size-control-md) * 7 + var(--cf-space-400) + var(--cf-border-width-thin) * 2, 100vw - 2 * var(--cf-space-400));
     max-inline-size: 100%;
-    padding: var(--bx-space-200);
-    border: var(--bx-border-width-thin) solid var(--bx-color-border-default);
-    border-radius: var(--bx-radius-container);
-    background: var(--bx-color-background-surface-raised);
-    box-shadow: var(--bx-elevation-3);
-    transform: translateY(calc(var(--bx-space-050) * -1));
+    padding: var(--cf-space-200);
+    border: var(--cf-border-width-thin) solid var(--cf-color-border-default);
+    border-radius: var(--cf-radius-container);
+    background: var(--cf-color-background-surface-raised);
+    box-shadow: var(--cf-elevation-3);
+    transform: translateY(calc(var(--cf-space-050) * -1));
     transform-origin: top;
     opacity: 0;
     display: none;
     transition:
-      opacity var(--bx-motion-duration-fast) var(--bx-motion-easing-exit),
-      transform var(--bx-motion-duration-fast) var(--bx-motion-easing-exit),
-      display var(--bx-motion-duration-fast) allow-discrete;
+      opacity var(--cf-motion-duration-fast) var(--cf-motion-easing-exit),
+      transform var(--cf-motion-duration-fast) var(--cf-motion-easing-exit),
+      display var(--cf-motion-duration-fast) allow-discrete;
   }
 
-  .bx-date-picker__popup:focus {
+  .cf-date-picker__popup:focus {
     outline: none;
   }
 
-  .bx-date-picker--end .bx-date-picker__popup {
+  .cf-date-picker--end .cf-date-picker__popup {
     inset-inline-start: auto;
     inset-inline-end: 0;
   }
 
   /* No room below the field: the popup opens above it. */
-  .bx-date-picker--above .bx-date-picker__popup {
+  .cf-date-picker--above .cf-date-picker__popup {
     inset-block-start: auto;
-    inset-block-end: calc(100% + var(--bx-space-050));
-    transform: translateY(var(--bx-space-050));
+    inset-block-end: calc(100% + var(--cf-space-050));
+    transform: translateY(var(--cf-space-050));
     transform-origin: bottom;
   }
 
-  .bx-date-picker--open .bx-date-picker__popup {
+  .cf-date-picker--open .cf-date-picker__popup {
     transform: none;
     opacity: 1;
     display: block;
     transition:
-      opacity var(--bx-motion-duration-fast) var(--bx-motion-easing-enter),
-      transform var(--bx-motion-duration-fast) var(--bx-motion-easing-enter),
-      display var(--bx-motion-duration-fast) allow-discrete;
+      opacity var(--cf-motion-duration-fast) var(--cf-motion-easing-enter),
+      transform var(--cf-motion-duration-fast) var(--cf-motion-easing-enter),
+      display var(--cf-motion-duration-fast) allow-discrete;
   }
 
   @starting-style {
-    .bx-date-picker--open .bx-date-picker__popup {
-      transform: translateY(calc(var(--bx-space-050) * -1));
+    .cf-date-picker--open .cf-date-picker__popup {
+      transform: translateY(calc(var(--cf-space-050) * -1));
       opacity: 0;
     }
 
-    .bx-date-picker--above.bx-date-picker--open .bx-date-picker__popup {
-      transform: translateY(var(--bx-space-050));
+    .cf-date-picker--above.cf-date-picker--open .cf-date-picker__popup {
+      transform: translateY(var(--cf-space-050));
     }
   }
 
-  .bx-date-picker__footer {
+  .cf-date-picker__footer {
     display: flex;
     justify-content: space-between;
-    margin-block-start: var(--bx-space-100);
-    padding-block-start: var(--bx-space-100);
-    border-block-start: var(--bx-border-width-thin) solid var(--bx-color-border-subtle);
+    margin-block-start: var(--cf-space-100);
+    padding-block-start: var(--cf-space-100);
+    border-block-start: var(--cf-border-width-thin) solid var(--cf-color-border-subtle);
   }
 
   @media (forced-colors: active) {
-    .bx-date-picker__popup {
+    .cf-date-picker__popup {
       border-color: CanvasText;
     }
 
-    .bx-date-picker__button {
+    .cf-date-picker__button {
       color: ButtonText;
     }
   }

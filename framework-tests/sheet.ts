@@ -59,5 +59,5 @@ export function readSheet(dist: string, samples: readonly SheetSample[]): Sheet 
   });
 }
 
-/** The name a wrapper gives the component of a tag: bx-data-table is BxDataTable. */
+/** The name a wrapper gives the component of a tag: cf-data-table is CfDataTable. */
 export const wrapperName = (tag: string): string => tag.split('-').map((word) => word.charAt(0).toUpperCase() + word.slice(1)).join('');

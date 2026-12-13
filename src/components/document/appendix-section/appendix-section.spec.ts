@@ -7,8 +7,8 @@ import { samples } from './appendix-section.samples.ts';
 const sheet = fs.readFileSync(path.join(import.meta.dirname, 'appendix-section.css'), 'utf8');
 
 describe('appendix-section', () => {
-  it('styles the class bx-appendix-section', () => {
-    expect(sheet).toMatch(/\.bx-appendix-section(?![a-z0-9-])/);
+  it('styles the class cf-appendix-section', () => {
+    expect(sheet).toMatch(/\.cf-appendix-section(?![a-z0-9-])/);
   });
 });
 

@@ -7,8 +7,8 @@ import { samples } from './executive-summary.samples.ts';
 const sheet = fs.readFileSync(path.join(import.meta.dirname, 'executive-summary.css'), 'utf8');
 
 describe('executive-summary', () => {
-  it('styles the class bx-executive-summary', () => {
-    expect(sheet).toMatch(/\.bx-executive-summary(?![a-z0-9-])/);
+  it('styles the class cf-executive-summary', () => {
+    expect(sheet).toMatch(/\.cf-executive-summary(?![a-z0-9-])/);
   });
 });
 

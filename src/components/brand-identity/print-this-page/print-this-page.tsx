@@ -7,24 +7,24 @@ import { Icon } from '../../../shared/icon/icon';
 /**
  * A button that opens the browser print dialog. It does not print itself. The page needs a print stylesheet.
  *
- * @fires bx-print - When the button is pressed, before the print dialog opens. Cancelable.
+ * @fires cf-print - When the button is pressed, before the print dialog opens. Cancelable.
  * @part button - The native button.
  * @part icon - The icon.
  * @part label - The label text.
  */
 @Component({
-  tag: 'bx-print-this-page',
+  tag: 'cf-print-this-page',
   styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'print-this-page.css', 'print-this-page.host.css'],
   shadow: { delegatesFocus: true },
 })
-export class BxPrintThisPage {
+export class CfPrintThisPage {
   @Element() host!: HTMLElement;
 
   /** The text of the button. */
   @Prop() label = 'Print this page';
 
   /** When the button is pressed, before the print dialog opens. Cancelable. */
-  @Event({ eventName: 'bx-print', bubbles: true, composed: true, cancelable: true }) bxPrint!: EventEmitter<void>;
+  @Event({ eventName: 'cf-print', bubbles: true, composed: true, cancelable: true }) cfPrint!: EventEmitter<void>;
 
   // Opens the print dialog.
   private print(): void {
@@ -32,15 +32,15 @@ export class BxPrintThisPage {
   }
 
   private readonly handleClick = (): void => {
-    const proceed = !this.bxPrint.emit().defaultPrevented;
+    const proceed = !this.cfPrint.emit().defaultPrevented;
     if (proceed) this.print();
   };
 
   render() {
     return (
-      <button part="button" class="bx-print-this-page" type="button" onClick={this.handleClick}>
-        <Icon name="printer" class="bx-print-this-page__icon" />
-        <span part="label" class="bx-print-this-page__label">{this.label}</span>
+      <button part="button" class="cf-print-this-page" type="button" onClick={this.handleClick}>
+        <Icon name="printer" class="cf-print-this-page__icon" />
+        <span part="label" class="cf-print-this-page__label">{this.label}</span>
       </button>
     );
   }

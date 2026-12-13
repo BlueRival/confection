@@ -19,8 +19,8 @@ let nextId = 0;
  * @slot trigger - The button that opens the popover. When empty, a secondary button labelled `trigger-label` is used.
  * @slot - The popover content.
  * @slot footer - Actions aligned to the inline end.
- * @fires bx-open - When the popover has opened and focus has moved inside.
- * @fires bx-close - When the popover has closed. `detail.reason` is `escape`, `close-button`, `outside`, `focus-out`,
+ * @fires cf-open - When the popover has opened and focus has moved inside.
+ * @fires cf-close - When the popover has closed. `detail.reason` is `escape`, `close-button`, `outside`, `focus-out`,
  *   `trigger`, or `method`.
  * @part trigger - The default trigger button.
  * @part panel - The floating surface.
@@ -32,11 +32,11 @@ let nextId = 0;
  * @part icon - Each icon it shows.
  */
 @Component({
-  tag: 'bx-popover',
+  tag: 'cf-popover',
   styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../../actions/button/button.css', 'popover.css', 'popover.host.css'],
   shadow: true,
 })
-export class BxPopover {
+export class CfPopover {
   @Element() host!: HTMLElement;
 
   /** Whether the popover is open. */
@@ -55,11 +55,11 @@ export class BxPopover {
   @State() _above = false;
   @State() _hasFooter = false;
   /** When the popover has opened and focus has moved inside. */
-  @Event({ eventName: 'bx-open', bubbles: true, composed: true, cancelable: false }) bxOpen!: EventEmitter<void>;
+  @Event({ eventName: 'cf-open', bubbles: true, composed: true, cancelable: false }) cfOpen!: EventEmitter<void>;
   /** When the popover has closed. `detail.reason` is `escape`, `close-button`, `outside`, `focus-out`, `trigger`, or `method`. */
-  @Event({ eventName: 'bx-close', bubbles: true, composed: true, cancelable: false }) bxClose!: EventEmitter<{ reason: string }>;
+  @Event({ eventName: 'cf-close', bubbles: true, composed: true, cancelable: false }) cfClose!: EventEmitter<{ reason: string }>;
 
-  private readonly uid = `bx-popover-${++nextId}`;
+  private readonly uid = `cf-popover-${++nextId}`;
   private reason = '';
   private wasOpen = false;
   private restoreFocus = false;
@@ -92,11 +92,11 @@ export class BxPopover {
   // The slotted trigger, or the default button.
   private trigger(): Element | null {
     const slot = this.host.shadowRoot?.querySelector<HTMLSlotElement>('slot[name="trigger"]');
-    return slot?.assignedElements({ flatten: true })[0] ?? this.host.shadowRoot?.querySelector('.bx-popover__default-trigger') ?? null;
+    return slot?.assignedElements({ flatten: true })[0] ?? this.host.shadowRoot?.querySelector('.cf-popover__default-trigger') ?? null;
   }
 
   private panel(): HTMLElement | null {
-    return this.host.shadowRoot?.querySelector<HTMLElement>('.bx-popover__panel') ?? null;
+    return this.host.shadowRoot?.querySelector<HTMLElement>('.cf-popover__panel') ?? null;
   }
 
   /** Opens the popover. */
@@ -105,7 +105,7 @@ export class BxPopover {
     this.open = true;
   }
 
-  /** Closes the popover. `reason` is sent with `bx-close`. */
+  /** Closes the popover. `reason` is sent with `cf-close`. */
   @Method()
   async close(reason = 'method'): Promise<void> {
     this.closeFor(reason);
@@ -163,13 +163,13 @@ export class BxPopover {
     const trigger = this.trigger();
     if (this.restoreFocus && trigger instanceof HTMLElement) trigger.focus();
     this.restoreFocus = false;
-    this.bxClose.emit({ reason });
+    this.cfClose.emit({ reason });
   }
 
   // Chooses above or below (below for a trigger that is outside the window), caps the panel to the room available, and shifts it sideways until it fits the window.
   private place(): void {
     const panel = this.panel();
-    const wrapper = this.host.shadowRoot?.querySelector('.bx-popover');
+    const wrapper = this.host.shadowRoot?.querySelector('.cf-popover');
     if (!panel || !wrapper) return;
     const style = getComputedStyle(wrapper);
     const edge = toPixels(style.getPropertyValue('--_edge'));
@@ -215,7 +215,7 @@ export class BxPopover {
     const target = candidates.find(canFocus);
     if (target) await whenDrawn(target);
     (target ?? panel).focus();
-    this.bxOpen.emit();
+    this.cfOpen.emit();
   }
 
   @Listen('keydown')
@@ -254,11 +254,11 @@ export class BxPopover {
 
   private renderHeader() {
     return (
-      <div part="header" class="bx-popover__header">
-        <h2 part="heading" class="bx-popover__heading" id={`${this.uid}-heading`}>{this.heading}</h2>
+      <div part="header" class="cf-popover__header">
+        <h2 part="heading" class="cf-popover__heading" id={`${this.uid}-heading`}>{this.heading}</h2>
         {this.closable ? (
-          <button part="close-button" class="bx-popover__close" type="button" aria-label="Close" onClick={this.handleCloseClick}>
-            <Icon name="close" class="bx-popover__close-icon" />
+          <button part="close-button" class="cf-popover__close" type="button" aria-label="Close" onClick={this.handleCloseClick}>
+            <Icon name="close" class="cf-popover__close-icon" />
           </button>
         ) : null}
       </div>
@@ -268,24 +268,24 @@ export class BxPopover {
   render() {
     const hasHeader = Boolean(this.heading) || this.closable;
     const classes = {
-      'bx-popover': true,
-      'bx-popover--open': this.open,
-      'bx-popover--above': this._above,
-      'bx-popover--center': this.placement === 'center',
-      'bx-popover--end': this.placement === 'end',
+      'cf-popover': true,
+      'cf-popover--open': this.open,
+      'cf-popover--above': this._above,
+      'cf-popover--center': this.placement === 'center',
+      'cf-popover--end': this.placement === 'end',
     };
     return (
       <div class={classes} onFocusout={this.handleFocusout}>
-        <div class="bx-popover__trigger" onClick={this.handleTriggerClick}>
+        <div class="cf-popover__trigger" onClick={this.handleTriggerClick}>
           <slot name="trigger">
-            <button part="trigger" type="button" class="bx-button bx-button--secondary bx-popover__default-trigger">{this.triggerLabel}</button>
+            <button part="trigger" type="button" class="cf-button cf-button--secondary cf-popover__default-trigger">{this.triggerLabel}</button>
           </slot>
         </div>
-        <div part="panel" id={`${this.uid}-panel`} class="bx-popover__panel" role="dialog" tabindex="-1"
+        <div part="panel" id={`${this.uid}-panel`} class="cf-popover__panel" role="dialog" tabindex="-1"
           aria-labelledby={this.heading ? `${this.uid}-heading` : undefined} aria-label={!this.heading && this.label ? this.label : undefined}>
           {hasHeader ? this.renderHeader() : null}
-          <div part="body" class="bx-popover__body"><slot></slot></div>
-          <div part="footer" class="bx-popover__footer" hidden={!this._hasFooter}>
+          <div part="body" class="cf-popover__body"><slot></slot></div>
+          <div part="footer" class="cf-popover__footer" hidden={!this._hasFooter}>
             <slot name="footer" onSlotchange={this.handleFooterSlot}></slot>
           </div>
         </div>

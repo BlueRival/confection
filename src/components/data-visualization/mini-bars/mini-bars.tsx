@@ -3,7 +3,7 @@
 import { Component, Element, Prop, State, h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { formatValue } from '../../../shared/chart.helpers';
-import { BxSkeletonElement } from '../../../shared/skeleton';
+import { CfSkeletonElement } from '../../../shared/skeleton';
 import { GAP, MAX_MARK, barsOf } from './mini-bars.helpers';
 import { barMark, baseline } from './mini-bars.marks';
 import type { BarsLayout } from './mini-bars.marks';
@@ -19,14 +19,14 @@ import type { NumberFormat } from '../../../shared/setting-types';
  * @part svg - The drawing.
  */
 @Component({
-  tag: 'bx-mini-bars',
+  tag: 'cf-mini-bars',
   styleUrls: [
     '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'mini-bars.css',
     '../../media/skeleton-shape/skeleton-shape.css', '../../feedback/skeleton-loader/skeleton-loader.css', 'mini-bars.host.css',
   ],
   shadow: true,
 })
-export class BxMiniBars extends BxSkeletonElement {
+export class CfMiniBars extends CfSkeletonElement {
   @Element() host!: HTMLElement;
 
   protected override skeletonKind = 'line' as const;
@@ -93,7 +93,7 @@ export class BxMiniBars extends BxSkeletonElement {
       fmt: { format: this.format, unit: this.unit },
     };
     return (
-      <svg class="bx-mini-bars__svg" part="svg" width={w} height={plotH} viewBox={`0 0 ${w} ${plotH}`} {...this.svgAttributes()}>
+      <svg class="cf-mini-bars__svg" part="svg" width={w} height={plotH} viewBox={`0 0 ${w} ${plotH}`} {...this.svgAttributes()}>
         {lo < 0 ? baseline(w, zero) : null}
         {bars.map((b, i) => barMark(b, i, bars.length - 1, layout))}
       </svg>
@@ -103,7 +103,7 @@ export class BxMiniBars extends BxSkeletonElement {
   renderLoaded(): VNode {
     const nums = barsOf(this.data).map((b) => b.value).filter((v): v is number => typeof v === 'number');
     if (!this.width || !this.height || !nums.length) {
-      return <svg class="bx-mini-bars__svg" part="svg" width={this.width} height={this.height} {...this.svgAttributes()}></svg>;
+      return <svg class="cf-mini-bars__svg" part="svg" width={this.width} height={this.height} {...this.svgAttributes()}></svg>;
     }
     return this.renderBars(nums);
   }

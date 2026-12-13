@@ -24,14 +24,14 @@ const DEFAULTS = { links: [] as IdentifierLink[] };
  * @part statement - The official-site statement, when `statement` is set.
  */
 @Component({
-  tag: 'bx-site-identifier',
+  tag: 'cf-site-identifier',
   styleUrls: [
     '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../../layout-primitives/container/container.css',
     'site-identifier.css', 'site-identifier.host.css',
   ],
   shadow: true,
 })
-export class BxSiteIdentifier {
+export class CfSiteIdentifier {
   @Element() host!: HTMLElement;
 
   /** The name of the account. */
@@ -54,30 +54,30 @@ export class BxSiteIdentifier {
   }
 
   componentWillRender(): void {
-    applyDefaults<BxSiteIdentifier>(this, DEFAULTS);
+    applyDefaults<CfSiteIdentifier>(this, DEFAULTS);
   }
 
   private renderLinks() {
     if (!this.links.length) return null;
     return (
-      <ul part="links" class="bx-site-identifier__links">
-        {this.links.map((link) => <li><a part="link" class="bx-site-identifier__link" href={link.href}>{link.label}</a></li>)}
+      <ul part="links" class="cf-site-identifier__links">
+        {this.links.map((link) => <li><a part="link" class="cf-site-identifier__link" href={link.href}>{link.label}</a></li>)}
       </ul>
     );
   }
 
   render() {
     return (
-      <section part="base" class="bx-site-identifier" aria-label="Site identifier">
-        <div class="bx-container">
-          <div part="inner" class="bx-site-identifier__inner">
-            <div part="identity" class="bx-site-identifier__identity">
+      <section part="base" class="cf-site-identifier" aria-label="Site identifier">
+        <div class="cf-container">
+          <div part="inner" class="cf-site-identifier__inner">
+            <div part="identity" class="cf-site-identifier__identity">
               {this.slots.has('logo') ? <slot name="logo"></slot> : null}
-              <p part="account" class="bx-site-identifier__account">{this.account}</p>
-              {this.product ? <p part="product" class="bx-site-identifier__product">{this.product}</p> : null}
+              <p part="account" class="cf-site-identifier__account">{this.account}</p>
+              {this.product ? <p part="product" class="cf-site-identifier__product">{this.product}</p> : null}
             </div>
             {this.renderLinks()}
-            {this.statement ? <p part="statement" class="bx-site-identifier__statement">{this.statement}</p> : null}
+            {this.statement ? <p part="statement" class="cf-site-identifier__statement">{this.statement}</p> : null}
           </div>
         </div>
       </section>

@@ -10,19 +10,19 @@ const SIX = ['Identity', 'Network', 'Data', 'Logging', 'Compliance', 'Backup'].m
 export const samples: readonly Sample[] = [
   {
     name: 'Two teams across five domains',
-    tag: 'bx-radar-chart',
+    tag: 'cf-radar-chart',
     settings: { label: 'Security posture score by domain, October 2026', max: 100, categoryLabel: 'Domain', series: [{ key: 'storefront', label: 'Storefront' }, { key: 'billing', label: 'Billing' }], data: TWO, summary: 'Storefront scores higher on 3 of 5 domains. Billing leads on network security and logging.' },
     html: '',
   },
   {
     name: 'One team, small',
-    tag: 'bx-radar-chart',
+    tag: 'cf-radar-chart',
     settings: { label: 'Security posture score by domain, October 2026', size: 'sm', max: 100, categoryLabel: 'Domain', series: [{ key: 'storefront', label: 'Storefront' }], data: ONE, summary: 'Storefront scores lowest on logging and monitoring, 69 out of 100.' },
     html: '',
   },
   {
     name: 'Six domains, large',
-    tag: 'bx-radar-chart',
+    tag: 'cf-radar-chart',
     settings: { label: 'Control score by domain, October 2026', size: 'lg', max: 100, categoryLabel: 'Domain', series: [{ key: 'score', label: 'Score' }], data: SIX, summary: 'Scores rise from 58 for identity to 88 for backup.' },
     html: '',
   },

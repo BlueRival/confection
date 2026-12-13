@@ -1,114 +1,114 @@
 /* Implements components/footnote/spec.md, spec version 0.2.0. */
-@layer bx.elements {
+@layer cf.elements {
   /* The reference mark sits in the running text. It is raised with position, so it does not change the line height. */
-  .bx-footnote__ref {
+  .cf-footnote__ref {
     position: relative;
     inset-block-start: -0.4em;
-    padding-inline: 0 var(--bx-space-050);
-    margin-inline-start: var(--bx-space-025);
-    border-radius: var(--bx-radius-detail);
-    color: var(--bx-color-text-link);
-    font-family: var(--bx-type-label-sm-font-family);
-    font-weight: var(--bx-type-label-sm-font-weight);
+    padding-inline: 0 var(--cf-space-050);
+    margin-inline-start: var(--cf-space-025);
+    border-radius: var(--cf-radius-detail);
+    color: var(--cf-color-text-link);
+    font-family: var(--cf-type-label-sm-font-family);
+    font-weight: var(--cf-type-label-sm-font-weight);
     font-size: 0.875em;
     line-height: 0;
     text-decoration-line: none;
   }
 
-  .bx-footnote__ref:hover {
-    color: var(--bx-color-text-link-hover);
+  .cf-footnote__ref:hover {
+    color: var(--cf-color-text-link-hover);
     text-decoration-line: underline;
   }
 
-  .bx-footnote {
+  .cf-footnote {
     container-type: inline-size;
     display: flex;
     flex-direction: column;
-    gap: var(--bx-space-150);
-    padding-block-start: var(--bx-space-200);
-    border-block-start: var(--bx-border-width-thin) solid var(--bx-color-border-default);
+    gap: var(--cf-space-150);
+    padding-block-start: var(--cf-space-200);
+    border-block-start: var(--cf-border-width-thin) solid var(--cf-color-border-default);
   }
 
-  .bx-footnote__title {
-    color: var(--bx-color-text-secondary);
-    font-family: var(--bx-type-eyebrow-font-family);
-    font-weight: var(--bx-type-eyebrow-font-weight);
-    font-size: var(--bx-type-eyebrow-font-size);
-    line-height: var(--bx-type-eyebrow-line-height);
-    letter-spacing: var(--bx-type-eyebrow-letter-spacing);
-    text-transform: var(--bx-type-eyebrow-text-transform);
+  .cf-footnote__title {
+    color: var(--cf-color-text-secondary);
+    font-family: var(--cf-type-eyebrow-font-family);
+    font-weight: var(--cf-type-eyebrow-font-weight);
+    font-size: var(--cf-type-eyebrow-font-size);
+    line-height: var(--cf-type-eyebrow-line-height);
+    letter-spacing: var(--cf-type-eyebrow-letter-spacing);
+    text-transform: var(--cf-type-eyebrow-text-transform);
   }
 
-  .bx-footnote__list {
+  .cf-footnote__list {
     display: flex;
     flex-direction: column;
-    gap: var(--bx-space-100);
+    gap: var(--cf-space-100);
     margin: 0;
     padding: 0;
     list-style: none;
-    counter-reset: bx-footnote;
+    counter-reset: cf-footnote;
   }
 
-  .bx-footnote__item {
+  .cf-footnote__item {
     display: grid;
-    grid-template-columns: var(--bx-space-300) minmax(0, 1fr);
-    column-gap: var(--bx-space-100);
-    padding: var(--bx-space-050) var(--bx-space-100);
-    margin-inline: calc(var(--bx-space-100) * -1);
-    border-radius: var(--bx-radius-control);
-    counter-increment: bx-footnote;
-    scroll-margin-block: var(--bx-space-400);
+    grid-template-columns: var(--cf-space-300) minmax(0, 1fr);
+    column-gap: var(--cf-space-100);
+    padding: var(--cf-space-050) var(--cf-space-100);
+    margin-inline: calc(var(--cf-space-100) * -1);
+    border-radius: var(--cf-radius-control);
+    counter-increment: cf-footnote;
+    scroll-margin-block: var(--cf-space-400);
   }
 
-  .bx-footnote__item::before {
-    content: counter(bx-footnote) "." / "";
-    color: var(--bx-color-text-secondary);
-    font-family: var(--bx-type-caption-font-family);
-    font-weight: var(--bx-font-weight-semibold);
-    font-size: var(--bx-type-caption-font-size);
-    line-height: var(--bx-type-caption-line-height);
+  .cf-footnote__item::before {
+    content: counter(cf-footnote) "." / "";
+    color: var(--cf-color-text-secondary);
+    font-family: var(--cf-type-caption-font-family);
+    font-weight: var(--cf-font-weight-semibold);
+    font-size: var(--cf-type-caption-font-size);
+    line-height: var(--cf-type-caption-line-height);
     font-variant-numeric: tabular-nums;
   }
 
   /* The note the reader jumped to is marked with a surface and a start border, not color alone. */
-  .bx-footnote__item:target,
-  :host(:target) .bx-footnote__item {
-    background: var(--bx-color-state-selected);
-    box-shadow: inset var(--bx-border-width-heavy) 0 0 var(--bx-color-state-selected-border);
+  .cf-footnote__item:target,
+  :host(:target) .cf-footnote__item {
+    background: var(--cf-color-state-selected);
+    box-shadow: inset var(--cf-border-width-heavy) 0 0 var(--cf-color-state-selected-border);
   }
 
-  .bx-footnote__text {
+  .cf-footnote__text {
     min-width: 0;
     margin: 0;
-    color: var(--bx-color-text-secondary);
-    font-family: var(--bx-type-caption-font-family);
-    font-weight: var(--bx-type-caption-font-weight);
-    font-size: var(--bx-type-caption-font-size);
-    line-height: var(--bx-type-caption-line-height);
-    letter-spacing: var(--bx-type-caption-letter-spacing);
+    color: var(--cf-color-text-secondary);
+    font-family: var(--cf-type-caption-font-family);
+    font-weight: var(--cf-type-caption-font-weight);
+    font-size: var(--cf-type-caption-font-size);
+    line-height: var(--cf-type-caption-line-height);
+    letter-spacing: var(--cf-type-caption-letter-spacing);
     overflow-wrap: anywhere;
   }
 
-  .bx-footnote__text a {
-    color: var(--bx-color-text-link);
+  .cf-footnote__text a {
+    color: var(--cf-color-text-link);
   }
 
-  .bx-footnote__backlink {
+  .cf-footnote__backlink {
     display: inline-flex;
     align-items: center;
-    margin-inline-start: var(--bx-space-050);
+    margin-inline-start: var(--cf-space-050);
     vertical-align: text-bottom;
-    color: var(--bx-color-text-link);
+    color: var(--cf-color-text-link);
     text-decoration-line: underline;
     white-space: nowrap;
   }
 
-  .bx-footnote__backlink:hover {
-    color: var(--bx-color-text-link-hover);
+  .cf-footnote__backlink:hover {
+    color: var(--cf-color-text-link-hover);
   }
 
   @container (min-width: 800px) {
-    .bx-footnote__text {
+    .cf-footnote__text {
       max-inline-size: 80ch;
     }
   }

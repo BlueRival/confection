@@ -8,15 +8,15 @@ import { inside, send, textsOf } from '../../../../spec-support/user.ts';
 import { samples } from './chart-page.samples.ts';
 
 describe('chart-page', () => {
-  it('renders bx-chart-page with its defaults', async () => {
-    const host = await mount('<bx-chart-page></bx-chart-page>');
+  it('renders cf-chart-page with its defaults', async () => {
+    const host = await mount('<cf-chart-page></cf-chart-page>');
     expect(host.classList.contains('hydrated')).toBe(true);
   });
 });
 
 describe('chart page behavior', () => {
   it('announces a statement that the reader changed, and not the one it loads with', async () => {
-    const host = await mountElement('bx-chart-page', { heading: 'Charts', statement: 'January' });
+    const host = await mountElement('cf-chart-page', { heading: 'Charts', statement: 'January' });
     expect(textsOf(host, '[part="status"]')).toEqual(['']);
     Reflect.set(host, 'statement', 'February');
     await send(host, new Event('x'));
@@ -27,10 +27,10 @@ describe('chart page behavior', () => {
   });
 
   it('keeps the page when a filter form is submitted, and draws the filters only when there are some', async () => {
-    const host = await mountElement('bx-chart-page', { heading: 'Charts', filterLabel: 'Pick' }, '<select slot="filters"></select>');
+    const host = await mountElement('cf-chart-page', { heading: 'Charts', filterLabel: 'Pick' }, '<select slot="filters"></select>');
     const form = inside(host, '[part="filters"]');
     const submit = await send(form, new Event('submit', { bubbles: true, cancelable: true }));
-    expect([submit.defaultPrevented, form.getAttribute('aria-label'), (await mountElement('bx-chart-page', { heading: 'Charts' })).shadowRoot?.querySelector('[part="filters"]')]).toEqual([true, 'Pick', null]);
+    expect([submit.defaultPrevented, form.getAttribute('aria-label'), (await mountElement('cf-chart-page', { heading: 'Charts' })).shadowRoot?.querySelector('[part="filters"]')]).toEqual([true, 'Pick', null]);
   });
 });
 

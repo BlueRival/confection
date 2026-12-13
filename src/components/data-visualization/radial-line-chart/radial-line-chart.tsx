@@ -1,6 +1,6 @@
 import { Component, Element, Event, Fragment, Prop, h } from '@stencil/core';
 import type { EventEmitter, VNode } from '@stencil/core';
-import { BxChart } from '../../../shared/chart';
+import { CfChart } from '../../../shared/chart';
 import { formatValue } from '../../../shared/chart.helpers';
 import type { ChartPoint, ChartReading, ChartRow } from '../../../shared/chart.helpers';
 import { applyDefaults } from '../../../shared/defaults';
@@ -19,7 +19,7 @@ const COLORS = 8;
  * is at the top, and the others follow clockwise. `series` is [{ key, label }], and `data` is [{ label, values: { [key]: number } }], one row for each
  * category. A line is broken where a value is missing.
  *
- * @fires bx-point-focus - When a category becomes the active reading, by pointer or keyboard. detail: { index, label, values }.
+ * @fires cf-point-focus - When a category becomes the active reading, by pointer or keyboard. detail: { index, label, values }.
  * @part figure - The figure that holds the legend, the plot, the summary, and the data table.
  * @part legend - The names of the lines, when there are two or more.
  * @part plot - The focusable plot area.
@@ -27,7 +27,7 @@ const COLORS = 8;
  * @part table - The data table disclosure.
  */
 @Component({
-  tag: 'bx-radial-line-chart',
+  tag: 'cf-radial-line-chart',
   styleUrls: [
     '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../../data-display/table/table.css', '../../data-display/legend/legend.css',
     '../chart-axis/chart-axis.css', '../../../shared/chart-circle.css', '../chart-tooltip/chart-tooltip.css', '../chart-data-table/chart-data-table.css',
@@ -36,7 +36,7 @@ const COLORS = 8;
   ],
   shadow: true,
 })
-export class BxRadialLineChart extends BxChart {
+export class CfRadialLineChart extends CfChart {
   @Element() host!: HTMLElement;
 
   /** The lines to draw, each with its name and the key of its values in each row. */
@@ -44,12 +44,12 @@ export class BxRadialLineChart extends BxChart {
   /** The name of the column of categories in the table of the data. */
   @Prop() categoryLabel = 'Category';
   /** When a category becomes the active reading, by pointer or keyboard. detail: { index, label, values }. */
-  @Event({ eventName: 'bx-point-focus', bubbles: true, composed: true, cancelable: false }) bxPointFocus!: EventEmitter<RadialLinePointFocus>;
+  @Event({ eventName: 'cf-point-focus', bubbles: true, composed: true, cancelable: false }) cfPointFocus!: EventEmitter<RadialLinePointFocus>;
 
   protected override kind = 'Radial line chart';
 
   override componentWillRender(): void {
-    applyDefaults<BxRadialLineChart>(this, DEFAULTS);
+    applyDefaults<CfRadialLineChart>(this, DEFAULTS);
     super.componentWillRender();
   }
 
@@ -73,24 +73,24 @@ export class BxRadialLineChart extends BxChart {
   override componentDidRender(): void {
     super.componentDidRender();
     const row = this.activeChanged() ? this.rows[this.active] : undefined;
-    if (row) this.bxPointFocus.emit({ index: this.active, label: row.label ?? '', values: Object.fromEntries(this.series.map((one) => [one.key, this.cellOf(row, one)])) });
+    if (row) this.cfPointFocus.emit({ index: this.active, label: row.label ?? '', values: Object.fromEntries(this.series.map((one) => [one.key, this.cellOf(row, one)])) });
   }
 
-  private colorClass({ slot }: RadialLineSeries, place: number): string { return `bx-radial-line-chart__series--s${slot ?? (place % COLORS) + 1}`; }
+  private colorClass({ slot }: RadialLineSeries, place: number): string { return `cf-radial-line-chart__series--s${slot ?? (place % COLORS) + 1}`; }
 
   // The same line as in the plot, color and pattern, beside the name of its series.
   private renderKey(one: RadialLineSeries, place: number): VNode {
     return (
-      <svg class={`bx-radial-line-chart__key ${this.colorClass(one, place)}`} width="26" height="12" viewBox="0 0 26 12" aria-hidden="true">
-        <path class={`bx-radial-line-chart__line bx-radial-line-chart__line--${patternOf(place)}`} d="M0,6L26,6"></path>
+      <svg class={`cf-radial-line-chart__key ${this.colorClass(one, place)}`} width="26" height="12" viewBox="0 0 26 12" aria-hidden="true">
+        <path class={`cf-radial-line-chart__line cf-radial-line-chart__line--${patternOf(place)}`} d="M0,6L26,6"></path>
       </svg>
     );
   }
 
   protected override renderLegend(): VNode | null {
     return this.series.length < 2 ? null : (
-      <ul class="bx-legend" part="legend" role="list" aria-label="Series">
-        {this.series.map((one, place) => <li class="bx-legend__item">{this.renderKey(one, place)}<span class="bx-legend__label">{one.label}</span></li>)}
+      <ul class="cf-legend" part="legend" role="list" aria-label="Series">
+        {this.series.map((one, place) => <li class="cf-legend__item">{this.renderKey(one, place)}<span class="cf-legend__label">{one.label}</span></li>)}
       </ul>
     );
   }
@@ -98,13 +98,13 @@ export class BxRadialLineChart extends BxChart {
   protected override renderTooltip(): VNode | null {
     const row = this.rows[this.active];
     return row ? (
-      <div class="bx-chart-tooltip" part="tooltip" aria-hidden="true">
-        <span class="bx-chart-tooltip__label">{row.label}</span>
+      <div class="cf-chart-tooltip" part="tooltip" aria-hidden="true">
+        <span class="cf-chart-tooltip__label">{row.label}</span>
         {this.series.map((one, place) => (
-          <div class="bx-radial-line-chart__tooltip-row">
+          <div class="cf-radial-line-chart__tooltip-row">
             {this.renderKey(one, place)}
-            <span class="bx-chart-tooltip__value">{this.cellText(row, one)}</span>
-            <span class="bx-chart-tooltip__label">{one.label}</span>
+            <span class="cf-chart-tooltip__value">{this.cellText(row, one)}</span>
+            <span class="cf-chart-tooltip__label">{one.label}</span>
           </div>))}
       </div>
     ) : null;
@@ -126,24 +126,24 @@ export class BxRadialLineChart extends BxChart {
         {circle.labels.map(({ shown }, i) => (shown || i === this.active ? this.renderSpoke(circle, i) : null))}
         {series.map((one, place) => this.renderLine(circle, lines[place] ?? [], [one, place]))}
         {circleTexts(circle, this.active)}
-        <rect class="bx-chart-axis__hit" x="0" y="0" width={w} height={plotH} onPointerMove={pick} onPointerDown={pick}></rect>
+        <rect class="cf-chart-axis__hit" x="0" y="0" width={w} height={plotH} onPointerMove={pick} onPointerDown={pick}></rect>
       </Fragment>
     );
   }
 
   private renderSpoke({ at, hole, outer }: Circle, i: number): VNode {
     const [[x1, y1], [x2, y2]] = [at(i, hole), at(i, outer)];
-    return <line class={`bx-radial-line-chart__spoke ${i === this.active ? 'bx-radial-line-chart__spoke--active' : ''}`} x1={x1} y1={y1} x2={x2} y2={y2}></line>;
+    return <line class={`cf-radial-line-chart__spoke ${i === this.active ? 'cf-radial-line-chart__spoke--active' : ''}`} x1={x1} y1={y1} x2={x2} y2={y2}></line>;
   }
 
   private renderLine(circle: Circle, values: readonly (number | null)[], [one, place]: readonly [RadialLineSeries, number]): VNode {
     return (
       <g class={this.colorClass(one, place)} pointer-events="none">
-        <path class={`bx-radial-line-chart__line bx-radial-line-chart__line--${patternOf(place)}`} d={linePath(circle, values)}></path>
+        <path class={`cf-radial-line-chart__line cf-radial-line-chart__line--${patternOf(place)}`} d={linePath(circle, values)}></path>
         {values.map((value, i) => {
           if (value === null || (i !== this.active && !standsAlone(values, i))) return null;
           const [cx, cy] = circle.at(i, circle.radius(value));
-          return <circle class="bx-radial-line-chart__dot" cx={cx} cy={cy} r={DOT}></circle>;
+          return <circle class="cf-radial-line-chart__dot" cx={cx} cy={cy} r={DOT}></circle>;
         })}
       </g>
     );

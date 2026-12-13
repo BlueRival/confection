@@ -5,8 +5,8 @@ import { checkContract } from '../../../../spec-support/contract.ts';
 import { samples } from './block-quote.samples.ts';
 
 describe('block-quote', () => {
-  it('renders bx-block-quote with its defaults', async () => {
-    const host = await mount('<bx-block-quote></bx-block-quote>');
+  it('renders cf-block-quote with its defaults', async () => {
+    const host = await mount('<cf-block-quote></cf-block-quote>');
     expect(host.classList.contains('hydrated')).toBe(true);
   });
 });

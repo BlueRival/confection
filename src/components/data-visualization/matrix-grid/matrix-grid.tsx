@@ -3,7 +3,7 @@
 import { Component, Element, Fragment, Prop, h, Event } from '@stencil/core';
 import type { EventEmitter } from '@stencil/core';
 import type { VNode } from '@stencil/core';
-import { BxChart } from '../../../shared/chart';
+import { CfChart } from '../../../shared/chart';
 import type { ChartReading, ChartRow } from '../../../shared/chart.helpers';
 import { gridIndex, textWidth, fitLines, wrapOrCut, thinEvery, AXIS_GLYPH } from '../../../shared/chart-parts/chart-parts';
 import { FONT, GAP, HEADER, LABEL_FONT, ROW, HALF, DEFAULT_STATUSES } from './matrix-grid.helpers';
@@ -16,7 +16,7 @@ import type { MatrixHeaders, MatrixLayout, MatrixLine, MatrixPoint, MatrixStatus
  * `statuses` is [{ key, label, short, tone, shape }]; the default is Implemented, Partly implemented, Not implemented,
  * and Not applicable. Each status has a color and its own shape, and the cell shows its name when the column is wide enough.
  *
- * @fires bx-point-focus - When a cell becomes the active reading, by pointer or keyboard. detail: { index, row, column, status, note }.
+ * @fires cf-point-focus - When a cell becomes the active reading, by pointer or keyboard. detail: { index, row, column, status, note }.
  * @part figure - The figure that holds the key, the plot, the summary, and the data table.
  * @part legend - The key of the statuses.
  * @part plot - The focusable grid.
@@ -24,7 +24,7 @@ import type { MatrixHeaders, MatrixLayout, MatrixLine, MatrixPoint, MatrixStatus
  * @part table - The data table disclosure.
  */
 @Component({
-  tag: 'bx-matrix-grid',
+  tag: 'cf-matrix-grid',
   styleUrls: [
     '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../../data-display/table/table.css', '../../data-display/legend/legend.css',
     '../chart-axis/chart-axis.css', '../chart-tooltip/chart-tooltip.css', '../chart-data-table/chart-data-table.css',
@@ -33,7 +33,7 @@ import type { MatrixHeaders, MatrixLayout, MatrixLine, MatrixPoint, MatrixStatus
   ],
   shadow: true,
 })
-export class BxMatrixGrid extends BxChart {
+export class CfMatrixGrid extends CfChart {
   @Element() host!: HTMLElement;
 
   /** The rows to show, as a list of { key, label }. */
@@ -49,7 +49,7 @@ export class BxMatrixGrid extends BxChart {
   /** The text shown when there is nothing to show. */
   @Prop() emptyText = '';
   /** When a cell becomes the active reading, by pointer or keyboard. detail: { index, row, column, status, note }. */
-  @Event({ eventName: 'bx-point-focus', bubbles: true, composed: true, cancelable: false }) bxPointFocus!: EventEmitter<{ index: number; row: string | undefined; column: string | undefined; status: unknown; note: unknown }>;
+  @Event({ eventName: 'cf-point-focus', bubbles: true, composed: true, cancelable: false }) cfPointFocus!: EventEmitter<{ index: number; row: string | undefined; column: string | undefined; status: unknown; note: unknown }>;
 
   protected override kind = 'Matrix grid';
 
@@ -110,7 +110,7 @@ export class BxMatrixGrid extends BxChart {
       const p = this.points[this.active];
       if (!p) return;
       const item = this.itemAt(p.r, p.c);
-      this.bxPointFocus.emit({ index: this.active, row: this.rowList[p.r]?.key, column: this.columnList[p.c]?.key, status: item?.status ?? null, note: item?.note ?? '' });
+      this.cfPointFocus.emit({ index: this.active, row: this.rowList[p.r]?.key, column: this.columnList[p.c]?.key, status: item?.status ?? null, note: item?.note ?? '' });
     }
   }
 
@@ -122,7 +122,7 @@ export class BxMatrixGrid extends BxChart {
 
   // The cell under the pointer, from its place in the grid.
   private pick(event: PointerEvent): void {
-    const svgEl = this.host.shadowRoot?.querySelector('.bx-chart-axis__svg');
+    const svgEl = this.host.shadowRoot?.querySelector('.cf-chart-axis__svg');
     if (!svgEl) return;
     const box = svgEl.getBoundingClientRect();
     const { labelW, colW } = this.layout(this.width);
@@ -135,11 +135,11 @@ export class BxMatrixGrid extends BxChart {
   protected override renderLegend(): VNode | null {
     if (!this.hasData) return null;
     return (
-      <ul class="bx-legend" part="legend" role="list" aria-label="Status">
+      <ul class="cf-legend" part="legend" role="list" aria-label="Status">
         {this.statusList.map((s) => (
-          <li class="bx-legend__item">
-            <svg class="bx-matrix-grid__key" width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">{symbol(s, 11, 11)}</svg>
-            <span class="bx-legend__label">{s.label}</span>
+          <li class="cf-legend__item">
+            <svg class="cf-matrix-grid__key" width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">{symbol(s, 11, 11)}</svg>
+            <span class="cf-legend__label">{s.label}</span>
           </li>))}
       </ul>
     );
@@ -147,7 +147,7 @@ export class BxMatrixGrid extends BxChart {
 
   override renderLoaded(): VNode {
     if (!this.hasData) {
-      return <bx-chart-empty-state size={this.size} heading={this.emptyHeading} text={this.emptyText} icon="shield"></bx-chart-empty-state>;
+      return <cf-chart-empty-state size={this.size} heading={this.emptyHeading} text={this.emptyText} icon="shield"></cf-chart-empty-state>;
     }
     return super.renderLoaded();
   }
@@ -163,11 +163,11 @@ export class BxMatrixGrid extends BxChart {
     if (this.active >= 0) this.anchor = { x: labelW + activeCol * colW + colW / 2, y: top + activeRow * ROW };
     return (
       <Fragment>
-        <rect class="bx-chart-axis__hit" x="0" y="0" width={w} height={top + rows.length * ROW}
+        <rect class="cf-chart-axis__hit" x="0" y="0" width={w} height={top + rows.length * ROW}
           onPointerMove={(e: PointerEvent) => this.pick(e)} onPointerDown={(e: PointerEvent) => this.pick(e)}></rect>
         {cols.map((col, c) => this.renderHead(head, col, c, labelW + c * colW + colW / 2, c === activeCol))}
         {rows.map((row, r) => this.renderRow(row, r, { labelW, colW, top, active: r === activeRow }))}
-        {this.active >= 0 ? <rect class="bx-matrix-grid__cell bx-matrix-grid__cell--active" x={labelW + activeCol * colW} y={top + activeRow * ROW}
+        {this.active >= 0 ? <rect class="cf-matrix-grid__cell cf-matrix-grid__cell--active" x={labelW + activeCol * colW} y={top + activeRow * ROW}
           width={colW - GAP} height={ROW - GAP} rx="4"></rect> : null}
       </Fragment>
     );
@@ -175,13 +175,13 @@ export class BxMatrixGrid extends BxChart {
 
   // The head of one column: turned to read upward, or wrapped into lines.
   private renderHead(head: MatrixHeaders, col: MatrixLine, c: number, cx: number, isActive: boolean): VNode | null {
-    const active = isActive ? 'bx-chart-axis__category--active' : '';
+    const active = isActive ? 'cf-chart-axis__category--active' : '';
     const top = head.height;
     if (head.turned) {
-      return c % head.every ? null : <text class={`bx-chart-axis__category ${active}`} x={cx} y={top - 8} dy="0.32em" transform={`rotate(-90 ${cx} ${top - 8})`} pointer-events="none">{col.label}</text>;
+      return c % head.every ? null : <text class={`cf-chart-axis__category ${active}`} x={cx} y={top - 8} dy="0.32em" transform={`rotate(-90 ${cx} ${top - 8})`} pointer-events="none">{col.label}</text>;
     }
     const lines = head.lines[c] ?? [];
-    return <text class={`bx-chart-axis__category ${active}`} x={cx} y={top - 10 - (lines.length - 1) * 15}
+    return <text class={`cf-chart-axis__category ${active}`} x={cx} y={top - 10 - (lines.length - 1) * 15}
       text-anchor="middle" pointer-events="none">{lines.map((l, n) => <tspan x={cx} dy={n ? 15 : 0}>{l}</tspan>)}</text>;
   }
 
@@ -190,7 +190,7 @@ export class BxMatrixGrid extends BxChart {
     const labelChars = Math.max(4, Math.floor((labelW - 12) / (LABEL_FONT * AXIS_GLYPH)));
     return (
       <Fragment>
-        <text class={`bx-chart-axis__category ${active ? 'bx-chart-axis__category--active' : ''}`} x="0" y={top + r * ROW + ROW / 2} pointer-events="none">
+        <text class={`cf-chart-axis__category ${active ? 'cf-chart-axis__category--active' : ''}`} x="0" y={top + r * ROW + ROW / 2} pointer-events="none">
           {wrapOrCut(row.label, labelChars).map((line, n, all) => <tspan x="0" dy={n ? '1.2em' : all.length > 1 ? '-0.2em' : '0.32em'}>{line}</tspan>)}
         </text>
         {this.columnList.map((_, c) => this.renderCell(r, c, labelW + c * colW, top + r * ROW, colW - GAP))}
@@ -205,9 +205,9 @@ export class BxMatrixGrid extends BxChart {
     const cx = withText ? x + cw / 2 - (textWidth(text, FONT) + 8) / 2 : x + cw / 2;
     return (
       <Fragment>
-        <rect class="bx-matrix-grid__cell" x={x} y={y} width={cw} height={ROW - GAP} rx="4"></rect>
+        <rect class="cf-matrix-grid__cell" x={x} y={y} width={cw} height={ROW - GAP} rx="4"></rect>
         {s ? symbol(s, cx, y + (ROW - GAP) / 2) : null}
-        {withText ? <text class="bx-matrix-grid__text" x={cx + HALF + 8} y={y + (ROW - GAP) / 2} dy="0.32em">{text}</text> : null}
+        {withText ? <text class="cf-matrix-grid__text" x={cx + HALF + 8} y={y + (ROW - GAP) / 2} dy="0.32em">{text}</text> : null}
       </Fragment>
     );
   }

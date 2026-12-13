@@ -8,12 +8,12 @@ import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { textsOf } from '../../../../spec-support/user.ts';
 import { samples } from './range-bar-chart.samples.ts';
 
-const TAG = 'bx-range-bar-chart';
+const TAG = 'cf-range-bar-chart';
 
 type Bar = Readonly<Record<'x' | 'width', number>>;
-const barsOf = (root: ParentNode): Bar[] => [...root.querySelectorAll('.bx-range-bar-chart__bar')]
+const barsOf = (root: ParentNode): Bar[] => [...root.querySelectorAll('.cf-range-bar-chart__bar')]
   .map((bar) => ({ x: Number(bar.getAttribute('x')), width: Number(bar.getAttribute('width')) }));
-const valuesOf = (root: ParentNode): string[] => [...root.querySelectorAll('.bx-chart-axis__value')].map((text) => text.textContent);
+const valuesOf = (root: ParentNode): string[] => [...root.querySelectorAll('.cf-chart-axis__value')].map((text) => text.textContent);
 
 describe('range-bar-chart', () => {
   checkReading(samples);
@@ -39,7 +39,7 @@ describe('range-bar-chart', () => {
 
   it('starts its axis near the lowest value, not at zero', async () => {
     const root = await drawn(TAG, { data: [{ label: 'A', from: 900, to: 1000 }] }, [600, 300]);
-    expect(root.querySelector('.bx-chart-axis__tick')?.textContent).toBe('900');
+    expect(root.querySelector('.cf-chart-axis__tick')?.textContent).toBe('900');
   });
 
   it('draws a range given the wrong way around, from its lower value', async () => {
@@ -72,5 +72,5 @@ describe('range-bar-chart', () => {
 
 checkContract(import.meta.dirname, samples, {
   parts: ['tooltip'],
-  classes: ['bx-range-bar-chart__bar--active', 'bx-range-bar-chart__bar--s3', 'bx-range-bar-chart__bar--s5', 'bx-range-bar-chart__bar--s6', 'bx-range-bar-chart__bar--s7', 'bx-range-bar-chart__bar--s8'],
+  classes: ['cf-range-bar-chart__bar--active', 'cf-range-bar-chart__bar--s3', 'cf-range-bar-chart__bar--s5', 'cf-range-bar-chart__bar--s6', 'cf-range-bar-chart__bar--s7', 'cf-range-bar-chart__bar--s8'],
 });

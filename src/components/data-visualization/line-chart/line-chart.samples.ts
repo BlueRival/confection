@@ -13,7 +13,7 @@ const GAP = Array.from({ length: 30 }, (_, i) => ({ date: day(i + 1), values: { 
 export const samples: readonly Sample[] = [
   {
     name: 'Three projects with a budget line',
-    tag: 'bx-line-chart',
+    tag: 'cf-line-chart',
     settings: {
       label: 'Daily spend, October 2026', format: 'currency', series: [{ key: 'storefront', label: 'Storefront' }, { key: 'booking', label: 'Booking' }, { key: 'records', label: 'Records team' }], data: THREE,
       reference: { value: 2600, label: 'Daily budget' }, summary: 'Storefront spends the most each day and stays under the $2,600 daily budget.',
@@ -22,13 +22,13 @@ export const samples: readonly Sample[] = [
   },
   {
     name: 'One project as an area, large',
-    tag: 'bx-line-chart',
+    tag: 'cf-line-chart',
     settings: { label: 'Daily spend, October 2026', format: 'currency', size: 'lg', area: true, series: [{ key: 'storefront', label: 'Storefront' }], data: ONE, summary: 'Storefront spend rose slowly through October.' },
     html: '',
   },
   {
     name: 'With a gap in the data, small',
-    tag: 'bx-line-chart',
+    tag: 'cf-line-chart',
     settings: { label: 'Daily spend, October 2026', format: 'currency', size: 'sm', series: [{ key: 'storefront', label: 'Storefront' }, { key: 'booking', label: 'Booking', slot: 3 }], data: GAP, annotations: [{ date: day(10), series: 'booking', text: 'Booking was closed' }], summary: 'Booking has no data from October 13 to 15.' },
     html: '',
   },

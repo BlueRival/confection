@@ -12,7 +12,7 @@ const PARTIAL = /\{\{>\s*([a-z0-9-]+)\s*\}\}/gi;
 const MOST_ROUNDS = 8;
 
 const bandCell = (percent: string, number: number): string =>
-  `<td width="${percent}%" height="4" bgcolor="var(--bx-color-signature-band-${number})" style="width:${percent}%;height:4px;font-size:0;line-height:0;background-color:var(--bx-color-signature-band-${number});">&nbsp;</td>`;
+  `<td width="${percent}%" height="4" bgcolor="var(--cf-color-signature-band-${number})" style="width:${percent}%;height:4px;font-size:0;line-height:0;background-color:var(--cf-color-signature-band-${number});">&nbsp;</td>`;
 
 /** The shared part that draws the signature band: one cell for each of its `count` colors. A system without a band has an empty part. */
 export function bandPartial(count: number): string {

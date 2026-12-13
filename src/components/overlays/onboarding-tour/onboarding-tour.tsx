@@ -28,10 +28,10 @@ interface Metrics {
  * `{ target, heading, body, placement }`. `target` is a CSS selector or an element and is optional: a step without a
  * target is centered. `placement` is `bottom` (default), `top`, `start`, or `end`.
  *
- * @fires bx-step-change - When a step is shown. `detail` has `index`, `previousIndex` (-1 for the first step), `count`,
+ * @fires cf-step-change - When a step is shown. `detail` has `index`, `previousIndex` (-1 for the first step), `count`,
  *   and `step`.
- * @fires bx-complete - When the user chooses Done on the last step.
- * @fires bx-skip - When the user ends the tour early. `detail.reason` is `button` or `escape`, and `detail.index` is the
+ * @fires cf-complete - When the user chooses Done on the last step.
+ * @fires cf-skip - When the user ends the tour early. `detail.reason` is `button` or `escape`, and `detail.index` is the
  *   step shown.
  * @part ring - The outline drawn around the target.
  * @part panel - The floating step panel.
@@ -44,11 +44,11 @@ interface Metrics {
  * @part next - The Next or Done button.
  */
 @Component({
-  tag: 'bx-onboarding-tour',
+  tag: 'cf-onboarding-tour',
   styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../../actions/button/button.css', 'onboarding-tour.css', 'onboarding-tour.host.css'],
   shadow: true,
 })
-export class BxOnboardingTour {
+export class CfOnboardingTour {
   @Element() host!: HTMLElement;
 
   /** Whether the tour is showing. */
@@ -60,13 +60,13 @@ export class BxOnboardingTour {
 
   @State() _centered = false;
   /** When a step is shown. `detail` has `index`, `previousIndex` (-1 for the first step), `count`, and `step`. */
-  @Event({ eventName: 'bx-step-change', bubbles: true, composed: true, cancelable: false }) bxStepChange!: EventEmitter<{ index: number; previousIndex: number; count: number; step: TourStep | undefined }>;
+  @Event({ eventName: 'cf-step-change', bubbles: true, composed: true, cancelable: false }) cfStepChange!: EventEmitter<{ index: number; previousIndex: number; count: number; step: TourStep | undefined }>;
   /** When the user chooses Done on the last step. */
-  @Event({ eventName: 'bx-complete', bubbles: true, composed: true, cancelable: false }) bxComplete!: EventEmitter<{ count: number }>;
+  @Event({ eventName: 'cf-complete', bubbles: true, composed: true, cancelable: false }) cfComplete!: EventEmitter<{ count: number }>;
   /** When the user ends the tour early. `detail.reason` is `button` or `escape`, and `detail.index` is the step shown. */
-  @Event({ eventName: 'bx-skip', bubbles: true, composed: true, cancelable: false }) bxSkip!: EventEmitter<{ reason: string; index: number }>;
+  @Event({ eventName: 'cf-skip', bubbles: true, composed: true, cancelable: false }) cfSkip!: EventEmitter<{ reason: string; index: number }>;
 
-  private readonly uid = `bx-onboarding-tour-${++nextId}`;
+  private readonly uid = `cf-onboarding-tour-${++nextId}`;
   private previous = -1;
   private shown = false;
   private returnTo: Element | null = null;
@@ -97,7 +97,7 @@ export class BxOnboardingTour {
   }
 
   componentWillRender(): void {
-    applyDefaults<BxOnboardingTour>(this, DEFAULTS);
+    applyDefaults<CfOnboardingTour>(this, DEFAULTS);
   }
 
   componentDidRender(): void {
@@ -117,7 +117,7 @@ export class BxOnboardingTour {
   }
 
   private panel(): HTMLElement | null {
-    return this.host.shadowRoot?.querySelector<HTMLElement>('.bx-onboarding-tour__panel') ?? null;
+    return this.host.shadowRoot?.querySelector<HTMLElement>('.cf-onboarding-tour__panel') ?? null;
   }
 
   /** Starts the tour at a step. The previously focused element gets focus back when the tour ends. */
@@ -148,13 +148,13 @@ export class BxOnboardingTour {
     this.index = index;
   }
 
-  /** Ends the tour as completed and sends `bx-complete`. */
+  /** Ends the tour as completed and sends `cf-complete`. */
   @Method()
   async finish(): Promise<void> {
     this.finishTour();
   }
 
-  /** Ends the tour early and sends `bx-skip`. `reason` is `button` or `escape`. */
+  /** Ends the tour early and sends `cf-skip`. `reason` is `button` or `escape`. */
   @Method()
   async skip(reason = 'button'): Promise<void> {
     this.skipFor(reason);
@@ -182,13 +182,13 @@ export class BxOnboardingTour {
 
   private finishTour(): void {
     this.open = false;
-    this.bxComplete.emit({ count: this.steps.length });
+    this.cfComplete.emit({ count: this.steps.length });
   }
 
   private skipFor(reason: string): void {
     const index = this.index;
     this.open = false;
-    this.bxSkip.emit({ reason, index });
+    this.cfSkip.emit({ reason, index });
   }
 
   // Resolves the step's target in the page. A missing or hidden target gives null and the step is centered.
@@ -223,7 +223,7 @@ export class BxOnboardingTour {
     this.targetElement?.scrollIntoView({ block: 'center', inline: 'nearest' });
     this.place();
     this.panel()?.focus({ preventScroll: true });
-    this.bxStepChange.emit({ index: this.index, previousIndex: this.previous, count: this.steps.length, step: this.step() });
+    this.cfStepChange.emit({ index: this.index, previousIndex: this.previous, count: this.steps.length, step: this.step() });
   }
 
   private hideTour(): void {
@@ -257,8 +257,8 @@ export class BxOnboardingTour {
   // measured from the corner of the layer: that is the corner of the window, or of a part of the page that holds what is fixed inside it.
   private place(): void {
     const panel = this.panel();
-    const ring = this.host.shadowRoot?.querySelector<HTMLElement>('.bx-onboarding-tour__ring');
-    const wrapper = this.host.shadowRoot?.querySelector('.bx-onboarding-tour');
+    const ring = this.host.shadowRoot?.querySelector<HTMLElement>('.cf-onboarding-tour__ring');
+    const wrapper = this.host.shadowRoot?.querySelector('.cf-onboarding-tour');
     if (!panel || !ring || !wrapper) return;
     const style = getComputedStyle(wrapper);
     const frame = wrapper.getBoundingClientRect();
@@ -312,20 +312,20 @@ export class BxOnboardingTour {
     const count = this.steps.length;
     const last = this.index === count - 1;
     return (
-      <div class="bx-onboarding-tour">
-        <div part="ring" class="bx-onboarding-tour__ring" aria-hidden="true" hidden={this._centered}></div>
-        <div part="panel" class={{ 'bx-onboarding-tour__panel': true, 'bx-onboarding-tour__panel--centered': this._centered }}
+      <div class="cf-onboarding-tour">
+        <div part="ring" class="cf-onboarding-tour__ring" aria-hidden="true" hidden={this._centered}></div>
+        <div part="panel" class={{ 'cf-onboarding-tour__panel': true, 'cf-onboarding-tour__panel--centered': this._centered }}
           role="dialog" tabindex="-1" aria-labelledby={`${this.uid}-heading`} aria-describedby={`${this.uid}-body`}>
-          <p part="count" class="bx-onboarding-tour__count" aria-live="polite">{`Step ${this.index + 1} of ${count}`}</p>
-          <h2 part="heading" class="bx-onboarding-tour__heading" id={`${this.uid}-heading`}>{step.heading}</h2>
-          <p part="body" class="bx-onboarding-tour__body" id={`${this.uid}-body`}>{step.body}</p>
-          <div part="actions" class="bx-onboarding-tour__actions">
-            <button part="skip" type="button" class="bx-button bx-button--tertiary bx-button--sm bx-onboarding-tour__skip"
+          <p part="count" class="cf-onboarding-tour__count" aria-live="polite">{`Step ${this.index + 1} of ${count}`}</p>
+          <h2 part="heading" class="cf-onboarding-tour__heading" id={`${this.uid}-heading`}>{step.heading}</h2>
+          <p part="body" class="cf-onboarding-tour__body" id={`${this.uid}-body`}>{step.body}</p>
+          <div part="actions" class="cf-onboarding-tour__actions">
+            <button part="skip" type="button" class="cf-button cf-button--tertiary cf-button--sm cf-onboarding-tour__skip"
               onClick={this.handleSkip}>Skip tour</button>
             {this.index > 0 ? (
-              <button part="back" type="button" class="bx-button bx-button--secondary bx-button--sm" onClick={this.handleBack}>Back</button>
+              <button part="back" type="button" class="cf-button cf-button--secondary cf-button--sm" onClick={this.handleBack}>Back</button>
             ) : null}
-            <button part="next" type="button" class="bx-button bx-button--primary bx-button--sm" onClick={this.handleNext}>{last ? 'Done' : 'Next'}</button>
+            <button part="next" type="button" class="cf-button cf-button--primary cf-button--sm" onClick={this.handleNext}>{last ? 'Done' : 'Next'}</button>
           </div>
         </div>
       </div>

@@ -3,7 +3,7 @@ import { AttachInternals, Component, Element, Prop, h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { applyDefaults } from '../../../shared/defaults';
 import { Icon } from '../../../shared/icon/icon';
-import { BxListControl } from '../../../shared/list-control';
+import { CfListControl } from '../../../shared/list-control';
 import { liveChecked } from '../../../shared/live';
 import type { CheckboxGroupOption } from './checkbox-group.types';
 
@@ -31,7 +31,7 @@ const DEFAULTS = { value: [] as string[], options: [] as CheckboxGroupOption[] }
  * @part icon - Each icon it shows.
  */
 @Component({
-  tag: 'bx-checkbox-group',
+  tag: 'cf-checkbox-group',
   styleUrls: [
     '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../form-field/form-field.css',
     '../../feedback/inline-validation-message/inline-validation-message.css', '../checkbox/checkbox.css', 'checkbox-group.css', 'checkbox-group.host.css',
@@ -39,7 +39,7 @@ const DEFAULTS = { value: [] as string[], options: [] as CheckboxGroupOption[] }
   shadow: { delegatesFocus: true },
   formAssociated: true,
 })
-export class BxCheckboxGroup extends BxListControl {
+export class CfCheckboxGroup extends CfListControl {
   @Element() host!: HTMLElement;
   @AttachInternals() internals!: ElementInternals;
 
@@ -53,12 +53,12 @@ export class BxCheckboxGroup extends BxListControl {
   @Prop() selectAllLabel = 'Select all';
 
   override connectedCallback(): void {
-    applyDefaults<BxCheckboxGroup>(this, DEFAULTS);
+    applyDefaults<CfCheckboxGroup>(this, DEFAULTS);
     super.connectedCallback();
   }
 
   componentWillRender(): void {
-    applyDefaults<BxCheckboxGroup>(this, DEFAULTS);
+    applyDefaults<CfCheckboxGroup>(this, DEFAULTS);
   }
 
   private get inputs(): HTMLInputElement[] {
@@ -107,9 +107,9 @@ export class BxCheckboxGroup extends BxListControl {
 
   private renderBox(): VNode[] {
     return [
-      <span part="box" class="bx-checkbox__box" aria-hidden="true"></span>,
-      <Icon name="check" class="bx-checkbox__icon bx-checkbox__icon--check" />,
-      <Icon name="minus" class="bx-checkbox__icon bx-checkbox__icon--minus" />,
+      <span part="box" class="cf-checkbox__box" aria-hidden="true"></span>,
+      <Icon name="check" class="cf-checkbox__icon cf-checkbox__icon--check" />,
+      <Icon name="minus" class="cf-checkbox__icon cf-checkbox__icon--minus" />,
     ];
   }
 
@@ -117,13 +117,13 @@ export class BxCheckboxGroup extends BxListControl {
     const id = `option-${index}`;
     const checked = this.value.includes(option.value);
     return (
-      <div part="option" class="bx-checkbox">
-        <input part="input" id={id} data-option="" class="bx-checkbox__input" type="checkbox" value={option.value}
+      <div part="option" class="cf-checkbox">
+        <input part="input" id={id} data-option="" class="cf-checkbox__input" type="checkbox" value={option.value}
           checked={checked} ref={liveChecked(checked)} disabled={this.disabled || option.disabled}
           aria-describedby={option.hint ? `${id}-hint` : undefined} onChange={this.handleOption} />
         {this.renderBox()}
-        <label part="label" class="bx-checkbox__label" htmlFor={id}>{option.label}</label>
-        {option.hint ? <p part="hint" class="bx-checkbox__hint" id={`${id}-hint`}>{option.hint}</p> : null}
+        <label part="label" class="cf-checkbox__label" htmlFor={id}>{option.label}</label>
+        {option.hint ? <p part="hint" class="cf-checkbox__hint" id={`${id}-hint`}>{option.hint}</p> : null}
       </div>
     );
   }
@@ -133,12 +133,12 @@ export class BxCheckboxGroup extends BxListControl {
     const enabled = this.enabledOptions.map((o) => o.value);
     const checked = enabled.length > 0 && enabled.every((v) => this.value.includes(v));
     return (
-      <div part="select-all" class="bx-checkbox-group__select-all">
-        <div class="bx-checkbox">
-          <input part="input" id="select-all" class="bx-checkbox__input" type="checkbox" checked={checked}
+      <div part="select-all" class="cf-checkbox-group__select-all">
+        <div class="cf-checkbox">
+          <input part="input" id="select-all" class="cf-checkbox__input" type="checkbox" checked={checked}
             ref={liveChecked(checked)} disabled={this.disabled || !enabled.length} onChange={this.handleSelectAll} />
           {this.renderBox()}
-          <label part="label" class="bx-checkbox__label" htmlFor="select-all">{this.selectAllLabel}</label>
+          <label part="label" class="cf-checkbox__label" htmlFor="select-all">{this.selectAllLabel}</label>
         </div>
       </div>
     );
@@ -148,14 +148,14 @@ export class BxCheckboxGroup extends BxListControl {
     const options = this.options ?? [];
     const inline = this.inline && options.length <= INLINE_MAX && !this.selectAll;
     return (
-      <fieldset part="group" class={{ 'bx-checkbox-group': true, 'bx-checkbox-group--error': Boolean(this.error) }}
+      <fieldset part="group" class={{ 'cf-checkbox-group': true, 'cf-checkbox-group--error': Boolean(this.error) }}
         disabled={this.disabled} aria-describedby={this.describedBy}>
         {this.renderLabel('legend')}
-        <div class="bx-checkbox-group__body">
+        <div class="cf-checkbox-group__body">
           {this.renderHint()}
           {this.renderError()}
           {this.renderSelectAll()}
-          <div part="options" class={{ 'bx-checkbox-group__options': true, 'bx-checkbox-group__options--inline': inline }}>
+          <div part="options" class={{ 'cf-checkbox-group__options': true, 'cf-checkbox-group__options--inline': inline }}>
             {options.map((option, index) => this.renderOption(option, index))}
           </div>
         </div>

@@ -11,16 +11,16 @@ interface PickerHost extends HTMLElement { value: string; open: boolean; show():
 
 // A date picker with a fixed today, and the parts of it that a person uses.
 async function picker(settings: Record<string, unknown> = {}): Promise<{ host: PickerHost; field: HTMLInputElement; button: HTMLElement }> {
-  const host = await mountElement<PickerHost>('bx-date-picker', { label: 'Due', today: '2026-10-14', ...settings });
-  return { host, field: inside<HTMLInputElement>(host, 'input'), button: inside(host, '.bx-date-picker__button') };
+  const host = await mountElement<PickerHost>('cf-date-picker', { label: 'Due', today: '2026-10-14', ...settings });
+  return { host, field: inside<HTMLInputElement>(host, 'input'), button: inside(host, '.cf-date-picker__button') };
 }
 
-const day = (host: HTMLElement, date: string): HTMLElement => inside(inside(host, 'bx-calendar'), `[data-date="${date}"]`);
-const errorOf = (host: HTMLElement): string => textsOf(host, '.bx-inline-validation-message')[0] ?? '';
+const day = (host: HTMLElement, date: string): HTMLElement => inside(inside(host, 'cf-calendar'), `[data-date="${date}"]`);
+const errorOf = (host: HTMLElement): string => textsOf(host, '.cf-inline-validation-message')[0] ?? '';
 
 describe('date-picker', () => {
-  it('renders bx-date-picker with its defaults', async () => {
-    const host = await mount('<bx-date-picker></bx-date-picker>');
+  it('renders cf-date-picker with its defaults', async () => {
+    const host = await mount('<cf-date-picker></cf-date-picker>');
     expect(host.classList.contains('hydrated')).toBe(true);
   });
 
@@ -29,12 +29,12 @@ describe('date-picker', () => {
     const problem = async (): Promise<string> => (host as unknown as { getProblem(): Promise<string> }).getProblem();
     await enter(field, '13/45/2026');
     expect(await problem()).toBe('Enter a real date in the format MM/DD/YYYY, for example 07/01/2026');
-    expect(textsOf(host, '.bx-inline-validation-message')).toEqual([]);
+    expect(textsOf(host, '.cf-inline-validation-message')).toEqual([]);
     await send(field, new Event('change', { bubbles: true }));
-    expect(textsOf(host, '.bx-inline-validation-message')).toHaveLength(1);
+    expect(textsOf(host, '.cf-inline-validation-message')).toHaveLength(1);
     (host as unknown as { formResetCallback(): void }).formResetCallback();
     await rendered();
-    expect([field.value, await problem(), textsOf(host, '.bx-inline-validation-message')]).toEqual(['', '', []]);
+    expect([field.value, await problem(), textsOf(host, '.cf-inline-validation-message')]).toEqual(['', '', []]);
   });
 
   it('takes the typed date as the value, tells the page, and does not rewrite what was typed', async () => {
@@ -90,8 +90,8 @@ describe('date-picker', () => {
     await press(field, 'ArrowDown', { altKey: true });
     await rendered();
     expect([host.open, button.getAttribute('aria-expanded')]).toEqual([true, 'true']);
-    expect(inside(host, 'bx-calendar').shadowRoot?.activeElement).toBe(day(host, '2026-10-20'));
-    await press(inside(host, 'bx-calendar'), 'Escape');
+    expect(inside(host, 'cf-calendar').shadowRoot?.activeElement).toBe(day(host, '2026-10-20'));
+    await press(inside(host, 'cf-calendar'), 'Escape');
     expect([host.open, button.getAttribute('aria-expanded'), host.shadowRoot?.activeElement]).toEqual([false, 'false', button]);
   });
 
@@ -126,10 +126,10 @@ describe('date-picker', () => {
   it('chooses today with the Today button, unless today cannot be chosen', async () => {
     const { host, button } = await picker();
     await click(button);
-    await click(inside(host, '.bx-date-picker__footer button'));
+    await click(inside(host, '.cf-date-picker__footer button'));
     expect([host.value, host.open]).toEqual(['2026-10-14', false]);
     const late = await picker({ min: '2026-10-20' });
-    expect(inside<HTMLButtonElement>(late.host, '.bx-date-picker__footer button').disabled).toBe(true);
+    expect(inside<HTMLButtonElement>(late.host, '.cf-date-picker__footer button').disabled).toBe(true);
   });
 
   it('opens and closes with its methods, and does not open when it is disabled', async () => {
@@ -149,14 +149,14 @@ describe('date-picker', () => {
 // What a floating label does is checked in the text input. This checks when the label of this field rests in its box.
 it('rests a floating label in the box only while the field is empty', async () => {
   const rests = async (settings: Record<string, unknown>): Promise<boolean> => {
-    const box = inside(await mountElement('bx-date-picker', { label: 'Answer', floatingLabel: true, ...settings }), '.bx-floating-label');
+    const box = inside(await mountElement('cf-date-picker', { label: 'Answer', floatingLabel: true, ...settings }), '.cf-floating-label');
     expect(box.querySelector('#control')).not.toBeNull();
-    return box.classList.contains('bx-floating-label--resting');
+    return box.classList.contains('cf-floating-label--resting');
   };
   expect([await rests({}), await rests({ value: '2026-03-09' })]).toEqual([true, false]);
 });
 
 checkContract(import.meta.dirname, samples, {
   settings: ['min', 'timeZone', 'today'],
-  classes: ['bx-date-picker--above', 'bx-date-picker--end'],
+  classes: ['cf-date-picker--above', 'cf-date-picker--end'],
 });

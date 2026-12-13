@@ -1,125 +1,125 @@
 /* Implements layouts/comparison-slide/spec.md, spec version 0.1.0. */
 /** The comparison slide judges 2 or 3 options against the same 4 criteria in an aligned grid and marks the recommended option. */
-@layer bx.elements {
+@layer cf.elements {
   /* The grid is a stacked table: 1 block for each criterion on narrow screens, and a table from the wide range. */
-  .bx-comparison-slide__grid {
-    font-size: var(--bx-type-body-lg-font-size);
-    line-height: var(--bx-type-body-lg-line-height);
+  .cf-comparison-slide__grid {
+    font-size: var(--cf-type-body-lg-font-size);
+    line-height: var(--cf-type-body-lg-line-height);
   }
 
-  .bx-comparison-slide__criterion {
-    color: var(--bx-color-text-secondary);
-    font-weight: var(--bx-font-weight-semibold);
+  .cf-comparison-slide__criterion {
+    color: var(--cf-color-text-secondary);
+    font-weight: var(--cf-font-weight-semibold);
   }
 
-  .bx-comparison-slide__option {
+  .cf-comparison-slide__option {
     vertical-align: bottom;
-    color: var(--bx-color-text-primary);
-    font-family: var(--bx-type-title-lg-font-family);
-    font-weight: var(--bx-font-weight-bold);
-    font-size: var(--bx-type-title-lg-font-size);
-    line-height: var(--bx-type-title-lg-line-height);
-    letter-spacing: var(--bx-type-title-lg-letter-spacing);
+    color: var(--cf-color-text-primary);
+    font-family: var(--cf-type-title-lg-font-family);
+    font-weight: var(--cf-font-weight-bold);
+    font-size: var(--cf-type-title-lg-font-size);
+    line-height: var(--cf-type-title-lg-line-height);
+    letter-spacing: var(--cf-type-title-lg-letter-spacing);
     white-space: normal;
   }
 
   /* The recommended cells have the brand tint. */
-  .bx-comparison-slide__option--recommended,
-  .bx-comparison-slide__cell--recommended {
-    background: var(--bx-color-background-brand-subtle);
+  .cf-comparison-slide__option--recommended,
+  .cf-comparison-slide__cell--recommended {
+    background: var(--cf-color-background-brand-subtle);
   }
 
-  .bx-comparison-slide__tag {
+  .cf-comparison-slide__tag {
     display: block;
     inline-size: fit-content;
-    margin-block-end: var(--bx-space-050);
-    padding: var(--bx-space-025) var(--bx-space-100);
-    background: var(--bx-color-background-brand);
-    border-radius: var(--bx-radius-detail);
-    color: var(--bx-color-text-on-brand);
-    font-family: var(--bx-type-label-md-font-family);
-    font-weight: var(--bx-type-label-md-font-weight);
-    font-size: var(--bx-type-label-md-font-size);
-    line-height: var(--bx-type-label-md-line-height);
-    letter-spacing: var(--bx-type-label-md-letter-spacing);
+    margin-block-end: var(--cf-space-050);
+    padding: var(--cf-space-025) var(--cf-space-100);
+    background: var(--cf-color-background-brand);
+    border-radius: var(--cf-radius-detail);
+    color: var(--cf-color-text-on-brand);
+    font-family: var(--cf-type-label-md-font-family);
+    font-weight: var(--cf-type-label-md-font-weight);
+    font-size: var(--cf-type-label-md-font-size);
+    line-height: var(--cf-type-label-md-line-height);
+    letter-spacing: var(--cf-type-label-md-letter-spacing);
   }
 
   /* A cell holds the value, then its rating mark and word. A rating is not a status, so the marks use the text color. */
-  .bx-comparison-slide__rating {
+  .cf-comparison-slide__rating {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: var(--bx-space-050) var(--bx-space-150);
+    gap: var(--cf-space-050) var(--cf-space-150);
   }
 
-  .bx-comparison-slide__mark {
+  .cf-comparison-slide__mark {
     display: inline-flex;
     align-items: center;
-    gap: var(--bx-space-100);
-    color: var(--bx-color-text-secondary);
-    font-family: var(--bx-type-label-lg-font-family);
-    font-weight: var(--bx-font-weight-semibold);
-    font-size: var(--bx-type-label-lg-font-size);
-    line-height: var(--bx-type-label-lg-line-height);
-    letter-spacing: var(--bx-type-label-lg-letter-spacing);
+    gap: var(--cf-space-100);
+    color: var(--cf-color-text-secondary);
+    font-family: var(--cf-type-label-lg-font-family);
+    font-weight: var(--cf-font-weight-semibold);
+    font-size: var(--cf-type-label-lg-font-size);
+    line-height: var(--cf-type-label-lg-line-height);
+    letter-spacing: var(--cf-type-label-lg-letter-spacing);
     white-space: nowrap;
   }
 
   /* Meets is a filled circle, Partly a half-filled circle, Does not meet an open circle. */
-  .bx-comparison-slide__mark::before {
+  .cf-comparison-slide__mark::before {
     content: "";
     flex: none;
     inline-size: 0.875em;
     block-size: 0.875em;
-    border: var(--bx-border-width-thick) solid var(--bx-color-text-secondary);
-    border-radius: var(--bx-radius-pill);
+    border: var(--cf-border-width-thick) solid var(--cf-color-text-secondary);
+    border-radius: var(--cf-radius-pill);
     box-sizing: border-box;
   }
 
-  .bx-comparison-slide__mark--meets::before {
-    background: var(--bx-color-text-secondary);
+  .cf-comparison-slide__mark--meets::before {
+    background: var(--cf-color-text-secondary);
   }
 
-  .bx-comparison-slide__mark--partly::before {
-    background: linear-gradient(to right, var(--bx-color-text-secondary) 50%, transparent 50%);
+  .cf-comparison-slide__mark--partly::before {
+    background: linear-gradient(to right, var(--cf-color-text-secondary) 50%, transparent 50%);
   }
 
-  .bx-comparison-slide__key {
+  .cf-comparison-slide__key {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: var(--bx-space-100) var(--bx-space-300);
+    gap: var(--cf-space-100) var(--cf-space-300);
     margin: 0;
-    color: var(--bx-color-text-secondary);
+    color: var(--cf-color-text-secondary);
   }
 
-  .bx-comparison-slide__recommendation {
+  .cf-comparison-slide__recommendation {
     margin: auto 0 0;
-    padding: var(--bx-space-200) var(--bx-space-300);
-    background: var(--bx-color-background-brand-subtle);
-    border: var(--bx-border-width-thin) solid var(--bx-color-border-brand);
-    border-radius: var(--bx-radius-container);
-    font-weight: var(--bx-font-weight-semibold);
+    padding: var(--cf-space-200) var(--cf-space-300);
+    background: var(--cf-color-background-brand-subtle);
+    border: var(--cf-border-width-thin) solid var(--cf-color-border-brand);
+    border-radius: var(--cf-radius-container);
+    font-weight: var(--cf-font-weight-semibold);
     text-wrap: pretty;
   }
 
   /* From the wide range the recommended column also has a heavier border, from the header to the last cell. */
   @container (min-width: 800px) {
-    .bx-comparison-slide__option--recommended,
-    .bx-comparison-slide__cell--recommended {
-      border-inline: var(--bx-border-width-heavy) solid var(--bx-color-border-brand);
+    .cf-comparison-slide__option--recommended,
+    .cf-comparison-slide__cell--recommended {
+      border-inline: var(--cf-border-width-heavy) solid var(--cf-color-border-brand);
     }
 
-    .bx-comparison-slide__option--recommended {
-      border-block-start: var(--bx-border-width-heavy) solid var(--bx-color-border-brand);
+    .cf-comparison-slide__option--recommended {
+      border-block-start: var(--cf-border-width-heavy) solid var(--cf-color-border-brand);
     }
 
-    .bx-comparison-slide__cell--last {
-      border-block-end: var(--bx-border-width-heavy) solid var(--bx-color-border-brand);
+    .cf-comparison-slide__cell--last {
+      border-block-end: var(--cf-border-width-heavy) solid var(--cf-color-border-brand);
     }
 
-    .bx-comparison-slide__grid {
-      font-size: var(--bx-type-title-md-font-size);
+    .cf-comparison-slide__grid {
+      font-size: var(--cf-type-title-md-font-size);
     }
   }
 }

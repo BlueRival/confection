@@ -7,4 +7,4 @@ export const whenDrawn = async (element: Element): Promise<void> => {
 
 // The name of the event that a form control of the library sends from itself each time it has drawn itself. A value or a list of options that the
 // page sets by code sends no `input` or `change`, so an element that shows what a control holds, such as a filter bar, listens to this as well.
-export const FIELD_DRAWN = 'bx-field-drawn';
+export const FIELD_DRAWN = 'cf-field-drawn';

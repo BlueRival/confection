@@ -20,7 +20,7 @@ interface DialogHost extends HTMLElement { open: boolean; heading: string; close
 
 // A gallery, and what a person sees of the dialog.
 async function gallery(settings: Record<string, unknown> = {}) {
-  const host = await mountElement<GalleryHost>('bx-image-gallery', { pictures: PICTURES, ...settings });
+  const host = await mountElement<GalleryHost>('cf-image-gallery', { pictures: PICTURES, ...settings });
   const dialog = inside<DialogHost>(host, '[part="dialog"]');
   const large = (): string | null | undefined => host.shadowRoot?.querySelector('[part="picture"]')?.getAttribute('src');
   const button = (name: string): HTMLElement => inside(host, `[part="${name}-button"]`);
@@ -36,7 +36,7 @@ describe('image-gallery', () => {
 
   it('shows the picture that is pressed large, and gives its position', async () => {
     const { host, dialog, large } = await gallery();
-    const changes = heard(host, 'bx-picture-change');
+    const changes = heard(host, 'cf-picture-change');
     expect(dialog.open).toBe(false);
     await click(allInside(host, '[part="button"]')[2]!);
     expect([dialog.open, dialog.heading, large(), changes]).toEqual([true, 'Picture 3 of 3', '/c.jpg', [{ current: 3 }]]);
@@ -44,7 +44,7 @@ describe('image-gallery', () => {
 
   it('goes to the picture before and after, and stops at both ends without an event', async () => {
     const { host, large, button } = await gallery({ current: 2 });
-    const changes = heard(host, 'bx-picture-change');
+    const changes = heard(host, 'cf-picture-change');
     await click(button('next'));
     await click(button('next'));
     expect([large(), button('next').getAttribute('aria-disabled'), button('previous').getAttribute('aria-disabled')]).toEqual(['/c.jpg', 'true', null]);
@@ -88,8 +88,8 @@ describe('image-gallery', () => {
   it('goes back to the list when the dialog closes, with one event of its own', async () => {
     const { host, dialog, button, large } = await gallery({ current: 1 });
     await click(button('next'));
-    const changes = heard(host, 'bx-picture-change');
-    const closes = heard(host, 'bx-close');
+    const changes = heard(host, 'cf-picture-change');
+    const closes = heard(host, 'cf-close');
     await dialog.close('escape');
     await rendered();
     await rendered();
@@ -98,7 +98,7 @@ describe('image-gallery', () => {
 
   it('sends no event when the page itself closes the picture', async () => {
     const { host, dialog } = await gallery({ current: 1 });
-    const changes = heard(host, 'bx-picture-change');
+    const changes = heard(host, 'cf-picture-change');
     host.current = 0;
     await rendered();
     await rendered();

@@ -1,25 +1,25 @@
 /* Implements components/bidirectional-connector/spec.md, spec version 0.1.0. */
 /** A bidirectional connector is a solid connector with an arrowhead at both ends. */
-@layer bx.elements {
-  .bx-bidirectional-connector {
+@layer cf.elements {
+  .cf-bidirectional-connector {
     fill: none;
   }
 
-  .bx-bidirectional-connector__line {
+  .cf-bidirectional-connector__line {
     fill: none;
-    stroke: var(--bx-color-text-secondary);
-    stroke-width: var(--bx-border-width-thick);
+    stroke: var(--cf-color-text-secondary);
+    stroke-width: var(--cf-border-width-thick);
     stroke-linejoin: round;
     stroke-linecap: butt;
   }
 
-  .bx-bidirectional-connector__arrowhead {
-    fill: var(--bx-color-text-secondary);
+  .cf-bidirectional-connector__arrowhead {
+    fill: var(--cf-color-text-secondary);
     stroke: none;
   }
 
   /* A drawing keeps a readable size. A narrow figure scrolls it sideways, and a wide figure stops it from growing. */
-  .bx-bidirectional-connector__canvas {
+  .cf-bidirectional-connector__canvas {
     display: block;
     inline-size: 100%;
     min-inline-size: 40em;

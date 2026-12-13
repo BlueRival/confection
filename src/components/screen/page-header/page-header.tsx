@@ -18,7 +18,7 @@ import { SlotWatcher } from '../../../shared/slots';
  * @part actions - The region of the actions.
  */
 @Component({
-  tag: 'bx-page-header',
+  tag: 'cf-page-header',
   styleUrls: [
     '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../app-shell/app-shell.css',
     '../../text-styles/eyebrow-label/eyebrow-label.css', '../../text-styles/page-title/page-title.css',
@@ -26,7 +26,7 @@ import { SlotWatcher } from '../../../shared/slots';
   ],
   shadow: true,
 })
-export class BxPageHeader {
+export class CfPageHeader {
   @Element() host!: HTMLElement;
 
   /** A short line above the heading that names the category. */
@@ -51,13 +51,13 @@ export class BxPageHeader {
   render() {
     const Title = headingTag(this.headingLevel, 1);
     return (
-      <div part="base" class="bx-app-shell__page-header">
-        <div part="titles" class="bx-app-shell__titles">
-          {this.eyebrow ? <p part="eyebrow" class="bx-eyebrow-label">{this.eyebrow}</p> : null}
-          <Title part="title" class="bx-page-title">{this.heading}</Title>
-          {this.lead ? <p part="lead" class="bx-body-text">{this.lead}</p> : null}
+      <div part="base" class="cf-app-shell__page-header">
+        <div part="titles" class="cf-app-shell__titles">
+          {this.eyebrow ? <p part="eyebrow" class="cf-eyebrow-label">{this.eyebrow}</p> : null}
+          <Title part="title" class="cf-page-title">{this.heading}</Title>
+          {this.lead ? <p part="lead" class="cf-body-text">{this.lead}</p> : null}
         </div>
-        {this.slots.has('actions') ? <div part="actions" class="bx-app-shell__actions"><slot name="actions"></slot></div> : null}
+        {this.slots.has('actions') ? <div part="actions" class="cf-app-shell__actions"><slot name="actions"></slot></div> : null}
       </div>
     );
   }

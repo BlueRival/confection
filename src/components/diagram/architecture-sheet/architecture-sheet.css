@@ -1,61 +1,61 @@
 /* Implements layouts/architecture-sheet/spec.md, spec version 0.1.0. */
 /** The architecture sheet is a tabloid landscape page that holds one architecture diagram with its numbered flow list, notes, legend, and title block. */
-@layer bx.elements {
+@layer cf.elements {
   /* A sheet scales as one unit with its frame. Below 62em the sheet keeps that size and the frame scrolls sideways. */
-  .bx-architecture-sheet {
+  .cf-architecture-sheet {
     display: block;
     overflow-x: auto;
-    border: var(--bx-border-width-thin) solid var(--bx-color-border-default);
-    border-radius: var(--bx-radius-container);
-    background: var(--bx-color-background-canvas);
-    font-size: var(--bx-font-size-200);
+    border: var(--cf-border-width-thin) solid var(--cf-color-border-default);
+    border-radius: var(--cf-radius-container);
+    background: var(--cf-color-background-canvas);
+    font-size: var(--cf-font-size-200);
   }
 
-  .bx-architecture-sheet__sheet {
+  .cf-architecture-sheet__sheet {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: var(--bx-space-300);
+    gap: var(--cf-space-300);
     box-sizing: border-box;
     min-inline-size: 62em;
-    padding: var(--bx-space-600);
-    background: var(--bx-color-background-canvas);
+    padding: var(--cf-space-600);
+    background: var(--cf-color-background-canvas);
   }
 
-  .bx-architecture-sheet__body {
+  .cf-architecture-sheet__body {
     display: grid;
-    gap: var(--bx-space-400);
+    gap: var(--cf-space-400);
     grid-template-columns: minmax(0, 1fr);
     align-items: start;
   }
 
-  .bx-architecture-sheet__drawing {
+  .cf-architecture-sheet__drawing {
     min-width: 0;
   }
 
-  .bx-architecture-sheet__canvas {
+  .cf-architecture-sheet__canvas {
     display: block;
     inline-size: 100%;
     block-size: auto;
   }
 
   /* The flow list, notes, and legend sit in a row under the drawing, so the drawing uses the full width of the sheet. */
-  .bx-architecture-sheet__side {
+  .cf-architecture-sheet__side {
     display: grid;
     grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr) minmax(0, 0.8fr);
-    gap: var(--bx-space-400);
+    gap: var(--cf-space-400);
     align-items: start;
     min-width: 0;
   }
 
-  .bx-architecture-sheet__below {
+  .cf-architecture-sheet__below {
     min-width: 0;
   }
 
-  .bx-architecture-sheet__strip {
+  .cf-architecture-sheet__strip {
     min-width: 0;
   }
 
-  .bx-architecture-sheet__title-block {
+  .cf-architecture-sheet__title-block {
     min-width: 0;
   }
 

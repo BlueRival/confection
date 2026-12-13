@@ -19,19 +19,19 @@ const UNBILLED = SPEND.filter((d) => PROJECTS.slice(0, 4).some((p) => p.key === 
 export const samples: readonly Sample[] = [
   {
     name: 'Spend by project and month',
-    tag: 'bx-heatmap',
+    tag: 'cf-heatmap',
     settings: { label: 'Cloud spend by project and month, 2026', format: 'currency', scale: 'blue', valueLabel: 'Spend', rowLabel: 'Project', rows: lines(PROJECTS), columns: MONTHS, data: SPEND, summary: 'Spend grows in every project through the year. Storefront and Records team spend the most.' },
     html: '',
   },
   {
     name: 'Open findings, red scale, small',
-    tag: 'bx-heatmap',
+    tag: 'cf-heatmap',
     settings: { label: 'Open findings by project and month, 2026', format: 'number', scale: 'red', size: 'sm', valueLabel: 'Open findings', rowLabel: 'Project', rows: lines(PROJECTS.slice(0, 5)), columns: MONTHS.slice(4), data: FINDINGS, summary: 'Open findings fall from May to October in every project.' },
     html: '',
   },
   {
     name: 'Months not yet billed',
-    tag: 'bx-heatmap',
+    tag: 'cf-heatmap',
     settings: { label: 'Cloud spend by project and month, 2026', format: 'currency', scale: 'cyan', valueLabel: 'Spend', rowLabel: 'Project', rows: lines(PROJECTS.slice(0, 4)), columns: MONTHS, data: UNBILLED, summary: 'Orders has no spend before April. October is not billed yet.' },
     html: '',
   },

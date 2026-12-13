@@ -15,11 +15,11 @@ const LEVELS: Readonly<Record<string, string>> = { high: 'High', medium: 'Medium
  * @part detail - The basis of the estimate, when `detail` is set.
  */
 @Component({
-  tag: 'bx-confidence-indicator',
+  tag: 'cf-confidence-indicator',
   styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'confidence-indicator.css', 'confidence-indicator.host.css'],
   shadow: true,
 })
-export class BxConfidenceIndicator {
+export class CfConfidenceIndicator {
   @Element() host!: HTMLElement;
 
   /** How much to trust the estimate: high, medium, or low. */
@@ -31,14 +31,14 @@ export class BxConfidenceIndicator {
     const word = LEVELS[this.level];
     const level = word ? this.level : 'medium';
     return (
-      <span part="base" class={{ 'bx-confidence-indicator': true, [`bx-confidence-indicator--${level}`]: true }}>
-        <span part="segments" class="bx-confidence-indicator__segments" aria-hidden="true">
-          <span part="segment" class="bx-confidence-indicator__segment"></span>
-          <span part="segment" class="bx-confidence-indicator__segment"></span>
-          <span part="segment" class="bx-confidence-indicator__segment"></span>
+      <span part="base" class={{ 'cf-confidence-indicator': true, [`cf-confidence-indicator--${level}`]: true }}>
+        <span part="segments" class="cf-confidence-indicator__segments" aria-hidden="true">
+          <span part="segment" class="cf-confidence-indicator__segment"></span>
+          <span part="segment" class="cf-confidence-indicator__segment"></span>
+          <span part="segment" class="cf-confidence-indicator__segment"></span>
         </span>
-        <span part="label" class="bx-confidence-indicator__label">{`${word ?? 'Medium'} confidence`}</span>
-        {this.detail ? <span part="detail" class="bx-confidence-indicator__detail">{this.detail}</span> : null}
+        <span part="label" class="cf-confidence-indicator__label">{`${word ?? 'Medium'} confidence`}</span>
+        {this.detail ? <span part="detail" class="cf-confidence-indicator__detail">{this.detail}</span> : null}
       </span>
     );
   }

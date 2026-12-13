@@ -7,11 +7,11 @@ import { samples } from './org-chart-canvas.samples.ts';
 const sheet = fs.readFileSync(path.join(import.meta.dirname, 'org-chart-canvas.css'), 'utf8');
 
 describe('org-chart-canvas', () => {
-  it('styles the class bx-org-chart-canvas', () => {
-    expect(sheet).toMatch(/\.bx-org-chart-canvas(?![a-z0-9-])/);
+  it('styles the class cf-org-chart-canvas', () => {
+    expect(sheet).toMatch(/\.cf-org-chart-canvas(?![a-z0-9-])/);
   });
 });
 
 checkContract(import.meta.dirname, samples, {
-  classes: ['bx-org-chart-canvas__below', 'bx-org-chart-canvas__side'],
+  classes: ['cf-org-chart-canvas__below', 'cf-org-chart-canvas__side'],
 });

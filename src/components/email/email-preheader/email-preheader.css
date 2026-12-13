@@ -1,9 +1,9 @@
 /* Implements components/email-preheader/spec.md, spec version 0.1.0. */
 /** An email preheader is hidden text at the start of an email that an inbox shows beside the subject. */
-@layer bx.elements {
+@layer cf.elements {
   /* The preheader is hidden in the email. Its text shows beside the subject in an inbox. The build adds the
      padding characters that keep body text out of the preview. */
-  .bx-email-preheader {
+  .cf-email-preheader {
     display: none;
     max-height: 0;
     overflow: hidden;
@@ -14,18 +14,18 @@
   }
 
   /* A review view that shows the hidden text, for the review of a draft. It is never sent. */
-  .bx-email-preheader--revealed {
+  .cf-email-preheader--revealed {
     display: block;
     max-height: none;
     overflow: visible;
     opacity: 1;
-    padding: var(--bx-space-100) var(--bx-space-150);
-    border: var(--bx-border-width-thin) dashed var(--bx-color-border-strong);
-    border-radius: var(--bx-radius-detail);
-    color: var(--bx-color-text-secondary);
-    font-family: var(--bx-type-caption-font-family);
-    font-weight: var(--bx-type-caption-font-weight);
-    font-size: var(--bx-type-caption-font-size);
-    line-height: var(--bx-type-caption-line-height);
+    padding: var(--cf-space-100) var(--cf-space-150);
+    border: var(--cf-border-width-thin) dashed var(--cf-color-border-strong);
+    border-radius: var(--cf-radius-detail);
+    color: var(--cf-color-text-secondary);
+    font-family: var(--cf-type-caption-font-family);
+    font-weight: var(--cf-type-caption-font-weight);
+    font-size: var(--cf-type-caption-font-size);
+    line-height: var(--cf-type-caption-line-height);
   }
 }

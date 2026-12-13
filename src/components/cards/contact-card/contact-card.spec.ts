@@ -5,8 +5,8 @@ import { checkContract } from '../../../../spec-support/contract.ts';
 import { samples } from './contact-card.samples.ts';
 
 describe('contact-card', () => {
-  it('renders bx-contact-card with its defaults', async () => {
-    const host = await mount('<bx-contact-card></bx-contact-card>');
+  it('renders cf-contact-card with its defaults', async () => {
+    const host = await mount('<cf-contact-card></cf-contact-card>');
     expect(host.classList.contains('hydrated')).toBe(true);
   });
 });

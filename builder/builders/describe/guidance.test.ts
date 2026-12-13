@@ -17,7 +17,7 @@ describe('parseGuidance', () => {
   });
 
   it('gives the text in the names of the config', () => {
-    const guidance = parseGuidance(textOf(SECTIONS, 'Use `bx-tabs`.'), (text) => text.replaceAll('bx-', 'zz-'));
+    const guidance = parseGuidance(textOf(SECTIONS, 'Use `cf-tabs`.'), (text) => text.replaceAll('cf-', 'zz-'));
     expect(guidance?.whenToUse).toBe('Use `zz-tabs`.');
   });
 

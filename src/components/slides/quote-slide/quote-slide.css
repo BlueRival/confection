@@ -1,60 +1,60 @@
 /* Implements layouts/quote-slide/spec.md, spec version 0.1.0. */
 /** The quote slide shows one statement in large type, either a key message of the deck or a quotation with its speaker. */
-@layer bx.elements {
-  .bx-quote-slide__body {
+@layer cf.elements {
+  .cf-quote-slide__body {
     justify-content: center;
   }
 
   /* The accent rule is 8 px wide on the 1920 px canvas. It is one color. */
-  .bx-quote-slide__quote {
+  .cf-quote-slide__quote {
     display: flex;
     flex-direction: column;
-    gap: var(--bx-space-300);
+    gap: var(--cf-space-300);
     margin: 0;
-    padding-inline-start: var(--bx-space-300);
-    border-inline-start: var(--bx-space-100) solid var(--bx-color-border-brand);
+    padding-inline-start: var(--cf-space-300);
+    border-inline-start: var(--cf-space-100) solid var(--cf-color-border-brand);
   }
 
-  .bx-quote-slide__statement {
+  .cf-quote-slide__statement {
     max-inline-size: 26ch;
     margin: 0;
-    color: var(--bx-color-text-primary);
-    font-family: var(--bx-type-display-sm-font-family);
-    font-weight: var(--bx-type-display-sm-font-weight);
-    font-size: var(--bx-type-display-sm-size-fluid);
-    line-height: var(--bx-type-display-sm-line-height);
-    letter-spacing: var(--bx-type-display-sm-letter-spacing);
+    color: var(--cf-color-text-primary);
+    font-family: var(--cf-type-display-sm-font-family);
+    font-weight: var(--cf-type-display-sm-font-weight);
+    font-size: var(--cf-type-display-sm-size-fluid);
+    line-height: var(--cf-type-display-sm-line-height);
+    letter-spacing: var(--cf-type-display-sm-letter-spacing);
     text-wrap: balance;
   }
 
-  .bx-quote-slide__attribution {
+  .cf-quote-slide__attribution {
     margin: 0;
-    color: var(--bx-color-text-secondary);
-    font-family: var(--bx-type-title-lg-font-family);
-    font-weight: var(--bx-type-title-lg-font-weight);
-    font-size: var(--bx-type-title-lg-font-size);
-    line-height: var(--bx-type-title-lg-line-height);
-    letter-spacing: var(--bx-type-title-lg-letter-spacing);
+    color: var(--cf-color-text-secondary);
+    font-family: var(--cf-type-title-lg-font-family);
+    font-weight: var(--cf-type-title-lg-font-weight);
+    font-size: var(--cf-type-title-lg-font-size);
+    line-height: var(--cf-type-title-lg-line-height);
+    letter-spacing: var(--cf-type-title-lg-letter-spacing);
     font-style: normal;
   }
 
   @container (min-width: 480px) {
-    .bx-quote-slide__quote {
-      padding-inline-start: var(--bx-space-500);
+    .cf-quote-slide__quote {
+      padding-inline-start: var(--cf-space-500);
     }
 
-    .bx-quote-slide__statement {
-      font-size: var(--bx-type-display-sm-font-size);
+    .cf-quote-slide__statement {
+      font-size: var(--cf-type-display-sm-font-size);
     }
   }
 
   @container (min-width: 800px) {
-    .bx-quote-slide__statement {
-      font-size: var(--bx-type-display-md-font-size);
+    .cf-quote-slide__statement {
+      font-size: var(--cf-type-display-md-font-size);
     }
 
-    .bx-quote-slide__attribution {
-      font-size: var(--bx-type-headline-sm-font-size);
+    .cf-quote-slide__attribution {
+      font-size: var(--cf-type-headline-sm-font-size);
     }
   }
 }

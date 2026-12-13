@@ -5,12 +5,12 @@ import { checkContract } from '../../../../spec-support/contract.ts';
 import { samples } from './site-identifier.samples.ts';
 
 describe('site-identifier', () => {
-  it('renders bx-site-identifier with its defaults', async () => {
-    const host = await mount('<bx-site-identifier></bx-site-identifier>');
+  it('renders cf-site-identifier with its defaults', async () => {
+    const host = await mount('<cf-site-identifier></cf-site-identifier>');
     expect(host.classList.contains('hydrated')).toBe(true);
   });
 });
 
 checkContract(import.meta.dirname, samples, {
-  classes: ['bx-site-identifier__logo'],
+  classes: ['cf-site-identifier__logo'],
 });

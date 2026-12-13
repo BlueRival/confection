@@ -1,7 +1,7 @@
 // Three kinds of text never break inside themselves, and this file is the one place that says what each is and how the library draws it:
 // - A time with its zone ("2:15 p.m. UTC", "04:25 UTC"), and an identifier ("hsc-storefront-prod", "storefront-api-00142": lower case words and numbers joined by hyphens), are
-//   each one span of the class `bx-whole`. The base style sheets keep a `bx-whole` on one line.
-// - An email address breaks only after the @ and after a dot, and never leaves its last label alone: each piece up to those is a `bx-whole` span, with a break between the pieces.
+//   each one span of the class `cf-whole`. The base style sheets keep a `cf-whole` on one line.
+// - An email address breaks only after the @ and after a dot, and never leaves its last label alone: each piece up to those is a `cf-whole` span, with a break between the pieces.
 // A piece of the library that draws text it was given (a table cell, a value, a news text) calls `marked(text)`. A story whose sample data holds one of these kinds in text that
 // the author writes (a slotted sentence) calls it too.
 import { Fragment, h } from '@stencil/core';
@@ -52,7 +52,7 @@ export function kindsOf(text: string): TextPart[] {
   return parts;
 }
 
-const piece = (text: string): VNode => <span class="bx-whole">{text}</span>;
+const piece = (text: string): VNode => <span class="cf-whole">{text}</span>;
 // The pieces of an email address: each ends after the @ or after a dot, and the last label never stands alone ("example." and "com" are one piece).
 const emailPieces = (text: string): string[] => {
   const pieces = text.split(/(?<=[@.])/);

@@ -14,11 +14,11 @@ const RATIOS = ['16x9', '4x3', '3x2', '1x1', '21x9'];
  * @part caption - The line under the frame.
  */
 @Component({
-  tag: 'bx-image',
+  tag: 'cf-image',
   styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'image.css', 'image.host.css'],
   shadow: true,
 })
-export class BxImage {
+export class CfImage {
   @Element() host!: HTMLElement;
 
   /** The shape of the frame, as width x height: 16x9, 4x3, 3x2, 1x1, or 21x9. */
@@ -33,15 +33,15 @@ export class BxImage {
   render() {
     const ratio = RATIOS.includes(this.ratio) ? this.ratio : '16x9';
     const classes = {
-      'bx-image': true,
-      [`bx-image--${ratio}`]: ratio !== '16x9',
-      'bx-image--square': this.corners === 'square',
-      'bx-image--framed': this.framed,
+      'cf-image': true,
+      [`cf-image--${ratio}`]: ratio !== '16x9',
+      'cf-image--square': this.corners === 'square',
+      'cf-image--framed': this.framed,
     };
     return (
       <figure part="base" class={classes}>
-        <div part="frame" class="bx-image__frame"><slot></slot></div>
-        {this.caption ? <figcaption part="caption" class="bx-image__caption">{this.caption}</figcaption> : null}
+        <div part="frame" class="cf-image__frame"><slot></slot></div>
+        {this.caption ? <figcaption part="caption" class="cf-image__caption">{this.caption}</figcaption> : null}
       </figure>
     );
   }

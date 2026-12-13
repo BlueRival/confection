@@ -10,7 +10,7 @@ import type { ThemeChoice } from '../../../shared/theme-toggle/theme-toggle.help
  * A group of 3 choices that sets the page theme: light, dark, or the setting of the device. It sets `data-theme` on
  * the `html` element (and removes it for "System") and saves the choice in `localStorage`.
  *
- * @fires bx-theme-change - The theme changed. `detail.value` is `light`, `dark`, or `system`. `detail.resolved` is
+ * @fires cf-theme-change - The theme changed. `detail.value` is `light`, `dark`, or `system`. `detail.resolved` is
  *   `light` or `dark`, the theme in effect.
  * @part group - The fieldset around the options.
  * @part legend - The legend, "Theme" by default.
@@ -19,11 +19,11 @@ import type { ThemeChoice } from '../../../shared/theme-toggle/theme-toggle.help
  * @part icon - Each icon it shows.
  */
 @Component({
-  tag: 'bx-theme-toggle',
+  tag: 'cf-theme-toggle',
   styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'theme-toggle.css', 'theme-toggle.host.css'],
   shadow: true,
 })
-export class BxThemeToggle {
+export class CfThemeToggle {
   @Element() host!: HTMLElement;
 
   /** The chosen theme: light, dark, or system. */
@@ -33,11 +33,11 @@ export class BxThemeToggle {
   /** Hides the legend and draws the options closer together. */
   @Prop({ reflect: true }) compact = false;
   /** The key under which the choice is kept in the browser. */
-  @Prop() storageKey = 'bx-theme';
+  @Prop() storageKey = 'cf-theme';
   /** The theme changed. `detail.value` is `light`, `dark`, or `system`. `detail.resolved` is `light` or `dark`, the theme in effect. */
-  @Event({ eventName: 'bx-theme-change', bubbles: true, composed: true, cancelable: false }) bxThemeChange!: EventEmitter<{ value: ThemeChoice; resolved: 'light' | 'dark' }>;
+  @Event({ eventName: 'cf-theme-change', bubbles: true, composed: true, cancelable: false }) cfThemeChange!: EventEmitter<{ value: ThemeChoice; resolved: 'light' | 'dark' }>;
 
-  private readonly uid = `bx-theme-toggle-${Math.random().toString(36).slice(2, 8)}`;
+  private readonly uid = `cf-theme-toggle-${Math.random().toString(36).slice(2, 8)}`;
 
   connectedCallback(): void {
     const stored = themeNamed(storedOrNull(this.storageKey));
@@ -60,24 +60,24 @@ export class BxThemeToggle {
     this.value = value;
     applyTheme(value);
     isStored(this.storageKey, value);
-    this.bxThemeChange.emit({ value, resolved: this.resolved() });
+    this.cfThemeChange.emit({ value, resolved: this.resolved() });
   }
 
   private renderOption([value, text]: readonly [ThemeChoice, string]) {
     return (
-      <label part="option" class={{ 'bx-theme-toggle__option': true, 'bx-theme-toggle__option--selected': this.value === value }}>
-        <input part="input" class="bx-theme-toggle__input" type="radio" name={this.uid} value={value}
+      <label part="option" class={{ 'cf-theme-toggle__option': true, 'cf-theme-toggle__option--selected': this.value === value }}>
+        <input part="input" class="cf-theme-toggle__input" type="radio" name={this.uid} value={value}
           checked={this.value === value} onChange={() => this.choose(value)} />
-        <span class="bx-theme-toggle__face"><Icon name="check" class="bx-theme-toggle__check" />{text}</span>
+        <span class="cf-theme-toggle__face"><Icon name="check" class="cf-theme-toggle__check" />{text}</span>
       </label>
     );
   }
 
   render() {
     return (
-      <fieldset part="group" class={{ 'bx-theme-toggle': true, 'bx-theme-toggle--compact': this.compact }}>
-        <legend part="legend" class={this.compact ? 'bx-visually-hidden-text' : 'bx-theme-toggle__legend'}>{this.label}</legend>
-        <div class="bx-theme-toggle__options">
+      <fieldset part="group" class={{ 'cf-theme-toggle': true, 'cf-theme-toggle--compact': this.compact }}>
+        <legend part="legend" class={this.compact ? 'cf-visually-hidden-text' : 'cf-theme-toggle__legend'}>{this.label}</legend>
+        <div class="cf-theme-toggle__options">
           {THEME_OPTIONS.map((option) => this.renderOption(option))}
         </div>
       </fieldset>

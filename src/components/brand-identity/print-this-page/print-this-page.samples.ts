@@ -3,17 +3,17 @@ import type { Sample } from '../../../../spec-support/sample.ts';
 export const samples: readonly Sample[] = [
   {
     name: "Default label",
-    tag: "bx-print-this-page",
+    tag: "cf-print-this-page",
     html: "",
   },
   {
     name: "Custom label",
-    tag: "bx-print-this-page",
+    tag: "cf-print-this-page",
     settings: {"label": "Print your confirmation"},
     html: "",
   },
   {
     name: "Inside a confirmation card",
-    html: "<bx-card><div class=\"bx-stack\"><p class=\"bx-eyebrow-label\">Records team</p><h2 class=\"bx-section-heading\">Your renewal is confirmed</h2><bx-key-value-list><bx-key-value-list-row label=\"Reference number\">REC-2026-048213</bx-key-value-list-row><bx-key-value-list-row label=\"Renewed on\">October 31, 2026</bx-key-value-list-row><bx-key-value-list-row label=\"Valid through\">October 31, 2027</bx-key-value-list-row></bx-key-value-list><p class=\"bx-paragraph bx-body-text\">Print this page and keep it with your records.</p><div class=\"bx-cluster\"><bx-print-this-page></bx-print-this-page></div></div></bx-card>",
+    html: "<cf-card><div class=\"cf-stack\"><p class=\"cf-eyebrow-label\">Records team</p><h2 class=\"cf-section-heading\">Your renewal is confirmed</h2><cf-key-value-list><cf-key-value-list-row label=\"Reference number\">REC-2026-048213</cf-key-value-list-row><cf-key-value-list-row label=\"Renewed on\">October 31, 2026</cf-key-value-list-row><cf-key-value-list-row label=\"Valid through\">October 31, 2027</cf-key-value-list-row></cf-key-value-list><p class=\"cf-paragraph cf-body-text\">Print this page and keep it with your records.</p><div class=\"cf-cluster\"><cf-print-this-page></cf-print-this-page></div></div></cf-card>",
   },
 ];

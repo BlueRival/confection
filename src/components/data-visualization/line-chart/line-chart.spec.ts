@@ -10,8 +10,8 @@ import { checkReading } from '../../../../spec-support/chart-reading.ts';
 import { samples } from './line-chart.samples.ts';
 
 describe('line-chart', () => {
-  it('renders bx-line-chart with its defaults', async () => {
-    const host = await mount('<bx-line-chart></bx-line-chart>');
+  it('renders cf-line-chart with its defaults', async () => {
+    const host = await mount('<cf-line-chart></cf-line-chart>');
     expect(host.classList.contains('hydrated')).toBe(true);
   });
 
@@ -23,10 +23,10 @@ describe('what a line chart shows beside its lines', () => {
   const series = [{ key: 'a', label: 'A' }];
 
   it('puts the tooltip to the right of the date, and to the left where the right has no room', async () => {
-    const layout = placeBoxes({ '.bx-chart-tooltip': [0, 0, 200, 80] });
-    const host = await mountElement('bx-line-chart', { data, series });
-    const left = (): number => Number.parseFloat(inside(host, '.bx-chart-tooltip').style.getPropertyValue('inset-inline-start'));
-    const line = (): number => Number(inside(host, '.bx-line-chart__crosshair').getAttribute('x1'));
+    const layout = placeBoxes({ '.cf-chart-tooltip': [0, 0, 200, 80] });
+    const host = await mountElement('cf-line-chart', { data, series });
+    const left = (): number => Number.parseFloat(inside(host, '.cf-chart-tooltip').style.getPropertyValue('inset-inline-start'));
+    const line = (): number => Number(inside(host, '.cf-line-chart__crosshair').getAttribute('x1'));
     await press(inside(host, '[part="plot"]'), 'Home');
     expect(Math.abs(left() - line() - 14)).toBeLessThan(1);
     await press(inside(host, '[part="plot"]'), 'End');
@@ -35,22 +35,22 @@ describe('what a line chart shows beside its lines', () => {
   });
 
   it('draws every reference line, and no note for a date that is not in the data', async () => {
-    const note = (date: string): Promise<ShadowRoot> => drawChart('bx-line-chart', {
+    const note = (date: string): Promise<ShadowRoot> => drawChart('cf-line-chart', {
       data, series, reference: { value: 11, label: 'Goal' }, references: [{ value: 12, label: 'Limit' }], annotations: [{ date, text: 'Launch' }],
     });
     const drawn = await note('2026-10-02');
-    expect([...drawn.querySelectorAll('.bx-reference-line__label')].map((one) => one.textContent)).toEqual(['Goal, 11', 'Limit, 12']);
-    expect(drawn.querySelectorAll('.bx-chart-annotation__box')).toHaveLength(1);
-    expect((await note('2026-11-30')).querySelectorAll('.bx-chart-annotation__box')).toHaveLength(0);
+    expect([...drawn.querySelectorAll('.cf-reference-line__label')].map((one) => one.textContent)).toEqual(['Goal, 11', 'Limit, 12']);
+    expect(drawn.querySelectorAll('.cf-chart-annotation__box')).toHaveLength(1);
+    expect((await note('2026-11-30')).querySelectorAll('.cf-chart-annotation__box')).toHaveLength(0);
   });
 });
 
 checkContract(import.meta.dirname, samples, {
   parts: ['tooltip'],
-  classes: ['bx-line-chart__area--s2', 'bx-line-chart__area--s3', 'bx-line-chart__area--s4', 'bx-line-chart__area--s5',
-    'bx-line-chart__area--s6', 'bx-line-chart__area--s7', 'bx-line-chart__area--s8', 'bx-line-chart__crosshair', 'bx-line-chart__dot--s4', 'bx-line-chart__dot--s5', 'bx-line-chart__dot--s6',
-    'bx-line-chart__dot--s7', 'bx-line-chart__dot--s8', 'bx-line-chart__key--s1', 'bx-line-chart__key--s2', 'bx-line-chart__key--s3',
-    'bx-line-chart__key--s4', 'bx-line-chart__key--s5', 'bx-line-chart__key--s6', 'bx-line-chart__key--s7', 'bx-line-chart__key--s8', 'bx-line-chart__line--s4', 'bx-line-chart__line--s5',
-    'bx-line-chart__line--s6', 'bx-line-chart__line--s7', 'bx-line-chart__line--s8', 'bx-line-chart__tooltip-row',
+  classes: ['cf-line-chart__area--s2', 'cf-line-chart__area--s3', 'cf-line-chart__area--s4', 'cf-line-chart__area--s5',
+    'cf-line-chart__area--s6', 'cf-line-chart__area--s7', 'cf-line-chart__area--s8', 'cf-line-chart__crosshair', 'cf-line-chart__dot--s4', 'cf-line-chart__dot--s5', 'cf-line-chart__dot--s6',
+    'cf-line-chart__dot--s7', 'cf-line-chart__dot--s8', 'cf-line-chart__key--s1', 'cf-line-chart__key--s2', 'cf-line-chart__key--s3',
+    'cf-line-chart__key--s4', 'cf-line-chart__key--s5', 'cf-line-chart__key--s6', 'cf-line-chart__key--s7', 'cf-line-chart__key--s8', 'cf-line-chart__line--s4', 'cf-line-chart__line--s5',
+    'cf-line-chart__line--s6', 'cf-line-chart__line--s7', 'cf-line-chart__line--s8', 'cf-line-chart__tooltip-row',
   ],
 });

@@ -14,11 +14,11 @@ function clipboard(refuse = false): string[] {
   vi.stubGlobal('navigator', { clipboard: { writeText: (text: string) => (refuse ? Promise.reject(new Error('denied')) : Promise.resolve(void written.push(text))) } });
   return written;
 }
-const copier = (settings: Record<string, unknown> = {}, html = ''): Promise<CopyHost> => mountElement<CopyHost>('bx-copy-to-clipboard', settings, html);
+const copier = (settings: Record<string, unknown> = {}, html = ''): Promise<CopyHost> => mountElement<CopyHost>('cf-copy-to-clipboard', settings, html);
 // A screen reader announcer on the page, which records what it is told.
 function listener(): Array<[string, string | undefined]> {
   const told: Array<[string, string | undefined]> = [];
-  document.body.append(Object.assign(document.createElement('bx-live-region-announcer'), { announce: (message: string, politeness?: string) => Promise.resolve(void told.push([message, politeness])) }));
+  document.body.append(Object.assign(document.createElement('cf-live-region-announcer'), { announce: (message: string, politeness?: string) => Promise.resolve(void told.push([message, politeness])) }));
   return told;
 }
 const labelOf = (host: HTMLElement): string => textsOf(host, 'button')[0] ?? '';
@@ -26,8 +26,8 @@ const labelOf = (host: HTMLElement): string => textsOf(host, 'button')[0] ?? '';
 afterEach(() => { vi.useRealTimers(); vi.unstubAllGlobals(); vi.restoreAllMocks(); });
 
 describe('copy-to-clipboard', () => {
-  it('renders bx-copy-to-clipboard with its defaults', async () => {
-    const host = await mount('<bx-copy-to-clipboard></bx-copy-to-clipboard>');
+  it('renders cf-copy-to-clipboard with its defaults', async () => {
+    const host = await mount('<cf-copy-to-clipboard></cf-copy-to-clipboard>');
     expect(host.classList.contains('hydrated')).toBe(true);
   });
 
@@ -35,13 +35,13 @@ describe('copy-to-clipboard', () => {
     const written = clipboard();
     vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
     const host = await copier({ value: 'abc', label: 'Copy ID', duration: 500 });
-    const [copies, errors] = [heard(host, 'bx-copy'), heard(host, 'bx-copy-error')];
+    const [copies, errors] = [heard(host, 'cf-copy'), heard(host, 'cf-copy-error')];
     const told = listener();
     expect([labelOf(host), inside(host, 'button').getAttribute('aria-label')]).toEqual(['Copy ID', null]);
     await click(inside(host, 'button'));
     await vi.advanceTimersByTimeAsync(0);
     expect([written, copies, errors.length, host.state, labelOf(host)]).toEqual([['abc'], [{ value: 'abc' }], 0, 'copied', 'Copied']);
-    expect(inside(host, 'button').classList.contains('bx-copy-to-clipboard__button--copied')).toBe(true);
+    expect(inside(host, 'button').classList.contains('cf-copy-to-clipboard__button--copied')).toBe(true);
     expect(told).toEqual([['Copied', 'polite']]);
     await vi.advanceTimersByTimeAsync(300);
     await host.copy();
@@ -72,7 +72,7 @@ describe('copy-to-clipboard', () => {
     clipboard(true);
     vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
     const host = await copier({ value: 'abc' });
-    const [copies, errors] = [heard(host, 'bx-copy'), heard(host, 'bx-copy-error')];
+    const [copies, errors] = [heard(host, 'cf-copy'), heard(host, 'cf-copy-error')];
     const told = listener();
     await click(inside(host, 'button'));
     await vi.advanceTimersByTimeAsync(0);
@@ -87,7 +87,7 @@ describe('copy-to-clipboard', () => {
     const run = vi.fn((_command: string): boolean => true);
     Object.defineProperty(document, 'execCommand', { value: run, configurable: true });
     const host = await copier({ value: 'abc' });
-    const [copies, errors] = [heard(host, 'bx-copy'), heard(host, 'bx-copy-error')];
+    const [copies, errors] = [heard(host, 'cf-copy'), heard(host, 'cf-copy-error')];
     await host.copy();
     expect([run, copies, document.querySelectorAll('textarea').length]).toEqual([expect.anything(), [{ value: 'abc' }], 0]);
     expect(run).toHaveBeenCalledWith('copy');
@@ -99,7 +99,7 @@ describe('copy-to-clipboard', () => {
   it('does nothing while disabled', async () => {
     const written = clipboard();
     const host = await copier({ value: 'abc', disabled: true });
-    const copies = heard(host, 'bx-copy');
+    const copies = heard(host, 'cf-copy');
     await click(inside(host, 'button'));
     await host.copy();
     expect([written, copies, host.state, inside(host, 'button').hasAttribute('disabled')]).toEqual([[], [], 'idle', true]);

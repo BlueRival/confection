@@ -7,8 +7,8 @@ import { samples } from './section-number.samples.ts';
 const sheet = fs.readFileSync(path.join(import.meta.dirname, 'section-number.css'), 'utf8');
 
 describe('section-number', () => {
-  it('styles the class bx-section-number', () => {
-    expect(sheet).toMatch(/\.bx-section-number(?![a-z0-9-])/);
+  it('styles the class cf-section-number', () => {
+    expect(sheet).toMatch(/\.cf-section-number(?![a-z0-9-])/);
   });
 });
 

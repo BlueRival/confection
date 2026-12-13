@@ -1,104 +1,104 @@
 /* Implements components/column-chooser/spec.md, spec version 0.1.0. The trigger and reset use the button classes and
    the options use the checkbox classes. */
-@layer bx.elements {
-  .bx-column-chooser {
+@layer cf.elements {
+  .cf-column-chooser {
     position: relative;
     display: inline-block;
   }
 
-  .bx-column-chooser__chevron {
-    transition: transform var(--bx-motion-duration-fast) var(--bx-motion-easing-standard);
+  .cf-column-chooser__chevron {
+    transition: transform var(--cf-motion-duration-fast) var(--cf-motion-easing-standard);
   }
 
-  .bx-column-chooser--open .bx-column-chooser__chevron {
+  .cf-column-chooser--open .cf-column-chooser__chevron {
     transform: rotate(0.5turn);
   }
 
-  .bx-column-chooser__panel {
+  .cf-column-chooser__panel {
     position: absolute;
-    z-index: var(--bx-z-dropdown);
-    inset-block-start: calc(100% + var(--bx-space-050));
+    z-index: var(--cf-z-dropdown);
+    inset-block-start: calc(100% + var(--cf-space-050));
     inset-inline-start: 0;
     inline-size: max-content;
-    min-inline-size: min(28ch, 100vw - 2 * var(--bx-space-200));
-    max-inline-size: min(40ch, 100vw - 2 * var(--bx-space-200));
+    min-inline-size: min(28ch, 100vw - 2 * var(--cf-space-200));
+    max-inline-size: min(40ch, 100vw - 2 * var(--cf-space-200));
     margin: 0;
     padding: 0;
-    border: var(--bx-border-width-thin) solid var(--bx-color-border-default);
-    border-radius: var(--bx-radius-container);
-    background: var(--bx-color-background-surface-raised);
+    border: var(--cf-border-width-thin) solid var(--cf-color-border-default);
+    border-radius: var(--cf-radius-container);
+    background: var(--cf-color-background-surface-raised);
     text-align: start;
-    box-shadow: var(--bx-elevation-3);
-    transform: translateY(calc(var(--bx-space-050) * -1));
+    box-shadow: var(--cf-elevation-3);
+    transform: translateY(calc(var(--cf-space-050) * -1));
     opacity: 0;
     display: none;
     transition:
-      opacity var(--bx-motion-duration-fast) var(--bx-motion-easing-exit),
-      transform var(--bx-motion-duration-fast) var(--bx-motion-easing-exit),
-      display var(--bx-motion-duration-fast) allow-discrete;
+      opacity var(--cf-motion-duration-fast) var(--cf-motion-easing-exit),
+      transform var(--cf-motion-duration-fast) var(--cf-motion-easing-exit),
+      display var(--cf-motion-duration-fast) allow-discrete;
   }
 
-  .bx-column-chooser--end .bx-column-chooser__panel {
+  .cf-column-chooser--end .cf-column-chooser__panel {
     inset-inline-start: auto;
     inset-inline-end: 0;
   }
 
-  .bx-column-chooser--open .bx-column-chooser__panel {
+  .cf-column-chooser--open .cf-column-chooser__panel {
     transform: none;
     opacity: 1;
     display: block;
     transition:
-      opacity var(--bx-motion-duration-fast) var(--bx-motion-easing-enter),
-      transform var(--bx-motion-duration-fast) var(--bx-motion-easing-enter),
-      display var(--bx-motion-duration-fast) allow-discrete;
+      opacity var(--cf-motion-duration-fast) var(--cf-motion-easing-enter),
+      transform var(--cf-motion-duration-fast) var(--cf-motion-easing-enter),
+      display var(--cf-motion-duration-fast) allow-discrete;
   }
 
   @starting-style {
-    .bx-column-chooser--open .bx-column-chooser__panel {
-      transform: translateY(calc(var(--bx-space-050) * -1));
+    .cf-column-chooser--open .cf-column-chooser__panel {
+      transform: translateY(calc(var(--cf-space-050) * -1));
       opacity: 0;
     }
   }
 
-  .bx-column-chooser__legend {
+  .cf-column-chooser__legend {
     float: inline-start;
     inline-size: 100%;
-    padding: var(--bx-space-200) var(--bx-space-200) var(--bx-space-100);
-    color: var(--bx-color-text-primary);
-    font-family: var(--bx-type-label-md-font-family);
-    font-weight: var(--bx-font-weight-semibold);
-    font-size: var(--bx-type-label-md-font-size);
-    line-height: var(--bx-type-label-md-line-height);
-    letter-spacing: var(--bx-type-label-md-letter-spacing);
+    padding: var(--cf-space-200) var(--cf-space-200) var(--cf-space-100);
+    color: var(--cf-color-text-primary);
+    font-family: var(--cf-type-label-md-font-family);
+    font-weight: var(--cf-font-weight-semibold);
+    font-size: var(--cf-type-label-md-font-size);
+    line-height: var(--cf-type-label-md-line-height);
+    letter-spacing: var(--cf-type-label-md-letter-spacing);
   }
 
-  .bx-column-chooser__list {
+  .cf-column-chooser__list {
     clear: inline-start;
     display: flex;
     flex-direction: column;
     max-block-size: 20em;
     overflow-y: auto;
-    padding: var(--bx-space-050) var(--bx-space-200);
+    padding: var(--cf-space-050) var(--cf-space-200);
   }
 
-  .bx-column-chooser__footer {
+  .cf-column-chooser__footer {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: var(--bx-space-150);
-    padding: var(--bx-space-100) var(--bx-space-150) var(--bx-space-100) var(--bx-space-200);
-    border-block-start: var(--bx-border-width-thin) solid var(--bx-color-border-subtle);
+    gap: var(--cf-space-150);
+    padding: var(--cf-space-100) var(--cf-space-150) var(--cf-space-100) var(--cf-space-200);
+    border-block-start: var(--cf-border-width-thin) solid var(--cf-color-border-subtle);
   }
 
-  .bx-column-chooser__status {
-    color: var(--bx-color-text-secondary);
-    font-family: var(--bx-type-body-sm-font-family);
-    font-size: var(--bx-type-body-sm-font-size);
-    line-height: var(--bx-type-body-sm-line-height);
+  .cf-column-chooser__status {
+    color: var(--cf-color-text-secondary);
+    font-family: var(--cf-type-body-sm-font-family);
+    font-size: var(--cf-type-body-sm-font-size);
+    line-height: var(--cf-type-body-sm-line-height);
   }
 
   @media (forced-colors: active) {
-    .bx-column-chooser__panel {
+    .cf-column-chooser__panel {
       border-color: CanvasText;
     }
   }

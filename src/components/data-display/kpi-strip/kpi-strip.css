@@ -1,28 +1,28 @@
 /* Implements components/kpi-strip/spec.md, spec version 0.1.0. */
-@layer bx.elements {
+@layer cf.elements {
   /* The strip is a container, so its columns follow its own width. */
-  .bx-kpi-strip {
+  .cf-kpi-strip {
     container-type: inline-size;
     overflow: hidden;
-    background: var(--bx-color-background-surface);
-    border: var(--bx-border-width-thin) solid var(--bx-color-border-subtle);
-    border-radius: var(--bx-radius-container);
-    color: var(--bx-color-text-primary);
+    background: var(--cf-color-background-surface);
+    border: var(--cf-border-width-thin) solid var(--cf-color-border-subtle);
+    border-radius: var(--cf-radius-container);
+    color: var(--cf-color-text-primary);
   }
 
-  .bx-kpi-strip__period {
-    padding: var(--bx-space-150) var(--bx-space-250);
-    background: var(--bx-color-background-surface-subtle);
-    border-block-end: var(--bx-border-width-thin) solid var(--bx-color-border-subtle);
-    color: var(--bx-color-text-secondary);
-    font-family: var(--bx-type-label-md-font-family);
-    font-weight: var(--bx-type-label-md-font-weight);
-    font-size: var(--bx-type-label-md-font-size);
-    line-height: var(--bx-type-label-md-line-height);
-    letter-spacing: var(--bx-type-label-md-letter-spacing);
+  .cf-kpi-strip__period {
+    padding: var(--cf-space-150) var(--cf-space-250);
+    background: var(--cf-color-background-surface-subtle);
+    border-block-end: var(--cf-border-width-thin) solid var(--cf-color-border-subtle);
+    color: var(--cf-color-text-secondary);
+    font-family: var(--cf-type-label-md-font-family);
+    font-weight: var(--cf-type-label-md-font-weight);
+    font-size: var(--cf-type-label-md-font-size);
+    line-height: var(--cf-type-label-md-line-height);
+    letter-spacing: var(--cf-type-label-md-letter-spacing);
   }
 
-  .bx-kpi-strip__items {
+  .cf-kpi-strip__items {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     margin: 0;
@@ -31,73 +31,73 @@
   }
 
   /* Each item is a container, so the stat block inside responds to the item width. */
-  .bx-kpi-strip__item {
+  .cf-kpi-strip__item {
     container-type: inline-size;
     min-width: 0;
-    padding: var(--bx-space-250);
+    padding: var(--cf-space-250);
   }
 
-  .bx-kpi-strip__item:not(:first-child) {
-    border-block-start: var(--bx-border-width-thin) solid var(--bx-color-border-subtle);
+  .cf-kpi-strip__item:not(:first-child) {
+    border-block-start: var(--cf-border-width-thin) solid var(--cf-color-border-subtle);
   }
 
   /* A stat block that the page puts between the tags is an item. It carries the same padding and rules. */
-  .bx-kpi-strip__items ::slotted(*) {
+  .cf-kpi-strip__items ::slotted(*) {
     container-type: inline-size;
     min-width: 0;
-    padding: var(--bx-space-250);
+    padding: var(--cf-space-250);
   }
 
-  .bx-kpi-strip__items ::slotted(:not(:first-child)) {
-    border-block-start: var(--bx-border-width-thin) solid var(--bx-color-border-subtle);
+  .cf-kpi-strip__items ::slotted(:not(:first-child)) {
+    border-block-start: var(--cf-border-width-thin) solid var(--cf-color-border-subtle);
   }
 
   @container (min-width: 480px) {
-    .bx-kpi-strip__items {
+    .cf-kpi-strip__items {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .bx-kpi-strip__item:nth-child(2) {
+    .cf-kpi-strip__item:nth-child(2) {
       border-block-start: 0;
     }
 
-    .bx-kpi-strip__item:nth-child(even) {
-      border-inline-start: var(--bx-border-width-thin) solid var(--bx-color-border-subtle);
+    .cf-kpi-strip__item:nth-child(even) {
+      border-inline-start: var(--cf-border-width-thin) solid var(--cf-color-border-subtle);
     }
 
-    .bx-kpi-strip__items ::slotted(:nth-child(2)) {
+    .cf-kpi-strip__items ::slotted(:nth-child(2)) {
       border-block-start: 0;
     }
 
-    .bx-kpi-strip__items ::slotted(:nth-child(even)) {
-      border-inline-start: var(--bx-border-width-thin) solid var(--bx-color-border-subtle);
+    .cf-kpi-strip__items ::slotted(:nth-child(even)) {
+      border-inline-start: var(--cf-border-width-thin) solid var(--cf-color-border-subtle);
     }
   }
 
   @container (min-width: 800px) {
-    .bx-kpi-strip__items {
+    .cf-kpi-strip__items {
       grid-template-columns: none;
       grid-auto-flow: column;
       grid-auto-columns: minmax(0, 1fr);
     }
 
-    .bx-kpi-strip__item:not(:first-child) {
+    .cf-kpi-strip__item:not(:first-child) {
       border-block-start: 0;
-      border-inline-start: var(--bx-border-width-thin) solid var(--bx-color-border-subtle);
+      border-inline-start: var(--cf-border-width-thin) solid var(--cf-color-border-subtle);
     }
 
-    .bx-kpi-strip__period {
-      padding-inline: var(--bx-space-300);
+    .cf-kpi-strip__period {
+      padding-inline: var(--cf-space-300);
     }
 
-    .bx-kpi-strip__item,
-    .bx-kpi-strip__items ::slotted(*) {
-      padding: var(--bx-space-300);
+    .cf-kpi-strip__item,
+    .cf-kpi-strip__items ::slotted(*) {
+      padding: var(--cf-space-300);
     }
 
-    .bx-kpi-strip__items ::slotted(:not(:first-child)) {
+    .cf-kpi-strip__items ::slotted(:not(:first-child)) {
       border-block-start: 0;
-      border-inline-start: var(--bx-border-width-thin) solid var(--bx-color-border-subtle);
+      border-inline-start: var(--cf-border-width-thin) solid var(--cf-color-border-subtle);
     }
   }
 }

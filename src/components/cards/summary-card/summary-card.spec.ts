@@ -5,8 +5,8 @@ import { checkContract } from '../../../../spec-support/contract.ts';
 import { samples } from './summary-card.samples.ts';
 
 describe('summary-card', () => {
-  it('renders bx-summary-card with its defaults', async () => {
-    const host = await mount('<bx-summary-card></bx-summary-card>');
+  it('renders cf-summary-card with its defaults', async () => {
+    const host = await mount('<cf-summary-card></cf-summary-card>');
     expect(host.classList.contains('hydrated')).toBe(true);
   });
 });

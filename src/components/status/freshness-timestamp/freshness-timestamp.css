@@ -1,42 +1,42 @@
 /* Implements components/freshness-timestamp/spec.md, spec version 0.1.0. */
-@layer bx.elements {
-  .bx-freshness-timestamp {
-    --_text: var(--bx-color-text-secondary);
-    --_mark: var(--bx-color-status-warning-icon);
+@layer cf.elements {
+  .cf-freshness-timestamp {
+    --_text: var(--cf-color-text-secondary);
+    --_mark: var(--cf-color-status-warning-icon);
     display: inline-flex;
     flex-wrap: wrap;
     align-items: baseline;
-    gap: 0 var(--bx-space-050);
+    gap: 0 var(--cf-space-050);
     color: var(--_text);
-    font-family: var(--bx-type-body-sm-font-family);
-    font-weight: var(--bx-type-body-sm-font-weight);
-    font-size: var(--bx-type-body-sm-font-size);
-    line-height: var(--bx-type-body-sm-line-height);
-    letter-spacing: var(--bx-type-body-sm-letter-spacing);
+    font-family: var(--cf-type-body-sm-font-family);
+    font-weight: var(--cf-type-body-sm-font-weight);
+    font-size: var(--cf-type-body-sm-font-size);
+    line-height: var(--cf-type-body-sm-line-height);
+    letter-spacing: var(--cf-type-body-sm-letter-spacing);
   }
 
-  .bx-freshness-timestamp__label {
-    font-weight: var(--bx-font-weight-semibold);
+  .cf-freshness-timestamp__label {
+    font-weight: var(--cf-font-weight-semibold);
   }
 
-  .bx-freshness-timestamp__time {
+  .cf-freshness-timestamp__time {
     font-variant-numeric: tabular-nums;
   }
 
-  .bx-freshness-timestamp__note {
+  .cf-freshness-timestamp__note {
     flex-basis: 100%;
-    font-weight: var(--bx-font-weight-semibold);
+    font-weight: var(--cf-font-weight-semibold);
   }
 
   /* Stale and failed add a leading shape and a note in words. */
-  .bx-freshness-timestamp--stale,
-  .bx-freshness-timestamp--failed {
-    padding-inline-start: calc(0.875em + var(--bx-space-100));
+  .cf-freshness-timestamp--stale,
+  .cf-freshness-timestamp--failed {
+    padding-inline-start: calc(0.875em + var(--cf-space-100));
     position: relative;
   }
 
-  .bx-freshness-timestamp--stale::before,
-  .bx-freshness-timestamp--failed::before {
+  .cf-freshness-timestamp--stale::before,
+  .cf-freshness-timestamp--failed::before {
     content: "";
     position: absolute;
     inset-inline-start: 0;
@@ -47,20 +47,20 @@
     forced-color-adjust: none;
   }
 
-  .bx-freshness-timestamp--stale {
-    --_text: var(--bx-color-text-warning);
+  .cf-freshness-timestamp--stale {
+    --_text: var(--cf-color-text-warning);
   }
 
-  .bx-freshness-timestamp--stale::before {
+  .cf-freshness-timestamp--stale::before {
     clip-path: polygon(50% 4%, 100% 94%, 0 94%);
   }
 
-  .bx-freshness-timestamp--failed {
-    --_text: var(--bx-color-text-error);
-    --_mark: var(--bx-color-status-error-icon);
+  .cf-freshness-timestamp--failed {
+    --_text: var(--cf-color-text-error);
+    --_mark: var(--cf-color-status-error-icon);
   }
 
-  .bx-freshness-timestamp--failed::before {
+  .cf-freshness-timestamp--failed::before {
     clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
   }
 }

@@ -1,236 +1,236 @@
 /* Implements components/calendar/spec.md, spec version 0.1.0. */
-@layer bx.elements {
-  .bx-calendar {
+@layer cf.elements {
+  .cf-calendar {
     inline-size: fit-content;
     max-inline-size: 100%;
-    padding: var(--bx-space-200);
-    border: var(--bx-border-width-thin) solid var(--bx-color-border-subtle);
-    border-radius: var(--bx-radius-container);
-    background: var(--bx-color-background-surface);
-    color: var(--bx-color-text-primary);
+    padding: var(--cf-space-200);
+    border: var(--cf-border-width-thin) solid var(--cf-color-border-subtle);
+    border-radius: var(--cf-radius-container);
+    background: var(--cf-color-background-surface);
+    color: var(--cf-color-text-primary);
   }
 
   /* Inside a popup or a card that already draws the surface. */
-  .bx-calendar--plain {
+  .cf-calendar--plain {
     padding: 0;
     border: 0;
     background: transparent;
   }
 
   /* Two months sit side by side when they fit and stack when they do not. */
-  .bx-calendar__months {
+  .cf-calendar__months {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--bx-space-300) var(--bx-space-500);
+    gap: var(--cf-space-300) var(--cf-space-500);
   }
 
-  .bx-calendar__month {
+  .cf-calendar__month {
     display: flex;
     flex-direction: column;
-    gap: var(--bx-space-150);
+    gap: var(--cf-space-150);
     min-inline-size: 0;
   }
 
-  .bx-calendar__header {
+  .cf-calendar__header {
     display: grid;
-    grid-template-columns: var(--bx-size-control-md) 1fr var(--bx-size-control-md);
+    grid-template-columns: var(--cf-size-control-md) 1fr var(--cf-size-control-md);
     align-items: center;
   }
 
-  .bx-calendar__title {
-    color: var(--bx-color-text-primary);
-    font-family: var(--bx-type-title-sm-font-family);
-    font-weight: var(--bx-type-title-sm-font-weight);
-    font-size: var(--bx-type-title-sm-font-size);
-    line-height: var(--bx-type-title-sm-line-height);
+  .cf-calendar__title {
+    color: var(--cf-color-text-primary);
+    font-family: var(--cf-type-title-sm-font-family);
+    font-weight: var(--cf-type-title-sm-font-weight);
+    font-size: var(--cf-type-title-sm-font-size);
+    line-height: var(--cf-type-title-sm-line-height);
     text-align: center;
   }
 
-  .bx-calendar__nav {
+  .cf-calendar__nav {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    inline-size: var(--bx-size-control-md);
-    block-size: var(--bx-size-control-md);
+    inline-size: var(--cf-size-control-md);
+    block-size: var(--cf-size-control-md);
     margin: 0;
     padding: 0;
     border: 0;
-    border-radius: var(--bx-radius-control);
+    border-radius: var(--cf-radius-control);
     background: transparent;
-    color: var(--bx-color-text-primary);
+    color: var(--cf-color-text-primary);
     cursor: pointer;
-    transition: background-color var(--bx-motion-duration-fast) var(--bx-motion-easing-standard);
+    transition: background-color var(--cf-motion-duration-fast) var(--cf-motion-easing-standard);
   }
 
-  .bx-calendar__nav:hover {
-    background: color-mix(in srgb, currentColor calc(var(--bx-opacity-state-hover) * 100%), transparent);
+  .cf-calendar__nav:hover {
+    background: color-mix(in srgb, currentColor calc(var(--cf-opacity-state-hover) * 100%), transparent);
   }
 
-  .bx-calendar__nav:active {
-    background: color-mix(in srgb, currentColor calc(var(--bx-opacity-state-pressed) * 100%), transparent);
+  .cf-calendar__nav:active {
+    background: color-mix(in srgb, currentColor calc(var(--cf-opacity-state-pressed) * 100%), transparent);
   }
 
-  .bx-calendar__nav[disabled] {
+  .cf-calendar__nav[disabled] {
     background: transparent;
-    color: var(--bx-color-text-disabled);
+    color: var(--cf-color-text-disabled);
     cursor: not-allowed;
   }
 
-  .bx-calendar__nav-icon {
+  .cf-calendar__nav-icon {
     inline-size: 1.25em;
     block-size: 1.25em;
   }
 
-  .bx-calendar__grid {
+  .cf-calendar__grid {
     border-collapse: collapse;
     table-layout: fixed;
-    inline-size: calc(var(--bx-size-control-md) * 7);
+    inline-size: calc(var(--cf-size-control-md) * 7);
     max-inline-size: 100%;
   }
 
-  .bx-calendar__weekday {
-    block-size: var(--bx-size-control-sm);
+  .cf-calendar__weekday {
+    block-size: var(--cf-size-control-sm);
     padding: 0;
-    color: var(--bx-color-text-secondary);
-    font-family: var(--bx-type-label-md-font-family);
-    font-weight: var(--bx-type-label-md-font-weight);
-    font-size: var(--bx-type-label-md-font-size);
-    line-height: var(--bx-type-label-md-line-height);
+    color: var(--cf-color-text-secondary);
+    font-family: var(--cf-type-label-md-font-family);
+    font-weight: var(--cf-type-label-md-font-weight);
+    font-size: var(--cf-type-label-md-font-size);
+    line-height: var(--cf-type-label-md-line-height);
     text-align: center;
   }
 
-  .bx-calendar__cell {
-    block-size: var(--bx-size-control-md);
-    padding: var(--bx-space-025) 0;
+  .cf-calendar__cell {
+    block-size: var(--cf-size-control-md);
+    padding: var(--cf-space-025) 0;
     text-align: center;
     cursor: pointer;
   }
 
-  .bx-calendar__cell--empty {
+  .cf-calendar__cell--empty {
     cursor: default;
   }
 
-  .bx-calendar__cell:focus {
+  .cf-calendar__cell:focus {
     outline: none;
   }
 
   /* The day is the visible target: a circle, so a range reads as a band of cells with round ends. */
-  .bx-calendar__day {
+  .cf-calendar__day {
     display: flex;
     align-items: center;
     justify-content: center;
-    inline-size: calc(var(--bx-size-control-md) - var(--bx-space-050));
+    inline-size: calc(var(--cf-size-control-md) - var(--cf-space-050));
     max-inline-size: 100%;
     block-size: 100%;
     margin-inline: auto;
-    border: var(--bx-border-width-thick) solid transparent;
-    border-radius: var(--bx-radius-pill);
-    font-family: var(--bx-type-body-md-font-family);
-    font-weight: var(--bx-type-body-md-font-weight);
-    font-size: var(--bx-type-body-md-font-size);
+    border: var(--cf-border-width-thick) solid transparent;
+    border-radius: var(--cf-radius-pill);
+    font-family: var(--cf-type-body-md-font-family);
+    font-weight: var(--cf-type-body-md-font-weight);
+    font-size: var(--cf-type-body-md-font-size);
     line-height: 1;
-    transition: background-color var(--bx-motion-duration-fast) var(--bx-motion-easing-standard);
+    transition: background-color var(--cf-motion-duration-fast) var(--cf-motion-easing-standard);
   }
 
-  .bx-calendar__cell:hover .bx-calendar__day {
-    background: color-mix(in srgb, currentColor calc(var(--bx-opacity-state-hover) * 100%), transparent);
+  .cf-calendar__cell:hover .cf-calendar__day {
+    background: color-mix(in srgb, currentColor calc(var(--cf-opacity-state-hover) * 100%), transparent);
   }
 
-  .bx-calendar__cell:active .bx-calendar__day {
-    background: color-mix(in srgb, currentColor calc(var(--bx-opacity-state-pressed) * 100%), transparent);
+  .cf-calendar__cell:active .cf-calendar__day {
+    background: color-mix(in srgb, currentColor calc(var(--cf-opacity-state-pressed) * 100%), transparent);
   }
 
-  .bx-calendar__cell:focus-visible .bx-calendar__day {
-    outline: var(--bx-focus-ring-width) solid var(--bx-focus-ring-color);
-    outline-offset: var(--bx-focus-ring-offset);
+  .cf-calendar__cell:focus-visible .cf-calendar__day {
+    outline: var(--cf-focus-ring-width) solid var(--cf-focus-ring-color);
+    outline-offset: var(--cf-focus-ring-offset);
   }
 
   /* Today has a ring. A selected day is filled, so the ring and the fill never compete. */
-  .bx-calendar__cell--today .bx-calendar__day {
-    border-color: var(--bx-color-text-primary);
-    font-weight: var(--bx-font-weight-bold);
+  .cf-calendar__cell--today .cf-calendar__day {
+    border-color: var(--cf-color-text-primary);
+    font-weight: var(--cf-font-weight-bold);
   }
 
-  .bx-calendar__cell[aria-selected="true"] .bx-calendar__day {
-    border-color: var(--bx-color-control-selected);
-    background: var(--bx-color-control-selected);
-    color: var(--bx-color-control-on-selected);
-    font-weight: var(--bx-font-weight-bold);
+  .cf-calendar__cell[aria-selected="true"] .cf-calendar__day {
+    border-color: var(--cf-color-control-selected);
+    background: var(--cf-color-control-selected);
+    color: var(--cf-color-control-on-selected);
+    font-weight: var(--cf-font-weight-bold);
   }
 
-  .bx-calendar__cell[aria-selected="true"]:hover .bx-calendar__day {
-    border-color: var(--bx-color-control-selected-hover);
-    background: var(--bx-color-control-selected-hover);
+  .cf-calendar__cell[aria-selected="true"]:hover .cf-calendar__day {
+    border-color: var(--cf-color-control-selected-hover);
+    background: var(--cf-color-control-selected-hover);
   }
 
-  .bx-calendar__cell--today[aria-selected="true"] .bx-calendar__day {
-    box-shadow: inset 0 0 0 var(--bx-border-width-thick) var(--bx-color-control-on-selected);
+  .cf-calendar__cell--today[aria-selected="true"] .cf-calendar__day {
+    box-shadow: inset 0 0 0 var(--cf-border-width-thick) var(--cf-color-control-on-selected);
   }
 
   /* The days between the ends of a range are a tinted band. */
-  .bx-calendar__cell--inside,
-  .bx-calendar__cell--range-start,
-  .bx-calendar__cell--range-end {
-    background: var(--bx-color-state-selected);
+  .cf-calendar__cell--inside,
+  .cf-calendar__cell--range-start,
+  .cf-calendar__cell--range-end {
+    background: var(--cf-color-state-selected);
   }
 
-  .bx-calendar__cell--range-start {
-    border-start-start-radius: var(--bx-radius-pill);
-    border-end-start-radius: var(--bx-radius-pill);
+  .cf-calendar__cell--range-start {
+    border-start-start-radius: var(--cf-radius-pill);
+    border-end-start-radius: var(--cf-radius-pill);
   }
 
-  .bx-calendar__cell--range-end {
-    border-start-end-radius: var(--bx-radius-pill);
-    border-end-end-radius: var(--bx-radius-pill);
+  .cf-calendar__cell--range-end {
+    border-start-end-radius: var(--cf-radius-pill);
+    border-end-end-radius: var(--cf-radius-pill);
   }
 
-  .bx-calendar__cell--inside[aria-selected="true"] .bx-calendar__day {
+  .cf-calendar__cell--inside[aria-selected="true"] .cf-calendar__day {
     border-color: transparent;
     background: transparent;
-    color: var(--bx-color-text-primary);
-    font-weight: var(--bx-type-body-md-font-weight);
+    color: var(--cf-color-text-primary);
+    font-weight: var(--cf-type-body-md-font-weight);
   }
 
-  .bx-calendar__cell--inside.bx-calendar__cell--today[aria-selected="true"] .bx-calendar__day {
-    border-color: var(--bx-color-text-primary);
+  .cf-calendar__cell--inside.cf-calendar__cell--today[aria-selected="true"] .cf-calendar__day {
+    border-color: var(--cf-color-text-primary);
     box-shadow: none;
-    font-weight: var(--bx-font-weight-bold);
+    font-weight: var(--cf-font-weight-bold);
   }
 
-  .bx-calendar__cell--inside[aria-selected="true"]:hover .bx-calendar__day {
+  .cf-calendar__cell--inside[aria-selected="true"]:hover .cf-calendar__day {
     border-color: transparent;
-    background: color-mix(in srgb, currentColor calc(var(--bx-opacity-state-hover) * 100%), transparent);
+    background: color-mix(in srgb, currentColor calc(var(--cf-opacity-state-hover) * 100%), transparent);
   }
 
   /* While the user picks the end of a range, the end shows as an outline until it is chosen. */
-  .bx-calendar__cell--preview.bx-calendar__cell--range-end .bx-calendar__day {
-    border-color: var(--bx-color-control-selected);
-    background: var(--bx-color-background-surface);
-    color: var(--bx-color-text-primary);
+  .cf-calendar__cell--preview.cf-calendar__cell--range-end .cf-calendar__day {
+    border-color: var(--cf-color-control-selected);
+    background: var(--cf-color-background-surface);
+    color: var(--cf-color-text-primary);
   }
 
-  .bx-calendar__cell[aria-disabled="true"] {
+  .cf-calendar__cell[aria-disabled="true"] {
     cursor: not-allowed;
   }
 
-  .bx-calendar__cell[aria-disabled="true"] .bx-calendar__day {
+  .cf-calendar__cell[aria-disabled="true"] .cf-calendar__day {
     background: transparent;
-    color: var(--bx-color-text-disabled);
+    color: var(--cf-color-text-disabled);
     text-decoration: line-through;
   }
 
   @media (forced-colors: active) {
-    .bx-calendar__cell[aria-selected="true"] .bx-calendar__day {
+    .cf-calendar__cell[aria-selected="true"] .cf-calendar__day {
       border-color: Highlight;
       background: Highlight;
       color: HighlightText;
     }
 
-    .bx-calendar__cell--inside {
+    .cf-calendar__cell--inside {
       border-block: 1px solid Highlight;
     }
 
-    .bx-calendar__cell--today .bx-calendar__day {
+    .cf-calendar__cell--today .cf-calendar__day {
       border-color: CanvasText;
     }
   }

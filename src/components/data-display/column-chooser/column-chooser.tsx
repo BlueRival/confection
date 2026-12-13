@@ -24,7 +24,7 @@ const DEFAULTS = {
  *
  * `columns` is an array of `{ key, label, locked }`. `hidden` is the array of hidden column keys.
  *
- * @fires bx-columns-change - A column was shown or hidden. `detail.hidden` lists the hidden keys and `detail.visible` lists the shown keys, in table order.
+ * @fires cf-columns-change - A column was shown or hidden. `detail.hidden` lists the hidden keys and `detail.visible` lists the shown keys, in table order.
  * @part trigger - The button that opens the panel.
  * @part panel - The popover with the checkboxes.
  * @part option - One checkbox row.
@@ -33,14 +33,14 @@ const DEFAULTS = {
  * @part icon - Each icon it shows.
  */
 @Component({
-  tag: 'bx-column-chooser',
+  tag: 'cf-column-chooser',
   styleUrls: [
     '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../../actions/button/button.css',
     '../../inputs/checkbox/checkbox.css', 'column-chooser.css', 'column-chooser.host.css',
   ],
   shadow: true,
 })
-export class BxColumnChooser {
+export class CfColumnChooser {
   @Element() host!: HTMLElement;
 
   /** The columns to show, as a list. */
@@ -61,9 +61,9 @@ export class BxColumnChooser {
   @State() _end = false;
 
   /** A column was shown or hidden. `detail.hidden` lists the hidden keys and `detail.visible` lists the shown keys, in table order. */
-  @Event({ eventName: 'bx-columns-change', bubbles: true, composed: true, cancelable: false }) bxColumnsChange!: EventEmitter<{ hidden: string[]; visible: string[] }>;
+  @Event({ eventName: 'cf-columns-change', bubbles: true, composed: true, cancelable: false }) cfColumnsChange!: EventEmitter<{ hidden: string[]; visible: string[] }>;
 
-  private readonly uid = `bx-column-chooser-${++nextId}`;
+  private readonly uid = `cf-column-chooser-${++nextId}`;
   private placedFor = '';
 
   private readonly outside = (event: Event): void => {
@@ -79,7 +79,7 @@ export class BxColumnChooser {
   }
 
   componentWillRender(): void {
-    applyDefaults<BxColumnChooser>(this, DEFAULTS);
+    applyDefaults<CfColumnChooser>(this, DEFAULTS);
   }
 
   // An open panel is measured once for each opening and each `align`, because a closed panel has no size.
@@ -87,8 +87,8 @@ export class BxColumnChooser {
     const wanted = this.open ? this.align : '';
     if (wanted === this.placedFor) return;
     this.placedFor = wanted;
-    const panel = this.host.shadowRoot?.querySelector<HTMLElement>('.bx-column-chooser__panel');
-    const trigger = this.host.shadowRoot?.querySelector('.bx-button');
+    const panel = this.host.shadowRoot?.querySelector<HTMLElement>('.cf-column-chooser__panel');
+    const trigger = this.host.shadowRoot?.querySelector('.cf-button');
     if (this.open && panel && trigger) this._end = placePopup(panel, trigger, this.align).end;
   }
 
@@ -99,7 +99,7 @@ export class BxColumnChooser {
   private change(hidden: string[]): void {
     this.hidden = hidden;
     const visible = this.visibleKeys();
-    this.bxColumnsChange.emit({ hidden: [...hidden], visible });
+    this.cfColumnsChange.emit({ hidden: [...hidden], visible });
   }
 
   private toggle(column: ChooserColumn, shown: boolean): void {
@@ -114,7 +114,7 @@ export class BxColumnChooser {
     if (event.key !== 'Escape' || !this.open) return;
     event.stopPropagation();
     this.open = false;
-    this.host.shadowRoot?.querySelector<HTMLElement>('.bx-button')?.focus();
+    this.host.shadowRoot?.querySelector<HTMLElement>('.cf-button')?.focus();
   };
 
   private readonly handleFocusout = (event: FocusEvent): void => {
@@ -131,25 +131,25 @@ export class BxColumnChooser {
     const locked = Boolean(column.locked);
     const lastVisible = shown && visibleCount === 1;
     return (
-      <label part="option" class="bx-checkbox">
-        <input type="checkbox" class="bx-checkbox__input" checked={shown} disabled={locked || lastVisible}
+      <label part="option" class="cf-checkbox">
+        <input type="checkbox" class="cf-checkbox__input" checked={shown} disabled={locked || lastVisible}
           onChange={(e: Event) => this.toggle(column, (e.target as HTMLInputElement).checked)} />
-        <span class="bx-checkbox__box"></span>
-        <Icon name="check" class="bx-checkbox__icon bx-checkbox__icon--check" />
-        <Icon name="minus" class="bx-checkbox__icon bx-checkbox__icon--minus" />
-        <span class="bx-checkbox__label">{column.label}</span>
-        {locked ? <span class="bx-checkbox__hint">Always shown</span> : null}
+        <span class="cf-checkbox__box"></span>
+        <Icon name="check" class="cf-checkbox__icon cf-checkbox__icon--check" />
+        <Icon name="minus" class="cf-checkbox__icon cf-checkbox__icon--minus" />
+        <span class="cf-checkbox__label">{column.label}</span>
+        {locked ? <span class="cf-checkbox__hint">Always shown</span> : null}
       </label>
     );
   }
 
   private renderTrigger(): VNode {
-    const classes = { 'bx-button': true, 'bx-button--secondary': true, 'bx-button--sm': true, 'bx-button--icon-only': this.iconOnly };
+    const classes = { 'cf-button': true, 'cf-button--secondary': true, 'cf-button--sm': true, 'cf-button--icon-only': this.iconOnly };
     return (
       <button part="trigger" type="button" class={classes} aria-expanded={this.open ? 'true' : 'false'}
         aria-controls={`${this.uid}-panel`} aria-label={this.iconOnly ? this.label : undefined} onClick={this.handleTrigger}>
-        <Icon name="eye" class="bx-button__icon" />
-        {this.iconOnly ? null : [<span>{this.label}</span>, <Icon name="chevron-down" class="bx-button__icon bx-column-chooser__chevron" />]}
+        <Icon name="eye" class="cf-button__icon" />
+        {this.iconOnly ? null : [<span>{this.label}</span>, <Icon name="chevron-down" class="cf-button__icon cf-column-chooser__chevron" />]}
       </button>
     );
   }
@@ -157,16 +157,16 @@ export class BxColumnChooser {
   render(): VNode {
     const visible = this.visibleKeys();
     const same = this.hidden.length === this.defaultHidden.length && this.hidden.every((k) => this.defaultHidden.includes(k));
-    const wrapper = { 'bx-column-chooser': true, 'bx-column-chooser--open': this.open, 'bx-column-chooser--end': this._end };
+    const wrapper = { 'cf-column-chooser': true, 'cf-column-chooser--open': this.open, 'cf-column-chooser--end': this._end };
     return (
       <div class={wrapper} onKeyDown={this.handleKeydown} onFocusout={this.handleFocusout}>
         {this.renderTrigger()}
-        <fieldset part="panel" id={`${this.uid}-panel`} class="bx-column-chooser__panel">
-          <legend class="bx-column-chooser__legend">Show columns</legend>
-          <div class="bx-column-chooser__list">{this.columns.map((c) => this.renderOption(c, visible.length))}</div>
-          <div class="bx-column-chooser__footer">
-            <span part="status" class="bx-column-chooser__status" role="status" aria-live="polite">{visible.length} of {this.columns.length} columns shown</span>
-            <button part="reset" type="button" class="bx-button bx-button--tertiary bx-button--sm" disabled={same} onClick={this.reset}>Reset to default</button>
+        <fieldset part="panel" id={`${this.uid}-panel`} class="cf-column-chooser__panel">
+          <legend class="cf-column-chooser__legend">Show columns</legend>
+          <div class="cf-column-chooser__list">{this.columns.map((c) => this.renderOption(c, visible.length))}</div>
+          <div class="cf-column-chooser__footer">
+            <span part="status" class="cf-column-chooser__status" role="status" aria-live="polite">{visible.length} of {this.columns.length} columns shown</span>
+            <button part="reset" type="button" class="cf-button cf-button--tertiary cf-button--sm" disabled={same} onClick={this.reset}>Reset to default</button>
           </div>
         </fieldset>
       </div>

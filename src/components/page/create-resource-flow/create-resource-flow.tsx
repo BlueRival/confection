@@ -8,27 +8,27 @@ import type { BreadcrumbLevel } from '../../navigation/breadcrumb/breadcrumb.typ
 import { LIST_HREF, callMethod, isListLink, submitsOnEnter } from './create-resource-flow.helpers';
 
 // The class of a slot element. The typing of a slot element has no `class`, so it is passed as a spread.
-const FIELDS_SLOT = { class: 'bx-create-resource-flow__fields' };
-const ERRORS_SLOT = { class: 'bx-create-resource-flow__errors' };
+const FIELDS_SLOT = { class: 'cf-create-resource-flow__fields' };
+const ERRORS_SLOT = { class: 'cf-create-resource-flow__errors' };
 
 /**
  * A create resource flow takes the reader from the primary button of a list, through a form, to the new item in the
- * list. The list is the content between the tags, normally a `bx-data-table`. The tag draws the page header with the
+ * list. The list is the content between the tags, normally a `cf-data-table`. The tag draws the page header with the
  * create button, the count line, and the form. The form opens in a modal dialog (`form="modal"`, for 3 fields or fewer)
  * or in its own page that replaces the list (`form="page"`). The element owns which of the two views shows, opens and
  * closes the form, moves focus to the form and back to the create button, and tells the page what the reader did. The
- * fields are the content of the `fields` slot. The page checks the answers when `bx-submit` fires, sets the errors on
+ * fields are the content of the `fields` slot. The page checks the answers when `cf-submit` fires, sets the errors on
  * its fields and in the `errors` slot, and on success updates the list and calls `close()`.
  *
- * @slot - The list of existing items, normally a `bx-data-table`. It shows in the `list` view.
- * @slot fields - The fields of the form: `bx-text-input`, `bx-select`, `bx-textarea`, or `bx-radio-group` tags.
- * @slot errors - The `bx-error-summary` and the failure `bx-alert-banner`, shown above the fields.
- * @fires bx-open - The form opened, because the reader pressed the create button or the page called `open()`.
- * @fires bx-close - The form closed, because the reader cancelled or the page called `close()`.
- * @fires bx-cancel - The reader pressed Cancel, the close button of the modal, Escape, or the list level of the
+ * @slot - The list of existing items, normally a `cf-data-table`. It shows in the `list` view.
+ * @slot fields - The fields of the form: `cf-text-input`, `cf-select`, `cf-textarea`, or `cf-radio-group` tags.
+ * @slot errors - The `cf-error-summary` and the failure `cf-alert-banner`, shown above the fields.
+ * @fires cf-open - The form opened, because the reader pressed the create button or the page called `open()`.
+ * @fires cf-close - The form closed, because the reader cancelled or the page called `close()`.
+ * @fires cf-cancel - The reader pressed Cancel, the close button of the modal, Escape, or the list level of the
  *   breadcrumb. Cancelable. Cancel it to keep the form open, for example to ask "Discard this service account?", and
  *   call `close()` when the reader agrees.
- * @fires bx-submit - The reader pressed the create button or pressed Enter in a field. The page reads its fields.
+ * @fires cf-submit - The reader pressed the create button or pressed Enter in a field. The page reads its fields.
  * @part base - The flow.
  * @part header - The page header of the list view.
  * @part primary-button - The button that opens the form, at the end of the page header.
@@ -44,24 +44,24 @@ const ERRORS_SLOT = { class: 'bx-create-resource-flow__errors' };
  * @part submit-button - The button that creates the item.
  */
 @Component({
-  tag: 'bx-create-resource-flow',
+  tag: 'cf-create-resource-flow',
   styleUrls: [
     '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'create-resource-flow.css',
     '../../text-styles/section-heading/section-heading.css', 'create-resource-flow.host.css',
   ],
   shadow: true,
 })
-export class BxCreateResourceFlow {
+export class CfCreateResourceFlow {
   @Element() host!: HTMLElement;
 
   /** The form opened, because the reader pressed the create button or the page called `open()`. */
-  @Event({ eventName: 'bx-open', bubbles: true, composed: true, cancelable: false }) bxOpen!: EventEmitter<void>;
+  @Event({ eventName: 'cf-open', bubbles: true, composed: true, cancelable: false }) cfOpen!: EventEmitter<void>;
   /** The form closed, because the reader cancelled or the page called `close()`. */
-  @Event({ eventName: 'bx-close', bubbles: true, composed: true, cancelable: false }) bxClose!: EventEmitter<void>;
+  @Event({ eventName: 'cf-close', bubbles: true, composed: true, cancelable: false }) cfClose!: EventEmitter<void>;
   /** The reader pressed Cancel, the close button of the modal, Escape, or the list level of the breadcrumb. Cancelable. Cancel it to keep the form open, for example to ask "Discard this service account?", and call `close()` when the reader agrees. */
-  @Event({ eventName: 'bx-cancel', bubbles: true, composed: true, cancelable: true }) bxCancel!: EventEmitter<void>;
+  @Event({ eventName: 'cf-cancel', bubbles: true, composed: true, cancelable: true }) cfCancel!: EventEmitter<void>;
   /** The reader pressed the create button or pressed Enter in a field. The page reads its fields. */
-  @Event({ eventName: 'bx-submit', bubbles: true, composed: true, cancelable: false }) bxSubmit!: EventEmitter<void>;
+  @Event({ eventName: 'cf-submit', bubbles: true, composed: true, cancelable: false }) cfSubmit!: EventEmitter<void>;
 
   /** Where the form opens: modal or page. */
   @Prop({ reflect: true }) form: 'modal' | 'page' = 'modal';
@@ -131,14 +131,14 @@ export class BxCreateResourceFlow {
   private openForm(): void {
     if (this.view === 'form') return;
     this.view = 'form';
-    this.bxOpen.emit();
+    this.cfOpen.emit();
     if (this.form === 'page') void this.focusFormHeading();
   }
 
   private async closeForm(): Promise<void> {
     if (this.view !== 'form') return;
     this.view = 'list';
-    this.bxClose.emit();
+    this.cfClose.emit();
     await this.nextDraw();
     const button = this.host.shadowRoot?.querySelector('[part="primary-button"]');
     if (button instanceof HTMLElement) button.focus();
@@ -156,14 +156,14 @@ export class BxCreateResourceFlow {
 
   // The page may cancel this event to keep the form open. A modal that the reader already closed opens again.
   private requestCancel(fromDialog = false): void {
-    const proceed = !this.bxCancel.emit().defaultPrevented;
+    const proceed = !this.cfCancel.emit().defaultPrevented;
     if (proceed) void this.closeForm();
     else if (fromDialog) callMethod(this.host.shadowRoot?.querySelector('[part="dialog"]'), 'show');
   }
 
   private submit(): void {
     if (this.busy) return;
-    this.bxSubmit.emit();
+    this.cfSubmit.emit();
   }
 
   private readonly handleOpen = (): void => this.openForm();
@@ -203,11 +203,11 @@ export class BxCreateResourceFlow {
   private renderList(): VNode[] {
     const CountTitle = headingTag(Math.min(6, Number(this.headingLevel) + 1), 2);
     return [
-      <bx-page-header part="header" eyebrow={this.eyebrow || undefined} heading={this.heading} heading-level={this.headingLevel} lead={this.lead || undefined}>
-        <bx-button slot="actions" part="primary-button" iconStart="plus" onClick={this.handleOpen}>{this.createLabel}</bx-button>
-      </bx-page-header>,
-      this.countText ? <CountTitle part="count" class="bx-section-heading">{this.countText}</CountTitle> : null,
-      this.slots.has() ? <div part="list" class="bx-create-resource-flow__list"><slot></slot></div> : null,
+      <cf-page-header part="header" eyebrow={this.eyebrow || undefined} heading={this.heading} heading-level={this.headingLevel} lead={this.lead || undefined}>
+        <cf-button slot="actions" part="primary-button" iconStart="plus" onClick={this.handleOpen}>{this.createLabel}</cf-button>
+      </cf-page-header>,
+      this.countText ? <CountTitle part="count" class="cf-section-heading">{this.countText}</CountTitle> : null,
+      this.slots.has() ? <div part="list" class="cf-create-resource-flow__list"><slot></slot></div> : null,
     ];
   }
 
@@ -215,14 +215,14 @@ export class BxCreateResourceFlow {
     // The last level has no address. The breadcrumb takes an empty one for none.
     const trail: BreadcrumbLevel[] = [...(this.trail ?? []), { text: this.listLabel || this.heading, href: LIST_HREF }, { text: this.createLabel }];
     return [
-      <bx-breadcrumb part="breadcrumb" trail={trail} onClick={this.handleBreadcrumbClick}></bx-breadcrumb>,
-      <bx-page-header part="form-header" eyebrow={this.eyebrow || undefined} heading={this.createLabel} heading-level={this.headingLevel}></bx-page-header>,
-      <form part="form" class="bx-create-resource-flow__form" noValidate onSubmit={this.handleSubmit} onKeyDown={this.handleKeydown}>
+      <cf-breadcrumb part="breadcrumb" trail={trail} onClick={this.handleBreadcrumbClick}></cf-breadcrumb>,
+      <cf-page-header part="form-header" eyebrow={this.eyebrow || undefined} heading={this.createLabel} heading-level={this.headingLevel}></cf-page-header>,
+      <form part="form" class="cf-create-resource-flow__form" noValidate onSubmit={this.handleSubmit} onKeyDown={this.handleKeydown}>
         <slot name="errors"></slot>
         <slot name="fields" {...FIELDS_SLOT}></slot>
-        <div part="actions" class="bx-create-resource-flow__actions">
-          <bx-button part="cancel-button" variant="tertiary" onClick={this.handleCancel}>{this.cancelLabel}</bx-button>
-          <bx-button part="submit-button" type="submit" loading={this.busy}>{this.createLabel}</bx-button>
+        <div part="actions" class="cf-create-resource-flow__actions">
+          <cf-button part="cancel-button" variant="tertiary" onClick={this.handleCancel}>{this.cancelLabel}</cf-button>
+          <cf-button part="submit-button" type="submit" loading={this.busy}>{this.createLabel}</cf-button>
         </div>
       </form>,
     ];
@@ -232,23 +232,23 @@ export class BxCreateResourceFlow {
   // and to keep focus inside. The footer button submits for the dialog.
   private renderModal(): VNode {
     return (
-      <bx-modal-dialog part="dialog" heading={this.createLabel} size="md" open={this.view === 'form'}
-        onBx-open={this.handleDialogOpen} onBx-close={this.handleDialogClose} onKeyDown={this.handleKeydown}>
+      <cf-modal-dialog part="dialog" heading={this.createLabel} size="md" open={this.view === 'form'}
+        onCf-open={this.handleDialogOpen} onCf-close={this.handleDialogClose} onKeyDown={this.handleKeydown}>
         <slot name="errors" {...ERRORS_SLOT}></slot>
         <slot name="fields" {...FIELDS_SLOT}></slot>
-        <bx-button slot="footer" part="cancel-button" variant="tertiary" onClick={this.handleCancel}>{this.cancelLabel}</bx-button>
-        <bx-button slot="footer" part="submit-button" loading={this.busy} onClick={this.handleSubmitClick}>{this.createLabel}</bx-button>
-      </bx-modal-dialog>
+        <cf-button slot="footer" part="cancel-button" variant="tertiary" onClick={this.handleCancel}>{this.cancelLabel}</cf-button>
+        <cf-button slot="footer" part="submit-button" loading={this.busy} onClick={this.handleSubmitClick}>{this.createLabel}</cf-button>
+      </cf-modal-dialog>
     );
   }
 
   render(): VNode {
     const pageForm = this.form === 'page' && this.view === 'form';
     return (
-      <div part="base" class="bx-create-resource-flow">
+      <div part="base" class="cf-create-resource-flow">
         {pageForm ? this.renderPageForm() : this.renderList()}
         {this.form === 'page' ? null : this.renderModal()}
-        <p part="status" class="bx-visually-hidden-text" role="status" aria-live="polite">{this.status}</p>
+        <p part="status" class="cf-visually-hidden-text" role="status" aria-live="polite">{this.status}</p>
       </div>
     );
   }

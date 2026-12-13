@@ -1,175 +1,175 @@
 /* Implements components/alert-banner/spec.md, spec version 0.1.0. */
-@layer bx.elements {
+@layer cf.elements {
   /* The tone (surface, borders, icon and text color) sits in :where() so each variant replaces it at any source
      order. The info tone matches callout.css. */
-  :where(.bx-alert-banner) {
-    --_banner-title: var(--bx-color-status-info-text);
-    --_banner-body: var(--bx-color-text-primary);
-    background: var(--bx-color-status-info-background);
-    border-color: var(--bx-color-status-info-border);
-    border-inline-start-color: var(--bx-color-status-info-icon);
-    color: var(--bx-color-status-info-text);
+  :where(.cf-alert-banner) {
+    --_banner-title: var(--cf-color-status-info-text);
+    --_banner-body: var(--cf-color-text-primary);
+    background: var(--cf-color-status-info-background);
+    border-color: var(--cf-color-status-info-border);
+    border-inline-start-color: var(--cf-color-status-info-icon);
+    color: var(--cf-color-status-info-text);
   }
 
-  .bx-alert-banner {
+  .cf-alert-banner {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr) auto;
     align-items: start;
-    column-gap: var(--bx-space-150);
+    column-gap: var(--cf-space-150);
     inline-size: 100%;
     min-inline-size: 0;
-    padding: var(--bx-space-150) var(--bx-space-200);
+    padding: var(--cf-space-150) var(--cf-space-200);
     border-style: solid;
-    border-width: var(--bx-border-width-thin) 0;
-    border-inline-start-width: var(--bx-border-width-heavy);
+    border-width: var(--cf-border-width-thin) 0;
+    border-inline-start-width: var(--cf-border-width-heavy);
   }
 
-  .bx-alert-banner--success {
-    --_banner-title: var(--bx-color-status-success-text);
-    background: var(--bx-color-status-success-background);
-    border-color: var(--bx-color-status-success-border);
-    border-inline-start-color: var(--bx-color-status-success-icon);
-    color: var(--bx-color-status-success-text);
+  .cf-alert-banner--success {
+    --_banner-title: var(--cf-color-status-success-text);
+    background: var(--cf-color-status-success-background);
+    border-color: var(--cf-color-status-success-border);
+    border-inline-start-color: var(--cf-color-status-success-icon);
+    color: var(--cf-color-status-success-text);
   }
 
-  .bx-alert-banner--warning {
-    --_banner-title: var(--bx-color-status-warning-text);
-    background: var(--bx-color-status-warning-background);
-    border-color: var(--bx-color-status-warning-border);
-    border-inline-start-color: var(--bx-color-status-warning-icon);
-    color: var(--bx-color-status-warning-text);
+  .cf-alert-banner--warning {
+    --_banner-title: var(--cf-color-status-warning-text);
+    background: var(--cf-color-status-warning-background);
+    border-color: var(--cf-color-status-warning-border);
+    border-inline-start-color: var(--cf-color-status-warning-icon);
+    color: var(--cf-color-status-warning-text);
   }
 
-  .bx-alert-banner--error {
-    --_banner-title: var(--bx-color-status-error-text);
-    background: var(--bx-color-status-error-background);
-    border-color: var(--bx-color-status-error-border);
-    border-inline-start-color: var(--bx-color-status-error-icon);
-    color: var(--bx-color-status-error-text);
+  .cf-alert-banner--error {
+    --_banner-title: var(--cf-color-status-error-text);
+    background: var(--cf-color-status-error-background);
+    border-color: var(--cf-color-status-error-border);
+    border-inline-start-color: var(--cf-color-status-error-icon);
+    color: var(--cf-color-status-error-text);
   }
 
   /* An emergency: a solid surface with the on-solid text color. */
-  .bx-alert-banner--emergency {
-    --_banner-title: var(--bx-color-status-error-on-solid);
-    --_banner-body: var(--bx-color-status-error-on-solid);
-    background: var(--bx-color-status-error-solid);
-    border-color: var(--bx-color-status-error-solid);
-    color: var(--bx-color-status-error-on-solid);
-    --bx-color-text-link: var(--bx-color-status-error-on-solid);
-    --bx-color-text-link-hover: var(--bx-color-status-error-on-solid);
-    --bx-color-text-link-visited: var(--bx-color-status-error-on-solid);
+  .cf-alert-banner--emergency {
+    --_banner-title: var(--cf-color-status-error-on-solid);
+    --_banner-body: var(--cf-color-status-error-on-solid);
+    background: var(--cf-color-status-error-solid);
+    border-color: var(--cf-color-status-error-solid);
+    color: var(--cf-color-status-error-on-solid);
+    --cf-color-text-link: var(--cf-color-status-error-on-solid);
+    --cf-color-text-link-hover: var(--cf-color-status-error-on-solid);
+    --cf-color-text-link-visited: var(--cf-color-status-error-on-solid);
   }
 
-  .bx-alert-banner__icon {
+  .cf-alert-banner__icon {
     flex: none;
     inline-size: 1.5em;
     block-size: 1.5em;
     color: inherit;
   }
 
-  .bx-alert-banner__content {
+  .cf-alert-banner__content {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: var(--bx-space-100) var(--bx-space-300);
+    gap: var(--cf-space-100) var(--cf-space-300);
     min-inline-size: 0;
   }
 
-  .bx-alert-banner__message {
+  .cf-alert-banner__message {
     display: flex;
     flex: 1 1 30ch;
     flex-direction: column;
-    gap: var(--bx-space-050);
+    gap: var(--cf-space-050);
     min-inline-size: 0;
   }
 
-  .bx-alert-banner__title {
+  .cf-alert-banner__title {
     margin: 0;
     color: var(--_banner-title);
-    font-family: var(--bx-type-title-sm-font-family);
-    font-weight: var(--bx-type-title-sm-font-weight);
-    font-size: var(--bx-type-title-sm-font-size);
-    line-height: var(--bx-type-title-sm-line-height);
-    letter-spacing: var(--bx-type-title-sm-letter-spacing);
+    font-family: var(--cf-type-title-sm-font-family);
+    font-weight: var(--cf-type-title-sm-font-weight);
+    font-size: var(--cf-type-title-sm-font-size);
+    line-height: var(--cf-type-title-sm-line-height);
+    letter-spacing: var(--cf-type-title-sm-letter-spacing);
     text-wrap: balance;
   }
 
-  .bx-alert-banner__body {
+  .cf-alert-banner__body {
     color: var(--_banner-body);
-    font-family: var(--bx-type-body-md-font-family);
-    font-weight: var(--bx-type-body-md-font-weight);
-    font-size: var(--bx-type-body-md-font-size);
-    line-height: var(--bx-type-body-md-line-height);
+    font-family: var(--cf-type-body-md-font-family);
+    font-weight: var(--cf-type-body-md-font-weight);
+    font-size: var(--cf-type-body-md-font-size);
+    line-height: var(--cf-type-body-md-line-height);
     text-wrap: pretty;
   }
 
-  .bx-alert-banner__actions {
+  .cf-alert-banner__actions {
     display: flex;
     flex: 0 1 auto;
     flex-wrap: wrap;
     min-inline-size: 0;
     align-items: center;
-    gap: var(--bx-space-100) var(--bx-space-250);
+    gap: var(--cf-space-100) var(--cf-space-250);
   }
 
-  .bx-alert-banner__actions[hidden] {
+  .cf-alert-banner__actions[hidden] {
     display: none;
   }
 
   /* Links keep the page link color, which has 4.5:1 on the info, success, warning, and error surfaces. The emergency
      surface sets the link tokens to its on-solid color, so every link inside it follows, including slotted ones. */
-  .bx-alert-banner__body a,
-  .bx-alert-banner__actions a {
-    font-family: var(--bx-type-label-lg-font-family);
-    font-weight: var(--bx-type-label-lg-font-weight);
+  .cf-alert-banner__body a,
+  .cf-alert-banner__actions a {
+    font-family: var(--cf-type-label-lg-font-family);
+    font-weight: var(--cf-type-label-lg-font-weight);
     text-decoration-line: underline;
   }
 
   /* Slotted links. A document does not match this selector, so it sits in its own rule. */
-  .bx-alert-banner__actions ::slotted(a) {
-    font-family: var(--bx-type-label-lg-font-family);
-    font-weight: var(--bx-type-label-lg-font-weight);
+  .cf-alert-banner__actions ::slotted(a) {
+    font-family: var(--cf-type-label-lg-font-family);
+    font-weight: var(--cf-type-label-lg-font-weight);
   }
 
-  .bx-alert-banner__dismiss {
+  .cf-alert-banner__dismiss {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     flex: none;
-    inline-size: var(--bx-size-control-sm);
-    block-size: var(--bx-size-control-sm);
-    margin-block: calc(var(--bx-space-050) * -1);
-    margin-inline-end: calc(var(--bx-space-100) * -1);
+    inline-size: var(--cf-size-control-sm);
+    block-size: var(--cf-size-control-sm);
+    margin-block: calc(var(--cf-space-050) * -1);
+    margin-inline-end: calc(var(--cf-space-100) * -1);
     padding: 0;
     border: 0;
-    border-radius: var(--bx-radius-control);
+    border-radius: var(--cf-radius-control);
     background: transparent;
     color: inherit;
     cursor: pointer;
-    transition: background-color var(--bx-motion-duration-fast) var(--bx-motion-easing-standard);
+    transition: background-color var(--cf-motion-duration-fast) var(--cf-motion-easing-standard);
   }
 
-  .bx-alert-banner__dismiss:hover {
-    background: color-mix(in srgb, currentColor calc(var(--bx-opacity-state-hover) * 100%), transparent);
+  .cf-alert-banner__dismiss:hover {
+    background: color-mix(in srgb, currentColor calc(var(--cf-opacity-state-hover) * 100%), transparent);
   }
 
-  .bx-alert-banner__dismiss:active {
-    background: color-mix(in srgb, currentColor calc(var(--bx-opacity-state-pressed) * 100%), transparent);
+  .cf-alert-banner__dismiss:active {
+    background: color-mix(in srgb, currentColor calc(var(--cf-opacity-state-pressed) * 100%), transparent);
   }
 
-  .bx-alert-banner__dismiss:focus-visible {
-    outline: var(--bx-focus-ring-width) solid currentColor;
+  .cf-alert-banner__dismiss:focus-visible {
+    outline: var(--cf-focus-ring-width) solid currentColor;
     outline-offset: 0;
   }
 
-  .bx-alert-banner__dismiss-icon {
+  .cf-alert-banner__dismiss-icon {
     inline-size: 1.25em;
     block-size: 1.25em;
   }
 
   @container (min-width: 480px) {
-    .bx-alert-banner {
-      padding: var(--bx-space-200) var(--bx-space-300);
+    .cf-alert-banner {
+      padding: var(--cf-space-200) var(--cf-space-300);
     }
   }
 }

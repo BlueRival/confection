@@ -3,7 +3,7 @@
 import { Component, Element, Fragment, Prop, h, Event } from '@stencil/core';
 import type { EventEmitter } from '@stencil/core';
 import type { VNode } from '@stencil/core';
-import { BxChart } from '../../../shared/chart';
+import { CfChart } from '../../../shared/chart';
 import { niceTicks, formatValue, tickFormat } from '../../../shared/chart.helpers';
 import type { ChartPoint, ChartReading, ChartRow } from '../../../shared/chart.helpers';
 import { applyDefaults } from '../../../shared/defaults';
@@ -26,7 +26,7 @@ const RING_VALUE_START = 10;
  * outer ring (default: the next clean number above the highest value). A chart with more than 6 axes or 2 series draws
  * a note that names the better form; its data table still lists every value.
  *
- * @fires bx-point-focus - When an axis becomes the active reading, by pointer or keyboard. detail: { index, label, values }.
+ * @fires cf-point-focus - When an axis becomes the active reading, by pointer or keyboard. detail: { index, label, values }.
  * @part figure - The figure that holds the legend, the plot, the summary, and the data table.
  * @part legend - The series.
  * @part plot - The focusable plot area.
@@ -34,7 +34,7 @@ const RING_VALUE_START = 10;
  * @part table - The data table disclosure.
  */
 @Component({
-  tag: 'bx-radar-chart',
+  tag: 'cf-radar-chart',
   styleUrls: [
     '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../../data-display/table/table.css', '../../data-display/legend/legend.css',
     '../chart-axis/chart-axis.css', '../chart-tooltip/chart-tooltip.css', '../chart-data-table/chart-data-table.css',
@@ -43,7 +43,7 @@ const RING_VALUE_START = 10;
   ],
   shadow: true,
 })
-export class BxRadarChart extends BxChart {
+export class CfRadarChart extends CfChart {
   @Element() host!: HTMLElement;
 
   /** The series to draw, each with its name and the key of its values in each row. */
@@ -53,12 +53,12 @@ export class BxRadarChart extends BxChart {
   /** The name of the category column in the table of the data. */
   @Prop() categoryLabel = 'Measure';
   /** When an axis becomes the active reading, by pointer or keyboard. detail: { index, label, values }. */
-  @Event({ eventName: 'bx-point-focus', bubbles: true, composed: true, cancelable: false }) bxPointFocus!: EventEmitter<{ index: number; label: string | undefined; values: Readonly<Record<string, number | null | undefined>> | undefined }>;
+  @Event({ eventName: 'cf-point-focus', bubbles: true, composed: true, cancelable: false }) cfPointFocus!: EventEmitter<{ index: number; label: string | undefined; values: Readonly<Record<string, number | null | undefined>> | undefined }>;
 
   protected override kind = 'Radar chart';
 
   override componentWillRender(): void {
-    applyDefaults<BxRadarChart>(this, DEFAULTS);
+    applyDefaults<CfRadarChart>(this, DEFAULTS);
     super.componentWillRender();
   }
 
@@ -82,18 +82,18 @@ export class BxRadarChart extends BxChart {
     super.componentDidRender();
     if (this.activeChanged() && this.active >= 0) {
       const r = this.axes[this.active];
-      if (r) this.bxPointFocus.emit({ index: this.active, label: r.label, values: r.values });
+      if (r) this.cfPointFocus.emit({ index: this.active, label: r.label, values: r.values });
     }
   }
 
   protected override renderLegend(): VNode | null {
     if (this.series.length < 2) return null;
     return (
-      <ul class="bx-legend" part="legend" role="list" aria-label="Series">
+      <ul class="cf-legend" part="legend" role="list" aria-label="Series">
         {this.series.map((s, i) => (
-          <li class="bx-legend__item">
-            <span class={`bx-legend__swatch bx-legend__swatch--${this.slotOf(s, i)}`} aria-hidden="true"></span>
-            <span class="bx-legend__label">{s.label}</span>
+          <li class="cf-legend__item">
+            <span class={`cf-legend__swatch cf-legend__swatch--${this.slotOf(s, i)}`} aria-hidden="true"></span>
+            <span class="cf-legend__label">{s.label}</span>
           </li>))}
       </ul>
     );
@@ -103,13 +103,13 @@ export class BxRadarChart extends BxChart {
     const r = this.axes[this.active];
     if (!r) return null;
     return (
-      <div class="bx-chart-tooltip" part="tooltip" aria-hidden="true">
-        <span class="bx-chart-tooltip__label">{r.label}</span>
+      <div class="cf-chart-tooltip" part="tooltip" aria-hidden="true">
+        <span class="cf-chart-tooltip__label">{r.label}</span>
         {this.series.map((s, i) => (
-          <div class="bx-radar-chart__tooltip-row">
-            <span class={`bx-chart-tooltip__key bx-radar-chart__key--s${this.slotOf(s, i)}`}></span>
-            <span class="bx-chart-tooltip__value">{formatValue(this.cellOf(r, s), this.fmt)}</span>
-            <span class="bx-chart-tooltip__label">{s.label}</span>
+          <div class="cf-radar-chart__tooltip-row">
+            <span class={`cf-chart-tooltip__key cf-radar-chart__key--s${this.slotOf(s, i)}`}></span>
+            <span class="cf-chart-tooltip__value">{formatValue(this.cellOf(r, s), this.fmt)}</span>
+            <span class="cf-chart-tooltip__label">{s.label}</span>
           </div>))}
       </div>
     );
@@ -117,7 +117,7 @@ export class BxRadarChart extends BxChart {
 
   // The nearest axis to the pointer, by angle from the center.
   private pick(event: PointerEvent, cx: number, cy: number, n: number): void {
-    const svgEl = this.host.shadowRoot?.querySelector('.bx-chart-axis__svg');
+    const svgEl = this.host.shadowRoot?.querySelector('.cf-chart-axis__svg');
     if (!svgEl) return;
     const box = svgEl.getBoundingClientRect();
     this.active = nearestSpoke(event.clientX - box.left - cx, event.clientY - box.top - cy, n);
@@ -176,7 +176,7 @@ export class BxRadarChart extends BxChart {
   private renderNote(w: number, plotH: number): VNode {
     const note = ['A radar chart shows 3 to 6 axes and up to 2 series.', 'Use grouped bars or small multiples for this data. The table has every value.']
       .flatMap((sentence) => wrapOrCut(sentence, Math.max(8, Math.floor((w - 16) / (13 * AXIS_GLYPH))), 3));
-    return <text class="bx-radar-chart__note" x={w / 2} y={plotH / 2 - ((note.length - 1) * 20) / 2} text-anchor="middle">{note.map((line, n) => <tspan x={w / 2} dy={n ? 20 : 0}>{line}</tspan>)}</text>;
+    return <text class="cf-radar-chart__note" x={w / 2} y={plotH / 2 - ((note.length - 1) * 20) / 2} text-anchor="middle">{note.map((line, n) => <tspan x={w / 2} dy={n ? 20 : 0}>{line}</tspan>)}</text>;
   }
 
   protected override renderPlot(w: number, plotH: number): VNode {
@@ -193,14 +193,14 @@ export class BxRadarChart extends BxChart {
     const shape = (s: RadarSeries): string => `${rows.map((r, i) => `${i ? 'L' : 'M'}${at(i, radius(r.values?.[s.key] ?? 0)).map((c) => c.toFixed(1)).join(',')}`).join('')}Z`;
     return (
       <Fragment>
-        {m.ticks.map((t) => <path class="bx-radar-chart__ring" d={ring(t)}></path>)}
-        {rows.map((_, i) => <line class={`bx-radar-chart__spoke ${i === this.active ? 'bx-radar-chart__spoke--active' : ''}`} x1={cx} y1={cy}
+        {m.ticks.map((t) => <path class="cf-radar-chart__ring" d={ring(t)}></path>)}
+        {rows.map((_, i) => <line class={`cf-radar-chart__spoke ${i === this.active ? 'cf-radar-chart__spoke--active' : ''}`} x1={cx} y1={cy}
           x2={at(i, m.R)[0]} y2={at(i, m.R)[1]}></line>)}
-        {this.series.map((s, i) => <path class={`bx-radar-chart__area bx-radar-chart__area--s${this.slotOf(s, i)}`} d={shape(s)} pointer-events="none"></path>)}
+        {this.series.map((s, i) => <path class={`cf-radar-chart__area cf-radar-chart__area--s${this.slotOf(s, i)}`} d={shape(s)} pointer-events="none"></path>)}
         {this.series.map((s, k) => rows.map((r, i) => this.renderDot([at(i, radius(r.values?.[s.key] ?? 0)), this.slotOf(s, k)])))}
-        {m.scale.map(({ t, shown }) => (shown ? <text class="bx-radar-chart__tick" x={cx + RING_VALUE_START} y={cy - radius(t)} dy="0.32em" text-anchor="start" pointer-events="none">{m.fmtTick(t)}</text> : null))}
+        {m.scale.map(({ t, shown }) => (shown ? <text class="cf-radar-chart__tick" x={cx + RING_VALUE_START} y={cy - radius(t)} dy="0.32em" text-anchor="start" pointer-events="none">{m.fmtTick(t)}</text> : null))}
         {rows.map((_, i) => this.renderLabel(m, i))}
-        <rect class="bx-chart-axis__hit" x="0" y="0" width={w} height={plotH} onPointerMove={(e: PointerEvent) => this.pick(e, cx, cy, rows.length)} onPointerDown={(e: PointerEvent) => this.pick(e, cx, cy, rows.length)}></rect>
+        <rect class="cf-chart-axis__hit" x="0" y="0" width={w} height={plotH} onPointerMove={(e: PointerEvent) => this.pick(e, cx, cy, rows.length)} onPointerDown={(e: PointerEvent) => this.pick(e, cx, cy, rows.length)}></rect>
       </Fragment>
     );
   }
@@ -208,8 +208,8 @@ export class BxRadarChart extends BxChart {
   private renderDot([[x, y], slot]: [[number, number], number]): VNode {
     return (
       <Fragment>
-        <circle class="bx-radar-chart__ring-dot" cx={x} cy={y} r="6" pointer-events="none"></circle>
-        <circle class={`bx-radar-chart__dot bx-radar-chart__dot--s${slot}`} cx={x} cy={y} r="4" pointer-events="none"></circle>
+        <circle class="cf-radar-chart__ring-dot" cx={x} cy={y} r="6" pointer-events="none"></circle>
+        <circle class={`cf-radar-chart__dot cf-radar-chart__dot--s${slot}`} cx={x} cy={y} r="4" pointer-events="none"></circle>
       </Fragment>
     );
   }
@@ -218,7 +218,7 @@ export class BxRadarChart extends BxChart {
     const rowLines = m.lines[i] ?? [];
     const { x, first, anchor } = m.labelAt(i, m.R, rowLines.length);
     return (
-      <text class={`bx-chart-axis__category ${i === this.active ? 'bx-chart-axis__category--active' : ''}`} x={x} y={first} text-anchor={anchor} pointer-events="none">
+      <text class={`cf-chart-axis__category ${i === this.active ? 'cf-chart-axis__category--active' : ''}`} x={x} y={first} text-anchor={anchor} pointer-events="none">
         {rowLines.map((line, k) => <tspan x={x} dy={k ? LINE : 0}>{line}</tspan>)}
       </text>
     );

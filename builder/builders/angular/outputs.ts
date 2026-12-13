@@ -1,6 +1,6 @@
-// The generated Angular wrappers name each output by a property (`bxClose`) that no event feeds, and list the event's own
-// name (`bx-close`) as an output with no property behind it. An Angular template then cannot listen to either. This gives
-// each output property the name of its event, so `(bx-close)="..."` in a template hears the event of the tag, typed.
+// The generated Angular wrappers name each output by a property (`cfClose`) that no event feeds, and list the event's own
+// name (`cf-close`) as an output with no property behind it. An Angular template then cannot listen to either. This gives
+// each output property the name of its event, so `(cf-close)="..."` in a template hears the event of the tag, typed.
 
 const OUTPUT_LIST = /^ {2}outputs: \[([^\]]*)\],\n/gm;
 const OUTPUT_FIELD = /@Output\(\) (\w+) = /g;

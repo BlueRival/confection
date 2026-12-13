@@ -1,25 +1,25 @@
 /* Implements components/data-flow-connector/spec.md, spec version 0.1.0. */
 /** A data flow connector is a solid arrow that shows data or a request moving from one node to another. */
-@layer bx.elements {
-  .bx-data-flow-connector {
+@layer cf.elements {
+  .cf-data-flow-connector {
     fill: none;
   }
 
-  .bx-data-flow-connector__line {
+  .cf-data-flow-connector__line {
     fill: none;
-    stroke: var(--bx-color-text-secondary);
-    stroke-width: var(--bx-border-width-thick);
+    stroke: var(--cf-color-text-secondary);
+    stroke-width: var(--cf-border-width-thick);
     stroke-linejoin: round;
     stroke-linecap: butt;
   }
 
-  .bx-data-flow-connector__arrowhead {
-    fill: var(--bx-color-text-secondary);
+  .cf-data-flow-connector__arrowhead {
+    fill: var(--cf-color-text-secondary);
     stroke: none;
   }
 
   /* A drawing keeps a readable size. A narrow figure scrolls it sideways, and a wide figure stops it from growing. */
-  .bx-data-flow-connector__canvas {
+  .cf-data-flow-connector__canvas {
     display: block;
     inline-size: 100%;
     min-inline-size: 40em;

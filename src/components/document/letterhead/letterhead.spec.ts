@@ -7,8 +7,8 @@ import { samples } from './letterhead.samples.ts';
 const sheet = fs.readFileSync(path.join(import.meta.dirname, 'letterhead.css'), 'utf8');
 
 describe('letterhead', () => {
-  it('styles the class bx-letterhead', () => {
-    expect(sheet).toMatch(/\.bx-letterhead(?![a-z0-9-])/);
+  it('styles the class cf-letterhead', () => {
+    expect(sheet).toMatch(/\.cf-letterhead(?![a-z0-9-])/);
   });
 });
 

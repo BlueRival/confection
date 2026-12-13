@@ -9,7 +9,7 @@ const ITEMS: SampleValue = [
 ];
 
 export const samples: readonly Sample[] = [
-  { name: 'Ranked by spend', tag: 'bx-ranked-bar-list', settings: { items: ITEMS, label: 'Spend by project' }, html: '' },
-  { name: 'Numbered', tag: 'bx-ranked-bar-list', settings: { items: ITEMS, numbered: true, label: 'Top projects' }, html: '' },
-  { name: 'Small, short list', tag: 'bx-ranked-bar-list', settings: { items: [{ label: 'Desktop', value: '58%', percent: 58 }, { label: 'Phone', value: '27%', percent: 27 }, { label: 'Tablet', value: '9%', percent: 9 }], size: 'small', label: 'Visits by device' }, html: '' },
+  { name: 'Ranked by spend', tag: 'cf-ranked-bar-list', settings: { items: ITEMS, label: 'Spend by project' }, html: '' },
+  { name: 'Numbered', tag: 'cf-ranked-bar-list', settings: { items: ITEMS, numbered: true, label: 'Top projects' }, html: '' },
+  { name: 'Small, short list', tag: 'cf-ranked-bar-list', settings: { items: [{ label: 'Desktop', value: '58%', percent: 58 }, { label: 'Phone', value: '27%', percent: 27 }, { label: 'Tablet', value: '9%', percent: 9 }], size: 'small', label: 'Visits by device' }, html: '' },
 ];

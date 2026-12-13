@@ -1,30 +1,30 @@
 /* Implements components/decision-node/spec.md, spec version 0.1.0. */
 /** A decision node is a diamond where a flow branches on the answer to a question. */
-@layer bx.elements {
-  .bx-decision-node {
-    color: var(--bx-color-text-primary);
+@layer cf.elements {
+  .cf-decision-node {
+    color: var(--cf-color-text-primary);
   }
 
-  .bx-decision-node__shape {
-    fill: var(--bx-color-background-surface);
-    stroke: var(--bx-color-border-strong);
-    stroke-width: var(--bx-border-width-thin);
+  .cf-decision-node__shape {
+    fill: var(--cf-color-background-surface);
+    stroke: var(--cf-color-border-strong);
+    stroke-width: var(--cf-border-width-thin);
     stroke-linejoin: round;
   }
 
-  .bx-decision-node__label {
-    font-family: var(--bx-type-label-md-font-family);
-    font-weight: var(--bx-type-label-md-font-weight);
-    font-size: var(--bx-type-label-md-font-size);
-    line-height: var(--bx-type-label-md-line-height);
-    letter-spacing: var(--bx-type-label-md-letter-spacing);
-    fill: var(--bx-color-text-primary);
+  .cf-decision-node__label {
+    font-family: var(--cf-type-label-md-font-family);
+    font-weight: var(--cf-type-label-md-font-weight);
+    font-size: var(--cf-type-label-md-font-size);
+    line-height: var(--cf-type-label-md-line-height);
+    letter-spacing: var(--cf-type-label-md-letter-spacing);
+    fill: var(--cf-color-text-primary);
     text-anchor: middle;
     dominant-baseline: central;
   }
 
   /* A drawing keeps a readable size. A narrow figure scrolls it sideways, and a wide figure stops it from growing. */
-  .bx-decision-node__canvas {
+  .cf-decision-node__canvas {
     display: block;
     inline-size: 100%;
     min-inline-size: 40em;

@@ -1,22 +1,22 @@
 /* Implements components/stack/spec.md, spec version 0.1.0. */
 /** A stack places its children in one column with an equal gap between each child. */
-@layer bx.elements {
-  .bx-stack {
+@layer cf.elements {
+  .cf-stack {
     display: flex;
     flex-direction: column;
-    gap: var(--bx-space-200);
+    gap: var(--cf-space-200);
     container-type: inline-size;
   }
 
-  .bx-stack--tight {
-    gap: var(--bx-space-100);
+  .cf-stack--tight {
+    gap: var(--cf-space-100);
   }
 
-  .bx-stack--loose {
-    gap: var(--bx-space-400);
+  .cf-stack--loose {
+    gap: var(--cf-space-400);
   }
 
-  .bx-stack--section {
-    gap: var(--bx-space-800);
+  .cf-stack--section {
+    gap: var(--cf-space-800);
   }
 }

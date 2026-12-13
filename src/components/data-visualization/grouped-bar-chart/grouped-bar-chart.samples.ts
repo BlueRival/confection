@@ -6,7 +6,7 @@ const rows = (values: Array<Record<string, number>>) => PROJECTS.map((label, i) 
 export const samples: readonly Sample[] = [
   {
     name: 'Budget and actual spend',
-    tag: 'bx-grouped-bar-chart',
+    tag: 'cf-grouped-bar-chart',
     settings: {
       label: 'Budget and actual spend', format: 'currency', categoryLabel: 'Project', series: [{ key: 'budget', label: 'Budget' }, { key: 'actual', label: 'Actual' }],
       data: rows([{ budget: 62000, actual: 58280 }, { budget: 48000, actual: 43490 }, { budget: 70000, actual: 73910 }, { budget: 34000, actual: 29890 }, { budget: 26000, actual: 24010 }]),
@@ -16,7 +16,7 @@ export const samples: readonly Sample[] = [
   },
   {
     name: 'Spend by service, 4 series, large',
-    tag: 'bx-grouped-bar-chart',
+    tag: 'cf-grouped-bar-chart',
     settings: {
       label: 'Spend by service', format: 'currency', size: 'lg', categoryLabel: 'Project',
       series: [{ key: 'compute', label: 'Compute' }, { key: 'storage', label: 'Storage' }, { key: 'network', label: 'Networking' }, { key: 'warehouse', label: 'Analytics' }],
@@ -30,7 +30,7 @@ export const samples: readonly Sample[] = [
   },
   {
     name: 'Open findings by quarter, small',
-    tag: 'bx-grouped-bar-chart',
+    tag: 'cf-grouped-bar-chart',
     settings: {
       label: 'Open findings by quarter', format: 'number', size: 'sm', categoryLabel: 'Severity', series: [{ key: 'q1', label: 'Q1 2026' }, { key: 'q2', label: 'Q2 2026' }, { key: 'q3', label: 'Q3 2026' }],
       data: [{ label: 'Critical', values: { q1: 9, q2: 6, q3: 3 } }, { label: 'High', values: { q1: 31, q2: 22, q3: 14 } }, { label: 'Medium', values: { q1: 58, q2: 49, q3: 41 } }, { label: 'Low', values: { q1: 72, q2: 70, q3: 67 } }],

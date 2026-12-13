@@ -1,9 +1,9 @@
 // Base class for a form control whose value is a list of texts: each one is sent under the one name. It is in a file of
 // its own because Stencil reads the settings of a base class only through an import (see form-control.tsx).
 import { AttrDeserialize, Prop } from '@stencil/core';
-import { BxField } from './field';
+import { CfField } from './field';
 
-export abstract class BxListControl extends BxField {
+export abstract class CfListControl extends CfField {
   /** The chosen values. The attribute is a comma-separated list. */
   @Prop({ mutable: true }) value: string[] = [];
 

@@ -1,37 +1,37 @@
-/* Implements components/multi-series-line-chart/spec.md, spec version 0.1.0. The chart is bx-line-chart; this file styles
+/* Implements components/multi-series-line-chart/spec.md, spec version 0.1.0. The chart is cf-line-chart; this file styles
    the small multiples layout that the spec prescribes for more than 4 series. */
-@layer bx.elements {
-  .bx-multi-series-line-chart {
+@layer cf.elements {
+  .cf-multi-series-line-chart {
     display: grid;
     grid-template-columns: 1fr;
-    gap: var(--bx-space-300) var(--bx-space-400);
+    gap: var(--cf-space-300) var(--cf-space-400);
     min-inline-size: 0;
   }
 
-  .bx-multi-series-line-chart__panel {
+  .cf-multi-series-line-chart__panel {
     display: flex;
     flex-direction: column;
-    gap: var(--bx-space-100);
+    gap: var(--cf-space-100);
     min-inline-size: 0;
   }
 
-  .bx-multi-series-line-chart__title {
+  .cf-multi-series-line-chart__title {
     margin: 0;
-    color: var(--bx-color-text-primary);
-    font-family: var(--bx-type-label-md-font-family);
-    font-weight: var(--bx-type-label-md-font-weight);
-    font-size: var(--bx-type-label-md-font-size);
-    line-height: var(--bx-type-label-md-line-height);
+    color: var(--cf-color-text-primary);
+    font-family: var(--cf-type-label-md-font-family);
+    font-weight: var(--cf-type-label-md-font-weight);
+    font-size: var(--cf-type-label-md-font-size);
+    line-height: var(--cf-type-label-md-line-height);
   }
 
   @container (min-width: 480px) {
-    .bx-multi-series-line-chart {
+    .cf-multi-series-line-chart {
       grid-template-columns: repeat(2, 1fr);
     }
   }
 
   @container (min-width: 800px) {
-    .bx-multi-series-line-chart {
+    .cf-multi-series-line-chart {
       grid-template-columns: repeat(3, 1fr);
     }
   }

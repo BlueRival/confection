@@ -7,8 +7,8 @@ import { samples } from './paragraph.samples.ts';
 const sheet = fs.readFileSync(path.join(import.meta.dirname, 'paragraph.css'), 'utf8');
 
 describe('paragraph', () => {
-  it('styles the class bx-paragraph', () => {
-    expect(sheet).toMatch(/\.bx-paragraph(?![a-z0-9-])/);
+  it('styles the class cf-paragraph', () => {
+    expect(sheet).toMatch(/\.cf-paragraph(?![a-z0-9-])/);
   });
 });
 

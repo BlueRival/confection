@@ -1,6 +1,6 @@
 // A single-line field for a password. It renders the form field, text input, and password input inside its shadow root.
 import { AttachInternals, Component, Element, Prop, State, h } from '@stencil/core';
-import { BxTextControl } from '../../../shared/text-control';
+import { CfTextControl } from '../../../shared/text-control';
 import { liveValue } from '../../../shared/live';
 
 /**
@@ -15,7 +15,7 @@ import { liveValue } from '../../../shared/live';
  * @part icon - Each icon it shows.
  */
 @Component({
-  tag: 'bx-password-input',
+  tag: 'cf-password-input',
   styleUrls: [
     '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../form-field/form-field.css',
     '../../feedback/inline-validation-message/inline-validation-message.css', '../text-input/text-input.css',
@@ -25,7 +25,7 @@ import { liveValue } from '../../../shared/live';
   shadow: { delegatesFocus: true },
   formAssociated: true,
 })
-export class BxPasswordInput extends BxTextControl {
+export class CfPasswordInput extends CfTextControl {
   @Element() host!: HTMLElement;
   @AttachInternals() internals!: ElementInternals;
 
@@ -57,7 +57,7 @@ export class BxPasswordInput extends BxTextControl {
 
   private input() {
     return (
-      <input part="input" id="control" class="bx-text-input bx-password-input__input" type={this.shown ? 'text' : 'password'}
+      <input part="input" id="control" class="cf-text-input cf-password-input__input" type={this.shown ? 'text' : 'password'}
         name={this.name || undefined} value={this.value ?? ''} ref={liveValue(this.value ?? '')}
         autocomplete={this.autocomplete || undefined} autocapitalize="off" spellcheck={false}
         minLength={this.minlength ?? undefined} maxLength={this.maxlength ?? undefined}
@@ -69,22 +69,22 @@ export class BxPasswordInput extends BxTextControl {
 
   private toggleButton() {
     return (
-      <button part="toggle" type="button" class="bx-button bx-button--secondary bx-password-input__toggle"
+      <button part="toggle" type="button" class="cf-button cf-button--secondary cf-password-input__toggle"
         aria-controls="control" disabled={this.disabled} onClick={this.toggle}>
-        <span>{this.shown ? 'Hide' : 'Show'}<span class="bx-visually-hidden-text"> password</span></span>
+        <span>{this.shown ? 'Hide' : 'Show'}<span class="cf-visually-hidden-text"> password</span></span>
       </button>
     );
   }
 
   render() {
     return (
-      <div part="field" class={{ 'bx-form-field': true, 'bx-form-field--error': Boolean(this.shownError) }}>
+      <div part="field" class={{ 'cf-form-field': true, 'cf-form-field--error': Boolean(this.shownError) }}>
         {this.renderAbove()}
-        <div part="group" class="bx-password-input">
+        <div part="group" class="cf-password-input">
           {this.renderBox(this.input())}
           {this.toggleButton()}
         </div>
-        <p class="bx-visually-hidden-text" role="status">{this.announcement}</p>
+        <p class="cf-visually-hidden-text" role="status">{this.announcement}</p>
       </div>
     );
   }

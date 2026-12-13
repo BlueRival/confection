@@ -3,13 +3,13 @@
 import { Fragment, Prop, h, Event } from '@stencil/core';
 import type { EventEmitter } from '@stencil/core';
 import type { VNode } from '@stencil/core';
-import { BxChart } from '../chart';
+import { CfChart } from '../chart';
 import { formatValue } from '../chart.helpers';
 import type { ChartReading } from '../chart.helpers';
 import { GAP, LABEL_LINE, MAX_PARTS, RING, TOTAL_LINE, fullRing, partsOf, pct, point, sector, spansOf } from './donut-chart.helpers';
 import type { DonutPart, Span } from './donut-chart.types';
 
-export abstract class BxDonutChartBase extends BxChart {
+export abstract class CfDonutChartBase extends CfChart {
   /** The text in the middle, when the chart is drawn as a ring. */
   @Prop() centerLabel = 'Total';
   /** The name of the category column in the table of the data. */
@@ -18,7 +18,7 @@ export abstract class BxDonutChartBase extends BxChart {
   @Prop() valueLabel = 'Value';
 
   /** When a part becomes the active reading, by pointer or keyboard. detail: { index, label, value, share }. */
-  @Event({ eventName: 'bx-point-focus', bubbles: true, composed: true, cancelable: false }) bxPointFocus!: EventEmitter<{ index: number; label: string | undefined; value: number | undefined; share: number | undefined }>;
+  @Event({ eventName: 'cf-point-focus', bubbles: true, composed: true, cancelable: false }) cfPointFocus!: EventEmitter<{ index: number; label: string | undefined; value: number | undefined; share: number | undefined }>;
 
   protected override kind = 'Donut chart';
 
@@ -45,7 +45,7 @@ export abstract class BxDonutChartBase extends BxChart {
     super.componentDidRender();
     if (this.activeChanged() && this.active >= 0) {
       const { label, value, share } = this.points[this.active] ?? {};
-      this.bxPointFocus.emit({ index: this.active, label, value, share });
+      this.cfPointFocus.emit({ index: this.active, label, value, share });
     }
   }
 
@@ -63,7 +63,7 @@ export abstract class BxDonutChartBase extends BxChart {
     }
     if (a1 - a0 - 2 * half <= 0) return null;
     return (
-      <path class={`bx-donut-chart__segment bx-donut-chart__segment--${p.other ? 'other' : `s${p.color}`} ${active ? 'bx-donut-chart__segment--active' : ''}`}
+      <path class={`cf-donut-chart__segment cf-donut-chart__segment--${p.other ? 'other' : `s${p.color}`} ${active ? 'cf-donut-chart__segment--active' : ''}`}
         d={visible === 1 ? fullRing(cx, cx, inner, outer) : sector(cx, cx, inner, outer, a0 + half, a1 - half)}
         fill-rule="evenodd" onPointerEnter={() => { this.active = i; }}></path>
     );
@@ -77,30 +77,30 @@ export abstract class BxDonutChartBase extends BxChart {
     return (
       <Fragment>
         {pts.map((p, i) => this.renderSegment(p, i, spans[i] ?? { a0: 0, a1: 0 }, d, visible))}
-        <text class="bx-donut-chart__total" x={cx} y={cx - TOTAL_LINE} text-anchor="middle">{this.fmtTotal()}</text>
-        <text class="bx-donut-chart__center-label" x={cx} y={cx + LABEL_LINE} text-anchor="middle">{this.centerLabel}</text>
+        <text class="cf-donut-chart__total" x={cx} y={cx - TOTAL_LINE} text-anchor="middle">{this.fmtTotal()}</text>
+        <text class="cf-donut-chart__center-label" x={cx} y={cx + LABEL_LINE} text-anchor="middle">{this.centerLabel}</text>
       </Fragment>
     );
   }
 
   protected override renderLegend(): VNode {
     return (
-      <ul class="bx-legend bx-legend--vertical bx-donut-chart__legend" part="legend" role="list" aria-label="Parts of the whole"
+      <ul class="cf-legend cf-legend--vertical cf-donut-chart__legend" part="legend" role="list" aria-label="Parts of the whole"
         onPointerLeave={() => { this.active = -1; }}>
         {this.points.map((p, i) => (
-          <li class={`bx-legend__item bx-donut-chart__item ${i === this.active ? 'bx-donut-chart__item--active' : ''}`} onPointerEnter={() => { this.active = i; }}>
-            <span class={`bx-legend__swatch ${p.other ? 'bx-donut-chart__swatch--other' : `bx-legend__swatch--${p.color}`}`} aria-hidden="true"></span>
-            <span class="bx-legend__label">{p.label}</span>
-            <span class="bx-legend__value">{formatValue(p.value, this.fmt)}</span>
-            <span class="bx-donut-chart__share">{pct(p.share)}</span>
+          <li class={`cf-legend__item cf-donut-chart__item ${i === this.active ? 'cf-donut-chart__item--active' : ''}`} onPointerEnter={() => { this.active = i; }}>
+            <span class={`cf-legend__swatch ${p.other ? 'cf-donut-chart__swatch--other' : `cf-legend__swatch--${p.color}`}`} aria-hidden="true"></span>
+            <span class="cf-legend__label">{p.label}</span>
+            <span class="cf-legend__value">{formatValue(p.value, this.fmt)}</span>
+            <span class="cf-donut-chart__share">{pct(p.share)}</span>
           </li>
         ))}
       </ul>
     );
   }
 
-  protected override get figureClass(): string { return 'bx-chart-axis bx-donut-chart'; }
-  protected override get plotClass(): string { return 'bx-chart-axis__plot bx-donut-chart__plot'; }
+  protected override get figureClass(): string { return 'cf-chart-axis cf-donut-chart'; }
+  protected override get plotClass(): string { return 'cf-chart-axis__plot cf-donut-chart__plot'; }
   protected override get readUnit(): string { return 'part'; }
   protected override get plotSize(): [number, number] { const d = this.ringSize; return [d, d]; }
 
@@ -108,6 +108,6 @@ export abstract class BxDonutChartBase extends BxChart {
 
   // The legend sits beside the ring, after the plot.
   protected override renderBody(): VNode[] {
-    return [<div class="bx-donut-chart__body">{this.renderPlotArea()}{this.renderLegend()}</div>];
+    return [<div class="cf-donut-chart__body">{this.renderPlotArea()}{this.renderLegend()}</div>];
   }
 }

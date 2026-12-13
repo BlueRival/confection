@@ -1,25 +1,25 @@
 /* Implements components/video-embed/spec.md, spec version 0.1.0. */
-@layer bx.elements {
-  .bx-video-embed {
+@layer cf.elements {
+  .cf-video-embed {
     display: flex;
     flex-direction: column;
-    gap: var(--bx-space-150);
+    gap: var(--cf-space-150);
     min-width: 0;
     margin: 0;
   }
 
   /* The frame holds the 16 by 9 area. The player or the poster fills it. */
-  .bx-video-embed__frame {
+  .cf-video-embed__frame {
     position: relative;
     overflow: hidden;
     aspect-ratio: 16 / 9;
-    background: var(--bx-color-background-surface-sunken);
-    border: var(--bx-border-width-thin) solid var(--bx-color-border-subtle);
-    border-radius: var(--bx-radius-container);
+    background: var(--cf-color-background-surface-sunken);
+    border: var(--cf-border-width-thin) solid var(--cf-color-border-subtle);
+    border-radius: var(--cf-radius-container);
   }
 
   /* An iframe or a video element that the consumer supplies. */
-  .bx-video-embed__player {
+  .cf-video-embed__player {
     position: absolute;
     inset: 0;
     display: block;
@@ -28,10 +28,10 @@
     border: 0;
   }
 
-  /* The player the consumer puts between the tags of bx-video-embed fills the frame like .bx-video-embed__player. The
+  /* The player the consumer puts between the tags of cf-video-embed fills the frame like .cf-video-embed__player. The
      base rule `height: auto` for img, svg, and video comes from the page and beats a normal rule of the shadow root,
      so the height is important. */
-  .bx-video-embed__frame ::slotted(*) {
+  .cf-video-embed__frame ::slotted(*) {
     position: absolute;
     inset: 0;
     display: block;
@@ -41,32 +41,32 @@
   }
 
   /* The region shown before a player loads, or when no player is supplied. */
-  .bx-video-embed__poster {
+  .cf-video-embed__poster {
     position: absolute;
     inset: 0;
     display: flex;
     align-items: center;
     justify-content: center;
-    background: var(--bx-color-background-brand);
-    color: var(--bx-color-text-on-brand);
+    background: var(--cf-color-background-brand);
+    color: var(--cf-color-text-on-brand);
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
 
   /* A play mark drawn from a circle and a triangle. It is decoration. */
-  .bx-video-embed__play {
+  .cf-video-embed__play {
     display: flex;
     align-items: center;
     justify-content: center;
     inline-size: 1em;
     block-size: 1em;
-    border-radius: var(--bx-radius-pill);
-    background: var(--bx-color-text-on-brand);
-    color: var(--bx-color-background-brand);
-    font-size: var(--bx-space-800);
+    border-radius: var(--cf-radius-pill);
+    background: var(--cf-color-text-on-brand);
+    color: var(--cf-color-background-brand);
+    font-size: var(--cf-space-800);
   }
 
-  .bx-video-embed__play::before {
+  .cf-video-embed__play::before {
     content: "";
     inline-size: 0.32em;
     block-size: 0.36em;
@@ -75,45 +75,45 @@
     clip-path: polygon(0 0, 100% 50%, 0 100%);
   }
 
-  .bx-video-embed__duration {
+  .cf-video-embed__duration {
     position: absolute;
-    inset-block-end: var(--bx-space-150);
-    inset-inline-end: var(--bx-space-150);
-    padding: var(--bx-space-025) var(--bx-space-100);
-    border-radius: var(--bx-radius-detail);
-    background: var(--bx-color-background-inverse);
-    color: var(--bx-color-text-inverse);
-    font-family: var(--bx-type-label-md-font-family);
-    font-weight: var(--bx-type-label-md-font-weight);
-    font-size: var(--bx-type-label-md-font-size);
-    line-height: var(--bx-type-label-md-line-height);
+    inset-block-end: var(--cf-space-150);
+    inset-inline-end: var(--cf-space-150);
+    padding: var(--cf-space-025) var(--cf-space-100);
+    border-radius: var(--cf-radius-detail);
+    background: var(--cf-color-background-inverse);
+    color: var(--cf-color-text-inverse);
+    font-family: var(--cf-type-label-md-font-family);
+    font-weight: var(--cf-type-label-md-font-weight);
+    font-size: var(--cf-type-label-md-font-size);
+    line-height: var(--cf-type-label-md-line-height);
     font-variant-numeric: tabular-nums;
   }
 
-  .bx-video-embed__caption {
+  .cf-video-embed__caption {
     display: flex;
     flex-direction: column;
-    gap: var(--bx-space-050);
+    gap: var(--cf-space-050);
     min-width: 0;
   }
 
-  .bx-video-embed__transcript {
+  .cf-video-embed__transcript {
     display: inline-flex;
     align-items: center;
     align-self: flex-start;
-    gap: var(--bx-space-050);
-    margin-block-start: var(--bx-space-050);
+    gap: var(--cf-space-050);
+    margin-block-start: var(--cf-space-050);
   }
 
-  .bx-video-embed__transcript-icon {
+  .cf-video-embed__transcript-icon {
     flex: none;
     inline-size: 1.125em;
     block-size: 1.125em;
   }
 
   @media (forced-colors: active) {
-    .bx-video-embed__poster {
-      border: var(--bx-border-width-thin) solid CanvasText;
+    .cf-video-embed__poster {
+      border: var(--cf-border-width-thin) solid CanvasText;
     }
   }
 }

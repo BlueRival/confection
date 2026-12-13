@@ -3,7 +3,7 @@ import { Component, Element, Prop, h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { headingTag } from '../../../shared/heading';
 import { Icon } from '../../../shared/icon/icon';
-import { BxSkeletonElement, DEFAULT_SKELETON_ROWS, lineShape } from '../../../shared/skeleton';
+import { CfSkeletonElement, DEFAULT_SKELETON_ROWS, lineShape } from '../../../shared/skeleton';
 import type { SkeletonKind } from '../../../shared/skeleton';
 import type { SummaryRow } from './summary-card.types';
 import type { CardVariant } from '../../../shared/setting-types';
@@ -26,14 +26,14 @@ import type { CardVariant } from '../../../shared/setting-types';
  * @part skeleton - The placeholder shapes, drawn while the data loads.
  */
 @Component({
-  tag: 'bx-summary-card',
+  tag: 'cf-summary-card',
   styleUrls: [
     '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../card/card.css', 'summary-card.css',
     '../../media/skeleton-shape/skeleton-shape.css', '../../feedback/skeleton-loader/skeleton-loader.css', 'summary-card.host.css',
   ],
   shadow: true,
 })
-export class BxSummaryCard extends BxSkeletonElement {
+export class CfSummaryCard extends CfSkeletonElement {
   @Element() host!: HTMLElement;
 
   /** The look of the surface. */
@@ -60,32 +60,32 @@ export class BxSummaryCard extends BxSkeletonElement {
     if (!(this.eyebrow || this.heading)) return null;
     const Heading = headingTag(this.headingLevel);
     return (
-      <header part="header" class="bx-card__header">
-        {this.eyebrow ? <p part="eyebrow" class="bx-card__eyebrow">{this.eyebrow}</p> : null}
-        {this.heading ? <Heading part="title" class="bx-card__title">{this.heading}</Heading> : null}
+      <header part="header" class="cf-card__header">
+        {this.eyebrow ? <p part="eyebrow" class="cf-card__eyebrow">{this.eyebrow}</p> : null}
+        {this.heading ? <Heading part="title" class="cf-card__title">{this.heading}</Heading> : null}
       </header>
     );
   }
 
   private cardClasses(): Record<string, boolean> {
-    return { 'bx-card': true, 'bx-summary-card': true, [`bx-card--${this.variant}`]: this.variant !== 'outlined' };
+    return { 'cf-card': true, 'cf-summary-card': true, [`cf-card--${this.variant}`]: this.variant !== 'outlined' };
   }
 
   // The skeleton keeps the frame of the loaded card: its surface, its title, the padding and the rule of each row, and the place of the link.
   override renderSkeleton(rows: number): VNode {
     return (
       <article part="skeleton" class={this.cardClasses()} aria-hidden="true" inert>
-        <div class="bx-card__content">
+        <div class="cf-card__content">
           {this.renderHeader()}
-          <dl class="bx-summary-card__rows">
+          <dl class="cf-summary-card__rows">
             {Array.from({ length: rows }, () => (
-              <div class="bx-summary-card__row" data-skeleton-row>
-                <dt class="bx-summary-card__label">{lineShape('short')}</dt>
-                <dd class="bx-summary-card__value">{lineShape()}</dd>
+              <div class="cf-summary-card__row" data-skeleton-row>
+                <dt class="cf-summary-card__label">{lineShape('short')}</dt>
+                <dd class="cf-summary-card__value">{lineShape()}</dd>
               </div>
             ))}
           </dl>
-          {this.linkText ? <div class="bx-summary-card__footer"><div class="bx-summary-card__link-skeleton">{lineShape('short')}</div></div> : null}
+          {this.linkText ? <div class="cf-summary-card__footer"><div class="cf-summary-card__link-skeleton">{lineShape('short')}</div></div> : null}
         </div>
       </article>
     );
@@ -94,11 +94,11 @@ export class BxSummaryCard extends BxSkeletonElement {
   private renderRows(rows: readonly SummaryRow[]): VNode | null {
     if (!rows.length) return null;
     return (
-      <dl part="rows" class="bx-summary-card__rows">
+      <dl part="rows" class="cf-summary-card__rows">
         {rows.map((row) => (
-          <div part="row" class="bx-summary-card__row">
-            <dt part="label" class="bx-summary-card__label">{row.label}</dt>
-            <dd part="value" class="bx-summary-card__value">{row.value}</dd>
+          <div part="row" class="cf-summary-card__row">
+            <dt part="label" class="cf-summary-card__label">{row.label}</dt>
+            <dd part="value" class="cf-summary-card__value">{row.value}</dd>
           </div>
         ))}
       </dl>
@@ -108,10 +108,10 @@ export class BxSummaryCard extends BxSkeletonElement {
   private renderLink(): VNode | null {
     if (!this.linkText) return null;
     return (
-      <div part="footer" class="bx-summary-card__footer">
-        <a part="link" class="bx-summary-card__link" href={this.href || undefined}>
-          {this.linkText}{this.heading ? <span class="bx-visually-hidden-text"> for {this.heading}</span> : null}
-          <Icon name="arrow-right" class="bx-summary-card__icon" />
+      <div part="footer" class="cf-summary-card__footer">
+        <a part="link" class="cf-summary-card__link" href={this.href || undefined}>
+          {this.linkText}{this.heading ? <span class="cf-visually-hidden-text"> for {this.heading}</span> : null}
+          <Icon name="arrow-right" class="cf-summary-card__icon" />
         </a>
       </div>
     );
@@ -121,7 +121,7 @@ export class BxSummaryCard extends BxSkeletonElement {
     const rows = (this.rows ?? []).filter((row) => row && row.value);
     return (
       <article part="base" class={this.cardClasses()}>
-        <div class="bx-card__content">
+        <div class="cf-card__content">
           {this.renderHeader()}
           {this.renderRows(rows)}
           {this.renderLink()}

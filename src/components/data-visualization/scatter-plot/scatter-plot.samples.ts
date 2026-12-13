@@ -21,7 +21,7 @@ const AXES = { xLabel: 'Monthly spend', xFormat: 'currency', yLabel: 'Open findi
 export const samples: readonly Sample[] = [
   {
     name: 'Three teams with a limit and a note',
-    tag: 'bx-scatter-plot',
+    tag: 'cf-scatter-plot',
     settings: {
       ...AXES, label: 'Open findings and monthly spend by project, October 2026', groups: GROUPS, data: THREE, references: [{ axis: 'y', value: 25, label: 'Finding limit, 25', variant: 'threshold' }],
       annotations: [{ id: THREE[0]!.id, text: `${THREE[0]!.label}: ${THREE[0]!.y} findings` }], summary: 'Projects with more spend tend to have more open findings.',
@@ -30,13 +30,13 @@ export const samples: readonly Sample[] = [
   },
   {
     name: 'Two teams, small, with a legend that switches groups',
-    tag: 'bx-scatter-plot',
+    tag: 'cf-scatter-plot',
     settings: { ...AXES, label: 'Open findings and monthly spend by project, October 2026', size: 'sm', interactiveLegend: true, groups: GROUPS.slice(0, 2).map((g, i) => (i === 1 ? { key: 'billing', label: 'Billing' } : g)), data: TWO, summary: 'In both teams, projects with more spend have more open findings.' },
     html: '',
   },
   {
     name: 'Five teams, large, extra teams grouped as Other',
-    tag: 'bx-scatter-plot',
+    tag: 'cf-scatter-plot',
     settings: { ...AXES, label: 'Open findings and monthly spend by project, October 2026', size: 'lg', groups: FIVE_GROUPS, data: FIVE, references: [{ axis: 'x', value: 5000, label: 'Spend target, $5,000', variant: 'target' }], summary: 'The three largest teams are shown by name. The other two are grouped as Other.' },
     html: '',
   },

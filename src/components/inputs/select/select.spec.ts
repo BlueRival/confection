@@ -16,18 +16,18 @@ interface SelectHost extends HTMLElement { value: string; open: boolean }
 
 // The select of four fruits, its control, and the option that a screen reader is told is active.
 async function fruit(settings: Record<string, unknown> = {}): Promise<{ host: SelectHost; control: HTMLElement; active: () => string | undefined }> {
-  const host = await mountElement<SelectHost>('bx-select', { label: 'Fruit', options: FRUIT, ...settings });
+  const host = await mountElement<SelectHost>('cf-select', { label: 'Fruit', options: FRUIT, ...settings });
   const control = inside(host, '[role="combobox"]');
   const active = (): string | undefined => {
     const id = control.getAttribute('aria-activedescendant');
-    return id === null ? undefined : inside(host, `#${id} .bx-select__item-label`).textContent;
+    return id === null ? undefined : inside(host, `#${id} .cf-select__item-label`).textContent;
   };
   return { host, control, active };
 }
 
 describe('select', () => {
-  it('renders bx-select with its defaults', async () => {
-    const host = await mount('<bx-select></bx-select>');
+  it('renders cf-select with its defaults', async () => {
+    const host = await mount('<cf-select></cf-select>');
     expect(host.classList.contains('hydrated')).toBe(true);
   });
 
@@ -208,14 +208,14 @@ describe('select', () => {
 // What a floating label does is checked in the text input. This checks when the label of this field rests in its box.
 it('rests a floating label in the box only while the field is empty', async () => {
   const rests = async (settings: Record<string, unknown>): Promise<boolean> => {
-    const box = inside(await mountElement('bx-select', { label: 'Answer', floatingLabel: true, ...settings }), '.bx-floating-label');
+    const box = inside(await mountElement('cf-select', { label: 'Answer', floatingLabel: true, ...settings }), '.cf-floating-label');
     expect(box.querySelector('#control')).not.toBeNull();
-    return box.classList.contains('bx-floating-label--resting');
+    return box.classList.contains('cf-floating-label--resting');
   };
   expect([await rests({ placeholder: 'Choose a fruit', options: [{ value: 'a', label: 'Apple' }] }), await rests({ placeholder: 'Choose a fruit', value: 'a', options: [{ value: 'a', label: 'Apple' }] })]).toEqual([true, false]);
 });
 
 checkContract(import.meta.dirname, samples, {
   settings: ['autocomplete', 'name', 'optional'],
-  classes: ['bx-select__item--active', 'bx-select__option'],
+  classes: ['cf-select__item--active', 'cf-select__option'],
 });

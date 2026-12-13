@@ -1,65 +1,65 @@
 /* Implements components/skeleton-loader/spec.md, spec version 0.1.0. */
-@layer bx.elements {
-  .bx-skeleton-loader {
+@layer cf.elements {
+  .cf-skeleton-loader {
     display: block;
     min-inline-size: 0;
   }
 
-  /* The built-in layouts. Every placeholder shape is a bx-skeleton-shape element. */
-  .bx-skeleton-loader__layout {
+  /* The built-in layouts. Every placeholder shape is a cf-skeleton-shape element. */
+  .cf-skeleton-loader__layout {
     display: flex;
     flex-direction: column;
-    gap: var(--bx-space-150);
+    gap: var(--cf-space-150);
     min-inline-size: 0;
   }
 
   /* The skeleton of a list: the rows touch, as the rows of data do. */
-  .bx-skeleton-loader__layout--rows {
+  .cf-skeleton-loader__layout--rows {
     gap: 0;
   }
 
-  .bx-skeleton-loader__card {
+  .cf-skeleton-loader__card {
     display: flex;
     flex-direction: column;
-    gap: var(--bx-space-150);
-    padding: var(--bx-space-200);
-    border: var(--bx-border-width-thin) solid var(--bx-color-border-subtle);
-    border-radius: var(--bx-radius-container);
-    background: var(--bx-color-background-surface);
+    gap: var(--cf-space-150);
+    padding: var(--cf-space-200);
+    border: var(--cf-border-width-thin) solid var(--cf-color-border-subtle);
+    border-radius: var(--cf-radius-container);
+    background: var(--cf-color-background-surface);
   }
 
-  .bx-skeleton-loader__row {
+  .cf-skeleton-loader__row {
     display: flex;
     align-items: center;
-    gap: var(--bx-space-200);
-    padding-block: var(--bx-space-150);
-    border-block-end: var(--bx-border-width-thin) solid var(--bx-color-border-subtle);
+    gap: var(--cf-space-200);
+    padding-block: var(--cf-space-150);
+    border-block-end: var(--cf-border-width-thin) solid var(--cf-color-border-subtle);
   }
 
-  .bx-skeleton-loader__cell {
+  .cf-skeleton-loader__cell {
     flex: 1 1 0;
     min-inline-size: 0;
   }
 
-  .bx-skeleton-loader__cell--wide {
+  .cf-skeleton-loader__cell--wide {
     flex-grow: 3;
   }
 
   /* A row shows fewer cells in the narrow range, matching the narrow form of a table. */
-  .bx-skeleton-loader__cell--optional {
+  .cf-skeleton-loader__cell--optional {
     display: none;
   }
 
-  .bx-skeleton-loader__lines {
+  .cf-skeleton-loader__lines {
     display: flex;
     flex: 1 1 0;
     flex-direction: column;
-    gap: var(--bx-space-100);
+    gap: var(--cf-space-100);
     min-inline-size: 0;
   }
 
   /* The visually hidden status that announces the change. It never takes space. */
-  .bx-skeleton-loader__status:not(:focus):not(:active) {
+  .cf-skeleton-loader__status:not(:focus):not(:active) {
     position: absolute;
     inline-size: 1px;
     block-size: 1px;
@@ -72,7 +72,7 @@
   }
 
   @container (min-width: 480px) {
-    .bx-skeleton-loader__cell--optional {
+    .cf-skeleton-loader__cell--optional {
       display: block;
     }
   }

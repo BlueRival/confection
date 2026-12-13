@@ -3,7 +3,7 @@
 import { Component, Element, Fragment, Prop, h, Event } from '@stencil/core';
 import type { EventEmitter } from '@stencil/core';
 import type { VNode } from '@stencil/core';
-import { BxChart } from '../../../shared/chart';
+import { CfChart } from '../../../shared/chart';
 import { colorClass, swatchClass, isSeverity, formatValue, GLYPH } from '../../../shared/chart.helpers';
 import type { ChartReading } from '../../../shared/chart.helpers';
 import { MAX_PARTS, GAP, FONT, TALL, THIN, DENSE, MIN_TARGET, pct, block } from './proportion-bar.helpers';
@@ -13,7 +13,7 @@ import type { ProportionPart } from './proportion-bar.types';
  * One bar split into parts that add up to a whole. The thin form sits beside figures and prints no text. The tall form
  * prints the share of each part that has room for it. More than 6 parts fold the smallest into "Other".
  *
- * @fires bx-point-focus - When a part becomes the active reading, by pointer or keyboard. detail: { index, label, value, share }.
+ * @fires cf-point-focus - When a part becomes the active reading, by pointer or keyboard. detail: { index, label, value, share }.
  * @part figure - The figure that holds the legend, the bar, the summary, and the data table.
  * @part legend - The list of part names.
  * @part plot - The focusable bar.
@@ -21,7 +21,7 @@ import type { ProportionPart } from './proportion-bar.types';
  * @part table - The data table disclosure.
  */
 @Component({
-  tag: 'bx-proportion-bar',
+  tag: 'cf-proportion-bar',
   styleUrls: [
     '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../../data-display/table/table.css', '../../data-display/legend/legend.css',
     '../chart-axis/chart-axis.css', '../chart-tooltip/chart-tooltip.css', '../chart-data-table/chart-data-table.css',
@@ -30,7 +30,7 @@ import type { ProportionPart } from './proportion-bar.types';
   ],
   shadow: true,
 })
-export class BxProportionBar extends BxChart {
+export class CfProportionBar extends CfChart {
   @Element() host!: HTMLElement;
 
   /** The form of the bar: tall (prints the share of each part) or thin (prints no text). */
@@ -44,7 +44,7 @@ export class BxProportionBar extends BxChart {
   /** The name of the value column in the table of the data. */
   @Prop() valueLabel = 'Value';
   /** When a part becomes the active reading, by pointer or keyboard. detail: { index, label, value, share }. */
-  @Event({ eventName: 'bx-point-focus', bubbles: true, composed: true, cancelable: false }) bxPointFocus!: EventEmitter<{ index: number; label: string; value: number; share: number }>;
+  @Event({ eventName: 'cf-point-focus', bubbles: true, composed: true, cancelable: false }) cfPointFocus!: EventEmitter<{ index: number; label: string; value: number; share: number }>;
 
   protected override kind = 'Proportion bar';
 
@@ -80,7 +80,7 @@ export class BxProportionBar extends BxChart {
   // The tooltip opens under the bar, because the bar is too thin to hold it above. The base class placement is not used.
   override componentDidRender(): void {
     const root = this.host.shadowRoot;
-    const tip = root?.querySelector<HTMLElement>('.bx-chart-tooltip');
+    const tip = root?.querySelector<HTMLElement>('.cf-chart-tooltip');
     if (tip && this.anchor) {
       const plot = root?.querySelector('[part="plot"]');
       const room = (plot?.clientWidth ?? this.width) - tip.offsetWidth;
@@ -89,7 +89,7 @@ export class BxProportionBar extends BxChart {
     }
     if (this.activeChanged() && this.active >= 0) {
       const p = this.points[this.active];
-      if (p) this.bxPointFocus.emit({ index: this.active, label: p.label, value: p.value, share: p.share });
+      if (p) this.cfPointFocus.emit({ index: this.active, label: p.label, value: p.value, share: p.share });
     }
   }
 
@@ -97,8 +97,8 @@ export class BxProportionBar extends BxChart {
     const pts = this.points;
     if (pts.length < 2 || this.hideLegend) return null;
     return (
-      <ul class="bx-legend" part="legend" role="list" aria-label="Parts of the whole">
-        {pts.map((p) => <li class="bx-legend__item"><span class={`bx-legend__swatch ${p.other ? 'bx-proportion-bar__swatch--other' : `bx-legend__swatch--${swatchClass(p.color ?? 1)}`}`} aria-hidden="true"></span><span class="bx-legend__label">{p.label}</span></li>)}
+      <ul class="cf-legend" part="legend" role="list" aria-label="Parts of the whole">
+        {pts.map((p) => <li class="cf-legend__item"><span class={`cf-legend__swatch ${p.other ? 'cf-proportion-bar__swatch--other' : `cf-legend__swatch--${swatchClass(p.color ?? 1)}`}`} aria-hidden="true"></span><span class="cf-legend__label">{p.label}</span></li>)}
       </ul>
     );
   }
@@ -135,11 +135,11 @@ export class BxProportionBar extends BxChart {
     if (active) this.anchor = { x: (sx + ex) / 2, y: y + bh };
     return (
       <Fragment>
-        <rect class={`bx-chart-axis__hit ${active ? 'bx-chart-axis__hit--active' : ''}`} x={x0} y="0" width={x1 - x0} height={this.height}
+        <rect class={`cf-chart-axis__hit ${active ? 'cf-chart-axis__hit--active' : ''}`} x={x0} y="0" width={x1 - x0} height={this.height}
           rx="4" onPointerEnter={() => { this.active = i; }}></rect>
-        <path class={`bx-proportion-bar__segment ${p.other ? 'bx-proportion-bar__segment--other' : `bx-proportion-bar__segment--${colorClass(color)}`} ${active ? 'bx-proportion-bar__segment--active' : ''}`}
+        <path class={`cf-proportion-bar__segment ${p.other ? 'cf-proportion-bar__segment--other' : `cf-proportion-bar__segment--${colorClass(color)}`} ${active ? 'cf-proportion-bar__segment--active' : ''}`}
           d={block(sx, ex, y, bh, first || !this.thin ? round : 0, last || !this.thin ? round : 0)} pointer-events="none"></path>
-        {fits ? <text class={`bx-proportion-bar__label bx-proportion-bar__label--${p.other ? 'other' : colorClass(color)}`}
+        {fits ? <text class={`cf-proportion-bar__label cf-proportion-bar__label--${p.other ? 'other' : colorClass(color)}`}
           x={sx + 8} y={y + bh / 2} dy="0.32em" pointer-events="none">{text}</text> : null}
       </Fragment>
     );

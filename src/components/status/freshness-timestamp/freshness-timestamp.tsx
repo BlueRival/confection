@@ -14,11 +14,11 @@ const STATES = ['fresh', 'stale', 'failed'];
  * @part note - The state in words, for `stale` and `failed`.
  */
 @Component({
-  tag: 'bx-freshness-timestamp',
+  tag: 'cf-freshness-timestamp',
   styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'freshness-timestamp.css', 'freshness-timestamp.host.css'],
   shadow: true,
 })
-export class BxFreshnessTimestamp {
+export class CfFreshnessTimestamp {
   @Element() host!: HTMLElement;
 
   /** The word before the time, such as "Updated". */
@@ -34,12 +34,12 @@ export class BxFreshnessTimestamp {
 
   render() {
     const state = STATES.includes(this.state) ? this.state : 'fresh';
-    const classes = { 'bx-freshness-timestamp': true, [`bx-freshness-timestamp--${state}`]: state !== 'fresh' };
+    const classes = { 'cf-freshness-timestamp': true, [`cf-freshness-timestamp--${state}`]: state !== 'fresh' };
     return (
       <p part="base" class={classes}>
-        <span part="label" class="bx-freshness-timestamp__label">{this.label}</span>
-        <time part="time" class="bx-freshness-timestamp__time" dateTime={this.datetime || undefined}>{this.time}</time>
-        {state !== 'fresh' && this.note ? <span part="note" class="bx-freshness-timestamp__note">{this.note}</span> : null}
+        <span part="label" class="cf-freshness-timestamp__label">{this.label}</span>
+        <time part="time" class="cf-freshness-timestamp__time" dateTime={this.datetime || undefined}>{this.time}</time>
+        {state !== 'fresh' && this.note ? <span part="note" class="cf-freshness-timestamp__note">{this.note}</span> : null}
       </p>
     );
   }

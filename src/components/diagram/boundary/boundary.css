@@ -1,37 +1,37 @@
 /* Implements components/boundary/spec.md, spec version 0.1.0. */
 /** A boundary is a dashed region that groups nodes inside one trust or ownership zone. */
-@layer bx.elements {
-  .bx-boundary {
-    color: var(--bx-color-text-secondary);
+@layer cf.elements {
+  .cf-boundary {
+    color: var(--cf-color-text-secondary);
   }
 
-  .bx-boundary__frame {
+  .cf-boundary__frame {
     fill: none;
-    stroke: var(--bx-color-border-strong);
-    stroke-width: var(--bx-border-width-thin);
+    stroke: var(--cf-color-border-strong);
+    stroke-width: var(--cf-border-width-thin);
     stroke-dasharray: 6 4;
-    rx: min(var(--bx-radius-container), var(--bx-radius-lg));
-    ry: min(var(--bx-radius-container), var(--bx-radius-lg));
+    rx: min(var(--cf-radius-container), var(--cf-radius-lg));
+    ry: min(var(--cf-radius-container), var(--cf-radius-lg));
   }
 
-  .bx-boundary--brand .bx-boundary__frame {
-    stroke: var(--bx-color-border-brand);
+  .cf-boundary--brand .cf-boundary__frame {
+    stroke: var(--cf-color-border-brand);
   }
 
-  .bx-boundary__label {
-    font-family: var(--bx-type-label-sm-font-family);
-    font-weight: var(--bx-type-label-sm-font-weight);
-    font-size: var(--bx-type-label-sm-font-size);
-    line-height: var(--bx-type-label-sm-line-height);
-    letter-spacing: var(--bx-type-label-sm-letter-spacing);
-    fill: var(--bx-color-text-secondary);
+  .cf-boundary__label {
+    font-family: var(--cf-type-label-sm-font-family);
+    font-weight: var(--cf-type-label-sm-font-weight);
+    font-size: var(--cf-type-label-sm-font-size);
+    line-height: var(--cf-type-label-sm-line-height);
+    letter-spacing: var(--cf-type-label-sm-letter-spacing);
+    fill: var(--cf-color-text-secondary);
     text-anchor: start;
     dominant-baseline: central;
   }
 
   /* The drawing is wider than a phone. It keeps its size and the figure around it scrolls. A container that cannot
      scroll, such as a slide, sets --drawing-min-inline-size to 0 so the drawing scales to fit. */
-  .bx-boundary__canvas {
+  .cf-boundary__canvas {
     display: block;
     inline-size: 100%;
     min-inline-size: var(--drawing-min-inline-size, 60em);

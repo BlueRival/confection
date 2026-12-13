@@ -5,8 +5,8 @@ import { checkContract } from '../../../../spec-support/contract.ts';
 import { samples } from './selectable-table.samples.ts';
 
 describe('selectable-table', () => {
-  it('renders bx-selectable-table with its defaults', async () => {
-    const host = await mount('<bx-selectable-table></bx-selectable-table>');
+  it('renders cf-selectable-table with its defaults', async () => {
+    const host = await mount('<cf-selectable-table></cf-selectable-table>');
     expect(host.classList.contains('hydrated')).toBe(true);
   });
 });

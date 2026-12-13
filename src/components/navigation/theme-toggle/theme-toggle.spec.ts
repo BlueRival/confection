@@ -7,8 +7,8 @@ import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { heard, inside, send } from '../../../../spec-support/user.ts';
 
 describe('theme-toggle', () => {
-  it('renders bx-theme-toggle with its defaults', async () => {
-    const host = await mount('<bx-theme-toggle></bx-theme-toggle>');
+  it('renders cf-theme-toggle with its defaults', async () => {
+    const host = await mount('<cf-theme-toggle></cf-theme-toggle>');
     expect(host.classList.contains('hydrated')).toBe(true);
   });
 });
@@ -25,8 +25,8 @@ const chosen = (host: HTMLElement): unknown => Reflect.get(host, 'value');
 
 describe('how a person chooses a theme', () => {
   it('sets the theme of the page, keeps the choice, and tells the page the theme in effect', async () => {
-    const host = await mountElement('bx-theme-toggle', { storageKey: 'my-theme' });
-    const changes = heard(host, 'bx-theme-change');
+    const host = await mountElement('cf-theme-toggle', { storageKey: 'my-theme' });
+    const changes = heard(host, 'cf-theme-change');
     vi.spyOn(window, 'matchMedia').mockReturnValue({ matches: true } as MediaQueryList);
     await choose(host, 'light');
     expect([page(), localStorage.getItem('my-theme')]).toEqual(['light', 'light']);
@@ -37,21 +37,21 @@ describe('how a person chooses a theme', () => {
   });
 
   it('starts with the kept choice, then with the theme of the page, then with System', async () => {
-    expect(chosen(await mountElement('bx-theme-toggle'))).toBe('system');
+    expect(chosen(await mountElement('cf-theme-toggle'))).toBe('system');
     document.documentElement.dataset.theme = 'dark';
-    expect(chosen(await mountElement('bx-theme-toggle'))).toBe('dark');
-    localStorage.setItem('bx-theme', 'light');
-    const host = await mountElement('bx-theme-toggle', { value: 'dark' });
+    expect(chosen(await mountElement('cf-theme-toggle'))).toBe('dark');
+    localStorage.setItem('cf-theme', 'light');
+    const host = await mountElement('cf-theme-toggle', { value: 'dark' });
     expect([chosen(host), page(), inside<HTMLInputElement>(host, 'input[value="light"]').checked]).toEqual(['light', 'light', true]);
-    localStorage.setItem('bx-theme', 'sepia');
-    expect(chosen(await mountElement('bx-theme-toggle', { value: 'dark' }))).toBe('dark');
+    localStorage.setItem('cf-theme', 'sepia');
+    expect(chosen(await mountElement('cf-theme-toggle', { value: 'dark' }))).toBe('dark');
   });
 
   it('still sets the theme when the browser refuses the storage', async () => {
     const refuse = (): never => { throw new Error('refused'); };
     vi.stubGlobal('localStorage', { getItem: refuse, setItem: refuse });
     try {
-      const host = await mountElement('bx-theme-toggle');
+      const host = await mountElement('cf-theme-toggle');
       await choose(host, 'dark');
       expect([chosen(host), page()]).toEqual(['dark', 'dark']);
     } finally {

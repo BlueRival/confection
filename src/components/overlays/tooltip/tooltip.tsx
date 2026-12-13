@@ -17,11 +17,11 @@ import { inWindow, leftInWindow, opensAbove } from '../../../shared/popup';
  * @part bubble - The bubble with the text.
  */
 @Component({
-  tag: 'bx-tooltip',
+  tag: 'cf-tooltip',
   styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'tooltip.css', 'tooltip.host.css'],
   shadow: true,
 })
-export class BxTooltip {
+export class CfTooltip {
   @Element() host!: HTMLElement;
 
   /** The text in the bubble. */
@@ -81,7 +81,7 @@ export class BxTooltip {
   }
 
   private bubble(): HTMLElement | null {
-    return this.host.shadowRoot?.querySelector<HTMLElement>('.bx-tooltip__bubble') ?? null;
+    return this.host.shadowRoot?.querySelector<HTMLElement>('.cf-tooltip__bubble') ?? null;
   }
 
   // The first element in the slot is the trigger.
@@ -118,7 +118,7 @@ export class BxTooltip {
   // window edge. A bubble with no room on any of these is moved by what it lacks, so it stays in the window.
   private place(): void {
     const bubble = this.bubble();
-    const container = this.host.shadowRoot?.querySelector('.bx-tooltip');
+    const container = this.host.shadowRoot?.querySelector('.cf-tooltip');
     if (!bubble || !container) return;
     const box = container.getBoundingClientRect();
     const height = bubble.offsetHeight;
@@ -182,17 +182,17 @@ export class BxTooltip {
 
   render() {
     const classes = {
-      'bx-tooltip': true,
-      'bx-tooltip--open': this.open,
-      'bx-tooltip--above': this._above,
-      'bx-tooltip--align-start': this._align === 'start',
-      'bx-tooltip--align-end': this._align === 'end',
+      'cf-tooltip': true,
+      'cf-tooltip--open': this.open,
+      'cf-tooltip--above': this._above,
+      'cf-tooltip--align-start': this._align === 'start',
+      'cf-tooltip--align-end': this._align === 'end',
     };
     return (
       <div part="container" class={classes} onMouseEnter={this.handleEnter} onMouseLeave={this.handleLeave}
         onFocusin={this.handleFocusin} onFocusout={this.handleLeave} onPointerDown={this.handleLeave}>
         <slot onSlotchange={this.handleSlotChange}></slot>
-        <div part="bubble" class="bx-tooltip__bubble" role="tooltip" aria-hidden="true" style={{ '--_tooltip-shift': `${this._shift}px` }}>{this.text}</div>
+        <div part="bubble" class="cf-tooltip__bubble" role="tooltip" aria-hidden="true" style={{ '--_tooltip-shift': `${this._shift}px` }}>{this.text}</div>
       </div>
     );
   }

@@ -7,15 +7,15 @@ import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { click, heard, inside } from '../../../../spec-support/user.ts';
 
 describe('error-state', () => {
-  it('renders bx-error-state with its defaults', async () => {
-    const host = await mount('<bx-error-state></bx-error-state>');
+  it('renders cf-error-state with its defaults', async () => {
+    const host = await mount('<cf-error-state></cf-error-state>');
     expect(host.classList.contains('hydrated')).toBe(true);
   });
 });
 
 describe('how an error state is used', () => {
   it('tells the page once per press of Try again, and is an alert only as a region', async () => {
-    const host = await mountElement('bx-error-state', { heading: 'Could not load' });
+    const host = await mountElement('cf-error-state', { heading: 'Could not load' });
     const retries = heard(host, 'retry');
     await click(inside(host, '[part="retry"]'));
     expect(retries).toEqual([null]);

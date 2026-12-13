@@ -1,6 +1,6 @@
 // A multi-line field for longer text. It renders the form field and textarea inside its shadow root.
 import { AttachInternals, Component, Element, Prop, State, h } from '@stencil/core';
-import { BxTextControl } from '../../../shared/text-control';
+import { CfTextControl } from '../../../shared/text-control';
 import { liveValue } from '../../../shared/live';
 
 // A screen reader hears the remaining count only when this many characters or fewer remain.
@@ -18,7 +18,7 @@ const ANNOUNCE_DELAY = 1000;
  * @part count - The visible character count.
  */
 @Component({
-  tag: 'bx-textarea',
+  tag: 'cf-textarea',
   styleUrls: [
     '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../form-field/form-field.css',
     '../../feedback/inline-validation-message/inline-validation-message.css', 'textarea.css',
@@ -27,7 +27,7 @@ const ANNOUNCE_DELAY = 1000;
   shadow: { delegatesFocus: true },
   formAssociated: true,
 })
-export class BxTextarea extends BxTextControl {
+export class CfTextarea extends CfTextControl {
   @Element() host!: HTMLElement;
   @AttachInternals() internals!: ElementInternals;
 
@@ -79,16 +79,16 @@ export class BxTextarea extends BxTextControl {
     if (!this.characterCount || !this.maxlength) return null;
     const over = (this.remaining ?? 0) < 0;
     return [
-      <p part="count" class={{ 'bx-textarea__count': true, 'bx-textarea__count--over': over }} aria-hidden="true">{this.countText}</p>,
-      <p class="bx-visually-hidden-text" aria-live="polite">{this.announcement}</p>,
+      <p part="count" class={{ 'cf-textarea__count': true, 'cf-textarea__count--over': over }} aria-hidden="true">{this.countText}</p>,
+      <p class="cf-visually-hidden-text" aria-live="polite">{this.announcement}</p>,
     ];
   }
 
   render() {
     return (
-      <div part="field" class={{ 'bx-form-field': true, 'bx-form-field--error': Boolean(this.shownError) }}>
+      <div part="field" class={{ 'cf-form-field': true, 'cf-form-field--error': Boolean(this.shownError) }}>
         {this.renderAbove()}
-        {this.renderBox(<textarea part="textarea" id="control" class="bx-textarea" name={this.name || undefined}
+        {this.renderBox(<textarea part="textarea" id="control" class="cf-textarea" name={this.name || undefined}
           value={this.value ?? ''} ref={liveValue(this.value ?? '')} rows={this.rows}
           placeholder={this.placeholder || undefined} autocomplete={this.autocomplete || undefined}
           spellcheck={this.spellcheck || undefined} maxLength={this.maxlength ?? undefined}

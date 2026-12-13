@@ -8,11 +8,11 @@ import { Component, Element, Prop, h } from '@stencil/core';
  * @slot - The text of the level.
  */
 @Component({
-  tag: 'bx-breadcrumb-item',
+  tag: 'cf-breadcrumb-item',
   styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'breadcrumb-item.host.css'],
   shadow: true,
 })
-export class BxBreadcrumbItem {
+export class CfBreadcrumbItem {
   @Element() host!: HTMLElement;
 
   /** The address the link opens. */

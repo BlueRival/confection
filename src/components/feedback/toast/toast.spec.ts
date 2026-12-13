@@ -12,42 +12,42 @@ interface ToastHost extends HTMLElement { duration: number; variant: string; lea
 
 // A toast that stays until it is told otherwise, with the closes it has told the page about.
 async function toast(settings: Record<string, unknown> = {}): Promise<{ host: ToastHost; closes: unknown[] }> {
-  const host = await mountElement<ToastHost>('bx-toast', { duration: 0, ...settings }, 'Saved');
-  return { host, closes: heard(host, 'bx-close') };
+  const host = await mountElement<ToastHost>('cf-toast', { duration: 0, ...settings }, 'Saved');
+  return { host, closes: heard(host, 'cf-close') };
 }
 
 describe('toast', () => {
   afterEach(() => { vi.useRealTimers(); });
 
-  it('renders bx-toast with its defaults', async () => {
-    const host = await mount('<bx-toast></bx-toast>');
+  it('renders cf-toast with its defaults', async () => {
+    const host = await mount('<cf-toast></cf-toast>');
     expect(host.classList.contains('hydrated')).toBe(true);
   });
 
   // A page built with a framework sets the properties after the toast has joined the page.
   it('closes after a duration that is set once it is on the page', async () => {
-    const host = await mount<HTMLElement & { duration: number }>('<bx-toast duration="0"></bx-toast>');
-    const closed = new Promise<string>((resolve) => host.addEventListener('bx-close', (event) => resolve((event as CustomEvent<{ reason: string }>).detail.reason), { once: true }));
+    const host = await mount<HTMLElement & { duration: number }>('<cf-toast duration="0"></cf-toast>');
+    const closed = new Promise<string>((resolve) => host.addEventListener('cf-close', (event) => resolve((event as CustomEvent<{ reason: string }>).detail.reason), { once: true }));
     host.duration = 1;
     expect(await closed).toBe('timeout');
   });
 
   // A page script sets the properties in the same turn in which the toast joins the page, before its first render.
   it('closes after a duration that is set in the turn in which it joins the page', async () => {
-    const host = Object.assign(document.createElement('bx-toast'), { duration: 6000 });
-    const closed = new Promise<string>((resolve) => host.addEventListener('bx-close', (event) => resolve((event as CustomEvent<{ reason: string }>).detail.reason), { once: true }));
+    const host = Object.assign(document.createElement('cf-toast'), { duration: 6000 });
+    const closed = new Promise<string>((resolve) => host.addEventListener('cf-close', (event) => resolve((event as CustomEvent<{ reason: string }>).detail.reason), { once: true }));
     document.body.replaceChildren(host);
     Object.assign(host, { duration: 1 });
     expect(await closed).toBe('timeout');
   });
 
   it('stays when it becomes an error once it is on the page', async () => {
-    await mount('<bx-toast duration="0"></bx-toast><bx-toast duration="0"></bx-toast>');
-    const [first, second] = [...document.querySelectorAll<HTMLElement & { duration: number; variant: string }>('bx-toast')];
+    await mount('<cf-toast duration="0"></cf-toast><cf-toast duration="0"></cf-toast>');
+    const [first, second] = [...document.querySelectorAll<HTMLElement & { duration: number; variant: string }>('cf-toast')];
     if (first === undefined || second === undefined) throw new Error('The page has no two toasts');
     const closed: Element[] = [];
-    first.addEventListener('bx-close', () => closed.push(first));
-    const secondClosed = new Promise<void>((resolve) => second.addEventListener('bx-close', () => resolve(), { once: true }));
+    first.addEventListener('cf-close', () => closed.push(first));
+    const secondClosed = new Promise<void>((resolve) => second.addEventListener('cf-close', () => resolve(), { once: true }));
     first.duration = 1;
     first.variant = 'error';
     second.duration = 2;
@@ -75,7 +75,7 @@ describe('toast', () => {
     host.variant = 'success';
     expect([first, second, roles()]).toEqual([['status', 'polite', 'true'], ['alert', null, 'true'], ['status', 'polite', 'true']]);
     await send(host, new Event('x'));
-    expect(textsOf(host, '.bx-visually-hidden-text')).toEqual(['Success:']);
+    expect(textsOf(host, '.cf-visually-hidden-text')).toEqual(['Success:']);
   });
 
   it('closes by itself after its duration with the reason timeout, and an error stays', async () => {
@@ -126,7 +126,7 @@ describe('toast', () => {
 
   it('closes once with the close button, once with the action button after it tells the page, and once with dismiss', async () => {
     const withAction = await toast({ actionLabel: 'Undo' });
-    const actions = heard(withAction.host, 'bx-action');
+    const actions = heard(withAction.host, 'cf-action');
     await click(inside(withAction.host, '[part="action"]'));
     expect([actions, withAction.closes, withAction.host.leaving]).toEqual([[null], [{ reason: 'action' }], true]);
     await click(inside(withAction.host, '[part="close"]'));
@@ -152,8 +152,8 @@ describe('toast', () => {
     document.body.replaceChildren();
     const shown = ['one', 'two', 'three'].map((message) => showToast({ message, duration: 0, variant: message === 'one' ? 'odd' : 'info' }));
     await Promise.all(shown.map(ready));
-    const closes = shown.map((one) => heard(one, 'bx-close'));
-    expect(inside(shown[0] as HTMLElement, '.bx-toast').className).toBe('bx-toast');
+    const closes = shown.map((one) => heard(one, 'cf-close'));
+    expect(inside(shown[0] as HTMLElement, '.cf-toast').className).toBe('cf-toast');
     const fourth = showToast({ message: 'four', duration: 0 });
     await ready(fourth);
     await vi.waitFor(() => expect(closes[0]).toEqual([{ reason: 'limit' }]));

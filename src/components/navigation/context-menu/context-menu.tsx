@@ -26,8 +26,8 @@ type DomElement = NonNullable<ReturnType<Document['elementFromPoint']>>;
  * of the item: the page listens for them. `type` is `checkbox` or `radio`, for an item that shows a mark when it is `checked`. A checkbox leaves the menu open.
  *
  * @slot - The content whose rows or items open the menu.
- * @fires bx-context-open - Before the menu opens. Cancelable. `detail.context` is the `data-context` value of the target.
- * @fires bx-select - The user chose an item. `detail.value` is the item's value and `detail.context` is the context.
+ * @fires cf-context-open - Before the menu opens. Cancelable. `detail.context` is the `data-context` value of the target.
+ * @fires cf-select - The user chose an item. `detail.value` is the item's value and `detail.context` is the context.
  * @part menu - The raised list of items.
  * @part item - One menu item.
  * @part divider - A line between groups of items.
@@ -37,11 +37,11 @@ type DomElement = NonNullable<ReturnType<Document['elementFromPoint']>>;
  * @part icon - Each icon it shows.
  */
 @Component({
-  tag: 'bx-context-menu',
+  tag: 'cf-context-menu',
   styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../dropdown-menu/dropdown-menu.css', 'context-menu.css', 'context-menu.host.css'],
   shadow: true,
 })
-export class BxContextMenu {
+export class CfContextMenu {
   @Element() host!: HTMLElement;
 
   /** The entries to show, as a list. */
@@ -52,15 +52,15 @@ export class BxContextMenu {
   @Prop({ reflect: true, mutable: true }) open = false;
   @State() _submenu: OpenSubmenu = NO_SUBMENU;
   /** Before the menu opens. Cancelable. `detail.context` is the `data-context` value of the target. */
-  @Event({ eventName: 'bx-context-open', bubbles: true, composed: true, cancelable: true }) bxContextOpen!: EventEmitter<{ context: string }>;
+  @Event({ eventName: 'cf-context-open', bubbles: true, composed: true, cancelable: true }) cfContextOpen!: EventEmitter<{ context: string }>;
   /** The user chose an item. `detail.value` is the item's value and `detail.context` is the context. */
-  @Event({ eventName: 'bx-select', bubbles: true, composed: true, cancelable: false }) bxSelect!: EventEmitter<MenuChoice & { context: string }>;
+  @Event({ eventName: 'cf-select', bubbles: true, composed: true, cancelable: false }) cfSelect!: EventEmitter<MenuChoice & { context: string }>;
 
-  private readonly uid = `bx-context-menu-${++nextId}`;
+  private readonly uid = `cf-context-menu-${++nextId}`;
   private origin: DomElement | null = null;
   private context = '';
   private readonly list = new MenuList(this, {
-    close: (restoreFocus) => this.close(restoreFocus), chosen: (choice) => this.bxSelect.emit({ ...choice, context: this.context }),
+    close: (restoreFocus) => this.close(restoreFocus), chosen: (choice) => this.cfSelect.emit({ ...choice, context: this.context }),
   });
   private pending: { clientX: number; clientY: number } | null = null;
 
@@ -86,7 +86,7 @@ export class BxContextMenu {
   }
 
   componentWillRender(): void {
-    applyDefaults<BxContextMenu>(this, DEFAULTS);
+    applyDefaults<CfContextMenu>(this, DEFAULTS);
   }
 
   componentDidRender(): void {
@@ -113,7 +113,7 @@ export class BxContextMenu {
   }
 
   private menuElement(): HTMLElement | null {
-    return this.host.shadowRoot?.querySelector<HTMLElement>('.bx-context-menu__menu') ?? null;
+    return this.host.shadowRoot?.querySelector<HTMLElement>('.cf-context-menu__menu') ?? null;
   }
 
   private contextOf(target: DomElement | null): string {
@@ -140,7 +140,7 @@ export class BxContextMenu {
   private show(target: DomElement, clientX: number, clientY: number): void {
     this.origin = target;
     this.context = this.contextOf(target);
-    if (this.bxContextOpen.emit({ context: this.context }).defaultPrevented) return;
+    if (this.cfContextOpen.emit({ context: this.context }).defaultPrevented) return;
     this.pending = { clientX, clientY };
     this.open = true;
   }
@@ -152,10 +152,10 @@ export class BxContextMenu {
 
   render() {
     return (
-      <div class={{ 'bx-context-menu': true, 'bx-dropdown-menu--open': this.open }}
+      <div class={{ 'cf-context-menu': true, 'cf-dropdown-menu--open': this.open }}
         onContextMenu={this.handleContextMenu} onKeyDown={this.handleKeydown}>
         <slot></slot>
-        <div part="menu" id={`${this.uid}-menu`} class="bx-dropdown-menu__menu bx-context-menu__menu" role="menu"
+        <div part="menu" id={`${this.uid}-menu`} class="cf-dropdown-menu__menu cf-context-menu__menu" role="menu"
           aria-label={this.label} onKeyDown={this.list.handleKeydown}>
           {this.list.render()}
         </div>

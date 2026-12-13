@@ -1,33 +1,33 @@
 /* Implements components/time-picker/spec.md, spec version 0.1.0. The field and the list are the combobox; this file
    adds the time zone inside the field. */
-@layer bx.elements {
+@layer cf.elements {
   /* The field is as wide as a time, so the width shows the answer's length. */
-  .bx-time-picker {
-    max-inline-size: calc(14ch + var(--bx-size-control-md) + var(--bx-space-500));
+  .cf-time-picker {
+    max-inline-size: calc(14ch + var(--cf-size-control-md) + var(--cf-space-500));
   }
 
-  .bx-time-picker__input {
-    padding-inline-end: calc(var(--bx-size-control-md) + 3ch + var(--bx-space-100));
+  .cf-time-picker__input {
+    padding-inline-end: calc(var(--cf-size-control-md) + 3ch + var(--cf-space-100));
   }
 
   /* The button shows a clock that stays upright when the list is open. */
-  .bx-time-picker .bx-time-picker__icon {
+  .cf-time-picker .cf-time-picker__icon {
     transform: none;
   }
 
   /* The time zone sits inside the field, before the button. */
-  .bx-time-picker__zone {
+  .cf-time-picker__zone {
     position: absolute;
     inset-block: 0;
-    inset-inline-end: calc(var(--bx-size-control-md) + var(--bx-space-050));
+    inset-inline-end: calc(var(--cf-size-control-md) + var(--cf-space-050));
     display: flex;
     align-items: center;
-    color: var(--bx-color-text-secondary);
-    font-family: var(--bx-type-label-md-font-family);
-    font-weight: var(--bx-font-weight-semibold);
-    font-size: var(--bx-type-label-md-font-size);
-    line-height: var(--bx-type-label-md-line-height);
-    letter-spacing: var(--bx-type-label-md-letter-spacing);
+    color: var(--cf-color-text-secondary);
+    font-family: var(--cf-type-label-md-font-family);
+    font-weight: var(--cf-font-weight-semibold);
+    font-size: var(--cf-type-label-md-font-size);
+    line-height: var(--cf-type-label-md-line-height);
+    letter-spacing: var(--cf-type-label-md-letter-spacing);
     pointer-events: none;
   }
 }

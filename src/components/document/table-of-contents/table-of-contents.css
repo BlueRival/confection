@@ -1,82 +1,82 @@
 /* Implements components/table-of-contents/spec.md, spec version 0.1.0. */
 /** A table of contents lists the headings of a document with the page on which each one starts. */
-@layer bx.elements {
-  .bx-table-of-contents {
+@layer cf.elements {
+  .cf-table-of-contents {
     display: flex;
     flex-direction: column;
-    gap: var(--bx-space-300);
+    gap: var(--cf-space-300);
     min-width: 0;
   }
 
-  .bx-table-of-contents__heading {
-    color: var(--bx-color-text-primary);
-    font-family: var(--bx-type-headline-md-font-family);
-    font-weight: var(--bx-type-headline-md-font-weight);
-    font-size: var(--bx-type-headline-md-size-fluid);
-    line-height: var(--bx-type-headline-md-line-height);
-    letter-spacing: var(--bx-type-headline-md-letter-spacing);
+  .cf-table-of-contents__heading {
+    color: var(--cf-color-text-primary);
+    font-family: var(--cf-type-headline-md-font-family);
+    font-weight: var(--cf-type-headline-md-font-weight);
+    font-size: var(--cf-type-headline-md-size-fluid);
+    line-height: var(--cf-type-headline-md-line-height);
+    letter-spacing: var(--cf-type-headline-md-letter-spacing);
     text-wrap: balance;
   }
 
-  .bx-table-of-contents__list {
+  .cf-table-of-contents__list {
     margin: 0;
     padding: 0;
     list-style: none;
   }
 
-  .bx-table-of-contents__entry {
+  .cf-table-of-contents__entry {
     margin: 0;
-    color: var(--bx-color-text-primary);
-    line-height: var(--bx-font-line-height-normal);
+    color: var(--cf-color-text-primary);
+    line-height: var(--cf-font-line-height-normal);
   }
 
-  .bx-table-of-contents__entry--level-1 {
-    padding-block-start: var(--bx-space-100);
-    font-family: var(--bx-type-label-lg-font-family);
-    font-weight: var(--bx-type-label-lg-font-weight);
-    font-size: var(--bx-type-label-lg-font-size);
-    letter-spacing: var(--bx-type-label-lg-letter-spacing);
+  .cf-table-of-contents__entry--level-1 {
+    padding-block-start: var(--cf-space-100);
+    font-family: var(--cf-type-label-lg-font-family);
+    font-weight: var(--cf-type-label-lg-font-weight);
+    font-size: var(--cf-type-label-lg-font-size);
+    letter-spacing: var(--cf-type-label-lg-letter-spacing);
   }
 
-  .bx-table-of-contents__entry--level-1:first-child {
+  .cf-table-of-contents__entry--level-1:first-child {
     padding-block-start: 0;
   }
 
-  .bx-table-of-contents__entry--level-2 {
-    padding-inline-start: var(--bx-space-300);
-    font-family: var(--bx-type-body-md-font-family);
-    font-weight: var(--bx-type-body-md-font-weight);
-    font-size: var(--bx-type-body-md-font-size);
-    letter-spacing: var(--bx-type-body-md-letter-spacing);
+  .cf-table-of-contents__entry--level-2 {
+    padding-inline-start: var(--cf-space-300);
+    font-family: var(--cf-type-body-md-font-family);
+    font-weight: var(--cf-type-body-md-font-weight);
+    font-size: var(--cf-type-body-md-font-size);
+    letter-spacing: var(--cf-type-body-md-letter-spacing);
   }
 
-  .bx-table-of-contents__link {
+  .cf-table-of-contents__link {
     display: flex;
     align-items: baseline;
-    gap: var(--bx-space-100);
+    gap: var(--cf-space-100);
     color: inherit;
     text-decoration-line: none;
   }
 
-  .bx-table-of-contents__link:hover {
-    color: var(--bx-color-text-link-hover);
+  .cf-table-of-contents__link:hover {
+    color: var(--cf-color-text-link-hover);
     text-decoration-line: underline;
   }
 
-  .bx-table-of-contents__title {
+  .cf-table-of-contents__title {
     min-width: 0;
     overflow-wrap: anywhere;
   }
 
   /* The dotted leader fills the space between the title and the page number. */
-  .bx-table-of-contents__leader {
+  .cf-table-of-contents__leader {
     flex: 1;
-    min-inline-size: var(--bx-space-200);
-    border-block-end: var(--bx-border-width-thick) dotted var(--bx-color-border-strong);
+    min-inline-size: var(--cf-space-200);
+    border-block-end: var(--cf-border-width-thick) dotted var(--cf-color-border-strong);
     translate: 0 -0.25em;
   }
 
-  .bx-table-of-contents__page {
+  .cf-table-of-contents__page {
     flex: none;
     min-inline-size: 2ch;
     text-align: end;
@@ -84,13 +84,13 @@
   }
 
   @container (min-width: 480px) {
-    .bx-table-of-contents__heading {
-      font-size: var(--bx-type-headline-md-font-size);
+    .cf-table-of-contents__heading {
+      font-size: var(--cf-type-headline-md-font-size);
     }
   }
 
   @media print {
-    .bx-table-of-contents__entry {
+    .cf-table-of-contents__entry {
       break-inside: avoid;
     }
   }

@@ -7,8 +7,8 @@ import { samples } from './nested-container.samples.ts';
 const sheet = fs.readFileSync(path.join(import.meta.dirname, 'nested-container.css'), 'utf8');
 
 describe('nested-container', () => {
-  it('styles the class bx-nested-container', () => {
-    expect(sheet).toMatch(/\.bx-nested-container(?![a-z0-9-])/);
+  it('styles the class cf-nested-container', () => {
+    expect(sheet).toMatch(/\.cf-nested-container(?![a-z0-9-])/);
   });
 });
 

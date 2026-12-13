@@ -10,19 +10,19 @@ const SESSIONS = Array.from({ length: 14 }, (_, i) => ({ date: day(i + 17), valu
 export const samples: readonly Sample[] = [
   {
     name: 'Daily spend with a budget line',
-    tag: 'bx-area-chart',
+    tag: 'cf-area-chart',
     settings: { label: 'Daily spend, October 2026', format: 'currency', series: [{ key: 'spend', label: 'Storefront', slot: 1 }], data: SPEND, reference: { value: 2600, label: 'Daily budget' }, summary: 'Storefront spent between $2,166 and $2,480 a day and stayed under the $2,600 daily budget.' },
     html: '',
   },
   {
     name: 'Stored data that only grows, large',
-    tag: 'bx-area-chart',
+    tag: 'cf-area-chart',
     settings: { label: 'Records data lake size, October 2026', format: 'number', unit: 'TB', size: 'lg', series: [{ key: 'tb', label: 'Stored data', slot: 2 }], data: STORED, annotations: [{ date: day(20), series: 'tb', text: 'New archive' }], summary: 'The records data lake grew every day of October 2026, from 411 TB to 506 TB.' },
     html: '',
   },
   {
     name: 'Weekly pattern, small, no table',
-    tag: 'bx-area-chart',
+    tag: 'cf-area-chart',
     settings: { label: 'Signed-in sessions, last 14 days', format: 'number', size: 'sm', hideTable: true, series: [{ key: 'sessions', label: 'Sessions', slot: 3 }], data: SESSIONS, summary: 'Sessions drop by about half on Saturdays and Sundays.' },
     html: '',
   },

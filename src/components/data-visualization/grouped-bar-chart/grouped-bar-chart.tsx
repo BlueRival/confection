@@ -7,7 +7,7 @@ import { GLYPH, barPath, formatValue, linearScale } from '../../../shared/chart.
 import type { ChartReading } from '../../../shared/chart.helpers';
 import { categoryText } from '../../../shared/chart-parts/chart-parts';
 import { nth } from '../../../shared/chart-parts/chart-parts.labels';
-import { BxBarChartBase } from '../../../shared/bar-chart/bar-chart-base';
+import { CfBarChartBase } from '../../../shared/bar-chart/bar-chart-base';
 import { barFrame } from '../../../shared/bar-chart/bar-chart.helpers';
 import type { BarFrame } from '../../../shared/bar-chart/bar-chart.helpers';
 import type { BarPart, BarSeries, GroupPoint } from './grouped-bar-chart.types';
@@ -25,7 +25,7 @@ interface GroupFrame extends BarFrame {
  * A chart that compares several series across categories as vertical bars side by side. `series` is
  * [{ key, label, color? }]. `data` is [{ label, values: { [key]: number } }].
  *
- * @fires bx-point-focus - When a group becomes the active reading, by pointer or keyboard. detail: { index, label, values }.
+ * @fires cf-point-focus - When a group becomes the active reading, by pointer or keyboard. detail: { index, label, values }.
  * @part figure - The figure that holds the legend, the plot, the summary, and the data table.
  * @part legend - The list of series.
  * @part plot - The focusable plot area.
@@ -33,7 +33,7 @@ interface GroupFrame extends BarFrame {
  * @part table - The data table disclosure.
  */
 @Component({
-  tag: 'bx-grouped-bar-chart',
+  tag: 'cf-grouped-bar-chart',
   styleUrls: [
     '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../../data-display/table/table.css',
     '../chart-axis/chart-axis.css', '../chart-tooltip/chart-tooltip.css', '../chart-data-table/chart-data-table.css',
@@ -43,7 +43,7 @@ interface GroupFrame extends BarFrame {
   ],
   shadow: true,
 })
-export class BxGroupedBarChart extends BxBarChartBase {
+export class CfGroupedBarChart extends CfBarChartBase {
   @Element() host!: HTMLElement;
 
   /** The series to draw, each with its name and values. */
@@ -83,11 +83,11 @@ export class BxGroupedBarChart extends BxBarChartBase {
     const parts = this.parts;
     if (parts.length < 2) return null;
     return (
-      <ul class="bx-legend" part="legend" role="list" aria-label="Series">
+      <ul class="cf-legend" part="legend" role="list" aria-label="Series">
         {parts.map((p) => (
-          <li class="bx-legend__item">
-            <span class={`bx-legend__swatch bx-legend__swatch--${p.color}`} aria-hidden="true"></span>
-            <span class="bx-legend__label">{p.label}</span>
+          <li class="cf-legend__item">
+            <span class={`cf-legend__swatch cf-legend__swatch--${p.color}`} aria-hidden="true"></span>
+            <span class="cf-legend__label">{p.label}</span>
           </li>
         ))}
       </ul>
@@ -98,14 +98,14 @@ export class BxGroupedBarChart extends BxBarChartBase {
     const p = this.points[this.active];
     if (!p) return null;
     return (
-      <div class="bx-chart-tooltip" part="tooltip" aria-hidden="true">
-        <span class="bx-chart-tooltip__label">{p.label}</span>
-        <div class="bx-grouped-bar-chart__tip">
+      <div class="cf-chart-tooltip" part="tooltip" aria-hidden="true">
+        <span class="cf-chart-tooltip__label">{p.label}</span>
+        <div class="cf-grouped-bar-chart__tip">
           {this.parts.map((s) => (
-            <div class="bx-grouped-bar-chart__tip-row">
-              <span class={`bx-grouped-bar-chart__key bx-grouped-bar-chart__key--s${s.color}`}></span>
+            <div class="cf-grouped-bar-chart__tip-row">
+              <span class={`cf-grouped-bar-chart__key cf-grouped-bar-chart__key--s${s.color}`}></span>
               <span>{s.label}</span>
-              <span class="bx-grouped-bar-chart__tip-value">{formatValue(p.values[s.key] ?? null, this.fmt)}</span>
+              <span class="cf-grouped-bar-chart__tip-value">{formatValue(p.values[s.key] ?? null, this.fmt)}</span>
             </div>
           ))}
         </div>
@@ -156,15 +156,15 @@ export class BxGroupedBarChart extends BxBarChartBase {
       tip = Math.min(tip, by - (shows && v >= 0 ? 22 : 0));
       return (
         <Fragment>
-          <path class={`bx-bar-chart__bar bx-bar-chart__bar--s${s.color} ${active ? 'bx-bar-chart__bar--active' : ''}`} d={barPath(boxX, by, mark, bh, { down: v < 0 })} pointer-events="none"></path>
-          {shows ? <text class="bx-chart-axis__value bx-grouped-bar-chart__value" x={Math.min(w - 12, boxX + mark / 2)} y={v >= 0 ? by - 6 : by + bh + 14} text-anchor="middle" pointer-events="none">{formatValue(v, { ...this.fmt, compact: true })}</text> : null}
+          <path class={`cf-bar-chart__bar cf-bar-chart__bar--s${s.color} ${active ? 'cf-bar-chart__bar--active' : ''}`} d={barPath(boxX, by, mark, bh, { down: v < 0 })} pointer-events="none"></path>
+          {shows ? <text class="cf-chart-axis__value cf-grouped-bar-chart__value" x={Math.min(w - 12, boxX + mark / 2)} y={v >= 0 ? by - 6 : by + bh + 14} text-anchor="middle" pointer-events="none">{formatValue(v, { ...this.fmt, compact: true })}</text> : null}
         </Fragment>
       );
     });
     if (active) this.anchor = { x: x.center(i), y: tip };
     return (
       <Fragment>
-        <rect class={`bx-chart-axis__hit ${active ? 'bx-chart-axis__hit--active' : ''}`} x={x.start(i)} y={top - 4} width={x.band} height={plotH - bottom - top + 8}
+        <rect class={`cf-chart-axis__hit ${active ? 'cf-chart-axis__hit--active' : ''}`} x={x.start(i)} y={top - 4} width={x.band} height={plotH - bottom - top + 8}
           rx="4" onPointerEnter={() => { this.active = i; }}></rect>
         {bars}
         {categoryText({ lines: names.lines[i] ?? [], x: nth(names.xs, i), y: plotH - bottom + (negative ? 38 : 22), active, turned: names.turned })}
@@ -183,8 +183,8 @@ export class BxGroupedBarChart extends BxBarChartBase {
       <Fragment>
         {ticks.map((t) => (
           <Fragment>
-            <line class={t === 0 ? 'bx-chart-axis__baseline' : 'bx-chart-axis__grid'} x1={left} x2={w} y1={Math.round(y(t)) + 0.5} y2={Math.round(y(t)) + 0.5}></line>
-            <text class="bx-chart-axis__tick" x={left - 8} y={y(t)} dy="0.32em" text-anchor="end">{fmtTick(t)}</text>
+            <line class={t === 0 ? 'cf-chart-axis__baseline' : 'cf-chart-axis__grid'} x1={left} x2={w} y1={Math.round(y(t)) + 0.5} y2={Math.round(y(t)) + 0.5}></line>
+            <text class="cf-chart-axis__tick" x={left - 8} y={y(t)} dy="0.32em" text-anchor="end">{fmtTick(t)}</text>
           </Fragment>
         ))}
         {pts.map((p, i) => this.renderGroup(p, i, f, w, plotH, y, max))}

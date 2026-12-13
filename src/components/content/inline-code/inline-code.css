@@ -1,16 +1,16 @@
 /* Implements components/inline-code/spec.md, spec version 0.1.0. */
 /** Inline code sets a short literal, such as a command, a file name, or a value, in monospace type inside a sentence. */
-@layer bx.elements {
-  .bx-inline-code {
-    padding: 0.1em var(--bx-space-050);
-    background: var(--bx-color-background-surface-subtle);
-    border: var(--bx-border-width-thin) solid var(--bx-color-border-subtle);
-    border-radius: var(--bx-radius-detail);
-    color: var(--bx-color-text-primary);
-    font-family: var(--bx-type-code-md-font-family);
-    font-weight: var(--bx-type-code-md-font-weight);
-    font-size: var(--bx-type-code-md-font-size);
-    letter-spacing: var(--bx-type-code-md-letter-spacing);
+@layer cf.elements {
+  .cf-inline-code {
+    padding: 0.1em var(--cf-space-050);
+    background: var(--cf-color-background-surface-subtle);
+    border: var(--cf-border-width-thin) solid var(--cf-color-border-subtle);
+    border-radius: var(--cf-radius-detail);
+    color: var(--cf-color-text-primary);
+    font-family: var(--cf-type-code-md-font-family);
+    font-weight: var(--cf-type-code-md-font-weight);
+    font-size: var(--cf-type-code-md-font-size);
+    letter-spacing: var(--cf-type-code-md-letter-spacing);
     overflow-wrap: anywhere;
     box-decoration-break: clone;
     -webkit-box-decoration-break: clone;

@@ -12,10 +12,10 @@ const AFFECTED: SampleValue = [
 export const samples: readonly Sample[] = [
   {
     name: 'Identified, with updates and services',
-    tag: 'bx-incident-communication',
+    tag: 'cf-incident-communication',
     settings: { eyebrow: 'Incident on October 30, 2026', heading: 'Payment confirmations are slow', stage: 'Identified', action: 'You can still file. Wait for the confirmation before you pay again.', nextUpdate: '11:00 a.m. UTC', nextUpdateDatetime: '2026-10-30T11:00:00Z', updates: UPDATES, affected: AFFECTED },
     html: 'Payment confirmations take up to 90 seconds. Filings are not affected.',
   },
-  { name: 'Investigating, the first notice', tag: 'bx-incident-communication', settings: { heading: 'The booking phone line is down', stage: 'Investigating', headingLevel: 3, affected: [{ name: 'Booking phone line', status: 'Outage' }] }, html: 'Callers cannot reach the booking line. The on-call team is looking for the cause.' },
-  { name: 'Resolved', tag: 'bx-incident-communication', settings: { eyebrow: 'Incident on October 30, 2026', heading: 'Payment confirmations are back to normal', stage: 'Resolved', updates: [{ stage: 'Resolved', at: '11:40 a.m. UTC', datetime: '2026-10-30T11:40:00Z', text: 'Capacity was added and confirmations take under 2 seconds again.' }] }, html: 'The incident lasted 1 hour and 55 minutes.' },
+  { name: 'Investigating, the first notice', tag: 'cf-incident-communication', settings: { heading: 'The booking phone line is down', stage: 'Investigating', headingLevel: 3, affected: [{ name: 'Booking phone line', status: 'Outage' }] }, html: 'Callers cannot reach the booking line. The on-call team is looking for the cause.' },
+  { name: 'Resolved', tag: 'cf-incident-communication', settings: { eyebrow: 'Incident on October 30, 2026', heading: 'Payment confirmations are back to normal', stage: 'Resolved', updates: [{ stage: 'Resolved', at: '11:40 a.m. UTC', datetime: '2026-10-30T11:40:00Z', text: 'Capacity was added and confirmations take under 2 seconds again.' }] }, html: 'The incident lasted 1 hour and 55 minutes.' },
 ];

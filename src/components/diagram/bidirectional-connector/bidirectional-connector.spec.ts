@@ -7,8 +7,8 @@ import { samples } from './bidirectional-connector.samples.ts';
 const sheet = fs.readFileSync(path.join(import.meta.dirname, 'bidirectional-connector.css'), 'utf8');
 
 describe('bidirectional-connector', () => {
-  it('styles the class bx-bidirectional-connector', () => {
-    expect(sheet).toMatch(/\.bx-bidirectional-connector(?![a-z0-9-])/);
+  it('styles the class cf-bidirectional-connector', () => {
+    expect(sheet).toMatch(/\.cf-bidirectional-connector(?![a-z0-9-])/);
   });
 });
 

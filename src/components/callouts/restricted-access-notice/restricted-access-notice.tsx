@@ -23,14 +23,14 @@ const VARIANTS = ['page', 'section', 'export', 'document', 'marker'];
  * @part marker - The lock and the word "Restricted" of the `marker` variant.
  */
 @Component({
-  tag: 'bx-restricted-access-notice',
+  tag: 'cf-restricted-access-notice',
   styleUrls: [
     '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../../actions/link/link.css',
     '../../text-styles/eyebrow-label/eyebrow-label.css', 'restricted-access-notice.css', 'restricted-access-notice.host.css',
   ],
   shadow: true,
 })
-export class BxRestrictedAccessNotice {
+export class CfRestrictedAccessNotice {
   @Element() host!: HTMLElement;
 
   /** The form of the notice: page, section, export, document, or marker. */
@@ -60,29 +60,29 @@ export class BxRestrictedAccessNotice {
 
   private renderDocument() {
     return (
-      <p part="base" class="bx-restricted-access-notice bx-restricted-access-notice--document">
-        <span class="bx-restricted-access-notice__document-label">{this.label}</span>{this.statement}</p>
+      <p part="base" class="cf-restricted-access-notice cf-restricted-access-notice--document">
+        <span class="cf-restricted-access-notice__document-label">{this.label}</span>{this.statement}</p>
     );
   }
 
   private renderMarker() {
     return (
-      <span part="marker" class="bx-restricted-access-notice__marker"><Icon name="lock" class="bx-restricted-access-notice__marker-icon" />Restricted</span>
+      <span part="marker" class="cf-restricted-access-notice__marker"><Icon name="lock" class="cf-restricted-access-notice__marker-icon" />Restricted</span>
     );
   }
 
   private renderSource() {
     return (
-      <p part="source" class="bx-restricted-access-notice__source">
-        {this.sourceHref ? <a class="bx-link" href={this.sourceHref}>{this.sourceText}</a> : this.sourceText}
+      <p part="source" class="cf-restricted-access-notice__source">
+        {this.sourceHref ? <a class="cf-link" href={this.sourceHref}>{this.sourceText}</a> : this.sourceText}
       </p>
     );
   }
 
   private renderContact() {
     return (
-      <p part="contact" class="bx-restricted-access-notice__contact">
-        {this.request ? <Fragment>{'To ask for access, '}<a class="bx-link" href="#access">read who can get access</a>{'. '}</Fragment> : null}
+      <p part="contact" class="cf-restricted-access-notice__contact">
+        {this.request ? <Fragment>{'To ask for access, '}<a class="cf-link" href="#access">read who can get access</a>{'. '}</Fragment> : null}
         {this.contact ? `Questions go to ${this.contact}.` : null}
       </p>
     );
@@ -90,14 +90,14 @@ export class BxRestrictedAccessNotice {
 
   private renderNotice(variant: string) {
     return (
-      <section part="base" class={`bx-restricted-access-notice bx-restricted-access-notice--${variant}`} aria-labelledby="label">
-        <Icon name="lock" class="bx-restricted-access-notice__icon" />
-        <div part="content" class="bx-restricted-access-notice__content">
-          <p part="label" class="bx-eyebrow-label bx-restricted-access-notice__label" id="label">{this.label}</p>
-          <p part="statement" class="bx-restricted-access-notice__statement">{this.statement}</p>
+      <section part="base" class={`cf-restricted-access-notice cf-restricted-access-notice--${variant}`} aria-labelledby="label">
+        <Icon name="lock" class="cf-restricted-access-notice__icon" />
+        <div part="content" class="cf-restricted-access-notice__content">
+          <p part="label" class="cf-eyebrow-label cf-restricted-access-notice__label" id="label">{this.label}</p>
+          <p part="statement" class="cf-restricted-access-notice__statement">{this.statement}</p>
           {this.sourceText ? this.renderSource() : null}
           {this.request || this.contact ? this.renderContact() : null}
-          {this.slots.has() ? <div part="extra" class="bx-restricted-access-notice__acknowledge"><slot></slot></div> : null}
+          {this.slots.has() ? <div part="extra" class="cf-restricted-access-notice__acknowledge"><slot></slot></div> : null}
         </div>
       </section>
     );

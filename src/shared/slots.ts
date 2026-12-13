@@ -55,8 +55,8 @@ export const nameSlots = (children: readonly Element[], nameOf: (index: number) 
   });
 };
 
-// A parent tag that draws the items its child tags describe, such as `bx-key-value-list` with its rows. The parent
-// creates one: `private readonly items = new ChildItems(() => this.host, 'bx-key-value-list-row', 'row');`, and calls
+// A parent tag that draws the items its child tags describe, such as `cf-key-value-list` with its rows. The parent
+// creates one: `private readonly items = new ChildItems(() => this.host, 'cf-key-value-list-row', 'row');`, and calls
 // `connect()` in connectedCallback and `disconnect()` in disconnectedCallback. In render(), `this.items.elements` is the
 // list of child tags, and the parent draws each one with `<slot name={this.items.slotName(i)}>` where the child's content
 // belongs. The parent gives each child that slot name itself, so the author writes none. The parent draws again when a
@@ -103,7 +103,7 @@ export class ChildItems {
   }
 }
 
-// A child tag that only describes one item, such as `bx-key-value-list-row`, draws nothing itself: the parent draws the
+// A child tag that only describes one item, such as `cf-key-value-list-row`, draws nothing itself: the parent draws the
 // item, and puts the content between the child's tags where it belongs. Such a component has no shadow root, returns
 // nothing from render(), and calls this in componentDidRender, so the parent draws again when one of its settings changes.
 export const redrawParent = (item: HTMLElement): void => {

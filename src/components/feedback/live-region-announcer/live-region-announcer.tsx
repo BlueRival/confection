@@ -21,22 +21,22 @@ const sleep = (ms: number): Promise<void> => new Promise((resolve) => { setTimeo
  * Announces short messages to screen readers through two visually hidden live regions. Place one on the page, near the
  * end of the body, or call the `announce` function of `live-region-announcer.helpers` and the first call places it.
  *
- * @fires bx-announce - When a message is written to a region. `detail.message` and `detail.politeness`.
+ * @fires cf-announce - When a message is written to a region. `detail.message` and `detail.politeness`.
  * @part polite - The region with `role="status"` and `aria-live="polite"`.
  * @part assertive - The region with `role="alert"` and `aria-live="assertive"`.
  */
 @Component({
-  tag: 'bx-live-region-announcer',
+  tag: 'cf-live-region-announcer',
   styleUrls: [
     '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css',
     'live-region-announcer.css', 'live-region-announcer.host.css',
   ],
   shadow: true,
 })
-export class BxLiveRegionAnnouncer {
+export class CfLiveRegionAnnouncer {
   @Element() host!: HTMLElement;
   /** When a message is written to a region. `detail.message` and `detail.politeness`. */
-  @Event({ eventName: 'bx-announce', bubbles: true, composed: true, cancelable: false }) bxAnnounce!: EventEmitter<{ message: string; politeness: Politeness }>;
+  @Event({ eventName: 'cf-announce', bubbles: true, composed: true, cancelable: false }) cfAnnounce!: EventEmitter<{ message: string; politeness: Politeness }>;
 
   private readonly queues: Record<Politeness, string[]> = { polite: [], assertive: [] };
   private readonly draining: Record<Politeness, boolean> = { polite: false, assertive: false };
@@ -87,7 +87,7 @@ export class BxLiveRegionAnnouncer {
       this.write(level, '');
       await sleep(SET_DELAY);
       this.write(level, message);
-      this.bxAnnounce.emit({ message, politeness: level });
+      this.cfAnnounce.emit({ message, politeness: level });
       await sleep(QUEUE_GAP);
     }
     this.draining[level] = false;
@@ -96,9 +96,9 @@ export class BxLiveRegionAnnouncer {
 
   render() {
     return (
-      <div class="bx-live-region-announcer">
-        <div part="polite" class="bx-live-region-announcer__region" role="status" aria-live="polite" aria-atomic="true"></div>
-        <div part="assertive" class="bx-live-region-announcer__region" role="alert" aria-live="assertive" aria-atomic="true"></div>
+      <div class="cf-live-region-announcer">
+        <div part="polite" class="cf-live-region-announcer__region" role="status" aria-live="polite" aria-atomic="true"></div>
+        <div part="assertive" class="cf-live-region-announcer__region" role="alert" aria-live="assertive" aria-atomic="true"></div>
       </div>
     );
   }

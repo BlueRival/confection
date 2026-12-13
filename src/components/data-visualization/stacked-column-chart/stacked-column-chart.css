@@ -1,10 +1,10 @@
 /* Implements components/stacked-column-chart/spec.md, spec version 0.1.0. The segments, tooltip rows, and keys use the
    stacked-bar-chart classes. */
-@layer bx.elements {
+@layer cf.elements {
   /* A total that sits across a gridline keeps a halo in the surface color so the line does not strike it. */
-  .bx-stacked-column-chart__total {
-    stroke: var(--bx-color-background-surface);
-    stroke-width: var(--bx-border-width-heavy);
+  .cf-stacked-column-chart__total {
+    stroke: var(--cf-color-background-surface);
+    stroke-width: var(--cf-border-width-heavy);
     stroke-linejoin: round;
     paint-order: stroke;
   }

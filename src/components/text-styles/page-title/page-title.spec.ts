@@ -7,8 +7,8 @@ import { samples } from './page-title.samples.ts';
 const sheet = fs.readFileSync(path.join(import.meta.dirname, 'page-title.css'), 'utf8');
 
 describe('page-title', () => {
-  it('styles the class bx-page-title', () => {
-    expect(sheet).toMatch(/\.bx-page-title(?![a-z0-9-])/);
+  it('styles the class cf-page-title', () => {
+    expect(sheet).toMatch(/\.cf-page-title(?![a-z0-9-])/);
   });
 });
 

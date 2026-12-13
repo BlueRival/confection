@@ -7,8 +7,8 @@ import { samples } from './content-slide.samples.ts';
 const sheet = fs.readFileSync(path.join(import.meta.dirname, 'content-slide.css'), 'utf8');
 
 describe('content-slide', () => {
-  it('styles the class bx-content-slide', () => {
-    expect(sheet).toMatch(/\.bx-content-slide(?![a-z0-9-])/);
+  it('styles the class cf-content-slide', () => {
+    expect(sheet).toMatch(/\.cf-content-slide(?![a-z0-9-])/);
   });
 });
 

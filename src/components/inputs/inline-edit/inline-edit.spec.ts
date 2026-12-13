@@ -10,7 +10,7 @@ interface EditHost extends HTMLElement { editing: boolean; error: string; open()
 
 // The inline edit of a budget, and its editor. The editor is a plain input, which holds the text.
 async function budget(settings: Record<string, unknown> = {}): Promise<{ host: EditHost; editor: HTMLInputElement; edit: () => HTMLElement }> {
-  const host = await mountElement<EditHost>('bx-inline-edit', { fieldLabel: 'Budget', rowName: 'storefront', value: '$60', ...settings }, '<input slot="editor" value="60">');
+  const host = await mountElement<EditHost>('cf-inline-edit', { fieldLabel: 'Budget', rowName: 'storefront', value: '$60', ...settings }, '<input slot="editor" value="60">');
   return { host, editor: host.querySelector('input')!, edit: () => inside(host, '[part="edit-action"]') };
 }
 
@@ -21,8 +21,8 @@ const keyInForm = (host: HTMLElement, key: string): Promise<KeyboardEvent> => pr
 const settled = async (): Promise<void> => { for (let step = 0; step < 4; step++) await rendered(); };
 
 describe('inline-edit', () => {
-  it('renders bx-inline-edit with its defaults', async () => {
-    const host = await mount('<bx-inline-edit></bx-inline-edit>');
+  it('renders cf-inline-edit with its defaults', async () => {
+    const host = await mount('<cf-inline-edit></cf-inline-edit>');
     expect(host.classList.contains('hydrated')).toBe(true);
   });
 
@@ -40,7 +40,7 @@ describe('inline-edit', () => {
   it('saves on submit, tells the page the text once each, and keeps the editor open for the page', async () => {
     const { host, editor } = await budget({ editing: true });
     const saved: unknown[] = [];
-    host.addEventListener('bx-save', (event) => saved.push(event instanceof CustomEvent ? event.detail : null));
+    host.addEventListener('cf-save', (event) => saved.push(event instanceof CustomEvent ? event.detail : null));
     editor.value = '75';
     const submit = await send(inside(host, 'form'), new Event('submit', { bubbles: true, cancelable: true }));
     expect([saved, submit.defaultPrevented, host.editing]).toEqual([[{ value: '75' }], true, true]);
@@ -55,7 +55,7 @@ describe('inline-edit', () => {
   it('cancels with Escape and the Cancel button, restores the text, and says nothing is updated', async () => {
     const { host, editor } = await budget({ editing: true, error: 'Too high' });
     const cancelled: unknown[] = [];
-    host.addEventListener('bx-cancel', (event) => cancelled.push(event instanceof CustomEvent ? event.detail : null));
+    host.addEventListener('cf-cancel', (event) => cancelled.push(event instanceof CustomEvent ? event.detail : null));
     editor.value = '99';
     await keyInForm(host, 'Escape');
     expect([host.editing, editor.value, host.error, cancelled.length]).toEqual([false, '60', '', 1]);
@@ -68,7 +68,7 @@ describe('inline-edit', () => {
 
   it('saves with Enter in the editor, and not while a person composes a letter or on a button', async () => {
     const { host, editor } = await budget({ editing: true });
-    const saved = heard(host, 'bx-save');
+    const saved = heard(host, 'cf-save');
     const enterFrom = (from: Element, more: KeyboardEventInit = {}): Promise<KeyboardEvent> => {
       const event = new KeyboardEvent('keydown', { key: 'Enter', bubbles: true, cancelable: true, ...more });
       Object.defineProperty(event, 'target', { value: from });
@@ -92,7 +92,7 @@ describe('inline-edit', () => {
   it('does nothing while it is saving, and shows the error of the page in the editor', async () => {
     const { host, editor } = await budget({ editing: true, saving: true });
     const saved: unknown[] = [];
-    host.addEventListener('bx-save', () => saved.push(1));
+    host.addEventListener('cf-save', () => saved.push(1));
     await send(inside(host, 'form'), new Event('submit', { bubbles: true, cancelable: true }));
     await keyInForm(host, 'Escape');
     expect([saved.length, host.editing, inside(host, '[part="cancel"]').hasAttribute('disabled')]).toEqual([0, true, true]);
@@ -104,7 +104,7 @@ describe('inline-edit', () => {
   it('opens, saves and cancels by its methods', async () => {
     const { host, editor } = await budget();
     const saved: unknown[] = [];
-    host.addEventListener('bx-save', (event) => saved.push(event instanceof CustomEvent ? event.detail : null));
+    host.addEventListener('cf-save', (event) => saved.push(event instanceof CustomEvent ? event.detail : null));
     await host.save();
     expect(saved).toEqual([]);
     await host.open();
@@ -124,8 +124,8 @@ describe('inline-edit', () => {
   });
 
   it('refuses a second editor while another one has unsaved text, and asks before the page closes', async () => {
-    await mount('<bx-inline-edit field-label="Budget"><input slot="editor" value="60"></bx-inline-edit><bx-inline-edit field-label="Owner"><input slot="editor" value="ann"></bx-inline-edit>');
-    const [first, second] = [...document.querySelectorAll<EditHost>('bx-inline-edit')] as [EditHost, EditHost];
+    await mount('<cf-inline-edit field-label="Budget"><input slot="editor" value="60"></cf-inline-edit><cf-inline-edit field-label="Owner"><input slot="editor" value="ann"></cf-inline-edit>');
+    const [first, second] = [...document.querySelectorAll<EditHost>('cf-inline-edit')] as [EditHost, EditHost];
     const text = first.querySelector('input')!;
     await first.open();
     await settled();

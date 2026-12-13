@@ -7,8 +7,8 @@ import { samples } from './visually-hidden-text.samples.ts';
 const sheet = fs.readFileSync(path.join(import.meta.dirname, 'visually-hidden-text.css'), 'utf8');
 
 describe('visually-hidden-text', () => {
-  it('styles the class bx-visually-hidden-text', () => {
-    expect(sheet).toMatch(/\.bx-visually-hidden-text(?![a-z0-9-])/);
+  it('styles the class cf-visually-hidden-text', () => {
+    expect(sheet).toMatch(/\.cf-visually-hidden-text(?![a-z0-9-])/);
   });
 });
 

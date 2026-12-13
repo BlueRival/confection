@@ -1,30 +1,30 @@
 /* Implements layouts/policy-document/spec.md, spec version 0.1.0. */
 /** A policy document is a numbered document that states a rule, its scope, who owns it, and when it takes effect. */
-@layer bx.elements {
+@layer cf.elements {
   /* Each level has a counter of its own, and a number is put together from them. A browser puts a 0 in front of
      counters() for a list inside a container, so the numbers do not come from the counters of the lists themselves.
-     A page that continues the policy gives the number of its first section in --bx-policy-document-first-section,
+     A page that continues the policy gives the number of its first section in --cf-policy-document-first-section,
      beside the start attribute of the list, so section and clause numbers continue from page to page. */
-  .bx-policy-document__sections {
-    counter-reset: bx-policy-section calc(var(--bx-policy-document-first-section, 1) - 1);
+  .cf-policy-document__sections {
+    counter-reset: cf-policy-section calc(var(--cf-policy-document-first-section, 1) - 1);
     display: flex;
     flex-direction: column;
-    gap: var(--bx-space-300);
+    gap: var(--cf-space-300);
     margin: 0;
     padding: 0;
     list-style: none;
   }
 
   /* Page 1 starts the logo 30 pt from the top, 4.902 percent of the sheet width. */
-  .bx-policy-document__body {
-    gap: var(--bx-space-200);
+  .cf-policy-document__body {
+    gap: var(--cf-space-200);
   }
 
-  .bx-policy-document__body--first {
+  .cf-policy-document__body--first {
     padding-block-start: 4.902%;
   }
 
-  .bx-policy-document__logo {
+  .cf-policy-document__logo {
     flex: none;
     inline-size: 34.6154%;
     aspect-ratio: 3 / 1;
@@ -32,7 +32,7 @@
   }
 
   /* The image fills the slot and is placed inside it, so a square logo cannot make the slot taller than 3 to 1. */
-  .bx-policy-document__logo img {
+  .cf-policy-document__logo img {
     position: absolute;
     inset: 0;
     inline-size: 100%;
@@ -41,133 +41,133 @@
     object-position: left center;
   }
 
-  .bx-policy-document__logo:empty {
-    border: var(--bx-border-width-thin) dashed var(--bx-color-border-default);
+  .cf-policy-document__logo:empty {
+    border: var(--cf-border-width-thin) dashed var(--cf-color-border-default);
   }
 
-  .bx-policy-document__title-block {
+  .cf-policy-document__title-block {
     display: flex;
     flex-direction: column;
-    gap: var(--bx-space-150);
-    margin-block-start: var(--bx-space-300);
+    gap: var(--cf-space-150);
+    margin-block-start: var(--cf-space-300);
   }
 
-  .bx-policy-document__eyebrow {
-    color: var(--bx-color-text-brand);
-    font-family: var(--bx-type-eyebrow-font-family);
-    font-weight: var(--bx-type-eyebrow-font-weight);
-    font-size: var(--bx-type-eyebrow-font-size);
-    line-height: var(--bx-type-eyebrow-line-height);
-    letter-spacing: var(--bx-type-eyebrow-letter-spacing);
-    text-transform: var(--bx-type-eyebrow-text-transform);
+  .cf-policy-document__eyebrow {
+    color: var(--cf-color-text-brand);
+    font-family: var(--cf-type-eyebrow-font-family);
+    font-weight: var(--cf-type-eyebrow-font-weight);
+    font-size: var(--cf-type-eyebrow-font-size);
+    line-height: var(--cf-type-eyebrow-line-height);
+    letter-spacing: var(--cf-type-eyebrow-letter-spacing);
+    text-transform: var(--cf-type-eyebrow-text-transform);
   }
 
-  .bx-policy-document__title {
-    color: var(--bx-color-text-primary);
-    font-family: var(--bx-type-headline-lg-font-family);
-    font-weight: var(--bx-type-headline-lg-font-weight);
-    font-size: var(--bx-type-headline-lg-font-size);
-    line-height: var(--bx-type-headline-lg-line-height);
-    letter-spacing: var(--bx-type-headline-lg-letter-spacing);
+  .cf-policy-document__title {
+    color: var(--cf-color-text-primary);
+    font-family: var(--cf-type-headline-lg-font-family);
+    font-weight: var(--cf-type-headline-lg-font-weight);
+    font-size: var(--cf-type-headline-lg-font-size);
+    line-height: var(--cf-type-headline-lg-line-height);
+    letter-spacing: var(--cf-type-headline-lg-letter-spacing);
     text-wrap: balance;
   }
 
-  .bx-policy-document__control-facts {
+  .cf-policy-document__control-facts {
     min-width: 0;
   }
 
   /* A section. Its number comes from a counter and is drawn before the heading. Every number of the policy stands in the line of its text, with a tab
      after it that ends at the start of the text: a screen reader leaves out a number that is placed or is a box of its own. */
   /* A section stays a list item so that it counts. */
-  .bx-policy-document__section {
-    counter-increment: bx-policy-section;
+  .cf-policy-document__section {
+    counter-increment: cf-policy-section;
     display: list-item;
     min-width: 0;
   }
 
-  .bx-policy-document__heading {
-    --_number: calc(var(--bx-space-600) + var(--bx-space-150));
+  .cf-policy-document__heading {
+    --_number: calc(var(--cf-space-600) + var(--cf-space-150));
     padding-inline-start: var(--_number);
     text-indent: calc(-1 * var(--_number));
-    color: var(--bx-color-text-primary);
-    font-family: var(--bx-type-headline-md-font-family);
-    font-weight: var(--bx-type-headline-md-font-weight);
-    font-size: var(--bx-type-headline-md-font-size);
-    line-height: var(--bx-type-headline-md-line-height);
-    letter-spacing: var(--bx-type-headline-md-letter-spacing);
-    margin-block-end: var(--bx-space-150);
+    color: var(--cf-color-text-primary);
+    font-family: var(--cf-type-headline-md-font-family);
+    font-weight: var(--cf-type-headline-md-font-weight);
+    font-size: var(--cf-type-headline-md-font-size);
+    line-height: var(--cf-type-headline-md-line-height);
+    letter-spacing: var(--cf-type-headline-md-letter-spacing);
+    margin-block-end: var(--cf-space-150);
     break-after: avoid;
   }
 
-  .bx-policy-document__heading::before {
-    content: counter(bx-policy-section) "\9";
+  .cf-policy-document__heading::before {
+    content: counter(cf-policy-section) "\9";
     white-space: pre;
     tab-size: var(--_number);
-    color: var(--bx-color-text-brand);
+    color: var(--cf-color-text-brand);
   }
 
   /* On a phone the heading is smaller and its number stands closer, so that a long word still fits on the sheet. */
   @container (max-width: 400px) {
-    .bx-policy-document__heading {
-      --_number: var(--bx-space-300);
-      font-size: var(--bx-type-title-lg-font-size);
-      line-height: var(--bx-type-title-lg-line-height);
+    .cf-policy-document__heading {
+      --_number: var(--cf-space-300);
+      font-size: var(--cf-type-title-lg-font-size);
+      line-height: var(--cf-type-title-lg-line-height);
     }
   }
 
-  .bx-policy-document__clauses {
-    counter-reset: bx-policy-clause;
+  .cf-policy-document__clauses {
+    counter-reset: cf-policy-clause;
     display: flex;
     flex-direction: column;
-    gap: var(--bx-space-150);
+    gap: var(--cf-space-150);
     margin: 0;
-    padding: 0 0 0 var(--bx-space-600);
+    padding: 0 0 0 var(--cf-space-600);
     list-style: none;
   }
 
   /* A clause has a hanging indent: the number at 36 pt and the text at 72 pt from the start of the section. */
-  .bx-policy-document__clause {
-    counter-increment: bx-policy-clause;
-    padding-inline-start: var(--bx-space-600);
-    text-indent: calc(-1 * var(--bx-space-600));
+  .cf-policy-document__clause {
+    counter-increment: cf-policy-clause;
+    padding-inline-start: var(--cf-space-600);
+    text-indent: calc(-1 * var(--cf-space-600));
     break-inside: avoid;
   }
 
-  .bx-policy-document__clause::before {
-    content: counter(bx-policy-section) "." counter(bx-policy-clause) "\9";
+  .cf-policy-document__clause::before {
+    content: counter(cf-policy-section) "." counter(cf-policy-clause) "\9";
     white-space: pre;
-    tab-size: var(--bx-space-600);
-    color: var(--bx-color-text-brand);
-    font-weight: var(--bx-font-weight-semibold);
+    tab-size: var(--cf-space-600);
+    color: var(--cf-color-text-brand);
+    font-weight: var(--cf-font-weight-semibold);
     font-variant-numeric: tabular-nums;
   }
 
-  .bx-policy-document__subclauses {
-    counter-reset: bx-policy-subclause;
+  .cf-policy-document__subclauses {
+    counter-reset: cf-policy-subclause;
     display: flex;
     flex-direction: column;
-    gap: var(--bx-space-100);
-    margin: var(--bx-space-100) 0 0;
+    gap: var(--cf-space-100);
+    margin: var(--cf-space-100) 0 0;
     padding: 0;
     list-style: none;
   }
 
-  .bx-policy-document__subclause {
-    counter-increment: bx-policy-subclause;
-    padding-inline-start: var(--bx-space-600);
-    text-indent: calc(-1 * var(--bx-space-600));
+  .cf-policy-document__subclause {
+    counter-increment: cf-policy-subclause;
+    padding-inline-start: var(--cf-space-600);
+    text-indent: calc(-1 * var(--cf-space-600));
   }
 
-  .bx-policy-document__subclause::before {
-    content: counter(bx-policy-section) "." counter(bx-policy-clause) "." counter(bx-policy-subclause) "\9";
+  .cf-policy-document__subclause::before {
+    content: counter(cf-policy-section) "." counter(cf-policy-clause) "." counter(cf-policy-subclause) "\9";
     white-space: pre;
-    tab-size: var(--bx-space-600);
-    color: var(--bx-color-text-brand);
-    font-weight: var(--bx-font-weight-semibold);
+    tab-size: var(--cf-space-600);
+    color: var(--cf-color-text-brand);
+    font-weight: var(--cf-font-weight-semibold);
     font-variant-numeric: tabular-nums;
   }
 
-  .bx-policy-document__term {
-    font-weight: var(--bx-font-weight-semibold);
+  .cf-policy-document__term {
+    font-weight: var(--cf-font-weight-semibold);
   }
 }

@@ -7,8 +7,8 @@ import { samples } from './address-block.samples.ts';
 const sheet = fs.readFileSync(path.join(import.meta.dirname, 'address-block.css'), 'utf8');
 
 describe('address-block', () => {
-  it('styles the class bx-address-block', () => {
-    expect(sheet).toMatch(/\.bx-address-block(?![a-z0-9-])/);
+  it('styles the class cf-address-block', () => {
+    expect(sheet).toMatch(/\.cf-address-block(?![a-z0-9-])/);
   });
 });
 

@@ -9,8 +9,8 @@ import { checkContract } from '../../../../spec-support/contract.ts';
 import { checkReading } from '../../../../spec-support/chart-reading.ts';
 
 describe('treemap', () => {
-  it('renders bx-treemap with its defaults', async () => {
-    const host = await mount('<bx-treemap></bx-treemap>');
+  it('renders cf-treemap with its defaults', async () => {
+    const host = await mount('<cf-treemap></cf-treemap>');
     expect(host.classList.contains('hydrated')).toBe(true);
   });
 
@@ -18,21 +18,21 @@ describe('treemap', () => {
 });
 
 // A label inside a fill is small text. The palette has a label color for each series color, which reaches 4.5:1 on it.
-describe('the labels inside the fills of bx-treemap', () => {
+describe('the labels inside the fills of cf-treemap', () => {
   it('name the series of their fill', async () => {
-    const root = await drawChart('bx-treemap', samples[0]?.settings ?? {});
-    const labels = labelsOffTheirFill(root, 'bx-treemap__label');
+    const root = await drawChart('cf-treemap', samples[0]?.settings ?? {});
+    const labels = labelsOffTheirFill(root, 'cf-treemap__label');
     expect(labels.inFills).toBeGreaterThan(0);
     expect(labels.off).toEqual([]);
   });
 
   it('take the label color of their series', () => {
-    expect(seriesWithoutLabelColor(path.join(import.meta.dirname, 'treemap.css'), 'bx-treemap__label')).toEqual([]);
+    expect(seriesWithoutLabelColor(path.join(import.meta.dirname, 'treemap.css'), 'cf-treemap__label')).toEqual([]);
   });
 });
 
 checkContract(import.meta.dirname, samples, {
   parts: ['tooltip'],
-  classes: ['bx-treemap__label--other', 'bx-treemap__label--s8', 'bx-treemap__tile--active',
+  classes: ['cf-treemap__label--other', 'cf-treemap__label--s8', 'cf-treemap__tile--active',
   ],
 });

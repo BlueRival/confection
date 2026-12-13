@@ -1,69 +1,69 @@
 /* Implements components/empty-state/spec.md, spec version 0.1.0. */
-@layer bx.elements {
-  .bx-empty-state {
+@layer cf.elements {
+  .cf-empty-state {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: var(--bx-space-150);
+    gap: var(--cf-space-150);
     margin-inline: auto;
     max-inline-size: 44ch;
-    padding: var(--bx-space-600) var(--bx-space-300);
+    padding: var(--cf-space-600) var(--cf-space-300);
     text-align: center;
   }
 
-  .bx-empty-state--bordered {
+  .cf-empty-state--bordered {
     align-self: stretch;
     max-inline-size: none;
     margin-inline: 0;
-    border: var(--bx-border-width-thin) dashed var(--bx-color-border-default);
-    border-radius: var(--bx-radius-container);
-    background: var(--bx-color-background-surface-subtle);
+    border: var(--cf-border-width-thin) dashed var(--cf-color-border-default);
+    border-radius: var(--cf-radius-container);
+    background: var(--cf-color-background-surface-subtle);
   }
 
-  .bx-empty-state__art {
+  .cf-empty-state__art {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    inline-size: var(--bx-space-1000);
-    block-size: var(--bx-space-1000);
-    margin-block-end: var(--bx-space-100);
-    border-radius: var(--bx-radius-pill);
-    background: var(--bx-color-background-brand-subtle);
-    color: var(--bx-color-text-brand);
+    inline-size: var(--cf-space-1000);
+    block-size: var(--cf-space-1000);
+    margin-block-end: var(--cf-space-100);
+    border-radius: var(--cf-radius-pill);
+    background: var(--cf-color-background-brand-subtle);
+    color: var(--cf-color-text-brand);
   }
 
-  .bx-empty-state--bordered .bx-empty-state__art {
-    background: var(--bx-color-background-surface);
-    box-shadow: var(--bx-elevation-1);
+  .cf-empty-state--bordered .cf-empty-state__art {
+    background: var(--cf-color-background-surface);
+    box-shadow: var(--cf-elevation-1);
   }
 
-  .bx-empty-state__icon {
-    inline-size: var(--bx-space-500);
-    block-size: var(--bx-space-500);
+  .cf-empty-state__icon {
+    inline-size: var(--cf-space-500);
+    block-size: var(--cf-space-500);
   }
 
-  .bx-empty-state__title {
-    color: var(--bx-color-text-primary);
-    font-family: var(--bx-type-title-lg-font-family);
-    font-weight: var(--bx-type-title-lg-font-weight);
-    font-size: var(--bx-type-title-lg-font-size);
-    line-height: var(--bx-type-title-lg-line-height);
+  .cf-empty-state__title {
+    color: var(--cf-color-text-primary);
+    font-family: var(--cf-type-title-lg-font-family);
+    font-weight: var(--cf-type-title-lg-font-weight);
+    font-size: var(--cf-type-title-lg-font-size);
+    line-height: var(--cf-type-title-lg-line-height);
   }
 
-  .bx-empty-state__text {
+  .cf-empty-state__text {
     max-inline-size: 44ch;
-    color: var(--bx-color-text-secondary);
-    font-family: var(--bx-type-body-md-font-family);
-    font-size: var(--bx-type-body-md-font-size);
-    line-height: var(--bx-type-body-md-line-height);
+    color: var(--cf-color-text-secondary);
+    font-family: var(--cf-type-body-md-font-family);
+    font-size: var(--cf-type-body-md-font-size);
+    line-height: var(--cf-type-body-md-line-height);
   }
 
-  .bx-empty-state__actions {
+  .cf-empty-state__actions {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: center;
-    gap: var(--bx-space-150);
-    margin-block-start: var(--bx-space-150);
+    gap: var(--cf-space-150);
+    margin-block-start: var(--cf-space-150);
   }
 }

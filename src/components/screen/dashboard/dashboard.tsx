@@ -5,11 +5,11 @@ import { SlotWatcher } from '../../../shared/slots';
 
 /**
  * A dashboard shows the state of a service in one screen: a page header with its controls, a strip of key figures, and
- * a grid of cards. The title and the eyebrow are attributes. The cards are `bx-dashboard-card` tags between the tags.
+ * a grid of cards. The title and the eyebrow are attributes. The cards are `cf-dashboard-card` tags between the tags.
  * The controls (such as a period filter) are the content of the `controls` slot, and the key figures are the content of
- * the `kpi` slot, normally a `bx-kpi-strip`.
+ * the `kpi` slot, normally a `cf-kpi-strip`.
  *
- * @slot - The cards, as `bx-dashboard-card` tags.
+ * @slot - The cards, as `cf-dashboard-card` tags.
  * @slot controls - The controls of the page: a period filter and an export button.
  * @slot kpi - The strip of key figures above the cards.
  * @part base - The dashboard.
@@ -19,11 +19,11 @@ import { SlotWatcher } from '../../../shared/slots';
  * @part grid - The grid of cards.
  */
 @Component({
-  tag: 'bx-dashboard',
+  tag: 'cf-dashboard',
   styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'dashboard.css', 'dashboard.host.css'],
   shadow: true,
 })
-export class BxDashboard {
+export class CfDashboard {
   @Element() host!: HTMLElement;
 
   /** A short line above the heading that names the category. */
@@ -45,12 +45,12 @@ export class BxDashboard {
 
   render(): VNode {
     return (
-      <div part="base" class="bx-dashboard">
-        <bx-page-header part="header" eyebrow={this.eyebrow || undefined} heading={this.heading} heading-level={this.headingLevel}>
-          {this.slots.has('controls') ? <div slot="actions" part="controls" class="bx-dashboard__controls"><slot name="controls"></slot></div> : null}
-        </bx-page-header>
+      <div part="base" class="cf-dashboard">
+        <cf-page-header part="header" eyebrow={this.eyebrow || undefined} heading={this.heading} heading-level={this.headingLevel}>
+          {this.slots.has('controls') ? <div slot="actions" part="controls" class="cf-dashboard__controls"><slot name="controls"></slot></div> : null}
+        </cf-page-header>
         {this.slots.has('kpi') ? <div part="kpi"><slot name="kpi"></slot></div> : null}
-        <div part="grid" class="bx-dashboard__grid"><slot></slot></div>
+        <div part="grid" class="cf-dashboard__grid"><slot></slot></div>
       </div>
     );
   }

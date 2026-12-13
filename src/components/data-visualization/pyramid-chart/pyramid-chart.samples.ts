@@ -3,7 +3,7 @@ import type { Sample } from '../../../../spec-support/sample.ts';
 export const samples: readonly Sample[] = [
   {
     name: 'Staff by level',
-    tag: 'bx-pyramid-chart',
+    tag: 'cf-pyramid-chart',
     settings: {
       label: 'Staff by level', valueLabel: 'People',
       data: [{ label: 'Directors', value: 12 }, { label: 'Managers', value: 48 }, { label: 'Team leads', value: 130 }, { label: 'Staff', value: 610 }],
@@ -13,7 +13,7 @@ export const samples: readonly Sample[] = [
   },
   {
     name: 'Customers by plan, six levels, one with no data, large',
-    tag: 'bx-pyramid-chart',
+    tag: 'cf-pyramid-chart',
     settings: {
       label: 'Customers by plan', size: 'lg', color: 4, categoryLabel: 'Plan', valueLabel: 'Customers',
       data: [
@@ -26,7 +26,7 @@ export const samples: readonly Sample[] = [
   },
   {
     name: 'Support requests by level, small',
-    tag: 'bx-pyramid-chart',
+    tag: 'cf-pyramid-chart',
     settings: {
       label: 'Support requests by level', size: 'sm', color: 2, valueLabel: 'Requests',
       data: [{ label: 'Engineering', value: 40 }, { label: 'Specialist', value: 160 }, { label: 'First contact', value: 600 }],

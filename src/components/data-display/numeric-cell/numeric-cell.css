@@ -1,14 +1,14 @@
 /* Implements components/numeric-cell/spec.md, spec version 0.1.0. */
 /** A numeric cell aligns a number at the end of a table cell with digits of equal width. */
-@layer bx.elements {
-  .bx-numeric-cell {
+@layer cf.elements {
+  .cf-numeric-cell {
     text-align: end;
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
   }
 
-  .bx-numeric-cell--total {
-    color: var(--bx-color-text-primary);
-    font-weight: var(--bx-font-weight-bold);
+  .cf-numeric-cell--total {
+    color: var(--cf-color-text-primary);
+    font-weight: var(--cf-font-weight-bold);
   }
 }

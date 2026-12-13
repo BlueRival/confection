@@ -12,10 +12,10 @@ const DEFAULTS = {
 
 /**
  * A KPI strip shows 2 to 4 stat blocks in one bordered strip, with the period they share. The stat blocks are
- * `bx-stat-block` tags between the tags, or the `items` property: [{ label, value, direction, sentiment, delta,
+ * `cf-stat-block` tags between the tags, or the `items` property: [{ label, value, direction, sentiment, delta,
  * context, href }]. An entry with an `href` has its label as a link that covers the whole item, as in a drill-down.
  *
- * @slot - The stat blocks, as `bx-stat-block` tags.
+ * @slot - The stat blocks, as `cf-stat-block` tags.
  * @part base - The strip. It is a container, so its columns follow its own width.
  * @part period - The period that all items share.
  * @part items - The list that holds the items.
@@ -29,11 +29,11 @@ const DEFAULTS = {
  * @part value - The number of an item and its unit.
  */
 @Component({
-  tag: 'bx-kpi-strip',
+  tag: 'cf-kpi-strip',
   styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'kpi-strip.css', '../stat-block/stat-block.css', '../drill-down/drill-down.css', 'kpi-strip.host.css'],
   shadow: true,
 })
-export class BxKpiStrip {
+export class CfKpiStrip {
   @Element() host!: HTMLElement;
 
   /** The period that all items share. It is also the name of the strip for assistive technology. */
@@ -42,7 +42,7 @@ export class BxKpiStrip {
   @Prop({ mutable: true }) items: StatBlockData[] = [];
 
   componentWillRender(): void {
-    applyDefaults<BxKpiStrip>(this, DEFAULTS);
+    applyDefaults<CfKpiStrip>(this, DEFAULTS);
   }
 
   // A stat block between the tags is a list item for assistive technology.
@@ -52,11 +52,11 @@ export class BxKpiStrip {
 
   render(): VNode {
     return (
-      <section part="base" class="bx-kpi-strip" aria-label={this.period || 'Key figures'}>
-        {this.period ? <p part="period" class="bx-kpi-strip__period">{this.period}</p> : null}
-        <ul part="items" class="bx-kpi-strip__items" role="list">
+      <section part="base" class="cf-kpi-strip" aria-label={this.period || 'Key figures'}>
+        {this.period ? <p part="period" class="cf-kpi-strip__period">{this.period}</p> : null}
+        <ul part="items" class="cf-kpi-strip__items" role="list">
           {this.items.map((item) => (
-            <li part="item" class={{ 'bx-kpi-strip__item': true, 'bx-drill-down__item': Boolean(item.href) }}>{statBlockTemplate(item, false)}</li>
+            <li part="item" class={{ 'cf-kpi-strip__item': true, 'cf-drill-down__item': Boolean(item.href) }}>{statBlockTemplate(item, false)}</li>
           ))}
           <slot onSlotchange={this.markItems}></slot>
         </ul>

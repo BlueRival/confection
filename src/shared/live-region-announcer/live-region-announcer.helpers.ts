@@ -1,7 +1,7 @@
 // Announces a message from any code, without a reference to the announcer. The first call places the announcer on the page.
 import type { Politeness } from './live-region-announcer.types';
 
-const TAG = 'bx-live-region-announcer';
+const TAG = 'cf-live-region-announcer';
 
 interface Announcer extends HTMLElement {
   announce(message: string, politeness?: string): Promise<void>;
@@ -14,7 +14,7 @@ const isAnnouncer = (element: Element | null): element is Announcer => element !
 function announcerOfPage(): Element {
   const found = document.querySelector(TAG);
   if (found) return found;
-  const created = document.createElement('bx-live-region-announcer');
+  const created = document.createElement('cf-live-region-announcer');
   document.body.append(created);
   return created;
 }

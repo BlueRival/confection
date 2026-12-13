@@ -4,5 +4,5 @@
 
 :host([sticky]) {
   position: sticky;
-  inset-block-start: var(--bx-space-400);
+  inset-block-start: var(--cf-space-400);
 }

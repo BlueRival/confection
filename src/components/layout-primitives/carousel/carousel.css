@@ -1,76 +1,76 @@
 /* One row of items of equal width that scrolls sideways, with the buttons above it. */
-@layer bx.elements {
-  .bx-carousel {
+@layer cf.elements {
+  .cf-carousel {
     --_item: 17.5rem;
     /* Room for the focus ring and the shadow of an item, which the scrolling row would cut off. */
-    --_ring: var(--bx-space-100);
+    --_ring: var(--cf-space-100);
     display: flex;
     flex-direction: column;
-    gap: var(--bx-space-100);
+    gap: var(--cf-space-100);
     min-inline-size: 0;
   }
 
-  .bx-carousel--sm {
+  .cf-carousel--sm {
     --_item: 12.5rem;
   }
 
-  .bx-carousel--lg {
+  .cf-carousel--lg {
     --_item: 24rem;
   }
 
-  .bx-carousel--full {
+  .cf-carousel--full {
     --_item: 100%;
   }
 
-  .bx-carousel__bar {
+  .cf-carousel__bar {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: flex-end;
-    gap: var(--bx-space-100) var(--bx-space-200);
-    min-block-size: var(--bx-size-control-md);
+    gap: var(--cf-space-100) var(--cf-space-200);
+    min-block-size: var(--cf-size-control-md);
   }
 
-  .bx-carousel__heading {
+  .cf-carousel__heading {
     flex: 1 1 auto;
     margin: 0;
-    color: var(--bx-color-text-primary);
-    font-family: var(--bx-type-title-md-font-family);
-    font-weight: var(--bx-type-title-md-font-weight);
-    font-size: var(--bx-type-title-md-font-size);
-    line-height: var(--bx-type-title-md-line-height);
-    letter-spacing: var(--bx-type-title-md-letter-spacing);
+    color: var(--cf-color-text-primary);
+    font-family: var(--cf-type-title-md-font-family);
+    font-weight: var(--cf-type-title-md-font-weight);
+    font-size: var(--cf-type-title-md-font-size);
+    line-height: var(--cf-type-title-md-line-height);
+    letter-spacing: var(--cf-type-title-md-letter-spacing);
     overflow-wrap: anywhere;
   }
 
-  .bx-carousel__controls {
+  .cf-carousel__controls {
     display: flex;
     align-items: center;
-    gap: var(--bx-space-100);
+    gap: var(--cf-space-100);
   }
 
-  .bx-carousel__position {
+  .cf-carousel__position {
     margin: 0;
-    margin-inline-end: var(--bx-space-050);
-    color: var(--bx-color-text-secondary);
-    font-family: var(--bx-type-body-sm-font-family);
-    font-size: var(--bx-type-body-sm-font-size);
-    line-height: var(--bx-type-body-sm-line-height);
+    margin-inline-end: var(--cf-space-050);
+    color: var(--cf-color-text-secondary);
+    font-family: var(--cf-type-body-sm-font-family);
+    font-size: var(--cf-type-body-sm-font-size);
+    line-height: var(--cf-type-body-sm-line-height);
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
   }
 
-  .bx-carousel__arrow:dir(rtl) {
+  .cf-carousel__arrow:dir(rtl) {
     scale: -1 1;
   }
 
   /* Position relative keeps hidden text inside an item from widening the page. */
-  .bx-carousel__row {
+  .cf-carousel__row {
     position: relative;
     display: grid;
     grid-auto-flow: column;
     grid-auto-columns: min(100%, var(--_item));
-    gap: var(--bx-space-200);
+    gap: var(--cf-space-200);
     margin: calc(-1 * var(--_ring));
     padding: var(--_ring);
     overflow: auto hidden;
@@ -81,17 +81,17 @@
     list-style: none;
   }
 
-  .bx-carousel__row::-webkit-scrollbar {
+  .cf-carousel__row::-webkit-scrollbar {
     display: none;
   }
 
-  .bx-carousel__row:focus-visible {
-    border-radius: var(--bx-radius-container);
-    outline: var(--bx-focus-ring-width) solid var(--bx-focus-ring-color);
-    outline-offset: calc(-1 * var(--bx-focus-ring-width));
+  .cf-carousel__row:focus-visible {
+    border-radius: var(--cf-radius-container);
+    outline: var(--cf-focus-ring-width) solid var(--cf-focus-ring-color);
+    outline-offset: calc(-1 * var(--cf-focus-ring-width));
   }
 
-  .bx-carousel__item {
+  .cf-carousel__item {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     min-inline-size: 0;
@@ -99,24 +99,24 @@
   }
 
   @media (prefers-reduced-motion: no-preference) {
-    .bx-carousel__row {
+    .cf-carousel__row {
       scroll-behavior: smooth;
     }
   }
 
   /* Paper does not scroll, so every item is printed. */
   @media print {
-    .bx-carousel__controls {
+    .cf-carousel__controls {
       display: none;
     }
 
-    .bx-carousel__row {
+    .cf-carousel__row {
       grid-auto-flow: row;
       grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--_item)), 1fr));
       overflow: visible;
     }
 
-    .bx-carousel__item {
+    .cf-carousel__item {
       break-inside: avoid;
     }
   }

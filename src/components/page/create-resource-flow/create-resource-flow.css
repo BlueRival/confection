@@ -1,67 +1,67 @@
 /* Implements layouts/create-resource-flow/spec.md, spec version 0.2.0. */
-@layer bx.elements {
+@layer cf.elements {
   /* The flow is a container, so the form actions follow the width of the main region. It stacks the page header, the
      count line, and the list, and holds the page form in place of the list. */
-  .bx-create-resource-flow {
+  .cf-create-resource-flow {
     container-type: inline-size;
     display: flex;
     flex-direction: column;
-    gap: var(--bx-space-400);
+    gap: var(--cf-space-400);
   }
 
-  .bx-create-resource-flow__list {
+  .cf-create-resource-flow__list {
     min-width: 0;
   }
 
   /* A full page form keeps one column and a readable measure. */
-  .bx-create-resource-flow__form {
+  .cf-create-resource-flow__form {
     display: flex;
     flex-direction: column;
-    gap: var(--bx-space-200);
+    gap: var(--cf-space-200);
     max-inline-size: 60ch;
   }
 
   /* The fields are the content of the fields slot. The slot is the flex container, so the fields keep their gap in the
      modal body and in the page form. */
-  .bx-create-resource-flow__fields {
+  .cf-create-resource-flow__fields {
     display: flex;
     flex-direction: column;
-    gap: var(--bx-space-250);
+    gap: var(--cf-space-250);
   }
 
   /* In the modal body the error summary and the failure banner sit above the fields. */
-  .bx-create-resource-flow__errors::slotted(*) {
-    margin-block-end: var(--bx-space-200);
+  .cf-create-resource-flow__errors::slotted(*) {
+    margin-block-end: var(--cf-space-200);
   }
 
-  .bx-create-resource-flow__actions {
+  .cf-create-resource-flow__actions {
     display: flex;
     flex-direction: column-reverse;
-    gap: var(--bx-space-150);
-    margin-block-start: var(--bx-space-300);
+    gap: var(--cf-space-150);
+    margin-block-start: var(--cf-space-300);
   }
 
   @container (min-width: 480px) {
-    .bx-create-resource-flow__actions {
+    .cf-create-resource-flow__actions {
       flex-direction: row;
       justify-content: flex-start;
     }
   }
 
   /* The new row: the page puts this class on the row it just created, inside the data table's shadow root, next to this sheet. */
-  .bx-create-resource-flow__row--new {
-    --_row-base: var(--bx-color-state-selected);
+  .cf-create-resource-flow__row--new {
+    --_row-base: var(--cf-color-state-selected);
   }
 
-  .bx-create-resource-flow__row--new > :first-child {
-    box-shadow: inset var(--bx-border-width-heavy) 0 0 0 var(--bx-color-state-selected-border);
+  .cf-create-resource-flow__row--new > :first-child {
+    box-shadow: inset var(--cf-border-width-heavy) 0 0 0 var(--cf-color-state-selected-border);
   }
 
-  .bx-create-resource-flow__row--new > :first-child:dir(rtl) {
-    box-shadow: inset calc(-1 * var(--bx-border-width-heavy)) 0 0 0 var(--bx-color-state-selected-border);
+  .cf-create-resource-flow__row--new > :first-child:dir(rtl) {
+    box-shadow: inset calc(-1 * var(--cf-border-width-heavy)) 0 0 0 var(--cf-color-state-selected-border);
   }
 
-  .bx-create-resource-flow__new-badge {
-    margin-inline-start: var(--bx-space-100);
+  .cf-create-resource-flow__new-badge {
+    margin-inline-start: var(--cf-space-100);
   }
 }

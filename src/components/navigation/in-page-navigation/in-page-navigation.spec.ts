@@ -33,7 +33,7 @@ async function page(settings: Record<string, unknown> = {}): Promise<{ host: Nav
   vi.stubGlobal('Document', document.constructor);
   MockObserver.made = [];
   const headings = ITEMS.map((item) => Object.assign(document.createElement('h2'), { id: item.id }));
-  const host = await mountElement<NavHost>('bx-in-page-navigation', { items: ITEMS, ...settings });
+  const host = await mountElement<NavHost>('cf-in-page-navigation', { items: ITEMS, ...settings });
   document.body.append(...headings);
   host.items = [...ITEMS];
   await send(host, new Event('x'));
@@ -43,16 +43,16 @@ async function page(settings: Record<string, unknown> = {}): Promise<{ host: Nav
 afterEach(() => { vi.restoreAllMocks(); vi.unstubAllGlobals(); history.replaceState(null, '', '#'); });
 
 describe('in-page-navigation', () => {
-  it('renders bx-in-page-navigation with its defaults', async () => {
-    const host = await mount('<bx-in-page-navigation></bx-in-page-navigation>');
+  it('renders cf-in-page-navigation with its defaults', async () => {
+    const host = await mount('<cf-in-page-navigation></cf-in-page-navigation>');
     expect(host.classList.contains('hydrated')).toBe(true);
   });
 
   it('lists the items as links, nests level 3, and names the navigation by its label or heading', async () => {
-    const host = await mountElement<NavHost>('bx-in-page-navigation', { items: ITEMS, current: 'two' });
+    const host = await mountElement<NavHost>('cf-in-page-navigation', { items: ITEMS, current: 'two' });
     expect(textsOf(host, 'a')).toEqual(['One', 'Two', 'Three']);
     expect(allInside(host, 'a').map((link) => link.getAttribute('href'))).toEqual(['#one', '#two', '#three']);
-    expect(allInside(host, 'li').map((item) => item.classList.contains('bx-in-page-navigation__item--nested'))).toEqual([false, true, false]);
+    expect(allInside(host, 'li').map((item) => item.classList.contains('cf-in-page-navigation__item--nested'))).toEqual([false, true, false]);
     expect(allInside(host, 'a').map((link) => link.getAttribute('aria-current'))).toEqual([null, 'location', null]);
     expect([textsOf(host, 'p')[0], inside(host, 'nav').getAttribute('aria-label')]).toEqual(['On this page', 'On this page']);
     host.setAttribute('label', 'Guide');
@@ -62,14 +62,14 @@ describe('in-page-navigation', () => {
   });
 
   it('shows no links when there are no items', async () => {
-    const host = await mountElement<NavHost>('bx-in-page-navigation');
+    const host = await mountElement<NavHost>('cf-in-page-navigation');
     expect(allInside(host, 'a')).toHaveLength(0);
   });
 
   it('goes to the section of a clicked link, puts the focus on it, sets the address, and tells the page once', async () => {
     const { host, headings } = await page();
     const scrolled = vi.spyOn(headings[2]!, 'scrollIntoView').mockImplementation(() => {});
-    const changes = heard(host, 'bx-section-change');
+    const changes = heard(host, 'cf-section-change');
     const link = allInside(host, 'a')[2]!;
     const first = await click(link);
     expect(first.defaultPrevented).toBe(true);
@@ -81,15 +81,15 @@ describe('in-page-navigation', () => {
   });
 
   it('leaves a link alone when the page has no such section', async () => {
-    const host = await mountElement<NavHost>('bx-in-page-navigation', { items: [{ id: 'nowhere', label: 'Nowhere' }] });
-    const changes = heard(host, 'bx-section-change');
+    const host = await mountElement<NavHost>('cf-in-page-navigation', { items: [{ id: 'nowhere', label: 'Nowhere' }] });
+    const changes = heard(host, 'cf-section-change');
     const clicked = await click(inside(host, 'a'));
     expect([clicked.defaultPrevented, host.current, changes.length]).toEqual([false, '', 0]);
   });
 
   it('marks the first listed section that is in view, and tells the page once for each change', async () => {
     const { host } = await page();
-    const changes = heard(host, 'bx-section-change');
+    const changes = heard(host, 'cf-section-change');
     latest().see(['three', 'two']);
     await send(host, new Event('x'));
     expect(host.current).toBe('two');
@@ -133,5 +133,5 @@ describe('in-page-navigation', () => {
 
 checkContract(import.meta.dirname, samples, {
   settings: ['sticky'],
-  classes: ['bx-in-page-navigation--sticky', 'bx-in-page-navigation__aside', 'bx-in-page-navigation__content', 'bx-in-page-navigation__layout'],
+  classes: ['cf-in-page-navigation--sticky', 'cf-in-page-navigation__aside', 'cf-in-page-navigation__content', 'cf-in-page-navigation__layout'],
 });

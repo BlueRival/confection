@@ -5,16 +5,16 @@ import { SlotWatcher } from '../../../shared/slots';
 /**
  * The app shell is the frame of an application screen: the skip link, a banner, the app header, the side
  * navigation, the main region, a supporting pane, and the footer. Each region is a named slot that holds one tag
- * (`bx-app-header`, `bx-side-navigation`, `bx-app-footer`, and for the banner the tag of a banner). The content between the tags is the
- * main region, normally a `bx-page-header` and then the content of the screen. A region with nothing in it is not drawn.
+ * (`cf-app-header`, `cf-side-navigation`, `cf-app-footer`, and for the banner the tag of a banner). The content between the tags is the
+ * main region, normally a `cf-page-header` and then the content of the screen. A region with nothing in it is not drawn.
  * The shell draws the skip link and sends focus to the main region when it is used.
  *
- * @slot - The main region: a `bx-page-header` and the content of the screen. Each child is spaced as one block.
+ * @slot - The main region: a `cf-page-header` and the content of the screen. Each child is spaced as one block.
  * @slot banner - A banner along the top edge. It scrolls away with the page.
- * @slot header - The app header, a `bx-app-header`. It sticks to the top from the default range.
- * @slot nav - The side navigation, a `bx-side-navigation`. Leave it empty for a screen without navigation.
+ * @slot header - The app header, a `cf-app-header`. It sticks to the top from the default range.
+ * @slot nav - The side navigation, a `cf-side-navigation`. Leave it empty for a screen without navigation.
  * @slot pane - A supporting pane after the main region, such as help or related links.
- * @slot footer - The app footer, a `bx-app-footer`.
+ * @slot footer - The app footer, a `cf-app-footer`.
  * @part base - The frame.
  * @part skip-link - The link that moves focus to the main region.
  * @part banner - The region of the banner.
@@ -27,14 +27,14 @@ import { SlotWatcher } from '../../../shared/slots';
  * @part footer - The region of the footer.
  */
 @Component({
-  tag: 'bx-app-shell',
+  tag: 'cf-app-shell',
   styleUrls: [
     '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'app-shell.css',
     '../../actions/skip-link/skip-link.css', 'app-shell.host.css',
   ],
   shadow: true,
 })
-export class BxAppShell {
+export class CfAppShell {
   @Element() host!: HTMLElement;
 
   /** How much space a row takes. */
@@ -76,22 +76,22 @@ export class BxAppShell {
 
   render() {
     const hasNav = this.slots.has('nav');
-    const classes = { 'bx-app-shell': true, 'bx-app-shell--no-nav': !hasNav };
+    const classes = { 'cf-app-shell': true, 'cf-app-shell--no-nav': !hasNav };
     return (
       <div part="base" class={classes}>
-        <a part="skip-link" class="bx-skip-link" href="#main-content" onClick={this.skip}>{this.skipLabel}</a>
-        {this.slots.has('banner') ? <div part="banner" class="bx-app-shell__banner"><slot name="banner"></slot></div> : null}
-        <div part="header" class="bx-app-shell__header"><slot name="header"></slot></div>
-        <div part="body" class="bx-app-shell__body">
-          {hasNav ? <div part="nav" class="bx-app-shell__nav"><slot name="nav"></slot></div> : null}
-          <div part="work" class="bx-app-shell__work">
-            <main part="main" class="bx-app-shell__main" id="main-content" tabindex={-1}>
-              <div class="bx-app-shell__content"><slot></slot></div>
+        <a part="skip-link" class="cf-skip-link" href="#main-content" onClick={this.skip}>{this.skipLabel}</a>
+        {this.slots.has('banner') ? <div part="banner" class="cf-app-shell__banner"><slot name="banner"></slot></div> : null}
+        <div part="header" class="cf-app-shell__header"><slot name="header"></slot></div>
+        <div part="body" class="cf-app-shell__body">
+          {hasNav ? <div part="nav" class="cf-app-shell__nav"><slot name="nav"></slot></div> : null}
+          <div part="work" class="cf-app-shell__work">
+            <main part="main" class="cf-app-shell__main" id="main-content" tabindex={-1}>
+              <div class="cf-app-shell__content"><slot></slot></div>
             </main>
-            {this.slots.has('pane') ? <aside part="pane" class="bx-app-shell__pane" aria-label={this.paneLabel}><slot name="pane"></slot></aside> : null}
+            {this.slots.has('pane') ? <aside part="pane" class="cf-app-shell__pane" aria-label={this.paneLabel}><slot name="pane"></slot></aside> : null}
           </div>
         </div>
-        <div part="footer" class="bx-app-shell__footer"><slot name="footer"></slot></div>
+        <div part="footer" class="cf-app-shell__footer"><slot name="footer"></slot></div>
       </div>
     );
   }

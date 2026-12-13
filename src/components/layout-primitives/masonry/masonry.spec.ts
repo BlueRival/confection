@@ -37,8 +37,8 @@ describe('a masonry on the page', () => {
   // placed items are in as well.
   const columns = (count: number): void => {
     vi.spyOn(window, 'getComputedStyle').mockImplementation((grid) => {
-      const used = [...grid.querySelectorAll<HTMLElement>('.bx-masonry__item')].map((item) => Number(item.style.getPropertyValue('--_column')));
-      const all = grid.classList.contains('bx-masonry--placed') ? Math.max(count, ...used) : count;
+      const used = [...grid.querySelectorAll<HTMLElement>('.cf-masonry__item')].map((item) => Number(item.style.getPropertyValue('--_column')));
+      const all = grid.classList.contains('cf-masonry--placed') ? Math.max(count, ...used) : count;
       return { gridTemplateColumns: Array(all).fill('280px').join(' '), rowGap: '24px' } as unknown as CSSStyleDeclaration;
     });
   };
@@ -47,9 +47,9 @@ describe('a masonry on the page', () => {
   async function laidOut(count: number): Promise<{ host: HTMLElement; resized: () => Promise<void>; places: ReturnType<typeof placeBoxes>['places'] }> {
     const resized = mockResizes();
     columns(count);
-    const layout = placeBoxes({ '.bx-masonry': [0, 0, 600, 500], '.bx-masonry__item:first-child': [0, 0, 280, 200], '.bx-masonry__item': [0, 0, 280, 100] });
+    const layout = placeBoxes({ '.cf-masonry': [0, 0, 600, 500], '.cf-masonry__item:first-child': [0, 0, 280, 200], '.cf-masonry__item': [0, 0, 280, 100] });
     restore = layout.restore;
-    return { host: await mountElement('bx-masonry', {}, '<p>One</p><p>Two</p><p>Three</p>'), resized, places: layout.places };
+    return { host: await mountElement('cf-masonry', {}, '<p>One</p><p>Two</p><p>Three</p>'), resized, places: layout.places };
   }
 
   it('draws the items in the order of the page, each in a column', async () => {
@@ -63,7 +63,7 @@ describe('a masonry on the page', () => {
     columns(1);
     await resized();
     expect(placesOf(host)).toEqual(['1 at 0px', '1 at 224px', '1 at 348px']);
-    places['.bx-masonry__item:first-child'] = [0, 0, 280, 300];
+    places['.cf-masonry__item:first-child'] = [0, 0, 280, 300];
     await resized();
     expect(placesOf(host)).toEqual(['1 at 0px', '1 at 324px', '1 at 448px']);
   });
@@ -81,9 +81,9 @@ describe('a masonry on the page', () => {
   });
 
   it('stays a plain grid while it is hidden', async () => {
-    const host = await mountElement('bx-masonry', {}, '<p>One</p>');
-    expect(inside(host, '[part=grid]').className).toBe('bx-masonry');
+    const host = await mountElement('cf-masonry', {}, '<p>One</p>');
+    expect(inside(host, '[part=grid]').className).toBe('cf-masonry');
   });
 });
 
-checkContract(import.meta.dirname, samples, { classes: ['bx-masonry--placed'], slots: [''] });
+checkContract(import.meta.dirname, samples, { classes: ['cf-masonry--placed'], slots: [''] });

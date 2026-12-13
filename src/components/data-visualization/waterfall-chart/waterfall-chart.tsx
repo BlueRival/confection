@@ -3,7 +3,7 @@
 import { Component, Element, Fragment, Prop, h, Event } from '@stencil/core';
 import type { EventEmitter } from '@stencil/core';
 import type { VNode } from '@stencil/core';
-import { BxChart } from '../../../shared/chart';
+import { CfChart } from '../../../shared/chart';
 import { niceTicks, linearScale, tickFormat, formatValue, barPath } from '../../../shared/chart.helpers';
 import type { ChartPoint, ChartReading } from '../../../shared/chart.helpers';
 import { categoryAxis, categoryText, tickColumn, keepInside, keepValuesClear } from '../../../shared/chart-parts/chart-parts';
@@ -16,7 +16,7 @@ import type { WaterfallPlace, WaterfallPlot, WaterfallStep } from './waterfall-c
  * [{ label, value, total }]. An item with `total: true` is a total drawn from zero (its `value` is the level, and when
  * it is left out the running total is used). Every other item is a change that is added to the running total.
  *
- * @fires bx-point-focus - When a bar becomes the active reading, by pointer or keyboard. detail: { index, label, value, total }.
+ * @fires cf-point-focus - When a bar becomes the active reading, by pointer or keyboard. detail: { index, label, value, total }.
  * @part figure - The figure that holds the legend, the plot, the summary, and the data table.
  * @part legend - The key to total, increase, and decrease.
  * @part plot - The focusable plot area.
@@ -24,7 +24,7 @@ import type { WaterfallPlace, WaterfallPlot, WaterfallStep } from './waterfall-c
  * @part table - The data table disclosure.
  */
 @Component({
-  tag: 'bx-waterfall-chart',
+  tag: 'cf-waterfall-chart',
   styleUrls: [
     '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../../data-display/table/table.css', '../../data-display/legend/legend.css',
     '../chart-axis/chart-axis.css', '../chart-tooltip/chart-tooltip.css', '../chart-data-table/chart-data-table.css',
@@ -33,13 +33,13 @@ import type { WaterfallPlace, WaterfallPlot, WaterfallStep } from './waterfall-c
   ],
   shadow: true,
 })
-export class BxWaterfallChart extends BxChart {
+export class CfWaterfallChart extends CfChart {
   @Element() host!: HTMLElement;
 
   /** The name of the category column in the table of the data. */
   @Prop() categoryLabel = 'Step';
   /** When a bar becomes the active reading, by pointer or keyboard. detail: { index, label, value, total }. */
-  @Event({ eventName: 'bx-point-focus', bubbles: true, composed: true, cancelable: false }) bxPointFocus!: EventEmitter<{ index: number; label: string; value: number; total: number }>;
+  @Event({ eventName: 'cf-point-focus', bubbles: true, composed: true, cancelable: false }) cfPointFocus!: EventEmitter<{ index: number; label: string; value: number; total: number }>;
 
   protected override kind = 'Waterfall chart';
 
@@ -66,17 +66,17 @@ export class BxWaterfallChart extends BxChart {
     super.componentDidRender();
     if (this.activeChanged() && this.active >= 0) {
       const s = this.steps[this.active];
-      if (s) this.bxPointFocus.emit({ index: this.active, label: s.label, value: s.change, total: s.end });
+      if (s) this.cfPointFocus.emit({ index: this.active, label: s.label, value: s.change, total: s.end });
     }
   }
 
   protected override renderLegend(): VNode {
     return (
-      <ul class="bx-legend" part="legend" role="list" aria-label="Key">
+      <ul class="cf-legend" part="legend" role="list" aria-label="Key">
         {['total', 'increase', 'decrease'].map((k) => (
-          <li class="bx-legend__item">
-            <span class={`bx-legend__swatch bx-waterfall-chart__key--${k}`} aria-hidden="true"></span>
-            <span class="bx-legend__label">{`${k.charAt(0).toUpperCase()}${k.slice(1)}`}</span>
+          <li class="cf-legend__item">
+            <span class={`cf-legend__swatch cf-waterfall-chart__key--${k}`} aria-hidden="true"></span>
+            <span class="cf-legend__label">{`${k.charAt(0).toUpperCase()}${k.slice(1)}`}</span>
           </li>))}
       </ul>
     );
@@ -118,8 +118,8 @@ export class BxWaterfallChart extends BxChart {
   private renderTick(m: WaterfallPlot, t: number): VNode {
     return (
       <Fragment>
-        <line class={t === 0 ? 'bx-chart-axis__baseline' : 'bx-chart-axis__grid'} x1={m.left} x2={m.w} y1={Math.round(m.y(t)) + 0.5} y2={Math.round(m.y(t)) + 0.5}></line>
-        <text class="bx-chart-axis__tick" x={m.left - 8} y={m.y(t)} dy="0.32em" text-anchor="end">{m.fmtTick(t)}</text>
+        <line class={t === 0 ? 'cf-chart-axis__baseline' : 'cf-chart-axis__grid'} x1={m.left} x2={m.w} y1={Math.round(m.y(t)) + 0.5} y2={Math.round(m.y(t)) + 0.5}></line>
+        <text class="cf-chart-axis__tick" x={m.left - 8} y={m.y(t)} dy="0.32em" text-anchor="end">{m.fmtTick(t)}</text>
       </Fragment>
     );
   }
@@ -133,13 +133,13 @@ export class BxWaterfallChart extends BxChart {
     const next = m.steps[i + 1];
     return (
       <Fragment>
-        <rect class={`bx-chart-axis__hit ${active ? 'bx-chart-axis__hit--active' : ''}`} x={x.start(i)} y={m.top - 4} width={x.band} height={m.h - m.bottom - m.top + 8}
+        <rect class={`cf-chart-axis__hit ${active ? 'cf-chart-axis__hit--active' : ''}`} x={x.start(i)} y={m.top - 4} width={x.band} height={m.h - m.bottom - m.top + 8}
           rx="4" onPointerEnter={() => { this.active = i; }}></rect>
-        {next ? <line class="bx-waterfall-chart__connector" x1={x.center(i) + x.mark / 2} x2={x.center(i + 1) - x.mark / 2}
+        {next ? <line class="cf-waterfall-chart__connector" x1={x.center(i) + x.mark / 2} x2={x.center(i + 1) - x.mark / 2}
           y1={Math.round(y(s.end)) + 0.5} y2={Math.round(y(s.end)) + 0.5}></line> : null}
-        <path class={`bx-waterfall-chart__bar bx-waterfall-chart__bar--${s.kind} ${active ? 'bx-waterfall-chart__bar--active' : ''}`}
+        <path class={`cf-waterfall-chart__bar cf-waterfall-chart__bar--${s.kind} ${active ? 'cf-waterfall-chart__bar--active' : ''}`}
           d={barPath(x.center(i) - x.mark / 2, barTop, x.mark, barH, { down: s.kind === 'decrease' || (s.kind === 'total' && s.end < 0) })} pointer-events="none"></path>
-        {m.kept[i] ? <text class="bx-chart-axis__value bx-waterfall-chart__value" x={keepInside(x.center(i), m.text(s), [m.left, m.w])} y={labelY} text-anchor="middle" pointer-events="none">{m.text(s)}</text> : null}
+        {m.kept[i] ? <text class="cf-chart-axis__value cf-waterfall-chart__value" x={keepInside(x.center(i), m.text(s), [m.left, m.w])} y={labelY} text-anchor="middle" pointer-events="none">{m.text(s)}</text> : null}
         {categoryText({ lines: m.names.lines[i] ?? null, x: nth(m.names.xs, i), y: m.h - m.bottom + 24, active, lineHeight: LABEL_LINE, turned: m.names.turned })}
       </Fragment>
     );

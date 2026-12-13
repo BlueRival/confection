@@ -1,6 +1,6 @@
 import { Component, Element, Event, Fragment, Prop, h } from '@stencil/core';
 import type { EventEmitter, VNode } from '@stencil/core';
-import { BxChart } from '../../../shared/chart';
+import { CfChart } from '../../../shared/chart';
 import { formatValue, linearScale, niceTicks, tickFormat } from '../../../shared/chart.helpers';
 import type { ChartPoint, ChartReading } from '../../../shared/chart.helpers';
 import { categoryAxis, categoryText, tickColumn } from '../../../shared/chart-parts/chart-parts';
@@ -13,7 +13,7 @@ import type { Candle, CandlePointFocus, CandlestickPlot, Prices } from './candle
  * oldest period first. A period that ended higher has a hollow body, and one that ended lower has a filled body. A period
  * without all four values has no candle and reads "No data".
  *
- * @fires bx-point-focus - When a candle becomes the active reading, by pointer or keyboard. detail: { index, label, open, high, low, close }.
+ * @fires cf-point-focus - When a candle becomes the active reading, by pointer or keyboard. detail: { index, label, open, high, low, close }.
  * @part figure - The figure that holds the legend, the plot, the summary, and the data table.
  * @part legend - The key to the bodies of the candles.
  * @part plot - The focusable plot area.
@@ -21,7 +21,7 @@ import type { Candle, CandlePointFocus, CandlestickPlot, Prices } from './candle
  * @part table - The data table disclosure.
  */
 @Component({
-  tag: 'bx-candlestick-chart',
+  tag: 'cf-candlestick-chart',
   styleUrls: [
     '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../../data-display/table/table.css', '../../data-display/legend/legend.css',
     '../chart-axis/chart-axis.css', '../chart-tooltip/chart-tooltip.css', '../chart-data-table/chart-data-table.css',
@@ -30,7 +30,7 @@ import type { Candle, CandlePointFocus, CandlestickPlot, Prices } from './candle
   ],
   shadow: true,
 })
-export class BxCandlestickChart extends BxChart {
+export class CfCandlestickChart extends CfChart {
   @Element() host!: HTMLElement;
 
   /** The name of the column of periods in the table of the data. */
@@ -44,7 +44,7 @@ export class BxCandlestickChart extends BxChart {
   /** The name of the last value of a period. */
   @Prop() closeLabel = 'Close';
   /** When a candle becomes the active reading, by pointer or keyboard. detail: { index, label, open, high, low, close }. */
-  @Event({ eventName: 'bx-point-focus', bubbles: true, composed: true, cancelable: false }) bxPointFocus!: EventEmitter<CandlePointFocus>;
+  @Event({ eventName: 'cf-point-focus', bubbles: true, composed: true, cancelable: false }) cfPointFocus!: EventEmitter<CandlePointFocus>;
 
   protected override kind = 'Candlestick chart';
 
@@ -75,7 +75,7 @@ export class BxCandlestickChart extends BxChart {
     const candle = this.activeChanged() ? this.candles[this.active] : undefined;
     if (!candle) return;
     const { open = null, high = null, low = null, close = null } = candle.prices ?? {};
-    this.bxPointFocus.emit({ index: this.active, label: candle.label, open, high, low, close });
+    this.cfPointFocus.emit({ index: this.active, label: candle.label, open, high, low, close });
   }
 
   // The key names only the kinds of candles that the chart has.
@@ -84,11 +84,11 @@ export class BxCandlestickChart extends BxChart {
     const shown = MOVES.filter(([move]) => has.has(move));
     if (!shown.length) return null;
     return (
-      <ul class="bx-legend" part="legend" role="list" aria-label="Key">
+      <ul class="cf-legend" part="legend" role="list" aria-label="Key">
         {shown.map(([move, name]) => (
-          <li class="bx-legend__item">
-            <span class={`bx-legend__swatch bx-candlestick-chart__key bx-candlestick-chart__key--${move}`} aria-hidden="true"></span>
-            <span class="bx-legend__label">{name}</span>
+          <li class="cf-legend__item">
+            <span class={`cf-legend__swatch cf-candlestick-chart__key cf-candlestick-chart__key--${move}`} aria-hidden="true"></span>
+            <span class="cf-legend__label">{name}</span>
           </li>))}
       </ul>
     );
@@ -99,10 +99,10 @@ export class BxCandlestickChart extends BxChart {
     const reading = this.reading();
     if (!prices || !reading) return super.renderTooltip();
     return (
-      <div class="bx-chart-tooltip" part="tooltip" aria-hidden="true">
-        <span class="bx-chart-tooltip__label">{reading.label}</span>
-        <dl class="bx-candlestick-chart__tip">
-          {this.named(prices).map(([name, text]) => <Fragment><dt>{name}</dt><dd class="bx-candlestick-chart__tip-value">{text}</dd></Fragment>)}
+      <div class="cf-chart-tooltip" part="tooltip" aria-hidden="true">
+        <span class="cf-chart-tooltip__label">{reading.label}</span>
+        <dl class="cf-candlestick-chart__tip">
+          {this.named(prices).map(([name, text]) => <Fragment><dt>{name}</dt><dd class="cf-candlestick-chart__tip-value">{text}</dd></Fragment>)}
         </dl>
       </div>
     );
@@ -135,8 +135,8 @@ export class BxCandlestickChart extends BxChart {
     const y = Math.round(m.y(t)) + 0.5;
     return (
       <Fragment>
-        <line class={t === 0 ? 'bx-chart-axis__baseline' : 'bx-chart-axis__grid'} x1={m.left} x2={m.right} y1={y} y2={y}></line>
-        <text class="bx-chart-axis__tick" x={m.left - 8} y={m.y(t)} dy="0.32em" text-anchor="end">{m.fmtTick(t)}</text>
+        <line class={t === 0 ? 'cf-chart-axis__baseline' : 'cf-chart-axis__grid'} x1={m.left} x2={m.right} y1={y} y2={y}></line>
+        <text class="cf-chart-axis__tick" x={m.left - 8} y={m.y(t)} dy="0.32em" text-anchor="end">{m.fmtTick(t)}</text>
       </Fragment>
     );
   }
@@ -148,7 +148,7 @@ export class BxCandlestickChart extends BxChart {
     if (active) this.anchor = prices ? { x: x.center(i), y: m.y(prices.high), below: m.y(prices.low), half: x.mark / 2 } : { x: x.center(i), y: TOP };
     return (
       <Fragment>
-        <rect class={`bx-chart-axis__hit ${active ? 'bx-chart-axis__hit--active' : ''}`} x={x.start(i)} y={TOP - 4} width={x.band} height={m.bottom - TOP + 8}
+        <rect class={`cf-chart-axis__hit ${active ? 'cf-chart-axis__hit--active' : ''}`} x={x.start(i)} y={TOP - 4} width={x.band} height={m.bottom - TOP + 8}
           rx="4" onPointerEnter={() => { this.active = i; }}></rect>
         {prices ? this.renderCandle(m, prices, i) : null}
         {categoryText({ lines: names.lines[i] ?? null, x: nth(names.xs, i), y: m.bottom + 24, active, lineHeight: LABEL_LINE, turned: names.turned })}
@@ -162,9 +162,9 @@ export class BxCandlestickChart extends BxChart {
     const middle = (y(open) + y(close)) / 2;
     const height = Math.max(SMALLEST_BODY, Math.abs(y(open) - y(close)));
     return (
-      <g class={`bx-candlestick-chart__candle bx-candlestick-chart__candle--${moveOf(prices)}`} pointer-events="none">
-        <line class="bx-candlestick-chart__line" x1={x.center(i)} x2={x.center(i)} y1={y(high)} y2={y(low)}></line>
-        <rect class="bx-candlestick-chart__body" x={x.center(i) - x.mark / 2 + LINE / 2} y={middle - height / 2 + LINE / 2}
+      <g class={`cf-candlestick-chart__candle cf-candlestick-chart__candle--${moveOf(prices)}`} pointer-events="none">
+        <line class="cf-candlestick-chart__line" x1={x.center(i)} x2={x.center(i)} y1={y(high)} y2={y(low)}></line>
+        <rect class="cf-candlestick-chart__body" x={x.center(i) - x.mark / 2 + LINE / 2} y={middle - height / 2 + LINE / 2}
           width={Math.max(1, x.mark - LINE)} height={height - LINE} rx="1"></rect>
       </g>
     );

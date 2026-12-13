@@ -7,8 +7,8 @@ import { samples } from './step-badge.samples.ts';
 const sheet = fs.readFileSync(path.join(import.meta.dirname, 'step-badge.css'), 'utf8');
 
 describe('step-badge', () => {
-  it('styles the class bx-step-badge', () => {
-    expect(sheet).toMatch(/\.bx-step-badge(?![a-z0-9-])/);
+  it('styles the class cf-step-badge', () => {
+    expect(sheet).toMatch(/\.cf-step-badge(?![a-z0-9-])/);
   });
 });
 

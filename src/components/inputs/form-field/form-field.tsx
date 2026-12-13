@@ -25,14 +25,14 @@ const isControl = (element: Element): element is NativeControl => element.matche
  * @part icon - Each icon it shows.
  */
 @Component({
-  tag: 'bx-form-field',
+  tag: 'cf-form-field',
   styleUrls: [
     '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'form-field.css',
     '../../feedback/inline-validation-message/inline-validation-message.css', 'form-field.host.css',
   ],
   shadow: true,
 })
-export class BxFormField {
+export class CfFormField {
   @Element() host!: HTMLElement;
 
   /** The text of the label, or the question of a group. */
@@ -108,9 +108,9 @@ export class BxFormField {
 
   private renderError() {
     return this.error ? (
-      <p part="error" role="paragraph" class="bx-inline-validation-message" id="error">
-        <Icon name="error" class="bx-inline-validation-message__icon" />
-        <span class="bx-visually-hidden-text">Error: </span>{this.error}
+      <p part="error" role="paragraph" class="cf-inline-validation-message" id="error">
+        <Icon name="error" class="cf-inline-validation-message__icon" />
+        <span class="cf-visually-hidden-text">Error: </span>{this.error}
       </p>
     ) : null;
   }
@@ -118,16 +118,16 @@ export class BxFormField {
   render() {
     const describedBy = [this.hint ? 'hint' : '', this.error ? 'error' : ''].filter(Boolean).join(' ');
     return (
-      <div part="base" class={{ 'bx-form-field': true, 'bx-form-field--error': Boolean(this.error) }}
+      <div part="base" class={{ 'cf-form-field': true, 'cf-form-field--error': Boolean(this.error) }}
         role={this.group ? 'group' : undefined} aria-labelledby={this.group ? 'label' : undefined}
         aria-describedby={this.group && describedBy ? describedBy : undefined}>
-        <div part="label" class="bx-form-field__label" id="label" onClick={this.focusControl}>
-          {this.label}{this.optional ? [' ', <span part="optional" class="bx-form-field__optional">(optional)</span>] : null}
+        <div part="label" class="cf-form-field__label" id="label" onClick={this.focusControl}>
+          {this.label}{this.optional ? [' ', <span part="optional" class="cf-form-field__optional">(optional)</span>] : null}
         </div>
-        {this.hint ? <p part="hint" class="bx-form-field__hint" id="hint">{this.hint}</p> : null}
+        {this.hint ? <p part="hint" class="cf-form-field__hint" id="hint">{this.hint}</p> : null}
         {this.renderError()}
         {this.group
-          ? <div part="control" class="bx-form-field__control"><slot onSlotchange={this.handleSlotChange}></slot></div>
+          ? <div part="control" class="cf-form-field__control"><slot onSlotchange={this.handleSlotChange}></slot></div>
           : <slot onSlotchange={this.handleSlotChange}></slot>}
       </div>
     );

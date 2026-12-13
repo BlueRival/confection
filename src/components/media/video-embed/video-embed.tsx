@@ -23,14 +23,14 @@ import { SlotWatcher } from '../../../shared/slots';
  * @part icon - Each icon it shows.
  */
 @Component({
-  tag: 'bx-video-embed',
+  tag: 'cf-video-embed',
   styleUrls: [
     '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../../content/heading/heading.css', '../../text-styles/caption-text/caption-text.css', '../../actions/link/link.css',
     'video-embed.css', 'video-embed.host.css',
   ],
   shadow: true,
 })
-export class BxVideoEmbed {
+export class CfVideoEmbed {
   @Element() host!: HTMLElement;
 
   /** The title of the video. */
@@ -58,9 +58,9 @@ export class BxVideoEmbed {
 
   private renderPoster() {
     return (
-      <div part="poster" class="bx-video-embed__poster">
-        <span part="play" class="bx-video-embed__play" aria-hidden="true"></span>
-        {this.duration ? <span part="duration" class="bx-video-embed__duration">{this.duration}</span> : null}
+      <div part="poster" class="cf-video-embed__poster">
+        <span part="play" class="cf-video-embed__play" aria-hidden="true"></span>
+        {this.duration ? <span part="duration" class="cf-video-embed__duration">{this.duration}</span> : null}
       </div>
     );
   }
@@ -68,16 +68,16 @@ export class BxVideoEmbed {
   render() {
     const Heading = headingTag(this.headingLevel);
     return (
-      <figure part="base" class="bx-video-embed">
-        <div part="frame" class="bx-video-embed__frame">
+      <figure part="base" class="cf-video-embed">
+        <div part="frame" class="cf-video-embed__frame">
           {this.slots.has() ? <slot></slot> : this.renderPoster()}
         </div>
-        <figcaption part="caption" class="bx-video-embed__caption">
-          {this.heading ? <Heading part="title" class="bx-heading bx-heading--title-sm">{this.heading}</Heading> : null}
-          {this.description ? <p part="description" class="bx-caption-text">{this.description}</p> : null}
+        <figcaption part="caption" class="cf-video-embed__caption">
+          {this.heading ? <Heading part="title" class="cf-heading cf-heading--title-sm">{this.heading}</Heading> : null}
+          {this.description ? <p part="description" class="cf-caption-text">{this.description}</p> : null}
           {this.transcript ? (
-            <a part="transcript" class="bx-link bx-video-embed__transcript" href={this.transcriptHref || '#'}>
-              <Icon name="document" class="bx-video-embed__transcript-icon" />{this.transcript}
+            <a part="transcript" class="cf-link cf-video-embed__transcript" href={this.transcriptHref || '#'}>
+              <Icon name="document" class="cf-video-embed__transcript-icon" />{this.transcript}
             </a>
           ) : null}
         </figcaption>

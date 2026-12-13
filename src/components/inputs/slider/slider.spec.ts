@@ -11,14 +11,14 @@ interface SliderHost extends HTMLElement { value: string }
 
 // The slider with its range input, and its number field when it has one.
 async function slider(settings: Record<string, unknown> = {}): Promise<{ host: SliderHost; range: HTMLInputElement; shown: () => string }> {
-  const host = await mountElement<SliderHost>('bx-slider', { label: 'Volume', name: 'volume', ...settings });
+  const host = await mountElement<SliderHost>('cf-slider', { label: 'Volume', name: 'volume', ...settings });
   return { host, range: inside<HTMLInputElement>(host, '#control'), shown: () => textsOf(host, '[part="value"]')[0] ?? '' };
 }
 const typeIn = (host: HTMLElement): HTMLInputElement => inside<HTMLInputElement>(host, '[part="number"]');
 
 describe('slider', () => {
-  it('renders bx-slider with its defaults', async () => {
-    const host = await mount('<bx-slider></bx-slider>');
+  it('renders cf-slider with its defaults', async () => {
+    const host = await mount('<cf-slider></cf-slider>');
     expect(host.classList.contains('hydrated')).toBe(true);
   });
 
@@ -54,7 +54,7 @@ describe('slider', () => {
     expect([host.value, shown(), internalsOf(host).value, inputs.length, changes.length]).toEqual(['40', '40', '40', 1, 0]);
     await send(range, new Event('change', { bubbles: true }));
     expect([changes.length, host.value]).toEqual([1, '40']);
-    expect(inside(host, '.bx-slider__fill').getAttribute('value')).toBe('40');
+    expect(inside(host, '.cf-slider__fill').getAttribute('value')).toBe('40');
   });
 
   it('moves the thumb at once for a number in the range that is typed, and waits for a commit for the rest', async () => {
@@ -93,11 +93,11 @@ describe('slider', () => {
     await send(host, new Event('x'));
     expect([host.value, typeIn(host).value]).toEqual(['', '50']);
     const off = await slider({ showInput: true, disabled: true });
-    expect([off.range.disabled, typeIn(off.host).disabled, off.host.shadowRoot?.querySelector('.bx-slider__rail--disabled') !== null]).toEqual([true, true, true]);
+    expect([off.range.disabled, typeIn(off.host).disabled, off.host.shadowRoot?.querySelector('.cf-slider__rail--disabled') !== null]).toEqual([true, true, true]);
   });
 });
 
 checkContract(import.meta.dirname, samples, {
   settings: ['name', 'required'],
-  classes: ['bx-slider__number'],
+  classes: ['cf-slider__number'],
 });

@@ -15,8 +15,8 @@ import type { Size } from '../../../shared/setting-types';
  *
  * @slot - The drawer body.
  * @slot footer - The drawer actions.
- * @fires bx-open - When the drawer has opened and focus has moved inside.
- * @fires bx-close - When the drawer has closed. `detail.reason` is `escape`, `close-button`, `backdrop`, or `method`.
+ * @fires cf-open - When the drawer has opened and focus has moved inside.
+ * @fires cf-close - When the drawer has closed. `detail.reason` is `escape`, `close-button`, `backdrop`, or `method`.
  * @part dialog - The native dialog element.
  * @part surface - The visible panel.
  * @part header - The header with the heading and the close button.
@@ -27,11 +27,11 @@ import type { Size } from '../../../shared/setting-types';
  * @part icon - Each icon it shows.
  */
 @Component({
-  tag: 'bx-drawer',
+  tag: 'cf-drawer',
   styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'drawer.css', 'drawer.host.css'],
   shadow: true,
 })
-export class BxDrawer {
+export class CfDrawer {
   @Element() host!: HTMLElement;
 
   /** Whether the drawer is open. */
@@ -48,9 +48,9 @@ export class BxDrawer {
   @State() hasFooter = false;
   @State() scrolls = false;
   /** When the drawer has opened and focus has moved inside. */
-  @Event({ eventName: 'bx-open', bubbles: true, composed: true, cancelable: false }) bxOpen!: EventEmitter<void>;
+  @Event({ eventName: 'cf-open', bubbles: true, composed: true, cancelable: false }) cfOpen!: EventEmitter<void>;
   /** When the drawer has closed. `detail.reason` is `escape`, `close-button`, `backdrop`, or `method`. */
-  @Event({ eventName: 'bx-close', bubbles: true, composed: true, cancelable: false }) bxClose!: EventEmitter<{ reason: string }>;
+  @Event({ eventName: 'cf-close', bubbles: true, composed: true, cancelable: false }) cfClose!: EventEmitter<{ reason: string }>;
 
   private seenOpen: boolean | null = null;
   private shown = false;
@@ -66,7 +66,7 @@ export class BxDrawer {
     this.open = true;
   }
 
-  /** Closes the drawer. `reason` is `escape`, `close-button`, `backdrop`, or `method`, and is sent with `bx-close`. */
+  /** Closes the drawer. `reason` is `escape`, `close-button`, `backdrop`, or `method`, and is sent with `cf-close`. */
   @Method()
   async close(reason = 'method'): Promise<void> {
     this.closeFor(reason);
@@ -96,7 +96,7 @@ export class BxDrawer {
   componentDidRender(): void {
     if (!this.resizeObserver) {
       this.resizeObserver = resizeObserver(() => this.measure());
-      const body = this.query('.bx-drawer__body');
+      const body = this.query('.cf-drawer__body');
       if (body) this.resizeObserver.observe(body);
     }
     if (this.seenOpen === this.open) return;
@@ -126,12 +126,12 @@ export class BxDrawer {
     }
     this.measure();
     await this.moveFocusIn();
-    this.bxOpen.emit();
+    this.cfOpen.emit();
   }
 
   // Focus goes to the first focusable element in the body, or to the heading when the body has none.
   private async moveFocusIn(): Promise<void> {
-    const target = this.focusableIn('slot:not([name])')[0] ?? this.query<HTMLElement>('.bx-drawer__heading');
+    const target = this.focusableIn('slot:not([name])')[0] ?? this.query<HTMLElement>('.cf-drawer__heading');
     if (!target) return;
     await whenDrawn(target);
     target.focus();
@@ -147,8 +147,8 @@ export class BxDrawer {
   private readonly handleKeydown = (event: KeyboardEvent): void => {
     if (event.key !== 'Tab' || event.defaultPrevented) return;
     const order = [
-      this.query<HTMLElement>('.bx-drawer__close'),
-      ...(this.scrolls ? [this.query<HTMLElement>('.bx-drawer__body')] : []),
+      this.query<HTMLElement>('.cf-drawer__close'),
+      ...(this.scrolls ? [this.query<HTMLElement>('.cf-drawer__body')] : []),
       ...this.focusableIn('slot:not([name])'),
       ...this.focusableIn('slot[name="footer"]'),
     ].filter((item): item is HTMLElement => item !== null);
@@ -164,12 +164,12 @@ export class BxDrawer {
   };
 
   private measure(): void {
-    const body = this.query('.bx-drawer__body');
+    const body = this.query('.cf-drawer__body');
     if (body) this.scrolls = body.scrollHeight > body.clientHeight;
   }
 
   // Escape. When the browser lets the event be canceled, the drawer closes itself so that close always fires
-  // bx-close. Otherwise the browser closes the dialog, and the check below finishes the close if no close event comes.
+  // cf-close. Otherwise the browser closes the dialog, and the check below finishes the close if no close event comes.
   private readonly handleCancel = (event: Event): void => {
     this.reason = 'escape';
     if (event.cancelable) {
@@ -199,7 +199,7 @@ export class BxDrawer {
     const opener = this.opener;
     this.opener = null;
     if (opener?.isConnected && opener instanceof HTMLElement) opener.focus();
-    this.bxClose.emit({ reason });
+    this.cfClose.emit({ reason });
   }
 
   private readonly handlePointerDown = (event: PointerEvent): void => {
@@ -220,23 +220,23 @@ export class BxDrawer {
   };
 
   render() {
-    const classes = { 'bx-drawer': true, [`bx-drawer--${this.size}`]: true, [`bx-drawer--${this.placement}`]: true };
+    const classes = { 'cf-drawer': true, [`cf-drawer--${this.size}`]: true, [`cf-drawer--${this.placement}`]: true };
     return (
       <dialog part="dialog" class={classes} aria-labelledby="heading"
         onCancel={this.handleCancel} onClose={this.handleClose} onKeyDown={this.handleKeydown}>
-        <div class="bx-drawer__frame" onPointerDown={this.handlePointerDown} onClick={this.handleBackdropClick}>
-          <div part="surface" class="bx-drawer__surface">
-            <div part="header" class="bx-drawer__header">
-              <h2 part="heading" class="bx-drawer__heading" id="heading" tabindex="-1">{this.heading}</h2>
-              <button part="close-button" class="bx-drawer__close" type="button" aria-label="Close" onClick={this.handleCloseButton}>
-                <Icon name="close" class="bx-drawer__close-icon" />
+        <div class="cf-drawer__frame" onPointerDown={this.handlePointerDown} onClick={this.handleBackdropClick}>
+          <div part="surface" class="cf-drawer__surface">
+            <div part="header" class="cf-drawer__header">
+              <h2 part="heading" class="cf-drawer__heading" id="heading" tabindex="-1">{this.heading}</h2>
+              <button part="close-button" class="cf-drawer__close" type="button" aria-label="Close" onClick={this.handleCloseButton}>
+                <Icon name="close" class="cf-drawer__close-icon" />
               </button>
             </div>
-            <div part="body" class="bx-drawer__body" id="body" tabindex={this.scrolls ? '0' : undefined}
+            <div part="body" class="cf-drawer__body" id="body" tabindex={this.scrolls ? '0' : undefined}
               role={this.scrolls ? 'region' : undefined} aria-labelledby={this.scrolls ? 'heading' : undefined}>
               <slot></slot>
             </div>
-            <div part="footer" class="bx-drawer__footer" hidden={!this.hasFooter}>
+            <div part="footer" class="cf-drawer__footer" hidden={!this.hasFooter}>
               <slot name="footer" onSlotchange={this.handleFooterSlot}></slot>
             </div>
           </div>

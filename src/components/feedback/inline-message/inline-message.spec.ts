@@ -5,8 +5,8 @@ import { checkContract } from '../../../../spec-support/contract.ts';
 import { samples } from './inline-message.samples.ts';
 
 describe('inline-message', () => {
-  it('renders bx-inline-message with its defaults', async () => {
-    const host = await mount('<bx-inline-message></bx-inline-message>');
+  it('renders cf-inline-message with its defaults', async () => {
+    const host = await mount('<cf-inline-message></cf-inline-message>');
     expect(host.classList.contains('hydrated')).toBe(true);
   });
 });

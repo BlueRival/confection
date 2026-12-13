@@ -2,7 +2,7 @@
 :host {
   position: sticky;
   inset-block-end: 0;
-  z-index: var(--bx-z-sticky);
+  z-index: var(--cf-z-sticky);
   display: block;
   margin-block-start: auto;
 }

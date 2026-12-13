@@ -16,7 +16,7 @@ export type Target = (typeof TARGETS)[number];
 
 /** Where a page finds the built library: the address of the folder dist. */
 export const PACKAGE_PATH = '/package';
-const PACKAGE = 'design-system-library';
+const PACKAGE = 'confection';
 // The stylesheet of the elements holds the tokens too. The tokens come after it, so a page shown in another brand takes the tokens of that brand.
 const SHEETS = ['components/elements.css', 'components/tokens.css', 'components/icons.css', 'fonts/fonts.css'];
 
@@ -215,7 +215,7 @@ const SOURCES: Readonly<Record<Target, (sheet: Sheet) => string>> = { plain: pla
 /** What the library offers an application by name, as its package.json states it. */
 const packageSchema = z.object({ exports: z.record(z.string(), z.union([z.string(), z.object({ import: z.string() })])) });
 
-// The file of the library that a name gives, as the package states it: `design-system-library/react` is the file of its entry `./react`. An entry
+// The file of the library that a name gives, as the package states it: `confection/react` is the file of its entry `./react`. An entry
 // with a star takes any text in its place. Null when the package offers no such name.
 function offeredOrNull(name: string, offered: Readonly<Record<string, string | { readonly import: string }>>): string | null {
   const wanted = `.${name.slice(PACKAGE.length)}`;

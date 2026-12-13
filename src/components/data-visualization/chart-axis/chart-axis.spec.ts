@@ -7,11 +7,11 @@ import { samples } from './chart-axis.samples.ts';
 const sheet = fs.readFileSync(path.join(import.meta.dirname, 'chart-axis.css'), 'utf8');
 
 describe('chart-axis', () => {
-  it('styles the class bx-chart-axis', () => {
-    expect(sheet).toMatch(/\.bx-chart-axis(?![a-z0-9-])/);
+  it('styles the class cf-chart-axis', () => {
+    expect(sheet).toMatch(/\.cf-chart-axis(?![a-z0-9-])/);
   });
 });
 
 checkContract(import.meta.dirname, samples, {
-  classes: ['bx-chart-axis__hit', 'bx-chart-axis__hit--active', 'bx-chart-axis__leader', 'bx-chart-axis__value'],
+  classes: ['cf-chart-axis__hit', 'cf-chart-axis__hit--active', 'cf-chart-axis__leader', 'cf-chart-axis__value'],
 });

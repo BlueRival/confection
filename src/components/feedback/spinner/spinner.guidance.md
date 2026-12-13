@@ -8,7 +8,7 @@
 
 - A whole region or page loads: use `skeleton-loader`.
 - The job has a known length: use `progress-bar` with the percentage.
-- An action started by a button is running: use the `loading` state of `button`. The button draws its own spinner (`bx-button__spinner`) and keeps its label. Do not place `spinner` inside a button.
+- An action started by a button is running: use the `loading` state of `button`. The button draws its own spinner (`cf-button__spinner`) and keeps its label. Do not place `spinner` inside a button.
 - The wait is longer than about 10 seconds: use `progress-bar` or `skeleton-loader` with text that says what is happening.
 - Nothing is loading, and the item only needs a status: use `status-indicator`.
 

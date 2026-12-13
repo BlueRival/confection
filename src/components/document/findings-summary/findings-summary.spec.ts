@@ -7,8 +7,8 @@ import { samples } from './findings-summary.samples.ts';
 const sheet = fs.readFileSync(path.join(import.meta.dirname, 'findings-summary.css'), 'utf8');
 
 describe('findings-summary', () => {
-  it('styles the class bx-findings-summary', () => {
-    expect(sheet).toMatch(/\.bx-findings-summary(?![a-z0-9-])/);
+  it('styles the class cf-findings-summary', () => {
+    expect(sheet).toMatch(/\.cf-findings-summary(?![a-z0-9-])/);
   });
 });
 

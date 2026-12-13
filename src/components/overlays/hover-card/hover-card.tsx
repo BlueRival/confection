@@ -21,17 +21,17 @@ const isKeyboardFocus = (event: FocusEvent): boolean => {
  *
  * @slot trigger - The link that the card is about.
  * @slot - The preview: a few lines, and at most 2 links or buttons.
- * @fires bx-open - When the card has opened. A page can load the preview then.
- * @fires bx-close - When the card has closed.
+ * @fires cf-open - When the card has opened. A page can load the preview then.
+ * @fires cf-close - When the card has closed.
  * @part card - The card with the space between it and the link.
  * @part surface - The surface of the card.
  */
 @Component({
-  tag: 'bx-hover-card',
+  tag: 'cf-hover-card',
   styleUrls: ['../../../shared/shadow-base.css', 'hover-card.css', 'hover-card.host.css'],
   shadow: true,
 })
-export class BxHoverCard {
+export class CfHoverCard {
   @Element() host!: HTMLElement;
 
   /** The accessible name of the card, such as "About Dana Ortiz". */
@@ -43,9 +43,9 @@ export class BxHoverCard {
 
   @State() _above = false;
   /** When the card has opened. A page can load the preview then. */
-  @Event({ eventName: 'bx-open', bubbles: true, composed: true, cancelable: false }) bxOpen!: EventEmitter<void>;
+  @Event({ eventName: 'cf-open', bubbles: true, composed: true, cancelable: false }) cfOpen!: EventEmitter<void>;
   /** When the card has closed. */
-  @Event({ eventName: 'bx-close', bubbles: true, composed: true, cancelable: false }) bxClose!: EventEmitter<void>;
+  @Event({ eventName: 'cf-close', bubbles: true, composed: true, cancelable: false }) cfClose!: EventEmitter<void>;
 
   private timer: number | undefined;
   private wasOpen = false;
@@ -82,12 +82,12 @@ export class BxHoverCard {
   private didOpen(): void {
     this.place();
     if (this.card) this.watch.start([this.card]);
-    this.bxOpen.emit();
+    this.cfOpen.emit();
   }
 
   private didClose(): void {
     this.watch.stop();
-    this.bxClose.emit();
+    this.cfClose.emit();
   }
 
   /** Opens the card now, without the delay. */
@@ -153,11 +153,11 @@ export class BxHoverCard {
 
   render() {
     return (
-      <div class={{ 'bx-hover-card': true, 'bx-hover-card--open': this.open, 'bx-hover-card--above': this._above }}
+      <div class={{ 'cf-hover-card': true, 'cf-hover-card--open': this.open, 'cf-hover-card--above': this._above }}
         onPointerEnter={this.handlePointerEnter} onPointerLeave={this.handlePointerLeave} onFocusin={this.handleFocusIn} onFocusout={this.handleFocusOut}>
         <slot name="trigger"></slot>
-        <div part="card" class="bx-hover-card__card" role="group" aria-label={this.label || undefined} ref={(card) => { this.card = card; }}>
-          <div part="surface" class="bx-hover-card__surface"><slot></slot></div>
+        <div part="card" class="cf-hover-card__card" role="group" aria-label={this.label || undefined} ref={(card) => { this.card = card; }}>
+          <div part="surface" class="cf-hover-card__surface"><slot></slot></div>
         </div>
       </div>
     );

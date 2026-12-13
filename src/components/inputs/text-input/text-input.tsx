@@ -2,7 +2,7 @@
 import { AttachInternals, Component, Element, Prop, h } from '@stencil/core';
 import { Icon } from '../../../shared/icon/icon';
 import type { IconName } from '../../../shared/icon/icon-paths';
-import { BxTextControl } from '../../../shared/text-control';
+import { CfTextControl } from '../../../shared/text-control';
 import { liveValue } from '../../../shared/live';
 
 /**
@@ -14,7 +14,7 @@ import { liveValue } from '../../../shared/live';
  * @part clear - The button that clears the field.
  */
 @Component({
-  tag: 'bx-text-input',
+  tag: 'cf-text-input',
   styleUrls: [
     '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../form-field/form-field.css',
     '../../actions/button/button.css',
@@ -24,7 +24,7 @@ import { liveValue } from '../../../shared/live';
   shadow: { delegatesFocus: true },
   formAssociated: true,
 })
-export class BxTextInput extends BxTextControl {
+export class CfTextInput extends CfTextControl {
   @Element() host!: HTMLElement;
   @AttachInternals() internals!: ElementInternals;
 
@@ -64,13 +64,13 @@ export class BxTextInput extends BxTextControl {
 
   private classes(): Record<string, boolean> {
     return {
-      'bx-text-input': true,
-      'bx-text-input--sm': this.size === 'sm',
-      [`bx-text-input--width-${this.width}`]: Boolean(this.width),
-      'bx-text-input--has-icon': Boolean(this.iconStart),
-      'bx-text-input--clearable': this.clearable,
-      'bx-text-input--has-prefix': Boolean(this.prefixText),
-      'bx-text-input--has-suffix': Boolean(this.suffixText),
+      'cf-text-input': true,
+      'cf-text-input--sm': this.size === 'sm',
+      [`cf-text-input--width-${this.width}`]: Boolean(this.width),
+      'cf-text-input--has-icon': Boolean(this.iconStart),
+      'cf-text-input--clearable': this.clearable,
+      'cf-text-input--has-prefix': Boolean(this.prefixText),
+      'cf-text-input--has-suffix': Boolean(this.suffixText),
     };
   }
 
@@ -97,9 +97,9 @@ export class BxTextInput extends BxTextControl {
   private clearButton() {
     if (!this.clearable || !this.value || this.disabled || this.readonly) return null;
     return (
-      <button part="clear" type="button" class="bx-button bx-button--tertiary bx-button--sm bx-button--icon-only bx-text-input__clear"
+      <button part="clear" type="button" class="cf-button cf-button--tertiary cf-button--sm cf-button--icon-only cf-text-input__clear"
         aria-label={`Clear ${this.label}`} onClick={this.clear}>
-        <Icon name="close" class="bx-button__icon" />
+        <Icon name="close" class="cf-button__icon" />
       </button>
     );
   }
@@ -108,9 +108,9 @@ export class BxTextInput extends BxTextControl {
   private box() {
     if (!this.iconStart && !this.clearable) return this.input();
     return (
-      <div class="bx-text-input__box">
+      <div class="cf-text-input__box">
         {this.input()}
-        {this.iconStart && <Icon name={this.iconStart} class="bx-text-input__icon" />}
+        {this.iconStart && <Icon name={this.iconStart} class="cf-text-input__icon" />}
         {this.clearButton()}
       </div>
     );
@@ -119,13 +119,13 @@ export class BxTextInput extends BxTextControl {
   render() {
     const wrapped = this.prefixText || this.suffixText;
     return (
-      <div part="field" class={{ 'bx-form-field': true, 'bx-form-field--error': Boolean(this.shownError) }}>
+      <div part="field" class={{ 'cf-form-field': true, 'cf-form-field--error': Boolean(this.shownError) }}>
         {this.renderAbove()}
         {wrapped ? (
-          <div class="bx-text-input__wrapper">
-            {this.prefixText && <span class="bx-text-input__prefix" aria-hidden="true">{this.prefixText}</span>}
+          <div class="cf-text-input__wrapper">
+            {this.prefixText && <span class="cf-text-input__prefix" aria-hidden="true">{this.prefixText}</span>}
             {this.renderBox(this.box())}
-            {this.suffixText && <span class="bx-text-input__suffix" aria-hidden="true">{this.suffixText}</span>}
+            {this.suffixText && <span class="cf-text-input__suffix" aria-hidden="true">{this.suffixText}</span>}
           </div>
         ) : this.renderBox(this.box())}
       </div>

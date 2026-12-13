@@ -8,8 +8,8 @@ import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { heard, inside, send, textsOf } from '../../../../spec-support/user.ts';
 
 describe('checkbox', () => {
-  it('renders bx-checkbox with its defaults', async () => {
-    const host = await mount('<bx-checkbox></bx-checkbox>');
+  it('renders cf-checkbox with its defaults', async () => {
+    const host = await mount('<cf-checkbox></cf-checkbox>');
     expect(host.classList.contains('hydrated')).toBe(true);
   });
 });
@@ -18,7 +18,7 @@ const call = (host: HTMLElement, name: string, ...values: unknown[]): unknown =>
 
 describe('how a checkbox works in a form', () => {
   it('checked by a person, fires input and change once, clears the mixed state, and sends its value only while checked', async () => {
-    const host = await mountElement('bx-checkbox', { name: 'agree', value: 'yes', indeterminate: true });
+    const host = await mountElement('cf-checkbox', { name: 'agree', value: 'yes', indeterminate: true });
     const field = inside<HTMLInputElement>(host, 'input');
     const inputs = heard(host, 'input');
     // What a page reads while it handles the input event.
@@ -38,7 +38,7 @@ describe('how a checkbox works in a form', () => {
   });
 
   it('shows the mixed state on the native input until a person checks it, and goes back on reset', async () => {
-    const host = await mountElement('bx-checkbox', { indeterminate: true });
+    const host = await mountElement('cf-checkbox', { indeterminate: true });
     const field = inside<HTMLInputElement>(host, 'input');
     expect(field.indeterminate).toBe(true);
     field.checked = true;
@@ -51,7 +51,7 @@ describe('how a checkbox works in a form', () => {
   });
 
   it('goes back to its first state on reset, and takes a restored state', async () => {
-    const host = await mount('<bx-checkbox checked value="yes"></bx-checkbox>');
+    const host = await mount('<cf-checkbox checked value="yes"></cf-checkbox>');
     const field = inside<HTMLInputElement>(host, 'input');
     field.checked = false;
     await send(field, new Event('input', { bubbles: true }));
@@ -66,7 +66,7 @@ describe('how a checkbox works in a form', () => {
   });
 
   it('is invalid while it is required and not checked', async () => {
-    const host = await mountElement('bx-checkbox', { required: true });
+    const host = await mountElement('cf-checkbox', { required: true });
     expect(internalsOf(host).validity['valueMissing']).toBe(true);
     const field = inside<HTMLInputElement>(host, 'input');
     field.checked = true;

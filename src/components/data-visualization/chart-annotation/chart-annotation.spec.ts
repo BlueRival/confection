@@ -7,8 +7,8 @@ import { samples } from './chart-annotation.samples.ts';
 const sheet = fs.readFileSync(path.join(import.meta.dirname, 'chart-annotation.css'), 'utf8');
 
 describe('chart-annotation', () => {
-  it('styles the class bx-chart-annotation', () => {
-    expect(sheet).toMatch(/\.bx-chart-annotation(?![a-z0-9-])/);
+  it('styles the class cf-chart-annotation', () => {
+    expect(sheet).toMatch(/\.cf-chart-annotation(?![a-z0-9-])/);
   });
 });
 

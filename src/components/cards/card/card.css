@@ -1,40 +1,40 @@
 /* Implements components/card/spec.md, spec version 0.2.0. */
-@layer bx.elements {
-  .bx-card {
+@layer cf.elements {
+  .cf-card {
     position: relative;
     display: flex;
     flex-direction: column;
     min-width: 0;
     overflow: hidden;
-    background: var(--bx-color-background-surface);
-    border: var(--bx-border-width-thin) solid var(--bx-color-border-subtle);
-    border-radius: var(--bx-radius-container);
-    color: var(--bx-color-text-primary);
+    background: var(--cf-color-background-surface);
+    border: var(--cf-border-width-thin) solid var(--cf-color-border-subtle);
+    border-radius: var(--cf-radius-container);
+    color: var(--cf-color-text-primary);
   }
 
-  .bx-card--elevated {
-    background: var(--bx-color-background-surface-raised);
+  .cf-card--elevated {
+    background: var(--cf-color-background-surface-raised);
     border-color: transparent;
-    box-shadow: var(--bx-elevation-1);
+    box-shadow: var(--cf-elevation-1);
   }
 
-  .bx-card--subtle {
-    background: var(--bx-color-background-surface-subtle);
+  .cf-card--subtle {
+    background: var(--cf-color-background-surface-subtle);
     border-color: transparent;
   }
 
-  .bx-card--accent {
-    border-block-start: var(--bx-border-width-heavy) solid var(--bx-color-border-brand);
+  .cf-card--accent {
+    border-block-start: var(--cf-border-width-heavy) solid var(--cf-color-border-brand);
   }
 
-  .bx-card__media {
+  .cf-card__media {
     display: block;
     inline-size: 100%;
     object-fit: cover;
-    background: var(--bx-color-background-surface-sunken);
+    background: var(--cf-color-background-surface-sunken);
   }
 
-  .bx-card__media ::slotted(*) {
+  .cf-card__media ::slotted(*) {
     display: block;
     inline-size: 100%;
     object-fit: cover;
@@ -42,89 +42,89 @@
 
   /* !important: the base rule height:auto for pictures would win over this rule from the shadow root. Only pictures fill
      the box. Other media keep their own height. */
-  .bx-card__media ::slotted(:is(img, svg, video, canvas, picture)) {
+  .cf-card__media ::slotted(:is(img, svg, video, canvas, picture)) {
     block-size: 100% !important;
   }
 
-  .bx-card__content {
+  .cf-card__content {
     display: flex;
     flex: 1;
     flex-direction: column;
-    gap: var(--bx-space-200);
-    padding: var(--bx-space-250);
+    gap: var(--cf-space-200);
+    padding: var(--cf-space-250);
   }
 
-  .bx-card__header {
+  .cf-card__header {
     display: flex;
     flex-direction: column;
-    gap: var(--bx-space-050);
+    gap: var(--cf-space-050);
   }
 
-  .bx-card__eyebrow {
-    color: var(--bx-color-text-brand);
-    font-family: var(--bx-type-eyebrow-font-family);
-    font-weight: var(--bx-type-eyebrow-font-weight);
-    font-size: var(--bx-type-eyebrow-font-size);
-    line-height: var(--bx-type-eyebrow-line-height);
-    letter-spacing: var(--bx-type-eyebrow-letter-spacing);
-    text-transform: var(--bx-type-eyebrow-text-transform);
+  .cf-card__eyebrow {
+    color: var(--cf-color-text-brand);
+    font-family: var(--cf-type-eyebrow-font-family);
+    font-weight: var(--cf-type-eyebrow-font-weight);
+    font-size: var(--cf-type-eyebrow-font-size);
+    line-height: var(--cf-type-eyebrow-line-height);
+    letter-spacing: var(--cf-type-eyebrow-letter-spacing);
+    text-transform: var(--cf-type-eyebrow-text-transform);
   }
 
-  .bx-card__title {
-    color: var(--bx-color-text-primary);
-    font-family: var(--bx-type-title-md-font-family);
-    font-weight: var(--bx-type-title-md-font-weight);
-    font-size: var(--bx-type-title-md-font-size);
-    line-height: var(--bx-type-title-md-line-height);
-    letter-spacing: var(--bx-type-title-md-letter-spacing);
+  .cf-card__title {
+    color: var(--cf-color-text-primary);
+    font-family: var(--cf-type-title-md-font-family);
+    font-weight: var(--cf-type-title-md-font-weight);
+    font-size: var(--cf-type-title-md-font-size);
+    line-height: var(--cf-type-title-md-line-height);
+    letter-spacing: var(--cf-type-title-md-letter-spacing);
     text-wrap: balance;
   }
 
-  .bx-card__meta,
-  .bx-card__footer {
-    color: var(--bx-color-text-secondary);
-    font-family: var(--bx-type-body-sm-font-family);
-    font-weight: var(--bx-type-body-sm-font-weight);
-    font-size: var(--bx-type-body-sm-font-size);
-    line-height: var(--bx-type-body-sm-line-height);
+  .cf-card__meta,
+  .cf-card__footer {
+    color: var(--cf-color-text-secondary);
+    font-family: var(--cf-type-body-sm-font-family);
+    font-weight: var(--cf-type-body-sm-font-weight);
+    font-size: var(--cf-type-body-sm-font-size);
+    line-height: var(--cf-type-body-sm-line-height);
   }
 
-  .bx-card__body {
+  .cf-card__body {
     display: flex;
     flex-direction: column;
-    gap: var(--bx-space-150);
-    font-family: var(--bx-type-body-md-font-family);
-    font-weight: var(--bx-type-body-md-font-weight);
-    font-size: var(--bx-type-body-md-font-size);
-    line-height: var(--bx-type-body-md-line-height);
+    gap: var(--cf-space-150);
+    font-family: var(--cf-type-body-md-font-family);
+    font-weight: var(--cf-type-body-md-font-weight);
+    font-size: var(--cf-type-body-md-font-size);
+    line-height: var(--cf-type-body-md-line-height);
     text-wrap: pretty;
   }
 
   /* Text with a link or a bold word in it stays one sentence. In a column each piece would take a row of its own. */
-  .bx-card__body--text {
+  .cf-card__body--text {
     display: block;
   }
 
-  .bx-card__footer {
+  .cf-card__footer {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: var(--bx-space-100) var(--bx-space-200);
+    gap: var(--cf-space-100) var(--cf-space-200);
     margin-block-start: auto;
-    padding-block-start: var(--bx-space-200);
-    border-block-start: var(--bx-border-width-thin) solid var(--bx-color-border-subtle);
+    padding-block-start: var(--cf-space-200);
+    border-block-start: var(--cf-border-width-thin) solid var(--cf-color-border-subtle);
   }
 
   @container (min-width: 480px) {
-    .bx-card__content {
-      padding: var(--bx-space-300);
+    .cf-card__content {
+      padding: var(--cf-space-300);
     }
 
-    .bx-card--horizontal {
+    .cf-card--horizontal {
       flex-direction: row;
     }
 
-    .bx-card--horizontal .bx-card__media {
+    .cf-card--horizontal .cf-card__media {
       flex: 0 0 33%;
       inline-size: 33%;
       block-size: auto;

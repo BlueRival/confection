@@ -1,4 +1,4 @@
-// The descriptions that the engines give the tokens they make (template/design-system/stock/token-descriptions.json): the words a reader of a token file or of a
+// The descriptions that the engines give the tokens they make (builder/stock/token-descriptions.json): the words a reader of a token file or of a
 // token page sees beside a value. `{{name}}` marks the place of a value. The descriptions of the semantic colors are in the table of the roles, and
 // the ones of the font stacks in the table of the fonts.
 import { z } from 'zod';

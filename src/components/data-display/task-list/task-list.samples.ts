@@ -17,7 +17,7 @@ const DONE: SampleValue = [
 ];
 
 export const samples: readonly Sample[] = [
-  { name: 'Some tasks waiting on others', tag: 'bx-task-list', settings: { sections: SECTIONS }, html: '' },
-  { name: 'All complete, with a submit section', tag: 'bx-task-list', settings: { sections: DONE, submitHeading: 'Send the request', submitLabel: 'Submit request' }, html: '' },
-  { name: 'Not complete, with a submit section', tag: 'bx-task-list', settings: { sections: SECTIONS, headingLevel: 3, submitHeading: 'Send the request', submitLabel: 'Submit request' }, html: '' },
+  { name: 'Some tasks waiting on others', tag: 'cf-task-list', settings: { sections: SECTIONS }, html: '' },
+  { name: 'All complete, with a submit section', tag: 'cf-task-list', settings: { sections: DONE, submitHeading: 'Send the request', submitLabel: 'Submit request' }, html: '' },
+  { name: 'Not complete, with a submit section', tag: 'cf-task-list', settings: { sections: SECTIONS, headingLevel: 3, submitHeading: 'Send the request', submitLabel: 'Submit request' }, html: '' },
 ];

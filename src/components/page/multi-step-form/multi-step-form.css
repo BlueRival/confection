@@ -1,16 +1,16 @@
 /* Implements layouts/multi-step-form/spec.md, spec version 0.2.0. */
-@layer bx.elements {
+@layer cf.elements {
   /* The Back button is a tertiary button. Its label lines up with the heading below it. */
-  .bx-multi-step-form__back {
+  .cf-multi-step-form__back {
     align-self: flex-start;
-    margin-inline-start: calc(var(--bx-space-200) * -1);
+    margin-inline-start: calc(var(--cf-space-200) * -1);
   }
 
-  /* The current step is a bx-form-step tag between the tags. It holds the fields of the step in one column. */
-  ::slotted(bx-form-step) {
+  /* The current step is a cf-form-step tag between the tags. It holds the fields of the step in one column. */
+  ::slotted(cf-form-step) {
     display: flex;
     flex-direction: column;
-    gap: var(--bx-space-300);
+    gap: var(--cf-space-300);
     min-inline-size: 0;
   }
 }

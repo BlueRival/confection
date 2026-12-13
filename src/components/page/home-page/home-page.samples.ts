@@ -13,14 +13,14 @@ const NEWS: SampleValue = [
   { date: 'October 14, 2026', heading: 'The storefront platform moved to production', text: 'The first workload built entirely on the new landing zone is live.', href: '#news-2' },
   { date: 'September 30, 2026', heading: 'New naming standard for projects takes effect', text: 'Project names use the team code, the workload, and the environment.', href: '#news-3' },
 ];
-const figure = (label: string, value: string): string => `<bx-stat-block slot="figures" label="${label}" value="${value}"></bx-stat-block>`;
+const figure = (label: string, value: string): string => `<cf-stat-block slot="figures" label="${label}" value="${value}"></cf-stat-block>`;
 const help =
-  '<bx-key-value-list slot="help"><bx-key-value-list-row label="Email">support@example.test</bx-key-value-list-row><bx-key-value-list-row label="Office hours">Tuesdays and Thursdays, 1 p.m. to 3 p.m. UTC</bx-key-value-list-row><bx-key-value-list-row label="Response time">Within 1 business day</bx-key-value-list-row></bx-key-value-list><div slot="help" class="bx-cluster"><bx-button variant="secondary" icon-start="mail">Submit a ticket</bx-button></div>';
+  '<cf-key-value-list slot="help"><cf-key-value-list-row label="Email">support@example.test</cf-key-value-list-row><cf-key-value-list-row label="Office hours">Tuesdays and Thursdays, 1 p.m. to 3 p.m. UTC</cf-key-value-list-row><cf-key-value-list-row label="Response time">Within 1 business day</cf-key-value-list-row></cf-key-value-list><div slot="help" class="cf-cluster"><cf-button variant="secondary" icon-start="mail">Submit a ticket</cf-button></div>';
 
 export const samples: readonly Sample[] = [
   {
     name: 'Tasks, updates, figures, and help',
-    tag: 'bx-home-page',
+    tag: 'cf-home-page',
     settings: {
       eyebrow: 'Platform team',
       heading: 'Cloud platform',
@@ -31,17 +31,17 @@ export const samples: readonly Sample[] = [
       tasks: TASKS,
       news: NEWS,
     },
-    html: ['<bx-button size="lg" icon-start="plus">Request a project</bx-button>', '<bx-link href="#signin">Sign in to see your projects</bx-link>', '<span slot="hero-aside" class="bx-status-pill bx-status-pill--success">All services operating</span>', figure('Projects', '1,284'), figure('Teams', '19'), figure('Approved in October', '63'), help].join(''),
+    html: ['<cf-button size="lg" icon-start="plus">Request a project</cf-button>', '<cf-link href="#signin">Sign in to see your projects</cf-link>', '<span slot="hero-aside" class="cf-status-pill cf-status-pill--success">All services operating</span>', figure('Projects', '1,284'), figure('Teams', '19'), figure('Approved in October', '63'), help].join(''),
   },
   {
     name: 'With an alert, no updates',
-    tag: 'bx-home-page',
+    tag: 'cf-home-page',
     settings: { heading: 'Cloud platform', lead: 'Request and manage cloud projects.', tasks: (TASKS as unknown[]).slice(0, 3) as SampleValue, tasksHeading: 'Start here', headingLevel: 2 },
-    html: '<bx-alert-banner slot="alerts" variant="warning" heading="Planned maintenance on Saturday, November 7, 2026">The request form is unavailable from 10 p.m. to 2 a.m. UTC. Running projects are not affected.</bx-alert-banner><bx-button icon-start="plus">Request a project</bx-button>',
+    html: '<cf-alert-banner slot="alerts" variant="warning" heading="Planned maintenance on Saturday, November 7, 2026">The request form is unavailable from 10 p.m. to 2 a.m. UTC. Running projects are not affected.</cf-alert-banner><cf-button icon-start="plus">Request a project</cf-button>',
   },
   {
     name: 'Custom headings, two updates',
-    tag: 'bx-home-page',
+    tag: 'cf-home-page',
     settings: {
       eyebrow: 'Records team',
       heading: 'Records portal',
@@ -54,6 +54,6 @@ export const samples: readonly Sample[] = [
       news: (NEWS as unknown[]).slice(0, 2) as SampleValue,
       helpHeading: 'Contact us',
     },
-    html: '<bx-button icon-start="search">Search records</bx-button>' + help,
+    html: '<cf-button icon-start="search">Search records</cf-button>' + help,
   },
 ];

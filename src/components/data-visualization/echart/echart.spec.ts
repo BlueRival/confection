@@ -34,29 +34,29 @@ vi.mock('echarts/renderers', () => ({ SVGRenderer: 1 }));
 const TABLE = { columns: ['Service', 'Spend', 'Note'], rows: [['Compute', 1234567, 'high'], ['Storage', 0, ''], ['Network', -5, '']] };
 
 describe('echart', () => {
-  it('renders bx-echart with its defaults', async () => {
-    const host = await mount('<bx-echart></bx-echart>');
+  it('renders cf-echart with its defaults', async () => {
+    const host = await mount('<cf-echart></cf-echart>');
     expect(host.classList.contains('hydrated')).toBe(true);
   });
 
   it('names the chart from its heading and description, shows the heading unless it is hidden, and keeps the name when it is hidden', async () => {
-    const host = await mountElement('bx-echart', { heading: 'Spend', description: 'Spend by service.' });
+    const host = await mountElement('cf-echart', { heading: 'Spend', description: 'Spend by service.' });
     expect(inside(host, '[part="chart"]').getAttribute('aria-label')).toBe('Spend. Spend by service.');
     expect(textsOf(host, '[part="title"], [part="description"]')).toEqual(['Spend', 'Spend by service.']);
     Reflect.set(host, 'hideHeading', true);
     await rendered();
     expect(allInside(host, '[part="title"]')).toHaveLength(0);
     expect(inside(host, '[part="chart"]').getAttribute('aria-label')).toBe('Spend. Spend by service.');
-    const bare = await mountElement('bx-echart', { description: 'Only text.' });
+    const bare = await mountElement('cf-echart', { description: 'Only text.' });
     expect(inside(bare, '[part="chart"]').getAttribute('aria-label')).toBe('Only text.');
   });
 
   it('writes the data table with the column names, numbers with thousands separators, the number columns aligned to the end, and again when the table is replaced or has no columns', async () => {
-    const host = await mountElement('bx-echart', { heading: 'Spend', table: TABLE });
+    const host = await mountElement('cf-echart', { heading: 'Spend', table: TABLE });
     expect(textsOf(host, 'thead th')).toEqual(['Service', 'Spend', 'Note']);
     expect(textsOf(host, 'tbody th, tbody td')).toEqual(['Compute', '1,234,567', 'high', 'Storage', '0', '', 'Network', '-5', '']);
     expect(textsOf(host, 'caption')).toEqual(['Spend']);
-    expect(allInside(host, 'thead th').map((th) => th.classList.contains('bx-chart-data-table__number'))).toEqual([false, true, false]);
+    expect(allInside(host, 'thead th').map((th) => th.classList.contains('cf-chart-data-table__number'))).toEqual([false, true, false]);
     Reflect.set(host, 'table', { columns: ['Name'], rows: [['One']] });
     await rendered();
     expect(textsOf(host, 'tbody th')).toEqual(['One']);
@@ -88,7 +88,7 @@ describe('the drawing of an echart', () => {
 
   it('waits for a width, draws once, then only resizes, and keeps one chart when the option changes', async () => {
     width = 0;
-    const host = await mountElement('bx-echart', { option: OPTION });
+    const host = await mountElement('cf-echart', { option: OPTION });
     expect(calls()).toEqual([]);
     width = 600;
     resized();
@@ -103,9 +103,9 @@ describe('the drawing of an echart', () => {
 
   it('takes the new width of its box and draws again when a narrower box wraps the legend onto more rows', async () => {
     const series = Array.from({ length: 12 }, (_, i) => ({ type: 'line', name: `Service number ${i}`, data: [i] }));
-    const host = await mountElement('bx-echart', { option: { ...OPTION, legend: {}, series } });
-    host.style.setProperty('--bx-type-label-sm-font-size', '12px');
-    host.style.setProperty('--bx-space-200', '16px');
+    const host = await mountElement('cf-echart', { option: { ...OPTION, legend: {}, series } });
+    host.style.setProperty('--cf-type-label-sm-font-size', '12px');
+    host.style.setProperty('--cf-space-200', '16px');
     resized();
     calls();
     width = 100;
@@ -114,7 +114,7 @@ describe('the drawing of an echart', () => {
   });
 
   it('draws again when the page theme changes, and keeps the range the reader zoomed to', async () => {
-    await mountElement('bx-echart', { option: OPTION });
+    await mountElement('cf-echart', { option: OPTION });
     calls();
     engine.zoom = [{ start: 20, end: 60 }];
     document.documentElement.setAttribute('data-theme', 'dark');
@@ -124,8 +124,8 @@ describe('the drawing of an echart', () => {
 
   it('starts the colors at the color start, and gives the chart the new colors each time it changes', async () => {
     const colors = ['#000001', '#000002', '#000003', '#000004', '#000005', '#000006', '#000007', '#000008'];
-    const host = await mountElement('bx-echart', { option: OPTION });
-    colors.forEach((color, i) => { host.style.setProperty(`--bx-color-dataviz-categorical-${i + 1}`, color); });
+    const host = await mountElement('cf-echart', { option: OPTION });
+    colors.forEach((color, i) => { host.style.setProperty(`--cf-color-dataviz-categorical-${i + 1}`, color); });
     Reflect.set(host, 'colorStart', 3);
     await rendered();
     expect(engine.themes.at(-1)?.color).toEqual([...colors.slice(2), ...colors.slice(0, 2)]);
@@ -137,16 +137,16 @@ describe('the drawing of an echart', () => {
   });
 
   it('gives the chart box the size the height names, and the medium one for a height it does not know', async () => {
-    const host = await mountElement('bx-echart', { option: OPTION, height: 'lg' });
+    const host = await mountElement('cf-echart', { option: OPTION, height: 'lg' });
     const sizes = (): string[] => [...inside(host, '[part="chart"]').classList].filter((name) => name.includes('--'));
-    expect(sizes()).toEqual(['bx-echart__chart--lg']);
+    expect(sizes()).toEqual(['cf-echart__chart--lg']);
     Reflect.set(host, 'height', 'huge');
     await rendered();
-    expect(sizes()).toEqual(['bx-echart__chart--md']);
+    expect(sizes()).toEqual(['cf-echart__chart--md']);
   });
 
   it('removes the chart when the option is taken away or the element leaves the page', async () => {
-    const host = await mountElement('bx-echart', { option: OPTION });
+    const host = await mountElement('cf-echart', { option: OPTION });
     calls();
     Reflect.set(host, 'option', null);
     await rendered();
@@ -159,7 +159,7 @@ describe('the drawing of an echart', () => {
   });
 
   it('gives the next option a new chart after an option the engine refuses', async () => {
-    const host = await mountElement('bx-echart', { option: OPTION });
+    const host = await mountElement('cf-echart', { option: OPTION });
     calls();
     vi.spyOn(console, 'error').mockImplementation(() => {});
     engine.fails = true;

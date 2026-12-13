@@ -1,6 +1,6 @@
 /* Implements components/visually-hidden-text/spec.md, spec version 0.1.0. */
-@layer bx.elements {
-  .bx-visually-hidden-text:not(:focus):not(:active) {
+@layer cf.elements {
+  .cf-visually-hidden-text:not(:focus):not(:active) {
     position: absolute;
     inline-size: 1px;
     block-size: 1px;

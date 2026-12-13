@@ -1,50 +1,50 @@
 /* Implements layouts/letter-document/spec.md, spec version 0.1.0. */
 /** A letter document is a US Letter page with a letterhead, a date, an address block, a subject line, a body, and a signature, for correspondence to one recipient. */
-@layer bx.elements {
+@layer cf.elements {
   /* Page 1 has no running header. The letterhead sits 36 pt from the top, 5.8824 percent of the sheet width. */
-  .bx-letter-document__body {
+  .cf-letter-document__body {
     padding-block-start: 5.8824%;
   }
 
-  .bx-letter-document__subject {
-    color: var(--bx-color-text-primary);
-    font-weight: var(--bx-font-weight-semibold);
+  .cf-letter-document__subject {
+    color: var(--cf-color-text-primary);
+    font-weight: var(--cf-font-weight-semibold);
   }
 
-  .bx-letter-document__paragraphs {
+  .cf-letter-document__paragraphs {
     display: flex;
     flex-direction: column;
-    gap: var(--bx-space-200);
+    gap: var(--cf-space-200);
     text-wrap: pretty;
   }
 
-  .bx-letter-document__closing {
+  .cf-letter-document__closing {
     display: flex;
     flex-direction: column;
-    gap: var(--bx-space-100);
+    gap: var(--cf-space-100);
     break-inside: avoid;
   }
 
   /* The digital variant marks the place of the signature field. A signed PDF holds the field, so it does not print. The frame stands clear of the name, and it is
      moved out by the same distance, so the name stays in line with the text of the letter. */
-  .bx-letter-document__signature-field {
+  .cf-letter-document__signature-field {
     inline-size: 60%;
-    margin-inline-start: calc(-1 * (var(--bx-space-150) + var(--bx-border-width-thin)));
-    padding: var(--bx-space-150);
-    border: var(--bx-border-width-thin) dashed var(--bx-color-border-strong);
-    border-radius: var(--bx-radius-detail);
+    margin-inline-start: calc(-1 * (var(--cf-space-150) + var(--cf-border-width-thin)));
+    padding: var(--cf-space-150);
+    border: var(--cf-border-width-thin) dashed var(--cf-color-border-strong);
+    border-radius: var(--cf-radius-detail);
   }
 
-  .bx-letter-document__notations {
-    color: var(--bx-color-text-primary);
-    font-family: var(--bx-type-body-sm-font-family);
-    font-weight: var(--bx-type-body-sm-font-weight);
-    font-size: var(--bx-type-body-sm-font-size);
-    line-height: var(--bx-type-body-sm-line-height);
+  .cf-letter-document__notations {
+    color: var(--cf-color-text-primary);
+    font-family: var(--cf-type-body-sm-font-family);
+    font-weight: var(--cf-type-body-sm-font-weight);
+    font-size: var(--cf-type-body-sm-font-size);
+    line-height: var(--cf-type-body-sm-line-height);
   }
 
   @media print {
-    .bx-letter-document__signature-field {
+    .cf-letter-document__signature-field {
       border-color: transparent;
     }
   }

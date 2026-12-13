@@ -1,54 +1,54 @@
 /* Implements components/reference-line/spec.md, spec version 0.1.0. */
 /** A reference line marks one fixed value or one date across a chart, such as a budget, a limit, or today, so a reader sees how the data compares with it. */
-@layer bx.elements {
-  .bx-reference-line__line {
-    stroke: var(--bx-color-border-strong);
-    stroke-width: var(--bx-border-width-thin);
+@layer cf.elements {
+  .cf-reference-line__line {
+    stroke: var(--cf-color-border-strong);
+    stroke-width: var(--cf-border-width-thin);
     shape-rendering: crispEdges;
   }
 
-  .bx-reference-line__line--threshold {
+  .cf-reference-line__line--threshold {
     stroke-dasharray: 4 3;
   }
 
-  .bx-reference-line__line--today {
-    stroke: var(--bx-color-border-brand);
-    stroke-width: var(--bx-border-width-thick);
+  .cf-reference-line__line--today {
+    stroke: var(--cf-color-border-brand);
+    stroke-width: var(--cf-border-width-thick);
   }
 
-  .bx-reference-line__label {
-    fill: var(--bx-color-text-secondary);
-    font-family: var(--bx-type-label-sm-font-family);
-    font-weight: var(--bx-type-label-sm-font-weight);
-    font-size: var(--bx-type-label-sm-font-size);
+  .cf-reference-line__label {
+    fill: var(--cf-color-text-secondary);
+    font-family: var(--cf-type-label-sm-font-family);
+    font-weight: var(--cf-type-label-sm-font-weight);
+    font-size: var(--cf-type-label-sm-font-size);
     font-variant-numeric: tabular-nums;
     paint-order: stroke;
-    stroke: var(--bx-color-background-surface);
-    stroke-width: var(--bx-border-width-heavy);
+    stroke: var(--cf-color-background-surface);
+    stroke-width: var(--cf-border-width-heavy);
     stroke-linejoin: round;
   }
 
-  .bx-reference-line__chip {
-    fill: var(--bx-color-background-inverse);
+  .cf-reference-line__chip {
+    fill: var(--cf-color-background-inverse);
   }
 
-  .bx-reference-line__chip-text {
-    fill: var(--bx-color-text-inverse);
-    font-family: var(--bx-type-label-sm-font-family);
-    font-weight: var(--bx-type-label-sm-font-weight);
-    font-size: var(--bx-type-label-sm-font-size);
+  .cf-reference-line__chip-text {
+    fill: var(--cf-color-text-inverse);
+    font-family: var(--cf-type-label-sm-font-family);
+    font-weight: var(--cf-type-label-sm-font-weight);
+    font-size: var(--cf-type-label-sm-font-size);
   }
 
   @media (forced-colors: active) {
-    .bx-reference-line__line {
+    .cf-reference-line__line {
       stroke: CanvasText;
     }
 
-    .bx-reference-line__chip {
+    .cf-reference-line__chip {
       fill: CanvasText;
     }
 
-    .bx-reference-line__chip-text {
+    .cf-reference-line__chip-text {
       fill: Canvas;
     }
   }

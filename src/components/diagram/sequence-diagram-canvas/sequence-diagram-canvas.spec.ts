@@ -7,11 +7,11 @@ import { samples } from './sequence-diagram-canvas.samples.ts';
 const sheet = fs.readFileSync(path.join(import.meta.dirname, 'sequence-diagram-canvas.css'), 'utf8');
 
 describe('sequence-diagram-canvas', () => {
-  it('styles the class bx-sequence-diagram-canvas', () => {
-    expect(sheet).toMatch(/\.bx-sequence-diagram-canvas(?![a-z0-9-])/);
+  it('styles the class cf-sequence-diagram-canvas', () => {
+    expect(sheet).toMatch(/\.cf-sequence-diagram-canvas(?![a-z0-9-])/);
   });
 });
 
 checkContract(import.meta.dirname, samples, {
-  classes: ['bx-sequence-diagram-canvas__below', 'bx-sequence-diagram-canvas__side'],
+  classes: ['cf-sequence-diagram-canvas__below', 'cf-sequence-diagram-canvas__side'],
 });

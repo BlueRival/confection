@@ -1,115 +1,115 @@
 /* Implements components/disclosure/spec.md, spec version 0.1.0. */
-@layer bx.elements {
-  .bx-disclosure {
+@layer cf.elements {
+  .cf-disclosure {
     display: block;
-    color: var(--bx-color-text-primary);
-    font-family: var(--bx-type-body-md-font-family);
-    font-weight: var(--bx-type-body-md-font-weight);
-    font-size: var(--bx-type-body-md-font-size);
-    line-height: var(--bx-type-body-md-line-height);
+    color: var(--cf-color-text-primary);
+    font-family: var(--cf-type-body-md-font-family);
+    font-weight: var(--cf-type-body-md-font-weight);
+    font-size: var(--cf-type-body-md-font-size);
+    line-height: var(--cf-type-body-md-line-height);
   }
 
-  .bx-disclosure__summary {
+  .cf-disclosure__summary {
     display: inline-flex;
     align-items: center;
-    gap: var(--bx-space-100);
-    min-block-size: var(--bx-size-control-md);
-    padding-inline: var(--bx-space-150);
-    border-radius: var(--bx-radius-control);
-    color: var(--bx-color-text-link);
-    font-family: var(--bx-type-label-lg-font-family);
-    font-weight: var(--bx-font-weight-semibold);
-    font-size: var(--bx-type-label-lg-font-size);
-    line-height: var(--bx-type-label-lg-line-height);
-    letter-spacing: var(--bx-type-label-lg-letter-spacing);
+    gap: var(--cf-space-100);
+    min-block-size: var(--cf-size-control-md);
+    padding-inline: var(--cf-space-150);
+    border-radius: var(--cf-radius-control);
+    color: var(--cf-color-text-link);
+    font-family: var(--cf-type-label-lg-font-family);
+    font-weight: var(--cf-font-weight-semibold);
+    font-size: var(--cf-type-label-lg-font-size);
+    line-height: var(--cf-type-label-lg-line-height);
+    letter-spacing: var(--cf-type-label-lg-letter-spacing);
     list-style: none;
     cursor: pointer;
     user-select: none;
-    transition: background-color var(--bx-motion-duration-fast) var(--bx-motion-easing-standard);
+    transition: background-color var(--cf-motion-duration-fast) var(--cf-motion-easing-standard);
   }
 
-  .bx-disclosure__summary::-webkit-details-marker {
+  .cf-disclosure__summary::-webkit-details-marker {
     display: none;
   }
 
-  .bx-disclosure__summary:hover {
-    background: color-mix(in srgb, currentColor calc(var(--bx-opacity-state-hover) * 100%), transparent);
+  .cf-disclosure__summary:hover {
+    background: color-mix(in srgb, currentColor calc(var(--cf-opacity-state-hover) * 100%), transparent);
   }
 
-  .bx-disclosure__summary:active {
-    background: color-mix(in srgb, currentColor calc(var(--bx-opacity-state-pressed) * 100%), transparent);
+  .cf-disclosure__summary:active {
+    background: color-mix(in srgb, currentColor calc(var(--cf-opacity-state-pressed) * 100%), transparent);
   }
 
-  .bx-disclosure__summary:focus-visible {
-    outline: var(--bx-focus-ring-width) solid var(--bx-focus-ring-color);
-    outline-offset: var(--bx-focus-ring-offset);
+  .cf-disclosure__summary:focus-visible {
+    outline: var(--cf-focus-ring-width) solid var(--cf-focus-ring-color);
+    outline-offset: var(--cf-focus-ring-offset);
   }
 
-  .bx-disclosure__icon {
+  .cf-disclosure__icon {
     inline-size: 1.25em;
     block-size: 1.25em;
     flex: none;
-    transition: transform var(--bx-motion-duration-fast) var(--bx-motion-easing-standard);
+    transition: transform var(--cf-motion-duration-fast) var(--cf-motion-easing-standard);
   }
 
-  .bx-disclosure[open] .bx-disclosure__icon {
+  .cf-disclosure[open] .cf-disclosure__icon {
     transform: rotate(0.5turn);
   }
 
-  .bx-disclosure__content {
+  .cf-disclosure__content {
     display: flex;
     flex-direction: column;
-    gap: var(--bx-space-150);
-    margin-inline-start: var(--bx-space-150);
-    padding: var(--bx-space-100) 0 var(--bx-space-100) var(--bx-space-250);
-    border-inline-start: var(--bx-border-width-thick) solid var(--bx-color-border-default);
+    gap: var(--cf-space-150);
+    margin-inline-start: var(--cf-space-150);
+    padding: var(--cf-space-100) 0 var(--cf-space-100) var(--cf-space-250);
+    border-inline-start: var(--cf-border-width-thick) solid var(--cf-color-border-default);
   }
 
   /* Text with a link or a bold word in it stays one sentence. In a column each piece would take a row of its own. */
-  .bx-disclosure__content--text {
+  .cf-disclosure__content--text {
     display: block;
   }
 
-  .bx-disclosure--boxed {
-    border: var(--bx-border-width-thin) solid var(--bx-color-border-default);
-    border-radius: var(--bx-radius-container);
-    background: var(--bx-color-background-surface-subtle);
+  .cf-disclosure--boxed {
+    border: var(--cf-border-width-thin) solid var(--cf-color-border-default);
+    border-radius: var(--cf-radius-container);
+    background: var(--cf-color-background-surface-subtle);
   }
 
-  .bx-disclosure--boxed .bx-disclosure__summary {
+  .cf-disclosure--boxed .cf-disclosure__summary {
     display: flex;
     inline-size: 100%;
-    min-block-size: var(--bx-size-control-lg);
-    padding-inline: var(--bx-space-250);
-    border-radius: var(--bx-radius-container);
+    min-block-size: var(--cf-size-control-lg);
+    padding-inline: var(--cf-space-250);
+    border-radius: var(--cf-radius-container);
     justify-content: space-between;
   }
 
-  .bx-disclosure--boxed .bx-disclosure__content {
+  .cf-disclosure--boxed .cf-disclosure__content {
     margin-inline-start: 0;
-    padding: 0 var(--bx-space-250) var(--bx-space-250);
+    padding: 0 var(--cf-space-250) var(--cf-space-250);
     border-inline-start: 0;
   }
 
   /* The animated form opens and closes the content over a block size transition. */
-  .bx-disclosure--animated {
+  .cf-disclosure--animated {
     interpolate-size: allow-keywords;
   }
 
-  .bx-disclosure--animated::details-content {
+  .cf-disclosure--animated::details-content {
     block-size: 0;
     overflow: clip;
     transition:
-      block-size var(--bx-motion-duration-moderate) var(--bx-motion-easing-standard),
-      content-visibility var(--bx-motion-duration-moderate) var(--bx-motion-easing-standard) allow-discrete;
+      block-size var(--cf-motion-duration-moderate) var(--cf-motion-easing-standard),
+      content-visibility var(--cf-motion-duration-moderate) var(--cf-motion-easing-standard) allow-discrete;
   }
 
-  .bx-disclosure--animated[open]::details-content {
+  .cf-disclosure--animated[open]::details-content {
     block-size: auto;
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .bx-disclosure--animated::details-content {
+    .cf-disclosure--animated::details-content {
       transition: none;
     }
   }

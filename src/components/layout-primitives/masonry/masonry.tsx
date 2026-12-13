@@ -14,11 +14,11 @@ import { placeItems } from './masonry.helpers';
  * @part item - The box around each item.
  */
 @Component({
-  tag: 'bx-masonry',
+  tag: 'cf-masonry',
   styleUrls: ['../../../shared/shadow-base.css', 'masonry.css', 'masonry.host.css'],
   shadow: true,
 })
-export class BxMasonry {
+export class CfMasonry {
   @Element() host!: HTMLElement;
 
   /** The least width of a column: sm (200 px), md (280 px), or lg (384 px). As many columns as fit are used. */
@@ -49,7 +49,7 @@ export class BxMasonry {
   }
 
   private items(): readonly HTMLElement[] {
-    return [...this.grid?.querySelectorAll<HTMLElement>('.bx-masonry__item') ?? []];
+    return [...this.grid?.querySelectorAll<HTMLElement>('.cf-masonry__item') ?? []];
   }
 
   // The number of columns and the gap come from the stylesheet, so the width of a column is stated in one place. They are read from the plain grid, because the
@@ -57,7 +57,7 @@ export class BxMasonry {
   private place(): void {
     // There is nothing to measure while the element is hidden, and where a page is drawn on a server.
     if (!this.grid?.offsetWidth) return;
-    this.grid.classList.remove('bx-masonry--placed');
+    this.grid.classList.remove('cf-masonry--placed');
     const style = getComputedStyle(this.grid);
     const columns = style.gridTemplateColumns.split(' ').length;
     const items = this.items();
@@ -66,7 +66,7 @@ export class BxMasonry {
       item.style.setProperty('--_column', String((places[index]?.column ?? 0) + 1));
       item.style.setProperty('--_top', `${places[index]?.top ?? 0}px`);
     });
-    this.grid.classList.add('bx-masonry--placed');
+    this.grid.classList.add('cf-masonry--placed');
   }
 
   render() {
@@ -74,8 +74,8 @@ export class BxMasonry {
     nameSlots(children, (index) => `item-${index}`);
     return (
       <div part="grid" ref={(grid) => { this.grid = grid; }}
-        class={{ 'bx-masonry': true, [`bx-masonry--column-${this.columnWidth}`]: this.columnWidth !== 'md', [`bx-masonry--gap-${this.gap}`]: this.gap !== 'default' }}>
-        {children.map((_, index) => <div part="item" class="bx-masonry__item"><slot name={`item-${index}`}></slot></div>)}
+        class={{ 'cf-masonry': true, [`cf-masonry--column-${this.columnWidth}`]: this.columnWidth !== 'md', [`cf-masonry--gap-${this.gap}`]: this.gap !== 'default' }}>
+        {children.map((_, index) => <div part="item" class="cf-masonry__item"><slot name={`item-${index}`}></slot></div>)}
       </div>
     );
   }

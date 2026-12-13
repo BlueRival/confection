@@ -6,8 +6,8 @@ import { undefinedProperties } from '../../../spec-support/sheets.ts';
 const sheet = fs.readFileSync(path.join(import.meta.dirname, 'base.css'), 'utf8');
 
 describe('the base stylesheet', () => {
-  it('puts its rules in the layer bx.base', () => {
-    expect(sheet).toMatch(/@layer bx\.base \{/);
+  it('puts its rules in the layer cf.base', () => {
+    expect(sheet).toMatch(/@layer cf\.base \{/);
   });
 
   it('reads only custom properties that exist', () => {

@@ -5,12 +5,12 @@ import { checkContract } from '../../../../spec-support/contract.ts';
 import { samples } from './metric-card.samples.ts';
 
 describe('metric-card', () => {
-  it('renders bx-metric-card with its defaults', async () => {
-    const host = await mount('<bx-metric-card></bx-metric-card>');
+  it('renders cf-metric-card with its defaults', async () => {
+    const host = await mount('<cf-metric-card></cf-metric-card>');
     expect(host.classList.contains('hydrated')).toBe(true);
   });
 });
 
 checkContract(import.meta.dirname, samples, {
-  classes: ['bx-metric-card__area', 'bx-metric-card__line'],
+  classes: ['cf-metric-card__area', 'cf-metric-card__line'],
 });

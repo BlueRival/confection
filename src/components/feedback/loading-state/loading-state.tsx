@@ -2,40 +2,40 @@
 import { Component, Prop, h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 
-const bar = (modifier = ''): VNode => <span class={modifier ? `bx-skeleton-shape ${modifier}` : 'bx-skeleton-shape'}></span>;
+const bar = (modifier = ''): VNode => <span class={modifier ? `cf-skeleton-shape ${modifier}` : 'cf-skeleton-shape'}></span>;
 
 // A placeholder card with the layout of a summary card.
 const cardSkeleton = (): VNode => (
-  <div class="bx-loading-state__item">
-    {bar('bx-skeleton-shape--title')}
-    {bar('bx-skeleton-shape--value')}
+  <div class="cf-loading-state__item">
+    {bar('cf-skeleton-shape--title')}
+    {bar('cf-skeleton-shape--value')}
     {bar()}
-    {bar('bx-skeleton-shape--medium')}
+    {bar('cf-skeleton-shape--medium')}
   </div>
 );
 
 // A placeholder row with the columns of a table. The middle column leaves in the narrow range.
 const rowSkeleton = (): VNode => (
-  <div class="bx-loading-state__row">
-    <div class="bx-loading-state__cell bx-loading-state__cell--wide">{bar('bx-skeleton-shape--medium')}</div>
-    <div class="bx-loading-state__cell bx-loading-state__cell--optional bx-loading-state__cell--wide">{bar()}</div>
-    <div class="bx-loading-state__cell">{bar('bx-skeleton-shape--short')}</div>
+  <div class="cf-loading-state__row">
+    <div class="cf-loading-state__cell cf-loading-state__cell--wide">{bar('cf-skeleton-shape--medium')}</div>
+    <div class="cf-loading-state__cell cf-loading-state__cell--optional cf-loading-state__cell--wide">{bar()}</div>
+    <div class="cf-loading-state__cell">{bar('cf-skeleton-shape--short')}</div>
   </div>
 );
 
 const detailSkeleton = (): VNode => (
-  <div class="bx-loading-state__item">
-    <div class="bx-loading-state__row">
-      {bar('bx-skeleton-shape--circle')}
-      <div class="bx-loading-state__cell">{bar('bx-skeleton-shape--title')}</div>
+  <div class="cf-loading-state__item">
+    <div class="cf-loading-state__row">
+      {bar('cf-skeleton-shape--circle')}
+      <div class="cf-loading-state__cell">{bar('cf-skeleton-shape--title')}</div>
     </div>
-    {bar()}{bar()}{bar('bx-skeleton-shape--medium')}
-    {bar('bx-skeleton-shape--panel')}
+    {bar()}{bar()}{bar('cf-skeleton-shape--medium')}
+    {bar('cf-skeleton-shape--panel')}
   </div>
 );
 
 const cardsSkeleton = (): VNode => (
-  <div class="bx-loading-state__grid bx-loading-state__grid--three">{[1, 2, 3].map(() => cardSkeleton())}</div>
+  <div class="cf-loading-state__grid cf-loading-state__grid--three">{[1, 2, 3].map(() => cardSkeleton())}</div>
 );
 
 const SHAPES: Readonly<Record<string, () => VNode>> = {
@@ -55,14 +55,14 @@ const SHAPES: Readonly<Record<string, () => VNode>> = {
  * @part status - The visually hidden status message.
  */
 @Component({
-  tag: 'bx-loading-state',
+  tag: 'cf-loading-state',
   styleUrls: [
     '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../../layout-primitives/stack/stack.css',
     '../../media/skeleton-shape/skeleton-shape.css', 'loading-state.css', 'loading-state.host.css',
   ],
   shadow: true,
 })
-export class BxLoadingState {
+export class CfLoadingState {
   /** The layout of the placeholder shapes: cards, table, or detail. */
   @Prop({ reflect: true }) shape: 'cards' | 'table' | 'detail' = 'cards';
   /** Shows the placeholder shapes in place of the content. Set it while the request runs. */
@@ -73,9 +73,9 @@ export class BxLoadingState {
   render() {
     const placeholder = SHAPES[this.shape] ?? cardsSkeleton;
     return (
-      <div part="base" class="bx-loading-state bx-stack" aria-busy={this.loading ? 'true' : 'false'}>
+      <div part="base" class="cf-loading-state cf-stack" aria-busy={this.loading ? 'true' : 'false'}>
         {this.loading ? <div part="skeleton" aria-hidden="true">{placeholder()}</div> : <slot></slot>}
-        <p part="status" class="bx-visually-hidden-text" role="status">{this.loading ? this.label : ''}</p>
+        <p part="status" class="cf-visually-hidden-text" role="status">{this.loading ? this.label : ''}</p>
       </div>
     );
   }

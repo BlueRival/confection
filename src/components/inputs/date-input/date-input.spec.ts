@@ -11,7 +11,7 @@ interface DateInputHost extends HTMLElement { value: string }
 
 // A date input, and its month, day and year fields.
 async function dateInput(settings: Record<string, unknown> = {}): Promise<{ host: DateInputHost; month: HTMLInputElement; day: HTMLInputElement; year: HTMLInputElement }> {
-  const host = await mountElement<DateInputHost>('bx-date-input', { label: 'Birth date', ...settings });
+  const host = await mountElement<DateInputHost>('cf-date-input', { label: 'Birth date', ...settings });
   return { host, month: inside<HTMLInputElement>(host, '#month'), day: inside<HTMLInputElement>(host, '#day'), year: inside<HTMLInputElement>(host, '#year') };
 }
 
@@ -23,11 +23,11 @@ async function typeDate(fields: { month: HTMLInputElement; day: HTMLInputElement
   await leave(fields.year);
 }
 
-const errorOf = (host: HTMLElement): string => textsOf(host, '.bx-inline-validation-message')[0] ?? '';
+const errorOf = (host: HTMLElement): string => textsOf(host, '.cf-inline-validation-message')[0] ?? '';
 
 describe('date-input', () => {
-  it('renders bx-date-input with its defaults', async () => {
-    const host = await mount('<bx-date-input></bx-date-input>');
+  it('renders cf-date-input with its defaults', async () => {
+    const host = await mount('<cf-date-input></cf-date-input>');
     expect(host.classList.contains('hydrated')).toBe(true);
   });
 

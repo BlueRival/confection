@@ -5,10 +5,10 @@ import { checkContract } from '../../../../spec-support/contract.ts';
 import { samples } from './ordered-list.samples.ts';
 
 describe('ordered-list', () => {
-  it('renders bx-ordered-list with its defaults', async () => {
-    const host = await mount('<bx-ordered-list></bx-ordered-list>');
+  it('renders cf-ordered-list with its defaults', async () => {
+    const host = await mount('<cf-ordered-list></cf-ordered-list>');
     expect(host.classList.contains('hydrated')).toBe(true);
   });
 });
 
-checkContract(import.meta.dirname, samples, { classes: ['bx-ordered-list__item'] });
+checkContract(import.meta.dirname, samples, { classes: ['cf-ordered-list__item'] });

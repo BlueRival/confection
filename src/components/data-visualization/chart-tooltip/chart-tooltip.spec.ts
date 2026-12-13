@@ -7,8 +7,8 @@ import { samples } from './chart-tooltip.samples.ts';
 const sheet = fs.readFileSync(path.join(import.meta.dirname, 'chart-tooltip.css'), 'utf8');
 
 describe('chart-tooltip', () => {
-  it('styles the class bx-chart-tooltip', () => {
-    expect(sheet).toMatch(/\.bx-chart-tooltip(?![a-z0-9-])/);
+  it('styles the class cf-chart-tooltip', () => {
+    expect(sheet).toMatch(/\.cf-chart-tooltip(?![a-z0-9-])/);
   });
 });
 

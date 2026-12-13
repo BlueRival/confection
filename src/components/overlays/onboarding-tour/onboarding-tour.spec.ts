@@ -21,16 +21,16 @@ const STEPS = [
 
 // A tour of three steps beside the button that its first step points at, and what it tells the page.
 async function tour(settings: Record<string, unknown> = {}): Promise<{ host: TourHost; steps: unknown[]; completes: unknown[]; skips: unknown[]; button: (part: string) => HTMLElement }> {
-  const host = await mountElement<TourHost>('bx-onboarding-tour', { steps: STEPS, ...settings });
+  const host = await mountElement<TourHost>('cf-onboarding-tour', { steps: STEPS, ...settings });
   document.body.insertAdjacentHTML('beforeend', '<button id="find">Find</button>');
-  return { host, steps: heard(host, 'bx-step-change'), completes: heard(host, 'bx-complete'), skips: heard(host, 'bx-skip'), button: (part) => inside(host, `[part="${part}"]`) };
+  return { host, steps: heard(host, 'cf-step-change'), completes: heard(host, 'cf-complete'), skips: heard(host, 'cf-skip'), button: (part) => inside(host, `[part="${part}"]`) };
 }
 
 afterEach(() => document.querySelector('#find')?.remove());
 
 describe('onboarding-tour', () => {
-  it('renders bx-onboarding-tour with its defaults', async () => {
-    const host = await mount('<bx-onboarding-tour></bx-onboarding-tour>');
+  it('renders cf-onboarding-tour with its defaults', async () => {
+    const host = await mount('<cf-onboarding-tour></cf-onboarding-tour>');
     expect(host.classList.contains('hydrated')).toBe(true);
   });
 
@@ -122,16 +122,16 @@ describe('onboarding-tour', () => {
     const { host } = await tour();
     await host.start();
     await rendered();
-    expect(host.shadowRoot?.querySelector('.bx-onboarding-tour__panel--centered')).toBeNull();
+    expect(host.shadowRoot?.querySelector('.cf-onboarding-tour__panel--centered')).toBeNull();
     expect(inside(host, '[part="ring"]').hidden).toBe(false);
     for (const index of [1, 2]) {
       await host.goTo(index);
       await rendered();
       await rendered();
-      expect(inside(host, '.bx-onboarding-tour__panel--centered')).toBeTruthy();
+      expect(inside(host, '.cf-onboarding-tour__panel--centered')).toBeTruthy();
       expect(inside(host, '[part="ring"]').hidden).toBe(true);
     }
-    const empty = await mountElement<TourHost>('bx-onboarding-tour');
+    const empty = await mountElement<TourHost>('cf-onboarding-tour');
     await empty.start();
     await rendered();
     expect([empty.open, allInside(empty, '[role="dialog"]')]).toEqual([false, []]);
@@ -142,14 +142,14 @@ describe('onboarding-tour', () => {
   it('places the ring from the corner of the frame that holds what the tour fixes', async () => {
     const box = (top: number, left: number, width: number, height: number): DOMRect => new DOMRect(left, top, width, height);
     const measure = vi.spyOn(Element.prototype, 'getBoundingClientRect').mockImplementation(function measured(this: Element) {
-      if (this.classList.contains('bx-onboarding-tour')) return box(500, 40, 800, 600);
+      if (this.classList.contains('cf-onboarding-tour')) return box(500, 40, 800, 600);
       return this.id === 'target' ? box(620, 140, 100, 40) : box(0, 0, 0, 0);
     });
-    const host = await mount<HTMLElement & { steps: object[]; open: boolean }>('<bx-onboarding-tour></bx-onboarding-tour><button id="target">Export</button>');
+    const host = await mount<HTMLElement & { steps: object[]; open: boolean }>('<cf-onboarding-tour></cf-onboarding-tour><button id="target">Export</button>');
     Object.assign(host, { steps: [{ target: '#target', heading: 'Export', body: 'Download the report.' }], open: true });
     await rendered();
     await rendered();
-    const ring = host.shadowRoot?.querySelector<HTMLElement>('.bx-onboarding-tour__ring');
+    const ring = host.shadowRoot?.querySelector<HTMLElement>('.cf-onboarding-tour__ring');
     measure.mockRestore();
     expect([ring?.style.getPropertyValue('--_ring-top'), ring?.style.getPropertyValue('--_ring-left')]).toEqual(['120px', '100px']);
   });
@@ -165,7 +165,7 @@ describe('onboarding-tour', () => {
     { where: 'above a target at the bottom of the window', placement: 'bottom', left: 500, top: 700, direction: 'ltr', at: ['400px', '492px'] },
     { where: 'inside the window when its target is at the edge', placement: 'bottom', left: 0, top: 300, direction: 'ltr', at: ['8px', '348px'] },
   ])('puts the panel $where', async ({ placement, left, top, direction, at }) => {
-    const layout = placeBoxes({ '.bx-onboarding-tour': [0, 0, 1280, 800], '.bx-onboarding-tour__panel': [0, 0, 300, 200], '#find': [left, top, 100, 40] });
+    const layout = placeBoxes({ '.cf-onboarding-tour': [0, 0, 1280, 800], '.cf-onboarding-tour__panel': [0, 0, 300, 200], '#find': [left, top, 100, 40] });
     vi.spyOn(window, 'getComputedStyle').mockReturnValue({ direction, fontSize: '16px', getPropertyValue: () => '8px' } as unknown as CSSStyleDeclaration);
     try {
       const { host } = await tour();
@@ -188,7 +188,7 @@ describe('onboarding-tour', () => {
 
 checkContract(import.meta.dirname, samples, {
   classes: [
-    'bx-onboarding-tour', 'bx-onboarding-tour__actions', 'bx-onboarding-tour__body', 'bx-onboarding-tour__count', 'bx-onboarding-tour__heading',
-    'bx-onboarding-tour__panel', 'bx-onboarding-tour__panel--centered', 'bx-onboarding-tour__ring', 'bx-onboarding-tour__skip',
+    'cf-onboarding-tour', 'cf-onboarding-tour__actions', 'cf-onboarding-tour__body', 'cf-onboarding-tour__count', 'cf-onboarding-tour__heading',
+    'cf-onboarding-tour__panel', 'cf-onboarding-tour__panel--centered', 'cf-onboarding-tour__ring', 'cf-onboarding-tour__skip',
   ],
 });

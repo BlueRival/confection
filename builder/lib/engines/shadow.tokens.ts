@@ -12,7 +12,7 @@ import { elevationNameSchema, type NormalizedConfig } from './config.ts';
 const layerSchema = z.tuple([z.number(), z.number(), z.number(), z.number(), z.number()]).readonly();
 type Layer = z.infer<typeof layerSchema>;
 
-/** The shadows of each elevation (template/design-system/stock/elevation.json): the layers of each level, and the factor of the opacity in the dark theme. */
+/** The shadows of each elevation (builder/stock/elevation.json): the layers of each level, and the factor of the opacity in the dark theme. */
 const elevationFileSchema = z.record(
   elevationNameSchema,
   z.object({ darkOpacityFactor: z.number(), levels: z.record(z.string(), z.array(layerSchema).readonly()).readonly() }).readonly(),

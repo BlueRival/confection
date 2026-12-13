@@ -7,8 +7,8 @@ import { samples } from './two-column-slide.samples.ts';
 const sheet = fs.readFileSync(path.join(import.meta.dirname, 'two-column-slide.css'), 'utf8');
 
 describe('two-column-slide', () => {
-  it('styles the class bx-two-column-slide', () => {
-    expect(sheet).toMatch(/\.bx-two-column-slide(?![a-z0-9-])/);
+  it('styles the class cf-two-column-slide', () => {
+    expect(sheet).toMatch(/\.cf-two-column-slide(?![a-z0-9-])/);
   });
 });
 

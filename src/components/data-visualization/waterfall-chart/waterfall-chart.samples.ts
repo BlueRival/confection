@@ -25,7 +25,7 @@ const TICKETS: Record<string, string | number | boolean>[] = [
 ];
 
 export const samples: readonly Sample[] = [
-  { name: 'Budget to actual spend', tag: 'bx-waterfall-chart', settings: { label: 'Budget to actual spend, FY2026', format: 'currency', categoryLabel: 'Step', data: BUDGET, summary: 'Actual spend was $6.9 million, $2.7 million over the $4.2 million budget.' }, html: '' },
-  { name: 'Findings backlog, small', tag: 'bx-waterfall-chart', settings: { label: 'Open security findings, October 2026', format: 'number', size: 'sm', categoryLabel: 'Step', data: BACKLOG, summary: 'Open findings fell from 412 to 299 in October.' }, html: '' },
-  { name: 'Ticket queue, large', tag: 'bx-waterfall-chart', settings: { label: 'Open tickets, September 2026', format: 'number', size: 'lg', categoryLabel: 'Step', data: TICKETS, summary: 'The queue grew from 58 to 62 open tickets in September.' }, html: '' },
+  { name: 'Budget to actual spend', tag: 'cf-waterfall-chart', settings: { label: 'Budget to actual spend, FY2026', format: 'currency', categoryLabel: 'Step', data: BUDGET, summary: 'Actual spend was $6.9 million, $2.7 million over the $4.2 million budget.' }, html: '' },
+  { name: 'Findings backlog, small', tag: 'cf-waterfall-chart', settings: { label: 'Open security findings, October 2026', format: 'number', size: 'sm', categoryLabel: 'Step', data: BACKLOG, summary: 'Open findings fell from 412 to 299 in October.' }, html: '' },
+  { name: 'Ticket queue, large', tag: 'cf-waterfall-chart', settings: { label: 'Open tickets, September 2026', format: 'number', size: 'lg', categoryLabel: 'Step', data: TICKETS, summary: 'The queue grew from 58 to 62 open tickets in September.' }, html: '' },
 ];

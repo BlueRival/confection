@@ -1,6 +1,6 @@
 import { Component, Element, Event, Fragment, Prop, h } from '@stencil/core';
 import type { EventEmitter, VNode } from '@stencil/core';
-import { BxChart } from '../../../shared/chart';
+import { CfChart } from '../../../shared/chart';
 import { GLYPH, bandScale, formatValue, linearScale, tickFormat, wrapLabel } from '../../../shared/chart.helpers';
 import type { ChartPoint, ChartReading } from '../../../shared/chart.helpers';
 import { fitTicks } from '../../../shared/chart-parts/chart-parts';
@@ -12,14 +12,14 @@ import type { RangeBarPlot, RangePointFocus, RangeRow } from './range-bar-chart.
  * A chart that shows a low and a high value for each category, as a bar that runs from one to the other. `data` is
  * [{ label, from, to }]. A row without both values has no bar and reads "No data".
  *
- * @fires bx-point-focus - When a bar becomes the active reading, by pointer or keyboard. detail: { index, label, from, to }.
+ * @fires cf-point-focus - When a bar becomes the active reading, by pointer or keyboard. detail: { index, label, from, to }.
  * @part figure - The figure that holds the plot, the summary, and the data table.
  * @part plot - The focusable plot area.
  * @part tooltip - The tooltip.
  * @part table - The data table disclosure.
  */
 @Component({
-  tag: 'bx-range-bar-chart',
+  tag: 'cf-range-bar-chart',
   styleUrls: [
     '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../../data-display/table/table.css',
     '../chart-axis/chart-axis.css', '../chart-tooltip/chart-tooltip.css', '../chart-data-table/chart-data-table.css',
@@ -28,7 +28,7 @@ import type { RangeBarPlot, RangePointFocus, RangeRow } from './range-bar-chart.
   ],
   shadow: true,
 })
-export class BxRangeBarChart extends BxChart {
+export class CfRangeBarChart extends CfChart {
   @Element() host!: HTMLElement;
 
   /** The categorical color of the bars, from 1 to 8. */
@@ -40,7 +40,7 @@ export class BxRangeBarChart extends BxChart {
   /** The name of the column of high values in the table of the data. */
   @Prop() highLabel = 'High';
   /** When a bar becomes the active reading, by pointer or keyboard. detail: { index, label, from, to }. */
-  @Event({ eventName: 'bx-point-focus', bubbles: true, composed: true, cancelable: false }) bxPointFocus!: EventEmitter<RangePointFocus>;
+  @Event({ eventName: 'cf-point-focus', bubbles: true, composed: true, cancelable: false }) cfPointFocus!: EventEmitter<RangePointFocus>;
 
   protected override kind = 'Range bar chart';
 
@@ -67,7 +67,7 @@ export class BxRangeBarChart extends BxChart {
   override componentDidRender(): void {
     super.componentDidRender();
     const row = this.activeChanged() ? this.rows[this.active] : undefined;
-    if (row) this.bxPointFocus.emit({ index: this.active, label: row.label, from: row.range?.[0] ?? null, to: row.range?.[1] ?? null });
+    if (row) this.cfPointFocus.emit({ index: this.active, label: row.label, from: row.range?.[0] ?? null, to: row.range?.[1] ?? null });
   }
 
   private measure(w: number): RangeBarPlot {
@@ -107,8 +107,8 @@ export class BxRangeBarChart extends BxChart {
     const x = Math.round(m.x(t)) + 0.5;
     return (
       <Fragment>
-        <line class={t === 0 ? 'bx-chart-axis__baseline' : 'bx-chart-axis__grid'} x1={x} x2={x} y1={TOP} y2={m.plotBottom}></line>
-        <text class="bx-chart-axis__tick" x={m.x(t)} y={m.plotBottom + 18} text-anchor="middle">{m.fmtTick(t)}</text>
+        <line class={t === 0 ? 'cf-chart-axis__baseline' : 'cf-chart-axis__grid'} x1={x} x2={x} y1={TOP} y2={m.plotBottom}></line>
+        <text class="cf-chart-axis__tick" x={m.x(t)} y={m.plotBottom + 18} text-anchor="middle">{m.fmtTick(t)}</text>
       </Fragment>
     );
   }
@@ -120,9 +120,9 @@ export class BxRangeBarChart extends BxChart {
     const lines = m.lines[i] ?? [];
     return (
       <Fragment>
-        <rect class={`bx-chart-axis__hit ${active ? 'bx-chart-axis__hit--active' : ''}`} x="0" y={band.start(i)} width={this.width} height={band.band}
+        <rect class={`cf-chart-axis__hit ${active ? 'cf-chart-axis__hit--active' : ''}`} x="0" y={band.start(i)} width={this.width} height={band.band}
           rx="4" onPointerEnter={() => { this.active = i; }}></rect>
-        <text class={`bx-chart-axis__category ${active ? 'bx-chart-axis__category--active' : ''}`} x={left - 10} y={band.center(i)} text-anchor="end" pointer-events="none">
+        <text class={`cf-chart-axis__category ${active ? 'cf-chart-axis__category--active' : ''}`} x={left - 10} y={band.center(i)} text-anchor="end" pointer-events="none">
           {lines.map((line, n) => <tspan x={left - 10} dy={n ? '1.2em' : lines.length > 1 ? '-0.28em' : '0.32em'}>{line}</tspan>)}
         </text>
         {this.renderRange(m, row, i)}
@@ -139,13 +139,13 @@ export class BxRangeBarChart extends BxChart {
     const top = band.center(i) - band.mark / 2;
     if (active) this.anchor = { x: middle, y: band.start(i), below: top + band.mark };
     const value = (x: number, anchor: string, text: string): VNode => (
-      <text class="bx-chart-axis__value bx-range-bar-chart__value" x={x} y={band.center(i)} dy="0.32em" text-anchor={anchor} pointer-events="none">{text}</text>
+      <text class="cf-chart-axis__value cf-range-bar-chart__value" x={x} y={band.center(i)} dy="0.32em" text-anchor={anchor} pointer-events="none">{text}</text>
     );
     if (low === null) return value(middle, 'start', formatValue(null));
     const width = Math.max(SMALLEST_BAR, m.x(high) - m.x(low));
     return (
       <Fragment>
-        <rect class={`bx-range-bar-chart__bar bx-range-bar-chart__bar--s${this.color} ${active ? 'bx-range-bar-chart__bar--active' : ''}`}
+        <rect class={`cf-range-bar-chart__bar cf-range-bar-chart__bar--s${this.color} ${active ? 'cf-range-bar-chart__bar--active' : ''}`}
           x={middle - width / 2} y={top} width={width} height={band.mark} rx="4" pointer-events="none"></rect>
         {value(middle - width / 2 - VALUE_GAP, 'end', m.fmtEnd(low))}
         {value(middle + width / 2 + VALUE_GAP, 'start', m.fmtEnd(high))}

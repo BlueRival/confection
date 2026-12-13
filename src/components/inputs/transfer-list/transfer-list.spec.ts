@@ -24,7 +24,7 @@ async function tick(host: HTMLElement, id: string, on = true): Promise<void> {
 
 describe('transfer-list', () => {
   it('moves the checked items in the order they are added, and gives them to the form', async () => {
-    const host = await mountElement('bx-transfer-list', { items: ITEMS, value: ['c'], name: 'people' });
+    const host = await mountElement('cf-transfer-list', { items: ITEMS, value: ['c'], name: 'people' });
     const sent: unknown[] = [];
     host.addEventListener('change', () => { sent.push((internalsOf(host).value as FormData).getAll('people')); });
     await tick(host, '#item-0');
@@ -34,14 +34,14 @@ describe('transfer-list', () => {
   });
 
   it('moves items back to their own place in the first list', async () => {
-    const host = await mountElement('bx-transfer-list', { items: ITEMS, value: ['b', 'a'] });
+    const host = await mountElement('cf-transfer-list', { items: ITEMS, value: ['b', 'a'] });
     await tick(host, '#item-0');
     await click(inside(host, '[part="remove"]'));
     expect([panels(host), Reflect.get(host, 'value')]).toEqual([[['Ana', 'Chen', 'Dana'], ['Ben']], ['b']]);
   });
 
   it('tells the page once for each move, and not when an item is only checked', async () => {
-    const host = await mountElement('bx-transfer-list', { items: ITEMS });
+    const host = await mountElement('cf-transfer-list', { items: ITEMS });
     const events = [heard(host, 'input'), heard(host, 'change')];
     const lengths = (): number[] => events.map((list) => list.length);
     await tick(host, '#item-0');
@@ -52,7 +52,7 @@ describe('transfer-list', () => {
   });
 
   it('leaves a moved item unchecked, counts each list, and says where the items went', async () => {
-    const host = await mountElement('bx-transfer-list', { items: ITEMS, value: ['c'], chosenLabel: 'Shown' });
+    const host = await mountElement('cf-transfer-list', { items: ITEMS, value: ['c'], chosenLabel: 'Shown' });
     await tick(host, '#item-0');
     await tick(host, '#item-1');
     expect(counts(host)).toEqual(['2 of 3 selected', '0 of 1 selected']);
@@ -62,7 +62,7 @@ describe('transfer-list', () => {
   });
 
   it('checks every item of one list that can move, then none of them', async () => {
-    const host = await mountElement('bx-transfer-list', { items: ITEMS, value: ['c'] });
+    const host = await mountElement('cf-transfer-list', { items: ITEMS, value: ['c'] });
     const all = inside(host, '#available-all') as HTMLInputElement;
     await tick(host, '#item-1');
     expect([all.checked, all.indeterminate]).toEqual([false, true]);
@@ -73,7 +73,7 @@ describe('transfer-list', () => {
   });
 
   it('keeps focus on a button that has nothing left to move, and that button does nothing', async () => {
-    const host = await mountElement('bx-transfer-list', { items: ITEMS });
+    const host = await mountElement('cf-transfer-list', { items: ITEMS });
     const add = inside(host, '[part="add"]') as HTMLButtonElement;
     const changes = heard(host, 'change');
     await tick(host, '#item-0');
@@ -85,7 +85,7 @@ describe('transfer-list', () => {
   });
 
   it('does not move a checked item that has become disabled', async () => {
-    const host = await mountElement('bx-transfer-list', { items: ITEMS });
+    const host = await mountElement('cf-transfer-list', { items: ITEMS });
     await tick(host, '#item-0');
     Reflect.set(host, 'items', ITEMS.map((item) => ({ ...item, disabled: true })));
     await rendered();
@@ -94,7 +94,7 @@ describe('transfer-list', () => {
   });
 
   it('keeps a disabled item in its list, and blocks everything when the control is disabled', async () => {
-    const host = await mountElement('bx-transfer-list', { items: ITEMS });
+    const host = await mountElement('cf-transfer-list', { items: ITEMS });
     expect(boxes(host).filter((box) => box.disabled).map((box) => box.id)).toEqual(['item-3', 'chosen-all']);
     Reflect.set(host, 'disabled', true);
     await rendered();
@@ -103,7 +103,7 @@ describe('transfer-list', () => {
   });
 
   it('is invalid while it is required and nothing is chosen, and goes back to its first items on reset', async () => {
-    const host = await mount('<bx-transfer-list required value="b, a"></bx-transfer-list>') as HTMLElement & { items: unknown; value: string[]; formResetCallback(): void };
+    const host = await mount('<cf-transfer-list required value="b, a"></cf-transfer-list>') as HTMLElement & { items: unknown; value: string[]; formResetCallback(): void };
     host.items = ITEMS;
     await rendered();
     expect(panels(host)[1]).toEqual(['Ben', 'Ana']);

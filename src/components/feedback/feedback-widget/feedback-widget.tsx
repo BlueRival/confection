@@ -7,10 +7,10 @@ import { Icon } from '../../../shared/icon/icon';
 const HINT = 'Do not include personal information such as your password or payment card number.';
 
 /**
- * Asks "Was this page helpful?" with Yes and No buttons, then collects an optional comment. It fires `bx-feedback` and
+ * Asks "Was this page helpful?" with Yes and No buttons, then collects an optional comment. It fires `cf-feedback` and
  * shows a thank-you message. It does not send anything itself.
  *
- * @fires bx-feedback - When the user sends feedback. `detail` is `{ helpful: boolean, comment: string }`.
+ * @fires cf-feedback - When the user sends feedback. `detail` is `{ helpful: boolean, comment: string }`.
  * @part container - The widget box.
  * @part question - The heading that names the group of buttons.
  * @part choice - The Yes and No buttons.
@@ -20,14 +20,14 @@ const HINT = 'Do not include personal information such as your password or payme
  * @part icon - Each icon it shows.
  */
 @Component({
-  tag: 'bx-feedback-widget',
+  tag: 'cf-feedback-widget',
   styleUrls: [
     '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../../actions/button/button.css',
     'feedback-widget.css', 'feedback-widget.host.css',
   ],
   shadow: true,
 })
-export class BxFeedbackWidget {
+export class CfFeedbackWidget {
   @Element() host!: HTMLElement;
 
   /** The question the widget asks. */
@@ -43,7 +43,7 @@ export class BxFeedbackWidget {
 
   @State() comment = '';
   /** When the user sends feedback. `detail` is `{ helpful: boolean, comment: string }`. */
-  @Event({ eventName: 'bx-feedback', bubbles: true, composed: true, cancelable: false }) bxFeedback!: EventEmitter<{ helpful: boolean; comment: string }>;
+  @Event({ eventName: 'cf-feedback', bubbles: true, composed: true, cancelable: false }) cfFeedback!: EventEmitter<{ helpful: boolean; comment: string }>;
 
   // What takes focus once the next drawing is done, so the order is explicit.
   private pendingFocus = '';
@@ -70,23 +70,23 @@ export class BxFeedbackWidget {
       return;
     }
     this.state = 'comment';
-    this.pendingFocus = 'bx-textarea';
+    this.pendingFocus = 'cf-textarea';
     forceUpdate(this.host);
   }
 
   private send(withComment = true): void {
     this.state = 'sent';
-    this.bxFeedback.emit({ helpful: this.answer === 'yes', comment: withComment ? this.comment.trim() : '' });
-    this.pendingFocus = '.bx-feedback-widget__thanks';
+    this.cfFeedback.emit({ helpful: this.answer === 'yes', comment: withComment ? this.comment.trim() : '' });
+    this.pendingFocus = '.cf-feedback-widget__thanks';
     forceUpdate(this.host);
   }
 
   private renderChoice(answer: 'yes' | 'no', text: string) {
     const pressed = this.answer === answer;
     return (
-      <button part="choice" type="button" class="bx-button bx-button--secondary bx-feedback-widget__choice"
+      <button part="choice" type="button" class="cf-button cf-button--secondary cf-feedback-widget__choice"
         aria-pressed={pressed ? 'true' : 'false'} onClick={() => this.choose(answer)}>
-        {pressed ? <Icon name="check" class="bx-button__icon" /> : null}<span>{text}</span>
+        {pressed ? <Icon name="check" class="cf-button__icon" /> : null}<span>{text}</span>
       </button>
     );
   }
@@ -94,20 +94,20 @@ export class BxFeedbackWidget {
   private renderFollowUp() {
     const yes = this.answer === 'yes';
     return (
-      <div class="bx-feedback-widget__follow-up">
-        <bx-textarea part="comment" class="bx-feedback-widget__field" optional characterCount rows={4} maxlength={this.maxlength}
+      <div class="cf-feedback-widget__follow-up">
+        <cf-textarea part="comment" class="cf-feedback-widget__field" optional characterCount rows={4} maxlength={this.maxlength}
           label={yes ? 'What did you find helpful?' : 'How can we improve this page?'} hint={HINT}
-          value={this.comment} onInput={(e: Event) => { this.comment = (e.target as HTMLInputElement).value; }}></bx-textarea>
-        <button part="send" type="button" class="bx-button bx-button--primary" onClick={() => this.send(true)}>Send feedback</button>
+          value={this.comment} onInput={(e: Event) => { this.comment = (e.target as HTMLInputElement).value; }}></cf-textarea>
+        <button part="send" type="button" class="cf-button cf-button--primary" onClick={() => this.send(true)}>Send feedback</button>
       </div>
     );
   }
 
   private renderGroup() {
     return [
-      <fieldset class="bx-feedback-widget__group">
-        <legend part="question" class="bx-feedback-widget__question">{this.question}</legend>
-        <div class="bx-feedback-widget__choices">
+      <fieldset class="cf-feedback-widget__group">
+        <legend part="question" class="cf-feedback-widget__question">{this.question}</legend>
+        <div class="cf-feedback-widget__choices">
           {this.renderChoice('yes', 'Yes')}{this.renderChoice('no', 'No')}
         </div>
       </fieldset>,
@@ -118,11 +118,11 @@ export class BxFeedbackWidget {
   render() {
     const sent = this.state === 'sent';
     return (
-      <div part="container" class={{ 'bx-feedback-widget': true, 'bx-feedback-widget--sent': sent }}>
+      <div part="container" class={{ 'cf-feedback-widget': true, 'cf-feedback-widget--sent': sent }}>
         {sent ? null : this.renderGroup()}
-        <div role="status" class="bx-feedback-widget__status">{sent ? (
-          <p part="thanks" class="bx-feedback-widget__thanks" tabindex="-1">
-            <Icon name="success" class="bx-feedback-widget__thanks-icon" /><span>Thank you for your feedback.</span>
+        <div role="status" class="cf-feedback-widget__status">{sent ? (
+          <p part="thanks" class="cf-feedback-widget__thanks" tabindex="-1">
+            <Icon name="success" class="cf-feedback-widget__thanks-icon" /><span>Thank you for your feedback.</span>
           </p>
         ) : null}</div>
       </div>

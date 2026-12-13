@@ -6,8 +6,8 @@ import { checkReading } from '../../../../spec-support/chart-reading.ts';
 import { samples } from './bubble-chart.samples.ts';
 
 describe('bubble-chart', () => {
-  it('renders bx-bubble-chart with its defaults', async () => {
-    const host = await mount('<bx-bubble-chart></bx-bubble-chart>');
+  it('renders cf-bubble-chart with its defaults', async () => {
+    const host = await mount('<cf-bubble-chart></cf-bubble-chart>');
     expect(host.classList.contains('hydrated')).toBe(true);
   });
 
@@ -17,8 +17,8 @@ describe('bubble-chart', () => {
 checkContract(import.meta.dirname, samples, {
   parts: ['tooltip'],
   settings: ['emptyHeading', 'emptyText'],
-  classes: ['bx-bubble-chart__bubble--other',
-    'bx-bubble-chart__bubble--s4', 'bx-bubble-chart__bubble--s5', 'bx-bubble-chart__bubble--s6', 'bx-bubble-chart__bubble--s7',
-    'bx-bubble-chart__bubble--s8',
+  classes: ['cf-bubble-chart__bubble--other',
+    'cf-bubble-chart__bubble--s4', 'cf-bubble-chart__bubble--s5', 'cf-bubble-chart__bubble--s6', 'cf-bubble-chart__bubble--s7',
+    'cf-bubble-chart__bubble--s8',
   ],
 });

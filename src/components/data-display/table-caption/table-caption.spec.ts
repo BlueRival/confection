@@ -7,8 +7,8 @@ import { samples } from './table-caption.samples.ts';
 const sheet = fs.readFileSync(path.join(import.meta.dirname, 'table-caption.css'), 'utf8');
 
 describe('table-caption', () => {
-  it('styles the class bx-table-caption', () => {
-    expect(sheet).toMatch(/\.bx-table-caption(?![a-z0-9-])/);
+  it('styles the class cf-table-caption', () => {
+    expect(sheet).toMatch(/\.cf-table-caption(?![a-z0-9-])/);
   });
 });
 

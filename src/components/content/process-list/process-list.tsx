@@ -15,22 +15,22 @@ interface DrawnStep {
 }
 
 /**
- * A process list shows the steps of a procedure in order. Each step is a `bx-process-list-step` between the tags, with
+ * A process list shows the steps of a procedure in order. Each step is a `cf-process-list-step` between the tags, with
  * its title as the `heading` attribute and its detail as the content. A list of steps with plain text detail can also
  * be set with the `steps` property. The `current` attribute marks one step as the current step.
  *
- * @slot - The steps: `bx-process-list-step` elements.
+ * @slot - The steps: `cf-process-list-step` elements.
  * @part base - The list, an `ol` element.
  * @part step - One step, an `li` element. It holds the step number.
  * @part title - The title of a step, a heading element at `heading-level`.
  * @part detail - The detail of a step.
  */
 @Component({
-  tag: 'bx-process-list',
+  tag: 'cf-process-list',
   styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'process-list.css', 'process-list.host.css'],
   shadow: true,
 })
-export class BxProcessList {
+export class CfProcessList {
   @Element() host!: HTMLElement;
 
   /** Draws the item with less space. */
@@ -42,7 +42,7 @@ export class BxProcessList {
   /** The steps to show, as a list. Steps with plain text detail, drawn before the steps between the tags. */
   @Prop({ mutable: true }) steps: ProcessListStep[] = [];
 
-  private readonly items = new ChildItems(() => this.host, 'bx-process-list-step', 'step');
+  private readonly items = new ChildItems(() => this.host, 'cf-process-list-step', 'step');
 
   connectedCallback(): void {
     this.items.connect();
@@ -53,7 +53,7 @@ export class BxProcessList {
   }
 
   componentWillRender(): void {
-    applyDefaults<BxProcessList>(this, DEFAULTS);
+    applyDefaults<CfProcessList>(this, DEFAULTS);
   }
 
   private drawnSteps(): DrawnStep[] {
@@ -70,10 +70,10 @@ export class BxProcessList {
     const Heading = headingTag(this.headingLevel);
     const isCurrent = this.current === index + 1;
     return (
-      <li part="step" class="bx-process-list__step" aria-current={isCurrent ? 'step' : undefined}>
-        <div class="bx-process-list__content">
-          <Heading part="title" class="bx-process-list__title">{heading}{isCurrent ? <span class="bx-visually-hidden-text"> (current step)</span> : null}</Heading>
-          {detail ? <div part="detail" class="bx-process-list__detail">{detail}</div> : null}
+      <li part="step" class="cf-process-list__step" aria-current={isCurrent ? 'step' : undefined}>
+        <div class="cf-process-list__content">
+          <Heading part="title" class="cf-process-list__title">{heading}{isCurrent ? <span class="cf-visually-hidden-text"> (current step)</span> : null}</Heading>
+          {detail ? <div part="detail" class="cf-process-list__detail">{detail}</div> : null}
         </div>
       </li>
     );
@@ -81,7 +81,7 @@ export class BxProcessList {
 
   render() {
     return (
-      <ol part="base" class={{ 'bx-process-list': true, 'bx-process-list--compact': this.compact }} role="list">
+      <ol part="base" class={{ 'cf-process-list': true, 'cf-process-list--compact': this.compact }} role="list">
         {this.drawnSteps().map((step, index) => this.renderStep(step, index))}
       </ol>
     );

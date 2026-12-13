@@ -3,7 +3,7 @@
 import { AttachInternals, Component, Element, Prop, State, Watch, Event, h } from '@stencil/core';
 import type { EventEmitter } from '@stencil/core';
 import { endOfMonth, fiscalYearOf, formatLong, formatMonth, isValidISO, startOfMonth, todayOf } from '../../../shared/dates';
-import { BxFormControl } from '../../../shared/form-control';
+import { CfFormControl } from '../../../shared/form-control';
 import { Icon } from '../../../shared/icon/icon';
 import { spaced } from '../../../shared/words';
 import { values } from '../../../generated/values';
@@ -19,9 +19,9 @@ import type { PeriodPickerPreset } from './period-picker.helpers';
  *
  * The control submits 2 ISO dates under the names `<name>-start` and `<name>-end`.
  *
- * @fires bx-period-change - When a new period applies. `detail` is `{ start, end, label, preset }`, where `start` and
+ * @fires cf-period-change - When a new period applies. `detail` is `{ start, end, label, preset }`, where `start` and
  *   `end` are ISO dates and `label` is the period in words, such as "October 1, 2026 to October 30, 2026 (this month)".
- * @fires bx-period-invalid - When the user chooses "Apply period" and the custom range has a problem. `detail.errors`
+ * @fires cf-period-invalid - When the user chooses "Apply period" and the custom range has a problem. `detail.errors`
  *   lists `{ field, message }`.
  * @part field - The form field around the label, hint, controls, and statement.
  * @part controls - The panel that holds the select and the custom range.
@@ -32,7 +32,7 @@ import type { PeriodPickerPreset } from './period-picker.helpers';
  * @part icon - Each icon it shows.
  */
 @Component({
-  tag: 'bx-period-picker',
+  tag: 'cf-period-picker',
   styleUrls: [
     '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../form-field/form-field.css', '../select/select.css',
     '../../actions/button/button.css', 'period-picker.css', 'period-picker.host.css',
@@ -40,7 +40,7 @@ import type { PeriodPickerPreset } from './period-picker.helpers';
   shadow: { delegatesFocus: true },
   formAssociated: true,
 })
-export class BxPeriodPicker extends BxFormControl {
+export class CfPeriodPicker extends CfFormControl {
   @Element() host!: HTMLElement;
   @AttachInternals() internals!: ElementInternals;
 
@@ -64,9 +64,9 @@ export class BxPeriodPicker extends BxFormControl {
   @State() custom = false;
   @State() announcement = '';
   /** When a new period applies. `detail` is `{ start, end, label, preset }`, where `start` and `end` are ISO dates and `label` is the period in words, such as "October 1, 2026 to October 30, 2026 (this month)". */
-  @Event({ eventName: 'bx-period-change', bubbles: true, composed: true, cancelable: false }) bxPeriodChange!: EventEmitter<{ start: string; end: string; label: string; preset: PeriodPickerPreset }>;
+  @Event({ eventName: 'cf-period-change', bubbles: true, composed: true, cancelable: false }) cfPeriodChange!: EventEmitter<{ start: string; end: string; label: string; preset: PeriodPickerPreset }>;
   /** When the user chooses "Apply period" and the custom range has a problem. `detail.errors` lists `{ field, message }`. */
-  @Event({ eventName: 'bx-period-invalid', bubbles: true, composed: true, cancelable: false }) bxPeriodInvalid!: EventEmitter<{ errors: Array<{ field: string; message: string }> }>;
+  @Event({ eventName: 'cf-period-invalid', bubbles: true, composed: true, cancelable: false }) cfPeriodInvalid!: EventEmitter<{ errors: Array<{ field: string; message: string }> }>;
 
   private resolved = false;
   private applied = DEFAULT_PRESET;
@@ -146,7 +146,7 @@ export class BxPeriodPicker extends BxFormControl {
     const label = this.statement();
     this.announcement = `Showing ${label}`;
     this.internals.setFormValue(this.formValue);
-    this.bxPeriodChange.emit({ start: this.start, end: this.end, label, preset: this.preset });
+    this.cfPeriodChange.emit({ start: this.start, end: this.end, label, preset: this.preset });
   }
 
   // The watcher of the preset has set the dates by the time the assignment returns.
@@ -158,12 +158,12 @@ export class BxPeriodPicker extends BxFormControl {
   };
 
   private readonly handleApply = async (): Promise<void> => {
-    const range = this.host.shadowRoot?.querySelector('bx-date-range-picker');
+    const range = this.host.shadowRoot?.querySelector('cf-date-range-picker');
     if (!range) return;
     if (!(await range.validate())) {
       const { start, end } = await range.getProblems();
       const errors = [{ field: 'start', message: start }, { field: 'end', message: end }].filter((e) => e.message);
-      this.bxPeriodInvalid.emit({ errors });
+      this.cfPeriodInvalid.emit({ errors });
       return;
     }
     this.start = range.start;
@@ -175,13 +175,13 @@ export class BxPeriodPicker extends BxFormControl {
   private renderCustom() {
     const today = this.todayDate();
     return (
-      <div class="bx-period-picker__custom">
-        <bx-date-range-picker part="range" label="Custom range" hideLabel startLabel="From" endLabel="To" required
+      <div class="cf-period-picker__custom">
+        <cf-date-range-picker part="range" label="Custom range" hideLabel startLabel="From" endLabel="To" required
           start={this.start || undefined} end={this.end || undefined} max={today} today={this.today || undefined}
           timeZone={this.timeZone || undefined} maxDays={366}
-          maxMessage={`The end date cannot be after today, ${formatLong(today)}`}></bx-date-range-picker>
+          maxMessage={`The end date cannot be after today, ${formatLong(today)}`}></cf-date-range-picker>
         <div>
-          <button part="apply" type="button" class="bx-button bx-button--primary" onClick={this.handleApply}>Apply period</button>
+          <button part="apply" type="button" class="cf-button cf-button--primary" onClick={this.handleApply}>Apply period</button>
         </div>
       </div>
     );
@@ -189,23 +189,23 @@ export class BxPeriodPicker extends BxFormControl {
 
   render() {
     return (
-      <div part="field" class="bx-form-field bx-period-picker">
-        <div part="controls" class="bx-period-picker__controls">
-          <div class="bx-period-picker__heading">
+      <div part="field" class="cf-form-field cf-period-picker">
+        <div part="controls" class="cf-period-picker__controls">
+          <div class="cf-period-picker__heading">
             {this.renderLabel()}
             {this.renderHint()}
           </div>
-          <div class="bx-select bx-period-picker__select">
-            <select part="select" id="control" class="bx-select__control" disabled={this.disabled}
+          <div class="cf-select cf-period-picker__select">
+            <select part="select" id="control" class="cf-select__control" disabled={this.disabled}
               aria-describedby={this.describedBy} onChange={this.handleSelect}>
-              {PRESETS.map((p) => <option class="bx-select__option" value={p.id} selected={p.id === this.preset}>{p.label}</option>)}
+              {PRESETS.map((p) => <option class="cf-select__option" value={p.id} selected={p.id === this.preset}>{p.label}</option>)}
             </select>
-            <Icon name="chevron-down" class="bx-select__icon" />
+            <Icon name="chevron-down" class="cf-select__icon" />
           </div>
           {this.custom ? this.renderCustom() : null}
         </div>
-        {this.hideStatement ? null : <p part="statement" class="bx-period-picker__statement">{this.statement()}</p>}
-        <p class="bx-visually-hidden-text" role="status">{this.announcement}</p>
+        {this.hideStatement ? null : <p part="statement" class="cf-period-picker__statement">{this.statement()}</p>}
+        <p class="cf-visually-hidden-text" role="status">{this.announcement}</p>
       </div>
     );
   }

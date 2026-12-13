@@ -1,23 +1,23 @@
 /* Implements components/slide-source-line/spec.md, spec version 0.1.0. */
 /** A slide source line is a small line at the bottom of a slide that names the source and the date of its figures. */
-@layer bx.elements {
-  .bx-slide-source-line {
+@layer cf.elements {
+  .cf-slide-source-line {
     margin: 0;
-    color: var(--bx-color-text-secondary);
-    font-family: var(--bx-type-label-md-font-family);
-    font-weight: var(--bx-type-label-md-font-weight);
-    font-size: var(--bx-type-label-md-font-size);
-    line-height: var(--bx-type-label-md-line-height);
-    letter-spacing: var(--bx-type-label-md-letter-spacing);
+    color: var(--cf-color-text-secondary);
+    font-family: var(--cf-type-label-md-font-family);
+    font-weight: var(--cf-type-label-md-font-weight);
+    font-size: var(--cf-type-label-md-font-size);
+    line-height: var(--cf-type-label-md-line-height);
+    letter-spacing: var(--cf-type-label-md-letter-spacing);
     text-wrap: pretty;
   }
 
-  .bx-slide-source-line__label {
+  .cf-slide-source-line__label {
     margin-inline-end: 0.1em;
-    font-weight: var(--bx-font-weight-bold);
+    font-weight: var(--cf-font-weight-bold);
   }
 
-  .bx-slide-source-line--on-brand {
-    color: var(--bx-color-text-on-brand);
+  .cf-slide-source-line--on-brand {
+    color: var(--cf-color-text-on-brand);
   }
 }

@@ -19,19 +19,19 @@ const rows = (n: number) => Array.from({ length: 30 }, (_, i) => ({
 export const samples: readonly Sample[] = [
   {
     name: 'Three projects on one chart',
-    tag: 'bx-multi-series-line-chart',
+    tag: 'cf-multi-series-line-chart',
     settings: { label: 'Servers patched, October 2026', format: 'percent', series: series(3), data: rows(3), summary: 'Storefront started highest, at 36%. Orders ended highest, at 88.6%.' },
     html: '',
   },
   {
     name: 'Six projects as small multiples',
-    tag: 'bx-multi-series-line-chart',
+    tag: 'cf-multi-series-line-chart',
     settings: { label: 'Servers patched, October 2026', format: 'percent', layout: 'multiples', size: 'sm', min: 0, max: 100, series: series(6), data: rows(6), summary: 'Every project gained patch coverage through October.' },
     html: '',
   },
   {
     name: 'Four projects, large, one chart',
-    tag: 'bx-multi-series-line-chart',
+    tag: 'cf-multi-series-line-chart',
     settings: { label: 'Servers patched, October 2026', format: 'percent', layout: 'single', size: 'lg', headingLevel: 2, series: series(4), data: rows(4), summary: 'Booking started lowest and rose fastest.' },
     html: '',
   },

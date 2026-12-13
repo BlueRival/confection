@@ -7,8 +7,8 @@ import { samples } from './brand-band.samples.ts';
 const sheet = fs.readFileSync(path.join(import.meta.dirname, 'brand-band.css'), 'utf8');
 
 describe('brand-band', () => {
-  it('styles the class bx-brand-band', () => {
-    expect(sheet).toMatch(/\.bx-brand-band(?![a-z0-9-])/);
+  it('styles the class cf-brand-band', () => {
+    expect(sheet).toMatch(/\.cf-brand-band(?![a-z0-9-])/);
   });
 });
 

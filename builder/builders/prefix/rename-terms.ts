@@ -25,7 +25,7 @@ export const hasTermRenames = (terms: Terms): boolean => terms.tenant !== SOURCE
 // Each form in which the word for the account is part of a name, with what it becomes. `$1` and `$2` are the text kept around the word.
 function tenantForms(word: string): readonly (readonly [RegExp, string])[] {
   return [
-    // The element of a class: `bx-app-header__account`.
+    // The element of a class: `cf-app-header__account`.
     [/(__)account\b/g, `$1${snake(word)}`],
     // The class of the user menu, and the class of the email header: `identity-account`, `account-name`.
     [/(identity-)account\b/g, `$1${kebab(word)}`],
@@ -43,7 +43,7 @@ function tenantForms(word: string): readonly (readonly [RegExp, string])[] {
   ];
 }
 
-// The name of the identifier in a tag, a class or a file. The element of a class may follow it: `bx-site-identifier__inner`.
+// The name of the identifier in a tag, a class or a file. The element of a class may follow it: `cf-site-identifier__inner`.
 const IDENTIFIER_NAME = /\bsite(-identifier)(?![A-Za-z0-9])/g;
 
 // The forms in which the word for the identifier is part of a name: the tag, the classes and the files, the name of the component, and its label.

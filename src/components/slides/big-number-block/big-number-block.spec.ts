@@ -7,8 +7,8 @@ import { samples } from './big-number-block.samples.ts';
 const sheet = fs.readFileSync(path.join(import.meta.dirname, 'big-number-block.css'), 'utf8');
 
 describe('big-number-block', () => {
-  it('styles the class bx-big-number-block', () => {
-    expect(sheet).toMatch(/\.bx-big-number-block(?![a-z0-9-])/);
+  it('styles the class cf-big-number-block', () => {
+    expect(sheet).toMatch(/\.cf-big-number-block(?![a-z0-9-])/);
   });
 });
 

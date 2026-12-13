@@ -1,116 +1,116 @@
 /* Implements components/table/spec.md, spec version 0.1.0. */
-@layer bx.elements {
+@layer cf.elements {
   /* The wrapper scrolls a wide table sideways and is the container the table responds to. */
-  .bx-table__wrapper {
+  .cf-table__wrapper {
     container-type: inline-size;
     overflow-x: auto;
-    background: var(--bx-color-background-surface);
-    border: var(--bx-border-width-thin) solid var(--bx-color-border-subtle);
-    border-radius: var(--bx-radius-container);
+    background: var(--cf-color-background-surface);
+    border: var(--cf-border-width-thin) solid var(--cf-color-border-subtle);
+    border-radius: var(--cf-radius-container);
   }
 
-  .bx-table {
+  .cf-table {
     inline-size: 100%;
     border-collapse: collapse;
     border-spacing: 0;
-    color: var(--bx-color-text-primary);
-    font-family: var(--bx-type-body-md-font-family);
-    font-weight: var(--bx-type-body-md-font-weight);
-    font-size: var(--bx-type-body-md-font-size);
-    line-height: var(--bx-type-body-md-line-height);
-    letter-spacing: var(--bx-type-body-md-letter-spacing);
+    color: var(--cf-color-text-primary);
+    font-family: var(--cf-type-body-md-font-family);
+    font-weight: var(--cf-type-body-md-font-weight);
+    font-size: var(--cf-type-body-md-font-size);
+    line-height: var(--cf-type-body-md-line-height);
+    letter-spacing: var(--cf-type-body-md-letter-spacing);
   }
 
-  .bx-table__caption {
-    padding: var(--bx-space-200) var(--bx-space-200) var(--bx-space-150);
-    color: var(--bx-color-text-primary);
-    font-family: var(--bx-type-title-sm-font-family);
-    font-weight: var(--bx-type-title-sm-font-weight);
-    font-size: var(--bx-type-title-sm-font-size);
-    line-height: var(--bx-type-title-sm-line-height);
-    letter-spacing: var(--bx-type-title-sm-letter-spacing);
+  .cf-table__caption {
+    padding: var(--cf-space-200) var(--cf-space-200) var(--cf-space-150);
+    color: var(--cf-color-text-primary);
+    font-family: var(--cf-type-title-sm-font-family);
+    font-weight: var(--cf-type-title-sm-font-weight);
+    font-size: var(--cf-type-title-sm-font-size);
+    line-height: var(--cf-type-title-sm-line-height);
+    letter-spacing: var(--cf-type-title-sm-letter-spacing);
     text-align: start;
     caption-side: top;
   }
 
   /* Alignment has zero specificity so that numeric-cell can end-align a header or body cell. */
-  :where(.bx-table__header-cell, .bx-table__cell) {
+  :where(.cf-table__header-cell, .cf-table__cell) {
     text-align: start;
   }
 
-  .bx-table__header-cell {
-    padding: var(--bx-space-150) var(--bx-space-200);
-    background: var(--bx-color-background-surface-subtle);
-    border-block-end: var(--bx-border-width-thin) solid var(--bx-color-border-default);
-    color: var(--bx-color-text-secondary);
-    font-family: var(--bx-type-label-md-font-family);
-    font-weight: var(--bx-type-label-md-font-weight);
-    font-size: var(--bx-type-label-md-font-size);
-    line-height: var(--bx-type-label-md-line-height);
-    letter-spacing: var(--bx-type-label-md-letter-spacing);
+  .cf-table__header-cell {
+    padding: var(--cf-space-150) var(--cf-space-200);
+    background: var(--cf-color-background-surface-subtle);
+    border-block-end: var(--cf-border-width-thin) solid var(--cf-color-border-default);
+    color: var(--cf-color-text-secondary);
+    font-family: var(--cf-type-label-md-font-family);
+    font-weight: var(--cf-type-label-md-font-weight);
+    font-size: var(--cf-type-label-md-font-size);
+    line-height: var(--cf-type-label-md-line-height);
+    letter-spacing: var(--cf-type-label-md-letter-spacing);
     vertical-align: bottom;
     white-space: nowrap;
   }
 
-  .bx-table__row {
-    border-block-end: var(--bx-border-width-thin) solid var(--bx-color-border-subtle);
+  .cf-table__row {
+    border-block-end: var(--cf-border-width-thin) solid var(--cf-color-border-subtle);
   }
 
-  .bx-table__row:last-child {
+  .cf-table__row:last-child {
     border-block-end: 0;
   }
 
-  .bx-table__cell {
-    padding: var(--bx-space-150) var(--bx-space-200);
+  .cf-table__cell {
+    padding: var(--cf-space-150) var(--cf-space-200);
     vertical-align: middle;
   }
 
-  .bx-table__cell--row-header {
-    color: var(--bx-color-text-primary);
-    font-weight: var(--bx-font-weight-semibold);
+  .cf-table__cell--row-header {
+    color: var(--cf-color-text-primary);
+    font-weight: var(--cf-font-weight-semibold);
   }
 
-  .bx-table__foot {
-    background: var(--bx-color-background-surface-subtle);
-    border-block-start: var(--bx-border-width-thin) solid var(--bx-color-border-strong);
+  .cf-table__foot {
+    background: var(--cf-color-background-surface-subtle);
+    border-block-start: var(--cf-border-width-thin) solid var(--cf-color-border-strong);
   }
 
-  .bx-table__foot .bx-table__cell {
-    font-weight: var(--bx-font-weight-semibold);
+  .cf-table__foot .cf-table__cell {
+    font-weight: var(--cf-font-weight-semibold);
   }
 
   /* Striped: every second body row. The header and footer rows are the only row in their group. */
-  .bx-table--striped .bx-table__row:nth-child(even) {
-    background: var(--bx-color-background-surface-subtle);
+  .cf-table--striped .cf-table__row:nth-child(even) {
+    background: var(--cf-color-background-surface-subtle);
   }
 
-  .bx-table--compact {
-    font-family: var(--bx-type-body-sm-font-family);
-    font-weight: var(--bx-type-body-sm-font-weight);
-    font-size: var(--bx-type-body-sm-font-size);
-    line-height: var(--bx-type-body-sm-line-height);
-    letter-spacing: var(--bx-type-body-sm-letter-spacing);
+  .cf-table--compact {
+    font-family: var(--cf-type-body-sm-font-family);
+    font-weight: var(--cf-type-body-sm-font-weight);
+    font-size: var(--cf-type-body-sm-font-size);
+    line-height: var(--cf-type-body-sm-line-height);
+    letter-spacing: var(--cf-type-body-sm-letter-spacing);
   }
 
-  .bx-table--compact .bx-table__header-cell,
-  .bx-table--compact .bx-table__cell {
-    padding: var(--bx-space-100) var(--bx-space-150);
+  .cf-table--compact .cf-table__header-cell,
+  .cf-table--compact .cf-table__cell {
+    padding: var(--cf-space-100) var(--cf-space-150);
   }
 
   /* Stacked form: in a container narrower than 480px a table draws each row as a block and each cell shows its column name. Wider than that it is a table, with the class
-     `bx-table--stacked` or without it; the class does not stack a table at a width where the container is wide enough. The rules stand twice in the query, once under the class,
-     which the rules of the site that restate this form read, and once under `.bx-table`, for every table; table-stacked.test.mjs requires the same rules and declarations in both. */
+     `cf-table--stacked` or without it; the class does not stack a table at a width where the container is wide enough. The rules stand twice in the query, once under the class,
+     which the rules of the site that restate this form read, and once under `.cf-table`, for every table; table-stacked.test.mjs requires the same rules and declarations in both. */
   @container (width < 480px) {
-    .bx-table--stacked,
-    .bx-table--stacked .bx-table__caption,
-    .bx-table--stacked .bx-table__body,
-    .bx-table--stacked .bx-table__foot,
-    .bx-table--stacked .bx-table__row,
-    .bx-table--stacked .bx-table__cell {
+    .cf-table--stacked,
+    .cf-table--stacked .cf-table__caption,
+    .cf-table--stacked .cf-table__body,
+    .cf-table--stacked .cf-table__foot,
+    .cf-table--stacked .cf-table__row,
+    .cf-table--stacked .cf-table__cell {
       display: block;
     }
 
-    .bx-table--stacked .bx-table__head {
+    .cf-table--stacked .cf-table__head {
       position: absolute;
       inline-size: 1px;
       block-size: 1px;
@@ -119,126 +119,126 @@
       clip-path: inset(50%);
     }
 
-    .bx-table--stacked .bx-table__row {
-      padding-block: var(--bx-space-100);
-      border-block-end: var(--bx-border-width-thin) solid var(--bx-color-border-default);
+    .cf-table--stacked .cf-table__row {
+      padding-block: var(--cf-space-100);
+      border-block-end: var(--cf-border-width-thin) solid var(--cf-color-border-default);
     }
 
-    .bx-table--stacked .bx-table__row:last-child {
+    .cf-table--stacked .cf-table__row:last-child {
       border-block-end: 0;
     }
 
-    .bx-table--stacked .bx-table__cell {
+    .cf-table--stacked .cf-table__cell {
       align-items: baseline;
-      padding-block: var(--bx-space-050);
+      padding-block: var(--cf-space-050);
     }
 
-    .bx-table--stacked .bx-table__cell:where(:not([data-label])) {
+    .cf-table--stacked .cf-table__cell:where(:not([data-label])) {
       display: flex;
       justify-content: space-between;
-      gap: var(--bx-space-200);
+      gap: var(--cf-space-200);
     }
 
     /* A cell with a column name is a grid of one column: the name is the first line, in the label style, and the value is under it with the full width of the block. A value that
        wraps wraps inside the block, and a name that is longer than the block wraps inside it. */
-    .bx-table--stacked .bx-table__cell:where([data-label]) {
+    .cf-table--stacked .cf-table__cell:where([data-label]) {
       display: grid;
       grid-template-columns: minmax(0, 1fr);
       justify-items: start;
-      row-gap: var(--bx-space-025);
+      row-gap: var(--cf-space-025);
     }
 
     /* Every value of a block starts at one edge, a number too, only while a row is a block. Where the table is a table again, a numeric column ends where its header ends. */
-    .bx-table--stacked .bx-table__cell:where([data-label]) {
+    .cf-table--stacked .cf-table__cell:where([data-label]) {
       text-align: start;
     }
 
-    .bx-table--stacked .bx-table__cell::before {
+    .cf-table--stacked .cf-table__cell::before {
       content: attr(data-label);
       overflow-wrap: anywhere;
-      color: var(--bx-color-text-secondary);
-      font-family: var(--bx-type-label-md-font-family);
-      font-weight: var(--bx-type-label-md-font-weight);
-      font-size: var(--bx-type-label-md-font-size);
-      line-height: var(--bx-type-label-md-line-height);
+      color: var(--cf-color-text-secondary);
+      font-family: var(--cf-type-label-md-font-family);
+      font-weight: var(--cf-type-label-md-font-weight);
+      font-size: var(--cf-type-label-md-font-size);
+      line-height: var(--cf-type-label-md-line-height);
       text-align: start;
     }
 
     /* A table of two columns shows each block as its title and its value: the name of the second column adds nothing, so the value shows none. */
-    .bx-table--stacked .bx-table__row:has(> :nth-child(2):last-child) .bx-table__cell::before {
+    .cf-table--stacked .cf-table__row:has(> :nth-child(2):last-child) .cf-table__cell::before {
       display: none;
     }
 
     /* The row header is the title of its block, so it shows no column name. */
-    .bx-table--stacked .bx-table__cell--row-header {
+    .cf-table--stacked .cf-table__cell--row-header {
       display: block;
-      padding-block: var(--bx-space-100) var(--bx-space-050);
-      font-size: var(--bx-type-title-sm-font-size);
-      line-height: var(--bx-type-title-sm-line-height);
+      padding-block: var(--cf-space-100) var(--cf-space-050);
+      font-size: var(--cf-type-title-sm-font-size);
+      line-height: var(--cf-type-title-sm-line-height);
     }
 
-    .bx-table--stacked .bx-table__cell--row-header::before {
+    .cf-table--stacked .cf-table__cell--row-header::before {
       display: none;
     }
 
-    .bx-table--stacked .bx-table__cell:empty {
+    .cf-table--stacked .cf-table__cell:empty {
       display: none;
     }
 
     /* The totals row is a row like any other: its label is the title of its block, and each value with a column name (data-label) shows the name above it, in the label style, and wraps
        inside the block. A table of two columns shows each block as its title and its value, with no column name. */
-    .bx-table--stacked .bx-table-totals-row {
+    .cf-table--stacked .cf-table-totals-row {
       display: block;
-      padding-block: var(--bx-space-100);
+      padding-block: var(--cf-space-100);
     }
 
-    .bx-table--stacked .bx-table-totals-row__label {
+    .cf-table--stacked .cf-table-totals-row__label {
       display: block;
-      padding-block: var(--bx-space-100) var(--bx-space-050);
-      font-size: var(--bx-type-title-sm-font-size);
-      line-height: var(--bx-type-title-sm-line-height);
+      padding-block: var(--cf-space-100) var(--cf-space-050);
+      font-size: var(--cf-type-title-sm-font-size);
+      line-height: var(--cf-type-title-sm-line-height);
     }
 
-    .bx-table--stacked .bx-table-totals-row__cell:where([data-label]),
-    .bx-table--stacked .bx-table-totals-row__value:where([data-label]) {
+    .cf-table--stacked .cf-table-totals-row__cell:where([data-label]),
+    .cf-table--stacked .cf-table-totals-row__value:where([data-label]) {
       display: grid;
       grid-template-columns: minmax(0, 1fr);
       justify-items: start;
-      row-gap: var(--bx-space-025);
-      padding-block: var(--bx-space-050);
+      row-gap: var(--cf-space-025);
+      padding-block: var(--cf-space-050);
       text-align: start;
       white-space: normal;
     }
 
-    .bx-table--stacked .bx-table-totals-row__cell:where([data-label])::before,
-    .bx-table--stacked .bx-table-totals-row__value:where([data-label])::before {
+    .cf-table--stacked .cf-table-totals-row__cell:where([data-label])::before,
+    .cf-table--stacked .cf-table-totals-row__value:where([data-label])::before {
       content: attr(data-label);
       overflow-wrap: anywhere;
-      color: var(--bx-color-text-secondary);
-      font-family: var(--bx-type-label-md-font-family);
-      font-weight: var(--bx-type-label-md-font-weight);
-      font-size: var(--bx-type-label-md-font-size);
-      line-height: var(--bx-type-label-md-line-height);
+      color: var(--cf-color-text-secondary);
+      font-family: var(--cf-type-label-md-font-family);
+      font-weight: var(--cf-type-label-md-font-weight);
+      font-size: var(--cf-type-label-md-font-size);
+      line-height: var(--cf-type-label-md-line-height);
       text-align: start;
     }
 
-    .bx-table--stacked .bx-table-totals-row:has(> :nth-child(2):last-child) :where([data-label])::before {
+    .cf-table--stacked .cf-table-totals-row:has(> :nth-child(2):last-child) :where([data-label])::before {
       display: none;
     }
   }
 
   /* The same rules for every table, with the class or without it. */
   @container (width < 480px) {
-    .bx-table,
-    .bx-table .bx-table__caption,
-    .bx-table .bx-table__body,
-    .bx-table .bx-table__foot,
-    .bx-table .bx-table__row,
-    .bx-table .bx-table__cell {
+    .cf-table,
+    .cf-table .cf-table__caption,
+    .cf-table .cf-table__body,
+    .cf-table .cf-table__foot,
+    .cf-table .cf-table__row,
+    .cf-table .cf-table__cell {
       display: block;
     }
 
-    .bx-table .bx-table__head {
+    .cf-table .cf-table__head {
       position: absolute;
       inline-size: 1px;
       block-size: 1px;
@@ -247,110 +247,110 @@
       clip-path: inset(50%);
     }
 
-    .bx-table .bx-table__row {
-      padding-block: var(--bx-space-100);
-      border-block-end: var(--bx-border-width-thin) solid var(--bx-color-border-default);
+    .cf-table .cf-table__row {
+      padding-block: var(--cf-space-100);
+      border-block-end: var(--cf-border-width-thin) solid var(--cf-color-border-default);
     }
 
-    .bx-table .bx-table__row:last-child {
+    .cf-table .cf-table__row:last-child {
       border-block-end: 0;
     }
 
-    .bx-table .bx-table__cell {
+    .cf-table .cf-table__cell {
       align-items: baseline;
-      padding-block: var(--bx-space-050);
+      padding-block: var(--cf-space-050);
     }
 
-    .bx-table .bx-table__cell:where(:not([data-label])) {
+    .cf-table .cf-table__cell:where(:not([data-label])) {
       display: flex;
       justify-content: space-between;
-      gap: var(--bx-space-200);
+      gap: var(--cf-space-200);
     }
 
     /* A cell with a column name is a grid of one column: the name is the first line, in the label style, and the value is under it with the full width of the block. A value that
        wraps wraps inside the block, and a name that is longer than the block wraps inside it. */
-    .bx-table .bx-table__cell:where([data-label]) {
+    .cf-table .cf-table__cell:where([data-label]) {
       display: grid;
       grid-template-columns: minmax(0, 1fr);
       justify-items: start;
-      row-gap: var(--bx-space-025);
+      row-gap: var(--cf-space-025);
     }
 
     /* Every value of a block starts at one edge, a number too, only while a row is a block. Where the table is a table again, a numeric column ends where its header ends. */
-    .bx-table .bx-table__cell:where([data-label]) {
+    .cf-table .cf-table__cell:where([data-label]) {
       text-align: start;
     }
 
-    .bx-table .bx-table__cell::before {
+    .cf-table .cf-table__cell::before {
       content: attr(data-label);
       overflow-wrap: anywhere;
-      color: var(--bx-color-text-secondary);
-      font-family: var(--bx-type-label-md-font-family);
-      font-weight: var(--bx-type-label-md-font-weight);
-      font-size: var(--bx-type-label-md-font-size);
-      line-height: var(--bx-type-label-md-line-height);
+      color: var(--cf-color-text-secondary);
+      font-family: var(--cf-type-label-md-font-family);
+      font-weight: var(--cf-type-label-md-font-weight);
+      font-size: var(--cf-type-label-md-font-size);
+      line-height: var(--cf-type-label-md-line-height);
       text-align: start;
     }
 
     /* A table of two columns shows each block as its title and its value: the name of the second column adds nothing, so the value shows none. */
-    .bx-table .bx-table__row:has(> :nth-child(2):last-child) .bx-table__cell::before {
+    .cf-table .cf-table__row:has(> :nth-child(2):last-child) .cf-table__cell::before {
       display: none;
     }
 
     /* The row header is the title of its block, so it shows no column name. */
-    .bx-table .bx-table__cell--row-header {
+    .cf-table .cf-table__cell--row-header {
       display: block;
-      padding-block: var(--bx-space-100) var(--bx-space-050);
-      font-size: var(--bx-type-title-sm-font-size);
-      line-height: var(--bx-type-title-sm-line-height);
+      padding-block: var(--cf-space-100) var(--cf-space-050);
+      font-size: var(--cf-type-title-sm-font-size);
+      line-height: var(--cf-type-title-sm-line-height);
     }
 
-    .bx-table .bx-table__cell--row-header::before {
+    .cf-table .cf-table__cell--row-header::before {
       display: none;
     }
 
-    .bx-table .bx-table__cell:empty {
+    .cf-table .cf-table__cell:empty {
       display: none;
     }
 
     /* The totals row is a row like any other: its label is the title of its block, and each value with a column name (data-label) shows the name above it, in the label style, and wraps
        inside the block. A table of two columns shows each block as its title and its value, with no column name. */
-    .bx-table .bx-table-totals-row {
+    .cf-table .cf-table-totals-row {
       display: block;
-      padding-block: var(--bx-space-100);
+      padding-block: var(--cf-space-100);
     }
 
-    .bx-table .bx-table-totals-row__label {
+    .cf-table .cf-table-totals-row__label {
       display: block;
-      padding-block: var(--bx-space-100) var(--bx-space-050);
-      font-size: var(--bx-type-title-sm-font-size);
-      line-height: var(--bx-type-title-sm-line-height);
+      padding-block: var(--cf-space-100) var(--cf-space-050);
+      font-size: var(--cf-type-title-sm-font-size);
+      line-height: var(--cf-type-title-sm-line-height);
     }
 
-    .bx-table .bx-table-totals-row__cell:where([data-label]),
-    .bx-table .bx-table-totals-row__value:where([data-label]) {
+    .cf-table .cf-table-totals-row__cell:where([data-label]),
+    .cf-table .cf-table-totals-row__value:where([data-label]) {
       display: grid;
       grid-template-columns: minmax(0, 1fr);
       justify-items: start;
-      row-gap: var(--bx-space-025);
-      padding-block: var(--bx-space-050);
+      row-gap: var(--cf-space-025);
+      padding-block: var(--cf-space-050);
       text-align: start;
       white-space: normal;
     }
 
-    .bx-table .bx-table-totals-row__cell:where([data-label])::before,
-    .bx-table .bx-table-totals-row__value:where([data-label])::before {
+    .cf-table .cf-table-totals-row__cell:where([data-label])::before,
+    .cf-table .cf-table-totals-row__value:where([data-label])::before {
       content: attr(data-label);
       overflow-wrap: anywhere;
-      color: var(--bx-color-text-secondary);
-      font-family: var(--bx-type-label-md-font-family);
-      font-weight: var(--bx-type-label-md-font-weight);
-      font-size: var(--bx-type-label-md-font-size);
-      line-height: var(--bx-type-label-md-line-height);
+      color: var(--cf-color-text-secondary);
+      font-family: var(--cf-type-label-md-font-family);
+      font-weight: var(--cf-type-label-md-font-weight);
+      font-size: var(--cf-type-label-md-font-size);
+      line-height: var(--cf-type-label-md-line-height);
       text-align: start;
     }
 
-    .bx-table .bx-table-totals-row:has(> :nth-child(2):last-child) :where([data-label])::before {
+    .cf-table .cf-table-totals-row:has(> :nth-child(2):last-child) :where([data-label])::before {
       display: none;
     }
   }

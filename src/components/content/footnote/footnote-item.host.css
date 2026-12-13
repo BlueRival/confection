@@ -1,4 +1,4 @@
 :host {
   display: block;
-  scroll-margin-block: var(--bx-space-400);
+  scroll-margin-block: var(--cf-space-400);
 }

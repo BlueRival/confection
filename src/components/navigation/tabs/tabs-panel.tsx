@@ -3,18 +3,18 @@ import { Component, Element, Prop, Watch, h } from '@stencil/core';
 import type { IconName } from '../../../shared/icon/icon-paths';
 
 /**
- * One panel of a `bx-tabs`. Its `label` names the tab that shows it. The panel is the tab panel in the
+ * One panel of a `cf-tabs`. Its `label` names the tab that shows it. The panel is the tab panel in the
  * accessibility tree, named by its label.
  *
  * @slot - The panel content.
  * @part panel - The padded wrapper around the content.
  */
 @Component({
-  tag: 'bx-tabs-panel',
+  tag: 'cf-tabs-panel',
   styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'tabs.css', 'tabs-panel.host.css'],
   shadow: true,
 })
-export class BxTabsPanel {
+export class CfTabsPanel {
   @Element() host!: HTMLElement;
 
   /** The text of the tab that shows the panel. */
@@ -58,10 +58,10 @@ export class BxTabsPanel {
 
   // The tabs element draws the tab from these settings, so it redraws when one changes.
   private tellTabs(): void {
-    this.host.dispatchEvent(new CustomEvent('bx-tabs-panel-update', { bubbles: true }));
+    this.host.dispatchEvent(new CustomEvent('cf-tabs-panel-update', { bubbles: true }));
   }
 
   render() {
-    return <div part="panel" class={{ 'bx-tabs__panel': true, 'bx-tabs__panel--contained': this.variant === 'contained' }}><slot></slot></div>;
+    return <div part="panel" class={{ 'cf-tabs__panel': true, 'cf-tabs__panel--contained': this.variant === 'contained' }}><slot></slot></div>;
   }
 }

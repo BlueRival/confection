@@ -5,7 +5,7 @@ import type { EventEmitter } from '@stencil/core';
 import { applyDefaults } from '../../../shared/defaults';
 import { Icon } from '../../../shared/icon/icon';
 import { announce } from '../../../shared/live-region-announcer/live-region-announcer.helpers';
-import { BxMenuButtonBase } from '../../../shared/split-button/split-button-base';
+import { CfMenuButtonBase } from '../../../shared/split-button/split-button-base';
 import type { MenuItem } from '../../../shared/split-button/split-button.types';
 import type { ExportFormat } from './export-button.types';
 import type { MenuButtonVariant } from '../../../shared/setting-types';
@@ -18,10 +18,10 @@ const DEFAULTS = { formats: ['csv', 'xlsx', 'pdf'] as ExportFormat[] };
 
 /**
  * A button that asks for the current view as a file. With several `formats` it opens a menu of formats; with one it is a
- * plain button. The component does not create the file: the consumer listens for `bx-export`, produces the file, and
+ * plain button. The component does not create the file: the consumer listens for `cf-export`, produces the file, and
  * sets `loading` while it works.
  *
- * @fires bx-export - When the user chooses a format. `detail.format` is the format, such as `csv`.
+ * @fires cf-export - When the user chooses a format. `detail.format` is the format, such as `csv`.
  * @part container - The wrapper that the menu is positioned against.
  * @part trigger - The button.
  * @part menu - The raised list of formats.
@@ -29,14 +29,14 @@ const DEFAULTS = { formats: ['csv', 'xlsx', 'pdf'] as ExportFormat[] };
  * @part icon - Each icon it shows.
  */
 @Component({
-  tag: 'bx-export-button',
+  tag: 'cf-export-button',
   styleUrls: [
     '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../button/button.css',
     '../split-button/split-button.css', 'export-button.css', 'export-button.host.css',
   ],
   shadow: true,
 })
-export class BxExportButton extends BxMenuButtonBase {
+export class CfExportButton extends CfMenuButtonBase {
   @Element() host!: HTMLElement;
 
   /** How much the button stands out. */
@@ -47,13 +47,13 @@ export class BxExportButton extends BxMenuButtonBase {
   @Prop() label = 'Export';
 
   /** When the user chooses a format. `detail.format` is the format, such as `csv`. */
-  @Event({ eventName: 'bx-export', bubbles: true, composed: true, cancelable: false }) bxExport!: EventEmitter<{ format: string | undefined }>;
+  @Event({ eventName: 'cf-export', bubbles: true, composed: true, cancelable: false }) cfExport!: EventEmitter<{ format: string | undefined }>;
 
   private wasLoading: boolean | null = null;
 
   override componentWillRender(): void {
     super.componentWillRender();
-    applyDefaults<BxExportButton>(this, DEFAULTS);
+    applyDefaults<CfExportButton>(this, DEFAULTS);
   }
 
   // The announcement is made when `loading` turns on after the first render.
@@ -69,7 +69,7 @@ export class BxExportButton extends BxMenuButtonBase {
   }
 
   protected override select(item: MenuItem): void {
-    this.bxExport.emit({ format: item.value });
+    this.cfExport.emit({ format: item.value });
   }
 
   // With one format the button exports at once.
@@ -89,20 +89,20 @@ export class BxExportButton extends BxMenuButtonBase {
     const multiple = entries.length > 1;
     const single = entries[0];
     const classes = {
-      'bx-button': true,
-      [`bx-button--${this.variant}`]: true,
-      'bx-button--sm': this.size === 'sm',
-      'bx-button--lg': this.size === 'lg',
-      'bx-button--loading': this.loading,
-      'bx-export-button--busy': this.loading,
+      'cf-button': true,
+      [`cf-button--${this.variant}`]: true,
+      'cf-button--sm': this.size === 'sm',
+      'cf-button--lg': this.size === 'lg',
+      'cf-button--loading': this.loading,
+      'cf-export-button--busy': this.loading,
     };
     const wrapper = {
-      'bx-split-button': true,
-      'bx-export-button': true,
-      'bx-split-button--open': this.open,
-      'bx-export-button--open': this.open,
-      'bx-split-button--above': this._above,
-      'bx-split-button--end': this._end,
+      'cf-split-button': true,
+      'cf-export-button': true,
+      'cf-split-button--open': this.open,
+      'cf-export-button--open': this.open,
+      'cf-split-button--above': this._above,
+      'cf-split-button--end': this._end,
     };
     const text = multiple || !single ? this.label : `${this.label} ${labelOf(single.value).replace(/ \(.*\)$/, '')}`;
     return (
@@ -112,10 +112,10 @@ export class BxExportButton extends BxMenuButtonBase {
           aria-haspopup={multiple ? 'menu' : undefined} aria-expanded={multiple ? (this.open ? 'true' : 'false') : undefined}
           aria-controls={multiple ? this.menuId() : undefined}
           onClick={this.onTriggerClick} onKeyDown={multiple ? this.onTriggerKeydown : undefined}>
-          {this.loading ? <span class="bx-button__spinner" aria-hidden="true"></span> : <Icon name="download" class="bx-button__icon" />}
+          {this.loading ? <span class="cf-button__spinner" aria-hidden="true"></span> : <Icon name="download" class="cf-button__icon" />}
           <span>{text}</span>
-          {multiple ? <Icon name="chevron-down" class="bx-button__icon bx-export-button__chevron" /> : null}
-          {this.loading ? <span class="bx-visually-hidden-text">Preparing export</span> : null}
+          {multiple ? <Icon name="chevron-down" class="cf-button__icon cf-export-button__chevron" /> : null}
+          {this.loading ? <span class="cf-visually-hidden-text">Preparing export</span> : null}
         </button>
         {multiple ? this.renderMenu() : null}
       </div>

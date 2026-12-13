@@ -1,19 +1,19 @@
 /* Implements components/page-number/spec.md, spec version 0.1.0. */
 /** A page number shows the number of the current page, and optionally the total number of pages, in a printed page. */
-@layer bx.elements {
-  .bx-page-number {
-    color: var(--bx-color-text-secondary);
-    font-family: var(--bx-type-caption-font-family);
-    font-weight: var(--bx-type-caption-font-weight);
-    font-size: var(--bx-type-caption-font-size);
-    line-height: var(--bx-type-caption-line-height);
-    letter-spacing: var(--bx-type-caption-letter-spacing);
+@layer cf.elements {
+  .cf-page-number {
+    color: var(--cf-color-text-secondary);
+    font-family: var(--cf-type-caption-font-family);
+    font-weight: var(--cf-type-caption-font-weight);
+    font-size: var(--cf-type-caption-font-size);
+    line-height: var(--cf-type-caption-line-height);
+    letter-spacing: var(--cf-type-caption-letter-spacing);
     white-space: nowrap;
   }
 
-  .bx-page-number--tabular,
-  .bx-page-number--tabular .bx-page-number__current,
-  .bx-page-number--tabular .bx-page-number__total {
+  .cf-page-number--tabular,
+  .cf-page-number--tabular .cf-page-number__current,
+  .cf-page-number--tabular .cf-page-number__total {
     font-variant-numeric: tabular-nums;
   }
 }

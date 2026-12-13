@@ -10,28 +10,28 @@ const DATA: SampleValue = Array.from({ length: 30 }, (_, i) => ({ date: `2026-10
 const FINDINGS: SampleValue = [{ label: 'Critical', value: 3 }, { label: 'High', value: 14 }, { label: 'Medium', value: 41 }, { label: 'Low', value: 67 }];
 const SESSIONS: SampleValue = ['Oct 17', 'Oct 18', 'Oct 19', 'Oct 20', 'Oct 21', 'Oct 22', 'Oct 23', 'Oct 24'].map((label, i) => ({ label, value: [460, 410, 1210, 1340, 1380, 1425, 1390, 470][i]! }));
 const ACTIONS: SampleValue = [{ label: 'Download CSV', value: 'csv', icon: 'download' }, { label: 'View full screen', value: 'fullscreen', icon: 'external' }];
-const menu = (title: string): string => `<bx-dropdown-menu slot="actions" data-inner="menu" icon-only variant="tertiary" size="sm" align="end" label="Actions for ${title}"></bx-dropdown-menu>`;
+const menu = (title: string): string => `<cf-dropdown-menu slot="actions" data-inner="menu" icon-only variant="tertiary" size="sm" align="end" label="Actions for ${title}"></cf-dropdown-menu>`;
 
 export const samples: readonly Sample[] = [
   {
     name: 'Line chart with an actions menu',
-    tag: 'bx-chart-card',
+    tag: 'cf-chart-card',
     settings: { eyebrow: 'October 2026', heading: 'Daily cloud spend by team', takeaway: 'Records team spend grew fastest and no team passed the $2,600 daily budget.', asOf: 'October 30, 2026, 6:00 a.m. UTC', source: 'Billing export' },
-    html: menu('Daily cloud spend by team') + '<bx-line-chart data-inner="spend" label="Daily spend, October 2026" format="currency" summary="Storefront spent the most each day. Records team spend grew fastest."></bx-line-chart>',
+    html: menu('Daily cloud spend by team') + '<cf-line-chart data-inner="spend" label="Daily spend, October 2026" format="currency" summary="Storefront spent the most each day. Records team spend grew fastest."></cf-line-chart>',
     inner: { menu: { items: ACTIONS }, spend: { series: SERIES, data: DATA, reference: { value: 2600, label: 'Daily budget' } } },
   },
   {
     name: 'Bar chart without an eyebrow, level 2',
-    tag: 'bx-chart-card',
+    tag: 'cf-chart-card',
     settings: { heading: 'Open security findings by severity', level: 2, takeaway: '3 critical findings need a fix by November 6, 2026.', asOf: 'October 30, 2026, 6:00 a.m. UTC', source: 'Security scanner' },
-    html: menu('Open security findings by severity') + '<bx-bar-chart data-inner="findings" label="Open findings by severity" category-label="Severity" value-label="Open findings" summary="Low severity findings are the most common."></bx-bar-chart>',
+    html: menu('Open security findings by severity') + '<cf-bar-chart data-inner="findings" label="Open findings by severity" category-label="Severity" value-label="Open findings" summary="Low severity findings are the most common."></cf-bar-chart>',
     inner: { menu: { items: ACTIONS }, findings: { data: FINDINGS } },
   },
   {
     name: 'Heading only',
-    tag: 'bx-chart-card',
+    tag: 'cf-chart-card',
     settings: { eyebrow: 'Last 8 days', heading: 'Signed-in sessions' },
-    html: '<bx-bar-chart data-inner="sessions" label="Signed-in sessions" category-label="Day" value-label="Sessions" size="sm" color="2" summary="Sessions drop on weekends."></bx-bar-chart>',
+    html: '<cf-bar-chart data-inner="sessions" label="Signed-in sessions" category-label="Day" value-label="Sessions" size="sm" color="2" summary="Sessions drop on weekends."></cf-bar-chart>',
     inner: { sessions: { data: SESSIONS } },
   },
 ];

@@ -7,11 +7,11 @@ import { samples } from './architecture-sheet.samples.ts';
 const sheet = fs.readFileSync(path.join(import.meta.dirname, 'architecture-sheet.css'), 'utf8');
 
 describe('architecture-sheet', () => {
-  it('styles the class bx-architecture-sheet', () => {
-    expect(sheet).toMatch(/\.bx-architecture-sheet(?![a-z0-9-])/);
+  it('styles the class cf-architecture-sheet', () => {
+    expect(sheet).toMatch(/\.cf-architecture-sheet(?![a-z0-9-])/);
   });
 });
 
 checkContract(import.meta.dirname, samples, {
-  classes: ['bx-architecture-sheet__below', 'bx-architecture-sheet__strip'],
+  classes: ['cf-architecture-sheet__below', 'cf-architecture-sheet__strip'],
 });

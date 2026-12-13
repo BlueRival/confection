@@ -13,7 +13,7 @@ import { brand, fiscal, place, terms } from './words.ts';
 const keys = {
   schema: choice([1]).optional(),
   // The first part of every tag and token name: `<prefix>-button`, `--<prefix>-color-...`.
-  prefix: pattern(/^[a-z]{2,4}$/, '2 to 4 lower case letters').default('bx'),
+  prefix: pattern(/^[a-z]{2,4}$/, '2 to 4 lower case letters').default('cf'),
   // The brand name, used in the words of the token descriptions.
   name: text().optional(),
   theme: theme.prefault({ default: 'light' }),

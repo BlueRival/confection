@@ -7,8 +7,8 @@ import { samples } from './severity-swatch.samples.ts';
 const sheet = fs.readFileSync(path.join(import.meta.dirname, 'severity-swatch.css'), 'utf8');
 
 describe('severity-swatch', () => {
-  it('styles the class bx-severity-swatch', () => {
-    expect(sheet).toMatch(/\.bx-severity-swatch(?![a-z0-9-])/);
+  it('styles the class cf-severity-swatch', () => {
+    expect(sheet).toMatch(/\.cf-severity-swatch(?![a-z0-9-])/);
   });
 });
 

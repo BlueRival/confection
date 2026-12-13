@@ -1,97 +1,97 @@
 /* Implements layouts/phased-plan-sequence/spec.md, spec version 0.1.0. */
 /** The phased plan sequence is a timeline slide followed by one slide for each phase, drawn on the same structure, with the parts that are new and the parts reused from earlier phases marked. */
-@layer bx.elements {
+@layer cf.elements {
   /* The phase stack is anchored to the bottom, so that a part keeps its position when later phases add parts above it. */
-  .bx-phased-plan-sequence__stack {
+  .cf-phased-plan-sequence__stack {
     display: flex;
     flex: 1;
     flex-direction: column;
     justify-content: flex-end;
-    gap: var(--bx-space-150);
+    gap: var(--cf-space-150);
     margin: 0;
     padding: 0;
     list-style: none;
   }
 
-  .bx-phased-plan-sequence__part--top {
+  .cf-phased-plan-sequence__part--top {
     margin-block-end: auto;
   }
 
   /* A part added in a later phase keeps its space on this phase slide but is not shown. */
-  .bx-phased-plan-sequence__part--later {
+  .cf-phased-plan-sequence__part--later {
     visibility: hidden;
   }
 
   /* Every part keeps the same room at its end for a New or Retired tag, whether or not it has one, so a tag never
      changes the size of a part from one phase to the next. */
-  .bx-phased-plan-sequence__stack > * {
-    padding-inline-end: calc(var(--bx-space-300) + 6em);
+  .cf-phased-plan-sequence__stack > * {
+    padding-inline-end: calc(var(--cf-space-300) + 6em);
   }
 
   /* The mark is drawn over the bar, so the bar keeps its own style. New is a thick border and a tag. Retired is a dotted
      border and a tag. Reused has neither. */
-  .bx-phased-plan-sequence__outline {
+  .cf-phased-plan-sequence__outline {
     position: absolute;
     inset: 0;
-    border-radius: var(--bx-radius-container);
+    border-radius: var(--cf-radius-container);
     pointer-events: none;
   }
 
-  .bx-phased-plan-sequence__outline--new {
-    border: var(--bx-border-width-thick) solid var(--bx-color-border-strong);
+  .cf-phased-plan-sequence__outline--new {
+    border: var(--cf-border-width-thick) solid var(--cf-color-border-strong);
   }
 
-  .bx-phased-plan-sequence__outline--retired {
-    border: var(--bx-border-width-thin) dotted var(--bx-color-border-default);
+  .cf-phased-plan-sequence__outline--retired {
+    border: var(--cf-border-width-thin) dotted var(--cf-color-border-default);
   }
 
   /* The tag sits in the top end corner of its part, out of the text, in the room every part keeps for it. */
-  .bx-phased-plan-sequence__tag {
+  .cf-phased-plan-sequence__tag {
     position: absolute;
-    inset-block-start: var(--bx-space-150);
-    inset-inline-end: var(--bx-space-200);
-    padding: var(--bx-space-025) var(--bx-space-100);
-    background: var(--bx-color-background-surface-subtle);
-    border: var(--bx-border-width-thin) solid var(--bx-color-border-strong);
-    border-radius: var(--bx-radius-detail);
-    color: var(--bx-color-text-primary);
-    font-family: var(--bx-type-title-sm-font-family);
-    font-weight: var(--bx-type-title-sm-font-weight);
-    font-size: var(--bx-type-title-sm-font-size);
-    line-height: var(--bx-type-title-sm-line-height);
-    letter-spacing: var(--bx-type-title-sm-letter-spacing);
+    inset-block-start: var(--cf-space-150);
+    inset-inline-end: var(--cf-space-200);
+    padding: var(--cf-space-025) var(--cf-space-100);
+    background: var(--cf-color-background-surface-subtle);
+    border: var(--cf-border-width-thin) solid var(--cf-color-border-strong);
+    border-radius: var(--cf-radius-detail);
+    color: var(--cf-color-text-primary);
+    font-family: var(--cf-type-title-sm-font-family);
+    font-weight: var(--cf-type-title-sm-font-weight);
+    font-size: var(--cf-type-title-sm-font-size);
+    line-height: var(--cf-type-title-sm-line-height);
+    letter-spacing: var(--cf-type-title-sm-letter-spacing);
   }
 
-  .bx-phased-plan-sequence__legend {
+  .cf-phased-plan-sequence__legend {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--bx-space-100) var(--bx-space-400);
+    gap: var(--cf-space-100) var(--cf-space-400);
     margin: 0;
-    padding: var(--bx-space-150) 0 0;
-    border-block-start: var(--bx-border-width-thin) solid var(--bx-color-border-default);
+    padding: var(--cf-space-150) 0 0;
+    border-block-start: var(--cf-border-width-thin) solid var(--cf-color-border-default);
     list-style: none;
   }
 
-  .bx-phased-plan-sequence__legend-item {
+  .cf-phased-plan-sequence__legend-item {
     display: flex;
     align-items: center;
-    gap: var(--bx-space-100);
+    gap: var(--cf-space-100);
   }
 
-  .bx-phased-plan-sequence__swatch {
+  .cf-phased-plan-sequence__swatch {
     flex: none;
-    inline-size: var(--bx-space-400);
-    block-size: var(--bx-space-250);
-    border-radius: var(--bx-radius-control);
-    background: var(--bx-color-background-surface-subtle);
-    border: var(--bx-border-width-thin) solid var(--bx-color-border-default);
+    inline-size: var(--cf-space-400);
+    block-size: var(--cf-space-250);
+    border-radius: var(--cf-radius-control);
+    background: var(--cf-color-background-surface-subtle);
+    border: var(--cf-border-width-thin) solid var(--cf-color-border-default);
   }
 
-  .bx-phased-plan-sequence__swatch--new {
-    border: var(--bx-border-width-thick) solid var(--bx-color-border-strong);
+  .cf-phased-plan-sequence__swatch--new {
+    border: var(--cf-border-width-thick) solid var(--cf-color-border-strong);
   }
 
-  .bx-phased-plan-sequence__swatch--retired {
-    border: var(--bx-border-width-thin) dotted var(--bx-color-border-default);
+  .cf-phased-plan-sequence__swatch--retired {
+    border: var(--cf-border-width-thin) dotted var(--cf-color-border-default);
   }
 }

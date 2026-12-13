@@ -7,8 +7,8 @@ import { samples } from './event-connector.samples.ts';
 const sheet = fs.readFileSync(path.join(import.meta.dirname, 'event-connector.css'), 'utf8');
 
 describe('event-connector', () => {
-  it('styles the class bx-event-connector', () => {
-    expect(sheet).toMatch(/\.bx-event-connector(?![a-z0-9-])/);
+  it('styles the class cf-event-connector', () => {
+    expect(sheet).toMatch(/\.cf-event-connector(?![a-z0-9-])/);
   });
 });
 

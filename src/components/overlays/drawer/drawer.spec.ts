@@ -13,15 +13,15 @@ const BODY = '<input id="name" /><button slot="footer">Save</button>';
 
 // A drawer with a field in its body, the closes it has told the page about, and its native dialog.
 async function drawer(settings: Record<string, unknown> = {}): Promise<{ host: DrawerHost; closes: unknown[]; dialog: HTMLDialogElement }> {
-  const host = await mountElement<DrawerHost>('bx-drawer', { heading: 'Filters', ...settings }, BODY);
-  return { host, closes: heard(host, 'bx-close'), dialog: inside<HTMLDialogElement>(host, 'dialog') };
+  const host = await mountElement<DrawerHost>('cf-drawer', { heading: 'Filters', ...settings }, BODY);
+  return { host, closes: heard(host, 'cf-close'), dialog: inside<HTMLDialogElement>(host, 'dialog') };
 }
 
 describe('drawer', () => {
   afterEach(() => vi.unstubAllGlobals());
 
-  it('renders bx-drawer with its defaults', async () => {
-    const host = await mount('<bx-drawer></bx-drawer>');
+  it('renders cf-drawer with its defaults', async () => {
+    const host = await mount('<cf-drawer></cf-drawer>');
     expect(host.classList.contains('hydrated')).toBe(true);
   });
 
@@ -30,7 +30,7 @@ describe('drawer', () => {
     const opener = document.createElement('button');
     document.body.append(opener);
     opener.focus();
-    const opens = heard(host, 'bx-open');
+    const opens = heard(host, 'cf-open');
     await host.show();
     await vi.waitFor(() => expect(opens).toHaveLength(1));
     expect([dialog.open, host.hasAttribute('open'), host.querySelector('#name') === document.activeElement]).toEqual([true, true, true]);
@@ -48,20 +48,20 @@ describe('drawer', () => {
       await vi.waitFor(() => expect(dialog.open).toBe(false));
     };
     await reasons(() => Promise.resolve(dialog.dispatchEvent(new Event('cancel', { cancelable: true }))));
-    await reasons(() => click(inside(host, '.bx-drawer__close')));
-    const frame = inside(host, '.bx-drawer__frame');
+    await reasons(() => click(inside(host, '.cf-drawer__close')));
+    const frame = inside(host, '.cf-drawer__frame');
     await reasons(async () => { await point(frame, 'pointerdown'); await click(frame); });
     expect(closes).toEqual([{ reason: 'escape' }, { reason: 'close-button' }, { reason: 'backdrop' }]);
   });
 
   it('stays open on a backdrop click when it is persistent, and when the press began inside the panel', async () => {
     const { host, closes, dialog } = await drawer({ open: true, persistent: true });
-    const frame = inside(host, '.bx-drawer__frame');
+    const frame = inside(host, '.cf-drawer__frame');
     await point(frame, 'pointerdown');
     await click(frame);
     host.toggleAttribute('persistent', false);
     Reflect.set(host, 'persistent', false);
-    await point(inside(host, '.bx-drawer__surface'), 'pointerdown');
+    await point(inside(host, '.cf-drawer__surface'), 'pointerdown');
     await click(frame);
     expect([dialog.open, closes]).toEqual([true, []]);
   });
@@ -69,7 +69,7 @@ describe('drawer', () => {
   it('keeps the focus inside: Shift+Tab wraps from the close button to the last action, Tab from the last action to the close button', async () => {
     const { host, dialog } = await drawer({ open: true });
     await vi.waitFor(() => expect(dialog.open).toBe(true));
-    const close = inside(host, '.bx-drawer__close');
+    const close = inside(host, '.cf-drawer__close');
     expect((await press(close, 'Tab')).defaultPrevented).toBe(false);
     const shiftTab = await press(close, 'Tab', { shiftKey: true });
     expect([shiftTab.defaultPrevented, document.activeElement]).toEqual([true, host.querySelector('button')]);
@@ -87,17 +87,17 @@ describe('drawer', () => {
     Object.defineProperties(body, { scrollHeight: { value: 900 }, clientHeight: { value: 400 } });
     await resize();
     expect(said()).toEqual(['0', 'region', 'heading']);
-    inside(host, '.bx-drawer__close').focus();
+    inside(host, '.cf-drawer__close').focus();
     host.querySelector('button')?.remove();
     host.querySelector('input')?.remove();
-    await press(inside(host, '.bx-drawer__close'), 'Tab', { shiftKey: true });
+    await press(inside(host, '.cf-drawer__close'), 'Tab', { shiftKey: true });
     expect(host.shadowRoot?.activeElement).toBe(body);
   });
 
   it('lets the page scroll again when it is taken off the page while it is open', async () => {
     const { host, dialog } = await drawer({ open: true });
     await vi.waitFor(() => expect(dialog.open).toBe(true));
-    const locked = (): boolean => document.documentElement.hasAttribute('data-bx-scroll-locked');
+    const locked = (): boolean => document.documentElement.hasAttribute('data-cf-scroll-locked');
     expect(locked()).toBe(true);
     host.remove();
     expect(locked()).toBe(false);
@@ -115,15 +115,15 @@ describe('drawer', () => {
     const { host } = await drawer();
     expect([inside(host, 'dialog').getAttribute('aria-labelledby'), inside(host, '#heading').textContent]).toEqual(['heading', 'Filters']);
     await send(inside(host, 'slot[name="footer"]'), new Event('slotchange'));
-    expect(inside(host, '.bx-drawer__footer').hidden).toBe(false);
-    const bare = await mountElement<DrawerHost>('bx-drawer', { heading: 'None' });
+    expect(inside(host, '.cf-drawer__footer').hidden).toBe(false);
+    const bare = await mountElement<DrawerHost>('cf-drawer', { heading: 'None' });
     await send(inside(bare, 'slot[name="footer"]'), new Event('slotchange'));
-    expect(inside(bare, '.bx-drawer__footer').hidden).toBe(true);
+    expect(inside(bare, '.cf-drawer__footer').hidden).toBe(true);
   });
 
   it('puts the focus on the heading when the body has nothing to focus, and a close of a closed drawer leaves no reason behind', async () => {
-    const host = await mountElement<DrawerHost>('bx-drawer', { heading: 'Notes', open: true }, '<p>Text</p>');
-    const closes = heard(host, 'bx-close');
+    const host = await mountElement<DrawerHost>('cf-drawer', { heading: 'Notes', open: true }, '<p>Text</p>');
+    const closes = heard(host, 'cf-close');
     await vi.waitFor(() => expect(inside(host, 'dialog').hasAttribute('open')).toBe(true));
     await vi.waitFor(() => expect(host.shadowRoot?.activeElement).toBe(inside(host, '#heading')));
     await host.close();

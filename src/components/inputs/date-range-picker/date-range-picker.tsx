@@ -1,7 +1,7 @@
 // Two date fields and one calendar for a range of dates. It renders the form field, text input, button, date picker, and date range picker inside its shadow root, and the calendar inside its popup.
 import { AttachInternals, Component, Element, Method, Prop, State, Watch, forceUpdate, h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
-import { BxField } from '../../../shared/field';
+import { CfField } from '../../../shared/field';
 import type { NativeControl } from '../../../shared/field';
 import { checkText, compare, daysBetween, formatLong, formatUS, isValidISO } from '../../../shared/dates';
 import type { CheckTextOptions } from '../../../shared/dates';
@@ -36,7 +36,7 @@ interface Problems {
  * @part icon - Each icon it shows.
  */
 @Component({
-  tag: 'bx-date-range-picker',
+  tag: 'cf-date-range-picker',
   styleUrls: [
     '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../form-field/form-field.css',
     '../../feedback/inline-validation-message/inline-validation-message.css', '../text-input/text-input.css',
@@ -45,7 +45,7 @@ interface Problems {
   shadow: { delegatesFocus: true },
   formAssociated: true,
 })
-export class BxDateRangePicker extends BxField {
+export class CfDateRangePicker extends CfField {
   @Element() host!: HTMLElement;
   @AttachInternals() internals!: ElementInternals;
 
@@ -114,7 +114,7 @@ export class BxDateRangePicker extends BxField {
   }
 
   get calendar(): CalendarElement | null {
-    return this.host.shadowRoot?.querySelector<CalendarElement>('bx-calendar') ?? null;
+    return this.host.shadowRoot?.querySelector<CalendarElement>('cf-calendar') ?? null;
   }
 
   // The Start input holds the validity message.
@@ -231,14 +231,14 @@ export class BxDateRangePicker extends BxField {
 
   override renderHint(): VNode {
     const format = `Use the format MM/DD/YYYY, for example ${this.example}.`;
-    return <p class="bx-form-field__hint" id="hint">{this.hint ? `${this.hint} ` : ''}{format}</p>;
+    return <p class="cf-form-field__hint" id="hint">{this.hint ? `${this.hint} ` : ''}{format}</p>;
   }
 
   private message(id: string, text: string): VNode | null {
     return text ? (
-      <p role="paragraph" class="bx-inline-validation-message" id={id}>
-        <Icon name="error" class="bx-inline-validation-message__icon" />
-        <span class="bx-visually-hidden-text">Error: </span>{text}
+      <p role="paragraph" class="cf-inline-validation-message" id={id}>
+        <Icon name="error" class="cf-inline-validation-message__icon" />
+        <span class="cf-visually-hidden-text">Error: </span>{text}
       </p>
     ) : null;
   }
@@ -277,8 +277,8 @@ export class BxDateRangePicker extends BxField {
     super.componentDidRender();
     if (this.placeWanted) {
       this.placeWanted = false;
-      const popup = this.host.shadowRoot?.querySelector<HTMLElement>('.bx-date-picker__popup');
-      const fields = this.host.shadowRoot?.querySelector('.bx-date-range-picker__fields');
+      const popup = this.host.shadowRoot?.querySelector<HTMLElement>('.cf-date-picker__popup');
+      const fields = this.host.shadowRoot?.querySelector('.cf-date-range-picker__fields');
       if (popup && fields) ({ above: this._above, end: this._end } = placePopup(popup, fields));
     }
     if (this.focusWanted) {
@@ -307,7 +307,7 @@ export class BxDateRangePicker extends BxField {
     this.open = false;
     if (this.start && !this.end && this.snapshot) this.setDates(this.snapshot.start, this.snapshot.end);
     this.snapshot = null;
-    if (restoreFocus) this.host.shadowRoot?.querySelector<HTMLElement>(`.bx-date-range-picker__item--${this.opener} .bx-date-picker__button`)?.focus();
+    if (restoreFocus) this.host.shadowRoot?.querySelector<HTMLElement>(`.cf-date-range-picker__item--${this.opener} .cf-date-picker__button`)?.focus();
   }
 
   private setDates(start: string, end: string): void {
@@ -379,20 +379,20 @@ export class BxDateRangePicker extends BxField {
   private renderField(which: RangeEnd, label: string): VNode {
     const error = this.shown[which];
     return (
-      <div part={which} class={`bx-date-range-picker__item bx-date-range-picker__item--${which}`}>
-        <label class="bx-form-field__label" htmlFor={which}>{label}</label>
+      <div part={which} class={`cf-date-range-picker__item cf-date-range-picker__item--${which}`}>
+        <label class="cf-form-field__label" htmlFor={which}>{label}</label>
         {this.message(`${which}-error`, error)}
-        <div class="bx-date-picker__field">
-          <input part="input" id={which} class="bx-text-input bx-date-picker__input" type="text" inputMode="numeric"
+        <div class="cf-date-picker__field">
+          <input part="input" id={which} class="cf-text-input cf-date-picker__input" type="text" inputMode="numeric"
             autocomplete="off" value={this.text(which)} ref={liveValue(this.text(which))} required={this.required}
             disabled={this.disabled} aria-invalid={error || this.error ? 'true' : undefined}
             aria-describedby={this.fieldDescribedBy(which)} onInput={(e: Event) => this.typeIn(e, which)}
             onChange={this.handleFieldChange} onKeyDown={(e: KeyboardEvent) => this.inputKeydown(e, which)} />
-          <button part="button" type="button" class="bx-date-picker__button" disabled={this.disabled}
+          <button part="button" type="button" class="cf-date-picker__button" disabled={this.disabled}
             aria-haspopup="dialog" aria-expanded={this.open ? 'true' : 'false'} aria-controls="popup"
             aria-label={`Choose ${which === 'start' ? 'start' : 'end'} date${this.date(which) ? `, ${formatLong(this.date(which))}` : ''}`}
             onClick={() => { if (this.open) this.closePopup(); else void this.showPopup(which); }}>
-            <Icon name="calendar" class="bx-date-picker__icon" />
+            <Icon name="calendar" class="cf-date-picker__icon" />
           </button>
         </div>
       </div>
@@ -408,13 +408,13 @@ export class BxDateRangePicker extends BxField {
 
   private renderPopup(): VNode {
     return (
-      <div part="popup" id="popup" class="bx-date-picker__popup" role="dialog" aria-label="Choose dates" tabindex="-1">
-        <bx-calendar part="calendar" plain range months={2} start={this.start || undefined} end={this.end || undefined}
+      <div part="popup" id="popup" class="cf-date-picker__popup" role="dialog" aria-label="Choose dates" tabindex="-1">
+        <cf-calendar part="calendar" plain range months={2} start={this.start || undefined} end={this.end || undefined}
           today={this.today || undefined} timeZone={this.timeZone || undefined} min={this.min || undefined}
-          max={this.max || undefined} isDateDisabled={this.isDateDisabled} onBx-select={this.handleSelect}></bx-calendar>
-        <div class="bx-date-picker__footer">
-          <span class="bx-date-range-picker__status" role="status">{this.open ? this.calendarStatus : ''}</span>
-          <button type="button" class="bx-button bx-button--tertiary bx-button--sm" onClick={this.handleClose}>Close</button>
+          max={this.max || undefined} isDateDisabled={this.isDateDisabled} onCf-select={this.handleSelect}></cf-calendar>
+        <div class="cf-date-picker__footer">
+          <span class="cf-date-range-picker__status" role="status">{this.open ? this.calendarStatus : ''}</span>
+          <button type="button" class="cf-button cf-button--tertiary cf-button--sm" onClick={this.handleClose}>Close</button>
         </div>
       </div>
     );
@@ -422,22 +422,22 @@ export class BxDateRangePicker extends BxField {
 
   render(): VNode {
     const wrapper = {
-      'bx-date-picker': true,
-      'bx-date-range-picker__wrap': true,
-      'bx-date-picker--open': this.open,
-      'bx-date-picker--above': this._above,
-      'bx-date-picker--end': this._end,
+      'cf-date-picker': true,
+      'cf-date-range-picker__wrap': true,
+      'cf-date-picker--open': this.open,
+      'cf-date-picker--above': this._above,
+      'cf-date-picker--end': this._end,
     };
     const invalid = Boolean(this.error || this.shown.start || this.shown.end);
     return (
-      <fieldset part="group" class={{ 'bx-form-field': true, 'bx-date-range-picker': true, 'bx-form-field--error': invalid }}
+      <fieldset part="group" class={{ 'cf-form-field': true, 'cf-date-range-picker': true, 'cf-form-field--error': invalid }}
         disabled={this.disabled} aria-describedby={this.describedBy}>
         {this.renderLabel('legend')}
-        <div class="bx-date-range-picker__body">
+        <div class="cf-date-range-picker__body">
           {this.renderHint()}
           {this.renderError()}
           <div class={wrapper} onKeyDown={this.handleKeydown} onFocusout={this.handleFocusout}>
-            <div part="fields" class="bx-date-range-picker__fields">
+            <div part="fields" class="cf-date-range-picker__fields">
               {this.renderField('start', this.startLabel)}
               {this.renderField('end', this.endLabel)}
             </div>

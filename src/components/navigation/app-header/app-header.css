@@ -1,24 +1,24 @@
 /* Implements components/app-header/spec.md, spec version 0.1.0. */
-@layer bx.elements {
-  .bx-app-header {
-    --_header-background: var(--bx-color-background-brand);
-    --_header-text: var(--bx-color-text-on-brand);
-    --_header-tint: var(--bx-color-state-on-brand);
+@layer cf.elements {
+  .cf-app-header {
+    --_header-background: var(--cf-color-background-brand);
+    --_header-text: var(--cf-color-text-on-brand);
+    --_header-tint: var(--cf-color-state-on-brand);
 
     /* Inside the navy bar, controls and links use the on-brand colors. */
-    --bx-focus-ring-color: var(--bx-color-text-on-brand);
-    --bx-color-text-link: var(--bx-color-text-on-brand);
-    --bx-color-text-link-hover: var(--bx-color-text-on-brand);
-    --bx-color-state-hover: color-mix(in srgb, var(--bx-color-text-on-brand) calc(var(--bx-opacity-state-hover) * 100%), transparent);
-    --bx-color-state-pressed: color-mix(in srgb, var(--bx-color-text-on-brand) calc(var(--bx-opacity-state-pressed) * 100%), transparent);
-    --bx-color-action-secondary-background: transparent;
-    --bx-color-action-secondary-background-hover: var(--bx-color-state-hover);
-    --bx-color-action-secondary-background-pressed: var(--bx-color-state-pressed);
-    --bx-color-action-secondary-text: var(--bx-color-text-on-brand);
-    --bx-color-action-secondary-border: color-mix(in srgb, var(--bx-color-text-on-brand) 60%, transparent);
+    --cf-focus-ring-color: var(--cf-color-text-on-brand);
+    --cf-color-text-link: var(--cf-color-text-on-brand);
+    --cf-color-text-link-hover: var(--cf-color-text-on-brand);
+    --cf-color-state-hover: color-mix(in srgb, var(--cf-color-text-on-brand) calc(var(--cf-opacity-state-hover) * 100%), transparent);
+    --cf-color-state-pressed: color-mix(in srgb, var(--cf-color-text-on-brand) calc(var(--cf-opacity-state-pressed) * 100%), transparent);
+    --cf-color-action-secondary-background: transparent;
+    --cf-color-action-secondary-background-hover: var(--cf-color-state-hover);
+    --cf-color-action-secondary-background-pressed: var(--cf-color-state-pressed);
+    --cf-color-action-secondary-text: var(--cf-color-text-on-brand);
+    --cf-color-action-secondary-border: color-mix(in srgb, var(--cf-color-text-on-brand) 60%, transparent);
 
     position: relative;
-    z-index: var(--bx-z-sticky);
+    z-index: var(--cf-z-sticky);
     display: block;
     container-type: inline-size;
     color: var(--_header-text);
@@ -26,270 +26,270 @@
     print-color-adjust: exact;
   }
 
-  .bx-app-header--light {
-    --_header-background: var(--bx-color-background-surface);
-    --_header-text: var(--bx-color-text-primary);
-    --_header-tint: var(--bx-color-text-primary);
-    --bx-focus-ring-color: var(--bx-color-border-focus);
-    --bx-color-text-link: unset;
-    --bx-color-text-link-hover: unset;
-    --bx-color-state-hover: unset;
-    --bx-color-state-pressed: unset;
-    --bx-color-action-secondary-background: unset;
-    --bx-color-action-secondary-background-hover: unset;
-    --bx-color-action-secondary-background-pressed: unset;
-    --bx-color-action-secondary-text: unset;
-    --bx-color-action-secondary-border: unset;
+  .cf-app-header--light {
+    --_header-background: var(--cf-color-background-surface);
+    --_header-text: var(--cf-color-text-primary);
+    --_header-tint: var(--cf-color-text-primary);
+    --cf-focus-ring-color: var(--cf-color-border-focus);
+    --cf-color-text-link: unset;
+    --cf-color-text-link-hover: unset;
+    --cf-color-state-hover: unset;
+    --cf-color-state-pressed: unset;
+    --cf-color-action-secondary-background: unset;
+    --cf-color-action-secondary-background-hover: unset;
+    --cf-color-action-secondary-background-pressed: unset;
+    --cf-color-action-secondary-text: unset;
+    --cf-color-action-secondary-border: unset;
   }
 
-  .bx-app-header__bar {
+  .cf-app-header__bar {
     position: relative;
     background: var(--_header-background);
     color: var(--_header-text);
   }
 
-  .bx-app-header--light .bx-app-header__bar {
-    border-block-end: var(--bx-border-width-thick) solid var(--bx-color-border-brand);
+  .cf-app-header--light .cf-app-header__bar {
+    border-block-end: var(--cf-border-width-thick) solid var(--cf-color-border-brand);
   }
 
-  .bx-app-header__inner {
+  .cf-app-header__inner {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: var(--bx-space-100) var(--bx-space-200);
-    max-inline-size: var(--bx-content-max-width);
+    gap: var(--cf-space-100) var(--cf-space-200);
+    max-inline-size: var(--cf-content-max-width);
     margin-inline: auto;
-    padding: var(--bx-space-150) var(--bx-grid-margin-compact);
+    padding: var(--cf-space-150) var(--cf-grid-margin-compact);
   }
 
-  .bx-app-header__start {
+  .cf-app-header__start {
     flex: 1 1 0;
     display: flex;
     align-items: center;
-    gap: var(--bx-space-150);
+    gap: var(--cf-space-150);
     min-width: 0;
   }
 
-  .bx-app-header__menu-button {
+  .cf-app-header__menu-button {
     display: none;
     flex: none;
     align-items: center;
     justify-content: center;
-    inline-size: var(--bx-size-target-comfortable);
-    block-size: var(--bx-size-target-comfortable);
+    inline-size: var(--cf-size-target-comfortable);
+    block-size: var(--cf-size-target-comfortable);
     padding: 0;
     border: 0;
-    border-radius: var(--bx-radius-control);
+    border-radius: var(--cf-radius-control);
     background: transparent;
     color: inherit;
     cursor: pointer;
-    transition: background-color var(--bx-motion-duration-fast) var(--bx-motion-easing-standard);
+    transition: background-color var(--cf-motion-duration-fast) var(--cf-motion-easing-standard);
   }
 
-  .bx-app-header--collapsible .bx-app-header__menu-button {
+  .cf-app-header--collapsible .cf-app-header__menu-button {
     display: inline-flex;
   }
 
-  .bx-app-header__menu-button:hover {
-    background: color-mix(in srgb, var(--_header-tint) calc(var(--bx-opacity-state-hover) * 100%), transparent);
+  .cf-app-header__menu-button:hover {
+    background: color-mix(in srgb, var(--_header-tint) calc(var(--cf-opacity-state-hover) * 100%), transparent);
   }
 
-  .bx-app-header__menu-button:active {
-    background: color-mix(in srgb, var(--_header-tint) calc(var(--bx-opacity-state-pressed) * 100%), transparent);
+  .cf-app-header__menu-button:active {
+    background: color-mix(in srgb, var(--_header-tint) calc(var(--cf-opacity-state-pressed) * 100%), transparent);
   }
 
-  .bx-app-header__icon {
+  .cf-app-header__icon {
     inline-size: 1.5em;
     block-size: 1.5em;
     flex: none;
   }
 
-  .bx-app-header__logo {
+  .cf-app-header__logo {
     display: flex;
     flex: none;
     align-items: center;
   }
 
-  .bx-app-header__logo[hidden] {
+  .cf-app-header__logo[hidden] {
     display: none;
   }
 
-  .bx-app-header__logo img {
+  .cf-app-header__logo img {
     inline-size: auto;
-    max-block-size: var(--bx-space-600);
+    max-block-size: var(--cf-space-600);
   }
 
-  .bx-app-header__logo-slot::slotted(img) {
+  .cf-app-header__logo-slot::slotted(img) {
     inline-size: auto;
-    max-block-size: var(--bx-space-600);
+    max-block-size: var(--cf-space-600);
   }
 
-  .bx-app-header__identity {
+  .cf-app-header__identity {
     display: flex;
     flex-direction: column;
-    gap: var(--bx-space-025);
+    gap: var(--cf-space-025);
     min-width: 0;
     color: inherit;
     text-decoration-line: none;
   }
 
-  .bx-app-header__identity[href]:hover {
+  .cf-app-header__identity[href]:hover {
     color: inherit;
     text-decoration-line: underline;
   }
 
-  .bx-app-header__service {
-    font-family: var(--bx-type-title-md-font-family);
-    font-weight: var(--bx-type-title-md-font-weight);
-    font-size: var(--bx-type-title-md-font-size);
-    line-height: var(--bx-type-title-md-line-height);
-    letter-spacing: var(--bx-type-title-md-letter-spacing);
+  .cf-app-header__service {
+    font-family: var(--cf-type-title-md-font-family);
+    font-weight: var(--cf-type-title-md-font-weight);
+    font-size: var(--cf-type-title-md-font-size);
+    line-height: var(--cf-type-title-md-line-height);
+    letter-spacing: var(--cf-type-title-md-letter-spacing);
     text-wrap: balance;
   }
 
-  .bx-app-header__account {
-    font-family: var(--bx-type-body-sm-font-family);
-    font-weight: var(--bx-type-body-sm-font-weight);
-    font-size: var(--bx-type-body-sm-font-size);
-    line-height: var(--bx-type-body-sm-line-height);
+  .cf-app-header__account {
+    font-family: var(--cf-type-body-sm-font-family);
+    font-weight: var(--cf-type-body-sm-font-weight);
+    font-size: var(--cf-type-body-sm-font-size);
+    line-height: var(--cf-type-body-sm-line-height);
   }
 
-  .bx-app-header__search {
+  .cf-app-header__search {
     order: 3;
     flex: 1 0 100%;
     min-width: 0;
   }
 
-  .bx-app-header__search[hidden],
-  .bx-app-header__actions[hidden] {
+  .cf-app-header__search[hidden],
+  .cf-app-header__actions[hidden] {
     display: none;
   }
 
-  .bx-app-header__actions {
+  .cf-app-header__actions {
     order: 2;
     display: flex;
     flex: none;
     align-items: center;
-    gap: var(--bx-space-100);
+    gap: var(--cf-space-100);
   }
 
-  .bx-app-header__navigation {
+  .cf-app-header__navigation {
     order: 4;
     flex: 1 0 100%;
     min-width: 0;
   }
 
   /* Header actions for markup with no JavaScript. A custom element places its own buttons in the actions slot. */
-  .bx-app-header__action {
+  .cf-app-header__action {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: var(--bx-space-100);
-    min-block-size: var(--bx-size-control-md);
-    min-inline-size: var(--bx-size-control-md);
-    padding-inline: var(--bx-space-150);
-    border: var(--bx-border-width-thin) solid color-mix(in srgb, currentColor 60%, transparent);
-    border-radius: var(--bx-radius-control);
+    gap: var(--cf-space-100);
+    min-block-size: var(--cf-size-control-md);
+    min-inline-size: var(--cf-size-control-md);
+    padding-inline: var(--cf-space-150);
+    border: var(--cf-border-width-thin) solid color-mix(in srgb, currentColor 60%, transparent);
+    border-radius: var(--cf-radius-control);
     background: transparent;
     color: inherit;
-    font-family: var(--bx-type-label-lg-font-family);
-    font-weight: var(--bx-font-weight-semibold);
-    font-size: var(--bx-type-label-lg-font-size);
-    line-height: var(--bx-type-label-lg-line-height);
+    font-family: var(--cf-type-label-lg-font-family);
+    font-weight: var(--cf-font-weight-semibold);
+    font-size: var(--cf-type-label-lg-font-size);
+    line-height: var(--cf-type-label-lg-line-height);
     text-decoration-line: none;
     cursor: pointer;
-    transition: background-color var(--bx-motion-duration-fast) var(--bx-motion-easing-standard);
+    transition: background-color var(--cf-motion-duration-fast) var(--cf-motion-easing-standard);
   }
 
-  .bx-app-header__action:hover {
-    background: color-mix(in srgb, var(--_header-tint) calc(var(--bx-opacity-state-hover) * 100%), transparent);
+  .cf-app-header__action:hover {
+    background: color-mix(in srgb, var(--_header-tint) calc(var(--cf-opacity-state-hover) * 100%), transparent);
     color: inherit;
   }
 
-  .bx-app-header__action:active {
-    background: color-mix(in srgb, var(--_header-tint) calc(var(--bx-opacity-state-pressed) * 100%), transparent);
+  .cf-app-header__action:active {
+    background: color-mix(in srgb, var(--_header-tint) calc(var(--cf-opacity-state-pressed) * 100%), transparent);
   }
 
-  .bx-app-header__action:focus-visible,
-  .bx-app-header__menu-button:focus-visible {
-    outline: var(--bx-focus-ring-width) solid var(--bx-focus-ring-color);
-    outline-offset: var(--bx-focus-ring-offset);
+  .cf-app-header__action:focus-visible,
+  .cf-app-header__menu-button:focus-visible {
+    outline: var(--cf-focus-ring-width) solid var(--cf-focus-ring-color);
+    outline-offset: var(--cf-focus-ring-offset);
   }
 
   /* Narrow: the navigation opens as a full-width panel under the bar. */
-  .bx-app-header--collapsible .bx-app-header__navigation {
+  .cf-app-header--collapsible .cf-app-header__navigation {
     display: none;
     position: absolute;
     inset-inline: 0;
     inset-block-start: 100%;
-    padding: var(--bx-space-100) var(--bx-grid-margin-compact) var(--bx-space-200);
+    padding: var(--cf-space-100) var(--cf-grid-margin-compact) var(--cf-space-200);
     background: var(--_header-background);
-    border-block-start: var(--bx-border-width-thin) solid color-mix(in srgb, currentColor 30%, transparent);
-    box-shadow: var(--bx-elevation-3);
+    border-block-start: var(--cf-border-width-thin) solid color-mix(in srgb, currentColor 30%, transparent);
+    box-shadow: var(--cf-elevation-3);
   }
 
-  .bx-app-header--collapsible.bx-app-header--menu-open .bx-app-header__navigation {
+  .cf-app-header--collapsible.cf-app-header--menu-open .cf-app-header__navigation {
     display: block;
   }
 
   @starting-style {
-    .bx-app-header--collapsible.bx-app-header--menu-open .bx-app-header__navigation {
+    .cf-app-header--collapsible.cf-app-header--menu-open .cf-app-header__navigation {
       opacity: 0;
-      transform: translateY(calc(-1 * var(--bx-space-100)));
+      transform: translateY(calc(-1 * var(--cf-space-100)));
     }
   }
 
-  .bx-app-header--collapsible .bx-app-header__navigation {
+  .cf-app-header--collapsible .cf-app-header__navigation {
     transition:
-      opacity var(--bx-motion-duration-moderate) var(--bx-motion-easing-enter),
-      transform var(--bx-motion-duration-moderate) var(--bx-motion-easing-enter);
+      opacity var(--cf-motion-duration-moderate) var(--cf-motion-easing-enter),
+      transform var(--cf-motion-duration-moderate) var(--cf-motion-easing-enter);
   }
 
   @container (min-width: 480px) {
-    .bx-app-header__service {
-      font-family: var(--bx-type-title-lg-font-family);
-      font-weight: var(--bx-type-title-lg-font-weight);
-      font-size: var(--bx-type-title-lg-font-size);
-      line-height: var(--bx-type-title-lg-line-height);
-      letter-spacing: var(--bx-type-title-lg-letter-spacing);
+    .cf-app-header__service {
+      font-family: var(--cf-type-title-lg-font-family);
+      font-weight: var(--cf-type-title-lg-font-weight);
+      font-size: var(--cf-type-title-lg-font-size);
+      line-height: var(--cf-type-title-lg-line-height);
+      letter-spacing: var(--cf-type-title-lg-letter-spacing);
     }
   }
 
   @container (min-width: 800px) {
-    .bx-app-header__inner {
+    .cf-app-header__inner {
       padding-block-end: 0;
-      row-gap: var(--bx-space-150);
+      row-gap: var(--cf-space-150);
     }
 
-    .bx-app-header__search {
+    .cf-app-header__search {
       order: 2;
-      flex: 0 1 calc(var(--bx-space-1200) * 3);
+      flex: 0 1 calc(var(--cf-space-1200) * 3);
     }
 
-    .bx-app-header__actions {
+    .cf-app-header__actions {
       order: 3;
     }
 
-    .bx-app-header__menu-button,
-    .bx-app-header--collapsible .bx-app-header__menu-button {
+    .cf-app-header__menu-button,
+    .cf-app-header--collapsible .cf-app-header__menu-button {
       display: none;
     }
 
-    .bx-app-header__navigation,
-    .bx-app-header--collapsible .bx-app-header__navigation {
+    .cf-app-header__navigation,
+    .cf-app-header--collapsible .cf-app-header__navigation {
       display: block;
       position: static;
       padding: 0;
       background: transparent;
-      border-block-start: var(--bx-border-width-thin) solid color-mix(in srgb, currentColor 30%, transparent);
+      border-block-start: var(--cf-border-width-thin) solid color-mix(in srgb, currentColor 30%, transparent);
       box-shadow: none;
       transition: none;
     }
   }
 
   @media print {
-    .bx-app-header__menu-button,
-    .bx-app-header__search {
+    .cf-app-header__menu-button,
+    .cf-app-header__search {
       display: none;
     }
   }

@@ -11,15 +11,15 @@ interface NumberHost extends HTMLElement { value: string }
 
 // The number field, and its native input.
 async function field(settings: Record<string, unknown> = {}): Promise<{ host: NumberHost; input: HTMLInputElement }> {
-  const host = await mountElement<NumberHost>('bx-number-input', { label: 'Amount', name: 'amount', ...settings });
+  const host = await mountElement<NumberHost>('cf-number-input', { label: 'Amount', name: 'amount', ...settings });
   return { host, input: inside<HTMLInputElement>(host, '#control') };
 }
 const blur = (input: HTMLElement): Promise<FocusEvent> => send(input, new FocusEvent('blur'));
-const shown = (host: HTMLElement): string => textsOf(host, '.bx-inline-validation-message')[0] ?? '';
+const shown = (host: HTMLElement): string => textsOf(host, '.cf-inline-validation-message')[0] ?? '';
 
 describe('number-input', () => {
-  it('renders bx-number-input with its defaults', async () => {
-    const host = await mount('<bx-number-input></bx-number-input>');
+  it('renders cf-number-input with its defaults', async () => {
+    const host = await mount('<cf-number-input></cf-number-input>');
     expect(host.classList.contains('hydrated')).toBe(true);
   });
 
@@ -107,8 +107,8 @@ describe('number-input', () => {
 
   it('shows the prefix and suffix, blocks typing when read only, and is not editable when disabled', async () => {
     const { host, input } = await field({ prefixText: '$', suffixText: 'USD', size: 'sm', width: '10', readonly: true, placeholder: '0.00' });
-    expect(textsOf(host, '.bx-text-input__prefix, .bx-text-input__suffix')).toEqual(['$', 'USD']);
-    expect([input.readOnly, input.placeholder, input.classList.contains('bx-text-input--sm'), input.classList.contains('bx-text-input--width-10')]).toEqual([true, '0.00', true, true]);
+    expect(textsOf(host, '.cf-text-input__prefix, .cf-text-input__suffix')).toEqual(['$', 'USD']);
+    expect([input.readOnly, input.placeholder, input.classList.contains('cf-text-input--sm'), input.classList.contains('cf-text-input--width-10')]).toEqual([true, '0.00', true, true]);
     const off = await field({ disabled: true });
     expect(off.input.disabled).toBe(true);
   });
@@ -117,9 +117,9 @@ describe('number-input', () => {
 // What a floating label does is checked in the text input. This checks when the label of this field rests in its box.
 it('rests a floating label in the box only while the field is empty', async () => {
   const rests = async (settings: Record<string, unknown>): Promise<boolean> => {
-    const box = inside(await mountElement('bx-number-input', { label: 'Answer', floatingLabel: true, ...settings }), '.bx-floating-label');
+    const box = inside(await mountElement('cf-number-input', { label: 'Answer', floatingLabel: true, ...settings }), '.cf-floating-label');
     expect(box.querySelector('#control')).not.toBeNull();
-    return box.classList.contains('bx-floating-label--resting');
+    return box.classList.contains('cf-floating-label--resting');
   };
   expect([await rests({}), await rests({ value: '12' })]).toEqual([true, false]);
 });

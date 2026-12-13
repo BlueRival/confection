@@ -1,27 +1,27 @@
 /* Implements components/chart-data-table/spec.md, spec version 0.1.0. */
 /** A chart data table lists the values behind a chart as a table, behind a link under the chart. */
-@layer bx.elements {
-  .bx-chart-data-table__toggle {
+@layer cf.elements {
+  .cf-chart-data-table__toggle {
     inline-size: fit-content;
-    padding-block: var(--bx-space-100);
-    color: var(--bx-color-text-link);
-    font-family: var(--bx-type-label-md-font-family);
-    font-weight: var(--bx-font-weight-semibold);
-    font-size: var(--bx-type-label-md-font-size);
+    padding-block: var(--cf-space-100);
+    color: var(--cf-color-text-link);
+    font-family: var(--cf-type-label-md-font-family);
+    font-weight: var(--cf-font-weight-semibold);
+    font-size: var(--cf-type-label-md-font-size);
     text-decoration-line: underline;
     cursor: pointer;
   }
 
-  .bx-chart-data-table__scroll {
-    margin-block-start: var(--bx-space-150);
+  .cf-chart-data-table__scroll {
+    margin-block-start: var(--cf-space-150);
     overflow-x: auto;
   }
 
-  .bx-chart-data-table__table {
+  .cf-chart-data-table__table {
     inline-size: 100%;
   }
 
-  .bx-chart-data-table__number {
+  .cf-chart-data-table__number {
     text-align: end;
     font-variant-numeric: tabular-nums;
   }

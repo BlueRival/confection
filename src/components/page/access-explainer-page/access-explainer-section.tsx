@@ -1,19 +1,19 @@
-// One section of a bx-access-explainer-page. It draws nothing itself.
+// One section of a cf-access-explainer-page. It draws nothing itself.
 import { Component, Element, Prop } from '@stencil/core';
 import { redrawParent } from '../../../shared/slots';
 
 /**
- * One section of a `bx-access-explainer-page`. It draws nothing itself: the page draws it with its heading. The
+ * One section of a `cf-access-explainer-page`. It draws nothing itself: the page draws it with its heading. The
  * heading is the `heading` attribute, and the body is the content between the tags: a table, a list, notices, or text.
  * The body keeps to the reading measure. Set `wide` for a body that needs the full width of the column, such as a table.
  *
  * @slot - The body of the section.
  */
 @Component({
-  tag: 'bx-access-explainer-section',
+  tag: 'cf-access-explainer-section',
   shadow: false,
 })
-export class BxAccessExplainerSection {
+export class CfAccessExplainerSection {
   @Element() host!: HTMLElement;
 
   /** The text of the heading. */

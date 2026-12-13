@@ -1,13 +1,13 @@
 /* Implements components/eyebrow-label/spec.md, spec version 0.1.0. */
 /** An eyebrow label is a short uppercase line above a title that names the section or category the title belongs to. */
-@layer bx.elements {
-  .bx-eyebrow-label {
-    color: var(--bx-color-text-brand);
-    font-family: var(--bx-type-eyebrow-font-family);
-    font-weight: var(--bx-type-eyebrow-font-weight);
-    font-size: var(--bx-type-eyebrow-font-size);
-    line-height: var(--bx-type-eyebrow-line-height);
-    letter-spacing: var(--bx-type-eyebrow-letter-spacing);
-    text-transform: var(--bx-type-eyebrow-text-transform);
+@layer cf.elements {
+  .cf-eyebrow-label {
+    color: var(--cf-color-text-brand);
+    font-family: var(--cf-type-eyebrow-font-family);
+    font-weight: var(--cf-type-eyebrow-font-weight);
+    font-size: var(--cf-type-eyebrow-font-size);
+    line-height: var(--cf-type-eyebrow-line-height);
+    letter-spacing: var(--cf-type-eyebrow-letter-spacing);
+    text-transform: var(--cf-type-eyebrow-text-transform);
   }
 }

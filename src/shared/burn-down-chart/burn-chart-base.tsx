@@ -5,7 +5,7 @@
 import { Fragment, Prop, h, Event } from '@stencil/core';
 import type { EventEmitter } from '@stencil/core';
 import type { VNode } from '@stencil/core';
-import { BxChart } from '../chart';
+import { CfChart } from '../chart';
 import { GLYPH, formatValue, linearScale, niceTicks, tickFormat } from '../chart.helpers';
 import type { ChartPoint, ChartReading, ChartRow } from '../chart.helpers';
 import { LONG, SHORT, dateAxisLabels, tickColumn, time } from '../chart-parts/chart-parts';
@@ -13,15 +13,15 @@ import { nth } from '../chart-parts/chart-parts.labels';
 import { FONT, burnPath, burnRuns, idealValues, labelEnds, lastEnd } from './burn-chart.helpers';
 import type { BurnFrame, BurnLine } from './burn-chart.types';
 
-export abstract class BxBurnChartBase extends BxChart {
+export abstract class CfBurnChartBase extends CfChart {
   /** The name of the date column in the table of the data. */
   @Prop() dateLabel = 'Date';
 
   /** When a date becomes the active reading, by pointer or keyboard. detail: { index, date, values }. */
-  @Event({ eventName: 'bx-point-focus', bubbles: true, composed: true, cancelable: false }) bxPointFocus!: EventEmitter<{ index: number; date: string | undefined; values: Record<string, number | null | undefined> }>;
+  @Event({ eventName: 'cf-point-focus', bubbles: true, composed: true, cancelable: false }) cfPointFocus!: EventEmitter<{ index: number; date: string | undefined; values: Record<string, number | null | undefined> }>;
 
   // The prefix of the CSS classes of the marks.
-  protected get prefix(): string { return 'bx-burn-down-chart'; }
+  protected get prefix(): string { return 'cf-burn-down-chart'; }
   protected get dates(): ChartRow[] { return this.data ?? []; }
   protected get lines(): BurnLine[] { return []; }
 
@@ -43,7 +43,7 @@ export abstract class BxBurnChartBase extends BxChart {
   override componentDidRender(): void {
     // The tooltip sits beside the crosshair at the top of the plot, so it never covers the lines being read.
     const root = this.host.shadowRoot;
-    const tip = root?.querySelector<HTMLElement>('.bx-chart-tooltip');
+    const tip = root?.querySelector<HTMLElement>('.cf-chart-tooltip');
     if (tip && this.anchor) {
       const plot = root?.querySelector('[part="plot"]');
       const total = plot?.clientWidth ?? this.width;
@@ -55,13 +55,13 @@ export abstract class BxBurnChartBase extends BxChart {
     if (this.activeChanged() && this.active >= 0) {
       const d = this.dates[this.active];
       const values = Object.fromEntries(this.lines.map((l) => [l.key, l.values[this.active]]));
-      this.bxPointFocus.emit({ index: this.active, date: d?.date, values });
+      this.cfPointFocus.emit({ index: this.active, date: d?.date, values });
     }
   }
 
   // The nearest date to a pointer position becomes the active reading.
   private pick(event: PointerEvent, xs: readonly number[]): void {
-    const svgEl = this.host.shadowRoot?.querySelector('.bx-chart-axis__svg');
+    const svgEl = this.host.shadowRoot?.querySelector('.cf-chart-axis__svg');
     if (!svgEl || !xs.length) return;
     const x = event.clientX - svgEl.getBoundingClientRect().left;
     let best = 0;
@@ -72,11 +72,11 @@ export abstract class BxBurnChartBase extends BxChart {
   protected override renderLegend(): VNode {
     const p = this.prefix;
     return (
-      <ul class="bx-legend" part="legend" role="list" aria-label="Lines">
+      <ul class="cf-legend" part="legend" role="list" aria-label="Lines">
         {this.lines.map((l) => (
-          <li class="bx-legend__item">
-            <span class={`bx-legend__swatch bx-legend__swatch--line ${l.type === 'ideal' ? `${p}__swatch--ideal` : `bx-legend__swatch--${l.slot}`}`} aria-hidden="true"></span>
-            <span class="bx-legend__label">{l.label}</span>
+          <li class="cf-legend__item">
+            <span class={`cf-legend__swatch cf-legend__swatch--line ${l.type === 'ideal' ? `${p}__swatch--ideal` : `cf-legend__swatch--${l.slot}`}`} aria-hidden="true"></span>
+            <span class="cf-legend__label">{l.label}</span>
           </li>
         ))}
       </ul>
@@ -88,13 +88,13 @@ export abstract class BxBurnChartBase extends BxChart {
     if (!d) return null;
     const p = this.prefix;
     return (
-      <div class="bx-chart-tooltip" part="tooltip" aria-hidden="true">
-        <span class="bx-chart-tooltip__label">{LONG.format(time(d.date))}</span>
+      <div class="cf-chart-tooltip" part="tooltip" aria-hidden="true">
+        <span class="cf-chart-tooltip__label">{LONG.format(time(d.date))}</span>
         {this.lines.map((l) => (
           <div class={`${p}__tooltip-row`}>
-            <span class={`bx-chart-tooltip__key ${l.type === 'ideal' ? `${p}__key--ideal` : `${p}__key--s${l.slot}`}`}></span>
-            <span class="bx-chart-tooltip__value">{formatValue(l.values[this.active], this.fmt)}</span>
-            <span class="bx-chart-tooltip__label">{l.label}</span>
+            <span class={`cf-chart-tooltip__key ${l.type === 'ideal' ? `${p}__key--ideal` : `${p}__key--s${l.slot}`}`}></span>
+            <span class="cf-chart-tooltip__value">{formatValue(l.values[this.active], this.fmt)}</span>
+            <span class="cf-chart-tooltip__label">{l.label}</span>
           </div>
         ))}
       </div>
@@ -133,15 +133,15 @@ export abstract class BxBurnChartBase extends BxChart {
   private renderTicks(f: BurnFrame): VNode[] {
     return f.ticks.map((t) => (
       <Fragment>
-        <line class={t === 0 ? 'bx-chart-axis__baseline' : 'bx-chart-axis__grid'} x1={f.left} x2={f.w - f.right + 8} y1={Math.round(f.y(t)) + 0.5} y2={Math.round(f.y(t)) + 0.5}></line>
-        <text class="bx-chart-axis__tick" x={f.left - 8} y={f.y(t)} dy="0.32em" text-anchor="end">{f.fmtTick(t)}</text>
+        <line class={t === 0 ? 'cf-chart-axis__baseline' : 'cf-chart-axis__grid'} x1={f.left} x2={f.w - f.right + 8} y1={Math.round(f.y(t)) + 0.5} y2={Math.round(f.y(t)) + 0.5}></line>
+        <text class="cf-chart-axis__tick" x={f.left - 8} y={f.y(t)} dy="0.32em" text-anchor="end">{f.fmtTick(t)}</text>
       </Fragment>
     ));
   }
 
   private renderDates(f: BurnFrame): VNode[] {
     const labels = dateAxisLabels({ ts: f.ts, room: f.w - f.right - f.left, x: f.x, text: (t) => SHORT.format(t), start: f.left, y: f.plotH - f.bottom + 20 });
-    return labels.map(({ text, x: lx, anchor }) => <text class="bx-chart-axis__category" x={lx} y={f.plotH - f.bottom + 20} text-anchor={anchor}>{text}</text>);
+    return labels.map(({ text, x: lx, anchor }) => <text class="cf-chart-axis__category" x={lx} y={f.plotH - f.bottom + 20} text-anchor={anchor}>{text}</text>);
   }
 
   // The ring and dot of a line at the pixel (cx, cy).
@@ -158,7 +158,7 @@ export abstract class BxBurnChartBase extends BxChart {
     return f.labelled.map(({ l, end, ly, place }) => (
       <Fragment>
         {this.renderDot(l, nth(f.xs, end.i), ly, f.prefix)}
-        {place ? <text class="bx-chart-axis__value" x={place.x} y={place.y} text-anchor={place.anchor} pointer-events="none">{this.labelOf(end.v)}</text> : null}
+        {place ? <text class="cf-chart-axis__value" x={place.x} y={place.y} text-anchor={place.anchor} pointer-events="none">{this.labelOf(end.v)}</text> : null}
       </Fragment>
     ));
   }
@@ -182,7 +182,7 @@ export abstract class BxBurnChartBase extends BxChart {
         {f.lines.map((l) => <path class={`${p}__line ${l.type === 'ideal' ? `${p}__line--ideal` : `${p}__line--s${l.slot}`}`} d={burnPath(l, f.xs, f.y)}></path>)}
         {this.renderEnds(f)}
         {this.active >= 0 ? this.renderActive(f) : null}
-        <rect class="bx-chart-axis__hit" x={f.left} y={f.top} width={Math.max(0, f.w - f.right - f.left + 8)} height={f.base - f.top}
+        <rect class="cf-chart-axis__hit" x={f.left} y={f.top} width={Math.max(0, f.w - f.right - f.left + 8)} height={f.base - f.top}
           onPointerMove={(e: PointerEvent) => this.pick(e, f.xs)} onPointerDown={(e: PointerEvent) => this.pick(e, f.xs)}></rect>
       </Fragment>
     );

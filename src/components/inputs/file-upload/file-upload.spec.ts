@@ -22,7 +22,7 @@ const report = file('report.pdf', 'application/pdf');
 const photo = file('photo.png', 'image/png');
 const notes = file('notes.txt', 'text/plain');
 
-const upload = (settings: Record<string, unknown> = {}): Promise<UploadHost> => mountElement<UploadHost>('bx-file-upload', { label: 'Files', name: 'docs', ...settings });
+const upload = (settings: Record<string, unknown> = {}): Promise<UploadHost> => mountElement<UploadHost>('cf-file-upload', { label: 'Files', name: 'docs', ...settings });
 const said = (host: HTMLElement): string => textsOf(host, '[role="status"]')[0] ?? '';
 const names = (host: UploadHost): string[] => host.files.map((one) => one.name);
 
@@ -35,8 +35,8 @@ const drag = (name: string, files: File[], relatedTarget: EventTarget | null = n
 };
 
 describe('file-upload', () => {
-  it('renders bx-file-upload with its defaults', async () => {
-    const host = await mount('<bx-file-upload></bx-file-upload>');
+  it('renders cf-file-upload with its defaults', async () => {
+    const host = await mount('<cf-file-upload></cf-file-upload>');
     expect(host.classList.contains('hydrated')).toBe(true);
   });
 
@@ -61,7 +61,7 @@ describe('file-upload', () => {
     await add(host, [report]);
     await add(host, [photo, report]);
     expect(names(host)).toEqual(['report.pdf', 'photo.png']);
-    expect(textsOf(host, '.bx-file-upload__file-name')).toEqual(['report.pdf', 'photo.png']);
+    expect(textsOf(host, '.cf-file-upload__file-name')).toEqual(['report.pdf', 'photo.png']);
     expect(said(host)).toBe('photo.png added.');
     await click(allInside(host, '[part="remove"]')[0]!);
     expect(names(host)).toEqual(['photo.png']);
@@ -75,7 +75,7 @@ describe('file-upload', () => {
     const host = await upload({ multiple: true, accept: '.pdf,image/png', maxSize: 0.002 });
     await add(host, [notes, file('big.pdf', 'application/pdf', 3000), report]);
     expect(names(host)).toEqual(['report.pdf']);
-    expect(textsOf(host, '.bx-file-upload__file-error')).toEqual([
+    expect(textsOf(host, '.cf-file-upload__file-error')).toEqual([
       'Error: This file type is not accepted. Choose a PDF or PNG file.',
       'Error: This file is 3 KB. The limit is 0.002 MB.',
     ]);
@@ -91,10 +91,10 @@ describe('file-upload', () => {
     const host = await upload({ accept: '.pdf, image/*, .docx', maxSize: 5 });
     expect(textsOf(host, '[part="limits"]')).toEqual(['PDF, image, or DOCX. Up to 5 MB.']);
     await add(host, [file('a.exe', 'application/x-msdownload')]);
-    expect(textsOf(host, '.bx-file-upload__file-error')).toEqual(['Error: This file type is not accepted. Choose a PDF, image, or DOCX file.']);
+    expect(textsOf(host, '.cf-file-upload__file-error')).toEqual(['Error: This file type is not accepted. Choose a PDF, image, or DOCX file.']);
     const sheet = await upload({ accept: '.xlsx' });
     await add(sheet, [notes]);
-    expect(textsOf(sheet, '.bx-file-upload__file-error')).toEqual(['Error: This file type is not accepted. Choose an XLSX file.']);
+    expect(textsOf(sheet, '.cf-file-upload__file-error')).toEqual(['Error: This file type is not accepted. Choose an XLSX file.']);
     const multi = await upload({ multiple: true, maxSize: 2 });
     expect(textsOf(multi, '[part="limits"]')).toEqual(['Up to 2 MB each.']);
     const open = await upload();
@@ -119,12 +119,12 @@ describe('file-upload', () => {
   it('takes files that are dropped on the zone, shows the drop state while a file is over it, and ignores a drop when disabled', async () => {
     const host = await upload();
     const zone = inside(host, '[part="zone"]');
-    const prompt = (): string => textsOf(host, '.bx-file-upload__prompt')[0] ?? '';
+    const prompt = (): string => textsOf(host, '.cf-file-upload__prompt')[0] ?? '';
     expect(prompt()).toBe('Drag and drop a file here, or');
     expect((await send(zone, drag('dragenter', [report]))).defaultPrevented).toBe(true);
     expect(prompt()).toBe('Drop to add the files');
-    expect(zone.classList.contains('bx-file-upload__zone--dragging')).toBe(true);
-    await send(zone, drag('dragleave', [], inside(host, '.bx-file-upload__prompt')));
+    expect(zone.classList.contains('cf-file-upload__zone--dragging')).toBe(true);
+    await send(zone, drag('dragleave', [], inside(host, '.cf-file-upload__prompt')));
     expect(prompt()).toBe('Drop to add the files');
     await send(zone, drag('dragleave', []));
     expect(prompt()).toBe('Drag and drop a file here, or');
@@ -175,7 +175,7 @@ checkContract(import.meta.dirname, samples, {
   parts: ['file', 'list', 'remove'],
   settings: ['name', 'required', 'value'],
   classes: [
-    'bx-file-upload__file', 'bx-file-upload__file--error', 'bx-file-upload__file-error', 'bx-file-upload__file-icon', 'bx-file-upload__file-name',
-    'bx-file-upload__file-size', 'bx-file-upload__file-text', 'bx-file-upload__list', 'bx-file-upload__remove', 'bx-file-upload__zone--dragging',
+    'cf-file-upload__file', 'cf-file-upload__file--error', 'cf-file-upload__file-error', 'cf-file-upload__file-icon', 'cf-file-upload__file-name',
+    'cf-file-upload__file-size', 'cf-file-upload__file-text', 'cf-file-upload__list', 'cf-file-upload__remove', 'cf-file-upload__zone--dragging',
   ],
 });

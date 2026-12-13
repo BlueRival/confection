@@ -14,11 +14,11 @@ import { Component, Element, Prop, h } from '@stencil/core';
  * @part scroller - The region that scrolls and takes keyboard focus.
  */
 @Component({
-  tag: 'bx-scroll-wrapper',
+  tag: 'cf-scroll-wrapper',
   styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../../text-styles/caption-text/caption-text.css', 'scroll-wrapper.css', 'scroll-wrapper.host.css'],
   shadow: true,
 })
-export class BxScrollWrapper {
+export class CfScrollWrapper {
   @Element() host!: HTMLElement;
 
   /** Draws a border and a surface around the scrolling region. */
@@ -30,10 +30,10 @@ export class BxScrollWrapper {
 
   render() {
     return (
-      <div part="base" class={{ 'bx-scroll-wrapper': true, 'bx-scroll-wrapper--framed': this.framed }}>
-        {this.label ? <p part="label" class="bx-scroll-wrapper__label bx-caption-text" id="label">{this.label}</p> : null}
-        <div part="frame" class="bx-scroll-wrapper__frame">
-          <div part="scroller" class="bx-scroll-wrapper__scroller" role="region" tabindex="0"
+      <div part="base" class={{ 'cf-scroll-wrapper': true, 'cf-scroll-wrapper--framed': this.framed }}>
+        {this.label ? <p part="label" class="cf-scroll-wrapper__label cf-caption-text" id="label">{this.label}</p> : null}
+        <div part="frame" class="cf-scroll-wrapper__frame">
+          <div part="scroller" class="cf-scroll-wrapper__scroller" role="region" tabindex="0"
             aria-labelledby={this.label ? 'label' : undefined} aria-label={this.label ? undefined : this.hiddenLabel || undefined}><slot></slot></div>
         </div>
       </div>

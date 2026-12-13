@@ -1,82 +1,82 @@
 /* Implements components/file-upload/spec.md, spec version 0.1.0. The chosen-files list uses the button classes for the
    remove buttons and the inline validation message for per-file errors. */
-@layer bx.elements {
+@layer cf.elements {
   /* The container that decides whether the drag-and-drop prompt shows. */
-  .bx-file-upload {
+  .cf-file-upload {
     display: flex;
     flex-direction: column;
-    gap: var(--bx-space-100);
+    gap: var(--cf-space-100);
     min-inline-size: 0;
     container-type: inline-size;
   }
 
-  .bx-file-upload__zone {
+  .cf-file-upload__zone {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: var(--bx-space-100);
-    padding: var(--bx-space-300) var(--bx-space-200);
-    border: var(--bx-border-width-thick) dashed var(--bx-color-control-border);
-    border-radius: var(--bx-radius-container);
-    background: var(--bx-color-background-surface-subtle);
-    color: var(--bx-color-text-primary);
+    gap: var(--cf-space-100);
+    padding: var(--cf-space-300) var(--cf-space-200);
+    border: var(--cf-border-width-thick) dashed var(--cf-color-control-border);
+    border-radius: var(--cf-radius-container);
+    background: var(--cf-color-background-surface-subtle);
+    color: var(--cf-color-text-primary);
     text-align: center;
     transition:
-      border-color var(--bx-motion-duration-fast) var(--bx-motion-easing-standard),
-      background-color var(--bx-motion-duration-fast) var(--bx-motion-easing-standard);
+      border-color var(--cf-motion-duration-fast) var(--cf-motion-easing-standard),
+      background-color var(--cf-motion-duration-fast) var(--cf-motion-easing-standard);
   }
 
-  .bx-file-upload__zone:hover {
-    border-color: var(--bx-color-control-border-hover);
+  .cf-file-upload__zone:hover {
+    border-color: var(--cf-color-control-border-hover);
   }
 
   /* Files are over the zone: a solid blue border and a tinted surface, and the prompt text changes. */
-  .bx-file-upload__zone--dragging {
+  .cf-file-upload__zone--dragging {
     border-style: solid;
-    border-color: var(--bx-color-control-selected);
-    background: var(--bx-color-state-selected);
+    border-color: var(--cf-color-control-selected);
+    background: var(--cf-color-state-selected);
   }
 
   /* A disabled zone shows it is off by its fill, border, and icon. Its words keep the tertiary color so they can be
      read. */
-  .bx-file-upload__zone--disabled {
-    border-color: var(--bx-color-control-border-disabled);
-    background: var(--bx-color-control-background-disabled);
-    color: var(--bx-color-text-tertiary);
+  .cf-file-upload__zone--disabled {
+    border-color: var(--cf-color-control-border-disabled);
+    background: var(--cf-color-control-background-disabled);
+    color: var(--cf-color-text-tertiary);
   }
 
-  .bx-file-upload__zone--error {
-    border-color: var(--bx-color-border-error);
+  .cf-file-upload__zone--error {
+    border-color: var(--cf-color-border-error);
   }
 
-  .bx-file-upload__icon {
+  .cf-file-upload__icon {
     inline-size: 2em;
     block-size: 2em;
-    color: var(--bx-color-text-secondary);
+    color: var(--cf-color-text-secondary);
   }
 
-  .bx-file-upload__zone--disabled .bx-file-upload__icon {
-    color: var(--bx-color-text-disabled);
+  .cf-file-upload__zone--disabled .cf-file-upload__icon {
+    color: var(--cf-color-text-disabled);
   }
 
-  .bx-file-upload__prompt {
+  .cf-file-upload__prompt {
     display: none;
     margin: 0;
-    font-family: var(--bx-type-body-md-font-family);
-    font-weight: var(--bx-type-body-md-font-weight);
-    font-size: var(--bx-type-body-md-font-size);
-    line-height: var(--bx-type-body-md-line-height);
+    font-family: var(--cf-type-body-md-font-family);
+    font-weight: var(--cf-type-body-md-font-weight);
+    font-size: var(--cf-type-body-md-font-size);
+    line-height: var(--cf-type-body-md-line-height);
   }
 
   @container (min-width: 480px) {
-    .bx-file-upload__prompt {
+    .cf-file-upload__prompt {
       display: block;
     }
   }
 
   /* The native file input. Its button is styled like a secondary button, and its own file name text is hidden because
      the list below shows the files. */
-  .bx-file-upload__input {
+  .cf-file-upload__input {
     max-inline-size: 100%;
     margin: 0;
     padding: 0;
@@ -85,135 +85,135 @@
     cursor: pointer;
   }
 
-  .bx-file-upload__input::file-selector-button {
-    min-block-size: var(--bx-size-control-md);
+  .cf-file-upload__input::file-selector-button {
+    min-block-size: var(--cf-size-control-md);
     margin: 0;
-    padding: 0 var(--bx-space-250);
-    border: var(--bx-border-width-thin) solid var(--bx-color-action-secondary-border);
-    border-radius: var(--bx-radius-control);
-    background: var(--bx-color-action-secondary-background);
-    color: var(--bx-color-action-secondary-text);
-    font-family: var(--bx-type-label-lg-font-family);
-    font-weight: var(--bx-font-weight-semibold);
-    font-size: var(--bx-type-label-lg-font-size);
-    line-height: var(--bx-type-label-lg-line-height);
-    letter-spacing: var(--bx-type-label-lg-letter-spacing);
+    padding: 0 var(--cf-space-250);
+    border: var(--cf-border-width-thin) solid var(--cf-color-action-secondary-border);
+    border-radius: var(--cf-radius-control);
+    background: var(--cf-color-action-secondary-background);
+    color: var(--cf-color-action-secondary-text);
+    font-family: var(--cf-type-label-lg-font-family);
+    font-weight: var(--cf-font-weight-semibold);
+    font-size: var(--cf-type-label-lg-font-size);
+    line-height: var(--cf-type-label-lg-line-height);
+    letter-spacing: var(--cf-type-label-lg-letter-spacing);
     cursor: pointer;
-    transition: background-color var(--bx-motion-duration-fast) var(--bx-motion-easing-standard);
+    transition: background-color var(--cf-motion-duration-fast) var(--cf-motion-easing-standard);
   }
 
-  .bx-file-upload__input:hover::file-selector-button {
-    background: var(--bx-color-action-secondary-background-hover);
+  .cf-file-upload__input:hover::file-selector-button {
+    background: var(--cf-color-action-secondary-background-hover);
   }
 
-  .bx-file-upload__input:active::file-selector-button {
-    background: var(--bx-color-action-secondary-background-pressed);
+  .cf-file-upload__input:active::file-selector-button {
+    background: var(--cf-color-action-secondary-background-pressed);
   }
 
-  .bx-file-upload__input:focus-visible {
-    outline: var(--bx-focus-ring-width) solid var(--bx-focus-ring-color);
-    outline-offset: var(--bx-focus-ring-offset);
-    border-radius: var(--bx-radius-control);
+  .cf-file-upload__input:focus-visible {
+    outline: var(--cf-focus-ring-width) solid var(--cf-focus-ring-color);
+    outline-offset: var(--cf-focus-ring-offset);
+    border-radius: var(--cf-radius-control);
   }
 
-  .bx-file-upload__input:disabled,
-  .bx-file-upload__input:disabled::file-selector-button {
+  .cf-file-upload__input:disabled,
+  .cf-file-upload__input:disabled::file-selector-button {
     cursor: not-allowed;
   }
 
-  .bx-file-upload__input:disabled::file-selector-button {
-    border-color: var(--bx-color-control-border-disabled);
-    background: var(--bx-color-control-background-disabled);
-    color: var(--bx-color-text-disabled);
+  .cf-file-upload__input:disabled::file-selector-button {
+    border-color: var(--cf-color-control-border-disabled);
+    background: var(--cf-color-control-background-disabled);
+    color: var(--cf-color-text-disabled);
   }
 
-  .bx-file-upload__limits {
+  .cf-file-upload__limits {
     margin: 0;
-    color: var(--bx-color-text-secondary);
-    font-family: var(--bx-type-body-sm-font-family);
-    font-weight: var(--bx-type-body-sm-font-weight);
-    font-size: var(--bx-type-body-sm-font-size);
-    line-height: var(--bx-type-body-sm-line-height);
+    color: var(--cf-color-text-secondary);
+    font-family: var(--cf-type-body-sm-font-family);
+    font-weight: var(--cf-type-body-sm-font-weight);
+    font-size: var(--cf-type-body-sm-font-size);
+    line-height: var(--cf-type-body-sm-line-height);
   }
 
   /* Chosen files */
-  .bx-file-upload__list {
+  .cf-file-upload__list {
     display: flex;
     flex-direction: column;
     margin: 0;
     padding: 0;
     list-style: none;
-    border: var(--bx-border-width-thin) solid var(--bx-color-border-default);
-    border-radius: var(--bx-radius-container);
-    background: var(--bx-color-background-surface);
+    border: var(--cf-border-width-thin) solid var(--cf-color-border-default);
+    border-radius: var(--cf-radius-container);
+    background: var(--cf-color-background-surface);
   }
 
-  .bx-file-upload__file {
+  .cf-file-upload__file {
     display: grid;
     grid-template-columns: auto 1fr auto;
     align-items: center;
-    column-gap: var(--bx-space-150);
-    row-gap: var(--bx-space-050);
+    column-gap: var(--cf-space-150);
+    row-gap: var(--cf-space-050);
     min-inline-size: 0;
-    padding: var(--bx-space-100) var(--bx-space-150);
-    border-inline-start: var(--bx-border-width-heavy) solid transparent;
+    padding: var(--cf-space-100) var(--cf-space-150);
+    border-inline-start: var(--cf-border-width-heavy) solid transparent;
   }
 
-  .bx-file-upload__file + .bx-file-upload__file {
-    border-block-start: var(--bx-border-width-thin) solid var(--bx-color-border-default);
+  .cf-file-upload__file + .cf-file-upload__file {
+    border-block-start: var(--cf-border-width-thin) solid var(--cf-color-border-default);
   }
 
-  .bx-file-upload__file--error {
-    border-inline-start: var(--bx-border-width-heavy) solid var(--bx-color-border-error);
-    background: var(--bx-color-background-surface-subtle);
+  .cf-file-upload__file--error {
+    border-inline-start: var(--cf-border-width-heavy) solid var(--cf-color-border-error);
+    background: var(--cf-color-background-surface-subtle);
   }
 
-  .bx-file-upload__file-icon {
+  .cf-file-upload__file-icon {
     grid-row: 1;
     inline-size: 1.5em;
     block-size: 1.5em;
-    color: var(--bx-color-text-secondary);
+    color: var(--cf-color-text-secondary);
   }
 
-  .bx-file-upload__file-text {
+  .cf-file-upload__file-text {
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
-    column-gap: var(--bx-space-150);
+    column-gap: var(--cf-space-150);
     min-inline-size: 0;
   }
 
-  .bx-file-upload__file-name {
+  .cf-file-upload__file-name {
     min-inline-size: 0;
-    color: var(--bx-color-text-primary);
-    font-family: var(--bx-type-label-lg-font-family);
-    font-weight: var(--bx-font-weight-semibold);
-    font-size: var(--bx-type-label-lg-font-size);
-    line-height: var(--bx-type-label-lg-line-height);
+    color: var(--cf-color-text-primary);
+    font-family: var(--cf-type-label-lg-font-family);
+    font-weight: var(--cf-font-weight-semibold);
+    font-size: var(--cf-type-label-lg-font-size);
+    line-height: var(--cf-type-label-lg-line-height);
     overflow-wrap: anywhere;
   }
 
-  .bx-file-upload__file-size {
-    color: var(--bx-color-text-secondary);
-    font-family: var(--bx-type-body-sm-font-family);
-    font-weight: var(--bx-type-body-sm-font-weight);
-    font-size: var(--bx-type-body-sm-font-size);
-    line-height: var(--bx-type-body-sm-line-height);
+  .cf-file-upload__file-size {
+    color: var(--cf-color-text-secondary);
+    font-family: var(--cf-type-body-sm-font-family);
+    font-weight: var(--cf-type-body-sm-font-weight);
+    font-size: var(--cf-type-body-sm-font-size);
+    line-height: var(--cf-type-body-sm-line-height);
     font-variant-numeric: tabular-nums;
   }
 
-  .bx-file-upload__remove {
+  .cf-file-upload__remove {
     grid-row: 1;
     grid-column: 3;
   }
 
-  .bx-file-upload__file-error {
+  .cf-file-upload__file-error {
     grid-row: 2;
     grid-column: 2 / -1;
   }
 
   @media (forced-colors: active) {
-    .bx-file-upload__zone--dragging {
+    .cf-file-upload__zone--dragging {
       border-color: Highlight;
     }
   }

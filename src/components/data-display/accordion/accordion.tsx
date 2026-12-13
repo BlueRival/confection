@@ -10,24 +10,24 @@ interface ItemElement extends HTMLElement {
   setOpen(open: boolean, emit?: boolean): Promise<void>;
 }
 
-const isItem = (node: Node): node is ItemElement => node instanceof HTMLElement && node.localName === 'bx-accordion-item';
+const isItem = (node: Node): node is ItemElement => node instanceof HTMLElement && node.localName === 'cf-accordion-item';
 
 /**
- * An accordion is a stack of `bx-accordion-item` sections that each open to show content.
+ * An accordion is a stack of `cf-accordion-item` sections that each open to show content.
  *
- * @slot - The `bx-accordion-item` children.
- * @fires bx-toggle - An item opened or closed. Bubbles from the item. `detail.open` is the new state.
+ * @slot - The `cf-accordion-item` children.
+ * @fires cf-toggle - An item opened or closed. Bubbles from the item. `detail.open` is the new state.
  * @part base - The list that holds the items.
  * @part controls - The row that holds the show all control.
  * @part toggle-all - The show all and hide all button.
  * @part icon - Each icon it shows.
  */
 @Component({
-  tag: 'bx-accordion',
+  tag: 'cf-accordion',
   styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'accordion.css', 'accordion.host.css'],
   shadow: true,
 })
-export class BxAccordion {
+export class CfAccordion {
   @Element() host!: HTMLElement;
 
   /** The heading level of the items, from 1 to 6, that fits the outline of the page. */
@@ -42,7 +42,7 @@ export class BxAccordion {
   private readonly observer = mutationObserver((records) => this.onMutations(records));
 
   private items(): ItemElement[] {
-    return [...this.host.querySelectorAll(':scope > bx-accordion-item')].filter(isItem);
+    return [...this.host.querySelectorAll(':scope > cf-accordion-item')].filter(isItem);
   }
 
   connectedCallback(): void {
@@ -101,11 +101,11 @@ export class BxAccordion {
   private renderControls(): VNode | null {
     if (!this.showAll || this.single) return null;
     return (
-      <div class="bx-accordion__controls" part="controls">
-        <button type="button" class="bx-accordion__toggle-all" part="toggle-all"
+      <div class="cf-accordion__controls" part="controls">
+        <button type="button" class="cf-accordion__toggle-all" part="toggle-all"
           aria-expanded={this.allOpen ? 'true' : 'false'} onClick={this.handleToggleAll}>
           {this.allOpen ? 'Hide all sections' : 'Show all sections'}
-          <Icon name={this.allOpen ? 'chevron-up' : 'chevron-down'} class="bx-accordion__icon" />
+          <Icon name={this.allOpen ? 'chevron-up' : 'chevron-down'} class="cf-accordion__icon" />
         </button>
       </div>
     );
@@ -114,7 +114,7 @@ export class BxAccordion {
   render(): VNode[] {
     return [
       this.renderControls(),
-      <div class="bx-accordion" part="base"><slot onSlotchange={this.handleSlotChange}></slot></div>,
+      <div class="cf-accordion" part="base"><slot onSlotchange={this.handleSlotChange}></slot></div>,
     ];
   }
 }

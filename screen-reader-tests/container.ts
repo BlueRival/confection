@@ -6,7 +6,7 @@ import { promisify } from 'node:util';
 import { z } from 'zod';
 
 const run = promisify(execFile);
-const IMAGE = 'design-system-library-screen-reader';
+const IMAGE = 'confection-screen-reader';
 const FOLDER = import.meta.dirname;
 // The size of the screen. listen.cjs opens a window of the same size and says why it is so tall.
 const SCREEN = '1280x32000x24';

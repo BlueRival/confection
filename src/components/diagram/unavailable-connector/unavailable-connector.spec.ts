@@ -7,8 +7,8 @@ import { samples } from './unavailable-connector.samples.ts';
 const sheet = fs.readFileSync(path.join(import.meta.dirname, 'unavailable-connector.css'), 'utf8');
 
 describe('unavailable-connector', () => {
-  it('styles the class bx-unavailable-connector', () => {
-    expect(sheet).toMatch(/\.bx-unavailable-connector(?![a-z0-9-])/);
+  it('styles the class cf-unavailable-connector', () => {
+    expect(sheet).toMatch(/\.cf-unavailable-connector(?![a-z0-9-])/);
   });
 });
 

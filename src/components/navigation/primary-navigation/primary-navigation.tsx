@@ -30,11 +30,11 @@ const floats = (panel: HTMLElement): boolean => getComputedStyle(panel).position
  * @part icon - Each icon it shows.
  */
 @Component({
-  tag: 'bx-primary-navigation',
+  tag: 'cf-primary-navigation',
   styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'primary-navigation.css', 'primary-navigation.host.css'],
   shadow: true,
 })
-export class BxPrimaryNavigation {
+export class CfPrimaryNavigation {
   @Element() host!: HTMLElement;
 
   /** The entries to show, as a list. An entry with `children` is a group that opens a panel of links. */
@@ -72,20 +72,20 @@ export class BxPrimaryNavigation {
   }
 
   componentWillRender(): void {
-    applyDefaults<BxPrimaryNavigation>(this, DEFAULTS);
+    applyDefaults<CfPrimaryNavigation>(this, DEFAULTS);
   }
 
   componentDidRender(): void {
     this.watchRow();
     this.placePanel();
-    if (this.focusMoved) this.entries().findLast((_, index) => this.inRow(index))?.querySelector<HTMLElement>('.bx-primary-navigation__link')?.focus();
+    if (this.focusMoved) this.entries().findLast((_, index) => this.inRow(index))?.querySelector<HTMLElement>('.cf-primary-navigation__link')?.focus();
     this.focusMoved = false;
   }
 
   // The entries change size with the font and with their text, so each one is watched, and the list for the width of the row.
   private watchRow(): void {
     const items = this.overflow === 'more' ? this.items : null;
-    const list = this.host.shadowRoot?.querySelector('.bx-primary-navigation__list');
+    const list = this.host.shadowRoot?.querySelector('.cf-primary-navigation__list');
     if (!list || items === this.watched) return;
     this.watched = items;
     if (items) this.sizes.start([list, ...list.children]);
@@ -94,7 +94,7 @@ export class BxPrimaryNavigation {
   }
 
   private entries(): Element[] {
-    return [...(this.host.shadowRoot?.querySelectorAll('.bx-primary-navigation__entry') ?? [])];
+    return [...(this.host.shadowRoot?.querySelectorAll('.cf-primary-navigation__entry') ?? [])];
   }
 
   // Whether the row shows an entry. The entry after the last one is the group of those that do not fit.
@@ -105,7 +105,7 @@ export class BxPrimaryNavigation {
 
   // An entry that left the row keeps its size out of sight, so every measure sees the same widths.
   private fit(): void {
-    const list = this.host.shadowRoot?.querySelector('.bx-primary-navigation__list');
+    const list = this.host.shadowRoot?.querySelector('.cf-primary-navigation__list');
     if (!list) return;
     const widths = this.entries().map((entry) => entry.getBoundingClientRect().width);
     const count = this.items.length;
@@ -128,11 +128,11 @@ export class BxPrimaryNavigation {
   }
 
   private openButton(): HTMLElement | null {
-    return this.host.shadowRoot?.querySelector<HTMLElement>('.bx-primary-navigation__group[aria-expanded="true"]') ?? null;
+    return this.host.shadowRoot?.querySelector<HTMLElement>('.cf-primary-navigation__group[aria-expanded="true"]') ?? null;
   }
 
   private openPanel(): HTMLElement | null {
-    return this.host.shadowRoot?.querySelector<HTMLElement>('.bx-primary-navigation__panel--open') ?? null;
+    return this.host.shadowRoot?.querySelector<HTMLElement>('.cf-primary-navigation__panel--open') ?? null;
   }
 
   private readonly handlePointer = (event: PointerEvent): void => {
@@ -163,15 +163,15 @@ export class BxPrimaryNavigation {
 
   private entryClass(index: number): Record<string, boolean> {
     return {
-      'bx-primary-navigation__entry': true,
-      'bx-primary-navigation__entry--more': index === this.items.length,
-      'bx-primary-navigation__entry--out': !this.inRow(index),
+      'cf-primary-navigation__entry': true,
+      'cf-primary-navigation__entry--more': index === this.items.length,
+      'cf-primary-navigation__entry--out': !this.inRow(index),
     };
   }
 
   private renderLink(item: PrimaryNavigationLink, child = false) {
     return (
-      <a part="link" class={{ 'bx-primary-navigation__link': true, 'bx-primary-navigation__link--child': child }} href={item.href}
+      <a part="link" class={{ 'cf-primary-navigation__link': true, 'cf-primary-navigation__link--child': child }} href={item.href}
         aria-current={item.current ? 'page' : undefined} onClick={() => this.closeFloating()}>{item.label}</a>
     );
   }
@@ -179,17 +179,17 @@ export class BxPrimaryNavigation {
   private renderGroup(label: string, index: number, held: readonly PrimaryNavigationItem[]) {
     const open = this.openGroup === index;
     const button = {
-      'bx-primary-navigation__link': true,
-      'bx-primary-navigation__group': true,
-      'bx-primary-navigation__group--has-current': held.some(holdsCurrent),
+      'cf-primary-navigation__link': true,
+      'cf-primary-navigation__group': true,
+      'cf-primary-navigation__group--has-current': held.some(holdsCurrent),
     };
-    const panel = { 'bx-primary-navigation__panel': true, 'bx-primary-navigation__panel--open': open, 'bx-primary-navigation__panel--end': this._end };
+    const panel = { 'cf-primary-navigation__panel': true, 'cf-primary-navigation__panel--open': open, 'cf-primary-navigation__panel--end': this._end };
     return (
       <li class={this.entryClass(index)} onFocusout={this.handleFocusout}>
         <button part="group" type="button" class={button} aria-expanded={open ? 'true' : 'false'} aria-controls={`panel-${index}`}
           onClick={() => { this.openGroup = open ? null : index; }}>
           {label}
-          <Icon name="chevron-down" class="bx-primary-navigation__chevron" />
+          <Icon name="chevron-down" class="cf-primary-navigation__chevron" />
         </button>
         <ul part="panel" id={`panel-${index}`} class={panel}>{held.map((item, place) => this.renderHeld(item, place))}</ul>
       </li>
@@ -201,8 +201,8 @@ export class BxPrimaryNavigation {
     if (!isGroup(item)) return <li>{this.renderLink(item, true)}</li>;
     return (
       <li>
-        <span part="heading" class="bx-primary-navigation__heading" id={`heading-${place}`}>{item.label}</span>
-        <ul class="bx-primary-navigation__links" aria-labelledby={`heading-${place}`}>{item.children.map((child) => <li>{this.renderLink(child, true)}</li>)}</ul>
+        <span part="heading" class="cf-primary-navigation__heading" id={`heading-${place}`}>{item.label}</span>
+        <ul class="cf-primary-navigation__links" aria-labelledby={`heading-${place}`}>{item.children.map((child) => <li>{this.renderLink(child, true)}</li>)}</ul>
       </li>
     );
   }
@@ -210,10 +210,10 @@ export class BxPrimaryNavigation {
   render() {
     return (
       <nav part="navigation" class={{
-        'bx-primary-navigation': true,
-        'bx-primary-navigation--on-brand': this.variant === 'on-brand',
+        'cf-primary-navigation': true,
+        'cf-primary-navigation--on-brand': this.variant === 'on-brand',
       }} aria-label={this.label} onKeyDown={this.handleKeydown}>
-        <ul part="list" class="bx-primary-navigation__list">
+        <ul part="list" class="cf-primary-navigation__list">
           {this.items.map((item, index) => (isGroup(item)
             ? this.renderGroup(item.label, index, item.children)
             : <li class={this.entryClass(index)}>{this.renderLink(item)}</li>))}

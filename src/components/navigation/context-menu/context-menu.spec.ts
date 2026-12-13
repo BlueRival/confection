@@ -8,8 +8,8 @@ import { allInside, click, heard, inside, point, press, send, textsOf } from '..
 import { samples } from './context-menu.samples.ts';
 
 describe('context-menu', () => {
-  it('renders bx-context-menu with its defaults', async () => {
-    const host = await mount('<bx-context-menu></bx-context-menu>');
+  it('renders cf-context-menu with its defaults', async () => {
+    const host = await mount('<cf-context-menu></cf-context-menu>');
     expect(host.classList.contains('hydrated')).toBe(true);
   });
 });
@@ -31,7 +31,7 @@ const light = (host: HTMLElement, selector: string): HTMLElement => {
 // A menu around two rows, the row that a person acts on, and the text of the item that has the focus.
 async function rows(settings: Record<string, unknown> = {}): Promise<{ host: ContextHost; row: HTMLElement; plain: HTMLElement; list: HTMLElement; focused: () => string | undefined }> {
   const html = '<button data-context="file-1">File 1</button><p>Plain text</p><input type="text">';
-  const host = await mountElement<ContextHost>('bx-context-menu', { items: ITEMS, label: 'File actions', ...settings }, html);
+  const host = await mountElement<ContextHost>('cf-context-menu', { items: ITEMS, label: 'File actions', ...settings }, html);
   const focused = (): string | undefined => host.shadowRoot?.activeElement?.textContent?.trim();
   return { host, row: light(host, 'button'), plain: light(host, 'p'), list: inside(host, '[role="menu"]'), focused };
 }
@@ -43,7 +43,7 @@ const fromRow = <Sent extends Event>(event: Sent, row: HTMLElement): Sent => {
   Object.defineProperty(event, 'composedPath', { value: () => [row] });
   return event;
 };
-const box = (host: HTMLElement): HTMLElement => inside(host, '.bx-context-menu');
+const box = (host: HTMLElement): HTMLElement => inside(host, '.cf-context-menu');
 const PERSON = { bubbles: true, cancelable: true, composed: true };
 const rightClick = (host: HTMLElement, target: HTMLElement, at = { clientX: 40, clientY: 60 }): Promise<MouseEvent> =>
   send(box(host), fromRow(new MouseEvent('contextmenu', { ...PERSON, ...at }), target));
@@ -55,14 +55,14 @@ afterEach(() => { vi.useRealTimers(); });
 describe('how a person opens a context menu', () => {
   it('opens by right click at the pointer, tells the page the context first, and puts the focus on the first item', async () => {
     const { host, row, list, focused } = await rows();
-    const opening = heard(host, 'bx-context-open');
+    const opening = heard(host, 'cf-context-open');
     const event = await rightClick(host, row);
     expect([event.defaultPrevented, host.open, opening, focused()]).toEqual([true, true, [{ context: 'file-1' }], 'Open']);
     expect([list.style.getPropertyValue('--_x'), list.style.getPropertyValue('--_y')]).toEqual(['40px', '60px']);
   });
 
   it('moves left and up when it would run past the edge of the window', async () => {
-    const restore = layOut(0, 'bx-context-menu__menu');
+    const restore = layOut(0, 'cf-context-menu__menu');
     try {
       const { host, row, list } = await rows();
       Object.defineProperty(list, 'offsetWidth', { value: 200 });
@@ -84,9 +84,9 @@ describe('how a person opens a context menu', () => {
     expect(host.open).toBe(true);
   });
 
-  it('stays closed when the page cancels bx-context-open, and leaves the browser menu for a selection and for a text field', async () => {
+  it('stays closed when the page cancels cf-context-open, and leaves the browser menu for a selection and for a text field', async () => {
     const { host, row, plain } = await rows();
-    host.addEventListener('bx-context-open', (event) => event.preventDefault(), { once: true });
+    host.addEventListener('cf-context-open', (event) => event.preventDefault(), { once: true });
     await rightClick(host, row);
     expect(host.open).toBe(false);
     const field = light(host, 'input');
@@ -98,7 +98,7 @@ describe('how a person opens a context menu', () => {
       selected.mockRestore();
     }
     expect(host.open).toBe(false);
-    const context = heard(host, 'bx-context-open');
+    const context = heard(host, 'cf-context-open');
     await rightClick(host, plain);
     expect([host.open, context]).toEqual([true, [{ context: '' }]]);
   });
@@ -123,7 +123,7 @@ describe('how a person uses an open context menu', () => {
 
   it('tells the page the value and the context of the chosen item once, closes, and puts the focus back on the row', async () => {
     const { host, row, list } = await rows();
-    const chosen = heard(host, 'bx-select');
+    const chosen = heard(host, 'cf-select');
     await rightClick(host, row);
     await click(allInside(list, '[role="menuitem"]')[2]!);
     expect([chosen, host.open, host.shadowRoot?.activeElement === null, document.activeElement === row]).toEqual([[{ value: 'Copy link', context: 'file-1' }], false, true, true]);
@@ -161,7 +161,7 @@ describe('what a context menu tells a screen reader and what its settings change
     const { host, list } = await rows();
     expect([list.getAttribute('aria-label'), textsOf(host, '[role="menuitem"]')]).toEqual(['File actions', ['Open', 'Archive', 'Copy link', 'Delete']]);
     expect(allInside(host, '[role="separator"]')).toHaveLength(1);
-    expect(inside(host, '.bx-dropdown-menu__item--warning').textContent).toBe('Delete');
+    expect(inside(host, '.cf-dropdown-menu__item--warning').textContent).toBe('Delete');
     expect(host.hasAttribute('open')).toBe(false);
     await rightClick(host, light(host, 'button'));
     expect(host.hasAttribute('open')).toBe(true);
@@ -180,7 +180,7 @@ describe('what a context menu tells a screen reader and what its settings change
 describe('the checked items of a context menu', () => {
   it('checks an item, says so with the context, and stays open', async () => {
     const { host, row } = await rows({ items: [{ label: 'Pinned', value: 'pinned', type: 'checkbox' }] });
-    const chosen = heard(host, 'bx-select');
+    const chosen = heard(host, 'cf-select');
     await rightClick(host, row);
     await click(inside(host, '[role="menuitemcheckbox"]'));
     expect([chosen, host.open, textsOf(host, '[aria-checked="true"]')]).toEqual([[{ value: 'pinned', checked: true, context: 'file-1' }], true, ['Pinned']]);
@@ -190,7 +190,7 @@ describe('the checked items of a context menu', () => {
 describe('the submenu of a context menu', () => {
   it('opens with Right, and says what a person chose in it with the context', async () => {
     const { host, row, list, focused } = await rows({ items: [{ label: 'Export as', items: [{ label: 'PDF', value: 'pdf' }] }] });
-    const chosen = heard(host, 'bx-select');
+    const chosen = heard(host, 'cf-select');
     await rightClick(host, row);
     await press(list, 'ArrowRight');
     expect(focused()).toBe('PDF');

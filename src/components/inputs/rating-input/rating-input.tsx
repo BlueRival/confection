@@ -1,7 +1,7 @@
 // A rating in stars: a radio group that the user answers, or a rating that is only shown.
 import { AttachInternals, Component, Element, Prop, h } from '@stencil/core';
 import { applyDefaults } from '../../../shared/defaults';
-import { BxFormControl } from '../../../shared/form-control';
+import { CfFormControl } from '../../../shared/form-control';
 import { Icon } from '../../../shared/icon/icon';
 import { fillOf, ratingOf, starsOf } from './rating-input.helpers';
 
@@ -23,7 +23,7 @@ const DEFAULTS = { words: [] as string[] };
  * @part icon - Each star shape.
  */
 @Component({
-  tag: 'bx-rating-input',
+  tag: 'cf-rating-input',
   styleUrls: [
     '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../form-field/form-field.css',
     '../../feedback/inline-validation-message/inline-validation-message.css', '../../actions/button/button.css',
@@ -32,7 +32,7 @@ const DEFAULTS = { words: [] as string[] };
   shadow: { delegatesFocus: true },
   formAssociated: true,
 })
-export class BxRatingInput extends BxFormControl {
+export class CfRatingInput extends CfFormControl {
   @Element() host!: HTMLElement;
   @AttachInternals() internals!: ElementInternals;
 
@@ -55,7 +55,7 @@ export class BxRatingInput extends BxFormControl {
   }
 
   componentWillRender(): void {
-    applyDefaults<BxRatingInput>(this, DEFAULTS);
+    applyDefaults<CfRatingInput>(this, DEFAULTS);
   }
 
   private get stars(): readonly number[] {
@@ -78,31 +78,31 @@ export class BxRatingInput extends BxFormControl {
 
   private renderStar(star: number, rating: number) {
     return (
-      <span part="star" class={{ 'bx-rating-input__star': true, 'bx-rating-input__star--on': star <= rating }}>
-        <input part="input" class="bx-rating-input__input" type="radio" name="rating" value={String(star)} checked={star === rating}
+      <span part="star" class={{ 'cf-rating-input__star': true, 'cf-rating-input__star--on': star <= rating }}>
+        <input part="input" class="cf-rating-input__input" type="radio" name="rating" value={String(star)} checked={star === rating}
           aria-label={this.textOf(star)} disabled={this.disabled} required={this.required}
           onInput={this.handleInput} onChange={this.handleChange} />
-        <Icon name="star" class="bx-rating-input__icon" />
+        <Icon name="star" class="cf-rating-input__icon" />
       </span>
     );
   }
 
   private renderShownStar(star: number, rating: number) {
     return (
-      <span part="star" class="bx-rating-input__star">
-        <Icon name="star" class="bx-rating-input__icon" />
-        <span class="bx-rating-input__fill" style={{ inlineSize: `${fillOf(star, rating)}%` }}><Icon name="star" class="bx-rating-input__icon" /></span>
+      <span part="star" class="cf-rating-input__star">
+        <Icon name="star" class="cf-rating-input__icon" />
+        <span class="cf-rating-input__fill" style={{ inlineSize: `${fillOf(star, rating)}%` }}><Icon name="star" class="cf-rating-input__icon" /></span>
       </span>
     );
   }
 
   private renderShown(rating: number | null) {
     return (
-      <div part="group" class="bx-rating-input bx-rating-input--readonly">
-        {this.label ? <p class={`bx-form-field__label${this.hideLabel ? ' bx-visually-hidden-text' : ''}`}>{this.label}</p> : null}
-        <div class="bx-rating-input__row">
-          <span part="stars" class="bx-rating-input__stars" aria-hidden="true">{this.stars.map((star) => this.renderShownStar(star, rating ?? 0))}</span>
-          <span part="text" class="bx-rating-input__text">{rating === null ? 'Not rated yet' : this.textOf(rating)}</span>
+      <div part="group" class="cf-rating-input cf-rating-input--readonly">
+        {this.label ? <p class={`cf-form-field__label${this.hideLabel ? ' cf-visually-hidden-text' : ''}`}>{this.label}</p> : null}
+        <div class="cf-rating-input__row">
+          <span part="stars" class="cf-rating-input__stars" aria-hidden="true">{this.stars.map((star) => this.renderShownStar(star, rating ?? 0))}</span>
+          <span part="text" class="cf-rating-input__text">{rating === null ? 'Not rated yet' : this.textOf(rating)}</span>
         </div>
       </div>
     );
@@ -112,17 +112,17 @@ export class BxRatingInput extends BxFormControl {
     const rating = ratingOf(this.value, this.stars.length);
     if (this.readonly) return this.renderShown(rating);
     return (
-      <fieldset part="group" class={{ 'bx-rating-input': true, 'bx-rating-input--error': Boolean(this.error) }}
+      <fieldset part="group" class={{ 'cf-rating-input': true, 'cf-rating-input--error': Boolean(this.error) }}
         disabled={this.disabled} aria-describedby={this.describedBy}>
         {this.renderLabel('legend')}
-        <div class="bx-rating-input__body">
+        <div class="cf-rating-input__body">
           {this.renderHint()}
           {this.renderError()}
-          <div class="bx-rating-input__row">
-            <span part="stars" class="bx-rating-input__stars">{this.stars.map((star) => this.renderStar(star, rating ?? 0))}</span>
-            {rating ? <span part="text" class="bx-rating-input__text" aria-hidden="true">{this.textOf(rating)}</span> : null}
+          <div class="cf-rating-input__row">
+            <span part="stars" class="cf-rating-input__stars">{this.stars.map((star) => this.renderStar(star, rating ?? 0))}</span>
+            {rating ? <span part="text" class="cf-rating-input__text" aria-hidden="true">{this.textOf(rating)}</span> : null}
             {rating && !this.required && !this.disabled ? (
-              <button part="clear" class="bx-button bx-button--tertiary bx-button--sm" type="button" onClick={this.clear}>Clear rating</button>
+              <button part="clear" class="cf-button cf-button--tertiary cf-button--sm" type="button" onClick={this.clear}>Clear rating</button>
             ) : null}
           </div>
         </div>

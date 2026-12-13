@@ -29,7 +29,7 @@ interface DayState {
  * strings such as `2026-10-30`. `isDateDisabled` is a function that takes an ISO date and returns true when the date
  * cannot be chosen.
  *
- * @fires bx-select - When the user chooses a date. `detail.value` in single mode. `detail.start` and `detail.end` in
+ * @fires cf-select - When the user chooses a date. `detail.value` in single mode. `detail.start` and `detail.end` in
  *   range mode, where `end` is empty after the first click of a range.
  * @part calendar - The surface around the months.
  * @part month - One month with its heading and grid.
@@ -42,11 +42,11 @@ interface DayState {
  * @part icon - Each icon it shows.
  */
 @Component({
-  tag: 'bx-calendar',
+  tag: 'cf-calendar',
   styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'calendar.css', 'calendar.host.css'],
   shadow: true,
 })
-export class BxCalendar {
+export class CfCalendar {
   @Element() host!: HTMLElement;
 
   /** The chosen date in single mode, as an ISO date such as 2026-10-30. */
@@ -78,9 +78,9 @@ export class BxCalendar {
   @State() _focus = '';
   @State() _hover = '';
   /** When the user chooses a date. `detail.value` in single mode. `detail.start` and `detail.end` in range mode, where `end` is empty after the first click of a range. */
-  @Event({ eventName: 'bx-select', bubbles: true, composed: true, cancelable: false }) bxSelect!: EventEmitter<CalendarSelectDetail>;
+  @Event({ eventName: 'cf-select', bubbles: true, composed: true, cancelable: false }) cfSelect!: EventEmitter<CalendarSelectDetail>;
 
-  private readonly uid = nextUid('bx-calendar');
+  private readonly uid = nextUid('cf-calendar');
   private pendingFocus = '';
 
   get todayDate(): string {
@@ -196,7 +196,7 @@ export class BxCalendar {
   }
 
   private emit(detail: CalendarSelectDetail): void {
-    this.bxSelect.emit(detail);
+    this.cfSelect.emit(detail);
   }
 
   private dateOf(event: Event): string | undefined {
@@ -265,12 +265,12 @@ export class BxCalendar {
     const off = blocked(date, this.limits);
     const isToday = date === this.todayDate;
     const classes = {
-      'bx-calendar__cell': true,
-      'bx-calendar__cell--today': isToday,
-      'bx-calendar__cell--inside': Boolean(s.inside),
-      'bx-calendar__cell--range-start': Boolean(s.first),
-      'bx-calendar__cell--range-end': Boolean(s.last),
-      'bx-calendar__cell--preview': Boolean(s.preview),
+      'cf-calendar__cell': true,
+      'cf-calendar__cell--today': isToday,
+      'cf-calendar__cell--inside': Boolean(s.inside),
+      'cf-calendar__cell--range-start': Boolean(s.first),
+      'cf-calendar__cell--range-end': Boolean(s.last),
+      'cf-calendar__cell--preview': Boolean(s.preview),
     };
     const selectedLike = s.selected || s.inside || (s.last && !s.preview);
     return (
@@ -278,7 +278,7 @@ export class BxCalendar {
         aria-selected={selectedLike ? 'true' : 'false'}
         aria-disabled={off ? 'true' : undefined} aria-current={isToday ? 'date' : undefined}
         aria-label={`${formatFull(date)}${isToday ? ', today' : ''}`}>
-        <span class="bx-calendar__day" aria-hidden="true">{day}</span>
+        <span class="cf-calendar__day" aria-hidden="true">{day}</span>
       </td>
     );
   }
@@ -287,8 +287,8 @@ export class BxCalendar {
     const label = direction === 'prev' ? 'Previous month' : 'Next month';
     const step = (): void => this.shiftMonth(direction === 'prev' ? -1 : 1);
     return (
-      <button part="nav-button" type="button" class="bx-calendar__nav" aria-label={label} disabled={blockedNav} onClick={step}>
-        <Icon name={direction === 'prev' ? 'chevron-left' : 'chevron-right'} class="bx-calendar__nav-icon" />
+      <button part="nav-button" type="button" class="cf-calendar__nav" aria-label={label} disabled={blockedNav} onClick={step}>
+        <Icon name={direction === 'prev' ? 'chevron-left' : 'chevron-right'} class="cf-calendar__nav-icon" />
       </button>
     );
   }
@@ -299,7 +299,7 @@ export class BxCalendar {
         {Array.from({ length: 7 }, (_, c) => {
           const dayNumber = w * 7 + c - lead + 1;
           return dayNumber < 1 || dayNumber > total
-            ? <td role="gridcell" class="bx-calendar__cell bx-calendar__cell--empty" aria-hidden="true"></td>
+            ? <td role="gridcell" class="cf-calendar__cell cf-calendar__cell--empty" aria-hidden="true"></td>
             : this.renderDay(toISO(year, month, dayNumber), tabDate);
         })}
       </tr>
@@ -316,18 +316,18 @@ export class BxCalendar {
     const prevBlocked = Boolean(this.min) && compare(endOfMonth(addMonths(this.firstMonth, -1)), this.min) < 0;
     const nextBlocked = Boolean(this.max) && compare(startOfMonth(addMonths(this.lastMonth, 1)), this.max) > 0;
     return (
-      <div part="month" class="bx-calendar__month">
-        <div part="header" class="bx-calendar__header">
-          {index === 0 ? this.renderNav('prev', prevBlocked) : <span class="bx-calendar__nav-space"></span>}
-          <div part="title" class="bx-calendar__title" id={titleId} aria-live="polite">{formatMonth(first)}</div>
-          {index === count - 1 ? this.renderNav('next', nextBlocked) : <span class="bx-calendar__nav-space"></span>}
+      <div part="month" class="cf-calendar__month">
+        <div part="header" class="cf-calendar__header">
+          {index === 0 ? this.renderNav('prev', prevBlocked) : <span class="cf-calendar__nav-space"></span>}
+          <div part="title" class="cf-calendar__title" id={titleId} aria-live="polite">{formatMonth(first)}</div>
+          {index === count - 1 ? this.renderNav('next', nextBlocked) : <span class="cf-calendar__nav-space"></span>}
         </div>
-        <table part="grid" class="bx-calendar__grid" role="grid" aria-labelledby={titleId}
+        <table part="grid" class="cf-calendar__grid" role="grid" aria-labelledby={titleId}
           onClick={this.handleClick} onKeyDown={this.handleKeydown} onPointerOver={this.handleHover}
           onPointerLeave={this.handleLeave}>
           <thead>
             <tr role="row">
-              {SHORT_DAYS.map((d, i) => <th part="weekday" scope="col" class="bx-calendar__weekday" abbr={LONG_DAYS[i]}>{d}</th>)}
+              {SHORT_DAYS.map((d, i) => <th part="weekday" scope="col" class="cf-calendar__weekday" abbr={LONG_DAYS[i]}>{d}</th>)}
             </tr>
           </thead>
           <tbody>
@@ -341,8 +341,8 @@ export class BxCalendar {
   render(): VNode {
     const starts = this.monthStarts;
     return (
-      <div part="calendar" class={{ 'bx-calendar': true, 'bx-calendar--plain': this.plain }}>
-        <div class="bx-calendar__months">{starts.map((first, i) => this.renderMonth(first, i, starts.length))}</div>
+      <div part="calendar" class={{ 'cf-calendar': true, 'cf-calendar--plain': this.plain }}>
+        <div class="cf-calendar__months">{starts.map((first, i) => this.renderMonth(first, i, starts.length))}</div>
       </div>
     );
   }

@@ -1,14 +1,14 @@
 /* Implements components/body-text/spec.md, spec version 0.1.0. */
 /** Body text is the default text style for reading. */
-@layer bx.elements {
-  .bx-body-text {
+@layer cf.elements {
+  .cf-body-text {
     max-inline-size: 60ch;
-    color: var(--bx-color-text-primary);
-    font-family: var(--bx-type-body-md-font-family);
-    font-weight: var(--bx-type-body-md-font-weight);
-    font-size: var(--bx-type-body-md-font-size);
-    line-height: var(--bx-type-body-md-line-height);
-    letter-spacing: var(--bx-type-body-md-letter-spacing);
+    color: var(--cf-color-text-primary);
+    font-family: var(--cf-type-body-md-font-family);
+    font-weight: var(--cf-type-body-md-font-weight);
+    font-size: var(--cf-type-body-md-font-size);
+    line-height: var(--cf-type-body-md-line-height);
+    letter-spacing: var(--cf-type-body-md-letter-spacing);
     text-wrap: pretty;
   }
 }

@@ -6,7 +6,7 @@ import { SlotWatcher } from '../../../shared/slots';
 import type { AppliedFilter } from './filtering-and-search.types';
 
 // The typing of a slot element in JSX allows no `class`, so it is given as a spread.
-const FILTERS_SLOT = { class: 'bx-filtering-and-search__filters' };
+const FILTERS_SLOT = { class: 'cf-filtering-and-search__filters' };
 
 interface PendingFocus {
   index?: number;
@@ -18,15 +18,15 @@ interface PendingFocus {
  * tags, Clear all, and the result count. The page keeps the data: it filters the records, sets `applied` and
  * `count-text`, and puts the results (a table or a list) between the tags.
  *
- * The controls of the filters, usually `bx-select`, go in the `filters` slot. On a narrow container they sit in a
+ * The controls of the filters, usually `cf-select`, go in the `filters` slot. On a narrow container they sit in a
  * panel that the Filters button opens. On a wide container they sit in the bar. A tag with the key `q` stands for the
  * search. The Filters button counts every tag, the search tag too.
  *
- * @slot - The results: a `bx-data-table` or another list.
- * @slot filters - The filter controls, such as `bx-select`. Not drawn when empty.
- * @fires bx-search-change - On each change of the search text. `detail.value` is the text.
- * @fires bx-filter-remove - When the user removes an applied tag. `detail.key` is the key of the tag.
- * @fires bx-clear-all - When the user chooses Clear all.
+ * @slot - The results: a `cf-data-table` or another list.
+ * @slot filters - The filter controls, such as `cf-select`. Not drawn when empty.
+ * @fires cf-search-change - On each change of the search text. `detail.value` is the text.
+ * @fires cf-filter-remove - When the user removes an applied tag. `detail.key` is the key of the tag.
+ * @fires cf-clear-all - When the user chooses Clear all.
  * @part base - The block around the bar, the applied tags, the count, and the results.
  * @part search - The row that holds the search field and the Filters button.
  * @part filters-button - The button that opens and closes the panel on a narrow container.
@@ -40,22 +40,22 @@ interface PendingFocus {
  * @part icon - Each icon it shows.
  */
 @Component({
-  tag: 'bx-filtering-and-search',
+  tag: 'cf-filtering-and-search',
   styleUrls: [
     '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../../actions/button/button.css',
     'filtering-and-search.css', 'filtering-and-search.host.css',
   ],
   shadow: true,
 })
-export class BxFilteringAndSearch {
+export class CfFilteringAndSearch {
   @Element() host!: HTMLElement;
 
   /** On each change of the search text. `detail.value` is the text. */
-  @Event({ eventName: 'bx-search-change', bubbles: true, composed: true, cancelable: false }) bxSearchChange!: EventEmitter<{ value: string }>;
+  @Event({ eventName: 'cf-search-change', bubbles: true, composed: true, cancelable: false }) cfSearchChange!: EventEmitter<{ value: string }>;
   /** When the user removes an applied tag. `detail.key` is the key of the tag. */
-  @Event({ eventName: 'bx-filter-remove', bubbles: true, composed: true, cancelable: false }) bxFilterRemove!: EventEmitter<{ key: string }>;
+  @Event({ eventName: 'cf-filter-remove', bubbles: true, composed: true, cancelable: false }) cfFilterRemove!: EventEmitter<{ key: string }>;
   /** When the user chooses Clear all. */
-  @Event({ eventName: 'bx-clear-all', bubbles: true, composed: true, cancelable: false }) bxClearAll!: EventEmitter<Record<string, never>>;
+  @Event({ eventName: 'cf-clear-all', bubbles: true, composed: true, cancelable: false }) cfClearAll!: EventEmitter<Record<string, never>>;
 
   /** The search text. */
   @Prop({ mutable: true }) q = '';
@@ -88,12 +88,12 @@ export class BxFilteringAndSearch {
   /** Moves focus to the search field. */
   @Method()
   async focusSearch(): Promise<void> {
-    this.host.shadowRoot?.querySelector<HTMLElement>('[part="search"] bx-text-input')?.focus();
+    this.host.shadowRoot?.querySelector<HTMLElement>('[part="search"] cf-text-input')?.focus();
   }
 
   private readonly handleSearch = (event: Event): void => {
     this.q = (event.target as HTMLInputElement).value;
-    this.bxSearchChange.emit({ value: this.q });
+    this.cfSearchChange.emit({ value: this.q });
   };
 
   @Watch('applied')
@@ -111,11 +111,11 @@ export class BxFilteringAndSearch {
   }
 
   private removeTag(key: string, index: number): void {
-    this.fireAndExpect(() => this.bxFilterRemove.emit({ key }), { index });
+    this.fireAndExpect(() => this.cfFilterRemove.emit({ key }), { index });
   }
 
   private readonly handleClearAll = (): void => {
-    this.fireAndExpect(() => this.bxClearAll.emit({}), { search: true });
+    this.fireAndExpect(() => this.cfClearAll.emit({}), { search: true });
   };
 
   private readonly handleToggle = (): void => {
@@ -154,13 +154,13 @@ export class BxFilteringAndSearch {
 
   private renderSearch(hasFilters: boolean, filterCount: number): VNode {
     return (
-      <div part="search" class="bx-filtering-and-search__search" role="search">
-        <bx-text-input class="bx-filtering-and-search__search-field" label={this.searchLabel} type="search"
-          placeholder={this.searchPlaceholder || undefined} value={this.q} onInput={this.handleSearch}></bx-text-input>
+      <div part="search" class="cf-filtering-and-search__search" role="search">
+        <cf-text-input class="cf-filtering-and-search__search-field" label={this.searchLabel} type="search"
+          placeholder={this.searchPlaceholder || undefined} value={this.q} onInput={this.handleSearch}></cf-text-input>
         {hasFilters ? (
-          <button part="filters-button" type="button" class="bx-button bx-button--secondary bx-filtering-and-search__filters-button"
+          <button part="filters-button" type="button" class="cf-button cf-button--secondary cf-filtering-and-search__filters-button"
             aria-expanded={this.open ? 'true' : 'false'} aria-controls="filters-panel" onClick={this.handleToggle}>
-            <Icon name="filter" class="bx-button__icon" />
+            <Icon name="filter" class="cf-button__icon" />
             {filterCount ? `Filters (${filterCount})` : 'Filters'}
           </button>
         ) : null}
@@ -170,27 +170,27 @@ export class BxFilteringAndSearch {
 
   private renderPanel(): VNode {
     return (
-      <div part="panel" class="bx-filtering-and-search__panel" id="filters-panel" onKeyDown={this.handlePanelKeydown}>
+      <div part="panel" class="cf-filtering-and-search__panel" id="filters-panel" onKeyDown={this.handlePanelKeydown}>
         <slot name="filters" {...FILTERS_SLOT}></slot>
-        <bx-button part="done" class="bx-filtering-and-search__panel-done" onClick={this.handleDone}>{this.doneLabel}</bx-button>
+        <cf-button part="done" class="cf-filtering-and-search__panel-done" onClick={this.handleDone}>{this.doneLabel}</cf-button>
       </div>
     );
   }
 
   private renderApplied(applied: AppliedFilter[]): VNode {
     return (
-      <ul part="applied" class="bx-filtering-and-search__applied" aria-label="Applied filters">
+      <ul part="applied" class="cf-filtering-and-search__applied" aria-label="Applied filters">
         {applied.map((tag, index) => (
           <li key={tag.key}>
-            <button part="tag" type="button" class="bx-filtering-and-search__tag" aria-label={`Remove filter: ${tag.label}`}
+            <button part="tag" type="button" class="cf-filtering-and-search__tag" aria-label={`Remove filter: ${tag.label}`}
               onClick={() => this.removeTag(tag.key, index)}>
-              <span class="bx-filtering-and-search__tag-label">{tag.label}</span>
-              <Icon name="close" class="bx-filtering-and-search__tag-icon" />
+              <span class="cf-filtering-and-search__tag-label">{tag.label}</span>
+              <Icon name="close" class="cf-filtering-and-search__tag-icon" />
             </button>
           </li>
         ))}
         {applied.length > 1 ? (
-          <li><bx-button part="clear-all" variant="tertiary" size="sm" onClick={this.handleClearAll}>Clear all</bx-button></li>
+          <li><cf-button part="clear-all" variant="tertiary" size="sm" onClick={this.handleClearAll}>Clear all</cf-button></li>
         ) : null}
       </ul>
     );
@@ -200,16 +200,16 @@ export class BxFilteringAndSearch {
     const applied = this.applied ?? [];
     // The number on the Filters button is the number of tags shown, the search included.
     const hasFilters = this.slots.has('filters');
-    const classes = { 'bx-filtering-and-search': true, 'bx-filtering-and-search--open': this.open && hasFilters };
+    const classes = { 'cf-filtering-and-search': true, 'cf-filtering-and-search--open': this.open && hasFilters };
     return (
       <div part="base" class={classes}>
-        <div class="bx-filtering-and-search__bar">
+        <div class="cf-filtering-and-search__bar">
           {this.renderSearch(hasFilters, applied.length)}
           {hasFilters ? this.renderPanel() : null}
         </div>
         {applied.length ? this.renderApplied(applied) : null}
-        {this.countText ? <p part="count" class="bx-filtering-and-search__count" role="status">{this.countText}</p> : null}
-        {this.slots.has() ? <div part="results" class="bx-filtering-and-search__results"><slot></slot></div> : null}
+        {this.countText ? <p part="count" class="cf-filtering-and-search__count" role="status">{this.countText}</p> : null}
+        {this.slots.has() ? <div part="results" class="cf-filtering-and-search__results"><slot></slot></div> : null}
       </div>
     );
   }

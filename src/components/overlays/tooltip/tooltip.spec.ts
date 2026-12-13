@@ -12,8 +12,8 @@ interface TooltipHost extends HTMLElement { open: boolean; text: string; show: (
 
 // A tooltip around a button, and its container, which hears the pointer.
 async function around(settings: Record<string, unknown> = {}): Promise<{ host: TooltipHost; container: HTMLElement; button: HTMLElement }> {
-  const host = await mountElement<TooltipHost>('bx-tooltip', { text: 'Exports the findings', delay: 300, ...settings }, '<button>Export</button>');
-  return { host, container: inside(host, '.bx-tooltip'), button: host.querySelector('button')! };
+  const host = await mountElement<TooltipHost>('cf-tooltip', { text: 'Exports the findings', delay: 300, ...settings }, '<button>Export</button>');
+  return { host, container: inside(host, '.cf-tooltip'), button: host.querySelector('button')! };
 }
 
 // Moves the fake clock on, with a little more so that the renders that follow are drawn, then puts the real clock back.
@@ -25,8 +25,8 @@ async function wait(milliseconds: number): Promise<void> {
 afterEach(() => vi.useRealTimers());
 
 describe('tooltip', () => {
-  it('renders bx-tooltip with its defaults', async () => {
-    const host = await mount('<bx-tooltip></bx-tooltip>');
+  it('renders cf-tooltip with its defaults', async () => {
+    const host = await mount('<cf-tooltip></cf-tooltip>');
     expect(host.classList.contains('hydrated')).toBe(true);
   });
 });
@@ -95,12 +95,12 @@ describe('using a tooltip', () => {
     await host.show();
     await rendered();
     expect(host.open).toBe(true);
-    expect(inside(host, '.bx-tooltip--open')).toBeTruthy();
+    expect(inside(host, '.cf-tooltip--open')).toBeTruthy();
     expect(inside(host, '[role="tooltip"]').getAttribute('aria-hidden')).toBe('true');
     await host.hide();
     await rendered();
     expect(host.open).toBe(false);
-    expect(host.shadowRoot?.querySelector('.bx-tooltip--open')).toBeNull();
+    expect(host.shadowRoot?.querySelector('.cf-tooltip--open')).toBeNull();
   });
 
   it('describes the trigger with its text, follows a change of the text, and leaves the description out when decorative', async () => {
@@ -119,7 +119,7 @@ describe('using a tooltip', () => {
   });
 
   it('keeps a description that the trigger already has', async () => {
-    const host = await mountElement<TooltipHost>('bx-tooltip', { text: 'Exports the findings' }, '<button aria-description="Own text">Export</button>');
+    const host = await mountElement<TooltipHost>('cf-tooltip', { text: 'Exports the findings' }, '<button aria-description="Own text">Export</button>');
     await rendered();
     expect(host.querySelector('button')?.getAttribute('aria-description')).toBe('Own text');
   });
@@ -133,13 +133,13 @@ describe('where a tooltip opens', () => {
     { where: 'from the left edge, which is the end of a page that reads from the right', left: 10, width: 40, page: 1280, direction: 'rtl', align: 'end' },
     { where: 'in a window narrower than the bubble, from the side nearer to the trigger', left: 120, width: 20, page: 150, direction: 'ltr', align: 'end' },
   ])('opens $where', async ({ left, width, page, direction, align }) => {
-    const { restore } = placeBoxes({ '.bx-tooltip': [left, 100, width, 40], '.bx-tooltip__bubble': [0, 0, 200, 30] }, page);
+    const { restore } = placeBoxes({ '.cf-tooltip': [left, 100, width, 40], '.cf-tooltip__bubble': [0, 0, 200, 30] }, page);
     vi.spyOn(window, 'getComputedStyle').mockReturnValue({ direction, getPropertyValue: () => '' } as unknown as CSSStyleDeclaration);
     try {
       const { host } = await around({ open: true });
       await rendered();
-      const classes = inside(host, '.bx-tooltip').classList;
-      expect(['start', 'end'].find((side) => classes.contains(`bx-tooltip--align-${side}`)) ?? 'center').toBe(align);
+      const classes = inside(host, '.cf-tooltip').classList;
+      expect(['start', 'end'].find((side) => classes.contains(`cf-tooltip--align-${side}`)) ?? 'center').toBe(align);
     } finally {
       restore();
       vi.restoreAllMocks();
@@ -148,22 +148,22 @@ describe('where a tooltip opens', () => {
 
   it('places the open bubble again when its size changes, keeps all of it in the window, and stops when it closes', async () => {
     const resized = mockResizes();
-    const { places, restore } = placeBoxes({ '.bx-tooltip': [150, 100, 100, 40], '.bx-tooltip__bubble': [0, 0, 80, 30] }, 320);
+    const { places, restore } = placeBoxes({ '.cf-tooltip': [150, 100, 100, 40], '.cf-tooltip__bubble': [0, 0, 80, 30] }, 320);
     try {
       const { host, container } = await around({ open: true });
-      const shift = (): string => inside(host, '.bx-tooltip__bubble').style.getPropertyValue('--_tooltip-shift');
-      const atEnd = (): boolean => container.classList.contains('bx-tooltip--align-end');
+      const shift = (): string => inside(host, '.cf-tooltip__bubble').style.getPropertyValue('--_tooltip-shift');
+      const atEnd = (): boolean => container.classList.contains('cf-tooltip--align-end');
       await rendered();
       expect([atEnd(), shift()]).toEqual([false, '0px']);
-      places['.bx-tooltip__bubble'] = [0, 0, 245, 30];
+      places['.cf-tooltip__bubble'] = [0, 0, 245, 30];
       await resized();
       expect([atEnd(), shift()]).toEqual([true, '0px']);
-      places['.bx-tooltip__bubble'] = [0, 0, 288, 30];
+      places['.cf-tooltip__bubble'] = [0, 0, 288, 30];
       await resized();
       expect([atEnd(), shift()]).toEqual([true, '38px']);
       await host.hide();
       await rendered();
-      places['.bx-tooltip__bubble'] = [0, 0, 80, 30];
+      places['.cf-tooltip__bubble'] = [0, 0, 80, 30];
       await resized();
       expect(atEnd()).toBe(true);
     } finally {
@@ -177,12 +177,12 @@ describe('where a tooltip opens', () => {
     { where: 'below the window, where a person sees neither side', placement: 'bottom', top: 5000, above: false },
     { where: 'above the window, set to open above', placement: 'top', top: -500, above: true },
   ])('opens $where: above is $above', async ({ placement, top, above }) => {
-    const open = (): Promise<HTMLElement> => mount(`<bx-tooltip text="Exports the findings" placement="${placement}" open><button>Export</button></bx-tooltip>`);
-    expect(await opensAbove(open, top, { surface: 'bx-tooltip__bubble', above: 'bx-tooltip--above' })).toBe(above);
+    const open = (): Promise<HTMLElement> => mount(`<cf-tooltip text="Exports the findings" placement="${placement}" open><button>Export</button></cf-tooltip>`);
+    expect(await opensAbove(open, top, { surface: 'cf-tooltip__bubble', above: 'cf-tooltip--above' })).toBe(above);
   });
 });
 
 checkContract(import.meta.dirname, samples, {
   settings: ['delay', 'disabled', 'placement'],
-  classes: ['bx-tooltip--align-end', 'bx-tooltip--align-start'],
+  classes: ['cf-tooltip--align-end', 'cf-tooltip--align-start'],
 });

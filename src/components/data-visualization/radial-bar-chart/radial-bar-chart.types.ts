@@ -4,7 +4,7 @@ export interface RadialBarPoint {
   readonly value: number | null;
 }
 
-/** The detail of `bx-point-focus`. */
+/** The detail of `cf-point-focus`. */
 export interface RadialBarPointFocus extends RadialBarPoint {
   readonly index: number;
 }

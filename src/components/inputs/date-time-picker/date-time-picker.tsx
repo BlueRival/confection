@@ -1,7 +1,7 @@
 // A date picker and a time picker that give one value.
 import { AttachInternals, Component, Element, Prop, State, h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
-import { BxFieldPair } from '../../../shared/field-pair';
+import { CfFieldPair } from '../../../shared/field-pair';
 import type { PairProblem } from '../../../shared/field-pair';
 import type { DateDisabled } from '../calendar/calendar.types';
 import { formatDateTime, joinDateTime, splitDateTime } from './date-time-picker.helpers';
@@ -20,7 +20,7 @@ import { formatDateTime, joinDateTime, splitDateTime } from './date-time-picker.
  * @part icon - Each icon it shows.
  */
 @Component({
-  tag: 'bx-date-time-picker',
+  tag: 'cf-date-time-picker',
   styleUrls: [
     '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../form-field/form-field.css',
     '../../feedback/inline-validation-message/inline-validation-message.css', '../../../shared/field-pair.css',
@@ -29,7 +29,7 @@ import { formatDateTime, joinDateTime, splitDateTime } from './date-time-picker.
   shadow: { delegatesFocus: true },
   formAssociated: true,
 })
-export class BxDateTimePicker extends BxFieldPair {
+export class CfDateTimePicker extends CfFieldPair {
   @Element() host!: HTMLElement;
   @AttachInternals() internals!: ElementInternals;
 
@@ -97,7 +97,7 @@ export class BxDateTimePicker extends BxFieldPair {
     return noTime ? { text: 'Enter a time to go with the date', at: 1, missing: true } : null;
   }
 
-  protected override readPickers(date: HTMLBxDatePickerElement, time: HTMLBxTimePickerElement): void {
+  protected override readPickers(date: HTMLCfDatePickerElement, time: HTMLCfTimePickerElement): void {
     this._date = date.value;
     this._time = time.value;
     this.value = this.limitProblem ? '' : joinDateTime({ date: date.value, time: time.value });
@@ -117,16 +117,16 @@ export class BxDateTimePicker extends BxFieldPair {
   render(): VNode {
     const [min, max] = [splitDateTime(this.min), splitDateTime(this.max)];
     const date = (
-      <bx-date-picker key={`date-${this._resets}`} part="date" class="bx-field-pair__field" label={this.dateLabel} value={this._date}
+      <cf-date-picker key={`date-${this._resets}`} part="date" class="cf-field-pair__field" label={this.dateLabel} value={this._date}
         min={min.date} max={max.date} today={this.today} timeZone={this.timeZone} isDateDisabled={this.isDateDisabled}
-        required={this.required} disabled={this.disabled} onInput={this.handlePickerInput} onChange={this.handlePickerChange}></bx-date-picker>
+        required={this.required} disabled={this.disabled} onInput={this.handlePickerInput} onChange={this.handlePickerChange}></cf-date-picker>
     );
     // The limits of the time apply only on the first and the last day.
     const time = (
-      <bx-time-picker key={`time-${this._resets}`} part="time" class="bx-field-pair__field" label={this.timeLabel} value={this._time}
+      <cf-time-picker key={`time-${this._resets}`} part="time" class="cf-field-pair__field" label={this.timeLabel} value={this._time}
         step={this.step} min={(this._date === min.date && min.time) || '00:00'} max={(this._date === max.date && max.time) || '23:59'}
         zone={this.zone} zoneName={this.zoneName} required={this.required} disabled={this.disabled}
-        onInput={this.handlePickerInput} onChange={this.handlePickerChange}></bx-time-picker>
+        onInput={this.handlePickerInput} onChange={this.handlePickerChange}></cf-time-picker>
     );
     return this.renderPair(date, time);
   }

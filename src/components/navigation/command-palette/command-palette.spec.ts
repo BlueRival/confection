@@ -16,7 +16,7 @@ const COMMANDS = [
 
 // An open palette, and what a person sees and does in it: the commands shown, the one that Enter runs, and typed text.
 async function palette(settings: Record<string, unknown> = {}) {
-  const host = await mountElement<PaletteHost>('bx-command-palette', { commands: COMMANDS, open: true, ...settings }, '');
+  const host = await mountElement<PaletteHost>('cf-command-palette', { commands: COMMANDS, open: true, ...settings }, '');
   const input = inside<HTMLInputElement>(host, '#input');
   const shown = (): string[] => textsOf(host, '[role="option"]');
   const active = (): string | undefined => {
@@ -28,7 +28,7 @@ async function palette(settings: Record<string, unknown> = {}) {
     await send(input, new Event('input', { bubbles: true }));
   };
   const isOpen = (): boolean => inside<HTMLDialogElement>(host, 'dialog').open;
-  return { host, input, shown, active, type, isOpen, closes: heard(host, 'bx-close'), chosen: heard(host, 'bx-select') };
+  return { host, input, shown, active, type, isOpen, closes: heard(host, 'cf-close'), chosen: heard(host, 'cf-select') };
 }
 
 const hotkey = async (init: KeyboardEventInit): Promise<boolean> => {
@@ -39,8 +39,8 @@ const hotkey = async (init: KeyboardEventInit): Promise<boolean> => {
 };
 
 describe('command-palette', () => {
-  it('renders bx-command-palette with its defaults, closed', async () => {
-    const host = await mount('<bx-command-palette></bx-command-palette>');
+  it('renders cf-command-palette with its defaults, closed', async () => {
+    const host = await mount('<cf-command-palette></cf-command-palette>');
     expect([inside<HTMLDialogElement>(host, 'dialog').open, inside(host, 'input').getAttribute('aria-label')]).toEqual([false, 'Commands']);
   });
 
@@ -102,7 +102,7 @@ describe('command-palette', () => {
     };
     await choose();
     expect(goTo.mock.calls).toEqual([['#invoices']]);
-    host.addEventListener('bx-select', (event) => event.preventDefault());
+    host.addEventListener('cf-select', (event) => event.preventDefault());
     await choose();
     expect(goTo).toHaveBeenCalledTimes(1);
     goTo.mockRestore();
@@ -129,12 +129,12 @@ describe('command-palette', () => {
   it('closes by Escape, the close button, and a press beside the window, but not by a press in it', async () => {
     const { host, closes, isOpen } = await palette();
     const dialog = inside(host, 'dialog');
-    await point(inside(host, '.bx-command-palette__surface'), 'pointerdown');
+    await point(inside(host, '.cf-command-palette__surface'), 'pointerdown');
     expect(isOpen()).toBe(true);
     const ways = [
       () => send(dialog, new Event('cancel', { cancelable: true })),
       () => click(inside(host, '#close')),
-      () => point(inside(host, '.bx-command-palette__frame'), 'pointerdown'),
+      () => point(inside(host, '.cf-command-palette__frame'), 'pointerdown'),
     ];
     for (const way of ways) { await host.show(); await rendered(); await way(); }
     expect(closes).toEqual([{ reason: 'escape' }, { reason: 'close-button' }, { reason: 'backdrop' }]);
@@ -143,7 +143,7 @@ describe('command-palette', () => {
   it('keeps the focus in the field when a person presses anything else in the window', async () => {
     const { host, input } = await palette();
     const prevented = async (selector: string): Promise<boolean> => (await point(inside(host, selector), 'mousedown')).defaultPrevented;
-    expect([await prevented('[role="option"]'), await prevented('.bx-global-search__group-label'), await prevented('.bx-command-palette__surface')]).toEqual([true, true, true]);
+    expect([await prevented('[role="option"]'), await prevented('.cf-global-search__group-label'), await prevented('.cf-command-palette__surface')]).toEqual([true, true, true]);
     expect((await point(input, 'mousedown')).defaultPrevented).toBe(false);
   });
 
@@ -168,7 +168,7 @@ describe('command-palette', () => {
 
   it('lets the page scroll again when an open palette is taken off the page', async () => {
     const { host } = await palette();
-    const locked = (): boolean => document.documentElement.hasAttribute('data-bx-scroll-locked');
+    const locked = (): boolean => document.documentElement.hasAttribute('data-cf-scroll-locked');
     expect(locked()).toBe(true);
     host.remove();
     expect(locked()).toBe(false);

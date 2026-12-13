@@ -15,7 +15,7 @@ const isRightToLeft = (element: Element): boolean => getComputedStyle(element).d
  * go to the items before and after the ones that show. It never moves on its own. The buttons are left out when every item fits.
  *
  * @slot - The items, one element for each.
- * @fires bx-items-change - When other items show. `detail.first` and `detail.last` are the positions of the first and the last item that show whole, counted from 1.
+ * @fires cf-items-change - When other items show. `detail.first` and `detail.last` are the positions of the first and the last item that show whole, counted from 1.
  * @part base - The group around everything.
  * @part heading - The heading.
  * @part position - The text that says which items show.
@@ -26,11 +26,11 @@ const isRightToLeft = (element: Element): boolean => getComputedStyle(element).d
  * @part icon - Each icon it shows.
  */
 @Component({
-  tag: 'bx-carousel',
+  tag: 'cf-carousel',
   styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../../actions/button/button.css', 'carousel.css', 'carousel.host.css'],
   shadow: true,
 })
-export class BxCarousel {
+export class CfCarousel {
   @Element() host!: HTMLElement;
 
   /** The heading above the row. It also names the carousel for screen readers. */
@@ -47,7 +47,7 @@ export class BxCarousel {
   /** What a screen reader says after a press of a button. */
   @State() said = '';
   /** When other items show. `detail.first` and `detail.last` are positions counted from 1. */
-  @Event({ eventName: 'bx-items-change', bubbles: true, composed: true, cancelable: false }) bxItemsChange!: EventEmitter<{ first: number; last: number }>;
+  @Event({ eventName: 'cf-items-change', bubbles: true, composed: true, cancelable: false }) cfItemsChange!: EventEmitter<{ first: number; last: number }>;
 
   private row: HTMLElement | undefined;
   // Where the last press of a button scrolls to, until the row is there. A second press counts on from there, not from the middle of the movement.
@@ -71,7 +71,7 @@ export class BxCarousel {
   }
 
   private items(): readonly HTMLElement[] {
-    return [...this.row?.querySelectorAll<HTMLElement>('.bx-carousel__item') ?? []];
+    return [...this.row?.querySelectorAll<HTMLElement>('.cf-carousel__item') ?? []];
   }
 
   private measures(): Measures | null {
@@ -94,7 +94,7 @@ export class BxCarousel {
     const before = this.range;
     if (next?.first === before?.first && next?.last === before?.last) return;
     this.range = next;
-    if (next && before) this.bxItemsChange.emit({ ...next });
+    if (next && before) this.cfItemsChange.emit({ ...next });
   }
 
   private readonly handleScroll = (): void => {
@@ -125,17 +125,17 @@ export class BxCarousel {
   private renderButton(direction: 'next' | 'previous', atEnd: boolean) {
     const next = direction === 'next';
     return (
-      <button part={`${direction}-button`} class="bx-button bx-button--secondary bx-button--icon-only" type="button" aria-label={next ? 'Next' : 'Previous'}
+      <button part={`${direction}-button`} class="cf-button cf-button--secondary cf-button--icon-only" type="button" aria-label={next ? 'Next' : 'Previous'}
         aria-disabled={atEnd ? 'true' : undefined} onClick={() => this.move(direction)}>
-        <Icon name={next ? 'chevron-right' : 'chevron-left'} class="bx-button__icon bx-carousel__arrow" />
+        <Icon name={next ? 'chevron-right' : 'chevron-left'} class="cf-button__icon cf-carousel__arrow" />
       </button>
     );
   }
 
   private renderControls(range: Range, count: number) {
     return (
-      <div class="bx-carousel__controls">
-        <p part="position" class="bx-carousel__position">{this.describe(range, count)}</p>
+      <div class="cf-carousel__controls">
+        <p part="position" class="cf-carousel__position">{this.describe(range, count)}</p>
         {this.renderButton('previous', range.first === 1)}
         {this.renderButton('next', range.last === count)}
       </div>
@@ -149,16 +149,16 @@ export class BxCarousel {
     const scrolls = this.range !== null && (this.range.first > 1 || this.range.last < children.length);
     return (
       <div part="base" role="group" aria-roledescription="carousel" aria-label={this.heading || this.label || undefined}
-        class={{ 'bx-carousel': true, [`bx-carousel--${this.itemWidth}`]: this.itemWidth !== 'md' }}>
+        class={{ 'cf-carousel': true, [`cf-carousel--${this.itemWidth}`]: this.itemWidth !== 'md' }}>
         {this.heading || scrolls ? (
-          <div class="bx-carousel__bar">
-            {this.heading ? <Heading part="heading" class="bx-carousel__heading">{this.heading}</Heading> : null}
+          <div class="cf-carousel__bar">
+            {this.heading ? <Heading part="heading" class="cf-carousel__heading">{this.heading}</Heading> : null}
             {scrolls && this.range ? this.renderControls(this.range, children.length) : null}
           </div>
         ) : null}
-        <p class="bx-visually-hidden-text" role="status">{this.said}</p>
-        <ul part="row" role="list" class="bx-carousel__row" ref={(row) => { this.row = row; }} onScroll={this.handleScroll} onScrollEnd={this.handleScrollEnd}>
-          {children.map((_, index) => <li part="item" class="bx-carousel__item"><slot name={`item-${index}`}></slot></li>)}
+        <p class="cf-visually-hidden-text" role="status">{this.said}</p>
+        <ul part="row" role="list" class="cf-carousel__row" ref={(row) => { this.row = row; }} onScroll={this.handleScroll} onScrollEnd={this.handleScrollEnd}>
+          {children.map((_, index) => <li part="item" class="cf-carousel__item"><slot name={`item-${index}`}></slot></li>)}
         </ul>
       </div>
     );

@@ -6,8 +6,8 @@ import { checkReading } from '../../../../spec-support/chart-reading.ts';
 import { samples } from './donut-chart.samples.ts';
 
 describe('donut-chart', () => {
-  it('renders bx-donut-chart with its defaults', async () => {
-    const host = await mount('<bx-donut-chart></bx-donut-chart>');
+  it('renders cf-donut-chart with its defaults', async () => {
+    const host = await mount('<cf-donut-chart></cf-donut-chart>');
     expect(host.classList.contains('hydrated')).toBe(true);
   });
 
@@ -16,6 +16,6 @@ describe('donut-chart', () => {
 
 checkContract(import.meta.dirname, samples, {
   parts: ['tooltip'],
-  classes: ['bx-donut-chart__item--active', 'bx-donut-chart__segment--active', 'bx-donut-chart__segment--s7', 'bx-donut-chart__segment--s8',
+  classes: ['cf-donut-chart__item--active', 'cf-donut-chart__segment--active', 'cf-donut-chart__segment--s7', 'cf-donut-chart__segment--s8',
   ],
 });

@@ -17,7 +17,7 @@ const DEFAULTS = { items: [] as MenuItem[] };
 
 // The menu pattern of dropdown-menu (Menu Button, WAI-ARIA Authoring Practices), copied here so that dropdown-menu stays
 // unchanged. Subclasses render the trigger.
-export abstract class BxMenuButtonBase {
+export abstract class CfMenuButtonBase {
   abstract host: HTMLElement;
 
   /** How much the button stands out. */
@@ -36,12 +36,12 @@ export abstract class BxMenuButtonBase {
   @Prop() items: MenuItem[] = [];
 
   /** When the user chooses a menu item. `detail.value` is the item's `value`, or its `label`. */
-  @Event({ eventName: 'bx-select', bubbles: true, composed: true, cancelable: false }) bxSelect!: EventEmitter<{ value: string }>;
+  @Event({ eventName: 'cf-select', bubbles: true, composed: true, cancelable: false }) cfSelect!: EventEmitter<{ value: string }>;
 
   @State() _above = false;
   @State() _end = false;
 
-  private readonly uid = `bx-menu-button-${++nextId}`;
+  private readonly uid = `cf-menu-button-${++nextId}`;
   private typed = '';
   private typedTimer: number | undefined;
   private focusOnOpen: 'first' | 'last' | null = null;
@@ -64,7 +64,7 @@ export abstract class BxMenuButtonBase {
   }
 
   componentWillRender(): void {
-    applyDefaults<BxMenuButtonBase>(this, DEFAULTS);
+    applyDefaults<CfMenuButtonBase>(this, DEFAULTS);
   }
 
   componentDidRender(): void {
@@ -102,7 +102,7 @@ export abstract class BxMenuButtonBase {
 
   // Runs when the menu opens or closes, and when an element with an open menu joins the page again.
   private watchPlacement(): void {
-    const parts = [this.host.shadowRoot?.querySelector('.bx-split-button'), this.host.shadowRoot?.querySelector('.bx-split-button__menu')];
+    const parts = [this.host.shadowRoot?.querySelector('.cf-split-button'), this.host.shadowRoot?.querySelector('.cf-split-button__menu')];
     if (this.open) this.placement.start(parts.filter((part) => part instanceof Element));
     else this.placement.stop();
   }
@@ -110,8 +110,8 @@ export abstract class BxMenuButtonBase {
   // Opens below and at the start edge. Flips above when there is no room below and more room above, for a trigger that is in the window. Aligns to the end
   // edge when the menu would run past the right side of the window. Says whether the menu has to move, which takes another render.
   private place(): boolean {
-    const menu = this.host.shadowRoot?.querySelector<HTMLElement>('.bx-split-button__menu');
-    const anchor = this.host.shadowRoot?.querySelector('.bx-split-button');
+    const menu = this.host.shadowRoot?.querySelector<HTMLElement>('.cf-split-button__menu');
+    const anchor = this.host.shadowRoot?.querySelector('.cf-split-button');
     const placed = menu && anchor ? placeMenu(menu, anchor, this.align) : null;
     if (placed === null || (placed.above === this._above && placed.end === this._end)) return false;
     this._above = placed.above;
@@ -197,7 +197,7 @@ export abstract class BxMenuButtonBase {
 
   // Subclasses fire their own event from here.
   protected select(item: MenuItem): void {
-    this.bxSelect.emit({ value: item.value ?? item.label });
+    this.cfSelect.emit({ value: item.value ?? item.label });
   }
 
   private choose(event: Event, item: MenuItem): void {
@@ -212,9 +212,9 @@ export abstract class BxMenuButtonBase {
   }
 
   private renderItem(item: MenuItem) {
-    const classes = { 'bx-split-button__item': true, 'bx-split-button__item--warning': Boolean(item.warning) };
-    const content = <Fragment>{item.icon ? <Icon name={item.icon} class="bx-split-button__icon" /> : null}<span>{item.label}</span></Fragment>;
-    const divider = item.divider ? <div part="divider" class="bx-split-button__divider" role="separator"></div> : null;
+    const classes = { 'cf-split-button__item': true, 'cf-split-button__item--warning': Boolean(item.warning) };
+    const content = <Fragment>{item.icon ? <Icon name={item.icon} class="cf-split-button__icon" /> : null}<span>{item.label}</span></Fragment>;
+    const divider = item.divider ? <div part="divider" class="cf-split-button__divider" role="separator"></div> : null;
     const entry = item.href && !item.disabled
       ? <a part="item" role="menuitem" class={classes} href={item.href} tabindex="-1" onClick={(e: MouseEvent) => this.choose(e, item)}>{content}</a>
       : <button part="item" role="menuitem" type="button" class={classes} tabindex="-1" aria-disabled={item.disabled ? 'true' : undefined}
@@ -224,7 +224,7 @@ export abstract class BxMenuButtonBase {
 
   protected renderMenu() {
     return (
-      <div part="menu" id={this.menuId()} class="bx-split-button__menu" role="menu" aria-labelledby="toggle" onKeyDown={this.handleMenuKeydown}>
+      <div part="menu" id={this.menuId()} class="cf-split-button__menu" role="menu" aria-labelledby="toggle" onKeyDown={this.handleMenuKeydown}>
         {this.entries().map((item) => this.renderItem(item))}
       </div>
     );

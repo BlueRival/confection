@@ -1,54 +1,54 @@
 /* Implements components/swimlane/spec.md, spec version 0.1.0. */
 /** A swimlane is a labeled band that groups the steps of a process by their owner. */
-@layer bx.elements {
-  .bx-swimlane {
-    color: var(--bx-color-text-secondary);
+@layer cf.elements {
+  .cf-swimlane {
+    color: var(--cf-color-text-secondary);
   }
 
-  .bx-swimlane__band {
-    fill: var(--bx-color-background-surface);
-    stroke: var(--bx-color-border-default);
-    stroke-width: var(--bx-border-width-thin);
+  .cf-swimlane__band {
+    fill: var(--cf-color-background-surface);
+    stroke: var(--cf-color-border-default);
+    stroke-width: var(--cf-border-width-thin);
   }
 
-  .bx-swimlane__header {
-    fill: var(--bx-color-background-surface-subtle);
-    stroke: var(--bx-color-border-default);
-    stroke-width: var(--bx-border-width-thin);
+  .cf-swimlane__header {
+    fill: var(--cf-color-background-surface-subtle);
+    stroke: var(--cf-color-border-default);
+    stroke-width: var(--cf-border-width-thin);
   }
 
-  .bx-swimlane--alternate .bx-swimlane__band {
-    fill: var(--bx-color-background-surface-subtle);
+  .cf-swimlane--alternate .cf-swimlane__band {
+    fill: var(--cf-color-background-surface-subtle);
   }
 
-  .bx-swimlane--alternate .bx-swimlane__header {
-    fill: var(--bx-color-background-surface-sunken);
+  .cf-swimlane--alternate .cf-swimlane__header {
+    fill: var(--cf-color-background-surface-sunken);
   }
 
-  .bx-swimlane__title {
-    font-family: var(--bx-type-label-sm-font-family);
-    font-weight: var(--bx-type-label-sm-font-weight);
-    font-size: var(--bx-type-label-sm-font-size);
-    line-height: var(--bx-type-label-sm-line-height);
-    letter-spacing: var(--bx-type-label-sm-letter-spacing);
-    fill: var(--bx-color-text-primary);
+  .cf-swimlane__title {
+    font-family: var(--cf-type-label-sm-font-family);
+    font-weight: var(--cf-type-label-sm-font-weight);
+    font-size: var(--cf-type-label-sm-font-size);
+    line-height: var(--cf-type-label-sm-line-height);
+    letter-spacing: var(--cf-type-label-sm-letter-spacing);
+    fill: var(--cf-color-text-primary);
     text-anchor: middle;
     dominant-baseline: central;
   }
 
-  .bx-swimlane__detail {
-    font-family: var(--bx-type-caption-font-family);
-    font-weight: var(--bx-type-caption-font-weight);
-    font-size: var(--bx-type-caption-font-size);
-    line-height: var(--bx-type-caption-line-height);
-    letter-spacing: var(--bx-type-caption-letter-spacing);
-    fill: var(--bx-color-text-secondary);
+  .cf-swimlane__detail {
+    font-family: var(--cf-type-caption-font-family);
+    font-weight: var(--cf-type-caption-font-weight);
+    font-size: var(--cf-type-caption-font-size);
+    line-height: var(--cf-type-caption-line-height);
+    letter-spacing: var(--cf-type-caption-letter-spacing);
+    fill: var(--cf-color-text-secondary);
     text-anchor: middle;
     dominant-baseline: central;
   }
 
   /* The drawing is wider than a phone. It keeps its size and the figure around it scrolls. */
-  .bx-swimlane__canvas {
+  .cf-swimlane__canvas {
     display: block;
     inline-size: 100%;
     min-inline-size: 60em;

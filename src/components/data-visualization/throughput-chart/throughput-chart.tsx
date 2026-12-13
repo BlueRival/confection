@@ -2,7 +2,7 @@
 // data table, legend, and throughput chart classes inside its shadow root.
 import { Component, Element, Prop } from '@stencil/core';
 import type { FormatOptions } from '../../../shared/chart.helpers';
-import { BxBarLineChartBase } from '../../../shared/combo-chart/bar-line-chart-base';
+import { CfBarLineChartBase } from '../../../shared/combo-chart/bar-line-chart-base';
 import type { BarLinePart, BarLineRow } from '../../../shared/combo-chart/combo-chart.types';
 import { axisText, longText, throughputRows, throughputSeries } from './throughput-chart.helpers';
 
@@ -12,7 +12,7 @@ import { axisText, longText, throughputRows, throughputSeries } from './throughp
  * first day of the week and shown as "Sep 7" on the axis and "Week of September 7, 2026" in the tooltip and table.
  * `averageWeeks` is the number of weeks in the average. The average starts at the week that has that many weeks of data.
  *
- * @fires bx-point-focus - When a week becomes the active reading, by pointer or keyboard. detail: { index, label, values }.
+ * @fires cf-point-focus - When a week becomes the active reading, by pointer or keyboard. detail: { index, label, values }.
  * @part figure - The figure that holds the legend, the plot, the summary, and the data table.
  * @part legend - The key to the weekly count and the average.
  * @part plot - The focusable plot area.
@@ -20,7 +20,7 @@ import { axisText, longText, throughputRows, throughputSeries } from './throughp
  * @part table - The data table disclosure.
  */
 @Component({
-  tag: 'bx-throughput-chart',
+  tag: 'cf-throughput-chart',
   styleUrls: [
     '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../../data-display/table/table.css', '../../data-display/legend/legend.css',
     '../chart-axis/chart-axis.css', '../chart-tooltip/chart-tooltip.css', '../chart-data-table/chart-data-table.css',
@@ -29,7 +29,7 @@ import { axisText, longText, throughputRows, throughputSeries } from './throughp
   ],
   shadow: true,
 })
-export class BxThroughputChart extends BxBarLineChartBase {
+export class CfThroughputChart extends CfBarLineChartBase {
   @Element() host!: HTMLElement;
 
   /** How many weeks the rolling average covers. */
@@ -41,7 +41,7 @@ export class BxThroughputChart extends BxBarLineChartBase {
 
   protected override kind = 'Throughput chart';
 
-  protected override get prefix(): string { return 'bx-throughput-chart'; }
+  protected override get prefix(): string { return 'cf-throughput-chart'; }
 
   // The average can have a decimal place; whole counts stay whole.
   protected override get fmt(): FormatOptions { return { format: this.format, unit: this.unit, digits: 1 }; }

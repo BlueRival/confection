@@ -24,7 +24,7 @@ const LOGIN = build({
 }, ['2026-08-03', '2026-08-04', '2026-08-05']);
 
 export const samples: readonly Sample[] = [
-  { name: 'Platform with one outage', tag: 'bx-status-strip', settings: { label: 'Application platform, status for the last 90 days', data: PLATFORM, summary: 'The platform was operational on 86 of 90 days. The only outage was September 8, 2026.' }, html: '' },
-  { name: 'Login service with gaps in the data', tag: 'bx-status-strip', settings: { label: 'Login service, status for the last 90 days', data: LOGIN, summary: 'The login service had 2 outages in 90 days, on September 23 and October 22, 2026.' }, html: '' },
-  { name: 'No incidents', tag: 'bx-status-strip', settings: { label: 'Search service, status for the last 90 days', data: build({}), summary: 'The service was operational on all 90 days.' }, html: '' },
+  { name: 'Platform with one outage', tag: 'cf-status-strip', settings: { label: 'Application platform, status for the last 90 days', data: PLATFORM, summary: 'The platform was operational on 86 of 90 days. The only outage was September 8, 2026.' }, html: '' },
+  { name: 'Login service with gaps in the data', tag: 'cf-status-strip', settings: { label: 'Login service, status for the last 90 days', data: LOGIN, summary: 'The login service had 2 outages in 90 days, on September 23 and October 22, 2026.' }, html: '' },
+  { name: 'No incidents', tag: 'cf-status-strip', settings: { label: 'Search service, status for the last 90 days', data: build({}), summary: 'The service was operational on all 90 days.' }, html: '' },
 ];

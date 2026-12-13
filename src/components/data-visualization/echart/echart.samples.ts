@@ -22,7 +22,7 @@ for (let at = Date.UTC(2026, 6, 1), n = 0; at <= Date.UTC(2026, 9, 31); at += DA
 export const samples: readonly Sample[] = [
   {
     name: 'Line chart of tickets by project',
-    tag: 'bx-echart',
+    tag: 'cf-echart',
     settings: {
       heading: 'Helpdesk tickets by project', description: 'Booking opened the most tickets in every month.', colorStart: 1,
       table: { columns: ['Month', ...PROJECTS], rows: MONTHS.map((m, i) => [m, ...TICKETS.map((r) => r[i]!)]) },
@@ -32,7 +32,7 @@ export const samples: readonly Sample[] = [
   },
   {
     name: 'Spend flow, large, color start 3',
-    tag: 'bx-echart',
+    tag: 'cf-echart',
     settings: {
       heading: 'Monthly cloud spend from 5 projects to 5 services, October 2026', description: 'Virtual machines and Data warehouse took the largest shares of the October bill.', colorStart: 3, height: 'lg',
       table: { columns: ['Project', ...SERVICES, 'Total'], rows: Object.entries(SPEND).map(([p, v]) => [p, ...v.map(dollars), dollars(v.reduce((a, b) => a + b, 0))]) },
@@ -49,7 +49,7 @@ export const samples: readonly Sample[] = [
   },
   {
     name: 'Calendar heatmap, heading hidden, small',
-    tag: 'bx-echart',
+    tag: 'cf-echart',
     settings: {
       heading: 'Daily deployments, July to October 2026', description: 'Deployments peak on Thursdays and drop on weekends.', height: 'sm', hideHeading: true,
       table: { columns: ['Date', 'Deployments'], rows: DEPLOYS.map(([d, n]) => [d, n]) },

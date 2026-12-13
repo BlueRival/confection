@@ -5,8 +5,8 @@ import { checkContract } from '../../../../spec-support/contract.ts';
 import { samples } from './freshness-timestamp.samples.ts';
 
 describe('freshness-timestamp', () => {
-  it('renders bx-freshness-timestamp with its defaults', async () => {
-    const host = await mount('<bx-freshness-timestamp></bx-freshness-timestamp>');
+  it('renders cf-freshness-timestamp with its defaults', async () => {
+    const host = await mount('<cf-freshness-timestamp></cf-freshness-timestamp>');
     expect(host.classList.contains('hydrated')).toBe(true);
   });
 });

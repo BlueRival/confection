@@ -5,8 +5,8 @@ const TERMS = { tenant: 'service area', identifier: 'county' };
 
 describe('renameTerms', () => {
   it.each([
-    ['the element of a class', '.bx-app-header__account {', '.bx-app-header__service_area {'],
-    ['the class of the user menu', 'bx-user-menu__identity-account', 'bx-user-menu__identity-service-area'],
+    ['the element of a class', '.cf-app-header__account {', '.cf-app-header__service_area {'],
+    ['the class of the user menu', 'cf-user-menu__identity-account', 'cf-user-menu__identity-service-area'],
     ['the class of the email header', 'class="account-name"', 'class="service-area-name"'],
     ['a setting with a longer name', '@Prop() accountName = \'\';', '@Prop() serviceAreaName = \'\';'],
     ['a setting where it is declared', '@Prop() account = \'\';', '@Prop() serviceArea = \'\';'],
@@ -16,8 +16,8 @@ describe('renameTerms', () => {
     ['a part', '<p part="account">', '<p part="service-area">'],
     ['a documented part', ' * @part account - The name.', ' * @part service-area - The name.'],
     ['a value of an email template', '{{account}} {{footer.account}}', '{{serviceArea}} {{footer.serviceArea}}'],
-    ['the tag of the identifier', '<bx-site-identifier>', '<bx-county-identifier>'],
-    ['a class of the identifier', '.bx-site-identifier__inner', '.bx-county-identifier__inner'],
+    ['the tag of the identifier', '<cf-site-identifier>', '<cf-county-identifier>'],
+    ['a class of the identifier', '.cf-site-identifier__inner', '.cf-county-identifier__inner'],
     ['the name of the component', 'class SiteIdentifier {', 'class CountyIdentifier {'],
     ['the label of the identifier', 'aria-label="Site identifier"', 'aria-label="County identifier"'],
   ])('renames %s', (_what, from, to) => {
@@ -33,12 +33,12 @@ describe('renameTerms', () => {
   });
 
   it('renames one word and leaves the other when only one differs', () => {
-    expect(renameTerms('this.account <bx-site-identifier>', { ...SOURCE_TERMS, identifier: 'campus' })).toBe('this.account <bx-campus-identifier>');
-    expect(renameTerms('this.account <bx-site-identifier>', { ...SOURCE_TERMS, tenant: 'customer' })).toBe('this.customer <bx-site-identifier>');
+    expect(renameTerms('this.account <cf-site-identifier>', { ...SOURCE_TERMS, identifier: 'campus' })).toBe('this.account <cf-campus-identifier>');
+    expect(renameTerms('this.account <cf-site-identifier>', { ...SOURCE_TERMS, tenant: 'customer' })).toBe('this.customer <cf-site-identifier>');
   });
 
   it('gives the text back for the words of the source', () => {
-    expect(renameTerms('this.account <bx-site-identifier>', SOURCE_TERMS)).toBe('this.account <bx-site-identifier>');
+    expect(renameTerms('this.account <cf-site-identifier>', SOURCE_TERMS)).toBe('this.account <cf-site-identifier>');
   });
 });
 

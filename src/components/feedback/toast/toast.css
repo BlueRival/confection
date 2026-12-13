@@ -1,183 +1,183 @@
 /* Implements components/toast/spec.md, spec version 0.1.0. */
-@layer bx.elements {
+@layer cf.elements {
   /* The region holds every visible toast. It is fixed to the bottom of the viewport, and it is a container so the
      list can change arrangement by range. */
-  .bx-toast-region {
+  .cf-toast-region {
     position: fixed;
     inset-inline: 0;
     inset-block-end: 0;
-    z-index: var(--bx-z-toast);
+    z-index: var(--cf-z-toast);
     container-type: inline-size;
     pointer-events: none;
   }
 
-  .bx-toast-region__list {
+  .cf-toast-region__list {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: var(--bx-space-100);
-    padding: var(--bx-space-200);
+    gap: var(--cf-space-100);
+    padding: var(--cf-space-200);
   }
 
-  .bx-toast-region__list > * {
+  .cf-toast-region__list > * {
     inline-size: 100%;
     max-inline-size: 48ch;
     pointer-events: auto;
   }
 
   /* Slotted toasts. A document does not match this selector, so it sits in its own rule. */
-  .bx-toast-region__list ::slotted(*) {
+  .cf-toast-region__list ::slotted(*) {
     inline-size: 100%;
     max-inline-size: 48ch;
     pointer-events: auto;
   }
 
-  .bx-toast {
-    --_toast-solid: var(--bx-color-status-info-solid);
-    --_toast-on-solid: var(--bx-color-status-info-on-solid);
+  .cf-toast {
+    --_toast-solid: var(--cf-color-status-info-solid);
+    --_toast-on-solid: var(--cf-color-status-info-on-solid);
     display: grid;
     grid-template-columns: auto minmax(0, 1fr) auto;
     align-items: start;
-    column-gap: var(--bx-space-150);
+    column-gap: var(--cf-space-150);
     inline-size: 100%;
     min-inline-size: 0;
-    padding: var(--bx-space-150) var(--bx-space-150) var(--bx-space-150) var(--bx-space-200);
-    border-radius: var(--bx-radius-container);
-    background: var(--bx-color-background-inverse);
-    box-shadow: var(--bx-elevation-3);
-    color: var(--bx-color-text-inverse);
-    animation: bx-toast-enter var(--bx-motion-duration-moderate) var(--bx-motion-easing-enter) both;
+    padding: var(--cf-space-150) var(--cf-space-150) var(--cf-space-150) var(--cf-space-200);
+    border-radius: var(--cf-radius-container);
+    background: var(--cf-color-background-inverse);
+    box-shadow: var(--cf-elevation-3);
+    color: var(--cf-color-text-inverse);
+    animation: cf-toast-enter var(--cf-motion-duration-moderate) var(--cf-motion-easing-enter) both;
   }
 
-  .bx-toast--success {
-    --_toast-solid: var(--bx-color-status-success-solid);
-    --_toast-on-solid: var(--bx-color-status-success-on-solid);
+  .cf-toast--success {
+    --_toast-solid: var(--cf-color-status-success-solid);
+    --_toast-on-solid: var(--cf-color-status-success-on-solid);
   }
 
-  .bx-toast--warning {
-    --_toast-solid: var(--bx-color-status-warning-solid);
-    --_toast-on-solid: var(--bx-color-status-warning-on-solid);
+  .cf-toast--warning {
+    --_toast-solid: var(--cf-color-status-warning-solid);
+    --_toast-on-solid: var(--cf-color-status-warning-on-solid);
   }
 
-  .bx-toast--error {
-    --_toast-solid: var(--bx-color-status-error-solid);
-    --_toast-on-solid: var(--bx-color-status-error-on-solid);
+  .cf-toast--error {
+    --_toast-solid: var(--cf-color-status-error-solid);
+    --_toast-on-solid: var(--cf-color-status-error-on-solid);
   }
 
-  .bx-toast--leaving {
-    animation: bx-toast-exit var(--bx-motion-duration-moderate) var(--bx-motion-easing-exit) both;
+  .cf-toast--leaving {
+    animation: cf-toast-exit var(--cf-motion-duration-moderate) var(--cf-motion-easing-exit) both;
     pointer-events: none;
   }
 
   /* The variant icon is a filled disc in the variant's solid color with the glyph in its on-solid color. The glyph
      shape names the variant, so the color is not the only cue. */
-  .bx-toast__icon {
+  .cf-toast__icon {
     flex: none;
     inline-size: 1.5em;
     block-size: 1.5em;
-    margin-block-start: var(--bx-space-050);
+    margin-block-start: var(--cf-space-050);
     fill: var(--_toast-solid);
     color: var(--_toast-on-solid);
   }
 
-  .bx-toast__body {
+  .cf-toast__body {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: var(--bx-space-100) var(--bx-space-200);
+    gap: var(--cf-space-100) var(--cf-space-200);
     min-inline-size: 0;
-    padding-block: var(--bx-space-050);
+    padding-block: var(--cf-space-050);
   }
 
-  .bx-toast__message {
+  .cf-toast__message {
     flex: 1 1 20ch;
     min-inline-size: 0;
-    font-family: var(--bx-type-body-md-font-family);
-    font-weight: var(--bx-type-body-md-font-weight);
-    font-size: var(--bx-type-body-md-font-size);
-    line-height: var(--bx-type-body-md-line-height);
+    font-family: var(--cf-type-body-md-font-family);
+    font-weight: var(--cf-type-body-md-font-weight);
+    font-size: var(--cf-type-body-md-font-size);
+    line-height: var(--cf-type-body-md-line-height);
     overflow-wrap: anywhere;
     text-wrap: pretty;
   }
 
-  .bx-toast__action,
-  .bx-toast__close {
+  .cf-toast__action,
+  .cf-toast__close {
     border: 0;
     background: transparent;
     color: inherit;
     cursor: pointer;
-    transition: background-color var(--bx-motion-duration-fast) var(--bx-motion-easing-standard);
+    transition: background-color var(--cf-motion-duration-fast) var(--cf-motion-easing-standard);
   }
 
-  .bx-toast__action {
+  .cf-toast__action {
     flex: none;
-    min-block-size: var(--bx-size-control-sm);
-    margin-block: calc((var(--bx-size-control-sm) - 1.5em) * -0.5);
-    margin-inline-start: calc(var(--bx-space-150) * -1);
-    padding: 0 var(--bx-space-150);
-    border-radius: var(--bx-radius-control);
-    font-family: var(--bx-type-label-lg-font-family);
-    font-weight: var(--bx-type-label-lg-font-weight);
-    font-size: var(--bx-type-label-lg-font-size);
-    line-height: var(--bx-type-label-lg-line-height);
+    min-block-size: var(--cf-size-control-sm);
+    margin-block: calc((var(--cf-size-control-sm) - 1.5em) * -0.5);
+    margin-inline-start: calc(var(--cf-space-150) * -1);
+    padding: 0 var(--cf-space-150);
+    border-radius: var(--cf-radius-control);
+    font-family: var(--cf-type-label-lg-font-family);
+    font-weight: var(--cf-type-label-lg-font-weight);
+    font-size: var(--cf-type-label-lg-font-size);
+    line-height: var(--cf-type-label-lg-line-height);
     text-decoration-line: underline;
   }
 
-  .bx-toast__close {
+  .cf-toast__close {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    inline-size: var(--bx-size-control-sm);
-    block-size: var(--bx-size-control-sm);
+    inline-size: var(--cf-size-control-sm);
+    block-size: var(--cf-size-control-sm);
     padding: 0;
-    border-radius: var(--bx-radius-control);
+    border-radius: var(--cf-radius-control);
   }
 
-  .bx-toast__action:hover,
-  .bx-toast__close:hover {
-    background: color-mix(in srgb, currentColor calc(var(--bx-opacity-state-hover) * 100%), transparent);
+  .cf-toast__action:hover,
+  .cf-toast__close:hover {
+    background: color-mix(in srgb, currentColor calc(var(--cf-opacity-state-hover) * 100%), transparent);
   }
 
-  .bx-toast__action:active,
-  .bx-toast__close:active {
-    background: color-mix(in srgb, currentColor calc(var(--bx-opacity-state-pressed) * 100%), transparent);
+  .cf-toast__action:active,
+  .cf-toast__close:active {
+    background: color-mix(in srgb, currentColor calc(var(--cf-opacity-state-pressed) * 100%), transparent);
   }
 
-  .bx-toast__action:focus-visible,
-  .bx-toast__close:focus-visible {
-    outline: var(--bx-focus-ring-width) solid currentColor;
+  .cf-toast__action:focus-visible,
+  .cf-toast__close:focus-visible {
+    outline: var(--cf-focus-ring-width) solid currentColor;
     outline-offset: 0;
   }
 
-  .bx-toast__close-icon {
+  .cf-toast__close-icon {
     inline-size: 1.25em;
     block-size: 1.25em;
   }
 
-  @keyframes bx-toast-enter {
+  @keyframes cf-toast-enter {
     from {
       opacity: 0;
-      transform: translateY(var(--bx-space-200));
+      transform: translateY(var(--cf-space-200));
     }
   }
 
-  @keyframes bx-toast-exit {
+  @keyframes cf-toast-exit {
     to {
       opacity: 0;
-      transform: translateY(var(--bx-space-100));
+      transform: translateY(var(--cf-space-100));
     }
   }
 
   @container (min-width: 480px) {
-    .bx-toast-region__list {
+    .cf-toast-region__list {
       align-items: flex-end;
-      padding: var(--bx-space-300);
+      padding: var(--cf-space-300);
     }
   }
 
   @media (forced-colors: active) {
-    .bx-toast {
-      border: var(--bx-border-width-thin) solid CanvasText;
+    .cf-toast {
+      border: var(--cf-border-width-thin) solid CanvasText;
     }
   }
 }

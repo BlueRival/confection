@@ -5,8 +5,8 @@ import { checkContract } from '../../../../spec-support/contract.ts';
 import { samples } from './stat-block.samples.ts';
 
 describe('stat-block', () => {
-  it('renders bx-stat-block with its defaults', async () => {
-    const host = await mount('<bx-stat-block></bx-stat-block>');
+  it('renders cf-stat-block with its defaults', async () => {
+    const host = await mount('<cf-stat-block></cf-stat-block>');
     expect(host.classList.contains('hydrated')).toBe(true);
   });
 });

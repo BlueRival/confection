@@ -25,14 +25,14 @@ import { SlotWatcher } from '../../../shared/slots';
  * @part icon - Each icon it shows.
  */
 @Component({
-  tag: 'bx-error-state',
+  tag: 'cf-error-state',
   styleUrls: [
     '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../empty-state/empty-state.css',
     'error-state.css', 'error-state.host.css',
   ],
   shadow: true,
 })
-export class BxErrorState {
+export class CfErrorState {
   @Element() host!: HTMLElement;
 
   /** The kind of error: `region` for one area of a page, or `page` for the whole page. */
@@ -68,8 +68,8 @@ export class BxErrorState {
 
   private renderReference() {
     return (
-      <p part="reference" class="bx-error-state__reference">
-        <span>Reference code</span>{' '}<span part="code" class="bx-error-state__code">{this.reference}</span>
+      <p part="reference" class="cf-error-state__reference">
+        <span>Reference code</span>{' '}<span part="code" class="cf-error-state__code">{this.reference}</span>
         {this.time ? <Fragment>{' '}<span>at {this.time}</span></Fragment> : null}
       </p>
     );
@@ -79,14 +79,14 @@ export class BxErrorState {
     const page = this.variant === 'page';
     const Heading = headingTag(this.headingLevel ?? (page ? 1 : 2), page ? 1 : 2);
     return (
-      <section part="base" class={{ 'bx-empty-state': true, 'bx-empty-state--bordered': !page, 'bx-error-state--page': page }}
+      <section part="base" class={{ 'cf-empty-state': true, 'cf-empty-state--bordered': !page, 'cf-error-state--page': page }}
         aria-labelledby={this.heading ? 'title' : undefined} role={page ? undefined : 'alert'} aria-busy={this.retrying ? 'true' : undefined}>
-        <span part="art" class="bx-empty-state__art bx-error-state__art" aria-hidden="true"><Icon name="error" class="bx-empty-state__icon" /></span>
-        {this.heading ? <Heading part="title" class="bx-empty-state__title" id="title">{this.heading}</Heading> : null}
-        {this.slots.has() ? <p part="text" class="bx-empty-state__text"><slot></slot></p> : null}
-        <div part="actions" class="bx-empty-state__actions">
-          <bx-button part="retry" loading={this.retrying} onClick={this.handleRetry}>Try again</bx-button>
-          <bx-button part="status" variant="tertiary" href={this.statusHref}>Check service status</bx-button>
+        <span part="art" class="cf-empty-state__art cf-error-state__art" aria-hidden="true"><Icon name="error" class="cf-empty-state__icon" /></span>
+        {this.heading ? <Heading part="title" class="cf-empty-state__title" id="title">{this.heading}</Heading> : null}
+        {this.slots.has() ? <p part="text" class="cf-empty-state__text"><slot></slot></p> : null}
+        <div part="actions" class="cf-empty-state__actions">
+          <cf-button part="retry" loading={this.retrying} onClick={this.handleRetry}>Try again</cf-button>
+          <cf-button part="status" variant="tertiary" href={this.statusHref}>Check service status</cf-button>
         </div>
         {this.reference ? this.renderReference() : null}
       </section>

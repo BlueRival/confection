@@ -1,44 +1,44 @@
 /* Implements components/phase-tag/spec.md, spec version 0.1.0. */
 /** A phase tag is a short label that states a service is in alpha, beta, or pilot, so users know it is not yet finished. */
-@layer bx.elements {
+@layer cf.elements {
   /* The tag names the phase in words. The color only supports the word. The default phase is beta. */
-  .bx-phase-tag {
+  .cf-phase-tag {
     display: inline-block;
     max-inline-size: 100%;
-    padding: var(--bx-space-025) var(--bx-space-100);
-    border-radius: var(--bx-radius-detail);
-    background: var(--bx-color-status-neutral-solid);
-    color: var(--bx-color-status-neutral-on-solid);
-    font-family: var(--bx-type-eyebrow-font-family);
-    font-weight: var(--bx-type-eyebrow-font-weight);
-    font-size: var(--bx-type-eyebrow-font-size);
-    line-height: var(--bx-type-eyebrow-line-height);
-    letter-spacing: var(--bx-type-eyebrow-letter-spacing);
-    text-transform: var(--bx-type-eyebrow-text-transform);
+    padding: var(--cf-space-025) var(--cf-space-100);
+    border-radius: var(--cf-radius-detail);
+    background: var(--cf-color-status-neutral-solid);
+    color: var(--cf-color-status-neutral-on-solid);
+    font-family: var(--cf-type-eyebrow-font-family);
+    font-weight: var(--cf-type-eyebrow-font-weight);
+    font-size: var(--cf-type-eyebrow-font-size);
+    line-height: var(--cf-type-eyebrow-line-height);
+    letter-spacing: var(--cf-type-eyebrow-letter-spacing);
+    text-transform: var(--cf-type-eyebrow-text-transform);
     white-space: nowrap;
     vertical-align: middle;
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
 
-  .bx-phase-tag--alpha {
-    background: var(--bx-color-background-brand);
-    color: var(--bx-color-text-on-brand);
+  .cf-phase-tag--alpha {
+    background: var(--cf-color-background-brand);
+    color: var(--cf-color-text-on-brand);
   }
 
-  .bx-phase-tag--beta {
-    background: var(--bx-color-status-neutral-solid);
-    color: var(--bx-color-status-neutral-on-solid);
+  .cf-phase-tag--beta {
+    background: var(--cf-color-status-neutral-solid);
+    color: var(--cf-color-status-neutral-on-solid);
   }
 
-  .bx-phase-tag--pilot {
-    background: var(--bx-color-background-brand);
-    color: var(--bx-color-text-on-brand);
+  .cf-phase-tag--pilot {
+    background: var(--cf-color-background-brand);
+    color: var(--cf-color-text-on-brand);
   }
 
   @media (forced-colors: active) {
-    .bx-phase-tag {
-      border: var(--bx-border-width-thin) solid CanvasText;
+    .cf-phase-tag {
+      border: var(--cf-border-width-thin) solid CanvasText;
     }
   }
 }

@@ -11,8 +11,8 @@ const ALL = ['Alabama', 'Alaska', 'Arizona', 'Arkansas', 'California', 'Colorado
 const STATES_WITH = (value: number): Array<{ state: string; value: number }> => ALL.map((state) => ({ state, value }));
 
 describe('choropleth-map', () => {
-  it('renders bx-choropleth-map with its defaults', async () => {
-    const host = await mount('<bx-choropleth-map></bx-choropleth-map>');
+  it('renders cf-choropleth-map with its defaults', async () => {
+    const host = await mount('<cf-choropleth-map></cf-choropleth-map>');
     expect(host.classList.contains('hydrated')).toBe(true);
   });
 
@@ -20,9 +20,9 @@ describe('choropleth-map', () => {
   const DATA = [{ state: 'Alaska', value: 10 }, { state: 'Wisconsin', value: 20 }, { state: 'Maine', value: 0 }, { state: 'Texas', value: null }];
 
   it('moves up and down to the nearest state of the row above or below, stays at the top and bottom rows, and tells the page each state once', async () => {
-    const host = await mountElement('bx-choropleth-map', { data: DATA });
+    const host = await mountElement('cf-choropleth-map', { data: DATA });
     const plot = inside(host, '[part="plot"]');
-    const told = heard(host, 'bx-point-focus');
+    const told = heard(host, 'cf-point-focus');
     const steps: string[] = [];
     for (const key of ['ArrowRight', 'ArrowDown', 'ArrowUp', 'ArrowUp']) {
       await press(plot, key);
@@ -36,7 +36,7 @@ describe('choropleth-map', () => {
   });
 
   it('writes the table with all 50 states in name order, and "No data" for a state with no value or no entry', async () => {
-    const host = await mountElement('bx-choropleth-map', { data: DATA, valueLabel: 'Rate' });
+    const host = await mountElement('cf-choropleth-map', { data: DATA, valueLabel: 'Rate' });
     expect(textsOf(host, 'thead th')).toEqual(['State', 'Rate']);
     const rows = textsOf(host, 'tbody tr');
     expect(rows).toHaveLength(50);
@@ -48,18 +48,18 @@ describe('choropleth-map', () => {
 
   it('keys the value classes from zero up to the highest value, and below zero when a value is negative, and adds "No data" to the key only when a state has none', async () => {
     const full = STATES_WITH(5);
-    const withAll = await mountElement('bx-choropleth-map', { data: full });
-    expect(textsOf(withAll, '.bx-legend__label')).toEqual(['0 to 1', '1 to 2', '2 to 3', '3 to 4', '4 to 5']);
-    const rates = await mountElement('bx-choropleth-map', { data: STATES_WITH(0.5) });
-    expect(textsOf(rates, '.bx-legend__label')).toEqual(['0 to 0.1', '0.1 to 0.2', '0.2 to 0.3', '0.3 to 0.4', '0.4 to 0.5']);
-    const some = await mountElement('bx-choropleth-map', { data: [{ state: 'Ohio', value: -10 }, { state: 'Utah', value: 30 }] });
-    const labels = textsOf(some, '.bx-legend__label');
+    const withAll = await mountElement('cf-choropleth-map', { data: full });
+    expect(textsOf(withAll, '.cf-legend__label')).toEqual(['0 to 1', '1 to 2', '2 to 3', '3 to 4', '4 to 5']);
+    const rates = await mountElement('cf-choropleth-map', { data: STATES_WITH(0.5) });
+    expect(textsOf(rates, '.cf-legend__label')).toEqual(['0 to 0.1', '0.1 to 0.2', '0.2 to 0.3', '0.3 to 0.4', '0.4 to 0.5']);
+    const some = await mountElement('cf-choropleth-map', { data: [{ state: 'Ohio', value: -10 }, { state: 'Utah', value: 30 }] });
+    const labels = textsOf(some, '.cf-legend__label');
     expect(labels[0]).toMatch(/^-10 to /);
     expect(labels.at(-1)).toBe('No data');
   });
 
   it('shows no key and "No data" for every state when the data is empty, and ignores an entry whose value is not a number', async () => {
-    const host = await mountElement('bx-choropleth-map', { data: [{ state: 'Ohio', value: 'high' }, { state: 'Utah' }] });
+    const host = await mountElement('cf-choropleth-map', { data: [{ state: 'Ohio', value: 'high' }, { state: 'Utah' }] });
     expect(allInside(host, '[part="legend"]')).toHaveLength(0);
     expect(textsOf(host, 'tbody tr').every((row) => row.endsWith('No data'))).toBe(true);
     await press(inside(host, '[part="plot"]'), 'End');
@@ -72,6 +72,6 @@ describe('choropleth-map', () => {
 checkContract(import.meta.dirname, samples, {
   parts: ['tooltip'],
   settings: ['size'],
-  classes: ['bx-choropleth-map__label--b1', 'bx-choropleth-map__outline', 'bx-choropleth-map__tile--b1',
+  classes: ['cf-choropleth-map__label--b1', 'cf-choropleth-map__outline', 'cf-choropleth-map__tile--b1',
   ],
 });

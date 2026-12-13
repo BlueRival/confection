@@ -1,6 +1,6 @@
 // The color arithmetic that the palette and images builders share: 6-digit sRGB hex, relative luminance, and the WCAG 2.x contrast ratio. Pure.
-// The token engines (factory/lib/engines/color.mjs) and the template (template/design-system/tools/lib/color.mjs) hold their own copies on purpose: the formula is
-// stable, and sharing it would tie those layers to the builders.
+// The token engines (builder/lib/engines/color.ts) hold their own copy on purpose: the formula is stable, and sharing it would tie that layer to the
+// builders.
 import { BuilderError } from '../pipeline/builder-error.ts';
 
 /** The red, green, and blue of a color, each 0 to 255. */

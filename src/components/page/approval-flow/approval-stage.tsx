@@ -1,16 +1,16 @@
-// One stage of a bx-approval-flow. It draws nothing itself.
+// One stage of a cf-approval-flow. It draws nothing itself.
 import { Component, Element, Prop } from '@stencil/core';
 import { redrawParent } from '../../../shared/slots';
 
 /**
- * One stage of a `bx-approval-flow`. It draws nothing itself: the flow draws it in the tracker, with the marker that
+ * One stage of a `cf-approval-flow`. It draws nothing itself: the flow draws it in the tracker, with the marker that
  * the state of the flow gives it. The flow has 4 stages in this order: Request, Review, Decision, and Notification.
  */
 @Component({
-  tag: 'bx-approval-stage',
+  tag: 'cf-approval-stage',
   shadow: false,
 })
-export class BxApprovalStage {
+export class CfApprovalStage {
   @Element() host!: HTMLElement;
 
   /** The name of the stage. */

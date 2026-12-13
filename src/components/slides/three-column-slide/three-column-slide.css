@@ -1,61 +1,61 @@
 /* Implements layouts/three-column-slide/spec.md, spec version 0.1.0. */
 /** The three-column slide presents 3 parallel items, each with a heading and a short description, under one title. */
-@layer bx.elements {
+@layer cf.elements {
   /* 1 column on narrow screens. From the wide range: 3 cards of equal width and height. */
-  .bx-three-column-slide__cards {
+  .cf-three-column-slide__cards {
     display: grid;
     flex: 1;
     grid-template-columns: minmax(0, 1fr);
     align-content: center;
-    gap: var(--bx-space-200);
+    gap: var(--cf-space-200);
   }
 
-  .bx-three-column-slide__card {
-    gap: var(--bx-space-200);
+  .cf-three-column-slide__card {
+    gap: var(--cf-space-200);
   }
 
-  .bx-three-column-slide__marker {
+  .cf-three-column-slide__marker {
     display: flex;
     align-items: center;
     justify-content: center;
     flex: none;
-    inline-size: var(--bx-space-800);
-    block-size: var(--bx-space-800);
-    border-radius: var(--bx-radius-pill);
-    background: var(--bx-color-background-brand-subtle);
-    color: var(--bx-color-text-brand);
-    font-family: var(--bx-type-kpi-md-font-family);
-    font-weight: var(--bx-type-kpi-md-font-weight);
-    font-size: var(--bx-type-headline-sm-font-size);
-    line-height: var(--bx-type-kpi-md-line-height);
+    inline-size: var(--cf-space-800);
+    block-size: var(--cf-space-800);
+    border-radius: var(--cf-radius-pill);
+    background: var(--cf-color-background-brand-subtle);
+    color: var(--cf-color-text-brand);
+    font-family: var(--cf-type-kpi-md-font-family);
+    font-weight: var(--cf-type-kpi-md-font-weight);
+    font-size: var(--cf-type-headline-sm-font-size);
+    line-height: var(--cf-type-kpi-md-line-height);
   }
 
-  .bx-three-column-slide__icon {
-    inline-size: var(--bx-space-400);
-    block-size: var(--bx-space-400);
+  .cf-three-column-slide__icon {
+    inline-size: var(--cf-space-400);
+    block-size: var(--cf-space-400);
   }
 
-  .bx-three-column-slide__heading {
+  .cf-three-column-slide__heading {
     margin: 0;
-    color: var(--bx-color-text-primary);
-    font-family: var(--bx-type-title-lg-font-family);
-    font-weight: var(--bx-font-weight-bold);
-    font-size: var(--bx-type-title-lg-font-size);
-    line-height: var(--bx-type-title-lg-line-height);
-    letter-spacing: var(--bx-type-title-lg-letter-spacing);
+    color: var(--cf-color-text-primary);
+    font-family: var(--cf-type-title-lg-font-family);
+    font-weight: var(--cf-font-weight-bold);
+    font-size: var(--cf-type-title-lg-font-size);
+    line-height: var(--cf-type-title-lg-line-height);
+    letter-spacing: var(--cf-type-title-lg-letter-spacing);
     text-wrap: balance;
   }
 
-  .bx-three-column-slide__text {
+  .cf-three-column-slide__text {
     margin: 0;
-    color: var(--bx-color-text-secondary);
+    color: var(--cf-color-text-secondary);
     text-wrap: pretty;
   }
 
   @container (min-width: 800px) {
-    .bx-three-column-slide__cards {
+    .cf-three-column-slide__cards {
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: var(--bx-space-300);
+      gap: var(--cf-space-300);
     }
   }
 }

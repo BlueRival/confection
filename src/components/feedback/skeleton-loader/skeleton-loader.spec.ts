@@ -7,8 +7,8 @@ import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { allInside, inside, textsOf } from '../../../../spec-support/user.ts';
 
 describe('skeleton-loader', () => {
-  it('renders bx-skeleton-loader with its defaults', async () => {
-    const host = await mount('<bx-skeleton-loader></bx-skeleton-loader>');
+  it('renders cf-skeleton-loader with its defaults', async () => {
+    const host = await mount('<cf-skeleton-loader></cf-skeleton-loader>');
     expect(host.classList.contains('hydrated')).toBe(true);
   });
 });
@@ -17,7 +17,7 @@ afterEach(() => vi.useRealTimers());
 
 describe('how a skeleton loader tells a screen reader', () => {
   it('stays silent at first, announces a change, and clears the message after two seconds', async () => {
-    const host = await mountElement('bx-skeleton-loader', { loading: true }, '<p>Done</p>');
+    const host = await mountElement('cf-skeleton-loader', { loading: true }, '<p>Done</p>');
     vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
     expect([textsOf(host, '[part="status"]'), inside(host, '[part="container"]').getAttribute('aria-busy')]).toEqual([[''], 'true']);
     Reflect.set(host, 'loading', false);
@@ -34,15 +34,15 @@ describe('how a skeleton loader tells a screen reader', () => {
   });
 
   it('draws the layout of each preset, and the page shapes in place of a preset', async () => {
-    const host = await mountElement('bx-skeleton-loader', { loading: true, preset: 'list' });
-    expect(allInside(host, '.bx-skeleton-loader__row')).toHaveLength(4);
+    const host = await mountElement('cf-skeleton-loader', { loading: true, preset: 'list' });
+    expect(allInside(host, '.cf-skeleton-loader__row')).toHaveLength(4);
     Reflect.set(host, 'preset', 'table-rows');
     await rendered();
-    expect(allInside(host, '.bx-skeleton-loader__row')).toHaveLength(5);
+    expect(allInside(host, '.cf-skeleton-loader__row')).toHaveLength(5);
     Reflect.set(host, 'preset', 'card');
     await rendered();
     expect(allInside(host, '[part="block"]')).toHaveLength(1);
-    const own = await mountElement('bx-skeleton-loader', { loading: true }, '<i slot="skeleton">mine</i>');
+    const own = await mountElement('cf-skeleton-loader', { loading: true }, '<i slot="skeleton">mine</i>');
     expect([allInside(own, 'slot[name="skeleton"]').length, allInside(own, '[part="heading"]').length]).toEqual([1, 0]);
   });
 });
@@ -51,5 +51,5 @@ checkContract(import.meta.dirname, samples, {
   parts: ['block', 'circle', 'content'],
   slots: [''],
   settings: ['label', 'loadedLabel'],
-  classes: ['bx-skeleton-loader__layout--rows'],
+  classes: ['cf-skeleton-loader__layout--rows'],
 });

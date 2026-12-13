@@ -7,8 +7,8 @@ import { samples } from './body-text.samples.ts';
 const sheet = fs.readFileSync(path.join(import.meta.dirname, 'body-text.css'), 'utf8');
 
 describe('body-text', () => {
-  it('styles the class bx-body-text', () => {
-    expect(sheet).toMatch(/\.bx-body-text(?![a-z0-9-])/);
+  it('styles the class cf-body-text', () => {
+    expect(sheet).toMatch(/\.cf-body-text(?![a-z0-9-])/);
   });
 });
 

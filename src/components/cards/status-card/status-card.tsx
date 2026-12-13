@@ -26,14 +26,14 @@ const TONES: Readonly<Record<string, string>> = { Operational: 'success', Degrad
  * @part icon - The clock icon, or the warning icon when the status is stale.
  */
 @Component({
-  tag: 'bx-status-card',
+  tag: 'cf-status-card',
   styleUrls: [
     '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../card/card.css',
     '../../status/status-pill/status-pill.css', 'status-card.css', 'status-card.host.css',
   ],
   shadow: true,
 })
-export class BxStatusCard {
+export class CfStatusCard {
   @Element() host!: HTMLElement;
 
   /** The look of the surface. */
@@ -69,9 +69,9 @@ export class BxStatusCard {
     if (!(this.eyebrow || this.heading)) return null;
     const Heading = headingTag(this.headingLevel);
     return (
-      <header part="header" class="bx-card__header">
-        {this.eyebrow ? <p part="eyebrow" class="bx-card__eyebrow">{this.eyebrow}</p> : null}
-        {this.heading ? <Heading part="title" class="bx-card__title">{this.heading}</Heading> : null}
+      <header part="header" class="cf-card__header">
+        {this.eyebrow ? <p part="eyebrow" class="cf-card__eyebrow">{this.eyebrow}</p> : null}
+        {this.heading ? <Heading part="title" class="cf-card__title">{this.heading}</Heading> : null}
       </header>
     );
   }
@@ -79,9 +79,9 @@ export class BxStatusCard {
   private renderStatus(): VNode {
     const tone = TONES[this.state] ?? 'neutral';
     return (
-      <div part="status" class="bx-status-card__status">
-        <span part="pill" class={{ 'bx-status-pill': true, [`bx-status-pill--${tone}`]: tone !== 'neutral' }}>{this.state}</span>
-        {this.detail ? <span part="detail" class="bx-status-card__detail">{this.detail}</span> : null}
+      <div part="status" class="cf-status-card__status">
+        <span part="pill" class={{ 'cf-status-pill': true, [`cf-status-pill--${tone}`]: tone !== 'neutral' }}>{this.state}</span>
+        {this.detail ? <span part="detail" class="cf-status-card__detail">{this.detail}</span> : null}
       </div>
     );
   }
@@ -89,9 +89,9 @@ export class BxStatusCard {
   private renderFooter(): VNode | null {
     if (!this.freshness) return null;
     return (
-      <footer part="footer" class="bx-card__footer">
-        <p part="freshness" class={{ 'bx-status-card__freshness': true, 'bx-status-card__freshness--stale': this.stale }}>
-          <Icon name={this.stale ? 'warning' : 'clock'} class="bx-status-card__icon" />
+      <footer part="footer" class="cf-card__footer">
+        <p part="freshness" class={{ 'cf-status-card__freshness': true, 'cf-status-card__freshness--stale': this.stale }}>
+          <Icon name={this.stale ? 'warning' : 'clock'} class="cf-status-card__icon" />
           <span>{this.stale ? 'Stale. Last checked ' : 'Checked '}<time dateTime={this.datetime || undefined}>{this.freshness}</time></span>
         </p>
       </footer>
@@ -99,13 +99,13 @@ export class BxStatusCard {
   }
 
   render() {
-    const classes = { 'bx-card': true, 'bx-status-card': true, [`bx-card--${this.variant}`]: this.variant !== 'outlined' };
+    const classes = { 'cf-card': true, 'cf-status-card': true, [`cf-card--${this.variant}`]: this.variant !== 'outlined' };
     return (
       <article part="base" class={classes}>
-        <div class="bx-card__content">
+        <div class="cf-card__content">
           {this.renderHeader()}
           {this.renderStatus()}
-          {this.slots.has() ? <div part="body" class={{ 'bx-card__body': true, 'bx-card__body--text': this.slots.hasText() }}><slot></slot></div> : null}
+          {this.slots.has() ? <div part="body" class={{ 'cf-card__body': true, 'cf-card__body--text': this.slots.hasText() }}><slot></slot></div> : null}
           {this.renderFooter()}
         </div>
       </article>

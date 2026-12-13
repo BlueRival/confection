@@ -9,21 +9,21 @@ import { samples } from './clock-face.samples.ts';
 
 interface ClockHost extends HTMLElement { value: string }
 
-const clock = (settings: Record<string, unknown> = {}): Promise<ClockHost> => mountElement<ClockHost>('bx-clock-face', settings);
+const clock = (settings: Record<string, unknown> = {}): Promise<ClockHost> => mountElement<ClockHost>('cf-clock-face', settings);
 const number = (host: HTMLElement, name: string): HTMLElement => inside(host, `[role="option"][aria-label="${name}"]`);
 const tabStop = (host: HTMLElement): string[] => allInside(host, '[role="option"][tabindex="0"]').map((one) => one.getAttribute('aria-label') ?? '');
 const chosen = (host: HTMLElement): string[] => allInside(host, '[role="option"][aria-selected="true"]').map((one) => one.getAttribute('aria-label') ?? '');
-const shown = (host: HTMLElement): string => textsOf(host, '.bx-clock-face__unit').join(':');
+const shown = (host: HTMLElement): string => textsOf(host, '.cf-clock-face__unit').join(':');
 const dial = (host: HTMLElement): string | null => inside(host, '[role="listbox"]').getAttribute('aria-label');
 const focused = (host: HTMLElement): string | null => host.shadowRoot?.activeElement?.getAttribute('aria-label') ?? null;
 const blocked = (host: HTMLElement): string[] => allInside(host, '[role="option"][aria-disabled="true"]').map((one) => one.textContent ?? '');
-const half = (host: HTMLElement): HTMLElement => inside(host, 'bx-segmented-control');
+const half = (host: HTMLElement): HTMLElement => inside(host, 'cf-segmented-control');
 const chooseHalf = (host: HTMLElement, text: 'a.m.' | 'p.m.'): Promise<MouseEvent> => click(inside(half(host), `[role="radio"]:nth-child(${text === 'a.m.' ? 1 : 2})`));
 
 describe('clock-face', () => {
   it('takes the hour, then the minute, and gives a time only when it has both', async () => {
     const host = await clock();
-    const heardTimes = heard(host, 'bx-select');
+    const heardTimes = heard(host, 'cf-select');
     expect([shown(host), dial(host)]).toEqual(['--:--', 'Hours']);
     await click(number(host, '9 a.m.'));
     expect([host.value, shown(host), dial(host), heardTimes.length]).toEqual(['', '9:--', 'Minutes', 0]);
@@ -122,7 +122,7 @@ describe('clock-face', () => {
   it('names the group with the chosen time, and keeps the events of the a.m. and p.m. control inside', async () => {
     const host = await clock({ label: 'Start', value: '09:00' });
     const inputs = heard(host, 'input');
-    const times = heard(host, 'bx-select');
+    const times = heard(host, 'cf-select');
     await chooseHalf(host, 'p.m.');
     expect([inputs, times]).toEqual([[], [{ value: '21:00' }]]);
     expect(inside(host, '[role="group"]').getAttribute('aria-label')).toBe('Start, 9:00 p.m.');

@@ -1,7 +1,7 @@
 // Implements components/line-chart/spec.md, spec version 0.1.0. Renders the css-elements chart axis, tooltip, data
 // table, legend, and line chart classes inside its shadow root.
 import { Component, Element } from '@stencil/core';
-import { BxLineChartBase } from '../../../shared/line-chart/line-chart-base';
+import { CfLineChartBase } from '../../../shared/line-chart/line-chart-base';
 
 /**
  * A chart that shows one or more series over time as lines. `series` is [{ key, label }]. `data` is
@@ -10,7 +10,7 @@ import { BxLineChartBase } from '../../../shared/line-chart/line-chart-base';
  * `references` is [{ value, label, variant }] and draws a reference line for each; `reference` is one of them. `annotations`
  * is [{ date, series, text }] and labels the point of a series at a date. `min` and `max` fix the ends of the value axis, so several charts can share one scale.
  *
- * @fires bx-point-focus - When a date becomes the active reading, by pointer or keyboard. detail: { index, date, values }.
+ * @fires cf-point-focus - When a date becomes the active reading, by pointer or keyboard. detail: { index, date, values }.
  * @part figure - The figure that holds the legend, the plot, the summary, and the data table.
  * @part legend - The legend of 2 or more series.
  * @part plot - The focusable plot area.
@@ -20,7 +20,7 @@ import { BxLineChartBase } from '../../../shared/line-chart/line-chart-base';
  * @part table - The data table disclosure.
  */
 @Component({
-  tag: 'bx-line-chart',
+  tag: 'cf-line-chart',
   styleUrls: [
     '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../../data-display/table/table.css', '../../data-display/legend/legend.css',
     '../chart-axis/chart-axis.css', '../chart-tooltip/chart-tooltip.css', '../chart-data-table/chart-data-table.css',
@@ -29,6 +29,6 @@ import { BxLineChartBase } from '../../../shared/line-chart/line-chart-base';
   ],
   shadow: true,
 })
-export class BxLineChart extends BxLineChartBase {
+export class CfLineChart extends CfLineChartBase {
   @Element() host!: HTMLElement;
 }

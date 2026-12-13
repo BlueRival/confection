@@ -13,11 +13,11 @@ import type { IconName } from '../../../shared/icon/icon-paths';
  * @part icon - The icon.
  */
 @Component({
-  tag: 'bx-floating-action-button',
+  tag: 'cf-floating-action-button',
   styleUrls: ['../../../shared/shadow-base.css', '../button/button.css', 'floating-action-button.css', 'floating-action-button.host.css'],
   shadow: { delegatesFocus: true },
 })
-export class BxFloatingActionButton {
+export class CfFloatingActionButton {
   @Element() host!: HTMLElement;
 
   /** The name of the icon to show. */
@@ -34,19 +34,19 @@ export class BxFloatingActionButton {
   componentWillRender(): void {
     if (this.label || this.warned) return;
     this.warned = true;
-    console.warn('bx-floating-action-button needs a label: it is the accessible name of the button.', this.host);
+    console.warn('cf-floating-action-button needs a label: it is the accessible name of the button.', this.host);
   }
 
   private control() {
-    const classes = { 'bx-button': true, 'bx-button--primary': true, 'bx-floating-action-button': true, 'bx-floating-action-button--extended': this.extended };
+    const classes = { 'cf-button': true, 'cf-button--primary': true, 'cf-floating-action-button': true, 'cf-floating-action-button--extended': this.extended };
     const name = this.extended ? undefined : this.label || undefined;
-    const content = [<Icon name={this.icon} class="bx-floating-action-button__icon" />, this.extended ? <span>{this.label}</span> : null];
+    const content = [<Icon name={this.icon} class="cf-floating-action-button__icon" />, this.extended ? <span>{this.label}</span> : null];
     if (this.href) return <a part="button" class={classes} href={this.href} aria-label={name}>{content}</a>;
     return <button part="button" class={classes} type="button" aria-label={name}>{content}</button>;
   }
 
   render() {
     if (this.extended) return this.control();
-    return <bx-tooltip text={this.label} placement="top" decorative>{this.control()}</bx-tooltip>;
+    return <cf-tooltip text={this.label} placement="top" decorative>{this.control()}</cf-tooltip>;
   }
 }

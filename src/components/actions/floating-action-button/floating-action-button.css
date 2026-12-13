@@ -1,24 +1,24 @@
-/* The button uses the button classes (bx-button, bx-button--primary); this file makes it larger and raises it above the page. */
-@layer bx.elements {
-  .bx-floating-action-button {
+/* The button uses the button classes (cf-button, cf-button--primary); this file makes it larger and raises it above the page. */
+@layer cf.elements {
+  .cf-floating-action-button {
     flex: none;
     min-block-size: 3.5rem;
     min-inline-size: 3.5rem;
     padding: 0;
-    border-radius: var(--bx-radius-container);
-    box-shadow: var(--bx-elevation-3);
+    border-radius: var(--cf-radius-container);
+    box-shadow: var(--cf-elevation-3);
   }
 
-  .bx-floating-action-button:hover {
-    box-shadow: var(--bx-elevation-4);
+  .cf-floating-action-button:hover {
+    box-shadow: var(--cf-elevation-4);
   }
 
-  .bx-floating-action-button--extended {
-    padding-block: var(--bx-space-100);
-    padding-inline: var(--bx-space-200) var(--bx-space-250);
+  .cf-floating-action-button--extended {
+    padding-block: var(--cf-space-100);
+    padding-inline: var(--cf-space-200) var(--cf-space-250);
   }
 
-  .bx-floating-action-button__icon {
+  .cf-floating-action-button__icon {
     flex: none;
     inline-size: 1.5rem;
     block-size: 1.5rem;

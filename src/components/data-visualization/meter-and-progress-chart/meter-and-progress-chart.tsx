@@ -3,7 +3,7 @@
 import { Component, Element, Fragment, Prop, h, Event } from '@stencil/core';
 import type { EventEmitter } from '@stencil/core';
 import type { VNode } from '@stencil/core';
-import { BxChart } from '../../../shared/chart';
+import { CfChart } from '../../../shared/chart';
 import { niceTicks, wrapLabel, formatValue, barPath, GLYPH } from '../../../shared/chart.helpers';
 import type { ChartReading } from '../../../shared/chart.helpers';
 import { nth } from '../../../shared/chart-parts/chart-parts.labels';
@@ -15,14 +15,14 @@ import type { MeterPlot, MeterPoint } from './meter-and-progress-chart.types';
  * the target. `data` is [{ label, value, target, color? }]. The track runs from 0 to `max`, which defaults to the larger
  * of the highest value and the highest target, rounded up to a clean number (100 when the format is percent).
  *
- * @fires bx-point-focus - When a row becomes the active reading, by pointer or keyboard. detail: { index, label, value, target }.
+ * @fires cf-point-focus - When a row becomes the active reading, by pointer or keyboard. detail: { index, label, value, target }.
  * @part figure - The figure that holds the rows, the summary, and the data table.
  * @part plot - The focusable plot area.
  * @part tooltip - The tooltip.
  * @part table - The data table disclosure.
  */
 @Component({
-  tag: 'bx-meter-and-progress-chart',
+  tag: 'cf-meter-and-progress-chart',
   styleUrls: [
     '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../../data-display/table/table.css',
     '../chart-axis/chart-axis.css', '../chart-tooltip/chart-tooltip.css', '../chart-data-table/chart-data-table.css',
@@ -31,7 +31,7 @@ import type { MeterPlot, MeterPoint } from './meter-and-progress-chart.types';
   ],
   shadow: true,
 })
-export class BxMeterAndProgressChart extends BxChart {
+export class CfMeterAndProgressChart extends CfChart {
   @Element() host!: HTMLElement;
 
   /** The highest value, the end of the track. 0 lets the chart choose. */
@@ -43,7 +43,7 @@ export class BxMeterAndProgressChart extends BxChart {
   /** The name of the value column in the table of the data. */
   @Prop() valueLabel = 'Value';
   /** When a row becomes the active reading, by pointer or keyboard. detail: { index, label, value, target }. */
-  @Event({ eventName: 'bx-point-focus', bubbles: true, composed: true, cancelable: false }) bxPointFocus!: EventEmitter<{ index: number; label: string; value: number; target: number }>;
+  @Event({ eventName: 'cf-point-focus', bubbles: true, composed: true, cancelable: false }) cfPointFocus!: EventEmitter<{ index: number; label: string; value: number; target: number }>;
 
   protected override kind = 'Progress chart';
 
@@ -85,7 +85,7 @@ export class BxMeterAndProgressChart extends BxChart {
   // The tooltip opens under the row, because the rows are too close to the top of the plot to hold it above. The base class placement is not used.
   override componentDidRender(): void {
     const root = this.host.shadowRoot;
-    const tip = root?.querySelector<HTMLElement>('.bx-chart-tooltip');
+    const tip = root?.querySelector<HTMLElement>('.cf-chart-tooltip');
     if (tip && this.anchor) {
       const plot = root?.querySelector('[part="plot"]');
       const room = (plot?.clientWidth ?? this.width) - tip.offsetWidth;
@@ -94,7 +94,7 @@ export class BxMeterAndProgressChart extends BxChart {
     }
     if (this.activeChanged() && this.active >= 0) {
       const { label, value, target } = this.points[this.active] ?? { label: '', value: 0, target: 0 };
-      this.bxPointFocus.emit({ index: this.active, label, value, target });
+      this.cfPointFocus.emit({ index: this.active, label, value, target });
     }
   }
 
@@ -130,17 +130,17 @@ export class BxMeterAndProgressChart extends BxChart {
     if (active) this.anchor = { x: x(p.value), y: by + mark + TICK_OVERHANG + 6 };
     return (
       <Fragment>
-        <rect class={`bx-chart-axis__hit ${active ? 'bx-chart-axis__hit--active' : ''}`} x="0" y={TOP + i * rowH} width={m.w} height={rowH}
+        <rect class={`cf-chart-axis__hit ${active ? 'cf-chart-axis__hit--active' : ''}`} x="0" y={TOP + i * rowH} width={m.w} height={rowH}
           rx="4" onPointerEnter={() => { this.active = i; }}></rect>
-        <text class={`bx-chart-axis__category ${active ? 'bx-chart-axis__category--active' : ''}`} x={left - 10} y={cy} text-anchor="end" pointer-events="none">
+        <text class={`cf-chart-axis__category ${active ? 'cf-chart-axis__category--active' : ''}`} x={left - 10} y={cy} text-anchor="end" pointer-events="none">
           {rowLines.map((line, n) => <tspan x={left - 10} dy={n ? '1.2em' : rowLines.length > 1 ? '-0.28em' : '0.32em'}>{line}</tspan>)}
         </text>
-        <path class={`bx-meter-and-progress-chart__track bx-meter-and-progress-chart__track--s${slot}`} d={barPath(left, by, right - left, mark, { horizontal: true })} pointer-events="none"></path>
-        <path class={`bx-meter-and-progress-chart__fill bx-meter-and-progress-chart__fill--s${slot} ${active ? 'bx-meter-and-progress-chart__fill--active' : ''}`}
+        <path class={`cf-meter-and-progress-chart__track cf-meter-and-progress-chart__track--s${slot}`} d={barPath(left, by, right - left, mark, { horizontal: true })} pointer-events="none"></path>
+        <path class={`cf-meter-and-progress-chart__fill cf-meter-and-progress-chart__fill--s${slot} ${active ? 'cf-meter-and-progress-chart__fill--active' : ''}`}
           d={barPath(left, by, x(p.value) - left, mark, { horizontal: true })} pointer-events="none"></path>
         {p.target ? this.renderTarget(m, p, by) : null}
-        <text class="bx-chart-axis__value" x={right + 12} y={cy - 2} text-anchor="start" pointer-events="none">{m.text(p.value)}</text>
-        {p.target ? <text class="bx-meter-and-progress-chart__target-label" x={right + 12} y={cy + 14} pointer-events="none">{`Target ${m.text(p.target)}`}</text> : null}
+        <text class="cf-chart-axis__value" x={right + 12} y={cy - 2} text-anchor="start" pointer-events="none">{m.text(p.value)}</text>
+        {p.target ? <text class="cf-meter-and-progress-chart__target-label" x={right + 12} y={cy + 14} pointer-events="none">{`Target ${m.text(p.target)}`}</text> : null}
       </Fragment>
     );
   }
@@ -149,8 +149,8 @@ export class BxMeterAndProgressChart extends BxChart {
     const tx = Math.round(m.x(p.target));
     return (
       <Fragment>
-        <line class="bx-meter-and-progress-chart__target-ring" x1={tx} x2={tx} y1={by - TICK_OVERHANG} y2={by + m.mark + TICK_OVERHANG} pointer-events="none"></line>
-        <line class="bx-meter-and-progress-chart__target" x1={tx} x2={tx} y1={by - TICK_OVERHANG} y2={by + m.mark + TICK_OVERHANG} pointer-events="none"></line>
+        <line class="cf-meter-and-progress-chart__target-ring" x1={tx} x2={tx} y1={by - TICK_OVERHANG} y2={by + m.mark + TICK_OVERHANG} pointer-events="none"></line>
+        <line class="cf-meter-and-progress-chart__target" x1={tx} x2={tx} y1={by - TICK_OVERHANG} y2={by + m.mark + TICK_OVERHANG} pointer-events="none"></line>
       </Fragment>
     );
   }

@@ -1,265 +1,265 @@
 /* Implements components/combobox/spec.md, spec version 0.1.0. The field is a text input; the popup holds the list and
    sits on the field with position: absolute. */
-@layer bx.elements {
-  .bx-combobox {
+@layer cf.elements {
+  .cf-combobox {
     position: relative;
     display: block;
     min-inline-size: 0;
   }
 
-  .bx-combobox__control {
+  .cf-combobox__control {
     position: relative;
     display: flex;
     inline-size: 100%;
   }
 
-  .bx-combobox__input {
-    padding-inline-end: calc(var(--bx-size-control-md) + var(--bx-space-050));
+  .cf-combobox__input {
+    padding-inline-end: calc(var(--cf-size-control-md) + var(--cf-space-050));
     text-overflow: ellipsis;
   }
 
   /* The room of two buttons is kept while there is nothing to clear, so the text never moves. */
-  .bx-combobox__input--clearable {
-    padding-inline-end: calc(var(--bx-size-control-md) * 2);
+  .cf-combobox__input--clearable {
+    padding-inline-end: calc(var(--cf-size-control-md) * 2);
   }
 
-  .bx-combobox__toggle {
+  .cf-combobox__toggle {
     position: absolute;
-    inset-block: var(--bx-space-025);
-    inset-inline-end: var(--bx-space-025);
+    inset-block: var(--cf-space-025);
+    inset-inline-end: var(--cf-space-025);
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    inline-size: calc(var(--bx-size-control-md) - var(--bx-space-050));
+    inline-size: calc(var(--cf-size-control-md) - var(--cf-space-050));
     margin: 0;
     padding: 0;
     border: 0;
-    border-radius: var(--bx-radius-control);
+    border-radius: var(--cf-radius-control);
     background: transparent;
-    color: var(--bx-color-text-secondary);
+    color: var(--cf-color-text-secondary);
     cursor: pointer;
-    transition: background-color var(--bx-motion-duration-fast) var(--bx-motion-easing-standard);
+    transition: background-color var(--cf-motion-duration-fast) var(--cf-motion-easing-standard);
   }
 
-  .bx-combobox__toggle:hover {
-    background: color-mix(in srgb, currentColor calc(var(--bx-opacity-state-hover) * 100%), transparent);
-    color: var(--bx-color-text-primary);
+  .cf-combobox__toggle:hover {
+    background: color-mix(in srgb, currentColor calc(var(--cf-opacity-state-hover) * 100%), transparent);
+    color: var(--cf-color-text-primary);
   }
 
-  .bx-combobox__toggle:active {
-    background: color-mix(in srgb, currentColor calc(var(--bx-opacity-state-pressed) * 100%), transparent);
+  .cf-combobox__toggle:active {
+    background: color-mix(in srgb, currentColor calc(var(--cf-opacity-state-pressed) * 100%), transparent);
   }
 
-  .bx-combobox__toggle[disabled] {
+  .cf-combobox__toggle[disabled] {
     background: transparent;
-    color: var(--bx-color-text-disabled);
+    color: var(--cf-color-text-disabled);
     cursor: not-allowed;
   }
 
-  .bx-combobox__clear {
-    inset-inline-end: var(--bx-size-control-md);
+  .cf-combobox__clear {
+    inset-inline-end: var(--cf-size-control-md);
   }
 
-  .bx-combobox__clear-icon {
+  .cf-combobox__clear-icon {
     inline-size: 1.25em;
     block-size: 1.25em;
   }
 
-  .bx-combobox__toggle-icon {
+  .cf-combobox__toggle-icon {
     inline-size: 1.25em;
     block-size: 1.25em;
-    transition: transform var(--bx-motion-duration-fast) var(--bx-motion-easing-standard);
+    transition: transform var(--cf-motion-duration-fast) var(--cf-motion-easing-standard);
   }
 
-  .bx-combobox--open .bx-combobox__toggle-icon {
+  .cf-combobox--open .cf-combobox__toggle-icon {
     transform: rotate(0.5turn);
   }
 
   /* A closed popup is display none, so it is out of the layout, the Tab order, and the accessibility tree. Display
      changes at the end of the exit motion. */
-  .bx-combobox__popup {
+  .cf-combobox__popup {
     position: absolute;
-    z-index: var(--bx-z-dropdown);
-    inset-block-start: calc(100% + var(--bx-space-050));
+    z-index: var(--cf-z-dropdown);
+    inset-block-start: calc(100% + var(--cf-space-050));
     inset-inline: 0;
     max-block-size: 22em;
     overflow: hidden;
     flex-direction: column;
-    border: var(--bx-border-width-thin) solid var(--bx-color-border-default);
-    border-radius: var(--bx-radius-container);
-    background: var(--bx-color-background-surface-raised);
-    box-shadow: var(--bx-elevation-3);
-    transform: translateY(calc(var(--bx-space-050) * -1));
+    border: var(--cf-border-width-thin) solid var(--cf-color-border-default);
+    border-radius: var(--cf-radius-container);
+    background: var(--cf-color-background-surface-raised);
+    box-shadow: var(--cf-elevation-3);
+    transform: translateY(calc(var(--cf-space-050) * -1));
     transform-origin: top;
     opacity: 0;
     display: none;
     transition:
-      opacity var(--bx-motion-duration-fast) var(--bx-motion-easing-exit),
-      transform var(--bx-motion-duration-fast) var(--bx-motion-easing-exit),
-      display var(--bx-motion-duration-fast) allow-discrete;
+      opacity var(--cf-motion-duration-fast) var(--cf-motion-easing-exit),
+      transform var(--cf-motion-duration-fast) var(--cf-motion-easing-exit),
+      display var(--cf-motion-duration-fast) allow-discrete;
   }
 
   /* No room below the field: the popup opens above it. */
-  .bx-combobox--above .bx-combobox__popup {
+  .cf-combobox--above .cf-combobox__popup {
     inset-block-start: auto;
-    inset-block-end: calc(100% + var(--bx-space-050));
-    transform: translateY(var(--bx-space-050));
+    inset-block-end: calc(100% + var(--cf-space-050));
+    transform: translateY(var(--cf-space-050));
     transform-origin: bottom;
   }
 
-  .bx-combobox--open .bx-combobox__popup {
+  .cf-combobox--open .cf-combobox__popup {
     transform: none;
     opacity: 1;
     display: flex;
     transition:
-      opacity var(--bx-motion-duration-fast) var(--bx-motion-easing-enter),
-      transform var(--bx-motion-duration-fast) var(--bx-motion-easing-enter),
-      display var(--bx-motion-duration-fast) allow-discrete;
+      opacity var(--cf-motion-duration-fast) var(--cf-motion-easing-enter),
+      transform var(--cf-motion-duration-fast) var(--cf-motion-easing-enter),
+      display var(--cf-motion-duration-fast) allow-discrete;
   }
 
   @starting-style {
-    .bx-combobox--open .bx-combobox__popup {
-      transform: translateY(calc(var(--bx-space-050) * -1));
+    .cf-combobox--open .cf-combobox__popup {
+      transform: translateY(calc(var(--cf-space-050) * -1));
       opacity: 0;
     }
 
-    .bx-combobox--above.bx-combobox--open .bx-combobox__popup {
-      transform: translateY(var(--bx-space-050));
+    .cf-combobox--above.cf-combobox--open .cf-combobox__popup {
+      transform: translateY(var(--cf-space-050));
     }
   }
 
   /* The list is what scrolls, not the popup around it: the list is the part that the field names as its popup, and the keys move through it. */
-  .bx-combobox__listbox {
+  .cf-combobox__listbox {
     min-block-size: 0;
     overflow-y: auto;
-    padding-block: var(--bx-space-050);
+    padding-block: var(--cf-space-050);
   }
 
-  .bx-combobox__group {
-    padding: var(--bx-space-100) var(--bx-space-150) var(--bx-space-050);
-    color: var(--bx-color-text-secondary);
-    font-family: var(--bx-type-label-md-font-family);
-    font-weight: var(--bx-type-label-md-font-weight);
-    font-size: var(--bx-type-label-md-font-size);
-    line-height: var(--bx-type-label-md-line-height);
-    letter-spacing: var(--bx-type-label-md-letter-spacing);
+  .cf-combobox__group {
+    padding: var(--cf-space-100) var(--cf-space-150) var(--cf-space-050);
+    color: var(--cf-color-text-secondary);
+    font-family: var(--cf-type-label-md-font-family);
+    font-weight: var(--cf-type-label-md-font-weight);
+    font-size: var(--cf-type-label-md-font-size);
+    line-height: var(--cf-type-label-md-line-height);
+    letter-spacing: var(--cf-type-label-md-letter-spacing);
   }
 
-  .bx-combobox__option {
+  .cf-combobox__option {
     display: flex;
     align-items: center;
-    gap: var(--bx-space-150);
-    min-block-size: var(--bx-size-control-md);
-    padding: var(--bx-space-050) var(--bx-space-150);
-    color: var(--bx-color-text-primary);
-    font-family: var(--bx-type-body-md-font-family);
-    font-weight: var(--bx-type-body-md-font-weight);
-    font-size: var(--bx-type-body-md-font-size);
-    line-height: var(--bx-type-body-md-line-height);
+    gap: var(--cf-space-150);
+    min-block-size: var(--cf-size-control-md);
+    padding: var(--cf-space-050) var(--cf-space-150);
+    color: var(--cf-color-text-primary);
+    font-family: var(--cf-type-body-md-font-family);
+    font-weight: var(--cf-type-body-md-font-weight);
+    font-size: var(--cf-type-body-md-font-size);
+    line-height: var(--cf-type-body-md-line-height);
     cursor: pointer;
   }
 
-  .bx-combobox__option-text {
+  .cf-combobox__option-text {
     display: flex;
     flex-direction: column;
     flex: 1;
     min-inline-size: 0;
   }
 
-  .bx-combobox__option-label {
+  .cf-combobox__option-label {
     overflow-wrap: anywhere;
   }
 
-  .bx-combobox__option-hint {
-    color: var(--bx-color-text-secondary);
-    font-size: var(--bx-type-body-sm-font-size);
-    line-height: var(--bx-type-body-sm-line-height);
+  .cf-combobox__option-hint {
+    color: var(--cf-color-text-secondary);
+    font-size: var(--cf-type-body-sm-font-size);
+    line-height: var(--cf-type-body-sm-line-height);
   }
 
   /* The option the keyboard or pointer is on takes a state layer and the focus ring. */
-  .bx-combobox__option--active {
-    background: color-mix(in srgb, currentColor calc(var(--bx-opacity-state-focus) * 100%), transparent);
-    outline: var(--bx-focus-ring-width) solid var(--bx-focus-ring-color);
-    outline-offset: calc(var(--bx-focus-ring-width) * -1);
+  .cf-combobox__option--active {
+    background: color-mix(in srgb, currentColor calc(var(--cf-opacity-state-focus) * 100%), transparent);
+    outline: var(--cf-focus-ring-width) solid var(--cf-focus-ring-color);
+    outline-offset: calc(var(--cf-focus-ring-width) * -1);
   }
 
-  .bx-combobox__option--selected {
-    background: var(--bx-color-state-selected);
-    font-weight: var(--bx-font-weight-semibold);
+  .cf-combobox__option--selected {
+    background: var(--cf-color-state-selected);
+    font-weight: var(--cf-font-weight-semibold);
   }
 
-  .bx-combobox__option--selected.bx-combobox__option--active {
-    background: color-mix(in srgb, var(--bx-color-state-selected), currentColor calc(var(--bx-opacity-state-focus) * 100%));
+  .cf-combobox__option--selected.cf-combobox__option--active {
+    background: color-mix(in srgb, var(--cf-color-state-selected), currentColor calc(var(--cf-opacity-state-focus) * 100%));
   }
 
-  .bx-combobox__option[aria-disabled="true"] {
+  .cf-combobox__option[aria-disabled="true"] {
     background: transparent;
-    color: var(--bx-color-text-disabled);
+    color: var(--cf-color-text-disabled);
     cursor: not-allowed;
   }
 
   /* The check that marks the chosen option of a single choice. */
-  .bx-combobox__check {
+  .cf-combobox__check {
     flex: none;
     inline-size: 1.25em;
     block-size: 1.25em;
-    color: var(--bx-color-text-brand);
+    color: var(--cf-color-text-brand);
   }
 
-  .bx-combobox__mark-icon {
+  .cf-combobox__mark-icon {
     inline-size: 100%;
     block-size: 100%;
   }
 
   /* The typed text itself as a choice: a line keeps it apart from the options above it. */
-  .bx-combobox__option--custom:not(:first-child) {
-    margin-block-start: var(--bx-space-050);
-    border-block-start: var(--bx-border-width-thin) solid var(--bx-color-border-default);
+  .cf-combobox__option--custom:not(:first-child) {
+    margin-block-start: var(--cf-space-050);
+    border-block-start: var(--cf-border-width-thin) solid var(--cf-color-border-default);
   }
 
   /* The box that marks each option of a multiple choice. */
-  .bx-combobox__checkbox {
+  .cf-combobox__checkbox {
     flex: none;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     inline-size: 1.25em;
     block-size: 1.25em;
-    border: var(--bx-border-width-thin) solid var(--bx-color-control-border);
-    border-radius: var(--bx-radius-detail);
-    background: var(--bx-color-control-background);
-    color: var(--bx-color-control-on-selected);
+    border: var(--cf-border-width-thin) solid var(--cf-color-control-border);
+    border-radius: var(--cf-radius-detail);
+    background: var(--cf-color-control-background);
+    color: var(--cf-color-control-on-selected);
   }
 
-  .bx-combobox__option--selected .bx-combobox__checkbox {
-    border-color: var(--bx-color-control-selected);
-    background: var(--bx-color-control-selected);
+  .cf-combobox__option--selected .cf-combobox__checkbox {
+    border-color: var(--cf-color-control-selected);
+    background: var(--cf-color-control-selected);
   }
 
-  .bx-combobox__option--multiple.bx-combobox__option--selected {
+  .cf-combobox__option--multiple.cf-combobox__option--selected {
     background: transparent;
-    font-weight: var(--bx-type-body-md-font-weight);
+    font-weight: var(--cf-type-body-md-font-weight);
   }
 
-  .bx-combobox__message {
-    padding: var(--bx-space-150);
-    color: var(--bx-color-text-secondary);
-    font-family: var(--bx-type-body-md-font-family);
-    font-size: var(--bx-type-body-md-font-size);
-    line-height: var(--bx-type-body-md-line-height);
+  .cf-combobox__message {
+    padding: var(--cf-space-150);
+    color: var(--cf-color-text-secondary);
+    font-family: var(--cf-type-body-md-font-family);
+    font-size: var(--cf-type-body-md-font-size);
+    line-height: var(--cf-type-body-md-line-height);
   }
 
   @media (forced-colors: active) {
-    .bx-combobox__popup {
+    .cf-combobox__popup {
       border-color: CanvasText;
     }
 
-    .bx-combobox__option--active {
+    .cf-combobox__option--active {
       outline-color: Highlight;
     }
 
-    .bx-combobox__option--selected {
-      border-inline-start: var(--bx-border-width-heavy) solid Highlight;
+    .cf-combobox__option--selected {
+      border-inline-start: var(--cf-border-width-heavy) solid Highlight;
     }
   }
 }

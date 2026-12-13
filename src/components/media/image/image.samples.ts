@@ -26,7 +26,7 @@ const LAKE = svg(
 );
 
 export const samples: readonly Sample[] = [
-  { name: 'Default ratio with a caption', tag: 'bx-image', settings: { caption: 'Mountain landscape.' }, html: PEAKS },
-  { name: 'Ratio 4:3, framed', tag: 'bx-image', settings: { ratio: '4x3', framed: true, caption: 'Alpine lake.' }, html: LAKE },
-  { name: 'Wide, square corners', tag: 'bx-image', settings: { ratio: '21x9', corners: 'square' }, html: PLAINS },
+  { name: 'Default ratio with a caption', tag: 'cf-image', settings: { caption: 'Mountain landscape.' }, html: PEAKS },
+  { name: 'Ratio 4:3, framed', tag: 'cf-image', settings: { ratio: '4x3', framed: true, caption: 'Alpine lake.' }, html: LAKE },
+  { name: 'Wide, square corners', tag: 'cf-image', settings: { ratio: '21x9', corners: 'square' }, html: PLAINS },
 ];

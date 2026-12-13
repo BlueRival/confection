@@ -28,8 +28,8 @@ const DEFAULTS = {
  * `In progress`, or `Completed`. `needs` lists the ids of the tasks that must be completed first, and `needsText` is the
  * hint to show while they are not. The section headings and the submit heading are headings at `heading-level`.
  *
- * @fires bx-task-open - The user selected a task link. detail: { id }. The page shows the task.
- * @fires bx-task-submit - The user selected the submit button, which is enabled when every task is complete.
+ * @fires cf-task-open - The user selected a task link. detail: { id }. The page shows the task.
+ * @fires cf-task-submit - The user selected the submit button, which is enabled when every task is complete.
  * @part base - The task list.
  * @part progress - The sentence with the counts. It is a polite live region.
  * @part section - A group of tasks.
@@ -47,14 +47,14 @@ const DEFAULTS = {
  * @part submit-button - The submit button.
  */
 @Component({
-  tag: 'bx-task-list',
+  tag: 'cf-task-list',
   styleUrls: [
     '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'task-list.css', '../../status/status-pill/status-pill.css',
     '../../text-styles/section-heading/section-heading.css', 'task-list.host.css',
   ],
   shadow: true,
 })
-export class BxTaskList {
+export class CfTaskList {
   @Element() host!: HTMLElement;
 
   /** The level of the headings, from 1 to 6, that fits the outline of the page. */
@@ -67,13 +67,13 @@ export class BxTaskList {
   @Prop({ mutable: true }) sections: TaskSection[] = [];
 
   /** The user selected a task link. detail: { id }. The page shows the task. */
-  @Event({ eventName: 'bx-task-open', bubbles: true, composed: true, cancelable: false }) bxTaskOpen!: EventEmitter<{ id: string }>;
+  @Event({ eventName: 'cf-task-open', bubbles: true, composed: true, cancelable: false }) cfTaskOpen!: EventEmitter<{ id: string }>;
 
   /** The user selected the submit button, which is enabled when every task is complete. */
-  @Event({ eventName: 'bx-task-submit', bubbles: true, composed: true, cancelable: false }) bxTaskSubmit!: EventEmitter<void>;
+  @Event({ eventName: 'cf-task-submit', bubbles: true, composed: true, cancelable: false }) cfTaskSubmit!: EventEmitter<void>;
 
   componentWillRender(): void {
-    applyDefaults<BxTaskList>(this, DEFAULTS);
+    applyDefaults<CfTaskList>(this, DEFAULTS);
   }
 
   private allTasks(): readonly TaskItem[] {
@@ -95,28 +95,28 @@ export class BxTaskList {
 
   private open(event: Event, id: string): void {
     event.preventDefault();
-    this.bxTaskOpen.emit({ id });
+    this.cfTaskOpen.emit({ id });
   }
 
   private readonly handleSubmit = (): void => {
-    this.bxTaskSubmit.emit();
+    this.cfTaskSubmit.emit();
   };
 
   private renderRow(task: TaskItem): VNode {
     const status = this.statusOf(task);
     const blocked = status === 'Cannot start yet';
-    const pill = { 'bx-status-pill': true, [`bx-status-pill--${TONE[status]}`]: TONE[status] !== 'neutral' };
+    const pill = { 'cf-status-pill': true, [`cf-status-pill--${TONE[status]}`]: TONE[status] !== 'neutral' };
     return (
-      <li part="task" class="bx-task-list__task">
-        <div class="bx-task-list__body">
-          <span part="name" class={{ 'bx-task-list__name': true, 'bx-task-list__name--blocked': blocked }}>
-            {blocked ? task.name : <a part="link" class="bx-task-list__link" href={`#${task.id}`} data-task={task.id} onClick={(event: Event) => this.open(event, task.id)}>{task.name}</a>}
+      <li part="task" class="cf-task-list__task">
+        <div class="cf-task-list__body">
+          <span part="name" class={{ 'cf-task-list__name': true, 'cf-task-list__name--blocked': blocked }}>
+            {blocked ? task.name : <a part="link" class="cf-task-list__link" href={`#${task.id}`} data-task={task.id} onClick={(event: Event) => this.open(event, task.id)}>{task.name}</a>}
           </span>
-          <p part="hint" class="bx-task-list__hint">{blocked ? task.needsText : task.hint}</p>
+          <p part="hint" class="cf-task-list__hint">{blocked ? task.needsText : task.hint}</p>
         </div>
         {blocked
-          ? <span part="status" class="bx-task-list__status">{status}</span>
-          : <span part="status" class="bx-task-list__status"><span class={pill}>{status}</span></span>}
+          ? <span part="status" class="cf-task-list__status">{status}</span>
+          : <span part="status" class="cf-task-list__status"><span class={pill}>{status}</span></span>}
       </li>
     );
   }
@@ -124,11 +124,11 @@ export class BxTaskList {
   private renderSection(section: TaskSection, index: number): VNode {
     const Heading = headingTag(this.headingLevel, 2);
     return (
-      <section part="section" class="bx-task-list__section" aria-labelledby={`section-${index}`}>
-        <Heading part="heading" class="bx-task-list__heading" id={`section-${index}`}>
-          <span part="number" class="bx-task-list__number" aria-hidden="true">{index + 1}</span>{section.heading}
+      <section part="section" class="cf-task-list__section" aria-labelledby={`section-${index}`}>
+        <Heading part="heading" class="cf-task-list__heading" id={`section-${index}`}>
+          <span part="number" class="cf-task-list__number" aria-hidden="true">{index + 1}</span>{section.heading}
         </Heading>
-        <ul part="items" class="bx-task-list__items">
+        <ul part="items" class="cf-task-list__items">
           {(section.tasks ?? []).map((task) => this.renderRow(task))}
         </ul>
       </section>
@@ -138,10 +138,10 @@ export class BxTaskList {
   private renderSubmit(total: number, remaining: number): VNode {
     const Heading = headingTag(this.headingLevel, 2);
     return (
-      <section part="submit" class="bx-task-list__submit" aria-labelledby={this.submitHeading ? 'submit' : undefined}>
-        {this.submitHeading ? <Heading part="submit-heading" class="bx-section-heading" id="submit">{this.submitHeading}</Heading> : null}
-        <p part="submit-text" class="bx-task-list__submit-text">{submitText(total, remaining)}</p>
-        <bx-button part="submit-button" disabled={remaining > 0} onClick={this.handleSubmit}>{this.submitLabel}</bx-button>
+      <section part="submit" class="cf-task-list__submit" aria-labelledby={this.submitHeading ? 'submit' : undefined}>
+        {this.submitHeading ? <Heading part="submit-heading" class="cf-section-heading" id="submit">{this.submitHeading}</Heading> : null}
+        <p part="submit-text" class="cf-task-list__submit-text">{submitText(total, remaining)}</p>
+        <cf-button part="submit-button" disabled={remaining > 0} onClick={this.handleSubmit}>{this.submitLabel}</cf-button>
       </section>
     );
   }
@@ -150,8 +150,8 @@ export class BxTaskList {
     const tasks = this.allTasks();
     const done = tasks.filter((task) => task.status === 'Completed').length;
     return (
-      <div part="base" class="bx-task-list">
-        <p part="progress" class="bx-task-list__progress" role="status">You have completed {done} of {tasks.length} {tasks.length === 1 ? 'task' : 'tasks'}.</p>
+      <div part="base" class="cf-task-list">
+        <p part="progress" class="cf-task-list__progress" role="status">You have completed {done} of {tasks.length} {tasks.length === 1 ? 'task' : 'tasks'}.</p>
         {this.sections.map((section, index) => this.renderSection(section, index))}
         {this.submitLabel ? this.renderSubmit(tasks.length, tasks.length - done) : null}
       </div>

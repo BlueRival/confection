@@ -8,17 +8,17 @@ import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { point, textsOf } from '../../../../spec-support/user.ts';
 import { samples } from './pyramid-chart.samples.ts';
 
-const TAG = 'bx-pyramid-chart';
+const TAG = 'cf-pyramid-chart';
 const levels = (...values: unknown[]): object[] => values.map((value, i) => ({ label: `Level ${i + 1}`, value }));
 
 interface Level { readonly top: number; readonly bottom: number; readonly narrow: number; readonly wide: number; readonly area: number }
 // The path of a level names its corners in order: upper left, upper right, lower right, lower left.
-const levelsOf = (root: ParentNode): Level[] => [...root.querySelectorAll('.bx-pyramid-chart__level')].map((path) => {
+const levelsOf = (root: ParentNode): Level[] => [...root.querySelectorAll('.cf-pyramid-chart__level')].map((path) => {
   const [x0 = 0, top = 0, x1 = 0, , x2 = 0, bottom = 0, x3 = 0] = (path.getAttribute('d') ?? '').match(/[\d.]+/g)?.map(Number) ?? [];
   const [narrow, wide] = [x1 - x0, x2 - x3];
   return { top, bottom, narrow, wide, area: ((narrow + wide) / 2) * (bottom - top) };
 });
-const rowsOf = (root: ParentNode): number[] => [...root.querySelectorAll('.bx-chart-axis__category')].map((text) => Number(text.getAttribute('y')));
+const rowsOf = (root: ParentNode): number[] => [...root.querySelectorAll('.cf-chart-axis__category')].map((text) => Number(text.getAttribute('y')));
 
 describe('pyramid-chart', () => {
   checkReading(samples);
@@ -50,14 +50,14 @@ describe('pyramid-chart', () => {
 
   it('places the values beside the base of the pyramid, also in a wide container', async () => {
     const root = await drawn(TAG, { data: levels(100, 300) }, [1400, 280]);
-    const corner = Math.max(...[...root.querySelectorAll('.bx-pyramid-chart__level')].flatMap((path) => [...(path.getAttribute('d') ?? '').matchAll(/L([\d.]+),/g)].map(([, x]) => Number(x))));
-    expect(Number(root.querySelector('.bx-chart-axis__value')?.getAttribute('x')) - corner).toBeCloseTo(12, 3);
+    const corner = Math.max(...[...root.querySelectorAll('.cf-pyramid-chart__level')].flatMap((path) => [...(path.getAttribute('d') ?? '').matchAll(/L([\d.]+),/g)].map(([, x]) => Number(x))));
+    expect(Number(root.querySelector('.cf-chart-axis__value')?.getAttribute('x')) - corner).toBeCloseTo(12, 3);
   });
 
   it('stands in the middle of a wide container, with its names and values', async () => {
     const root = await drawn(TAG, { data: levels(100, 300) }, [1400, 280]);
     const shift = Number(root.querySelector('[part="plot"] g[transform]')?.getAttribute('transform')?.match(/translate\(([\d.]+)/)?.[1]);
-    const value = root.querySelector('.bx-chart-axis__value');
+    const value = root.querySelector('.cf-chart-axis__value');
     const textEnd = Number(value?.getAttribute('x')) + shift + 30;
     expect(shift).toBeGreaterThan(300);
     expect(Math.abs(shift - (1400 - textEnd))).toBeLessThan(12);
@@ -66,7 +66,7 @@ describe('pyramid-chart', () => {
   it('keeps the texts of thin levels apart and inside the drawing', async () => {
     const root = await drawn(TAG, { data: levels(1, 1, 5000, 1, 1, 1), size: 'sm' }, [600, 200]);
     const rows = rowsOf(root);
-    const height = Number(root.querySelector('.bx-chart-axis__svg')?.getAttribute('height'));
+    const height = Number(root.querySelector('.cf-chart-axis__svg')?.getAttribute('height'));
     expect(rows).toHaveLength(6);
     rows.slice(1).forEach((y, i) => expect(y - (rows[i] ?? 0)).toBeGreaterThanOrEqual(39.99));
     expect(rows[0]).toBeGreaterThanOrEqual(20);
@@ -81,24 +81,24 @@ describe('pyramid-chart', () => {
   it('leaves out the shape of a level with no value, zero, or a value below zero', async () => {
     const root = await drawn(TAG, { data: levels('many', 50, 0, -10, 50) }, [600, 280]);
     expect(levelsOf(root)).toHaveLength(2);
-    expect(textsOf(root.host, '.bx-chart-axis__value')).toEqual(['No data', '50', '0', '-10', '50']);
-    expect(textsOf(root.host, '.bx-chart-axis__tick')).toEqual(['50%', '0%', '50%']);
+    expect(textsOf(root.host, '.cf-chart-axis__value')).toEqual(['No data', '50', '0', '-10', '50']);
+    expect(textsOf(root.host, '.cf-chart-axis__tick')).toEqual(['50%', '0%', '50%']);
   });
 
   it('draws no shapes and no share when every value is zero', async () => {
     const root = await drawn(TAG, { data: levels(0, 0) }, [600, 280]);
     expect(levelsOf(root)).toEqual([]);
-    expect(textsOf(root.host, '.bx-chart-axis__tick')).toEqual([]);
+    expect(textsOf(root.host, '.cf-chart-axis__tick')).toEqual([]);
     expect(root.innerHTML).not.toMatch(/NaN|Infinity/);
   });
 
   it('reads the level under the pointer, and outlines it', async () => {
     const root = await drawn(TAG, { data: levels(10, 30, 60) }, [600, 280]);
-    const shape = root.querySelectorAll('.bx-pyramid-chart__level')[1];
+    const shape = root.querySelectorAll('.cf-pyramid-chart__level')[1];
     if (shape) await point(shape, 'pointerenter');
     expect(textsOf(root.host, '[part="tooltip"] span')).toEqual(['30', 'Level 2', '30% of the total']);
-    expect(root.querySelectorAll('.bx-pyramid-chart__level')[1]?.classList).toContain('bx-pyramid-chart__level--active');
-    expect(root.querySelectorAll('.bx-pyramid-chart__level--active')).toHaveLength(1);
+    expect(root.querySelectorAll('.cf-pyramid-chart__level')[1]?.classList).toContain('cf-pyramid-chart__level--active');
+    expect(root.querySelectorAll('.cf-pyramid-chart__level--active')).toHaveLength(1);
   });
 
   it('lists every value and share in the table, under the names the page gives', async () => {
@@ -107,4 +107,4 @@ describe('pyramid-chart', () => {
   });
 });
 
-checkContract(import.meta.dirname, samples, { parts: ['tooltip'], classes: ['bx-pyramid-chart__level--active', ...[3, 5, 6, 7, 8].map((n) => `bx-pyramid-chart__level--s${n}`)] });
+checkContract(import.meta.dirname, samples, { parts: ['tooltip'], classes: ['cf-pyramid-chart__level--active', ...[3, 5, 6, 7, 8].map((n) => `cf-pyramid-chart__level--s${n}`)] });

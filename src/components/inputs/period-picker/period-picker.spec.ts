@@ -10,7 +10,7 @@ import { samples } from './period-picker.samples.ts';
 interface PeriodHost extends HTMLElement { preset: string; start: string; end: string }
 
 // A period picker with a fixed today (a Wednesday in October 2026).
-const period = (settings: Record<string, unknown> = {}): Promise<PeriodHost> => mountElement<PeriodHost>('bx-period-picker', { today: '2026-10-14', ...settings });
+const period = (settings: Record<string, unknown> = {}): Promise<PeriodHost> => mountElement<PeriodHost>('cf-period-picker', { today: '2026-10-14', ...settings });
 
 // Chooses the preset in the list, as a person does.
 async function choosePreset(host: HTMLElement, preset: string): Promise<void> {
@@ -19,27 +19,27 @@ async function choosePreset(host: HTMLElement, preset: string): Promise<void> {
   await send(list, new Event('change', { bubbles: true }));
 }
 
-const statement = (host: HTMLElement): string => textsOf(host, '.bx-period-picker__statement')[0] ?? '';
+const statement = (host: HTMLElement): string => textsOf(host, '.cf-period-picker__statement')[0] ?? '';
 const announced = (host: HTMLElement): string => textsOf(host, '[role="status"]')[0] ?? '';
-const rangeOf = (host: HTMLElement): HTMLElement => inside(host, 'bx-date-range-picker');
+const rangeOf = (host: HTMLElement): HTMLElement => inside(host, 'cf-date-range-picker');
 
 // Types the custom range and chooses "Apply period".
 async function applyRange(host: HTMLElement, start: string, end: string): Promise<void> {
   await enter(inside(rangeOf(host), '#start'), start);
   await enter(inside(rangeOf(host), '#end'), end);
-  await click(inside(host, '.bx-button--primary'));
+  await click(inside(host, '.cf-button--primary'));
   await rendered();
 }
 
 describe('period-picker', () => {
-  it('renders bx-period-picker with its defaults', async () => {
-    const host = await mount('<bx-period-picker></bx-period-picker>');
+  it('renders cf-period-picker with its defaults', async () => {
+    const host = await mount('<cf-period-picker></cf-period-picker>');
     expect(host.classList.contains('hydrated')).toBe(true);
   });
 
   it('applies a preset at once: the dates, the words under the controls, what a screen reader is told, and one event', async () => {
     const host = await period({ name: 'span' });
-    const changes = heard(host, 'bx-period-change');
+    const changes = heard(host, 'cf-period-change');
     expect([host.preset, host.start, host.end, statement(host), changes.length]).toEqual(['last-30-days', '2026-09-15', '2026-10-14', 'September 15, 2026 to October 14, 2026 (last 30 days)', 0]);
     await choosePreset(host, 'last-7-days');
     expect([host.start, host.end, statement(host), announced(host)]).toEqual(['2026-10-08', '2026-10-14', 'October 8, 2026 to October 14, 2026 (last 7 days)', 'Showing October 8, 2026 to October 14, 2026 (last 7 days)']);
@@ -56,7 +56,7 @@ describe('period-picker', () => {
   });
 
   it('goes back to the preset of the page, with its dates, when the form is reset', async () => {
-    const host = await mount<PeriodHost>('<bx-period-picker today="2026-10-14" preset="last-month"></bx-period-picker>');
+    const host = await mount<PeriodHost>('<cf-period-picker today="2026-10-14" preset="last-month"></cf-period-picker>');
     await choosePreset(host, 'last-7-days');
     Reflect.apply(Reflect.get(host, 'formResetCallback') as () => void, host, []);
     await rendered();
@@ -72,20 +72,20 @@ describe('period-picker', () => {
 
   it('shows the custom range only for the custom preset, and applies nothing until "Apply period" is chosen', async () => {
     const host = await period();
-    const changes = heard(host, 'bx-period-change');
-    expect(host.shadowRoot?.querySelector('bx-date-range-picker')).toBeNull();
+    const changes = heard(host, 'cf-period-change');
+    expect(host.shadowRoot?.querySelector('cf-date-range-picker')).toBeNull();
     await choosePreset(host, 'custom');
     expect([changes.length, rangeOf(host).getAttribute('start')]).toEqual([0, '2026-09-15']);
     await applyRange(host, '10/01/2026', '10/05/2026');
     expect(changes).toEqual([{ start: '2026-10-01', end: '2026-10-05', label: 'October 1, 2026 to October 5, 2026', preset: 'custom' }]);
     expect([host.preset, host.start, host.end, statement(host)]).toEqual(['custom', '2026-10-01', '2026-10-05', 'October 1, 2026 to October 5, 2026']);
     await choosePreset(host, 'last-7-days');
-    expect(host.shadowRoot?.querySelector('bx-date-range-picker')).toBeNull();
+    expect(host.shadowRoot?.querySelector('cf-date-range-picker')).toBeNull();
   });
 
   it('tells the page what is wrong with a custom range, applies nothing, and keeps the old period', async () => {
     const host = await period({ preset: 'custom', start: '2026-09-01', end: '2026-09-30' });
-    const [changes, invalid] = [heard(host, 'bx-period-change'), heard(host, 'bx-period-invalid')];
+    const [changes, invalid] = [heard(host, 'cf-period-change'), heard(host, 'cf-period-invalid')];
     await applyRange(host, '10/09/2026', '10/05/2026');
     expect(invalid).toEqual([{ errors: [{ field: 'end', message: 'The end date must be on or after the start date' }] }]);
     await applyRange(host, '10/09/2026', '10/20/2026');
@@ -100,14 +100,14 @@ describe('period-picker', () => {
 
   it('does not accept a custom range of more than 366 days', async () => {
     const host = await period({ preset: 'custom', start: '2026-09-01', end: '2026-09-30' });
-    const invalid = heard(host, 'bx-period-invalid');
+    const invalid = heard(host, 'cf-period-invalid');
     await applyRange(host, '10/01/2025', '10/14/2026');
     expect(invalid).toEqual([{ errors: [{ field: 'end', message: 'The range cannot be longer than 366 days. Choose a shorter range.' }] }]);
   });
 
   it('starts from the default for a name that is no preset, leaves out the statement when asked, and does not change when it is disabled', async () => {
     const host = await period({ preset: 'nonsense', hideStatement: true, disabled: true });
-    expect([host.preset, host.start, host.end, host.shadowRoot?.querySelector('.bx-period-picker__statement')]).toEqual(['last-30-days', '2026-09-15', '2026-10-14', null]);
+    expect([host.preset, host.start, host.end, host.shadowRoot?.querySelector('.cf-period-picker__statement')]).toEqual(['last-30-days', '2026-09-15', '2026-10-14', null]);
     expect(inside<HTMLSelectElement>(host, 'select').disabled).toBe(true);
   });
 

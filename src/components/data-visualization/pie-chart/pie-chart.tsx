@@ -3,7 +3,7 @@
 import { Component, Element, Fragment, h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { GLYPH, formatValue } from '../../../shared/chart.helpers';
-import { BxDonutChartBase } from '../../../shared/donut-chart/donut-chart-base';
+import { CfDonutChartBase } from '../../../shared/donut-chart/donut-chart-base';
 import { partsOf, point, spansOf } from '../../../shared/donut-chart/donut-chart.helpers';
 import type { DonutPart, Span } from '../../../shared/donut-chart/donut-chart.types';
 import { FONT, LABEL_AT, MAX_PARTS, fullWedge, wedge } from './pie-chart.helpers';
@@ -11,10 +11,10 @@ import { FONT, LABEL_AT, MAX_PARTS, fullWedge, wedge } from './pie-chart.helpers
 /**
  * A chart that shows parts of a whole as wedges of a circle, with the share printed on each wedge that has room and a
  * legend that lists each part's name, value, and share. It holds at most 5 parts: the smallest fold into "Other".
- * Use `bx-donut-chart` for up to 6 parts with a total at the center, and `bx-horizontal-bar-chart` for more or for
+ * Use `cf-donut-chart` for up to 6 parts with a total at the center, and `cf-horizontal-bar-chart` for more or for
  * comparing similar shares.
  *
- * @fires bx-point-focus - When a part becomes the active reading, by pointer or keyboard. detail: { index, label, value, share }.
+ * @fires cf-point-focus - When a part becomes the active reading, by pointer or keyboard. detail: { index, label, value, share }.
  * @part figure - The figure that holds the pie, the legend, the summary, and the data table.
  * @part plot - The focusable pie.
  * @part legend - The list of parts with values and shares.
@@ -22,7 +22,7 @@ import { FONT, LABEL_AT, MAX_PARTS, fullWedge, wedge } from './pie-chart.helpers
  * @part table - The data table disclosure.
  */
 @Component({
-  tag: 'bx-pie-chart',
+  tag: 'cf-pie-chart',
   styleUrls: [
     '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../../data-display/table/table.css', '../../data-display/legend/legend.css',
     '../chart-axis/chart-axis.css', '../chart-tooltip/chart-tooltip.css', '../chart-data-table/chart-data-table.css',
@@ -31,7 +31,7 @@ import { FONT, LABEL_AT, MAX_PARTS, fullWedge, wedge } from './pie-chart.helpers
   ],
   shadow: true,
 })
-export class BxPieChart extends BxDonutChartBase {
+export class CfPieChart extends CfDonutChartBase {
   @Element() host!: HTMLElement;
 
   protected override kind = 'Pie chart';
@@ -56,11 +56,11 @@ export class BxPieChart extends BxDonutChartBase {
     const slot = p.other ? 'other' : `s${p.color}`;
     return (
       <Fragment>
-        <path class={`bx-donut-chart__segment bx-donut-chart__segment--${slot} bx-pie-chart__slice ${active ? 'bx-donut-chart__segment--active' : ''}`}
+        <path class={`cf-donut-chart__segment cf-donut-chart__segment--${slot} cf-pie-chart__slice ${active ? 'cf-donut-chart__segment--active' : ''}`}
           d={visible === 1 ? fullWedge(c, c, r) : wedge(c, c, r, a0, a1)}
           onPointerEnter={() => { this.active = i; }}></path>
         {fits ? (
-          <text class={`bx-pie-chart__label bx-pie-chart__label--${slot}`}
+          <text class={`cf-pie-chart__label cf-pie-chart__label--${slot}`}
             x={lx} y={ly} dy="0.32em" text-anchor="middle" pointer-events="none">{text}</text>
         ) : null}
       </Fragment>

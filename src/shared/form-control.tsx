@@ -1,13 +1,13 @@
 // Base class for a form control whose value is one text. It is in a file of its own because Stencil reads the settings
 // of a base class only through an import, so a base class and its own base class cannot share a file.
 import { Prop } from '@stencil/core';
-import { BxField } from './field';
+import { CfField } from './field';
 import type { NativeControl } from './field';
 
 export type { NativeControl };
 
 // A form control whose value is one text.
-export abstract class BxFormControl extends BxField {
+export abstract class CfFormControl extends CfField {
   /** The current value, sent with the form under the name. */
   @Prop({ mutable: true }) value = '';
 

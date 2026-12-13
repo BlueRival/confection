@@ -15,11 +15,11 @@ import type { VNode } from '@stencil/core';
  * @part detail - The detail under the name.
  */
 @Component({
-  tag: 'bx-pull-quote',
+  tag: 'cf-pull-quote',
   styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'pull-quote.css', 'pull-quote.host.css'],
   shadow: true,
 })
-export class BxPullQuote {
+export class CfPullQuote {
   @Element() host!: HTMLElement;
 
   /** Centers the quote. */
@@ -32,8 +32,8 @@ export class BxPullQuote {
   private renderSource(): VNode | null {
     if (!this.name) return null;
     return (
-      <figcaption part="source" class="bx-pull-quote__source">
-        <cite part="cite" class="bx-pull-quote__cite">{this.name}</cite>
+      <figcaption part="source" class="cf-pull-quote__source">
+        <cite part="cite" class="cf-pull-quote__cite">{this.name}</cite>
         {this.detail ? <span part="detail">{this.detail}</span> : null}
       </figcaption>
     );
@@ -41,8 +41,8 @@ export class BxPullQuote {
 
   render() {
     return (
-      <figure part="base" class={{ 'bx-pull-quote': true, 'bx-pull-quote--centered': this.centered }} aria-hidden="true">
-        <blockquote part="quote" class="bx-pull-quote__text"><slot></slot></blockquote>
+      <figure part="base" class={{ 'cf-pull-quote': true, 'cf-pull-quote--centered': this.centered }} aria-hidden="true">
+        <blockquote part="quote" class="cf-pull-quote__text"><slot></slot></blockquote>
         {this.renderSource()}
       </figure>
     );

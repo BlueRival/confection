@@ -3,11 +3,11 @@ import type { Sample } from '../../../../spec-support/sample.ts';
 const axis = (ticks: string[], cats: string[], summary: string): string => {
   const rows = ticks.map((t, i) => {
     const y = 130 - i * (110 / (ticks.length - 1));
-    return `<line class="${i === 0 ? 'bx-chart-axis__baseline' : 'bx-chart-axis__grid'}" x1="50" x2="380" y1="${y}" y2="${y}"></line><text class="bx-chart-axis__tick" x="44" y="${y + 4}" text-anchor="end">${t}</text>`;
+    return `<line class="${i === 0 ? 'cf-chart-axis__baseline' : 'cf-chart-axis__grid'}" x1="50" x2="380" y1="${y}" y2="${y}"></line><text class="cf-chart-axis__tick" x="44" y="${y + 4}" text-anchor="end">${t}</text>`;
   });
   const step = 330 / cats.length;
-  const labels = cats.map((c, i) => `<text class="bx-chart-axis__category${i === 1 ? ' bx-chart-axis__category--active' : ''}" x="${50 + step * i + step / 2}" y="150" text-anchor="middle">${c}</text>`);
-  return `<figure class="bx-chart-axis"><div class="bx-chart-axis__plot" style="--chart-axis-plot-block-size: 160px"><svg class="bx-chart-axis__svg" viewBox="0 0 400 160" width="400" height="160" role="img" aria-label="Axis">${rows.join('')}${labels.join('')}</svg></div><figcaption class="bx-chart-axis__summary">${summary}</figcaption></figure>`;
+  const labels = cats.map((c, i) => `<text class="cf-chart-axis__category${i === 1 ? ' cf-chart-axis__category--active' : ''}" x="${50 + step * i + step / 2}" y="150" text-anchor="middle">${c}</text>`);
+  return `<figure class="cf-chart-axis"><div class="cf-chart-axis__plot" style="--chart-axis-plot-block-size: 160px"><svg class="cf-chart-axis__svg" viewBox="0 0 400 160" width="400" height="160" role="img" aria-label="Axis">${rows.join('')}${labels.join('')}</svg></div><figcaption class="cf-chart-axis__summary">${summary}</figcaption></figure>`;
 };
 
 export const samples: readonly Sample[] = [

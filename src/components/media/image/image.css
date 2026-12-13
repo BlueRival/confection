@@ -1,45 +1,45 @@
 /* Implements components/image/spec.md, spec version 0.1.0. */
-@layer bx.elements {
-  .bx-image {
+@layer cf.elements {
+  .cf-image {
     display: flex;
     flex-direction: column;
-    gap: var(--bx-space-100);
+    gap: var(--cf-space-100);
     min-width: 0;
     margin: 0;
   }
 
-  .bx-image__frame {
+  .cf-image__frame {
     overflow: hidden;
     aspect-ratio: 16 / 9;
-    background: var(--bx-color-background-surface-sunken);
-    border-radius: var(--bx-radius-container);
+    background: var(--cf-color-background-surface-sunken);
+    border-radius: var(--cf-radius-container);
   }
 
-  .bx-image--4x3 .bx-image__frame {
+  .cf-image--4x3 .cf-image__frame {
     aspect-ratio: 4 / 3;
   }
 
-  .bx-image--3x2 .bx-image__frame {
+  .cf-image--3x2 .cf-image__frame {
     aspect-ratio: 3 / 2;
   }
 
-  .bx-image--1x1 .bx-image__frame {
+  .cf-image--1x1 .cf-image__frame {
     aspect-ratio: 1 / 1;
   }
 
-  .bx-image--21x9 .bx-image__frame {
+  .cf-image--21x9 .cf-image__frame {
     aspect-ratio: 21 / 9;
   }
 
-  .bx-image--square .bx-image__frame {
-    border-radius: var(--bx-radius-none);
+  .cf-image--square .cf-image__frame {
+    border-radius: var(--cf-radius-none);
   }
 
-  .bx-image--framed .bx-image__frame {
-    border: var(--bx-border-width-thin) solid var(--bx-color-border-subtle);
+  .cf-image--framed .cf-image__frame {
+    border: var(--cf-border-width-thin) solid var(--cf-color-border-subtle);
   }
 
-  .bx-image__img {
+  .cf-image__img {
     display: block;
     inline-size: 100%;
     max-inline-size: none;
@@ -48,10 +48,10 @@
     object-position: center;
   }
 
-  /* The picture the consumer puts between the tags of bx-image fills the frame like .bx-image__img. The base rule
+  /* The picture the consumer puts between the tags of cf-image fills the frame like .cf-image__img. The base rule
      `height: auto` for img, svg, and video comes from the page and beats a normal rule of the shadow root, so the
      height is important. */
-  .bx-image__frame ::slotted(*) {
+  .cf-image__frame ::slotted(*) {
     display: block;
     inline-size: 100%;
     max-inline-size: none;
@@ -60,12 +60,12 @@
     object-position: center;
   }
 
-  .bx-image__caption {
-    color: var(--bx-color-text-secondary);
-    font-family: var(--bx-type-caption-font-family);
-    font-weight: var(--bx-type-caption-font-weight);
-    font-size: var(--bx-type-caption-font-size);
-    line-height: var(--bx-type-caption-line-height);
-    letter-spacing: var(--bx-type-caption-letter-spacing);
+  .cf-image__caption {
+    color: var(--cf-color-text-secondary);
+    font-family: var(--cf-type-caption-font-family);
+    font-weight: var(--cf-type-caption-font-weight);
+    font-size: var(--cf-type-caption-font-size);
+    line-height: var(--cf-type-caption-line-height);
+    letter-spacing: var(--cf-type-caption-letter-spacing);
   }
 }

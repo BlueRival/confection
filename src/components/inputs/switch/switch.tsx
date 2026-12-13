@@ -1,6 +1,6 @@
 // A setting that is on or off and takes effect at once. It renders the switch inside its shadow root.
 import { AttachInternals, Component, Element, Prop, h } from '@stencil/core';
-import { BxFormControl } from '../../../shared/form-control';
+import { CfFormControl } from '../../../shared/form-control';
 import { Icon } from '../../../shared/icon/icon';
 
 /**
@@ -20,7 +20,7 @@ import { Icon } from '../../../shared/icon/icon';
  * @part icon - Each icon it shows.
  */
 @Component({
-  tag: 'bx-switch',
+  tag: 'cf-switch',
   styleUrls: [
     '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../form-field/form-field.css',
     '../../feedback/inline-validation-message/inline-validation-message.css', 'switch.css', 'switch.host.css',
@@ -28,7 +28,7 @@ import { Icon } from '../../../shared/icon/icon';
   shadow: { delegatesFocus: true },
   formAssociated: true,
 })
-export class BxSwitch extends BxFormControl {
+export class CfSwitch extends CfFormControl {
   @Element() host!: HTMLElement;
   @AttachInternals() internals!: ElementInternals;
 
@@ -77,19 +77,19 @@ export class BxSwitch extends BxFormControl {
 
   render() {
     return (
-      <div part="field" class={{ 'bx-form-field': true, 'bx-form-field--error': Boolean(this.shownError) }}>
+      <div part="field" class={{ 'cf-form-field': true, 'cf-form-field--error': Boolean(this.shownError) }}>
         {this.renderError()}
-        <div part="row" class={{ 'bx-switch': true, 'bx-switch--has-state': this.showState }}>
-          <input part="input" id="control" class="bx-switch__input" type="checkbox" role="switch"
+        <div part="row" class={{ 'cf-switch': true, 'cf-switch--has-state': this.showState }}>
+          <input part="input" id="control" class="cf-switch__input" type="checkbox" role="switch"
             checked={this.checked} disabled={this.disabled}
             aria-invalid={this.shownError ? 'true' : undefined} aria-describedby={this.describedByIds()}
             onInput={this.handleSwitchInput} onChange={this.handleSwitchChange} />
-          <label part="label" class={{ 'bx-switch__label': true, 'bx-visually-hidden-text': this.hideLabel }} htmlFor="control">{this.label}</label>
-          {this.hint ? <p part="hint" class="bx-switch__hint" id="hint">{this.hint}</p> : null}
-          {this.showState ? <span part="state" class="bx-switch__state" aria-hidden="true">{this.checked ? 'On' : 'Off'}</span> : null}
-          <span part="track" class="bx-switch__track" aria-hidden="true"></span>
-          <span part="thumb" class="bx-switch__thumb" aria-hidden="true"></span>
-          <Icon name="check" class="bx-switch__icon" />
+          <label part="label" class={{ 'cf-switch__label': true, 'cf-visually-hidden-text': this.hideLabel }} htmlFor="control">{this.label}</label>
+          {this.hint ? <p part="hint" class="cf-switch__hint" id="hint">{this.hint}</p> : null}
+          {this.showState ? <span part="state" class="cf-switch__state" aria-hidden="true">{this.checked ? 'On' : 'Off'}</span> : null}
+          <span part="track" class="cf-switch__track" aria-hidden="true"></span>
+          <span part="thumb" class="cf-switch__thumb" aria-hidden="true"></span>
+          <Icon name="check" class="cf-switch__icon" />
         </div>
       </div>
     );

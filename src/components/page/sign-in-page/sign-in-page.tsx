@@ -20,13 +20,13 @@ const DEFAULTS = { help: [] as SignInHelpLink[] };
  * page unless `heading-level` says otherwise.
  *
  * @slot - The intro: who can sign in and why.
- * @slot notice - A callout above the title: `bx-callout` for a session that ended, `bx-error-callout` for an error.
+ * @slot notice - A callout above the title: `cf-callout` for a session that ended, `cf-error-callout` for an error.
  * @slot note - A short note under the intro, such as the advice for a shared computer.
  * @slot banner - A banner along the top edge.
- * @slot header - The app header, a `bx-app-header` with no navigation, search, or actions. The skip link is drawn when
+ * @slot header - The app header, a `cf-app-header` with no navigation, search, or actions. The skip link is drawn when
  * it has content.
- * @slot footer - The app footer, a `bx-app-footer`.
- * @fires bx-sign-in - The user selected the sign-in button. The page that holds this tag sets `redirecting` while the
+ * @slot footer - The app footer, a `cf-app-footer`.
+ * @fires cf-sign-in - The user selected the sign-in button. The page that holds this tag sets `redirecting` while the
  * browser goes to the identity provider.
  * @part base - The page.
  * @part skip-link - The link that moves focus to the main region.
@@ -43,14 +43,14 @@ const DEFAULTS = { help: [] as SignInHelpLink[] };
  * @part icon - Each icon it shows.
  */
 @Component({
-  tag: 'bx-sign-in-page',
+  tag: 'cf-sign-in-page',
   styleUrls: [
     '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../../actions/skip-link/skip-link.css',
     'sign-in-page.css', 'sign-in-page.host.css',
   ],
   shadow: true,
 })
-export class BxSignInPage {
+export class CfSignInPage {
   @Element() host!: HTMLElement;
 
   /** The text of the heading. */
@@ -68,7 +68,7 @@ export class BxSignInPage {
   /** The help links under the button, each with a label and an address. */
   @Prop({ mutable: true }) help: SignInHelpLink[] = [];
   /** The user selected the sign-in button. The page that holds this tag sets `redirecting` while the browser goes to the identity provider. */
-  @Event({ eventName: 'bx-sign-in', bubbles: true, composed: true, cancelable: false }) bxSignIn!: EventEmitter<void>;
+  @Event({ eventName: 'cf-sign-in', bubbles: true, composed: true, cancelable: false }) cfSignIn!: EventEmitter<void>;
 
   private readonly slots = new SlotWatcher(() => this.host);
 
@@ -81,11 +81,11 @@ export class BxSignInPage {
   }
 
   componentWillRender(): void {
-    applyDefaults<BxSignInPage>(this, DEFAULTS);
+    applyDefaults<CfSignInPage>(this, DEFAULTS);
   }
 
   private readonly signIn = (): void => {
-    this.bxSignIn.emit();
+    this.cfSignIn.emit();
   };
 
   // The skip link names a region inside the shadow root, which a fragment link cannot reach, so it moves focus itself.
@@ -100,35 +100,35 @@ export class BxSignInPage {
   private headingGroup(): VNode {
     const Title = headingTag(this.headingLevel, 1);
     return (
-      <div part="heading-group" class="bx-sign-in-page__heading-group">
-        <span part="art" class="bx-sign-in-page__art" aria-hidden="true"><Icon name="lock" class="bx-sign-in-page__icon" /></span>
-        <Title part="title" class="bx-sign-in-page__title">{this.heading}</Title>
-        {this.slots.has() ? <p part="intro" class="bx-sign-in-page__intro"><slot></slot></p> : null}
-        {this.slots.has('note') ? <p part="note" class="bx-sign-in-page__note"><slot name="note"></slot></p> : null}
+      <div part="heading-group" class="cf-sign-in-page__heading-group">
+        <span part="art" class="cf-sign-in-page__art" aria-hidden="true"><Icon name="lock" class="cf-sign-in-page__icon" /></span>
+        <Title part="title" class="cf-sign-in-page__title">{this.heading}</Title>
+        {this.slots.has() ? <p part="intro" class="cf-sign-in-page__intro"><slot></slot></p> : null}
+        {this.slots.has('note') ? <p part="note" class="cf-sign-in-page__note"><slot name="note"></slot></p> : null}
       </div>
     );
   }
 
   private helpLinks(): VNode {
     return (
-      <ul part="help" class="bx-sign-in-page__help">
-        {this.help.map(({ label, href }) => <li><bx-link href={href}>{label}</bx-link></li>)}
+      <ul part="help" class="cf-sign-in-page__help">
+        {this.help.map(({ label, href }) => <li><cf-link href={href}>{label}</cf-link></li>)}
       </ul>
     );
   }
 
   render() {
     return (
-      <div part="base" class="bx-sign-in-page">
-        {this.slots.has('header') ? <a part="skip-link" class="bx-skip-link" href="#main-content" onClick={this.skip}>{this.skipLabel}</a> : null}
+      <div part="base" class="cf-sign-in-page">
+        {this.slots.has('header') ? <a part="skip-link" class="cf-skip-link" href="#main-content" onClick={this.skip}>{this.skipLabel}</a> : null}
         <slot name="banner"></slot>
         <slot name="header"></slot>
-        <main part="main" class="bx-sign-in-page__main" id="main-content" tabindex={-1}>
-          <div part="card" class="bx-sign-in-page__card">
+        <main part="main" class="cf-sign-in-page__main" id="main-content" tabindex={-1}>
+          <div part="card" class="cf-sign-in-page__card">
             <slot name="notice"></slot>
             {this.headingGroup()}
-            <bx-button part="button" fullWidth loading={this.redirecting} iconEnd={this.redirecting ? undefined : 'arrow-right'} onClick={this.signIn}>{this.buttonLabel}</bx-button>
-            <p part="status" class="bx-visually-hidden-text" role="status">{this.redirecting ? this.redirectingText : ''}</p>
+            <cf-button part="button" fullWidth loading={this.redirecting} iconEnd={this.redirecting ? undefined : 'arrow-right'} onClick={this.signIn}>{this.buttonLabel}</cf-button>
+            <p part="status" class="cf-visually-hidden-text" role="status">{this.redirecting ? this.redirectingText : ''}</p>
             {this.help.length ? this.helpLinks() : null}
           </div>
         </main>

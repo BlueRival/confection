@@ -10,7 +10,7 @@ import { samples } from './one-time-code-input.samples.ts';
 interface CodeHost extends HTMLElement { value: string }
 
 async function codeInput(settings: Record<string, unknown> = {}): Promise<{ host: CodeHost; input: HTMLInputElement }> {
-  const host = await mountElement<CodeHost>('bx-one-time-code-input', { label: 'Code', name: 'code', ...settings });
+  const host = await mountElement<CodeHost>('cf-one-time-code-input', { label: 'Code', name: 'code', ...settings });
   return { host, input: inside<HTMLInputElement>(host, 'input') };
 }
 
@@ -18,9 +18,9 @@ describe('one-time-code-input', () => {
   it('is one text field that a phone can fill from a message, over one box for each character', async () => {
     const { host, input } = await codeInput();
     expect(allInside(host, 'input')).toHaveLength(1);
-    expect([input.getAttribute('autocomplete'), input.getAttribute('inputmode'), allInside(host, '.bx-one-time-code-input__box').length]).toEqual(['one-time-code', 'numeric', 6]);
+    expect([input.getAttribute('autocomplete'), input.getAttribute('inputmode'), allInside(host, '.cf-one-time-code-input__box').length]).toEqual(['one-time-code', 'numeric', 6]);
     const letters = await codeInput({ characters: 'letters-and-digits', length: 8 });
-    expect([letters.input.getAttribute('inputmode'), allInside(letters.host, '.bx-one-time-code-input__box').length]).toEqual(['text', 8]);
+    expect([letters.input.getAttribute('inputmode'), allInside(letters.host, '.cf-one-time-code-input__box').length]).toEqual(['text', 8]);
   });
 
   it.each([
@@ -53,7 +53,7 @@ describe('one-time-code-input', () => {
 
   it('says once that the code is complete, each time the last character is filled in', async () => {
     const { host, input } = await codeInput();
-    const complete = heard(host, 'bx-complete');
+    const complete = heard(host, 'cf-complete');
     await enter(input, '30411');
     expect(complete).toEqual([]);
     await enter(input, '304118');
@@ -79,7 +79,7 @@ describe('one-time-code-input', () => {
   it('is valid already when it says that the code is complete', async () => {
     const { host, input } = await codeInput({ required: true });
     const atCompletion: unknown[] = [];
-    host.addEventListener('bx-complete', () => atCompletion.push(internalsOf(host).validity, internalsOf(host).value));
+    host.addEventListener('cf-complete', () => atCompletion.push(internalsOf(host).validity, internalsOf(host).value));
     await enter(input, '304118');
     expect(atCompletion).toEqual([{}, '304118']);
   });
@@ -106,8 +106,8 @@ describe('one-time-code-input', () => {
   });
 
   it('draws six boxes for a length that is not a whole number above zero', async () => {
-    const host = await mount('<bx-one-time-code-input length="4.5"></bx-one-time-code-input>');
-    expect(allInside(host, '.bx-one-time-code-input__box')).toHaveLength(6);
+    const host = await mount('<cf-one-time-code-input length="4.5"></cf-one-time-code-input>');
+    expect(allInside(host, '.cf-one-time-code-input__box')).toHaveLength(6);
   });
 });
 

@@ -11,18 +11,18 @@ interface TimeHost extends HTMLElement { value: string; open: boolean }
 
 // The time picker, its input, and the time that a screen reader is told is active.
 async function picker(settings: Record<string, unknown> = {}): Promise<{ host: TimeHost; input: HTMLInputElement; active: () => string | undefined }> {
-  const host = await mountElement<TimeHost>('bx-time-picker', { label: 'Start', ...settings });
+  const host = await mountElement<TimeHost>('cf-time-picker', { label: 'Start', ...settings });
   const input = inside<HTMLInputElement>(host, 'input');
   const active = (): string | undefined => {
     const id = input.getAttribute('aria-activedescendant');
-    return id === null ? undefined : inside(host, `#${id} .bx-combobox__option-label`).textContent;
+    return id === null ? undefined : inside(host, `#${id} .cf-combobox__option-label`).textContent;
   };
   return { host, input, active };
 }
 
 describe('time-picker', () => {
-  it('renders bx-time-picker with its defaults', async () => {
-    const host = await mount('<bx-time-picker></bx-time-picker>');
+  it('renders cf-time-picker with its defaults', async () => {
+    const host = await mount('<cf-time-picker></cf-time-picker>');
     expect(host.classList.contains('hydrated')).toBe(true);
   });
 
@@ -31,12 +31,12 @@ describe('time-picker', () => {
     const problem = async (): Promise<string> => (host as unknown as { getProblem(): Promise<string> }).getProblem();
     await enter(input, 'noonish');
     expect(await problem()).not.toBe('');
-    expect(textsOf(host, '.bx-inline-validation-message')).toEqual([]);
+    expect(textsOf(host, '.cf-inline-validation-message')).toEqual([]);
     await leave(input);
-    expect(textsOf(host, '.bx-inline-validation-message')).toHaveLength(1);
+    expect(textsOf(host, '.cf-inline-validation-message')).toHaveLength(1);
     (host as unknown as { formResetCallback(): void }).formResetCallback();
     await rendered();
-    expect([input.value, await problem(), textsOf(host, '.bx-inline-validation-message')]).toEqual(['', '', []]);
+    expect([input.value, await problem(), textsOf(host, '.cf-inline-validation-message')]).toEqual(['', '', []]);
   });
 
   it('lists the times from min to max at each step, and uses 30 minutes for a step that is not 15, 30, or 60', async () => {
@@ -47,7 +47,7 @@ describe('time-picker', () => {
   });
 
   it('goes back to the time of the page when the form is reset', async () => {
-    const host = await mount<TimeHost>('<bx-time-picker label="Start" value="09:00"></bx-time-picker>');
+    const host = await mount<TimeHost>('<cf-time-picker label="Start" value="09:00"></cf-time-picker>');
     const input = inside<HTMLInputElement>(host, 'input');
     await enter(input, '2:30 pm');
     await press(input, 'Enter');
@@ -78,7 +78,7 @@ describe('time-picker', () => {
     await press(input, ['ArrowDown', 'ArrowDown', 'ArrowDown', 'Enter']);
     expect([host.value, input.value, host.open, internalsOf(host).value]).toEqual(['01:00', '1:00 a.m.', false, '01:00']);
     expect([inputs.length, changes.length]).toEqual([1, 1]);
-    await click(inside(host, '.bx-combobox__toggle'));
+    await click(inside(host, '.cf-combobox__toggle'));
     await press(input, 'Enter');
     expect(changes).toHaveLength(1);
   });
@@ -111,13 +111,13 @@ describe('time-picker', () => {
     await enter(input, typed);
     await leave(input);
     expect([host.value, input.value, changes.length, internalsOf(host).validationMessage]).toEqual(['', typed, 1, message]);
-    expect(textsOf(host, '.bx-inline-validation-message')).toEqual([`Error: ${message}`]);
+    expect(textsOf(host, '.cf-inline-validation-message')).toEqual([`Error: ${message}`]);
   });
 
   it('says the time zone in the hint and the field, and is not valid without a time when it is required', async () => {
     const { host } = await picker({ zone: 'CET', zoneName: 'Central European Time', hint: 'Backups run daily.', required: true });
-    expect(textsOf(host, '.bx-form-field__hint')).toEqual(['Backups run daily. Enter a time such as 9:30 a.m. All times are Central European Time (CET).']);
-    expect(textsOf(host, '.bx-time-picker__zone')).toEqual(['CET']);
+    expect(textsOf(host, '.cf-form-field__hint')).toEqual(['Backups run daily. Enter a time such as 9:30 a.m. All times are Central European Time (CET).']);
+    expect(textsOf(host, '.cf-time-picker__zone')).toEqual(['CET']);
     expect(internalsOf(host).validationMessage).toBe('Enter a time');
   });
 });
@@ -125,9 +125,9 @@ describe('time-picker', () => {
 // What a floating label does is checked in the text input. This checks when the label of this field rests in its box.
 it('rests a floating label in the box only while the field is empty', async () => {
   const rests = async (settings: Record<string, unknown>): Promise<boolean> => {
-    const box = inside(await mountElement('bx-time-picker', { label: 'Answer', floatingLabel: true, ...settings }), '.bx-floating-label');
+    const box = inside(await mountElement('cf-time-picker', { label: 'Answer', floatingLabel: true, ...settings }), '.cf-floating-label');
     expect(box.querySelector('#control')).not.toBeNull();
-    return box.classList.contains('bx-floating-label--resting');
+    return box.classList.contains('cf-floating-label--resting');
   };
   expect([await rests({}), await rests({ value: '09:30' })]).toEqual([true, false]);
 });

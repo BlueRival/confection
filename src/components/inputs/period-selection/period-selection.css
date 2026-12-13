@@ -1,72 +1,72 @@
 /* Implements components/period-selection/spec.md, spec version 0.2.0. */
-@layer bx.elements {
-  .bx-period-selection {
+@layer cf.elements {
+  .cf-period-selection {
     container-type: inline-size;
     display: flex;
     flex-direction: column;
-    gap: var(--bx-space-200);
-    padding: var(--bx-space-250);
-    background: var(--bx-color-background-surface);
-    border: var(--bx-border-width-thin) solid var(--bx-color-border-subtle);
-    border-radius: var(--bx-radius-container);
+    gap: var(--cf-space-200);
+    padding: var(--cf-space-250);
+    background: var(--cf-color-background-surface);
+    border: var(--cf-border-width-thin) solid var(--cf-color-border-subtle);
+    border-radius: var(--cf-radius-container);
   }
 
-  .bx-period-selection__controls {
+  .cf-period-selection__controls {
     display: flex;
     flex-direction: column;
-    gap: var(--bx-space-200);
+    gap: var(--cf-space-200);
   }
 
-  .bx-period-selection__field {
+  .cf-period-selection__field {
     min-width: 0;
   }
 
-  .bx-period-selection__range {
+  .cf-period-selection__range {
     display: flex;
     flex-direction: column;
-    gap: var(--bx-space-200);
+    gap: var(--cf-space-200);
   }
 
   @container (min-width: 480px) {
-    .bx-period-selection__controls,
-    .bx-period-selection__range {
+    .cf-period-selection__controls,
+    .cf-period-selection__range {
       flex-direction: row;
       flex-wrap: wrap;
       align-items: flex-start;
     }
 
-    .bx-period-selection__field--select {
+    .cf-period-selection__field--select {
       flex: 0 1 28ch;
     }
 
-    .bx-period-selection__actions {
+    .cf-period-selection__actions {
       align-self: flex-start;
-      padding-block-start: var(--bx-space-400);
+      padding-block-start: var(--cf-space-400);
     }
   }
 
-  .bx-period-selection__statement {
+  .cf-period-selection__statement {
     margin: 0;
-    color: var(--bx-color-text-primary);
-    font-family: var(--bx-type-title-md-font-family);
-    font-weight: var(--bx-type-title-md-font-weight);
-    font-size: var(--bx-type-title-md-font-size);
-    line-height: var(--bx-type-title-md-line-height);
-    letter-spacing: var(--bx-type-title-md-letter-spacing);
+    color: var(--cf-color-text-primary);
+    font-family: var(--cf-type-title-md-font-family);
+    font-weight: var(--cf-type-title-md-font-weight);
+    font-size: var(--cf-type-title-md-font-size);
+    line-height: var(--cf-type-title-md-line-height);
+    letter-spacing: var(--cf-type-title-md-letter-spacing);
   }
 
-  .bx-period-selection__detail {
+  .cf-period-selection__detail {
     margin: 0;
-    color: var(--bx-color-text-secondary);
-    font-family: var(--bx-type-body-md-font-family);
-    font-weight: var(--bx-type-body-md-font-weight);
-    font-size: var(--bx-type-body-md-font-size);
-    line-height: var(--bx-type-body-md-line-height);
+    color: var(--cf-color-text-secondary);
+    font-family: var(--cf-type-body-md-font-family);
+    font-weight: var(--cf-type-body-md-font-weight);
+    font-size: var(--cf-type-body-md-font-size);
+    line-height: var(--cf-type-body-md-line-height);
   }
 
-  .bx-period-selection__data {
+  .cf-period-selection__data {
     display: flex;
     flex-direction: column;
-    gap: var(--bx-space-150);
+    gap: var(--cf-space-150);
   }
 }

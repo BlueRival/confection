@@ -18,7 +18,7 @@ const spoken = (host: HTMLElement): string | undefined => textsOf(host, '[aria-l
 
 async function following(html: string, rules: PasswordRule[] = RULES): Promise<HTMLElement> {
   await mount(html);
-  const host = document.querySelector<HTMLElement & { rules: PasswordRule[] }>('bx-password-strength')!;
+  const host = document.querySelector<HTMLElement & { rules: PasswordRule[] }>('cf-password-strength')!;
   host.rules = rules;
   await rendered();
   await rendered();
@@ -27,7 +27,7 @@ async function following(html: string, rules: PasswordRule[] = RULES): Promise<H
 
 describe('password-strength', () => {
   it('marks each rule as the user types, and takes the mark away again', async () => {
-    const host = await following('<bx-password-strength><input type="password"></bx-password-strength>');
+    const host = await following('<cf-password-strength><input type="password"></cf-password-strength>');
     const field = host.querySelector('input')!;
     for (const [text, met] of [['', [false, false]], ['abcd', [true, false]], ['abc4', [true, true]], ['4', [false, true]]] as const) {
       await enter(field, text);
@@ -36,13 +36,13 @@ describe('password-strength', () => {
   });
 
   it('reads what is in the field when the page loads, and says nothing about it', async () => {
-    const host = await following('<bx-password-strength><label>New <input value="abc4"></label></bx-password-strength>');
+    const host = await following('<cf-password-strength><label>New <input value="abc4"></label></cf-password-strength>');
     expect(metOf(host)).toEqual([true, true]);
     expect(spoken(host)).toBe('');
   });
 
   it('follows the field that "for" names, and another field when "for" changes', async () => {
-    const host = await following('<bx-password-strength for="one"></bx-password-strength><input id="one" value="abcd"><input id="two" value="4">');
+    const host = await following('<cf-password-strength for="one"></cf-password-strength><input id="one" value="abcd"><input id="two" value="4">');
     expect(metOf(host)).toEqual([true, false]);
     host.setAttribute('for', 'two');
     await rendered();
@@ -53,26 +53,26 @@ describe('password-strength', () => {
   });
 
   it('checks the password again when the rules change', async () => {
-    const host = await following('<bx-password-strength><input value="abcd"></bx-password-strength>');
+    const host = await following('<cf-password-strength><input value="abcd"></cf-password-strength>');
     (host as HTMLElement & { rules: PasswordRule[] }).rules = [{ text: 'Five characters', pattern: '.{5,}' }, { text: 'A letter', pattern: '\\p{L}' }];
     await rendered();
     expect(metOf(host)).toEqual([false, true]);
   });
 
   it('meets no rule with an empty field, even a rule about what must not be there', async () => {
-    const host = await following('<bx-password-strength><input></bx-password-strength>', [{ text: 'No spaces', pattern: '^[^ ]*$' }]);
+    const host = await following('<cf-password-strength><input></cf-password-strength>', [{ text: 'No spaces', pattern: '^[^ ]*$' }]);
     expect(metOf(host)).toEqual([false]);
     await enter(host.querySelector('input')!, 'a');
     expect(metOf(host)).toEqual([true]);
   });
 
   it('keeps a rule with a pattern that is not valid unmet, and checks the others', async () => {
-    const host = await following('<bx-password-strength><input value="abc4"></bx-password-strength>', [{ text: 'Broken', pattern: '[' }, ...RULES]);
+    const host = await following('<cf-password-strength><input value="abc4"></cf-password-strength>', [{ text: 'Broken', pattern: '[' }, ...RULES]);
     expect(metOf(host)).toEqual([false, true, true]);
   });
 
   it('tells a screen reader how many rules are met once the user stops typing, and never the password', async () => {
-    const host = await following('<bx-password-strength><input></bx-password-strength>');
+    const host = await following('<cf-password-strength><input></cf-password-strength>');
     const field = host.querySelector('input')!;
     vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
     await enter(field, 'abcd');
@@ -93,7 +93,7 @@ describe('password-strength', () => {
 
   it('tells a screen reader nothing when the page loads, or when the user types in a field it no longer follows', async () => {
     vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
-    const host = await following('<bx-password-strength for="one"></bx-password-strength><input id="one" value="abcd"><input id="two" value="4">');
+    const host = await following('<cf-password-strength for="one"></cf-password-strength><input id="one" value="abcd"><input id="two" value="4">');
     vi.advanceTimersByTime(1000);
     host.setAttribute('for', 'two');
     await rendered();
@@ -104,6 +104,6 @@ describe('password-strength', () => {
   });
 
   it('shows no heading when there are no rules', async () => {
-    expect(allInside(await following('<bx-password-strength><input></bx-password-strength>', []), '[part="heading"]')).toEqual([]);
+    expect(allInside(await following('<cf-password-strength><input></cf-password-strength>', []), '[part="heading"]')).toEqual([]);
   });
 });

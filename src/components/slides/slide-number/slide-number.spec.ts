@@ -7,8 +7,8 @@ import { samples } from './slide-number.samples.ts';
 const sheet = fs.readFileSync(path.join(import.meta.dirname, 'slide-number.css'), 'utf8');
 
 describe('slide-number', () => {
-  it('styles the class bx-slide-number', () => {
-    expect(sheet).toMatch(/\.bx-slide-number(?![a-z0-9-])/);
+  it('styles the class cf-slide-number', () => {
+    expect(sheet).toMatch(/\.cf-slide-number(?![a-z0-9-])/);
   });
 });
 

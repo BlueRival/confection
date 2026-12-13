@@ -8,7 +8,7 @@ import { samples } from './exit-this-page.samples.ts';
 
 interface ExitHost extends HTMLElement { exit: (reason?: string) => Promise<boolean> }
 
-const bar = (settings: Record<string, unknown> = {}): Promise<ExitHost> => mountElement<ExitHost>('bx-exit-this-page', { href: '#safe', ...settings });
+const bar = (settings: Record<string, unknown> = {}): Promise<ExitHost> => mountElement<ExitHost>('cf-exit-this-page', { href: '#safe', ...settings });
 const hint = (host: HTMLElement): string => textsOf(host, '[part="hint"]')[0] ?? '';
 const status = (host: HTMLElement): string => textsOf(host, '[part="status"]')[0] ?? '';
 const shift = (more: KeyboardEventInit = {}): Promise<KeyboardEvent> => press(document, 'Shift', more);
@@ -19,15 +19,15 @@ afterEach(() => { vi.useRealTimers(); vi.restoreAllMocks(); });
 const leaving = () => vi.spyOn(window.location, 'replace').mockImplementation(() => {});
 
 describe('exit-this-page', () => {
-  it('renders bx-exit-this-page with its defaults', async () => {
-    const host = await mount('<bx-exit-this-page></bx-exit-this-page>');
+  it('renders cf-exit-this-page with its defaults', async () => {
+    const host = await mount('<cf-exit-this-page></cf-exit-this-page>');
     expect(host.classList.contains('hydrated')).toBe(true);
   });
 
   it('leaves at once on a click, tells the page why, and keeps a click with a modifier key for the browser', async () => {
     const replace = leaving();
     const host = await bar();
-    const exits = heard(host, 'bx-exit');
+    const exits = heard(host, 'cf-exit');
     await click(inside(host, 'a'), { ctrlKey: true });
     await click(inside(host, 'a'), { button: 1 });
     expect([replace.mock.calls.length, exits.length]).toEqual([0, 0]);
@@ -38,7 +38,7 @@ describe('exit-this-page', () => {
   it('leaves on 3 presses of Shift within a second, and shows the count while it counts', async () => {
     const replace = leaving();
     const host = await bar();
-    const exits = heard(host, 'bx-exit');
+    const exits = heard(host, 'cf-exit');
     expect([hint(host), status(host)]).toEqual(['Press Shift 3 times', '']);
     await shift();
     expect([hint(host), status(host)]).toEqual(['Shift', 'Shift']);
@@ -72,7 +72,7 @@ describe('exit-this-page', () => {
   it('stays on the page when a listener cancels the exit, and starts the count again', async () => {
     const replace = leaving();
     const host = await bar();
-    host.addEventListener('bx-exit', (event) => event.preventDefault());
+    host.addEventListener('cf-exit', (event) => event.preventDefault());
     await shift();
     await shift();
     await shift();
@@ -85,7 +85,7 @@ describe('exit-this-page', () => {
   it('offers exit() that gives true and tells the page the reason, "method" by default', async () => {
     const replace = leaving();
     const host = await bar({ href: '#elsewhere' });
-    const exits = heard(host, 'bx-exit');
+    const exits = heard(host, 'cf-exit');
     expect([await host.exit(), await host.exit('timeout')]).toEqual([true, true]);
     expect([exits, replace.mock.calls]).toEqual([[{ reason: 'method' }, { reason: 'timeout' }], [['#elsewhere'], ['#elsewhere']]]);
   });

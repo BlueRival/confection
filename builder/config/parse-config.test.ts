@@ -16,7 +16,7 @@ const problemsOf = (raw: unknown): string => {
 describe('a config with nothing in it', () => {
   it('gets the defaults', () => {
     const config = parseConfig({});
-    expect(config.prefix).toBe('bx');
+    expect(config.prefix).toBe('cf');
     expect(config.theme.default).toBe('light');
     expect(config.brand).toEqual({ officialSite: false, footerLink: 'Terms' });
     expect(config.terms).toEqual({ tenant: 'account', identifier: 'site', serviceName: 'Services' });

@@ -7,15 +7,15 @@ import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { inside, textsOf } from '../../../../spec-support/user.ts';
 
 describe('fieldset', () => {
-  it('renders bx-fieldset with its defaults', async () => {
-    const host = await mount('<bx-fieldset></bx-fieldset>');
+  it('renders cf-fieldset with its defaults', async () => {
+    const host = await mount('<cf-fieldset></cf-fieldset>');
     expect(host.classList.contains('hydrated')).toBe(true);
   });
 });
 
 describe('how a fieldset acts on its fields', () => {
   it('disables the fields inside, and enables again only those it disabled', async () => {
-    const host = await mountElement('bx-fieldset', { legend: 'Contact' }, '<input id="a"><input id="b" disabled>');
+    const host = await mountElement('cf-fieldset', { legend: 'Contact' }, '<input id="a"><input id="b" disabled>');
     const [a, b] = [host.querySelector<HTMLInputElement>('#a')!, host.querySelector<HTMLInputElement>('#b')!];
     Reflect.set(host, 'disabled', true);
     await rendered();
@@ -26,7 +26,7 @@ describe('how a fieldset acts on its fields', () => {
   });
 
   it('names the group by its legend, and describes it with the hint and the error', async () => {
-    const host = await mountElement('bx-fieldset', { legend: 'Contact', hint: 'Pick one', error: 'Choose how' });
+    const host = await mountElement('cf-fieldset', { legend: 'Contact', hint: 'Pick one', error: 'Choose how' });
     const group = inside(host, '[part="base"]');
     expect([group.getAttribute('role'), group.getAttribute('aria-describedby'), textsOf(host, '[part="error"]')]).toEqual(['group', 'hint error', ['Error: Choose how']]);
     Reflect.set(host, 'error', '');

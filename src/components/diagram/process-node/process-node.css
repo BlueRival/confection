@@ -1,48 +1,48 @@
 /* Implements components/process-node/spec.md, spec version 0.1.0. */
 /** A process node is a rectangle that stands for one step in a flow. */
-@layer bx.elements {
-  .bx-process-node {
-    color: var(--bx-color-text-primary);
+@layer cf.elements {
+  .cf-process-node {
+    color: var(--cf-color-text-primary);
   }
 
-  .bx-process-node__shape {
-    fill: var(--bx-color-background-surface);
-    stroke: var(--bx-color-border-strong);
-    stroke-width: var(--bx-border-width-thin);
-    rx: var(--bx-radius-detail);
-    ry: var(--bx-radius-detail);
+  .cf-process-node__shape {
+    fill: var(--cf-color-background-surface);
+    stroke: var(--cf-color-border-strong);
+    stroke-width: var(--cf-border-width-thin);
+    rx: var(--cf-radius-detail);
+    ry: var(--cf-radius-detail);
   }
 
-  .bx-process-node__bar {
+  .cf-process-node__bar {
     fill: none;
-    stroke: var(--bx-color-border-strong);
-    stroke-width: var(--bx-border-width-thin);
+    stroke: var(--cf-color-border-strong);
+    stroke-width: var(--cf-border-width-thin);
   }
 
-  .bx-process-node__label {
-    font-family: var(--bx-type-label-md-font-family);
-    font-weight: var(--bx-type-label-md-font-weight);
-    font-size: var(--bx-type-label-md-font-size);
-    line-height: var(--bx-type-label-md-line-height);
-    letter-spacing: var(--bx-type-label-md-letter-spacing);
-    fill: var(--bx-color-text-primary);
+  .cf-process-node__label {
+    font-family: var(--cf-type-label-md-font-family);
+    font-weight: var(--cf-type-label-md-font-weight);
+    font-size: var(--cf-type-label-md-font-size);
+    line-height: var(--cf-type-label-md-line-height);
+    letter-spacing: var(--cf-type-label-md-letter-spacing);
+    fill: var(--cf-color-text-primary);
     text-anchor: middle;
     dominant-baseline: central;
   }
 
-  .bx-process-node__detail {
-    font-family: var(--bx-type-caption-font-family);
-    font-weight: var(--bx-type-caption-font-weight);
-    font-size: var(--bx-type-caption-font-size);
-    line-height: var(--bx-type-caption-line-height);
-    letter-spacing: var(--bx-type-caption-letter-spacing);
-    fill: var(--bx-color-text-secondary);
+  .cf-process-node__detail {
+    font-family: var(--cf-type-caption-font-family);
+    font-weight: var(--cf-type-caption-font-weight);
+    font-size: var(--cf-type-caption-font-size);
+    line-height: var(--cf-type-caption-line-height);
+    letter-spacing: var(--cf-type-caption-letter-spacing);
+    fill: var(--cf-color-text-secondary);
     text-anchor: middle;
     dominant-baseline: central;
   }
 
   /* A drawing keeps a readable size. A narrow figure scrolls it sideways, and a wide figure stops it from growing. */
-  .bx-process-node__canvas {
+  .cf-process-node__canvas {
     display: block;
     inline-size: 100%;
     min-inline-size: 40em;

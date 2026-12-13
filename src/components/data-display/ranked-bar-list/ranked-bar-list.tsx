@@ -22,11 +22,11 @@ const DEFAULTS = {
  * @part fill - The proportional part of the bar.
  */
 @Component({
-  tag: 'bx-ranked-bar-list',
+  tag: 'cf-ranked-bar-list',
   styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'ranked-bar-list.css', 'ranked-bar-list.host.css'],
   shadow: true,
 })
-export class BxRankedBarList {
+export class CfRankedBarList {
   @Element() host!: HTMLElement;
 
   /** The name of the list for assistive technology. The default is "Ranked list". */
@@ -39,29 +39,29 @@ export class BxRankedBarList {
   @Prop({ mutable: true }) items: RankedBarItem[] = [];
 
   componentWillRender(): void {
-    applyDefaults<BxRankedBarList>(this, DEFAULTS);
+    applyDefaults<CfRankedBarList>(this, DEFAULTS);
   }
 
   // Each fill width is the custom property --ranked-bar-list-value, set on the fill after each render.
   componentDidRender(): void {
-    this.host.shadowRoot?.querySelectorAll<HTMLElement>('.bx-ranked-bar-list__fill').forEach((fill, index) => {
+    this.host.shadowRoot?.querySelectorAll<HTMLElement>('.cf-ranked-bar-list__fill').forEach((fill, index) => {
       fill.style.setProperty('--ranked-bar-list-value', String(this.items[index]?.percent ?? 0));
     });
   }
 
   render(): VNode {
     const classes = {
-      'bx-ranked-bar-list': true,
-      'bx-ranked-bar-list--numbered': this.numbered,
-      'bx-ranked-bar-list--sm': this.size === 'small',
+      'cf-ranked-bar-list': true,
+      'cf-ranked-bar-list--numbered': this.numbered,
+      'cf-ranked-bar-list--sm': this.size === 'small',
     };
     return (
       <ol part="base" class={classes} aria-label={this.label || 'Ranked list'}>
         {this.items.map((item) => (
-          <li part="item" class="bx-ranked-bar-list__item">
-            <span part="label" class="bx-ranked-bar-list__label">{item.label}</span>
-            <span part="value" class="bx-ranked-bar-list__value">{item.value}</span>
-            <div part="bar" class="bx-ranked-bar-list__bar" aria-hidden="true"><div part="fill" class="bx-ranked-bar-list__fill"></div></div>
+          <li part="item" class="cf-ranked-bar-list__item">
+            <span part="label" class="cf-ranked-bar-list__label">{item.label}</span>
+            <span part="value" class="cf-ranked-bar-list__value">{item.value}</span>
+            <div part="bar" class="cf-ranked-bar-list__bar" aria-hidden="true"><div part="fill" class="cf-ranked-bar-list__fill"></div></div>
           </li>
         ))}
       </ol>

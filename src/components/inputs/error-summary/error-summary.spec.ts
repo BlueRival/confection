@@ -15,7 +15,7 @@ async function summary(settings: Record<string, unknown> = {}): Promise<SummaryH
   const field = document.createElement('input');
   field.id = 'name';
   document.body.replaceChildren(field);
-  const host = document.createElement('bx-error-summary');
+  const host = document.createElement('cf-error-summary');
   Object.assign(host, { errors: ERRORS, ...settings });
   document.body.prepend(host);
   await vi.waitFor(() => expect(host.classList.contains('hydrated')).toBe(true));
@@ -23,8 +23,8 @@ async function summary(settings: Record<string, unknown> = {}): Promise<SummaryH
 }
 
 describe('error-summary', () => {
-  it('renders bx-error-summary with its defaults', async () => {
-    const host = await mount('<bx-error-summary></bx-error-summary>');
+  it('renders cf-error-summary with its defaults', async () => {
+    const host = await mount('<cf-error-summary></cf-error-summary>');
     expect(host.classList.contains('hydrated')).toBe(true);
   });
 
@@ -54,7 +54,7 @@ describe('error-summary', () => {
 
   it('moves the focus to the field of the link, once, and tells the page the href and the message', async () => {
     const host = await summary();
-    const events = heard(host, 'bx-select-error');
+    const events = heard(host, 'cf-select-error');
     const field = document.getElementById('name');
     const click1 = await click(inside(host, '[part="link"]'));
     expect([events, document.activeElement === field, click1.defaultPrevented]).toEqual([[{ href: '#name', message: 'Enter a name' }], true, true]);
@@ -62,7 +62,7 @@ describe('error-summary', () => {
 
   it('leaves the move to the page when the page cancels the event, and does nothing for a link to no field', async () => {
     const host = await summary();
-    host.addEventListener('bx-select-error', (event) => event.preventDefault(), { once: true });
+    host.addEventListener('cf-select-error', (event) => event.preventDefault(), { once: true });
     const field = document.getElementById('name');
     await click(inside(host, '[part="link"]'));
     expect(document.activeElement === field).toBe(false);

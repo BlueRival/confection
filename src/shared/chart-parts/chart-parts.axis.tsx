@@ -83,7 +83,7 @@ export function categoryAxis(texts: readonly unknown[], { left, right, w, paddin
  */
 export function categoryText({ lines, x, y, active = false, lineHeight = 15.6, turned = false }: { lines: readonly string[] | null; x: number; y: number; active?: boolean; lineHeight?: number; turned?: boolean }): VNode | null {
   if (!lines) return null;
-  const cls = `bx-chart-axis__category ${active ? 'bx-chart-axis__category--active' : ''}`;
+  const cls = `cf-chart-axis__category ${active ? 'cf-chart-axis__category--active' : ''}`;
   if (turned) return <text class={cls} x={x} y={y} text-anchor="end" transform={`rotate(-45 ${x} ${y})`} pointer-events="none">{lines[0]}</text>;
   return (
     <text class={cls} x={x} y={y} text-anchor="middle" pointer-events="none">
@@ -124,10 +124,10 @@ export function dateAxisLabels({ ts, room, x, text, start, y, size = FONT }: { t
  * The end label of a line: the text right of the line's end at (x, y), at `labelY` when it was moved apart from other end labels, with a short leader from
  * the end to the label when it moved, so the label is joined to its line.
  */
-export function endLabel({ x, y, labelY, text, offset = 12, className = 'bx-chart-axis__value' }: { x: number; y: number; labelY: number; text: string; offset?: number; className?: string }): VNode[] {
+export function endLabel({ x, y, labelY, text, offset = 12, className = 'cf-chart-axis__value' }: { x: number; y: number; labelY: number; text: string; offset?: number; className?: string }): VNode[] {
   const moved = Math.abs(labelY - y) > 1;
   return [
-    moved ? <path class="bx-chart-axis__leader" d={`M${x + 6},${y}L${x + offset - 3},${labelY}`}></path> : null,
+    moved ? <path class="cf-chart-axis__leader" d={`M${x + 6},${y}L${x + offset - 3},${labelY}`}></path> : null,
     <text class={className} x={x + offset} y={labelY} dy="0.32em" pointer-events="none">{text}</text>,
   ].filter((node): node is VNode => node !== null);
 }

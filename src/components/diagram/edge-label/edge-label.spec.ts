@@ -7,11 +7,11 @@ import { samples } from './edge-label.samples.ts';
 const sheet = fs.readFileSync(path.join(import.meta.dirname, 'edge-label.css'), 'utf8');
 
 describe('edge-label', () => {
-  it('styles the class bx-edge-label', () => {
-    expect(sheet).toMatch(/\.bx-edge-label(?![a-z0-9-])/);
+  it('styles the class cf-edge-label', () => {
+    expect(sheet).toMatch(/\.cf-edge-label(?![a-z0-9-])/);
   });
 });
 
 checkContract(import.meta.dirname, samples, {
-  classes: ['bx-edge-label--on-surface'],
+  classes: ['cf-edge-label--on-surface'],
 });

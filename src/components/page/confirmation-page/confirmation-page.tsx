@@ -13,15 +13,15 @@ const DEFAULTS = { links: [] as ConfirmationLink[] };
 /**
  * A confirmation page tells the user that a task is done, gives the reference number, and says what happens next. The
  * title, the reference, and the email address are attributes. The steps that follow are the content between the tags,
- * normally a `bx-ordered-list`. The links onward are the `links` property: [{ label, href }]. The title is the `h1` of
+ * normally a `cf-ordered-list`. The links onward are the `links` property: [{ label, href }]. The title is the `h1` of
  * the page unless `heading-level` says otherwise. The page is a whole page: it draws its own `main` landmark and a skip
  * link, and the frame is the content of the `banner`, `header`, and `footer` slots. A region with no content is not
  * drawn.
  *
  * @slot - What happens next: an ordered list of 2 to 5 steps.
  * @slot banner - A banner along the top edge.
- * @slot header - The app header, a `bx-app-header`.
- * @slot footer - The app footer, a `bx-app-footer`.
+ * @slot header - The app header, a `cf-app-header`.
+ * @slot footer - The app footer, a `cf-app-footer`.
  * @part skip-link - The link that moves focus to the main region. It is drawn when the page has a banner or a header.
  * @part banner - The region of the banner.
  * @part header - The region of the header.
@@ -40,14 +40,14 @@ const DEFAULTS = { links: [] as ConfirmationLink[] };
  * @part footer - The region of the footer.
  */
 @Component({
-  tag: 'bx-confirmation-page',
+  tag: 'cf-confirmation-page',
   styleUrls: [
     '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'confirmation-page.css',
     '../../text-styles/section-heading/section-heading.css', '../../actions/skip-link/skip-link.css', 'confirmation-page.host.css',
   ],
   shadow: true,
 })
-export class BxConfirmationPage {
+export class CfConfirmationPage {
   @Element() host!: HTMLElement;
 
   /** The text of the heading. */
@@ -76,7 +76,7 @@ export class BxConfirmationPage {
   }
 
   componentWillRender(): void {
-    applyDefaults<BxConfirmationPage>(this, DEFAULTS);
+    applyDefaults<CfConfirmationPage>(this, DEFAULTS);
   }
 
   // The skip link names a region inside the shadow root, which a fragment link cannot reach, so it moves focus itself.
@@ -91,10 +91,10 @@ export class BxConfirmationPage {
   private panel(): VNode {
     const Title = headingTag(this.headingLevel, 1);
     return (
-      <div part="panel" class="bx-confirmation-page__panel">
-        <Icon name="success" class="bx-confirmation-page__icon" />
-        <Title part="title" class="bx-confirmation-page__title">{this.heading}</Title>
-        {this.reference ? <p part="reference" class="bx-confirmation-page__reference">{this.referenceLabel} <span part="reference-number" class="bx-confirmation-page__reference-number">{this.reference}</span></p> : null}
+      <div part="panel" class="cf-confirmation-page__panel">
+        <Icon name="success" class="cf-confirmation-page__icon" />
+        <Title part="title" class="cf-confirmation-page__title">{this.heading}</Title>
+        {this.reference ? <p part="reference" class="cf-confirmation-page__reference">{this.referenceLabel} <span part="reference-number" class="cf-confirmation-page__reference-number">{this.reference}</span></p> : null}
       </div>
     );
   }
@@ -102,8 +102,8 @@ export class BxConfirmationPage {
   private next(): VNode {
     const NextTitle = headingTag(Math.min(6, (Number(this.headingLevel) || 1) + 1), 2);
     return (
-      <section part="next" class="bx-confirmation-page__next" aria-labelledby="next-title">
-        <NextTitle part="next-title" class="bx-section-heading" id="next-title">{this.nextHeading}</NextTitle>
+      <section part="next" class="cf-confirmation-page__next" aria-labelledby="next-title">
+        <NextTitle part="next-title" class="cf-section-heading" id="next-title">{this.nextHeading}</NextTitle>
         <slot></slot>
       </section>
     );
@@ -111,8 +111,8 @@ export class BxConfirmationPage {
 
   private linkList(): VNode {
     return (
-      <ul part="links" class="bx-confirmation-page__links">
-        {this.links.map(({ label, href }) => <li part="link"><bx-link variant="standalone" href={href}>{label}</bx-link></li>)}
+      <ul part="links" class="cf-confirmation-page__links">
+        {this.links.map(({ label, href }) => <li part="link"><cf-link variant="standalone" href={href}>{label}</cf-link></li>)}
       </ul>
     );
   }
@@ -121,14 +121,14 @@ export class BxConfirmationPage {
     const hasBanner = this.slots.has('banner');
     const hasHeader = this.slots.has('header');
     return [
-      hasBanner || hasHeader ? <a part="skip-link" class="bx-skip-link" href="#main-content" onClick={this.skip}>Skip to main content</a> : null,
+      hasBanner || hasHeader ? <a part="skip-link" class="cf-skip-link" href="#main-content" onClick={this.skip}>Skip to main content</a> : null,
       hasBanner ? <div part="banner"><slot name="banner"></slot></div> : null,
       hasHeader ? <div part="header"><slot name="header"></slot></div> : null,
-      <main part="base" class="bx-confirmation-page" id="main-content" tabindex={-1}>
-        <div class="bx-confirmation-page__body">
-          <div part="column" class="bx-confirmation-page__column">
+      <main part="base" class="cf-confirmation-page" id="main-content" tabindex={-1}>
+        <div class="cf-confirmation-page__body">
+          <div part="column" class="cf-confirmation-page__column">
             {this.panel()}
-            {this.email ? <p part="receipt" class="bx-confirmation-page__receipt">We sent a confirmation to {this.email}.</p> : null}
+            {this.email ? <p part="receipt" class="cf-confirmation-page__receipt">We sent a confirmation to {this.email}.</p> : null}
             {this.slots.has() ? this.next() : null}
             {this.links.length ? this.linkList() : null}
           </div>

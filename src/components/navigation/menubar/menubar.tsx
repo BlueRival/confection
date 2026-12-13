@@ -35,7 +35,7 @@ interface Focused {
  * `heading` shows a heading above the item and names the group of items from there to the next heading or line. `shortcut` is the text of the keys at the end
  * of the item: the page listens for them. `type` is `checkbox` or `radio`, for an item that shows a mark when it is `checked`. A checkbox leaves the menu open.
  *
- * @fires bx-select - When the user chooses an item. `detail.value` is the item's `value`, or its `label` when it has no value.
+ * @fires cf-select - When the user chooses an item. `detail.value` is the item's `value`, or its `label` when it has no value.
  * @part bar - The row of menu names.
  * @part name - One menu name in the bar.
  * @part menu - The raised list of items, of a menu or of a submenu.
@@ -47,11 +47,11 @@ interface Focused {
  * @part icon - Each icon it shows.
  */
 @Component({
-  tag: 'bx-menubar',
+  tag: 'cf-menubar',
   styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../dropdown-menu/dropdown-menu.css', 'menubar.css', 'menubar.host.css'],
   shadow: true,
 })
-export class BxMenubar {
+export class CfMenubar {
   @Element() host!: HTMLElement;
 
   /** The accessible name of the bar. */
@@ -68,7 +68,7 @@ export class BxMenubar {
   @State() _side: SubmenuPlace['side'] = 'after';
   @State() _up = false;
   /** When the user chooses an item. `detail.value` is the item's `value`, or its `label` when it has no value. */
-  @Event({ eventName: 'bx-select', bubbles: true, composed: true, cancelable: false }) bxSelect!: EventEmitter<MenuChoice>;
+  @Event({ eventName: 'cf-select', bubbles: true, composed: true, cancelable: false }) cfSelect!: EventEmitter<MenuChoice>;
 
   private readonly typing = menuTyping();
   private readonly placement = placementWatch(() => this.place());
@@ -91,7 +91,7 @@ export class BxMenubar {
   }
 
   componentWillRender(): void {
-    applyDefaults<BxMenubar>(this, DEFAULTS);
+    applyDefaults<CfMenubar>(this, DEFAULTS);
   }
 
   componentDidRender(): void {
@@ -256,7 +256,7 @@ export class BxMenubar {
       return;
     }
     if (item.type) this.menus = this.menus.map((menu) => ({ ...menu, items: itemsAfter(menu.items, item) }));
-    this.bxSelect.emit(choiceOf(item));
+    this.cfSelect.emit(choiceOf(item));
     // A person may check several items, so a checkbox leaves the menu open.
     if (item.type !== 'checkbox') this.show(CLOSED, CLOSED, `name-${this._tab}`);
   }
@@ -280,14 +280,14 @@ export class BxMenubar {
   private renderMenu({ label, items }: MenubarMenu, index: number) {
     const open = index === this._menu;
     const classes = {
-      'bx-menubar__menu': true,
-      'bx-menubar__menu--open': open,
-      'bx-menubar__menu--above': open && this._above,
-      'bx-menubar__menu--end': open && this._end,
+      'cf-menubar__menu': true,
+      'cf-menubar__menu--open': open,
+      'cf-menubar__menu--above': open && this._above,
+      'cf-menubar__menu--end': open && this._end,
     };
     return (
-      <div role="none" class="bx-menubar__entry">
-        <button part="name" id={`name-${index}`} type="button" role="menuitem" class="bx-menubar__name"
+      <div role="none" class="cf-menubar__entry">
+        <button part="name" id={`name-${index}`} type="button" role="menuitem" class="cf-menubar__name"
           tabindex={index === Math.min(this._tab, this.menus.length - 1) ? '0' : '-1'} aria-haspopup="menu" aria-expanded={open ? 'true' : 'false'}
           onClick={() => this.clickName(index)} onPointerEnter={(event) => this.enterName(event, index)}>
           {label}
@@ -301,7 +301,7 @@ export class BxMenubar {
 
   render() {
     return (
-      <div part="bar" id="bar" class="bx-menubar" role="menubar" aria-label={this.label} onKeyDown={this.handleKeydown} onFocusout={this.handleFocusout}>
+      <div part="bar" id="bar" class="cf-menubar" role="menubar" aria-label={this.label} onKeyDown={this.handleKeydown} onFocusout={this.handleFocusout}>
         {this.menus.map((menu, index) => this.renderMenu(menu, index))}
       </div>
     );

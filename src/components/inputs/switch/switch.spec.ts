@@ -8,8 +8,8 @@ import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { heard, inside, send, textsOf } from '../../../../spec-support/user.ts';
 
 describe('switch', () => {
-  it('renders bx-switch with its defaults', async () => {
-    const host = await mount('<bx-switch></bx-switch>');
+  it('renders cf-switch with its defaults', async () => {
+    const host = await mount('<cf-switch></cf-switch>');
     expect(host.classList.contains('hydrated')).toBe(true);
   });
 });
@@ -18,7 +18,7 @@ const call = (host: HTMLElement, name: string, ...values: unknown[]): unknown =>
 
 describe('how a switch works in a form', () => {
   it('checked by a person, fires input and change once, clears the mixed state, and sends its value only while checked', async () => {
-    const host = await mountElement('bx-switch', { name: 'agree', value: 'yes' });
+    const host = await mountElement('cf-switch', { name: 'agree', value: 'yes' });
     const field = inside<HTMLInputElement>(host, 'input');
     const inputs = heard(host, 'input');
     const changes = heard(host, 'change');
@@ -34,7 +34,7 @@ describe('how a switch works in a form', () => {
   });
 
   it('goes back to its first state on reset, and takes a restored state', async () => {
-    const host = await mount('<bx-switch checked value="yes"></bx-switch>');
+    const host = await mount('<cf-switch checked value="yes"></cf-switch>');
     const field = inside<HTMLInputElement>(host, 'input');
     field.checked = false;
     await send(field, new Event('input', { bubbles: true }));
@@ -49,7 +49,7 @@ describe('how a switch works in a form', () => {
   });
 
   it('has the switch role, and says On or Off only when asked', async () => {
-    const host = await mountElement('bx-switch', { showState: true });
+    const host = await mountElement('cf-switch', { showState: true });
     expect([inside(host, 'input').getAttribute('role'), textsOf(host, '[part="state"]')]).toEqual(['switch', ['Off']]);
     Reflect.set(host, 'checked', true);
     await rendered();

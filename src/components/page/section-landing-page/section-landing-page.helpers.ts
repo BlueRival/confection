@@ -1,8 +1,8 @@
 import { itemText } from '../../../shared/slots';
 import type { LandingCard, LandingGroup } from './section-landing-page.types';
 
-const CARD = 'bx-section-landing-card';
-const GROUP = 'bx-section-landing-group';
+const CARD = 'cf-section-landing-card';
+const GROUP = 'cf-section-landing-group';
 
 export interface LandingSets {
   readonly grouped: boolean;

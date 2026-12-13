@@ -18,7 +18,7 @@ const ROWS: SampleValue = [
 const DETAIL = '<p slot="detail-p2">A copy of storefront-prod for trying changes. Its data is replaced every night.</p>';
 
 export const samples: readonly Sample[] = [
-  { name: 'Nothing selected', tag: 'bx-selectable-table', settings: { columns: COLUMNS, rows: ROWS, caption: 'Projects', itemName: 'projects' }, html: '' },
-  { name: 'Two rows selected with an action', tag: 'bx-selectable-table', settings: { columns: COLUMNS, rows: ROWS, caption: 'Projects', itemName: 'projects', selectedIds: ['p1', 'p3'] }, html: '<bx-button slot="bulk-actions" variant="secondary" size="sm">Archive</bx-button>' },
-  { name: 'Compact and striped, with a row open', tag: 'bx-selectable-table', settings: { columns: COLUMNS, rows: ROWS, caption: 'Projects', itemName: 'projects', density: 'compact', striped: true, selectedIds: ['p5'], expandable: true, openIds: ['p2'] }, html: DETAIL },
+  { name: 'Nothing selected', tag: 'cf-selectable-table', settings: { columns: COLUMNS, rows: ROWS, caption: 'Projects', itemName: 'projects' }, html: '' },
+  { name: 'Two rows selected with an action', tag: 'cf-selectable-table', settings: { columns: COLUMNS, rows: ROWS, caption: 'Projects', itemName: 'projects', selectedIds: ['p1', 'p3'] }, html: '<cf-button slot="bulk-actions" variant="secondary" size="sm">Archive</cf-button>' },
+  { name: 'Compact and striped, with a row open', tag: 'cf-selectable-table', settings: { columns: COLUMNS, rows: ROWS, caption: 'Projects', itemName: 'projects', density: 'compact', striped: true, selectedIds: ['p5'], expandable: true, openIds: ['p2'] }, html: DETAIL },
 ];

@@ -1,6 +1,6 @@
 // One option that is turned on or off. It renders the checkbox inside its shadow root.
 import { AttachInternals, Component, Element, Prop, h } from '@stencil/core';
-import { BxFormControl } from '../../../shared/form-control';
+import { CfFormControl } from '../../../shared/form-control';
 import { Icon } from '../../../shared/icon/icon';
 
 /**
@@ -18,7 +18,7 @@ import { Icon } from '../../../shared/icon/icon';
  * @part icon - Each icon it shows.
  */
 @Component({
-  tag: 'bx-checkbox',
+  tag: 'cf-checkbox',
   styleUrls: [
     '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../form-field/form-field.css',
     '../../feedback/inline-validation-message/inline-validation-message.css', 'checkbox.css', 'checkbox.host.css',
@@ -26,7 +26,7 @@ import { Icon } from '../../../shared/icon/icon';
   shadow: { delegatesFocus: true },
   formAssociated: true,
 })
-export class BxCheckbox extends BxFormControl {
+export class CfCheckbox extends CfFormControl {
   @Element() host!: HTMLElement;
   @AttachInternals() internals!: ElementInternals;
 
@@ -84,20 +84,20 @@ export class BxCheckbox extends BxFormControl {
   }
 
   render() {
-    const optional = this.optional && !this.required ? [' ', <span class="bx-checkbox__optional">(optional)</span>] : null;
+    const optional = this.optional && !this.required ? [' ', <span class="cf-checkbox__optional">(optional)</span>] : null;
     return (
-      <div part="field" class={{ 'bx-form-field': true, 'bx-form-field--error': Boolean(this.shownError) }}>
+      <div part="field" class={{ 'cf-form-field': true, 'cf-form-field--error': Boolean(this.shownError) }}>
         {this.renderError()}
-        <div part="row" class="bx-checkbox">
-          <input part="input" id="control" class="bx-checkbox__input" type="checkbox"
+        <div part="row" class="cf-checkbox">
+          <input part="input" id="control" class="cf-checkbox__input" type="checkbox"
             checked={this.checked} required={this.required} disabled={this.disabled}
             aria-invalid={this.shownError ? 'true' : undefined} aria-describedby={this.describedByIds()}
             onInput={this.handleCheckInput} onChange={this.handleCheckChange} />
-          <span part="box" class="bx-checkbox__box" aria-hidden="true"></span>
-          <Icon name="check" class="bx-checkbox__icon bx-checkbox__icon--check" />
-          <Icon name="minus" class="bx-checkbox__icon bx-checkbox__icon--minus" />
-          <label part="label" class={{ 'bx-checkbox__label': true, 'bx-visually-hidden-text': this.hideLabel }} htmlFor="control">{this.label}{optional}</label>
-          {this.hint ? <p part="hint" class="bx-checkbox__hint" id="hint">{this.hint}</p> : null}
+          <span part="box" class="cf-checkbox__box" aria-hidden="true"></span>
+          <Icon name="check" class="cf-checkbox__icon cf-checkbox__icon--check" />
+          <Icon name="minus" class="cf-checkbox__icon cf-checkbox__icon--minus" />
+          <label part="label" class={{ 'cf-checkbox__label': true, 'cf-visually-hidden-text': this.hideLabel }} htmlFor="control">{this.label}{optional}</label>
+          {this.hint ? <p part="hint" class="cf-checkbox__hint" id="hint">{this.hint}</p> : null}
         </div>
       </div>
     );

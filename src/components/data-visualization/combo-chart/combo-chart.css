@@ -1,97 +1,97 @@
 /* Implements components/combo-chart/spec.md, spec version 0.1.0. */
-@layer bx.elements {
-  .bx-combo-chart__bar {
-    fill: var(--bx-color-dataviz-categorical-1);
-    transition: opacity var(--bx-motion-duration-fast) var(--bx-motion-easing-standard);
+@layer cf.elements {
+  .cf-combo-chart__bar {
+    fill: var(--cf-color-dataviz-categorical-1);
+    transition: opacity var(--cf-motion-duration-fast) var(--cf-motion-easing-standard);
   }
 
-  .bx-combo-chart__bar--s2 { fill: var(--bx-color-dataviz-categorical-2); }
-  .bx-combo-chart__bar--s3 { fill: var(--bx-color-dataviz-categorical-3); }
-  .bx-combo-chart__bar--s4 { fill: var(--bx-color-dataviz-categorical-4); }
-  .bx-combo-chart__bar--s5 { fill: var(--bx-color-dataviz-categorical-5); }
-  .bx-combo-chart__bar--s6 { fill: var(--bx-color-dataviz-categorical-6); }
-  .bx-combo-chart__bar--s7 { fill: var(--bx-color-dataviz-categorical-7); }
-  .bx-combo-chart__bar--s8 { fill: var(--bx-color-dataviz-categorical-8); }
+  .cf-combo-chart__bar--s2 { fill: var(--cf-color-dataviz-categorical-2); }
+  .cf-combo-chart__bar--s3 { fill: var(--cf-color-dataviz-categorical-3); }
+  .cf-combo-chart__bar--s4 { fill: var(--cf-color-dataviz-categorical-4); }
+  .cf-combo-chart__bar--s5 { fill: var(--cf-color-dataviz-categorical-5); }
+  .cf-combo-chart__bar--s6 { fill: var(--cf-color-dataviz-categorical-6); }
+  .cf-combo-chart__bar--s7 { fill: var(--cf-color-dataviz-categorical-7); }
+  .cf-combo-chart__bar--s8 { fill: var(--cf-color-dataviz-categorical-8); }
 
-  .bx-combo-chart__bar--active {
+  .cf-combo-chart__bar--active {
     opacity: 0.8;
   }
 
-  .bx-combo-chart__line {
+  .cf-combo-chart__line {
     fill: none;
-    stroke: var(--bx-color-dataviz-categorical-1);
-    stroke-width: var(--bx-border-width-thick);
+    stroke: var(--cf-color-dataviz-categorical-1);
+    stroke-width: var(--cf-border-width-thick);
     stroke-linejoin: round;
     stroke-linecap: round;
   }
 
-  .bx-combo-chart__line--s2 { stroke: var(--bx-color-dataviz-categorical-2); }
-  .bx-combo-chart__line--s3 { stroke: var(--bx-color-dataviz-categorical-3); }
-  .bx-combo-chart__line--s4 { stroke: var(--bx-color-dataviz-categorical-4); }
-  .bx-combo-chart__line--s5 { stroke: var(--bx-color-dataviz-categorical-5); }
-  .bx-combo-chart__line--s6 { stroke: var(--bx-color-dataviz-categorical-6); }
-  .bx-combo-chart__line--s7 { stroke: var(--bx-color-dataviz-categorical-7); }
-  .bx-combo-chart__line--s8 { stroke: var(--bx-color-dataviz-categorical-8); }
+  .cf-combo-chart__line--s2 { stroke: var(--cf-color-dataviz-categorical-2); }
+  .cf-combo-chart__line--s3 { stroke: var(--cf-color-dataviz-categorical-3); }
+  .cf-combo-chart__line--s4 { stroke: var(--cf-color-dataviz-categorical-4); }
+  .cf-combo-chart__line--s5 { stroke: var(--cf-color-dataviz-categorical-5); }
+  .cf-combo-chart__line--s6 { stroke: var(--cf-color-dataviz-categorical-6); }
+  .cf-combo-chart__line--s7 { stroke: var(--cf-color-dataviz-categorical-7); }
+  .cf-combo-chart__line--s8 { stroke: var(--cf-color-dataviz-categorical-8); }
 
-  .bx-combo-chart__ring {
-    fill: var(--bx-color-background-surface);
+  .cf-combo-chart__ring {
+    fill: var(--cf-color-background-surface);
   }
 
-  .bx-combo-chart__dot {
-    fill: var(--bx-color-dataviz-categorical-1);
+  .cf-combo-chart__dot {
+    fill: var(--cf-color-dataviz-categorical-1);
   }
 
-  .bx-combo-chart__dot--s2 { fill: var(--bx-color-dataviz-categorical-2); }
-  .bx-combo-chart__dot--s3 { fill: var(--bx-color-dataviz-categorical-3); }
-  .bx-combo-chart__dot--s4 { fill: var(--bx-color-dataviz-categorical-4); }
-  .bx-combo-chart__dot--s5 { fill: var(--bx-color-dataviz-categorical-5); }
-  .bx-combo-chart__dot--s6 { fill: var(--bx-color-dataviz-categorical-6); }
-  .bx-combo-chart__dot--s7 { fill: var(--bx-color-dataviz-categorical-7); }
-  .bx-combo-chart__dot--s8 { fill: var(--bx-color-dataviz-categorical-8); }
+  .cf-combo-chart__dot--s2 { fill: var(--cf-color-dataviz-categorical-2); }
+  .cf-combo-chart__dot--s3 { fill: var(--cf-color-dataviz-categorical-3); }
+  .cf-combo-chart__dot--s4 { fill: var(--cf-color-dataviz-categorical-4); }
+  .cf-combo-chart__dot--s5 { fill: var(--cf-color-dataviz-categorical-5); }
+  .cf-combo-chart__dot--s6 { fill: var(--cf-color-dataviz-categorical-6); }
+  .cf-combo-chart__dot--s7 { fill: var(--cf-color-dataviz-categorical-7); }
+  .cf-combo-chart__dot--s8 { fill: var(--cf-color-dataviz-categorical-8); }
 
   /* A value label that sits across a gridline or a line keeps a halo in the surface color. */
-  .bx-combo-chart__value {
-    stroke: var(--bx-color-background-surface);
-    stroke-width: var(--bx-border-width-heavy);
+  .cf-combo-chart__value {
+    stroke: var(--cf-color-background-surface);
+    stroke-width: var(--cf-border-width-heavy);
     stroke-linejoin: round;
     paint-order: stroke;
   }
 
-  .bx-combo-chart__tooltip-row {
+  .cf-combo-chart__tooltip-row {
     display: flex;
     align-items: center;
-    gap: var(--bx-space-100);
+    gap: var(--cf-space-100);
   }
 
   /* The key in the tooltip is a short line for a line series and a square for a bar series. */
-  .bx-combo-chart__key--bar {
-    inline-size: var(--bx-space-100);
-    block-size: var(--bx-space-100);
-    border-radius: var(--bx-radius-detail);
+  .cf-combo-chart__key--bar {
+    inline-size: var(--cf-space-100);
+    block-size: var(--cf-space-100);
+    border-radius: var(--cf-radius-detail);
   }
 
-  .bx-combo-chart__key--s1 { background: var(--bx-color-dataviz-categorical-1); }
-  .bx-combo-chart__key--s2 { background: var(--bx-color-dataviz-categorical-2); }
-  .bx-combo-chart__key--s3 { background: var(--bx-color-dataviz-categorical-3); }
-  .bx-combo-chart__key--s4 { background: var(--bx-color-dataviz-categorical-4); }
-  .bx-combo-chart__key--s5 { background: var(--bx-color-dataviz-categorical-5); }
-  .bx-combo-chart__key--s6 { background: var(--bx-color-dataviz-categorical-6); }
-  .bx-combo-chart__key--s7 { background: var(--bx-color-dataviz-categorical-7); }
-  .bx-combo-chart__key--s8 { background: var(--bx-color-dataviz-categorical-8); }
+  .cf-combo-chart__key--s1 { background: var(--cf-color-dataviz-categorical-1); }
+  .cf-combo-chart__key--s2 { background: var(--cf-color-dataviz-categorical-2); }
+  .cf-combo-chart__key--s3 { background: var(--cf-color-dataviz-categorical-3); }
+  .cf-combo-chart__key--s4 { background: var(--cf-color-dataviz-categorical-4); }
+  .cf-combo-chart__key--s5 { background: var(--cf-color-dataviz-categorical-5); }
+  .cf-combo-chart__key--s6 { background: var(--cf-color-dataviz-categorical-6); }
+  .cf-combo-chart__key--s7 { background: var(--cf-color-dataviz-categorical-7); }
+  .cf-combo-chart__key--s8 { background: var(--cf-color-dataviz-categorical-8); }
 
   @media (prefers-reduced-motion: reduce) {
-    .bx-combo-chart__bar {
+    .cf-combo-chart__bar {
       transition: none;
     }
   }
 
   @media (forced-colors: active) {
-    .bx-combo-chart__bar,
-    .bx-combo-chart__dot {
+    .cf-combo-chart__bar,
+    .cf-combo-chart__dot {
       fill: CanvasText;
     }
 
-    .bx-combo-chart__line {
+    .cf-combo-chart__line {
       stroke: CanvasText;
     }
   }

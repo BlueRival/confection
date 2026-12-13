@@ -1,6 +1,6 @@
 import { Component, Element, Event, Fragment, Prop, h } from '@stencil/core';
 import type { EventEmitter, VNode } from '@stencil/core';
-import { BxChart } from '../../../shared/chart';
+import { CfChart } from '../../../shared/chart';
 import { bandScale, formatValue } from '../../../shared/chart.helpers';
 import type { ChartPoint, ChartReading } from '../../../shared/chart.helpers';
 import { SIDE_GAP, shareText, sideColumns, sideName, sideValue } from '../../../shared/chart-parts/chart-parts';
@@ -12,14 +12,14 @@ import type { FunnelPlot, FunnelPointFocus, FunnelStage } from './funnel-chart.t
  * [{ label, value }], first stage first. Each stage also shows its share of the first stage. A stage without a value has no bar and
  * reads "No data".
  *
- * @fires bx-point-focus - When a stage becomes the active reading, by pointer or keyboard. detail: { index, label, value }.
+ * @fires cf-point-focus - When a stage becomes the active reading, by pointer or keyboard. detail: { index, label, value }.
  * @part figure - The figure that holds the plot, the summary, and the data table.
  * @part plot - The focusable plot area.
  * @part tooltip - The tooltip.
  * @part table - The data table disclosure.
  */
 @Component({
-  tag: 'bx-funnel-chart',
+  tag: 'cf-funnel-chart',
   styleUrls: [
     '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../../data-display/table/table.css',
     '../chart-axis/chart-axis.css', '../chart-tooltip/chart-tooltip.css', '../chart-data-table/chart-data-table.css',
@@ -28,7 +28,7 @@ import type { FunnelPlot, FunnelPointFocus, FunnelStage } from './funnel-chart.t
   ],
   shadow: true,
 })
-export class BxFunnelChart extends BxChart {
+export class CfFunnelChart extends CfChart {
   @Element() host!: HTMLElement;
 
   /** The categorical color of the bars, from 1 to 8. */
@@ -38,7 +38,7 @@ export class BxFunnelChart extends BxChart {
   /** The name of the column of values in the table of the data. */
   @Prop() valueLabel = 'Value';
   /** When a stage becomes the active reading, by pointer or keyboard. detail: { index, label, value }. */
-  @Event({ eventName: 'bx-point-focus', bubbles: true, composed: true, cancelable: false }) bxPointFocus!: EventEmitter<FunnelPointFocus>;
+  @Event({ eventName: 'cf-point-focus', bubbles: true, composed: true, cancelable: false }) cfPointFocus!: EventEmitter<FunnelPointFocus>;
 
   protected override kind = 'Funnel chart';
 
@@ -74,10 +74,10 @@ export class BxFunnelChart extends BxChart {
     if (!stage) return null;
     const shares = this.shares(stage, this.active);
     return (
-      <div class="bx-chart-tooltip" part="tooltip" aria-hidden="true">
-        <span class="bx-chart-tooltip__value">{formatValue(stage.value, this.fmt)}</span>
-        <span class="bx-chart-tooltip__label">{stage.label}</span>
-        {shares ? <span class="bx-chart-tooltip__label">{shares}</span> : null}
+      <div class="cf-chart-tooltip" part="tooltip" aria-hidden="true">
+        <span class="cf-chart-tooltip__value">{formatValue(stage.value, this.fmt)}</span>
+        <span class="cf-chart-tooltip__label">{stage.label}</span>
+        {shares ? <span class="cf-chart-tooltip__label">{shares}</span> : null}
       </div>
     );
   }
@@ -85,7 +85,7 @@ export class BxFunnelChart extends BxChart {
   override componentDidRender(): void {
     super.componentDidRender();
     const stage = this.activeChanged() ? this.stages[this.active] : undefined;
-    if (stage) this.bxPointFocus.emit({ index: this.active, label: stage.label, value: stage.value });
+    if (stage) this.cfPointFocus.emit({ index: this.active, label: stage.label, value: stage.value });
   }
 
   private measure(w: number): FunnelPlot {
@@ -127,11 +127,11 @@ export class BxFunnelChart extends BxChart {
     if (active) this.anchor = { x: m.center, y: top, below: top + band.mark, half: (width ?? 0) / 2 };
     return (
       <Fragment>
-        <rect class={`bx-chart-axis__hit ${active ? 'bx-chart-axis__hit--active' : ''}`} x="0" y={band.start(i)} width={this.width} height={band.band}
+        <rect class={`cf-chart-axis__hit ${active ? 'cf-chart-axis__hit--active' : ''}`} x="0" y={band.start(i)} width={this.width} height={band.band}
           rx="4" onPointerEnter={() => { this.active = i; }}></rect>
         {sideName(m.lines[i] ?? [], middle, active)}
         {this.renderSlope(m, i)}
-        {width ? <rect class={`bx-funnel-chart__bar bx-funnel-chart__bar--s${this.color}`} x={m.center - width / 2} y={top} width={width} height={band.mark}
+        {width ? <rect class={`cf-funnel-chart__bar cf-funnel-chart__bar--s${this.color}`} x={m.center - width / 2} y={top} width={width} height={band.mark}
           rx="2" pointer-events="none"></rect> : null}
         {sideValue({ value: m.text(stage.value), share }, m.right + SIDE_GAP, middle)}
       </Fragment>
@@ -144,7 +144,7 @@ export class BxFunnelChart extends BxChart {
     if (upper === null || lower === null || i + 1 >= this.stages.length) return null;
     const [y0, y1] = [band.center(i) + band.mark / 2, band.center(i + 1) - band.mark / 2];
     return (
-      <path class={`bx-funnel-chart__slope bx-funnel-chart__bar--s${this.color}`} pointer-events="none"
+      <path class={`cf-funnel-chart__slope cf-funnel-chart__bar--s${this.color}`} pointer-events="none"
         d={`M${center - upper / 2},${y0} L${center + upper / 2},${y0} L${center + lower / 2},${y1} L${center - lower / 2},${y1} Z`}></path>
     );
   }

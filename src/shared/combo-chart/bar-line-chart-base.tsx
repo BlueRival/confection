@@ -4,24 +4,24 @@
 import { Fragment, Prop, h, Event } from '@stencil/core';
 import type { EventEmitter } from '@stencil/core';
 import type { VNode } from '@stencil/core';
-import { BxChart } from '../chart';
+import { CfChart } from '../chart';
 import { GLYPH, VALUE_FONT, VALUE_GLYPH, bandScale, barPath, formatValue, linearScale, niceTicks, tickFormat } from '../chart.helpers';
 import type { ChartPoint, ChartReading } from '../chart.helpers';
 import { AXIS_GLYPH, endLabel, keepClear, labelBox, spreadLabels, textWidth, thinEvery, tickColumn, valueBox, valueRow } from '../chart-parts/chart-parts';
 import { BAR_GAP, FEW_BARS, FONT, lastOf, partsOf, pathText, pathsOf, valueOf } from './combo-chart.helpers';
 import type { BarLineFrame, BarLinePart, BarLineRow, BarLineSeries } from './combo-chart.types';
 
-export abstract class BxBarLineChartBase extends BxChart {
+export abstract class CfBarLineChartBase extends CfChart {
   /** The series to draw, each with its name and values. */
   @Prop() series: BarLineSeries[] = [];
   /** The name of the category column in the table of the data. */
   @Prop() categoryLabel = 'Period';
 
   /** When a category becomes the active reading, by pointer or keyboard. detail: { index, label, values }. */
-  @Event({ eventName: 'bx-point-focus', bubbles: true, composed: true, cancelable: false }) bxPointFocus!: EventEmitter<{ index: number; label: string | undefined; values: Readonly<Record<string, number | null | undefined>> | undefined }>;
+  @Event({ eventName: 'cf-point-focus', bubbles: true, composed: true, cancelable: false }) cfPointFocus!: EventEmitter<{ index: number; label: string | undefined; values: Readonly<Record<string, number | null | undefined>> | undefined }>;
 
   // The prefix of the CSS classes of the marks.
-  protected get prefix(): string { return 'bx-combo-chart'; }
+  protected get prefix(): string { return 'cf-combo-chart'; }
   // [{ key, label, type: 'bar' | 'line', slot }]. A series takes the slot it names, or the slot of its position.
   protected get seriesList(): BarLinePart[] { return partsOf(this.series ?? []); }
   // [{ label, values: { key: number } }]
@@ -45,18 +45,18 @@ export abstract class BxBarLineChartBase extends BxChart {
     super.componentDidRender();
     if (this.activeChanged() && this.active >= 0) {
       const r = this.rows[this.active];
-      this.bxPointFocus.emit({ index: this.active, label: r?.label, values: r?.values });
+      this.cfPointFocus.emit({ index: this.active, label: r?.label, values: r?.values });
     }
   }
 
   protected override renderLegend(): VNode | null {
     if (this.seriesList.length < 2) return null;
     return (
-      <ul class="bx-legend" part="legend" role="list" aria-label="Series">
+      <ul class="cf-legend" part="legend" role="list" aria-label="Series">
         {this.seriesList.map((s) => (
-          <li class="bx-legend__item">
-            <span class={`bx-legend__swatch ${s.type === 'line' ? 'bx-legend__swatch--line' : ''} bx-legend__swatch--${s.slot}`} aria-hidden="true"></span>
-            <span class="bx-legend__label">{s.label}</span>
+          <li class="cf-legend__item">
+            <span class={`cf-legend__swatch ${s.type === 'line' ? 'cf-legend__swatch--line' : ''} cf-legend__swatch--${s.slot}`} aria-hidden="true"></span>
+            <span class="cf-legend__label">{s.label}</span>
           </li>
         ))}
       </ul>
@@ -68,13 +68,13 @@ export abstract class BxBarLineChartBase extends BxChart {
     if (!r) return null;
     const p = this.prefix;
     return (
-      <div class="bx-chart-tooltip" part="tooltip" aria-hidden="true">
-        <span class="bx-chart-tooltip__label">{this.longText(r.label)}</span>
+      <div class="cf-chart-tooltip" part="tooltip" aria-hidden="true">
+        <span class="cf-chart-tooltip__label">{this.longText(r.label)}</span>
         {this.seriesList.map((s) => (
           <div class={`${p}__tooltip-row`}>
-            <span class={`bx-chart-tooltip__key ${p}__key ${p}__key--${s.type} ${p}__key--s${s.slot}`}></span>
-            <span class="bx-chart-tooltip__value">{formatValue(r.values?.[s.key] ?? null, this.fmt)}</span>
-            <span class="bx-chart-tooltip__label">{s.label}</span>
+            <span class={`cf-chart-tooltip__key ${p}__key ${p}__key--${s.type} ${p}__key--s${s.slot}`}></span>
+            <span class="cf-chart-tooltip__value">{formatValue(r.values?.[s.key] ?? null, this.fmt)}</span>
+            <span class="cf-chart-tooltip__label">{s.label}</span>
           </div>
         ))}
       </div>
@@ -150,11 +150,11 @@ export abstract class BxBarLineChartBase extends BxChart {
     const bv = f.barValues[i] ?? 0;
     return (
       <Fragment>
-        <rect class={`bx-chart-axis__hit ${active ? 'bx-chart-axis__hit--active' : ''}`} x={f.x.start(i)} y={f.top - 4} width={f.x.band} height={f.plotH - f.bottom - f.top + 8}
+        <rect class={`cf-chart-axis__hit ${active ? 'cf-chart-axis__hit--active' : ''}`} x={f.x.start(i)} y={f.top - 4} width={f.x.band} height={f.plotH - f.bottom - f.top + 8}
           rx="4" onPointerEnter={() => { this.active = i; }}></rect>
         {f.bars.map((s, n) => this.renderBar(s, n, r, i, active, f))}
-        {f.barLabels.has(i) ? <text class={`bx-chart-axis__value ${p}__value`} x={f.x.center(i)} y={bv >= 0 ? f.y(bv) - 6 : f.y(bv) + 16} text-anchor="middle" pointer-events="none">{f.labelOf(bv)}</text> : null}
-        {i % f.every === 0 ? <text class={`bx-chart-axis__category ${active ? 'bx-chart-axis__category--active' : ''}`} x={f.x.center(i)} y={f.plotH - f.bottom + 20} text-anchor="middle" pointer-events="none">{this.axisText(r.label)}</text> : null}
+        {f.barLabels.has(i) ? <text class={`cf-chart-axis__value ${p}__value`} x={f.x.center(i)} y={bv >= 0 ? f.y(bv) - 6 : f.y(bv) + 16} text-anchor="middle" pointer-events="none">{f.labelOf(bv)}</text> : null}
+        {i % f.every === 0 ? <text class={`cf-chart-axis__category ${active ? 'cf-chart-axis__category--active' : ''}`} x={f.x.center(i)} y={f.plotH - f.bottom + 20} text-anchor="middle" pointer-events="none">{this.axisText(r.label)}</text> : null}
       </Fragment>
     );
   }
@@ -178,7 +178,7 @@ export abstract class BxBarLineChartBase extends BxChart {
         {f.lines.map((s) => <path class={`${p}__line ${p}__line--s${s.slot}`} d={pathText(pathsOf(rows, s, (i) => f.x.center(i), f.y))} pointer-events="none"></path>)}
         {f.ends.map(({ end }) => <circle class={`${p}__ring`} cx={f.x.center(end.i)} cy={f.y(end.v)} r="6" pointer-events="none"></circle>)}
         {f.ends.map(({ s, end }) => <circle class={`${p}__dot ${p}__dot--s${s.slot}`} cx={f.x.center(end.i)} cy={f.y(end.v)} r="4" pointer-events="none"></circle>)}
-        {f.ends.map(({ end }, n) => endLabel({ x: f.x.center(end.i), y: f.y(end.v), labelY: f.endYs[n] ?? 0, text: f.labelOf(end.v), offset: f.endOffset, className: `bx-chart-axis__value ${p}__value` }))}
+        {f.ends.map(({ end }, n) => endLabel({ x: f.x.center(end.i), y: f.y(end.v), labelY: f.endYs[n] ?? 0, text: f.labelOf(end.v), offset: f.endOffset, className: `cf-chart-axis__value ${p}__value` }))}
       </Fragment>
     );
   }
@@ -197,8 +197,8 @@ export abstract class BxBarLineChartBase extends BxChart {
       <Fragment>
         {f.ticks.map((t) => (
           <Fragment>
-            <line class={t === 0 ? 'bx-chart-axis__baseline' : 'bx-chart-axis__grid'} x1={f.left} x2={w - f.right} y1={Math.round(f.y(t)) + 0.5} y2={Math.round(f.y(t)) + 0.5}></line>
-            <text class="bx-chart-axis__tick" x={f.left - 8} y={f.y(t)} dy="0.32em" text-anchor="end">{f.fmtTick(t)}</text>
+            <line class={t === 0 ? 'cf-chart-axis__baseline' : 'cf-chart-axis__grid'} x1={f.left} x2={w - f.right} y1={Math.round(f.y(t)) + 0.5} y2={Math.round(f.y(t)) + 0.5}></line>
+            <text class="cf-chart-axis__tick" x={f.left - 8} y={f.y(t)} dy="0.32em" text-anchor="end">{f.fmtTick(t)}</text>
           </Fragment>
         ))}
         {rows.map((r, i) => this.renderRow(r, i, f))}

@@ -1,23 +1,23 @@
 /* Implements components/export-button/spec.md, spec version 0.1.0. The button uses the button classes and the menu
    uses the split-button menu classes; this file holds the export-specific states. */
-@layer bx.elements {
-  .bx-export-button {
+@layer cf.elements {
+  .cf-export-button {
     position: relative;
     display: inline-flex;
     vertical-align: middle;
   }
 
-  .bx-export-button__chevron {
-    transition: transform var(--bx-motion-duration-fast) var(--bx-motion-easing-standard);
+  .cf-export-button__chevron {
+    transition: transform var(--cf-motion-duration-fast) var(--cf-motion-easing-standard);
   }
 
-  .bx-export-button--open .bx-export-button__chevron {
+  .cf-export-button--open .cf-export-button__chevron {
     transform: rotate(0.5turn);
   }
 
   /* While the file is prepared the button keeps its width and shows the spinner in place of the download icon. */
-  .bx-export-button--busy,
-  .bx-export-button--busy:hover {
+  .cf-export-button--busy,
+  .cf-export-button--busy:hover {
     cursor: progress;
   }
 }

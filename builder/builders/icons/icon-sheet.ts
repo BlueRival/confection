@@ -29,7 +29,7 @@ export function readIconStyle(tokens: TokenValues): IconStyle {
   return { strokeWidth: unitless(one('stroke-width')), lineCap: one('line-cap'), lineJoin: one('line-join'), cornerRadius: unitless(one('corner-radius')), dotCap: one('dot-cap') };
 }
 
-// A shape that reads a token writes it as style="rx:var(--bx-icon-corner-radius)", which a browser resolves on a page. A standalone drawing has no
+// A shape that reads a token writes it as style="rx:var(--cf-icon-corner-radius)", which a browser resolves on a page. A standalone drawing has no
 // custom properties, so the same property becomes an attribute with the value of the style.
 const SHAPE_STYLE = /style="([a-z-]+):var\(--[a-z]{2,4}-icon-([a-z-]+)\)"/g;
 const SHAPE_TOKENS: Readonly<Record<string, keyof IconStyle>> = { 'corner-radius': 'cornerRadius', 'dot-cap': 'dotCap' };

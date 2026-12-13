@@ -19,13 +19,13 @@ function enterIn(holder: HTMLElement, field: HTMLElement, more: KeyboardEventIni
 
 // The flow with its list and two fields, and the part of it that a person uses.
 async function flow(settings: Record<string, unknown> = {}): Promise<{ host: FlowHost; part: (name: string) => HTMLElement }> {
-  const host = await mountElement<FlowHost>('bx-create-resource-flow', { heading: 'Alerts', createLabel: 'Create alert', ...settings }, LIST);
+  const host = await mountElement<FlowHost>('cf-create-resource-flow', { heading: 'Alerts', createLabel: 'Create alert', ...settings }, LIST);
   return { host, part: (name) => inside(host, `[part="${name}"]`) };
 }
 
 describe('create-resource-flow', () => {
-  it('renders bx-create-resource-flow with its defaults', async () => {
-    const host = await mount('<bx-create-resource-flow></bx-create-resource-flow>');
+  it('renders cf-create-resource-flow with its defaults', async () => {
+    const host = await mount('<cf-create-resource-flow></cf-create-resource-flow>');
     expect(host.classList.contains('hydrated')).toBe(true);
   });
 });
@@ -33,7 +33,7 @@ describe('create-resource-flow', () => {
 describe('create resource flow behavior', () => {
   it('opens the form from the create button once, and shows the modal or the form page by the form setting', async () => {
     const { host, part } = await flow();
-    const opens = heard(host, 'bx-open');
+    const opens = heard(host, 'cf-open');
     await click(part('primary-button'));
     await click(part('primary-button'));
     expect([host.view, opens.length, Reflect.get(part('dialog'), 'open')]).toEqual(['form', 1, true]);
@@ -51,7 +51,7 @@ describe('create resource flow behavior', () => {
 
   it('closes with close(), tells the page once, shows the list again, and moves the focus to the create button', async () => {
     const { host, part } = await flow({ form: 'page' });
-    const closes = heard(host, 'bx-close');
+    const closes = heard(host, 'cf-close');
     await host.close();
     expect(closes).toEqual([]);
     await host.open();
@@ -64,10 +64,10 @@ describe('create resource flow behavior', () => {
 
   it('cancels from the Cancel button and closes, and keeps the form open when the page cancels the event', async () => {
     const { host, part } = await flow({ form: 'page' });
-    const cancels = heard(host, 'bx-cancel');
+    const cancels = heard(host, 'cf-cancel');
     await host.open();
     await click(host);
-    host.addEventListener('bx-cancel', (event) => event.preventDefault(), { once: true });
+    host.addEventListener('cf-cancel', (event) => event.preventDefault(), { once: true });
     await click(part('cancel-button'));
     expect([host.view, cancels.length]).toEqual(['form', 1]);
     await click(part('cancel-button'));
@@ -76,7 +76,7 @@ describe('create resource flow behavior', () => {
 
   it('tells the page to submit from the form and from Enter in a text field, and not while busy', async () => {
     const { host, part } = await flow({ form: 'page' });
-    const submits = heard(host, 'bx-submit');
+    const submits = heard(host, 'cf-submit');
     await host.open();
     await click(host);
     const submit = await send(part('form'), new Event('submit', { bubbles: true, cancelable: true }));
@@ -98,7 +98,7 @@ describe('create resource flow behavior', () => {
 
   it('submits from the footer button and from Enter in a field of the modal, and not while busy', async () => {
     const { host, part } = await flow();
-    const submits = heard(host, 'bx-submit');
+    const submits = heard(host, 'cf-submit');
     await host.open();
     await click(host);
     await click(part('submit-button'));
@@ -113,23 +113,23 @@ describe('create resource flow behavior', () => {
 
   it('asks the page to cancel when the reader closes the modal, and opens it again when the page keeps it', async () => {
     const { host, part } = await flow();
-    const cancels = heard(host, 'bx-cancel');
+    const cancels = heard(host, 'cf-cancel');
     await host.open();
     await click(host);
     let shown = 0;
     Reflect.set(part('dialog'), 'show', () => { shown += 1; });
-    host.addEventListener('bx-cancel', (event) => event.preventDefault(), { once: true });
-    await send(part('dialog'), new CustomEvent('bx-close', { bubbles: true, composed: true }));
+    host.addEventListener('cf-cancel', (event) => event.preventDefault(), { once: true });
+    await send(part('dialog'), new CustomEvent('cf-close', { bubbles: true, composed: true }));
     expect([host.view, cancels.length, shown]).toEqual(['form', 1, 1]);
-    await send(part('dialog'), new CustomEvent('bx-close', { bubbles: true, composed: true }));
+    await send(part('dialog'), new CustomEvent('cf-close', { bubbles: true, composed: true }));
     expect([host.view, cancels.length]).toEqual(['list', 2]);
-    await send(part('dialog'), new CustomEvent('bx-close', { bubbles: true, composed: true }));
+    await send(part('dialog'), new CustomEvent('cf-close', { bubbles: true, composed: true }));
     expect(cancels).toHaveLength(2);
   });
 
   it('treats the list level of the breadcrumb as a cancel, and leaves other levels to the page', async () => {
     const { host } = await flow({ form: 'page', trail: [{ text: 'Home', href: '/home' }] });
-    const cancels = heard(host, 'bx-cancel');
+    const cancels = heard(host, 'cf-cancel');
     await host.open();
     await click(host);
     const crumb = inside(host, '[part="breadcrumb"]');
@@ -155,5 +155,5 @@ describe('create resource flow behavior', () => {
 
 checkContract(import.meta.dirname, samples, {
   settings: ['eyebrow', 'heading', 'lead', 'listLabel'],
-  classes: ['bx-create-resource-flow__new-badge', 'bx-create-resource-flow__row--new'],
+  classes: ['cf-create-resource-flow__new-badge', 'cf-create-resource-flow__row--new'],
 });

@@ -3,9 +3,9 @@
 // in a file of its own because Stencil reads the settings of a base class only through an import.
 import { Prop, h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
-import { BxFormControl } from './form-control';
+import { CfFormControl } from './form-control';
 
-export abstract class BxTextControl extends BxFormControl {
+export abstract class CfTextControl extends CfFormControl {
   /** Puts the label inside the box. It moves to the top of the box when the field has the focus or an answer. */
   @Prop() floatingLabel = false;
 
@@ -28,7 +28,7 @@ export abstract class BxTextControl extends BxFormControl {
   protected renderBox(box: VNode): VNode {
     if (!this.floats) return box;
     return (
-      <div class={{ 'bx-floating-label': true, 'bx-floating-label--resting': this.isEmpty }}>
+      <div class={{ 'cf-floating-label': true, 'cf-floating-label--resting': this.isEmpty }}>
         {this.renderLabel()}
         {box}
       </div>

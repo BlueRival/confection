@@ -1,6 +1,6 @@
 // Keeps the page behind an open modal surface from scrolling. Every surface that locks the page shares one count, so the page scrolls again when the last
 // of them lets go.
-const LOCK_ATTRIBUTE = 'data-bx-scroll-locked';
+const LOCK_ATTRIBUTE = 'data-cf-scroll-locked';
 
 let locks = 0;
 let lockSheet: CSSStyleSheet | null = null;

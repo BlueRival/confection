@@ -28,7 +28,7 @@
 
 ## Related items
 
-- `callout`: the base structure. Its `bx-callout--success` variant sets the same tone; this item is the sibling form of `warning-callout` and `error-callout`.
+- `callout`: the base structure. Its `cf-callout--success` variant sets the same tone; this item is the sibling form of `warning-callout` and `error-callout`.
 - `warning-callout`, `error-callout`: the other status callouts.
 - `toast`: a temporary confirmation.
 - `icon`: sizes the success icon.

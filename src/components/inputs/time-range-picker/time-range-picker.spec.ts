@@ -12,17 +12,17 @@ interface RangeHost extends HTMLElement { start: string; end: string; formResetC
 
 // The control, its two pickers, and their text fields.
 async function range(settings: Record<string, unknown> = {}) {
-  const host = await mountElement<RangeHost>('bx-time-range-picker', { label: 'Hours', name: 'hours', ...settings });
+  const host = await mountElement<RangeHost>('cf-time-range-picker', { label: 'Hours', name: 'hours', ...settings });
   const picker = (name: string): HTMLElement => inside(host, `[part~="${name}"]`);
   const field = (name: string): HTMLInputElement => inside<HTMLInputElement>(picker(name), 'input');
-  const times = (name: string): string[] => textsOf(picker(name), '.bx-combobox__option-label');
+  const times = (name: string): string[] => textsOf(picker(name), '.cf-combobox__option-label');
   const sent = (): unknown[] => [...(internalsOf(host).value as unknown as FormData)];
-  return { host, picker, field, times, sent, problem: () => internalsOf(host).validationMessage, group: inside(host, '.bx-field-pair__fields'), errors: () => textsOf(host, '.bx-inline-validation-message') };
+  return { host, picker, field, times, sent, problem: () => internalsOf(host).validationMessage, group: inside(host, '.cf-field-pair__fields'), errors: () => textsOf(host, '.cf-inline-validation-message') };
 }
 
 describe('time-range-picker', () => {
-  it('renders bx-time-range-picker with its defaults', async () => {
-    const host = await mount('<bx-time-range-picker></bx-time-range-picker>');
+  it('renders cf-time-range-picker with its defaults', async () => {
+    const host = await mount('<cf-time-range-picker></cf-time-range-picker>');
     expect(host.classList.contains('hydrated')).toBe(true);
   });
 
@@ -85,13 +85,13 @@ describe('time-range-picker', () => {
   it('gives its labels and its time zone to the two pickers', async () => {
     const { picker } = await range({ startLabel: 'From', endLabel: 'Until', zone: 'CET', zoneName: 'Central European Time' });
     for (const [name, label] of [['start', 'From'], ['end', 'Until']] as const) {
-      expect([textsOf(picker(name), 'label'), textsOf(picker(name), '.bx-time-picker__zone')]).toEqual([[label], ['CET']]);
-      expect(textsOf(picker(name), '.bx-form-field__hint')[0]).toContain('Central European Time (CET)');
+      expect([textsOf(picker(name), 'label'), textsOf(picker(name), '.cf-time-picker__zone')]).toEqual([[label], ['CET']]);
+      expect(textsOf(picker(name), '.cf-form-field__hint')[0]).toContain('Central European Time (CET)');
     }
   });
 
   it('follows times the page sets, and goes back to the times of the page on a reset', async () => {
-    const host = await mount<RangeHost>('<bx-time-range-picker start="09:00" end="10:00"></bx-time-range-picker>');
+    const host = await mount<RangeHost>('<cf-time-range-picker start="09:00" end="10:00"></cf-time-range-picker>');
     const texts = (): string[] => ['start', 'end'].map((name) => inside<HTMLInputElement>(inside(host, `[part~="${name}"]`), 'input').value);
     host.end = '15:00';
     await rendered();

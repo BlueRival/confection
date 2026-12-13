@@ -16,7 +16,7 @@ const DEFAULTS = { items: [] as InPageItem[] };
  * `items` is an array of `{ id, label, level }`. `id` is the id of the section heading. `level` is 2 (default) or 3.
  * With `sticky`, the list stays at the top of its column. Put it in a column as tall as the content.
  *
- * @fires bx-section-change - The section in view changed. `detail.id` is the id of the section.
+ * @fires cf-section-change - The section in view changed. `detail.id` is the id of the section.
  * @part nav - The nav element.
  * @part heading - The "On this page" heading.
  * @part list - The list of links.
@@ -24,11 +24,11 @@ const DEFAULTS = { items: [] as InPageItem[] };
  * @part link - One link. The current one has aria-current="location".
  */
 @Component({
-  tag: 'bx-in-page-navigation',
+  tag: 'cf-in-page-navigation',
   styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'in-page-navigation.css', 'in-page-navigation.host.css'],
   shadow: true,
 })
-export class BxInPageNavigation {
+export class CfInPageNavigation {
   @Element() host!: HTMLElement;
 
   /** The entries to show, as a list. */
@@ -42,7 +42,7 @@ export class BxInPageNavigation {
   /** The id of the section that is in view. */
   @Prop({ reflect: true, mutable: true }) current = '';
   /** The section in view changed. `detail.id` is the id of the section. */
-  @Event({ eventName: 'bx-section-change', bubbles: true, composed: true, cancelable: false }) bxSectionChange!: EventEmitter<{ id: string }>;
+  @Event({ eventName: 'cf-section-change', bubbles: true, composed: true, cancelable: false }) cfSectionChange!: EventEmitter<{ id: string }>;
 
   private readonly visible = new Set<string>();
   private observer: IntersectionWatch | null = null;
@@ -54,7 +54,7 @@ export class BxInPageNavigation {
   }
 
   componentWillRender(): void {
-    applyDefaults<BxInPageNavigation>(this, DEFAULTS);
+    applyDefaults<CfInPageNavigation>(this, DEFAULTS);
   }
 
   componentDidLoad(): void {
@@ -107,7 +107,7 @@ export class BxInPageNavigation {
   private setCurrent(id: string): void {
     if (id === this.current) return;
     this.current = id;
-    this.bxSectionChange.emit({ id });
+    this.cfSectionChange.emit({ id });
   }
 
   private go(event: Event, item: InPageItem): void {
@@ -124,8 +124,8 @@ export class BxInPageNavigation {
 
   private renderItem(item: InPageItem) {
     return (
-      <li part="item" class={{ 'bx-in-page-navigation__item': true, 'bx-in-page-navigation__item--nested': item.level === 3 }}>
-        <a part="link" class="bx-in-page-navigation__link" href={`#${item.id}`}
+      <li part="item" class={{ 'cf-in-page-navigation__item': true, 'cf-in-page-navigation__item--nested': item.level === 3 }}>
+        <a part="link" class="cf-in-page-navigation__link" href={`#${item.id}`}
           aria-current={item.id === this.current ? 'location' : undefined}
           onClick={(event) => this.go(event, item)}>{item.label}</a>
       </li>
@@ -134,9 +134,9 @@ export class BxInPageNavigation {
 
   render() {
     return (
-      <nav part="nav" class={{ 'bx-in-page-navigation': true }} aria-label={this.label || this.heading}>
-        <p part="heading" class="bx-in-page-navigation__heading">{this.heading}</p>
-        <ul part="list" class="bx-in-page-navigation__list">
+      <nav part="nav" class={{ 'cf-in-page-navigation': true }} aria-label={this.label || this.heading}>
+        <p part="heading" class="cf-in-page-navigation__heading">{this.heading}</p>
+        <ul part="list" class="cf-in-page-navigation__list">
           {this.items.map((item) => this.renderItem(item))}
         </ul>
       </nav>

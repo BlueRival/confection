@@ -3,6 +3,6 @@
 }
 
 :host(:focus-visible) {
-  outline: var(--bx-focus-ring-width) solid var(--bx-focus-ring-color);
-  outline-offset: calc(var(--bx-focus-ring-width) * -1);
+  outline: var(--cf-focus-ring-width) solid var(--cf-focus-ring-color);
+  outline-offset: calc(var(--cf-focus-ring-width) * -1);
 }

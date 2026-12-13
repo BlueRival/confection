@@ -15,14 +15,14 @@ import { SlotWatcher } from '../../../shared/slots';
  * @part actions - The actions row.
  */
 @Component({
-  tag: 'bx-warning-callout',
+  tag: 'cf-warning-callout',
   styleUrls: [
     '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../callout/callout.css',
     'warning-callout.css', 'warning-callout.host.css',
   ],
   shadow: true,
 })
-export class BxWarningCallout {
+export class CfWarningCallout {
   @Element() host!: HTMLElement;
 
   /** The title of the callout. */
@@ -40,12 +40,12 @@ export class BxWarningCallout {
 
   render() {
     return (
-      <div part="base" class="bx-callout bx-warning-callout" role="note">
-        <Icon name="warning" class="bx-callout__icon" />
-        <div class="bx-callout__content">
-          {this.heading ? <p part="title" class="bx-callout__title">{this.heading}</p> : null}
-          <div part="body" class={{ 'bx-callout__body': true, 'bx-callout__body--text': this.slots.hasText() }}><slot></slot></div>
-          {this.slots.has('actions') ? <div part="actions" class="bx-callout__actions"><slot name="actions"></slot></div> : null}
+      <div part="base" class="cf-callout cf-warning-callout" role="note">
+        <Icon name="warning" class="cf-callout__icon" />
+        <div class="cf-callout__content">
+          {this.heading ? <p part="title" class="cf-callout__title">{this.heading}</p> : null}
+          <div part="body" class={{ 'cf-callout__body': true, 'cf-callout__body--text': this.slots.hasText() }}><slot></slot></div>
+          {this.slots.has('actions') ? <div part="actions" class="cf-callout__actions"><slot name="actions"></slot></div> : null}
         </div>
       </div>
     );

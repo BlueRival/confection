@@ -1,61 +1,61 @@
 /* Implements components/burn-down-chart/spec.md, spec version 0.1.0. */
-@layer bx.elements {
-  .bx-burn-down-chart__line {
+@layer cf.elements {
+  .cf-burn-down-chart__line {
     fill: none;
-    stroke: var(--bx-color-dataviz-categorical-1);
-    stroke-width: var(--bx-border-width-thick);
+    stroke: var(--cf-color-dataviz-categorical-1);
+    stroke-width: var(--cf-border-width-thick);
     stroke-linejoin: round;
     stroke-linecap: round;
   }
 
-  .bx-burn-down-chart__line--s2 { stroke: var(--bx-color-dataviz-categorical-2); }
+  .cf-burn-down-chart__line--s2 { stroke: var(--cf-color-dataviz-categorical-2); }
 
   /* The ideal line is a dashed line in a neutral color, so it differs from the data lines by its shape and not by hue. */
-  .bx-burn-down-chart__line--ideal {
-    stroke: var(--bx-color-border-strong);
-    stroke-dasharray: var(--bx-space-150) var(--bx-space-100);
+  .cf-burn-down-chart__line--ideal {
+    stroke: var(--cf-color-border-strong);
+    stroke-dasharray: var(--cf-space-150) var(--cf-space-100);
     stroke-linecap: butt;
   }
 
-  .bx-burn-down-chart__ring {
-    fill: var(--bx-color-background-surface);
+  .cf-burn-down-chart__ring {
+    fill: var(--cf-color-background-surface);
   }
 
-  .bx-burn-down-chart__dot {
-    fill: var(--bx-color-dataviz-categorical-1);
+  .cf-burn-down-chart__dot {
+    fill: var(--cf-color-dataviz-categorical-1);
   }
 
-  .bx-burn-down-chart__dot--s2 { fill: var(--bx-color-dataviz-categorical-2); }
+  .cf-burn-down-chart__dot--s2 { fill: var(--cf-color-dataviz-categorical-2); }
 
-  .bx-burn-down-chart__crosshair {
-    stroke: var(--bx-color-border-strong);
-    stroke-width: var(--bx-border-width-thin);
+  .cf-burn-down-chart__crosshair {
+    stroke: var(--cf-color-border-strong);
+    stroke-width: var(--cf-border-width-thin);
     shape-rendering: crispEdges;
   }
 
-  .bx-burn-down-chart__tooltip-row {
+  .cf-burn-down-chart__tooltip-row {
     display: flex;
     align-items: center;
-    gap: var(--bx-space-100);
+    gap: var(--cf-space-100);
   }
 
-  .bx-burn-down-chart__key--s1 { background: var(--bx-color-dataviz-categorical-1); }
-  .bx-burn-down-chart__key--s2 { background: var(--bx-color-dataviz-categorical-2); }
-  .bx-burn-down-chart__key--ideal { background: var(--bx-color-border-strong); }
+  .cf-burn-down-chart__key--s1 { background: var(--cf-color-dataviz-categorical-1); }
+  .cf-burn-down-chart__key--s2 { background: var(--cf-color-dataviz-categorical-2); }
+  .cf-burn-down-chart__key--ideal { background: var(--cf-color-border-strong); }
 
-  .bx-burn-down-chart__swatch--ideal {
-    color: var(--bx-color-border-strong);
+  .cf-burn-down-chart__swatch--ideal {
+    color: var(--cf-color-border-strong);
     border-block-start-style: dashed;
   }
 
   @media (forced-colors: active) {
-    .bx-burn-down-chart__line,
-    .bx-burn-down-chart__dot {
+    .cf-burn-down-chart__line,
+    .cf-burn-down-chart__dot {
       stroke: CanvasText;
       fill: CanvasText;
     }
 
-    .bx-burn-down-chart__line {
+    .cf-burn-down-chart__line {
       fill: none;
     }
   }

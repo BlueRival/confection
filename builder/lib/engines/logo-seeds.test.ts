@@ -72,7 +72,7 @@ describe('seedsFromLogo', () => {
 
 describe('a config that takes its key colors from a logo', () => {
   const registry = registryOf(STOCK_FOLDER);
-  const context = { templatePrefix: 'bx', registry, tokenRoles: parseTokenRoles(registry.text('token-roles.json')) };
+  const context = { templatePrefix: 'cf', registry, tokenRoles: parseTokenRoles(registry.text('token-roles.json')) };
   const config = parseConfig({ color: { seeds: { from: 'logo' } } });
   const readReference = (): Buffer => Buffer.from('<svg><path fill="#2D6A4F"/></svg>');
 

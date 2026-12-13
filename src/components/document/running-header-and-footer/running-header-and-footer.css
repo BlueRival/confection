@@ -1,59 +1,59 @@
 /* Implements components/running-header-and-footer/spec.md, spec version 0.1.0. */
 /** A running header and footer is the thin row at the top and the thin row at the bottom of a printed page that repeat the document title, the section, the classification, and the page number. */
-@layer bx.elements {
-  .bx-running-header-and-footer {
+@layer cf.elements {
+  .cf-running-header-and-footer {
     display: flex;
     flex-direction: column;
     min-width: 0;
   }
 
-  .bx-running-header-and-footer--preview {
+  .cf-running-header-and-footer--preview {
     container-type: inline-size;
     inline-size: min(100%, 72ch);
     margin-inline: auto;
     aspect-ratio: 8.5 / 11;
-    padding: var(--bx-space-300) var(--bx-space-400);
-    border: var(--bx-border-width-thin) solid var(--bx-color-border-subtle);
-    background: var(--bx-color-background-surface);
-    box-shadow: var(--bx-elevation-2);
+    padding: var(--cf-space-300) var(--cf-space-400);
+    border: var(--cf-border-width-thin) solid var(--cf-color-border-subtle);
+    background: var(--cf-color-background-surface);
+    box-shadow: var(--cf-elevation-2);
   }
 
-  .bx-running-header-and-footer__header,
-  .bx-running-header-and-footer__footer {
+  .cf-running-header-and-footer__header,
+  .cf-running-header-and-footer__footer {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
-    gap: var(--bx-space-025) var(--bx-space-200);
-    padding-block: var(--bx-space-100);
-    color: var(--bx-color-text-secondary);
-    font-family: var(--bx-type-caption-font-family);
-    font-weight: var(--bx-type-caption-font-weight);
-    font-size: var(--bx-type-caption-font-size);
-    line-height: var(--bx-type-caption-line-height);
-    letter-spacing: var(--bx-type-caption-letter-spacing);
+    gap: var(--cf-space-025) var(--cf-space-200);
+    padding-block: var(--cf-space-100);
+    color: var(--cf-color-text-secondary);
+    font-family: var(--cf-type-caption-font-family);
+    font-weight: var(--cf-type-caption-font-weight);
+    font-size: var(--cf-type-caption-font-size);
+    line-height: var(--cf-type-caption-line-height);
+    letter-spacing: var(--cf-type-caption-letter-spacing);
   }
 
-  .bx-running-header-and-footer__header {
-    border-block-end: var(--bx-border-width-thin) solid var(--bx-color-border-subtle);
+  .cf-running-header-and-footer__header {
+    border-block-end: var(--cf-border-width-thin) solid var(--cf-color-border-subtle);
   }
 
-  .bx-running-header-and-footer__footer {
-    border-block-start: var(--bx-border-width-thin) solid var(--bx-color-border-subtle);
+  .cf-running-header-and-footer__footer {
+    border-block-start: var(--cf-border-width-thin) solid var(--cf-color-border-subtle);
   }
 
-  .bx-running-header-and-footer__start,
-  .bx-running-header-and-footer__end {
+  .cf-running-header-and-footer__start,
+  .cf-running-header-and-footer__end {
     margin: 0;
     min-width: 0;
   }
 
-  .bx-running-header-and-footer__end {
+  .cf-running-header-and-footer__end {
     margin-inline-start: auto;
     text-align: end;
   }
 
-  .bx-running-header-and-footer__body {
+  .cf-running-header-and-footer__body {
     flex: 1;
-    padding-block: var(--bx-space-300);
+    padding-block: var(--cf-space-300);
   }
 }

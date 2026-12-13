@@ -1,66 +1,66 @@
 /* Implements components/stacked-area-chart/spec.md, spec version 0.1.0. The band edges, dots, and crosshair use the
    line-chart classes. */
-@layer bx.elements {
+@layer cf.elements {
   /* A band is a wash of its series color. Its upper edge is drawn as a 2 px line. */
-  .bx-stacked-area-chart__band {
-    fill: var(--bx-color-dataviz-categorical-1);
+  .cf-stacked-area-chart__band {
+    fill: var(--cf-color-dataviz-categorical-1);
     opacity: 0.16;
     stroke: none;
   }
 
-  .bx-stacked-area-chart__band--s2 { fill: var(--bx-color-dataviz-categorical-2); }
-  .bx-stacked-area-chart__band--s3 { fill: var(--bx-color-dataviz-categorical-3); }
-  .bx-stacked-area-chart__band--s4 { fill: var(--bx-color-dataviz-categorical-4); }
-  .bx-stacked-area-chart__band--s5 { fill: var(--bx-color-dataviz-categorical-5); }
-  .bx-stacked-area-chart__band--s6 { fill: var(--bx-color-dataviz-categorical-6); }
-  .bx-stacked-area-chart__band--s7 { fill: var(--bx-color-dataviz-categorical-7); }
-  .bx-stacked-area-chart__band--s8 { fill: var(--bx-color-dataviz-categorical-8); }
+  .cf-stacked-area-chart__band--s2 { fill: var(--cf-color-dataviz-categorical-2); }
+  .cf-stacked-area-chart__band--s3 { fill: var(--cf-color-dataviz-categorical-3); }
+  .cf-stacked-area-chart__band--s4 { fill: var(--cf-color-dataviz-categorical-4); }
+  .cf-stacked-area-chart__band--s5 { fill: var(--cf-color-dataviz-categorical-5); }
+  .cf-stacked-area-chart__band--s6 { fill: var(--cf-color-dataviz-categorical-6); }
+  .cf-stacked-area-chart__band--s7 { fill: var(--cf-color-dataviz-categorical-7); }
+  .cf-stacked-area-chart__band--s8 { fill: var(--cf-color-dataviz-categorical-8); }
 
-  .bx-stacked-area-chart__tip {
+  .cf-stacked-area-chart__tip {
     display: flex;
     flex-direction: column;
-    gap: var(--bx-space-050);
-    margin-block-start: var(--bx-space-050);
-    padding-block-start: var(--bx-space-100);
-    border-block-start: var(--bx-border-width-thin) solid var(--bx-color-border-strong);
+    gap: var(--cf-space-050);
+    margin-block-start: var(--cf-space-050);
+    padding-block-start: var(--cf-space-100);
+    border-block-start: var(--cf-border-width-thin) solid var(--cf-color-border-strong);
   }
 
-  .bx-stacked-area-chart__tip-row {
+  .cf-stacked-area-chart__tip-row {
     display: flex;
     align-items: center;
-    gap: var(--bx-space-100);
-    font-family: var(--bx-type-label-sm-font-family);
-    font-size: var(--bx-type-label-sm-font-size);
-    line-height: var(--bx-type-label-sm-line-height);
+    gap: var(--cf-space-100);
+    font-family: var(--cf-type-label-sm-font-family);
+    font-size: var(--cf-type-label-sm-font-size);
+    line-height: var(--cf-type-label-sm-line-height);
   }
 
-  .bx-stacked-area-chart__tip-row--total {
-    margin-block-start: var(--bx-space-050);
-    padding-block-start: var(--bx-space-100);
-    border-block-start: var(--bx-border-width-thin) solid var(--bx-color-border-strong);
-    font-weight: var(--bx-font-weight-bold);
+  .cf-stacked-area-chart__tip-row--total {
+    margin-block-start: var(--cf-space-050);
+    padding-block-start: var(--cf-space-100);
+    border-block-start: var(--cf-border-width-thin) solid var(--cf-color-border-strong);
+    font-weight: var(--cf-font-weight-bold);
   }
 
-  .bx-stacked-area-chart__tip-value {
+  .cf-stacked-area-chart__tip-value {
     margin-inline-start: auto;
-    padding-inline-start: var(--bx-space-200);
-    font-weight: var(--bx-font-weight-semibold);
+    padding-inline-start: var(--cf-space-200);
+    font-weight: var(--cf-font-weight-semibold);
     font-variant-numeric: tabular-nums;
   }
 
-  .bx-stacked-area-chart__key {
+  .cf-stacked-area-chart__key {
     flex: none;
     inline-size: 0.75em;
     block-size: 0.75em;
-    border-radius: var(--bx-radius-detail);
-    background: var(--bx-color-dataviz-categorical-1);
+    border-radius: var(--cf-radius-detail);
+    background: var(--cf-color-dataviz-categorical-1);
   }
 
-  .bx-stacked-area-chart__key--s2 { background: var(--bx-color-dataviz-categorical-2); }
-  .bx-stacked-area-chart__key--s3 { background: var(--bx-color-dataviz-categorical-3); }
-  .bx-stacked-area-chart__key--s4 { background: var(--bx-color-dataviz-categorical-4); }
-  .bx-stacked-area-chart__key--s5 { background: var(--bx-color-dataviz-categorical-5); }
-  .bx-stacked-area-chart__key--s6 { background: var(--bx-color-dataviz-categorical-6); }
-  .bx-stacked-area-chart__key--s7 { background: var(--bx-color-dataviz-categorical-7); }
-  .bx-stacked-area-chart__key--s8 { background: var(--bx-color-dataviz-categorical-8); }
+  .cf-stacked-area-chart__key--s2 { background: var(--cf-color-dataviz-categorical-2); }
+  .cf-stacked-area-chart__key--s3 { background: var(--cf-color-dataviz-categorical-3); }
+  .cf-stacked-area-chart__key--s4 { background: var(--cf-color-dataviz-categorical-4); }
+  .cf-stacked-area-chart__key--s5 { background: var(--cf-color-dataviz-categorical-5); }
+  .cf-stacked-area-chart__key--s6 { background: var(--cf-color-dataviz-categorical-6); }
+  .cf-stacked-area-chart__key--s7 { background: var(--cf-color-dataviz-categorical-7); }
+  .cf-stacked-area-chart__key--s8 { background: var(--cf-color-dataviz-categorical-8); }
 }

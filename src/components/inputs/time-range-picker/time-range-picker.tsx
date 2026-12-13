@@ -1,7 +1,7 @@
 // Two time pickers that give a start and an end time on one day.
 import { AttachInternals, Component, Element, Prop, h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
-import { BxFieldPair } from '../../../shared/field-pair';
+import { CfFieldPair } from '../../../shared/field-pair';
 import type { PairProblem } from '../../../shared/field-pair';
 import { formatTime } from '../../../shared/times';
 
@@ -19,7 +19,7 @@ import { formatTime } from '../../../shared/times';
  * @part icon - Each icon it shows.
  */
 @Component({
-  tag: 'bx-time-range-picker',
+  tag: 'cf-time-range-picker',
   styleUrls: [
     '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../form-field/form-field.css',
     '../../feedback/inline-validation-message/inline-validation-message.css', '../../../shared/field-pair.css',
@@ -28,7 +28,7 @@ import { formatTime } from '../../../shared/times';
   shadow: { delegatesFocus: true },
   formAssociated: true,
 })
-export class BxTimeRangePicker extends BxFieldPair {
+export class CfTimeRangePicker extends CfFieldPair {
   @Element() host!: HTMLElement;
   @AttachInternals() internals!: ElementInternals;
 
@@ -81,7 +81,7 @@ export class BxTimeRangePicker extends BxFieldPair {
     return noEnd ? { text: 'Enter an end time', at: 1, missing: true } : null;
   }
 
-  protected override readPickers(start: HTMLBxTimePickerElement, end: HTMLBxTimePickerElement): void {
+  protected override readPickers(start: HTMLCfTimePickerElement, end: HTMLCfTimePickerElement): void {
     this.start = start.value;
     this.end = end.value;
   }
@@ -94,9 +94,9 @@ export class BxTimeRangePicker extends BxFieldPair {
 
   private renderPicker(which: 'start' | 'end', min: string): VNode {
     return (
-      <bx-time-picker key={`${which}-${this._resets}`} part={which} class="bx-field-pair__field" label={which === 'start' ? this.startLabel : this.endLabel}
+      <cf-time-picker key={`${which}-${this._resets}`} part={which} class="cf-field-pair__field" label={which === 'start' ? this.startLabel : this.endLabel}
         value={this[which]} min={min} max={this.max} step={this.step} zone={this.zone} zoneName={this.zoneName}
-        required={this.required} disabled={this.disabled} onInput={this.handlePickerInput} onChange={this.handlePickerChange}></bx-time-picker>
+        required={this.required} disabled={this.disabled} onInput={this.handlePickerInput} onChange={this.handlePickerChange}></cf-time-picker>
     );
   }
 

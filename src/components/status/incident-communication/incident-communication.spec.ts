@@ -5,8 +5,8 @@ import { checkContract } from '../../../../spec-support/contract.ts';
 import { samples } from './incident-communication.samples.ts';
 
 describe('incident-communication', () => {
-  it('renders bx-incident-communication with its defaults', async () => {
-    const host = await mount('<bx-incident-communication></bx-incident-communication>');
+  it('renders cf-incident-communication with its defaults', async () => {
+    const host = await mount('<cf-incident-communication></cf-incident-communication>');
     expect(host.classList.contains('hydrated')).toBe(true);
   });
 });

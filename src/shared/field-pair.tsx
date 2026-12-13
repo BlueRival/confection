@@ -4,7 +4,7 @@
 // through an import.
 import { State, h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
-import { BxField } from './field';
+import { CfField } from './field';
 
 // A picker of the pair, as this class uses it.
 interface PairedPicker extends HTMLElement {
@@ -18,7 +18,7 @@ export interface PairProblem {
   missing: boolean;
 }
 
-export abstract class BxFieldPair extends BxField {
+export abstract class CfFieldPair extends CfField {
   // Problems show once focus leaves the whole control, so the user can finish both pickers first.
   @State() _left = false;
   // What is wrong with the text of each picker, as the picker says it.
@@ -31,7 +31,7 @@ export abstract class BxFieldPair extends BxField {
   protected abstract readPickers(first: HTMLElement, second: HTMLElement): void;
 
   private get pickers(): PairedPicker[] {
-    return [...(this.host.shadowRoot?.querySelectorAll<PairedPicker>('.bx-field-pair__field') ?? [])];
+    return [...(this.host.shadowRoot?.querySelectorAll<PairedPicker>('.cf-field-pair__field') ?? [])];
   }
 
   override get shownError(): string {
@@ -95,13 +95,13 @@ export abstract class BxFieldPair extends BxField {
 
   protected renderPair(first: VNode, second: VNode): VNode {
     return (
-      <fieldset part="group" class={{ 'bx-form-field': true, 'bx-field-pair': true, 'bx-form-field--error': Boolean(this.shownError) }}
+      <fieldset part="group" class={{ 'cf-form-field': true, 'cf-field-pair': true, 'cf-form-field--error': Boolean(this.shownError) }}
         disabled={this.disabled} aria-describedby={this.describedBy}>
         {this.renderLabel('legend')}
-        <div class="bx-field-pair__body">
+        <div class="cf-field-pair__body">
           {this.renderHint()}
           {this.renderError()}
-          <div part="fields" class="bx-field-pair__fields" onKeyDown={this.handleKeydown} onFocusout={this.handleFocusout}>
+          <div part="fields" class="cf-field-pair__fields" onKeyDown={this.handleKeydown} onFocusout={this.handleFocusout}>
             {first}
             {second}
           </div>

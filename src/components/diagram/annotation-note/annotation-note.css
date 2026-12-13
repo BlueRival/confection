@@ -1,58 +1,58 @@
 /* Implements components/annotation-note/spec.md, spec version 0.1.0. */
 /** An annotation note is a short note attached to part of a diagram. */
-@layer bx.elements {
-  .bx-annotation-note {
-    color: var(--bx-color-text-secondary);
+@layer cf.elements {
+  .cf-annotation-note {
+    color: var(--cf-color-text-secondary);
   }
 
-  .bx-annotation-note__shape {
-    fill: var(--bx-color-background-surface-subtle);
-    stroke: var(--bx-color-border-strong);
-    stroke-width: var(--bx-border-width-thin);
+  .cf-annotation-note__shape {
+    fill: var(--cf-color-background-surface-subtle);
+    stroke: var(--cf-color-border-strong);
+    stroke-width: var(--cf-border-width-thin);
     stroke-linejoin: round;
   }
 
-  .bx-annotation-note__fold {
-    fill: var(--bx-color-background-surface-sunken);
-    stroke: var(--bx-color-border-strong);
-    stroke-width: var(--bx-border-width-thin);
+  .cf-annotation-note__fold {
+    fill: var(--cf-color-background-surface-sunken);
+    stroke: var(--cf-color-border-strong);
+    stroke-width: var(--cf-border-width-thin);
     stroke-linejoin: round;
   }
 
-  .bx-annotation-note__leader {
+  .cf-annotation-note__leader {
     fill: none;
-    stroke: var(--bx-color-border-strong);
-    stroke-width: var(--bx-border-width-thin);
+    stroke: var(--cf-color-border-strong);
+    stroke-width: var(--cf-border-width-thin);
   }
 
-  .bx-annotation-note__dot {
-    fill: var(--bx-color-border-strong);
+  .cf-annotation-note__dot {
+    fill: var(--cf-color-border-strong);
   }
 
-  .bx-annotation-note__index {
-    font-family: var(--bx-type-label-sm-font-family);
-    font-weight: var(--bx-type-label-sm-font-weight);
-    font-size: var(--bx-type-label-sm-font-size);
-    line-height: var(--bx-type-label-sm-line-height);
-    letter-spacing: var(--bx-type-label-sm-letter-spacing);
-    fill: var(--bx-color-text-primary);
+  .cf-annotation-note__index {
+    font-family: var(--cf-type-label-sm-font-family);
+    font-weight: var(--cf-type-label-sm-font-weight);
+    font-size: var(--cf-type-label-sm-font-size);
+    line-height: var(--cf-type-label-sm-line-height);
+    letter-spacing: var(--cf-type-label-sm-letter-spacing);
+    fill: var(--cf-color-text-primary);
     text-anchor: start;
     dominant-baseline: central;
   }
 
-  .bx-annotation-note__text {
-    font-family: var(--bx-type-caption-font-family);
-    font-weight: var(--bx-type-caption-font-weight);
-    font-size: var(--bx-type-caption-font-size);
-    line-height: var(--bx-type-caption-line-height);
-    letter-spacing: var(--bx-type-caption-letter-spacing);
-    fill: var(--bx-color-text-secondary);
+  .cf-annotation-note__text {
+    font-family: var(--cf-type-caption-font-family);
+    font-weight: var(--cf-type-caption-font-weight);
+    font-size: var(--cf-type-caption-font-size);
+    line-height: var(--cf-type-caption-line-height);
+    letter-spacing: var(--cf-type-caption-letter-spacing);
+    fill: var(--cf-color-text-secondary);
     text-anchor: start;
     dominant-baseline: central;
   }
 
   /* A drawing keeps a readable size. A narrow figure scrolls it sideways, and a wide figure stops it from growing. */
-  .bx-annotation-note__canvas {
+  .cf-annotation-note__canvas {
     display: block;
     inline-size: 100%;
     min-inline-size: 40em;

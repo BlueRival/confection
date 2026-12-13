@@ -5,7 +5,7 @@ import type { EventEmitter } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { applyDefaults } from '../defaults';
 import { Icon } from '../icon/icon';
-import { BxSkeletonElement, DEFAULT_SKELETON_ROWS, lineShape, skeletonColumns, skeletonLabel } from '../skeleton';
+import { CfSkeletonElement, DEFAULT_SKELETON_ROWS, lineShape, skeletonColumns, skeletonLabel } from '../skeleton';
 import type { SkeletonKind } from '../skeleton';
 import { marked } from '../text-kinds';
 import { cellClasses, dataTableCheckbox, sortRows, drawnCell } from './data-table.helpers';
@@ -22,7 +22,7 @@ const DEFAULTS = {
   openIds: [] as SelectedIds,
 };
 
-export abstract class BxDataTableBase extends BxSkeletonElement {
+export abstract class CfDataTableBase extends CfSkeletonElement {
   /** The columns to show, as a list. */
   @Prop({ mutable: true }) columns: DataColumn[] = [];
   /** The rows to show, as a list. */
@@ -63,13 +63,13 @@ export abstract class BxDataTableBase extends BxSkeletonElement {
   @Prop({ mutable: true }) sortedRows: DataRow[] = [];
 
   /** The selection changed. `detail.ids` lists the selected row ids. */
-  @Event({ eventName: 'bx-selection-change', bubbles: true, composed: true, cancelable: false }) bxSelectionChange!: EventEmitter<{ ids: SelectedIds }>;
+  @Event({ eventName: 'cf-selection-change', bubbles: true, composed: true, cancelable: false }) cfSelectionChange!: EventEmitter<{ ids: SelectedIds }>;
 
   /** The user changed the sort. `detail.key` is the column key and `detail.direction` is `ascending`, `descending`, or `none`. With `server-side`, the consumer replaces `rows`. */
-  @Event({ eventName: 'bx-sort', bubbles: true, composed: true, cancelable: false }) bxSort!: EventEmitter<{ key: string; direction: SortDirection }>;
+  @Event({ eventName: 'cf-sort', bubbles: true, composed: true, cancelable: false }) cfSort!: EventEmitter<{ key: string; direction: SortDirection }>;
 
   /** The user opened or closed the detail of a row. `detail.id` is the row id and `detail.open` says whether it is open now. */
-  @Event({ eventName: 'bx-row-toggle', bubbles: true, composed: true, cancelable: false }) bxRowToggle!: EventEmitter<{ id: string | number; open: boolean }>;
+  @Event({ eventName: 'cf-row-toggle', bubbles: true, composed: true, cancelable: false }) cfRowToggle!: EventEmitter<{ id: string | number; open: boolean }>;
 
   @State() hasToolbar = false;
   @State() hasFooter = false;
@@ -98,13 +98,13 @@ export abstract class BxDataTableBase extends BxSkeletonElement {
   // Watches the size of the table that is drawn now. A table that starts as a skeleton has none yet, and gets a new one when its data is there.
   private watchSize(): void {
     const root = this.host.shadowRoot;
-    const scroller = root?.querySelector('.bx-data-table__scroller') ?? null;
+    const scroller = root?.querySelector('.cf-data-table__scroller') ?? null;
     if (scroller === this.watched) return;
     this.watched = scroller;
     this.resizer?.disconnect();
     if (!scroller) return;
     this.resizer?.observe(scroller);
-    const table = root?.querySelector('.bx-data-table__table');
+    const table = root?.querySelector('.cf-data-table__table');
     if (table) this.resizer?.observe(table);
   }
 
@@ -120,12 +120,12 @@ export abstract class BxDataTableBase extends BxSkeletonElement {
   }
 
   componentWillLoad(): void {
-    applyDefaults<BxDataTableBase>(this, DEFAULTS);
+    applyDefaults<CfDataTableBase>(this, DEFAULTS);
     this.pruneSelection();
   }
 
   componentWillRender(): void {
-    applyDefaults<BxDataTableBase>(this, DEFAULTS);
+    applyDefaults<CfDataTableBase>(this, DEFAULTS);
     const sorted = !this.serverSide && this.sortKey && this.sortDirection !== 'none';
     this.sortedRows = sorted ? sortRows(this.rows, this.sortKey, this.sortDirection) : this.rows;
   }
@@ -145,7 +145,7 @@ export abstract class BxDataTableBase extends BxSkeletonElement {
   }
 
   private readonly measure = (): void => {
-    const scroller = this.host.shadowRoot?.querySelector<HTMLElement>('.bx-data-table__scroller');
+    const scroller = this.host.shadowRoot?.querySelector<HTMLElement>('.cf-data-table__scroller');
     if (!scroller) return;
     const offset = Math.abs(scroller.scrollLeft);
     const moreStart = offset > 1;
@@ -155,7 +155,7 @@ export abstract class BxDataTableBase extends BxSkeletonElement {
   };
 
   private emitSelection(): void {
-    this.bxSelectionChange.emit({ ids: [...this.selectedIds] });
+    this.cfSelectionChange.emit({ ids: [...this.selectedIds] });
   }
 
   private setSelection(ids: SelectedIds, message: string): void {
@@ -174,7 +174,7 @@ export abstract class BxDataTableBase extends BxSkeletonElement {
     this.setSelection(ids, checked ? `All ${ids.length} rows selected` : 'Selection cleared');
   }
 
-  /** Clears the selection, fires `bx-selection-change`, and moves focus to the select all checkbox. */
+  /** Clears the selection, fires `cf-selection-change`, and moves focus to the select all checkbox. */
   @Method()
   async clearSelection(): Promise<void> {
     this.applyClearSelection();
@@ -182,7 +182,7 @@ export abstract class BxDataTableBase extends BxSkeletonElement {
 
   private applyClearSelection(): void {
     this.setSelection([], 'Selection cleared');
-    this.host.shadowRoot?.querySelector<HTMLElement>('.bx-data-table__select-head .bx-checkbox__input')?.focus();
+    this.host.shadowRoot?.querySelector<HTMLElement>('.cf-data-table__select-head .cf-checkbox__input')?.focus();
   }
 
   private readonly handleClear = (): void => this.applyClearSelection();
@@ -190,7 +190,7 @@ export abstract class BxDataTableBase extends BxSkeletonElement {
   private toggleDetail(id: string | number): void {
     const open = !this.openIds.includes(id);
     this.openIds = open ? [...this.openIds, id] : this.openIds.filter((x) => x !== id);
-    this.bxRowToggle.emit({ id, open });
+    this.cfRowToggle.emit({ id, open });
   }
 
   // The columns of data, and the columns of boxes and buttons before them.
@@ -206,7 +206,7 @@ export abstract class BxDataTableBase extends BxSkeletonElement {
     this.sortKey = column.key;
     this.sortDirection = direction;
     this.status = direction === 'none' ? `Sort removed from ${column.label}` : `Sorted by ${column.label}, ${direction}`;
-    this.bxSort.emit({ key: column.key, direction });
+    this.cfSort.emit({ key: column.key, direction });
   }
 
   private static hasContent(event: Event): boolean {
@@ -214,11 +214,11 @@ export abstract class BxDataTableBase extends BxSkeletonElement {
   }
 
   private readonly handleToolbarSlot = (event: Event): void => {
-    this.hasToolbar = BxDataTableBase.hasContent(event);
+    this.hasToolbar = CfDataTableBase.hasContent(event);
   };
 
   private readonly handleFooterSlot = (event: Event): void => {
-    this.hasFooter = BxDataTableBase.hasContent(event);
+    this.hasFooter = CfDataTableBase.hasContent(event);
   };
 
   private renderSelectHead(): VNode | null {
@@ -226,8 +226,8 @@ export abstract class BxDataTableBase extends BxSkeletonElement {
     const all = this.rows.length > 0 && this.selectedIds.length === this.rows.length;
     const some = this.selectedIds.length > 0 && !all;
     return (
-      <th scope="col" class="bx-table__header-cell bx-data-table__select-head">
-        <label class="bx-data-table__select-label">
+      <th scope="col" class="cf-table__header-cell cf-data-table__select-head">
+        <label class="cf-data-table__select-label">
           {dataTableCheckbox({ label: 'Select all rows', checked: all, indeterminate: some,
             disabled: this.loading || this.rows.length === 0, onChange: (e) => this.toggleAll((e.target as HTMLInputElement).checked) })}
         </label>
@@ -237,8 +237,8 @@ export abstract class BxDataTableBase extends BxSkeletonElement {
 
   private renderHead(): VNode {
     return (
-      <thead class="bx-table__head" part="head">
-        <tr class="bx-table__row">
+      <thead class="cf-table__head" part="head">
+        <tr class="cf-table__row">
           {this.renderSelectHead()}
           {this.expandable ? toggleHead() : null}
           {this.columns.map((column, index) => this.renderHeaderCell(column, index))}
@@ -252,18 +252,18 @@ export abstract class BxDataTableBase extends BxSkeletonElement {
     const sorted = this.sortKey === column.key && this.sortDirection !== 'none';
     const ariaSort = column.sortable ? (sorted ? this.sortDirection : 'none') : undefined;
     const classes = {
-      'bx-table__header-cell': true,
-      'bx-data-table__head-cell': true,
-      'bx-data-table__head-cell--first': index === 0,
-      'bx-numeric-cell': end,
+      'cf-table__header-cell': true,
+      'cf-data-table__head-cell': true,
+      'cf-data-table__head-cell--first': index === 0,
+      'cf-numeric-cell': end,
     };
     const iconName = !sorted ? 'sort' : this.sortDirection === 'ascending' ? 'arrow-up' : 'arrow-down';
     return (
       <th scope="col" part="header-cell" class={classes} aria-sort={ariaSort}>
         {column.sortable ? (
-          <button type="button" class="bx-data-table__sort" part="sort-button" onClick={() => this.sort(column)}>
+          <button type="button" class="cf-data-table__sort" part="sort-button" onClick={() => this.sort(column)}>
             <span>{column.label}</span>
-            <Icon name={iconName} class={`bx-data-table__sort-icon${sorted ? ' bx-data-table__sort-icon--active' : ''}`} />
+            <Icon name={iconName} class={`cf-data-table__sort-icon${sorted ? ' cf-data-table__sort-icon--active' : ''}`} />
           </button>
         ) : column.label}
       </th>
@@ -273,8 +273,8 @@ export abstract class BxDataTableBase extends BxSkeletonElement {
   private renderSelectCell(row: DataRow, name: string, selected: boolean): VNode | null {
     if (!this.selectable) return null;
     return (
-      <td class="bx-table__cell bx-data-table__cell bx-data-table__cell--lead bx-data-table__select-cell">
-        <label class="bx-data-table__select-label">
+      <td class="cf-table__cell cf-data-table__cell cf-data-table__cell--lead cf-data-table__select-cell">
+        <label class="cf-data-table__select-label">
           {dataTableCheckbox({ label: `Select ${name}`, checked: selected,
             onChange: (e) => this.toggleRow(row.id, (e.target as HTMLInputElement).checked) })}
         </label>
@@ -290,7 +290,7 @@ export abstract class BxDataTableBase extends BxSkeletonElement {
   private renderRow(row: DataRow, open: boolean): VNode {
     const selected = this.selectedIds.includes(row.id);
     const name = String(row[this.columns[0]?.key ?? ''] ?? row.id);
-    const classes = { 'bx-table__row': true, 'bx-data-table__row': true, 'bx-data-table__row--selected': selected, 'bx-data-table__row--open': open };
+    const classes = { 'cf-table__row': true, 'cf-data-table__row': true, 'cf-data-table__row--selected': selected, 'cf-data-table__row--open': open };
     return (
       <tr key={row.id} part="row" class={classes}>
         {this.renderSelectCell(row, name, selected)}
@@ -304,9 +304,9 @@ export abstract class BxDataTableBase extends BxSkeletonElement {
     const value = row[column.key];
     const content = column.render ? drawnCell(column.render(value, row)) : marked(value ?? '');
     const classes = cellClasses(column, {
-      'bx-table__cell--row-header': index === 0,
-      'bx-data-table__cell--first': index === 0,
-      'bx-data-table__cell--lead': index === 0 && !this.selectable,
+      'cf-table__cell--row-header': index === 0,
+      'cf-data-table__cell--first': index === 0,
+      'cf-data-table__cell--lead': index === 0 && !this.selectable,
     });
     return index === 0
       ? <th scope="row" part="cell" class={classes} data-label={column.label}>{content}</th>
@@ -318,29 +318,29 @@ export abstract class BxDataTableBase extends BxSkeletonElement {
     const compact = this.density === 'compact';
     const columns: readonly SkeletonColumn[] = skeletonColumns(this.columns);
     const blockClasses = {
-      'bx-data-table': true,
-      'bx-data-table--compact': compact,
-      'bx-data-table--striped': this.striped,
-      'bx-data-table--selectable': this.selectable,
-      'bx-data-table--expandable': this.expandable,
+      'cf-data-table': true,
+      'cf-data-table--compact': compact,
+      'cf-data-table--striped': this.striped,
+      'cf-data-table--selectable': this.selectable,
+      'cf-data-table--expandable': this.expandable,
     };
     return (
       <div class={blockClasses} part="skeleton" aria-hidden="true" inert>
-        <div class="bx-data-table__frame">
+        <div class="cf-data-table__frame">
           <div>
-            <table class={{ 'bx-table': true, 'bx-data-table__table': true, 'bx-table--compact': compact }}>
-              {this.caption && !this.hideCaption ? <caption class="bx-table__caption">{this.caption}</caption> : null}
-              <thead class="bx-table__head"><tr class="bx-table__row">
-                {this.selectable ? <th scope="col" class="bx-table__header-cell bx-data-table__select-head"></th> : null}
+            <table class={{ 'cf-table': true, 'cf-data-table__table': true, 'cf-table--compact': compact }}>
+              {this.caption && !this.hideCaption ? <caption class="cf-table__caption">{this.caption}</caption> : null}
+              <thead class="cf-table__head"><tr class="cf-table__row">
+                {this.selectable ? <th scope="col" class="cf-table__header-cell cf-data-table__select-head"></th> : null}
                 {this.expandable ? toggleHead() : null}
                 {columns.map((column, index) => <th scope="col" class={{
-                  'bx-table__header-cell': true,
-                  'bx-data-table__head-cell': true,
-                  'bx-data-table__head-cell--first': index === 0,
-                  'bx-numeric-cell': Boolean(column.numeric || column.align === 'end'),
+                  'cf-table__header-cell': true,
+                  'cf-data-table__head-cell': true,
+                  'cf-data-table__head-cell--first': index === 0,
+                  'cf-numeric-cell': Boolean(column.numeric || column.align === 'end'),
                 }}>{skeletonLabel(column)}</th>)}
               </tr></thead>
-              <tbody class="bx-table__body">{this.renderSkeletonRows(rows, columns)}</tbody>
+              <tbody class="cf-table__body">{this.renderSkeletonRows(rows, columns)}</tbody>
             </table>
           </div>
         </div>
@@ -351,9 +351,9 @@ export abstract class BxDataTableBase extends BxSkeletonElement {
   // Rows of shapes, each cell as a cell of data is: the same classes, the first cell the header of its row, and the name of its column.
   private renderSkeletonRows(count: number, columns: readonly SkeletonColumn[]): VNode[] {
     return Array.from({ length: count }, (_, r) => (
-      <tr class="bx-table__row bx-data-table__row" aria-hidden="true" data-skeleton-row>
-        {this.selectable ? <td class="bx-table__cell bx-data-table__cell bx-data-table__cell--lead bx-data-table__select-cell"><span class="bx-data-table__skeleton bx-data-table__skeleton--box"></span></td> : null}
-        {this.expandable ? <td class="bx-table__cell bx-data-table__cell bx-data-table__toggle-cell"></td> : null}
+      <tr class="cf-table__row cf-data-table__row" aria-hidden="true" data-skeleton-row>
+        {this.selectable ? <td class="cf-table__cell cf-data-table__cell cf-data-table__cell--lead cf-data-table__select-cell"><span class="cf-data-table__skeleton cf-data-table__skeleton--box"></span></td> : null}
+        {this.expandable ? <td class="cf-table__cell cf-data-table__cell cf-data-table__toggle-cell"></td> : null}
         {columns.map((column, c) => this.renderSkeletonCell(column, c, r))}
       </tr>
     ));
@@ -361,9 +361,9 @@ export abstract class BxDataTableBase extends BxSkeletonElement {
 
   private renderSkeletonCell(column: SkeletonColumn, index: number, row: number): VNode {
     const classes = cellClasses(column, {
-      'bx-table__cell--row-header': index === 0,
-      'bx-data-table__cell--first': index === 0,
-      'bx-data-table__cell--lead': index === 0 && !this.selectable,
+      'cf-table__cell--row-header': index === 0,
+      'cf-data-table__cell--first': index === 0,
+      'cf-data-table__cell--lead': index === 0 && !this.selectable,
     });
     const shape = lineShape(SKELETON_WIDTHS[(row + index) % SKELETON_WIDTHS.length]);
     return index === 0
@@ -373,11 +373,11 @@ export abstract class BxDataTableBase extends BxSkeletonElement {
 
   private renderEmpty(): VNode {
     return (
-      <tr class="bx-table__row">
-        <td colSpan={this.columnCount()} part="empty" class="bx-table__cell bx-data-table__empty">
-          <div class="bx-data-table__empty-content">
-            <Icon name="document" class="bx-data-table__empty-icon" />
-            <p class="bx-data-table__empty-message">{this.emptyMessage}</p>
+      <tr class="cf-table__row">
+        <td colSpan={this.columnCount()} part="empty" class="cf-table__cell cf-data-table__empty">
+          <div class="cf-data-table__empty-content">
+            <Icon name="document" class="cf-data-table__empty-icon" />
+            <p class="cf-data-table__empty-message">{this.emptyMessage}</p>
           </div>
         </td>
       </tr>
@@ -394,10 +394,10 @@ export abstract class BxDataTableBase extends BxSkeletonElement {
     const count = this.selectedIds.length;
     if (!this.selectable || count === 0) return null;
     return (
-      <div key="bulk" class="bx-data-table__bulk" part="bulk-bar">
-        <span class="bx-data-table__bulk-count">{count} selected</span>
-        <div class="bx-data-table__bulk-actions"><slot name="bulk-actions"></slot></div>
-        <button type="button" class="bx-button bx-button--tertiary bx-button--sm bx-data-table__bulk-clear"
+      <div key="bulk" class="cf-data-table__bulk" part="bulk-bar">
+        <span class="cf-data-table__bulk-count">{count} selected</span>
+        <div class="cf-data-table__bulk-actions"><slot name="bulk-actions"></slot></div>
+        <button type="button" class="cf-button cf-button--tertiary cf-button--sm cf-data-table__bulk-clear"
           onClick={this.handleClear}>Clear selection</button>
       </div>
     );
@@ -405,17 +405,17 @@ export abstract class BxDataTableBase extends BxSkeletonElement {
 
   private renderTable(compact: boolean): VNode {
     return (
-      <table class={{ 'bx-table': true, 'bx-data-table__table': true, 'bx-table--compact': compact }} part="table"
+      <table class={{ 'cf-table': true, 'cf-data-table__table': true, 'cf-table--compact': compact }} part="table"
         aria-busy={this.loading ? 'true' : 'false'}>
         {this.caption ? <caption id={this.captionId} part="caption"
-          class={this.hideCaption ? 'bx-visually-hidden-text' : 'bx-table__caption'}>{this.caption}</caption> : null}
+          class={this.hideCaption ? 'cf-visually-hidden-text' : 'cf-table__caption'}>{this.caption}</caption> : null}
         <colgroup>
           {this.selectable ? <col /> : null}
           {this.expandable ? <col /> : null}
           {this.columns.map((column) => <col data-key={column.key} />)}
         </colgroup>
         {this.renderHead()}
-        <tbody class="bx-table__body">{this.renderBody()}</tbody>
+        <tbody class="cf-table__body">{this.renderBody()}</tbody>
       </table>
     );
   }
@@ -423,35 +423,35 @@ export abstract class BxDataTableBase extends BxSkeletonElement {
   renderLoaded(): VNode {
     const compact = this.density === 'compact';
     const blockClasses = {
-      'bx-data-table': true,
-      'bx-data-table--compact': compact,
-      'bx-data-table--striped': this.striped,
-      'bx-data-table--selectable': this.selectable,
-      'bx-data-table--expandable': this.expandable,
-      'bx-data-table--sticky-header': this.stickyHeader,
-      'bx-data-table--sticky-first-column': this.stickyFirstColumn,
+      'cf-data-table': true,
+      'cf-data-table--compact': compact,
+      'cf-data-table--striped': this.striped,
+      'cf-data-table--selectable': this.selectable,
+      'cf-data-table--expandable': this.expandable,
+      'cf-data-table--sticky-header': this.stickyHeader,
+      'cf-data-table--sticky-first-column': this.stickyFirstColumn,
     };
     const frameClasses = {
-      'bx-data-table__frame': true,
-      'bx-data-table__frame--more-start': this.moreStart,
-      'bx-data-table__frame--more-end': this.moreEnd,
+      'cf-data-table__frame': true,
+      'cf-data-table__frame--more-start': this.moreStart,
+      'cf-data-table__frame--more-end': this.moreEnd,
     };
     return (
       <div class={blockClasses} part="base">
-        <div key="toolbar" class={{ 'bx-data-table__toolbar': true, 'bx-data-table__toolbar--empty': !this.hasToolbar }} part="toolbar">
+        <div key="toolbar" class={{ 'cf-data-table__toolbar': true, 'cf-data-table__toolbar--empty': !this.hasToolbar }} part="toolbar">
           <slot name="toolbar" onSlotchange={this.handleToolbarSlot}></slot>
         </div>
         {this.renderBulkBar()}
-        <div key="status" class="bx-visually-hidden-text" role="status" aria-live="polite">{this.loading ? 'Loading' : this.status}</div>
+        <div key="status" class="cf-visually-hidden-text" role="status" aria-live="polite">{this.loading ? 'Loading' : this.status}</div>
         <div key="frame" class={frameClasses} part="frame">
-          <div class="bx-data-table__scroller" part="scroller" role="region" tabindex={0}
+          <div class="cf-data-table__scroller" part="scroller" role="region" tabindex={0}
             aria-labelledby={this.caption ? this.captionId : undefined}
             aria-label={this.caption ? undefined : 'Data table'}
             onScroll={this.measure}>
             {this.renderTable(compact)}
           </div>
         </div>
-        <div key="footer" class={{ 'bx-data-table__footer': true, 'bx-data-table__footer--empty': !this.hasFooter }} part="footer">
+        <div key="footer" class={{ 'cf-data-table__footer': true, 'cf-data-table__footer--empty': !this.hasFooter }} part="footer">
           <slot name="footer" onSlotchange={this.handleFooterSlot}></slot>
         </div>
       </div>

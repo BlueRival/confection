@@ -1,20 +1,20 @@
 /* Implements layouts/chart-page/spec.md, spec version 0.2.0. */
-@layer bx.elements {
-  .bx-chart-page {
+@layer cf.elements {
+  .cf-chart-page {
     container-type: inline-size;
     display: flex;
     flex-direction: column;
-    gap: var(--bx-space-300);
+    gap: var(--cf-space-300);
   }
 
-  .bx-chart-page__filters {
+  .cf-chart-page__filters {
     display: flex;
     flex-direction: column;
-    gap: var(--bx-space-200);
-    padding: var(--bx-space-250);
-    background: var(--bx-color-background-surface);
-    border: var(--bx-border-width-thin) solid var(--bx-color-border-subtle);
-    border-radius: var(--bx-radius-container);
+    gap: var(--cf-space-200);
+    padding: var(--cf-space-250);
+    background: var(--cf-color-background-surface);
+    border: var(--cf-border-width-thin) solid var(--cf-color-border-subtle);
+    border-radius: var(--cf-radius-container);
   }
 
   /* The filters are the consumer's controls in the filters slot. */
@@ -22,24 +22,24 @@
     min-width: 0;
   }
 
-  .bx-chart-page__statement {
+  .cf-chart-page__statement {
     margin: 0;
-    color: var(--bx-color-text-primary);
-    font-family: var(--bx-type-title-md-font-family);
-    font-weight: var(--bx-type-title-md-font-weight);
-    font-size: var(--bx-type-title-md-font-size);
-    line-height: var(--bx-type-title-md-line-height);
-    letter-spacing: var(--bx-type-title-md-letter-spacing);
+    color: var(--cf-color-text-primary);
+    font-family: var(--cf-type-title-md-font-family);
+    font-weight: var(--cf-type-title-md-font-weight);
+    font-size: var(--cf-type-title-md-font-size);
+    line-height: var(--cf-type-title-md-line-height);
+    letter-spacing: var(--cf-type-title-md-letter-spacing);
   }
 
-  .bx-chart-page__grid {
+  .cf-chart-page__grid {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: var(--bx-space-300);
+    gap: var(--cf-space-300);
   }
 
   @container (min-width: 480px) {
-    .bx-chart-page__filters {
+    .cf-chart-page__filters {
       flex-direction: row;
       flex-wrap: wrap;
       align-items: flex-end;
@@ -51,11 +51,11 @@
   }
 
   @container (min-width: 800px) {
-    .bx-chart-page__grid {
+    .cf-chart-page__grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    ::slotted(bx-chart-page-item[wide]) {
+    ::slotted(cf-chart-page-item[wide]) {
       grid-column: 1 / -1;
     }
   }

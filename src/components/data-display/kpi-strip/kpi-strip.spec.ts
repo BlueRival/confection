@@ -7,19 +7,19 @@ import { allInside, textsOf, inside } from '../../../../spec-support/user.ts';
 import { samples } from './kpi-strip.samples.ts';
 
 describe('kpi-strip', () => {
-  it('renders bx-kpi-strip with its defaults', async () => {
-    const host = await mount('<bx-kpi-strip></bx-kpi-strip>');
+  it('renders cf-kpi-strip with its defaults', async () => {
+    const host = await mount('<cf-kpi-strip></cf-kpi-strip>');
     expect(host.classList.contains('hydrated')).toBe(true);
   });
 
   it('names the strip by its period, falls back to Key figures, and marks content blocks as list items', async () => {
-    const named = await mountElement('bx-kpi-strip', { period: 'Last 7 days' }, '<bx-stat-block label="A" value="1"></bx-stat-block>');
-    expect([inside(named, 'section').getAttribute('aria-label'), textsOf(named, '.bx-kpi-strip__period')]).toEqual(['Last 7 days', ['Last 7 days']]);
+    const named = await mountElement('cf-kpi-strip', { period: 'Last 7 days' }, '<cf-stat-block label="A" value="1"></cf-stat-block>');
+    expect([inside(named, 'section').getAttribute('aria-label'), textsOf(named, '.cf-kpi-strip__period')]).toEqual(['Last 7 days', ['Last 7 days']]);
     const slot = inside<HTMLSlotElement>(named, 'slot');
     slot.dispatchEvent(new Event('slotchange'));
-    expect(named.querySelector('bx-stat-block')?.getAttribute('role')).toBe('listitem');
-    const bare = await mountElement('bx-kpi-strip', { items: [{ label: 'Open', value: '17', status: 'x' }] });
-    expect([inside(bare, 'section').getAttribute('aria-label'), allInside(bare, '.bx-kpi-strip__period').length, allInside(bare, 'li')]).toEqual(['Key figures', 0, expect.any(Array)]);
+    expect(named.querySelector('cf-stat-block')?.getAttribute('role')).toBe('listitem');
+    const bare = await mountElement('cf-kpi-strip', { items: [{ label: 'Open', value: '17', status: 'x' }] });
+    expect([inside(bare, 'section').getAttribute('aria-label'), allInside(bare, '.cf-kpi-strip__period').length, allInside(bare, 'li')]).toEqual(['Key figures', 0, expect.any(Array)]);
     expect(textsOf(bare, 'li')[0]).toContain('17');
   });
 

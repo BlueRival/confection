@@ -9,11 +9,11 @@ import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { textsOf } from '../../../../spec-support/user.ts';
 import { samples } from './funnel-chart.samples.ts';
 
-const TAG = 'bx-funnel-chart';
+const TAG = 'cf-funnel-chart';
 const stages = (...values: unknown[]): object[] => values.map((value, i) => ({ label: `Stage ${i + 1}`, value }));
 
 interface Bar { readonly middle: number; readonly width: number; readonly y: number; readonly height: number }
-const barsOf = (root: ParentNode): Bar[] => [...root.querySelectorAll('.bx-funnel-chart__bar')].map((bar) => {
+const barsOf = (root: ParentNode): Bar[] => [...root.querySelectorAll('.cf-funnel-chart__bar')].map((bar) => {
   const [x = 0, y = 0, width = 0, height = 0] = ['x', 'y', 'width', 'height'].map((name) => Number(bar.getAttribute(name)));
   return { middle: x + width / 2, width, y, height };
 });
@@ -40,7 +40,7 @@ describe('funnel-chart', () => {
   it('joins each bar to the next with a slope from edge to edge', async () => {
     const root = await drawn(TAG, { data: stages(200, 100, 20) }, [600, 300]);
     const [a, b] = barsOf(root);
-    const slopes = boxesOf(root, '.bx-funnel-chart__slope');
+    const slopes = boxesOf(root, '.cf-funnel-chart__slope');
     expect(slopes).toHaveLength(2);
     expect(slopes[0]?.width).toBeCloseTo(a?.width ?? 0, 3);
     expect(slopes[0]?.y0).toBeCloseTo((a?.y ?? 0) + (a?.height ?? 0), 3);
@@ -51,9 +51,9 @@ describe('funnel-chart', () => {
     const root = await drawn(TAG, { data: stages(100, 250) }, [600, 300]);
     const [a, b] = barsOf(root);
     expect((b?.width ?? 0) / (a?.width ?? 0)).toBeCloseTo(2.5, 3);
-    const value = Number(root.querySelector('.bx-chart-axis__value')?.getAttribute('x'));
+    const value = Number(root.querySelector('.cf-chart-axis__value')?.getAttribute('x'));
     expect((b?.middle ?? 0) + (b?.width ?? 0) / 2).toBeLessThan(value);
-    expect(textsOf(root.host, '.bx-chart-axis__tick')).toEqual(['250% of first']);
+    expect(textsOf(root.host, '.cf-chart-axis__tick')).toEqual(['250% of first']);
   });
 
   it('shows a bar that can be seen for a very small value, and none for zero or less', async () => {
@@ -64,20 +64,20 @@ describe('funnel-chart', () => {
 
   it('says under 1% for a small share, and 0% only for zero', async () => {
     const root = await drawn(TAG, { data: stages(1000, 4, 0) }, [600, 300]);
-    expect(textsOf(root.host, '.bx-chart-axis__tick')).toEqual(['under 1% of first', '0% of first']);
+    expect(textsOf(root.host, '.cf-chart-axis__tick')).toEqual(['under 1% of first', '0% of first']);
   });
 
   it('leaves out the bar, the slopes and the shares of a stage with no value, and says No data', async () => {
     const root = await drawn(TAG, { data: stages(100, 'many', 40) }, [600, 300]);
     expect(barsOf(root)).toHaveLength(2);
-    expect(root.querySelectorAll('.bx-funnel-chart__slope')).toHaveLength(0);
-    expect(textsOf(root.host, '.bx-chart-axis__value, .bx-chart-axis__tick')).toEqual(['100', 'No data', '40', '40% of first']);
+    expect(root.querySelectorAll('.cf-funnel-chart__slope')).toHaveLength(0);
+    expect(textsOf(root.host, '.cf-chart-axis__value, .cf-chart-axis__tick')).toEqual(['100', 'No data', '40', '40% of first']);
   });
 
   it('gives no share when the first stage is zero or has no value', async () => {
     for (const first of [0, null]) {
       const root = await drawn(TAG, { data: stages(first, 40) }, [600, 300]);
-      expect(textsOf(root.host, '.bx-chart-axis__tick')).toEqual([]);
+      expect(textsOf(root.host, '.cf-chart-axis__tick')).toEqual([]);
       expect(root.innerHTML).not.toMatch(/NaN|Infinity/);
     }
   });
@@ -91,4 +91,4 @@ describe('funnel-chart', () => {
   });
 });
 
-checkContract(import.meta.dirname, samples, { parts: ['tooltip'], classes: [3, 5, 6, 7, 8].map((n) => `bx-funnel-chart__bar--s${n}`) });
+checkContract(import.meta.dirname, samples, { parts: ['tooltip'], classes: [3, 5, 6, 7, 8].map((n) => `cf-funnel-chart__bar--s${n}`) });

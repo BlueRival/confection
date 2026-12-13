@@ -37,13 +37,13 @@ const numberOf = (element: Element | null, name: string): number => Number(eleme
 
 /** The box of the note of the chart. */
 export function noteBox(root: ShadowRoot): DrawnBox {
-  const box = root.querySelector('.bx-chart-annotation__box');
+  const box = root.querySelector('.cf-chart-annotation__box');
   return { x0: numberOf(box, 'x'), y0: numberOf(box, 'y'), x1: numberOf(box, 'x') + numberOf(box, 'width'), y1: numberOf(box, 'y') + numberOf(box, 'height') };
 }
 
 /** Where the label of the reference line ends: the label is anchored at its end. */
 export function referenceLabelEnd(root: ShadowRoot): number {
-  return numberOf(root.querySelector('.bx-reference-line__label'), 'x');
+  return numberOf(root.querySelector('.cf-reference-line__label'), 'x');
 }
 
 /** The bars that a box lies over. */
@@ -61,7 +61,7 @@ export function drawnRuns(root: ShadowRoot, selector: string): DrawnPoint[][] {
 
 /** The boxes of the value labels of the drawing. A value label is anchored at its x, and its y is its baseline; a figure is taken as 8 px wide. */
 export function valueLabelBoxes(root: ShadowRoot): DrawnBox[] {
-  return [...root.querySelectorAll('.bx-chart-axis__value')].map((label) => {
+  return [...root.querySelectorAll('.cf-chart-axis__value')].map((label) => {
     const width = (label.textContent ?? '').length * 8;
     const start = numberOf(label, 'x') - (label.getAttribute('text-anchor') === 'middle' ? width / 2 : 0);
     return { x0: start, y0: numberOf(label, 'y') - 11, x1: start + width, y1: numberOf(label, 'y') + 3 };
@@ -69,11 +69,11 @@ export function valueLabelBoxes(root: ShadowRoot): DrawnBox[] {
 }
 
 // Whether the straight line from a to b passes through a box. The line runs left to right, so it has one y for every x.
-function passesThrough([ax, ay]: DrawnPoint, [bx, by]: DrawnPoint, box: DrawnBox): boolean {
+function passesThrough([ax, ay]: DrawnPoint, [cf, by]: DrawnPoint, box: DrawnBox): boolean {
   const from = Math.max(ax, box.x0);
-  const to = Math.min(bx, box.x1);
+  const to = Math.min(cf, box.x1);
   if (from > to) return false;
-  const yAt = (x: number): number => (bx === ax ? ay : ay + ((by - ay) * (x - ax)) / (bx - ax));
+  const yAt = (x: number): number => (cf === ax ? ay : ay + ((by - ay) * (x - ax)) / (cf - ax));
   return Math.min(yAt(from), yAt(to)) < box.y1 && Math.max(yAt(from), yAt(to)) > box.y0;
 }
 

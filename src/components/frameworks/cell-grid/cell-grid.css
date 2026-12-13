@@ -1,87 +1,87 @@
 /* Implements components/cell-grid/spec.md, spec version 0.2.0. */
-@layer bx.elements {
+@layer cf.elements {
   /* The private properties let a variant change a value without a selector chain. */
-  .bx-cell-grid {
+  .cf-cell-grid {
     /* The knobs. An application re-points them on the block. The counts are read by the aligned overlay only. */
-    --bx-cell-grid-surface: var(--bx-color-background-surface-subtle);
-    --bx-cell-grid-cell: var(--bx-color-background-surface);
-    --bx-cell-grid-edge: var(--bx-color-border-subtle);
-    --bx-cell-grid-columns: 1;
-    --bx-cell-grid-rows: 1;
-    --_gap: var(--bx-space-100);
+    --cf-cell-grid-surface: var(--cf-color-background-surface-subtle);
+    --cf-cell-grid-cell: var(--cf-color-background-surface);
+    --cf-cell-grid-edge: var(--cf-color-border-subtle);
+    --cf-cell-grid-columns: 1;
+    --cf-cell-grid-rows: 1;
+    --_gap: var(--cf-space-100);
     --_track: minmax(0, 1fr);
     --_plot-column: minmax(0, 1fr);
-    --_plot-border: var(--bx-color-border-default);
+    --_plot-border: var(--cf-color-border-default);
     --_plot-padding: var(--_gap);
     /* The current and emphasis states set this private property on the cell, so they win over the knob. */
-    --_cell-border: var(--bx-cell-grid-edge);
-    --_cell-border-width: var(--bx-border-width-thin);
-    --_marked-border-width: var(--bx-border-width-thick);
-    --_cell-radius: var(--bx-radius-detail);
+    --_cell-border: var(--cf-cell-grid-edge);
+    --_cell-border-width: var(--cf-border-width-thin);
+    --_marked-border-width: var(--cf-border-width-thick);
+    --_cell-radius: var(--cf-radius-detail);
     /* A marker in a square cell must not touch the cell edge. A round cell needs none: the marker fills the hole. */
-    --_cell-padding: var(--bx-space-050);
+    --_cell-padding: var(--cf-space-050);
     --_tint: transparent;
     display: block;
     inline-size: 100%;
-    color: var(--bx-color-text-primary);
+    color: var(--cf-color-text-primary);
   }
 
-  .bx-cell-grid--spaced {
-    --_gap: var(--bx-space-200);
+  .cf-cell-grid--spaced {
+    --_gap: var(--cf-space-200);
   }
 
   /* The brand plot and the page-colored cells are the same in both themes. The edges stay neutral: a brand
      whose border color is not neutral would otherwise outline every cell in that color. */
-  .bx-cell-grid--brand {
-    --bx-cell-grid-surface: var(--bx-color-background-brand);
-    --bx-cell-grid-cell: var(--bx-color-background-canvas);
+  .cf-cell-grid--brand {
+    --cf-cell-grid-surface: var(--cf-color-background-brand);
+    --cf-cell-grid-cell: var(--cf-color-background-canvas);
   }
 
-  .bx-cell-grid--round {
-    --_cell-radius: var(--bx-radius-pill);
+  .cf-cell-grid--round {
+    --_cell-radius: var(--cf-radius-pill);
     --_cell-padding: 0;
   }
 
-  .bx-cell-grid--mini {
-    --_gap: var(--bx-space-025);
+  .cf-cell-grid--mini {
+    --_gap: var(--cf-space-025);
     --_track: 0.75em;
     --_plot-column: auto;
-    --_plot-padding: var(--bx-space-025);
+    --_plot-padding: var(--cf-space-025);
     --_cell-border-width: 0;
     --_cell-padding: 0;
-    --_marked-border-width: var(--bx-border-width-thin);
+    --_marked-border-width: var(--cf-border-width-thin);
     display: inline-block;
     inline-size: auto;
     vertical-align: middle;
   }
 
-  .bx-cell-grid__plot {
+  .cf-cell-grid__plot {
     position: relative;
     display: grid;
     grid-auto-flow: row;
     grid-auto-columns: var(--_plot-column);
     gap: var(--_gap);
     padding: var(--_plot-padding);
-    border: var(--bx-border-width-thin) solid var(--_plot-border);
-    border-radius: var(--bx-radius-container);
-    background: var(--bx-cell-grid-surface);
+    border: var(--cf-border-width-thin) solid var(--_plot-border);
+    border-radius: var(--cf-radius-container);
+    background: var(--cf-cell-grid-surface);
     /* The plot clips, not the cell, so a ring around a marker stays visible. */
     overflow: hidden;
   }
 
-  .bx-cell-grid--by-column .bx-cell-grid__plot {
+  .cf-cell-grid--by-column .cf-cell-grid__plot {
     grid-auto-flow: column;
     grid-auto-columns: var(--_track);
   }
 
-  .bx-cell-grid__row {
+  .cf-cell-grid__row {
     display: grid;
     grid-auto-flow: column;
     grid-auto-columns: var(--_track);
     gap: var(--_gap);
   }
 
-  .bx-cell-grid__column {
+  .cf-cell-grid__column {
     display: grid;
     grid-auto-flow: row;
     grid-template-columns: var(--_track);
@@ -96,7 +96,7 @@
     text-align: inherit;
   }
 
-  .bx-cell-grid__cell {
+  .cf-cell-grid__cell {
     box-sizing: border-box;
     display: grid;
     place-items: center;
@@ -107,63 +107,63 @@
     padding: var(--_cell-padding);
     border: var(--_cell-border-width) solid var(--_cell-border);
     border-radius: var(--_cell-radius);
-    background-color: var(--_state-background, var(--bx-cell-grid-cell));
+    background-color: var(--_state-background, var(--cf-cell-grid-cell));
     background-image: linear-gradient(var(--_tint), var(--_tint));
     color: inherit;
-    font-family: var(--bx-type-label-md-font-family);
-    font-weight: var(--bx-type-label-md-font-weight);
-    font-size: var(--bx-type-label-md-font-size);
-    line-height: var(--bx-type-label-md-line-height);
-    letter-spacing: var(--bx-type-label-md-letter-spacing);
+    font-family: var(--cf-type-label-md-font-family);
+    font-weight: var(--cf-type-label-md-font-weight);
+    font-size: var(--cf-type-label-md-font-size);
+    line-height: var(--cf-type-label-md-line-height);
+    letter-spacing: var(--cf-type-label-md-letter-spacing);
     transition:
-      background-color var(--bx-motion-duration-fast) var(--bx-motion-easing-standard),
-      border-color var(--bx-motion-duration-fast) var(--bx-motion-easing-standard);
+      background-color var(--cf-motion-duration-fast) var(--cf-motion-easing-standard),
+      border-color var(--cf-motion-duration-fast) var(--cf-motion-easing-standard);
   }
 
-  /* What a cell holds is the content of a bx-cell-grid-cell. The tag takes no box, so the content is the cell's own item. */
-  .bx-cell-grid__cell ::slotted(*) {
+  /* What a cell holds is the content of a cf-cell-grid-cell. The tag takes no box, so the content is the cell's own item. */
+  .cf-cell-grid__cell ::slotted(*) {
     display: contents;
   }
 
   /* Only an enabled button matches :enabled, so a plain cell never gets a pointer or a tint. */
-  .bx-cell-grid__cell:enabled,
-  .bx-cell-grid__column:enabled {
+  .cf-cell-grid__cell:enabled,
+  .cf-cell-grid__column:enabled {
     cursor: pointer;
   }
 
-  .bx-cell-grid__cell:enabled {
-    min-inline-size: var(--bx-size-target-min);
+  .cf-cell-grid__cell:enabled {
+    min-inline-size: var(--cf-size-target-min);
   }
 
-  .bx-cell-grid__cell:enabled:hover,
-  .bx-cell-grid__column:enabled:hover {
-    --_tint: var(--bx-color-state-hover);
+  .cf-cell-grid__cell:enabled:hover,
+  .cf-cell-grid__column:enabled:hover {
+    --_tint: var(--cf-color-state-hover);
   }
 
-  .bx-cell-grid__cell:enabled:active,
-  .bx-cell-grid__column:enabled:active {
-    --_tint: var(--bx-color-state-pressed);
+  .cf-cell-grid__cell:enabled:active,
+  .cf-cell-grid__column:enabled:active {
+    --_tint: var(--cf-color-state-pressed);
   }
 
-  .bx-cell-grid__cell:focus-visible,
-  .bx-cell-grid__column:focus-visible {
-    outline: var(--bx-focus-ring-width) solid var(--bx-focus-ring-color);
-    outline-offset: var(--bx-focus-ring-offset);
+  .cf-cell-grid__cell:focus-visible,
+  .cf-cell-grid__column:focus-visible {
+    outline: var(--cf-focus-ring-width) solid var(--cf-focus-ring-color);
+    outline-offset: var(--cf-focus-ring-offset);
   }
 
-  .bx-cell-grid__cell[aria-current="true"] {
-    --_cell-border: var(--bx-color-state-selected-border);
-    --_state-background: var(--bx-color-state-selected);
+  .cf-cell-grid__cell[aria-current="true"] {
+    --_cell-border: var(--cf-color-state-selected-border);
+    --_state-background: var(--cf-color-state-selected);
     --_cell-border-width: var(--_marked-border-width);
   }
 
-  .bx-cell-grid__cell--emphasis {
-    --_cell-border: var(--bx-color-border-brand);
-    --_state-background: var(--bx-color-background-brand-subtle);
+  .cf-cell-grid__cell--emphasis {
+    --_cell-border: var(--cf-color-border-brand);
+    --_state-background: var(--cf-color-background-brand-subtle);
     --_cell-border-width: var(--_marked-border-width);
   }
 
-  .bx-cell-grid__overlay {
+  .cf-cell-grid__overlay {
     position: absolute;
     inset: 0;
     pointer-events: none;
@@ -172,64 +172,64 @@
   /* Same padding, gap, and tracks as the plot, so a child placed by row and column covers exactly those cells.
      The cells are square, so the rows share the height equally. The overlay sits inside the plot border, as the
      cells do. */
-  .bx-cell-grid__overlay--aligned {
+  .cf-cell-grid__overlay--aligned {
     display: grid;
-    grid-template-columns: repeat(var(--bx-cell-grid-columns), var(--_track));
-    grid-template-rows: repeat(var(--bx-cell-grid-rows), minmax(0, 1fr));
+    grid-template-columns: repeat(var(--cf-cell-grid-columns), var(--_track));
+    grid-template-rows: repeat(var(--cf-cell-grid-rows), minmax(0, 1fr));
     gap: var(--_gap);
     padding: var(--_plot-padding);
   }
 
-  .bx-cell-grid__overlay--scrim {
+  .cf-cell-grid__overlay--scrim {
     display: grid;
     place-items: center;
-    padding: var(--bx-space-200);
-    background: var(--bx-color-background-overlay);
-    font-family: var(--bx-type-label-lg-font-family);
-    font-weight: var(--bx-type-label-lg-font-weight);
-    font-size: var(--bx-type-label-lg-font-size);
-    line-height: var(--bx-type-label-lg-line-height);
+    padding: var(--cf-space-200);
+    background: var(--cf-color-background-overlay);
+    font-family: var(--cf-type-label-lg-font-family);
+    font-weight: var(--cf-type-label-lg-font-weight);
+    font-size: var(--cf-type-label-lg-font-size);
+    line-height: var(--cf-type-label-lg-line-height);
     text-align: center;
   }
 
   /* The message has a background of its own, because the cells show through the scrim. */
-  .bx-cell-grid__overlay--scrim > span {
-    padding: var(--bx-space-100) var(--bx-space-150);
-    border-radius: var(--bx-radius-control);
-    background: var(--bx-color-background-inverse);
-    color: var(--bx-color-text-inverse);
+  .cf-cell-grid__overlay--scrim > span {
+    padding: var(--cf-space-100) var(--cf-space-150);
+    border-radius: var(--cf-radius-control);
+    background: var(--cf-color-background-inverse);
+    color: var(--cf-color-text-inverse);
   }
 
-  .bx-cell-grid__labels {
+  .cf-cell-grid__labels {
     display: grid;
     grid-auto-flow: column;
     grid-auto-columns: var(--_track);
     gap: var(--_gap);
-    margin-block-start: var(--bx-space-100);
-    padding-inline: calc(var(--_plot-padding) + var(--bx-border-width-thin));
+    margin-block-start: var(--cf-space-100);
+    padding-inline: calc(var(--_plot-padding) + var(--cf-border-width-thin));
   }
 
-  .bx-cell-grid__label {
-    color: var(--bx-color-text-secondary);
-    font-family: var(--bx-type-caption-font-family);
-    font-weight: var(--bx-type-caption-font-weight);
-    font-size: var(--bx-type-caption-font-size);
-    line-height: var(--bx-type-caption-line-height);
+  .cf-cell-grid__label {
+    color: var(--cf-color-text-secondary);
+    font-family: var(--cf-type-caption-font-family);
+    font-weight: var(--cf-type-caption-font-weight);
+    font-size: var(--cf-type-caption-font-size);
+    line-height: var(--cf-type-caption-line-height);
     text-align: center;
   }
 
-  .bx-cell-grid[aria-disabled="true"] {
+  .cf-cell-grid[aria-disabled="true"] {
     pointer-events: none;
   }
 
   /* A locked grid dims its cells and its labels. The notice over it is a message to read, so it keeps its full strength. */
-  .bx-cell-grid[aria-disabled="true"] :is(.bx-cell-grid__row, .bx-cell-grid__column, .bx-cell-grid__labels) {
-    opacity: var(--bx-opacity-disabled);
+  .cf-cell-grid[aria-disabled="true"] :is(.cf-cell-grid__row, .cf-cell-grid__column, .cf-cell-grid__labels) {
+    opacity: var(--cf-opacity-disabled);
   }
 
   /* The mini grid has no labels and no overlay. */
-  .bx-cell-grid--mini .bx-cell-grid__labels,
-  .bx-cell-grid--mini .bx-cell-grid__overlay {
+  .cf-cell-grid--mini .cf-cell-grid__labels,
+  .cf-cell-grid--mini .cf-cell-grid__overlay {
     display: none;
   }
 }

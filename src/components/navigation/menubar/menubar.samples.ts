@@ -2,7 +2,7 @@ import type { Sample } from '../../../../spec-support/sample.ts';
 
 export const samples: readonly Sample[] = [
   {
-    name: 'Commands of a document editor', tag: 'bx-menubar', html: '',
+    name: 'Commands of a document editor', tag: 'cf-menubar', html: '',
     settings: {
       label: 'Document',
       menus: [
@@ -18,7 +18,7 @@ export const samples: readonly Sample[] = [
     },
   },
   {
-    name: 'Commands with icons', tag: 'bx-menubar', html: '',
+    name: 'Commands with icons', tag: 'cf-menubar', html: '',
     settings: {
       label: 'Record',
       menus: [
@@ -28,7 +28,7 @@ export const samples: readonly Sample[] = [
     },
   },
   {
-    name: 'One menu', tag: 'bx-menubar', html: '',
+    name: 'One menu', tag: 'cf-menubar', html: '',
     settings: { label: 'Report', menus: [{ label: 'Report', items: [{ label: 'Print', value: 'print' }, { label: 'Schedule', value: 'schedule', disabled: true }] }] },
   },
 ];

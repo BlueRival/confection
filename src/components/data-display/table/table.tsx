@@ -3,7 +3,7 @@
 import { Component, Element, Prop, h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { applyDefaults } from '../../../shared/defaults';
-import { BxSkeletonElement, DEFAULT_SKELETON_ROWS, lineShape, skeletonColumns, skeletonLabel } from '../../../shared/skeleton';
+import { CfSkeletonElement, DEFAULT_SKELETON_ROWS, lineShape, skeletonColumns, skeletonLabel } from '../../../shared/skeleton';
 import type { SkeletonKind } from '../../../shared/skeleton';
 import { cellContent } from './table.helpers';
 import type { TableCell, TableColumn } from './table.types';
@@ -28,7 +28,7 @@ const DEFAULTS = {
  * A cell that holds a tag, a control, or a chart names a slot, and the children of the table that have that slot name
  * are drawn in the cell. Name the slot `<column>-<row>`, for example `status-api-gateway`, so that the markup reads as a
  * table. Children with the same slot name share the cell. A slot name that no cell uses draws nothing. For example, the
- * cell `{ slot: 'action-api-gateway' }` shows `<bx-button slot="action-api-gateway">Restart</bx-button>`. The slot names
+ * cell `{ slot: 'action-api-gateway' }` shows `<cf-button slot="action-api-gateway">Restart</cf-button>`. The slot names
  * are chosen by the author, so the element declares no named slot.
  *
  * @part wrapper - The scroll region around the table. It has a name and takes keyboard focus.
@@ -46,7 +46,7 @@ const DEFAULTS = {
  * @part skeleton - The placeholder shapes, drawn while the data loads.
  */
 @Component({
-  tag: 'bx-table',
+  tag: 'cf-table',
   styleUrls: [
     '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'table.css', '../table-caption/table-caption.css', '../table-totals-row/table-totals-row.css',
     '../numeric-cell/numeric-cell.css', '../../status/status-pill/status-pill.css', '../../actions/link/link.css',
@@ -54,7 +54,7 @@ const DEFAULTS = {
   ],
   shadow: true,
 })
-export class BxTable extends BxSkeletonElement {
+export class CfTable extends CfSkeletonElement {
   @Element() host!: HTMLElement;
 
   /** The caption that names the table. */
@@ -87,38 +87,38 @@ export class BxTable extends BxSkeletonElement {
   protected override skeletonKind: SkeletonKind = 'rows';
 
   componentWillRender(): void {
-    applyDefaults<BxTable>(this, DEFAULTS);
+    applyDefaults<CfTable>(this, DEFAULTS);
   }
 
   private tableClasses(): Record<string, boolean> {
-    return { 'bx-table': true, 'bx-table--striped': this.striped, 'bx-table--compact': this.compact, 'bx-table--stacked': this.stacked };
+    return { 'cf-table': true, 'cf-table--striped': this.striped, 'cf-table--compact': this.compact, 'cf-table--stacked': this.stacked };
   }
 
   private captionClasses(): Record<string, boolean> {
-    return { 'bx-table-caption': true, 'bx-table__caption': true, 'bx-table-caption--end': this.captionEnd };
+    return { 'cf-table-caption': true, 'cf-table__caption': true, 'cf-table-caption--end': this.captionEnd };
   }
 
   // The skeleton keeps the frame of the loaded table: its caption, its header row, and the padding and borders of its rows, with a shape in each cell.
   override renderSkeleton(rows: number): VNode {
     const columns: readonly TableColumn[] = skeletonColumns(this.columns);
     return (
-      <div part="skeleton" class="bx-table__wrapper" aria-hidden="true" inert>
+      <div part="skeleton" class="cf-table__wrapper" aria-hidden="true" inert>
         <table class={this.tableClasses()}>
           {this.caption ? (
             <caption class={this.captionClasses()}>
-              <span class="bx-table-caption__title">{this.caption}</span>
-              {this.captionNote ? <span class="bx-table-caption__note">{this.captionNote}</span> : null}
+              <span class="cf-table-caption__title">{this.caption}</span>
+              {this.captionNote ? <span class="cf-table-caption__note">{this.captionNote}</span> : null}
             </caption>
           ) : null}
-          <thead class="bx-table__head"><tr class="bx-table__row">
-            {columns.map((column) => <th scope="col" class={{ 'bx-table__header-cell': true, 'bx-numeric-cell': Boolean(column.numeric) }}>{skeletonLabel(column)}</th>)}
+          <thead class="cf-table__head"><tr class="cf-table__row">
+            {columns.map((column) => <th scope="col" class={{ 'cf-table__header-cell': true, 'cf-numeric-cell': Boolean(column.numeric) }}>{skeletonLabel(column)}</th>)}
           </tr></thead>
-          <tbody class="bx-table__body">
+          <tbody class="cf-table__body">
             {Array.from({ length: rows }, () => (
-              <tr class="bx-table__row" data-skeleton-row>
+              <tr class="cf-table__row" data-skeleton-row>
                 {columns.map((column, index) => (index === 0
-                  ? <th scope="row" class="bx-table__cell bx-table__cell--row-header" data-label={column.label}>{lineShape()}</th>
-                  : <td class={{ 'bx-table__cell': true, 'bx-numeric-cell': Boolean(column.numeric) }} data-label={column.label}>{lineShape()}</td>))}
+                  ? <th scope="row" class="cf-table__cell cf-table__cell--row-header" data-label={column.label}>{lineShape()}</th>
+                  : <td class={{ 'cf-table__cell': true, 'cf-numeric-cell': Boolean(column.numeric) }} data-label={column.label}>{lineShape()}</td>))}
               </tr>
             ))}
           </tbody>
@@ -131,30 +131,30 @@ export class BxTable extends BxSkeletonElement {
     if (!this.caption) return null;
     return (
       <caption part="caption" class={this.captionClasses()}>
-        <span part="caption-title" class="bx-table-caption__title">{this.caption}</span>
-        {this.captionNote ? <span part="caption-note" class="bx-table-caption__note">{this.captionNote}</span> : null}
+        <span part="caption-title" class="cf-table-caption__title">{this.caption}</span>
+        {this.captionNote ? <span part="caption-note" class="cf-table-caption__note">{this.captionNote}</span> : null}
       </caption>
     );
   }
 
   private renderRow(row: TableCell[]): VNode {
     return (
-      <tr part="row" class="bx-table__row" role="row">
+      <tr part="row" class="cf-table__row" role="row">
         {this.columns.map((column, index) => (index === 0
-          ? <th part="cell" scope="row" class="bx-table__cell bx-table__cell--row-header" data-label={column.label} role="rowheader">{cellContent(row[index])}</th>
-          : <td part="cell" class={{ 'bx-table__cell': true, 'bx-numeric-cell': Boolean(column.numeric) }} data-label={column.label} role="cell">{cellContent(row[index])}</td>))}
+          ? <th part="cell" scope="row" class="cf-table__cell cf-table__cell--row-header" data-label={column.label} role="rowheader">{cellContent(row[index])}</th>
+          : <td part="cell" class={{ 'cf-table__cell': true, 'cf-numeric-cell': Boolean(column.numeric) }} data-label={column.label} role="cell">{cellContent(row[index])}</td>))}
       </tr>
     );
   }
 
   private renderTotals(): VNode {
-    const classes = { 'bx-table-totals-row': true, 'bx-table-totals-row--subtotal': this.subtotal, 'bx-table-totals-row--compact': this.compact };
+    const classes = { 'cf-table-totals-row': true, 'cf-table-totals-row--subtotal': this.subtotal, 'cf-table-totals-row--compact': this.compact };
     return (
-      <tfoot part="foot" class="bx-table__foot" role="rowgroup">
+      <tfoot part="foot" class="cf-table__foot" role="rowgroup">
         <tr part="totals" class={classes} role="row">
-          <th scope="row" class="bx-table-totals-row__label" role="rowheader">{this.totalsLabel}</th>
+          <th scope="row" class="cf-table-totals-row__label" role="rowheader">{this.totalsLabel}</th>
           {this.columns.slice(1).map((column, index) => (
-            <td class={column.numeric ? 'bx-table-totals-row__value' : 'bx-table-totals-row__cell'} data-label={column.label} role="cell">{cellContent(this.totals[index])}</td>
+            <td class={column.numeric ? 'cf-table-totals-row__value' : 'cf-table-totals-row__cell'} data-label={column.label} role="cell">{cellContent(this.totals[index])}</td>
           ))}
         </tr>
       </tfoot>
@@ -165,18 +165,18 @@ export class BxTable extends BxSkeletonElement {
     // A table in a narrow container takes the stacked form, which drops its table semantics in some browsers, so every table restates the roles on every element.
     const hasTotals = Boolean(this.totalsLabel) || this.totals.length > 0;
     return (
-      <div part="wrapper" class="bx-table__wrapper" tabindex={0} role="region"
+      <div part="wrapper" class="cf-table__wrapper" tabindex={0} role="region"
         aria-label={this.label || (this.caption ? `${this.caption}, scrollable` : 'Table, scrollable')}>
         <table part="table" class={this.tableClasses()} role="table">
           {this.renderCaption()}
-          <thead part="head" class="bx-table__head" role="rowgroup">
-            <tr class="bx-table__row" role="row">
+          <thead part="head" class="cf-table__head" role="rowgroup">
+            <tr class="cf-table__row" role="row">
               {this.columns.map((column) => (
-                <th part="header-cell" scope="col" class={{ 'bx-table__header-cell': true, 'bx-numeric-cell': Boolean(column.numeric) }} role="columnheader">{column.label}</th>
+                <th part="header-cell" scope="col" class={{ 'cf-table__header-cell': true, 'cf-numeric-cell': Boolean(column.numeric) }} role="columnheader">{column.label}</th>
               ))}
             </tr>
           </thead>
-          <tbody part="body" class="bx-table__body" role="rowgroup">
+          <tbody part="body" class="cf-table__body" role="rowgroup">
             {this.rows.map((row) => this.renderRow(row))}
           </tbody>
           {hasTotals ? this.renderTotals() : null}

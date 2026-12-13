@@ -7,11 +7,11 @@ import { samples } from './cluster.samples.ts';
 const sheet = fs.readFileSync(path.join(import.meta.dirname, 'cluster.css'), 'utf8');
 
 describe('cluster', () => {
-  it('styles the class bx-cluster', () => {
-    expect(sheet).toMatch(/\.bx-cluster(?![a-z0-9-])/);
+  it('styles the class cf-cluster', () => {
+    expect(sheet).toMatch(/\.cf-cluster(?![a-z0-9-])/);
   });
 });
 
 checkContract(import.meta.dirname, samples, {
-  classes: ['bx-cluster--baseline', 'bx-cluster--loose', 'bx-cluster--nowrap'],
+  classes: ['cf-cluster--baseline', 'cf-cluster--loose', 'cf-cluster--nowrap'],
 });

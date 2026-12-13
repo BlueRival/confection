@@ -5,8 +5,8 @@ import { checkContract } from '../../../../spec-support/contract.ts';
 import { samples } from './confidence-indicator.samples.ts';
 
 describe('confidence-indicator', () => {
-  it('renders bx-confidence-indicator with its defaults', async () => {
-    const host = await mount('<bx-confidence-indicator></bx-confidence-indicator>');
+  it('renders cf-confidence-indicator with its defaults', async () => {
+    const host = await mount('<cf-confidence-indicator></cf-confidence-indicator>');
     expect(host.classList.contains('hydrated')).toBe(true);
   });
 });

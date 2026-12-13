@@ -1,83 +1,83 @@
 /* Implements components/contact-card/spec.md, spec version 0.2.0. */
-@layer bx.elements {
+@layer cf.elements {
   /* The shell comes from card.css. This block sets the role mark, the contact methods, and the hours. */
-  .bx-contact-card__identity {
+  .cf-contact-card__identity {
     display: flex;
     align-items: center;
-    gap: var(--bx-space-150);
+    gap: var(--cf-space-150);
     min-width: 0;
   }
 
-  .bx-contact-card__avatar {
+  .cf-contact-card__avatar {
     display: flex;
     flex: none;
     align-items: center;
     justify-content: center;
-    inline-size: var(--bx-space-600);
-    block-size: var(--bx-space-600);
-    background: var(--bx-color-background-brand-subtle);
-    border: var(--bx-border-width-thin) solid var(--bx-color-border-brand);
-    border-radius: var(--bx-radius-pill);
-    color: var(--bx-color-text-brand);
-    font-size: var(--bx-font-size-300);
+    inline-size: var(--cf-space-600);
+    block-size: var(--cf-space-600);
+    background: var(--cf-color-background-brand-subtle);
+    border: var(--cf-border-width-thin) solid var(--cf-color-border-brand);
+    border-radius: var(--cf-radius-pill);
+    color: var(--cf-color-text-brand);
+    font-size: var(--cf-font-size-300);
   }
 
-  .bx-contact-card__avatar-icon {
+  .cf-contact-card__avatar-icon {
     inline-size: 1.5em;
     block-size: 1.5em;
   }
 
-  .bx-contact-card__methods {
+  .cf-contact-card__methods {
     display: flex;
     flex-direction: column;
-    gap: var(--bx-space-050);
+    gap: var(--cf-space-050);
     margin: 0;
     padding: 0;
     list-style: none;
   }
 
-  .bx-contact-card__method {
+  .cf-contact-card__method {
     display: flex;
     align-items: flex-start;
-    gap: var(--bx-space-100);
+    gap: var(--cf-space-100);
     min-width: 0;
   }
 
-  .bx-contact-card__icon {
+  .cf-contact-card__icon {
     flex: none;
     inline-size: 1.25em;
     block-size: 1.25em;
-    margin-block-start: calc((var(--bx-size-target-min) - 1.25em) / 2);
-    color: var(--bx-color-text-brand);
+    margin-block-start: calc((var(--cf-size-target-min) - 1.25em) / 2);
+    color: var(--cf-color-text-brand);
   }
 
-  .bx-contact-card__link {
+  .cf-contact-card__link {
     display: inline-flex;
     flex-wrap: wrap;
     align-items: center;
-    min-block-size: var(--bx-size-target-min);
+    min-block-size: var(--cf-size-target-min);
     min-width: 0;
-    border-radius: var(--bx-radius-detail);
-    color: var(--bx-color-text-link);
+    border-radius: var(--cf-radius-detail);
+    color: var(--cf-color-text-link);
     text-decoration-line: underline;
     overflow-wrap: anywhere;
   }
 
-  .bx-contact-card__link:hover {
-    color: var(--bx-color-text-link-hover);
+  .cf-contact-card__link:hover {
+    color: var(--cf-color-text-link-hover);
   }
 
-  .bx-contact-card__link:focus-visible {
-    outline: var(--bx-focus-ring-width) solid var(--bx-focus-ring-color);
-    outline-offset: var(--bx-focus-ring-offset);
+  .cf-contact-card__link:focus-visible {
+    outline: var(--cf-focus-ring-width) solid var(--cf-focus-ring-color);
+    outline-offset: var(--cf-focus-ring-offset);
   }
 
-  .bx-contact-card__hours {
+  .cf-contact-card__hours {
     margin: 0;
-    color: var(--bx-color-text-secondary);
-    font-family: var(--bx-type-body-sm-font-family);
-    font-weight: var(--bx-type-body-sm-font-weight);
-    font-size: var(--bx-type-body-sm-font-size);
-    line-height: var(--bx-type-body-sm-line-height);
+    color: var(--cf-color-text-secondary);
+    font-family: var(--cf-type-body-sm-font-family);
+    font-weight: var(--cf-type-body-sm-font-weight);
+    font-size: var(--cf-type-body-sm-font-size);
+    line-height: var(--cf-type-body-sm-line-height);
   }
 }

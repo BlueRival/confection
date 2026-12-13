@@ -1,74 +1,74 @@
 /* Implements components/pull-quote/spec.md, spec version 0.2.0. */
-@layer bx.elements {
-  .bx-pull-quote {
+@layer cf.elements {
+  .cf-pull-quote {
     container-type: inline-size;
     display: flex;
     flex-direction: column;
-    gap: var(--bx-space-200);
+    gap: var(--cf-space-200);
     min-width: 0;
     margin: 0;
-    padding-block: var(--bx-space-300);
-    border-block: var(--bx-border-width-thin) solid var(--bx-color-border-default);
+    padding-block: var(--cf-space-300);
+    border-block: var(--cf-border-width-thin) solid var(--cf-color-border-default);
   }
 
   /* The opening mark, set in the display face in the brand color. It is decoration, so it has an empty text
      alternative. */
-  .bx-pull-quote::before {
+  .cf-pull-quote::before {
     content: "\201C";
     content: "\201C" / "";
-    color: var(--bx-color-text-brand);
-    font-family: var(--bx-type-display-lg-font-family);
-    font-weight: var(--bx-type-display-lg-font-weight);
-    font-size: var(--bx-type-display-lg-font-size);
+    color: var(--cf-color-text-brand);
+    font-family: var(--cf-type-display-lg-font-family);
+    font-weight: var(--cf-type-display-lg-font-weight);
+    font-size: var(--cf-type-display-lg-font-size);
     line-height: 0.6;
     block-size: 0.5em;
-    margin-block-end: calc(var(--bx-space-100) * -1);
+    margin-block-end: calc(var(--cf-space-100) * -1);
   }
 
-  .bx-pull-quote__text {
+  .cf-pull-quote__text {
     margin: 0;
-    color: var(--bx-color-text-primary);
-    font-family: var(--bx-type-headline-md-font-family);
-    font-weight: var(--bx-type-headline-md-font-weight);
-    font-size: var(--bx-type-headline-md-size-fluid);
-    line-height: var(--bx-type-headline-md-line-height);
-    letter-spacing: var(--bx-type-headline-md-letter-spacing);
+    color: var(--cf-color-text-primary);
+    font-family: var(--cf-type-headline-md-font-family);
+    font-weight: var(--cf-type-headline-md-font-weight);
+    font-size: var(--cf-type-headline-md-size-fluid);
+    line-height: var(--cf-type-headline-md-line-height);
+    letter-spacing: var(--cf-type-headline-md-letter-spacing);
     text-wrap: balance;
   }
 
-  .bx-pull-quote__source {
+  .cf-pull-quote__source {
     display: flex;
     flex-direction: column;
-    gap: var(--bx-space-025);
-    color: var(--bx-color-text-secondary);
-    font-family: var(--bx-type-label-md-font-family);
-    font-weight: var(--bx-type-label-md-font-weight);
-    font-size: var(--bx-type-label-md-font-size);
-    line-height: var(--bx-type-label-md-line-height);
-    letter-spacing: var(--bx-type-label-md-letter-spacing);
+    gap: var(--cf-space-025);
+    color: var(--cf-color-text-secondary);
+    font-family: var(--cf-type-label-md-font-family);
+    font-weight: var(--cf-type-label-md-font-weight);
+    font-size: var(--cf-type-label-md-font-size);
+    line-height: var(--cf-type-label-md-line-height);
+    letter-spacing: var(--cf-type-label-md-letter-spacing);
   }
 
-  .bx-pull-quote__cite {
-    color: var(--bx-color-text-primary);
+  .cf-pull-quote__cite {
+    color: var(--cf-color-text-primary);
     font-style: normal;
-    font-weight: var(--bx-font-weight-semibold);
+    font-weight: var(--cf-font-weight-semibold);
   }
 
-  .bx-pull-quote--centered {
+  .cf-pull-quote--centered {
     align-items: center;
     text-align: center;
   }
 
-  .bx-pull-quote--centered .bx-pull-quote__source {
+  .cf-pull-quote--centered .cf-pull-quote__source {
     align-items: center;
   }
 
   @container (min-width: 800px) {
-    .bx-pull-quote {
-      padding-block: var(--bx-space-400);
+    .cf-pull-quote {
+      padding-block: var(--cf-space-400);
     }
 
-    .bx-pull-quote__text {
+    .cf-pull-quote__text {
       max-inline-size: 28em;
     }
   }

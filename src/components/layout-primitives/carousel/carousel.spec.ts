@@ -39,7 +39,7 @@ describe('where a button goes', () => {
   });
 });
 
-describe('bx-carousel', () => {
+describe('cf-carousel', () => {
   let restore = (): void => {};
   let resized: () => Promise<void>;
   let places: ReturnType<typeof placeBoxes>['places'];
@@ -47,7 +47,7 @@ describe('bx-carousel', () => {
 
   beforeEach(() => {
     resized = mockResizes();
-    const layout = placeBoxes({ '.bx-carousel__row': [0, 0, 370, 100], '.bx-carousel__item:nth-child(2)': [110, 0, 100, 100], '.bx-carousel__item': [0, 0, 100, 100] });
+    const layout = placeBoxes({ '.cf-carousel__row': [0, 0, 370, 100], '.cf-carousel__item:nth-child(2)': [110, 0, 100, 100], '.cf-carousel__item': [0, 0, 100, 100] });
     ({ places, restore } = layout);
     scrolls = vi.fn<(to: ScrollToOptions) => void>();
     vi.spyOn(Element.prototype, 'scrollTo').mockImplementation(scrolls as unknown as typeof Element.prototype.scrollTo);
@@ -62,7 +62,7 @@ describe('bx-carousel', () => {
   const items = (count: number): string => Array.from({ length: count }, (_, index) => `<p>Item ${index + 1}</p>`).join('');
 
   async function withItems(count: number, settings: Record<string, unknown> = { heading: 'Guides' }): Promise<HTMLElement> {
-    const host = await mountElement('bx-carousel', settings, items(count));
+    const host = await mountElement('cf-carousel', settings, items(count));
     await resized();
     return host;
   }
@@ -96,7 +96,7 @@ describe('bx-carousel', () => {
   });
 
   it('waits for items that arrive after it, and needs no buttons for only one', async () => {
-    places['.bx-carousel__row'] = [0, 0, 90, 100];
+    places['.cf-carousel__row'] = [0, 0, 90, 100];
     const host = await withItems(0, {});
     const seen = [position(host)];
     for (const item of ['Item 1', 'Item 2']) {
@@ -110,7 +110,7 @@ describe('bx-carousel', () => {
 
   it('follows a swipe: the text, the buttons and one event for each change', async () => {
     const host = await withItems(8);
-    const changes = heard(host, 'bx-items-change');
+    const changes = heard(host, 'cf-items-change');
     expect(stopped(host)).toEqual(['true', null]);
     await scrolledTo(host, 110);
     await scrolledTo(host, 111);
@@ -163,7 +163,7 @@ describe('bx-carousel', () => {
 
   it('counts again when the row changes its width', async () => {
     const host = await withItems(8);
-    places['.bx-carousel__row'] = [0, 0, 210, 100];
+    places['.cf-carousel__row'] = [0, 0, 210, 100];
     await resized();
     expect(position(host)).toBe('1 to 2 of 8');
   });
@@ -172,5 +172,5 @@ describe('bx-carousel', () => {
 checkContract(import.meta.dirname, samples, {
   // The buttons show only where there is a layout to measure, and the label is used only without a heading. Both have tests above.
   slots: [''], parts: ['icon', 'next-button', 'position', 'previous-button'], settings: ['label'],
-  classes: ['bx-carousel__arrow', 'bx-carousel__controls', 'bx-carousel__position'],
+  classes: ['cf-carousel__arrow', 'cf-carousel__controls', 'cf-carousel__position'],
 });

@@ -3,7 +3,7 @@
 import { Component, Element, Fragment, Prop, h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { formatValue } from '../../../shared/chart.helpers';
-import { BxSparklineBase } from '../../../shared/sparkline/sparkline-base';
+import { CfSparklineBase } from '../../../shared/sparkline/sparkline-base';
 import { PAD, lastNumber, linePath } from '../../../shared/sparkline/sparkline.helpers';
 import { endMarks, lineMarks } from '../../../shared/sparkline/sparkline.parts';
 import type { SparkValue } from '../../../shared/sparkline/sparkline.types';
@@ -12,19 +12,19 @@ import type { NumberFormat } from '../../../shared/setting-types';
 /**
  * A tiny line with no axes that shows a percentage over time. The scale always runs from 0 to 100, so the line's height
  * is the real value. An optional target is drawn as a line across the scale. The size comes from the container, like
- * `bx-sparkline`: the height is 1.5em and the width is 6em unless the container sets it. The large size is 3em by 12em.
+ * `cf-sparkline`: the height is 1.5em and the width is 6em unless the container sets it. The large size is 3em by 12em.
  *
  * @part svg - The drawing.
  */
 @Component({
-  tag: 'bx-percent-sparkline',
+  tag: 'cf-percent-sparkline',
   styleUrls: [
     '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../sparkline/sparkline.css', '../sparkline/sparkline.host.css', 'percent-sparkline.css',
     '../../media/skeleton-shape/skeleton-shape.css', '../../feedback/skeleton-loader/skeleton-loader.css', 'percent-sparkline.host.css',
   ],
   shadow: true,
 })
-export class BxPercentSparkline extends BxSparklineBase {
+export class CfPercentSparkline extends CfSparklineBase {
   @Element() host!: HTMLElement;
 
   /** How a value is written: as a number, a percent, or an amount of money. */
@@ -49,9 +49,9 @@ export class BxPercentSparkline extends BxSparklineBase {
     const line = (v: number, cls: string): VNode => <line class={cls} x1="0" x2={w} y1={Math.round(y(v)) + 0.5} y2={Math.round(y(v)) + 0.5}></line>;
     return [
       <Fragment>
-        {line(0, 'bx-percent-sparkline__scale')}
-        {line(100, 'bx-percent-sparkline__scale')}
-        {typeof this.target === 'number' ? line(this.target, 'bx-percent-sparkline__target') : null}
+        {line(0, 'cf-percent-sparkline__scale')}
+        {line(100, 'cf-percent-sparkline__scale')}
+        {typeof this.target === 'number' ? line(this.target, 'cf-percent-sparkline__target') : null}
       </Fragment>,
       lineMarks({ d: linePath(values, x, y), area: this.area, slot, lastX: x(last), firstX: x(0), floor: y(0).toFixed(1) }),
       endMarks(x(last), y(values[last] ?? 0), slot),

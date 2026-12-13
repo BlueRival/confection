@@ -8,8 +8,8 @@ import type { Sample, SampleValue } from '../../../../spec-support/sample.ts';
 import { allInside, click, heard, inside, press, textsOf } from '../../../../spec-support/user.ts';
 import { samples } from './tabs.samples.ts';
 
-const panel = (label: string, settings = ''): string => `<bx-tabs-panel label="${label}"${settings}>Text of ${label}</bx-tabs-panel>`;
-const sampleOf = (panels: string[], settings: Record<string, SampleValue> = {}): Sample => ({ name: 'tabs', tag: 'bx-tabs', settings, html: panels.join('') });
+const panel = (label: string, settings = ''): string => `<cf-tabs-panel label="${label}"${settings}>Text of ${label}</cf-tabs-panel>`;
+const sampleOf = (panels: string[], settings: Record<string, SampleValue> = {}): Sample => ({ name: 'tabs', tag: 'cf-tabs', settings, html: panels.join('') });
 
 interface TabsHost extends HTMLElement { selected: number }
 
@@ -20,8 +20,8 @@ const tabsOf = (host: HTMLElement): HTMLElement[] => allInside(host, '[role="tab
 const shownPanels = (host: HTMLElement): string[] => [...host.children].filter((one) => !(one as HTMLElement).hidden).map((one) => one.getAttribute('label') ?? '');
 
 describe('tabs', () => {
-  it('renders bx-tabs with its defaults', async () => {
-    const host = await mount('<bx-tabs></bx-tabs>');
+  it('renders cf-tabs with its defaults', async () => {
+    const host = await mount('<cf-tabs></cf-tabs>');
     expect(host.classList.contains('hydrated')).toBe(true);
   });
 
@@ -50,7 +50,7 @@ describe('tabs', () => {
 
   it('tells the page once for each change of tab, with the new index', async () => {
     const host = await four();
-    const changes = heard(host, 'bx-tab-change');
+    const changes = heard(host, 'cf-tab-change');
     const tabs = tabsOf(host);
     await click(tabs[2]!);
     await click(tabs[2]!);
@@ -106,7 +106,7 @@ describe('tabs', () => {
 
   it('draws the icon of a panel on its tab, and redraws it when it changes', async () => {
     const host = await mountSample(sampleOf([panel('One', ' icon-start="lock"'), panel('Two')]));
-    const icons = (): (string | undefined)[] => tabsOf(host).map((tab) => tab.querySelector('.bx-tabs__icon')?.innerHTML);
+    const icons = (): (string | undefined)[] => tabsOf(host).map((tab) => tab.querySelector('.cf-tabs__icon')?.innerHTML);
     const [lock, none] = icons();
     Reflect.set(host.children[0]!, 'iconStart', 'bell');
     await click(host);
@@ -122,5 +122,5 @@ describe('tabs', () => {
 });
 
 checkContract(import.meta.dirname, samples, {
-  classes: ['bx-tabs__list--fade-end', 'bx-tabs__list--fade-start', 'bx-tabs__panel', 'bx-tabs__panel--contained'],
+  classes: ['cf-tabs__list--fade-end', 'cf-tabs__list--fade-start', 'cf-tabs__panel', 'cf-tabs__panel--contained'],
 });

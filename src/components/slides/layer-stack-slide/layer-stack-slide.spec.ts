@@ -7,8 +7,8 @@ import { samples } from './layer-stack-slide.samples.ts';
 const sheet = fs.readFileSync(path.join(import.meta.dirname, 'layer-stack-slide.css'), 'utf8');
 
 describe('layer-stack-slide', () => {
-  it('styles the class bx-layer-stack-slide', () => {
-    expect(sheet).toMatch(/\.bx-layer-stack-slide(?![a-z0-9-])/);
+  it('styles the class cf-layer-stack-slide', () => {
+    expect(sheet).toMatch(/\.cf-layer-stack-slide(?![a-z0-9-])/);
   });
 });
 

@@ -1,38 +1,38 @@
 /* Implements components/edge-label/spec.md, spec version 0.1.0. */
 /** An edge label is text placed on a connector. */
-@layer bx.elements {
-  .bx-edge-label {
-    color: var(--bx-color-text-primary);
+@layer cf.elements {
+  .cf-edge-label {
+    color: var(--cf-color-text-primary);
   }
 
-  .bx-edge-label__plate {
-    fill: var(--bx-color-background-canvas);
+  .cf-edge-label__plate {
+    fill: var(--cf-color-background-canvas);
     stroke: none;
-    rx: var(--bx-radius-detail);
-    ry: var(--bx-radius-detail);
+    rx: var(--cf-radius-detail);
+    ry: var(--cf-radius-detail);
   }
 
-  .bx-edge-label--on-surface .bx-edge-label__plate {
-    fill: var(--bx-color-background-surface);
+  .cf-edge-label--on-surface .cf-edge-label__plate {
+    fill: var(--cf-color-background-surface);
   }
 
-  .bx-edge-label--on-subtle .bx-edge-label__plate {
-    fill: var(--bx-color-background-surface-subtle);
+  .cf-edge-label--on-subtle .cf-edge-label__plate {
+    fill: var(--cf-color-background-surface-subtle);
   }
 
-  .bx-edge-label__text {
-    font-family: var(--bx-type-caption-font-family);
-    font-weight: var(--bx-type-caption-font-weight);
-    font-size: var(--bx-type-caption-font-size);
-    line-height: var(--bx-type-caption-line-height);
-    letter-spacing: var(--bx-type-caption-letter-spacing);
-    fill: var(--bx-color-text-primary);
+  .cf-edge-label__text {
+    font-family: var(--cf-type-caption-font-family);
+    font-weight: var(--cf-type-caption-font-weight);
+    font-size: var(--cf-type-caption-font-size);
+    line-height: var(--cf-type-caption-line-height);
+    letter-spacing: var(--cf-type-caption-letter-spacing);
+    fill: var(--cf-color-text-primary);
     text-anchor: middle;
     dominant-baseline: central;
   }
 
   /* A drawing keeps a readable size. A narrow figure scrolls it sideways, and a wide figure stops it from growing. */
-  .bx-edge-label__canvas {
+  .cf-edge-label__canvas {
     display: block;
     inline-size: 100%;
     min-inline-size: 40em;

@@ -28,13 +28,13 @@ export function sideColumns(w: number, { names, values, shares }: SideTexts): Si
 
 /** A name at the left side, centered on y. */
 export const sideName = (lines: readonly string[], y: number, active: boolean): VNode => (
-  <text class={`bx-chart-axis__category ${active ? 'bx-chart-axis__category--active' : ''}`} x="0" y={y} pointer-events="none">
+  <text class={`cf-chart-axis__category ${active ? 'cf-chart-axis__category--active' : ''}`} x="0" y={y} pointer-events="none">
     {lines.map((line, n) => <tspan x="0" dy={n ? '1.2em' : lines.length > 1 ? '-0.28em' : '0.32em'}>{line}</tspan>)}
   </text>
 );
 
 /** A value at the right side with its share under it, centered on y. An empty share leaves the value alone. */
 export const sideValue = ({ value, share }: { value: string; share: string }, x: number, y: number): VNode[] => [
-  <text class="bx-chart-axis__value" x={x} y={y} dy={share ? '-0.28em' : '0.32em'} pointer-events="none">{value}</text>,
-  ...(share ? [<text class="bx-chart-axis__tick" x={x} y={y} dy="1.1em" pointer-events="none">{share}</text>] : []),
+  <text class="cf-chart-axis__value" x={x} y={y} dy={share ? '-0.28em' : '0.32em'} pointer-events="none">{value}</text>,
+  ...(share ? [<text class="cf-chart-axis__tick" x={x} y={y} dy="1.1em" pointer-events="none">{share}</text>] : []),
 ];

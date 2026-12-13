@@ -11,15 +11,15 @@ import { samples } from './range-slider.samples.ts';
 interface RangeHost extends HTMLElement { start: string; end: string }
 
 async function range(settings: Record<string, unknown> = {}) {
-  const host = await mountElement<RangeHost>('bx-range-slider', { label: 'Price', name: 'price', ...settings });
+  const host = await mountElement<RangeHost>('cf-range-slider', { label: 'Price', name: 'price', ...settings });
   const [low, high] = [inside<HTMLInputElement>(host, '[part="start"]'), inside<HTMLInputElement>(host, '[part="end"]')];
   const sent = (): unknown[] => [...(internalsOf(host).value as FormData).entries()];
   return { host, low, high, sent, at: () => [low.value, high.value], track: inside(host, '[part="track"]'), shown: () => textsOf(host, '[part="value"]')[0] };
 }
 
 describe('range slider', () => {
-  it('renders bx-range-slider with its defaults, over the whole track', async () => {
-    const host = await mount('<bx-range-slider></bx-range-slider>');
+  it('renders cf-range-slider with its defaults, over the whole track', async () => {
+    const host = await mount('<cf-range-slider></cf-range-slider>');
     expect(host.classList.contains('hydrated')).toBe(true);
     expect((await range({ min: 10, max: 50 })).at()).toEqual(['10', '50']);
   });
@@ -57,14 +57,14 @@ describe('range slider', () => {
   });
 
   it('puts the first thumb on top past the middle, where it is the one that can still move', async () => {
-    const front = async (start: string): Promise<boolean> => (await range({ start, end: '100' })).low.classList.contains('bx-range-slider__input--front');
+    const front = async (start: string): Promise<boolean> => (await range({ start, end: '100' })).low.classList.contains('cf-range-slider__input--front');
     expect([await front('40'), await front('100')]).toEqual([false, true]);
   });
 
   it('moves the closer thumb to a press on the track, and follows the pointer until it lets go', async () => {
     const { host, track, at } = await range({ start: '20', end: '60' });
     const [inputs, changes] = [heard(host, 'input'), heard(host, 'change')];
-    const { restore } = placeBoxes({ '.bx-range-slider__way': [0, 0, 100, 8] });
+    const { restore } = placeBoxes({ '.cf-range-slider__way': [0, 0, 100, 8] });
     track.setPointerCapture = () => undefined;
     const seen: string[][] = [];
     for (const [name, clientX] of [['pointerdown', 30], ['pointermove', 35], ['pointerup', 35], ['pointermove', 5], ['pointerdown', 90], ['pointerup', 90], ['pointerdown', 10]] as const) {

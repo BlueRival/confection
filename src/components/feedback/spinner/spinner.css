@@ -1,48 +1,48 @@
 /* Implements components/spinner/spec.md, spec version 0.1.0. */
-@layer bx.elements {
-  .bx-spinner {
-    --_spinner-size: var(--bx-space-300);
-    --_spinner-width: var(--bx-border-width-thick);
-    --_spinner-color: var(--bx-color-text-brand);
+@layer cf.elements {
+  .cf-spinner {
+    --_spinner-size: var(--cf-space-300);
+    --_spinner-width: var(--cf-border-width-thick);
+    --_spinner-color: var(--cf-color-text-brand);
     display: inline-flex;
     align-items: center;
-    gap: var(--bx-space-100);
-    color: var(--bx-color-text-secondary);
-    font-family: var(--bx-type-body-sm-font-family);
-    font-weight: var(--bx-type-body-sm-font-weight);
-    font-size: var(--bx-type-body-sm-font-size);
-    line-height: var(--bx-type-body-sm-line-height);
+    gap: var(--cf-space-100);
+    color: var(--cf-color-text-secondary);
+    font-family: var(--cf-type-body-sm-font-family);
+    font-weight: var(--cf-type-body-sm-font-weight);
+    font-size: var(--cf-type-body-sm-font-size);
+    line-height: var(--cf-type-body-sm-line-height);
     vertical-align: middle;
   }
 
-  .bx-spinner--sm {
-    --_spinner-size: var(--bx-space-200);
+  .cf-spinner--sm {
+    --_spinner-size: var(--cf-space-200);
   }
 
-  .bx-spinner--lg {
-    --_spinner-size: var(--bx-space-500);
-    --_spinner-width: var(--bx-border-width-heavy);
+  .cf-spinner--lg {
+    --_spinner-size: var(--cf-space-500);
+    --_spinner-width: var(--cf-border-width-heavy);
   }
 
   /* The ring is a full circle in a faint tone with one quarter in the full tone, so it reads as partial when it
      does not move. */
-  .bx-spinner__ring {
+  .cf-spinner__ring {
     flex: none;
     inline-size: var(--_spinner-size);
     block-size: var(--_spinner-size);
     border: var(--_spinner-width) solid color-mix(in srgb, var(--_spinner-color) 25%, transparent);
     border-block-start-color: var(--_spinner-color);
-    border-radius: var(--bx-radius-pill);
-    animation: bx-spinner-spin var(--bx-motion-duration-deliberate) linear infinite;
+    border-radius: var(--cf-radius-pill);
+    animation: cf-spinner-spin var(--cf-motion-duration-deliberate) linear infinite;
     forced-color-adjust: none;
   }
 
-  .bx-spinner__label {
+  .cf-spinner__label {
     color: inherit;
   }
 
   /* The label is always in the accessibility tree. It is visible when the consumer asks for it. */
-  .bx-spinner__label--hidden:not(:focus):not(:active) {
+  .cf-spinner__label--hidden:not(:focus):not(:active) {
     position: absolute;
     inline-size: 1px;
     block-size: 1px;
@@ -54,7 +54,7 @@
     border: 0;
   }
 
-  @keyframes bx-spinner-spin {
+  @keyframes cf-spinner-spin {
     to {
       transform: rotate(1turn);
     }
@@ -62,11 +62,11 @@
 
   /* Reduced motion: the ring stops as a static partial ring and the label becomes visible, so the wait still shows. */
   @media (prefers-reduced-motion: reduce) {
-    .bx-spinner__ring {
+    .cf-spinner__ring {
       animation: none;
     }
 
-    .bx-spinner__label--hidden:not(:focus):not(:active) {
+    .cf-spinner__label--hidden:not(:focus):not(:active) {
       position: static;
       inline-size: auto;
       block-size: auto;
@@ -78,7 +78,7 @@
   }
 
   @media (forced-colors: active) {
-    .bx-spinner__ring {
+    .cf-spinner__ring {
       border-color: GrayText;
       border-block-start-color: Highlight;
     }

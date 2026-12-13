@@ -1,52 +1,52 @@
 /* Implements components/big-number-block/spec.md, spec version 0.1.0. */
 /** A big number block shows one very large figure with its label and its comparison for use on a slide. */
-@layer bx.elements {
-  .bx-big-number-block {
+@layer cf.elements {
+  .cf-big-number-block {
     display: flex;
     flex-direction: column;
-    gap: var(--bx-space-100);
+    gap: var(--cf-space-100);
     min-width: 0;
     margin: 0;
   }
 
-  .bx-big-number-block__label {
+  .cf-big-number-block__label {
     margin: 0;
-    color: var(--bx-color-text-secondary);
-    font-family: var(--bx-type-title-sm-font-family);
-    font-weight: var(--bx-type-title-sm-font-weight);
-    font-size: var(--bx-type-title-sm-font-size);
-    line-height: var(--bx-type-title-sm-line-height);
-    letter-spacing: var(--bx-type-title-sm-letter-spacing);
+    color: var(--cf-color-text-secondary);
+    font-family: var(--cf-type-title-sm-font-family);
+    font-weight: var(--cf-type-title-sm-font-weight);
+    font-size: var(--cf-type-title-sm-font-size);
+    line-height: var(--cf-type-title-sm-line-height);
+    letter-spacing: var(--cf-type-title-sm-letter-spacing);
   }
 
-  .bx-big-number-block__value {
+  .cf-big-number-block__value {
     margin: 0;
-    color: var(--bx-color-text-primary);
-    font-family: var(--bx-type-kpi-lg-font-family);
-    font-weight: var(--bx-type-kpi-lg-font-weight);
-    font-size: var(--bx-type-kpi-lg-font-size);
-    line-height: var(--bx-type-kpi-lg-line-height);
-    letter-spacing: var(--bx-type-kpi-lg-letter-spacing);
-    font-variant-numeric: var(--bx-type-kpi-lg-font-variant-numeric);
+    color: var(--cf-color-text-primary);
+    font-family: var(--cf-type-kpi-lg-font-family);
+    font-weight: var(--cf-type-kpi-lg-font-weight);
+    font-size: var(--cf-type-kpi-lg-font-size);
+    line-height: var(--cf-type-kpi-lg-line-height);
+    letter-spacing: var(--cf-type-kpi-lg-letter-spacing);
+    font-variant-numeric: var(--cf-type-kpi-lg-font-variant-numeric);
     overflow-wrap: anywhere;
   }
 
-  .bx-big-number-block__comparison {
+  .cf-big-number-block__comparison {
     display: flex;
     align-items: center;
-    gap: var(--bx-space-100);
+    gap: var(--cf-space-100);
     margin: 0;
-    color: var(--bx-color-text-secondary);
-    font-family: var(--bx-type-body-lg-font-family);
-    font-weight: var(--bx-type-body-lg-font-weight);
-    font-size: var(--bx-type-body-lg-font-size);
-    line-height: var(--bx-type-body-lg-line-height);
-    letter-spacing: var(--bx-type-body-lg-letter-spacing);
+    color: var(--cf-color-text-secondary);
+    font-family: var(--cf-type-body-lg-font-family);
+    font-weight: var(--cf-type-body-lg-font-weight);
+    font-size: var(--cf-type-body-lg-font-size);
+    line-height: var(--cf-type-body-lg-line-height);
+    letter-spacing: var(--cf-type-body-lg-letter-spacing);
   }
 
   /* The direction mark is a triangle or a bar. The quality mark after the words is a dot or a diamond. */
-  .bx-big-number-block__comparison::before,
-  .bx-big-number-block__comparison::after {
+  .cf-big-number-block__comparison::before,
+  .cf-big-number-block__comparison::after {
     content: "";
     flex: none;
     inline-size: 0.75em;
@@ -54,69 +54,69 @@
     background: currentColor;
   }
 
-  .bx-big-number-block__comparison::after {
+  .cf-big-number-block__comparison::after {
     order: 2;
     display: none;
   }
 
-  .bx-big-number-block__comparison--up::before {
+  .cf-big-number-block__comparison--up::before {
     clip-path: polygon(50% 8%, 100% 92%, 0 92%);
   }
 
-  .bx-big-number-block__comparison--down::before {
+  .cf-big-number-block__comparison--down::before {
     clip-path: polygon(0 8%, 100% 8%, 50% 92%);
   }
 
-  .bx-big-number-block__comparison--flat::before {
+  .cf-big-number-block__comparison--flat::before {
     clip-path: polygon(0 38%, 100% 38%, 100% 62%, 0 62%);
   }
 
-  .bx-big-number-block__comparison--better {
-    color: var(--bx-color-status-success-text);
+  .cf-big-number-block__comparison--better {
+    color: var(--cf-color-status-success-text);
   }
 
-  .bx-big-number-block__comparison--worse {
-    color: var(--bx-color-status-error-text);
+  .cf-big-number-block__comparison--worse {
+    color: var(--cf-color-status-error-text);
   }
 
-  .bx-big-number-block__comparison--better::after,
-  .bx-big-number-block__comparison--worse::after {
+  .cf-big-number-block__comparison--better::after,
+  .cf-big-number-block__comparison--worse::after {
     display: block;
     inline-size: 0.5em;
     block-size: 0.5em;
   }
 
-  .bx-big-number-block__comparison--better::after {
-    background: var(--bx-color-status-success-icon);
-    border-radius: var(--bx-radius-pill);
+  .cf-big-number-block__comparison--better::after {
+    background: var(--cf-color-status-success-icon);
+    border-radius: var(--cf-radius-pill);
   }
 
-  .bx-big-number-block__comparison--worse::after {
-    background: var(--bx-color-status-error-icon);
+  .cf-big-number-block__comparison--worse::after {
+    background: var(--cf-color-status-error-icon);
     clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
   }
 
   /* The hero variant is the one figure on a slide. It uses the display size. */
-  .bx-big-number-block--hero .bx-big-number-block__value {
-    font-size: var(--bx-type-display-lg-font-size);
-    line-height: var(--bx-type-display-lg-line-height);
-    letter-spacing: var(--bx-type-display-lg-letter-spacing);
+  .cf-big-number-block--hero .cf-big-number-block__value {
+    font-size: var(--cf-type-display-lg-font-size);
+    line-height: var(--cf-type-display-lg-line-height);
+    letter-spacing: var(--cf-type-display-lg-letter-spacing);
   }
 
-  .bx-big-number-block--compact .bx-big-number-block__value {
-    font-size: var(--bx-type-kpi-md-font-size);
-    line-height: var(--bx-type-kpi-md-line-height);
-    letter-spacing: var(--bx-type-kpi-md-letter-spacing);
+  .cf-big-number-block--compact .cf-big-number-block__value {
+    font-size: var(--cf-type-kpi-md-font-size);
+    line-height: var(--cf-type-kpi-md-line-height);
+    letter-spacing: var(--cf-type-kpi-md-letter-spacing);
   }
 
-  .bx-big-number-block--centered {
+  .cf-big-number-block--centered {
     align-items: center;
     text-align: center;
   }
 
-  .bx-big-number-block--on-brand .bx-big-number-block__label,
-  .bx-big-number-block--on-brand .bx-big-number-block__value,
-  .bx-big-number-block--on-brand .bx-big-number-block__comparison {
-    color: var(--bx-color-text-on-brand);
+  .cf-big-number-block--on-brand .cf-big-number-block__label,
+  .cf-big-number-block--on-brand .cf-big-number-block__value,
+  .cf-big-number-block--on-brand .cf-big-number-block__comparison {
+    color: var(--cf-color-text-on-brand);
   }
 }

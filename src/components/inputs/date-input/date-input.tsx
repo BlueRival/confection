@@ -1,6 +1,6 @@
 // Three fields for a date the user already knows. It renders the form field, text input, and date input inside its shadow root.
 import { AttachInternals, Component, Element, Prop, State, h } from '@stencil/core';
-import { BxFormControl } from '../../../shared/form-control';
+import { CfFormControl } from '../../../shared/form-control';
 import type { NativeControl } from '../../../shared/form-control';
 import { compare, formatUS, isReal, parts, toISO } from '../../../shared/dates';
 import { liveValue } from '../../../shared/live';
@@ -27,7 +27,7 @@ const digits = (text: string | null | undefined): string => String(text ?? '').r
  * @part icon - Each icon it shows.
  */
 @Component({
-  tag: 'bx-date-input',
+  tag: 'cf-date-input',
   styleUrls: [
     '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../form-field/form-field.css',
     '../../feedback/inline-validation-message/inline-validation-message.css', '../text-input/text-input.css', 'date-input.css', 'date-input.host.css',
@@ -35,7 +35,7 @@ const digits = (text: string | null | undefined): string => String(text ?? '').r
   shadow: { delegatesFocus: true },
   formAssociated: true,
 })
-export class BxDateInput extends BxFormControl {
+export class CfDateInput extends CfFormControl {
   @Element() host!: HTMLElement;
   @AttachInternals() internals!: ElementInternals;
 
@@ -139,9 +139,9 @@ export class BxDateInput extends BxFormControl {
   private renderField(name: FieldName, label: string, width: number) {
     const autocomplete = this.autocomplete === 'bday' ? `bday-${name}` : undefined;
     return (
-      <div part={name} class={`bx-date-input__item bx-date-input__item--${name}`}>
-        <label class="bx-date-input__label" htmlFor={name}>{label}</label>
-        <input part="input" id={name} class="bx-text-input bx-date-input__input"
+      <div part={name} class={`cf-date-input__item cf-date-input__item--${name}`}>
+        <label class="cf-date-input__label" htmlFor={name}>{label}</label>
+        <input part="input" id={name} class="cf-text-input cf-date-input__input"
           type="text" inputMode="numeric" pattern="[0-9]*" maxLength={width} autocomplete={autocomplete ?? 'off'}
           value={this.fieldText(name)} ref={liveValue(this.fieldText(name))} disabled={this.disabled} aria-invalid={this.shownError ? 'true' : undefined}
           onInput={(event: Event) => this.handleFieldInput(event, name)} onChange={this.handleFieldChange} />
@@ -151,13 +151,13 @@ export class BxDateInput extends BxFormControl {
 
   render() {
     return (
-      <fieldset part="group" class={{ 'bx-form-field': true, 'bx-date-input': true, 'bx-form-field--error': Boolean(this.shownError) }}
+      <fieldset part="group" class={{ 'cf-form-field': true, 'cf-date-input': true, 'cf-form-field--error': Boolean(this.shownError) }}
         disabled={this.disabled} aria-describedby={this.describedBy} onFocusout={this.handleFocusout} onKeyDown={this.handleKeydown}>
         {this.renderLabel('legend')}
-        <div class="bx-date-input__body">
+        <div class="cf-date-input__body">
           {this.renderHint()}
           {this.renderError()}
-          <div part="fields" class="bx-date-input__fields">
+          <div part="fields" class="cf-date-input__fields">
             {this.renderField('month', 'Month', 2)}
             {this.renderField('day', 'Day', 2)}
             {this.renderField('year', 'Year', 4)}

@@ -5,8 +5,8 @@ import { checkContract } from '../../../../spec-support/contract.ts';
 import { samples } from './meter-bar.samples.ts';
 
 describe('meter-bar', () => {
-  it('renders bx-meter-bar with its defaults', async () => {
-    const host = await mount('<bx-meter-bar></bx-meter-bar>');
+  it('renders cf-meter-bar with its defaults', async () => {
+    const host = await mount('<cf-meter-bar></cf-meter-bar>');
     expect(host.classList.contains('hydrated')).toBe(true);
   });
 });

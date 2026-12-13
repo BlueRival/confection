@@ -1,6 +1,6 @@
 // A group of options of which exactly one is chosen. It renders the radio group inside its shadow root.
 import { AttachInternals, Component, Element, Prop, h } from '@stencil/core';
-import { BxFormControl } from '../../../shared/form-control';
+import { CfFormControl } from '../../../shared/form-control';
 
 // The inline layout is meant for short lists: more options than this stack.
 const INLINE_MAX = 3;
@@ -30,7 +30,7 @@ export interface RadioOption {
  * @part icon - Each icon it shows.
  */
 @Component({
-  tag: 'bx-radio-group',
+  tag: 'cf-radio-group',
   styleUrls: [
     '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../form-field/form-field.css',
     '../../feedback/inline-validation-message/inline-validation-message.css', 'radio-group.css', 'radio-group.host.css',
@@ -38,7 +38,7 @@ export interface RadioOption {
   shadow: { delegatesFocus: true },
   formAssociated: true,
 })
-export class BxRadioGroup extends BxFormControl {
+export class CfRadioGroup extends CfFormControl {
   @Element() host!: HTMLElement;
   @AttachInternals() internals!: ElementInternals;
 
@@ -61,14 +61,14 @@ export class BxRadioGroup extends BxFormControl {
   private renderOption(option: RadioOption, index: number) {
     const id = `option-${index}`;
     return (
-      <div part="option" class="bx-radio-group__option">
-        <input part="input" id={id} class="bx-radio-group__input" type="radio" name="group" value={option.value}
+      <div part="option" class="cf-radio-group__option">
+        <input part="input" id={id} class="cf-radio-group__input" type="radio" name="group" value={option.value}
           checked={option.value === this.value} disabled={this.disabled || option.disabled} required={this.required}
           aria-describedby={option.hint ? `${id}-hint` : undefined}
           onInput={this.handleInput} onChange={this.handleChange} />
-        <span part="circle" class="bx-radio-group__circle" aria-hidden="true"></span>
-        <label part="label" class="bx-radio-group__label" htmlFor={id}>{option.label}</label>
-        {option.hint ? <p part="hint" class="bx-radio-group__hint" id={`${id}-hint`}>{option.hint}</p> : null}
+        <span part="circle" class="cf-radio-group__circle" aria-hidden="true"></span>
+        <label part="label" class="cf-radio-group__label" htmlFor={id}>{option.label}</label>
+        {option.hint ? <p part="hint" class="cf-radio-group__hint" id={`${id}-hint`}>{option.hint}</p> : null}
       </div>
     );
   }
@@ -77,13 +77,13 @@ export class BxRadioGroup extends BxFormControl {
     const options = this.options ?? [];
     const inline = this.inline && options.length <= INLINE_MAX;
     return (
-      <fieldset part="group" class={{ 'bx-radio-group': true, 'bx-radio-group--error': Boolean(this.error) }}
+      <fieldset part="group" class={{ 'cf-radio-group': true, 'cf-radio-group--error': Boolean(this.error) }}
         disabled={this.disabled} aria-describedby={this.describedBy}>
         {this.renderLabel('legend')}
-        <div class="bx-radio-group__body">
+        <div class="cf-radio-group__body">
           {this.renderHint()}
           {this.renderError()}
-          <div part="options" class={{ 'bx-radio-group__options': true, 'bx-radio-group__options--inline': inline }}>
+          <div part="options" class={{ 'cf-radio-group__options': true, 'cf-radio-group__options--inline': inline }}>
             {options.map((option, index) => this.renderOption(option, index))}
           </div>
         </div>

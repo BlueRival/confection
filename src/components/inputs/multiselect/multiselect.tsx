@@ -3,7 +3,7 @@ import { AttachInternals, Component, Element, Prop, h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { applyDefaults } from '../../../shared/defaults';
 import { Icon } from '../../../shared/icon/icon';
-import { BxComboboxBase } from '../../../shared/combobox/combobox-base';
+import { CfComboboxBase } from '../../../shared/combobox/combobox-base';
 import type { ComboOption } from '../../../shared/combobox/combobox.types';
 
 // The defaults of the settings that hold a list: a setting that is not given takes its default (shared/defaults.ts).
@@ -14,7 +14,7 @@ const DEFAULTS = { values: [] as string[] };
  * open while the user chooses, and each option shows a check box. The control submits one entry for each chosen value
  * under its `name`.
  *
- * `values` is the list of chosen values. `options` and `filter` work as they do in `bx-combobox`. The `value` attribute
+ * `values` is the list of chosen values. `options` and `filter` work as they do in `cf-combobox`. The `value` attribute
  * takes the same values as a comma separated list, for use without JavaScript.
  *
  * @fires input - When the chosen options change.
@@ -35,7 +35,7 @@ const DEFAULTS = { values: [] as string[] };
  * @part icon - Each icon it shows.
  */
 @Component({
-  tag: 'bx-multiselect',
+  tag: 'cf-multiselect',
   styleUrls: [
     '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../form-field/form-field.css',
     '../../feedback/inline-validation-message/inline-validation-message.css', '../text-input/text-input.css',
@@ -45,7 +45,7 @@ const DEFAULTS = { values: [] as string[] };
   shadow: { delegatesFocus: true },
   formAssociated: true,
 })
-export class BxMultiselect extends BxComboboxBase {
+export class CfMultiselect extends CfComboboxBase {
   @Element() host!: HTMLElement;
   @AttachInternals() internals!: ElementInternals;
 
@@ -63,7 +63,7 @@ export class BxMultiselect extends BxComboboxBase {
 
   override connectedCallback(): void {
     super.connectedCallback();
-    applyDefaults<BxMultiselect>(this, DEFAULTS);
+    applyDefaults<CfMultiselect>(this, DEFAULTS);
     this.defaultValues = this.values.length ? [...this.values] : this.listOf(this.host.getAttribute('value') ?? '');
   }
 
@@ -74,9 +74,9 @@ export class BxMultiselect extends BxComboboxBase {
   protected override get multiple(): boolean { return true; }
   protected override get hasValue(): boolean { return this.values.length > 0; }
   protected override get fieldClass(): string {
-    return `bx-multiselect__field${this.error ? ' bx-multiselect__field--error' : ''}${this.disabled ? ' bx-multiselect__field--disabled' : ''}`;
+    return `cf-multiselect__field${this.error ? ' cf-multiselect__field--error' : ''}${this.disabled ? ' cf-multiselect__field--disabled' : ''}`;
   }
-  protected override get inputClasses(): Record<string, boolean> { return { 'bx-multiselect__input': true }; }
+  protected override get inputClasses(): Record<string, boolean> { return { 'cf-multiselect__input': true }; }
   protected override isSelected(option: ComboOption): boolean { return this.values.includes(option.value); }
   protected override textFor(): string { return ''; }
 
@@ -93,7 +93,7 @@ export class BxMultiselect extends BxComboboxBase {
   }
 
   override componentWillRender(): void {
-    applyDefaults<BxMultiselect>(this, DEFAULTS);
+    applyDefaults<CfMultiselect>(this, DEFAULTS);
     if (this.value !== this.seenValue && this.value) this.values = this.listOf(this.value);
     super.componentWillRender();
   }
@@ -154,7 +154,7 @@ export class BxMultiselect extends BxComboboxBase {
   }
 
   private tagButtons(): HTMLElement[] {
-    return Array.from(this.host.shadowRoot?.querySelectorAll<HTMLElement>('.bx-multiselect__remove') ?? []);
+    return Array.from(this.host.shadowRoot?.querySelectorAll<HTMLElement>('.cf-multiselect__remove') ?? []);
   }
 
   protected override handleKeydown(event: KeyboardEvent): void {
@@ -191,13 +191,13 @@ export class BxMultiselect extends BxComboboxBase {
   private renderTag(value: string, index: number): VNode {
     const label = this.labelFor(value);
     return (
-      <li part="tag" class="bx-multiselect__tag">
-        <span class="bx-multiselect__tag-label">{label}</span>
-        <button part="tag-remove" type="button" tabindex="-1" class="bx-multiselect__remove" disabled={this.disabled}
+      <li part="tag" class="cf-multiselect__tag">
+        <span class="cf-multiselect__tag-label">{label}</span>
+        <button part="tag-remove" type="button" tabindex="-1" class="cf-multiselect__remove" disabled={this.disabled}
           aria-label={`Remove ${label}`} onMouseDown={(e: MouseEvent) => e.preventDefault()}
           onClick={() => { this.removeValue(value); this.control?.focus(); }}
           onKeyDown={(e: KeyboardEvent) => this.handleTagKeydown(e, index)}>
-          <Icon name="close" class="bx-multiselect__remove-icon" />
+          <Icon name="close" class="cf-multiselect__remove-icon" />
         </button>
       </li>
     );
@@ -206,7 +206,7 @@ export class BxMultiselect extends BxComboboxBase {
   protected override renderTags(): VNode | null {
     if (!this.values.length) return null;
     return (
-      <ul part="tags" class="bx-multiselect__tags" aria-label={`Selected: ${this.label}`}>
+      <ul part="tags" class="cf-multiselect__tags" aria-label={`Selected: ${this.label}`}>
         {this.values.map((value, index) => this.renderTag(value, index))}
       </ul>
     );
@@ -214,6 +214,6 @@ export class BxMultiselect extends BxComboboxBase {
 
   protected override renderCount(): VNode | null {
     const text = this.countText;
-    return text ? <p part="count" class="bx-multiselect__count" aria-hidden="true">{text}</p> : null;
+    return text ? <p part="count" class="cf-multiselect__count" aria-hidden="true">{text}</p> : null;
   }
 }

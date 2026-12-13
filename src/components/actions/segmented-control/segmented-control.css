@@ -1,135 +1,135 @@
 /* Implements components/segmented-control/spec.md, spec version 0.1.0. */
-@layer bx.elements {
-  .bx-segmented-control {
-    --_pad: var(--bx-space-025);
-    --_segment-block-size: calc(var(--bx-size-control-md) - 2 * (var(--_pad) + var(--bx-border-width-thin)));
+@layer cf.elements {
+  .cf-segmented-control {
+    --_pad: var(--cf-space-025);
+    --_segment-block-size: calc(var(--cf-size-control-md) - 2 * (var(--_pad) + var(--cf-border-width-thin)));
 
     display: inline-flex;
     align-items: stretch;
-    gap: var(--bx-space-025);
+    gap: var(--cf-space-025);
     max-inline-size: 100%;
     padding: var(--_pad);
-    border: var(--bx-border-width-thin) solid var(--bx-color-control-border);
-    border-radius: var(--bx-radius-container);
-    background: var(--bx-color-background-surface-sunken);
+    border: var(--cf-border-width-thin) solid var(--cf-color-control-border);
+    border-radius: var(--cf-radius-container);
+    background: var(--cf-color-background-surface-sunken);
   }
 
-  .bx-segmented-control--sm {
-    --_segment-block-size: calc(var(--bx-size-control-sm) - 2 * (var(--_pad) + var(--bx-border-width-thin)));
+  .cf-segmented-control--sm {
+    --_segment-block-size: calc(var(--cf-size-control-sm) - 2 * (var(--_pad) + var(--cf-border-width-thin)));
   }
 
-  .bx-segmented-control--lg {
-    --_segment-block-size: calc(var(--bx-size-control-lg) - 2 * (var(--_pad) + var(--bx-border-width-thin)));
+  .cf-segmented-control--lg {
+    --_segment-block-size: calc(var(--cf-size-control-lg) - 2 * (var(--_pad) + var(--cf-border-width-thin)));
   }
 
-  .bx-segmented-control--full-width {
+  .cf-segmented-control--full-width {
     display: flex;
     inline-size: 100%;
   }
 
-  .bx-segmented-control__segment {
+  .cf-segmented-control__segment {
     position: relative;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     flex: 1 1 auto;
-    gap: var(--bx-space-100);
+    gap: var(--cf-space-100);
     min-inline-size: var(--_segment-block-size);
     min-block-size: var(--_segment-block-size);
     margin: 0;
-    padding: 0 var(--bx-space-200);
+    padding: 0 var(--cf-space-200);
     border: 0;
-    border-radius: var(--bx-radius-control);
+    border-radius: var(--cf-radius-control);
     background: transparent;
-    color: var(--bx-color-text-secondary);
-    font-family: var(--bx-type-label-lg-font-family);
-    font-weight: var(--bx-font-weight-medium);
-    font-size: var(--bx-type-label-lg-font-size);
-    line-height: var(--bx-type-label-lg-line-height);
-    letter-spacing: var(--bx-type-label-lg-letter-spacing);
+    color: var(--cf-color-text-secondary);
+    font-family: var(--cf-type-label-lg-font-family);
+    font-weight: var(--cf-font-weight-medium);
+    font-size: var(--cf-type-label-lg-font-size);
+    line-height: var(--cf-type-label-lg-line-height);
+    letter-spacing: var(--cf-type-label-lg-letter-spacing);
     white-space: nowrap;
     cursor: pointer;
     user-select: none;
     transition:
-      background-color var(--bx-motion-duration-fast) var(--bx-motion-easing-standard),
-      box-shadow var(--bx-motion-duration-fast) var(--bx-motion-easing-standard),
-      color var(--bx-motion-duration-fast) var(--bx-motion-easing-standard);
+      background-color var(--cf-motion-duration-fast) var(--cf-motion-easing-standard),
+      box-shadow var(--cf-motion-duration-fast) var(--cf-motion-easing-standard),
+      color var(--cf-motion-duration-fast) var(--cf-motion-easing-standard);
   }
 
-  .bx-segmented-control--sm .bx-segmented-control__segment {
-    padding-inline: var(--bx-space-150);
-    font-size: var(--bx-type-label-md-font-size);
-    line-height: var(--bx-type-label-md-line-height);
+  .cf-segmented-control--sm .cf-segmented-control__segment {
+    padding-inline: var(--cf-space-150);
+    font-size: var(--cf-type-label-md-font-size);
+    line-height: var(--cf-type-label-md-line-height);
   }
 
-  .bx-segmented-control--lg .bx-segmented-control__segment {
-    padding-inline: var(--bx-space-250);
+  .cf-segmented-control--lg .cf-segmented-control__segment {
+    padding-inline: var(--cf-space-250);
   }
 
   /* Hover and pressed use a state layer: a tint of the segment's text color. */
-  .bx-segmented-control__segment:hover {
-    background: color-mix(in srgb, currentColor calc(var(--bx-opacity-state-hover) * 100%), transparent);
-    color: var(--bx-color-text-primary);
+  .cf-segmented-control__segment:hover {
+    background: color-mix(in srgb, currentColor calc(var(--cf-opacity-state-hover) * 100%), transparent);
+    color: var(--cf-color-text-primary);
   }
 
-  .bx-segmented-control__segment:active {
-    background: color-mix(in srgb, currentColor calc(var(--bx-opacity-state-pressed) * 100%), transparent);
+  .cf-segmented-control__segment:active {
+    background: color-mix(in srgb, currentColor calc(var(--cf-opacity-state-pressed) * 100%), transparent);
   }
 
-  .bx-segmented-control__segment:focus-visible {
+  .cf-segmented-control__segment:focus-visible {
     z-index: 1;
-    outline: var(--bx-focus-ring-width) solid var(--bx-focus-ring-color);
-    outline-offset: var(--bx-focus-ring-offset);
+    outline: var(--cf-focus-ring-width) solid var(--cf-focus-ring-color);
+    outline-offset: var(--cf-focus-ring-offset);
   }
 
   /* The selected segment is a raised, filled surface with a 2 px border and a heavier label. The 3 cues do not rely
      on color. */
-  .bx-segmented-control__segment:is([aria-checked="true"], [aria-pressed="true"]) {
-    background: var(--bx-color-background-surface-raised);
-    box-shadow: var(--bx-elevation-1), inset 0 0 0 var(--bx-border-width-thick) var(--bx-color-control-selected);
-    color: var(--bx-color-text-primary);
-    font-weight: var(--bx-font-weight-semibold);
+  .cf-segmented-control__segment:is([aria-checked="true"], [aria-pressed="true"]) {
+    background: var(--cf-color-background-surface-raised);
+    box-shadow: var(--cf-elevation-1), inset 0 0 0 var(--cf-border-width-thick) var(--cf-color-control-selected);
+    color: var(--cf-color-text-primary);
+    font-weight: var(--cf-font-weight-semibold);
   }
 
-  .bx-segmented-control__segment:is([aria-checked="true"], [aria-pressed="true"]):hover {
-    background: var(--bx-color-background-surface-raised);
+  .cf-segmented-control__segment:is([aria-checked="true"], [aria-pressed="true"]):hover {
+    background: var(--cf-color-background-surface-raised);
   }
 
-  .bx-segmented-control__segment[aria-disabled="true"] {
+  .cf-segmented-control__segment[aria-disabled="true"] {
     background: transparent;
-    color: var(--bx-color-text-disabled);
+    color: var(--cf-color-text-disabled);
     cursor: not-allowed;
   }
 
-  .bx-segmented-control__segment[aria-disabled="true"]:is([aria-checked="true"], [aria-pressed="true"]) {
-    box-shadow: inset 0 0 0 var(--bx-border-width-thick) var(--bx-color-control-border-disabled);
-    background: var(--bx-color-control-background-disabled);
+  .cf-segmented-control__segment[aria-disabled="true"]:is([aria-checked="true"], [aria-pressed="true"]) {
+    box-shadow: inset 0 0 0 var(--cf-border-width-thick) var(--cf-color-control-border-disabled);
+    background: var(--cf-color-control-background-disabled);
   }
 
-  .bx-segmented-control__icon {
+  .cf-segmented-control__icon {
     inline-size: 1.25em;
     block-size: 1.25em;
     flex: none;
   }
 
   /* The label reserves the width of its semibold form, so choosing a segment does not move the others. */
-  .bx-segmented-control__label {
+  .cf-segmented-control__label {
     display: inline-flex;
     flex-direction: column;
     align-items: center;
   }
 
-  .bx-segmented-control__label::after {
+  .cf-segmented-control__label::after {
     content: attr(data-text);
     block-size: 0;
     overflow: hidden;
     visibility: hidden;
-    font-weight: var(--bx-font-weight-semibold);
+    font-weight: var(--cf-font-weight-semibold);
   }
 
   /* In a narrow container, a segment that has an icon shows only the icon. The label stays in the accessibility tree. */
   @container (width < 480px) {
-    .bx-segmented-control__label--icon-narrow {
+    .cf-segmented-control__label--icon-narrow {
       position: absolute;
       inline-size: 1px;
       block-size: 1px;
@@ -139,22 +139,22 @@
       white-space: nowrap;
     }
 
-    .bx-segmented-control__segment--icon-narrow {
-      padding-inline: var(--bx-space-150);
+    .cf-segmented-control__segment--icon-narrow {
+      padding-inline: var(--cf-space-150);
     }
   }
 
   @media (forced-colors: active) {
-    .bx-segmented-control {
+    .cf-segmented-control {
       border-color: ButtonText;
     }
 
-    .bx-segmented-control__segment:is([aria-checked="true"], [aria-pressed="true"]) {
+    .cf-segmented-control__segment:is([aria-checked="true"], [aria-pressed="true"]) {
       background: Highlight;
       color: HighlightText;
     }
 
-    .bx-segmented-control__segment[aria-disabled="true"] {
+    .cf-segmented-control__segment[aria-disabled="true"] {
       color: GrayText;
     }
   }

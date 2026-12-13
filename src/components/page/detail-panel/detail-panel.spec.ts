@@ -5,8 +5,8 @@ import { checkContract } from '../../../../spec-support/contract.ts';
 import { samples } from './detail-panel.samples.ts';
 
 describe('detail-panel', () => {
-  it('renders bx-detail-panel with its defaults', async () => {
-    const host = await mount('<bx-detail-panel></bx-detail-panel>');
+  it('renders cf-detail-panel with its defaults', async () => {
+    const host = await mount('<cf-detail-panel></cf-detail-panel>');
     expect(host.classList.contains('hydrated')).toBe(true);
   });
 });

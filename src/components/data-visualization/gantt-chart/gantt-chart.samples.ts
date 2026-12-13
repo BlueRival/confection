@@ -31,19 +31,19 @@ const WAVE1 = TASKS.filter((t) => t.phase === 'wave1').map(({ phase: _phase, ...
 export const samples: readonly Sample[] = [
   {
     name: 'Migration plan with 5 phases',
-    tag: 'bx-gantt-chart',
+    tag: 'cf-gantt-chart',
     settings: { label: 'Workload migration plan, 2026 to 2027', today: '2026-10-31', phases: PHASES, tasks: TASKS, summary: 'Wave 1 is on schedule: the storefront portal is 85% complete and the Wave 1 go-live is December 7, 2026. Wave 2 starts January 11, 2027.' },
     html: '',
   },
   {
     name: 'Without dependency connectors',
-    tag: 'bx-gantt-chart',
+    tag: 'cf-gantt-chart',
     settings: { label: 'Workload migration plan, 2026 to 2027', today: '2026-10-31', dependencies: false, phases: PHASES, tasks: TASKS, summary: 'The plan finishes on September 30, 2027. The landing zone is complete.' },
     html: '',
   },
   {
     name: 'One phase, no groups',
-    tag: 'bx-gantt-chart',
+    tag: 'cf-gantt-chart',
     settings: { label: 'Wave 1 tasks', today: '2026-10-31', tasks: WAVE1, summary: 'The invoices database move is done. The storefront portal is 85% complete.' },
     html: '',
   },

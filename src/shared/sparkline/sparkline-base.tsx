@@ -3,14 +3,14 @@
 import { Prop, State } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { formatValue, linearScale } from '../chart.helpers';
-import { BxSkeletonElement } from '../skeleton';
+import { CfSkeletonElement } from '../skeleton';
 import { PAD, lastNumber, linePath, numbersOf } from './sparkline.helpers';
 import { endMarks, lineMarks, sparkSvg } from './sparkline.parts';
 import type { SparkValue } from './sparkline.types';
 import { resizeObserver } from '../observers';
 import type { NumberFormat } from '../setting-types';
 
-export abstract class BxSparklineBase extends BxSkeletonElement {
+export abstract class CfSparklineBase extends CfSkeletonElement {
   protected override skeletonKind = 'line' as const;
 
   /** The data to draw, as a list of rows. */

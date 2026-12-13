@@ -26,14 +26,14 @@ const COPIED_MS = 2000;
  * @part toggle - The button that shows all lines, and then the first lines again.
  */
 @Component({
-  tag: 'bx-code-block',
+  tag: 'cf-code-block',
   styleUrls: [
     '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../../actions/button/button.css',
     'code-block.css', 'code-block.host.css',
   ],
   shadow: true,
 })
-export class BxCodeBlock {
+export class CfCodeBlock {
   @Element() host!: HTMLElement;
 
   /** The name of the file the code is in. */
@@ -122,7 +122,7 @@ export class BxCodeBlock {
 
   // The code as pieces: a span with the class of its kind for a piece that has a color, and the text itself for the rest. The text of `code` stays the code.
   private pieces(code: string): (string | VNode)[] {
-    return syntaxPieces(code, this.syntax).map(({ text, kind }) => (kind ? <span class={`bx-code-block__syntax bx-code-block__syntax--${kind}`}>{text}</span> : text));
+    return syntaxPieces(code, this.syntax).map(({ text, kind }) => (kind ? <span class={`cf-code-block__syntax cf-code-block__syntax--${kind}`}>{text}</span> : text));
   }
 
   // Whether the code has more lines than the block shows at first.
@@ -134,10 +134,10 @@ export class BxCodeBlock {
   private more(count: number): VNode | null {
     if (!this.isLong(count)) return null;
     return (
-      <div part="more" class="bx-code-block__more">
-        <button part="toggle" type="button" class="bx-button bx-button--tertiary bx-button--sm bx-code-block__toggle" aria-expanded={this.open ? 'true' : 'false'}
+      <div part="more" class="cf-code-block__more">
+        <button part="toggle" type="button" class="cf-button cf-button--tertiary cf-button--sm cf-code-block__toggle" aria-expanded={this.open ? 'true' : 'false'}
           aria-controls="code" onClick={this.handleToggle}>{this.open ? 'Show fewer lines' : `Show all ${count} lines`}
-          <Icon name={this.open ? 'chevron-up' : 'chevron-down'} class="bx-button__icon" /></button>
+          <Icon name={this.open ? 'chevron-up' : 'chevron-down'} class="cf-button__icon" /></button>
       </div>
     );
   }
@@ -145,17 +145,17 @@ export class BxCodeBlock {
   private copyButton(): VNode | null {
     if (this.noCopy) return null;
     return (
-      <bx-button part="copy" class="bx-code-block__copy" variant="tertiary" size="sm" iconStart={this.copied ? 'check' : 'copy'}
-        label={this.copied ? 'Copied' : 'Copy'} data-copied={this.copied} onClick={this.handleCopy}></bx-button>
+      <cf-button part="copy" class="cf-code-block__copy" variant="tertiary" size="sm" iconStart={this.copied ? 'check' : 'copy'}
+        label={this.copied ? 'Copied' : 'Copy'} data-copied={this.copied} onClick={this.handleCopy}></cf-button>
     );
   }
 
   private renderHeader(copyButton: VNode | null): VNode | null {
     if (this.bare || !(this.fileName || this.language || !this.noCopy)) return null;
     return (
-      <figcaption part="header" class="bx-code-block__header">
-        {this.fileName ? <span part="file" class="bx-code-block__file"></span> : null}
-        {this.language ? <span part="language" class="bx-code-block__language">{this.language}</span> : null}
+      <figcaption part="header" class="cf-code-block__header">
+        {this.fileName ? <span part="file" class="cf-code-block__file"></span> : null}
+        {this.language ? <span part="language" class="cf-code-block__language">{this.language}</span> : null}
         {copyButton}
       </figcaption>
     );
@@ -166,12 +166,12 @@ export class BxCodeBlock {
     const lines = dedent(this.host.textContent ?? '').split('\n');
     const shown = this.isLong(lines.length) && !this.open ? lines.slice(0, this.maxLines) : lines;
     return (
-      <figure part="base" class={{ 'bx-code-block': true, 'bx-code-block--bare': this.bare }}>
+      <figure part="base" class={{ 'cf-code-block': true, 'cf-code-block--bare': this.bare }}>
         {this.renderHeader(copyButton)}
-        <pre part="pre" id="code" class="bx-code-block__pre" tabIndex={0} role="region" aria-label={this.codeLabel()}><code part="code" class="bx-code-block__code">{this.pieces(shown.join('\n'))}</code></pre>
+        <pre part="pre" id="code" class="cf-code-block__pre" tabIndex={0} role="region" aria-label={this.codeLabel()}><code part="code" class="cf-code-block__code">{this.pieces(shown.join('\n'))}</code></pre>
         {this.bare ? copyButton : null}
         {this.more(lines.length)}
-        <p part="status" class="bx-code-block__status" role="status">{this.copied ? 'Copied' : ''}</p>
+        <p part="status" class="cf-code-block__status" role="status">{this.copied ? 'Copied' : ''}</p>
       </figure>
     );
   }

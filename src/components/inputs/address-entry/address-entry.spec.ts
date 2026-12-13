@@ -13,7 +13,7 @@ interface AddressHost extends HTMLElement { values: Record<string, string>; erro
 const FULL = { street: ' 120 Main Street ', unit: '', city: 'Springfield', state: 'CO', zip: '80104' };
 const ZIP_HELP = `Enter a ZIP code with 5 digits, such as ${values.place.postalCode}`;
 
-const address = (settings: Record<string, unknown> = {}): Promise<AddressHost> => mountElement<AddressHost>('bx-address-entry', settings);
+const address = (settings: Record<string, unknown> = {}): Promise<AddressHost> => mountElement<AddressHost>('cf-address-entry', settings);
 const field = (host: HTMLElement, name: string): HTMLElement => inside(host, `[part="${name}"]`);
 const errorsShown = (host: HTMLElement): Record<string, string> => Object.fromEntries(
   ['street', 'unit', 'city', 'state', 'zip'].map((name) => [name, String(Reflect.get(field(host, name), 'error'))]).filter(([, message]) => message !== ''),
@@ -37,8 +37,8 @@ function inForm(host: HTMLElement): { form: HTMLFormElement; submits: unknown[];
 }
 
 describe('address-entry', () => {
-  it('renders bx-address-entry with its defaults', async () => {
-    const host = await mount('<bx-address-entry></bx-address-entry>');
+  it('renders cf-address-entry with its defaults', async () => {
+    const host = await mount('<cf-address-entry></cf-address-entry>');
     expect(host.classList.contains('hydrated')).toBe(true);
   });
 
@@ -63,7 +63,7 @@ describe('address-entry', () => {
   it('stops the submit of its form for a bad address, tells the page what is wrong, and lets a good address through', async () => {
     const host = await address({ values: { street: '1 Main Street' } });
     const { submits, submit } = inForm(host);
-    const invalid = heard(host, 'bx-address-invalid');
+    const invalid = heard(host, 'cf-address-invalid');
     const blocked = submit();
     expect([blocked.defaultPrevented, submits.length]).toEqual([true, 0]);
     expect(invalid).toEqual([{ errors: { city: 'Enter a city', zip: 'Enter a ZIP code' } }]);
@@ -86,7 +86,7 @@ describe('address-entry', () => {
 
   it('lets an address stay empty when it is optional, and checks all of it once the person starts it', async () => {
     const host = await address({ optionalAddress: true });
-    expect(host.shadowRoot?.querySelector('.bx-form-field__optional')?.textContent).toBe('(optional)');
+    expect(host.shadowRoot?.querySelector('.cf-form-field__optional')?.textContent).toBe('(optional)');
     expect(await host.validate()).toBe(true);
     host.values = { state: 'CO' };
     expect(await host.validate()).toBe(true);
@@ -95,7 +95,7 @@ describe('address-entry', () => {
     await send(host, new Event('x'));
     expect(Object.keys(errorsShown(host))).toEqual(['street', 'zip']);
     const required = await address();
-    expect(required.shadowRoot?.querySelector('.bx-form-field__optional')).toBeNull();
+    expect(required.shadowRoot?.querySelector('.cf-form-field__optional')).toBeNull();
   });
 
   it('checks a field with a problem again as the person types, clears the summary when all are fixed, and tells the page once per commit', async () => {
@@ -121,7 +121,7 @@ describe('address-entry', () => {
   it('shows the errors that the page gives, follows a change to them, and empties the values and the errors on reset', async () => {
     const host = await address({ values: FULL, errors: { city: 'Not served' } });
     expect(errorsShown(host)).toEqual({ city: 'Not served' });
-    expect(field(host, 'city').classList.contains('bx-address-entry__field--error')).toBe(true);
+    expect(field(host, 'city').classList.contains('cf-address-entry__field--error')).toBe(true);
     host.errors = { zip: 'Wrong' };
     await send(host, new Event('x'));
     expect([errorsShown(host), summary(host)]).toEqual([{ zip: 'Wrong' }, [{ href: '#f-zip', message: 'Wrong' }]]);

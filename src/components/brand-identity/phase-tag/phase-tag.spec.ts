@@ -7,11 +7,11 @@ import { samples } from './phase-tag.samples.ts';
 const sheet = fs.readFileSync(path.join(import.meta.dirname, 'phase-tag.css'), 'utf8');
 
 describe('phase-tag', () => {
-  it('styles the class bx-phase-tag', () => {
-    expect(sheet).toMatch(/\.bx-phase-tag(?![a-z0-9-])/);
+  it('styles the class cf-phase-tag', () => {
+    expect(sheet).toMatch(/\.cf-phase-tag(?![a-z0-9-])/);
   });
 });
 
 checkContract(import.meta.dirname, samples, {
-  classes: ['bx-phase-tag--pilot'],
+  classes: ['cf-phase-tag--pilot'],
 });

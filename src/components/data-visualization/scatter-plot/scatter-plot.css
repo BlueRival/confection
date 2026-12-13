@@ -1,72 +1,72 @@
 /* Implements components/scatter-plot/spec.md, spec version 0.1.0. */
-@layer bx.elements {
-  .bx-scatter-plot {
+@layer cf.elements {
+  .cf-scatter-plot {
     display: flex;
     flex-direction: column;
-    gap: var(--bx-space-150);
+    gap: var(--cf-space-150);
     min-inline-size: 0;
   }
 
   /* A mark has a 2 px ring in the surface color so overlapping marks stay readable. */
-  .bx-scatter-plot__mark {
-    fill: var(--bx-color-dataviz-categorical-1);
-    stroke: var(--bx-color-background-surface);
-    stroke-width: var(--bx-border-width-thick);
+  .cf-scatter-plot__mark {
+    fill: var(--cf-color-dataviz-categorical-1);
+    stroke: var(--cf-color-background-surface);
+    stroke-width: var(--cf-border-width-thick);
     stroke-linejoin: round;
     paint-order: stroke;
     pointer-events: none;
   }
 
-  .bx-scatter-plot__mark--s2 { fill: var(--bx-color-dataviz-categorical-2); }
-  .bx-scatter-plot__mark--s3 { fill: var(--bx-color-dataviz-categorical-3); }
-  .bx-scatter-plot__mark--s4 { fill: var(--bx-color-dataviz-categorical-4); }
-  .bx-scatter-plot__mark--s5 { fill: var(--bx-color-dataviz-categorical-5); }
-  .bx-scatter-plot__mark--s6 { fill: var(--bx-color-dataviz-categorical-6); }
-  .bx-scatter-plot__mark--s7 { fill: var(--bx-color-dataviz-categorical-7); }
-  .bx-scatter-plot__mark--s8 { fill: var(--bx-color-dataviz-categorical-8); }
-  .bx-scatter-plot__mark--other { fill: var(--bx-color-dataviz-status-neutral); }
+  .cf-scatter-plot__mark--s2 { fill: var(--cf-color-dataviz-categorical-2); }
+  .cf-scatter-plot__mark--s3 { fill: var(--cf-color-dataviz-categorical-3); }
+  .cf-scatter-plot__mark--s4 { fill: var(--cf-color-dataviz-categorical-4); }
+  .cf-scatter-plot__mark--s5 { fill: var(--cf-color-dataviz-categorical-5); }
+  .cf-scatter-plot__mark--s6 { fill: var(--cf-color-dataviz-categorical-6); }
+  .cf-scatter-plot__mark--s7 { fill: var(--cf-color-dataviz-categorical-7); }
+  .cf-scatter-plot__mark--s8 { fill: var(--cf-color-dataviz-categorical-8); }
+  .cf-scatter-plot__mark--other { fill: var(--cf-color-dataviz-status-neutral); }
 
-  .bx-scatter-plot__active {
+  .cf-scatter-plot__active {
     fill: none;
-    stroke: var(--bx-color-text-primary);
-    stroke-width: var(--bx-border-width-thick);
+    stroke: var(--cf-color-text-primary);
+    stroke-width: var(--cf-border-width-thick);
     pointer-events: none;
   }
 
-  .bx-scatter-plot__axis-title {
-    fill: var(--bx-color-text-secondary);
-    font-family: var(--bx-type-label-sm-font-family);
-    font-weight: var(--bx-type-label-sm-font-weight);
-    font-size: var(--bx-type-label-sm-font-size);
+  .cf-scatter-plot__axis-title {
+    fill: var(--cf-color-text-secondary);
+    font-family: var(--cf-type-label-sm-font-family);
+    font-weight: var(--cf-type-label-sm-font-weight);
+    font-size: var(--cf-type-label-sm-font-size);
   }
 
-  .bx-scatter-plot__annotations {
+  .cf-scatter-plot__annotations {
     pointer-events: none;
   }
 
-  .bx-scatter-plot__swatch--triangle {
+  .cf-scatter-plot__swatch--triangle {
     border-radius: 0;
     clip-path: polygon(50% 0, 100% 100%, 0 100%);
   }
 
-  .bx-scatter-plot__swatch--diamond {
+  .cf-scatter-plot__swatch--diamond {
     border-radius: 0;
     clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
   }
 
-  .bx-scatter-plot__swatch--neutral {
-    color: var(--bx-color-dataviz-status-neutral);
+  .cf-scatter-plot__swatch--neutral {
+    color: var(--cf-color-dataviz-status-neutral);
   }
 
-  .bx-scatter-plot__legend {
+  .cf-scatter-plot__legend {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: var(--bx-space-100) var(--bx-space-300);
+    gap: var(--cf-space-100) var(--cf-space-300);
   }
 
   @media (forced-colors: active) {
-    .bx-scatter-plot__mark {
+    .cf-scatter-plot__mark {
       fill: CanvasText;
       stroke: Canvas;
     }

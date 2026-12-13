@@ -4,7 +4,7 @@
 import { Fragment, Prop, h, Event } from '@stencil/core';
 import type { EventEmitter } from '@stencil/core';
 import type { VNode } from '@stencil/core';
-import { BxChart } from '../chart';
+import { CfChart } from '../chart';
 import { linearScale, formatValue, barPath, barBox } from '../chart.helpers';
 import type { ChartPoint } from '../chart.helpers';
 import { referenceLine, chartAnnotation, categoryText, keepInside, keepValuesClear, labelBoxes } from '../chart-parts/chart-parts';
@@ -19,7 +19,7 @@ interface BarFrameWithValues extends BarFrame {
   refs: ChartReference[];
 }
 
-export abstract class BxBarChartBase extends BxChart {
+export abstract class CfBarChartBase extends CfChart {
   /** The categorical color of the bars, from 1 to 8. */
   @Prop() color = 1;
   /** Which value labels show over the bars: auto, all, or none. */
@@ -34,7 +34,7 @@ export abstract class BxBarChartBase extends BxChart {
   @Prop() valueLabel = 'Value';
 
   /** When a bar becomes the active reading, by pointer or keyboard. detail: { index, label, value }. */
-  @Event({ eventName: 'bx-point-focus', bubbles: true, composed: true, cancelable: false }) bxPointFocus!: EventEmitter<Record<string, unknown>>;
+  @Event({ eventName: 'cf-point-focus', bubbles: true, composed: true, cancelable: false }) cfPointFocus!: EventEmitter<Record<string, unknown>>;
 
   protected override kind = 'Bar chart';
 
@@ -45,11 +45,11 @@ export abstract class BxBarChartBase extends BxChart {
   override componentDidRender(): void {
     super.componentDidRender();
     if (this.activeChanged() && this.active >= 0) {
-      this.bxPointFocus.emit(this.focusDetail(this.active));
+      this.cfPointFocus.emit(this.focusDetail(this.active));
     }
   }
 
-  // The detail of the bx-point-focus event for the reading at `index`.
+  // The detail of the cf-point-focus event for the reading at `index`.
   protected focusDetail(index: number): Record<string, unknown> { return { index, ...this.points[index] }; }
 
   // What the drawing holds around its plot when it is `w` wide (barFrame), with the values and the reference lines of this chart.
@@ -109,8 +109,8 @@ export abstract class BxBarChartBase extends BxChart {
   private renderTick(t: number, py: number, left: number, w: number, text: string): VNode {
     return (
       <Fragment>
-        <line class={t === 0 ? 'bx-chart-axis__baseline' : 'bx-chart-axis__grid'} x1={left} x2={w} y1={Math.round(py) + 0.5} y2={Math.round(py) + 0.5}></line>
-        <text class="bx-chart-axis__tick" x={left - 8} y={py} dy="0.32em" text-anchor="end">{text}</text>
+        <line class={t === 0 ? 'cf-chart-axis__baseline' : 'cf-chart-axis__grid'} x1={left} x2={w} y1={Math.round(py) + 0.5} y2={Math.round(py) + 0.5}></line>
+        <text class="cf-chart-axis__tick" x={left - 8} y={py} dy="0.32em" text-anchor="end">{text}</text>
       </Fragment>
     );
   }
@@ -129,11 +129,11 @@ export abstract class BxBarChartBase extends BxChart {
     const text = this.valueText(v);
     return (
       <Fragment>
-        <rect class={`bx-chart-axis__hit ${active ? 'bx-chart-axis__hit--active' : ''}`} x={x.start(i)} y={top - 4} width={x.band} height={plotH - bottom - top + 8}
+        <rect class={`cf-chart-axis__hit ${active ? 'cf-chart-axis__hit--active' : ''}`} x={x.start(i)} y={top - 4} width={x.band} height={plotH - bottom - top + 8}
           rx="4" onPointerEnter={() => { this.active = i; }}></rect>
-        <path class={`bx-bar-chart__bar bx-bar-chart__bar--s${this.color || 0} ${active ? 'bx-bar-chart__bar--active' : ''}`}
+        <path class={`cf-bar-chart__bar cf-bar-chart__bar--s${this.color || 0} ${active ? 'cf-bar-chart__bar--active' : ''}`}
           d={barPath(boxX, top, x.mark, height, { down: v < 0 })} pointer-events="none"></path>
-        {showValue ? <text class="bx-chart-axis__value" x={keepInside(x.center(i), text, [left, w])} y={v >= 0 ? top - 6 : top + height + 14} text-anchor="middle" pointer-events="none">{text}</text> : null}
+        {showValue ? <text class="cf-chart-axis__value" x={keepInside(x.center(i), text, [left, w])} y={v >= 0 ? top - 6 : top + height + 14} text-anchor="middle" pointer-events="none">{text}</text> : null}
         {categoryText({ lines: names.lines[i] ?? null, x: nth(names.xs, i), y: plotH - bottom + (negative ? 38 : 22), active, turned: names.turned })}
       </Fragment>
     );

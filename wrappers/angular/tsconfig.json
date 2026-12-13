@@ -13,8 +13,8 @@
     "outDir": "../../dist/angular",
     "typeRoots": ["./node_modules/@types"],
     "paths": {
-      "design-system-library/dist/components": ["../../dist/components/index.d.ts"],
-      "design-system-library/dist/components/*.js": ["../../dist/components/*.d.ts"],
+      "confection/dist/components": ["../../dist/components/index.d.ts"],
+      "confection/dist/components/*.js": ["../../dist/components/*.d.ts"],
       "@angular/core": ["./node_modules/@angular/core"],
       "rxjs": ["./node_modules/rxjs"],
       "tslib": ["./node_modules/tslib"]

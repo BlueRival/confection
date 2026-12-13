@@ -1,6 +1,6 @@
 /* Implements components/mini-bars/spec.md, spec version 0.1.0. */
-@layer bx.elements {
-  .bx-mini-bars {
+@layer cf.elements {
+  .cf-mini-bars {
     display: inline-block;
     inline-size: 6em;
     block-size: 1.5em;
@@ -8,36 +8,36 @@
     line-height: 0;
   }
 
-  .bx-mini-bars__svg {
+  .cf-mini-bars__svg {
     display: block;
     overflow: visible;
   }
 
-  .bx-mini-bars__bar {
-    fill: var(--bx-color-dataviz-categorical-1);
+  .cf-mini-bars__bar {
+    fill: var(--cf-color-dataviz-categorical-1);
   }
 
-  .bx-mini-bars__bar--s2 { fill: var(--bx-color-dataviz-categorical-2); }
-  .bx-mini-bars__bar--s3 { fill: var(--bx-color-dataviz-categorical-3); }
-  .bx-mini-bars__bar--s4 { fill: var(--bx-color-dataviz-categorical-4); }
-  .bx-mini-bars__bar--s5 { fill: var(--bx-color-dataviz-categorical-5); }
-  .bx-mini-bars__bar--s6 { fill: var(--bx-color-dataviz-categorical-6); }
-  .bx-mini-bars__bar--s7 { fill: var(--bx-color-dataviz-categorical-7); }
-  .bx-mini-bars__bar--s8 { fill: var(--bx-color-dataviz-categorical-8); }
+  .cf-mini-bars__bar--s2 { fill: var(--cf-color-dataviz-categorical-2); }
+  .cf-mini-bars__bar--s3 { fill: var(--cf-color-dataviz-categorical-3); }
+  .cf-mini-bars__bar--s4 { fill: var(--cf-color-dataviz-categorical-4); }
+  .cf-mini-bars__bar--s5 { fill: var(--cf-color-dataviz-categorical-5); }
+  .cf-mini-bars__bar--s6 { fill: var(--cf-color-dataviz-categorical-6); }
+  .cf-mini-bars__bar--s7 { fill: var(--cf-color-dataviz-categorical-7); }
+  .cf-mini-bars__bar--s8 { fill: var(--cf-color-dataviz-categorical-8); }
 
   /* With the last bar emphasized, the earlier bars step back to a neutral that still meets 3:1 against the surface. */
-  .bx-mini-bars__bar--muted {
-    fill: var(--bx-color-border-strong);
+  .cf-mini-bars__bar--muted {
+    fill: var(--cf-color-border-strong);
   }
 
-  .bx-mini-bars__baseline {
-    stroke: var(--bx-color-border-strong);
-    stroke-width: var(--bx-border-width-thin);
+  .cf-mini-bars__baseline {
+    stroke: var(--cf-color-border-strong);
+    stroke-width: var(--cf-border-width-thin);
     shape-rendering: crispEdges;
   }
 
   @media (forced-colors: active) {
-    .bx-mini-bars__bar {
+    .cf-mini-bars__bar {
       fill: CanvasText;
     }
   }

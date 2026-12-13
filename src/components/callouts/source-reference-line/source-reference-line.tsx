@@ -13,13 +13,13 @@ import { Icon } from '../../../shared/icon/icon';
  * @part link - The link, when `href` is set.
  */
 @Component({
-  tag: 'bx-source-reference-line',
+  tag: 'cf-source-reference-line',
   styleUrls: [
     '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'source-reference-line.css', 'source-reference-line.host.css',
   ],
   shadow: true,
 })
-export class BxSourceReferenceLine {
+export class CfSourceReferenceLine {
   /** Draws a rule above the line. */
   @Prop({ reflect: true }) ruled = false;
   /** Shows the document icon before the label. */
@@ -33,10 +33,10 @@ export class BxSourceReferenceLine {
 
   render() {
     return (
-      <p part="base" class={{ 'bx-source-reference-line': true, 'bx-source-reference-line--ruled': this.ruled }}>
-        {this.icon ? <Icon name="document" class="bx-source-reference-line__icon" /> : null}
-        <span part="label" class="bx-source-reference-line__label">{this.label}</span>
-        <cite part="reference" class="bx-source-reference-line__reference">
+      <p part="base" class={{ 'cf-source-reference-line': true, 'cf-source-reference-line--ruled': this.ruled }}>
+        {this.icon ? <Icon name="document" class="cf-source-reference-line__icon" /> : null}
+        <span part="label" class="cf-source-reference-line__label">{this.label}</span>
+        <cite part="reference" class="cf-source-reference-line__reference">
           {this.href ? <a part="link" href={this.href}>{this.reference}</a> : this.reference}
         </cite>
       </p>

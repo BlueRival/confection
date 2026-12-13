@@ -1,139 +1,139 @@
 /* Implements components/card-collection/spec.md, spec version 0.1.0. The cards use the card classes and the sort uses
    the select classes. */
-@layer bx.elements {
-  .bx-card-collection {
+@layer cf.elements {
+  .cf-card-collection {
     display: flex;
     flex-direction: column;
-    gap: var(--bx-space-300);
+    gap: var(--cf-space-300);
     container-type: inline-size;
   }
 
-  .bx-card-collection__header {
+  .cf-card-collection__header {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: var(--bx-space-150);
+    gap: var(--cf-space-150);
   }
 
-  .bx-card-collection__count {
+  .cf-card-collection__count {
     margin: 0;
-    color: var(--bx-color-text-primary);
-    font-family: var(--bx-type-title-sm-font-family);
-    font-weight: var(--bx-type-title-sm-font-weight);
-    font-size: var(--bx-type-title-sm-font-size);
-    line-height: var(--bx-type-title-sm-line-height);
+    color: var(--cf-color-text-primary);
+    font-family: var(--cf-type-title-sm-font-family);
+    font-weight: var(--cf-type-title-sm-font-weight);
+    font-size: var(--cf-type-title-sm-font-size);
+    line-height: var(--cf-type-title-sm-line-height);
   }
 
-  .bx-card-collection__sort {
+  .cf-card-collection__sort {
     display: flex;
     align-items: center;
-    gap: var(--bx-space-150);
+    gap: var(--cf-space-150);
     max-inline-size: 100%;
   }
 
-  .bx-card-collection__sort-label {
-    color: var(--bx-color-text-secondary);
-    font-family: var(--bx-type-label-md-font-family);
-    font-weight: var(--bx-font-weight-semibold);
-    font-size: var(--bx-type-label-md-font-size);
-    line-height: var(--bx-type-label-md-line-height);
+  .cf-card-collection__sort-label {
+    color: var(--cf-color-text-secondary);
+    font-family: var(--cf-type-label-md-font-family);
+    font-weight: var(--cf-font-weight-semibold);
+    font-size: var(--cf-type-label-md-font-size);
+    line-height: var(--cf-type-label-md-line-height);
     white-space: nowrap;
   }
 
-  .bx-card-collection__sort-field {
+  .cf-card-collection__sort-field {
     flex: 0 1 24ch;
     min-inline-size: 0;
   }
 
-  .bx-card-collection__list {
+  .cf-card-collection__list {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: var(--bx-space-300);
+    gap: var(--cf-space-300);
     margin: 0;
     padding: 0;
     list-style: none;
   }
 
-  .bx-card-collection__item {
+  .cf-card-collection__item {
     display: flex;
     min-inline-size: 0;
   }
 
-  .bx-card-collection__card {
+  .cf-card-collection__card {
     inline-size: 100%;
     transition:
-      border-color var(--bx-motion-duration-fast) var(--bx-motion-easing-standard),
-      box-shadow var(--bx-motion-duration-fast) var(--bx-motion-easing-standard);
+      border-color var(--cf-motion-duration-fast) var(--cf-motion-easing-standard),
+      box-shadow var(--cf-motion-duration-fast) var(--cf-motion-easing-standard);
   }
 
-  .bx-card-collection__card:hover {
-    border-color: var(--bx-color-border-brand);
-    box-shadow: var(--bx-elevation-2);
+  .cf-card-collection__card:hover {
+    border-color: var(--cf-color-border-brand);
+    box-shadow: var(--cf-elevation-2);
   }
 
   /* The title link stretches over the whole card, so the card is one target and one Tab stop. */
-  .bx-card-collection__link {
-    color: var(--bx-color-text-link);
+  .cf-card-collection__link {
+    color: var(--cf-color-text-link);
     text-decoration-line: underline;
   }
 
-  .bx-card-collection__link::after {
+  .cf-card-collection__link::after {
     content: "";
     position: absolute;
     inset: 0;
-    border-radius: var(--bx-radius-container);
+    border-radius: var(--cf-radius-container);
   }
 
-  .bx-card-collection__card:hover .bx-card-collection__link {
-    color: var(--bx-color-text-link-hover);
+  .cf-card-collection__card:hover .cf-card-collection__link {
+    color: var(--cf-color-text-link-hover);
     text-decoration-thickness: 0.125em;
   }
 
-  .bx-card-collection__link:focus-visible {
+  .cf-card-collection__link:focus-visible {
     outline: none;
   }
 
-  .bx-card-collection__link:focus-visible::after {
-    outline: var(--bx-focus-ring-width) solid var(--bx-focus-ring-color);
-    outline-offset: var(--bx-focus-ring-offset);
+  .cf-card-collection__link:focus-visible::after {
+    outline: var(--cf-focus-ring-width) solid var(--cf-focus-ring-color);
+    outline-offset: var(--cf-focus-ring-offset);
   }
 
-  .bx-card-collection__card:active {
-    background: color-mix(in srgb, var(--bx-color-text-primary) calc(var(--bx-opacity-state-pressed) * 100%), var(--bx-color-background-surface-raised));
+  .cf-card-collection__card:active {
+    background: color-mix(in srgb, var(--cf-color-text-primary) calc(var(--cf-opacity-state-pressed) * 100%), var(--cf-color-background-surface-raised));
   }
 
-  .bx-card-collection__empty {
+  .cf-card-collection__empty {
     margin: 0;
-    padding: var(--bx-space-400);
-    border: var(--bx-border-width-thin) dashed var(--bx-color-border-default);
-    border-radius: var(--bx-radius-container);
-    color: var(--bx-color-text-secondary);
-    font-family: var(--bx-type-body-md-font-family);
-    font-size: var(--bx-type-body-md-font-size);
-    line-height: var(--bx-type-body-md-line-height);
+    padding: var(--cf-space-400);
+    border: var(--cf-border-width-thin) dashed var(--cf-color-border-default);
+    border-radius: var(--cf-radius-container);
+    color: var(--cf-color-text-secondary);
+    font-family: var(--cf-type-body-md-font-family);
+    font-size: var(--cf-type-body-md-font-size);
+    line-height: var(--cf-type-body-md-line-height);
     text-align: center;
   }
 
   @container (min-width: 480px) {
-    .bx-card-collection__header {
+    .cf-card-collection__header {
       flex-direction: row;
       align-items: center;
       justify-content: space-between;
     }
 
-    .bx-card-collection__list {
+    .cf-card-collection__list {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }
 
   @container (min-width: 800px) {
-    .bx-card-collection__list {
+    .cf-card-collection__list {
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
   }
 
   @media (forced-colors: active) {
-    .bx-card-collection__card:hover {
+    .cf-card-collection__card:hover {
       border-color: Highlight;
     }
   }

@@ -7,8 +7,8 @@ import { samples } from './process-node.samples.ts';
 const sheet = fs.readFileSync(path.join(import.meta.dirname, 'process-node.css'), 'utf8');
 
 describe('process-node', () => {
-  it('styles the class bx-process-node', () => {
-    expect(sheet).toMatch(/\.bx-process-node(?![a-z0-9-])/);
+  it('styles the class cf-process-node', () => {
+    expect(sheet).toMatch(/\.cf-process-node(?![a-z0-9-])/);
   });
 });
 

@@ -31,13 +31,13 @@ const PULSE_MS = 1100;
  * @part icon - Each icon it shows.
  */
 @Component({
-  tag: 'bx-status-indicator',
+  tag: 'cf-status-indicator',
   styleUrls: [
     '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'status-indicator.css', 'status-indicator.host.css',
   ],
   shadow: true,
 })
-export class BxStatusIndicator {
+export class CfStatusIndicator {
   /** The state: operational, degraded, outage, maintenance, or unknown. */
   @Prop({ reflect: true }) status: 'operational' | 'degraded' | 'outage' | 'maintenance' | 'unknown' = 'unknown';
   /** The name of the service or item. */
@@ -82,13 +82,13 @@ export class BxStatusIndicator {
   render() {
     const status = STATUSES[this.status] ? this.status : 'unknown';
     return (
-      <span part="container" class={{ 'bx-status-indicator': true, [`bx-status-indicator--${status}`]: true, 'bx-status-indicator--changed': this.changed }}>
-        <span part="mark" class="bx-status-indicator__mark"><Icon name={this.entry().glyph} class="bx-status-indicator__glyph" /></span>
-        <span class="bx-status-indicator__text">
-          <span>{this.name ? <span part="name" class="bx-status-indicator__name">{`${this.name}: `}</span> : null}<span part="label" class="bx-status-indicator__label">{this.word()}</span></span>
-          {this.detail ? <span part="detail" class="bx-status-indicator__detail">{this.detail}</span> : null}
+      <span part="container" class={{ 'cf-status-indicator': true, [`cf-status-indicator--${status}`]: true, 'cf-status-indicator--changed': this.changed }}>
+        <span part="mark" class="cf-status-indicator__mark"><Icon name={this.entry().glyph} class="cf-status-indicator__glyph" /></span>
+        <span class="cf-status-indicator__text">
+          <span>{this.name ? <span part="name" class="cf-status-indicator__name">{`${this.name}: `}</span> : null}<span part="label" class="cf-status-indicator__label">{this.word()}</span></span>
+          {this.detail ? <span part="detail" class="cf-status-indicator__detail">{this.detail}</span> : null}
         </span>
-        <span part="announcer" class="bx-visually-hidden-text" role="status">{this.announcement}</span>
+        <span part="announcer" class="cf-visually-hidden-text" role="status">{this.announcement}</span>
       </span>
     );
   }

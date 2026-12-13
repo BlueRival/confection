@@ -1,115 +1,115 @@
 /* Implements components/decision-request/spec.md, spec version 0.1.0. */
 /** A decision request tells a leader which decision is needed, by when, which options exist, and which option the author recommends. */
-@layer bx.elements {
-  .bx-decision-request {
+@layer cf.elements {
+  .cf-decision-request {
     display: flex;
     flex-direction: column;
-    gap: var(--bx-space-150);
+    gap: var(--cf-space-150);
     min-width: 0;
-    padding: var(--bx-space-250);
-    background: var(--bx-color-background-brand-subtle);
-    border-inline-start: var(--bx-border-width-heavy) solid var(--bx-color-border-brand);
-    border-start-end-radius: var(--bx-radius-container);
-    border-end-end-radius: var(--bx-radius-container);
+    padding: var(--cf-space-250);
+    background: var(--cf-color-background-brand-subtle);
+    border-inline-start: var(--cf-border-width-heavy) solid var(--cf-color-border-brand);
+    border-start-end-radius: var(--cf-radius-container);
+    border-end-end-radius: var(--cf-radius-container);
     break-inside: avoid;
   }
 
-  .bx-decision-request__eyebrow {
-    color: var(--bx-color-text-brand);
-    font-family: var(--bx-type-eyebrow-font-family);
-    font-weight: var(--bx-type-eyebrow-font-weight);
-    font-size: var(--bx-type-eyebrow-font-size);
-    line-height: var(--bx-type-eyebrow-line-height);
-    letter-spacing: var(--bx-type-eyebrow-letter-spacing);
-    text-transform: var(--bx-type-eyebrow-text-transform);
+  .cf-decision-request__eyebrow {
+    color: var(--cf-color-text-brand);
+    font-family: var(--cf-type-eyebrow-font-family);
+    font-weight: var(--cf-type-eyebrow-font-weight);
+    font-size: var(--cf-type-eyebrow-font-size);
+    line-height: var(--cf-type-eyebrow-line-height);
+    letter-spacing: var(--cf-type-eyebrow-letter-spacing);
+    text-transform: var(--cf-type-eyebrow-text-transform);
   }
 
-  .bx-decision-request__question {
-    color: var(--bx-color-text-primary);
-    font-family: var(--bx-type-title-lg-font-family);
-    font-weight: var(--bx-type-title-lg-font-weight);
-    font-size: var(--bx-type-title-lg-font-size);
-    line-height: var(--bx-type-title-lg-line-height);
-    letter-spacing: var(--bx-type-title-lg-letter-spacing);
+  .cf-decision-request__question {
+    color: var(--cf-color-text-primary);
+    font-family: var(--cf-type-title-lg-font-family);
+    font-weight: var(--cf-type-title-lg-font-weight);
+    font-size: var(--cf-type-title-lg-font-size);
+    line-height: var(--cf-type-title-lg-line-height);
+    letter-spacing: var(--cf-type-title-lg-letter-spacing);
     text-wrap: balance;
   }
 
-  .bx-decision-request__facts {
+  .cf-decision-request__facts {
     display: grid;
     grid-template-columns: repeat(3, auto);
     justify-content: space-between;
-    gap: var(--bx-space-100) var(--bx-space-300);
-    padding-block: var(--bx-space-100);
-    border-block: var(--bx-border-width-thin) solid var(--bx-color-border-subtle);
+    gap: var(--cf-space-100) var(--cf-space-300);
+    padding-block: var(--cf-space-100);
+    border-block: var(--cf-border-width-thin) solid var(--cf-color-border-subtle);
   }
 
-  .bx-decision-request__fact {
+  .cf-decision-request__fact {
     display: flex;
     flex-direction: column;
     min-width: 0;
   }
 
-  .bx-decision-request__label {
-    color: var(--bx-color-text-secondary);
-    font-family: var(--bx-type-label-sm-font-family);
-    font-weight: var(--bx-type-label-sm-font-weight);
-    font-size: var(--bx-type-label-sm-font-size);
-    line-height: var(--bx-type-label-sm-line-height);
-    letter-spacing: var(--bx-type-label-sm-letter-spacing);
+  .cf-decision-request__label {
+    color: var(--cf-color-text-secondary);
+    font-family: var(--cf-type-label-sm-font-family);
+    font-weight: var(--cf-type-label-sm-font-weight);
+    font-size: var(--cf-type-label-sm-font-size);
+    line-height: var(--cf-type-label-sm-line-height);
+    letter-spacing: var(--cf-type-label-sm-letter-spacing);
   }
 
-  .bx-decision-request__value {
+  .cf-decision-request__value {
     margin: 0;
-    color: var(--bx-color-text-primary);
+    color: var(--cf-color-text-primary);
   }
 
-  .bx-decision-request__context,
-  .bx-decision-request__no-decision {
-    color: var(--bx-color-text-primary);
+  .cf-decision-request__context,
+  .cf-decision-request__no-decision {
+    color: var(--cf-color-text-primary);
     text-wrap: pretty;
   }
 
-  .bx-decision-request__options {
+  .cf-decision-request__options {
     min-width: 0;
   }
 
   /* The recommended option has a heavy start border in its first cell and the word "Recommended" in its text. */
-  .bx-decision-request__option--recommended {
-    border-inline-start: var(--bx-border-width-heavy) solid var(--bx-color-border-brand);
+  .cf-decision-request__option--recommended {
+    border-inline-start: var(--cf-border-width-heavy) solid var(--cf-color-border-brand);
   }
 
-  .bx-decision-request__recommendation {
-    color: var(--bx-color-text-primary);
-    font-weight: var(--bx-font-weight-semibold);
+  .cf-decision-request__recommendation {
+    color: var(--cf-color-text-primary);
+    font-weight: var(--cf-font-weight-semibold);
     text-wrap: pretty;
   }
 
   /* Approval lines for a printed copy. Each line is 36 pt tall. */
-  .bx-decision-request__approval {
+  .cf-decision-request__approval {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 0 var(--bx-space-400);
+    gap: 0 var(--cf-space-400);
     margin: 0;
   }
 
-  .bx-decision-request__approval-field {
+  .cf-decision-request__approval-field {
     display: flex;
     flex-direction: column;
     min-width: 0;
   }
 
-  .bx-decision-request__approval-line {
-    min-block-size: var(--bx-space-600);
-    border-block-end: var(--bx-border-width-thin) solid var(--bx-color-border-strong);
+  .cf-decision-request__approval-line {
+    min-block-size: var(--cf-space-600);
+    border-block-end: var(--cf-border-width-thin) solid var(--cf-color-border-strong);
   }
 
-  .bx-decision-request__approval-label {
-    padding-block-start: var(--bx-space-050);
-    color: var(--bx-color-text-secondary);
-    font-family: var(--bx-type-label-sm-font-family);
-    font-weight: var(--bx-type-label-sm-font-weight);
-    font-size: var(--bx-type-label-sm-font-size);
-    line-height: var(--bx-type-label-sm-line-height);
-    letter-spacing: var(--bx-type-label-sm-letter-spacing);
+  .cf-decision-request__approval-label {
+    padding-block-start: var(--cf-space-050);
+    color: var(--cf-color-text-secondary);
+    font-family: var(--cf-type-label-sm-font-family);
+    font-weight: var(--cf-type-label-sm-font-weight);
+    font-size: var(--cf-type-label-sm-font-size);
+    line-height: var(--cf-type-label-sm-line-height);
+    letter-spacing: var(--cf-type-label-sm-letter-spacing);
   }
 }

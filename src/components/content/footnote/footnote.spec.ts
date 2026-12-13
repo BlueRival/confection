@@ -9,27 +9,27 @@ import { allInside, inside, send, textsOf } from '../../../../spec-support/user.
 import { samples } from './footnote.samples.ts';
 
 describe('footnote', () => {
-  it('renders bx-footnote with its defaults', async () => {
-    const host = await mount('<bx-footnote></bx-footnote>');
+  it('renders cf-footnote with its defaults', async () => {
+    const host = await mount('<cf-footnote></cf-footnote>');
     expect(host.classList.contains('hydrated')).toBe(true);
   });
 
   it('links each reference to its note, and each note back to its reference, with the numbers in order', async () => {
-    const host = await mountElement('bx-footnote', { heading: 'Notes' },
-      '<bx-footnote-item id="note-1" reference="ref-1">First.</bx-footnote-item><bx-footnote-item id="note-2" reference="ref-2">Second.</bx-footnote-item>');
-    const ref = await mountElement('bx-footnote-ref', { note: 'note-2' }, '2');
+    const host = await mountElement('cf-footnote', { heading: 'Notes' },
+      '<cf-footnote-item id="note-1" reference="ref-1">First.</cf-footnote-item><cf-footnote-item id="note-2" reference="ref-2">Second.</cf-footnote-item>');
+    const ref = await mountElement('cf-footnote-ref', { note: 'note-2' }, '2');
     const link = inside(ref, 'a');
     expect([link.getAttribute('href'), link.getAttribute('aria-label')]).toEqual(['#note-2', 'Footnote 2']);
     await send(inside(host, 'slot'), new Event('slotchange'));
-    const items = [...host.querySelectorAll<HTMLElement>('bx-footnote-item')];
-    const backs = items.map((item) => inside(item, '.bx-footnote__backlink'));
+    const items = [...host.querySelectorAll<HTMLElement>('cf-footnote-item')];
+    const backs = items.map((item) => inside(item, '.cf-footnote__backlink'));
     expect(backs.map((back) => back.getAttribute('href'))).toEqual(['#ref-1', '#ref-2']);
-    expect(items.map((item) => textsOf(item, '.bx-visually-hidden-text')[0])).toEqual(['Back to reference 1', 'Back to reference 2']);
+    expect(items.map((item) => textsOf(item, '.cf-visually-hidden-text')[0])).toEqual(['Back to reference 1', 'Back to reference 2']);
   });
 
   it('draws no backlink for a note without a reference, and names the list by its heading', async () => {
-    const host = await mountElement('bx-footnote', { heading: 'Notes', headingLevel: 4 }, '<bx-footnote-item>Alone.</bx-footnote-item>');
-    expect(allInside(host.querySelector<HTMLElement>('bx-footnote-item')!, '.bx-footnote__backlink')).toHaveLength(0);
+    const host = await mountElement('cf-footnote', { heading: 'Notes', headingLevel: 4 }, '<cf-footnote-item>Alone.</cf-footnote-item>');
+    expect(allInside(host.querySelector<HTMLElement>('cf-footnote-item')!, '.cf-footnote__backlink')).toHaveLength(0);
     expect(inside(host, 'h4').textContent).toBe('Notes');
     expect(inside(host, 'section').getAttribute('aria-labelledby')).toBe('title');
   });
@@ -37,5 +37,5 @@ describe('footnote', () => {
 });
 
 checkContract(import.meta.dirname, samples, {
-  classes: ['bx-footnote__backlink', 'bx-footnote__item', 'bx-footnote__ref', 'bx-footnote__text'],
+  classes: ['cf-footnote__backlink', 'cf-footnote__item', 'cf-footnote__ref', 'cf-footnote__text'],
 });

@@ -7,11 +7,11 @@ import { samples } from './boundary.samples.ts';
 const sheet = fs.readFileSync(path.join(import.meta.dirname, 'boundary.css'), 'utf8');
 
 describe('boundary', () => {
-  it('styles the class bx-boundary', () => {
-    expect(sheet).toMatch(/\.bx-boundary(?![a-z0-9-])/);
+  it('styles the class cf-boundary', () => {
+    expect(sheet).toMatch(/\.cf-boundary(?![a-z0-9-])/);
   });
 });
 
 checkContract(import.meta.dirname, samples, {
-  classes: ['bx-boundary__canvas'],
+  classes: ['cf-boundary__canvas'],
 });

@@ -1,6 +1,6 @@
 // A field for a code that a person receives and types once. It renders the form field and one native input inside its shadow root.
 import { AttachInternals, Component, Element, Prop, h } from '@stencil/core';
-import { BxFormControl } from '../../../shared/form-control';
+import { CfFormControl } from '../../../shared/form-control';
 import { liveValue } from '../../../shared/live';
 import { codeIn, codeLength } from './one-time-code-input.helpers';
 import type { CodeCharacters } from './one-time-code-input.helpers';
@@ -11,7 +11,7 @@ import type { CodeCharacters } from './one-time-code-input.helpers';
  *
  * @fires input - Native input event, on each change to the code.
  * @fires change - When the user commits a change.
- * @fires bx-complete - When the last character of the code is filled in. `detail.value` is the code.
+ * @fires cf-complete - When the last character of the code is filled in. `detail.value` is the code.
  * @part field - The form field around the label, hint, error, and input.
  * @part control - The box around the input and the boxes.
  * @part input - The native input.
@@ -19,7 +19,7 @@ import type { CodeCharacters } from './one-time-code-input.helpers';
  * @part icon - Each icon it shows.
  */
 @Component({
-  tag: 'bx-one-time-code-input',
+  tag: 'cf-one-time-code-input',
   styleUrls: [
     '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../form-field/form-field.css',
     '../../feedback/inline-validation-message/inline-validation-message.css', 'one-time-code-input.css', 'one-time-code-input.host.css',
@@ -27,7 +27,7 @@ import type { CodeCharacters } from './one-time-code-input.helpers';
   shadow: { delegatesFocus: true },
   formAssociated: true,
 })
-export class BxOneTimeCodeInput extends BxFormControl {
+export class CfOneTimeCodeInput extends CfFormControl {
   @Element() host!: HTMLElement;
   @AttachInternals() internals!: ElementInternals;
 
@@ -59,7 +59,7 @@ export class BxOneTimeCodeInput extends BxFormControl {
   // The validity is brought up to date first, not at the next render, so a page can submit its form on this event.
   private sayComplete(code: string): void {
     this.syncValidity();
-    this.host.dispatchEvent(new CustomEvent('bx-complete', { detail: { value: code }, bubbles: true, composed: true }));
+    this.host.dispatchEvent(new CustomEvent('cf-complete', { detail: { value: code }, bubbles: true, composed: true }));
   }
 
   override syncValidity(): void {
@@ -73,19 +73,19 @@ export class BxOneTimeCodeInput extends BxFormControl {
   }
 
   private renderBoxes() {
-    return Array.from({ length: this.boxes }, (_, index) => <span key={index} part="box" class="bx-one-time-code-input__box" aria-hidden="true" />);
+    return Array.from({ length: this.boxes }, (_, index) => <span key={index} part="box" class="cf-one-time-code-input__box" aria-hidden="true" />);
   }
 
   render() {
     return (
-      <div part="field" class={{ 'bx-form-field': true, 'bx-form-field--error': Boolean(this.shownError) }}>
+      <div part="field" class={{ 'cf-form-field': true, 'cf-form-field--error': Boolean(this.shownError) }}>
         {this.renderLabel()}
         {this.renderHint()}
         {this.renderError()}
-        <div part="control" class={{ 'bx-one-time-code-input': true, 'bx-one-time-code-input--disabled': this.disabled }} style={{ '--bx-one-time-code-input-length': String(this.boxes) }}>
-          <div class="bx-one-time-code-input__boxes">
+        <div part="control" class={{ 'cf-one-time-code-input': true, 'cf-one-time-code-input--disabled': this.disabled }} style={{ '--cf-one-time-code-input-length': String(this.boxes) }}>
+          <div class="cf-one-time-code-input__boxes">
             {this.renderBoxes()}
-            <input part="input" id="control" class="bx-one-time-code-input__input" type="text" name={this.name || undefined}
+            <input part="input" id="control" class="cf-one-time-code-input__input" type="text" name={this.name || undefined}
               value={this.value} ref={liveValue(this.value)} autocomplete="one-time-code" autocapitalize="off" spellcheck={false}
               inputMode={this.characters === 'letters-and-digits' ? 'text' : 'numeric'} required={this.required} disabled={this.disabled}
               aria-invalid={this.shownError ? 'true' : undefined} aria-describedby={this.describedBy}

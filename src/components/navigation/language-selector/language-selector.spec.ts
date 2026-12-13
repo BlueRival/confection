@@ -7,8 +7,8 @@ import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { heard, inside, send } from '../../../../spec-support/user.ts';
 
 describe('language-selector', () => {
-  it('renders bx-language-selector with its defaults', async () => {
-    const host = await mount('<bx-language-selector></bx-language-selector>');
+  it('renders cf-language-selector with its defaults', async () => {
+    const host = await mount('<cf-language-selector></cf-language-selector>');
     expect(host.classList.contains('hydrated')).toBe(true);
   });
 });
@@ -24,8 +24,8 @@ afterEach(() => {
 
 describe('how a person chooses a language', () => {
   it('sets the language of the page, keeps the choice under the key, and tells the page the code and the name', async () => {
-    const host = await mountElement('bx-language-selector', { languages: LANGUAGES, storageKey: 'my-language' });
-    const changes = heard(host, 'bx-language-change');
+    const host = await mountElement('cf-language-selector', { languages: LANGUAGES, storageKey: 'my-language' });
+    const changes = heard(host, 'cf-language-change');
     const select = inside<HTMLSelectElement>(host, 'select');
     select.value = 'fr';
     await send(select, new Event('change', { bubbles: true }));
@@ -34,7 +34,7 @@ describe('how a person chooses a language', () => {
 
   it('starts with the kept language, then with the language of the page, then with the first one', async () => {
     const start = async (settings: Record<string, unknown> = {}): Promise<unknown> =>
-      Reflect.get(await mountElement('bx-language-selector', { languages: LANGUAGES, storageKey: 'my-language', ...settings }), 'value');
+      Reflect.get(await mountElement('cf-language-selector', { languages: LANGUAGES, storageKey: 'my-language', ...settings }), 'value');
     root.lang = 'de';
     expect(await start()).toBe('en');
     root.lang = 'fr';
@@ -46,13 +46,13 @@ describe('how a person chooses a language', () => {
   });
 
   it('keeps nothing when it has no key', async () => {
-    const host = await mountElement('bx-language-selector', { languages: LANGUAGES });
+    const host = await mountElement('cf-language-selector', { languages: LANGUAGES });
     await send(inside(host, 'select'), new Event('change', { bubbles: true }));
     expect(localStorage).toHaveLength(0);
   });
 
   it('writes each language in its own language, so a screen reader pronounces it right', async () => {
-    const host = await mountElement('bx-language-selector', { languages: LANGUAGES });
+    const host = await mountElement('cf-language-selector', { languages: LANGUAGES });
     expect(inside(host, 'option[value="fr"]').getAttribute('lang')).toBe('fr');
   });
 });

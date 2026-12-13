@@ -1,35 +1,35 @@
 /* Implements components/icon-button/spec.md, spec version 0.1.0. The button uses the button classes
-   (bx-button, bx-button--icon-only); this file styles the toggle state and the icon size. */
-@layer bx.elements {
-  .bx-icon-button {
+   (cf-button, cf-button--icon-only); this file styles the toggle state and the icon size. */
+@layer cf.elements {
+  .cf-icon-button {
     position: relative;
     flex: none;
   }
 
   /* A toggle in the pressed state shows a filled surface and a 2 px border, so the state is not color alone. */
-  .bx-icon-button[aria-pressed="true"]:not([aria-disabled="true"]) {
-    border-color: var(--bx-color-state-selected-border);
-    background: var(--bx-color-state-selected);
-    box-shadow: inset 0 0 0 var(--bx-border-width-thin) var(--bx-color-state-selected-border);
-    color: var(--bx-color-text-primary);
+  .cf-icon-button[aria-pressed="true"]:not([aria-disabled="true"]) {
+    border-color: var(--cf-color-state-selected-border);
+    background: var(--cf-color-state-selected);
+    box-shadow: inset 0 0 0 var(--cf-border-width-thin) var(--cf-color-state-selected-border);
+    color: var(--cf-color-text-primary);
   }
 
-  .bx-icon-button[aria-pressed="true"]:not([aria-disabled="true"]):hover {
-    background: color-mix(in srgb, var(--bx-color-state-selected-border) calc(var(--bx-opacity-state-selected) * 100%), var(--bx-color-state-selected));
+  .cf-icon-button[aria-pressed="true"]:not([aria-disabled="true"]):hover {
+    background: color-mix(in srgb, var(--cf-color-state-selected-border) calc(var(--cf-opacity-state-selected) * 100%), var(--cf-color-state-selected));
   }
 
-  .bx-icon-button[aria-pressed="true"]:not([aria-disabled="true"]):active {
-    background: color-mix(in srgb, var(--bx-color-state-selected-border) calc(var(--bx-opacity-state-pressed) * 200%), var(--bx-color-state-selected));
+  .cf-icon-button[aria-pressed="true"]:not([aria-disabled="true"]):active {
+    background: color-mix(in srgb, var(--cf-color-state-selected-border) calc(var(--cf-opacity-state-pressed) * 200%), var(--cf-color-state-selected));
   }
 
-  .bx-icon-button__icon--lg {
+  .cf-icon-button__icon--lg {
     inline-size: 1.5em;
     block-size: 1.5em;
   }
 
   /* The count or the dot sits over the top corner at the end. It grows outward, so a long count does not
      cover the icon. The ring in the color of the page parts it from the button. */
-  .bx-icon-button__badge {
+  .cf-icon-button__badge {
     position: absolute;
     inset-block-start: -0.625em;
     inset-inline-start: calc(100% - 0.875em);
@@ -39,13 +39,13 @@
     min-inline-size: 1.5em;
     block-size: 1.5em;
     padding-inline: 0.375em;
-    border-radius: var(--bx-radius-pill);
-    background: var(--bx-color-status-error-solid);
-    box-shadow: 0 0 0 var(--bx-border-width-thick) var(--bx-color-background-surface);
-    color: var(--bx-color-status-error-on-solid);
-    font-family: var(--bx-type-label-sm-font-family);
-    font-weight: var(--bx-font-weight-semibold);
-    font-size: var(--bx-type-label-sm-font-size);
+    border-radius: var(--cf-radius-pill);
+    background: var(--cf-color-status-error-solid);
+    box-shadow: 0 0 0 var(--cf-border-width-thick) var(--cf-color-background-surface);
+    color: var(--cf-color-status-error-on-solid);
+    font-family: var(--cf-type-label-sm-font-family);
+    font-weight: var(--cf-font-weight-semibold);
+    font-size: var(--cf-type-label-sm-font-size);
     line-height: 1;
     letter-spacing: normal;
     font-variant-numeric: tabular-nums;
@@ -54,7 +54,7 @@
     pointer-events: none;
   }
 
-  .bx-icon-button__badge--dot {
+  .cf-icon-button__badge--dot {
     inset-block-start: -0.25em;
     inset-inline-start: calc(100% - 0.5em);
     min-inline-size: 0;
@@ -64,31 +64,31 @@
   }
 
   /* Without a border or a fill the mark belongs to the icon, so it stands on the corner of the icon. */
-  .bx-button--tertiary .bx-icon-button__badge {
+  .cf-button--tertiary .cf-icon-button__badge {
     inset-block: auto calc(50% + 0.125em);
     inset-inline-start: calc(50% + 0.125em);
   }
 
-  .bx-button--tertiary .bx-icon-button__badge--dot {
+  .cf-button--tertiary .cf-icon-button__badge--dot {
     inset-block-end: calc(50% + 0.25em);
     inset-inline-start: calc(50% + 0.25em);
   }
 
   /* A disabled toggle that is on keeps the heavier border, in the disabled border color. */
-  .bx-icon-button[aria-disabled="true"][aria-pressed="true"] {
-    box-shadow: inset 0 0 0 var(--bx-border-width-thin) var(--bx-color-control-border-disabled);
+  .cf-icon-button[aria-disabled="true"][aria-pressed="true"] {
+    box-shadow: inset 0 0 0 var(--cf-border-width-thin) var(--cf-color-control-border-disabled);
   }
 
   @media (forced-colors: active) {
-    .bx-icon-button__badge {
-      border: var(--bx-border-width-thin) solid CanvasText;
+    .cf-icon-button__badge {
+      border: var(--cf-border-width-thin) solid CanvasText;
     }
 
-    .bx-icon-button__badge--dot {
+    .cf-icon-button__badge--dot {
       background: CanvasText;
     }
 
-    .bx-icon-button[aria-pressed="true"]:not([aria-disabled="true"]) {
+    .cf-icon-button[aria-pressed="true"]:not([aria-disabled="true"]) {
       border-color: Highlight;
       background: Highlight;
       color: HighlightText;

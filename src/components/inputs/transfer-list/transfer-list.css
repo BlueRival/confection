@@ -1,106 +1,106 @@
 /* Two lists with the buttons between them. On a narrow screen the lists are one above the other, and the arrows point up and down. */
-@layer bx.elements {
-  .bx-transfer-list {
+@layer cf.elements {
+  .cf-transfer-list {
     min-inline-size: 0;
     margin: 0;
     padding: 0;
     border: 0;
   }
 
-  .bx-transfer-list--error {
-    padding-inline-start: var(--bx-space-200);
-    border-inline-start: var(--bx-border-width-heavy) solid var(--bx-color-border-error);
+  .cf-transfer-list--error {
+    padding-inline-start: var(--cf-space-200);
+    border-inline-start: var(--cf-border-width-heavy) solid var(--cf-color-border-error);
   }
 
-  .bx-transfer-list__body {
+  .cf-transfer-list__body {
     display: flex;
     flex-direction: column;
-    gap: var(--bx-space-100);
+    gap: var(--cf-space-100);
     min-inline-size: 0;
-    margin-block-start: var(--bx-space-100);
+    margin-block-start: var(--cf-space-100);
     container-type: inline-size;
   }
 
-  .bx-transfer-list__panels {
+  .cf-transfer-list__panels {
     display: grid;
-    gap: var(--bx-space-200);
+    gap: var(--cf-space-200);
   }
 
-  .bx-transfer-list__panel {
+  .cf-transfer-list__panel {
     display: flex;
     flex-direction: column;
     min-inline-size: 0;
-    border: var(--bx-border-width-thin) solid var(--bx-color-control-border);
-    border-radius: var(--bx-radius-container);
-    background: var(--bx-color-control-background);
+    border: var(--cf-border-width-thin) solid var(--cf-color-control-border);
+    border-radius: var(--cf-radius-container);
+    background: var(--cf-color-control-background);
   }
 
-  .bx-transfer-list__header {
+  .cf-transfer-list__header {
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
     justify-content: space-between;
-    column-gap: var(--bx-space-200);
-    padding: var(--bx-space-150) var(--bx-space-200) var(--bx-space-050);
+    column-gap: var(--cf-space-200);
+    padding: var(--cf-space-150) var(--cf-space-200) var(--cf-space-050);
   }
 
-  .bx-transfer-list__heading {
+  .cf-transfer-list__heading {
     min-inline-size: 0;
     overflow-wrap: anywhere;
-    color: var(--bx-color-text-primary);
-    font-family: var(--bx-type-label-lg-font-family);
-    font-weight: var(--bx-type-label-lg-font-weight);
-    font-size: var(--bx-type-label-lg-font-size);
-    line-height: var(--bx-type-label-lg-line-height);
+    color: var(--cf-color-text-primary);
+    font-family: var(--cf-type-label-lg-font-family);
+    font-weight: var(--cf-type-label-lg-font-weight);
+    font-size: var(--cf-type-label-lg-font-size);
+    line-height: var(--cf-type-label-lg-line-height);
   }
 
-  .bx-transfer-list__count,
-  .bx-transfer-list__empty {
-    color: var(--bx-color-text-secondary);
-    font-family: var(--bx-type-body-sm-font-family);
-    font-weight: var(--bx-type-body-sm-font-weight);
-    font-size: var(--bx-type-body-sm-font-size);
-    line-height: var(--bx-type-body-sm-line-height);
+  .cf-transfer-list__count,
+  .cf-transfer-list__empty {
+    color: var(--cf-color-text-secondary);
+    font-family: var(--cf-type-body-sm-font-family);
+    font-weight: var(--cf-type-body-sm-font-weight);
+    font-size: var(--cf-type-body-sm-font-size);
+    line-height: var(--cf-type-body-sm-line-height);
   }
 
-  .bx-transfer-list__count {
+  .cf-transfer-list__count {
     font-variant-numeric: tabular-nums;
   }
 
-  .bx-transfer-list__empty {
+  .cf-transfer-list__empty {
     margin: 0;
-    padding-block: var(--bx-space-050);
+    padding-block: var(--cf-space-050);
   }
 
-  .bx-transfer-list__select-all {
-    margin-inline: var(--bx-space-200);
+  .cf-transfer-list__select-all {
+    margin-inline: var(--cf-space-200);
   }
 
   /* The box keeps its height when items move, so the buttons stay under the pointer. */
-  .bx-transfer-list__list {
+  .cf-transfer-list__list {
     position: relative;
     display: flex;
     flex-direction: column;
-    gap: var(--bx-space-050);
+    gap: var(--cf-space-050);
     box-sizing: border-box;
     block-size: 13rem;
     overflow: auto;
     overscroll-behavior: contain;
-    padding: var(--bx-space-100) var(--bx-space-200);
-    border-block-start: var(--bx-border-width-thin) solid var(--bx-color-border-default);
+    padding: var(--cf-space-100) var(--cf-space-200);
+    border-block-start: var(--cf-border-width-thin) solid var(--cf-color-border-default);
   }
 
-  .bx-transfer-list__list > * {
+  .cf-transfer-list__list > * {
     flex: none;
   }
 
-  .bx-transfer-list__actions {
+  .cf-transfer-list__actions {
     display: flex;
-    gap: var(--bx-space-100);
+    gap: var(--cf-space-100);
     justify-content: center;
   }
 
-  .bx-transfer-list__arrow {
+  .cf-transfer-list__arrow {
     flex: none;
     inline-size: 1.25em;
     block-size: 1.25em;
@@ -108,19 +108,19 @@
   }
 
   @container (min-width: 600px) {
-    .bx-transfer-list__panels {
+    .cf-transfer-list__panels {
       grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
     }
 
-    .bx-transfer-list__actions {
+    .cf-transfer-list__actions {
       flex-direction: column;
     }
 
-    .bx-transfer-list__arrow {
+    .cf-transfer-list__arrow {
       rotate: none;
     }
 
-    .bx-transfer-list__arrow:dir(rtl) {
+    .cf-transfer-list__arrow:dir(rtl) {
       rotate: 180deg;
     }
   }

@@ -5,12 +5,12 @@ import { checkContract } from '../../../../spec-support/contract.ts';
 import { samples } from './scroll-wrapper.samples.ts';
 
 describe('scroll-wrapper', () => {
-  it('renders bx-scroll-wrapper with its defaults', async () => {
-    const host = await mount('<bx-scroll-wrapper></bx-scroll-wrapper>');
+  it('renders cf-scroll-wrapper with its defaults', async () => {
+    const host = await mount('<cf-scroll-wrapper></cf-scroll-wrapper>');
     expect(host.classList.contains('hydrated')).toBe(true);
   });
 });
 
 checkContract(import.meta.dirname, samples, {
-  classes: ['bx-scroll-wrapper', 'bx-scroll-wrapper--framed', 'bx-scroll-wrapper__frame', 'bx-scroll-wrapper__scroller'],
+  classes: ['cf-scroll-wrapper', 'cf-scroll-wrapper--framed', 'cf-scroll-wrapper__frame', 'cf-scroll-wrapper__scroller'],
 });

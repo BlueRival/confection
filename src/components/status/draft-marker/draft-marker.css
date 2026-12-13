@@ -1,50 +1,50 @@
 /* Implements components/draft-marker/spec.md, spec version 0.1.0. */
-@layer bx.elements {
+@layer cf.elements {
   /* The dashed border marks unfinished work in print and in forced colors, where color is lost. */
-  .bx-draft-marker {
+  .cf-draft-marker {
     display: inline-flex;
     flex-wrap: wrap;
     align-items: baseline;
-    gap: var(--bx-space-050) var(--bx-space-150);
-    padding: var(--bx-space-025) var(--bx-space-150);
-    border: var(--bx-border-width-thin) dashed var(--bx-color-border-strong);
-    border-radius: var(--bx-radius-detail);
-    background: var(--bx-color-status-neutral-background);
-    color: var(--bx-color-status-neutral-text);
-    font-family: var(--bx-type-eyebrow-font-family);
-    font-weight: var(--bx-type-eyebrow-font-weight);
-    font-size: var(--bx-type-eyebrow-font-size);
-    line-height: var(--bx-type-eyebrow-line-height);
-    letter-spacing: var(--bx-type-eyebrow-letter-spacing);
-    text-transform: var(--bx-type-eyebrow-text-transform);
+    gap: var(--cf-space-050) var(--cf-space-150);
+    padding: var(--cf-space-025) var(--cf-space-150);
+    border: var(--cf-border-width-thin) dashed var(--cf-color-border-strong);
+    border-radius: var(--cf-radius-detail);
+    background: var(--cf-color-status-neutral-background);
+    color: var(--cf-color-status-neutral-text);
+    font-family: var(--cf-type-eyebrow-font-family);
+    font-weight: var(--cf-type-eyebrow-font-weight);
+    font-size: var(--cf-type-eyebrow-font-size);
+    line-height: var(--cf-type-eyebrow-line-height);
+    letter-spacing: var(--cf-type-eyebrow-letter-spacing);
+    text-transform: var(--cf-type-eyebrow-text-transform);
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
 
-  .bx-draft-marker__label {
-    font-weight: var(--bx-font-weight-bold);
+  .cf-draft-marker__label {
+    font-weight: var(--cf-font-weight-bold);
   }
 
-  .bx-draft-marker__detail {
-    font-weight: var(--bx-font-weight-medium);
+  .cf-draft-marker__detail {
+    font-weight: var(--cf-font-weight-medium);
   }
 
   /* The banner spans the width of the page or the slide. */
-  .bx-draft-marker--banner {
+  .cf-draft-marker--banner {
     display: flex;
     justify-content: center;
-    padding: var(--bx-space-100) var(--bx-space-200);
+    padding: var(--cf-space-100) var(--cf-space-200);
     border-inline: 0;
     border-radius: 0;
     text-align: center;
   }
 
-  .bx-draft-marker--lg {
-    padding: var(--bx-space-100) var(--bx-space-250);
-    font-family: var(--bx-type-title-sm-font-family);
-    font-weight: var(--bx-type-title-sm-font-weight);
-    font-size: var(--bx-type-title-sm-font-size);
-    line-height: var(--bx-type-title-sm-line-height);
-    letter-spacing: var(--bx-type-eyebrow-letter-spacing);
+  .cf-draft-marker--lg {
+    padding: var(--cf-space-100) var(--cf-space-250);
+    font-family: var(--cf-type-title-sm-font-family);
+    font-weight: var(--cf-type-title-sm-font-weight);
+    font-size: var(--cf-type-title-sm-font-size);
+    line-height: var(--cf-type-title-sm-line-height);
+    letter-spacing: var(--cf-type-eyebrow-letter-spacing);
   }
 }

@@ -7,8 +7,8 @@ import { samples } from './divider.samples.ts';
 const sheet = fs.readFileSync(path.join(import.meta.dirname, 'divider.css'), 'utf8');
 
 describe('divider', () => {
-  it('styles the class bx-divider', () => {
-    expect(sheet).toMatch(/\.bx-divider(?![a-z0-9-])/);
+  it('styles the class cf-divider', () => {
+    expect(sheet).toMatch(/\.cf-divider(?![a-z0-9-])/);
   });
 });
 

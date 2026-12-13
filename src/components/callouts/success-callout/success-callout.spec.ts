@@ -5,8 +5,8 @@ import { checkContract } from '../../../../spec-support/contract.ts';
 import { samples } from './success-callout.samples.ts';
 
 describe('success-callout', () => {
-  it('renders bx-success-callout with its defaults', async () => {
-    const host = await mount('<bx-success-callout></bx-success-callout>');
+  it('renders cf-success-callout with its defaults', async () => {
+    const host = await mount('<cf-success-callout></cf-success-callout>');
     expect(host.classList.contains('hydrated')).toBe(true);
   });
 });

@@ -1,65 +1,65 @@
 /* Implements components/back-link/spec.md, spec version 0.1.0. */
-@layer bx.elements {
-  .bx-back-link {
+@layer cf.elements {
+  .cf-back-link {
     display: inline-flex;
     align-items: center;
-    gap: var(--bx-space-050);
-    min-block-size: var(--bx-size-control-md);
-    padding-inline-end: var(--bx-space-150);
-    border-radius: var(--bx-radius-control);
-    color: var(--bx-color-text-link);
-    font-family: var(--bx-type-label-lg-font-family);
-    font-weight: var(--bx-font-weight-semibold);
-    font-size: var(--bx-type-label-lg-font-size);
-    line-height: var(--bx-type-label-lg-line-height);
-    letter-spacing: var(--bx-type-label-lg-letter-spacing);
+    gap: var(--cf-space-050);
+    min-block-size: var(--cf-size-control-md);
+    padding-inline-end: var(--cf-space-150);
+    border-radius: var(--cf-radius-control);
+    color: var(--cf-color-text-link);
+    font-family: var(--cf-type-label-lg-font-family);
+    font-weight: var(--cf-font-weight-semibold);
+    font-size: var(--cf-type-label-lg-font-size);
+    line-height: var(--cf-type-label-lg-line-height);
+    letter-spacing: var(--cf-type-label-lg-letter-spacing);
     text-decoration-line: none;
-    transition: background-color var(--bx-motion-duration-fast) var(--bx-motion-easing-standard);
+    transition: background-color var(--cf-motion-duration-fast) var(--cf-motion-easing-standard);
   }
 
-  .bx-back-link__icon {
+  .cf-back-link__icon {
     inline-size: 1.25em;
     block-size: 1.25em;
     flex: none;
-    transition: transform var(--bx-motion-duration-fast) var(--bx-motion-easing-standard);
+    transition: transform var(--cf-motion-duration-fast) var(--cf-motion-easing-standard);
   }
 
-  .bx-back-link__text {
+  .cf-back-link__text {
     text-decoration-line: underline;
     text-decoration-thickness: 0.0625em;
   }
 
-  .bx-back-link:hover {
-    color: var(--bx-color-text-link-hover);
+  .cf-back-link:hover {
+    color: var(--cf-color-text-link-hover);
   }
 
-  .bx-back-link:hover .bx-back-link__text {
+  .cf-back-link:hover .cf-back-link__text {
     text-decoration-thickness: 0.125em;
   }
 
-  .bx-back-link:hover .bx-back-link__icon {
-    transform: translateX(calc(var(--bx-space-050) * -1));
+  .cf-back-link:hover .cf-back-link__icon {
+    transform: translateX(calc(var(--cf-space-050) * -1));
   }
 
-  .bx-back-link:dir(rtl):hover .bx-back-link__icon {
-    transform: translateX(var(--bx-space-050)) scaleX(-1);
+  .cf-back-link:dir(rtl):hover .cf-back-link__icon {
+    transform: translateX(var(--cf-space-050)) scaleX(-1);
   }
 
-  .bx-back-link:dir(rtl) .bx-back-link__icon {
+  .cf-back-link:dir(rtl) .cf-back-link__icon {
     transform: scaleX(-1);
   }
 
-  .bx-back-link:active {
-    background: color-mix(in srgb, currentColor calc(var(--bx-opacity-state-pressed) * 100%), transparent);
+  .cf-back-link:active {
+    background: color-mix(in srgb, currentColor calc(var(--cf-opacity-state-pressed) * 100%), transparent);
   }
 
-  .bx-back-link:focus-visible {
-    outline: var(--bx-focus-ring-width) solid var(--bx-focus-ring-color);
-    outline-offset: var(--bx-focus-ring-offset);
+  .cf-back-link:focus-visible {
+    outline: var(--cf-focus-ring-width) solid var(--cf-focus-ring-color);
+    outline-offset: var(--cf-focus-ring-offset);
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .bx-back-link:hover .bx-back-link__icon {
+    .cf-back-link:hover .cf-back-link__icon {
       transform: none;
     }
   }

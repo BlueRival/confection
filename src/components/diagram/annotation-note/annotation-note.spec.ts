@@ -7,8 +7,8 @@ import { samples } from './annotation-note.samples.ts';
 const sheet = fs.readFileSync(path.join(import.meta.dirname, 'annotation-note.css'), 'utf8');
 
 describe('annotation-note', () => {
-  it('styles the class bx-annotation-note', () => {
-    expect(sheet).toMatch(/\.bx-annotation-note(?![a-z0-9-])/);
+  it('styles the class cf-annotation-note', () => {
+    expect(sheet).toMatch(/\.cf-annotation-note(?![a-z0-9-])/);
   });
 });
 

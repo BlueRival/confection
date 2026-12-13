@@ -1,20 +1,20 @@
 /* Implements components/slide-number/spec.md, spec version 0.1.0. */
 /** A slide number shows the position of a slide in the deck, at the end of the footer line. */
-@layer bx.elements {
-  .bx-slide-number {
+@layer cf.elements {
+  .cf-slide-number {
     margin: 0;
-    color: var(--bx-color-text-secondary);
-    font-family: var(--bx-type-label-md-font-family);
-    font-weight: var(--bx-type-label-md-font-weight);
-    font-size: var(--bx-type-label-md-font-size);
-    line-height: var(--bx-type-label-md-line-height);
-    letter-spacing: var(--bx-type-label-md-letter-spacing);
+    color: var(--cf-color-text-secondary);
+    font-family: var(--cf-type-label-md-font-family);
+    font-weight: var(--cf-type-label-md-font-weight);
+    font-size: var(--cf-type-label-md-font-size);
+    line-height: var(--cf-type-label-md-line-height);
+    letter-spacing: var(--cf-type-label-md-letter-spacing);
     font-variant-numeric: tabular-nums;
     text-align: end;
     white-space: nowrap;
   }
 
-  .bx-slide-number--on-brand {
-    color: var(--bx-color-text-on-brand);
+  .cf-slide-number--on-brand {
+    color: var(--cf-color-text-on-brand);
   }
 }

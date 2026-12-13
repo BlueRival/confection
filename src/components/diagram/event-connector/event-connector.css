@@ -1,26 +1,26 @@
 /* Implements components/event-connector/spec.md, spec version 0.1.0. */
 /** An event connector is a dashed arrow that shows one node starting, calling, or controlling another. */
-@layer bx.elements {
-  .bx-event-connector {
+@layer cf.elements {
+  .cf-event-connector {
     fill: none;
   }
 
-  .bx-event-connector__line {
+  .cf-event-connector__line {
     fill: none;
-    stroke: var(--bx-color-text-secondary);
-    stroke-width: var(--bx-border-width-thick);
+    stroke: var(--cf-color-text-secondary);
+    stroke-width: var(--cf-border-width-thick);
     stroke-linejoin: round;
     stroke-linecap: butt;
     stroke-dasharray: 7 5;
   }
 
-  .bx-event-connector__arrowhead {
-    fill: var(--bx-color-text-secondary);
+  .cf-event-connector__arrowhead {
+    fill: var(--cf-color-text-secondary);
     stroke: none;
   }
 
   /* A drawing keeps a readable size. A narrow figure scrolls it sideways, and a wide figure stops it from growing. */
-  .bx-event-connector__canvas {
+  .cf-event-connector__canvas {
     display: block;
     inline-size: 100%;
     min-inline-size: 40em;

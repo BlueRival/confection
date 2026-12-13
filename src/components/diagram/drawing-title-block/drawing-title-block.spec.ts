@@ -7,11 +7,11 @@ import { samples } from './drawing-title-block.samples.ts';
 const sheet = fs.readFileSync(path.join(import.meta.dirname, 'drawing-title-block.css'), 'utf8');
 
 describe('drawing-title-block', () => {
-  it('styles the class bx-drawing-title-block', () => {
-    expect(sheet).toMatch(/\.bx-drawing-title-block(?![a-z0-9-])/);
+  it('styles the class cf-drawing-title-block', () => {
+    expect(sheet).toMatch(/\.cf-drawing-title-block(?![a-z0-9-])/);
   });
 });
 
 checkContract(import.meta.dirname, samples, {
-  classes: ['bx-drawing-title-block__logo'],
+  classes: ['cf-drawing-title-block__logo'],
 });

@@ -7,11 +7,11 @@ import { samples } from './document-control-block.samples.ts';
 const sheet = fs.readFileSync(path.join(import.meta.dirname, 'document-control-block.css'), 'utf8');
 
 describe('document-control-block', () => {
-  it('styles the class bx-document-control-block', () => {
-    expect(sheet).toMatch(/\.bx-document-control-block(?![a-z0-9-])/);
+  it('styles the class cf-document-control-block', () => {
+    expect(sheet).toMatch(/\.cf-document-control-block(?![a-z0-9-])/);
   });
 });
 
 checkContract(import.meta.dirname, samples, {
-  classes: ['bx-document-control-block__value--in-review'],
+  classes: ['cf-document-control-block__value--in-review'],
 });

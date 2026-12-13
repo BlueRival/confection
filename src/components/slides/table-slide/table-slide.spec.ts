@@ -7,8 +7,8 @@ import { samples } from './table-slide.samples.ts';
 const sheet = fs.readFileSync(path.join(import.meta.dirname, 'table-slide.css'), 'utf8');
 
 describe('table-slide', () => {
-  it('styles the class bx-table-slide', () => {
-    expect(sheet).toMatch(/\.bx-table-slide(?![a-z0-9-])/);
+  it('styles the class cf-table-slide', () => {
+    expect(sheet).toMatch(/\.cf-table-slide(?![a-z0-9-])/);
   });
 });
 

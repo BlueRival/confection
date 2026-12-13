@@ -6,7 +6,7 @@ const RENAMES = { blue: 'teal', red: 'blue' };
 describe('renameFamilies', () => {
   it.each([
     ['a color token with dots', 'color.blue.60', 'color.teal.60'],
-    ['a color token with dashes', '--bx-color-blue-60', '--bx-color-teal-60'],
+    ['a color token with dashes', '--cf-color-blue-60', '--cf-color-teal-60'],
     ['a family and a grade as a word', 'blue-5', 'teal-5'],
     ['the brand anchor of a family', 'color-brand-blue', 'color-brand-teal'],
     ['a scale of one family', 'sequential-blue-3', 'sequential-teal-3'],

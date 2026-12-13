@@ -1,30 +1,30 @@
 /* Two pickers side by side that make one answer. The fields line up at the bottom, so a longer hint or an error over
    one of them does not push it out of line with the other. */
-@layer bx.elements {
-  .bx-field-pair {
+@layer cf.elements {
+  .cf-field-pair {
     min-inline-size: 0;
   }
 
   /* Everything after the legend, which a fieldset does not lay out as a flex item. */
-  .bx-field-pair__body {
+  .cf-field-pair__body {
     display: flex;
     flex-direction: column;
-    gap: var(--bx-space-100);
+    gap: var(--cf-space-100);
     min-inline-size: 0;
   }
 
-  .bx-field-pair > legend {
-    margin-block-end: var(--bx-space-100);
+  .cf-field-pair > legend {
+    margin-block-end: var(--cf-space-100);
   }
 
-  .bx-field-pair__fields {
+  .cf-field-pair__fields {
     display: flex;
     flex-wrap: wrap;
     align-items: flex-end;
-    gap: var(--bx-space-200) var(--bx-space-300);
+    gap: var(--cf-space-200) var(--cf-space-300);
   }
 
-  .bx-field-pair__field {
+  .cf-field-pair__field {
     flex: 0 1 auto;
     inline-size: 22rem;
     max-inline-size: 100%;

@@ -15,7 +15,7 @@ const DEFAULTS = { tasks: [] as HomeTask[], news: [] as HomeNewsItem[] };
 /**
  * A home page is the front door of a service: it names the service, offers the main task, and links to the tasks, the
  * news, and the help that people come for. The eyebrow, the service name, and the lead are attributes. The content
- * between the tags is the main task: a `bx-button` and an optional `bx-link`. The alerts, the service status, the
+ * between the tags is the main task: a `cf-button` and an optional `cf-link`. The alerts, the service status, the
  * figures, and the help are named slots. The tasks and the news are array properties. A region with no content is not
  * drawn. The service name is the `h1` of the page, the sections are `h2`, and the tasks and the news are `h3`, counted
  * from `heading-level`.
@@ -23,10 +23,10 @@ const DEFAULTS = { tasks: [] as HomeTask[], news: [] as HomeNewsItem[] };
  * `tasks` is `[{ heading, text, href, icon }]`, and each is one card that is one link. `news` is
  * `[{ heading, text, date, href }]`.
  *
- * @slot - The main task: a `bx-button`, and a `bx-link` for the second way in. They sit in the hero.
- * @slot alerts - Up to 2 `bx-alert-banner` tags above the hero.
+ * @slot - The main task: a `cf-button`, and a `cf-link` for the second way in. They sit in the hero.
+ * @slot alerts - Up to 2 `cf-alert-banner` tags above the hero.
  * @slot hero-aside - The status of the service beside the heading of the status panel, normally a status pill.
- * @slot figures - The figures of the status panel, as `bx-stat-block` tags. Each is a list item.
+ * @slot figures - The figures of the status panel, as `cf-stat-block` tags. Each is a list item.
  * @slot help - The help: the contact facts, the actions, and a note. The page draws the panel around them.
  * @part base - The page.
  * @part alerts - The region of the alerts.
@@ -55,7 +55,7 @@ const DEFAULTS = { tasks: [] as HomeTask[], news: [] as HomeNewsItem[] };
  * @part icon - Each icon it shows.
  */
 @Component({
-  tag: 'bx-home-page',
+  tag: 'cf-home-page',
   styleUrls: [
     '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'home-page.css',
     '../../brand-identity/brand-band/brand-band.css', '../../cards/card/card.css',
@@ -65,7 +65,7 @@ const DEFAULTS = { tasks: [] as HomeTask[], news: [] as HomeNewsItem[] };
   ],
   shadow: true,
 })
-export class BxHomePage {
+export class CfHomePage {
   @Element() host!: HTMLElement;
 
   /** A short line above the heading that names the category. */
@@ -108,7 +108,7 @@ export class BxHomePage {
   }
 
   componentWillRender(): void {
-    applyDefaults<BxHomePage>(this, DEFAULTS);
+    applyDefaults<CfHomePage>(this, DEFAULTS);
   }
 
   // A figure between the tags is a list item for assistive technology.
@@ -120,12 +120,12 @@ export class BxHomePage {
   private renderAside(): VNode {
     const Section = headingTag(this.headingLevel + 1);
     return (
-      <aside part="status" class="bx-home-page__hero-aside" aria-labelledby={this.asideHeading ? 'home-status' : undefined}>
-        <div class="bx-cluster bx-cluster--between">
-          {this.asideHeading ? <Section part="status-title" class="bx-card__title" id="home-status">{this.asideHeading}</Section> : null}
+      <aside part="status" class="cf-home-page__hero-aside" aria-labelledby={this.asideHeading ? 'home-status' : undefined}>
+        <div class="cf-cluster cf-cluster--between">
+          {this.asideHeading ? <Section part="status-title" class="cf-card__title" id="home-status">{this.asideHeading}</Section> : null}
           <slot name="hero-aside"></slot>
         </div>
-        {this.slots.has('figures') ? <div part="figures" class="bx-home-page__figures" role="list"><slot name="figures" onSlotchange={this.markFigures}></slot></div> : null}
+        {this.slots.has('figures') ? <div part="figures" class="cf-home-page__figures" role="list"><slot name="figures" onSlotchange={this.markFigures}></slot></div> : null}
         {this.asideLinkLabel ? <a part="status-link" href={this.asideLinkHref}>{this.asideLinkLabel}</a> : null}
       </aside>
     );
@@ -135,14 +135,14 @@ export class BxHomePage {
     const Section = headingTag(this.headingLevel + 1);
     const Task = headingTag(this.headingLevel + 2);
     return (
-      <section part="top-tasks" class="bx-home-page__section" aria-labelledby="home-tasks">
-        <Section part="top-tasks-title" class="bx-section-heading" id="home-tasks">{this.tasksHeading}</Section>
-        <div class="bx-grid bx-grid--cols-3">
+      <section part="top-tasks" class="cf-home-page__section" aria-labelledby="home-tasks">
+        <Section part="top-tasks-title" class="cf-section-heading" id="home-tasks">{this.tasksHeading}</Section>
+        <div class="cf-grid cf-grid--cols-3">
           {this.tasks.map((task) => (
-            <article part="task" class="bx-card bx-home-page__task"><div class="bx-home-page__task-content">
-              <span class="bx-home-page__task-art" aria-hidden="true"><Icon name={task.icon} class="bx-home-page__task-icon" /></span>
-              <Task class="bx-card__title"><a part="task-link" class="bx-home-page__task-link" href={task.href}>{task.heading}</a></Task>
-              <p class="bx-body-text">{task.text}</p>
+            <article part="task" class="cf-card cf-home-page__task"><div class="cf-home-page__task-content">
+              <span class="cf-home-page__task-art" aria-hidden="true"><Icon name={task.icon} class="cf-home-page__task-icon" /></span>
+              <Task class="cf-card__title"><a part="task-link" class="cf-home-page__task-link" href={task.href}>{task.heading}</a></Task>
+              <p class="cf-body-text">{task.text}</p>
             </div></article>
           ))}
         </div>
@@ -154,17 +154,17 @@ export class BxHomePage {
     const Section = headingTag(this.headingLevel + 1);
     const Item = headingTag(this.headingLevel + 2);
     return (
-      <section part="updates" class="bx-home-page__section" aria-labelledby="home-news">
-        <div class="bx-home-page__section-header">
-          <Section part="updates-title" class="bx-section-heading" id="home-news">{this.newsHeading}</Section>
+      <section part="updates" class="cf-home-page__section" aria-labelledby="home-news">
+        <div class="cf-home-page__section-header">
+          <Section part="updates-title" class="cf-section-heading" id="home-news">{this.newsHeading}</Section>
           {this.newsLinkLabel ? <a part="updates-link" href={this.newsLinkHref}>{this.newsLinkLabel}</a> : null}
         </div>
-        <ul class="bx-home-page__news" role="list">
+        <ul class="cf-home-page__news" role="list">
           {this.news.map((item) => (
-            <li part="update" class="bx-home-page__news-item">
-              {item.date ? <p class="bx-caption-text"><time>{item.date}</time></p> : null}
-              <Item class="bx-home-page__news-title"><a href={item.href}>{marked(item.heading)}</a></Item>
-              {item.text ? <p class="bx-body-text">{marked(item.text)}</p> : null}
+            <li part="update" class="cf-home-page__news-item">
+              {item.date ? <p class="cf-caption-text"><time>{item.date}</time></p> : null}
+              <Item class="cf-home-page__news-title"><a href={item.href}>{marked(item.heading)}</a></Item>
+              {item.text ? <p class="cf-body-text">{marked(item.text)}</p> : null}
             </li>
           ))}
         </ul>
@@ -175,9 +175,9 @@ export class BxHomePage {
   private renderHelp(): VNode {
     const Section = headingTag(this.headingLevel + 1);
     return (
-      <section part="help" class="bx-home-page__section" aria-labelledby="home-help">
-        <Section part="help-title" class="bx-section-heading" id="home-help">{this.helpHeading}</Section>
-        <div part="help-panel" class="bx-card bx-card--subtle"><div class="bx-card__content bx-home-page__help"><slot name="help"></slot></div></div>
+      <section part="help" class="cf-home-page__section" aria-labelledby="home-help">
+        <Section part="help-title" class="cf-section-heading" id="home-help">{this.helpHeading}</Section>
+        <div part="help-panel" class="cf-card cf-card--subtle"><div class="cf-card__content cf-home-page__help"><slot name="help"></slot></div></div>
       </section>
     );
   }
@@ -185,14 +185,14 @@ export class BxHomePage {
   private renderHero(hasAside: boolean): VNode {
     const Title = headingTag(this.headingLevel, 1);
     return (
-      <section part="hero" class="bx-home-page__hero" aria-labelledby="home-title">
-        {values.band.count > 0 ? <div part="band" class="bx-brand-band bx-brand-band--thick" aria-hidden="true"></div> : null}
-        <div class={hasAside ? 'bx-home-page__hero-body' : 'bx-home-page__hero-body bx-home-page__hero-body--solo'}>
-          <div part="hero-text" class="bx-home-page__hero-text">
-            {this.eyebrow ? <p part="eyebrow" class="bx-eyebrow-label">{this.eyebrow}</p> : null}
-            <Title part="hero-title" class="bx-heading bx-heading--display-md" id="home-title">{this.heading}</Title>
-            {this.lead ? <p part="hero-lead" class="bx-home-page__lead">{this.lead}</p> : null}
-            {this.slots.has() ? <div part="main-task" class="bx-home-page__hero-actions"><slot></slot></div> : null}
+      <section part="hero" class="cf-home-page__hero" aria-labelledby="home-title">
+        {values.band.count > 0 ? <div part="band" class="cf-brand-band cf-brand-band--thick" aria-hidden="true"></div> : null}
+        <div class={hasAside ? 'cf-home-page__hero-body' : 'cf-home-page__hero-body cf-home-page__hero-body--solo'}>
+          <div part="hero-text" class="cf-home-page__hero-text">
+            {this.eyebrow ? <p part="eyebrow" class="cf-eyebrow-label">{this.eyebrow}</p> : null}
+            <Title part="hero-title" class="cf-heading cf-heading--display-md" id="home-title">{this.heading}</Title>
+            {this.lead ? <p part="hero-lead" class="cf-home-page__lead">{this.lead}</p> : null}
+            {this.slots.has() ? <div part="main-task" class="cf-home-page__hero-actions"><slot></slot></div> : null}
           </div>
           {hasAside ? this.renderAside() : null}
         </div>
@@ -205,12 +205,12 @@ export class BxHomePage {
     const hasNews = this.news.length > 0;
     const hasHelp = this.slots.has('help');
     return (
-      <div part="base" class="bx-home-page">
-        {this.slots.has('alerts') ? <div part="alerts" class="bx-home-page__alerts"><slot name="alerts"></slot></div> : null}
+      <div part="base" class="cf-home-page">
+        {this.slots.has('alerts') ? <div part="alerts" class="cf-home-page__alerts"><slot name="alerts"></slot></div> : null}
         {this.renderHero(hasAside)}
         {this.tasks.length ? this.renderTasks() : null}
         {hasNews || hasHelp ? (
-          <div class="bx-home-page__split">
+          <div class="cf-home-page__split">
             {hasNews ? this.renderNews() : null}
             {hasHelp ? this.renderHelp() : null}
           </div>

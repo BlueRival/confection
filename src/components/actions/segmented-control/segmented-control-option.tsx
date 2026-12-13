@@ -2,17 +2,17 @@
 import { Component, Prop, h } from '@stencil/core';
 
 /**
- * One option of a `bx-segmented-control`. The text inside it is the label. It draws nothing itself: the segmented
+ * One option of a `cf-segmented-control`. The text inside it is the label. It draws nothing itself: the segmented
  * control reads its `value`, `icon`, `disabled`, and text.
  *
  * @slot - The label text.
  */
 @Component({
-  tag: 'bx-segmented-control-option',
+  tag: 'cf-segmented-control-option',
   styleUrls: ['segmented-control-option.host.css'],
   shadow: true,
 })
-export class BxSegmentedControlOption {
+export class CfSegmentedControlOption {
   /** The value of the option, which becomes the value of the control when chosen. */
   @Prop({ reflect: true }) value?: string;
   /** The icon to show. */

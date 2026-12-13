@@ -9,7 +9,7 @@ const items: SampleValue[] = [
 ];
 
 export const samples: readonly Sample[] = [
-  { name: 'Side navigation with a group', tag: 'bx-side-navigation', settings: { items, label: 'Workspace' }, html: '' },
-  { name: 'Collapsed to icons', tag: 'bx-side-navigation', settings: { items, collapsed: true, label: 'Workspace' }, html: '' },
-  { name: 'Open with a current item inside the group', tag: 'bx-side-navigation', settings: { open: true, toggleLabel: 'In this guide', items: [{ label: 'Introduction', href: '#introduction' }, { label: 'Setup', children: [{ label: 'Install', href: '#install', current: true }, { label: 'Configure', href: '#configure' }] }, { label: 'FAQ', href: '#faq' }] }, html: '' },
+  { name: 'Side navigation with a group', tag: 'cf-side-navigation', settings: { items, label: 'Workspace' }, html: '' },
+  { name: 'Collapsed to icons', tag: 'cf-side-navigation', settings: { items, collapsed: true, label: 'Workspace' }, html: '' },
+  { name: 'Open with a current item inside the group', tag: 'cf-side-navigation', settings: { open: true, toggleLabel: 'In this guide', items: [{ label: 'Introduction', href: '#introduction' }, { label: 'Setup', children: [{ label: 'Install', href: '#install', current: true }, { label: 'Configure', href: '#configure' }] }, { label: 'FAQ', href: '#faq' }] }, html: '' },
 ];

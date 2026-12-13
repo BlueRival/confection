@@ -13,13 +13,13 @@ interface Section {
 /**
  * An access explainer page tells a reader who can use a system, what each level allows, and how to ask for access. The
  * eyebrow, the title, the summary, and the date the rules were last reviewed are attributes. The sections are
- * `bx-access-explainer-section` tags between the tags: the page draws each one with its heading, and builds the "On this
+ * `cf-access-explainer-section` tags between the tags: the page draws each one with its heading, and builds the "On this
  * page" list from their headings when `show-contents` is set. The breadcrumb and the Request access button have their
  * own slots. The title is the `h1` of the page unless `heading-level` says otherwise, and the section headings are one
- * level below it. The page does not draw the frame of the portal. Put it in a `bx-app-shell`.
+ * level below it. The page does not draw the frame of the portal. Put it in a `cf-app-shell`.
  *
- * @slot - The sections, as `bx-access-explainer-section` tags.
- * @slot breadcrumb - The trail to the page, a `bx-breadcrumb`.
+ * @slot - The sections, as `cf-access-explainer-section` tags.
+ * @slot breadcrumb - The trail to the page, a `cf-breadcrumb`.
  * @slot actions - The Request access button.
  * @part base - The page. It is a container, so its columns follow the width of the main region.
  * @part breadcrumb - The region of the breadcrumb.
@@ -36,7 +36,7 @@ interface Section {
  * @part section-title - The heading of a section.
  */
 @Component({
-  tag: 'bx-access-explainer-page',
+  tag: 'cf-access-explainer-page',
   styleUrls: [
     '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css',
     '../../text-styles/eyebrow-label/eyebrow-label.css', '../../text-styles/page-title/page-title.css',
@@ -45,7 +45,7 @@ interface Section {
   ],
   shadow: true,
 })
-export class BxAccessExplainerPage {
+export class CfAccessExplainerPage {
   @Element() host!: HTMLElement;
 
   /** A short line above the heading that names the category. */
@@ -62,7 +62,7 @@ export class BxAccessExplainerPage {
   @Prop({ reflect: true }) showContents = false;
 
   private readonly slots = new SlotWatcher(() => this.host);
-  private readonly sectionItems = new ChildItems(() => this.host, 'bx-access-explainer-section', 'section');
+  private readonly sectionItems = new ChildItems(() => this.host, 'cf-access-explainer-section', 'section');
 
   connectedCallback(): void {
     this.slots.connect();
@@ -78,14 +78,14 @@ export class BxAccessExplainerPage {
     const Title = headingTag(Number(this.headingLevel) || 1, 1);
     const date = isoDate(this.reviewed);
     return (
-      <header part="header" class="bx-access-explainer-page__header">
-        {this.eyebrow ? <p part="eyebrow" class="bx-eyebrow-label">{this.eyebrow}</p> : null}
-        <Title part="title" class="bx-page-title">{this.heading}</Title>
-        {this.summary ? <p part="summary" class="bx-access-explainer-page__summary">{this.summary}</p> : null}
+      <header part="header" class="cf-access-explainer-page__header">
+        {this.eyebrow ? <p part="eyebrow" class="cf-eyebrow-label">{this.eyebrow}</p> : null}
+        <Title part="title" class="cf-page-title">{this.heading}</Title>
+        {this.summary ? <p part="summary" class="cf-access-explainer-page__summary">{this.summary}</p> : null}
         {this.slots.has('actions') || this.reviewed ? (
-          <div part="actions" class="bx-access-explainer-page__actions">
+          <div part="actions" class="cf-access-explainer-page__actions">
             <slot name="actions"></slot>
-            {this.reviewed ? <p part="reviewed" class="bx-caption-text">Rules last reviewed <time dateTime={date || undefined}>{this.reviewed}</time></p> : null}
+            {this.reviewed ? <p part="reviewed" class="cf-caption-text">Rules last reviewed <time dateTime={date || undefined}>{this.reviewed}</time></p> : null}
           </div>
         ) : null}
       </header>
@@ -96,10 +96,10 @@ export class BxAccessExplainerPage {
     const level = Number(this.headingLevel) || 1;
     const SectionTitle = headingTag(Math.min(6, level + 1), 2);
     return (
-      <div part="sections" class="bx-access-explainer-page__sections">
+      <div part="sections" class="cf-access-explainer-page__sections">
         {sections.map(({ id, heading }, i) => (
-          <section part="section" class="bx-access-explainer-page__section" id={id} aria-labelledby={`${id}-title`}>
-            <SectionTitle part="section-title" class="bx-section-heading" id={`${id}-title`}>{heading}</SectionTitle>
+          <section part="section" class="cf-access-explainer-page__section" id={id} aria-labelledby={`${id}-title`}>
+            <SectionTitle part="section-title" class="cf-section-heading" id={`${id}-title`}>{heading}</SectionTitle>
             <slot name={this.sectionItems.slotName(i)}></slot>
           </section>
         ))}
@@ -114,13 +114,13 @@ export class BxAccessExplainerPage {
     });
     const hasContents = this.showContents && sections.length > 0;
     return (
-      <div part="base" class="bx-access-explainer-page">
+      <div part="base" class="cf-access-explainer-page">
         {this.slots.has('breadcrumb') ? <div part="breadcrumb"><slot name="breadcrumb"></slot></div> : null}
         {this.renderHeader()}
-        <div part="body" class={{ 'bx-access-explainer-page__body': true, 'bx-access-explainer-page__body--single': !hasContents }}>
+        <div part="body" class={{ 'cf-access-explainer-page__body': true, 'cf-access-explainer-page__body--single': !hasContents }}>
           {hasContents ? (
-            <div part="contents" class="bx-access-explainer-page__contents">
-              <bx-in-page-navigation items={sections.map(({ id, heading }) => ({ id, label: heading }))}></bx-in-page-navigation>
+            <div part="contents" class="cf-access-explainer-page__contents">
+              <cf-in-page-navigation items={sections.map(({ id, heading }) => ({ id, label: heading }))}></cf-in-page-navigation>
             </div>
           ) : null}
           {this.renderSections(sections)}

@@ -1,38 +1,38 @@
 /* Implements components/column-chart/spec.md, spec version 0.1.0. */
-@layer bx.elements {
-  .bx-column-chart__bar {
-    fill: var(--bx-color-dataviz-categorical-1);
-    transition: opacity var(--bx-motion-duration-fast) var(--bx-motion-easing-standard);
+@layer cf.elements {
+  .cf-column-chart__bar {
+    fill: var(--cf-color-dataviz-categorical-1);
+    transition: opacity var(--cf-motion-duration-fast) var(--cf-motion-easing-standard);
   }
 
-  .bx-column-chart__bar--s2 { fill: var(--bx-color-dataviz-categorical-2); }
-  .bx-column-chart__bar--s3 { fill: var(--bx-color-dataviz-categorical-3); }
-  .bx-column-chart__bar--s4 { fill: var(--bx-color-dataviz-categorical-4); }
-  .bx-column-chart__bar--s5 { fill: var(--bx-color-dataviz-categorical-5); }
-  .bx-column-chart__bar--s6 { fill: var(--bx-color-dataviz-categorical-6); }
-  .bx-column-chart__bar--s7 { fill: var(--bx-color-dataviz-categorical-7); }
-  .bx-column-chart__bar--s8 { fill: var(--bx-color-dataviz-categorical-8); }
+  .cf-column-chart__bar--s2 { fill: var(--cf-color-dataviz-categorical-2); }
+  .cf-column-chart__bar--s3 { fill: var(--cf-color-dataviz-categorical-3); }
+  .cf-column-chart__bar--s4 { fill: var(--cf-color-dataviz-categorical-4); }
+  .cf-column-chart__bar--s5 { fill: var(--cf-color-dataviz-categorical-5); }
+  .cf-column-chart__bar--s6 { fill: var(--cf-color-dataviz-categorical-6); }
+  .cf-column-chart__bar--s7 { fill: var(--cf-color-dataviz-categorical-7); }
+  .cf-column-chart__bar--s8 { fill: var(--cf-color-dataviz-categorical-8); }
 
   /* A value label that sits across a gridline keeps a halo in the surface color so the line does not strike it. */
-  .bx-column-chart__value {
-    stroke: var(--bx-color-background-surface);
-    stroke-width: var(--bx-border-width-heavy);
+  .cf-column-chart__value {
+    stroke: var(--cf-color-background-surface);
+    stroke-width: var(--cf-border-width-heavy);
     stroke-linejoin: round;
     paint-order: stroke;
   }
 
-  .bx-column-chart__bar--active {
+  .cf-column-chart__bar--active {
     opacity: 0.8;
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .bx-column-chart__bar {
+    .cf-column-chart__bar {
       transition: none;
     }
   }
 
   @media (forced-colors: active) {
-    .bx-column-chart__bar {
+    .cf-column-chart__bar {
       fill: CanvasText;
     }
   }

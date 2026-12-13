@@ -15,11 +15,11 @@ const LEVELS: Readonly<Record<string, string>> = { confidential: 'Confidential',
  * @part note - The handling instruction, when `note` is set.
  */
 @Component({
-  tag: 'bx-confidential-label',
+  tag: 'cf-confidential-label',
   styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'confidential-label.css', 'confidential-label.host.css'],
   shadow: true,
 })
-export class BxConfidentialLabel {
+export class CfConfidentialLabel {
   @Element() host!: HTMLElement;
 
   /** The handling level: confidential or restricted. */
@@ -32,15 +32,15 @@ export class BxConfidentialLabel {
   render() {
     const level = LEVELS[this.level] ? this.level : 'confidential';
     const classes = {
-      'bx-confidential-label': true,
-      [`bx-confidential-label--${level}`]: level !== 'confidential',
-      'bx-confidential-label--block': this.block,
+      'cf-confidential-label': true,
+      [`cf-confidential-label--${level}`]: level !== 'confidential',
+      'cf-confidential-label--block': this.block,
     };
     return (
       <p part="base" class={classes}>
-        <Icon name="lock" class="bx-confidential-label__icon" />
-        <span part="level" class="bx-confidential-label__level">{LEVELS[level]}</span>
-        {this.note ? <span part="note" class="bx-confidential-label__note">{this.note}</span> : null}
+        <Icon name="lock" class="cf-confidential-label__icon" />
+        <span part="level" class="cf-confidential-label__level">{LEVELS[level]}</span>
+        {this.note ? <span part="note" class="cf-confidential-label__note">{this.note}</span> : null}
       </p>
     );
   }

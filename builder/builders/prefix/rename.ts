@@ -1,5 +1,5 @@
-// The prefix of a config in the source of the library. The source is written with one prefix, in three spellings: `bx-` in tag, class, event and
-// custom property names, `bx.` in the names of the cascade layers, and `onBx-` where a component listens to an event of another. A config with
+// The prefix of a config in the source of the library. The source is written with one prefix, in three spellings: `cf-` in tag, class, event and
+// custom property names, `cf.` in the names of the cascade layers, and `onCf-` where a component listens to an event of another. A config with
 // another prefix gets a copy of the source with every one of them renamed. Decided here, without a file.
 
 const capitalized = (word: string): string => word.charAt(0).toUpperCase() + word.slice(1);

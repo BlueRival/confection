@@ -3,7 +3,7 @@
 import { Component, Element, Fragment, Prop, h, Event } from '@stencil/core';
 import type { EventEmitter } from '@stencil/core';
 import type { VNode } from '@stencil/core';
-import { BxChart } from '../../../shared/chart';
+import { CfChart } from '../../../shared/chart';
 import { formatValue, niceTicks, tickFormat } from '../../../shared/chart.helpers';
 import type { ChartReading } from '../../../shared/chart.helpers';
 import { BY_NAME, COLS, MAX_BINS, MAX_CELL, READING, ROWS, STEPS } from './choropleth-map.helpers';
@@ -14,7 +14,7 @@ import type { StatePoint, StateTile, ValueClasses } from './choropleth-map.types
  * position, and colored by value on a sequential scale. `data` is [{ state, value }] with the state's full name. A
  * state with no entry or a `null` value shows as "No data". It is not a boundary map.
  *
- * @fires bx-point-focus - When a state becomes the active reading, by pointer or keyboard. detail: { index, state, value }.
+ * @fires cf-point-focus - When a state becomes the active reading, by pointer or keyboard. detail: { index, state, value }.
  * @part figure - The figure that holds the legend, the map, the summary, and the data table.
  * @part legend - The color classes and their ranges.
  * @part plot - The focusable map area.
@@ -22,7 +22,7 @@ import type { StatePoint, StateTile, ValueClasses } from './choropleth-map.types
  * @part table - The data table disclosure.
  */
 @Component({
-  tag: 'bx-choropleth-map',
+  tag: 'cf-choropleth-map',
   styleUrls: [
     '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../../data-display/table/table.css', '../../data-display/legend/legend.css',
     '../chart-axis/chart-axis.css', '../chart-tooltip/chart-tooltip.css', '../chart-data-table/chart-data-table.css',
@@ -31,14 +31,14 @@ import type { StatePoint, StateTile, ValueClasses } from './choropleth-map.types
   ],
   shadow: true,
 })
-export class BxChoroplethMap extends BxChart {
+export class CfChoroplethMap extends CfChart {
   @Element() host!: HTMLElement;
 
   /** The name of the value column in the table of the data. */
   @Prop() valueLabel = 'Value';
 
   /** When a state becomes the active reading, by pointer or keyboard. detail: { index, state, value }. */
-  @Event({ eventName: 'bx-point-focus', bubbles: true, composed: true, cancelable: false }) bxPointFocus!: EventEmitter<{ index: number; state: string; value: number | null | undefined }>;
+  @Event({ eventName: 'cf-point-focus', bubbles: true, composed: true, cancelable: false }) cfPointFocus!: EventEmitter<{ index: number; state: string; value: number | null | undefined }>;
 
   protected override kind = 'Tile map of US states';
 
@@ -121,7 +121,7 @@ export class BxChoroplethMap extends BxChart {
     if (this.activeChanged() && this.active >= 0) {
       const p = this.points[this.active];
       if (!p) return;
-      this.bxPointFocus.emit({ index: this.active, state: p.state.name, value: p.value });
+      this.cfPointFocus.emit({ index: this.active, state: p.state.name, value: p.value });
     }
   }
 
@@ -132,12 +132,12 @@ export class BxChoroplethMap extends BxChart {
     const edgeText = tickFormat(edges, this.fmt);
     const range = (k: number): string => `${edgeText(edges[k] ?? Number.NaN)} to ${edgeText(edges[k + 1] ?? Number.NaN)}`;
     return (
-      <ul class="bx-legend" part="legend" role="list" aria-label="Value classes">
-        {steps.map((step, k) => <li class="bx-legend__item">
-          <span class={`bx-legend__swatch bx-choropleth-map__key--b${step}`} aria-hidden="true"></span>
-          <span class="bx-legend__label">{range(k)}</span>
+      <ul class="cf-legend" part="legend" role="list" aria-label="Value classes">
+        {steps.map((step, k) => <li class="cf-legend__item">
+          <span class={`cf-legend__swatch cf-choropleth-map__key--b${step}`} aria-hidden="true"></span>
+          <span class="cf-legend__label">{range(k)}</span>
         </li>)}
-        {missing ? <li class="bx-legend__item"><span class="bx-legend__swatch bx-choropleth-map__key--empty" aria-hidden="true"></span><span class="bx-legend__label">No data</span></li> : null}
+        {missing ? <li class="cf-legend__item"><span class="cf-legend__swatch cf-choropleth-map__key--empty" aria-hidden="true"></span><span class="cf-legend__label">No data</span></li> : null}
       </ul>
     );
   }
@@ -155,21 +155,21 @@ export class BxChoroplethMap extends BxChart {
     return (
       <Fragment>
         {pts.map((p, i) => this.renderTile(p, i, at(p.state), cell >= 46))}
-        {outline ? <rect class="bx-choropleth-map__outline" x={outline.x} y={outline.y} width={outline.s} height={outline.s} rx="2"></rect> : null}
+        {outline ? <rect class="cf-choropleth-map__outline" x={outline.x} y={outline.y} width={outline.s} height={outline.s} rx="2"></rect> : null}
       </Fragment>
     );
   }
 
   private renderTile(p: StatePoint, i: number, { x, y, s }: { x: number; y: number; s: number }, roomForValue: boolean): VNode {
     const step = this.stepOf(p.value);
-    const label = step ? `bx-choropleth-map__label--b${step}` : '';
+    const label = step ? `cf-choropleth-map__label--b${step}` : '';
     const amountText = (v: number): string => formatValue(v, { ...this.fmt, compact: Math.abs(v) >= 10000 });
     return (
       <Fragment>
-        <rect class={`bx-choropleth-map__tile ${step ? `bx-choropleth-map__tile--b${step}` : 'bx-choropleth-map__tile--empty'}`} x={x} y={y} width={s} height={s} rx="2"
+        <rect class={`cf-choropleth-map__tile ${step ? `cf-choropleth-map__tile--b${step}` : 'cf-choropleth-map__tile--empty'}`} x={x} y={y} width={s} height={s} rx="2"
           onPointerEnter={() => { this.active = i; }}></rect>
-        <text class={`bx-choropleth-map__abbr ${label}`} x={x + s / 2} y={y + s / 2 + (roomForValue && p.value !== null ? -2 : 4)} text-anchor="middle" pointer-events="none">{p.state.abbr}</text>
-        {roomForValue && p.value !== null ? <text class={`bx-choropleth-map__amount ${label}`} x={x + s / 2} y={y + s / 2 + 12} text-anchor="middle" pointer-events="none">{amountText(p.value)}</text> : null}
+        <text class={`cf-choropleth-map__abbr ${label}`} x={x + s / 2} y={y + s / 2 + (roomForValue && p.value !== null ? -2 : 4)} text-anchor="middle" pointer-events="none">{p.state.abbr}</text>
+        {roomForValue && p.value !== null ? <text class={`cf-choropleth-map__amount ${label}`} x={x + s / 2} y={y + s / 2 + 12} text-anchor="middle" pointer-events="none">{amountText(p.value)}</text> : null}
       </Fragment>
     );
   }

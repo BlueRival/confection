@@ -1,7 +1,7 @@
 /* Implements components/icon/spec.md, spec version 0.1.0. */
 /** An icon draws a small symbol from the approved icon set at an approved size, in the color of the text next to it or in a status color. */
-@layer bx.elements {
-  .bx-icon {
+@layer cf.elements {
+  .cf-icon {
     display: inline-block;
     flex: none;
     inline-size: 1.25em;
@@ -10,41 +10,41 @@
     color: currentColor;
   }
 
-  .bx-icon--sm {
+  .cf-icon--sm {
     inline-size: 1em;
     block-size: 1em;
     vertical-align: -0.125em;
   }
 
-  .bx-icon--lg {
+  .cf-icon--lg {
     inline-size: 1.5em;
     block-size: 1.5em;
     vertical-align: -0.375em;
   }
 
-  .bx-icon--xl {
+  .cf-icon--xl {
     inline-size: 2em;
     block-size: 2em;
     vertical-align: -0.5em;
   }
 
-  .bx-icon--success {
-    color: var(--bx-color-status-success-icon);
+  .cf-icon--success {
+    color: var(--cf-color-status-success-icon);
   }
 
-  .bx-icon--warning {
-    color: var(--bx-color-status-warning-icon);
+  .cf-icon--warning {
+    color: var(--cf-color-status-warning-icon);
   }
 
-  .bx-icon--error {
-    color: var(--bx-color-status-error-icon);
+  .cf-icon--error {
+    color: var(--cf-color-status-error-icon);
   }
 
-  .bx-icon--info {
-    color: var(--bx-color-status-info-icon);
+  .cf-icon--info {
+    color: var(--cf-color-status-info-icon);
   }
 
-  .bx-icon--brand {
-    color: var(--bx-color-text-brand);
+  .cf-icon--brand {
+    color: var(--cf-color-text-brand);
   }
 }

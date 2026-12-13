@@ -5,8 +5,8 @@ import { checkContract } from '../../../../spec-support/contract.ts';
 import { samples } from './count-pill.samples.ts';
 
 describe('count-pill', () => {
-  it('renders bx-count-pill with its defaults', async () => {
-    const host = await mount('<bx-count-pill></bx-count-pill>');
+  it('renders cf-count-pill with its defaults', async () => {
+    const host = await mount('<cf-count-pill></cf-count-pill>');
     expect(host.classList.contains('hydrated')).toBe(true);
   });
 });

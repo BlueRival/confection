@@ -1,6 +1,6 @@
 import { Component, Element, Event, Fragment, Prop, h } from '@stencil/core';
 import type { EventEmitter, VNode } from '@stencil/core';
-import { BxChart } from '../../../shared/chart';
+import { CfChart } from '../../../shared/chart';
 import { barPath, formatValue } from '../../../shared/chart.helpers';
 import type { ChartPoint, ChartReading } from '../../../shared/chart.helpers';
 import { CIRCLE_HEIGHTS, circleOf, circleRings, circleTexts, spokeUnder } from '../../../shared/chart-parts/chart-parts';
@@ -13,14 +13,14 @@ import type { RadialBarPoint, RadialBarPointFocus } from './radial-bar-chart.typ
  * The first category is at the top, and the others follow clockwise. `data` is [{ label, value }]. A category without a value has no bar and reads
  * "No data".
  *
- * @fires bx-point-focus - When a category becomes the active reading, by pointer or keyboard. detail: { index, label, value }.
+ * @fires cf-point-focus - When a category becomes the active reading, by pointer or keyboard. detail: { index, label, value }.
  * @part figure - The figure that holds the plot, the summary, and the data table.
  * @part plot - The focusable plot area.
  * @part tooltip - The tooltip.
  * @part table - The data table disclosure.
  */
 @Component({
-  tag: 'bx-radial-bar-chart',
+  tag: 'cf-radial-bar-chart',
   styleUrls: [
     '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../../data-display/table/table.css',
     '../chart-axis/chart-axis.css', '../../../shared/chart-circle.css', '../chart-tooltip/chart-tooltip.css', '../chart-data-table/chart-data-table.css',
@@ -29,7 +29,7 @@ import type { RadialBarPoint, RadialBarPointFocus } from './radial-bar-chart.typ
   ],
   shadow: true,
 })
-export class BxRadialBarChart extends BxChart {
+export class CfRadialBarChart extends CfChart {
   @Element() host!: HTMLElement;
 
   /** The categorical color of the bars, from 1 to 8. */
@@ -39,7 +39,7 @@ export class BxRadialBarChart extends BxChart {
   /** The name of the column of values in the table of the data. */
   @Prop() valueLabel = 'Value';
   /** When a category becomes the active reading, by pointer or keyboard. detail: { index, label, value }. */
-  @Event({ eventName: 'bx-point-focus', bubbles: true, composed: true, cancelable: false }) bxPointFocus!: EventEmitter<RadialBarPointFocus>;
+  @Event({ eventName: 'cf-point-focus', bubbles: true, composed: true, cancelable: false }) cfPointFocus!: EventEmitter<RadialBarPointFocus>;
 
   protected override kind = 'Radial bar chart';
 
@@ -59,7 +59,7 @@ export class BxRadialBarChart extends BxChart {
   override componentDidRender(): void {
     super.componentDidRender();
     const point = this.activeChanged() ? this.categories[this.active] : undefined;
-    if (point) this.bxPointFocus.emit({ index: this.active, label: point.label, value: point.value });
+    if (point) this.cfPointFocus.emit({ index: this.active, label: point.label, value: point.value });
   }
 
   protected override renderPlot(w: number, plotH: number): VNode | null {
@@ -77,7 +77,7 @@ export class BxRadialBarChart extends BxChart {
         {circleRings(circle)}
         {points.map(({ value }, i) => this.renderBar(circle, value, i))}
         {circleTexts(circle, this.active)}
-        <rect class="bx-chart-axis__hit" x="0" y="0" width={w} height={plotH} onPointerMove={pick} onPointerDown={pick}></rect>
+        <rect class="cf-chart-axis__hit" x="0" y="0" width={w} height={plotH} onPointerMove={pick} onPointerDown={pick}></rect>
       </Fragment>
     );
   }
@@ -87,7 +87,7 @@ export class BxRadialBarChart extends BxChart {
     const { cx, cy, hole, labels, radius } = circle;
     const mark = barWidth(hole, labels.length);
     return (
-      <path class={`bx-radial-bar-chart__bar bx-radial-bar-chart__bar--s${this.color} ${i === this.active ? 'bx-radial-bar-chart__bar--active' : ''}`}
+      <path class={`cf-radial-bar-chart__bar cf-radial-bar-chart__bar--s${this.color} ${i === this.active ? 'cf-radial-bar-chart__bar--active' : ''}`}
         d={barPath(cx - mark / 2, cy - radius(value), mark, radius(value) - hole)} transform={turnOf(circle, i)} pointer-events="none"></path>
     );
   }

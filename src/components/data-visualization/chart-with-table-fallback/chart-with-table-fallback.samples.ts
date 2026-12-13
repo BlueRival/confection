@@ -1,15 +1,15 @@
 import type { Sample } from '../../../../spec-support/sample.ts';
 
 const fallback = (chart: string, summary: string, columns: string[], rows: string[][], open: boolean): string => {
-  const head = columns.map((c) => `<th scope="col" class="bx-table__header-cell">${c}</th>`).join('');
-  const body = rows.map((r) => `<tr class="bx-table__row">${r.map((c) => `<td class="bx-table__cell">${c}</td>`).join('')}</tr>`).join('');
-  return `<figure class="bx-chart-with-table-fallback"><div class="bx-chart-with-table-fallback__chart">${chart}</div><figcaption class="bx-chart-with-table-fallback__summary">${summary}</figcaption><details${open ? ' open' : ''}><summary class="bx-chart-with-table-fallback__toggle">Show the data as a table</summary><div class="bx-chart-with-table-fallback__table"><table class="bx-table bx-table--compact"><thead class="bx-table__head"><tr class="bx-table__row">${head}</tr></thead><tbody class="bx-table__body">${body}</tbody></table></div></details></figure>`;
+  const head = columns.map((c) => `<th scope="col" class="cf-table__header-cell">${c}</th>`).join('');
+  const body = rows.map((r) => `<tr class="cf-table__row">${r.map((c) => `<td class="cf-table__cell">${c}</td>`).join('')}</tr>`).join('');
+  return `<figure class="cf-chart-with-table-fallback"><div class="cf-chart-with-table-fallback__chart">${chart}</div><figcaption class="cf-chart-with-table-fallback__summary">${summary}</figcaption><details${open ? ' open' : ''}><summary class="cf-chart-with-table-fallback__toggle">Show the data as a table</summary><div class="cf-chart-with-table-fallback__table"><table class="cf-table cf-table--compact"><thead class="cf-table__head"><tr class="cf-table__row">${head}</tr></thead><tbody class="cf-table__body">${body}</tbody></table></div></details></figure>`;
 };
 
 // A small drawing of the data, so that the sample shows a chart above its table. The chart area is 3 wide and 1 high.
 const FRAME = 'viewBox="0 0 480 160" style="inline-size: 100%; block-size: 100%" role="img"';
-const WORDS = 'style="fill: var(--bx-color-text-secondary); font-size: 11px"';
-const AXIS = '<line x1="20" y1="132" x2="460" y2="132" style="stroke: var(--bx-color-border-strong)"></line>';
+const WORDS = 'style="fill: var(--cf-color-text-secondary); font-size: 11px"';
+const AXIS = '<line x1="20" y1="132" x2="460" y2="132" style="stroke: var(--cf-color-border-strong)"></line>';
 
 const bars = (label: string, names: readonly string[], values: readonly number[]): string => {
   const top = Math.max(...values);
@@ -17,7 +17,7 @@ const bars = (label: string, names: readonly string[], values: readonly number[]
   const drawn = values.map((value, i) => {
     const height = Math.round((value / top) * 108);
     const x = Math.round(20 + step * i + step / 2);
-    return `<rect x="${x - 30}" y="${132 - height}" width="60" height="${height}" style="fill: var(--bx-color-dataviz-categorical-1)"></rect><text x="${x}" y="150" text-anchor="middle" ${WORDS}>${names[i] ?? ''}</text>`;
+    return `<rect x="${x - 30}" y="${132 - height}" width="60" height="${height}" style="fill: var(--cf-color-dataviz-categorical-1)"></rect><text x="${x}" y="150" text-anchor="middle" ${WORDS}>${names[i] ?? ''}</text>`;
   });
   return `<svg ${FRAME} aria-label="${label}">${drawn.join('')}${AXIS}</svg>`;
 };
@@ -28,7 +28,7 @@ const lines = (label: string, series: readonly { name: string; values: readonly 
   const drawn = series.map((one, index) => {
     const points = one.values.map((value, i) => ({ x: Math.round(30 + (360 / (one.values.length - 1)) * i), y: Math.round(122 - ((value - low) / (high - low)) * 100) }));
     const last = points.at(-1) ?? { x: 0, y: 0 };
-    return `<polyline points="${points.map((at) => `${at.x},${at.y}`).join(' ')}" style="fill: none; stroke: var(--bx-color-dataviz-categorical-${index + 1}); stroke-width: 2"></polyline><text x="${last.x + 8}" y="${last.y + 4}" ${WORDS}>${one.name}</text>`;
+    return `<polyline points="${points.map((at) => `${at.x},${at.y}`).join(' ')}" style="fill: none; stroke: var(--cf-color-dataviz-categorical-${index + 1}); stroke-width: 2"></polyline><text x="${last.x + 8}" y="${last.y + 4}" ${WORDS}>${one.name}</text>`;
   });
   return `<svg ${FRAME} aria-label="${label}">${drawn.join('')}${AXIS}</svg>`;
 };

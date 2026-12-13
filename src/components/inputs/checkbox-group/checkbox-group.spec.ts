@@ -14,7 +14,7 @@ interface GroupHost extends HTMLElement { value: string[] }
 
 // The group of three environments with these settings, and its checkboxes.
 async function envs(settings: Record<string, unknown>): Promise<{ host: GroupHost; boxes: HTMLElement[] }> {
-  const host = await mountElement<GroupHost>('bx-checkbox-group', { label: 'Environments', options: OPTIONS, ...settings });
+  const host = await mountElement<GroupHost>('cf-checkbox-group', { label: 'Environments', options: OPTIONS, ...settings });
   return { host, boxes: allInside(host, 'input[data-option]') };
 }
 
@@ -25,8 +25,8 @@ const sent = (host: HTMLElement): FormDataEntryValue[] => {
 };
 
 describe('checkbox-group', () => {
-  it('renders bx-checkbox-group with its defaults', async () => {
-    const host = await mount('<bx-checkbox-group></bx-checkbox-group>');
+  it('renders cf-checkbox-group with its defaults', async () => {
+    const host = await mount('<cf-checkbox-group></cf-checkbox-group>');
     expect(host.classList.contains('hydrated')).toBe(true);
   });
 
@@ -43,7 +43,7 @@ describe('checkbox-group', () => {
   });
 
   it('reads the checked values from the value attribute, a list with commas', async () => {
-    const host = await mount<GroupHost>('<bx-checkbox-group label="Environments" name="env" value="dev, prod,"></bx-checkbox-group>');
+    const host = await mount<GroupHost>('<cf-checkbox-group label="Environments" name="env" value="dev, prod,"></cf-checkbox-group>');
     expect([host.value, sent(host)]).toEqual([['dev', 'prod'], ['dev', 'prod']]);
   });
 
@@ -63,7 +63,7 @@ describe('checkbox-group', () => {
   });
 
   it('reads the value attribute as a list, and shows what is chosen', async () => {
-    const host = await mount('<bx-checkbox-group label="Environments" value="dev, prod"></bx-checkbox-group>', (holder) => {
+    const host = await mount('<cf-checkbox-group label="Environments" value="dev, prod"></cf-checkbox-group>', (holder) => {
       Reflect.set(holder.firstElementChild!, 'options', OPTIONS);
     });
     await rendered();

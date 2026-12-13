@@ -1,13 +1,13 @@
 /* Implements components/numeric-text/spec.md, spec version 0.1.0. */
 /** Numeric text is right-aligned text with equal-width digits, so that numbers in a column line up by place value. */
-@layer bx.elements {
-  .bx-numeric-text {
-    color: var(--bx-color-text-primary);
-    font-family: var(--bx-type-body-md-font-family);
-    font-weight: var(--bx-type-body-md-font-weight);
-    font-size: var(--bx-type-body-md-font-size);
-    line-height: var(--bx-type-body-md-line-height);
-    letter-spacing: var(--bx-type-body-md-letter-spacing);
+@layer cf.elements {
+  .cf-numeric-text {
+    color: var(--cf-color-text-primary);
+    font-family: var(--cf-type-body-md-font-family);
+    font-weight: var(--cf-type-body-md-font-weight);
+    font-size: var(--cf-type-body-md-font-size);
+    line-height: var(--cf-type-body-md-line-height);
+    letter-spacing: var(--cf-type-body-md-letter-spacing);
     font-variant-numeric: tabular-nums;
     text-align: end;
     white-space: nowrap;

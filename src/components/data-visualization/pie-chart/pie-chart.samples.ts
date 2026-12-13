@@ -24,19 +24,19 @@ const TEAMS = [
 export const samples: readonly Sample[] = [
   {
     name: 'Findings by status',
-    tag: 'bx-pie-chart',
+    tag: 'cf-pie-chart',
     settings: { label: 'Findings by status', format: 'number', data: STATUS, categoryLabel: 'Status', valueLabel: 'Findings', summary: 'Open findings are the largest group, 197 of 320.' },
     html: '',
   },
   {
     name: 'Spend by service, small',
-    tag: 'bx-pie-chart',
+    tag: 'cf-pie-chart',
     settings: { label: 'Spend by service', format: 'currency', size: 'sm', data: SERVICES, categoryLabel: 'Service', valueLabel: 'Spend, October 2026', summary: 'Compute was $31,200 of the $53,180 spent.' },
     html: '',
   },
   {
     name: 'Seven teams, large',
-    tag: 'bx-pie-chart',
+    tag: 'cf-pie-chart',
     settings: { label: 'Seven teams', format: 'number', size: 'lg', data: TEAMS, categoryLabel: 'Team', valueLabel: 'Open findings', summary: 'Storefront has the most open findings, 128 of 428.' },
     html: '',
   },

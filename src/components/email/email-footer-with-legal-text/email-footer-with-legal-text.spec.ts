@@ -7,8 +7,8 @@ import { samples } from './email-footer-with-legal-text.samples.ts';
 const sheet = fs.readFileSync(path.join(import.meta.dirname, 'email-footer-with-legal-text.css'), 'utf8');
 
 describe('email-footer-with-legal-text', () => {
-  it('styles the class bx-email-footer-with-legal-text', () => {
-    expect(sheet).toMatch(/\.bx-email-footer-with-legal-text(?![a-z0-9-])/);
+  it('styles the class cf-email-footer-with-legal-text', () => {
+    expect(sheet).toMatch(/\.cf-email-footer-with-legal-text(?![a-z0-9-])/);
   });
 });
 

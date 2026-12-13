@@ -7,32 +7,32 @@ import { targetChecked } from './check-your-answers.helpers';
 
 /**
  * Check your answers shows every answer the reader gave, grouped in sections, with a way to change each one before the
- * reader submits. The sections are `bx-check-your-answers-section` tags between the tags, and each section holds
- * `bx-check-your-answers-row` tags. The tag draws the heading, the Back button, the declaration with its error, and the
+ * reader submits. The sections are `cf-check-your-answers-section` tags between the tags, and each section holds
+ * `cf-check-your-answers-row` tags. The tag draws the heading, the Back button, the declaration with its error, and the
  * Submit button. It owns the declaration: Submit without the box selected shows the error and fires nothing, and
- * `bx-submit` fires only when the reader may submit.
+ * `cf-submit` fires only when the reader may submit.
  *
- * @slot - The sections, as `bx-check-your-answers-section` tags.
+ * @slot - The sections, as `cf-check-your-answers-section` tags.
  * @slot status - A message about the last action, such as a note on the answer the reader chose to change.
- * @fires bx-back - The reader chose Back.
- * @fires bx-change - The reader chose a Change or Add link. The detail holds `name` and `href` of the row.
- * @fires bx-submit - The reader chose Submit with the declaration selected, and the tag is not `busy`.
+ * @fires cf-back - The reader chose Back.
+ * @fires cf-change - The reader chose a Change or Add link. The detail holds `name` and `href` of the row.
+ * @fires cf-submit - The reader chose Submit with the declaration selected, and the tag is not `busy`.
  * @part page - The form page that holds the heading, the sections, and the actions.
  * @part content - The region of the sections and the declaration.
  * @part declaration - The box that holds the declaration checkbox.
  */
 @Component({
-  tag: 'bx-check-your-answers',
+  tag: 'cf-check-your-answers',
   styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'check-your-answers.css', '../multi-step-form/multi-step-form.css', 'check-your-answers.host.css'],
   shadow: true,
 })
-export class BxCheckYourAnswers {
+export class CfCheckYourAnswers {
   @Element() host!: HTMLElement;
 
   /** The reader chose Back. */
-  @Event({ eventName: 'bx-back', bubbles: true, composed: true, cancelable: false }) bxBack!: EventEmitter<void>;
+  @Event({ eventName: 'cf-back', bubbles: true, composed: true, cancelable: false }) cfBack!: EventEmitter<void>;
   /** The reader chose Submit with the declaration selected, and the tag is not `busy`. */
-  @Event({ eventName: 'bx-submit', bubbles: true, composed: true, cancelable: false }) bxSubmit!: EventEmitter<void>;
+  @Event({ eventName: 'cf-submit', bubbles: true, composed: true, cancelable: false }) cfSubmit!: EventEmitter<void>;
 
   /** A short line above the heading that names the category. */
   @Prop() eyebrow = '';
@@ -72,7 +72,7 @@ export class BxCheckYourAnswers {
   /** Moves focus to the heading, for a page that shows this one after another page. */
   @Method()
   async focusHeading(): Promise<void> {
-    const page = this.host.shadowRoot?.querySelector('bx-form-page');
+    const page = this.host.shadowRoot?.querySelector('cf-form-page');
     if (!page) return;
     await whenDrawn(page);
     const focus: unknown = Reflect.get(page, 'focusHeading');
@@ -85,7 +85,7 @@ export class BxCheckYourAnswers {
   };
 
   private readonly handleBack = (): void => {
-    this.bxBack.emit();
+    this.cfBack.emit();
   };
 
   // The form is drawn here, around the form page, so Submit and Enter submit it. Only a submit that may go on is passed to the page.
@@ -96,15 +96,15 @@ export class BxCheckYourAnswers {
       this.showError = true;
       return;
     }
-    this.bxSubmit.emit();
+    this.cfSubmit.emit();
   };
 
   private renderDeclaration(): VNode | null {
     if (!this.declarationLabel) return null;
     return (
-      <div part="declaration" class="bx-check-your-answers__declaration">
-        <bx-checkbox id="f-declaration" name="declaration" label={this.declarationLabel} error={this.showError ? this.declarationError : ''}
-          checked={this.declared} onChange={this.handleDeclare}></bx-checkbox>
+      <div part="declaration" class="cf-check-your-answers__declaration">
+        <cf-checkbox id="f-declaration" name="declaration" label={this.declarationLabel} error={this.showError ? this.declarationError : ''}
+          checked={this.declared} onChange={this.handleDeclare}></cf-checkbox>
       </div>
     );
   }
@@ -113,17 +113,17 @@ export class BxCheckYourAnswers {
     const errors = this.showError && this.declarationLabel ? [{ href: '#f-declaration', message: this.declarationError }] : [];
     return (
       <form noValidate onSubmit={this.handleSubmit}>
-        <bx-form-page part="page" eyebrow={this.eyebrow || undefined} heading={this.heading} heading-level={this.headingLevel}>
-          {this.backLabel ? <bx-button slot="nav" class="bx-multi-step-form__back" variant="tertiary" iconStart="arrow-left" onClick={this.handleBack}>{this.backLabel}</bx-button> : null}
-          <bx-error-summary slot="errors" errors={errors}></bx-error-summary>
-          {this.progress > 0 ? <bx-progress-bar slot="progress" size="sm" label={this.progressLabel} value={this.progress} valueText={`${this.progress} percent complete`}></bx-progress-bar> : null}
+        <cf-form-page part="page" eyebrow={this.eyebrow || undefined} heading={this.heading} heading-level={this.headingLevel}>
+          {this.backLabel ? <cf-button slot="nav" class="cf-multi-step-form__back" variant="tertiary" iconStart="arrow-left" onClick={this.handleBack}>{this.backLabel}</cf-button> : null}
+          <cf-error-summary slot="errors" errors={errors}></cf-error-summary>
+          {this.progress > 0 ? <cf-progress-bar slot="progress" size="sm" label={this.progressLabel} value={this.progress} valueText={`${this.progress} percent complete`}></cf-progress-bar> : null}
           {this.slots.has('status') ? <div slot="status"><slot name="status"></slot></div> : null}
-          <div part="content" class="bx-check-your-answers">
+          <div part="content" class="cf-check-your-answers">
             <slot></slot>
             {this.renderDeclaration()}
           </div>
-          <bx-button slot="actions" type="submit" loading={this.busy}>{this.submitLabel}</bx-button>
-        </bx-form-page>
+          <cf-button slot="actions" type="submit" loading={this.busy}>{this.submitLabel}</cf-button>
+        </cf-form-page>
       </form>
     );
   }

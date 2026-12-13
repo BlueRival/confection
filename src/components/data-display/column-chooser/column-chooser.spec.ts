@@ -18,13 +18,13 @@ const hiddenOf = (host: HTMLElement): unknown => Reflect.get(host, 'hidden');
 
 // The chooser of four columns, its trigger button, and its checkboxes.
 async function chooser(settings: Record<string, unknown> = {}): Promise<{ host: ChooserHost; trigger: HTMLElement; boxes: () => HTMLInputElement[] }> {
-  const host = await mountElement<ChooserHost>('bx-column-chooser', { columns: COLUMNS, ...settings });
+  const host = await mountElement<ChooserHost>('cf-column-chooser', { columns: COLUMNS, ...settings });
   return { host, trigger: inside(host, '[part="trigger"]'), boxes: () => allInside(host, 'input[type="checkbox"]') as HTMLInputElement[] };
 }
 
 describe('column-chooser', () => {
-  it('renders bx-column-chooser with its defaults', async () => {
-    const host = await mount('<bx-column-chooser></bx-column-chooser>');
+  it('renders cf-column-chooser with its defaults', async () => {
+    const host = await mount('<cf-column-chooser></cf-column-chooser>');
     expect(host.classList.contains('hydrated')).toBe(true);
   });
 
@@ -56,7 +56,7 @@ describe('column-chooser', () => {
 
   it('hides and shows a column, and tells the page the hidden and the shown keys once', async () => {
     const { host, boxes } = await chooser({ open: true, hidden: ['cost'] });
-    const changes = heard(host, 'bx-columns-change');
+    const changes = heard(host, 'cf-columns-change');
     expect(boxes().map((box) => box.checked)).toEqual([true, true, true, false]);
     await click(boxes()[1]!);
     expect(hiddenOf(host)).toEqual(['cost', 'owner']);
@@ -68,14 +68,14 @@ describe('column-chooser', () => {
   it('keeps a locked column and the last shown column from being hidden', async () => {
     const { host, boxes } = await chooser({ open: true, hidden: ['owner', 'region'], columns: COLUMNS.slice(0, 3) });
     expect(boxes().map((box) => box.disabled)).toEqual([true, false, false]);
-    expect(textsOf(host, '.bx-checkbox__hint')).toEqual(['Always shown']);
+    expect(textsOf(host, '.cf-checkbox__hint')).toEqual(['Always shown']);
     const last = await chooser({ open: true, columns: [{ key: 'a', label: 'A' }, { key: 'b', label: 'B' }], hidden: ['b'] });
     expect(last.boxes().map((box) => box.disabled)).toEqual([true, false]);
   });
 
   it('says how many columns are shown, and resets to the default only when it differs', async () => {
     const { host, boxes } = await chooser({ open: true, hidden: ['cost'], defaultHidden: ['region'] });
-    const changes = heard(host, 'bx-columns-change');
+    const changes = heard(host, 'cf-columns-change');
     expect(textsOf(host, '[role="status"]')).toEqual(['3 of 4 columns shown']);
     await click(boxes()[1]!);
     expect(textsOf(host, '[role="status"]')).toEqual(['2 of 4 columns shown']);
@@ -102,11 +102,11 @@ describe('the side a column chooser opens on', () => {
     { where: 'at the start edge, when the panel fits to its right', align: 'start', left: 16, end: false },
     { where: 'at the end edge, when a start edge would cut the panel off', align: 'start', left: 200, end: true },
   ])('opens $where', async ({ align, left, end }) => {
-    const { restore } = placeBoxes({ '.bx-column-chooser__panel': [0, 0, 250, 300], '.bx-button': [left, 100, 100, 32] }, 320);
+    const { restore } = placeBoxes({ '.cf-column-chooser__panel': [0, 0, 250, 300], '.cf-button': [left, 100, 100, 32] }, 320);
     try {
       const { host, trigger } = await chooser({ align });
       await click(trigger);
-      expect(host.shadowRoot?.querySelector('.bx-column-chooser--end') !== null).toBe(end);
+      expect(host.shadowRoot?.querySelector('.cf-column-chooser--end') !== null).toBe(end);
     } finally {
       restore();
     }

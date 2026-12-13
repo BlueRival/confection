@@ -27,14 +27,14 @@ const DEFAULTS = { links: [] as HeaderLink[] };
  * @part link - One link of the `links` property.
  */
 @Component({
-  tag: 'bx-page-header-block',
+  tag: 'cf-page-header-block',
   styleUrls: [
     '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../../brand-identity/brand-band/brand-band.css',
     '../../layout-primitives/container/container.css', 'page-header-block.css', 'page-header-block.host.css',
   ],
   shadow: true,
 })
-export class BxPageHeaderBlock {
+export class CfPageHeaderBlock {
   @Element() host!: HTMLElement;
 
   /** The site name. */
@@ -57,34 +57,34 @@ export class BxPageHeaderBlock {
   }
 
   componentWillRender(): void {
-    applyDefaults<BxPageHeaderBlock>(this, DEFAULTS);
+    applyDefaults<CfPageHeaderBlock>(this, DEFAULTS);
   }
 
   private renderLinks() {
     if (this.links.length) {
       return (
-        <ul part="links" class="bx-page-header-block__links">
+        <ul part="links" class="cf-page-header-block__links">
           {this.links.map((link) => (
-            <li><a part="link" class="bx-page-header-block__link" href={link.href} aria-current={link.label === this.current ? 'page' : undefined}>{link.label}</a></li>
+            <li><a part="link" class="cf-page-header-block__link" href={link.href} aria-current={link.label === this.current ? 'page' : undefined}>{link.label}</a></li>
           ))}
         </ul>
       );
     }
-    return <div part="links" class="bx-page-header-block__links"><slot></slot></div>;
+    return <div part="links" class="cf-page-header-block__links"><slot></slot></div>;
   }
 
   render() {
     return (
-      <header part="base" class="bx-page-header-block">
-        {values.band.count > 0 ? <div part="band" class="bx-brand-band bx-brand-band--thin" aria-hidden="true"></div> : null}
-        <div part="bar" class="bx-page-header-block__bar">
-          <div class="bx-container">
-            <div part="layout" class="bx-page-header-block__layout">
-              <div part="identity" class="bx-page-header-block__identity">
-                <p part="site" class="bx-page-header-block__site">{this.site}</p>
-                <p part="account" class="bx-page-header-block__account">{this.account}</p>
+      <header part="base" class="cf-page-header-block">
+        {values.band.count > 0 ? <div part="band" class="cf-brand-band cf-brand-band--thin" aria-hidden="true"></div> : null}
+        <div part="bar" class="cf-page-header-block__bar">
+          <div class="cf-container">
+            <div part="layout" class="cf-page-header-block__layout">
+              <div part="identity" class="cf-page-header-block__identity">
+                <p part="site" class="cf-page-header-block__site">{this.site}</p>
+                <p part="account" class="cf-page-header-block__account">{this.account}</p>
               </div>
-              {this.links.length || this.slots.has() ? <nav part="nav" class="bx-page-header-block__nav" aria-label="Site">{this.renderLinks()}</nav> : null}
+              {this.links.length || this.slots.has() ? <nav part="nav" class="cf-page-header-block__nav" aria-label="Site">{this.renderLinks()}</nav> : null}
             </div>
           </div>
         </div>

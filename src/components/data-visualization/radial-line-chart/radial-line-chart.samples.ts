@@ -11,7 +11,7 @@ const sunday = [31, 27, 20, 13, 9, 7, 9, 13, 22, 35, 47, 58, 66, 64, 59, 54, 50,
 export const samples: readonly Sample[] = [
   {
     name: 'Energy use by month, this year so far and last year',
-    tag: 'bx-radial-line-chart',
+    tag: 'cf-radial-line-chart',
     settings: {
       label: 'Energy use by month, in MWh', unit: 'MWh', categoryLabel: 'Month',
       series: [{ key: 'now', label: 'This year' }, { key: 'before', label: 'Last year' }],
@@ -22,7 +22,7 @@ export const samples: readonly Sample[] = [
   },
   {
     name: 'Calls by hour of the day, three kinds of day, large',
-    tag: 'bx-radial-line-chart',
+    tag: 'cf-radial-line-chart',
     settings: {
       label: 'Calls by hour of the day', size: 'lg', categoryLabel: 'Hour',
       series: [{ key: 'weekday', label: 'Weekdays' }, { key: 'saturday', label: 'Saturday' }, { key: 'sunday', label: 'Sunday' }],
@@ -33,7 +33,7 @@ export const samples: readonly Sample[] = [
   },
   {
     name: 'One line with values below zero, small',
-    tag: 'bx-radial-line-chart',
+    tag: 'cf-radial-line-chart',
     settings: {
       label: 'Average temperature by month, in degrees Celsius', size: 'sm', unit: 'degrees Celsius', categoryLabel: 'Month',
       series: [{ key: 'temperature', label: 'Temperature', slot: 4 }],

@@ -7,8 +7,8 @@ import { checkContract } from '../../../../spec-support/contract.ts';
 import { samples } from './card-collection.samples.ts';
 
 describe('card-collection', () => {
-  it('renders bx-card-collection with its defaults', async () => {
-    const host = await mount('<bx-card-collection></bx-card-collection>');
+  it('renders cf-card-collection with its defaults', async () => {
+    const host = await mount('<cf-card-collection></cf-card-collection>');
     expect(host.classList.contains('hydrated')).toBe(true);
   });
 });
@@ -24,7 +24,7 @@ const SORTS = [
   { value: 'rank', label: 'Rank, high first', key: 'rank', direction: 'descending' },
   { value: 'updated', label: 'Updated', key: 'updated', direction: 'ascending' },
 ];
-const collection = (settings: Record<string, unknown> = {}): Promise<HTMLElement> => mountElement('bx-card-collection', { cards: CARDS, sortOptions: SORTS, sort: 'title', ...settings });
+const collection = (settings: Record<string, unknown> = {}): Promise<HTMLElement> => mountElement('cf-card-collection', { cards: CARDS, sortOptions: SORTS, sort: 'title', ...settings });
 const titles = (host: HTMLElement): string[] => textsOf(host, '[part="link"]');
 async function choose(host: HTMLElement, value: string): Promise<void> {
   const select = inside<HTMLSelectElement>(host, '[part="sort"]');
@@ -35,7 +35,7 @@ async function choose(host: HTMLElement, value: string): Promise<void> {
 describe('card-collection behavior', () => {
   it('sorts the cards by the chosen option and tells the page: names in natural order, numbers by size, descending, and cards without the key last', async () => {
     const host = await collection();
-    const sorts = heard(host, 'bx-sort');
+    const sorts = heard(host, 'cf-sort');
     expect(titles(host)).toEqual(['Alpha 9', 'alpha 10', 'Beta', 'Gamma']);
     await choose(host, 'rank');
     expect(titles(host)).toEqual(['alpha 10', 'Beta', 'Gamma', 'Alpha 9']);
@@ -47,7 +47,7 @@ describe('card-collection behavior', () => {
 
   it('leaves the order to the server but still tells the page the choice', async () => {
     const host = await collection({ serverSide: true });
-    const sorts = heard(host, 'bx-sort');
+    const sorts = heard(host, 'cf-sort');
     await choose(host, 'rank');
     expect(titles(host)).toEqual(['Beta', 'alpha 10', 'Alpha 9', 'Gamma']);
     expect(sorts).toEqual([{ value: 'rank', key: 'rank', direction: 'descending' }]);
@@ -77,10 +77,10 @@ describe('card-collection behavior', () => {
     });
     const [full, bare] = allInside(host, '[part="card"]');
     expect(inside(full!, '[part="link"]').getAttribute('href')).toBe('/full');
-    expect(textsOf(full!, '.bx-card__eyebrow, .bx-card__body, .bx-card__footer')).toEqual(['Guide', 'About it', 'Live3 min']);
-    expect(inside(full!, '.bx-status-pill').classList.contains('bx-status-pill--success')).toBe(true);
+    expect(textsOf(full!, '.cf-card__eyebrow, .cf-card__body, .cf-card__footer')).toEqual(['Guide', 'About it', 'Live3 min']);
+    expect(inside(full!, '.cf-status-pill').classList.contains('cf-status-pill--success')).toBe(true);
     expect(inside(bare!, '[part="link"]').getAttribute('href')).toBe('#');
-    expect(allInside(bare!, '.bx-card__footer, .bx-card__body, .bx-card__eyebrow')).toEqual([]);
+    expect(allInside(bare!, '.cf-card__footer, .cf-card__body, .cf-card__eyebrow')).toEqual([]);
   });
 
   it('names the list and shows the empty message instead of a list when there are no cards', async () => {

@@ -7,8 +7,8 @@ import { samples } from './external-system-node.samples.ts';
 const sheet = fs.readFileSync(path.join(import.meta.dirname, 'external-system-node.css'), 'utf8');
 
 describe('external-system-node', () => {
-  it('styles the class bx-external-system-node', () => {
-    expect(sheet).toMatch(/\.bx-external-system-node(?![a-z0-9-])/);
+  it('styles the class cf-external-system-node', () => {
+    expect(sheet).toMatch(/\.cf-external-system-node(?![a-z0-9-])/);
   });
 });
 

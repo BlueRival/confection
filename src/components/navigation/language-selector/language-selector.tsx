@@ -12,24 +12,24 @@ const DEFAULTS = { languages: [{ code: 'en', label: 'English' }, { code: 'es', l
 
 /**
  * A control that lists languages by their own names and sets the language of the page. It sets `lang` on the `html`
- * element and fires `bx-language-change`. It does not translate text.
+ * element and fires `cf-language-change`. It does not translate text.
  *
  * `languages` is an array of `{ code, label }`.
  *
- * @fires bx-language-change - The language changed. `detail.code` is the language code and `detail.label` is its name.
+ * @fires cf-language-change - The language changed. `detail.code` is the language code and `detail.label` is its name.
  * @part label - The "Language" label.
  * @part select - The native select.
  * @part icon - The chevron.
  */
 @Component({
-  tag: 'bx-language-selector',
+  tag: 'cf-language-selector',
   styleUrls: [
     '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../../inputs/select/select.css',
     'language-selector.css', 'language-selector.host.css',
   ],
   shadow: true,
 })
-export class BxLanguageSelector {
+export class CfLanguageSelector {
   @Element() host!: HTMLElement;
 
   /** The languages offered, each with a code and its own name. */
@@ -43,14 +43,14 @@ export class BxLanguageSelector {
   /** The key under which the choice is kept in the browser. An empty key keeps nothing. */
   @Prop() storageKey = '';
   /** The language changed. `detail.code` is the language code and `detail.label` is its name. */
-  @Event({ eventName: 'bx-language-change', bubbles: true, composed: true, cancelable: false }) bxLanguageChange!: EventEmitter<{ code: string; label: string }>;
+  @Event({ eventName: 'cf-language-change', bubbles: true, composed: true, cancelable: false }) cfLanguageChange!: EventEmitter<{ code: string; label: string }>;
 
   componentWillRender(): void {
-    applyDefaults<BxLanguageSelector>(this, DEFAULTS);
+    applyDefaults<CfLanguageSelector>(this, DEFAULTS);
   }
 
   connectedCallback(): void {
-    applyDefaults<BxLanguageSelector>(this, DEFAULTS);
+    applyDefaults<CfLanguageSelector>(this, DEFAULTS);
     const stored = this.storageKey ? storedOrNull(this.storageKey) : null;
     if (stored && this.languages.some((l) => l.code === stored)) {
       this.value = stored;
@@ -67,18 +67,18 @@ export class BxLanguageSelector {
     this.value = code;
     document.documentElement.lang = code;
     if (this.storageKey) isStored(this.storageKey, code);
-    this.bxLanguageChange.emit({ code, label: language?.label ?? code });
+    this.cfLanguageChange.emit({ code, label: language?.label ?? code });
   };
 
   render() {
     return (
-      <div class="bx-language-selector">
-        <label part="label" htmlFor="control" class={{ 'bx-language-selector__label': !this.compact, 'bx-visually-hidden-text': this.compact }}>{this.label}</label>
-        <div class="bx-select">
-          <select part="select" id="control" class={{ 'bx-select__control': true, 'bx-select__control--sm': this.compact }} onChange={this.handleChange}>
-            {this.languages.map((l) => <option class="bx-select__option" lang={l.code} value={l.code} selected={l.code === this.value}>{l.label}</option>)}
+      <div class="cf-language-selector">
+        <label part="label" htmlFor="control" class={{ 'cf-language-selector__label': !this.compact, 'cf-visually-hidden-text': this.compact }}>{this.label}</label>
+        <div class="cf-select">
+          <select part="select" id="control" class={{ 'cf-select__control': true, 'cf-select__control--sm': this.compact }} onChange={this.handleChange}>
+            {this.languages.map((l) => <option class="cf-select__option" lang={l.code} value={l.code} selected={l.code === this.value}>{l.label}</option>)}
           </select>
-          <Icon name="chevron-down" class="bx-select__icon" />
+          <Icon name="chevron-down" class="cf-select__icon" />
         </div>
       </div>
     );

@@ -1,36 +1,36 @@
 /* Implements components/count-pill/spec.md, spec version 0.1.0. */
-@layer bx.elements {
-  .bx-count-pill {
+@layer cf.elements {
+  .cf-count-pill {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     min-inline-size: 1.75em;
-    padding: var(--bx-space-025) var(--bx-space-100);
-    border-radius: var(--bx-radius-pill);
-    background: var(--bx-color-status-neutral-background);
-    color: var(--bx-color-status-neutral-text);
-    font-family: var(--bx-type-label-sm-font-family);
-    font-weight: var(--bx-type-label-sm-font-weight);
-    font-size: var(--bx-type-label-sm-font-size);
-    line-height: var(--bx-type-label-sm-line-height);
-    letter-spacing: var(--bx-type-label-sm-letter-spacing);
+    padding: var(--cf-space-025) var(--cf-space-100);
+    border-radius: var(--cf-radius-pill);
+    background: var(--cf-color-status-neutral-background);
+    color: var(--cf-color-status-neutral-text);
+    font-family: var(--cf-type-label-sm-font-family);
+    font-weight: var(--cf-type-label-sm-font-weight);
+    font-size: var(--cf-type-label-sm-font-size);
+    line-height: var(--cf-type-label-sm-line-height);
+    letter-spacing: var(--cf-type-label-sm-letter-spacing);
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
     vertical-align: middle;
   }
 
-  .bx-count-pill--brand {
-    background: var(--bx-color-background-brand-subtle);
-    color: var(--bx-color-text-brand);
+  .cf-count-pill--brand {
+    background: var(--cf-color-background-brand-subtle);
+    color: var(--cf-color-text-brand);
   }
 
-  .bx-count-pill--error {
-    background: var(--bx-color-status-error-solid);
-    color: var(--bx-color-status-error-on-solid);
+  .cf-count-pill--error {
+    background: var(--cf-color-status-error-solid);
+    color: var(--cf-color-status-error-on-solid);
   }
 
   @media (forced-colors: active) {
-    .bx-count-pill {
+    .cf-count-pill {
       border: 1px solid CanvasText;
     }
   }

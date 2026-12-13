@@ -15,7 +15,7 @@
 2. Name the action with a verb and a thing: "Add a project".
 3. Set `extended` when the icon alone does not say what the button does. Only a few icons do, such as a plus sign.
 4. Place it last in the page. On a page that can be shorter than the window, make the container a column that fills the window: `display: flex; flex-direction: column; min-block-size: 100dvh`.
-5. On a page with a `bottom-navigation`, place it just before that bar and add two rules to the CSS of the page: `bx-floating-action-button { inset-block-end: 5.5rem }` and `bx-floating-action-button + bx-bottom-navigation { margin-block-start: 0 }`.
+5. On a page with a `bottom-navigation`, place it just before that bar and add two rules to the CSS of the page: `cf-floating-action-button { inset-block-end: 5.5rem }` and `cf-floating-action-button + cf-bottom-navigation { margin-block-start: 0 }`.
 6. Leave it out when the action is not available. It has no disabled state.
 
 ## Accessibility

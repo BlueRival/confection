@@ -2,7 +2,7 @@
 // The list is the item's own, never the browser's menu.
 import { AttachInternals, Component, Element, Prop, State, h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
-import { BxTextControl } from '../../../shared/text-control';
+import { CfTextControl } from '../../../shared/text-control';
 import { Icon } from '../../../shared/icon/icon';
 import { inWindow, opensAbove } from '../../../shared/popup';
 import { entriesOf, matchIndex, nearestEnabled } from './select.helpers';
@@ -38,7 +38,7 @@ const toPixels = (text: string): number => {
  * @part option - One option.
  */
 @Component({
-  tag: 'bx-select',
+  tag: 'cf-select',
   styleUrls: [
     '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../form-field/form-field.css',
     '../../feedback/inline-validation-message/inline-validation-message.css', 'select.css',
@@ -47,7 +47,7 @@ const toPixels = (text: string): number => {
   shadow: { delegatesFocus: true },
   formAssociated: true,
 })
-export class BxSelect extends BxTextControl {
+export class CfSelect extends CfTextControl {
   @Element() host!: HTMLElement;
   @AttachInternals() internals!: ElementInternals;
 
@@ -155,7 +155,7 @@ export class BxSelect extends BxTextControl {
   private place(): void {
     const listbox = this.listbox;
     const control = this.control;
-    const field = this.host.shadowRoot?.querySelector('.bx-select');
+    const field = this.host.shadowRoot?.querySelector('.cf-select');
     if (!listbox || !control || !field) return;
     const box = control.getBoundingClientRect();
     const style = getComputedStyle(field);
@@ -299,15 +299,15 @@ export class BxSelect extends BxTextControl {
       <div part="option" role="option" id={`option-${entry.index}`} aria-selected={selected ? 'true' : 'false'}
         aria-disabled={entry.disabled ? 'true' : undefined}
         class={{
-          'bx-select__item': true,
-          'bx-select__item--active': entry.index === this._active,
-          'bx-select__item--selected': selected,
-          'bx-select__item--placeholder': Boolean(entry.placeholder),
+          'cf-select__item': true,
+          'cf-select__item--active': entry.index === this._active,
+          'cf-select__item--selected': selected,
+          'cf-select__item--placeholder': Boolean(entry.placeholder),
         }}
         onMouseDown={(e: MouseEvent) => e.preventDefault()} onClick={() => this.choose(entry)}
         onMouseMove={() => { if (!entry.disabled && this._active !== entry.index) this._active = entry.index; }}>
-        <span class="bx-select__item-label">{entry.label}</span>
-        <span class="bx-select__check" aria-hidden="true">{selected ? <Icon name="check" class="bx-select__check-icon" /> : null}</span>
+        <span class="cf-select__item-label">{entry.label}</span>
+        <span class="cf-select__check" aria-hidden="true">{selected ? <Icon name="check" class="cf-select__check-icon" /> : null}</span>
       </div>
     );
   }
@@ -324,7 +324,7 @@ export class BxSelect extends BxTextControl {
       ? run.entries.map((entry) => this.renderOption(entry))
       : [(
         <div role="group" aria-labelledby={`group-${number}`}>
-          <div part="group" class="bx-select__group" id={`group-${number}`}>{run.group}</div>
+          <div part="group" class="cf-select__group" id={`group-${number}`}>{run.group}</div>
           {run.entries.map((entry) => this.renderOption(entry))}
         </div>
       )]));
@@ -333,10 +333,10 @@ export class BxSelect extends BxTextControl {
   private renderControl(): VNode {
     const showsPlaceholder = Boolean(this.placeholder) && !this.value;
     const classes = {
-      'bx-select__control': true,
-      'bx-select__control--custom': true,
-      'bx-select__control--sm': this.size === 'sm',
-      'bx-select__control--empty': showsPlaceholder,
+      'cf-select__control': true,
+      'cf-select__control--custom': true,
+      'cf-select__control--sm': this.size === 'sm',
+      'cf-select__control--empty': showsPlaceholder,
     };
     return (
       <div part="select" id="control" role="combobox" class={classes} tabindex={this.disabled ? undefined : '0'}
@@ -345,21 +345,21 @@ export class BxSelect extends BxTextControl {
         aria-required={this.required ? 'true' : undefined} aria-disabled={this.disabled ? 'true' : undefined}
         aria-invalid={this.shownError ? 'true' : undefined} aria-describedby={this.describedBy}
         onClick={this.handleClick} onKeyDown={this.handleKeydown}>
-        <span class="bx-select__value">{this.chosen?.label ?? ''}</span>
+        <span class="cf-select__value">{this.chosen?.label ?? ''}</span>
       </div>
     );
   }
 
   render(): VNode {
     return (
-      <div part="field" class={{ 'bx-form-field': true, 'bx-form-field--error': Boolean(this.shownError) }} onClick={this.handleFieldClick}>
+      <div part="field" class={{ 'cf-form-field': true, 'cf-form-field--error': Boolean(this.shownError) }} onClick={this.handleFieldClick}>
         {this.renderAbove()}
         {this.renderBox(
-          <div class={{ 'bx-select': true, 'bx-select--open': this.open }} onFocusout={this.handleFocusout}>
+          <div class={{ 'cf-select': true, 'cf-select--open': this.open }} onFocusout={this.handleFocusout}>
             {this.renderControl()}
-            <Icon name="chevron-down" class="bx-select__icon" />
+            <Icon name="chevron-down" class="cf-select__icon" />
             <div part="listbox" id="listbox" role="listbox" popover="manual" aria-labelledby="label" hidden={!this.open}
-              class={{ 'bx-select__list': true, 'bx-select__list--sm': this.size === 'sm' }}>
+              class={{ 'cf-select__list': true, 'cf-select__list--sm': this.size === 'sm' }}>
               {this.renderList()}
             </div>
           </div>,

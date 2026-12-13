@@ -1,98 +1,98 @@
 /* Implements components/service-node/spec.md, spec version 0.1.0. */
 /** A service node is a rounded box that stands for one running system or service in a diagram. */
-@layer bx.elements {
-  .bx-service-node {
-    color: var(--bx-color-text-primary);
+@layer cf.elements {
+  .cf-service-node {
+    color: var(--cf-color-text-primary);
   }
 
-  .bx-service-node__shape {
-    fill: var(--bx-color-background-surface);
-    stroke: var(--bx-color-border-strong);
-    stroke-width: var(--bx-border-width-thin);
-    rx: min(var(--bx-radius-container), var(--bx-radius-lg));
-    ry: min(var(--bx-radius-container), var(--bx-radius-lg));
+  .cf-service-node__shape {
+    fill: var(--cf-color-background-surface);
+    stroke: var(--cf-color-border-strong);
+    stroke-width: var(--cf-border-width-thin);
+    rx: min(var(--cf-radius-container), var(--cf-radius-lg));
+    ry: min(var(--cf-radius-container), var(--cf-radius-lg));
   }
 
-  .bx-service-node--highlighted .bx-service-node__shape {
-    stroke: var(--bx-color-border-strong);
-    stroke-width: var(--bx-border-width-thick);
+  .cf-service-node--highlighted .cf-service-node__shape {
+    stroke: var(--cf-color-border-strong);
+    stroke-width: var(--cf-border-width-thick);
   }
 
-  .bx-service-node__label {
-    font-family: var(--bx-type-label-md-font-family);
-    font-weight: var(--bx-type-label-md-font-weight);
-    font-size: var(--bx-type-label-md-font-size);
-    line-height: var(--bx-type-label-md-line-height);
-    letter-spacing: var(--bx-type-label-md-letter-spacing);
-    fill: var(--bx-color-text-primary);
+  .cf-service-node__label {
+    font-family: var(--cf-type-label-md-font-family);
+    font-weight: var(--cf-type-label-md-font-weight);
+    font-size: var(--cf-type-label-md-font-size);
+    line-height: var(--cf-type-label-md-line-height);
+    letter-spacing: var(--cf-type-label-md-letter-spacing);
+    fill: var(--cf-color-text-primary);
     text-anchor: middle;
     dominant-baseline: central;
   }
 
-  .bx-service-node__detail {
-    font-family: var(--bx-type-caption-font-family);
-    font-weight: var(--bx-type-caption-font-weight);
-    font-size: var(--bx-type-caption-font-size);
-    line-height: var(--bx-type-caption-line-height);
-    letter-spacing: var(--bx-type-caption-letter-spacing);
-    fill: var(--bx-color-text-secondary);
+  .cf-service-node__detail {
+    font-family: var(--cf-type-caption-font-family);
+    font-weight: var(--cf-type-caption-font-weight);
+    font-size: var(--cf-type-caption-font-size);
+    line-height: var(--cf-type-caption-line-height);
+    letter-spacing: var(--cf-type-caption-letter-spacing);
+    fill: var(--cf-color-text-secondary);
     text-anchor: middle;
     dominant-baseline: central;
   }
 
-  .bx-service-node__status-text {
-    font-family: var(--bx-type-label-sm-font-family);
-    font-weight: var(--bx-type-label-sm-font-weight);
-    font-size: var(--bx-type-label-sm-font-size);
-    line-height: var(--bx-type-label-sm-line-height);
-    letter-spacing: var(--bx-type-label-sm-letter-spacing);
-    fill: var(--bx-color-text-secondary);
+  .cf-service-node__status-text {
+    font-family: var(--cf-type-label-sm-font-family);
+    font-weight: var(--cf-type-label-sm-font-weight);
+    font-size: var(--cf-type-label-sm-font-size);
+    line-height: var(--cf-type-label-sm-line-height);
+    letter-spacing: var(--cf-type-label-sm-letter-spacing);
+    fill: var(--cf-color-text-secondary);
     text-anchor: start;
     dominant-baseline: central;
   }
 
-  .bx-service-node__status-icon {
-    color: var(--bx-color-text-secondary);
-    font-size: var(--bx-type-label-md-font-size);
+  .cf-service-node__status-icon {
+    color: var(--cf-color-text-secondary);
+    font-size: var(--cf-type-label-md-font-size);
     width: 1em;
     height: 1em;
     overflow: visible;
   }
 
-  .bx-service-node__status--success .bx-service-node__status-icon {
-    color: var(--bx-color-status-success-icon);
+  .cf-service-node__status--success .cf-service-node__status-icon {
+    color: var(--cf-color-status-success-icon);
   }
 
-  .bx-service-node__status--success .bx-service-node__status-text {
-    fill: var(--bx-color-status-success-text);
+  .cf-service-node__status--success .cf-service-node__status-text {
+    fill: var(--cf-color-status-success-text);
   }
 
-  .bx-service-node__status--warning .bx-service-node__status-icon {
-    color: var(--bx-color-status-warning-icon);
+  .cf-service-node__status--warning .cf-service-node__status-icon {
+    color: var(--cf-color-status-warning-icon);
   }
 
-  .bx-service-node__status--warning .bx-service-node__status-text {
-    fill: var(--bx-color-status-warning-text);
+  .cf-service-node__status--warning .cf-service-node__status-text {
+    fill: var(--cf-color-status-warning-text);
   }
 
-  .bx-service-node__status--error .bx-service-node__status-icon {
-    color: var(--bx-color-status-error-icon);
+  .cf-service-node__status--error .cf-service-node__status-icon {
+    color: var(--cf-color-status-error-icon);
   }
 
-  .bx-service-node__status--error .bx-service-node__status-text {
-    fill: var(--bx-color-status-error-text);
+  .cf-service-node__status--error .cf-service-node__status-text {
+    fill: var(--cf-color-status-error-text);
   }
 
-  .bx-service-node__status--info .bx-service-node__status-icon {
-    color: var(--bx-color-status-info-icon);
+  .cf-service-node__status--info .cf-service-node__status-icon {
+    color: var(--cf-color-status-info-icon);
   }
 
-  .bx-service-node__status--info .bx-service-node__status-text {
-    fill: var(--bx-color-status-info-text);
+  .cf-service-node__status--info .cf-service-node__status-text {
+    fill: var(--cf-color-status-info-text);
   }
 
   /* A drawing keeps a readable size. A narrow figure scrolls it sideways, and a wide figure stops it from growing. */
-  .bx-service-node__canvas {
+  .cf-service-node__canvas {
     display: block;
     inline-size: 100%;
     min-inline-size: 40em;

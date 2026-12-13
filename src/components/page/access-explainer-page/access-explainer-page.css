@@ -1,208 +1,208 @@
 /* Implements layouts/access-explainer-page/spec.md, spec version 0.2.0. */
-@layer bx.elements {
+@layer cf.elements {
   /* The page is a container, so its columns follow the width of the main region. */
-  .bx-access-explainer-page {
+  .cf-access-explainer-page {
     container-type: inline-size;
     display: flex;
     flex-direction: column;
-    gap: var(--bx-space-400);
+    gap: var(--cf-space-400);
     min-width: 0;
   }
 
-  .bx-access-explainer-page__header {
+  .cf-access-explainer-page__header {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
-    gap: var(--bx-space-150);
-    padding-block-end: var(--bx-space-300);
-    border-block-end: var(--bx-border-width-thin) solid var(--bx-color-border-default);
+    gap: var(--cf-space-150);
+    padding-block-end: var(--cf-space-300);
+    border-block-end: var(--cf-border-width-thin) solid var(--cf-color-border-default);
   }
 
-  .bx-access-explainer-page__summary {
+  .cf-access-explainer-page__summary {
     max-inline-size: 64ch;
     margin: 0;
-    color: var(--bx-color-text-primary);
-    font-family: var(--bx-type-body-lg-font-family);
-    font-weight: var(--bx-type-body-lg-font-weight);
-    font-size: var(--bx-type-body-lg-font-size);
-    line-height: var(--bx-type-body-lg-line-height);
+    color: var(--cf-color-text-primary);
+    font-family: var(--cf-type-body-lg-font-family);
+    font-weight: var(--cf-type-body-lg-font-weight);
+    font-size: var(--cf-type-body-lg-font-size);
+    line-height: var(--cf-type-body-lg-line-height);
     text-wrap: pretty;
   }
 
-  .bx-access-explainer-page__actions {
+  .cf-access-explainer-page__actions {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: var(--bx-space-100) var(--bx-space-300);
-    padding-block-start: var(--bx-space-100);
+    gap: var(--cf-space-100) var(--cf-space-300);
+    padding-block-start: var(--cf-space-100);
   }
 
-  .bx-access-explainer-page__body {
+  .cf-access-explainer-page__body {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: var(--bx-space-400);
+    gap: var(--cf-space-400);
     align-items: start;
   }
 
-  .bx-access-explainer-page__contents {
+  .cf-access-explainer-page__contents {
     min-width: 0;
   }
 
-  .bx-access-explainer-page__sections {
+  .cf-access-explainer-page__sections {
     display: flex;
     flex-direction: column;
-    gap: var(--bx-space-600);
-    max-inline-size: calc(var(--bx-space-1200) * 8);
+    gap: var(--cf-space-600);
+    max-inline-size: calc(var(--cf-space-1200) * 8);
     min-width: 0;
   }
 
-  .bx-access-explainer-page__section {
+  .cf-access-explainer-page__section {
     display: flex;
     flex-direction: column;
-    gap: var(--bx-space-200);
+    gap: var(--cf-space-200);
     min-width: 0;
-    scroll-margin-block-start: calc(var(--bx-space-1000) * 2);
+    scroll-margin-block-start: calc(var(--cf-space-1000) * 2);
   }
 
-  .bx-access-explainer-page__section:focus {
+  .cf-access-explainer-page__section:focus {
     outline: none;
   }
 
   /* The body of a section is the consumer's content. It stacks with a gap and keeps to the reading measure. A body
      with a table uses the full width of the column. */
-  .bx-access-explainer-page__section ::slotted(bx-access-explainer-section) {
+  .cf-access-explainer-page__section ::slotted(cf-access-explainer-section) {
     display: flex;
     flex-direction: column;
-    gap: var(--bx-space-200);
+    gap: var(--cf-space-200);
     max-inline-size: 64ch;
     min-width: 0;
   }
 
-  .bx-access-explainer-page__section ::slotted(bx-access-explainer-section[wide]) {
+  .cf-access-explainer-page__section ::slotted(cf-access-explainer-section[wide]) {
     max-inline-size: none;
   }
 
   /* Text and lists keep to the reading measure. The levels table uses the full width of the column. */
-  .bx-access-explainer-page__text {
+  .cf-access-explainer-page__text {
     max-inline-size: 64ch;
     margin: 0;
   }
 
-  .bx-access-explainer-page__steps {
+  .cf-access-explainer-page__steps {
     max-inline-size: 64ch;
   }
 
-  .bx-access-explainer-page__step-action {
+  .cf-access-explainer-page__step-action {
     display: block;
-    color: var(--bx-color-text-primary);
-    font-family: var(--bx-type-label-lg-font-family);
-    font-weight: var(--bx-font-weight-semibold);
-    font-size: var(--bx-type-label-lg-font-size);
-    line-height: var(--bx-type-label-lg-line-height);
+    color: var(--cf-color-text-primary);
+    font-family: var(--cf-type-label-lg-font-family);
+    font-weight: var(--cf-font-weight-semibold);
+    font-size: var(--cf-type-label-lg-font-size);
+    line-height: var(--cf-type-label-lg-line-height);
   }
 
-  .bx-access-explainer-page__step-detail {
+  .cf-access-explainer-page__step-detail {
     display: block;
-    margin-block-start: var(--bx-space-025);
+    margin-block-start: var(--cf-space-025);
   }
 
-  .bx-access-explainer-page__step-meta {
+  .cf-access-explainer-page__step-meta {
     display: block;
-    margin-block-start: var(--bx-space-050);
-    color: var(--bx-color-text-secondary);
-    font-family: var(--bx-type-body-sm-font-family);
-    font-weight: var(--bx-type-body-sm-font-weight);
-    font-size: var(--bx-type-body-sm-font-size);
-    line-height: var(--bx-type-body-sm-line-height);
+    margin-block-start: var(--cf-space-050);
+    color: var(--cf-color-text-secondary);
+    font-family: var(--cf-type-body-sm-font-family);
+    font-weight: var(--cf-type-body-sm-font-weight);
+    font-size: var(--cf-type-body-sm-font-size);
+    line-height: var(--cf-type-body-sm-line-height);
   }
 
-  .bx-access-explainer-page__limits {
+  .cf-access-explainer-page__limits {
     display: flex;
     flex-direction: column;
-    gap: var(--bx-space-200);
+    gap: var(--cf-space-200);
   }
 
   /* The index of systems, for the several systems variant. Each system is 1 link that covers its card. */
-  .bx-access-explainer-page__systems {
+  .cf-access-explainer-page__systems {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: var(--bx-space-200);
+    gap: var(--cf-space-200);
     margin: 0;
     padding: 0;
     list-style: none;
   }
 
-  .bx-access-explainer-page__system {
+  .cf-access-explainer-page__system {
     position: relative;
     display: flex;
     flex-direction: column;
-    gap: var(--bx-space-100);
-    padding: var(--bx-space-250);
-    border: var(--bx-border-width-thin) solid var(--bx-color-border-subtle);
-    border-radius: var(--bx-radius-container);
-    background: var(--bx-color-background-surface);
-    transition: border-color var(--bx-motion-duration-fast) var(--bx-motion-easing-standard),
-      box-shadow var(--bx-motion-duration-fast) var(--bx-motion-easing-standard);
+    gap: var(--cf-space-100);
+    padding: var(--cf-space-250);
+    border: var(--cf-border-width-thin) solid var(--cf-color-border-subtle);
+    border-radius: var(--cf-radius-container);
+    background: var(--cf-color-background-surface);
+    transition: border-color var(--cf-motion-duration-fast) var(--cf-motion-easing-standard),
+      box-shadow var(--cf-motion-duration-fast) var(--cf-motion-easing-standard);
   }
 
-  .bx-access-explainer-page__system:hover {
-    border-color: var(--bx-color-border-brand);
-    box-shadow: var(--bx-elevation-1);
+  .cf-access-explainer-page__system:hover {
+    border-color: var(--cf-color-border-brand);
+    box-shadow: var(--cf-elevation-1);
   }
 
-  .bx-access-explainer-page__system:focus-within {
-    outline: var(--bx-focus-ring-width) solid var(--bx-focus-ring-color);
-    outline-offset: var(--bx-focus-ring-offset);
+  .cf-access-explainer-page__system:focus-within {
+    outline: var(--cf-focus-ring-width) solid var(--cf-focus-ring-color);
+    outline-offset: var(--cf-focus-ring-offset);
   }
 
-  .bx-access-explainer-page__system-link {
-    color: var(--bx-color-text-primary);
-    font-family: var(--bx-type-title-md-font-family);
-    font-weight: var(--bx-type-title-md-font-weight);
-    font-size: var(--bx-type-title-md-font-size);
-    line-height: var(--bx-type-title-md-line-height);
+  .cf-access-explainer-page__system-link {
+    color: var(--cf-color-text-primary);
+    font-family: var(--cf-type-title-md-font-family);
+    font-weight: var(--cf-type-title-md-font-weight);
+    font-size: var(--cf-type-title-md-font-size);
+    line-height: var(--cf-type-title-md-line-height);
     text-decoration-line: none;
   }
 
-  .bx-access-explainer-page__system-link::after {
+  .cf-access-explainer-page__system-link::after {
     content: "";
     position: absolute;
     inset: 0;
   }
 
-  .bx-access-explainer-page__system-link:hover {
-    color: var(--bx-color-text-link);
+  .cf-access-explainer-page__system-link:hover {
+    color: var(--cf-color-text-link);
     text-decoration-line: underline;
   }
 
-  .bx-access-explainer-page__system-link:focus-visible {
+  .cf-access-explainer-page__system-link:focus-visible {
     outline: none;
   }
 
   @container (min-width: 480px) {
-    .bx-access-explainer-page__header {
-      gap: var(--bx-space-200);
-      padding-block-end: var(--bx-space-400);
+    .cf-access-explainer-page__header {
+      gap: var(--cf-space-200);
+      padding-block-end: var(--cf-space-400);
     }
   }
 
   /* Wide: the "On this page" list is a column beside the sections and stays in view. */
   @container (min-width: 800px) {
-    .bx-access-explainer-page__body {
-      grid-template-columns: calc(var(--bx-space-1200) * 2.5) minmax(0, 1fr);
-      gap: var(--bx-space-600);
+    .cf-access-explainer-page__body {
+      grid-template-columns: calc(var(--cf-space-1200) * 2.5) minmax(0, 1fr);
+      gap: var(--cf-space-600);
     }
 
-    .bx-access-explainer-page__body--single {
+    .cf-access-explainer-page__body--single {
       grid-template-columns: minmax(0, 1fr);
     }
 
-    .bx-access-explainer-page__contents {
+    .cf-access-explainer-page__contents {
       position: sticky;
-      inset-block-start: calc(var(--bx-space-1000) * 1.5);
+      inset-block-start: calc(var(--cf-space-1000) * 1.5);
     }
 
-    .bx-access-explainer-page__systems {
+    .cf-access-explainer-page__systems {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }

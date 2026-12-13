@@ -15,7 +15,7 @@ interface MultiHost extends HTMLElement { values: string[]; value: string; open:
 
 // The multiselect of four fruits, its input, the chosen values as the form gets them, and what the status region says.
 async function fruit(settings: Record<string, unknown> = {}): Promise<{ host: MultiHost; input: HTMLInputElement; sent: () => string[]; said: () => string }> {
-  const host = await mountElement<MultiHost>('bx-multiselect', { label: 'Fruit', name: 'fruit', options: FRUIT, ...settings });
+  const host = await mountElement<MultiHost>('cf-multiselect', { label: 'Fruit', name: 'fruit', options: FRUIT, ...settings });
   const sent = (): string[] => {
     const data = internalsOf(host).value;
     return data instanceof FormData ? data.getAll('fruit').map(String) : [];
@@ -24,8 +24,8 @@ async function fruit(settings: Record<string, unknown> = {}): Promise<{ host: Mu
 }
 
 describe('multiselect', () => {
-  it('renders bx-multiselect with its defaults', async () => {
-    const host = await mount('<bx-multiselect></bx-multiselect>');
+  it('renders cf-multiselect with its defaults', async () => {
+    const host = await mount('<cf-multiselect></cf-multiselect>');
     expect(host.classList.contains('hydrated')).toBe(true);
   });
 
@@ -35,22 +35,22 @@ describe('multiselect', () => {
     { values: ['a'], noun: 'teams', nounOne: '', text: '1 selected' },
     { values: ['a', 'b'], noun: '', nounOne: '', text: '2 selected' },
   ])('counts $values.length chosen with the nouns "$noun" and "$nounOne" as "$text"', async ({ values, noun, nounOne, text }) => {
-    const host = await mount<HTMLElement & { values: string[]; noun: string; nounOne: string }>('<bx-multiselect></bx-multiselect>');
+    const host = await mount<HTMLElement & { values: string[]; noun: string; nounOne: string }>('<cf-multiselect></cf-multiselect>');
     Object.assign(host, { values, noun, nounOne });
     await rendered();
-    expect(host.shadowRoot?.querySelector('.bx-multiselect__count')?.textContent).toBe(text);
+    expect(host.shadowRoot?.querySelector('.cf-multiselect__count')?.textContent).toBe(text);
   });
 
   it('adds each chosen option as a tag, keeps the list open, and removes an option that is chosen again', async () => {
     const { host, input, sent, said } = await fruit({ noun: 'fruits', nounOne: 'fruit' });
     const [inputs, changes] = [heard(host, 'input'), heard(host, 'change')];
     await press(input, ['ArrowDown', 'Enter', 'ArrowDown', 'Enter']);
-    expect([host.values, host.open, sent(), textsOf(host, '.bx-multiselect__tag-label')]).toEqual([['apple', 'cherry'], true, ['apple', 'cherry'], ['Apple', 'Cherry']]);
-    expect([inputs.length, changes.length, said(), textsOf(host, '.bx-multiselect__count')]).toEqual([2, 2, 'Cherry selected. 2 selected.', ['2 fruits selected']]);
+    expect([host.values, host.open, sent(), textsOf(host, '.cf-multiselect__tag-label')]).toEqual([['apple', 'cherry'], true, ['apple', 'cherry'], ['Apple', 'Cherry']]);
+    expect([inputs.length, changes.length, said(), textsOf(host, '.cf-multiselect__count')]).toEqual([2, 2, 'Cherry selected. 2 selected.', ['2 fruits selected']]);
     const options = allInside(host, '[role="option"]');
     expect(options.map((o) => o.getAttribute('aria-selected'))).toEqual(['true', 'false', 'true', 'false']);
     await click(options[0]!);
-    expect([host.values, said(), changes.length, textsOf(host, '.bx-multiselect__count')]).toEqual([['cherry'], 'Apple removed. 1 selected.', 3, ['1 fruit selected']]);
+    expect([host.values, said(), changes.length, textsOf(host, '.cf-multiselect__count')]).toEqual([['cherry'], 'Apple removed. 1 selected.', 3, ['1 fruit selected']]);
     expect(inside(host, '[role="listbox"]').getAttribute('aria-multiselectable')).toBe('true');
   });
 
@@ -66,7 +66,7 @@ describe('multiselect', () => {
     expect([host.values, changes.length]).toEqual([['apple'], 2]);
     await enter(input, '');
     await press(inside(host, '[aria-label="Remove Apple"]'), 'Delete');
-    expect([host.values, textsOf(host, '.bx-multiselect__tag-label'), textsOf(host, '.bx-multiselect__count'), changes.length]).toEqual([[], [], [], 3]);
+    expect([host.values, textsOf(host, '.cf-multiselect__tag-label'), textsOf(host, '.cf-multiselect__count'), changes.length]).toEqual([[], [], [], 3]);
   });
 
   it('moves the focus between the tags with the arrow keys, and back to the field from the last one', async () => {
@@ -107,14 +107,14 @@ describe('multiselect', () => {
   });
 
   it('is not valid without a choice when it is required, and takes values and a reset from the form', async () => {
-    const host = await mount<MultiHost>('<bx-multiselect label="Fruit" name="fruit" required value="apple, cherry"></bx-multiselect>', (holder) => {
+    const host = await mount<MultiHost>('<cf-multiselect label="Fruit" name="fruit" required value="apple, cherry"></cf-multiselect>', (holder) => {
       Reflect.set(holder.firstElementChild!, 'options', FRUIT);
     });
     const sent = (): string[] => {
       const data = internalsOf(host).value;
       return data instanceof FormData ? data.getAll('fruit').map(String) : [];
     };
-    expect([host.values, textsOf(host, '.bx-multiselect__tag-label'), internalsOf(host).validationMessage]).toEqual([['apple', 'cherry'], ['Apple', 'Cherry'], '']);
+    expect([host.values, textsOf(host, '.cf-multiselect__tag-label'), internalsOf(host).validationMessage]).toEqual([['apple', 'cherry'], ['Apple', 'Cherry'], '']);
     await click(inside(host, '[aria-label="Remove Apple"]'));
     await click(inside(host, '[aria-label="Remove Cherry"]'));
     expect([host.values, sent(), internalsOf(host).validationMessage]).toEqual([[], [], 'Choose an option']);
@@ -134,9 +134,9 @@ describe('multiselect', () => {
 // What a floating label does is checked in the text input. This checks when the label of this field rests in its box.
 it('rests a floating label in the box only while the field is empty', async () => {
   const rests = async (settings: Record<string, unknown>): Promise<boolean> => {
-    const box = inside(await mountElement('bx-multiselect', { label: 'Answer', floatingLabel: true, ...settings }), '.bx-floating-label');
+    const box = inside(await mountElement('cf-multiselect', { label: 'Answer', floatingLabel: true, ...settings }), '.cf-floating-label');
     expect(box.querySelector('#control')).not.toBeNull();
-    return box.classList.contains('bx-floating-label--resting');
+    return box.classList.contains('cf-floating-label--resting');
   };
   expect([await rests({ options: [{ value: 'a', label: 'Apple' }] }), await rests({ values: ['a'], options: [{ value: 'a', label: 'Apple' }] })]).toEqual([true, false]);
 });

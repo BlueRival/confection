@@ -1,60 +1,60 @@
 /* Implements components/appendix-section/spec.md, spec version 0.1.0. */
 /** An appendix section holds the supporting data, method, or sources that a reader checks after reading the body of a report. */
-@layer bx.elements {
-  .bx-appendix-section {
+@layer cf.elements {
+  .cf-appendix-section {
     display: flex;
     flex-direction: column;
-    gap: var(--bx-space-300);
+    gap: var(--cf-space-300);
     min-width: 0;
   }
 
-  .bx-appendix-section__eyebrow {
-    margin-block-end: calc(var(--bx-space-100) * -1);
-    color: var(--bx-color-text-brand);
-    font-family: var(--bx-type-eyebrow-font-family);
-    font-weight: var(--bx-type-eyebrow-font-weight);
-    font-size: var(--bx-type-eyebrow-font-size);
-    line-height: var(--bx-type-eyebrow-line-height);
-    letter-spacing: var(--bx-type-eyebrow-letter-spacing);
-    text-transform: var(--bx-type-eyebrow-text-transform);
+  .cf-appendix-section__eyebrow {
+    margin-block-end: calc(var(--cf-space-100) * -1);
+    color: var(--cf-color-text-brand);
+    font-family: var(--cf-type-eyebrow-font-family);
+    font-weight: var(--cf-type-eyebrow-font-weight);
+    font-size: var(--cf-type-eyebrow-font-size);
+    line-height: var(--cf-type-eyebrow-line-height);
+    letter-spacing: var(--cf-type-eyebrow-letter-spacing);
+    text-transform: var(--cf-type-eyebrow-text-transform);
   }
 
-  .bx-appendix-section__heading {
-    padding-block-end: var(--bx-space-100);
-    border-block-end: var(--bx-border-width-thin) solid var(--bx-color-border-default);
-    color: var(--bx-color-text-primary);
-    font-family: var(--bx-type-headline-md-font-family);
-    font-weight: var(--bx-type-headline-md-font-weight);
-    font-size: var(--bx-type-headline-md-font-size);
-    line-height: var(--bx-type-headline-md-line-height);
-    letter-spacing: var(--bx-type-headline-md-letter-spacing);
+  .cf-appendix-section__heading {
+    padding-block-end: var(--cf-space-100);
+    border-block-end: var(--cf-border-width-thin) solid var(--cf-color-border-default);
+    color: var(--cf-color-text-primary);
+    font-family: var(--cf-type-headline-md-font-family);
+    font-weight: var(--cf-type-headline-md-font-weight);
+    font-size: var(--cf-type-headline-md-font-size);
+    line-height: var(--cf-type-headline-md-line-height);
+    letter-spacing: var(--cf-type-headline-md-letter-spacing);
     text-wrap: balance;
   }
 
-  .bx-appendix-section__purpose {
-    color: var(--bx-color-text-primary);
-    font-family: var(--bx-type-body-lg-font-family);
-    font-weight: var(--bx-type-body-lg-font-weight);
-    font-size: var(--bx-type-body-lg-font-size);
-    line-height: var(--bx-type-body-lg-line-height);
-    letter-spacing: var(--bx-type-body-lg-letter-spacing);
+  .cf-appendix-section__purpose {
+    color: var(--cf-color-text-primary);
+    font-family: var(--cf-type-body-lg-font-family);
+    font-weight: var(--cf-type-body-lg-font-weight);
+    font-size: var(--cf-type-body-lg-font-size);
+    line-height: var(--cf-type-body-lg-line-height);
+    letter-spacing: var(--cf-type-body-lg-letter-spacing);
     text-wrap: pretty;
   }
 
-  .bx-appendix-section__content {
+  .cf-appendix-section__content {
     display: flex;
     flex-direction: column;
-    gap: var(--bx-space-200);
+    gap: var(--cf-space-200);
     min-width: 0;
   }
 
-  .bx-appendix-section__notes,
-  .bx-appendix-section__source {
-    color: var(--bx-color-text-secondary);
-    font-family: var(--bx-type-caption-font-family);
-    font-weight: var(--bx-type-caption-font-weight);
-    font-size: var(--bx-type-caption-font-size);
-    line-height: var(--bx-type-caption-line-height);
-    letter-spacing: var(--bx-type-caption-letter-spacing);
+  .cf-appendix-section__notes,
+  .cf-appendix-section__source {
+    color: var(--cf-color-text-secondary);
+    font-family: var(--cf-type-caption-font-family);
+    font-weight: var(--cf-type-caption-font-weight);
+    font-size: var(--cf-type-caption-font-size);
+    line-height: var(--cf-type-caption-line-height);
+    letter-spacing: var(--cf-type-caption-letter-spacing);
   }
 }

@@ -9,33 +9,33 @@ import { infoScaleSheet } from './values/scale-alias.ts';
 
 describe('namedOutputs', () => {
   it('names each output after its event and drops the list of outputs', () => {
-    const source = "@Component({\n  inputs: ['a'],\n  outputs: ['bx-change', 'bx-open-change'],\n})\nclass A {\n  @Output() bxChange = new EventEmitter();\n  @Output() bxOpenChange = new EventEmitter();\n}\n";
+    const source = "@Component({\n  inputs: ['a'],\n  outputs: ['cf-change', 'cf-open-change'],\n})\nclass A {\n  @Output() cfChange = new EventEmitter();\n  @Output() cfOpenChange = new EventEmitter();\n}\n";
     const made = namedOutputs(source);
-    expect(made).toContain("@Output('bx-change') bxChange = ");
-    expect(made).toContain("@Output('bx-open-change') bxOpenChange = ");
+    expect(made).toContain("@Output('cf-change') cfChange = ");
+    expect(made).toContain("@Output('cf-open-change') cfOpenChange = ");
     expect(made).not.toContain('outputs: [');
   });
 
   it('refuses an output with no event name', () => {
-    expect(() => namedOutputs('  @Output() bxGone = new EventEmitter();')).toThrow('output bxGone with no event name');
+    expect(() => namedOutputs('  @Output() cfGone = new EventEmitter();')).toThrow('output cfGone with no event name');
   });
 });
 
 describe('htmlElementTypes', () => {
   const SOURCE = [
     "import type { StencilReactComponent, EventName } from '@stencil/react-output-target/runtime';",
-    'export const BxButton: StencilReactComponent<BxButtonElement, BxButtonEvents, Components.BxButton> = /*@__PURE__*/ createComponent<BxButtonElement, BxButtonEvents, Components.BxButton>({',
-    "    tagName: 'bx-button',",
-    '    elementClass: BxButtonElement,',
+    'export const CfButton: StencilReactComponent<CfButtonElement, CfButtonEvents, Components.CfButton> = /*@__PURE__*/ createComponent<CfButtonElement, CfButtonEvents, Components.CfButton>({',
+    "    tagName: 'cf-button',",
+    '    elementClass: CfButtonElement,',
     '});',
     '',
   ].join('\n');
 
   it('types the element of each tag as an HTML element with the settings of the tag', () => {
     const made = htmlElementTypes(SOURCE);
-    expect(made).toContain('export const BxButton: TagComponent<BxButtonEvents, Components.BxButton> = ');
-    expect(made).toContain('createComponent<TagElement<Components.BxButton>, BxButtonEvents, Components.BxButton>');
-    expect(made).toContain('elementClass: BxButtonElement as never,');
+    expect(made).toContain('export const CfButton: TagComponent<CfButtonEvents, Components.CfButton> = ');
+    expect(made).toContain('createComponent<TagElement<Components.CfButton>, CfButtonEvents, Components.CfButton>');
+    expect(made).toContain('elementClass: CfButtonElement as never,');
     expect(made).toContain('}) as never;');
     expect(made).toContain('type TagElement<C> = ');
   });
@@ -50,7 +50,7 @@ describe('htmlElementTypes', () => {
 
 describe('the module that registers every component', () => {
   it('finds each register function once, in the order of the names', () => {
-    expect(defineNames('export { defineCustomElementBxTag, defineCustomElementBxButton };\ndeclare const defineCustomElementBxTag: x;')).toEqual(['defineCustomElementBxButton', 'defineCustomElementBxTag']);
+    expect(defineNames('export { defineCustomElementCfTag, defineCustomElementCfButton };\ndeclare const defineCustomElementCfTag: x;')).toEqual(['defineCustomElementCfButton', 'defineCustomElementCfTag']);
     expect(defineNames('export {};')).toEqual([]);
   });
 
@@ -62,8 +62,8 @@ describe('the module that registers every component', () => {
 
 describe('the interface of an element', () => {
   it('puts the settings of the tag after the HTML properties of the same name', () => {
-    expect(elementInterface('interface BxTag extends Components.BxTag, HTMLElement {}')).toBe('interface BxTag extends Omit<Components.BxTag, keyof HTMLElement>, HTMLElement {}');
-    expect(globalElementInterfaces('    interface HTMLBxTagElement extends Components.BxTag, HTMLStencilElement {')).toBe('    interface HTMLBxTagElement extends Omit<Components.BxTag, keyof HTMLStencilElement>, HTMLStencilElement {');
+    expect(elementInterface('interface CfTag extends Components.CfTag, HTMLElement {}')).toBe('interface CfTag extends Omit<Components.CfTag, keyof HTMLElement>, HTMLElement {}');
+    expect(globalElementInterfaces('    interface HTMLCfTagElement extends Components.CfTag, HTMLStencilElement {')).toBe('    interface HTMLCfTagElement extends Omit<Components.CfTag, keyof HTMLStencilElement>, HTMLStencilElement {');
   });
 });
 

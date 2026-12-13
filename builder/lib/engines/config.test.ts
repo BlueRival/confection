@@ -70,7 +70,7 @@ describe('normalizeConfig of a full explicit config', () => {
       ['cyan', 'cyan', '#007E9A', undefined],
       ['slate', 'slate', undefined, undefined],
     ]);
-    expect([result.brandName, result.theme, result.templatePrefix, result.prefix]).toEqual(['Acme', { default: 'dark' }, 'tp', 'bx']);
+    expect([result.brandName, result.theme, result.templatePrefix, result.prefix]).toEqual(['Acme', { default: 'dark' }, 'tp', 'cf']);
   });
 
   it('keeps every default and says each one in a note, in the order the sections are read', () => {
