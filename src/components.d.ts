@@ -10894,14 +10894,27 @@ export namespace Components {
     }
     /**
      * A tag names the category of an item, such as a service or an owner. The label, the variant, the palette color, and
-     * the icon are attributes. A tag is read-only and has no content between the tags.
+     * the icon are attributes. A tag has no content between the tags. `clickable` makes the label a button, and `href`
+     * makes it a link. `removable` adds a button that asks the page to remove the tag: the page takes the tag away and
+     * moves the focus to the next tag.
+     * @fires click - Native click.
+     * @fires bx-remove - When the user presses the remove button. `detail.label` is the label of the tag.
      */
     interface BxTag {
+        /**
+          * Makes the label a button.
+          * @default false
+         */
+        "clickable": boolean;
         /**
           * The name of a palette color, such as blue-20.
           * @default ''
          */
         "color": string;
+        /**
+          * Makes the label a link to this address.
+         */
+        "href"?: string;
         /**
           * The name of the icon before the label.
           * @default ''
@@ -10912,6 +10925,11 @@ export namespace Components {
           * @default ''
          */
         "label": string;
+        /**
+          * Shows a button at the end that asks the page to remove the tag.
+          * @default false
+         */
+        "removable": boolean;
         /**
           * The look of the tag: neutral or brand.
           * @default 'neutral'
@@ -12341,6 +12359,10 @@ export interface BxStatusStripCustomEvent<T> extends CustomEvent<T> {
 export interface BxTabsCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLBxTabsElement;
+}
+export interface BxTagCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLBxTagElement;
 }
 export interface BxTaskListCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -16262,11 +16284,26 @@ declare global {
         prototype: HTMLBxTabsPanelElement;
         new (): HTMLBxTabsPanelElement;
     };
+    interface HTMLBxTagElementEventMap {
+        "bx-remove": { label: string };
+    }
     /**
      * A tag names the category of an item, such as a service or an owner. The label, the variant, the palette color, and
-     * the icon are attributes. A tag is read-only and has no content between the tags.
+     * the icon are attributes. A tag has no content between the tags. `clickable` makes the label a button, and `href`
+     * makes it a link. `removable` adds a button that asks the page to remove the tag: the page takes the tag away and
+     * moves the focus to the next tag.
+     * @fires click - Native click.
+     * @fires bx-remove - When the user presses the remove button. `detail.label` is the label of the tag.
      */
     interface HTMLBxTagElement extends Components.BxTag, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLBxTagElementEventMap>(type: K, listener: (this: HTMLBxTagElement, ev: BxTagCustomEvent<HTMLBxTagElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLBxTagElementEventMap>(type: K, listener: (this: HTMLBxTagElement, ev: BxTagCustomEvent<HTMLBxTagElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
     }
     var HTMLBxTagElement: {
         prototype: HTMLBxTagElement;
@@ -27794,14 +27831,27 @@ declare namespace LocalJSX {
     }
     /**
      * A tag names the category of an item, such as a service or an owner. The label, the variant, the palette color, and
-     * the icon are attributes. A tag is read-only and has no content between the tags.
+     * the icon are attributes. A tag has no content between the tags. `clickable` makes the label a button, and `href`
+     * makes it a link. `removable` adds a button that asks the page to remove the tag: the page takes the tag away and
+     * moves the focus to the next tag.
+     * @fires click - Native click.
+     * @fires bx-remove - When the user presses the remove button. `detail.label` is the label of the tag.
      */
     interface BxTag {
+        /**
+          * Makes the label a button.
+          * @default false
+         */
+        "clickable"?: boolean;
         /**
           * The name of a palette color, such as blue-20.
           * @default ''
          */
         "color"?: string;
+        /**
+          * Makes the label a link to this address.
+         */
+        "href"?: string;
         /**
           * The name of the icon before the label.
           * @default ''
@@ -27812,6 +27862,15 @@ declare namespace LocalJSX {
           * @default ''
          */
         "label"?: string;
+        /**
+          * When the user presses the remove button. `detail.label` is the label of the tag.
+         */
+        "onBx-remove"?: (event: BxTagCustomEvent<{ label: string }>) => void;
+        /**
+          * Shows a button at the end that asks the page to remove the tag.
+          * @default false
+         */
+        "removable"?: boolean;
         /**
           * The look of the tag: neutral or brand.
           * @default 'neutral'
@@ -30895,6 +30954,9 @@ declare namespace LocalJSX {
         "variant": 'neutral' | 'brand';
         "color": string;
         "iconName": IconName | '';
+        "clickable": boolean;
+        "href": string;
+        "removable": boolean;
     }
     interface BxTaskListAttributes {
         "headingLevel": number;
@@ -33004,7 +33066,11 @@ declare module "@stencil/core" {
             "bx-tabs-panel": LocalJSX.IntrinsicElements["bx-tabs-panel"] & JSXBase.HTMLAttributes<HTMLBxTabsPanelElement>;
             /**
              * A tag names the category of an item, such as a service or an owner. The label, the variant, the palette color, and
-             * the icon are attributes. A tag is read-only and has no content between the tags.
+             * the icon are attributes. A tag has no content between the tags. `clickable` makes the label a button, and `href`
+             * makes it a link. `removable` adds a button that asks the page to remove the tag: the page takes the tag away and
+             * moves the focus to the next tag.
+             * @fires click - Native click.
+             * @fires bx-remove - When the user presses the remove button. `detail.label` is the label of the tag.
              */
             "bx-tag": LocalJSX.IntrinsicElements["bx-tag"] & JSXBase.HTMLAttributes<HTMLBxTagElement>;
             /**

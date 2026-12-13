@@ -45,6 +45,80 @@
     color: var(--bx-palette-icon, var(--bx-color-text-secondary));
   }
 
+  /* The label is a button or a link: it takes the whole tag up to the remove button. */
+  .bx-tag--action {
+    gap: 0;
+    padding: 0;
+  }
+
+  .bx-tag--removable {
+    padding-block: 0;
+    padding-inline-end: 0;
+  }
+
+  .bx-tag__control {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--bx-space-050);
+    min-inline-size: 0;
+    min-block-size: var(--bx-size-target-min);
+    margin: 0;
+    padding: var(--bx-space-025) var(--bx-space-100);
+    border: 0;
+    border-radius: inherit;
+    background: transparent;
+    color: inherit;
+    font: inherit;
+    letter-spacing: inherit;
+    text-align: start;
+    text-decoration: none;
+    cursor: pointer;
+    transition: background-color var(--bx-motion-duration-fast) var(--bx-motion-easing-standard);
+  }
+
+  .bx-tag--removable .bx-tag__control {
+    padding-inline-end: var(--bx-space-050);
+  }
+
+  .bx-tag__remove {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    align-self: stretch;
+    justify-content: center;
+    inline-size: var(--bx-size-target-min);
+    min-block-size: var(--bx-size-target-min);
+    margin: 0;
+    padding: 0;
+    border: 0;
+    border-radius: inherit;
+    background: transparent;
+    color: inherit;
+    cursor: pointer;
+    transition: background-color var(--bx-motion-duration-fast) var(--bx-motion-easing-standard);
+  }
+
+  .bx-tag__control:hover,
+  .bx-tag__remove:hover {
+    background: color-mix(in srgb, currentColor calc(var(--bx-opacity-state-hover) * 100%), transparent);
+  }
+
+  .bx-tag__control:active,
+  .bx-tag__remove:active {
+    background: color-mix(in srgb, currentColor calc(var(--bx-opacity-state-pressed) * 100%), transparent);
+  }
+
+  .bx-tag__control:focus-visible,
+  .bx-tag__remove:focus-visible {
+    outline: var(--bx-focus-ring-width) solid var(--bx-focus-ring-color);
+    outline-offset: calc(var(--bx-focus-ring-width) * -1);
+  }
+
+  .bx-tag__remove-icon {
+    inline-size: 1em;
+    block-size: 1em;
+  }
+
   .bx-tag__label {
     min-width: 0;
     overflow-wrap: anywhere;
