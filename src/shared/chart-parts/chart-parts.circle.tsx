@@ -29,6 +29,8 @@ export interface Circle {
   readonly labels: readonly CircleLabel[];
   /** The number of a ring. It has no unit, because the rings are close to each other and to the names. */
   readonly tickText: (value: number) => string;
+  /** The unit of the values, written once in the upper left corner. */
+  readonly unit: string;
   /** The place at a radius on the spoke of a category. Half a category is a place between two spokes. */
   readonly at: (category: number, radius: number) => Point;
   readonly radius: (value: number) => number;
@@ -90,7 +92,7 @@ export function circleOf({ w, h: height, labels, values, fmt }: CircleInput): Ci
     const [x, middle] = at(i, outer + LABEL_SPACE + FONT / 2);
     return { text, x, y: middle + FONT * 0.32, anchor: anchorOf(directionOf(i, texts.length)[0]) };
   });
-  return { cx, cy, hole: outer * HOLE, outer, ticks, labels: thinned(placed), tickText: tickFormat([...ticks], { ...fmt, unit: '' }), at, radius };
+  return { cx, cy, hole: outer * HOLE, outer, ticks, labels: thinned(placed), tickText: tickFormat([...ticks], { ...fmt, unit: '' }), unit: fmt.unit ?? '', at, radius };
 }
 
 /** The rings of the values, behind the marks. */
@@ -101,16 +103,18 @@ export const circleRings = ({ cx, cy, ticks, radius }: Circle): VNode => (
 );
 
 /** The numbers of the rings, halfway between the last category and the first, and the names of the categories around the circle. */
-export function circleTexts({ ticks, labels, tickText, at, radius }: Circle, active: number): VNode {
+export function circleTexts({ ticks, labels, tickText, unit, at, radius }: Circle, active: number): VNode {
   const numbers = [...ticks].reverse().map((tick) => {
     const [x, y] = at(-0.5, radius(tick));
     return { text: tickText(tick), x, y: y + FONT * 0.32, anchor: 'middle' as const };
   });
   // The names of the categories come first: a number that would touch one, or a number farther out, is left out.
   const names = labels.filter(({ shown }) => shown);
-  const clear = keepClear([...names, ...numbers].map(boxOf)).slice(names.length);
+  const corner = { text: unit, x: 0, y: FONT, anchor: 'start' as const };
+  const [unitClear, ...clear] = keepClear([...names, corner, ...numbers].map(boxOf)).slice(names.length);
   return (
     <Fragment>
+      {unit && unitClear ? <text class="bx-chart-circle__unit" x={corner.x} y={corner.y} pointer-events="none">{unit}</text> : null}
       {numbers.filter((_, k) => clear[k]).map(({ text, x, y, anchor }) => <text class="bx-chart-circle__number" data-under-tooltip x={x} y={y} text-anchor={anchor} pointer-events="none">{text}</text>)}
       {labels.map(({ text, x, y, anchor, shown }, i) => (shown
         ? <text class={`bx-chart-axis__category ${i === active ? 'bx-chart-axis__category--active' : ''}`} x={x} y={y} text-anchor={anchor} pointer-events="none">{text}</text>

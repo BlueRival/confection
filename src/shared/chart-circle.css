@@ -8,6 +8,12 @@
 
   .bx-chart-circle__ring--zero { stroke: var(--bx-color-border-strong); }
 
+  .bx-chart-circle__unit {
+    fill: var(--bx-color-text-secondary);
+    font-family: var(--bx-type-label-sm-font-family);
+    font-size: var(--bx-type-label-sm-font-size);
+  }
+
   /* The numbers stand over the rings and the marks, so an edge in the color of the surface keeps them readable. */
   .bx-chart-circle__number {
     fill: var(--bx-color-text-secondary);

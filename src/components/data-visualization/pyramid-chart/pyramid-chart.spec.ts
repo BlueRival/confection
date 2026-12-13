@@ -54,6 +54,15 @@ describe('pyramid-chart', () => {
     expect(Number(root.querySelector('.bx-chart-axis__value')?.getAttribute('x')) - corner).toBeCloseTo(12, 3);
   });
 
+  it('stands in the middle of a wide container, with its names and values', async () => {
+    const root = await drawn(TAG, { data: levels(100, 300) }, [1400, 280]);
+    const shift = Number(root.querySelector('[part="plot"] g[transform]')?.getAttribute('transform')?.match(/translate\(([\d.]+)/)?.[1]);
+    const value = root.querySelector('.bx-chart-axis__value');
+    const textEnd = Number(value?.getAttribute('x')) + shift + 30;
+    expect(shift).toBeGreaterThan(300);
+    expect(Math.abs(shift - (1400 - textEnd))).toBeLessThan(12);
+  });
+
   it('keeps the texts of thin levels apart and inside the drawing', async () => {
     const root = await drawn(TAG, { data: levels(1, 1, 5000, 1, 1, 1), size: 'sm' }, [600, 200]);
     const rows = rowsOf(root);

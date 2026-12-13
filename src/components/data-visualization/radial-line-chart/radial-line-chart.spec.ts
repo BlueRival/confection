@@ -105,6 +105,16 @@ describe('radial-line-chart', () => {
     expect(touching).toEqual([]);
   });
 
+  it('writes the unit once in the corner, and leaves it out where it would touch a name', async () => {
+    const data = { data: rows([1, 2, 3, 4, 5, 6, 7, 8]), series: one, unit: 'degrees Celsius' };
+    const wide = await drawn(TAG, data, [640, 360]);
+    expect(textsOf(wide.host, '.bx-chart-circle__unit')).toEqual(['degrees Celsius']);
+    const narrow = await drawn(TAG, { ...data, unit: 'degrees Celsius at the surface', size: 'sm' }, [400, 280]);
+    expect(textsOf(narrow.host, '.bx-chart-circle__unit')).toEqual([]);
+    const none = await drawn(TAG, { ...data, unit: '' }, [640, 360]);
+    expect(textsOf(none.host, '.bx-chart-circle__unit')).toEqual([]);
+  });
+
   it('has no legend for one line', async () => {
     const host = await mountElement(TAG, { data: rows([1, 2, 3]), series: one });
     expect(allInside(host, '[part="legend"]')).toEqual([]);
