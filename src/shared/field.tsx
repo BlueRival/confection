@@ -7,6 +7,7 @@
 // (`@Element() host` and `@AttachInternals() internals`), which this class reads.
 import { Prop, h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
+import { FIELD_DRAWN } from './drawn';
 import { Icon } from './icon/icon';
 
 export type NativeControl = HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement;
@@ -47,6 +48,7 @@ export abstract class BxField {
   componentDidRender(): void {
     this.internals.setFormValue(this.formValue);
     this.syncValidity();
+    this.host.dispatchEvent(new Event(FIELD_DRAWN, { bubbles: true }));
   }
 
   // Copies the native control's validity to the host. A consumer error message makes the control invalid.

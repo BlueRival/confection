@@ -3,6 +3,7 @@ import { Component, Element, State, Prop, forceUpdate, Event, h } from '@stencil
 import type { EventEmitter } from '@stencil/core';
 import { Icon } from '../../../shared/icon/icon';
 import type { ActiveFilter, FilterDetail } from './filter-bar.types';
+import { FIELD_DRAWN } from '../../../shared/drawn';
 import { resizeObserver } from '../../../shared/observers';
 
 // The container width, in pixels, from which the filters sit in the bar. This is the `container.wide` token value.
@@ -70,6 +71,7 @@ const textOf = (control: Element, name: string): string => {
  * @part filters-button - The button that opens the filters on a narrow container.
  * @part applied - The list of applied filter tags.
  * @part tag - One applied filter tag, a button that removes the filter.
+ * @part icon - Each icon it shows.
  * @part clear-all - The Clear all button.
  * @part count - The result count.
  * @part drawer - The drawer that holds the filters on a narrow container.
@@ -111,6 +113,7 @@ export class BxFilterBar {
   connectedCallback(): void {
     this.host.addEventListener('input', this.handleControl);
     this.host.addEventListener('change', this.handleControl);
+    this.host.addEventListener(FIELD_DRAWN, this.refresh);
     this.resizeObserver = resizeObserver(([entry]) => { if (entry) this._wide = entry.contentRect.width >= WIDE; });
     this.resizeObserver.observe(this.host);
   }
@@ -118,6 +121,7 @@ export class BxFilterBar {
   disconnectedCallback(): void {
     this.host.removeEventListener('input', this.handleControl);
     this.host.removeEventListener('change', this.handleControl);
+    this.host.removeEventListener(FIELD_DRAWN, this.refresh);
     this.resizeObserver?.disconnect();
     clearTimeout(this.timer);
   }
@@ -138,7 +142,7 @@ export class BxFilterBar {
     return { name, label, value, text: `${label}: ${text}`, search, control, key };
   }
 
-  // Reads every control and rebuilds the list of active filters. Call it after setting a control's value in code.
+  // Reads every control and rebuilds the list of active filters: after a person changes a control, and after the page sets one by code.
   private readonly refresh = (): void => {
     const filters: ActiveFilter[] = [];
     for (const { control, search } of this.controls) {

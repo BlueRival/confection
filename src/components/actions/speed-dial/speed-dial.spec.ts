@@ -53,6 +53,21 @@ describe('speed-dial', () => {
       .toEqual([[{ value: 'folder' }], 'false', true]);
   });
 
+  it('is at the end edge from its first drawing, before its place is measured', () => {
+    const host = document.createElement('bx-speed-dial');
+    const { resolve, promise } = Promise.withResolvers<boolean>();
+    const watch = new MutationObserver(() => {
+      const drawn = host.shadowRoot?.querySelector('.bx-speed-dial');
+      if (!drawn) return;
+      watch.disconnect();
+      resolve(drawn.classList.contains('bx-dropdown-menu--end'));
+    });
+    Object.assign(host, { label: 'Add', items: ITEMS, open: true });
+    document.body.append(host);
+    watch.observe(host.shadowRoot!, { childList: true, subtree: true });
+    return expect(promise).resolves.toBe(true);
+  });
+
   it('lines its actions up with the end edge of the button, above it', async () => {
     const { restore } = placeBoxes({ '.bx-button': [800, 720, 56, 56], '.bx-dropdown-menu__menu': [600, 560, 256, 150] });
     try {

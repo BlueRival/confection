@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { mount, rendered } from '../../../../spec-support/mount.ts';
 import './character-count.tsx';
+import '../textarea/textarea.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { samples } from './character-count.samples.ts';
 import { enter, textsOf } from '../../../../spec-support/user.ts';
@@ -34,6 +35,12 @@ describe('how the count follows the field', () => {
       await enter(field, text);
       expect(countOf(host)).toBe(count);
     }
+  });
+
+  it('counts the text that the page sets on a library field by code later', async () => {
+    const host = await counted('<bx-character-count limit="10"><bx-textarea label="Note"></bx-textarea></bx-character-count>');
+    Reflect.set(host.querySelector('bx-textarea')!, 'value', 'abcd');
+    await vi.waitFor(() => expect(countOf(host)).toBe('6 characters remaining'));
   });
 
   it('tells a screen reader only near the limit, and only once the person stops typing', async () => {

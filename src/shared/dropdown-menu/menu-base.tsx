@@ -64,6 +64,8 @@ export abstract class BxMenuBase {
 
   componentWillRender(): void {
     applyDefaults<BxMenuBase>(this, DEFAULTS);
+    // Until its place is measured, the menu is at the edge it asks for, so it does not jump there from the other one.
+    if (this.seen === null) this._end = this.edge() === 'end';
   }
 
   componentDidRender(): void {

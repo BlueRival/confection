@@ -11,6 +11,7 @@ import { textsBelowContrast } from './contrast.ts';
 import { contrastMath } from './contrast-math.ts';
 import { brokenSentences } from './broken-sentences.ts';
 import { wordsReadAsOne } from './joined-words.ts';
+import { drawingSchema, readDrawings } from './drawing.ts';
 
 const ORIGIN = 'http://sheet.test';
 const TYPES: Readonly<Record<string, string>> = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.woff2': 'font/woff2', '.json': 'application/json' };
@@ -38,6 +39,8 @@ export const pageReportSchema = z.object({
   textsBelowContrast: z.array(z.string()),
   brokenSentences: z.array(z.string()),
   wordsReadAsOne: z.array(z.string()),
+  /** Every sample as this page draws it. */
+  drawings: z.array(drawingSchema).readonly(),
   /** The background color of the page, which says which theme it shows. */
   background: z.string(),
 });
@@ -278,12 +281,13 @@ export async function loadPage(browser: Browser, at: PageToLoad): Promise<PageRe
     const read: unknown = await page.evaluate(readPage, at.samples);
     const modals = await showModals(page, at);
     const samplesThatLeaveTheirRoom = (await hasRooms(page)) ? [] : z.array(z.string()).parse(await page.evaluate(SAMPLES_OUT_OF_ROOM));
+    const drawings: unknown = await page.evaluate(readDrawings);
     if (at.watched) await walk(page);
     const contrast = at.alone ? contrastSchema.parse(await page.evaluate(MEASURE_CONTRAST)) : { checked: 0, below: [] };
     const joined: unknown = at.alone ? await page.evaluate(wordsReadAsOne) : [];
     const broken: unknown = at.alone ? await page.evaluate(brokenSentences) : [];
     const background = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
-    return pageReportSchema.parse({ ...Object(read), ...modals, samplesThatLeaveTheirRoom, textsChecked: contrast.checked, textsBelowContrast: contrast.below, wordsReadAsOne: joined, brokenSentences: broken, background, errors });
+    return pageReportSchema.parse({ ...Object(read), ...modals, samplesThatLeaveTheirRoom, textsChecked: contrast.checked, textsBelowContrast: contrast.below, wordsReadAsOne: joined, brokenSentences: broken, drawings, background, errors });
   } finally {
     await context.close();
   }
