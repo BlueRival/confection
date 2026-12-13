@@ -148,17 +148,15 @@
   }
 
   /* Header cells */
-  .bx-data-table__head-cell {
-    padding-block: var(--bx-space-100);
+  /* One line of text is as tall as the box that selects all rows, so the two are on one line at every font and line height. */
+  .bx-data-table__head-cell,
+  .bx-data-table--compact .bx-data-table__head-cell {
+    padding-block: calc((var(--_control) - 1lh) / 2);
   }
 
   .bx-data-table__head-cell[aria-sort="ascending"],
   .bx-data-table__head-cell[aria-sort="descending"] {
     color: var(--bx-color-text-primary);
-  }
-
-  .bx-data-table--compact .bx-data-table__head-cell {
-    padding-block: var(--bx-space-050);
   }
 
   .bx-data-table__sort {
@@ -208,8 +206,13 @@
     inline-size: var(--_select-width);
     min-inline-size: var(--_select-width);
     max-inline-size: var(--_select-width);
-    padding: 0;
     text-align: center;
+  }
+
+  /* The box has no padding around it at any density, so it does not make a compact row taller. */
+  .bx-data-table .bx-data-table__select-head,
+  .bx-data-table .bx-data-table__select-cell {
+    padding: 0;
   }
 
   .bx-data-table__select-label {

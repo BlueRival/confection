@@ -38,7 +38,7 @@
 
   .bx-textarea[aria-invalid="true"] {
     border-color: var(--bx-color-border-error);
-    box-shadow: inset 0 0 0 1px var(--bx-color-border-error);
+    box-shadow: inset 0 0 0 var(--bx-border-width-thin) var(--bx-color-border-error);
   }
 
   .bx-textarea[readonly] {

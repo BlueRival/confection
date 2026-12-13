@@ -4,7 +4,7 @@ import { AttachInternals, Component, Element, Prop, State, h } from '@stencil/co
 import type { VNode } from '@stencil/core';
 import { BxTextControl } from '../../../shared/text-control';
 import { Icon } from '../../../shared/icon/icon';
-import { opensAbove } from '../../../shared/popup';
+import { inWindow, opensAbove } from '../../../shared/popup';
 import { entriesOf, matchIndex, nearestEnabled } from './select.helpers';
 import type { SelectEntry, SelectItem } from './select.types';
 
@@ -166,9 +166,10 @@ export class BxSelect extends BxTextControl {
     const below = window.innerHeight - box.bottom - gap - edge;
     const above = box.top - gap - edge;
     const up = opensAbove(box, height + gap + edge);
-    const room = up ? above : below;
+    // A control outside the window has no room to measure, so its list keeps its full height.
+    const room = inWindow(box) ? Math.max(up ? above : below, 0) : height;
     Object.assign(listbox.style, {
-      maxBlockSize: `${Math.max(room, 0)}px`,
+      maxBlockSize: `${room}px`,
       top: `${up ? box.top - gap - Math.min(height, room) : box.bottom + gap}px`,
     });
   }
