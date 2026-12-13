@@ -5,7 +5,7 @@ import type { Browser, Page } from 'playwright';
 import { libraryDescriptionSchema } from '../builder/boundaries/library-description.ts';
 
 const DIST = path.resolve(import.meta.dirname, '..', 'dist');
-const ORIGIN = 'http://library.test';
+const ORIGIN = 'https://library.test';
 const TYPES: Readonly<Record<string, string>> = { '.js': 'text/javascript', '.css': 'text/css', '.woff2': 'font/woff2' };
 
 /** The start of the name of every element of the build. */
