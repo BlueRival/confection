@@ -75,8 +75,8 @@ Total estimate: 319 minutes.
 
 | Batch | id | name | est | start | end | actual | delta | theory |
 |---|---|---|---|---|---|---|---|---|
-| Package | I1 | the built library is in the package | 8 | 2026-12-13 10:29 | | | | |
-| Package | I2 | the builder runs once installed | 12 | | | | | |
-| Package | I3 | one command for users | 25 | | | | | |
-| Package | I4 | frameworks as optional requirements | 8 | | | | | |
-| Package | I5 | four trial apps from the packed file | 25 | | | | | |
+| Package | I1 | the built library is in the package | 8 | 2026-12-13 10:29 | 2026-12-13 10:44 | 15 for I1 to I4 | -72% for I1 to I4 | Built as one piece with the other three of I1 to I4, so the four share one clock: 15 minutes against an estimate of 53. The build steps existed and needed one entry point, not new code. |
+| Package | I2 | the builder runs once installed | 12 | 2026-12-13 10:29 | 2026-12-13 10:44 | 15 for I1 to I4 | -72% for I1 to I4 | See I1. |
+| Package | I3 | one command for users | 25 | 2026-12-13 10:29 | 2026-12-13 10:44 | 15 for I1 to I4 | -72% for I1 to I4 | See I1. |
+| Package | I4 | frameworks as optional requirements | 8 | 2026-12-13 10:29 | 2026-12-13 10:44 | 15 for I1 to I4 | -72% for I1 to I4 | See I1. |
+| Package | I5 | four trial apps from the packed file | 25 | 2026-12-13 10:44 | 2026-12-13 11:02 | 18 | -28% | The four applications showed three faults of the library that no earlier test had: a type without a definition, values lost when the library registers late, and a header that did not line up with the content. Each fault got a test and a fix. |
