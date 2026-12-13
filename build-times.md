@@ -47,7 +47,7 @@ Total estimate: 319 minutes.
 | Batch | id | name | est | start | end | actual | delta | theory |
 |---|---|---|---|---|---|---|---|---|
 | Brand | F1 | line thickness and corners | none | 2026-12-13 06:03 | 2026-12-13 06:14 | 11.2 | | No estimate was made before the start. |
-| Brand | F2 | frameworks compared with each other | 25 | | | | | |
+| Brand | F2 | frameworks compared with each other | 25 | 2026-12-13 06:14 | 2026-12-13 06:24 | 9.4 | -62% | The estimate allowed for faults in the wrappers of each framework. There were none: the differences came from rounding, from two faults in how the test pages were written and read, and from two faults in shared code, each fixed once. |
 | Brand | F3 | six brand configs in one framework | 30 | | | | | |
 | Brand | F4 | closest stock font for a raw brand font | 45 | | | | | |
 | Brand | F5 | extreme brand colors | 30 | | | | | |
