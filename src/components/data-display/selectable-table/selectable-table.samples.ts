@@ -15,8 +15,10 @@ const ROWS: SampleValue = [
   { id: 'p5', name: 'audit-archive', owner: 'Security team', region: 'eu-west', cost: '$960' },
 ];
 
+const DETAIL = '<p slot="detail-p2">A copy of storefront-prod for trying changes. Its data is replaced every night.</p>';
+
 export const samples: readonly Sample[] = [
   { name: 'Nothing selected', tag: 'bx-selectable-table', settings: { columns: COLUMNS, rows: ROWS, caption: 'Projects', itemName: 'projects' }, html: '' },
   { name: 'Two rows selected with an action', tag: 'bx-selectable-table', settings: { columns: COLUMNS, rows: ROWS, caption: 'Projects', itemName: 'projects', selectedIds: ['p1', 'p3'] }, html: '<bx-button slot="bulk-actions" variant="secondary" size="sm">Archive</bx-button>' },
-  { name: 'Compact and striped', tag: 'bx-selectable-table', settings: { columns: COLUMNS, rows: ROWS, caption: 'Projects', itemName: 'projects', density: 'compact', striped: true, selectedIds: ['p5'] }, html: '' },
+  { name: 'Compact and striped, with a row open', tag: 'bx-selectable-table', settings: { columns: COLUMNS, rows: ROWS, caption: 'Projects', itemName: 'projects', density: 'compact', striped: true, selectedIds: ['p5'], expandable: true, openIds: ['p2'] }, html: DETAIL },
 ];

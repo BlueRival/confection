@@ -4,6 +4,7 @@
 - Let people find a record by sorting a column or by searching and filtering in the toolbar.
 - Let people choose several records and act on them together, such as exporting or requesting a review.
 - Show status and counts next to each record with `status-pill`, `badge`, and `numeric-cell`.
+- Let people open a row to read more about a record without leaving the table: set `expandable` and put the detail of each row in the slot `detail-<id>`.
 
 ## When not to use
 
@@ -22,6 +23,7 @@
 5. Show a status with `status-pill`, never with color alone. Show a count with `badge`. Write dates in full, such as "Oct 22, 2026".
 6. The empty message says why the table is empty and what to do: "No projects match your filters. Clear a filter to see more projects."
 7. Name bulk actions with a verb and a result: "Export", "Request review".
+8. The detail of a row holds what does not fit a column: a sentence or two, a short list, or a few fields. Every fact people compare between records stays in a column.
 
 ## Accessibility
 
@@ -32,7 +34,7 @@
 - 2.1.1 Keyboard: every sort, selection, and bulk action works with the keyboard.
 - 2.4.7 Focus visible: the focus ring meets 3:1 in both modes. The scroller ring sits inside the frame.
 - 2.5.8 Target size (minimum): sort buttons, checkboxes, and links are at least 24 by 24 px.
-- 4.1.2 Name, role, value: each checkbox has an accessible name ("Select storefront-prod"). Sorted headers set `aria-sort`.
+- 4.1.2 Name, role, value: each checkbox has an accessible name ("Select storefront-prod"). Sorted headers set `aria-sort`. The button that opens a row is named after the record ("Details of storefront-prod") and says whether it is expanded. The detail comes next in the reading order.
 - 4.1.3 Status messages: sort results, the selected count, and loading are announced with a polite status region.
 - ARIA pattern: Table, with sortable column headers (WAI-ARIA Authoring Practices). It is not a grid, so arrow keys do not move between cells.
 

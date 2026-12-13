@@ -142,9 +142,35 @@ describe('data-table', () => {
     const bare = await table({ caption: '' });
     expect(inside(bare.host, '[role="region"]').getAttribute('aria-label')).toBe('Data table');
   });
+
+  it('opens the detail of a row under it and closes it again, says so to a screen reader, and tells the page', async () => {
+    const { host } = await table({ expandable: true, selectable: true });
+    host.insertAdjacentHTML('beforeend', '<p slot="detail-r2">More</p>');
+    const toggles = heard(host, 'bx-row-toggle');
+    const button = (): HTMLElement => allInside(host, 'tbody button')[1]!;
+    expect([button().getAttribute('aria-label'), button().getAttribute('aria-expanded'), button().hasAttribute('aria-controls')]).toEqual(['Details of Alpha', 'false', false]);
+    await click(button());
+    const detail = inside(host, '[part="detail-row"]');
+    expect([button().getAttribute('aria-expanded'), button().getAttribute('aria-controls')]).toEqual(['true', detail.id]);
+    expect(detail.previousElementSibling).toBe(button().closest('tr'));
+    expect([inside(detail, 'td').getAttribute('colspan'), inside(detail, 'slot').getAttribute('name')]).toEqual(['5', 'detail-r2']);
+    await click(button());
+    expect([allInside(host, '[part="detail-row"]').length, button().getAttribute('aria-expanded')]).toEqual([0, 'false']);
+    expect(toggles).toEqual([{ id: 'r2', open: true }, { id: 'r2', open: false }]);
+  });
+
+  it('keeps the detail with its row when the table is sorted, and draws as many cells in every row', async () => {
+    const { host } = await table({ expandable: true, openIds: ['r1', 'r3'], sortKey: 'name', sortDirection: 'descending' });
+    const rows = allInside(host, 'tbody tr').map((row) => row.id || (row.querySelector('th')?.textContent ?? ''));
+    expect(rows).toEqual(['gamma', 'detail-r3', 'delta', 'beta', 'detail-r1', 'Alpha']);
+    const busy = await table({ expandable: true, loading: true });
+    const cells = (one: HTMLElement, query: string): number => inside(one, query).children.length;
+    expect([cells(host, 'colgroup'), cells(host, 'thead tr'), cells(host, 'tbody tr'), cells(busy.host, 'tbody tr')]).toEqual([4, 4, 4, 4]);
+  });
 });
 
 checkContract(import.meta.dirname, samples, {
+  slots: ['detail-<id>'],
   classes: [
     'bx-data-table__cell--end', 'bx-data-table__frame--more-end', 'bx-data-table__frame--more-start', 'bx-data-table__skeleton',
     'bx-data-table__skeleton--box',

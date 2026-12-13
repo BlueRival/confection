@@ -10,6 +10,7 @@ import type { SkeletonKind } from '../skeleton';
 import { marked } from '../text-kinds';
 import { cellClasses, dataTableCheckbox, sortRows, drawnCell } from './data-table.helpers';
 import type { DataColumn, DataRow, SelectedIds, SkeletonColumn, SortDirection } from './data-table.types';
+import { detailRow, toggleCell, toggleHead } from './row-detail';
 import { resizeObserver } from '../observers';
 
 const SKELETON_WIDTHS = ['', 'medium', 'short'];
@@ -18,6 +19,7 @@ const DEFAULTS = {
   columns: [] as DataColumn[],
   rows: [] as DataRow[],
   selectedIds: [] as SelectedIds,
+  openIds: [] as SelectedIds,
 };
 
 export abstract class BxDataTableBase extends BxSkeletonElement {
@@ -31,6 +33,10 @@ export abstract class BxDataTableBase extends BxSkeletonElement {
   @Prop({ reflect: true }) hideCaption = false;
   /** Adds a checkbox to each row, a checkbox for all rows, and the bar of actions. */
   @Prop({ reflect: true }) selectable = false;
+  /** Adds a button to each row that opens its detail under it. The detail is the content of the slot `detail-<id>` with the id of the row. */
+  @Prop({ reflect: true }) expandable = false;
+  /** The ids of the rows whose detail is open. */
+  @Prop({ mutable: true }) openIds: SelectedIds = [];
   /** Keeps the header in view while the rows scroll. */
   @Prop({ reflect: true }) stickyHeader = false;
   /** Keeps the first column in view at every width. */
@@ -61,6 +67,9 @@ export abstract class BxDataTableBase extends BxSkeletonElement {
 
   /** The user changed the sort. `detail.key` is the column key and `detail.direction` is `ascending`, `descending`, or `none`. With `server-side`, the consumer replaces `rows`. */
   @Event({ eventName: 'bx-sort', bubbles: true, composed: true, cancelable: false }) bxSort!: EventEmitter<{ key: string; direction: SortDirection }>;
+
+  /** The user opened or closed the detail of a row. `detail.id` is the row id and `detail.open` says whether it is open now. */
+  @Event({ eventName: 'bx-row-toggle', bubbles: true, composed: true, cancelable: false }) bxRowToggle!: EventEmitter<{ id: string | number; open: boolean }>;
 
   @State() hasToolbar = false;
   @State() hasFooter = false;
@@ -178,6 +187,17 @@ export abstract class BxDataTableBase extends BxSkeletonElement {
 
   private readonly handleClear = (): void => this.applyClearSelection();
 
+  private toggleDetail(id: string | number): void {
+    const open = !this.openIds.includes(id);
+    this.openIds = open ? [...this.openIds, id] : this.openIds.filter((x) => x !== id);
+    this.bxRowToggle.emit({ id, open });
+  }
+
+  // The columns of data, and the columns of boxes and buttons before them.
+  private columnCount(): number {
+    return this.columns.length + (this.selectable ? 1 : 0) + (this.expandable ? 1 : 0);
+  }
+
   // Cycles ascending, descending, none.
   private sort(column: DataColumn): void {
     const current = this.sortKey === column.key ? this.sortDirection : 'none';
@@ -220,6 +240,7 @@ export abstract class BxDataTableBase extends BxSkeletonElement {
       <thead class="bx-table__head" part="head">
         <tr class="bx-table__row">
           {this.renderSelectHead()}
+          {this.expandable ? toggleHead() : null}
           {this.columns.map((column, index) => this.renderHeaderCell(column, index))}
         </tr>
       </thead>
@@ -261,26 +282,35 @@ export abstract class BxDataTableBase extends BxSkeletonElement {
     );
   }
 
-  private renderRow(row: DataRow): VNode {
+  private renderRows(row: DataRow): VNode[] {
+    const open = this.expandable && this.openIds.includes(row.id);
+    return open ? [this.renderRow(row, open), detailRow(row.id, this.columnCount())] : [this.renderRow(row, open)];
+  }
+
+  private renderRow(row: DataRow, open: boolean): VNode {
     const selected = this.selectedIds.includes(row.id);
     const name = String(row[this.columns[0]?.key ?? ''] ?? row.id);
+    const classes = { 'bx-table__row': true, 'bx-data-table__row': true, 'bx-data-table__row--selected': selected, 'bx-data-table__row--open': open };
     return (
-      <tr key={row.id} part="row" class={{ 'bx-table__row': true, 'bx-data-table__row': true, 'bx-data-table__row--selected': selected }}>
+      <tr key={row.id} part="row" class={classes}>
         {this.renderSelectCell(row, name, selected)}
-        {this.columns.map((column, index) => {
-          const value = row[column.key];
-          const content = column.render ? drawnCell(column.render(value, row)) : marked(value ?? '');
-          const classes = cellClasses(column, {
-            'bx-table__cell--row-header': index === 0,
-            'bx-data-table__cell--first': index === 0,
-            'bx-data-table__cell--lead': index === 0 && !this.selectable,
-          });
-          return index === 0
-            ? <th scope="row" part="cell" class={classes} data-label={column.label}>{content}</th>
-            : <td part="cell" class={classes} data-label={column.label}>{content}</td>;
-        })}
+        {this.expandable ? toggleCell({ id: row.id, name, open, onToggle: () => this.toggleDetail(row.id) }) : null}
+        {this.columns.map((column, index) => this.renderCell(row, column, index))}
       </tr>
     );
+  }
+
+  private renderCell(row: DataRow, column: DataColumn, index: number): VNode {
+    const value = row[column.key];
+    const content = column.render ? drawnCell(column.render(value, row)) : marked(value ?? '');
+    const classes = cellClasses(column, {
+      'bx-table__cell--row-header': index === 0,
+      'bx-data-table__cell--first': index === 0,
+      'bx-data-table__cell--lead': index === 0 && !this.selectable,
+    });
+    return index === 0
+      ? <th scope="row" part="cell" class={classes} data-label={column.label}>{content}</th>
+      : <td part="cell" class={classes} data-label={column.label}>{content}</td>;
   }
 
   // The skeleton keeps the frame of the loaded table: its caption, its header row with the labels as plain text, and the rows of the loading state.
@@ -292,6 +322,7 @@ export abstract class BxDataTableBase extends BxSkeletonElement {
       'bx-data-table--compact': compact,
       'bx-data-table--striped': this.striped,
       'bx-data-table--selectable': this.selectable,
+      'bx-data-table--expandable': this.expandable,
     };
     return (
       <div class={blockClasses} part="skeleton" aria-hidden="true" inert>
@@ -301,6 +332,7 @@ export abstract class BxDataTableBase extends BxSkeletonElement {
               {this.caption && !this.hideCaption ? <caption class="bx-table__caption">{this.caption}</caption> : null}
               <thead class="bx-table__head"><tr class="bx-table__row">
                 {this.selectable ? <th scope="col" class="bx-table__header-cell bx-data-table__select-head"></th> : null}
+                {this.expandable ? toggleHead() : null}
                 {columns.map((column, index) => <th scope="col" class={{
                   'bx-table__header-cell': true,
                   'bx-data-table__head-cell': true,
@@ -321,6 +353,7 @@ export abstract class BxDataTableBase extends BxSkeletonElement {
     return Array.from({ length: count }, (_, r) => (
       <tr class="bx-table__row bx-data-table__row" aria-hidden="true" data-skeleton-row>
         {this.selectable ? <td class="bx-table__cell bx-data-table__cell bx-data-table__cell--lead bx-data-table__select-cell"><span class="bx-data-table__skeleton bx-data-table__skeleton--box"></span></td> : null}
+        {this.expandable ? <td class="bx-table__cell bx-data-table__cell bx-data-table__toggle-cell"></td> : null}
         {columns.map((column, c) => this.renderSkeletonCell(column, c, r))}
       </tr>
     ));
@@ -339,10 +372,9 @@ export abstract class BxDataTableBase extends BxSkeletonElement {
   }
 
   private renderEmpty(): VNode {
-    const span = this.columns.length + (this.selectable ? 1 : 0);
     return (
       <tr class="bx-table__row">
-        <td colSpan={span} part="empty" class="bx-table__cell bx-data-table__empty">
+        <td colSpan={this.columnCount()} part="empty" class="bx-table__cell bx-data-table__empty">
           <div class="bx-data-table__empty-content">
             <Icon name="document" class="bx-data-table__empty-icon" />
             <p class="bx-data-table__empty-message">{this.emptyMessage}</p>
@@ -355,7 +387,7 @@ export abstract class BxDataTableBase extends BxSkeletonElement {
   private renderBody(): VNode[] | VNode {
     if (this.loading) return this.renderSkeletonRows(DEFAULT_SKELETON_ROWS, this.columns);
     if (this.sortedRows.length === 0) return this.renderEmpty();
-    return this.sortedRows.map((row) => this.renderRow(row));
+    return this.sortedRows.flatMap((row) => this.renderRows(row));
   }
 
   private renderBulkBar(): VNode | null {
@@ -379,6 +411,7 @@ export abstract class BxDataTableBase extends BxSkeletonElement {
           class={this.hideCaption ? 'bx-visually-hidden-text' : 'bx-table__caption'}>{this.caption}</caption> : null}
         <colgroup>
           {this.selectable ? <col /> : null}
+          {this.expandable ? <col /> : null}
           {this.columns.map((column) => <col data-key={column.key} />)}
         </colgroup>
         {this.renderHead()}
@@ -394,6 +427,7 @@ export abstract class BxDataTableBase extends BxSkeletonElement {
       'bx-data-table--compact': compact,
       'bx-data-table--striped': this.striped,
       'bx-data-table--selectable': this.selectable,
+      'bx-data-table--expandable': this.expandable,
       'bx-data-table--sticky-header': this.stickyHeader,
       'bx-data-table--sticky-first-column': this.stickyFirstColumn,
     };
