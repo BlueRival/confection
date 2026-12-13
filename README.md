@@ -19,19 +19,9 @@ styling of its own.
 
 Confection is not published in this form yet. The `confection` versions on npm up to 0.1.1 are an earlier, unrelated tool.
 
-## Build it
+## Use it with your brand
 
 Node 26 or later is needed.
-
-```sh
-npm ci
-npm run install:angular-tools
-npm run build:all
-```
-
-The library is written to `dist/`.
-
-## Use it with your brand
 
 Write a config. Every section is optional, and a section you leave out has a default. `type` names all three fonts when it is given.
 
@@ -48,38 +38,91 @@ Write a config. Every section is optional, and a section you leave out has a def
 
 `prefix` is the start of every element name, 2 to 4 lower case letters, so `acme` gives `<acme-button>`. Without it the prefix is `cf`.
 
-Build with the config:
+Install Confection, build the library from the config, and install the library into your application:
 
 ```sh
-node builder/build.ts brand.json
-npm run build:compile
+npm install --save-dev confection
+npx confection build brand.json
+npm install ./design-system
 ```
 
-Is the font of your brand not in the stock? This finds the closest one that is, and prints the setting for the config:
-
-```sh
-npm run -s match:font -- path/to/font.ttf
-```
+The library is written to the folder `design-system`. `--out` names another folder, and `--name` sets the package name of the library, which is otherwise
+the name of the folder. Run the build again after each change to the config.
 
 ## Use the elements
 
+Every framework needs the same four style files once, in the file where the application starts. The examples use the default prefix, `cf`.
+
+```js
+import 'design-system/fonts.css';
+import 'design-system/tokens.css';
+import 'design-system/elements.css';
+import 'design-system/icons.css';
+```
+
+React:
+
+```jsx
+import { CfButton } from 'design-system/react';
+
+<CfButton variant="secondary" onClick={cancel}>Cancel</CfButton>
+```
+
+Vue:
+
+```js
+import { CfButton } from 'design-system/vue';
+```
+
 ```html
-<link rel="stylesheet" href="dist/fonts/fonts.css">
-<link rel="stylesheet" href="dist/components/tokens.css">
-<link rel="stylesheet" href="dist/components/elements.css">
-<link rel="stylesheet" href="dist/components/icons.css">
+<cf-button variant="secondary" @click="cancel">Cancel</cf-button>
+```
+
+Angular, with `CfButton` in the `imports` of the component that uses it:
+
+```ts
+import { CfButton } from 'design-system/angular';
+```
+
+```html
+<cf-button variant="secondary" (click)="cancel()">Cancel</cf-button>
+```
+
+Plain HTML, with no bundler:
+
+```html
+<link rel="stylesheet" href="design-system/dist/fonts/fonts.css">
+<link rel="stylesheet" href="design-system/dist/components/tokens.css">
+<link rel="stylesheet" href="design-system/dist/components/elements.css">
+<link rel="stylesheet" href="design-system/dist/components/icons.css">
 <script type="module">
-  import { defineAll } from './dist/components/define-all.js';
+  import { defineAll } from './design-system/dist/components/define-all.js';
   defineAll();
 </script>
 
 <cf-button>Save</cf-button>
 ```
 
-## Test
+`trial-apps/` holds a small complete application for each of the four.
+
+## Work on Confection itself
 
 ```sh
+npm ci
+npm run install:angular-tools
+npm run build:all
 npm test
+```
+
+The library is written to `dist/`, in the default brand.
+
+`npm run test:trial` packs Confection, installs the package into each application of `trial-apps/`, and uses each one in a browser. npm stays offline in
+that test, so the packages of the four applications must be in the npm cache.
+
+Is the font of a brand not in the stock? This finds the closest one that is, and prints the setting for the config:
+
+```sh
+npm run -s match:font -- path/to/font.ttf
 ```
 
 ## License
