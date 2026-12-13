@@ -91,6 +91,18 @@ describe('password-strength', () => {
     expect(host.shadowRoot!.innerHTML).not.toContain('abcd');
   });
 
+  it('tells a screen reader nothing when the page loads, or when the user types in a field it no longer follows', async () => {
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+    const host = await following('<bx-password-strength for="one"></bx-password-strength><input id="one" value="abcd"><input id="two" value="4">');
+    vi.advanceTimersByTime(1000);
+    host.setAttribute('for', 'two');
+    await rendered();
+    await enter(document.querySelector<HTMLElement>('#one')!, 'abc4');
+    vi.advanceTimersByTime(1000);
+    await rendered();
+    expect(spoken(host)).toBe('');
+  });
+
   it('shows no heading when there are no rules', async () => {
     expect(allInside(await following('<bx-password-strength><input></bx-password-strength>', []), '[part="heading"]')).toEqual([]);
   });
