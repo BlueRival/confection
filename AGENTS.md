@@ -39,4 +39,5 @@ The library achieves compatibility with as many valid, polished corporate brands
 
 - An element is one folder with its source, styles, guidance, three samples and one spec file. `TICKETS.md` says how elements are listed and tested.
 - `npm test` runs every test. It stays under 60 seconds.
+- The tests of brands, frameworks and the built library run in Chromium, Firefox and WebKit. A fault in one engine is a fault of the library.
 - `build-times.md` holds the estimate and the actual time of each piece of work.
