@@ -24,7 +24,7 @@
     inline-size: 0.75em;
     block-size: 0.625em;
     border: var(--bx-border-width-thin) solid var(--bx-color-border-strong);
-    border-radius: var(--bx-radius-sm);
+    border-radius: var(--bx-radius-detail);
     background: transparent;
     forced-color-adjust: none;
   }

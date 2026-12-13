@@ -31,7 +31,7 @@
     inline-size: 100%;
     min-inline-size: 0;
     block-size: calc(var(--bx-space-1000) * 4);
-    border-radius: var(--bx-radius-md);
+    border-radius: var(--bx-radius-container);
   }
 
   .bx-echart__chart--sm { block-size: calc(var(--bx-space-1000) * 2.5); }

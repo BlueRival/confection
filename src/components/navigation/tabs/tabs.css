@@ -107,7 +107,7 @@
     inset-inline: 0;
     inset-block-end: 0;
     block-size: calc(var(--bx-border-width-thick) + var(--bx-border-width-thin));
-    border-radius: var(--bx-radius-sm) var(--bx-radius-sm) 0 0;
+    border-radius: var(--bx-radius-detail) var(--bx-radius-detail) 0 0;
     background: var(--bx-color-state-selected-border);
     transform: scaleX(0);
     transition: transform var(--bx-motion-duration-moderate) var(--bx-motion-easing-standard);

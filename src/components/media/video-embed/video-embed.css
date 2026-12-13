@@ -80,7 +80,7 @@
     inset-block-end: var(--bx-space-150);
     inset-inline-end: var(--bx-space-150);
     padding: var(--bx-space-025) var(--bx-space-100);
-    border-radius: var(--bx-radius-sm);
+    border-radius: var(--bx-radius-detail);
     background: var(--bx-color-background-overlay);
     color: var(--bx-color-text-on-brand);
     font-family: var(--bx-type-label-md-font-family);

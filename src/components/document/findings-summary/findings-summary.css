@@ -71,8 +71,8 @@
     inline-size: min(100%, calc(var(--findings-summary-value, 0) * 1%));
     block-size: 100%;
     background: var(--bx-color-severity-critical);
-    border-start-end-radius: var(--bx-radius-sm);
-    border-end-end-radius: var(--bx-radius-sm);
+    border-start-end-radius: var(--bx-radius-detail);
+    border-end-end-radius: var(--bx-radius-detail);
   }
 
   /* The bars use the 4 severity colors in order, and each bar has its level written beside it. */

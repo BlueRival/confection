@@ -61,6 +61,7 @@
   .bx-empty-state__actions {
     display: flex;
     flex-wrap: wrap;
+    align-items: center;
     justify-content: center;
     gap: var(--bx-space-150);
     margin-block-start: var(--bx-space-150);

@@ -22,7 +22,8 @@
   "radius": {
     "control": "Buttons, inputs, and other controls.",
     "container": "Cards, panels, and dialogs.",
-    "badge": "Badges and tags."
+    "badge": "Badges and tags.",
+    "detail": "Small parts: checkboxes, swatches, code, and the focus outline of links."
   },
   "levels": ["Flat elements with no shadow.", "Cards resting on a surface.", "Raised controls and hovered cards.", "Menus and popovers.", "Dialogs."]
 }

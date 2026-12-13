@@ -26,6 +26,13 @@ describe('describeTokens', () => {
     expect(found?.dark.description).toBe('The light ink.');
   });
 
+  // "none" is not allowed beside other shadows: the browser then drops the whole list, and with it the outline of a selected part.
+  it('gives a level with no shadow a value that still works in a list of shadows', () => {
+    const none = { value: 0, unit: 'px' };
+    const level = tokenOf('elevation.1', 'shadow', { color: { hex: '#000000', alpha: 0 }, offsetX: none, offsetY: none, blur: none, spread: none });
+    expect(describeTokens(NAMES, [level], [level])[0]?.light.value).toBe('0 0 #0000');
+  });
+
   it('gives a breakpoint its custom media query', () => {
     const width = tokenOf('breakpoint.md', 'dimension', { value: 768, unit: 'px' });
     expect(describeTokens(NAMES, [width], [width])[0]?.customMedia).toMatch(/^--zz-.*md$/);

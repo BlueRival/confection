@@ -47,7 +47,7 @@
   .bx-layer-stack-slide__tag {
     padding: var(--bx-space-025) var(--bx-space-100);
     background: var(--bx-color-background-brand);
-    border-radius: var(--bx-radius-sm);
+    border-radius: var(--bx-radius-detail);
     color: var(--bx-color-text-on-brand);
     font-family: var(--bx-type-label-md-font-family);
     font-weight: var(--bx-type-label-md-font-weight);

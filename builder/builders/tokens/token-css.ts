@@ -86,9 +86,12 @@ function dimensionCss(dimension: Dimension, path: string, space: string): string
 
 const familyCss = (families: readonly string[]): string => families.map((family) => (GENERIC_FAMILIES.has(family) ? family : `"${family}"`)).join(', ');
 
+// A shadow that nobody sees. The word none is valid only alone: beside another shadow it makes the browser drop the whole list.
+const NO_SHADOW = '0 0 #0000';
+
 function shadowCss(value: z.infer<typeof shadowSchema>): string {
   const layers = ([] as readonly z.infer<typeof shadowLayerSchema>[]).concat(value);
-  if (layers.every((layer) => layer.color.alpha === 0)) return 'none';
+  if (layers.every((layer) => layer.color.alpha === 0)) return NO_SHADOW;
   return layers
     .map((layer) =>
       [layer.offsetX, layer.offsetY, layer.blur, layer.spread]

@@ -45,7 +45,7 @@
 
   .bx-breadcrumb__link,
   .bx-breadcrumb__back {
-    border-radius: var(--bx-radius-sm);
+    border-radius: var(--bx-radius-detail);
     color: var(--bx-color-text-link);
     transition:
       color var(--bx-motion-duration-fast) var(--bx-motion-easing-standard),

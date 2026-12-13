@@ -66,7 +66,7 @@
     margin: 0;
     padding: var(--bx-space-050) var(--bx-space-150);
     border: var(--bx-border-width-thin) solid var(--bx-color-border-subtle);
-    border-radius: var(--bx-radius-sm);
+    border-radius: var(--bx-radius-detail);
     background: var(--bx-color-background-surface-subtle);
     color: var(--bx-color-text-secondary);
     font-family: var(--bx-type-body-sm-font-family);

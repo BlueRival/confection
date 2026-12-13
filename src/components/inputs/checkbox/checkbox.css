@@ -33,7 +33,7 @@
     block-size: 1.25em;
     margin-block-start: 0.125em;
     border: var(--bx-border-width-thick) solid var(--bx-color-control-border);
-    border-radius: var(--bx-radius-sm);
+    border-radius: var(--bx-radius-detail);
     background: var(--bx-color-control-background);
     transition:
       background-color var(--bx-motion-duration-fast) var(--bx-motion-easing-standard),

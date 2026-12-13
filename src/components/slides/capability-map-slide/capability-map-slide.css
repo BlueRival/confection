@@ -41,7 +41,7 @@
   .bx-capability-map-slide__cell,
   .bx-capability-map-slide__swatch {
     border: var(--bx-border-width-thick) solid var(--bx-color-border-default);
-    border-radius: var(--bx-radius-md);
+    border-radius: var(--bx-radius-control);
   }
 
   .bx-capability-map-slide__cell {

@@ -67,7 +67,7 @@
   .bx-throughput-chart__key--bar {
     inline-size: var(--bx-space-100);
     block-size: var(--bx-space-100);
-    border-radius: var(--bx-radius-sm);
+    border-radius: var(--bx-radius-detail);
   }
 
   .bx-throughput-chart__key--s1 { background: var(--bx-color-dataviz-categorical-1); }

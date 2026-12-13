@@ -14,7 +14,7 @@
     position: relative;
     block-size: var(--chart-axis-plot-block-size, auto);
     min-inline-size: 0;
-    border-radius: var(--bx-radius-md);
+    border-radius: var(--bx-radius-container);
   }
 
   .bx-chart-axis__plot:focus-visible {

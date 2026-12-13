@@ -6,7 +6,7 @@
     display: inline-block;
     max-inline-size: 100%;
     padding: var(--bx-space-025) var(--bx-space-100);
-    border-radius: var(--bx-radius-sm);
+    border-radius: var(--bx-radius-detail);
     background: var(--bx-color-status-neutral-solid);
     color: var(--bx-color-status-neutral-on-solid);
     font-family: var(--bx-type-eyebrow-font-family);

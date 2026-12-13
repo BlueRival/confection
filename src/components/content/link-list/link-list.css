@@ -38,7 +38,7 @@
     justify-content: space-between;
     gap: var(--bx-space-150);
     min-block-size: var(--bx-size-target-min);
-    border-radius: var(--bx-radius-sm);
+    border-radius: var(--bx-radius-detail);
     color: var(--bx-color-text-link);
     font-family: var(--bx-type-body-md-font-family);
     font-weight: var(--bx-font-weight-semibold);

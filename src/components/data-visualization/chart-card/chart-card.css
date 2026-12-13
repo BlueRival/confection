@@ -62,7 +62,7 @@
     aspect-ratio: 3 / 1;
     min-block-size: calc(var(--bx-space-400) * 6);
     background: var(--bx-color-background-surface-sunken);
-    border-radius: var(--bx-radius-md);
+    border-radius: var(--bx-radius-container);
     color: var(--bx-color-text-secondary);
     font-family: var(--bx-type-label-md-font-family);
     font-size: var(--bx-type-label-md-font-size);

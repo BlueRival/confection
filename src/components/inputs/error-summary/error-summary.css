@@ -8,7 +8,7 @@
     padding: var(--bx-space-250) var(--bx-space-300);
     border: var(--bx-border-width-thin) solid var(--bx-color-status-error-border);
     border-inline-start: var(--bx-border-width-heavy) solid var(--bx-color-border-error);
-    border-radius: var(--bx-radius-sm);
+    border-radius: var(--bx-radius-detail);
     background: var(--bx-color-status-error-background);
     color: var(--bx-color-text-primary);
   }

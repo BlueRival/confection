@@ -20,7 +20,7 @@
   .bx-paragraph code {
     padding: 0.1em var(--bx-space-050);
     border: var(--bx-border-width-thin) solid var(--bx-color-border-subtle);
-    border-radius: var(--bx-radius-sm);
+    border-radius: var(--bx-radius-detail);
     background: var(--bx-color-background-surface-subtle);
     color: var(--bx-color-text-primary);
     font-family: var(--bx-type-code-md-font-family);

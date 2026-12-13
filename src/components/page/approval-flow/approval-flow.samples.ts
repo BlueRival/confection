@@ -18,13 +18,13 @@ export const samples: readonly Sample[] = [
         { date: 'October 29, 2026', text: 'Dana Ortiz saved a draft.' },
       ],
     },
-    html: [stage('Request', 'Submitted October 30, 2026'), stage('Review', 'Marcus Bell is reviewing'), stage('Decision', 'Due November 3, 2026'), stage('Notification', 'Email to dana.ortiz@example.test')].join(''),
+    html: [stage('Request', 'Submitted October 30, 2026'), stage('Review', 'Marcus Bell is reviewing'), stage('Decision', 'Due November 3, 2026'), stage('Notification', 'Email to dana.ortiz.records@example.test')].join(''),
   },
   {
     name: 'Draft',
     tag: 'bx-approval-flow',
     settings: { ...SHARED, state: 'Draft', nextWho: 'You submit the request. The platform support team starts the review the same business day.', nextWhen: 'No due date for a draft' },
-    html: [stage('Request', 'Draft saved October 29, 2026'), stage('Review', 'Starts when you submit'), stage('Decision', 'Within 2 business days of submission'), stage('Notification', 'Email to dana.ortiz@example.test')].join(''),
+    html: [stage('Request', 'Draft saved October 29, 2026'), stage('Review', 'Starts when you submit'), stage('Decision', 'Within 2 business days of submission'), stage('Notification', 'Email to dana.ortiz.records@example.test')].join(''),
   },
   {
     name: 'Returned, with a summary',

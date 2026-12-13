@@ -9,7 +9,7 @@
     gap: var(--bx-space-025);
     max-inline-size: 32ch;
     padding: var(--bx-space-100) var(--bx-space-150);
-    border-radius: var(--bx-radius-md);
+    border-radius: var(--bx-radius-container);
     background: var(--bx-color-background-inverse);
     color: var(--bx-color-text-inverse);
     box-shadow: var(--bx-elevation-3);

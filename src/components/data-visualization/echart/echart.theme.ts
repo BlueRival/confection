@@ -37,6 +37,7 @@ export function readTokens(element: HTMLElement): Tokens {
     s300: px('--bx-space-300'),
     s400: px('--bx-space-400'),
     radius: px('--bx-radius-md'),
+    panelRadius: px('--bx-radius-container'),
     shadow: raw('--bx-elevation-3'),
     layer: raw('--bx-z-tooltip'),
     selected: num('--bx-opacity-state-selected'),
@@ -155,7 +156,7 @@ export function buildTheme(t: Tokens, palette: string[]): OptionObject {
       borderWidth: 0,
       padding: [t.s100, t.s150],
       textStyle: { color: t.textInverse, fontFamily: t.family, fontSize: t.sizeSm },
-      extraCssText: `border-radius: ${t.radius}px; box-shadow: ${t.shadow}; z-index: ${t.layer};`,
+      extraCssText: `border-radius: ${t.panelRadius}px; box-shadow: ${t.shadow}; z-index: ${t.layer};`,
       axisPointer: {
         lineStyle: { color: t.strong, width: t.thin, type: 'solid' },
         crossStyle: { color: t.strong },
