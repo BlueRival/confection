@@ -1,12 +1,20 @@
 /* Implements components/container/spec.md, spec version 0.1.0. */
-/** A container limits content to the maximum content width, centers it, and keeps the page margin at its sides. */
+/**
+ * A container limits content to the maximum content width, centers it, and keeps the page margin at its sides. The margin steps at 480 and 800 pixels,
+ * as that of the header, the shell and the footer does, so their edges line up. An element cannot ask for its own size in a container query, so each
+ * step is a length that goes from far below the margin to far above it within one pixel of the width around the container.
+ */
 @layer cf.elements {
   .cf-container {
     container-type: inline-size;
     inline-size: 100%;
     max-inline-size: var(--cf-content-max-width);
     margin-inline: auto;
-    padding-inline: var(--cf-grid-margin-compact);
+    padding-inline:
+      max(
+        clamp(var(--cf-grid-margin-compact), (100% - 479px) * 1000, var(--cf-grid-margin-medium)),
+        min((100% - 799px) * 1000, var(--cf-grid-margin-expanded))
+      );
   }
 
   .cf-container--flush {
