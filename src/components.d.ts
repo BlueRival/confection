@@ -46,6 +46,7 @@ import { HeatLine } from "./components/data-visualization/heatmap/heatmap.types"
 import { InfoScale } from "./generated/values";
 import { HomeNewsItem, HomeTask } from "./components/page/home-page/home-page.types";
 import { HorizontalBarPointFocus } from "./components/data-visualization/horizontal-bar-chart/horizontal-bar-chart.types";
+import { GalleryPicture } from "./components/media/image-gallery/image-gallery.types";
 import { InPageItem } from "./components/navigation/in-page-navigation/in-page-navigation.types";
 import { AffectedService, IncidentUpdate } from "./components/status/incident-communication/incident-communication.types";
 import { LegendItem, SeriesToggleDetail } from "./components/data-visualization/interactive-legend/interactive-legend.types";
@@ -132,6 +133,7 @@ export { HeatLine } from "./components/data-visualization/heatmap/heatmap.types"
 export { InfoScale } from "./generated/values";
 export { HomeNewsItem, HomeTask } from "./components/page/home-page/home-page.types";
 export { HorizontalBarPointFocus } from "./components/data-visualization/horizontal-bar-chart/horizontal-bar-chart.types";
+export { GalleryPicture } from "./components/media/image-gallery/image-gallery.types";
 export { InPageItem } from "./components/navigation/in-page-navigation/in-page-navigation.types";
 export { AffectedService, IncidentUpdate } from "./components/status/incident-communication/incident-communication.types";
 export { LegendItem, SeriesToggleDetail } from "./components/data-visualization/interactive-legend/interactive-legend.types";
@@ -5298,6 +5300,38 @@ export namespace Components {
           * @default '16x9'
          */
         "ratio": '16x9' | '4x3' | '3x2' | '1x1' | '21x9';
+    }
+    /**
+     * A set of small pictures in a grid. A press on one shows it large in a dialog, where the two buttons and the arrow keys go
+     * to the picture before and after it.
+     * @fires bx-picture-change - When another picture is shown large, and when the dialog closes. `detail.current` is the position of the picture, counted from 1, or 0 when none is shown.
+     */
+    interface BxImageGallery {
+        /**
+          * Shows each caption under its small picture as well.
+          * @default false
+         */
+        "captions": boolean;
+        /**
+          * The position of the picture that is shown large, counted from 1. 0 shows none.
+          * @default 0
+         */
+        "current": number;
+        /**
+          * What the pictures are of. It names the list for screen readers.
+          * @default ''
+         */
+        "label": string;
+        /**
+          * The pictures: a list of `{ src, alt, caption, thumbnail }`. `alt` says what the picture shows. `thumbnail` is a smaller file for the list.
+          * @default []
+         */
+        "pictures": GalleryPicture[];
+        /**
+          * The least width of a small picture: sm, md, or lg. As many as fit go side by side.
+          * @default 'md'
+         */
+        "size": Size;
     }
     /**
      * A list titled "On this page" that links to the sections of the page and marks the section in view.
@@ -11626,6 +11660,10 @@ export interface BxIconButtonCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLBxIconButtonElement;
 }
+export interface BxImageGalleryCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLBxImageGalleryElement;
+}
 export interface BxInPageNavigationCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLBxInPageNavigationElement;
@@ -13695,6 +13733,28 @@ declare global {
     var HTMLBxImageElement: {
         prototype: HTMLBxImageElement;
         new (): HTMLBxImageElement;
+    };
+    interface HTMLBxImageGalleryElementEventMap {
+        "bx-picture-change": { current: number };
+    }
+    /**
+     * A set of small pictures in a grid. A press on one shows it large in a dialog, where the two buttons and the arrow keys go
+     * to the picture before and after it.
+     * @fires bx-picture-change - When another picture is shown large, and when the dialog closes. `detail.current` is the position of the picture, counted from 1, or 0 when none is shown.
+     */
+    interface HTMLBxImageGalleryElement extends Components.BxImageGallery, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLBxImageGalleryElementEventMap>(type: K, listener: (this: HTMLBxImageGalleryElement, ev: BxImageGalleryCustomEvent<HTMLBxImageGalleryElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLBxImageGalleryElementEventMap>(type: K, listener: (this: HTMLBxImageGalleryElement, ev: BxImageGalleryCustomEvent<HTMLBxImageGalleryElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLBxImageGalleryElement: {
+        prototype: HTMLBxImageGalleryElement;
+        new (): HTMLBxImageGalleryElement;
     };
     interface HTMLBxInPageNavigationElementEventMap {
         "bx-section-change": { id: string };
@@ -15966,6 +16026,7 @@ declare global {
         "bx-hover-card": HTMLBxHoverCardElement;
         "bx-icon-button": HTMLBxIconButtonElement;
         "bx-image": HTMLBxImageElement;
+        "bx-image-gallery": HTMLBxImageGalleryElement;
         "bx-in-page-navigation": HTMLBxInPageNavigationElement;
         "bx-incident-communication": HTMLBxIncidentCommunicationElement;
         "bx-inline-edit": HTMLBxInlineEditElement;
@@ -21331,6 +21392,42 @@ declare namespace LocalJSX {
           * @default '16x9'
          */
         "ratio"?: '16x9' | '4x3' | '3x2' | '1x1' | '21x9';
+    }
+    /**
+     * A set of small pictures in a grid. A press on one shows it large in a dialog, where the two buttons and the arrow keys go
+     * to the picture before and after it.
+     * @fires bx-picture-change - When another picture is shown large, and when the dialog closes. `detail.current` is the position of the picture, counted from 1, or 0 when none is shown.
+     */
+    interface BxImageGallery {
+        /**
+          * Shows each caption under its small picture as well.
+          * @default false
+         */
+        "captions"?: boolean;
+        /**
+          * The position of the picture that is shown large, counted from 1. 0 shows none.
+          * @default 0
+         */
+        "current"?: number;
+        /**
+          * What the pictures are of. It names the list for screen readers.
+          * @default ''
+         */
+        "label"?: string;
+        /**
+          * When another picture is shown large, and when the dialog closes.
+         */
+        "onBx-picture-change"?: (event: BxImageGalleryCustomEvent<{ current: number }>) => void;
+        /**
+          * The pictures: a list of `{ src, alt, caption, thumbnail }`. `alt` says what the picture shows. `thumbnail` is a smaller file for the list.
+          * @default []
+         */
+        "pictures"?: GalleryPicture[];
+        /**
+          * The least width of a small picture: sm, md, or lg. As many as fit go side by side.
+          * @default 'md'
+         */
+        "size"?: Size;
     }
     /**
      * A list titled "On this page" that links to the sections of the page and marks the section in view.
@@ -28572,6 +28669,12 @@ declare namespace LocalJSX {
         "framed": boolean;
         "caption": string;
     }
+    interface BxImageGalleryAttributes {
+        "label": string;
+        "size": Size;
+        "captions": boolean;
+        "current": number;
+    }
     interface BxInPageNavigationAttributes {
         "heading": string;
         "label": string;
@@ -29838,6 +29941,7 @@ declare namespace LocalJSX {
         "bx-hover-card": Omit<BxHoverCard, keyof BxHoverCardAttributes> & { [K in keyof BxHoverCard & keyof BxHoverCardAttributes]?: BxHoverCard[K] } & { [K in keyof BxHoverCard & keyof BxHoverCardAttributes as `attr:${K}`]?: BxHoverCardAttributes[K] } & { [K in keyof BxHoverCard & keyof BxHoverCardAttributes as `prop:${K}`]?: BxHoverCard[K] };
         "bx-icon-button": Omit<BxIconButton, keyof BxIconButtonAttributes> & { [K in keyof BxIconButton & keyof BxIconButtonAttributes]?: BxIconButton[K] } & { [K in keyof BxIconButton & keyof BxIconButtonAttributes as `attr:${K}`]?: BxIconButtonAttributes[K] } & { [K in keyof BxIconButton & keyof BxIconButtonAttributes as `prop:${K}`]?: BxIconButton[K] };
         "bx-image": Omit<BxImage, keyof BxImageAttributes> & { [K in keyof BxImage & keyof BxImageAttributes]?: BxImage[K] } & { [K in keyof BxImage & keyof BxImageAttributes as `attr:${K}`]?: BxImageAttributes[K] } & { [K in keyof BxImage & keyof BxImageAttributes as `prop:${K}`]?: BxImage[K] };
+        "bx-image-gallery": Omit<BxImageGallery, keyof BxImageGalleryAttributes> & { [K in keyof BxImageGallery & keyof BxImageGalleryAttributes]?: BxImageGallery[K] } & { [K in keyof BxImageGallery & keyof BxImageGalleryAttributes as `attr:${K}`]?: BxImageGalleryAttributes[K] } & { [K in keyof BxImageGallery & keyof BxImageGalleryAttributes as `prop:${K}`]?: BxImageGallery[K] };
         "bx-in-page-navigation": Omit<BxInPageNavigation, keyof BxInPageNavigationAttributes> & { [K in keyof BxInPageNavigation & keyof BxInPageNavigationAttributes]?: BxInPageNavigation[K] } & { [K in keyof BxInPageNavigation & keyof BxInPageNavigationAttributes as `attr:${K}`]?: BxInPageNavigationAttributes[K] } & { [K in keyof BxInPageNavigation & keyof BxInPageNavigationAttributes as `prop:${K}`]?: BxInPageNavigation[K] };
         "bx-incident-communication": Omit<BxIncidentCommunication, keyof BxIncidentCommunicationAttributes> & { [K in keyof BxIncidentCommunication & keyof BxIncidentCommunicationAttributes]?: BxIncidentCommunication[K] } & { [K in keyof BxIncidentCommunication & keyof BxIncidentCommunicationAttributes as `attr:${K}`]?: BxIncidentCommunicationAttributes[K] } & { [K in keyof BxIncidentCommunication & keyof BxIncidentCommunicationAttributes as `prop:${K}`]?: BxIncidentCommunication[K] };
         "bx-inline-edit": Omit<BxInlineEdit, keyof BxInlineEditAttributes> & { [K in keyof BxInlineEdit & keyof BxInlineEditAttributes]?: BxInlineEdit[K] } & { [K in keyof BxInlineEdit & keyof BxInlineEditAttributes as `attr:${K}`]?: BxInlineEditAttributes[K] } & { [K in keyof BxInlineEdit & keyof BxInlineEditAttributes as `prop:${K}`]?: BxInlineEdit[K] };
@@ -30765,6 +30869,12 @@ declare module "@stencil/core" {
              * attribute. An `svg` picture has `role="img"` and an `aria-label`.
              */
             "bx-image": LocalJSX.IntrinsicElements["bx-image"] & JSXBase.HTMLAttributes<HTMLBxImageElement>;
+            /**
+             * A set of small pictures in a grid. A press on one shows it large in a dialog, where the two buttons and the arrow keys go
+             * to the picture before and after it.
+             * @fires bx-picture-change - When another picture is shown large, and when the dialog closes. `detail.current` is the position of the picture, counted from 1, or 0 when none is shown.
+             */
+            "bx-image-gallery": LocalJSX.IntrinsicElements["bx-image-gallery"] & JSXBase.HTMLAttributes<HTMLBxImageGalleryElement>;
             /**
              * A list titled "On this page" that links to the sections of the page and marks the section in view.
              * `items` is an array of `{ id, label, level }`. `id` is the id of the section heading. `level` is 2 (default) or 3.

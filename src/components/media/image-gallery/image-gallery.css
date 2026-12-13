@@ -1,0 +1,121 @@
+/* Small pictures in a grid. A press on one shows it large in a dialog. */
+@layer bx.elements {
+  .bx-image-gallery {
+    --_thumbnail: 11rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--_thumbnail)), 1fr));
+    gap: var(--bx-space-200);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .bx-image-gallery--sm {
+    --_thumbnail: 7rem;
+  }
+
+  .bx-image-gallery--lg {
+    --_thumbnail: 17rem;
+  }
+
+  /* Two pictures side by side on the narrowest phone. */
+  @container (max-width: 400px) {
+    .bx-image-gallery:not(.bx-image-gallery--lg) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  .bx-image-gallery__item {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bx-space-100);
+    min-inline-size: 0;
+  }
+
+  .bx-image-gallery__button {
+    display: block;
+    inline-size: 100%;
+    padding: 0;
+    overflow: hidden;
+    border: var(--bx-border-width-thin) solid var(--bx-color-border-default);
+    border-radius: var(--bx-radius-container);
+    background: var(--bx-color-background-surface-sunken);
+    cursor: zoom-in;
+  }
+
+  .bx-image-gallery__button:hover {
+    border-color: var(--bx-color-border-strong);
+  }
+
+  .bx-image-gallery__button:focus-visible {
+    outline: var(--bx-focus-ring-width) solid var(--bx-focus-ring-color);
+    outline-offset: var(--bx-focus-ring-offset);
+  }
+
+  .bx-image-gallery__thumbnail {
+    display: block;
+    inline-size: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+    transition: scale var(--bx-motion-duration-fast) var(--bx-motion-easing-standard);
+  }
+
+  .bx-image-gallery__button:hover .bx-image-gallery__thumbnail {
+    scale: 1.03;
+  }
+
+  .bx-image-gallery__caption {
+    margin: 0;
+    color: var(--bx-color-text-secondary);
+    font-family: var(--bx-type-body-sm-font-family);
+    font-weight: var(--bx-type-body-sm-font-weight);
+    font-size: var(--bx-type-body-sm-font-size);
+    line-height: var(--bx-type-body-sm-line-height);
+    overflow-wrap: anywhere;
+  }
+
+  .bx-image-gallery__large {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bx-space-150);
+    margin: 0;
+  }
+
+  /* The box keeps its size from one picture to the next, so the buttons under it do not move. It leaves room for the
+     heading, the caption and the buttons, so the dialog scrolls only in a very low window. */
+  .bx-image-gallery__picture {
+    display: block;
+    inline-size: 100%;
+    aspect-ratio: 3 / 2;
+    max-block-size: max(12rem, calc(100dvh - 21rem));
+    object-fit: contain;
+    border-radius: var(--bx-radius-container);
+    background: var(--bx-color-background-surface-sunken);
+  }
+
+  /* Two lines, so a short caption and a longer one leave the buttons in the same place. */
+  .bx-image-gallery__large .bx-image-gallery__caption {
+    min-block-size: 2lh;
+  }
+
+  .bx-image-gallery__buttons {
+    display: flex;
+    flex: 1;
+    justify-content: space-between;
+    gap: var(--bx-space-150);
+  }
+
+  .bx-image-gallery__arrow:dir(rtl) {
+    scale: -1 1;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bx-image-gallery__thumbnail {
+      transition: none;
+    }
+
+    .bx-image-gallery__button:hover .bx-image-gallery__thumbnail {
+      scale: none;
+    }
+  }
+}
