@@ -80,3 +80,9 @@ Total estimate: 319 minutes.
 | Package | I3 | one command for users | 25 | 2026-12-13 10:29 | 2026-12-13 10:44 | 15 for I1 to I4 | -72% for I1 to I4 | See I1. |
 | Package | I4 | frameworks as optional requirements | 8 | 2026-12-13 10:29 | 2026-12-13 10:44 | 15 for I1 to I4 | -72% for I1 to I4 | See I1. |
 | Package | I5 | four trial apps from the packed file | 25 | 2026-12-13 10:44 | 2026-12-13 11:02 | 18 | -28% | The four applications showed three faults of the library that no earlier test had: a type without a definition, values lost when the library registers late, and a header that did not line up with the content. Each fault got a test and a fix. |
+
+## Browser engines
+
+| Batch | id | name | est | start | end | actual | delta | theory |
+|---|---|---|---|---|---|---|---|---|
+| Engines | E1 | all browser tests in Chromium, Firefox and WebKit | none | 2026-12-13 12:02 | 2026-12-13 13:20 | 78 | none | No estimate was written before the work. Most of the time went into results that changed from run to run: a chart drawn before its font came, and text in columns in Firefox. |

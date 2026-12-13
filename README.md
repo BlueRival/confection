@@ -110,13 +110,16 @@ Plain HTML, with no bundler:
 ```sh
 npm ci
 npm run install:angular-tools
+npx playwright install chromium firefox webkit
 npm run build:all
 npm test
 ```
 
+The tests open the library in three browser engines: Chromium (Chrome and Edge), Firefox, and WebKit (Safari). Playwright downloads them once.
+
 The library is written to `dist/`, in the default brand.
 
-`npm run test:trial` packs Confection, installs the package into each application of `trial-apps/`, and uses each one in a browser. npm stays offline in
+`npm run test:trial` packs Confection, installs the package into each application of `trial-apps/`, and uses each one in all three. npm stays offline in
 that test, so the packages of the four applications must be in the npm cache.
 
 Is the font of a brand not in the stock? This finds the closest one that is, and prints the setting for the config:
