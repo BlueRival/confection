@@ -136,7 +136,7 @@ askForRoom([document]);
 
 // The end of the script of every page: it gives the components inside each sample the settings that an attribute cannot hold. The component is
 // found inside the section of its sample, by its attribute data-inner.
-const setInner = (sheet: Sheet): string => `${MAKE_ROOM}const inner = ${JSON.stringify(sheet.samples.map((sample) => sample.inner))};
+const setInner = (sheet: Sheet): string => `const inner = ${JSON.stringify(sheet.samples.map((sample) => sample.inner))};
 [...document.querySelectorAll('[data-sheet="sample"]')].forEach((section, index) => {
   for (const [name, values] of Object.entries(inner[index] ?? {})) Object.assign(section.querySelector('[data-inner="' + name + '"]') ?? {}, values);
 });
@@ -247,12 +247,18 @@ export interface PageRoots {
   readonly angularPackages: string;
 }
 
-/** Writes the page of one target to the folder `to`: index.html and sheet.js. */
-export async function writePage(target: Target, sheet: Sheet, to: string, at: PageRoots): Promise<void> {
+/** Writes the page of one target to the folder `to`: index.html and sheet.js. Each sample on it gets room for everything it draws. */
+export const writePage = (target: Target, sheet: Sheet, to: string, at: PageRoots): Promise<void> => writeFiles(target, SOURCES[target](sheet) + MAKE_ROOM, to, at);
+
+/** Writes the plain page with the samples alone, each as wide as the window allows. A sample gets no extra room, because room would hide what runs off. */
+export const writeNarrowPage = (samples: readonly SheetSample[], to: string, at: PageRoots): Promise<void> =>
+  writeFiles('plain', plainSource({ prefix: '', tokens: [], components: [], classes: [], samples }), to, at);
+
+async function writeFiles(target: Target, source: string, to: string, at: PageRoots): Promise<void> {
   fs.mkdirSync(to, { recursive: true });
   fs.writeFileSync(path.join(to, 'index.html'), indexHtml(target));
   await build({
-    stdin: { contents: SOURCES[target](sheet), resolveDir: at.root, loader: 'js' },
+    stdin: { contents: source, resolveDir: at.root, loader: 'js' },
     outfile: path.join(to, 'sheet.js'),
     bundle: true,
     format: 'esm',

@@ -1,10 +1,10 @@
 /* Implements components/document-page/spec.md, spec version 0.1.0. */
 /** A document page is the frame of one sheet of paper, with its size, margins, running header slot, body region, and running footer slot. */
 @layer bx.elements {
-  /* The canvas is the surface behind one or more sheets. */
+  /* The canvas is the surface behind one or more sheets. On a phone its edge is thinner, so that the sheet gets the room. */
   .bx-document-page__canvas {
     container-type: inline-size;
-    padding: var(--bx-space-400);
+    padding: min(var(--bx-space-400), 5%);
     background: var(--bx-color-background-surface-sunken);
     border-radius: var(--bx-radius-container);
   }

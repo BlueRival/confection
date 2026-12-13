@@ -3,7 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { errors as playwrightErrors } from 'playwright';
-import type { Browser, Page, Route } from 'playwright';
+import type { Browser, BrowserContext, Page, Route } from 'playwright';
 import { z } from 'zod';
 import { PACKAGE_PATH } from './pages.ts';
 import { SAMPLES_OUT_OF_ROOM } from './room.ts';
@@ -76,13 +76,10 @@ function collectErrors(page: Page): string[] {
 }
 
 // Runs in the page, after its script has run. Resolves when every component on the sheet that is defined has rendered, which each marks with a
-// class on itself, then reads the sheet.
-async function readPage(samples: readonly SampleSettings[]): Promise<unknown> {
-  const all = (kind: string): HTMLElement[] => [...document.querySelectorAll<HTMLElement>(`[data-sheet="${kind}"]`)];
-  const defined = (one: HTMLElement): boolean => customElements.get(one.localName) !== undefined;
-  // Every component on the page: the ones of the sheet, and the ones in the samples, which may be inside one another.
-  const components = (): HTMLElement[] => [...document.querySelectorAll<HTMLElement>('[data-sheet="component"], [data-sheet="sample"] *')].filter((one) => one.localName.includes('-'));
-  const pending = (): boolean => components().some((one) => defined(one) && !one.classList.contains('hydrated'));
+// class on itself, and the fonts are there.
+async function drawn(): Promise<void> {
+  const components = [...document.querySelectorAll<HTMLElement>('[data-sheet="component"], [data-sheet="sample"] *')].filter((one) => customElements.get(one.localName) !== undefined);
+  const pending = (): boolean => components.some((one) => !one.classList.contains('hydrated'));
   if (pending()) {
     await new Promise<void>((resolve) => {
       const observer = new MutationObserver(() => {
@@ -94,6 +91,14 @@ async function readPage(samples: readonly SampleSettings[]): Promise<unknown> {
     });
   }
   await document.fonts.ready;
+}
+
+// Runs in the page once it is drawn, and reads the sheet.
+function readPage(samples: readonly SampleSettings[]): unknown {
+  const all = (kind: string): HTMLElement[] => [...document.querySelectorAll<HTMLElement>(`[data-sheet="${kind}"]`)];
+  const defined = (one: HTMLElement): boolean => customElements.get(one.localName) !== undefined;
+  // Every component on the page: the ones of the sheet, and the ones in the samples, which may be inside one another.
+  const components = (): HTMLElement[] => [...document.querySelectorAll<HTMLElement>('[data-sheet="component"], [data-sheet="sample"] *')].filter((one) => one.localName.includes('-'));
   // An element that takes room, wherever it is: one that is kept off the page until it has the focus still counts.
   const hasSize = (one: Element): boolean => one.getBoundingClientRect().width > 0 && one.getBoundingClientRect().height > 0;
   // Every element inside one, with what each component draws inside itself.
@@ -253,16 +258,23 @@ export interface PageToLoad {
   readonly scheme: 'light' | 'dark';
 }
 
+/** Opens the page of the folder `at.page` in the tab of a context, waits until it is drawn, and gives the tab and the list its errors go to. */
+export async function openPage(context: BrowserContext, at: Pick<PageToLoad, 'page' | 'dist'>): Promise<{ readonly page: Page; readonly errors: readonly string[] }> {
+  await context.route(`${ORIGIN}/**`, answer(at.page, at.dist));
+  const page = await context.newPage();
+  const errors = collectErrors(page);
+  await page.goto(`${ORIGIN}/`, { waitUntil: 'load' });
+  await page.evaluate(drawn);
+  return { page, errors };
+}
+
 /** Loads the page in a tab of its own and reports what it came to. */
 export async function loadPage(browser: Browser, at: PageToLoad): Promise<PageReport> {
   // A part that turns or slides is in a new place in every frame, and so is how far it reaches. The page is read with motion reduced, which
   // every component honors by standing still, so what is measured does not depend on the frame it is measured in.
   const context = await browser.newContext({ reducedMotion: 'reduce', colorScheme: at.scheme });
   try {
-    await context.route(`${ORIGIN}/**`, answer(at.page, at.dist));
-    const page = await context.newPage();
-    const errors = collectErrors(page);
-    await page.goto(`${ORIGIN}/`, { waitUntil: 'load' });
+    const { page, errors } = await openPage(context, at);
     const read: unknown = await page.evaluate(readPage, at.samples);
     const modals = await showModals(page, at);
     const samplesThatLeaveTheirRoom = (await hasRooms(page)) ? [] : z.array(z.string()).parse(await page.evaluate(SAMPLES_OUT_OF_ROOM));
