@@ -1,6 +1,6 @@
 // A multi-line field for longer text. It renders the form field and textarea inside its shadow root.
 import { AttachInternals, Component, Element, Prop, State, h } from '@stencil/core';
-import { BxFormControl } from '../../../shared/form-control';
+import { BxTextControl } from '../../../shared/text-control';
 import { liveValue } from '../../../shared/live';
 
 // A screen reader hears the remaining count only when this many characters or fewer remain.
@@ -21,12 +21,13 @@ const ANNOUNCE_DELAY = 1000;
   tag: 'bx-textarea',
   styleUrls: [
     '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../form-field/form-field.css',
-    '../../feedback/inline-validation-message/inline-validation-message.css', 'textarea.css', 'textarea.host.css',
+    '../../feedback/inline-validation-message/inline-validation-message.css', 'textarea.css',
+    '../../../shared/floating-label.css', 'textarea.host.css',
   ],
   shadow: { delegatesFocus: true },
   formAssociated: true,
 })
-export class BxTextarea extends BxFormControl {
+export class BxTextarea extends BxTextControl {
   @Element() host!: HTMLElement;
   @AttachInternals() internals!: ElementInternals;
 
@@ -86,16 +87,14 @@ export class BxTextarea extends BxFormControl {
   render() {
     return (
       <div part="field" class={{ 'bx-form-field': true, 'bx-form-field--error': Boolean(this.shownError) }}>
-        {this.renderLabel()}
-        {this.renderHint()}
-        {this.renderError()}
-        <textarea part="textarea" id="control" class="bx-textarea" name={this.name || undefined}
+        {this.renderAbove()}
+        {this.renderBox(<textarea part="textarea" id="control" class="bx-textarea" name={this.name || undefined}
           value={this.value ?? ''} ref={liveValue(this.value ?? '')} rows={this.rows}
           placeholder={this.placeholder || undefined} autocomplete={this.autocomplete || undefined}
           spellcheck={this.spellcheck || undefined} maxLength={this.maxlength ?? undefined}
           required={this.required} disabled={this.disabled} readOnly={this.readonly}
           aria-invalid={this.shownError ? 'true' : undefined} aria-describedby={this.describedBy}
-          onInput={this.handleTextInput} onChange={this.handleChange} />
+          onInput={this.handleTextInput} onChange={this.handleChange} />)}
         {this.renderCount()}
       </div>
     );

@@ -131,6 +131,16 @@ describe('multiselect', () => {
   });
 });
 
+// What a floating label does is checked in the text input. This checks when the label of this field rests in its box.
+it('rests a floating label in the box only while the field is empty', async () => {
+  const rests = async (settings: Record<string, unknown>): Promise<boolean> => {
+    const box = inside(await mountElement('bx-multiselect', { label: 'Answer', floatingLabel: true, ...settings }), '.bx-floating-label');
+    expect(box.querySelector('#control')).not.toBeNull();
+    return box.classList.contains('bx-floating-label--resting');
+  };
+  expect([await rests({ options: [{ value: 'a', label: 'Apple' }] }), await rests({ values: ['a'], options: [{ value: 'a', label: 'Apple' }] })]).toEqual([true, false]);
+});
+
 checkContract(import.meta.dirname, samples, {
   parts: ['message'],
   settings: ['debounce', 'filterErrorText', 'loadingText', 'name', 'noResultsText', 'nounOne', 'optional', 'valueLabel'],

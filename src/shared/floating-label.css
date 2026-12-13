@@ -1,0 +1,96 @@
+/* A label inside the box of a field (text-control.tsx). It rests where the answer goes while the box is empty, and sits
+   at the top of the box, above the answer, from the moment the field has the focus. The box is taller than the box of a
+   field with its label above, so the label and the answer each have a line. */
+@layer bx.elements {
+  .bx-floating-label {
+    --_box: calc(var(--bx-size-control-lg) + var(--bx-space-100));
+    --_start: var(--bx-space-150);
+    --_end: var(--bx-space-150);
+    --_top: var(--bx-space-100);
+    --_line: calc(var(--bx-type-label-sm-font-size) * 1.35);
+    position: relative;
+    flex: 1;
+    min-inline-size: 0;
+  }
+
+  .bx-floating-label:has(.bx-text-input--sm, .bx-select__control--sm) {
+    --_box: var(--bx-size-control-lg);
+    --_start: var(--bx-space-100);
+    --_top: var(--bx-space-050);
+  }
+
+  /* The button or the arrow at the end of the box keeps its room. */
+  .bx-floating-label:has(.bx-combobox__toggle, .bx-date-picker__button, .bx-select__control) {
+    --_end: calc(var(--bx-size-control-md) + var(--bx-space-050));
+  }
+
+  .bx-floating-label > .bx-form-field__label {
+    position: absolute;
+    z-index: 1;
+    inset-block-start: var(--_top);
+    inset-inline: calc(var(--_start) + var(--bx-border-width-thin)) var(--_end);
+    overflow: hidden;
+    color: var(--bx-color-text-secondary);
+    font-size: var(--bx-type-label-sm-font-size);
+    line-height: 1.35;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    pointer-events: none;
+    transition:
+      inset-block-start var(--bx-motion-duration-fast) var(--bx-motion-easing-standard),
+      font-size var(--bx-motion-duration-fast) var(--bx-motion-easing-standard);
+  }
+
+  .bx-floating-label :is(.bx-text-input, .bx-textarea, .bx-select__control, .bx-multiselect__field) {
+    min-block-size: var(--_box);
+    padding-block: calc(var(--_top) + var(--_line)) var(--bx-space-050);
+  }
+
+  /* The tags start where the label starts. */
+  .bx-floating-label .bx-multiselect__tags {
+    margin-inline-start: var(--bx-space-050);
+  }
+
+  /* At rest: no answer, no focus, and nothing that the browser filled in. */
+  .bx-floating-label--resting:not(:focus-within, :has(:autofill)) {
+    & > .bx-form-field__label {
+      inset-block-start: calc((var(--_box) - 1lh) / 2);
+      font-weight: var(--bx-type-body-md-font-weight);
+      font-size: var(--bx-type-body-md-font-size);
+    }
+
+    &:has(.bx-text-input--sm, .bx-select__control--sm) > .bx-form-field__label {
+      font-size: var(--bx-type-body-sm-font-size);
+    }
+
+    /* The example text waits until the label has made room for it. */
+    & ::placeholder,
+    & .bx-select__value {
+      opacity: 0;
+    }
+  }
+
+  /* The text of a long answer scrolls under the label, so the label covers it. */
+  .bx-floating-label:has(.bx-textarea) > .bx-form-field__label {
+    inset-block-start: var(--bx-border-width-thin);
+    inset-inline-end: var(--bx-space-250);
+    padding-block-start: calc(var(--_top) - var(--bx-border-width-thin));
+    background: var(--bx-color-control-background);
+  }
+
+  .bx-floating-label--resting:has(.bx-textarea):not(:focus-within, :has(:autofill)) > .bx-form-field__label {
+    padding-block-start: calc((var(--_box) - 1lh) / 2);
+  }
+
+  .bx-floating-label:has(.bx-textarea[readonly]) > .bx-form-field__label {
+    background: var(--bx-color-background-surface-subtle);
+  }
+
+  .bx-floating-label:has(.bx-textarea[disabled]) > .bx-form-field__label {
+    background: var(--bx-color-control-background-disabled);
+  }
+
+  .bx-floating-label:has([disabled], [aria-disabled="true"]) > .bx-form-field__label {
+    color: var(--bx-color-text-disabled);
+  }
+}

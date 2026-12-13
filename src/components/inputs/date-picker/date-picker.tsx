@@ -1,7 +1,7 @@
 // A text field for a date, with a button that opens a calendar. It renders the form field, text input, button, and date picker inside its shadow root, and the calendar inside its popup.
 import { AttachInternals, Component, Element, Method, Prop, State, Watch, h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
-import { BxFormControl } from '../../../shared/form-control';
+import { BxTextControl } from '../../../shared/text-control';
 import { blocked, checkText, formatLong, formatUS, isValidISO, todayOf } from '../../../shared/dates';
 import type { CheckTextOptions } from '../../../shared/dates';
 import { Icon } from '../../../shared/icon/icon';
@@ -30,12 +30,13 @@ import type { CalendarElement, CalendarSelectDetail, DateDisabled } from '../cal
   styleUrls: [
     '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../form-field/form-field.css',
     '../../feedback/inline-validation-message/inline-validation-message.css', '../text-input/text-input.css',
-    '../../actions/button/button.css', 'date-picker.css', 'date-picker.host.css',
+    '../../actions/button/button.css', 'date-picker.css',
+    '../../../shared/floating-label.css', 'date-picker.host.css',
   ],
   shadow: { delegatesFocus: true },
   formAssociated: true,
 })
-export class BxDatePicker extends BxFormControl {
+export class BxDatePicker extends BxTextControl {
   @Element() host!: HTMLElement;
   @AttachInternals() internals!: ElementInternals;
 
@@ -263,6 +264,8 @@ export class BxDatePicker extends BxFormControl {
     this.closePopup({ restoreFocus: true });
   }
 
+  protected override get isEmpty(): boolean { return !this._text; }
+
   private renderField(): VNode {
     return (
       <div class="bx-date-picker__field">
@@ -305,11 +308,9 @@ export class BxDatePicker extends BxFormControl {
     };
     return (
       <div part="field" class={{ 'bx-form-field': true, 'bx-form-field--error': Boolean(this.shownError) }}>
-        {this.renderLabel()}
-        {this.renderHint()}
-        {this.renderError()}
+        {this.renderAbove()}
         <div class={picker} onKeyDown={this.handleKeydown} onFocusout={this.handleFocusout}>
-          {this.renderField()}
+          {this.renderBox(this.renderField())}
           {this.renderPopup()}
         </div>
       </div>

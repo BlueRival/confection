@@ -2,7 +2,7 @@
 // The list is the item's own, never the browser's menu.
 import { AttachInternals, Component, Element, Prop, State, h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
-import { BxFormControl } from '../../../shared/form-control';
+import { BxTextControl } from '../../../shared/text-control';
 import { Icon } from '../../../shared/icon/icon';
 import { opensAbove } from '../../../shared/popup';
 import { entriesOf, matchIndex, nearestEnabled } from './select.helpers';
@@ -41,12 +41,13 @@ const toPixels = (text: string): number => {
   tag: 'bx-select',
   styleUrls: [
     '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../form-field/form-field.css',
-    '../../feedback/inline-validation-message/inline-validation-message.css', 'select.css', 'select.host.css',
+    '../../feedback/inline-validation-message/inline-validation-message.css', 'select.css',
+    '../../../shared/floating-label.css', 'select.host.css',
   ],
   shadow: { delegatesFocus: true },
   formAssociated: true,
 })
-export class BxSelect extends BxFormControl {
+export class BxSelect extends BxTextControl {
   @Element() host!: HTMLElement;
   @AttachInternals() internals!: ElementInternals;
 
@@ -351,17 +352,17 @@ export class BxSelect extends BxFormControl {
   render(): VNode {
     return (
       <div part="field" class={{ 'bx-form-field': true, 'bx-form-field--error': Boolean(this.shownError) }} onClick={this.handleFieldClick}>
-        {this.renderLabel()}
-        {this.renderHint()}
-        {this.renderError()}
-        <div class={{ 'bx-select': true, 'bx-select--open': this.open }} onFocusout={this.handleFocusout}>
-          {this.renderControl()}
-          <Icon name="chevron-down" class="bx-select__icon" />
-          <div part="listbox" id="listbox" role="listbox" popover="manual" aria-labelledby="label" hidden={!this.open}
-            class={{ 'bx-select__list': true, 'bx-select__list--sm': this.size === 'sm' }}>
-            {this.renderList()}
-          </div>
-        </div>
+        {this.renderAbove()}
+        {this.renderBox(
+          <div class={{ 'bx-select': true, 'bx-select--open': this.open }} onFocusout={this.handleFocusout}>
+            {this.renderControl()}
+            <Icon name="chevron-down" class="bx-select__icon" />
+            <div part="listbox" id="listbox" role="listbox" popover="manual" aria-labelledby="label" hidden={!this.open}
+              class={{ 'bx-select__list': true, 'bx-select__list--sm': this.size === 'sm' }}>
+              {this.renderList()}
+            </div>
+          </div>,
+        )}
       </div>
     );
   }

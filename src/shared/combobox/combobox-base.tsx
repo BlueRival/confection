@@ -3,14 +3,14 @@
 import { Prop, State, Event, h } from '@stencil/core';
 import type { EventEmitter } from '@stencil/core';
 import type { VNode } from '@stencil/core';
-import { BxFormControl } from '../form-control';
+import { BxTextControl } from '../text-control';
 import { Icon } from '../icon/icon';
 import { liveValue } from '../live';
 import { placePopup } from '../popup';
 import { flatten, gather } from './combobox.helpers';
 import type { ActiveStart, ComboEntry, ComboFilter, ComboOption } from './combobox.types';
 
-export abstract class BxComboboxBase extends BxFormControl {
+export abstract class BxComboboxBase extends BxTextControl {
   /** The choices, as a list. */
   @Prop() options: ComboEntry[] = [];
   /** A function that gets the typed text and returns the choices, in place of matching in the list. */
@@ -73,6 +73,7 @@ export abstract class BxComboboxBase extends BxFormControl {
   protected get fieldClass(): string { return ''; }
   protected get wrapperClass(): string { return ''; }
   protected get hasValue(): boolean { return this.value !== '' && this.value != null; }
+  protected override get isEmpty(): boolean { return !this.hasValue && !this._text; }
   protected isSelected(option: ComboOption): boolean { return this.hasValue && option.value === this.value; }
   protected renderTags(): VNode | null { return null; }
   protected renderSuffix(): VNode | null { return null; }
@@ -262,7 +263,7 @@ export abstract class BxComboboxBase extends BxFormControl {
     this._query = '';
   }
 
-  // The text of the field changed. This is not the base class's `handleInput`, which a subclass of BxFormControl may not redeclare.
+  // The text of the field changed. This is not the base class's `handleInput`, which a subclass of BxTextControl may not redeclare.
   protected handleTextInput(event: Event): void {
     this.editing = true;
     this._text = (event.target as HTMLInputElement).value;
@@ -420,20 +421,20 @@ export abstract class BxComboboxBase extends BxFormControl {
     };
     return (
       <div part="field" class={{ 'bx-form-field': true, 'bx-form-field--error': Boolean(this.shownError) }}>
-        {this.renderLabel()}
-        {this.renderHint()}
-        {this.renderError()}
+        {this.renderAbove()}
         <div class={wrapper} onFocusout={(e: FocusEvent) => this.handleFocusout(e)}>
-          <div part="control" class={`bx-combobox__control ${this.fieldClass}`}>
-            {this.renderTags()}
-            {this.renderInput()}
-            {this.renderSuffix()}
-            <button part="toggle" type="button" tabindex="-1" class="bx-combobox__toggle" disabled={this.disabled}
-              aria-label="Show options" aria-expanded={this.open ? 'true' : 'false'} aria-controls="listbox"
-              onMouseDown={(e: MouseEvent) => e.preventDefault()} onClick={() => this.toggle()}>
-              {this.renderToggleIcon()}
-            </button>
-          </div>
+          {this.renderBox(
+            <div part="control" class={`bx-combobox__control ${this.fieldClass}`}>
+              {this.renderTags()}
+              {this.renderInput()}
+              {this.renderSuffix()}
+              <button part="toggle" type="button" tabindex="-1" class="bx-combobox__toggle" disabled={this.disabled}
+                aria-label="Show options" aria-expanded={this.open ? 'true' : 'false'} aria-controls="listbox"
+                onMouseDown={(e: MouseEvent) => e.preventDefault()} onClick={() => this.toggle()}>
+                {this.renderToggleIcon()}
+              </button>
+            </div>,
+          )}
           {this.renderPopup()}
         </div>
         {this.renderCount()}

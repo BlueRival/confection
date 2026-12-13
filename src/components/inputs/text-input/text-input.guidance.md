@@ -19,6 +19,8 @@
 4. The error states the problem and the fix: "Enter an email address in the format name@example.com".
 5. Do not use placeholder text for instructions or examples. It disappears when the user types and its contrast is lower than the label's.
 6. Mark the fields that are optional with "(optional)". Do not mark required fields with an asterisk.
+7. Keep the label above the box unless space is short. `floatingLabel` puts the label inside the box, where it has one line: use it only with labels of about 25 characters or fewer, because a longer label is cut off.
+8. Use `floatingLabel` on every field of a form that can take it, or on none. A field with a fixed `width` keeps its label above the box.
 
 ## Accessibility
 
@@ -27,6 +29,7 @@
 - 3.3.1 Error identification and 3.3.3 Error suggestion: the error states the problem and the fix, starts with "Error:" for screen readers, and sets `aria-invalid="true"`.
 - 3.3.2 Labels or instructions: every input has a visible label, except where the context names it.
 - 1.4.11 Non-text contrast: the border meets 3:1 against the control and the surface in both modes.
+- A floating label stays visible: it moves to the top of the box when the field has the focus or an answer, and it is the same `label` in both places.
 - 2.4.7 Focus visible: the focus ring meets 3:1.
 - ARIA pattern: native `input`. No ARIA role is added.
 
