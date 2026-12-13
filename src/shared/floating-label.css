@@ -24,6 +24,15 @@
     --_end: calc(var(--bx-size-control-md) + var(--bx-space-050));
   }
 
+  /* An icon or a clear button in the box keeps its room. */
+  .bx-floating-label:has(.bx-text-input--has-icon) {
+    --_start: calc(var(--bx-space-150) + var(--bx-type-body-md-font-size) * 1.25 + var(--bx-space-100));
+  }
+
+  .bx-floating-label:has(.bx-text-input--clearable) {
+    --_end: calc(var(--bx-size-control-sm) + var(--bx-space-050));
+  }
+
   .bx-floating-label > .bx-form-field__label {
     position: absolute;
     z-index: 1;

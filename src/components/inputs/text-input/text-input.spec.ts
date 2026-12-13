@@ -5,7 +5,7 @@ import { checkContract } from '../../../../spec-support/contract.ts';
 import { samples } from './text-input.samples.ts';
 import { internalsOf } from '../../../../spec-support/setup.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
-import { enter, inside, press, send } from '../../../../spec-support/user.ts';
+import { allInside, click, enter, heard, inside, press, send } from '../../../../spec-support/user.ts';
 
 describe('text-input', () => {
   it('renders bx-text-input with its defaults', async () => {
@@ -74,6 +74,31 @@ describe('how a text field works in a form', () => {
   it('is invalid while it is required and empty', async () => {
     const host = await mountElement('bx-text-input', { required: true });
     expect(internalsOf(host).validity['valueMissing']).toBe(true);
+  });
+});
+
+describe('the icon and the clear button of a text input', () => {
+  it('clears the text, tells the page, and puts the focus in the input', async () => {
+    const host = await mountElement('bx-text-input', { label: 'City', clearable: true, value: 'Denver' });
+    const told = [heard(host, 'input'), heard(host, 'change')];
+    const clear = inside(host, '[part="clear"]');
+    expect(clear.getAttribute('aria-label')).toBe('Clear City');
+    await click(clear);
+    const input = inside<HTMLInputElement>(host, 'input');
+    expect([Reflect.get(host, 'value'), input.value, internalsOf(host).value, told.map((one) => one.length)]).toEqual(['', '', '', [1, 1]]);
+    expect([allInside(host, '[part="clear"]').length, host.shadowRoot?.activeElement]).toEqual([0, input]);
+  });
+
+  it.each([{ clearable: false }, { value: '' }, { disabled: true }, { readonly: true }])('has no clear button when there is nothing it may clear: %o', async (settings) => {
+    const host = await mountElement('bx-text-input', { label: 'City', clearable: true, value: 'Denver', ...settings });
+    expect(allInside(host, '[part="clear"]')).toEqual([]);
+  });
+
+  it('keeps the same input and its focus when the clear button comes with the first letter', async () => {
+    const host = await mountElement('bx-text-input', { label: 'City', clearable: true, iconStart: 'search' });
+    const input = inside<HTMLInputElement>(host, 'input');
+    await enter(input, 'D');
+    expect([inside(host, 'input') === input, allInside(host, '[part="clear"]').length, allInside(host, '.bx-text-input__icon').length]).toEqual([true, 1, 1]);
   });
 });
 

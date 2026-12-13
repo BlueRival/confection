@@ -11123,6 +11123,11 @@ export namespace Components {
          */
         "autocomplete"?: string;
         /**
+          * Shows a button that clears the field while it holds text.
+          * @default false
+         */
+        "clearable": boolean;
+        /**
           * Blocks the field.
           * @default false
          */
@@ -11147,6 +11152,10 @@ export namespace Components {
           * @default ''
          */
         "hint": string;
+        /**
+          * The name of the icon at the start of the box.
+         */
+        "iconStart"?: IconName;
         /**
           * Which on-screen keyboard the field asks for, as an inputmode value.
          */
@@ -28241,6 +28250,11 @@ declare namespace LocalJSX {
          */
         "autocomplete"?: string;
         /**
+          * Shows a button that clears the field while it holds text.
+          * @default false
+         */
+        "clearable"?: boolean;
+        /**
           * Blocks the field.
           * @default false
          */
@@ -28269,6 +28283,10 @@ declare namespace LocalJSX {
           * @default ''
          */
         "hint"?: string;
+        /**
+          * The name of the icon at the start of the box.
+         */
+        "iconStart"?: IconName;
         /**
           * Which on-screen keyboard the field asks for, as an inputmode value.
          */
@@ -31325,6 +31343,8 @@ declare namespace LocalJSX {
         "readonly": boolean;
         "prefixText": string;
         "suffixText": string;
+        "iconStart": IconName;
+        "clearable": boolean;
         "width": string;
         "size": 'sm' | 'md';
         "spellcheck": string;

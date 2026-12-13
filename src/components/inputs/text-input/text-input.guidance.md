@@ -21,6 +21,8 @@
 6. Mark the fields that are optional with "(optional)". Do not mark required fields with an asterisk.
 7. Keep the label above the box unless space is short. `floatingLabel` puts the label inside the box, where it has one line: use it only with labels of about 25 characters or fewer, because a longer label is cut off.
 8. Use `floatingLabel` on every field of a form that can take it, or on none. A field with a fixed `width` keeps its label above the box.
+9. An icon at the start of the box repeats what the label says and never replaces it: an envelope in "Email address". Give an icon to every field of a form or to none.
+10. Use `clearable` for an answer that people often replace as a whole, such as a project id. Do not use it on every field of a long form: each button is one more stop for the keyboard.
 
 ## Accessibility
 
@@ -31,6 +33,7 @@
 - 1.4.11 Non-text contrast: the border meets 3:1 against the control and the surface in both modes.
 - A floating label stays visible: it moves to the top of the box when the field has the focus or an answer, and it is the same `label` in both places.
 - 2.4.7 Focus visible: the focus ring meets 3:1.
+- 2.5.8 Target size: the clear button is 32 px square. It is named after the field, "Clear Project id", and puts the focus back in the input.
 - ARIA pattern: native `input`. No ARIA role is added.
 
 ## Related items
