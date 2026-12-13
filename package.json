@@ -157,6 +157,7 @@
     "test:frameworks": "vitest run --config vitest.frameworks.config.ts",
     "test:frameworks:show": "SHEET_SHOW=1 vitest run --config vitest.frameworks.config.ts",
     "test:minify": "vitest run --config vitest.minify.config.ts",
+    "test:trial": "vitest run --config vitest.trial.config.ts",
     "test:screen-reader": "vitest run --config vitest.screen-reader.config.ts",
     "test:elements": "npm run -s build:before && vitest run --config vitest.spec.config.ts",
     "test:elements:coverage": "npm run -s build:before && vitest run --config vitest.spec.config.ts --coverage",

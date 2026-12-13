@@ -165,5 +165,8 @@ src/generated/
 .spec/
 .frameworks/
 .minify/
+.trial/
+trial-apps/*/design-system/
+trial-apps/*/compiled/
 .screen-reader/
 builder/compiled/

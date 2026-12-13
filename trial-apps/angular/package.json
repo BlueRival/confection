@@ -1,0 +1,23 @@
+{
+  "name": "trial-angular",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "library": "confection build brand.json && npm install --offline --no-audit --no-fund ./design-system",
+    "build": "ngc && vite build"
+  },
+  "dependencies": {
+    "@angular/common": "22.3.3",
+    "@angular/compiler": "22.3.3",
+    "@angular/core": "22.3.3",
+    "@angular/platform-browser": "22.3.3",
+    "rxjs": "7.8.2",
+    "tslib": "2.9.1"
+  },
+  "devDependencies": {
+    "@angular/compiler-cli": "22.3.3",
+    "typescript": "6.0.3",
+    "vite": "8.4.2"
+  }
+}

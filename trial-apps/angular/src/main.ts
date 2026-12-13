@@ -1,0 +1,79 @@
+import '@angular/compiler';
+import { Component, provideZonelessChangeDetection, signal } from '@angular/core';
+import { bootstrapApplication } from '@angular/platform-browser';
+import { CfAppHeader, CfAppShell, CfBarChart, CfButton, CfCard, CfCheckbox, CfDataTable, CfMetricCard, CfModalDialog, CfPrimaryNavigation, CfSelect, CfSuccessCallout, CfTextInput } from 'design-system/angular';
+import 'design-system/fonts.css';
+import 'design-system/tokens.css';
+import 'design-system/elements.css';
+import 'design-system/icons.css';
+import { BUDGET, COLUMNS, NAVIGATION, PROJECTS, SPEND, TEAMS } from './data';
+
+@Component({
+  selector: 'app-root',
+  imports: [CfAppHeader, CfAppShell, CfBarChart, CfButton, CfCard, CfCheckbox, CfDataTable, CfMetricCard, CfModalDialog, CfPrimaryNavigation, CfSelect, CfSuccessCallout, CfTextInput],
+  template: `
+    <cf-app-shell>
+      <cf-app-header slot="header" serviceName="Cloud costs" accountName="Records team" href="#overview">
+        <cf-primary-navigation slot="navigation" variant="on-brand" [items]="navigation" />
+      </cf-app-header>
+      <div class="cf-stack">
+        <h1 class="cf-page-title">Cloud spending, October 2026</h1>
+        <p class="cf-lead-paragraph">A trial app in Angular. Its components are from a library that one command built from brand.json.</p>
+      </div>
+      <div class="cf-grid cf-grid--cols-3">
+        <cf-metric-card label="Spend this month" value="$229,580" delta="6.3%" direction="increase" sentiment="negative" context="compared with September" />
+        <cf-metric-card label="Savings found" value="$18,200" delta="$4,100" direction="increase" sentiment="positive" context="compared with September" />
+        <cf-metric-card label="Teams over budget" value="1" delta="2" direction="decrease" sentiment="positive" context="compared with September" />
+      </div>
+      <div class="cf-grid cf-grid--cols-2">
+        <cf-bar-chart label="Spend by team" format="currency" [data]="spend" [references]="budget" categoryLabel="Team" valueLabel="Spend" summary="Billing is the only team over the $60,000 monthly budget." />
+        <cf-data-table caption="Largest projects" [columns]="columns" [rows]="projects" />
+      </div>
+      <cf-card>
+        <form class="cf-stack" (submit)="save($event)">
+          <h2 class="cf-section-heading">Add a budget alert</h2>
+          <cf-text-input #nameField label="Alert name" name="name" [required]="true" [value]="name()" (input)="name.set(nameField.value ?? '')" />
+          <cf-select #teamField label="Team" name="team" placeholder="Select a team" [required]="true" [options]="teams" [value]="team()" (change)="team.set(teamField.value ?? '')" />
+          <cf-checkbox #emailField label="Email the project owners" name="email" [checked]="email()" (change)="email.set(emailField.checked ?? false)" />
+          <div class="cf-cluster">
+            <cf-button type="submit">Save alert</cf-button>
+            <cf-button variant="secondary" (click)="asking.set(true)">Delete all alerts</cf-button>
+          </div>
+        </form>
+      </cf-card>
+      @if (saved() !== '') {
+        <cf-success-callout heading="Alert saved">{{ saved() }}</cf-success-callout>
+      }
+    </cf-app-shell>
+    <cf-modal-dialog heading="Delete all alerts?" [open]="asking()" (cf-close)="asking.set(false)">
+      <p class="cf-body-text">This removes the budget alerts of every team.</p>
+      <cf-button slot="footer" variant="tertiary" (click)="asking.set(false)">Cancel</cf-button>
+      <cf-button slot="footer" variant="warning" (click)="remove()">Delete alerts</cf-button>
+    </cf-modal-dialog>`,
+})
+class App {
+  readonly navigation = NAVIGATION;
+  readonly spend = SPEND;
+  readonly budget = BUDGET;
+  readonly columns = COLUMNS;
+  readonly projects = PROJECTS;
+  readonly teams = TEAMS;
+
+  readonly name = signal('');
+  readonly team = signal('');
+  readonly email = signal(false);
+  readonly saved = signal('');
+  readonly asking = signal(false);
+
+  save(event: Event): void {
+    event.preventDefault();
+    this.saved.set(`${this.name()} watches ${TEAMS.find(({ value }) => value === this.team())?.label}. Email is ${this.email() ? 'on' : 'off'}.`);
+  }
+
+  remove(): void {
+    this.saved.set('');
+    this.asking.set(false);
+  }
+}
+
+bootstrapApplication(App, { providers: [provideZonelessChangeDetection()] }).catch(console.error);
