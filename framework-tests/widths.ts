@@ -22,6 +22,7 @@ const HAD_A_FAULT: Readonly<Record<string, string>> = {
   'detail-page': 'the cards of the sections touched at every width',
   'echart': 'the chart kept its old width when the window became narrower',
   'policy-document': 'a long word of a heading ran off the sheet at 320',
+  'user-menu': 'a menu open at load ran off the start side of the window at every width',
 };
 
 /** The samples of the elements that have had a fault. An element on the list that has no sample is an error, so a renamed element is noticed. */

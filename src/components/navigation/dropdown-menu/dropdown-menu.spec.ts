@@ -1,10 +1,11 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { opensAbove } from '../../../../spec-support/layout.ts';
-import { mount } from '../../../../spec-support/mount.ts';
+import { opensAbove, placeBoxes } from '../../../../spec-support/layout.ts';
+import { mount, rendered } from '../../../../spec-support/mount.ts';
+import { mockResizes } from '../../../../spec-support/observers.ts';
 import './dropdown-menu.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
-import { allInside, click, heard, inside, leave, point, press, textsOf } from '../../../../spec-support/user.ts';
+import { allInside, click, heard, inside, leave, point, press, send, textsOf } from '../../../../spec-support/user.ts';
 import { samples } from './dropdown-menu.samples.ts';
 
 describe('dropdown-menu', () => {
@@ -179,6 +180,33 @@ describe('where a dropdown menu opens', () => {
     { where: 'below the window, where a person sees neither side', top: 5000, above: false },
   ])('opens $where: above is $above', async ({ top, above }) => {
     expect(await opensAbove(openMenu, top, { surface: 'bx-dropdown-menu__menu', above: 'bx-dropdown-menu--above' })).toBe(above);
+  });
+
+  it('lines the open menu up again when its size, the size of its trigger or the window changes, and not after it closes', async () => {
+    const resized = mockResizes();
+    const { places, restore } = placeBoxes({ '.bx-button': [16, 0, 300, 40], '.bx-dropdown-menu__menu': [16, 44, 249, 120] });
+    try {
+      const host = await openMenu();
+      Reflect.set(host, 'align', 'end');
+      await rendered();
+      const atEnd = (): boolean => allInside(host, '.bx-dropdown-menu--end').length === 1;
+      expect(atEnd()).toBe(true);
+      places['.bx-button'] = [16, 0, 195, 40];
+      await resized();
+      expect(atEnd()).toBe(false);
+      places['.bx-button'] = [400, 0, 195, 40];
+      await send(window, new Event('resize'));
+      expect(atEnd()).toBe(true);
+      Reflect.set(host, 'open', false);
+      await rendered();
+      places['.bx-button'] = [16, 0, 195, 40];
+      await resized();
+      await send(window, new Event('resize'));
+      expect(atEnd()).toBe(true);
+    } finally {
+      restore();
+      vi.unstubAllGlobals();
+    }
   });
 });
 
