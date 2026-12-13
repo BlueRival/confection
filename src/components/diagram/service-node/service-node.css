@@ -9,8 +9,8 @@
     fill: var(--bx-color-background-surface);
     stroke: var(--bx-color-border-strong);
     stroke-width: var(--bx-border-width-thin);
-    rx: var(--bx-radius-md);
-    ry: var(--bx-radius-md);
+    rx: min(var(--bx-radius-container), var(--bx-radius-lg));
+    ry: min(var(--bx-radius-container), var(--bx-radius-lg));
   }
 
   .bx-service-node--highlighted .bx-service-node__shape {

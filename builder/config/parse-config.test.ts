@@ -42,7 +42,7 @@ describe('a wrong config', () => {
     ['a word of the field that is not in lower case', { terms: { tenant: 'Big Word' } }, 'terms.tenant: "Big Word" is not valid: use lower case words with one space between them'],
     ['a choice that is not offered', { theme: { default: 'dim' } }, 'theme.default: must be one of dark, light; got "dim"'],
     ['a choice that is close to one offered', { color: { harmony: 'triadc' } }, 'got "triadc". Did you mean "triadic"?'],
-    ['a number that is not offered', { shape: { corners: 3 } }, 'shape.corners: must be one of 0, 2, 4, 8, 12; got 3'],
+    ['a number that is not offered', { shape: { corners: 3 } }, 'shape.corners: must be one of 0, 2, 4, 8, 12, 16, 24; got 3'],
     ['a month that is misspelled', { fiscal: { startMonth: 'Janury' } }, 'fiscal.startMonth: "Janury" is not valid: use a full English month name, such as July'],
     ['a color that is not a hex color', { color: { seeds: { from: 'keys', keys: [{ hex: 'red' }] } } }, 'color.seeds.keys.0.hex: expected a hex color such as "#2E6FD8", got "red".'],
     ['a key color with no hex', { color: { seeds: { from: 'keys', keys: [{ name: 'red' }] } } }, 'color.seeds.keys.0: missing required key "hex" in color.seeds.keys.0'],

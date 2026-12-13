@@ -82,12 +82,13 @@ describe('normalizeConfig of a full explicit config', () => {
       'type.display.family is not set. The builder took Atkinson Hyperlegible Next, the first tested family in sans-humanist.',
       'type.mono.family is not set. The builder took Fira Code, the first tested family in mono.',
       'shape.corners is not set. The builder used 4.',
+      'shape.lines is not set. The builder used "regular".',
       'shape.containers is not set. The builder used "same".',
       'shape.badges is not set. The builder used "pill".',
       'shape.elevation is not set. The builder used "soft".',
       'shape.shadowColor is not set. The builder used "neutral".',
     ]);
-    expect(result.shape).toEqual({ corners: 4, containers: 'same', badges: 'pill', elevation: 'soft', shadowColor: 'neutral' });
+    expect(result.shape).toEqual({ corners: 4, lines: 'regular', containers: 'same', badges: 'pill', elevation: 'soft', shadowColor: 'neutral' });
     expect(result.compat).toEqual({ fontSizeOrder: 'ascending' });
   });
 });
@@ -281,7 +282,7 @@ describe('normalizeConfig type', () => {
 
 describe('normalizeConfig compat and shape', () => {
   it('reads the font size order and the shape the config gives, and notes nothing for them', () => {
-    const shape = { corners: 0, containers: 'rounder', badges: 'same', elevation: 'layered', shadowColor: 'ink' } as const;
+    const shape = { corners: 0, lines: 'strong', containers: 'rounder', badges: 'same', elevation: 'layered', shadowColor: 'ink' } as const;
     const result = run({ ...base, compat: { fontSizeOrder: 'trailing' }, shape });
     expect(result.compat).toEqual({ fontSizeOrder: 'trailing' });
     expect(result.shape).toEqual(shape);

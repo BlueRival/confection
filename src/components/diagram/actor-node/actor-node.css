@@ -9,8 +9,8 @@
     fill: var(--bx-color-background-surface);
     stroke: var(--bx-color-border-strong);
     stroke-width: var(--bx-border-width-thin);
-    rx: var(--bx-radius-lg);
-    ry: var(--bx-radius-lg);
+    rx: min(var(--bx-radius-container), var(--bx-radius-lg));
+    ry: min(var(--bx-radius-container), var(--bx-radius-lg));
   }
 
   /* A group of people draws a second outline behind the first. */
@@ -18,8 +18,8 @@
     fill: var(--bx-color-background-surface-subtle);
     stroke: var(--bx-color-border-strong);
     stroke-width: var(--bx-border-width-thin);
-    rx: var(--bx-radius-lg);
-    ry: var(--bx-radius-lg);
+    rx: min(var(--bx-radius-container), var(--bx-radius-lg));
+    ry: min(var(--bx-radius-container), var(--bx-radius-lg));
   }
 
   .bx-actor-node__icon {

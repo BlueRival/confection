@@ -8,7 +8,9 @@ export const theme = section({ default: choice(['dark', 'light']) });
 export const compat = section({ fontSizeOrder: choice(['ascending', 'trailing']).optional() });
 
 export const shape = section({
-  corners: choice([0, 2, 4, 8, 12]).optional(),
+  corners: choice([0, 2, 4, 8, 12, 16, 24]).optional(),
+  // How thick borders, rules and strokes are.
+  lines: choice(['fine', 'regular', 'strong']).optional(),
   containers: choice(['same', 'rounder']).optional(),
   badges: choice(['pill', 'same']).optional(),
   elevation: choice(['flat', 'soft', 'layered']).optional(),

@@ -29,13 +29,13 @@
 
   .bx-chart-axis__grid {
     stroke: var(--bx-color-border-subtle);
-    stroke-width: 1px;
+    stroke-width: var(--bx-border-width-thin);
     shape-rendering: crispEdges;
   }
 
   .bx-chart-axis__baseline {
     stroke: var(--bx-color-border-strong);
-    stroke-width: 1px;
+    stroke-width: var(--bx-border-width-thin);
     shape-rendering: crispEdges;
   }
 

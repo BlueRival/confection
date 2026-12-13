@@ -9,8 +9,8 @@
     fill: var(--bx-color-background-surface-subtle);
     stroke: var(--bx-color-border-strong);
     stroke-width: var(--bx-border-width-thick);
-    rx: var(--bx-radius-md);
-    ry: var(--bx-radius-md);
+    rx: min(var(--bx-radius-container), var(--bx-radius-lg));
+    ry: min(var(--bx-radius-container), var(--bx-radius-lg));
   }
 
   .bx-external-system-node__icon {

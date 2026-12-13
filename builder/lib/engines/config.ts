@@ -111,10 +111,14 @@ export const typeSchema = z.object({ registry: fontRegistrySchema, display: font
 /** The elevation of the shape section. */
 export const elevationNameSchema = z.enum(['flat', 'soft', 'layered']);
 
+/** How thick the lines of the shape section are. */
+export const linesNameSchema = z.enum(['fine', 'regular', 'strong']);
+
 /** The shape section in the normalized config: the steps it chose. */
 export const shapeSchema = z
   .object({
     corners: z.number(),
+    lines: linesNameSchema,
     containers: z.enum(['same', 'rounder']),
     badges: z.enum(['pill', 'same']),
     elevation: elevationNameSchema,
@@ -159,9 +163,9 @@ export const ROLES = [...ROLE_BY_POSITION, 'neutral'] as const;
 
 // The names of groups in the token files, which no color family may be named. The config schema refuses them too, and keeps the list (config/names.ts).
 export const RESERVED = new Set<string>(RESERVED_TOKEN_NAMES);
-const CORNERS = [0, 2, 4, 8, 12];
+const CORNERS = [0, 2, 4, 8, 12, 16, 24];
 const DEFAULTS = { brandSurface: 'primary', darkCanvas: 'neutral', primaryAction: 'solid' } as const;
-const SHAPE_DEFAULTS = { corners: 4, containers: 'same', badges: 'pill', elevation: 'soft', shadowColor: 'neutral' } as const;
+const SHAPE_DEFAULTS = { corners: 4, lines: 'regular', containers: 'same', badges: 'pill', elevation: 'soft', shadowColor: 'neutral' } as const;
 const DERIVED_KEYS = ['seeds', 'fit', 'harmony'] as const;
 
 function fail(path: string, message: string): never {
@@ -390,6 +394,7 @@ function normalizeCorners(shape: NonNullable<Config['shape']>, notes: string[]):
 function normalizeShape(shape: NonNullable<Config['shape']>, notes: string[]): z.infer<typeof shapeSchema> {
   return {
     corners: normalizeCorners(shape, notes),
+    lines: pick(shape.lines, linesNameSchema.options, 'shape.lines', SHAPE_DEFAULTS.lines, notes),
     containers: pick(shape.containers, ['same', 'rounder'], 'shape.containers', SHAPE_DEFAULTS.containers, notes),
     badges: pick(shape.badges, ['pill', 'same'], 'shape.badges', SHAPE_DEFAULTS.badges, notes),
     elevation: pick(shape.elevation, elevationNameSchema.options, 'shape.elevation', SHAPE_DEFAULTS.elevation, notes),
