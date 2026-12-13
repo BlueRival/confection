@@ -1,0 +1,41 @@
+/* The behavior and the place of the list are those of the dropdown menu. Here each action is a raised surface of its own, with no panel around them. */
+@layer bx.elements {
+  .bx-speed-dial .bx-dropdown-menu__menu {
+    min-inline-size: 0;
+    max-inline-size: calc(100vw - 2 * var(--bx-space-200));
+    max-block-size: none;
+    overflow: visible;
+    padding-block: var(--bx-space-100);
+    border: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+
+  .bx-speed-dial .bx-dropdown-menu__item {
+    inline-size: fit-content;
+    min-block-size: var(--bx-size-target-comfortable);
+    margin-inline-start: auto;
+    border: var(--bx-border-width-thin) solid var(--bx-color-border-default);
+    border-radius: var(--bx-radius-container);
+    background-color: var(--bx-color-background-surface-raised);
+    box-shadow: var(--bx-elevation-2);
+  }
+
+  .bx-speed-dial .bx-dropdown-menu__item + .bx-dropdown-menu__item {
+    margin-block-start: var(--bx-space-100);
+  }
+
+  /* An action has the page behind it, so its tint lies on its own surface. */
+  .bx-speed-dial .bx-dropdown-menu__item:hover:not([aria-disabled="true"]) {
+    background-color: color-mix(in srgb, currentColor calc(var(--bx-opacity-state-hover) * 100%), var(--bx-color-background-surface-raised));
+  }
+
+  .bx-speed-dial .bx-dropdown-menu__item:focus-visible {
+    background-color: var(--bx-color-background-surface-raised);
+    outline-offset: var(--bx-focus-ring-offset);
+  }
+
+  .bx-speed-dial .bx-dropdown-menu__item:active:not([aria-disabled="true"]) {
+    background-color: color-mix(in srgb, currentColor calc(var(--bx-opacity-state-pressed) * 100%), var(--bx-color-background-surface-raised));
+  }
+}

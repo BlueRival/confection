@@ -51,6 +51,7 @@ const DEFAULTS = {
  * @part event - One event.
  * @part summary - The region that holds the default slot.
  * @part status - The polite status region that announces a new state.
+ * @part icon - Each icon it shows.
  */
 @Component({
   tag: 'bx-approval-flow',

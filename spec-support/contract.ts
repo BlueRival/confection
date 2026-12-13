@@ -48,16 +48,18 @@ function componentOf(tag: string): Component {
 
 const words = (value: string | null): string[] => (value ?? '').split(/\s+/).filter((word) => word !== '');
 
-// The custom element whose render holds the node: the nearest one above it, or null at the top of a shadow root.
-function ownerOf(node: Element): Element | null {
+// The custom element whose render holds the node: the nearest one above it, or null at the top of a shadow root. What stands inside an element that renders
+// into a shadow root of its own was placed there by the host, so the search goes on above that element.
+function ownerOf(node: Element, host: Element): Element | null {
+  const renders = (one: Element): boolean => one === host || (one.localName.includes('-') && one.shadowRoot === null);
   let at = node.parentElement;
-  while (at !== null && !at.localName.includes('-')) at = at.parentElement;
+  while (at !== null && !renders(at)) at = at.parentElement;
   return at;
 }
 
 // The names the attribute holds on the elements the host renders itself, not on those that a component inside it renders without a shadow root.
 function namesIn(host: Element, roots: readonly ParentNode[], attribute: string): Set<string> {
-  const own = (one: Element): boolean => [null, host].includes(ownerOf(one));
+  const own = (one: Element): boolean => [null, host].includes(ownerOf(one, host));
   return new Set(roots.flatMap((root) => [...root.querySelectorAll(`[${attribute}]`)].filter(own).flatMap((one) => words(one.getAttribute(attribute)))));
 }
 

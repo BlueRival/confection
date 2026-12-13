@@ -182,6 +182,42 @@ describe('where a dropdown menu opens', () => {
     expect(await opensAbove(openMenu, top, { surface: 'bx-dropdown-menu__menu', above: 'bx-dropdown-menu--above' })).toBe(above);
   });
 
+  // A menu near the bottom of the window, drawn below its trigger as it is before the page has moved it. There is room for the menu, but not for the gap too.
+  const AT_THE_BOTTOM = { '.bx-button': [16, 638, 100, 40], '.bx-dropdown-menu__menu': [16, 682, 249, 120], '.bx-dropdown-menu': [16, 638, 100, 40] } as const;
+
+  it('stays above when the window changes size again, before and after the page has drawn it there', async () => {
+    const { places, restore } = placeBoxes({ '.bx-button': [16, 0, 100, 40], '.bx-dropdown-menu__menu': [16, 44, 249, 120] });
+    try {
+      const host = await openMenu();
+      Object.assign(places, AT_THE_BOTTOM);
+      window.dispatchEvent(new Event('resize'));
+      window.dispatchEvent(new Event('resize'));
+      await rendered();
+      expect(allInside(host, '.bx-dropdown-menu--above')).toHaveLength(1);
+      places['.bx-dropdown-menu__menu'] = [16, 514, 249, 120];
+      await send(window, new Event('resize'));
+      expect(allInside(host, '.bx-dropdown-menu--above')).toHaveLength(1);
+    } finally {
+      restore();
+    }
+  });
+
+  it('moves the focus into the menu only once the menu is on its side, so that the page does not scroll to the place it leaves', async () => {
+    const { restore } = placeBoxes({ ...AT_THE_BOTTOM });
+    try {
+      const host = await mountElement('bx-dropdown-menu', { items: ITEMS });
+      const sides: number[] = [];
+      host.shadowRoot?.addEventListener('focusin', (event) => {
+        if (event.target !== inside(host, '[part="trigger"]')) sides.push(allInside(host, '.bx-dropdown-menu--above').length);
+      });
+      await click(inside(host, '[part="trigger"]'));
+      await rendered();
+      expect(sides).toEqual([1]);
+    } finally {
+      restore();
+    }
+  });
+
   it('lines the open menu up again when its size, the size of its trigger or the window changes, and not after it closes', async () => {
     const resized = mockResizes();
     const { places, restore } = placeBoxes({ '.bx-button': [16, 0, 300, 40], '.bx-dropdown-menu__menu': [16, 44, 249, 120] });

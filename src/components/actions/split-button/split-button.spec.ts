@@ -192,6 +192,20 @@ describe('where the menu of a split button opens', () => {
     expect(await opensAbove(openMenu, top, { surface: 'bx-split-button__menu', above: 'bx-split-button--above' })).toBe(above);
   });
 
+  it('moves the focus into the menu only once the menu is on its side, so that the page does not scroll to the place it leaves', async () => {
+    const { restore } = placeBoxes({ '.bx-split-button': [16, 740, 300, 40], '.bx-split-button__menu': [16, 784, 249, 120] });
+    try {
+      const { host, toggle, list } = await split();
+      const sides: number[] = [];
+      list.addEventListener('focusin', () => { sides.push(allInside(host, '.bx-split-button--above').length); });
+      await click(toggle);
+      await rendered();
+      expect(sides).toEqual([1]);
+    } finally {
+      restore();
+    }
+  });
+
   it('lines the open menu up again when its size, the size of its button or the window changes, and not after it closes', async () => {
     const resized = mockResizes();
     const { places, restore } = placeBoxes({ '.bx-split-button': [16, 0, 300, 40], '.bx-split-button__menu': [16, 44, 249, 120] });

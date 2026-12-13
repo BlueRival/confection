@@ -12,7 +12,6 @@ describe('list-page', () => {
 });
 
 checkContract(import.meta.dirname, samples, {
-  parts: ['actions'],
   settings: ['eyebrow', 'heading', 'total'],
-  classes: ['bx-list-page__actions', 'bx-list-page__count', 'bx-list-page__filter', 'bx-list-page__filter--search'],
+  classes: ['bx-list-page__count', 'bx-list-page__filter', 'bx-list-page__filter--search'],
 });
