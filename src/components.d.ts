@@ -73,6 +73,7 @@ import { PeriodPickerPreset } from "./components/inputs/period-picker/period-pic
 import { PeriodPreset } from "./components/inputs/period-selection/period-selection.types";
 import { PrimaryNavigationItem } from "./components/navigation/primary-navigation/primary-navigation.types";
 import { ProcessListStep } from "./components/content/process-list/process-list.types";
+import { PyramidPointFocus } from "./components/data-visualization/pyramid-chart/pyramid-chart.types";
 import { RadarSeries } from "./components/data-visualization/radar-chart/radar-chart.types";
 import { RadioOption } from "./components/inputs/radio-group/radio-group";
 import { RangePointFocus } from "./components/data-visualization/range-bar-chart/range-bar-chart.types";
@@ -163,6 +164,7 @@ export { PeriodPickerPreset } from "./components/inputs/period-picker/period-pic
 export { PeriodPreset } from "./components/inputs/period-selection/period-selection.types";
 export { PrimaryNavigationItem } from "./components/navigation/primary-navigation/primary-navigation.types";
 export { ProcessListStep } from "./components/content/process-list/process-list.types";
+export { PyramidPointFocus } from "./components/data-visualization/pyramid-chart/pyramid-chart.types";
 export { RadarSeries } from "./components/data-visualization/radar-chart/radar-chart.types";
 export { RadioOption } from "./components/inputs/radio-group/radio-group";
 export { RangePointFocus } from "./components/data-visualization/range-bar-chart/range-bar-chart.types";
@@ -8034,6 +8036,72 @@ export namespace Components {
         "name": string;
     }
     /**
+     * A chart that shows the levels of an order as a pyramid, with the top level first. The area of each level follows its value. `data` is
+     * [{ label, value }]. A level without a value has no shape and reads "No data".
+     * @fires bx-point-focus - When a level becomes the active reading, by pointer or keyboard. detail: { index, label, value }.
+     */
+    interface BxPyramidChart {
+        /**
+          * The name of the column of levels in the table of the data.
+          * @default 'Level'
+         */
+        "categoryLabel": string;
+        /**
+          * The categorical color of the levels, from 1 to 8.
+          * @default 1
+         */
+        "color": number;
+        /**
+          * The data to draw, as a list of rows.
+          * @default []
+         */
+        "data": ChartRow[];
+        /**
+          * How a value is written: as a number, a percent, or an amount of money.
+          * @default 'number'
+         */
+        "format": NumberFormat;
+        /**
+          * Leaves out the table of the data under the chart.
+          * @default false
+         */
+        "hideTable": boolean;
+        /**
+          * The accessible name of the item, read by a screen reader.
+          * @default ''
+         */
+        "label": string;
+        /**
+          * The height of the chart: sm, md, or lg.
+          * @default 'md'
+         */
+        "size": Size;
+        /**
+          * Sets the flag of this component. `skeleton(true)` is this component alone, with the parts it draws itself. `skeleton(true, { cascade: true })` is also every component placed inside it. `skeleton(false, { cascade: true })` says this component and what is placed inside it are loaded, whatever is above. `skeleton(false)` removes the flag of this component, and it follows what is above again.
+         */
+        "skeleton": (on: boolean, options?: { cascade?: boolean; }) => Promise<void>;
+        /**
+          * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
+          * @default false
+         */
+        "skeletonActive": boolean;
+        /**
+          * One sentence that says what the content shows.
+          * @default ''
+         */
+        "summary": string;
+        /**
+          * The unit written after a value.
+          * @default ''
+         */
+        "unit": string;
+        /**
+          * The name of the column of values in the table of the data.
+          * @default 'Value'
+         */
+        "valueLabel": string;
+    }
+    /**
      * A chart that plots up to 2 series on up to 6 axes that share one scale, drawn as filled shapes around a center.
      * `series` is [{ key, label }]. `data` is [{ label, values: { [key]: number } }], one row for each axis. `max` sets the
      * outer ring (default: the next clean number above the highest value). A chart with more than 6 axes or 2 series draws
@@ -12016,6 +12084,10 @@ export interface BxProportionBarCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLBxProportionBarElement;
 }
+export interface BxPyramidChartCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLBxPyramidChartElement;
+}
 export interface BxRadarChartCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLBxRadarChartElement;
@@ -15051,6 +15123,28 @@ declare global {
         prototype: HTMLBxPullQuoteElement;
         new (): HTMLBxPullQuoteElement;
     };
+    interface HTMLBxPyramidChartElementEventMap {
+        "bx-point-focus": PyramidPointFocus;
+    }
+    /**
+     * A chart that shows the levels of an order as a pyramid, with the top level first. The area of each level follows its value. `data` is
+     * [{ label, value }]. A level without a value has no shape and reads "No data".
+     * @fires bx-point-focus - When a level becomes the active reading, by pointer or keyboard. detail: { index, label, value }.
+     */
+    interface HTMLBxPyramidChartElement extends Components.BxPyramidChart, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLBxPyramidChartElementEventMap>(type: K, listener: (this: HTMLBxPyramidChartElement, ev: BxPyramidChartCustomEvent<HTMLBxPyramidChartElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLBxPyramidChartElementEventMap>(type: K, listener: (this: HTMLBxPyramidChartElement, ev: BxPyramidChartCustomEvent<HTMLBxPyramidChartElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLBxPyramidChartElement: {
+        prototype: HTMLBxPyramidChartElement;
+        new (): HTMLBxPyramidChartElement;
+    };
     interface HTMLBxRadarChartElementEventMap {
         "bx-point-focus": { index: number; label: string | undefined; values: Readonly<Record<string, number | null | undefined>> | undefined };
     }
@@ -16442,6 +16536,7 @@ declare global {
         "bx-progress-bar": HTMLBxProgressBarElement;
         "bx-proportion-bar": HTMLBxProportionBarElement;
         "bx-pull-quote": HTMLBxPullQuoteElement;
+        "bx-pyramid-chart": HTMLBxPyramidChartElement;
         "bx-radar-chart": HTMLBxRadarChartElement;
         "bx-radio-group": HTMLBxRadioGroupElement;
         "bx-range-bar-chart": HTMLBxRangeBarChartElement;
@@ -24542,6 +24637,72 @@ declare namespace LocalJSX {
         "name"?: string;
     }
     /**
+     * A chart that shows the levels of an order as a pyramid, with the top level first. The area of each level follows its value. `data` is
+     * [{ label, value }]. A level without a value has no shape and reads "No data".
+     * @fires bx-point-focus - When a level becomes the active reading, by pointer or keyboard. detail: { index, label, value }.
+     */
+    interface BxPyramidChart {
+        /**
+          * The name of the column of levels in the table of the data.
+          * @default 'Level'
+         */
+        "categoryLabel"?: string;
+        /**
+          * The categorical color of the levels, from 1 to 8.
+          * @default 1
+         */
+        "color"?: number;
+        /**
+          * The data to draw, as a list of rows.
+          * @default []
+         */
+        "data"?: ChartRow[];
+        /**
+          * How a value is written: as a number, a percent, or an amount of money.
+          * @default 'number'
+         */
+        "format"?: NumberFormat;
+        /**
+          * Leaves out the table of the data under the chart.
+          * @default false
+         */
+        "hideTable"?: boolean;
+        /**
+          * The accessible name of the item, read by a screen reader.
+          * @default ''
+         */
+        "label"?: string;
+        /**
+          * When a level becomes the active reading, by pointer or keyboard. detail: { index, label, value }.
+         */
+        "onBx-point-focus"?: (event: BxPyramidChartCustomEvent<PyramidPointFocus>) => void;
+        /**
+          * The height of the chart: sm, md, or lg.
+          * @default 'md'
+         */
+        "size"?: Size;
+        /**
+          * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
+          * @default false
+         */
+        "skeletonActive"?: boolean;
+        /**
+          * One sentence that says what the content shows.
+          * @default ''
+         */
+        "summary"?: string;
+        /**
+          * The unit written after a value.
+          * @default ''
+         */
+        "unit"?: string;
+        /**
+          * The name of the column of values in the table of the data.
+          * @default 'Value'
+         */
+        "valueLabel"?: string;
+    }
+    /**
      * A chart that plots up to 2 series on up to 6 axes that share one scale, drawn as filled shapes around a center.
      * `series` is [{ key, label }]. `data` is [{ label, values: { [key]: number } }], one row for each axis. `max` sets the
      * outer ring (default: the next clean number above the highest value). A chart with more than 6 axes or 2 series draws
@@ -29780,6 +29941,18 @@ declare namespace LocalJSX {
         "name": string;
         "detail": string;
     }
+    interface BxPyramidChartAttributes {
+        "skeletonActive": boolean;
+        "label": string;
+        "summary": string;
+        "format": NumberFormat;
+        "unit": string;
+        "size": Size;
+        "hideTable": boolean;
+        "color": number;
+        "categoryLabel": string;
+        "valueLabel": string;
+    }
     interface BxRadarChartAttributes {
         "skeletonActive": boolean;
         "label": string;
@@ -30652,6 +30825,7 @@ declare namespace LocalJSX {
         "bx-progress-bar": Omit<BxProgressBar, keyof BxProgressBarAttributes> & { [K in keyof BxProgressBar & keyof BxProgressBarAttributes]?: BxProgressBar[K] } & { [K in keyof BxProgressBar & keyof BxProgressBarAttributes as `attr:${K}`]?: BxProgressBarAttributes[K] } & { [K in keyof BxProgressBar & keyof BxProgressBarAttributes as `prop:${K}`]?: BxProgressBar[K] };
         "bx-proportion-bar": Omit<BxProportionBar, keyof BxProportionBarAttributes> & { [K in keyof BxProportionBar & keyof BxProportionBarAttributes]?: BxProportionBar[K] } & { [K in keyof BxProportionBar & keyof BxProportionBarAttributes as `attr:${K}`]?: BxProportionBarAttributes[K] } & { [K in keyof BxProportionBar & keyof BxProportionBarAttributes as `prop:${K}`]?: BxProportionBar[K] };
         "bx-pull-quote": Omit<BxPullQuote, keyof BxPullQuoteAttributes> & { [K in keyof BxPullQuote & keyof BxPullQuoteAttributes]?: BxPullQuote[K] } & { [K in keyof BxPullQuote & keyof BxPullQuoteAttributes as `attr:${K}`]?: BxPullQuoteAttributes[K] } & { [K in keyof BxPullQuote & keyof BxPullQuoteAttributes as `prop:${K}`]?: BxPullQuote[K] };
+        "bx-pyramid-chart": Omit<BxPyramidChart, keyof BxPyramidChartAttributes> & { [K in keyof BxPyramidChart & keyof BxPyramidChartAttributes]?: BxPyramidChart[K] } & { [K in keyof BxPyramidChart & keyof BxPyramidChartAttributes as `attr:${K}`]?: BxPyramidChartAttributes[K] } & { [K in keyof BxPyramidChart & keyof BxPyramidChartAttributes as `prop:${K}`]?: BxPyramidChart[K] };
         "bx-radar-chart": Omit<BxRadarChart, keyof BxRadarChartAttributes> & { [K in keyof BxRadarChart & keyof BxRadarChartAttributes]?: BxRadarChart[K] } & { [K in keyof BxRadarChart & keyof BxRadarChartAttributes as `attr:${K}`]?: BxRadarChartAttributes[K] } & { [K in keyof BxRadarChart & keyof BxRadarChartAttributes as `prop:${K}`]?: BxRadarChart[K] };
         "bx-radio-group": Omit<BxRadioGroup, keyof BxRadioGroupAttributes> & { [K in keyof BxRadioGroup & keyof BxRadioGroupAttributes]?: BxRadioGroup[K] } & { [K in keyof BxRadioGroup & keyof BxRadioGroupAttributes as `attr:${K}`]?: BxRadioGroupAttributes[K] } & { [K in keyof BxRadioGroup & keyof BxRadioGroupAttributes as `prop:${K}`]?: BxRadioGroup[K] };
         "bx-range-bar-chart": Omit<BxRangeBarChart, keyof BxRangeBarChartAttributes> & { [K in keyof BxRangeBarChart & keyof BxRangeBarChartAttributes]?: BxRangeBarChart[K] } & { [K in keyof BxRangeBarChart & keyof BxRangeBarChartAttributes as `attr:${K}`]?: BxRangeBarChartAttributes[K] } & { [K in keyof BxRangeBarChart & keyof BxRangeBarChartAttributes as `prop:${K}`]?: BxRangeBarChart[K] };
@@ -31958,6 +32132,12 @@ declare module "@stencil/core" {
              * assistive technology skips it.
              */
             "bx-pull-quote": LocalJSX.IntrinsicElements["bx-pull-quote"] & JSXBase.HTMLAttributes<HTMLBxPullQuoteElement>;
+            /**
+             * A chart that shows the levels of an order as a pyramid, with the top level first. The area of each level follows its value. `data` is
+             * [{ label, value }]. A level without a value has no shape and reads "No data".
+             * @fires bx-point-focus - When a level becomes the active reading, by pointer or keyboard. detail: { index, label, value }.
+             */
+            "bx-pyramid-chart": LocalJSX.IntrinsicElements["bx-pyramid-chart"] & JSXBase.HTMLAttributes<HTMLBxPyramidChartElement>;
             /**
              * A chart that plots up to 2 series on up to 6 axes that share one scale, drawn as filled shapes around a center.
              * `series` is [{ key, label }]. `data` is [{ label, values: { [key]: number } }], one row for each axis. `max` sets the

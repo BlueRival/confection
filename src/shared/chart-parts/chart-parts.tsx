@@ -5,3 +5,4 @@ export { LABEL_GAP, boxesTouch, DAY, FONT, SHORT, LONG, MONTH, MONTH_YEAR, time,
 export { axisLabels, categoryAxis, categoryText, dateAxisLabels, endLabel, gridIndex } from './chart-parts.axis';
 export { referenceLabelAt, labelBoxes, referenceLine } from './chart-parts.reference';
 export { annotationPlace, annotationSpot, chartAnnotation } from './chart-parts.annotation';
+export { SIDE_GAP, shareText, sideColumns, sideName, sideValue } from './chart-parts.sides';
