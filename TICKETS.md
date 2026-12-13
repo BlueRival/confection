@@ -76,7 +76,7 @@ each spec file.
 | --- | --- |
 | base | [tickets/base/base.md](tickets/base/base.md) |
 
-## Components and layouts (331)
+## Components and layouts (332)
 
 | Element | Ticket |
 | --- | --- |
@@ -84,6 +84,7 @@ each spec file.
 | actions/button-group | [tickets/components/actions/button-group.md](tickets/components/actions/button-group.md) |
 | actions/copy-to-clipboard | [tickets/components/actions/copy-to-clipboard.md](tickets/components/actions/copy-to-clipboard.md) |
 | actions/export-button | [tickets/components/actions/export-button.md](tickets/components/actions/export-button.md) |
+| actions/floating-action-button | [tickets/components/actions/floating-action-button.md](tickets/components/actions/floating-action-button.md) |
 | actions/icon-button | [tickets/components/actions/icon-button.md](tickets/components/actions/icon-button.md) |
 | actions/link | [tickets/components/actions/link.md](tickets/components/actions/link.md) |
 | actions/segmented-control | [tickets/components/actions/segmented-control.md](tickets/components/actions/segmented-control.md) |

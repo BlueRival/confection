@@ -15,7 +15,7 @@
 2. Use one short word for each name: "Reports". A long name takes a second line and makes the whole bar higher.
 3. Choose an icon that fits the section, and use each icon once.
 4. Mark exactly one entry as `current`. A page inside a section marks that section.
-5. Place the bar last in the page, outside any part that scrolls on its own.
+5. Place the bar last in the page, outside any part that scrolls on its own. On a page that can be shorter than the window, make the container a column that fills the window: `display: flex; flex-direction: column; min-block-size: 100dvh`.
 
 ## Accessibility
 

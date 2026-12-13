@@ -4,4 +4,11 @@
   inset-block-end: 0;
   z-index: var(--bx-z-sticky);
   display: block;
+  margin-block-start: auto;
+}
+
+@media print {
+  :host {
+    display: none;
+  }
 }
