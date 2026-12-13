@@ -246,6 +246,11 @@
   }
 
   @container (min-width: 480px) {
+    .cf-app-header__inner,
+    .cf-app-header--collapsible .cf-app-header__navigation {
+      padding-inline: var(--cf-grid-margin-medium);
+    }
+
     .cf-app-header__service {
       font-family: var(--cf-type-title-lg-font-family);
       font-weight: var(--cf-type-title-lg-font-weight);
@@ -258,6 +263,7 @@
   @container (min-width: 800px) {
     .cf-app-header__inner {
       padding-block-end: 0;
+      padding-inline: var(--cf-grid-margin-expanded);
       row-gap: var(--cf-space-150);
     }
 

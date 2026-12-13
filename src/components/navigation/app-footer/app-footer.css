@@ -120,6 +120,10 @@
   }
 
   @container (min-width: 480px) {
+    .cf-app-footer__inner {
+      padding-inline: var(--cf-grid-margin-medium);
+    }
+
     .cf-app-footer__grid {
       grid-template-columns: repeat(2, 1fr);
       gap: var(--cf-space-500) var(--cf-space-400);
@@ -131,6 +135,10 @@
   }
 
   @container (min-width: 800px) {
+    .cf-app-footer__inner {
+      padding-inline: var(--cf-grid-margin-expanded);
+    }
+
     .cf-app-footer__grid {
       grid-template-columns: repeat(4, 1fr);
     }
