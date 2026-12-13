@@ -3,6 +3,7 @@ import './range-bar-chart.tsx';
 import { checkReading, readKeys } from '../../../../spec-support/chart-reading.ts';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { drawn } from '../../../../spec-support/drawn.ts';
+import { rendered } from '../../../../spec-support/mount.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { textsOf } from '../../../../spec-support/user.ts';
 import { samples } from './range-bar-chart.samples.ts';
@@ -22,6 +23,9 @@ describe('range-bar-chart', () => {
     const { texts, told } = await readKeys(host, ['ArrowRight', 'ArrowRight', 'ArrowRight', 'End']);
     expect(texts).toEqual(['One: 12% to 48%', 'Two: -5% to 3%', 'Three: No data', 'Three: No data']);
     expect(told).toEqual([{ index: 0, label: 'One', from: 12, to: 48 }, { index: 1, label: 'Two', from: -5, to: 3 }, { index: 2, label: 'Three', from: null, to: null }]);
+    Reflect.set(host, 'color', 2);
+    await rendered();
+    expect(told).toHaveLength(3);
   });
 
   it('draws each bar from its low to its high value on one scale, with the value at each end', async () => {
