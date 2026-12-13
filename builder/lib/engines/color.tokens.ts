@@ -4,7 +4,7 @@
 import { z } from 'zod';
 import type { Registry } from './registry.ts';
 import { stockFileName } from '../../pipeline/stock-folder.ts';
-import { contrast, dtcgColor } from './color.ts';
+import { blend, contrast, dtcgColor } from './color.ts';
 import { stopLead } from './descriptions.ts';
 import { normalizedConfigSchema } from './config.ts';
 import type { NormalizedConfig } from './config.ts';
@@ -100,8 +100,9 @@ const registrySchema = z
   })
   .readonly();
 
-/** The alpha of the backdrop behind modal content, from the token of it. */
-const opacitySchema = z.object({ opacity: z.object({ scrim: z.object({ $value: z.number() }) }) });
+const alphaSchema = z.object({ $value: z.number() });
+/** The alphas that the choosers need, from the tokens of them: the backdrop behind modal content, and the tint of an item in each state. */
+const opacitySchema = z.object({ opacity: z.object({ scrim: alphaSchema, state: z.record(z.string(), alphaSchema) }) });
 
 /** The family of each role by its letter in the role table. */
 const familiesSchema = z.object({ n: z.string(), p: z.string(), e: z.string(), v: z.string(), s: z.string(), w: z.string(), a: z.string(), i: z.string(), g: z.string() }).readonly();
@@ -117,6 +118,7 @@ const contextSchema = z
     hexOfAlias: functionOf<(alias: string) => string>(),
     label: z.string(),
     scrimAlpha: z.number(),
+    stateAlpha: z.number(),
     registry: z.custom<Registry>(),
     roles: tokenRolesSchema,
     notes: z.array(z.string()),
@@ -125,9 +127,13 @@ const contextSchema = z
   .readonly();
 type Context = z.infer<typeof contextSchema>;
 
-// The alpha of the backdrop behind modal content: the token opacity.scrim, so the color and the token are one fact.
+// The alphas are read from the opacity tokens, so a color and the token it depends on are one fact: the backdrop behind
+// modal content, and the strongest tint that any state of an item has.
 const OPACITY_FILE = 'tokens/primitive/opacity.tokens.json';
-const scrimAlphaOf = (registry: Registry): number => parsed(opacitySchema, registry.json(OPACITY_FILE), stockFileName(OPACITY_FILE)).opacity.scrim.$value;
+const alphasOf = (registry: Registry) => {
+  const { scrim, state } = parsed(opacitySchema, registry.json(OPACITY_FILE), stockFileName(OPACITY_FILE)).opacity;
+  return { scrimAlpha: scrim.$value, stateAlpha: Math.max(...Object.values(state).map((alpha) => alpha.$value)) };
+};
 
 function listWords(words: readonly string[]): string {
   if (words.length <= 2) return words.join(' and ');
@@ -166,7 +172,7 @@ function makeContext(cfg: NormalizedConfig, palette: Palette, from: Sources): Co
   const fam = { n: r.neutral, p: r.primary, e: r.error, v: r.visited, s: r.success, w: r.warning, a: r.accent, i: r.info, g: r.gradientEnd };
   const ramp = (role: string, grade: number | string) => `{color.${familyOf(fam, role)}.${grade}}`;
   const inkAlias = cfg.ink ? '{color.brand.ink}' : ramp('n', 95);
-  return { cfg, fam, ramp, inkAlias, shadowHex: palette.shadowHex, hexOfAlias: palette.hexOfAlias, label: inkLabel(cfg), scrimAlpha: scrimAlphaOf(registry), registry, roles, notes: [], decided: {} };
+  return { cfg, fam, ramp, inkAlias, shadowHex: palette.shadowHex, hexOfAlias: palette.hexOfAlias, label: inkLabel(cfg), ...alphasOf(registry), registry, roles, notes: [], decided: {} };
 }
 
 function darkNeutral(ctx: Context, mode: Mode): string {
@@ -257,6 +263,18 @@ function decideBrandFill(ctx: Context): string {
   if (worst >= MIN_TEXT) return alias;
   ctx.notes.push(`Neither white nor the dark neutral reaches ${MIN_TEXT}:1 on color.brand.${ctx.fam.p} (best ${worst.toFixed(2)}:1). ${roleToken(ctx, 'engines.brand-fill')} uses ${fallback} instead.`);
   return fallback;
+}
+
+// The color that tints an item on the brand background under the pointer, pressed, or selected. The color of the text
+// shows on every brand, also on one that is nearly black, and it takes contrast away from the text. Where the text
+// would then fall below 4.5:1, the opposite color tints the item, which adds contrast.
+function decideBrandTint(ctx: Context, brandFill: string): string {
+  const fillHex = ctx.hexOfAlias(ctx.cfg.roles.brandSurface === 'ink' ? ctx.inkAlias : brandFill);
+  const texts = MODES.map((mode) => hexOf(ctx, pickOn(ctx, neutralInks(ctx, mode), [fillHex])));
+  const white = ctx.hexOfAlias('{color.white}');
+  const [own, opposite] = texts.includes(white) ? ['white', 'black'] : ['black', 'white'];
+  const tinted = blend(ctx.hexOfAlias(`{color.${own}}`), ctx.stateAlpha, fillHex);
+  return `{color.${Math.min(...texts.map((text) => contrast(text, tinted))) >= MIN_TEXT ? own : opposite}}`;
 }
 
 // The entry of the table at a token path.
@@ -435,7 +453,9 @@ export function buildSemanticColor(cfg: NormalizedConfig, palette: Palette, from
   const ctx = makeContext(cfg, palette, from);
   const byPath = new Map(registry.tokens.filter(isEntry).map((t): [string, Entry] => [t.path, t]));
   ctx.decided['$brandText'] = decideBrandText(ctx);
-  ctx.decided['$brandFill'] = decideBrandFill(ctx);
+  const brandFill = decideBrandFill(ctx);
+  ctx.decided['$brandFill'] = brandFill;
+  ctx.decided['$brandTint'] = decideBrandTint(ctx, brandFill);
   ctx.decided['$warningBrand'] = decideWarning(ctx, byPath);
   ctx.decided['$primaryBright'] = decidePrimaryBright(ctx);
   ctx.decided['$accentFill'] = decideAccentFill(ctx, byPath);

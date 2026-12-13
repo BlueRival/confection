@@ -81,8 +81,8 @@
     inset-inline-end: var(--bx-space-150);
     padding: var(--bx-space-025) var(--bx-space-100);
     border-radius: var(--bx-radius-detail);
-    background: var(--bx-color-background-overlay);
-    color: var(--bx-color-text-on-brand);
+    background: var(--bx-color-background-inverse);
+    color: var(--bx-color-text-inverse);
     font-family: var(--bx-type-label-md-font-family);
     font-weight: var(--bx-type-label-md-font-weight);
     font-size: var(--bx-type-label-md-font-size);

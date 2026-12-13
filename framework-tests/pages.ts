@@ -17,7 +17,8 @@ export type Target = (typeof TARGETS)[number];
 /** Where a page finds the built library: the address of the folder dist. */
 export const PACKAGE_PATH = '/package';
 const PACKAGE = 'design-system-library';
-const SHEETS = ['components/tokens.css', 'components/elements.css', 'components/icons.css', 'fonts/fonts.css'];
+// The stylesheet of the elements holds the tokens too. The tokens come after it, so a page shown in another brand takes the tokens of that brand.
+const SHEETS = ['components/elements.css', 'components/tokens.css', 'components/icons.css', 'fonts/fonts.css'];
 
 const indexHtml = (target: Target): string => `<!doctype html>
 <html lang="en">
@@ -69,7 +70,8 @@ const asWritten = (html: string): string => html;
 
 // Gives each sample room for everything it draws, in the frame after a component draws and after the fonts load. A component marks its first
 // drawing with a class on itself; from then on, what it draws inside itself is watched too, because a component may draw again. A sample only
-// grows: every sample is measured first and then written, so the page is laid out once.
+// grows: every sample is measured first and then written, so the page is laid out once. It grows up and down only. The samples are in one column with nothing
+// beside them, and a component that chooses its place from the sides of the window would choose by whether it or this script came first.
 const MAKE_ROOM = `let roomAsked = false;
 const roomNeeded = ${roomNeeded.toString()};
 const NAME_ROOM = 60;
@@ -89,18 +91,16 @@ const makeRoom = () => {
   changed.clear();
   const needs = sections.map((section) => ({ ...roomNeeded(section), height: section.offsetHeight }));
   sections.forEach((section, index) => {
-    const { top, left, right, bottom, height } = needs[index];
+    const { top, bottom, height } = needs[index];
     const margin = getComputedStyle(section);
     if (top > 0) {
       // One more line of room, for the name of the sample above what opened upward.
       section.style.marginTop = grown(margin.marginTop, top + NAME_ROOM);
       section.style.setProperty('--room-above', section.style.marginTop);
     }
-    if (left > 0) section.style.marginLeft = grown(margin.marginLeft, left);
-    if (right > 0) section.style.marginRight = grown(margin.marginRight, right);
     if (bottom > 0) section.style.minHeight = height + bottom + 'px';
     // What is placed against the middle of its sample moves when the sample grows, so a sample that grew is measured again until it needs no more.
-    if (top > 0 || left > 0 || right > 0 || bottom > 0) changed.add(section);
+    if (top > 0 || bottom > 0) changed.add(section);
   });
   if (changed.size === 0) return;
   // An open list is fixed in the window, and a component puts it beside its field again when the page scrolls. The samples moved without a scroll.

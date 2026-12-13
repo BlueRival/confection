@@ -2,7 +2,8 @@
 import { Component, Element, Method, Prop, State, h } from '@stencil/core';
 import { whenDrawn } from '../../../shared/drawn';
 import { resolveTarget } from './tooltip.helpers';
-import { inWindow, opensAbove } from '../../../shared/popup';
+import { placementWatch } from '../../../shared/placement-watch';
+import { inWindow, leftInWindow, opensAbove } from '../../../shared/popup';
 
 /**
  * A short text that appears when a trigger is hovered or focused. Put the trigger in the default slot. The text is
@@ -38,10 +39,12 @@ export class BxTooltip {
 
   @State() _above = false;
   @State() _align = 'center';
+  @State() _shift = 0;
 
   private timer: number | undefined;
   private described: Element | null = null;
   private describedText = '';
+  private readonly watch = placementWatch(() => this.place());
   private seen: { open: boolean; text: string; decorative: boolean } | null = null;
 
   private readonly onDocumentKeydown = (event: KeyboardEvent): void => {
@@ -55,6 +58,7 @@ export class BxTooltip {
   disconnectedCallback(): void {
     document.removeEventListener('keydown', this.onDocumentKeydown, true);
     clearTimeout(this.timer);
+    this.watch.stop();
     this.clearDescription();
   }
 
@@ -62,7 +66,18 @@ export class BxTooltip {
     const before = this.seen;
     this.seen = { open: this.open, text: this.text, decorative: this.decorative };
     if (!before || before.text !== this.text || before.decorative !== this.decorative) void this.syncDescription();
-    if (this.open && (!before || !before.open)) this.place();
+    if (this.open !== (before?.open ?? false)) this.followPlace();
+  }
+
+  // Places the bubble when it opens, and again each time the trigger, the bubble or the window changes size while it is open.
+  private followPlace(): void {
+    const bubble = this.bubble();
+    if (!this.open || !bubble) {
+      this.watch.stop();
+      return;
+    }
+    this.place();
+    this.watch.start([this.host, bubble]);
   }
 
   private bubble(): HTMLElement | null {
@@ -100,7 +115,7 @@ export class BxTooltip {
 
   // Opens below the trigger. Flips above when there is no room below and more room above, or when `placement` is top and
   // there is room above. Centers on the trigger and aligns to the start or end edge when the bubble would run past a
-  // window edge.
+  // window edge. A bubble with no room on any of these is moved by what it lacks, so it stays in the window.
   private place(): void {
     const bubble = this.bubble();
     const container = this.host.shadowRoot?.querySelector('.bx-tooltip');
@@ -118,6 +133,8 @@ export class BxTooltip {
     else if (box.left + width <= viewport) align = 'start';
     else if (box.right - width >= 0) align = 'end';
     else align = centered < 0 ? 'start' : 'end';
+    const left = { center: centered, start: box.left, end: box.right - width }[align] ?? centered;
+    this._shift = leftInWindow(left, width, 0) - left;
     // Physical left and right differ from start and end in a right-to-left page.
     if (getComputedStyle(this.host).direction === 'rtl' && align !== 'center') align = align === 'start' ? 'end' : 'start';
     this._align = align;
@@ -175,7 +192,7 @@ export class BxTooltip {
       <div part="container" class={classes} onMouseEnter={this.handleEnter} onMouseLeave={this.handleLeave}
         onFocusin={this.handleFocusin} onFocusout={this.handleLeave} onPointerDown={this.handleLeave}>
         <slot onSlotchange={this.handleSlotChange}></slot>
-        <div part="bubble" class="bx-tooltip__bubble" role="tooltip" aria-hidden="true">{this.text}</div>
+        <div part="bubble" class="bx-tooltip__bubble" role="tooltip" aria-hidden="true" style={{ '--_tooltip-shift': `${this._shift}px` }}>{this.text}</div>
       </div>
     );
   }

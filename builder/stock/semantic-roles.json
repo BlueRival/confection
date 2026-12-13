@@ -109,6 +109,7 @@
     {"path":"color.state.hover","light":"n.5","dark":"n.80","desc":"Background of a row, menu item, or tab under the pointer."},
     {"path":"color.state.pressed","light":"n.10","dark":"n.95","desc":"Background of a row, menu item, or tab while pressed."},
     {"path":"color.state.selected","light":"p.5","dark":"p.90","desc":"Background of a selected row, menu item, or navigation item."},
-    {"path":"color.state.selected-border","light":"p.60","dark":"p.30","desc":"Indicator bar or border of a selected tab, navigation item, or row."}
+    {"path":"color.state.selected-border","light":"p.60","dark":"p.30","desc":"Indicator bar or border of a selected tab, navigation item, or row."},
+    {"path":"color.state.on-brand","light":"$brandTint","dark":"$brandTint","desc":"Tints an item on the brand background that is under the pointer, pressed, or selected, at the opacity of that state."}
   ]
 }

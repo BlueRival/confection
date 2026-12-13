@@ -105,8 +105,9 @@
 
   .bx-alert-banner__actions {
     display: flex;
-    flex: none;
+    flex: 0 1 auto;
     flex-wrap: wrap;
+    min-inline-size: 0;
     align-items: center;
     gap: var(--bx-space-100) var(--bx-space-250);
   }

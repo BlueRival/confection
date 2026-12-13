@@ -2,6 +2,7 @@
 @layer bx.elements {
   .bx-primary-navigation {
     --_navigation-text: var(--bx-color-text-primary);
+    --_navigation-tint: var(--bx-color-text-primary);
     --_navigation-indicator: var(--bx-color-state-selected-border);
     --_navigation-focus: var(--bx-focus-ring-color);
     --_navigation-selected: var(--bx-color-state-selected);
@@ -12,9 +13,10 @@
 
   .bx-primary-navigation--on-brand {
     --_navigation-text: var(--bx-color-text-on-brand);
+    --_navigation-tint: var(--bx-color-state-on-brand);
     --_navigation-indicator: var(--bx-color-text-on-brand);
     --_navigation-focus: var(--bx-color-text-on-brand);
-    --_navigation-selected: color-mix(in srgb, var(--bx-color-text-on-brand) calc(var(--bx-opacity-state-selected) * 100%), transparent);
+    --_navigation-selected: color-mix(in srgb, var(--_navigation-tint) calc(var(--bx-opacity-state-selected) * 100%), transparent);
   }
 
   .bx-primary-navigation__list {
@@ -45,12 +47,12 @@
   }
 
   .bx-primary-navigation__link:hover {
-    background: color-mix(in srgb, currentColor calc(var(--bx-opacity-state-hover) * 100%), transparent);
+    background: color-mix(in srgb, var(--_navigation-tint) calc(var(--bx-opacity-state-hover) * 100%), transparent);
     color: var(--_navigation-text);
   }
 
   .bx-primary-navigation__link:active {
-    background: color-mix(in srgb, currentColor calc(var(--bx-opacity-state-pressed) * 100%), transparent);
+    background: color-mix(in srgb, var(--_navigation-tint) calc(var(--bx-opacity-state-pressed) * 100%), transparent);
   }
 
   .bx-primary-navigation__link:focus-visible {
@@ -172,12 +174,13 @@
     }
 
     .bx-primary-navigation__link[aria-current="page"]:not(.bx-primary-navigation__link--child):hover {
-      background: color-mix(in srgb, currentColor calc(var(--bx-opacity-state-hover) * 100%), transparent);
+      background: color-mix(in srgb, var(--_navigation-tint) calc(var(--bx-opacity-state-hover) * 100%), transparent);
     }
 
     /* The panel floats below its button on a surface of its own, so it has the colors of a page on every bar. */
     .bx-primary-navigation__panel {
       --_navigation-text: var(--bx-color-text-primary);
+      --_navigation-tint: var(--bx-color-text-primary);
       --_navigation-indicator: var(--bx-color-state-selected-border);
       --_navigation-focus: var(--bx-color-border-focus);
       --_navigation-selected: var(--bx-color-state-selected);
