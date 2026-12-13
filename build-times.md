@@ -52,4 +52,21 @@ Total estimate: 319 minutes.
 | Brand | F4 | closest stock font for a raw brand font | 45 | 2026-12-13 06:56 | 2026-12-13 07:08 | 11.2 | -75% | The browser that the tests already use reads the fonts, so no font software had to be found or written. Seven more fonts of the stock also got their check, which was not in the estimate. |
 | Brand | F5 | extreme brand colors | 30 | 2026-12-13 06:46 | 2026-12-13 06:56 | 9.7 | -68% | The code change itself was quick. The time includes finding why one sheet test failed now and then (a toast took itself off the page after six seconds) and a second look at the brands, which led to a separate rule for checked controls. |
 | Brand | F6 | chart alignment and timeline slides | 20 | 2026-12-13 07:08 | 2026-12-13 07:13 | 5.8 | -71% | The shapes of the charts were already drawn as groups, so each change was a few lines. Two of the four planned checks on round and half-empty drawings needed no change. |
-| Brand | F7 | feature comparison inside shared components | 15 | | | | | |
+| Brand | F7 | feature comparison inside shared components | 15 | 2026-12-13 07:13 | 2026-12-13 07:16 | 2.4 | -84% | The component list of the library is generated, so only the pages of the other libraries had to be read. The comparison found 11 missing features, which are the next table. |
+
+## Features inside components that Material, shadcn/ui or Bootstrap have
+
+| Batch | id | name | est | start | end | actual | delta | theory |
+|---|---|---|---|---|---|---|---|---|
+| Feature | P1 | avatar: photo, and a group of avatars | 8 | | | | | |
+| Feature | P2 | menus: headings, shortcut text, checkbox and radio items | 10 | | | | | |
+| Feature | P3 | menus: submenus | 8 | | | | | |
+| Feature | P4 | tag: remove button and click | 6 | | | | | |
+| Feature | P5 | slider: range with two thumbs | 10 | | | | | |
+| Feature | P6 | data table: rows that open to show detail | 10 | | | | | |
+| Feature | P7 | combobox: clear button and own values | 9 | | | | | |
+| Feature | P8 | text input: icon and clear button | 6 | | | | | |
+| Feature | P9 | tabs: icons and vertical | 8 | | | | | |
+| Feature | P10 | count or dot on an icon button | 5 | | | | | |
+| Feature | P11 | segmented control: more than one choice | 7 | | | | | |
+| Feature | P | full check of all of them | 8 | | | | | |
