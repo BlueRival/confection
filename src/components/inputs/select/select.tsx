@@ -81,17 +81,22 @@ export class CfSelect extends CfTextControl {
     if (this.open) this.place();
   };
 
+  // A scroll may come after the page above the control grew, so the list takes its place again: in the frame that follows, before it is painted.
+  private readonly followScroll = (): void => {
+    requestAnimationFrame(this.reposition);
+  };
+
   override connectedCallback(): void {
     super.connectedCallback();
     document.addEventListener('pointerdown', this.outsidePointer, true);
     window.addEventListener('resize', this.reposition);
-    window.addEventListener('scroll', this.reposition, true);
+    window.addEventListener('scroll', this.followScroll, true);
   }
 
   disconnectedCallback(): void {
     document.removeEventListener('pointerdown', this.outsidePointer, true);
     window.removeEventListener('resize', this.reposition);
-    window.removeEventListener('scroll', this.reposition, true);
+    window.removeEventListener('scroll', this.followScroll, true);
     this.open = false;
   }
 
@@ -151,7 +156,8 @@ export class CfSelect extends CfTextControl {
   }
 
   // Puts the list under the control, as wide as the control and at its left edge, or above it when there is no room under
-  // it and more room above. The list is in the top layer, so its place is in the window's coordinates.
+  // it and more room above. The list has its place on the page, so the browser itself moves it with the control when the page
+  // scrolls. Its place changes only when the control scrolls inside a part of the page, or what is above it grows.
   private place(): void {
     const listbox = this.listbox;
     const control = this.control;
@@ -161,17 +167,16 @@ export class CfSelect extends CfTextControl {
     const style = getComputedStyle(field);
     const gap = toPixels(style.getPropertyValue('--_gap'));
     const edge = toPixels(style.getPropertyValue('--_edge'));
-    Object.assign(listbox.style, { inlineSize: `${box.width}px`, left: `${box.left}px`, maxBlockSize: '' });
+    Object.assign(listbox.style, { inlineSize: `${box.width}px`, maxBlockSize: '' });
     const height = listbox.offsetHeight;
     const below = window.innerHeight - box.bottom - gap - edge;
     const above = box.top - gap - edge;
     const up = opensAbove(box, height + gap + edge);
     // A control outside the window has no room to measure, so its list keeps its full height.
     const room = inWindow(box) ? Math.max(up ? above : below, 0) : height;
-    Object.assign(listbox.style, {
-      maxBlockSize: `${room}px`,
-      top: `${up ? box.top - gap - Math.min(height, room) : box.bottom + gap}px`,
-    });
+    listbox.style.maxBlockSize = `${room}px`;
+    const top = up ? box.top - gap - Math.min(height, room) : box.bottom + gap;
+    Object.assign(listbox.style, { left: `${box.left + window.scrollX}px`, top: `${top + window.scrollY}px` });
   }
 
   // Keeps the active option in view in a list that scrolls. The page itself is not scrolled.

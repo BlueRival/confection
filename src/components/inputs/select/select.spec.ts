@@ -14,6 +14,8 @@ const FRUIT = [
 
 interface SelectHost extends HTMLElement { value: string; open: boolean }
 
+const nextFrame = (): Promise<void> => new Promise((resolve) => { requestAnimationFrame(() => resolve()); });
+
 // The select of four fruits, its control, and the option that a screen reader is told is active.
 async function fruit(settings: Record<string, unknown> = {}): Promise<{ host: SelectHost; control: HTMLElement; active: () => string | undefined }> {
   const host = await mountElement<SelectHost>('cf-select', { label: 'Fruit', options: FRUIT, ...settings });
@@ -162,8 +164,31 @@ describe('select', () => {
       await click(control);
       places['[role="combobox"]'] = [36, 60, 200, 40];
       await send(window, new Event(name));
+      await nextFrame();
       const { left, top } = inside(host, '[role="listbox"]').style;
       expect([left, top]).toEqual(['36px', '108px']);
+    } finally {
+      vi.restoreAllMocks();
+      restore();
+    }
+  });
+
+  // The list has its place on the page and not in the window, so the browser moves it with the control and no script chases it.
+  it('keeps its open list at the same place of the page while the page scrolls', async () => {
+    const { places, restore } = placeBoxes({ '[role="combobox"]': [16, 100, 200, 40], '[role="listbox"]': [0, 0, 200, 300] });
+    vi.spyOn(window, 'getComputedStyle').mockReturnValue(Object({ fontSize: '16px', getPropertyValue: () => '8px' }));
+    const scrollY = vi.spyOn(window, 'scrollY', 'get').mockReturnValue(500);
+    const scrollX = vi.spyOn(window, 'scrollX', 'get').mockReturnValue(30);
+    try {
+      const { host } = await fruit({ open: true });
+      const { style } = inside(host, '[role="listbox"]');
+      expect([style.left, style.top]).toEqual(['46px', '648px']);
+      scrollY.mockReturnValue(560);
+      scrollX.mockReturnValue(40);
+      places['[role="combobox"]'] = [6, 40, 200, 40];
+      await send(window, new Event('scroll'));
+      await nextFrame();
+      expect([style.left, style.top]).toEqual(['46px', '648px']);
     } finally {
       vi.restoreAllMocks();
       restore();
