@@ -8,7 +8,7 @@
 
 - The answer is not secret: use `text-input`.
 - The application signs in through company single sign-on. Send the user to the identity provider and do not ask for a password in the application.
-- The user needs to know the password strength. This item has no strength meter. State the rules in the hint.
+- The password has several rules, and the user must see which ones are met: put this item inside `password-strength`.
 
 ## Content rules
 
@@ -32,6 +32,7 @@
 ## Related items
 
 - `text-input`: the field that this item is based on.
+- `password-strength`: the rules of a new password, each marked when it is met.
 - `form-field`: the label, hint, and error structure.
 - `button`: the toggle.
 - `error-summary`: lists every error at the top of the form.
