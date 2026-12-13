@@ -76,7 +76,7 @@ each spec file.
 | --- | --- |
 | base | [tickets/base/base.md](tickets/base/base.md) |
 
-## Components and layouts (342)
+## Components and layouts (343)
 
 | Element | Ticket |
 | --- | --- |
@@ -181,6 +181,7 @@ each spec file.
 | data-visualization/pie-chart | [tickets/components/data-visualization/pie-chart.md](tickets/components/data-visualization/pie-chart.md) |
 | data-visualization/proportion-bar | [tickets/components/data-visualization/proportion-bar.md](tickets/components/data-visualization/proportion-bar.md) |
 | data-visualization/radar-chart | [tickets/components/data-visualization/radar-chart.md](tickets/components/data-visualization/radar-chart.md) |
+| data-visualization/range-bar-chart | [tickets/components/data-visualization/range-bar-chart.md](tickets/components/data-visualization/range-bar-chart.md) |
 | data-visualization/reference-line | [tickets/components/data-visualization/reference-line.md](tickets/components/data-visualization/reference-line.md) |
 | data-visualization/ring-progress | [tickets/components/data-visualization/ring-progress.md](tickets/components/data-visualization/ring-progress.md) |
 | data-visualization/roadmap-chart | [tickets/components/data-visualization/roadmap-chart.md](tickets/components/data-visualization/roadmap-chart.md) |

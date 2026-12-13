@@ -73,6 +73,7 @@ import { PrimaryNavigationItem } from "./components/navigation/primary-navigatio
 import { ProcessListStep } from "./components/content/process-list/process-list.types";
 import { RadarSeries } from "./components/data-visualization/radar-chart/radar-chart.types";
 import { RadioOption } from "./components/inputs/radio-group/radio-group";
+import { RangePointFocus } from "./components/data-visualization/range-bar-chart/range-bar-chart.types";
 import { RankedBarItem } from "./components/data-display/ranked-bar-list/ranked-bar-list.types";
 import { ReviewCheck } from "./components/inputs/review-decision/review-decision.types";
 import { RoadmapInitiative, RoadmapLane, RoadmapPointFocus } from "./components/data-visualization/roadmap-chart/roadmap-chart.types";
@@ -160,6 +161,7 @@ export { PrimaryNavigationItem } from "./components/navigation/primary-navigatio
 export { ProcessListStep } from "./components/content/process-list/process-list.types";
 export { RadarSeries } from "./components/data-visualization/radar-chart/radar-chart.types";
 export { RadioOption } from "./components/inputs/radio-group/radio-group";
+export { RangePointFocus } from "./components/data-visualization/range-bar-chart/range-bar-chart.types";
 export { RankedBarItem } from "./components/data-display/ranked-bar-list/ranked-bar-list.types";
 export { ReviewCheck } from "./components/inputs/review-decision/review-decision.types";
 export { RoadmapInitiative, RoadmapLane, RoadmapPointFocus } from "./components/data-visualization/roadmap-chart/roadmap-chart.types";
@@ -8014,6 +8016,77 @@ export namespace Components {
         "value": string;
     }
     /**
+     * A chart that shows a low and a high value for each category, as a bar that runs from one to the other. `data` is
+     * [{ label, from, to }]. A row without both values has no bar and reads "No data".
+     * @fires bx-point-focus - When a bar becomes the active reading, by pointer or keyboard. detail: { index, label, from, to }.
+     */
+    interface BxRangeBarChart {
+        /**
+          * The name of the category column in the table of the data.
+          * @default 'Category'
+         */
+        "categoryLabel": string;
+        /**
+          * The categorical color of the bars, from 1 to 8.
+          * @default 1
+         */
+        "color": number;
+        /**
+          * The data to draw, as a list of rows.
+          * @default []
+         */
+        "data": ChartRow[];
+        /**
+          * How a value is written: as a number, a percent, or an amount of money.
+          * @default 'number'
+         */
+        "format": NumberFormat;
+        /**
+          * Leaves out the table of the data under the chart.
+          * @default false
+         */
+        "hideTable": boolean;
+        /**
+          * The name of the column of high values in the table of the data.
+          * @default 'High'
+         */
+        "highLabel": string;
+        /**
+          * The accessible name of the item, read by a screen reader.
+          * @default ''
+         */
+        "label": string;
+        /**
+          * The name of the column of low values in the table of the data.
+          * @default 'Low'
+         */
+        "lowLabel": string;
+        /**
+          * The height of the chart: sm, md, or lg.
+          * @default 'md'
+         */
+        "size": Size;
+        /**
+          * Sets the flag of this component. `skeleton(true)` is this component alone, with the parts it draws itself. `skeleton(true, { cascade: true })` is also every component placed inside it. `skeleton(false, { cascade: true })` says this component and what is placed inside it are loaded, whatever is above. `skeleton(false)` removes the flag of this component, and it follows what is above again.
+         */
+        "skeleton": (on: boolean, options?: { cascade?: boolean; }) => Promise<void>;
+        /**
+          * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
+          * @default false
+         */
+        "skeletonActive": boolean;
+        /**
+          * One sentence that says what the content shows.
+          * @default ''
+         */
+        "summary": string;
+        /**
+          * The unit written after a value.
+          * @default ''
+         */
+        "unit": string;
+    }
+    /**
      * A ranked bar list compares items on one measure: each item has a label, a value, and a bar as wide as its share of the
      * largest item. The list order is the rank order. The items are a property: `items` is [{ label, value, percent }]. The
      * value is the figure with its unit, and the percent is the bar width from 0 to 100, where the largest item is 100.
@@ -11791,6 +11864,10 @@ export interface BxRadarChartCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLBxRadarChartElement;
 }
+export interface BxRangeBarChartCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLBxRangeBarChartElement;
+}
 export interface BxRoadmapChartCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLBxRoadmapChartElement;
@@ -14808,6 +14885,28 @@ declare global {
         prototype: HTMLBxRadioGroupElement;
         new (): HTMLBxRadioGroupElement;
     };
+    interface HTMLBxRangeBarChartElementEventMap {
+        "bx-point-focus": RangePointFocus;
+    }
+    /**
+     * A chart that shows a low and a high value for each category, as a bar that runs from one to the other. `data` is
+     * [{ label, from, to }]. A row without both values has no bar and reads "No data".
+     * @fires bx-point-focus - When a bar becomes the active reading, by pointer or keyboard. detail: { index, label, from, to }.
+     */
+    interface HTMLBxRangeBarChartElement extends Components.BxRangeBarChart, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLBxRangeBarChartElementEventMap>(type: K, listener: (this: HTMLBxRangeBarChartElement, ev: BxRangeBarChartCustomEvent<HTMLBxRangeBarChartElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLBxRangeBarChartElementEventMap>(type: K, listener: (this: HTMLBxRangeBarChartElement, ev: BxRangeBarChartCustomEvent<HTMLBxRangeBarChartElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLBxRangeBarChartElement: {
+        prototype: HTMLBxRangeBarChartElement;
+        new (): HTMLBxRangeBarChartElement;
+    };
     /**
      * A ranked bar list compares items on one measure: each item has a label, a value, and a bar as wide as its share of the
      * largest item. The list order is the rank order. The items are a property: `items` is [{ label, value, percent }]. The
@@ -16141,6 +16240,7 @@ declare global {
         "bx-pull-quote": HTMLBxPullQuoteElement;
         "bx-radar-chart": HTMLBxRadarChartElement;
         "bx-radio-group": HTMLBxRadioGroupElement;
+        "bx-range-bar-chart": HTMLBxRangeBarChartElement;
         "bx-ranked-bar-list": HTMLBxRankedBarListElement;
         "bx-rating-input": HTMLBxRatingInputElement;
         "bx-restricted-access-notice": HTMLBxRestrictedAccessNoticeElement;
@@ -24228,6 +24328,77 @@ declare namespace LocalJSX {
         "value"?: string;
     }
     /**
+     * A chart that shows a low and a high value for each category, as a bar that runs from one to the other. `data` is
+     * [{ label, from, to }]. A row without both values has no bar and reads "No data".
+     * @fires bx-point-focus - When a bar becomes the active reading, by pointer or keyboard. detail: { index, label, from, to }.
+     */
+    interface BxRangeBarChart {
+        /**
+          * The name of the category column in the table of the data.
+          * @default 'Category'
+         */
+        "categoryLabel"?: string;
+        /**
+          * The categorical color of the bars, from 1 to 8.
+          * @default 1
+         */
+        "color"?: number;
+        /**
+          * The data to draw, as a list of rows.
+          * @default []
+         */
+        "data"?: ChartRow[];
+        /**
+          * How a value is written: as a number, a percent, or an amount of money.
+          * @default 'number'
+         */
+        "format"?: NumberFormat;
+        /**
+          * Leaves out the table of the data under the chart.
+          * @default false
+         */
+        "hideTable"?: boolean;
+        /**
+          * The name of the column of high values in the table of the data.
+          * @default 'High'
+         */
+        "highLabel"?: string;
+        /**
+          * The accessible name of the item, read by a screen reader.
+          * @default ''
+         */
+        "label"?: string;
+        /**
+          * The name of the column of low values in the table of the data.
+          * @default 'Low'
+         */
+        "lowLabel"?: string;
+        /**
+          * When a bar becomes the active reading, by pointer or keyboard. detail: { index, label, from, to }.
+         */
+        "onBx-point-focus"?: (event: BxRangeBarChartCustomEvent<RangePointFocus>) => void;
+        /**
+          * The height of the chart: sm, md, or lg.
+          * @default 'md'
+         */
+        "size"?: Size;
+        /**
+          * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
+          * @default false
+         */
+        "skeletonActive"?: boolean;
+        /**
+          * One sentence that says what the content shows.
+          * @default ''
+         */
+        "summary"?: string;
+        /**
+          * The unit written after a value.
+          * @default ''
+         */
+        "unit"?: string;
+    }
+    /**
      * A ranked bar list compares items on one measure: each item has a label, a value, and a bar as wide as its share of the
      * largest item. The list order is the rank order. The items are a property: `items` is [{ label, value, percent }]. The
      * value is the figure with its unit, and the percent is the bar width from 0 to 100, where the largest item is 100.
@@ -29258,6 +29429,19 @@ declare namespace LocalJSX {
         "value": string;
         "inline": boolean;
     }
+    interface BxRangeBarChartAttributes {
+        "skeletonActive": boolean;
+        "label": string;
+        "summary": string;
+        "format": NumberFormat;
+        "unit": string;
+        "size": Size;
+        "hideTable": boolean;
+        "color": number;
+        "categoryLabel": string;
+        "lowLabel": string;
+        "highLabel": string;
+    }
     interface BxRankedBarListAttributes {
         "label": string;
         "numbered": boolean;
@@ -30094,6 +30278,7 @@ declare namespace LocalJSX {
         "bx-pull-quote": Omit<BxPullQuote, keyof BxPullQuoteAttributes> & { [K in keyof BxPullQuote & keyof BxPullQuoteAttributes]?: BxPullQuote[K] } & { [K in keyof BxPullQuote & keyof BxPullQuoteAttributes as `attr:${K}`]?: BxPullQuoteAttributes[K] } & { [K in keyof BxPullQuote & keyof BxPullQuoteAttributes as `prop:${K}`]?: BxPullQuote[K] };
         "bx-radar-chart": Omit<BxRadarChart, keyof BxRadarChartAttributes> & { [K in keyof BxRadarChart & keyof BxRadarChartAttributes]?: BxRadarChart[K] } & { [K in keyof BxRadarChart & keyof BxRadarChartAttributes as `attr:${K}`]?: BxRadarChartAttributes[K] } & { [K in keyof BxRadarChart & keyof BxRadarChartAttributes as `prop:${K}`]?: BxRadarChart[K] };
         "bx-radio-group": Omit<BxRadioGroup, keyof BxRadioGroupAttributes> & { [K in keyof BxRadioGroup & keyof BxRadioGroupAttributes]?: BxRadioGroup[K] } & { [K in keyof BxRadioGroup & keyof BxRadioGroupAttributes as `attr:${K}`]?: BxRadioGroupAttributes[K] } & { [K in keyof BxRadioGroup & keyof BxRadioGroupAttributes as `prop:${K}`]?: BxRadioGroup[K] };
+        "bx-range-bar-chart": Omit<BxRangeBarChart, keyof BxRangeBarChartAttributes> & { [K in keyof BxRangeBarChart & keyof BxRangeBarChartAttributes]?: BxRangeBarChart[K] } & { [K in keyof BxRangeBarChart & keyof BxRangeBarChartAttributes as `attr:${K}`]?: BxRangeBarChartAttributes[K] } & { [K in keyof BxRangeBarChart & keyof BxRangeBarChartAttributes as `prop:${K}`]?: BxRangeBarChart[K] };
         "bx-ranked-bar-list": Omit<BxRankedBarList, keyof BxRankedBarListAttributes> & { [K in keyof BxRankedBarList & keyof BxRankedBarListAttributes]?: BxRankedBarList[K] } & { [K in keyof BxRankedBarList & keyof BxRankedBarListAttributes as `attr:${K}`]?: BxRankedBarListAttributes[K] } & { [K in keyof BxRankedBarList & keyof BxRankedBarListAttributes as `prop:${K}`]?: BxRankedBarList[K] };
         "bx-rating-input": Omit<BxRatingInput, keyof BxRatingInputAttributes> & { [K in keyof BxRatingInput & keyof BxRatingInputAttributes]?: BxRatingInput[K] } & { [K in keyof BxRatingInput & keyof BxRatingInputAttributes as `attr:${K}`]?: BxRatingInputAttributes[K] } & { [K in keyof BxRatingInput & keyof BxRatingInputAttributes as `prop:${K}`]?: BxRatingInput[K] };
         "bx-restricted-access-notice": Omit<BxRestrictedAccessNotice, keyof BxRestrictedAccessNoticeAttributes> & { [K in keyof BxRestrictedAccessNotice & keyof BxRestrictedAccessNoticeAttributes]?: BxRestrictedAccessNotice[K] } & { [K in keyof BxRestrictedAccessNotice & keyof BxRestrictedAccessNoticeAttributes as `attr:${K}`]?: BxRestrictedAccessNoticeAttributes[K] } & { [K in keyof BxRestrictedAccessNotice & keyof BxRestrictedAccessNoticeAttributes as `prop:${K}`]?: BxRestrictedAccessNotice[K] };
@@ -31398,6 +31583,12 @@ declare module "@stencil/core" {
              * @fires change - When the user chooses an option.
              */
             "bx-radio-group": LocalJSX.IntrinsicElements["bx-radio-group"] & JSXBase.HTMLAttributes<HTMLBxRadioGroupElement>;
+            /**
+             * A chart that shows a low and a high value for each category, as a bar that runs from one to the other. `data` is
+             * [{ label, from, to }]. A row without both values has no bar and reads "No data".
+             * @fires bx-point-focus - When a bar becomes the active reading, by pointer or keyboard. detail: { index, label, from, to }.
+             */
+            "bx-range-bar-chart": LocalJSX.IntrinsicElements["bx-range-bar-chart"] & JSXBase.HTMLAttributes<HTMLBxRangeBarChartElement>;
             /**
              * A ranked bar list compares items on one measure: each item has a label, a value, and a bar as wide as its share of the
              * largest item. The list order is the rank order. The items are a property: `items` is [{ label, value, percent }]. The
