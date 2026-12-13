@@ -26,6 +26,8 @@ export interface PyramidPlot {
   readonly levels: readonly PyramidLevel[];
   readonly lines: readonly (readonly string[])[];
   readonly right: number;
+  // How far the whole drawing moves from the left, so that it stands in the middle of a wide container.
+  readonly shift: number;
   readonly triangle: Triangle;
   readonly shapes: readonly LevelShape[];
   // The middles of the texts of the levels, moved apart where the levels are thin.

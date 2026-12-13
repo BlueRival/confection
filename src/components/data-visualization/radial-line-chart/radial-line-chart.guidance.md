@@ -13,7 +13,7 @@
 
 ## Content rules
 
-1. Name the chart for the value and the cycle: "Energy use by month". When the values have a unit, name it too, as in "Energy use by month, in MWh", because the rings show only numbers.
+1. Name the chart for the value and the cycle: "Energy use by month". When the values have a unit, name it too, as in "Energy use by month, in MWh", because the rings show only numbers. The chart also writes the unit once, in its upper left corner, where there is room for it.
 2. Write the summary as one sentence that names the main finding: "Every month of this year so far used more energy than the same month of last year."
 3. Give the parts in the order of the cycle, with its usual start first: 00:00, Monday, January. The first one is at the top.
 4. Give every part of the cycle, also one that has no value yet. The line is broken there, and the part reads "No data".

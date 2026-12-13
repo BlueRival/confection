@@ -10,6 +10,10 @@ describe('timeline-slide', () => {
   it('styles the class bx-timeline-slide', () => {
     expect(sheet).toMatch(/\.bx-timeline-slide(?![a-z0-9-])/);
   });
+
+  it('puts the milestones in the middle of the height that the title and the phases leave free', () => {
+    expect(sheet).toMatch(/\.bx-timeline-slide__track \{[^}]*margin-block: auto;/);
+  });
 });
 
 checkContract(import.meta.dirname, samples, {

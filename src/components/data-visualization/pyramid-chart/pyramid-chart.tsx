@@ -90,7 +90,7 @@ export class BxPyramidChart extends BxChart {
     const triangle = { center: left + base / 2, top: TOP, height, base };
     const shapes = levelShapes(levels, triangle);
     const rows = spreadLabels(shapes.map(({ y0, y1 }) => (y0 + y1) / 2), { gap: ROW, lo: TOP + ROW / 2, hi: this.height - TOP - ROW / 2 });
-    return { levels, lines, right: left + base, triangle, shapes, rows, text };
+    return { levels, lines, right: left + base, shift: Math.max(0, edge - left - base) / 2, triangle, shapes, rows, text };
   }
 
   private shareOf({ share }: PyramidLevel): string { return share === null ? '' : shareText(share); }
@@ -99,10 +99,10 @@ export class BxPyramidChart extends BxChart {
     if (!this.levels.length) return null;
     const m = this.measure(w);
     return (
-      <Fragment>
+      <g transform={`translate(${m.shift},0)`}>
         {m.levels.map((level, i) => this.renderTexts(m, level, i))}
         {m.shapes.map((shape, i) => this.renderLevel(m, shape, i))}
-      </Fragment>
+      </g>
     );
   }
 
@@ -111,7 +111,7 @@ export class BxPyramidChart extends BxChart {
     const y = m.rows[i] ?? 0;
     return (
       <Fragment>
-        <rect class="bx-chart-axis__hit" x="0" y={y - ROW / 2} width={this.width} height={ROW} onPointerEnter={() => { this.active = i; }}></rect>
+        <rect class="bx-chart-axis__hit" x={-m.shift} y={y - ROW / 2} width={this.width} height={ROW} onPointerEnter={() => { this.active = i; }}></rect>
         {sideName(m.lines[i] ?? [], y, i === this.active)}
         {sideValue({ value: m.text(level.value), share: this.shareOf(level) }, m.right + SIDE_GAP, y)}
       </Fragment>
@@ -119,10 +119,10 @@ export class BxPyramidChart extends BxChart {
   }
 
   // One level: its shape, and the line from its name to its edge.
-  private renderLevel({ triangle: { center, base }, lines, rows }: PyramidPlot, { y0, y1, half0, half1 }: LevelShape, i: number): VNode | null {
+  private renderLevel({ triangle: { center, base }, lines, rows, shift }: PyramidPlot, { y0, y1, half0, half1 }: LevelShape, i: number): VNode | null {
     const active = i === this.active;
     const [middle, half] = [(y0 + y1) / 2, (half0 + half1) / 2];
-    if (active) this.anchor = { x: center, y: y0, below: y1, half };
+    if (active) this.anchor = { x: center + shift, y: y0, below: y1, half };
     if (y1 === y0) return null;
     const name = Math.max(...(lines[i] ?? []).map((line) => textWidth(line))) + 6;
     const bend = Math.max(name, center - base / 2 - SIDE_GAP / 2);

@@ -29,6 +29,7 @@
     display: flex;
     flex-direction: column;
     margin: 0;
+    margin-block: auto;
     padding: 0;
     list-style: none;
   }
@@ -143,6 +144,7 @@
     grid-column: 2;
     grid-row: 5;
     margin: 0;
+    padding-block-start: var(--bx-space-050);
     padding-block-end: var(--bx-space-200);
     color: var(--bx-color-text-secondary);
     font-family: var(--bx-type-label-lg-font-family);
