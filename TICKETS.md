@@ -76,7 +76,7 @@ each spec file.
 | --- | --- |
 | base | [tickets/base/base.md](tickets/base/base.md) |
 
-## Components and layouts (328)
+## Components and layouts (329)
 
 | Element | Ticket |
 | --- | --- |
@@ -318,6 +318,7 @@ each spec file.
 | navigation/in-page-navigation | [tickets/components/navigation/in-page-navigation.md](tickets/components/navigation/in-page-navigation.md) |
 | navigation/language-selector | [tickets/components/navigation/language-selector.md](tickets/components/navigation/language-selector.md) |
 | navigation/menu-button | [tickets/components/navigation/menu-button.md](tickets/components/navigation/menu-button.md) |
+| navigation/menubar | [tickets/components/navigation/menubar.md](tickets/components/navigation/menubar.md) |
 | navigation/pagination | [tickets/components/navigation/pagination.md](tickets/components/navigation/pagination.md) |
 | navigation/previous-and-next-pager | [tickets/components/navigation/previous-and-next-pager.md](tickets/components/navigation/previous-and-next-pager.md) |
 | navigation/primary-navigation | [tickets/components/navigation/primary-navigation.md](tickets/components/navigation/primary-navigation.md) |

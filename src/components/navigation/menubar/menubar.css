@@ -1,0 +1,150 @@
+/* The row of menu names, and the raised lists they open. The items use the dropdown-menu classes. */
+@layer bx.elements {
+  .bx-menubar {
+    position: relative;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--bx-space-050);
+    padding: var(--bx-space-050);
+    border: var(--bx-border-width-thin) solid var(--bx-color-border-default);
+    border-radius: var(--bx-radius-container);
+    background: var(--bx-color-background-surface);
+  }
+
+  .bx-menubar__entry {
+    position: relative;
+  }
+
+  .bx-menubar__name {
+    min-block-size: var(--bx-size-control-md);
+    margin: 0;
+    padding: 0 var(--bx-space-150);
+    border: 0;
+    border-radius: var(--bx-radius-control);
+    background: transparent;
+    color: var(--bx-color-text-primary);
+    font-family: var(--bx-type-label-md-font-family);
+    font-weight: var(--bx-type-label-md-font-weight);
+    font-size: var(--bx-type-label-md-font-size);
+    line-height: var(--bx-type-label-md-line-height);
+    cursor: pointer;
+    transition: background-color var(--bx-motion-duration-fast) var(--bx-motion-easing-standard);
+  }
+
+  /* Hover, open, and pressed use a state layer: a tint of the text color. */
+  .bx-menubar__name:hover {
+    background: color-mix(in srgb, currentColor calc(var(--bx-opacity-state-hover) * 100%), transparent);
+  }
+
+  .bx-menubar__name[aria-expanded="true"],
+  .bx-menubar__name:active,
+  .bx-menubar__entry > .bx-dropdown-menu__item[aria-expanded="true"] {
+    background: color-mix(in srgb, currentColor calc(var(--bx-opacity-state-pressed) * 100%), transparent);
+  }
+
+  .bx-menubar__name:focus-visible {
+    outline: var(--bx-focus-ring-width) solid var(--bx-focus-ring-color);
+    outline-offset: calc(var(--bx-focus-ring-width) * -1);
+  }
+
+  /* A closed menu is display none, so it is out of the layout and the accessibility tree. A menu does not scroll, because that would cut off its submenus. */
+  .bx-menubar__menu {
+    /* A menu starts below the bar, not below its name: the bar has padding and a border under the name. */
+    --_gap: calc(var(--bx-space-050) * 2 + var(--bx-border-width-thin));
+
+    position: absolute;
+    z-index: var(--bx-z-dropdown);
+    inset-block-start: calc(100% + var(--_gap));
+    inset-inline-start: 0;
+    display: none;
+    box-sizing: border-box;
+    inline-size: max-content;
+    min-inline-size: 24ch;
+    max-inline-size: 32ch;
+    padding-block: var(--bx-space-050);
+    border: var(--bx-border-width-thin) solid var(--bx-color-border-default);
+    border-radius: var(--bx-radius-container);
+    background: var(--bx-color-background-surface-raised);
+    box-shadow: var(--bx-elevation-3);
+  }
+
+  .bx-menubar__menu--open {
+    display: block;
+  }
+
+  .bx-menubar__menu--end {
+    inset-inline: auto 0;
+  }
+
+  .bx-menubar__menu--above {
+    inset-block: auto calc(100% + var(--_gap));
+  }
+
+  .bx-menubar__more {
+    flex: none;
+    inline-size: 1.25em;
+    block-size: 1.25em;
+    margin-inline-start: auto;
+    color: var(--bx-color-text-secondary);
+  }
+
+  /* The first item of a submenu is level with the item that opens it. */
+  .bx-menubar__submenu {
+    inset-block-start: calc((var(--bx-space-050) + var(--bx-border-width-thin)) * -1);
+    inset-inline-start: 100%;
+  }
+
+  .bx-menubar__submenu--before {
+    inset-inline: auto 100%;
+  }
+
+  .bx-menubar__submenu--up {
+    inset-block: auto calc((var(--bx-space-050) + var(--bx-border-width-thin)) * -1);
+  }
+
+  /* No room at either side: the submenu opens inside the menu, under its item and indented. */
+  .bx-menubar__submenu--inside {
+    position: static;
+    inline-size: auto;
+    min-inline-size: 0;
+    max-inline-size: none;
+    padding: 0;
+    padding-inline-start: var(--bx-space-200);
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .bx-menubar__entry:has(> .bx-menubar__submenu--inside) > .bx-dropdown-menu__item > .bx-menubar__more {
+    transform: rotate(0.25turn);
+  }
+
+  /* A narrow bar: a menu is as wide as the bar, so no menu runs past the side of the window. */
+  @container (max-width: 32rem) {
+    .bx-menubar > .bx-menubar__entry {
+      position: static;
+    }
+
+    .bx-menubar > .bx-menubar__entry > .bx-menubar__menu {
+      --_gap: var(--bx-space-050);
+
+      inset-inline: 0;
+      inline-size: auto;
+      max-inline-size: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .bx-menubar__menu {
+      border-color: CanvasText;
+    }
+
+    .bx-menubar__name:focus-visible {
+      outline-color: Highlight;
+    }
+
+    .bx-menubar__name[aria-expanded="true"] {
+      color: Highlight;
+    }
+  }
+}

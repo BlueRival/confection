@@ -14,7 +14,7 @@ than 5 percent, in either direction, has a theory of its cause. A theory is an i
 | Batch A | A | batch check: full run, contact sheet, review | 8 | 2026-12-12 14:37 | 2026-12-12 14:45 | 8.5 | +7% | The full run found two faults that the runs of one element could not: mocks that stayed in a shared worker since Step 0, which failed about one coverage run in three, and a private name that the obfuscated build missed. Finding and proving the first took most of the time (12 runs in a row). The check itself took about 3 minutes. |
 | Batch B | 27 | primary-navigation: dropdown panels | 13 | 2026-12-12 20:32 | 2026-12-12 20:42 | 9.8 | -24% | The placement code and the disclosure pattern already existed in the library, so only the panel styles and the closing rules were new. |
 | Batch B | 12 | primary-navigation: overflow menu | 13 | 2026-12-12 20:42 | 2026-12-12 20:48 | 6.5 | -50% | Item 27 had already built the panel, the closing rules and the placement, so this item was the measuring of the row and one more kind of panel content. |
-| Batch B | 10 | menubar | 16 | | | | | |
+| Batch B | 10 | menubar | 16 | 2026-12-12 20:48 | 2026-12-12 20:57 | 8.9 | -44% | The shared menu code, the item styles and the placement were already there, so only the bar, the submenu and their keys were new. All specs passed on the first run. The estimate assumed a rework round. |
 | Batch B | 9 | command-palette | 13 | | | | | |
 | Batch B | 11 | bottom-navigation | 6 | | | | | |
 | Batch B | 13 | floating-action-button | 5 | | | | | |

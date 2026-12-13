@@ -4,8 +4,10 @@ import { Event, Fragment, Prop, State, h } from '@stencil/core';
 import type { EventEmitter, VNode } from '@stencil/core';
 import { applyDefaults } from '../defaults';
 import { Icon } from '../icon/icon';
-import { TYPEAHEAD_MS, typeahead } from '../typeahead';
 import type { DropdownMenuItem } from './dropdown-menu.types';
+import { itemClasses, itemContent, itemDivider } from './menu-item';
+import { menuTyping, movedIndex, typesLetter } from './menu-keys';
+import type { MoveTarget } from './menu-keys';
 import { placementWatch } from '../placement-watch';
 import { opensAbove } from '../popup';
 import type { MenuAlign, MenuButtonVariant, Size } from '../setting-types';
@@ -14,8 +16,6 @@ let nextId = 0;
 
 // The defaults of the settings that hold a list: a setting that is not given takes its default (shared/defaults.ts).
 const DEFAULTS = { items: [] as DropdownMenuItem[] };
-
-type MoveTarget = 'first' | 'last' | 'next' | 'previous';
 
 export abstract class BxDropdownMenuBase {
   abstract host: HTMLElement;
@@ -43,8 +43,7 @@ export abstract class BxDropdownMenuBase {
   @Event({ eventName: 'bx-select', bubbles: true, composed: true, cancelable: false }) bxSelect!: EventEmitter<{ value: string }>;
 
   protected readonly uid = `bx-dropdown-menu-${++nextId}`;
-  private typed = '';
-  private typedTimer: number | undefined;
+  private readonly typing = menuTyping();
   private focusOnOpen: 'first' | 'last' | null = null;
   private seen: { open: boolean; align: string } | null = null;
 
@@ -150,19 +149,13 @@ export abstract class BxDropdownMenuBase {
 
   private move(target: MoveTarget): void {
     const items = this.menuItems();
-    const current = this.activeIndex(items);
-    const next = { first: 0, last: items.length - 1, next: (current + 1) % items.length, previous: (current - 1 + items.length) % items.length }[target];
-    items[next]?.focus();
+    items[movedIndex(target, this.activeIndex(items), items.length)]?.focus();
   }
 
   // Typing a letter moves to the next item whose label starts with the letters typed in the last half second.
   private typeahead(key: string): void {
-    clearTimeout(this.typedTimer);
     const items = this.menuItems();
-    const { typed, index } = typeahead({ labels: items.map((item) => item.textContent ?? ''), current: this.activeIndex(items), key, typed: this.typed });
-    this.typed = typed;
-    this.typedTimer = window.setTimeout(() => { this.typed = ''; }, TYPEAHEAD_MS);
-    items[index]?.focus();
+    this.typing(items, this.activeIndex(items), key)?.focus();
   }
 
   protected readonly handleMenuKeydown = (event: KeyboardEvent): void => {
@@ -177,7 +170,7 @@ export abstract class BxDropdownMenuBase {
       this.close();
       return;
     } else if (key === ' ' && event.target instanceof HTMLAnchorElement) event.target.click();
-    else if (key.length === 1 && key !== ' ' && !event.ctrlKey && !event.metaKey && !event.altKey) this.typeahead(key);
+    else if (typesLetter(event)) this.typeahead(key);
     else return;
     event.preventDefault();
   };
@@ -198,14 +191,13 @@ export abstract class BxDropdownMenuBase {
   }
 
   protected renderItem(item: DropdownMenuItem) {
-    const classes = { 'bx-dropdown-menu__item': true, 'bx-dropdown-menu__item--warning': Boolean(item.warning) };
-    const content = <Fragment>{item.icon ? <Icon name={item.icon} class="bx-dropdown-menu__icon" /> : null}<span>{item.label}</span></Fragment>;
-    const divider = item.divider ? <div part="divider" class="bx-dropdown-menu__divider" role="separator"></div> : null;
+    const classes = itemClasses(item);
+    const content = itemContent(item);
     const entry = item.href && !item.disabled
       ? <a part="item" role="menuitem" class={classes} href={item.href} tabindex="-1" onClick={(e: MouseEvent) => this.choose(e, item)}>{content}</a>
       : <button part="item" role="menuitem" type="button" class={classes} tabindex="-1" aria-disabled={item.disabled ? 'true' : undefined}
         onClick={(e: MouseEvent) => this.choose(e, item)}>{content}</button>;
-    return <Fragment>{divider}{entry}</Fragment>;
+    return <Fragment>{itemDivider(item)}{entry}</Fragment>;
   }
 
   // What the trigger button holds. The menu button replaces it.
