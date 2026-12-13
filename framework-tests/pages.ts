@@ -7,7 +7,7 @@ import { build } from 'esbuild';
 import type { Plugin } from 'esbuild';
 import { z } from 'zod';
 import { roomNeeded } from './room.ts';
-import { DEFAULT_SLOT, LABEL, wrapperName } from './sheet.ts';
+import { DEFAULT_SLOT, DURATION, LABEL, wrapperName } from './sheet.ts';
 import type { SheetSample } from './samples.ts';
 import type { Sheet, SheetComponent } from './sheet.ts';
 
@@ -46,7 +46,7 @@ ${SHEETS.map((sheet) => `<link rel="stylesheet" href="${PACKAGE_PATH}/${sheet}">
 
 // The sheet as HTML. The plain page and the Angular page both write it: in Angular it is the template, where each tag is a wrapper.
 const slotHtml = (slot: string): string => (slot === DEFAULT_SLOT ? 'content' : `<span slot="${slot}">${slot}</span>`);
-const componentHtml = ({ tag, slots, labelled }: SheetComponent): string => `<${tag} data-sheet="component"${labelled ? ` ${LABEL}="${LABEL}"` : ''}>${slots.map(slotHtml).join('')}</${tag}>`;
+const componentHtml = ({ tag, slots, labelled, timed }: SheetComponent): string => `<${tag} data-sheet="component"${labelled ? ` ${LABEL}="${LABEL}"` : ''}${timed ? ` ${DURATION}="0"` : ''}>${slots.map(slotHtml).join('')}</${tag}>`;
 /** The id of the component of a sample on a page, by the place of the sample on the sheet. */
 const sampleId = (index: number): string => `sample-${index}`;
 const sampleTitle = (sample: SheetSample): string => `${sample.element}: ${sample.name}`;
@@ -152,7 +152,7 @@ ${setInner(sheet)}`;
 // The children of a component in a script: a word for the slot with no name, and an element for each slot with a name. \`make\` is the function of the
 // framework that makes an element.
 // The settings of a component in a script.
-const settings = (one: SheetComponent): string => `{ 'key': '${one.tag}', 'data-sheet': 'component'${one.labelled ? `, '${LABEL}': '${LABEL}'` : ''} }`;
+const settings = (one: SheetComponent): string => `{ 'key': '${one.tag}', 'data-sheet': 'component'${one.labelled ? `, '${LABEL}': '${LABEL}'` : ''}${one.timed ? `, '${DURATION}': 0` : ''} }`;
 const slotCalls = (slots: readonly string[], make: string): string => slots.map((slot) => (slot === DEFAULT_SLOT ? "'content'" : `${make}('span', { slot: '${slot}', key: '${slot}' }, '${slot}')`)).join(', ');
 
 const reactSource = (sheet: Sheet): string => `import { createElement as e } from 'react';

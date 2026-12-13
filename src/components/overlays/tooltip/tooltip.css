@@ -17,7 +17,8 @@
     inline-size: max-content;
     max-inline-size: min(32ch, 100vw - 2 * var(--bx-space-200));
     padding: var(--bx-space-050) var(--bx-space-150);
-    border-radius: var(--bx-radius-control);
+    /* A bubble of two lines is low: with the largest corners of a brand its sides would be half circles that crowd the text. */
+    border-radius: min(var(--bx-radius-control), var(--bx-radius-xl));
     background: var(--bx-color-background-inverse);
     box-shadow: var(--bx-elevation-2);
     color: var(--bx-color-text-inverse);
