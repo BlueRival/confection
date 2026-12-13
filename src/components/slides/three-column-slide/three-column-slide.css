@@ -28,7 +28,6 @@
     font-weight: var(--bx-type-kpi-md-font-weight);
     font-size: var(--bx-type-headline-sm-font-size);
     line-height: var(--bx-type-kpi-md-line-height);
-    font-variant-numeric: tabular-nums;
   }
 
   .bx-three-column-slide__icon {

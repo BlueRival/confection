@@ -7,11 +7,11 @@
           "$value": {
             "colorSpace": "srgb",
             "components": [
-              0.12157,
-              0.40784,
-              0.73725
+              0.12941,
+              0.32157,
+              0.81961
             ],
-            "hex": "#1F68BC"
+            "hex": "#2152D1"
           },
           "$description": "Chart blue for the light theme, categorical slot 1, at 3:1 or more on the light surface."
         },
@@ -113,11 +113,11 @@
           "$value": {
             "colorSpace": "srgb",
             "components": [
-              0.25098,
-              0.50588,
-              0.82353
+              0.23137,
+              0.43137,
+              0.9098
             ],
-            "hex": "#4081D2"
+            "hex": "#3B6EE8"
           },
           "$description": "Chart blue for the dark theme, categorical slot 1, at 3:1 or more on the dark surface."
         },

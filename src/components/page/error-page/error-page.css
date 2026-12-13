@@ -30,7 +30,6 @@
     font-size: var(--bx-type-label-lg-font-size);
     line-height: var(--bx-type-label-lg-line-height);
     letter-spacing: var(--bx-type-label-lg-letter-spacing);
-    font-variant-numeric: tabular-nums;
   }
 
   .bx-error-page__title {
