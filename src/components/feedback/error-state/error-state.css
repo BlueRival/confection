@@ -1,0 +1,39 @@
+/* Implements components/error-state/spec.md, spec version 0.1.0. */
+@layer bx.elements {
+  /* An error state is an empty state with a error-tinted art circle and a reference code. */
+  .bx-error-state__art {
+    background: var(--bx-color-status-error-background);
+    color: var(--bx-color-status-error-icon);
+  }
+
+  .bx-error-state__reference {
+    display: inline-flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--bx-space-050) var(--bx-space-100);
+    margin-block-start: var(--bx-space-100);
+    padding: var(--bx-space-050) var(--bx-space-150);
+    border: var(--bx-border-width-thin) solid var(--bx-color-border-subtle);
+    border-radius: var(--bx-radius-detail);
+    background: var(--bx-color-background-surface);
+    color: var(--bx-color-text-secondary);
+    font-family: var(--bx-type-body-sm-font-family);
+    font-size: var(--bx-type-body-sm-font-size);
+    line-height: var(--bx-type-body-sm-line-height);
+  }
+
+  /* The reference code is one identifier: it never breaks at a hyphen. */
+  .bx-error-state__code {
+    white-space: nowrap;
+    color: var(--bx-color-text-primary);
+    font-family: var(--bx-type-code-md-font-family);
+    font-size: var(--bx-type-code-md-font-size);
+    font-weight: var(--bx-font-weight-semibold);
+    user-select: all;
+  }
+
+  /* The page variant sits in the main region without a frame and with more room above. */
+  .bx-error-state--page {
+    padding-block: var(--bx-space-800);
+  }
+}

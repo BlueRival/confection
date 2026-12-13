@@ -1,0 +1,219 @@
+/* Implements components/primary-navigation/spec.md, spec version 0.1.0. */
+@layer bx.elements {
+  .bx-primary-navigation {
+    --_navigation-text: var(--bx-color-text-primary);
+    --_navigation-tint: var(--bx-color-text-primary);
+    --_navigation-indicator: var(--bx-color-state-selected-border);
+    --_navigation-focus: var(--bx-focus-ring-color);
+    --_navigation-selected: var(--bx-color-state-selected);
+
+    display: block;
+    min-width: 0;
+  }
+
+  .bx-primary-navigation--on-brand {
+    --_navigation-text: var(--bx-color-text-on-brand);
+    --_navigation-tint: var(--bx-color-state-on-brand);
+    --_navigation-indicator: var(--bx-color-text-on-brand);
+    --_navigation-focus: var(--bx-color-text-on-brand);
+    --_navigation-selected: color-mix(in srgb, var(--_navigation-tint) calc(var(--bx-opacity-state-selected) * 100%), transparent);
+  }
+
+  .bx-primary-navigation__list {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .bx-primary-navigation__link {
+    display: flex;
+    align-items: center;
+    min-block-size: var(--bx-size-target-comfortable);
+    padding-inline: var(--bx-space-200);
+    border-style: solid;
+    border-color: transparent;
+    border-width: 0;
+    border-inline-start-width: var(--bx-border-width-heavy);
+    color: var(--_navigation-text);
+    font-family: var(--bx-type-label-lg-font-family);
+    font-weight: var(--bx-font-weight-medium);
+    font-size: var(--bx-type-label-lg-font-size);
+    line-height: var(--bx-type-label-lg-line-height);
+    letter-spacing: var(--bx-type-label-lg-letter-spacing);
+    text-decoration: none;
+    transition: background-color var(--bx-motion-duration-fast) var(--bx-motion-easing-standard);
+  }
+
+  .bx-primary-navigation__link:hover {
+    background: color-mix(in srgb, var(--_navigation-tint) calc(var(--bx-opacity-state-hover) * 100%), transparent);
+    color: var(--_navigation-text);
+  }
+
+  .bx-primary-navigation__link:active {
+    background: color-mix(in srgb, var(--_navigation-tint) calc(var(--bx-opacity-state-pressed) * 100%), transparent);
+  }
+
+  .bx-primary-navigation__link:focus-visible {
+    outline: var(--bx-focus-ring-width) solid var(--_navigation-focus);
+    outline-offset: calc(-1 * var(--bx-focus-ring-width));
+  }
+
+  .bx-primary-navigation__link[aria-current="page"] {
+    border-color: var(--_navigation-indicator);
+    background: var(--_navigation-selected);
+    font-weight: var(--bx-font-weight-bold);
+  }
+
+  .bx-primary-navigation__entry {
+    position: relative;
+  }
+
+  /* The vertical list has room for every entry. */
+  .bx-primary-navigation__entry--more {
+    display: none;
+  }
+
+  .bx-primary-navigation__group {
+    justify-content: space-between;
+    gap: var(--bx-space-100);
+    inline-size: 100%;
+    margin: 0;
+    padding-block: 0;
+    background: transparent;
+    text-align: start;
+    cursor: pointer;
+  }
+
+  /* The group that holds the current page has the indicator of a current link, because a closed panel hides that link. */
+  .bx-primary-navigation__group--has-current {
+    border-color: var(--_navigation-indicator);
+    font-weight: var(--bx-font-weight-bold);
+  }
+
+  .bx-primary-navigation__chevron {
+    flex: none;
+    inline-size: 1.25em;
+    block-size: 1.25em;
+    transition: transform var(--bx-motion-duration-fast) var(--bx-motion-easing-standard);
+  }
+
+  .bx-primary-navigation__group[aria-expanded="true"] .bx-primary-navigation__chevron {
+    transform: rotate(0.5turn);
+  }
+
+  .bx-primary-navigation__panel {
+    display: none;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .bx-primary-navigation__panel--open {
+    display: block;
+  }
+
+  .bx-primary-navigation__link--child {
+    padding-inline-start: var(--bx-space-400);
+  }
+
+  .bx-primary-navigation__heading {
+    display: block;
+    padding: var(--bx-space-150) var(--bx-space-200) var(--bx-space-050);
+    border-inline-start: var(--bx-border-width-heavy) solid transparent;
+    color: var(--bx-color-text-secondary);
+    font-family: var(--bx-type-label-sm-font-family);
+    font-weight: var(--bx-type-label-sm-font-weight);
+    font-size: var(--bx-type-label-sm-font-size);
+    line-height: var(--bx-type-label-sm-line-height);
+    letter-spacing: var(--bx-type-label-sm-letter-spacing);
+  }
+
+  /* A line sets a named group apart from what comes before and after it. */
+  .bx-primary-navigation__panel > li + li:has(> .bx-primary-navigation__heading),
+  .bx-primary-navigation__panel > li:has(> .bx-primary-navigation__heading) + li {
+    margin-block-start: var(--bx-space-050);
+    padding-block-start: var(--bx-space-050);
+    border-block-start: var(--bx-border-width-thin) solid var(--bx-color-border-default);
+  }
+
+  .bx-primary-navigation__links {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  @container (min-width: 800px) {
+    .bx-primary-navigation__list {
+      position: relative;
+      flex-flow: row wrap;
+    }
+
+    .bx-primary-navigation__entry--more {
+      display: block;
+    }
+
+    /* An entry that does not fit is out of sight and out of the reading order, and keeps the width that the row measures. */
+    .bx-primary-navigation__entry--out {
+      position: absolute;
+      inset-block-start: 0;
+      inset-inline-start: 0;
+      inline-size: max-content;
+      visibility: hidden;
+    }
+
+    .bx-primary-navigation__link:not(.bx-primary-navigation__link--child) {
+      min-block-size: var(--bx-size-control-lg);
+      border-inline-start-width: 0;
+      border-block-end-width: var(--bx-border-width-heavy);
+    }
+
+    .bx-primary-navigation__link[aria-current="page"]:not(.bx-primary-navigation__link--child) {
+      background: transparent;
+    }
+
+    .bx-primary-navigation__link[aria-current="page"]:not(.bx-primary-navigation__link--child):hover {
+      background: color-mix(in srgb, var(--_navigation-tint) calc(var(--bx-opacity-state-hover) * 100%), transparent);
+    }
+
+    /* The panel floats below its button on a surface of its own, so it has the colors of a page on every bar. */
+    .bx-primary-navigation__panel {
+      --_navigation-text: var(--bx-color-text-primary);
+      --_navigation-tint: var(--bx-color-text-primary);
+      --_navigation-indicator: var(--bx-color-state-selected-border);
+      --_navigation-focus: var(--bx-color-border-focus);
+      --_navigation-selected: var(--bx-color-state-selected);
+
+      position: absolute;
+      z-index: var(--bx-z-dropdown);
+      inset-block-start: calc(100% + var(--bx-space-050));
+      inset-inline-start: 0;
+      box-sizing: border-box;
+      inline-size: max-content;
+      min-inline-size: max(100%, 24ch);
+      max-inline-size: 40ch;
+      padding-block: var(--bx-space-050);
+      border: var(--bx-border-width-thin) solid var(--bx-color-border-default);
+      border-radius: var(--bx-radius-container);
+      background: var(--bx-color-background-surface-raised);
+      box-shadow: var(--bx-elevation-3);
+    }
+
+    .bx-primary-navigation__panel--end {
+      inset-inline-start: auto;
+      inset-inline-end: 0;
+    }
+
+    .bx-primary-navigation__link--child {
+      padding-inline-start: var(--bx-space-200);
+    }
+  }
+
+  @media (forced-colors: active) {
+    .bx-primary-navigation__link[aria-current="page"],
+    .bx-primary-navigation__group--has-current {
+      border-color: Highlight;
+    }
+  }
+}

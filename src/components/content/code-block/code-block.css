@@ -1,0 +1,191 @@
+/* Implements components/code-block/spec.md, spec version 0.4.0. */
+@layer bx.elements {
+  .bx-code-block {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    margin: 0;
+    overflow: hidden;
+    background: var(--bx-color-background-surface-sunken);
+    border: var(--bx-border-width-thin) solid var(--bx-color-border-default);
+    border-radius: var(--bx-radius-container);
+    color: var(--bx-color-text-primary);
+  }
+
+  .bx-code-block__header {
+    display: flex;
+    align-items: center;
+    gap: var(--bx-space-200);
+    min-block-size: var(--bx-size-control-md);
+    padding-block: var(--bx-space-025);
+    padding-inline: var(--bx-space-200) var(--bx-space-100);
+    background: var(--bx-color-background-surface-subtle);
+    border-block-end: var(--bx-border-width-thin) solid var(--bx-color-border-default);
+  }
+
+  /* The file name, in the code type, at the start of the header. It never wraps or breaks inside a word: when it does not fit beside the language and the copy button, the element
+     cuts it at its start (code-block.js, shortenStart), and it is the only part of the header that gives room. */
+  .bx-code-block__file {
+    flex: 0 1 auto;
+    min-width: 0;
+    overflow: hidden;
+    white-space: nowrap;
+    color: var(--bx-color-text-primary);
+    font-family: var(--bx-type-code-md-font-family);
+    font-weight: var(--bx-type-code-md-font-weight);
+    font-size: var(--bx-type-code-md-font-size);
+    line-height: var(--bx-type-code-md-line-height);
+    letter-spacing: var(--bx-type-code-md-letter-spacing);
+  }
+
+  /* The language is one word on one line and is never shortened. */
+  .bx-code-block__language {
+    flex: none;
+    white-space: nowrap;
+    color: var(--bx-color-text-secondary);
+    font-family: var(--bx-type-label-md-font-family);
+    font-weight: var(--bx-type-label-md-font-weight);
+    font-size: var(--bx-type-label-md-font-size);
+    line-height: var(--bx-type-label-md-line-height);
+    letter-spacing: var(--bx-type-label-md-letter-spacing);
+  }
+
+  /* The copy button is the last part of the header. */
+  .bx-code-block__header .bx-code-block__copy {
+    flex: none;
+    margin-inline-start: auto;
+  }
+
+  /* The scroll region. It takes keyboard focus so a keyboard user can scroll a long line. A block is as tall as its code and scrolls sideways only. */
+  .bx-code-block__pre {
+    box-sizing: border-box;
+    margin: 0;
+    padding: var(--bx-space-200);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    tab-size: 2;
+    white-space: pre;
+  }
+
+  .bx-code-block__pre:focus-visible {
+    outline: var(--bx-focus-ring-width) solid var(--bx-focus-ring-color);
+    outline-offset: calc(var(--bx-focus-ring-width) * -1);
+  }
+
+  .bx-code-block__code {
+    color: var(--bx-color-text-primary);
+    font-family: var(--bx-type-code-md-font-family);
+    font-weight: var(--bx-type-code-md-font-weight);
+    font-size: var(--bx-type-code-md-font-size);
+    line-height: var(--bx-type-code-md-line-height);
+    letter-spacing: var(--bx-type-code-md-letter-spacing);
+  }
+
+  /* The colors of the code: a piece takes the color the build wrote for its kind (the properties at the end of this file), and with no such property the color of the
+     code around it. A piece sets a color and nothing else, so a color never changes the size of a block. */
+  .bx-code-block__syntax {
+    font: inherit;
+    letter-spacing: inherit;
+  }
+
+  .bx-code-block__syntax--comment {
+    color: var(--bx-code-block-syntax-comment, inherit);
+  }
+
+  .bx-code-block__syntax--keyword {
+    color: var(--bx-code-block-syntax-keyword, inherit);
+  }
+
+  .bx-code-block__syntax--string {
+    color: var(--bx-code-block-syntax-string, inherit);
+  }
+
+  .bx-code-block__syntax--number {
+    color: var(--bx-code-block-syntax-number, inherit);
+  }
+
+  .bx-code-block__syntax--tag {
+    color: var(--bx-code-block-syntax-tag, inherit);
+  }
+
+  .bx-code-block__syntax--attribute {
+    color: var(--bx-code-block-syntax-attribute, inherit);
+  }
+
+  .bx-code-block__syntax--property {
+    color: var(--bx-code-block-syntax-property, inherit);
+  }
+
+  .bx-code-block__syntax--function {
+    color: var(--bx-code-block-syntax-function, inherit);
+  }
+
+  .bx-code-block__syntax--punctuation {
+    color: var(--bx-code-block-syntax-punctuation, inherit);
+  }
+
+  .bx-code-block__status {
+    position: absolute;
+    inline-size: 1px;
+    block-size: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  /* Bare: no header. The copy button sits in the top end corner of the block, beside the code and never over it, so a line that scrolls does not pass under it. */
+  .bx-code-block--bare {
+    flex-direction: row;
+    align-items: flex-start;
+  }
+
+  .bx-code-block--bare .bx-code-block__pre {
+    flex: 1 1 auto;
+    min-inline-size: 0;
+  }
+
+  .bx-code-block--bare .bx-code-block__copy {
+    flex: none;
+    margin: var(--bx-space-100);
+  }
+
+  /* The row under the code that holds the button that shows all lines: across the whole block, under the code and its copy button in a bare block too. */
+  .bx-code-block--bare {
+    flex-wrap: wrap;
+  }
+
+  .bx-code-block__more {
+    flex: 1 0 100%;
+    display: flex;
+    padding: var(--bx-space-050) var(--bx-space-100);
+    border-block-start: var(--bx-border-width-thin) solid var(--bx-color-border-default);
+  }
+
+  .bx-code-block__copy[data-copied] {
+    color: var(--bx-color-text-success);
+  }
+
+  /* The copy button is a bx-button. Its text color is set through its button part. */
+  .bx-code-block__copy[data-copied]::part(button) {
+    color: var(--bx-color-text-success);
+  }
+
+  /* The copy button is its icon alone at every width, with a target of the minimum size. */
+  .bx-code-block__copy::part(button) {
+    min-inline-size: var(--bx-size-target-min);
+    min-block-size: var(--bx-size-target-min);
+  }
+
+  @container (min-width: 480px) {
+    .bx-code-block__header {
+      padding-inline-start: var(--bx-space-250);
+    }
+
+    .bx-code-block__pre {
+      padding: var(--bx-space-250);
+    }
+  }
+}

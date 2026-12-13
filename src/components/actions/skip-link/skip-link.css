@@ -1,0 +1,53 @@
+/* Implements components/skip-link/spec.md, spec version 0.1.0. */
+/** A skip link lets a keyboard user jump past the repeated header and navigation to the main content of the page. */
+@layer bx.elements {
+  .bx-skip-link {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-start: 0;
+    z-index: var(--bx-z-tooltip);
+    display: inline-flex;
+    align-items: center;
+    min-block-size: var(--bx-size-control-lg);
+    padding: 0 var(--bx-space-300);
+    background: var(--bx-color-background-brand);
+    color: var(--bx-color-text-on-brand);
+    font-family: var(--bx-type-label-lg-font-family);
+    font-weight: var(--bx-font-weight-semibold);
+    font-size: var(--bx-type-label-lg-font-size);
+    line-height: var(--bx-type-label-lg-line-height);
+    letter-spacing: var(--bx-type-label-lg-letter-spacing);
+    text-decoration-line: underline;
+    box-shadow: var(--bx-elevation-3);
+    transform: translateY(-150%);
+    /* The link is parked above the top of the window. A page shown inside another page has no such top, so the link is also clear until it has the focus. */
+    opacity: 0;
+    transition: transform var(--bx-motion-duration-fast) var(--bx-motion-easing-enter), opacity var(--bx-motion-duration-fast) var(--bx-motion-easing-enter);
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .bx-skip-link:hover {
+    color: var(--bx-color-text-on-brand);
+  }
+
+  .bx-skip-link:focus,
+  .bx-skip-link--visible {
+    transform: none;
+    opacity: 1;
+    outline: var(--bx-focus-ring-width) solid var(--bx-color-text-on-brand);
+    outline-offset: calc(-1 * var(--bx-space-100));
+  }
+
+  /* The visible variant draws the link in its focused look, in the page flow, so a page can show it without keyboard focus. */
+  .bx-skip-link--visible {
+    position: relative;
+    inline-size: fit-content;
+  }
+
+  @media print {
+    .bx-skip-link {
+      display: none;
+    }
+  }
+}

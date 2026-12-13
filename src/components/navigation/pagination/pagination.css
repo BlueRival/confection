@@ -1,0 +1,271 @@
+/* Implements components/pagination/spec.md, spec version 0.1.0. */
+@layer bx.elements {
+  /* The block is the container that the narrow range responds to. */
+  .bx-pagination {
+    container-type: inline-size;
+    display: block;
+    min-inline-size: 0;
+  }
+
+  .bx-pagination__bar {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bx-space-200);
+  }
+
+  .bx-pagination__info {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--bx-space-100) var(--bx-space-300);
+  }
+
+  .bx-pagination__summary {
+    margin: 0;
+    color: var(--bx-color-text-secondary);
+    font-family: var(--bx-type-body-sm-font-family);
+    font-size: var(--bx-type-body-sm-font-size);
+    line-height: var(--bx-type-body-sm-line-height);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .bx-pagination__page-size {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--bx-space-100);
+  }
+
+  .bx-pagination__page-size-label {
+    color: var(--bx-color-text-secondary);
+    font-family: var(--bx-type-body-sm-font-family);
+    font-size: var(--bx-type-body-sm-font-size);
+    line-height: var(--bx-type-body-sm-line-height);
+  }
+
+  .bx-pagination__select-wrapper {
+    position: relative;
+    display: inline-flex;
+  }
+
+  /* A native select with its arrow removed and a chevron drawn from 2 borders. */
+  .bx-pagination__select {
+    appearance: none;
+    min-block-size: var(--bx-size-control-md);
+    margin: 0;
+    padding: 0 var(--bx-space-500) 0 var(--bx-space-150);
+    border: var(--bx-border-width-thin) solid var(--bx-color-control-border);
+    border-radius: var(--bx-radius-control);
+    background: var(--bx-color-control-background);
+    color: var(--bx-color-text-primary);
+    font-family: var(--bx-type-body-md-font-family);
+    font-size: var(--bx-type-body-md-font-size);
+    line-height: var(--bx-type-body-md-line-height);
+    cursor: pointer;
+    transition: border-color var(--bx-motion-duration-fast) var(--bx-motion-easing-standard);
+  }
+
+  .bx-pagination__select:hover {
+    border-color: var(--bx-color-control-border-hover);
+  }
+
+  .bx-pagination__select:focus-visible {
+    border-color: var(--bx-color-border-focus);
+    outline: var(--bx-focus-ring-width) solid var(--bx-focus-ring-color);
+    outline-offset: 0;
+  }
+
+  .bx-pagination__select-wrapper::after {
+    content: "";
+    position: absolute;
+    inset-inline-end: var(--bx-space-150);
+    inset-block-start: 50%;
+    inline-size: 0.45em;
+    block-size: 0.45em;
+    border-block-end: var(--bx-border-width-thick) solid var(--bx-color-text-secondary);
+    border-inline-end: var(--bx-border-width-thick) solid var(--bx-color-text-secondary);
+    transform: translateY(-75%) rotate(45deg);
+    pointer-events: none;
+  }
+
+  .bx-pagination__list {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--bx-space-050);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .bx-pagination__item {
+    display: flex;
+    margin: 0;
+  }
+
+  /* Narrow range: only previous, the status, and next show. */
+  .bx-pagination__item--page,
+  .bx-pagination__item--ellipsis {
+    display: none;
+  }
+
+  /* The status takes the space between the 2 buttons and wraps when the container is very narrow. */
+  .bx-pagination__item--status {
+    flex: 1 1 0;
+    align-items: center;
+    justify-content: center;
+    min-inline-size: 0;
+    padding-inline: var(--bx-space-100);
+    text-align: center;
+    white-space: nowrap;
+    color: var(--bx-color-text-primary);
+    font-family: var(--bx-type-body-md-font-family);
+    font-size: var(--bx-type-body-md-font-size);
+    line-height: var(--bx-type-body-md-line-height);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .bx-pagination__page,
+  .bx-pagination__control {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--bx-space-100);
+    min-block-size: var(--bx-size-control-md);
+    min-inline-size: var(--bx-size-control-md);
+    margin: 0;
+    padding: 0 var(--bx-space-100);
+    border: var(--bx-border-width-thin) solid transparent;
+    border-radius: var(--bx-radius-control);
+    background: transparent;
+    color: var(--bx-color-text-link);
+    font-family: var(--bx-type-label-lg-font-family);
+    font-weight: var(--bx-font-weight-medium);
+    font-size: var(--bx-type-label-lg-font-size);
+    line-height: var(--bx-type-label-lg-line-height);
+    font-variant-numeric: tabular-nums;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+    transition:
+      background-color var(--bx-motion-duration-fast) var(--bx-motion-easing-standard),
+      border-color var(--bx-motion-duration-fast) var(--bx-motion-easing-standard);
+  }
+
+  .bx-pagination__control {
+    padding-inline: var(--bx-space-150);
+    border-color: var(--bx-color-action-secondary-border);
+    background: var(--bx-color-action-secondary-background);
+    color: var(--bx-color-action-secondary-text);
+    font-weight: var(--bx-font-weight-semibold);
+  }
+
+  .bx-pagination__page:hover,
+  .bx-pagination__control:hover {
+    background: color-mix(in srgb, currentColor calc(var(--bx-opacity-state-hover) * 100%), transparent);
+  }
+
+  .bx-pagination__page:active,
+  .bx-pagination__control:active {
+    background: color-mix(in srgb, currentColor calc(var(--bx-opacity-state-pressed) * 100%), transparent);
+  }
+
+  .bx-pagination__page:focus-visible,
+  .bx-pagination__control:focus-visible {
+    outline: var(--bx-focus-ring-width) solid var(--bx-focus-ring-color);
+    outline-offset: var(--bx-focus-ring-offset);
+  }
+
+  /* The current page is filled and semibold; aria-current gives the same state to assistive technology. */
+  .bx-pagination__page[aria-current="page"] {
+    border-color: var(--bx-color-control-selected);
+    background: var(--bx-color-control-selected);
+    color: var(--bx-color-control-on-selected);
+    font-weight: var(--bx-font-weight-bold);
+    cursor: default;
+  }
+
+  .bx-pagination__page[aria-current="page"]:hover {
+    background: var(--bx-color-control-selected);
+  }
+
+  .bx-pagination__control[aria-disabled="true"] {
+    border-color: var(--bx-color-control-border-disabled);
+    background: transparent;
+    color: var(--bx-color-text-disabled);
+    cursor: not-allowed;
+  }
+
+  .bx-pagination__control[aria-disabled="true"]:hover,
+  .bx-pagination__control[aria-disabled="true"]:active {
+    background: transparent;
+  }
+
+  .bx-pagination__ellipsis {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-inline-size: var(--bx-size-control-md);
+    color: var(--bx-color-text-secondary);
+    letter-spacing: 0.1em;
+  }
+
+  .bx-pagination__icon {
+    inline-size: 1.25em;
+    block-size: 1.25em;
+    flex: none;
+  }
+
+  /* A row with no room for Previous and Next with their words shows their icons only. The controls keep their accessible names. */
+  @container (width < 480px) {
+    .bx-pagination__control > :not(.bx-pagination__icon) {
+      position: absolute;
+      inline-size: 1px;
+      block-size: 1px;
+      margin: -1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    .bx-pagination__control {
+      position: relative;
+    }
+  }
+
+  @container (min-width: 480px) {
+    .bx-pagination__bar {
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .bx-pagination__nav {
+      margin-inline-start: auto;
+    }
+
+    .bx-pagination__list {
+      justify-content: flex-end;
+    }
+
+    .bx-pagination__item--page {
+      display: flex;
+    }
+
+    .bx-pagination__item--ellipsis {
+      display: flex;
+    }
+
+    .bx-pagination__item--status {
+      display: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .bx-pagination__page[aria-current="page"] {
+      border-color: Highlight;
+      background: Highlight;
+      color: HighlightText;
+    }
+  }
+}

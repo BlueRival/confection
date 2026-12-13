@@ -1,0 +1,115 @@
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { mount } from '../../../../spec-support/mount.ts';
+import './drill-down.tsx';
+import { checkContract } from '../../../../spec-support/contract.ts';
+import '../../navigation/breadcrumb/breadcrumb.tsx';
+import '../../inputs/select/select.tsx';
+import { mountElement } from '../../../../spec-support/mount-sample.ts';
+import { click, heard, inside, send, textsOf } from '../../../../spec-support/user.ts';
+import { samples } from './drill-down.samples.ts';
+
+const FILTERS = [{ value: 'all', label: 'All teams', text: 'all teams' }, { value: 'data', label: 'Data team' }];
+const FIGURES = '<a id="open-data" href="#data">Data team</a><a id="plain" href="https://example.com/">Elsewhere</a><a id="bare" href="#">Top</a><button id="b">Other</button>';
+
+interface DrillHost extends HTMLElement { level: string; heading: string; filter: string; trail: Array<{ id: string; title: string; filter?: string; scroll?: number }> }
+
+// The drill-down at the level "teams" with links in its figures, and the link by id.
+async function drill(settings: Record<string, unknown> = {}): Promise<{ host: DrillHost; link: (id: string) => HTMLElement }> {
+  const host = await mountElement<DrillHost>('bx-drill-down', { heading: 'Spend', level: 'teams', period: 'November 2026', filters: FILTERS, filter: 'all', ...settings }, FIGURES);
+  return { host, link: (id) => host.querySelector<HTMLElement>(`#${id}`)! };
+}
+
+afterEach(() => { vi.restoreAllMocks(); });
+
+describe('drill-down', () => {
+  it('renders bx-drill-down with its defaults', async () => {
+    const host = await mount('<bx-drill-down></bx-drill-down>');
+    expect(host.classList.contains('hydrated')).toBe(true);
+  });
+
+  it('opens the level of a link in the figures, keeps the trail and the filter, moves the focus to the title, and tells the page once', async () => {
+    const { host, link } = await drill({ eyebrow: 'Costs' });
+    const opens = heard(host, 'bx-drill-open');
+    const open = await click(link('open-data'));
+    expect(open.defaultPrevented).toBe(true);
+    expect([host.level, host.heading, host.getAttribute('level')]).toEqual(['data', 'Data team', 'data']);
+    expect(host.trail).toEqual([{ id: 'teams', title: 'Spend', filter: 'all', scroll: 0 }]);
+    expect(opens).toEqual([{ level: 'data', title: 'Data team', trail: host.trail, filter: 'all' }]);
+    expect(host.shadowRoot?.activeElement).toBe(inside(host, '[part="title"]'));
+    expect(document.title).toBe('Data team');
+    expect(Reflect.get(inside(host, 'bx-breadcrumb'), 'trail')).toEqual([{ text: 'Spend', href: '#level-0' }, { text: 'Data team' }]);
+  });
+
+  it('leaves links that are not a level, and other clicks, alone', async () => {
+    const { host, link } = await drill();
+    const opens = heard(host, 'bx-drill-open');
+    for (const id of ['plain', 'bare', 'b']) await click(link(id));
+    expect([opens.length, host.level, host.trail]).toEqual([0, 'teams', []]);
+    expect(inside(host, '[part="title"]').tagName).toBe('H1');
+  });
+
+  it('returns to a level from the breadcrumb, with its filter, and tells the page', async () => {
+    const trail = [{ id: 'teams', title: 'Spend', filter: 'all' }, { id: 'data', title: 'Data team', filter: 'data' }];
+    const { host } = await drill({ heading: 'Compute', level: 'compute', filter: 'data', trail });
+    const backs = heard(host, 'bx-drill-back');
+    const crumb = inside(inside(host, 'bx-breadcrumb'), 'a[href="#level-0"]');
+    const event = await click(crumb);
+    expect(event.defaultPrevented).toBe(true);
+    expect([host.level, host.heading, host.filter, host.trail]).toEqual(['teams', 'Spend', 'all', []]);
+    expect(backs).toEqual([{ level: 'teams', title: 'Spend', trail: [], filter: 'all' }]);
+    expect(host.shadowRoot?.querySelector('bx-breadcrumb')).toBeNull();
+  });
+
+  it('returns one level with the browser Back button, and does nothing at the top', async () => {
+    const { host, link } = await drill();
+    const backs = heard(host, 'bx-drill-back');
+    await send(window, new PopStateEvent('popstate'));
+    expect(backs).toHaveLength(0);
+    await click(link('open-data'));
+    await send(window, new PopStateEvent('popstate'));
+    expect([host.level, host.heading, host.trail, backs.length]).toEqual(['teams', 'Spend', [], 1]);
+    host.trail = [{ id: 'a', title: 'A' }, { id: 'b', title: 'B' }];
+    await send(window, new PopStateEvent('popstate'));
+    expect([host.level, host.trail.map((one) => one.id)]).toEqual(['b', ['a']]);
+  });
+
+  it('puts the page back at the scroll position of the level it returns to', async () => {
+    let scrolled: (top: number) => void = () => undefined;
+    const done = new Promise<number>((resolve) => { scrolled = resolve; });
+    vi.spyOn(window, 'scrollTo').mockImplementation(((_x: number, y: number) => { if (y !== 0) scrolled(y); }) as typeof window.scrollTo);
+    const { host } = await drill({ trail: [{ id: 'top', title: 'Top', filter: 'all', scroll: 340 }] });
+    await click(inside(inside(host, 'bx-breadcrumb'), 'a[href="#level-0"]'));
+    expect(await done).toBe(340);
+  });
+
+  it('says the period and the filter in the context line, with the label when a choice has no text', async () => {
+    const { host } = await drill();
+    expect(textsOf(host, '.bx-drill-down__context-text')).toEqual(['November 2026, all teams']);
+    host.filter = 'data';
+    await send(host, new Event('x'));
+    expect(textsOf(host, '.bx-drill-down__context-text')).toEqual(['November 2026, Data team']);
+  });
+
+  it('tells the page the new filter, and shows no field for it when it is fixed or has no choices', async () => {
+    const { host } = await drill();
+    const changes = heard(host, 'bx-filter-change');
+    const select = inside(host, 'bx-select');
+    Reflect.set(select, 'value', 'data');
+    await send(select, new Event('change', { bubbles: true }));
+    expect([host.filter, changes]).toEqual(['data', [{ filter: 'data' }]]);
+    const fixed = await drill({ fixedFilter: true });
+    expect(fixed.host.shadowRoot?.querySelector('bx-select')).toBeNull();
+    const none = await drill({ filters: [], filter: '', period: '' });
+    expect(none.host.shadowRoot?.querySelector('[part="context"]')).toBeNull();
+  });
+
+  it('draws the heading at the level that is set', async () => {
+    const { host } = await drill({ headingLevel: 3 });
+    expect(inside(host, '[part="title"]').tagName).toBe('H3');
+  });
+});
+
+checkContract(import.meta.dirname, samples, {
+  settings: ['filterLabel', 'level'],
+  classes: ['bx-drill-down__item', 'bx-drill-down__link'],
+});

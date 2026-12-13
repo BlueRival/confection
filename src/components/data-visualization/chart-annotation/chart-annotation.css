@@ -1,0 +1,40 @@
+/* Implements components/chart-annotation/spec.md, spec version 0.1.0. */
+/** A chart annotation attaches a short sentence to one point in a chart, so the reader sees what is unusual about that point without searching for it. */
+@layer bx.elements {
+  .bx-chart-annotation__ring {
+    fill: none;
+    stroke: var(--bx-color-text-primary);
+    stroke-width: var(--bx-border-width-thin);
+  }
+
+  .bx-chart-annotation__leader {
+    stroke: var(--bx-color-text-primary);
+    stroke-width: var(--bx-border-width-thin);
+    shape-rendering: geometricPrecision;
+  }
+
+  .bx-chart-annotation__box {
+    fill: var(--bx-color-background-surface);
+    stroke: var(--bx-color-border-strong);
+    stroke-width: var(--bx-border-width-thin);
+  }
+
+  .bx-chart-annotation__text {
+    fill: var(--bx-color-text-primary);
+    font-family: var(--bx-type-caption-font-family);
+    font-weight: var(--bx-type-caption-font-weight);
+    font-size: var(--bx-type-caption-font-size);
+  }
+
+  @media (forced-colors: active) {
+    .bx-chart-annotation__ring,
+    .bx-chart-annotation__leader,
+    .bx-chart-annotation__box {
+      stroke: CanvasText;
+    }
+
+    .bx-chart-annotation__text {
+      fill: CanvasText;
+    }
+  }
+}

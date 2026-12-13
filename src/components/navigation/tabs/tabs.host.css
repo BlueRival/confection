@@ -1,0 +1,8 @@
+:host {
+  display: block;
+}
+
+/* The column of tabs moves above the panel when the tabs themselves have little room. */
+:host([orientation="vertical"]) {
+  container-type: inline-size;
+}

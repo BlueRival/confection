@@ -1,0 +1,33 @@
+/* Implements components/diverging-bar-chart/spec.md, spec version 0.1.0. */
+@layer bx.elements {
+  .bx-diverging-bar-chart__bar {
+    transition: opacity var(--bx-motion-duration-fast) var(--bx-motion-easing-standard);
+  }
+
+  /* The two ends of the diverging palette. They show direction around zero, not good or bad. */
+  .bx-diverging-bar-chart__bar--positive { fill: var(--bx-color-dataviz-diverging-red-blue-8); }
+  .bx-diverging-bar-chart__bar--negative { fill: var(--bx-color-dataviz-diverging-red-blue-2); }
+
+  .bx-diverging-bar-chart__bar--active {
+    opacity: 0.8;
+  }
+
+  .bx-diverging-bar-chart__key--positive { color: var(--bx-color-dataviz-diverging-red-blue-8); }
+  .bx-diverging-bar-chart__key--negative { color: var(--bx-color-dataviz-diverging-red-blue-2); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bx-diverging-bar-chart__bar {
+      transition: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .bx-diverging-bar-chart__bar {
+      fill: CanvasText;
+    }
+
+    .bx-diverging-bar-chart__bar--positive {
+      fill: Highlight;
+    }
+  }
+}

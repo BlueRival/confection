@@ -1,0 +1,40 @@
+/* Implements components/chart-empty-state/spec.md, spec version 0.1.0. The look is the empty-state component in
+   css-elements/src/states/empty-state/empty-state.css. This file holds the chart-size adjustments only. */
+@layer bx.elements {
+  .bx-chart-empty-state {
+    justify-content: center;
+    gap: var(--bx-space-100);
+    min-block-size: calc(var(--bx-space-1200) * 3);
+    padding: var(--bx-space-400) var(--bx-space-300);
+  }
+
+  .bx-chart-empty-state--sm {
+    min-block-size: calc(var(--bx-space-1200) * 2);
+  }
+
+  .bx-chart-empty-state--lg {
+    min-block-size: calc(var(--bx-space-1200) * 4);
+  }
+
+  .bx-chart-empty-state__art {
+    inline-size: var(--bx-space-500);
+    block-size: var(--bx-space-500);
+    margin-block-end: var(--bx-space-050);
+  }
+
+  .bx-chart-empty-state__icon {
+    inline-size: var(--bx-space-250);
+    block-size: var(--bx-space-250);
+  }
+
+  .bx-chart-empty-state__title {
+    font-family: var(--bx-type-title-sm-font-family);
+    font-weight: var(--bx-type-title-sm-font-weight);
+    font-size: var(--bx-type-title-sm-font-size);
+    line-height: var(--bx-type-title-sm-line-height);
+  }
+
+  .bx-chart-empty-state__actions {
+    margin-block-start: var(--bx-space-100);
+  }
+}

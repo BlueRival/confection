@@ -1,0 +1,40 @@
+/* Implements components/nested-container/spec.md, spec version 0.1.0. */
+/** A nested container is a filled container inside a boundary that groups related nodes, such as the nodes of one project. */
+@layer bx.elements {
+  .bx-nested-container {
+    color: var(--bx-color-text-secondary);
+  }
+
+  .bx-nested-container__frame {
+    fill: var(--bx-color-background-surface-subtle);
+    stroke: var(--bx-color-border-strong);
+    stroke-width: var(--bx-border-width-thin);
+    rx: min(var(--bx-radius-container), var(--bx-radius-lg));
+    ry: min(var(--bx-radius-container), var(--bx-radius-lg));
+  }
+
+  .bx-nested-container--inset .bx-nested-container__frame {
+    fill: var(--bx-color-background-surface-sunken);
+  }
+
+  .bx-nested-container__label {
+    font-family: var(--bx-type-label-sm-font-family);
+    font-weight: var(--bx-type-label-sm-font-weight);
+    font-size: var(--bx-type-label-sm-font-size);
+    line-height: var(--bx-type-label-sm-line-height);
+    letter-spacing: var(--bx-type-label-sm-letter-spacing);
+    fill: var(--bx-color-text-secondary);
+    text-anchor: start;
+    dominant-baseline: central;
+  }
+
+  /* A drawing keeps a readable size. A narrow figure scrolls it sideways, and a wide figure stops it from growing. */
+  .bx-nested-container__canvas {
+    display: block;
+    inline-size: 100%;
+    min-inline-size: 40em;
+    max-inline-size: 64em;
+    margin-inline: auto;
+    block-size: auto;
+  }
+}

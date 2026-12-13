@@ -1,0 +1,81 @@
+/* The links look like the links of the primary navigation, turned to a row of columns. */
+@layer bx.elements {
+  .bx-bottom-navigation {
+    /* The strip at the bottom edge of some phones belongs to the system. */
+    padding-block-end: env(safe-area-inset-bottom);
+    border-block-start: var(--bx-border-width-thin) solid var(--bx-color-border-default);
+    background: var(--bx-color-background-surface);
+  }
+
+  .bx-bottom-navigation__list {
+    display: flex;
+    justify-content: center;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .bx-bottom-navigation__item {
+    flex: 1 1 0;
+    min-inline-size: 0;
+    max-inline-size: 10rem;
+  }
+
+  .bx-bottom-navigation__link {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--bx-space-050);
+    box-sizing: border-box;
+    block-size: 100%;
+    min-block-size: var(--bx-size-target-comfortable);
+    padding: var(--bx-space-100) var(--bx-space-050);
+    border-block-start: var(--bx-border-width-heavy) solid transparent;
+    color: var(--bx-color-text-secondary);
+    font-family: var(--bx-type-label-sm-font-family);
+    font-weight: var(--bx-font-weight-medium);
+    font-size: var(--bx-type-label-sm-font-size);
+    line-height: var(--bx-type-label-sm-line-height);
+    text-align: center;
+    text-decoration-line: none;
+    overflow-wrap: anywhere;
+    hyphens: auto;
+    transition: background-color var(--bx-motion-duration-fast) var(--bx-motion-easing-standard);
+  }
+
+  .bx-bottom-navigation__link:hover {
+    background: color-mix(in srgb, currentColor calc(var(--bx-opacity-state-hover) * 100%), transparent);
+  }
+
+  .bx-bottom-navigation__link:active {
+    background: color-mix(in srgb, currentColor calc(var(--bx-opacity-state-pressed) * 100%), transparent);
+  }
+
+  .bx-bottom-navigation__link:focus-visible {
+    outline: var(--bx-focus-ring-width) solid var(--bx-focus-ring-color);
+    outline-offset: calc(-1 * var(--bx-focus-ring-width));
+  }
+
+  .bx-bottom-navigation__link[aria-current="page"] {
+    border-block-start-color: var(--bx-color-state-selected-border);
+    background: var(--bx-color-state-selected);
+    color: var(--bx-color-text-primary);
+    font-weight: var(--bx-font-weight-bold);
+  }
+
+  .bx-bottom-navigation__icon {
+    flex: none;
+    inline-size: 1.5rem;
+    block-size: 1.5rem;
+  }
+
+  @media (forced-colors: active) {
+    .bx-bottom-navigation__link {
+      border-block-start-color: Canvas;
+    }
+
+    .bx-bottom-navigation__link[aria-current="page"] {
+      border-block-start-color: Highlight;
+    }
+  }
+}

@@ -1,0 +1,177 @@
+{
+ "schema": 1,
+ "prefix": "ec",
+ "name": "Example County",
+ "theme": {
+  "default": "light"
+ },
+ "color": {
+  "brand": [
+   {
+    "name": "red",
+    "hex": "#AD2F22",
+    "description": "Tuned example red, used for brand accents and the red ramp.",
+    "role": "Brand accents.",
+    "summary": "The color of alerts and highlights."
+   },
+   {
+    "name": "blue",
+    "hex": "#424C7C",
+    "description": "Tuned example navy, used for brand chrome and the blue and slate ramps.",
+    "role": "Brand chrome.",
+    "summary": "The color of headers and footers."
+   },
+   {
+    "name": "purple",
+    "hex": "#65446C",
+    "description": "Tuned example purple, used for accents and the purple ramp.",
+    "role": "Accents."
+   },
+   {
+    "name": "green",
+    "hex": "#39603B",
+    "description": "Tuned example green, used for the green ramp.",
+    "role": "Accents."
+   },
+   {
+    "name": "yellow",
+    "hex": "#E9C944",
+    "description": "Tuned example yellow, used for brand accents and the yellow ramp.",
+    "role": "Brand accents."
+   },
+   {
+    "name": "olive",
+    "hex": "#A8B070",
+    "description": "Tuned example olive, used for the olive ramp.",
+    "role": "Accents."
+   },
+   {
+    "name": "teal",
+    "hex": "#1D6971",
+    "description": "Tuned example teal, used for the teal ramp.",
+    "role": "Accents."
+   }
+  ],
+  "official": [
+   {
+    "name": "red",
+    "hex": "#B91508",
+    "description": "Source value of the example red, used only to reproduce supplied artwork."
+   },
+   {
+    "name": "blue",
+    "hex": "#003265",
+    "description": "Source value of the example navy, used only to reproduce supplied artwork."
+   },
+   {
+    "name": "purple",
+    "hex": "#6C3D76",
+    "description": "Source value of the example purple, used only to reproduce supplied artwork."
+   },
+   {
+    "name": "green",
+    "hex": "#29642E",
+    "description": "Source value of the example green, used only to reproduce supplied artwork."
+   },
+   {
+    "name": "yellow",
+    "hex": "#EFC700",
+    "description": "Source value of the example yellow, used only to reproduce supplied artwork."
+   },
+   {
+    "name": "olive",
+    "hex": "#B3BD59",
+    "description": "Source value of the example olive, used only to reproduce supplied artwork."
+   },
+   {
+    "name": "teal",
+    "hex": "#006D79",
+    "description": "Source value of the example teal, used only to reproduce supplied artwork."
+   }
+  ],
+  "families": [
+   {
+    "name": "blue",
+    "anchor": "#4A63B8"
+   },
+   {
+    "name": "red"
+   },
+   {
+    "name": "purple"
+   },
+   {
+    "name": "green"
+   },
+   {
+    "name": "yellow"
+   },
+   {
+    "name": "olive"
+   },
+   {
+    "name": "teal"
+   },
+   {
+    "name": "slate"
+   }
+  ],
+  "neutral": {
+   "name": "slate",
+   "hueFrom": "blue",
+   "tint": "medium"
+  },
+  "roles": {
+   "brandSurface": "primary",
+   "darkCanvas": "neutral",
+   "primaryAction": "solid"
+  },
+  "officialCell": "hex"
+ },
+ "signature": {
+  "band": {
+   "name": "county rule",
+   "style": "gradient",
+   "stops": [
+    "brand:red"
+   ]
+  }
+ },
+ "type": {
+  "display": {
+   "category": "serif-slab",
+   "family": "Aleo"
+  },
+  "text": {
+   "category": "sans-humanist",
+   "family": "Atkinson Hyperlegible Next"
+  },
+  "mono": {
+   "category": "mono",
+   "family": "Atkinson Hyperlegible Mono"
+  }
+ },
+ "shape": {
+  "corners": 4,
+  "containers": "rounder",
+  "badges": "pill",
+  "elevation": "soft",
+  "shadowColor": "neutral"
+ },
+ "brand": {
+  "formalName": "County of Example",
+  "reference": "the County",
+  "adjective": "County",
+  "site": "county.example.org",
+  "officialSite": true,
+  "footerLink": "Open records"
+ },
+ "fiscal": {
+  "startMonth": "October"
+ },
+ "terms": {
+  "tenant": "department",
+  "identifier": "county",
+  "serviceName": "Services"
+ }
+}

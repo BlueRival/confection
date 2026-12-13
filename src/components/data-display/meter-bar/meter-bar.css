@@ -1,0 +1,112 @@
+/* Implements components/meter-bar/spec.md, spec version 0.1.0. */
+@layer bx.elements {
+  /* The fill width comes from --meter-bar-value, a number from 0 to 100 set on the fill. */
+  .bx-meter-bar {
+    --_fill: var(--bx-color-control-selected);
+    --_status-text: var(--bx-color-text-secondary);
+    --_size: var(--bx-space-100);
+    display: flex;
+    flex-direction: column;
+    gap: var(--bx-space-100);
+    inline-size: 100%;
+    min-inline-size: 0;
+  }
+
+  .bx-meter-bar--sm {
+    --_size: var(--bx-space-050);
+  }
+
+  .bx-meter-bar--warning {
+    --_fill: var(--bx-color-status-warning-icon);
+    --_status-text: var(--bx-color-text-warning);
+  }
+
+  .bx-meter-bar--error {
+    --_fill: var(--bx-color-status-error-solid);
+    --_status-text: var(--bx-color-text-error);
+  }
+
+  .bx-meter-bar__header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--bx-space-050) var(--bx-space-200);
+  }
+
+  .bx-meter-bar__label {
+    color: var(--bx-color-text-primary);
+    font-family: var(--bx-type-label-md-font-family);
+    font-weight: var(--bx-type-label-md-font-weight);
+    font-size: var(--bx-type-label-md-font-size);
+    line-height: var(--bx-type-label-md-line-height);
+    letter-spacing: var(--bx-type-label-md-letter-spacing);
+  }
+
+  .bx-meter-bar__value {
+    color: var(--bx-color-text-secondary);
+    font-family: var(--bx-type-body-sm-font-family);
+    font-weight: var(--bx-type-body-sm-font-weight);
+    font-size: var(--bx-type-body-sm-font-size);
+    line-height: var(--bx-type-body-sm-line-height);
+    letter-spacing: var(--bx-type-body-sm-letter-spacing);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .bx-meter-bar__track {
+    block-size: var(--_size);
+    overflow: hidden;
+    border-radius: var(--bx-radius-pill);
+    background: var(--bx-color-border-subtle);
+  }
+
+  .bx-meter-bar__fill {
+    block-size: 100%;
+    inline-size: min(100%, calc(var(--meter-bar-value, 0) * 1%));
+    border-radius: var(--bx-radius-pill);
+    background: var(--_fill);
+  }
+
+  /* The state line names the state in words. The warning and error variants add a shape. */
+  .bx-meter-bar__status {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--bx-space-100);
+    color: var(--_status-text);
+    font-family: var(--bx-type-label-sm-font-family);
+    font-weight: var(--bx-type-label-sm-font-weight);
+    font-size: var(--bx-type-label-sm-font-size);
+    line-height: var(--bx-type-label-sm-line-height);
+    letter-spacing: var(--bx-type-label-sm-letter-spacing);
+  }
+
+  .bx-meter-bar--warning .bx-meter-bar__status::before,
+  .bx-meter-bar--error .bx-meter-bar__status::before {
+    content: "";
+    flex: none;
+    inline-size: 0.875em;
+    block-size: 0.875em;
+    background: var(--_fill);
+    forced-color-adjust: none;
+  }
+
+  .bx-meter-bar--warning .bx-meter-bar__status::before {
+    clip-path: polygon(50% 4%, 100% 94%, 0 94%);
+  }
+
+  .bx-meter-bar--error .bx-meter-bar__status::before {
+    clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+  }
+
+  @media (forced-colors: active) {
+    .bx-meter-bar__track {
+      border: 1px solid CanvasText;
+      background: Canvas;
+    }
+
+    .bx-meter-bar__fill {
+      background: Highlight;
+      forced-color-adjust: none;
+    }
+  }
+}

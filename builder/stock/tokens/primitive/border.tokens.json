@@ -1,0 +1,30 @@
+{
+  "border": {
+    "width": {
+      "thin": {
+        "$type": "dimension",
+        "$value": {
+          "value": 1,
+          "unit": "px"
+        },
+        "$description": "Dividers, card outlines, and input borders."
+      },
+      "thick": {
+        "$type": "dimension",
+        "$value": {
+          "value": 2,
+          "unit": "px"
+        },
+        "$description": "Focus rings and the outlines of selected items."
+      },
+      "heavy": {
+        "$type": "dimension",
+        "$value": {
+          "value": 4,
+          "unit": "px"
+        },
+        "$description": "The brand band, and accent edges on one side of a container."
+      }
+    }
+  }
+}

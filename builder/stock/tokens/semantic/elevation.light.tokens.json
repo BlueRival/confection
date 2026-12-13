@@ -1,0 +1,29 @@
+{
+  "elevation": {
+    "0": {
+      "$type": "shadow",
+      "$value": "{shadow.0}",
+      "$description": "Shadow at elevation level 0 in light mode, used for flat elements with no shadow."
+    },
+    "1": {
+      "$type": "shadow",
+      "$value": "{shadow.1}",
+      "$description": "Shadow at elevation level 1 in light mode, used for cards resting on a surface."
+    },
+    "2": {
+      "$type": "shadow",
+      "$value": "{shadow.2}",
+      "$description": "Shadow at elevation level 2 in light mode, used for raised controls and hovered cards."
+    },
+    "3": {
+      "$type": "shadow",
+      "$value": "{shadow.3}",
+      "$description": "Shadow at elevation level 3 in light mode, used for menus and popovers."
+    },
+    "4": {
+      "$type": "shadow",
+      "$value": "{shadow.4}",
+      "$description": "Shadow at elevation level 4 in light mode, used for dialogs."
+    }
+  }
+}

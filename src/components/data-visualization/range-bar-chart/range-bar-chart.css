@@ -1,0 +1,38 @@
+@layer bx.elements {
+  .bx-range-bar-chart__bar {
+    fill: var(--bx-color-dataviz-categorical-1);
+    transition: opacity var(--bx-motion-duration-fast) var(--bx-motion-easing-standard);
+  }
+
+  .bx-range-bar-chart__bar--s2 { fill: var(--bx-color-dataviz-categorical-2); }
+  .bx-range-bar-chart__bar--s3 { fill: var(--bx-color-dataviz-categorical-3); }
+  .bx-range-bar-chart__bar--s4 { fill: var(--bx-color-dataviz-categorical-4); }
+  .bx-range-bar-chart__bar--s5 { fill: var(--bx-color-dataviz-categorical-5); }
+  .bx-range-bar-chart__bar--s6 { fill: var(--bx-color-dataviz-categorical-6); }
+  .bx-range-bar-chart__bar--s7 { fill: var(--bx-color-dataviz-categorical-7); }
+  .bx-range-bar-chart__bar--s8 { fill: var(--bx-color-dataviz-categorical-8); }
+
+  .bx-range-bar-chart__bar--active {
+    opacity: 0.8;
+  }
+
+  /* An edge in the color of the surface keeps a value readable where a line of the axis runs behind it. */
+  .bx-range-bar-chart__value {
+    stroke: var(--bx-color-background-surface);
+    stroke-width: var(--bx-border-width-heavy);
+    stroke-linejoin: round;
+    paint-order: stroke;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bx-range-bar-chart__bar {
+      transition: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .bx-range-bar-chart__bar {
+      fill: CanvasText;
+    }
+  }
+}

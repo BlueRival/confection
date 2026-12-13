@@ -1,0 +1,90 @@
+// Implements components/alert-banner/spec.md, spec version 0.1.0. Renders the css-elements alert banner inside its
+// shadow root.
+import { Component, Element, Event, Prop, State, h } from '@stencil/core';
+import type { EventEmitter } from '@stencil/core';
+import { Icon } from '../../../shared/icon/icon';
+import type { IconName } from '../../../shared/icon/icon-paths';
+import { marked } from '../../../shared/text-kinds';
+
+type Variant = 'info' | 'success' | 'warning' | 'error' | 'emergency';
+
+const ICONS: Record<Variant, IconName> = { info: 'info', success: 'success', warning: 'warning', error: 'error', emergency: 'emergency' };
+const LABELS: Record<Variant, string> = { info: 'Information', success: 'Success', warning: 'Warning', error: 'Error', emergency: 'Emergency' };
+
+const isVariant = (value: string): value is Variant => Object.hasOwn(ICONS, value);
+
+/**
+ * A message for a whole page or service, full width at the top of the content.
+ *
+ * @slot - The message body.
+ * @slot actions - Links or buttons for the next step.
+ * @fires bx-close - When the user dismisses the banner. Cancelable. `detail.reason` is `close-button`.
+ * @part container - The banner surface.
+ * @part icon - The variant icon.
+ * @part heading - The title text.
+ * @part body - The message body.
+ * @part actions - The actions row.
+ * @part dismiss - The dismiss button.
+ */
+@Component({
+  tag: 'bx-alert-banner',
+  styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'alert-banner.css', 'alert-banner.host.css'],
+  shadow: true,
+})
+export class BxAlertBanner {
+  @Element() host!: HTMLElement;
+
+  /** The kind of message: info, success, warning, error, or emergency. */
+  @Prop({ reflect: true }) variant: Variant = 'info';
+  /** The title of the message. */
+  @Prop() heading = '';
+  /** Shows a button that dismisses the banner. */
+  @Prop({ reflect: true }) dismissible = false;
+  /** Announces the banner to assistive technology as an alert, in place of a status. */
+  @Prop({ reflect: true }) live = false;
+
+  @State() hasActions = false;
+
+  private readonly handleActionsChange = (event: Event): void => {
+    const slot = event.target as HTMLSlotElement;
+    this.hasActions = slot.assignedNodes({ flatten: true }).length > 0;
+  };
+
+  /** When the user dismisses the banner. Cancelable. */
+  @Event({ eventName: 'bx-close', bubbles: true, composed: true, cancelable: true }) bxClose!: EventEmitter<{ reason: 'close-button' }>;
+
+  private readonly dismiss = (): void => {
+    if (!this.bxClose.emit({ reason: 'close-button' }).defaultPrevented) this.host.hidden = true;
+  };
+
+  private message(variant: Variant) {
+    const label = <span class="bx-visually-hidden-text">{LABELS[variant]}: </span>;
+    return (
+      <div class="bx-alert-banner__message">
+        {this.heading ? <p part="heading" class="bx-alert-banner__title">{label}{marked(this.heading)}</p> : label}
+        <div part="body" class="bx-alert-banner__body"><slot></slot></div>
+      </div>
+    );
+  }
+
+  render() {
+    const variant = isVariant(this.variant) ? this.variant : 'info';
+    const classes = { 'bx-alert-banner': true, [`bx-alert-banner--${variant}`]: variant !== 'info' };
+    return (
+      <div part="container" class={classes} role={this.live ? 'alert' : 'status'}>
+        <Icon name={ICONS[variant]} class="bx-alert-banner__icon" />
+        <div class="bx-alert-banner__content">
+          {this.message(variant)}
+          <div part="actions" class="bx-alert-banner__actions" hidden={!this.hasActions}>
+            <slot name="actions" onSlotchange={this.handleActionsChange}></slot>
+          </div>
+        </div>
+        {this.dismissible ? (
+          <button part="dismiss" class="bx-alert-banner__dismiss" type="button" aria-label="Dismiss" onClick={this.dismiss}>
+            <Icon name="close" class="bx-alert-banner__dismiss-icon" />
+          </button>
+        ) : null}
+      </div>
+    );
+  }
+}

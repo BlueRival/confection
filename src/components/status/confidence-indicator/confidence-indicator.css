@@ -1,0 +1,49 @@
+/* Implements components/confidence-indicator/spec.md, spec version 0.1.0. */
+@layer bx.elements {
+  .bx-confidence-indicator {
+    display: inline-flex;
+    flex-wrap: wrap;
+    align-items: center;
+    column-gap: var(--bx-space-100);
+    row-gap: var(--bx-space-025);
+    color: var(--bx-color-text-primary);
+    font-family: var(--bx-type-label-md-font-family);
+    font-weight: var(--bx-type-label-md-font-weight);
+    font-size: var(--bx-type-label-md-font-size);
+    line-height: var(--bx-type-label-md-line-height);
+    letter-spacing: var(--bx-type-label-md-letter-spacing);
+  }
+
+  .bx-confidence-indicator__segments {
+    display: inline-flex;
+    flex: none;
+    gap: var(--bx-space-025);
+  }
+
+  .bx-confidence-indicator__segment {
+    inline-size: 0.75em;
+    block-size: 0.625em;
+    border: var(--bx-border-width-thin) solid var(--bx-color-border-strong);
+    border-radius: var(--bx-radius-detail);
+    background: transparent;
+    forced-color-adjust: none;
+  }
+
+  /* High fills 3 segments, medium fills 2, and low fills 1. */
+  .bx-confidence-indicator--high .bx-confidence-indicator__segment,
+  .bx-confidence-indicator--medium .bx-confidence-indicator__segment:nth-child(-n + 2),
+  .bx-confidence-indicator--low .bx-confidence-indicator__segment:first-child {
+    border-color: var(--bx-color-control-selected);
+    background: var(--bx-color-control-selected);
+  }
+
+  /* The label stays on one line. When the row is full, the whole detail moves to a second line. */
+  .bx-confidence-indicator__label {
+    white-space: nowrap;
+  }
+
+  .bx-confidence-indicator__detail {
+    color: var(--bx-color-text-secondary);
+    font-weight: var(--bx-font-weight-regular);
+  }
+}

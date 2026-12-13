@@ -1,0 +1,90 @@
+/* Implements components/skeleton-shape/spec.md, spec version 0.1.0. */
+/** A skeleton shape is a gray block that holds the place of content that is loading, in the size of that content. */
+@layer bx.elements {
+  /* A placeholder for content that is loading. The default shape is one line of body text. The shimmer is a slow
+     gradient band that moves across the shape. */
+  .bx-skeleton-shape {
+    display: block;
+    inline-size: 100%;
+    /* The height equals one line of body text, so the content replaces the shape with no shift. */
+    font-size: var(--bx-type-body-md-font-size);
+    block-size: calc(1em * var(--bx-type-body-md-line-height));
+    border-radius: var(--bx-radius-detail);
+    background-color: color-mix(in srgb, var(--bx-color-text-primary) 8%, transparent);
+    background-image: linear-gradient(
+      90deg,
+      transparent 0%,
+      color-mix(in srgb, var(--bx-color-text-primary) 10%, transparent) 50%,
+      transparent 100%
+    );
+    background-repeat: no-repeat;
+    background-size: 50% 100%;
+    background-position: -100% 0;
+    animation: bx-skeleton-shape-shimmer calc(var(--bx-motion-duration-deliberate) * 3) linear infinite;
+  }
+
+  .bx-skeleton-shape--short {
+    inline-size: 40%;
+  }
+
+  .bx-skeleton-shape--medium {
+    inline-size: 70%;
+  }
+
+  /* Shapes that stand for a heading or a large value take the height of that text style. */
+  .bx-skeleton-shape--title {
+    inline-size: 50%;
+    font-size: var(--bx-type-title-lg-font-size);
+    block-size: calc(1em * var(--bx-type-title-lg-line-height));
+  }
+
+  .bx-skeleton-shape--value {
+    inline-size: 35%;
+    font-size: var(--bx-type-kpi-md-font-size);
+    block-size: calc(1em * var(--bx-type-kpi-md-line-height));
+  }
+
+  .bx-skeleton-shape--bar {
+    block-size: var(--bx-space-100);
+    border-radius: var(--bx-radius-pill);
+  }
+
+  .bx-skeleton-shape--circle {
+    inline-size: var(--bx-size-control-md);
+    block-size: var(--bx-size-control-md);
+    border-radius: var(--bx-radius-pill);
+    flex: none;
+  }
+
+  /* A chart or a detail panel with a fixed height. */
+  .bx-skeleton-shape--panel {
+    block-size: var(--bx-space-1000);
+    border-radius: var(--bx-radius-container);
+  }
+
+  /* A picture, a chart, or a map. */
+  .bx-skeleton-shape--block {
+    block-size: auto;
+    aspect-ratio: 16 / 9;
+    border-radius: var(--bx-radius-container);
+  }
+
+  @keyframes bx-skeleton-shape-shimmer {
+    to {
+      background-position: 200% 0;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bx-skeleton-shape {
+      animation: none;
+      background-image: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .bx-skeleton-shape {
+      background-color: GrayText;
+    }
+  }
+}

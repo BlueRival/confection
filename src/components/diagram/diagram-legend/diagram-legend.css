@@ -1,0 +1,91 @@
+/* Implements components/diagram-legend/spec.md, spec version 0.1.0. */
+/** A diagram legend is a key that shows each node kind, connector kind, boundary, and marker that a diagram uses, with the same symbol as the diagram. */
+@layer bx.elements {
+  .bx-diagram-legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--bx-space-200) var(--bx-space-500);
+    min-width: 0;
+    margin: 0;
+    padding: var(--bx-space-200) var(--bx-space-300);
+    border: var(--bx-border-width-thin) solid var(--bx-color-border-default);
+    border-radius: var(--bx-radius-container);
+    background: var(--bx-color-background-surface);
+  }
+
+  .bx-diagram-legend--stacked {
+    flex-direction: column;
+    flex-wrap: nowrap;
+    gap: var(--bx-space-200);
+  }
+
+  .bx-diagram-legend__group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bx-space-100);
+    min-width: 0;
+  }
+
+  .bx-diagram-legend__title {
+    margin: 0;
+    color: var(--bx-color-text-secondary);
+    font-family: var(--bx-type-eyebrow-font-family);
+    font-weight: var(--bx-type-eyebrow-font-weight);
+    font-size: var(--bx-type-eyebrow-font-size);
+    line-height: var(--bx-type-eyebrow-line-height);
+    letter-spacing: var(--bx-type-eyebrow-letter-spacing);
+    text-transform: var(--bx-type-eyebrow-text-transform);
+  }
+
+  .bx-diagram-legend__list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bx-space-100);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .bx-diagram-legend__item {
+    display: flex;
+    align-items: center;
+    gap: var(--bx-space-150);
+    min-width: 0;
+    color: var(--bx-color-text-secondary);
+    font-family: var(--bx-type-label-sm-font-family);
+    font-weight: var(--bx-type-label-sm-font-weight);
+    font-size: var(--bx-type-label-sm-font-size);
+    line-height: var(--bx-type-label-sm-line-height);
+    letter-spacing: var(--bx-type-label-sm-letter-spacing);
+  }
+
+  .bx-diagram-legend__symbol {
+    flex: none;
+    inline-size: 4em;
+    block-size: 2em;
+    overflow: visible;
+  }
+
+  .bx-diagram-legend__label {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  /* A drawing keeps a readable size. A narrow figure scrolls it sideways, and a wide figure stops it from growing. */
+  .bx-diagram-legend__canvas {
+    display: block;
+    inline-size: 100%;
+    min-inline-size: 40em;
+    max-inline-size: 64em;
+    margin-inline: auto;
+    block-size: auto;
+  }
+
+  @container (min-width: 480px) {
+    .bx-diagram-legend__list--columns {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--bx-space-100) var(--bx-space-300);
+    }
+  }
+}

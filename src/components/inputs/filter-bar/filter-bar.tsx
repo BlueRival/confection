@@ -1,0 +1,281 @@
+// The row of filter controls above a data list. It renders the button and the filter bar inside its shadow root, and the drawer on narrow containers.
+import { Component, Element, State, Prop, forceUpdate, Event, h } from '@stencil/core';
+import type { EventEmitter } from '@stencil/core';
+import { Icon } from '../../../shared/icon/icon';
+import type { ActiveFilter, FilterDetail } from './filter-bar.types';
+import { FIELD_DRAWN } from '../../../shared/drawn';
+import { resizeObserver } from '../../../shared/observers';
+
+// The container width, in pixels, from which the filters sit in the bar. This is the `container.wide` token value.
+const WIDE = 800;
+
+// The typing of a slot element in JSX allows no `part` or `class`, so these are given as a spread.
+const SEARCH_SLOT = { part: 'search', class: 'bx-filter-bar__search' };
+const FILTERS_SLOT = { part: 'filters', class: 'bx-filter-bar__filters' };
+const STACKED_SLOT = { class: 'bx-filter-bar__filters bx-filter-bar__filters--stacked' };
+
+interface OptionEntry { value?: unknown; label?: unknown; options?: unknown }
+
+const entries = (list: unknown): OptionEntry[] => {
+  if (!Array.isArray(list)) return [];
+  const items: unknown[] = list;
+  return items.filter((item): item is OptionEntry => typeof item === 'object' && item !== null);
+};
+
+const flatOptions = (options: unknown): OptionEntry[] => entries(options).flatMap((entry) => (entry.options ? entries(entry.options) : [entry]));
+
+// The text of the option of a native select that has this value. Its options are a collection of elements, not a list of entries.
+const nativeWords = (select: HTMLSelectElement, value: unknown): string | undefined =>
+  Array.from(select.options).find((option) => option.value === value)?.textContent?.trim();
+
+// The text a control's own method gives for a value, such as `labelFor`, or undefined when it has no such method.
+const asked = (control: Element, method: string, value: unknown): string | undefined => {
+  const fn: unknown = Reflect.get(control, method);
+  const text: unknown = typeof fn === 'function' ? fn.call(control, value) : undefined;
+  return typeof text === 'string' && text ? text : undefined;
+};
+
+// The words for a value of a control: the label of its option when it has options, else the value.
+const wordsFor = (control: Element, value: unknown): string => {
+  if (control instanceof HTMLSelectElement) return nativeWords(control, value) ?? String(value);
+  const named = asked(control, 'labelFor', value);
+  if (named) return named;
+  const option = flatOptions(Reflect.get(control, 'options')).find((o) => o.value === value);
+  if (option) return String(option.label);
+  return asked(control, 'labelOf', value) ?? String(value);
+};
+
+// The text of a setting of a control, or an empty string when it has none.
+const textOf = (control: Element, name: string): string => {
+  const value: unknown = Reflect.get(control, name);
+  return typeof value === 'string' ? value : '';
+};
+
+/**
+ * The row of filter controls above a data list. The controls go in the default slot and the search field in the
+ * `search` slot. The bar shows each active filter as a removable tag, a "Clear all" button, and the result count. In a
+ * narrow container the filters move into a drawer behind a "Filters" button.
+ *
+ * The controls are `bx-select`, `bx-combobox`, `bx-multiselect`, `bx-text-input`, or a native control. A filter is
+ * active when its value is not empty. A `bx-multiselect` makes one tag for each chosen value. The bar listens to the
+ * `input` and `change` events of the controls. It never decides which records match: the page does, and sets `count`
+ * and `total`.
+ *
+ * @slot search - The search field.
+ * @slot - The filter controls.
+ * @fires bx-filters-change - When a control changes, or the user removes a tag or chooses Clear all. `detail.filters`
+ *   lists the active filters as `{ name, label, value, text, search }`.
+ * @part bar - The block around the bar and what is under it.
+ * @part search - The search slot.
+ * @part filters - The filters slot, in the bar.
+ * @part filters-button - The button that opens the filters on a narrow container.
+ * @part applied - The list of applied filter tags.
+ * @part tag - One applied filter tag, a button that removes the filter.
+ * @part icon - Each icon it shows.
+ * @part clear-all - The Clear all button.
+ * @part count - The result count.
+ * @part drawer - The drawer that holds the filters on a narrow container.
+ */
+@Component({
+  tag: 'bx-filter-bar',
+  styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../../actions/button/button.css', 'filter-bar.css', 'filter-bar.host.css'],
+  shadow: true,
+})
+export class BxFilterBar {
+  @Element() host!: HTMLElement;
+
+  /** The number of results the page shows now. */
+  @Prop() count?: number;
+  /** The number of results there are without a filter. */
+  @Prop() total?: number;
+  /** What the results are, in the plural, such as projects. */
+  @Prop() noun = 'results';
+  /** How long to wait after typing before searching, in milliseconds. */
+  @Prop() debounce = 0;
+
+  @State() _wide = true;
+  @State() _open = false;
+  @State() _filters: ActiveFilter[] = [];
+  /** When a control changes, or the user removes a tag or chooses Clear all. `detail.filters` lists the active filters as `{ name, label, value, text, search }`. */
+  @Event({ eventName: 'bx-filters-change', bubbles: true, composed: true, cancelable: false }) bxFiltersChange!: EventEmitter<{ filters: FilterDetail[] }>;
+
+  private timer = 0;
+  private resizeObserver?: ResizeObserver;
+  // Where focus goes after the next render: the index of a removed tag, or the search field.
+  private focusAfter: number | 'search' | null = null;
+
+  private readonly handleControl = (): void => {
+    this.refresh();
+    clearTimeout(this.timer);
+    this.timer = window.setTimeout(() => this.fire(), this.debounce);
+  };
+
+  connectedCallback(): void {
+    this.host.addEventListener('input', this.handleControl);
+    this.host.addEventListener('change', this.handleControl);
+    this.host.addEventListener(FIELD_DRAWN, this.refresh);
+    this.resizeObserver = resizeObserver(([entry]) => { if (entry) this._wide = entry.contentRect.width >= WIDE; });
+    this.resizeObserver.observe(this.host);
+  }
+
+  disconnectedCallback(): void {
+    this.host.removeEventListener('input', this.handleControl);
+    this.host.removeEventListener('change', this.handleControl);
+    this.host.removeEventListener(FIELD_DRAWN, this.refresh);
+    this.resizeObserver?.disconnect();
+    clearTimeout(this.timer);
+  }
+
+  // The controls in the search slot, then the filter slot, in the order they show on screen.
+  get controls(): Array<{ control: Element; search: boolean }> {
+    const slotted = (selector: string): Element[] => this.host.shadowRoot?.querySelector<HTMLSlotElement>(selector)?.assignedElements({ flatten: true }) ?? [];
+    const named = (el: Element): Element[] => (el.matches('[name]') ? [el] : Array.from(el.querySelectorAll('[name]')));
+    return [
+      ...slotted('slot[name="search"]').flatMap(named).map((control) => ({ control, search: true })),
+      ...slotted('slot:not([name])').flatMap(named).map((control) => ({ control, search: false })),
+    ];
+  }
+
+  private entryFor(control: Element, search: boolean, value: unknown, text: string, key: string): ActiveFilter {
+    const name = textOf(control, 'name') || (control.getAttribute('name') ?? '');
+    const label = search ? 'Search' : textOf(control, 'label') || control.getAttribute('aria-label') || name;
+    return { name, label, value, text: `${label}: ${text}`, search, control, key };
+  }
+
+  // Reads every control and rebuilds the list of active filters: after a person changes a control, and after the page sets one by code.
+  private readonly refresh = (): void => {
+    const filters: ActiveFilter[] = [];
+    for (const { control, search } of this.controls) {
+      const values: unknown = Reflect.get(control, 'values');
+      const value: unknown = Reflect.get(control, 'value');
+      const name = textOf(control, 'name') || (control.getAttribute('name') ?? '');
+      if (Array.isArray(values)) {
+        const list: unknown[] = values;
+        for (const v of list) filters.push(this.entryFor(control, search, v, wordsFor(control, v), `${name}:${String(v)}`));
+      } else if (value !== undefined && value !== '' && value !== null) {
+        filters.push(this.entryFor(control, search, value, search ? String(value) : wordsFor(control, value), name));
+      }
+    }
+    this._filters = filters;
+  };
+
+  private fire(): void {
+    const filters: FilterDetail[] = this._filters.map(({ name, label, value, text, search }) => ({ name, label, value, text, search }));
+    this.bxFiltersChange.emit({ filters });
+  }
+
+  // Sets a control back to no filter and tells the page through the control's own events.
+  private reset(filter: ActiveFilter): void {
+    const { control, value } = filter;
+    const values: unknown = Reflect.get(control, 'values');
+    if (Array.isArray(values)) Reflect.set(control, 'values', values.filter((v) => v !== value));
+    else Reflect.set(control, 'value', '');
+    control.dispatchEvent(new globalThis.Event('input', { bubbles: true, composed: true }));
+    control.dispatchEvent(new globalThis.Event('change', { bubbles: true }));
+  }
+
+  private focusSearch(): void {
+    const first = this.controls[0]?.control;
+    if (first instanceof HTMLElement) first.focus();
+  }
+
+  // Focus moves once the bar has drawn the new list of tags, which the forced render guarantees.
+  private removeFilter(index: number): void {
+    const filter = this._filters[index];
+    if (!filter) return;
+    this.reset(filter);
+    this.focusAfter = index;
+    forceUpdate(this.host);
+  }
+
+  private clearAll(): void {
+    for (const filter of [...this._filters]) this.reset(filter);
+    this.focusAfter = 'search';
+    forceUpdate(this.host);
+  }
+
+  componentDidRender(): void {
+    const target = this.focusAfter;
+    this.focusAfter = null;
+    if (target === null) return;
+    const tags = Array.from(this.host.shadowRoot?.querySelectorAll<HTMLElement>('.bx-filter-bar__tag') ?? []);
+    const tag = typeof target === 'number' ? tags[Math.min(target, tags.length - 1)] : undefined;
+    if (tag) tag.focus();
+    else this.focusSearch();
+  }
+
+  // "12 of 36 projects", "36 projects", or "No projects match".
+  get countText(): string {
+    const { count, total, noun } = this;
+    if (total === undefined && count === undefined) return '';
+    if (count === 0 && this._filters.length) return `No ${noun} match`;
+    if (count === undefined || total === undefined || count === total) return `${count ?? total} ${noun}`;
+    return `${count} of ${total} ${noun}`;
+  }
+
+  // The number on the Filters button is the number of tags the bar shows: the search counts as one.
+  get filterCount(): number {
+    return this._filters.length;
+  }
+
+  private renderTags() {
+    if (!this._filters.length) return null;
+    const showClear = this._filters.length >= 2 || this._filters.some((f) => f.search);
+    return (
+      <div class="bx-filter-bar__summary">
+        <ul part="applied" class="bx-filter-bar__applied" aria-label="Applied filters">
+          {this._filters.map((f, i) => (
+            <li>
+              <button part="tag" type="button" class="bx-filter-bar__tag" aria-label={`Remove filter: ${f.text}`}
+                onClick={() => this.removeFilter(i)}>
+                <span class="bx-filter-bar__tag-text">{f.text}</span>
+                <Icon name="close" class="bx-filter-bar__tag-icon" />
+              </button>
+            </li>
+          ))}
+        </ul>
+        {showClear ? <button part="clear-all" type="button" class="bx-button bx-button--tertiary bx-button--sm"
+          onClick={() => this.clearAll()}>Clear all</button> : null}
+      </div>
+    );
+  }
+
+  private renderFilters() {
+    const n = this.filterCount;
+    return this._wide
+      ? <slot {...FILTERS_SLOT} onSlotchange={this.refresh}></slot>
+      : (
+        <button part="filters-button" type="button" class="bx-button bx-button--secondary" aria-haspopup="dialog"
+          aria-expanded={this._open ? 'true' : 'false'} onClick={() => { this._open = true; }}>
+          <Icon name="filter" class="bx-button__icon" /><span>{n ? `Filters (${n})` : 'Filters'}</span>
+        </button>
+      );
+  }
+
+  private renderDrawer() {
+    if (this._wide) return null;
+    const count = this.count;
+    const results = count === undefined ? 'Show results' : `Show ${count} ${count === 1 ? 'result' : 'results'}`;
+    return (
+      <bx-drawer part="drawer" heading="Filters" open={this._open} onBx-close={() => { this._open = false; }}>
+        <slot {...STACKED_SLOT} onSlotchange={this.refresh}></slot>
+        <button slot="footer" type="button" class="bx-button bx-button--primary" onClick={() => { this._open = false; }}>{results}</button>
+      </bx-drawer>
+    );
+  }
+
+  render() {
+    const countText = this.countText;
+    return (
+      <div part="bar" class={{ 'bx-filter-bar': true, 'bx-filter-bar--wide': this._wide }}>
+        <div class="bx-filter-bar__row">
+          <slot name="search" {...SEARCH_SLOT} onSlotchange={this.refresh}></slot>
+          {this.renderFilters()}
+        </div>
+        {this.renderDrawer()}
+        {this.renderTags()}
+        {countText ? <p part="count" class="bx-filter-bar__count" role="status">{countText}</p> : null}
+      </div>
+    );
+  }
+}

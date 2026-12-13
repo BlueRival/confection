@@ -1,0 +1,57 @@
+/* Implements components/revision-history-table/spec.md, spec version 0.1.0. */
+/** A revision history table lists the approved versions of a document with the date, the change, and the approver of each. */
+@layer bx.elements {
+  .bx-revision-history-table {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bx-space-150);
+    min-width: 0;
+  }
+
+  .bx-revision-history-table__heading {
+    color: var(--bx-color-text-primary);
+    font-family: var(--bx-type-headline-md-font-family);
+    font-weight: var(--bx-type-headline-md-font-weight);
+    font-size: var(--bx-type-headline-md-size-fluid);
+    line-height: var(--bx-type-headline-md-line-height);
+    letter-spacing: var(--bx-type-headline-md-letter-spacing);
+    text-wrap: balance;
+    break-after: avoid;
+  }
+
+  .bx-revision-history-table__row {
+    break-inside: avoid;
+  }
+
+  .bx-revision-history-table__row--current {
+    background: var(--bx-color-background-brand-subtle);
+  }
+
+  .bx-revision-history-table__version {
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .bx-revision-history-table__date {
+    white-space: nowrap;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* The word "Current" marks the newest approved version, so the mark never depends on the row color. */
+  .bx-revision-history-table__current {
+    display: inline-block;
+    margin-inline-start: var(--bx-space-100);
+    color: var(--bx-color-text-brand);
+    font-family: var(--bx-type-label-sm-font-family);
+    font-weight: var(--bx-type-label-sm-font-weight);
+    font-size: var(--bx-type-label-sm-font-size);
+    line-height: var(--bx-type-label-sm-line-height);
+    letter-spacing: var(--bx-type-label-sm-letter-spacing);
+  }
+
+  @container (min-width: 480px) {
+    .bx-revision-history-table__heading {
+      font-size: var(--bx-type-headline-md-font-size);
+    }
+  }
+}

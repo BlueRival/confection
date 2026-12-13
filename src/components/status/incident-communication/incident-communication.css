@@ -1,0 +1,205 @@
+/* Implements components/incident-communication/spec.md, spec version 0.1.0. */
+@layer bx.elements {
+  .bx-incident-communication {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bx-space-300);
+    padding: var(--bx-space-300);
+    border: var(--bx-border-width-thin) solid var(--bx-color-border-subtle);
+    border-radius: var(--bx-radius-container);
+    background: var(--bx-color-background-surface);
+  }
+
+  .bx-incident-communication__header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: var(--bx-space-100) var(--bx-space-200);
+  }
+
+  .bx-incident-communication__heading {
+    display: flex;
+    flex: 1 1 20ch;
+    flex-direction: column;
+    gap: var(--bx-space-050);
+    min-inline-size: 0;
+  }
+
+  .bx-incident-communication__title {
+    margin: 0;
+    color: var(--bx-color-text-primary);
+    font-family: var(--bx-type-title-lg-font-family);
+    font-weight: var(--bx-type-title-lg-font-weight);
+    font-size: var(--bx-type-title-lg-font-size);
+    line-height: var(--bx-type-title-lg-line-height);
+  }
+
+  .bx-incident-communication__layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--bx-space-300) var(--bx-space-400);
+  }
+
+  .bx-incident-communication__main,
+  .bx-incident-communication__side {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bx-space-300);
+    min-inline-size: 0;
+  }
+
+  /* What users should do now. The accent matches the callout family. */
+  .bx-incident-communication__action {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bx-space-050);
+    padding: var(--bx-space-150) var(--bx-space-200);
+    border-inline-start: var(--bx-border-width-heavy) solid var(--bx-color-border-brand);
+    border-radius: var(--bx-radius-control);
+    background: var(--bx-color-background-surface-subtle);
+  }
+
+  .bx-incident-communication__action-title,
+  .bx-incident-communication__label {
+    margin: 0;
+    color: var(--bx-color-text-primary);
+    font-family: var(--bx-type-label-lg-font-family);
+    font-weight: var(--bx-type-label-lg-font-weight);
+    font-size: var(--bx-type-label-lg-font-size);
+    line-height: var(--bx-type-label-lg-line-height);
+  }
+
+  .bx-incident-communication__action-text,
+  .bx-incident-communication__text {
+    margin: 0;
+    color: var(--bx-color-text-primary);
+    font-family: var(--bx-type-body-md-font-family);
+    font-size: var(--bx-type-body-md-font-size);
+    line-height: var(--bx-type-body-md-line-height);
+  }
+
+  .bx-incident-communication__affected {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .bx-incident-communication__service {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--bx-space-050) var(--bx-space-150);
+    padding-block: var(--bx-space-100);
+    border-block-end: var(--bx-border-width-thin) solid var(--bx-color-border-subtle);
+    color: var(--bx-color-text-primary);
+    font-family: var(--bx-type-body-md-font-family);
+    font-size: var(--bx-type-body-md-font-size);
+    line-height: var(--bx-type-body-md-line-height);
+  }
+
+  .bx-incident-communication__next {
+    margin: 0;
+    padding: var(--bx-space-100) var(--bx-space-150);
+    border-radius: var(--bx-radius-control);
+    background: var(--bx-color-background-surface-subtle);
+    color: var(--bx-color-text-primary);
+    font-family: var(--bx-type-label-lg-font-family);
+    font-weight: var(--bx-type-label-lg-font-weight);
+    font-size: var(--bx-type-label-lg-font-size);
+    line-height: var(--bx-type-label-lg-line-height);
+  }
+
+  /* The timeline: newest update first, joined by a line on the inline start edge. */
+  .bx-incident-communication__updates {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .bx-incident-communication__update {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    gap: var(--bx-space-050);
+    padding-block-end: var(--bx-space-250);
+    padding-inline-start: var(--bx-space-400);
+  }
+
+  .bx-incident-communication__update::before {
+    content: "";
+    position: absolute;
+    inset-block: var(--bx-space-200) calc(-1 * var(--bx-space-050));
+    inset-inline-start: calc((var(--bx-space-150) - var(--bx-border-width-thick)) / 2);
+    inline-size: 0;
+    border-inline-start: var(--bx-border-width-thick) solid var(--bx-color-border-default);
+  }
+
+  .bx-incident-communication__update:last-child {
+    padding-block-end: 0;
+  }
+
+  .bx-incident-communication__update:last-child::before {
+    display: none;
+  }
+
+  .bx-incident-communication__update::after {
+    content: "";
+    position: absolute;
+    inset-block-start: var(--bx-space-050);
+    inset-inline-start: 0;
+    inline-size: var(--bx-space-150);
+    block-size: var(--bx-space-150);
+    border: var(--bx-border-width-thick) solid var(--bx-color-border-strong);
+    border-radius: var(--bx-radius-pill);
+    background: var(--bx-color-background-surface);
+  }
+
+  .bx-incident-communication__update--current::after {
+    border-color: var(--_update-tone, var(--bx-color-border-strong));
+    background: var(--_update-tone, var(--bx-color-border-strong));
+  }
+
+  .bx-incident-communication__update--error {
+    --_update-tone: var(--bx-color-status-error-icon);
+  }
+
+  .bx-incident-communication__update--warning {
+    --_update-tone: var(--bx-color-status-warning-icon);
+  }
+
+  .bx-incident-communication__update--success {
+    --_update-tone: var(--bx-color-status-success-icon);
+  }
+
+  .bx-incident-communication__update-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--bx-space-050) var(--bx-space-150);
+  }
+
+  .bx-incident-communication__time {
+    color: var(--bx-color-text-secondary);
+    font-family: var(--bx-type-label-md-font-family);
+    font-weight: var(--bx-type-label-md-font-weight);
+    font-size: var(--bx-type-label-md-font-size);
+    line-height: var(--bx-type-label-md-line-height);
+    font-variant-numeric: tabular-nums;
+  }
+
+  @container (min-width: 800px) {
+    .bx-incident-communication__layout {
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+    }
+
+    .bx-incident-communication {
+      padding: var(--bx-space-400);
+    }
+  }
+}

@@ -1,0 +1,68 @@
+// The tests of the built library in the look of six brands: two at the far ends of the four controls (color, font, corners, lines), and four ordinary
+// ones. A brand changes three stylesheets and no component, so one framework shows it: the plain page. Each brand is checked for what a brand can
+// break: a text its colors make hard to read, and a part that its font, its corners, or its lines push off the page.
+import path from 'node:path';
+import { chromium } from 'playwright';
+import { beforeAll, describe, expect, it } from 'vitest';
+import { removeInside } from '../builder/pipeline/remove-tree.ts';
+import { BRAND_NAMES, writeBrands } from './brands.ts';
+import type { Brand } from './brands.ts';
+import { loadBrandPage } from './load-page.ts';
+import type { BrandReport, PageFolders } from './load-page.ts';
+import { writeNarrowPage } from './pages.ts';
+import { readSamples } from './samples.ts';
+import { readSheet } from './sheet.ts';
+import { WIDTHS, loadNarrowPage, samplesWithFaults } from './widths.ts';
+import type { WidthReport } from './widths.ts';
+
+const ROOT = path.resolve(import.meta.dirname, '..');
+const DIST = path.join(ROOT, 'dist');
+// Each run has a folder of its own for its pages, so two runs at once do not write the same files. The run removes it when it is done.
+const PAGES = path.join(ROOT, '.frameworks', `brands-${process.pid}`);
+
+interface Reports {
+  readonly light: BrandReport;
+  readonly dark: BrandReport;
+  readonly widths: WidthReport;
+}
+const reports = new Map<Brand, Reports>();
+const reportOf = (brand: Brand): Reports => {
+  const report = reports.get(brand);
+  if (report === undefined) throw new Error(`The pages of the brand ${brand} were not loaded`);
+  return report;
+};
+
+beforeAll(async () => {
+  const { samples } = readSheet(DIST, await readSamples(path.join(ROOT, 'src')));
+  const roots = { root: ROOT, angularPackages: path.join(ROOT, 'wrappers', 'angular', 'node_modules') };
+  const [all, narrow, brands] = [path.join(PAGES, 'all'), path.join(PAGES, 'widths'), path.join(PAGES, 'brands')];
+  const browser = await chromium.launch();
+  const load = async (name: Brand): Promise<void> => {
+    const at = (page: string): PageFolders => ({ page, dist: DIST, brand: path.join(brands, name) });
+    const [light, dark, widths] = await Promise.all([loadBrandPage(browser, at(all), 'light'), loadBrandPage(browser, at(all), 'dark'), loadNarrowPage(browser, at(narrow))]);
+    reports.set(name, { light, dark, widths });
+  };
+  try {
+    await Promise.all([writeBrands(ROOT, brands), writeNarrowPage(samples, all, roots), writeNarrowPage(samplesWithFaults(samples), narrow, roots)]);
+    await Promise.all(BRAND_NAMES.map(load));
+  } finally {
+    await browser.close();
+    removeInside(ROOT, PAGES);
+  }
+});
+
+describe.each(BRAND_NAMES)('the library in the look of the brand %s', (brand) => {
+  it('has no error of any kind', () => {
+    const { light, dark, widths } = reportOf(brand);
+    expect([...light.errors, ...dark.errors, ...widths.errors]).toEqual([]);
+  });
+
+  it.each(['light', 'dark'] as const)('draws every text that is meant to be read with enough contrast in the %s theme', (scheme) => {
+    expect(reportOf(brand)[scheme].checked).toBeGreaterThan(0);
+    expect(reportOf(brand)[scheme].below).toEqual([]);
+  });
+
+  it.each(WIDTHS)('runs nothing off the window and lets no two boxes touch at %i pixels', (width) => {
+    expect(reportOf(brand).widths.faults[String(width)]).toEqual([]);
+  });
+});

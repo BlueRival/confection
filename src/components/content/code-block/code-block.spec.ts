@@ -1,0 +1,111 @@
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { mount, rendered } from '../../../../spec-support/mount.ts';
+import { mountElement } from '../../../../spec-support/mount-sample.ts';
+import { mockResizes } from '../../../../spec-support/observers.ts';
+import { click, inside, rootOf } from '../../../../spec-support/user.ts';
+import './code-block.tsx';
+import { checkContract } from '../../../../spec-support/contract.ts';
+import { ELLIPSIS, dedent, shortenStart } from './code-block.helpers.ts';
+import { samples } from './code-block.samples.ts';
+
+describe('code-block', () => {
+  it('renders bx-code-block with its defaults', async () => {
+    const host = await mount('<bx-code-block></bx-code-block>');
+    expect(host.classList.contains('hydrated')).toBe(true);
+  });
+});
+
+type CodeBlock = HTMLElement & { copy(): Promise<void> };
+const CODE = '\n    one\n      two\n    three\n  ';
+const codeOf = (host: HTMLElement): string => inside(host, '[part="code"]').textContent ?? '';
+
+// Puts a mock in place of the clipboard, which takes the text or refuses it.
+function mockClipboard(writeText: (text: string) => Promise<void>): void {
+  vi.stubGlobal('navigator', { clipboard: { writeText } });
+}
+
+describe('a code block', () => {
+  afterEach(() => {
+    vi.useRealTimers();
+    vi.unstubAllGlobals();
+  });
+
+  it('copies the code without the indent of the page, says so, and is ready again after two seconds', async () => {
+    const written: string[] = [];
+    mockClipboard(async (text) => void written.push(text));
+    const host = await mountElement<CodeBlock>('bx-code-block', { maxLines: 1 }, CODE);
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+    await host.copy();
+    expect(written).toEqual(['one\n  two\nthree']);
+    await vi.waitFor(() => expect(inside(host, '[part="status"]').textContent).toBe('Copied'));
+    vi.advanceTimersByTime(2000);
+    await vi.waitFor(() => expect(inside(host, '[part="status"]').textContent).toBe(''));
+  });
+
+  it('does not say that the code is copied when the browser refuses', async () => {
+    mockClipboard(() => Promise.reject(new Error('refused')));
+    const host = await mountElement<CodeBlock>('bx-code-block', {}, CODE);
+    await host.copy();
+    await click(inside(host, '[part="copy"]'));
+    expect(inside(host, '[part="status"]').textContent).toBe('');
+  });
+
+  it('shows the first lines of long code, all of them on request, and the first lines again', async () => {
+    const host = await mountElement('bx-code-block', { maxLines: 2 }, CODE);
+    const toggle = inside(host, '[part="toggle"]');
+    expect([codeOf(host), toggle.textContent, toggle.getAttribute('aria-expanded')]).toEqual(['one\n  two', 'Show all 3 lines', 'false']);
+    await click(toggle);
+    expect([codeOf(host), toggle.textContent, toggle.getAttribute('aria-expanded')]).toEqual(['one\n  two\nthree', 'Show fewer lines', 'true']);
+    await click(toggle);
+    expect(codeOf(host)).toBe('one\n  two');
+  });
+
+  it('shows the new code when the page changes it', async () => {
+    const host = await mountElement('bx-code-block', {}, 'old');
+    host.textContent = 'new';
+    await vi.waitFor(() => expect(codeOf(host)).toBe('new'));
+    await rendered();
+  });
+
+  it('cuts the file name again when its box becomes narrow, and then gives the whole name as its title', async () => {
+    const resized = mockResizes();
+    const host = await mountElement('bx-code-block', { fileName: 'folder/settings.json' }, 'a');
+    const file = inside(host, '[part="file"]');
+    expect([file.textContent, file.title]).toEqual(['folder/settings.json', '']);
+    Object.defineProperty(file, 'clientWidth', { value: 10 });
+    Object.defineProperty(file, 'scrollWidth', { get: () => file.textContent.length });
+    await resized();
+    expect([file.textContent, file.title, file.getAttribute('aria-label')]).toEqual([`${ELLIPSIS}gs.json`, 'folder/settings.json', 'folder/settings.json']);
+  });
+
+  it('has no button for more lines when every line shows', async () => {
+    const host = await mountElement('bx-code-block', { maxLines: 3 }, CODE);
+    expect(codeOf(host)).toBe('one\n  two\nthree');
+    expect(rootOf(host).querySelector('[part="toggle"]')).toBeNull();
+  });
+
+  it('names its scroll region by the file, else by the language', async () => {
+    const nameWith = async (settings: Record<string, unknown>): Promise<string | null> => inside(await mountElement('bx-code-block', settings, 'a'), '[part="pre"]').getAttribute('aria-label');
+    expect(await nameWith({ fileName: 'a.json', language: 'JSON' })).toBe('Code of a.json');
+    expect(await nameWith({ language: 'JSON' })).toBe('JSON code');
+    expect(await nameWith({})).toBe('Code');
+  });
+
+  it('cuts a file name at its start to the longest end that fits', () => {
+    const fits = (text: string): boolean => text.length <= 10;
+    expect(shortenStart('short.ts', fits)).toBe('short.ts');
+    expect(shortenStart('folder/settings.json', fits)).toBe(`${ELLIPSIS}gs.json`);
+    expect(shortenStart('folder/settings.json', () => false)).toBe(`${ELLIPSIS}n`);
+    expect(dedent('\n\n')).toBe('');
+  });
+});
+
+checkContract(import.meta.dirname, samples, {
+  parts: ['more', 'toggle'],
+  slots: [''],
+  settings: ['maxLines'],
+  classes: [
+    'bx-code-block__more', 'bx-code-block__syntax--comment', 'bx-code-block__syntax--keyword', 'bx-code-block__syntax--number',
+    'bx-code-block__syntax--property', 'bx-code-block__syntax--tag',
+  ],
+});

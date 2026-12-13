@@ -1,0 +1,142 @@
+/* Implements layouts/memo-document/spec.md, spec version 0.1.0. */
+/** A memo document is a short internal document of 1 or 2 pages with To, From, Date, and Subject lines followed by the message. */
+@layer bx.elements {
+  /* The logo row starts 36 pt from the top, 5.8824 percent of the sheet width. */
+  .bx-memo-document__body {
+    padding-block-start: 5.8824%;
+  }
+
+  .bx-memo-document__top-row {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--bx-space-200);
+  }
+
+  /* The logo slot is 162 by 54 pt, 34.62 percent of the 468 pt text width. The consumer supplies the logo. */
+  .bx-memo-document__logo {
+    flex: none;
+    inline-size: 34.6154%;
+    aspect-ratio: 3 / 1;
+    display: flex;
+    align-items: center;
+  }
+
+  .bx-memo-document__logo img {
+    max-inline-size: 100%;
+    max-block-size: 100%;
+    object-fit: contain;
+    object-position: left center;
+  }
+
+  .bx-memo-document__logo:empty {
+    border: var(--bx-border-width-thin) dashed var(--bx-color-border-default);
+  }
+
+  .bx-memo-document__classification {
+    margin: 0;
+    color: var(--bx-color-text-secondary);
+    font-family: var(--bx-type-caption-font-family);
+    font-weight: var(--bx-type-caption-font-weight);
+    font-size: var(--bx-type-caption-font-size);
+    line-height: var(--bx-type-caption-line-height);
+    letter-spacing: var(--bx-type-caption-letter-spacing);
+  }
+
+  .bx-memo-document__eyebrow {
+    color: var(--bx-color-text-brand);
+    font-family: var(--bx-type-eyebrow-font-family);
+    font-weight: var(--bx-type-eyebrow-font-weight);
+    font-size: var(--bx-type-eyebrow-font-size);
+    line-height: var(--bx-type-eyebrow-line-height);
+    letter-spacing: var(--bx-type-eyebrow-letter-spacing);
+    text-transform: var(--bx-type-eyebrow-text-transform);
+  }
+
+  /* The label column is 72 pt and the value column 396 pt, 15.38 percent and 84.62 percent of 468 pt. */
+  .bx-memo-document__memo-block {
+    display: grid;
+    grid-template-columns: 15.3846% minmax(0, 1fr);
+    gap: var(--bx-space-100) 0;
+  }
+
+  .bx-memo-document__row {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: subgrid;
+    align-items: baseline;
+    min-block-size: var(--bx-space-300);
+  }
+
+  .bx-memo-document__label {
+    color: var(--bx-color-text-secondary);
+    font-family: var(--bx-type-label-md-font-family);
+    font-weight: var(--bx-type-label-md-font-weight);
+    font-size: var(--bx-type-label-md-font-size);
+    line-height: var(--bx-type-label-md-line-height);
+    letter-spacing: var(--bx-type-label-md-letter-spacing);
+  }
+
+  .bx-memo-document__value {
+    margin: 0;
+    color: var(--bx-color-text-primary);
+  }
+
+  .bx-memo-document__value--subject {
+    font-family: var(--bx-type-headline-sm-font-family);
+    font-weight: var(--bx-type-headline-sm-font-weight);
+    font-size: var(--bx-type-headline-sm-font-size);
+    line-height: var(--bx-type-headline-sm-line-height);
+    letter-spacing: var(--bx-type-headline-sm-letter-spacing);
+    text-wrap: balance;
+  }
+
+  /* The subject is the level 1 heading and takes the type of its value cell. */
+  .bx-memo-document__subject {
+    margin: 0;
+    font: inherit;
+    letter-spacing: inherit;
+    text-wrap: inherit;
+  }
+
+  .bx-memo-document__rule {
+    margin: 0;
+    border: 0;
+    border-block-start: var(--bx-border-width-thin) solid var(--bx-color-border-default);
+  }
+
+  .bx-memo-document__purpose {
+    color: var(--bx-color-text-primary);
+    font-family: var(--bx-type-body-lg-font-family);
+    font-weight: var(--bx-type-body-lg-font-weight);
+    font-size: var(--bx-type-body-lg-font-size);
+    line-height: var(--bx-type-body-lg-line-height);
+    letter-spacing: var(--bx-type-body-lg-letter-spacing);
+    text-wrap: pretty;
+  }
+
+  .bx-memo-document__section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bx-space-100);
+    min-width: 0;
+  }
+
+  .bx-memo-document__section-heading {
+    color: var(--bx-color-text-primary);
+    font-family: var(--bx-type-title-md-font-family);
+    font-weight: var(--bx-type-title-md-font-weight);
+    font-size: var(--bx-type-title-md-font-size);
+    line-height: var(--bx-type-title-md-line-height);
+    letter-spacing: var(--bx-type-title-md-letter-spacing);
+    break-after: avoid;
+  }
+
+  .bx-memo-document__notations {
+    color: var(--bx-color-text-primary);
+    font-family: var(--bx-type-body-sm-font-family);
+    font-weight: var(--bx-type-body-sm-font-weight);
+    font-size: var(--bx-type-body-sm-font-size);
+    line-height: var(--bx-type-body-sm-line-height);
+  }
+}

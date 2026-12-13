@@ -1,0 +1,38 @@
+## When to use
+
+- A section of an application has more than 5 pages that users move between often.
+- The pages have a shallow grouping of 1 level, such as "Requests" with "Pending approval" and "Approved".
+- Use the collapsed rail in tools where users work in wide data views and know the sections by icon.
+
+## When not to use
+
+- The main sections of the application: use `primary-navigation`.
+- A section with 5 pages or fewer: use `tabs` or links in the page.
+- A hierarchy deeper than 2 levels: reorganize the content, or use `tree-view`.
+- Steps of a task: use `stepper`.
+
+## Content rules
+
+1. Name each link with the page noun, such as "Pending approval". Use sentence case, at most 3 words, and no final period.
+2. Order links from most to least used. Put "Overview" first when the section has one.
+3. Give every top-level item an icon when the navigation can be collapsed. Do not use an icon for a child link.
+4. The button text is "In this section". The nav's accessible name names the section, such as "Projects section".
+
+## Accessibility
+
+- 1.4.3 Contrast (minimum): link text meets 4.5:1 on `color.background.surface` and on `color.state.selected`.
+- 1.4.1 Use of color: the current link has a start bar and bold text.
+- 2.4.7 Focus visible: the focus ring is inside the link so that it is never clipped.
+- 2.4.8 Location: `aria-current="page"` marks the current link.
+- 2.5.8 Target size (minimum): links and chevron buttons are 40 px or taller.
+- 4.1.2 Name, role, value: the group button exposes `aria-expanded`. A rail link keeps its label as the accessible name and as the `title`.
+- 1.4.10 Reflow: the narrow form fits 320 CSS pixels.
+- ARIA pattern: Disclosure Navigation (WAI-ARIA Authoring Practices). Links are native `a` elements, and the rail does not hide the label from assistive technology.
+
+## Related items
+
+- `primary-navigation`: the main sections, above the section navigation.
+- `app-header`: sits above the page that holds the side navigation.
+- `tabs`: switches views on one page.
+- `breadcrumb`: shows the path to the current page.
+- `tree-view`: for a hierarchy deeper than 2 levels.

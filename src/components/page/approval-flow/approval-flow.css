@@ -1,0 +1,277 @@
+/* Implements layouts/approval-flow/spec.md, spec version 0.2.0. */
+@layer bx.elements {
+  .bx-approval-flow {
+    --_marker-size: var(--bx-space-400);
+    display: flex;
+    flex-direction: column;
+    gap: var(--bx-space-300);
+    container-type: inline-size;
+  }
+
+  .bx-approval-flow__header {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--bx-space-100);
+  }
+
+  .bx-approval-flow__number {
+    color: var(--bx-color-text-secondary);
+    font-family: var(--bx-type-body-sm-font-family);
+    font-size: var(--bx-type-body-sm-font-size);
+    line-height: var(--bx-type-body-sm-line-height);
+  }
+
+  .bx-approval-flow__tracker {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .bx-approval-flow__stage {
+    position: relative;
+    display: grid;
+    grid-template-columns: var(--_marker-size) minmax(0, 1fr);
+    column-gap: var(--bx-space-150);
+    align-items: start;
+    padding-block-end: var(--bx-space-300);
+  }
+
+  .bx-approval-flow__stage:last-child {
+    padding-block-end: 0;
+  }
+
+  /* The connector from this marker to the next one. */
+  .bx-approval-flow__stage:not(:last-child)::after {
+    content: "";
+    position: absolute;
+    inset-block: calc(var(--_marker-size) + var(--bx-space-050)) var(--bx-space-050);
+    inset-inline-start: calc(var(--_marker-size) / 2);
+    border-inline-start: var(--bx-border-width-thick) solid var(--bx-color-border-default);
+  }
+
+  .bx-approval-flow__stage--done:not(:last-child)::after {
+    border-color: var(--bx-color-border-brand);
+  }
+
+  .bx-approval-flow__marker {
+    grid-row: 1 / span 2;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: var(--_marker-size);
+    block-size: var(--_marker-size);
+    border: var(--bx-border-width-thick) solid var(--bx-color-border-strong);
+    border-radius: var(--bx-radius-pill);
+    background: var(--bx-color-background-surface);
+    color: var(--bx-color-text-secondary);
+    font-family: var(--bx-type-label-md-font-family);
+    font-weight: var(--bx-type-label-md-font-weight);
+    font-size: var(--bx-type-label-md-font-size);
+    line-height: 1;
+  }
+
+  .bx-approval-flow__marker-icon {
+    inline-size: var(--bx-space-250);
+    block-size: var(--bx-space-250);
+  }
+
+  .bx-approval-flow__stage--done .bx-approval-flow__marker {
+    border-color: var(--bx-color-control-selected);
+    background: var(--bx-color-control-selected);
+    color: var(--bx-color-control-on-selected);
+  }
+
+  .bx-approval-flow__stage--current .bx-approval-flow__marker {
+    border-color: var(--bx-color-border-brand);
+    background: var(--bx-color-background-brand-subtle);
+    color: var(--bx-color-text-brand);
+  }
+
+  .bx-approval-flow__stage--returned .bx-approval-flow__marker {
+    border-color: var(--bx-color-status-warning-border);
+    background: var(--bx-color-status-warning-background);
+    color: var(--bx-color-status-warning-text);
+  }
+
+  .bx-approval-flow__stage--rejected .bx-approval-flow__marker {
+    border-color: var(--bx-color-status-error-border);
+    background: var(--bx-color-status-error-background);
+    color: var(--bx-color-status-error-text);
+  }
+
+  .bx-approval-flow__stage-name {
+    padding-block-start: var(--bx-space-050);
+    color: var(--bx-color-text-primary);
+    font-family: var(--bx-type-label-lg-font-family);
+    font-weight: var(--bx-type-label-lg-font-weight);
+    font-size: var(--bx-type-label-lg-font-size);
+    line-height: var(--bx-type-label-lg-line-height);
+  }
+
+  .bx-approval-flow__stage--upcoming .bx-approval-flow__stage-name {
+    color: var(--bx-color-text-secondary);
+  }
+
+  .bx-approval-flow__stage-detail {
+    overflow-wrap: anywhere;
+    color: var(--bx-color-text-secondary);
+    font-family: var(--bx-type-body-sm-font-family);
+    font-size: var(--bx-type-body-sm-font-size);
+    line-height: var(--bx-type-body-sm-line-height);
+  }
+
+  .bx-approval-flow__next {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    column-gap: var(--bx-space-150);
+    align-items: start;
+    padding: var(--bx-space-200) var(--bx-space-250);
+    border-inline-start: var(--bx-border-width-heavy) solid var(--bx-color-border-brand);
+    border-start-end-radius: var(--bx-radius-container);
+    border-end-end-radius: var(--bx-radius-container);
+    background: var(--bx-color-background-surface-subtle);
+  }
+
+  .bx-approval-flow__next--closed {
+    border-inline-start-color: var(--bx-color-border-strong);
+  }
+
+  .bx-approval-flow__next-icon {
+    inline-size: var(--bx-space-300);
+    block-size: var(--bx-space-300);
+    color: var(--bx-color-text-brand);
+  }
+
+  .bx-approval-flow__next-body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bx-space-050);
+    min-width: 0;
+  }
+
+  .bx-approval-flow__next-label {
+    margin: 0;
+    color: var(--bx-color-text-secondary);
+    font-family: var(--bx-type-label-sm-font-family);
+    font-weight: var(--bx-type-label-sm-font-weight);
+    font-size: var(--bx-type-label-sm-font-size);
+    line-height: var(--bx-type-label-sm-line-height);
+    letter-spacing: var(--bx-type-label-sm-letter-spacing);
+    text-transform: uppercase;
+  }
+
+  .bx-approval-flow__next-who {
+    margin: 0;
+    color: var(--bx-color-text-primary);
+    font-family: var(--bx-type-body-md-font-family);
+    font-size: var(--bx-type-body-md-font-size);
+    line-height: var(--bx-type-body-md-line-height);
+  }
+
+  .bx-approval-flow__next-when {
+    margin: 0;
+    color: var(--bx-color-text-primary);
+    font-family: var(--bx-type-label-lg-font-family);
+    font-weight: var(--bx-type-label-lg-font-weight);
+    font-size: var(--bx-type-label-lg-font-size);
+    line-height: var(--bx-type-label-lg-line-height);
+  }
+
+  .bx-approval-flow__activity {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .bx-approval-flow__event {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bx-space-025);
+    padding-block: var(--bx-space-150);
+    border-block-end: var(--bx-border-width-thin) solid var(--bx-color-border-subtle);
+    font-family: var(--bx-type-body-sm-font-family);
+    font-size: var(--bx-type-body-sm-font-size);
+    line-height: var(--bx-type-body-sm-line-height);
+  }
+
+  .bx-approval-flow__event:first-child {
+    padding-block-start: 0;
+  }
+
+  .bx-approval-flow__event-date {
+    color: var(--bx-color-text-secondary);
+  }
+
+  .bx-approval-flow__event-text {
+    margin: 0;
+    color: var(--bx-color-text-primary);
+  }
+
+  .bx-approval-flow__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--bx-space-150);
+  }
+
+  @container (min-width: 480px) {
+    .bx-approval-flow__header {
+      flex-direction: row;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--bx-space-100) var(--bx-space-200);
+    }
+
+    .bx-approval-flow__tracker {
+      flex-direction: row;
+      gap: var(--bx-space-100);
+    }
+
+    .bx-approval-flow__stage {
+      flex: 1 1 0;
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: auto;
+      align-content: start;
+      row-gap: var(--bx-space-100);
+      padding-block-end: 0;
+      padding-inline-end: var(--bx-space-150);
+    }
+
+    .bx-approval-flow__marker {
+      grid-row: auto;
+    }
+
+    .bx-approval-flow__stage:not(:last-child)::after {
+      inset-block: calc(var(--_marker-size) / 2) auto;
+      inset-inline: calc(var(--_marker-size) + var(--bx-space-100)) calc(var(--bx-space-100) * -1);
+      border-inline-start: 0;
+      border-block-start: var(--bx-border-width-thick) solid var(--bx-color-border-default);
+    }
+
+    .bx-approval-flow__stage--done:not(:last-child)::after {
+      border-color: var(--bx-color-border-brand);
+    }
+  }
+}
+
+@layer bx.elements {
+  /* The flow with a summary beside it, such as the request details. The summary is the default slot. */
+  .bx-approval-flow__layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--bx-space-300);
+  }
+
+  @container (min-width: 800px) {
+    .bx-approval-flow__layout {
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+      align-items: start;
+      gap: var(--bx-space-400);
+    }
+  }
+}

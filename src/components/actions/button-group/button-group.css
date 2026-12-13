@@ -1,0 +1,117 @@
+/* Implements components/button-group/spec.md, spec version 0.1.0. The buttons use the button classes. In plain HTML each
+   button also has the class bx-button-group__item. The custom element slots its buttons, so every item rule is written
+   for both the class and ::slotted. */
+@layer bx.elements {
+  .bx-button-group {
+    --_r: var(--bx-radius-control);
+    --_first: var(--_r) 0 0 var(--_r);
+    --_last: 0 var(--_r) var(--_r) 0;
+
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--bx-space-100);
+    inline-size: fit-content;
+    max-inline-size: 100%;
+  }
+
+  .bx-button-group:dir(rtl) {
+    --_first: 0 var(--_r) var(--_r) 0;
+    --_last: var(--_r) 0 0 var(--_r);
+  }
+
+  .bx-button-group--vertical,
+  .bx-button-group--stacked {
+    --_first: var(--_r) var(--_r) 0 0;
+    --_last: 0 0 var(--_r) var(--_r);
+
+    flex-direction: column;
+    flex-wrap: nowrap;
+    align-items: stretch;
+  }
+
+  .bx-button-group--vertical:dir(rtl),
+  .bx-button-group--stacked:dir(rtl) {
+    --_first: var(--_r) var(--_r) 0 0;
+    --_last: 0 0 var(--_r) var(--_r);
+  }
+
+  /* Attached buttons share edges: a button reads its corner radius from --bx-radius-control, so the group squares the
+     inner corners with a 4-value radius, and each button overlaps its neighbor by the 1 px border. */
+  .bx-button-group--attached {
+    flex-wrap: nowrap;
+    gap: 0;
+  }
+
+  .bx-button-group--attached .bx-button-group__item,
+  .bx-button-group--attached ::slotted(*) {
+    --bx-radius-control: 0;
+
+    position: relative;
+  }
+
+  .bx-button-group--attached .bx-button-group__item:first-child,
+  .bx-button-group--attached ::slotted(:first-child) {
+    --bx-radius-control: var(--_first);
+  }
+
+  .bx-button-group--attached .bx-button-group__item:last-child,
+  .bx-button-group--attached ::slotted(:last-child) {
+    --bx-radius-control: var(--_last);
+  }
+
+  .bx-button-group--attached .bx-button-group__item:only-child,
+  .bx-button-group--attached ::slotted(:only-child) {
+    --bx-radius-control: var(--_r);
+  }
+
+  .bx-button-group--attached .bx-button-group__item:not(:first-child),
+  .bx-button-group--attached ::slotted(:not(:first-child)) {
+    margin-inline-start: -1px;
+  }
+
+  .bx-button-group--attached.bx-button-group--vertical .bx-button-group__item:not(:first-child),
+  .bx-button-group--attached.bx-button-group--vertical ::slotted(:not(:first-child)),
+  .bx-button-group--attached.bx-button-group--stacked .bx-button-group__item:not(:first-child),
+  .bx-button-group--attached.bx-button-group--stacked ::slotted(:not(:first-child)) {
+    margin-inline-start: 0;
+    margin-block-start: -1px;
+  }
+
+  /* The hovered or focused button draws above its neighbors, so its border and focus ring are whole. */
+  .bx-button-group--attached .bx-button-group__item:hover,
+  .bx-button-group--attached .bx-button-group__item:focus-within,
+  .bx-button-group--attached ::slotted(:hover),
+  .bx-button-group--attached ::slotted(:focus-within) {
+    z-index: 1;
+  }
+
+  /* A custom element button is as wide as its label. In a column the buttons fill the width of the widest one. */
+  .bx-button-group--vertical ::slotted(*),
+  .bx-button-group--stacked ::slotted(*) {
+    display: grid;
+  }
+
+  /* In a narrow container, a group marked stack-narrow stacks its buttons. The custom element stacks by measuring. */
+  @container (width < 480px) {
+    .bx-button-group--stack-narrow {
+      --_first: var(--_r) var(--_r) 0 0;
+      --_last: 0 0 var(--_r) var(--_r);
+
+      flex-direction: column;
+      flex-wrap: nowrap;
+      align-items: stretch;
+    }
+
+    .bx-button-group--attached.bx-button-group--stack-narrow .bx-button-group__item:not(:first-child) {
+      margin-inline-start: 0;
+      margin-block-start: -1px;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .bx-button-group--attached .bx-button-group__item:focus-within {
+      outline-color: Highlight;
+    }
+  }
+}

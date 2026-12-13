@@ -1,0 +1,97 @@
+/* Implements layouts/section-landing-page/spec.md, spec version 0.2.0. */
+@layer bx.elements {
+  /* The page is a container, so the card grid follows the width of the main region. */
+  .bx-section-landing-page {
+    container-type: inline-size;
+    display: flex;
+    flex-direction: column;
+    gap: var(--bx-space-400);
+  }
+
+  .bx-section-landing-page__header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bx-space-150);
+    max-inline-size: 72ch;
+  }
+
+  .bx-section-landing-page__group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bx-space-250);
+  }
+
+  /* A summary card: 1 link that covers the card, 1 sentence, and the number of pages inside. */
+  .bx-section-landing-page__card {
+    position: relative;
+    block-size: 100%;
+    transition: border-color var(--bx-motion-duration-fast) var(--bx-motion-easing-standard),
+      box-shadow var(--bx-motion-duration-fast) var(--bx-motion-easing-standard);
+  }
+
+  .bx-section-landing-page__card:hover {
+    border-color: var(--bx-color-border-brand);
+    box-shadow: var(--bx-elevation-1);
+  }
+
+  .bx-section-landing-page__card:focus-within {
+    outline: var(--bx-focus-ring-width) solid var(--bx-focus-ring-color);
+    outline-offset: var(--bx-focus-ring-offset);
+  }
+
+  .bx-section-landing-page__card-content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: var(--bx-space-100);
+    padding: var(--bx-space-250);
+  }
+
+  .bx-section-landing-page__card-title {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--bx-space-150);
+  }
+
+  .bx-section-landing-page__link {
+    color: var(--bx-color-text-link);
+    text-decoration-line: none;
+  }
+
+  .bx-section-landing-page__link::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
+
+  .bx-section-landing-page__card:hover .bx-section-landing-page__link {
+    text-decoration-line: underline;
+    text-decoration-thickness: 0.125em;
+  }
+
+  .bx-section-landing-page__link:focus-visible {
+    outline: none;
+  }
+
+  .bx-section-landing-page__arrow {
+    flex: none;
+    inline-size: var(--bx-space-250);
+    block-size: var(--bx-space-250);
+    color: var(--bx-color-text-brand);
+  }
+
+  .bx-section-landing-page__meta {
+    margin-block-start: auto;
+    padding-block-start: var(--bx-space-100);
+    color: var(--bx-color-text-secondary);
+    font-family: var(--bx-type-body-sm-font-family);
+    font-size: var(--bx-type-body-sm-font-size);
+    line-height: var(--bx-type-body-sm-line-height);
+  }
+
+  .bx-section-landing-page__footer {
+    padding-block-start: var(--bx-space-300);
+    border-block-start: var(--bx-border-width-thin) solid var(--bx-color-border-subtle);
+  }
+}

@@ -1,0 +1,136 @@
+// How every chart is read with the keyboard, checked the same way for each one: the arrow keys go through its values in order, the tooltip and the
+// text for a screen reader say the same value, and Escape hides it. A
+// reading of a value that is no longer in the data goes away.
+import { expect, it, vi } from 'vitest';
+import { rendered } from './mount.ts';
+import { mountSample } from './mount-sample.ts';
+import type { Sample } from './sample.ts';
+import { allInside, heard, inside, point, press, textsOf } from './user.ts';
+
+/**
+ * Where a chart differs from the others: the area that takes the keys, what the right arrow
+ * does on the last value, and whether the chart says "No data" of a place whose value is gone.
+ */
+export interface Reading {
+  readonly plot?: string;
+  readonly atEnd?: 'starts again' | 'stays';
+  readonly keepsPlaces?: boolean;
+}
+
+// Where a pointer may find a value: at the center of the first circle of the drawing, in the middle of the drawing, and near its top.
+function placesIn(host: HTMLElement, plot: string): Array<{ mark: HTMLElement; clientX: number; clientY: number }> {
+  const [circle] = allInside(host, `${plot} svg circle`);
+  const center = circle ? [{ clientX: Number(circle.getAttribute('cx')), clientY: Number(circle.getAttribute('cy')) }] : [];
+  const places = [...center, { clientX: 450, clientY: 120 }, { clientX: 450, clientY: 10 }];
+  return allInside(host, `${plot} svg, ${plot} svg *`).flatMap((mark) => places.map((place) => ({ mark, ...place })));
+}
+
+/** Three tests: the first sample of a chart is read with the keyboard, and with a pointer, and every sample is drawn with unusual data. */
+export function checkReading(samples: readonly Sample[], { plot = '[part="plot"]', atEnd = 'starts again', keepsPlaces = false }: Reading = {}): void {
+  it('reads its values with the arrow keys, and shows none after Escape or when the value is gone', async () => {
+    const [sample] = samples;
+    if (sample === undefined) throw new Error('The chart has no sample');
+    const host = await mountSample(sample);
+    const told = heard(host, 'bx-point-focus');
+    const reading = (): string => textsOf(host, '[aria-live="polite"]').join('');
+    const after = async (keys: string | string[]): Promise<string> => {
+      await press(inside(host, plot), keys);
+      return reading();
+    };
+    expect(reading()).toBe('');
+    const first = await after('ArrowRight');
+    expect(first).not.toBe('');
+    expect(allInside(host, '[part="tooltip"]')).toHaveLength(1);
+    const second = await after('ArrowRight');
+    expect(second).not.toBe(first);
+    expect(await after('ArrowLeft')).toBe(first);
+    const last = await after('End');
+    expect(last).not.toBe(first);
+    expect(await after('ArrowRight')).toBe(atEnd === 'stays' ? last : first);
+    expect(await after('Home')).toBe(first);
+    expect(await after('Escape')).toBe('');
+    expect(allInside(host, '[part="tooltip"]')).toHaveLength(0);
+    expect(told.length > 0).toBe(true);
+    if (keepsPlaces || !Array.isArray(sample.settings?.['data'])) return;
+    expect(await after('End')).toBe(last);
+    Reflect.set(host, 'data', []);
+    await rendered();
+    expect(reading()).toBe('');
+  });
+
+  it('reads the value under the pointer until the pointer leaves', async () => {
+    const [sample] = samples;
+    if (sample === undefined) throw new Error('The chart has no sample');
+    const host = await mountSample(sample);
+    const reading = (): string => textsOf(host, '[aria-live="polite"]').join('');
+    for (const { mark, clientX, clientY } of placesIn(host, plot)) {
+      for (const name of ['pointerenter', 'pointermove']) if (reading() === '') await point(mark, name, { clientX, clientY });
+    }
+    expect(reading()).not.toBe('');
+    await point(inside(host, plot), 'pointerleave');
+    expect(reading()).toBe('');
+  });
+
+  it('draws data with a missing, zero or negative value, and a single row', async () => {
+    const broken: string[] = [];
+    for (const sample of samples) broken.push(...(await brokenBy(sample, plot)).map((found) => `${sample.name}: ${found}`));
+    expect(broken).toEqual([]);
+  });
+}
+
+const isRow = (row: unknown): row is Record<string, unknown> => typeof row === 'object' && row !== null && !Array.isArray(row);
+
+// The row with the change made to its value, or to each of its values when it has several.
+function withValues(row: unknown, change: (value: unknown) => unknown): unknown {
+  if (!isRow(row)) return typeof row === 'number' ? change(row) : row;
+  const values = isRow(row['values']) ? { values: Object.fromEntries(Object.entries(row['values']).map(([key, value]) => [key, change(value)])) } : {};
+  return { ...row, ...('value' in row ? { value: change(row['value']) } : {}), ...values };
+}
+
+const negative = (value: unknown): unknown => (typeof value === 'number' ? -value : value);
+
+// The data a page may have besides the usual: each by name, made from the data of a sample.
+const UNUSUAL: Readonly<Record<string, (data: readonly unknown[]) => unknown[]>> = {
+  'the first value is missing': (data) => data.map((row, i) => (i === 0 ? withValues(row, () => null) : row)),
+  'the last value is missing': (data) => data.map((row, i) => (i === data.length - 1 ? withValues(row, () => null) : row)),
+  'every value is missing': (data) => data.map((row) => withValues(row, () => null)),
+  'every value is zero': (data) => data.map((row) => withValues(row, () => 0)),
+  'values are negative': (data) => data.map((row, i) => (i % 2 === 0 ? withValues(row, negative) : row)),
+  'there is one row': (data) => data.slice(0, 1),
+};
+
+// What a value that could not be computed looks like in the drawing.
+const BROKEN = /.{0,40}(?:\bNaN\b|\bundefined\b|\bInfinity\b).{0,10}/;
+
+/** The unusual data that the chart of the sample does not draw, or draws with a place or a text that could not be computed, also while its first value is read. */
+export async function brokenBy(sample: Sample, plot: string): Promise<string[]> {
+  const data = sample.settings?.['data'];
+  if (!Array.isArray(data)) return [];
+  const errors = vi.spyOn(console, 'error').mockImplementation(() => {});
+  const broken: string[] = [];
+  for (const [name, change] of Object.entries(UNUSUAL)) {
+    errors.mockClear();
+    const host = await mountSample(sample, { data: change(data) });
+    const area = allInside(host, plot)[0];
+    if (area !== undefined) await press(area, 'ArrowRight');
+    const [error] = errors.mock.calls;
+    const found = error === undefined ? BROKEN.exec(host.shadowRoot?.innerHTML ?? '')?.[0] : String(error);
+    if (found !== undefined) broken.push(`${name}: ${found}`);
+  }
+  errors.mockRestore();
+  return broken;
+}
+
+/** Presses each key on the plot, and gives the live text after each key and every bx-point-focus detail. */
+export async function readKeys(host: HTMLElement, keys: readonly string[]): Promise<{ texts: string[]; told: unknown[] }> {
+  const told = heard(host, 'bx-point-focus');
+  const texts: string[] = [];
+  for (const key of keys) {
+    await press(inside(host, '[part="plot"]'), key);
+    texts.push(textsOf(host, '[aria-live="polite"]').join(''));
+  }
+  return { texts, told };
+}
+
+/** The index of each bx-point-focus detail. */
+export const indexesOf = (told: readonly unknown[]): unknown[] => told.map((detail) => Reflect.get(detail as object, 'index'));

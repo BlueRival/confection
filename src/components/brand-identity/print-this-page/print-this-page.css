@@ -1,0 +1,58 @@
+/* Implements components/print-this-page/spec.md, spec version 0.1.0. */
+@layer bx.elements {
+  .bx-print-this-page {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--bx-space-100);
+    min-block-size: var(--bx-size-control-md);
+    padding: 0 var(--bx-space-250);
+    border: var(--bx-border-width-thin) solid var(--bx-color-action-secondary-border);
+    border-radius: var(--bx-radius-control);
+    background: var(--bx-color-action-secondary-background);
+    color: var(--bx-color-action-secondary-text);
+    font-family: var(--bx-type-label-lg-font-family);
+    font-weight: var(--bx-font-weight-semibold);
+    font-size: var(--bx-type-label-lg-font-size);
+    line-height: var(--bx-type-label-lg-line-height);
+    letter-spacing: var(--bx-type-label-lg-letter-spacing);
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+    transition:
+      background-color var(--bx-motion-duration-fast) var(--bx-motion-easing-standard),
+      border-color var(--bx-motion-duration-fast) var(--bx-motion-easing-standard);
+  }
+
+  .bx-print-this-page:hover {
+    background: var(--bx-color-action-secondary-background-hover);
+  }
+
+  .bx-print-this-page:active {
+    background: var(--bx-color-action-secondary-background-pressed);
+  }
+
+  .bx-print-this-page:focus-visible {
+    outline: var(--bx-focus-ring-width) solid var(--bx-focus-ring-color);
+    outline-offset: var(--bx-focus-ring-offset);
+  }
+
+  .bx-print-this-page__icon {
+    inline-size: 1.25em;
+    block-size: 1.25em;
+    flex: none;
+  }
+
+  @media (forced-colors: active) {
+    .bx-print-this-page {
+      border-color: ButtonText;
+    }
+  }
+
+  /* The button prints nothing. The page's own print theme styles everything else. */
+  @media print {
+    .bx-print-this-page {
+      display: none;
+    }
+  }
+}

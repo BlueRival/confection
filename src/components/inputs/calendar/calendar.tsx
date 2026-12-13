@@ -1,0 +1,349 @@
+// A month grid for choosing one date or a range of dates. It renders the calendar inside its shadow root.
+import { Component, Element, Method, Prop, State, Watch, forceUpdate, Event, h } from '@stencil/core';
+import type { EventEmitter } from '@stencil/core';
+import type { VNode } from '@stencil/core';
+import {
+  addDays, addMonths, blocked, compare, daysInMonth, endOfMonth, endOfWeek, formatFull, formatMonth, isValidISO,
+  parts, startOfMonth, startOfWeek, todayOf, toISO, uid as nextUid, weekday,
+} from '../../../shared/dates';
+import type { DateLimits } from '../../../shared/dates';
+import { Icon } from '../../../shared/icon/icon';
+import type { CalendarSelectDetail, DateDisabled } from './calendar.types';
+
+const SHORT_DAYS = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'];
+const LONG_DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+
+interface DayState {
+  selected: boolean;
+  first?: boolean;
+  last?: boolean;
+  inside?: boolean;
+  preview?: boolean;
+}
+
+/**
+ * A month grid for choosing one date or a range of dates. Follows the Date Picker Dialog pattern of the WAI-ARIA
+ * Authoring Practices: the grid is a `role="grid"` with one tab stop, and the arrow keys move by day.
+ *
+ * `value` holds the chosen date in single mode. `start` and `end` hold the range when `range` is set. Dates are ISO
+ * strings such as `2026-10-30`. `isDateDisabled` is a function that takes an ISO date and returns true when the date
+ * cannot be chosen.
+ *
+ * @fires bx-select - When the user chooses a date. `detail.value` in single mode. `detail.start` and `detail.end` in
+ *   range mode, where `end` is empty after the first click of a range.
+ * @part calendar - The surface around the months.
+ * @part month - One month with its heading and grid.
+ * @part header - The month heading row.
+ * @part title - The month and year.
+ * @part nav-button - The previous month and next month buttons.
+ * @part grid - The table of days.
+ * @part weekday - A weekday column heading.
+ * @part day - One date cell.
+ * @part icon - Each icon it shows.
+ */
+@Component({
+  tag: 'bx-calendar',
+  styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'calendar.css', 'calendar.host.css'],
+  shadow: true,
+})
+export class BxCalendar {
+  @Element() host!: HTMLElement;
+
+  /** The chosen date in single mode, as an ISO date such as 2026-10-30. */
+  @Prop({ reflect: true, mutable: true }) value = '';
+  /** The first date of the range in range mode, as an ISO date. */
+  @Prop({ reflect: true, mutable: true }) start = '';
+  /** The last date of the range in range mode, as an ISO date. It is empty after the first click of a range. */
+  @Prop({ reflect: true, mutable: true }) end = '';
+  /** Chooses a range of dates in place of one date. */
+  @Prop({ reflect: true }) range = false;
+  /** How many months show side by side, from 1 to 3. */
+  @Prop({ reflect: true }) months = 1;
+  /** The earliest date that can be chosen, as an ISO date. */
+  @Prop() min = '';
+  /** The latest date that can be chosen, as an ISO date. */
+  @Prop() max = '';
+  /** The date treated as today, as year-month-day. The default is the current date. */
+  @Prop() today = '';
+  /** The time zone that decides which day is today, as an IANA name. */
+  @Prop() timeZone = '';
+  /** The first month shown, as year-month. The default is the month of the chosen date. */
+  @Prop() view = '';
+  /** Draws the calendar without its own border and padding, for use inside a popup. */
+  @Prop({ reflect: true }) plain = false;
+  /** A function that says whether a date cannot be chosen. */
+  @Prop() isDateDisabled: DateDisabled | null = null;
+
+  @State() _view = '';
+  @State() _focus = '';
+  @State() _hover = '';
+  /** When the user chooses a date. `detail.value` in single mode. `detail.start` and `detail.end` in range mode, where `end` is empty after the first click of a range. */
+  @Event({ eventName: 'bx-select', bubbles: true, composed: true, cancelable: false }) bxSelect!: EventEmitter<CalendarSelectDetail>;
+
+  private readonly uid = nextUid('bx-calendar');
+  private pendingFocus = '';
+
+  get todayDate(): string {
+    return todayOf(this.today, this.timeZone);
+  }
+
+  get limits(): DateLimits {
+    return { min: this.min, max: this.max, isDateDisabled: this.isDateDisabled };
+  }
+
+  // The first visible month: the month the consumer set with `view`, or the month of the chosen date, or this month.
+  get firstMonth(): string {
+    if (this._view) return this._view;
+    const seed = [this.view && (this.view.length === 7 ? `${this.view}-01` : this.view), this.value, this.start, this.todayDate].find(isValidISO);
+    return startOfMonth(seed ?? this.todayDate);
+  }
+
+  get monthStarts(): string[] {
+    const count = Math.min(Math.max(Number(this.months) || 1, 1), 3);
+    return Array.from({ length: count }, (_, i) => addMonths(this.firstMonth, i));
+  }
+
+  private get lastMonth(): string {
+    return this.monthStarts.at(-1) ?? this.firstMonth;
+  }
+
+  private isVisible(date: string): boolean {
+    return compare(date, this.firstMonth) >= 0 && compare(date, endOfMonth(this.lastMonth)) <= 0;
+  }
+
+  // The one date that sits in the Tab order: the date with focus, else the chosen date, else today, else the 1st.
+  get tabDate(): string {
+    const candidates = [this._focus, this.range ? this.start : this.value, this.todayDate];
+    return candidates.find((d) => d && isValidISO(d) && this.isVisible(d)) ?? this.firstMonth;
+  }
+
+  @Watch('view')
+  onViewChange(): void {
+    if (!this.view) return;
+    this._view = '';
+    this._focus = '';
+  }
+
+  /** Shows the month of a date and makes it the date in the Tab order, without moving focus. */
+  @Method()
+  async reveal(date?: string): Promise<void> {
+    this.revealDate(date ?? (this.value || this.start || this.todayDate));
+  }
+
+  /** Moves keyboard focus into the grid, onto the date in the Tab order. */
+  @Method()
+  async focusDate(): Promise<void> {
+    this.pendingFocus = 'tab';
+    forceUpdate(this.host);
+  }
+
+  private revealDate(date: string): void {
+    if (!isValidISO(date)) return;
+    this._focus = date;
+    this.showMonthOf(date);
+  }
+
+  private showMonthOf(date: string): void {
+    if (this.isVisible(date)) return;
+    const count = this.monthStarts.length;
+    this._view = compare(date, this.firstMonth) < 0 ? startOfMonth(date) : addMonths(startOfMonth(date), -(count - 1));
+  }
+
+  private cell(date: string): HTMLElement | null {
+    return this.host.shadowRoot?.querySelector<HTMLElement>(`[data-date="${date}"]`) ?? null;
+  }
+
+  // Focus moves once the date is drawn: at once when its cell is there, else after the next drawing.
+  private moveFocus(date: string): void {
+    let target = date;
+    if (this.min && compare(target, this.min) < 0) target = this.min;
+    if (this.max && compare(target, this.max) > 0) target = this.max;
+    this._focus = target;
+    this.showMonthOf(target);
+    const now = this.cell(target);
+    if (now && this.isVisible(target)) now.focus();
+    else this.pendingFocus = target;
+  }
+
+  componentDidRender(): void {
+    const wanted = this.pendingFocus;
+    if (!wanted) return;
+    this.pendingFocus = '';
+    this.cell(wanted === 'tab' ? this.tabDate : wanted)?.focus();
+  }
+
+  private shiftMonth(delta: number): void {
+    this._view = addMonths(this.firstMonth, delta);
+  }
+
+  private select(date: string): void {
+    if (blocked(date, this.limits)) return;
+    this._focus = date;
+    if (!this.range) {
+      this.value = date;
+      this.emit({ value: date });
+      return;
+    }
+    const picking = Boolean(this.start) && !this.end;
+    if (!picking || compare(date, this.start) < 0) {
+      this.start = date;
+      this.end = '';
+    } else {
+      this.end = date;
+    }
+    this._hover = '';
+    this.emit({ start: this.start, end: this.end });
+  }
+
+  private emit(detail: CalendarSelectDetail): void {
+    this.bxSelect.emit(detail);
+  }
+
+  private dateOf(event: Event): string | undefined {
+    return (event.target as Element).closest?.('[data-date]')?.getAttribute('data-date') ?? undefined;
+  }
+
+  private readonly handleClick = (event: MouseEvent): void => {
+    const date = this.dateOf(event);
+    if (!date) return;
+    this.cell(date)?.focus();
+    this.select(date);
+  };
+
+  private readonly handleHover = (event: PointerEvent): void => {
+    if (this.range && this.start && !this.end) this._hover = this.dateOf(event) ?? '';
+  };
+
+  private readonly handleLeave = (): void => {
+    this._hover = '';
+  };
+
+  private readonly handleKeydown = (event: KeyboardEvent): void => {
+    const date = this.dateOf(event);
+    if (!date) return;
+    const { key, shiftKey } = event;
+    const moves: Record<string, () => string> = {
+      ArrowLeft: () => addDays(date, -1),
+      ArrowRight: () => addDays(date, 1),
+      ArrowUp: () => addDays(date, -7),
+      ArrowDown: () => addDays(date, 7),
+      Home: () => startOfWeek(date),
+      End: () => endOfWeek(date),
+      PageUp: () => addMonths(date, shiftKey ? -12 : -1),
+      PageDown: () => addMonths(date, shiftKey ? 12 : 1),
+    };
+    const target = Object.hasOwn(moves, key) ? moves[key] : undefined;
+    if (target) {
+      event.preventDefault();
+      this.moveFocus(target());
+    } else if (key === 'Enter' || key === ' ') {
+      event.preventDefault();
+      this.select(date);
+    }
+  };
+
+  // How the date relates to the chosen value or range.
+  private dayState(date: string): DayState {
+    if (!this.range) return { selected: date === this.value };
+    const { start, end } = this;
+    const picking = Boolean(start) && !end;
+    // While the user picks the end, the date under the pointer or focus previews the range.
+    const preview = picking ? (this._hover || this._focus) : '';
+    const last = end || (preview && compare(preview, start) > 0 ? preview : '');
+    return {
+      selected: date === start || date === end,
+      first: Boolean(start) && date === start && Boolean(last) && last !== start,
+      last: Boolean(last) && date === last && date !== start,
+      inside: Boolean(start && last) && compare(date, start) > 0 && compare(date, last) < 0,
+      preview: !end && Boolean(last),
+    };
+  }
+
+  private renderDay(date: string, tabDate: string): VNode {
+    const [, , day] = parts(date) ?? [0, 0, 0];
+    const s = this.dayState(date);
+    const off = blocked(date, this.limits);
+    const isToday = date === this.todayDate;
+    const classes = {
+      'bx-calendar__cell': true,
+      'bx-calendar__cell--today': isToday,
+      'bx-calendar__cell--inside': Boolean(s.inside),
+      'bx-calendar__cell--range-start': Boolean(s.first),
+      'bx-calendar__cell--range-end': Boolean(s.last),
+      'bx-calendar__cell--preview': Boolean(s.preview),
+    };
+    const selectedLike = s.selected || s.inside || (s.last && !s.preview);
+    return (
+      <td part="day" role="gridcell" class={classes} data-date={date} tabindex={date === tabDate ? '0' : '-1'}
+        aria-selected={selectedLike ? 'true' : 'false'}
+        aria-disabled={off ? 'true' : undefined} aria-current={isToday ? 'date' : undefined}
+        aria-label={`${formatFull(date)}${isToday ? ', today' : ''}`}>
+        <span class="bx-calendar__day" aria-hidden="true">{day}</span>
+      </td>
+    );
+  }
+
+  private renderNav(direction: 'prev' | 'next', blockedNav: boolean): VNode {
+    const label = direction === 'prev' ? 'Previous month' : 'Next month';
+    const step = (): void => this.shiftMonth(direction === 'prev' ? -1 : 1);
+    return (
+      <button part="nav-button" type="button" class="bx-calendar__nav" aria-label={label} disabled={blockedNav} onClick={step}>
+        <Icon name={direction === 'prev' ? 'chevron-left' : 'chevron-right'} class="bx-calendar__nav-icon" />
+      </button>
+    );
+  }
+
+  private renderWeek(year: number, month: number, w: number, lead: number, total: number, tabDate: string): VNode {
+    return (
+      <tr role="row">
+        {Array.from({ length: 7 }, (_, c) => {
+          const dayNumber = w * 7 + c - lead + 1;
+          return dayNumber < 1 || dayNumber > total
+            ? <td role="gridcell" class="bx-calendar__cell bx-calendar__cell--empty" aria-hidden="true"></td>
+            : this.renderDay(toISO(year, month, dayNumber), tabDate);
+        })}
+      </tr>
+    );
+  }
+
+  private renderMonth(first: string, index: number, count: number): VNode {
+    const [year, month] = parts(first) ?? [0, 0];
+    const lead = weekday(first);
+    const total = daysInMonth(year, month);
+    const weeks = Math.ceil((lead + total) / 7);
+    const tabDate = this.tabDate;
+    const titleId = `${this.uid}-title-${index}`;
+    const prevBlocked = Boolean(this.min) && compare(endOfMonth(addMonths(this.firstMonth, -1)), this.min) < 0;
+    const nextBlocked = Boolean(this.max) && compare(startOfMonth(addMonths(this.lastMonth, 1)), this.max) > 0;
+    return (
+      <div part="month" class="bx-calendar__month">
+        <div part="header" class="bx-calendar__header">
+          {index === 0 ? this.renderNav('prev', prevBlocked) : <span class="bx-calendar__nav-space"></span>}
+          <div part="title" class="bx-calendar__title" id={titleId} aria-live="polite">{formatMonth(first)}</div>
+          {index === count - 1 ? this.renderNav('next', nextBlocked) : <span class="bx-calendar__nav-space"></span>}
+        </div>
+        <table part="grid" class="bx-calendar__grid" role="grid" aria-labelledby={titleId}
+          onClick={this.handleClick} onKeyDown={this.handleKeydown} onPointerOver={this.handleHover}
+          onPointerLeave={this.handleLeave}>
+          <thead>
+            <tr role="row">
+              {SHORT_DAYS.map((d, i) => <th part="weekday" scope="col" class="bx-calendar__weekday" abbr={LONG_DAYS[i]}>{d}</th>)}
+            </tr>
+          </thead>
+          <tbody>
+            {Array.from({ length: weeks }, (_, w) => this.renderWeek(year, month, w, lead, total, tabDate))}
+          </tbody>
+        </table>
+      </div>
+    );
+  }
+
+  render(): VNode {
+    const starts = this.monthStarts;
+    return (
+      <div part="calendar" class={{ 'bx-calendar': true, 'bx-calendar--plain': this.plain }}>
+        <div class="bx-calendar__months">{starts.map((first, i) => this.renderMonth(first, i, starts.length))}</div>
+      </div>
+    );
+  }
+}

@@ -1,0 +1,105 @@
+/* Implements components/donut-chart/spec.md, spec version 0.1.0. */
+@layer bx.elements {
+  /* The chart is its own container, so the ring and the legend sit side by side only when there is room. */
+  .bx-donut-chart {
+    container-type: inline-size;
+  }
+
+  .bx-donut-chart__body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--bx-space-300);
+  }
+
+  .bx-donut-chart__plot {
+    flex: none;
+  }
+
+  .bx-donut-chart__legend {
+    inline-size: 100%;
+  }
+
+  .bx-donut-chart__segment {
+    fill: var(--bx-color-dataviz-categorical-1);
+    transition: opacity var(--bx-motion-duration-fast) var(--bx-motion-easing-standard);
+  }
+
+  .bx-donut-chart__segment--s2 { fill: var(--bx-color-dataviz-categorical-2); }
+  .bx-donut-chart__segment--s3 { fill: var(--bx-color-dataviz-categorical-3); }
+  .bx-donut-chart__segment--s4 { fill: var(--bx-color-dataviz-categorical-4); }
+  .bx-donut-chart__segment--s5 { fill: var(--bx-color-dataviz-categorical-5); }
+  .bx-donut-chart__segment--s6 { fill: var(--bx-color-dataviz-categorical-6); }
+  .bx-donut-chart__segment--s7 { fill: var(--bx-color-dataviz-categorical-7); }
+  .bx-donut-chart__segment--s8 { fill: var(--bx-color-dataviz-categorical-8); }
+
+  .bx-donut-chart__segment--other {
+    fill: var(--bx-color-dataviz-status-neutral);
+  }
+
+  .bx-donut-chart__segment--active {
+    opacity: 0.8;
+  }
+
+  .bx-donut-chart__total {
+    fill: var(--bx-color-text-primary);
+    font-family: var(--bx-type-kpi-md-font-family);
+    font-weight: var(--bx-type-kpi-md-font-weight);
+    font-size: var(--bx-type-kpi-md-font-size);
+    font-variant-numeric: var(--bx-type-kpi-md-font-variant-numeric);
+  }
+
+  .bx-donut-chart__center-label {
+    fill: var(--bx-color-text-secondary);
+    font-family: var(--bx-type-label-sm-font-family);
+    font-size: var(--bx-type-label-sm-font-size);
+  }
+
+  .bx-donut-chart__item {
+    padding-block: var(--bx-space-050);
+    border-radius: var(--bx-radius-control);
+  }
+
+  .bx-donut-chart__item--active {
+    background: color-mix(in srgb, var(--bx-color-text-primary) calc(var(--bx-opacity-state-hover) * 100%), transparent);
+  }
+
+  .bx-donut-chart__swatch--other {
+    color: var(--bx-color-dataviz-status-neutral);
+  }
+
+  .bx-donut-chart__share {
+    flex: none;
+    inline-size: 4.5em;
+    color: var(--bx-color-text-secondary);
+    text-align: end;
+    font-variant-numeric: tabular-nums;
+  }
+
+  @container (min-width: 480px) {
+    .bx-donut-chart__body {
+      flex-direction: row;
+      justify-content: center;
+      gap: var(--bx-space-500);
+    }
+
+    .bx-donut-chart__legend {
+      flex: 1;
+      min-inline-size: 0;
+      max-inline-size: 48ch;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bx-donut-chart__segment {
+      transition: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .bx-donut-chart__segment {
+      fill: CanvasText;
+      stroke: Canvas;
+    }
+  }
+}

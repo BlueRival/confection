@@ -1,0 +1,67 @@
+/* Implements components/treemap/spec.md, spec version 0.1.0. */
+@layer bx.elements {
+  .bx-treemap__tile {
+    fill: var(--bx-color-dataviz-categorical-1);
+    transition: opacity var(--bx-motion-duration-fast) var(--bx-motion-easing-standard);
+  }
+
+  .bx-treemap__tile--s2 { fill: var(--bx-color-dataviz-categorical-2); }
+  .bx-treemap__tile--s3 { fill: var(--bx-color-dataviz-categorical-3); }
+  .bx-treemap__tile--s4 { fill: var(--bx-color-dataviz-categorical-4); }
+  .bx-treemap__tile--s5 { fill: var(--bx-color-dataviz-categorical-5); }
+  .bx-treemap__tile--s6 { fill: var(--bx-color-dataviz-categorical-6); }
+  .bx-treemap__tile--s7 { fill: var(--bx-color-dataviz-categorical-7); }
+  .bx-treemap__tile--s8 { fill: var(--bx-color-dataviz-categorical-8); }
+
+  /* The group that holds the smallest parts, when there are more than 8 groups. */
+  .bx-treemap__tile--other { fill: var(--bx-color-status-neutral-solid); }
+
+  .bx-treemap__tile--active {
+    opacity: 0.8;
+  }
+
+  .bx-treemap__name {
+    fill: var(--bx-color-text-on-brand);
+    font-family: var(--bx-type-label-sm-font-family);
+    font-weight: var(--bx-font-weight-semibold);
+    font-size: var(--bx-type-label-sm-font-size);
+  }
+
+  .bx-treemap__amount {
+    fill: var(--bx-color-text-on-brand);
+    font-family: var(--bx-type-label-sm-font-family);
+    font-size: var(--bx-type-label-sm-font-size);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* The name and the amount inside a tile take the label color that the palette has for the series color of the tile, which reaches 4.5:1 on it. */
+  .bx-treemap__label--s1 { fill: var(--bx-color-dataviz-on-categorical-1); }
+  .bx-treemap__label--s2 { fill: var(--bx-color-dataviz-on-categorical-2); }
+  .bx-treemap__label--s3 { fill: var(--bx-color-dataviz-on-categorical-3); }
+  .bx-treemap__label--s4 { fill: var(--bx-color-dataviz-on-categorical-4); }
+  .bx-treemap__label--s5 { fill: var(--bx-color-dataviz-on-categorical-5); }
+  .bx-treemap__label--s6 { fill: var(--bx-color-dataviz-on-categorical-6); }
+  .bx-treemap__label--s7 { fill: var(--bx-color-dataviz-on-categorical-7); }
+  .bx-treemap__label--s8 { fill: var(--bx-color-dataviz-on-categorical-8); }
+  .bx-treemap__label--other { fill: var(--bx-color-status-neutral-on-solid); }
+
+  .bx-treemap__key--other { color: var(--bx-color-status-neutral-solid); }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bx-treemap__tile {
+      transition: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .bx-treemap__tile {
+      fill: Canvas;
+      stroke: CanvasText;
+    }
+
+    .bx-treemap__name,
+    .bx-treemap__amount {
+      fill: CanvasText;
+    }
+  }
+}

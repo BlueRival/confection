@@ -1,0 +1,40 @@
+/* Implements components/table-caption/spec.md, spec version 0.1.0. */
+/** A table caption names a table and, when needed, adds a note about its units, period, or source. */
+@layer bx.elements {
+  .bx-table-caption {
+    padding: var(--bx-space-200) var(--bx-space-200) var(--bx-space-150);
+    text-align: start;
+    caption-side: top;
+  }
+
+  .bx-table-caption__title {
+    display: block;
+    color: var(--bx-color-text-primary);
+    font-family: var(--bx-type-title-sm-font-family);
+    font-weight: var(--bx-type-title-sm-font-weight);
+    font-size: var(--bx-type-title-sm-font-size);
+    line-height: var(--bx-type-title-sm-line-height);
+    letter-spacing: var(--bx-type-title-sm-letter-spacing);
+  }
+
+  .bx-table-caption__note {
+    display: block;
+    margin-block-start: var(--bx-space-050);
+    color: var(--bx-color-text-secondary);
+    font-family: var(--bx-type-body-sm-font-family);
+    font-weight: var(--bx-type-body-sm-font-weight);
+    font-size: var(--bx-type-body-sm-font-size);
+    line-height: var(--bx-type-body-sm-line-height);
+    letter-spacing: var(--bx-type-body-sm-letter-spacing);
+  }
+
+  /* The caption below the table, for a source note. */
+  .bx-table-caption--end {
+    padding-block: var(--bx-space-150) var(--bx-space-200);
+    caption-side: bottom;
+  }
+
+  .bx-table-caption--end .bx-table-caption__note {
+    margin-block-start: 0;
+  }
+}

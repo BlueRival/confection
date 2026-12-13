@@ -1,0 +1,93 @@
+// The step after the Stencil build: it adds to the built library the module that registers every component in one call, the types the wrappers of the
+// frameworks need, the email module, the fonts, the token values, and the description of the library. Every file it reads and writes is under the root given.
+import fs from 'node:fs';
+import { build } from 'esbuild';
+import path from 'node:path';
+import { z } from 'zod';
+import { DESCRIPTION_FILE, SOURCE_ITEMS_FILE, sourceItemsSchema } from './boundaries/library-description.ts';
+import { stencilDocsSchema } from './boundaries/stencil-docs.ts';
+import { namedOutputs } from './builders/angular/outputs.ts';
+import { describeLibrary } from './builders/describe/describe-library.ts';
+import { declarationsIn } from './builders/describe/nested-types.ts';
+import type { Declarations } from './builders/describe/nested-types.ts';
+import { htmlElementTypes } from './builders/react/element-types.ts';
+import { elementInterface, globalElementInterfaces } from './builders/register/element-interface.ts';
+import { DEFINE_ALL_TYPES, defineAllModule, defineNames } from './builders/register/define-all.ts';
+import { listFiles } from './pipeline/sorted-files.ts';
+
+// The wrappers of the frameworks read the types of the settings of every tag from the entry of the library.
+const TAG_TYPES = "export type * from '../types/components';\n";
+
+/** What tells which source the Stencil build compiled, when it was not the source itself. */
+const sourceChoiceSchema = z.object({ srcDir: z.string() });
+/** What tells every compiler whether to write source maps. */
+const sourceMapsSchema = z.object({ compilerOptions: z.object({ sourceMap: z.boolean().default(false) }) });
+
+/** What tells whether to minify the scripts. */
+const minifySchema = z.object({ minify: z.boolean() });
+
+// A file with its text changed by `change`.
+function rewrite(file: string, change: (text: string) => string): void {
+  fs.writeFileSync(file, change(fs.readFileSync(file, 'utf8')));
+}
+
+// The module that registers every component, and the entry of the library with the types of the tags.
+function writeRegister(output: string): void {
+  const entry = path.join(output, 'index.d.ts');
+  const names = defineNames(fs.readFileSync(entry, 'utf8'));
+  if (names.length === 0) throw new Error(`The built library in ${output} exports no component`);
+  fs.writeFileSync(path.join(output, 'define-all.js'), defineAllModule(names));
+  fs.writeFileSync(path.join(output, 'define-all.d.ts'), DEFINE_ALL_TYPES);
+  rewrite(entry, (text) => (text.includes(TAG_TYPES) ? text : text + TAG_TYPES));
+}
+
+// The types of the tags and the wrappers, before the compilers of the frameworks read them.
+function writeTypes(root: string, output: string): void {
+  // The Angular wrappers: every output is named after its event.
+  rewrite(path.join(root, '.build', 'wrappers', 'angular', 'components.ts'), namedOutputs);
+  // The types file of each tag: the settings of the tag come before the HTML properties of the same name.
+  for (const file of fs.readdirSync(output).filter((name) => /^[a-z]+-.*\.d\.ts$/.test(name))) rewrite(path.join(output, file), elementInterface);
+  rewrite(path.join(output, '..', 'types', 'components.d.ts'), globalElementInterfaces);
+  // The React wrappers: the element of every tag is typed as an HTML element.
+  rewrite(path.join(root, '.build', 'wrappers', 'react', 'components.ts'), htmlElementTypes);
+}
+
+// The email module of the package: one file that needs no browser, with its types.
+async function writeEmail(root: string): Promise<void> {
+  const choice = path.join(root, '.build', 'source.json');
+  const source = fs.existsSync(choice) ? sourceChoiceSchema.parse(JSON.parse(fs.readFileSync(choice, 'utf8'))).srcDir : 'src';
+  const email = path.join(root, 'dist', 'email');
+  const { sourceMap } = sourceMapsSchema.parse(JSON.parse(fs.readFileSync(path.join(root, '.build', 'source-maps.tsconfig.json'), 'utf8'))).compilerOptions;
+  const { minify } = minifySchema.parse(JSON.parse(fs.readFileSync(path.join(root, '.build', 'minify.json'), 'utf8')));
+  await build({ entryPoints: [path.join(root, source, 'email', 'index.ts')], bundle: true, minify, sourcemap: sourceMap, format: 'esm', platform: 'neutral', outfile: path.join(email, 'index.js'), tsconfigRaw: {}, logLevel: 'warning' });
+  fs.copyFileSync(path.join(root, '.build', 'email', 'index.d.ts'), path.join(email, 'index.d.ts'));
+}
+
+const TYPES_END = '.d.ts';
+
+// The exported types of the types files of the library, by the place of each file.
+function readDeclarations(folder: string): Declarations {
+  return new Map(listFiles(folder, (file) => file.endsWith(TYPES_END)).map((file) => [path.relative(folder, file).slice(0, -TYPES_END.length), declarationsIn(fs.readFileSync(file, 'utf8'))]));
+}
+
+// The description of the library: the items that the step before the build wrote, with the components that the Stencil build lists.
+function writeDescription(root: string): void {
+  const items = sourceItemsSchema.parse(JSON.parse(fs.readFileSync(path.join(root, '.build', SOURCE_ITEMS_FILE), 'utf8')));
+  const docs = stencilDocsSchema.parse(JSON.parse(fs.readFileSync(path.join(root, 'dist', 'docs.json'), 'utf8')));
+  fs.writeFileSync(path.join(root, 'dist', DESCRIPTION_FILE), `${JSON.stringify(describeLibrary(items, docs, readDeclarations(path.join(root, 'dist', 'types'))), null, 2)}\n`);
+}
+
+/** Finishes the library that the Stencil build wrote under the root. */
+export async function finishLibrary(root: string): Promise<void> {
+  const output = path.join(root, 'dist', 'components');
+  writeRegister(output);
+  writeTypes(root, output);
+  await writeEmail(root);
+  writeDescription(root);
+  // The fonts of the package: the stylesheet of the font faces and the font files, as the step before the build wrote them.
+  fs.cpSync(path.join(root, '.build', 'fonts'), path.join(root, 'dist', 'fonts'), { recursive: true });
+  // The token values of both themes as a module of the package, with its types.
+  const generated = path.join(root, 'src', 'generated');
+  fs.copyFileSync(path.join(generated, 'tokens.mjs'), path.join(output, 'tokens.js'));
+  fs.copyFileSync(path.join(generated, 'tokens.d.mts'), path.join(output, 'tokens.d.ts'));
+}

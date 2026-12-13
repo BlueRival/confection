@@ -1,0 +1,15 @@
+/* Implements components/monospace-text/spec.md, spec version 0.1.0. */
+/** Monospace text is fixed-width text for identifiers, paths, commands, and values that a reader copies or compares. */
+@layer bx.elements {
+  .bx-monospace-text {
+    max-inline-size: 80ch;
+    color: var(--bx-color-text-primary);
+    font-family: var(--bx-type-code-md-font-family);
+    font-weight: var(--bx-type-code-md-font-weight);
+    font-size: var(--bx-type-code-md-font-size);
+    line-height: var(--bx-type-code-md-line-height);
+    letter-spacing: var(--bx-type-code-md-letter-spacing);
+    font-variant-ligatures: none;
+    overflow-wrap: anywhere;
+  }
+}

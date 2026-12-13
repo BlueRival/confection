@@ -1,0 +1,44 @@
+/* Implements components/period-picker/spec.md, spec version 0.1.0. The select, the buttons, and the custom range use
+   their own items; this file lays out the control area and the statement of the period. */
+@layer bx.elements {
+  .bx-period-picker {
+    gap: var(--bx-space-200);
+    min-inline-size: 0;
+  }
+
+  /* The label, the hint, the select, and the custom range, one under the other with no box of their own. */
+  .bx-period-picker__controls {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bx-space-150);
+  }
+
+  .bx-period-picker__heading {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bx-space-100);
+  }
+
+  .bx-period-picker__select {
+    inline-size: 100%;
+    max-inline-size: calc(24ch + var(--bx-space-500));
+  }
+
+  .bx-period-picker__custom {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bx-space-200);
+    align-items: stretch;
+    min-inline-size: 0;
+  }
+
+  /* The period in words, above the data it describes. */
+  .bx-period-picker__statement {
+    color: var(--bx-color-text-primary);
+    font-family: var(--bx-type-title-md-font-family);
+    font-weight: var(--bx-type-title-md-font-weight);
+    font-size: var(--bx-type-title-md-font-size);
+    line-height: var(--bx-type-title-md-line-height);
+    overflow-wrap: anywhere;
+  }
+}

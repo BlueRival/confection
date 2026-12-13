@@ -1,0 +1,175 @@
+// Implements components/column-chooser/spec.md, spec version 0.1.0. Renders the css-elements column chooser, the
+// button, and the checkbox inside its shadow root.
+import { Component, Element, Prop, State, h, Event } from '@stencil/core';
+import type { EventEmitter } from '@stencil/core';
+import type { VNode } from '@stencil/core';
+import { applyDefaults } from '../../../shared/defaults';
+import { Icon } from '../../../shared/icon/icon';
+import { placePopup } from '../../../shared/popup';
+import type { ChooserColumn } from './column-chooser.types';
+import type { MenuAlign } from '../../../shared/setting-types';
+
+let nextId = 0;
+
+// The defaults of the settings that hold a list: a setting that is not given takes its default (shared/defaults.ts).
+const DEFAULTS = {
+  columns: [] as ChooserColumn[],
+  hidden: [] as string[],
+  defaultHidden: [] as string[],
+};
+
+/**
+ * A button that opens a list of checkboxes that show and hide the columns of a data table. It does not change the
+ * table: the page passes the visible columns to the table's `columns`.
+ *
+ * `columns` is an array of `{ key, label, locked }`. `hidden` is the array of hidden column keys.
+ *
+ * @fires bx-columns-change - A column was shown or hidden. `detail.hidden` lists the hidden keys and `detail.visible` lists the shown keys, in table order.
+ * @part trigger - The button that opens the panel.
+ * @part panel - The popover with the checkboxes.
+ * @part option - One checkbox row.
+ * @part status - The text that counts the shown columns.
+ * @part reset - The button that restores the default columns.
+ * @part icon - Each icon it shows.
+ */
+@Component({
+  tag: 'bx-column-chooser',
+  styleUrls: [
+    '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../../actions/button/button.css',
+    '../../inputs/checkbox/checkbox.css', 'column-chooser.css', 'column-chooser.host.css',
+  ],
+  shadow: true,
+})
+export class BxColumnChooser {
+  @Element() host!: HTMLElement;
+
+  /** The columns to show, as a list. */
+  @Prop({ mutable: true }) columns: ChooserColumn[] = [];
+  /** The keys of the columns that are hidden now. */
+  @Prop({ mutable: true }) hidden: string[] = [];
+  /** The keys of the columns that are hidden after a reset. */
+  @Prop({ mutable: true }) defaultHidden: string[] = [];
+  /** The text of the button that opens the list. The accessible name when only the icon shows. */
+  @Prop() label = 'Columns';
+  /** Which edge of the button the panel lines up with: start or end. It takes the other edge when the panel would run past the side of the window. */
+  @Prop({ reflect: true }) align: MenuAlign = 'start';
+  /** Shows only the icon on the button. */
+  @Prop({ reflect: true }) iconOnly = false;
+  /** Whether the panel is open. */
+  @Prop({ mutable: true, reflect: true }) open = false;
+
+  @State() _end = false;
+
+  /** A column was shown or hidden. `detail.hidden` lists the hidden keys and `detail.visible` lists the shown keys, in table order. */
+  @Event({ eventName: 'bx-columns-change', bubbles: true, composed: true, cancelable: false }) bxColumnsChange!: EventEmitter<{ hidden: string[]; visible: string[] }>;
+
+  private readonly uid = `bx-column-chooser-${++nextId}`;
+  private placedFor = '';
+
+  private readonly outside = (event: Event): void => {
+    if (this.open && !event.composedPath().includes(this.host)) this.open = false;
+  };
+
+  connectedCallback(): void {
+    document.addEventListener('pointerdown', this.outside, true);
+  }
+
+  disconnectedCallback(): void {
+    document.removeEventListener('pointerdown', this.outside, true);
+  }
+
+  componentWillRender(): void {
+    applyDefaults<BxColumnChooser>(this, DEFAULTS);
+  }
+
+  // An open panel is measured once for each opening and each `align`, because a closed panel has no size.
+  componentDidRender(): void {
+    const wanted = this.open ? this.align : '';
+    if (wanted === this.placedFor) return;
+    this.placedFor = wanted;
+    const panel = this.host.shadowRoot?.querySelector<HTMLElement>('.bx-column-chooser__panel');
+    const trigger = this.host.shadowRoot?.querySelector('.bx-button');
+    if (this.open && panel && trigger) this._end = placePopup(panel, trigger, this.align).end;
+  }
+
+  private visibleKeys(): string[] {
+    return this.columns.filter((c) => !this.hidden.includes(c.key)).map((c) => c.key);
+  }
+
+  private change(hidden: string[]): void {
+    this.hidden = hidden;
+    const visible = this.visibleKeys();
+    this.bxColumnsChange.emit({ hidden: [...hidden], visible });
+  }
+
+  private toggle(column: ChooserColumn, shown: boolean): void {
+    this.change(shown ? this.hidden.filter((k) => k !== column.key) : [...this.hidden, column.key]);
+  }
+
+  private readonly reset = (): void => {
+    this.change([...this.defaultHidden]);
+  };
+
+  private readonly handleKeydown = (event: KeyboardEvent): void => {
+    if (event.key !== 'Escape' || !this.open) return;
+    event.stopPropagation();
+    this.open = false;
+    this.host.shadowRoot?.querySelector<HTMLElement>('.bx-button')?.focus();
+  };
+
+  private readonly handleFocusout = (event: FocusEvent): void => {
+    const next = event.relatedTarget;
+    if (this.open && next instanceof Node && !this.host.shadowRoot?.contains(next)) this.open = false;
+  };
+
+  private readonly handleTrigger = (): void => {
+    this.open = !this.open;
+  };
+
+  private renderOption(column: ChooserColumn, visibleCount: number): VNode {
+    const shown = !this.hidden.includes(column.key);
+    const locked = Boolean(column.locked);
+    const lastVisible = shown && visibleCount === 1;
+    return (
+      <label part="option" class="bx-checkbox">
+        <input type="checkbox" class="bx-checkbox__input" checked={shown} disabled={locked || lastVisible}
+          onChange={(e: Event) => this.toggle(column, (e.target as HTMLInputElement).checked)} />
+        <span class="bx-checkbox__box"></span>
+        <Icon name="check" class="bx-checkbox__icon bx-checkbox__icon--check" />
+        <Icon name="minus" class="bx-checkbox__icon bx-checkbox__icon--minus" />
+        <span class="bx-checkbox__label">{column.label}</span>
+        {locked ? <span class="bx-checkbox__hint">Always shown</span> : null}
+      </label>
+    );
+  }
+
+  private renderTrigger(): VNode {
+    const classes = { 'bx-button': true, 'bx-button--secondary': true, 'bx-button--sm': true, 'bx-button--icon-only': this.iconOnly };
+    return (
+      <button part="trigger" type="button" class={classes} aria-expanded={this.open ? 'true' : 'false'}
+        aria-controls={`${this.uid}-panel`} aria-label={this.iconOnly ? this.label : undefined} onClick={this.handleTrigger}>
+        <Icon name="eye" class="bx-button__icon" />
+        {this.iconOnly ? null : [<span>{this.label}</span>, <Icon name="chevron-down" class="bx-button__icon bx-column-chooser__chevron" />]}
+      </button>
+    );
+  }
+
+  render(): VNode {
+    const visible = this.visibleKeys();
+    const same = this.hidden.length === this.defaultHidden.length && this.hidden.every((k) => this.defaultHidden.includes(k));
+    const wrapper = { 'bx-column-chooser': true, 'bx-column-chooser--open': this.open, 'bx-column-chooser--end': this._end };
+    return (
+      <div class={wrapper} onKeyDown={this.handleKeydown} onFocusout={this.handleFocusout}>
+        {this.renderTrigger()}
+        <fieldset part="panel" id={`${this.uid}-panel`} class="bx-column-chooser__panel">
+          <legend class="bx-column-chooser__legend">Show columns</legend>
+          <div class="bx-column-chooser__list">{this.columns.map((c) => this.renderOption(c, visible.length))}</div>
+          <div class="bx-column-chooser__footer">
+            <span part="status" class="bx-column-chooser__status" role="status" aria-live="polite">{visible.length} of {this.columns.length} columns shown</span>
+            <button part="reset" type="button" class="bx-button bx-button--tertiary bx-button--sm" disabled={same} onClick={this.reset}>Reset to default</button>
+          </div>
+        </fieldset>
+      </div>
+    );
+  }
+}

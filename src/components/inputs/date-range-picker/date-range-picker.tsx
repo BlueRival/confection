@@ -1,0 +1,450 @@
+// Two date fields and one calendar for a range of dates. It renders the form field, text input, button, date picker, and date range picker inside its shadow root, and the calendar inside its popup.
+import { AttachInternals, Component, Element, Method, Prop, State, Watch, forceUpdate, h } from '@stencil/core';
+import type { VNode } from '@stencil/core';
+import { BxField } from '../../../shared/field';
+import type { NativeControl } from '../../../shared/field';
+import { checkText, compare, daysBetween, formatLong, formatUS, isValidISO } from '../../../shared/dates';
+import type { CheckTextOptions } from '../../../shared/dates';
+import { Icon } from '../../../shared/icon/icon';
+import { liveValue } from '../../../shared/live';
+import { placePopup } from '../../../shared/popup';
+import type { CalendarElement, CalendarSelectDetail, DateDisabled } from '../calendar/calendar.types';
+
+import type { RangeEnd } from './date-range-picker.types';
+
+interface Problems {
+  start: string;
+  end: string;
+}
+
+/**
+ * Two date fields, Start and End, and one calendar that shows 2 months and highlights the range. Typing is always
+ * allowed and checked. The control submits 2 ISO dates under the names `<name>-start` and `<name>-end`, or under
+ * `start-name` and `end-name` when those are set. The end is never before the start.
+ *
+ * @fires input - When the user types, or chooses a date in the calendar.
+ * @fires change - When the user commits a start or an end date, by leaving a field or by choosing dates in the calendar.
+ * @part group - The fieldset.
+ * @part legend - The legend, from the `label` property.
+ * @part fields - The row of the Start and End fields.
+ * @part start - The Start field with its label and error.
+ * @part end - The End field with its label and error.
+ * @part input - A native text input.
+ * @part button - A button that opens the calendar.
+ * @part popup - The popup that holds the calendar.
+ * @part calendar - The calendar.
+ * @part icon - Each icon it shows.
+ */
+@Component({
+  tag: 'bx-date-range-picker',
+  styleUrls: [
+    '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../form-field/form-field.css',
+    '../../feedback/inline-validation-message/inline-validation-message.css', '../text-input/text-input.css',
+    '../../actions/button/button.css', '../date-picker/date-picker.css', 'date-range-picker.css', 'date-range-picker.host.css',
+  ],
+  shadow: { delegatesFocus: true },
+  formAssociated: true,
+})
+export class BxDateRangePicker extends BxField {
+  @Element() host!: HTMLElement;
+  @AttachInternals() internals!: ElementInternals;
+
+  /** Not used by the range picker, which keeps its dates in `start` and `end`. */
+  @Prop({ mutable: true }) value = '';
+  /** The first date of the range, as an ISO date such as 2026-10-30. */
+  @Prop({ reflect: true, mutable: true }) start = '';
+  /** The last date of the range, as an ISO date such as 2026-10-30. */
+  @Prop({ reflect: true, mutable: true }) end = '';
+  /** The label of the start date field. */
+  @Prop() startLabel = 'Start date';
+  /** The label of the end date field. */
+  @Prop() endLabel = 'End date';
+  /** The name the start date is sent under with a form. */
+  @Prop() startName = '';
+  /** The name the end date is sent under with a form. */
+  @Prop() endName = '';
+  /** The earliest date that can be chosen, as an ISO date such as 2026-10-30. */
+  @Prop() min = '';
+  /** The latest date that can be chosen, as an ISO date such as 2026-10-30. */
+  @Prop() max = '';
+  /** The error shown when a typed date is after the latest date allowed. */
+  @Prop() maxMessage = '';
+  /** The most days the range may span, both ends counted. 0 means no limit. */
+  @Prop() maxDays = 0;
+  /** The date treated as today, as year-month-day. The default is the current date. */
+  @Prop() today = '';
+  /** The time zone that decides which day is today, as an IANA name. */
+  @Prop() timeZone = '';
+  /** An example of a valid date, shown as a hint. */
+  @Prop() example = '07/01/2026';
+  /** A function that says whether a date cannot be chosen. */
+  @Prop() isDateDisabled: DateDisabled | null = null;
+  /** Whether the item is open. */
+  @Prop({ reflect: true, mutable: true }) open = false;
+
+  @State() _startText = '';
+  @State() _endText = '';
+  @State() _touched = false;
+  @State() _above = false;
+  @State() _end = false;
+
+  private synced: Record<RangeEnd, string | undefined> = { start: undefined, end: undefined };
+  private opener: RangeEnd = 'start';
+  private snapshot: { start: string; end: string } | null = null;
+  private defaults = { start: '', end: '' };
+  private placeWanted = false;
+  private focusWanted = false;
+  private fieldFocusWanted = '';
+
+  private readonly outsidePointer = (event: Event): void => {
+    if (this.open && !event.composedPath().includes(this.host)) this.closePopup();
+  };
+
+  connectedCallback(): void {
+    this.defaults = { start: this.host.getAttribute('start') ?? '', end: this.host.getAttribute('end') ?? '' };
+    document.addEventListener('pointerdown', this.outsidePointer, true);
+  }
+
+  disconnectedCallback(): void {
+    document.removeEventListener('pointerdown', this.outsidePointer, true);
+  }
+
+  get limits(): CheckTextOptions {
+    return { min: this.min, max: this.max, isDateDisabled: this.isDateDisabled, example: this.example };
+  }
+
+  get calendar(): CalendarElement | null {
+    return this.host.shadowRoot?.querySelector<CalendarElement>('bx-calendar') ?? null;
+  }
+
+  // The Start input holds the validity message.
+  override get control(): NativeControl | null {
+    return this.host.shadowRoot?.querySelector<HTMLInputElement>('#start') ?? null;
+  }
+
+  private text(which: RangeEnd): string {
+    return which === 'start' ? this._startText : this._endText;
+  }
+
+  private setText(which: RangeEnd, text: string): void {
+    if (which === 'start') this._startText = text;
+    else this._endText = text;
+  }
+
+  private date(which: RangeEnd): string {
+    return which === 'start' ? this.start : this.end;
+  }
+
+  private setDate(which: RangeEnd, value: string): void {
+    if (which === 'start') this.start = value;
+    else this.end = value;
+  }
+
+  // Dates the consumer sets fill the text. Dates the user typed do not rewrite what was typed.
+  componentWillRender(): void {
+    for (const which of ['start', 'end'] as const) {
+      if (this.date(which) !== this.synced[which]) {
+        this.setText(which, isValidISO(this.date(which)) ? formatUS(this.date(which)) : '');
+        this.synced[which] = this.date(which);
+      }
+    }
+  }
+
+  // Both dates as the form submits them: 2 entries, or none when the control has no name.
+  override get formValue(): FormData | null {
+    const startName = this.startName || (this.name ? `${this.name}-start` : '');
+    const endName = this.endName || (this.name ? `${this.name}-end` : '');
+    if (!startName || !endName) return null;
+    const data = new FormData();
+    data.append(startName, this.start);
+    data.append(endName, this.end);
+    return data;
+  }
+
+  // What is wrong with one field. An empty field counts only after the user is done.
+  private ownProblem(text: string, noun: string): string {
+    if (!text.trim()) return this._touched && this.required ? `Enter ${noun} date in the format MM/DD/YYYY, for example ${this.example}` : '';
+    const checked = checkText(text, this.limits);
+    if (checked.problem && this.maxMessage && this.max) {
+      const ignoringMax = checkText(text, { ...this.limits, max: '' });
+      if (ignoringMax.value && compare(ignoringMax.value, this.max) > 0) return this.maxMessage;
+    }
+    return checked.problem;
+  }
+
+  // What is wrong with each field, in words that state the fix. Empty fields count only after the user is done.
+  get problems(): Problems {
+    const start = this.ownProblem(this._startText, 'a start');
+    let end = this.ownProblem(this._endText, 'an end');
+    // A start or end that is not a real date has no text in its field (the field is empty), and has no days to compare or count.
+    if (!start && !end && isValidISO(this.start) && isValidISO(this.end)) {
+      if (compare(this.start, this.end) > 0) end = 'The end date must be on or after the start date';
+      else if (this.maxDays && daysBetween(this.start, this.end) + 1 > this.maxDays) {
+        end = `The range cannot be longer than ${this.maxDays} days. Choose a shorter range.`;
+      }
+    }
+    return { start, end };
+  }
+
+  get shown(): Problems {
+    return this._touched ? this.problems : { start: '', end: '' };
+  }
+
+  /** The problem of the start field and of the end field as text, each empty when the field has none. It shows nothing and moves no focus. */
+  @Method()
+  async getProblems(): Promise<{ start: string; end: string }> {
+    return this.problems;
+  }
+
+  /** Shows the problems now, and moves focus to the first field with one. Returns true when the range is acceptable. */
+  @Method()
+  async validate(options: { focus?: boolean } = {}): Promise<boolean> {
+    const { focus = true } = options;
+    this._touched = true;
+    const { start, end } = this.problems;
+    if (focus && (start || end)) {
+      this.fieldFocusWanted = start ? '#start' : '#end';
+      forceUpdate(this.host);
+    }
+    return !start && !end;
+  }
+
+  /** Opens the calendar from the Start or the End field and moves focus into it. */
+  @Method()
+  async show(which: RangeEnd = 'start'): Promise<void> {
+    await this.showPopup(which);
+  }
+
+  /** Closes the calendar. With `restoreFocus`, focus returns to the button that opened it. */
+  @Method()
+  async close(options: { restoreFocus?: boolean } = {}): Promise<void> {
+    this.closePopup(options);
+  }
+
+  override get describedBy(): string {
+    return ['hint', this.error ? 'error' : ''].filter(Boolean).join(' ');
+  }
+
+  private fieldDescribedBy(which: RangeEnd): string {
+    return [this.describedBy, this.shown[which] ? `${which}-error` : ''].filter(Boolean).join(' ');
+  }
+
+  override renderHint(): VNode {
+    const format = `Use the format MM/DD/YYYY, for example ${this.example}.`;
+    return <p class="bx-form-field__hint" id="hint">{this.hint ? `${this.hint} ` : ''}{format}</p>;
+  }
+
+  private message(id: string, text: string): VNode | null {
+    return text ? (
+      <p role="paragraph" class="bx-inline-validation-message" id={id}>
+        <Icon name="error" class="bx-inline-validation-message__icon" />
+        <span class="bx-visually-hidden-text">Error: </span>{text}
+      </p>
+    ) : null;
+  }
+
+  override renderError(): VNode | null {
+    return this.message('error', this.error);
+  }
+
+  override syncValidity(): void {
+    const control = this.control;
+    if (!control) return;
+    const { start, end } = this.problems;
+    const problem = this.error || start || end;
+    if (problem) this.internals.setValidity({ customError: true }, problem, control);
+    else if (this.required && (!this.start || !this.end)) this.internals.setValidity({ valueMissing: true }, 'Enter a start date and an end date', control);
+    else this.internals.setValidity({});
+  }
+
+  formResetCallback(): void {
+    this.start = this.defaults.start;
+    this.end = this.defaults.end;
+    for (const which of ['start', 'end'] as const) this.setText(which, isValidISO(this.date(which)) ? formatUS(this.date(which)) : '');
+    this._touched = false;
+  }
+
+  formStateRestoreCallback(): void {
+    // The dates are not restored from the saved state.
+  }
+
+  @Watch('open')
+  onOpenChange(): void {
+    if (this.open) this.placeWanted = true;
+  }
+
+  override componentDidRender(): void {
+    super.componentDidRender();
+    if (this.placeWanted) {
+      this.placeWanted = false;
+      const popup = this.host.shadowRoot?.querySelector<HTMLElement>('.bx-date-picker__popup');
+      const fields = this.host.shadowRoot?.querySelector('.bx-date-range-picker__fields');
+      if (popup && fields) ({ above: this._above, end: this._end } = placePopup(popup, fields));
+    }
+    if (this.focusWanted) {
+      this.focusWanted = false;
+      void this.calendar?.focusDate();
+    }
+    if (this.fieldFocusWanted) {
+      const selector = this.fieldFocusWanted;
+      this.fieldFocusWanted = '';
+      this.host.shadowRoot?.querySelector<HTMLElement>(selector)?.focus();
+    }
+  }
+
+  private async showPopup(which: RangeEnd): Promise<void> {
+    if (this.disabled || this.open) return;
+    this.opener = which;
+    this.snapshot = { start: this.start, end: this.end };
+    await this.calendar?.reveal(this.start || this.end || undefined);
+    this.open = true;
+    this.focusWanted = true;
+  }
+
+  // Closing before the user chooses an end date puts the dates back as they were.
+  private closePopup({ restoreFocus = false }: { restoreFocus?: boolean } = {}): void {
+    if (!this.open) return;
+    this.open = false;
+    if (this.start && !this.end && this.snapshot) this.setDates(this.snapshot.start, this.snapshot.end);
+    this.snapshot = null;
+    if (restoreFocus) this.host.shadowRoot?.querySelector<HTMLElement>(`.bx-date-range-picker__item--${this.opener} .bx-date-picker__button`)?.focus();
+  }
+
+  private setDates(start: string, end: string): void {
+    this.start = start;
+    this.end = end;
+    this._startText = start ? formatUS(start) : '';
+    this._endText = end ? formatUS(end) : '';
+    this.synced = { start, end };
+    this.internals.setFormValue(this.formValue);
+  }
+
+  private typeIn(event: Event, which: RangeEnd): void {
+    const text = (event.target as HTMLInputElement).value;
+    this.setText(which, text);
+    const { value } = checkText(text, this.limits);
+    this.setDate(which, value);
+    this.synced[which] = value;
+    this.internals.setFormValue(this.formValue);
+  }
+
+  private readonly handleFieldChange = (): void => {
+    this.host.dispatchEvent(new Event('change', { bubbles: true }));
+  };
+
+  private inputKeydown(event: KeyboardEvent, which: RangeEnd): void {
+    if (event.key === 'ArrowDown' && event.altKey) {
+      event.preventDefault();
+      void this.showPopup(which);
+    } else if (event.key === 'Enter' && !event.isComposing && this.form) {
+      event.preventDefault();
+      this._touched = true;
+      this.internals.setFormValue(this.formValue);
+      this.form.requestSubmit();
+    }
+  }
+
+  private readonly handleKeydown = (event: KeyboardEvent): void => {
+    if (event.key === 'Escape' && this.open) {
+      event.stopPropagation();
+      this.closePopup({ restoreFocus: true });
+    }
+  };
+
+  // Problems show once focus leaves the whole control, so the user can finish both fields first.
+  // The calendar closes when the focus moves to another element of the page. Focus that goes to nothing, as when a screen reader moves on, leaves it open.
+  private readonly handleFocusout = (event: FocusEvent): void => {
+    const next = event.relatedTarget;
+    const inside = next instanceof Node && Boolean(this.host.shadowRoot?.contains(next));
+    if (this.open && !inside && next instanceof Node) this.closePopup();
+    if (!inside) this._touched = true;
+  };
+
+  private readonly handleClose = (): void => {
+    this.closePopup({ restoreFocus: true });
+  };
+
+  // The user chose a date in the calendar. The first choice sets the start; the second sets the end.
+  private readonly handleSelect = (event: CustomEvent<CalendarSelectDetail>): void => {
+    const { start = '', end = '' } = event.detail;
+    this.setDates(start, end);
+    this.host.dispatchEvent(new Event('input', { bubbles: true, composed: true }));
+    if (!end) return;
+    this._touched = true;
+    this.host.dispatchEvent(new Event('change', { bubbles: true }));
+    this.snapshot = null;
+    this.closePopup({ restoreFocus: true });
+  };
+
+  private renderField(which: RangeEnd, label: string): VNode {
+    const error = this.shown[which];
+    return (
+      <div part={which} class={`bx-date-range-picker__item bx-date-range-picker__item--${which}`}>
+        <label class="bx-form-field__label" htmlFor={which}>{label}</label>
+        {this.message(`${which}-error`, error)}
+        <div class="bx-date-picker__field">
+          <input part="input" id={which} class="bx-text-input bx-date-picker__input" type="text" inputMode="numeric"
+            autocomplete="off" value={this.text(which)} ref={liveValue(this.text(which))} required={this.required}
+            disabled={this.disabled} aria-invalid={error || this.error ? 'true' : undefined}
+            aria-describedby={this.fieldDescribedBy(which)} onInput={(e: Event) => this.typeIn(e, which)}
+            onChange={this.handleFieldChange} onKeyDown={(e: KeyboardEvent) => this.inputKeydown(e, which)} />
+          <button part="button" type="button" class="bx-date-picker__button" disabled={this.disabled}
+            aria-haspopup="dialog" aria-expanded={this.open ? 'true' : 'false'} aria-controls="popup"
+            aria-label={`Choose ${which === 'start' ? 'start' : 'end'} date${this.date(which) ? `, ${formatLong(this.date(which))}` : ''}`}
+            onClick={() => { if (this.open) this.closePopup(); else void this.showPopup(which); }}>
+            <Icon name="calendar" class="bx-date-picker__icon" />
+          </button>
+        </div>
+      </div>
+    );
+  }
+
+  // Tells the user what the next click in the calendar sets.
+  get calendarStatus(): string {
+    if (this.start && !this.end) return `Start date ${formatLong(this.start)}. Choose an end date.`;
+    if (this.start && this.end) return `${formatLong(this.start)} to ${formatLong(this.end)}. Choose a new start date to change the range.`;
+    return 'Choose a start date, then an end date.';
+  }
+
+  private renderPopup(): VNode {
+    return (
+      <div part="popup" id="popup" class="bx-date-picker__popup" role="dialog" aria-label="Choose dates" tabindex="-1">
+        <bx-calendar part="calendar" plain range months={2} start={this.start || undefined} end={this.end || undefined}
+          today={this.today || undefined} timeZone={this.timeZone || undefined} min={this.min || undefined}
+          max={this.max || undefined} isDateDisabled={this.isDateDisabled} onBx-select={this.handleSelect}></bx-calendar>
+        <div class="bx-date-picker__footer">
+          <span class="bx-date-range-picker__status" role="status">{this.open ? this.calendarStatus : ''}</span>
+          <button type="button" class="bx-button bx-button--tertiary bx-button--sm" onClick={this.handleClose}>Close</button>
+        </div>
+      </div>
+    );
+  }
+
+  render(): VNode {
+    const wrapper = {
+      'bx-date-picker': true,
+      'bx-date-range-picker__wrap': true,
+      'bx-date-picker--open': this.open,
+      'bx-date-picker--above': this._above,
+      'bx-date-picker--end': this._end,
+    };
+    const invalid = Boolean(this.error || this.shown.start || this.shown.end);
+    return (
+      <fieldset part="group" class={{ 'bx-form-field': true, 'bx-date-range-picker': true, 'bx-form-field--error': invalid }}
+        disabled={this.disabled} aria-describedby={this.describedBy}>
+        {this.renderLabel('legend')}
+        <div class="bx-date-range-picker__body">
+          {this.renderHint()}
+          {this.renderError()}
+          <div class={wrapper} onKeyDown={this.handleKeydown} onFocusout={this.handleFocusout}>
+            <div part="fields" class="bx-date-range-picker__fields">
+              {this.renderField('start', this.startLabel)}
+              {this.renderField('end', this.endLabel)}
+            </div>
+            {this.renderPopup()}
+          </div>
+        </div>
+      </fieldset>
+    );
+  }
+}

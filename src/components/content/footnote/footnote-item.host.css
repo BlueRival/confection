@@ -1,0 +1,4 @@
+:host {
+  display: block;
+  scroll-margin-block: var(--bx-space-400);
+}

@@ -1,0 +1,164 @@
+/* Implements components/button/spec.md, spec version 0.2.0. */
+@layer bx.elements {
+  .bx-button {
+    --_button-background: var(--bx-color-action-primary-background);
+    --_button-background-end: var(--bx-color-action-primary-background-end, var(--_button-background));
+    --_button-background-hover: var(--bx-color-action-primary-background-hover);
+    --_button-background-pressed: var(--bx-color-action-primary-background-pressed);
+    --_button-text: var(--bx-color-action-primary-text);
+    --_button-border: transparent;
+
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--bx-space-100);
+    min-block-size: var(--bx-size-control-md);
+    min-inline-size: var(--bx-size-control-md);
+    max-inline-size: 100%;
+    padding: var(--bx-space-050) var(--bx-space-250);
+    border: var(--bx-border-width-thin) solid var(--_button-border);
+    border-radius: var(--bx-radius-control);
+    background: linear-gradient(135deg, var(--_button-background), var(--_button-background-end));
+    color: var(--_button-text);
+    font-family: var(--bx-type-label-lg-font-family);
+    font-weight: var(--bx-font-weight-semibold);
+    font-size: var(--bx-type-label-lg-font-size);
+    line-height: var(--bx-type-label-lg-line-height);
+    letter-spacing: var(--bx-type-label-lg-letter-spacing);
+    text-align: center;
+    text-decoration: none;
+    /* A label that does not fit on one line wraps inside the button. */
+    white-space: normal;
+    overflow-wrap: break-word;
+    cursor: pointer;
+    user-select: none;
+    transition:
+      background-color var(--bx-motion-duration-fast) var(--bx-motion-easing-standard),
+      border-color var(--bx-motion-duration-fast) var(--bx-motion-easing-standard),
+      box-shadow var(--bx-motion-duration-fast) var(--bx-motion-easing-standard);
+  }
+
+  .bx-button:hover {
+    background: var(--_button-background-hover);
+    color: var(--_button-text);
+  }
+
+  .bx-button:active {
+    background: var(--_button-background-pressed);
+  }
+
+  .bx-button:focus-visible {
+    outline: var(--bx-focus-ring-width) solid var(--bx-focus-ring-color);
+    outline-offset: var(--bx-focus-ring-offset);
+  }
+
+  .bx-button--primary {
+    box-shadow: var(--bx-elevation-1);
+  }
+
+  .bx-button--secondary {
+    --_button-background: var(--bx-color-action-secondary-background);
+    --_button-background-end: var(--_button-background);
+    --_button-background-hover: var(--bx-color-action-secondary-background-hover);
+    --_button-background-pressed: var(--bx-color-action-secondary-background-pressed);
+    --_button-text: var(--bx-color-action-secondary-text);
+    --_button-border: var(--bx-color-action-secondary-border);
+  }
+
+  .bx-button--tertiary {
+    --_button-background: transparent;
+    --_button-background-end: var(--_button-background);
+    --_button-background-hover: var(--bx-color-state-hover);
+    --_button-background-pressed: var(--bx-color-state-pressed);
+    --_button-text: var(--bx-color-text-link);
+    padding-inline: var(--bx-space-150);
+  }
+
+  .bx-button--warning {
+    --_button-background: var(--bx-color-action-warning-background);
+    --_button-background-end: var(--_button-background);
+    --_button-background-hover: var(--bx-color-action-warning-background-hover);
+    --_button-background-pressed: var(--bx-color-action-warning-background-pressed);
+    --_button-text: var(--bx-color-action-warning-text);
+  }
+
+  /* A system with no accent action has no accent tokens. Each value then falls back to the primary action, so the button looks like the primary button. */
+  .bx-button--accent {
+    --_button-background: var(--bx-color-action-accent-background, var(--bx-color-action-primary-background));
+    --_button-background-end: var(--bx-color-action-accent-background, var(--bx-color-action-primary-background-end, var(--bx-color-action-primary-background)));
+    --_button-background-hover: var(--bx-color-action-accent-background-hover, var(--bx-color-action-primary-background-hover));
+    --_button-background-pressed: var(--bx-color-action-accent-background-pressed, var(--bx-color-action-primary-background-pressed));
+    --_button-text: var(--bx-color-action-accent-text, var(--bx-color-action-primary-text));
+  }
+
+  .bx-button--sm {
+    min-block-size: var(--bx-size-control-sm);
+    min-inline-size: var(--bx-size-control-sm);
+    padding-inline: var(--bx-space-150);
+    font-size: var(--bx-type-label-md-font-size);
+    line-height: var(--bx-type-label-md-line-height);
+  }
+
+  .bx-button--lg {
+    min-block-size: var(--bx-size-control-lg);
+    min-inline-size: var(--bx-size-control-lg);
+    padding-inline: var(--bx-space-300);
+  }
+
+  .bx-button--full-width {
+    display: flex;
+    inline-size: 100%;
+  }
+
+  .bx-button--icon-only {
+    padding-inline: 0;
+  }
+
+  .bx-button__icon {
+    inline-size: 1.25em;
+    block-size: 1.25em;
+    flex: none;
+  }
+
+  .bx-button__spinner {
+    inline-size: 1.25em;
+    block-size: 1.25em;
+    flex: none;
+    border: var(--bx-border-width-thick) solid currentColor;
+    border-inline-end-color: transparent;
+    border-radius: var(--bx-radius-pill);
+    animation: bx-button-spin var(--bx-motion-duration-deliberate) linear infinite;
+  }
+
+  .bx-button[disabled],
+  .bx-button[aria-disabled="true"] {
+    cursor: not-allowed;
+    box-shadow: none;
+    background: var(--bx-color-control-background-disabled);
+    border-color: var(--bx-color-control-border-disabled);
+    color: var(--bx-color-text-disabled);
+  }
+
+  .bx-button--tertiary[disabled],
+  .bx-button--tertiary[aria-disabled="true"] {
+    background: transparent;
+    border-color: transparent;
+  }
+
+  .bx-button--loading,
+  .bx-button--loading:hover {
+    cursor: progress;
+  }
+
+  @keyframes bx-button-spin {
+    to {
+      transform: rotate(1turn);
+    }
+  }
+
+  @media (forced-colors: active) {
+    .bx-button {
+      border-color: ButtonText;
+    }
+  }
+}

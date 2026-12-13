@@ -1,0 +1,105 @@
+/* Implements components/site-identifier/spec.md, spec version 0.2.0. */
+@layer bx.elements {
+  .bx-site-identifier {
+    min-width: 0;
+    padding-block: var(--bx-space-400);
+    background: var(--bx-color-background-brand);
+    color: var(--bx-color-text-on-brand);
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .bx-site-identifier__inner {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bx-space-300);
+  }
+
+  .bx-site-identifier__identity {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--bx-space-200);
+  }
+
+  /* The logo is an img that the consumer puts in the logo slot. */
+  .bx-site-identifier__logo,
+  .bx-site-identifier__identity ::slotted(img) {
+    flex: none;
+    max-block-size: var(--bx-space-800);
+    inline-size: auto;
+  }
+
+  .bx-site-identifier__account {
+    font-family: var(--bx-type-title-lg-font-family);
+    font-weight: var(--bx-type-title-lg-font-weight);
+    font-size: var(--bx-type-title-lg-font-size);
+    line-height: var(--bx-type-title-lg-line-height);
+    letter-spacing: var(--bx-type-title-lg-letter-spacing);
+    text-wrap: balance;
+  }
+
+  .bx-site-identifier__product {
+    font-family: var(--bx-type-body-md-font-family);
+    font-weight: var(--bx-type-body-md-font-weight);
+    font-size: var(--bx-type-body-md-font-size);
+    line-height: var(--bx-type-body-md-line-height);
+    letter-spacing: var(--bx-type-body-md-letter-spacing);
+  }
+
+  .bx-site-identifier__statement {
+    padding-block-start: var(--bx-space-200);
+    border-block-start: var(--bx-border-width-thin) solid color-mix(in srgb, currentColor 35%, transparent);
+    font-family: var(--bx-type-body-sm-font-family);
+    font-weight: var(--bx-type-body-sm-font-weight);
+    font-size: var(--bx-type-body-sm-font-size);
+    line-height: var(--bx-type-body-sm-line-height);
+  }
+
+  .bx-site-identifier__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--bx-space-300);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .bx-site-identifier__link {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: var(--bx-size-target-comfortable);
+    color: var(--bx-color-text-on-brand);
+    font-family: var(--bx-type-label-md-font-family);
+    font-weight: var(--bx-type-label-md-font-weight);
+    font-size: var(--bx-type-label-md-font-size);
+    line-height: var(--bx-type-label-md-line-height);
+    letter-spacing: var(--bx-type-label-md-letter-spacing);
+    text-decoration-line: underline;
+  }
+
+  .bx-site-identifier__link:hover {
+    color: var(--bx-color-text-on-brand);
+  }
+
+  @container (min-width: 480px) {
+    .bx-site-identifier__identity {
+      flex-direction: row;
+      align-items: center;
+      gap: var(--bx-space-300);
+    }
+
+    .bx-site-identifier__product {
+      padding-inline-start: var(--bx-space-300);
+      border-inline-start: var(--bx-border-width-thin) solid color-mix(in srgb, currentColor 35%, transparent);
+    }
+
+    .bx-site-identifier__link {
+      min-block-size: var(--bx-size-target-min);
+    }
+
+    .bx-site-identifier__links {
+      gap: var(--bx-space-100) var(--bx-space-400);
+    }
+  }
+}

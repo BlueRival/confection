@@ -1,0 +1,51 @@
+// Implements components/inline-message/spec.md, spec version 0.2.0. Renders the css-elements inline message inside its shadow root.
+import { Component, Prop, h } from '@stencil/core';
+import { Icon } from '../../../shared/icon/icon';
+import type { IconName } from '../../../shared/icon/icon-paths';
+
+// Each variant has a hidden prefix word and an icon of the same name.
+const PREFIXES: Readonly<Record<string, string>> = { info: 'Information: ', success: 'Success: ', warning: 'Warning: ', error: 'Error: ' };
+const ICONS: Readonly<Record<string, IconName>> = { info: 'info', success: 'success', warning: 'warning', error: 'error' };
+const LIVE = ['status', 'alert'];
+
+/**
+ * An inline message states one short fact or result inside a card, a panel, or a table cell. The sentence is the
+ * content between the tags. The optional action is a link: its text is `action` and its target is `action-href`. Set
+ * `live` to `status`, or to `alert` for an error, when the message appears after the page has loaded.
+ *
+ * @slot - The sentence.
+ * @part base - The message surface.
+ * @part icon - The variant icon.
+ * @part text - The sentence, with its hidden prefix.
+ * @part prefix - The visually hidden word that names the variant.
+ * @part action - The action link.
+ */
+@Component({
+  tag: 'bx-inline-message',
+  styleUrls: [
+    '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'inline-message.css', 'inline-message.host.css',
+  ],
+  shadow: true,
+})
+export class BxInlineMessage {
+  /** The kind of message: info, success, warning, or error. */
+  @Prop({ reflect: true }) variant: 'info' | 'success' | 'warning' | 'error' = 'info';
+  /** The text of the action link. */
+  @Prop() action = '';
+  /** The address of the action link. */
+  @Prop() actionHref = '#';
+  /** The live region role: `status`, or `alert` for an error. Set it when the message appears after the page has loaded. */
+  @Prop({ reflect: true }) live: '' | 'status' | 'alert' = '';
+
+  render() {
+    const variant = PREFIXES[this.variant] ? this.variant : 'info';
+    return (
+      <div part="base" class={{ 'bx-inline-message': true, [`bx-inline-message--${variant}`]: variant !== 'info' }}
+        role={LIVE.includes(this.live) ? this.live : undefined}>
+        <Icon name={ICONS[variant] ?? 'info'} class="bx-inline-message__icon" />
+        <span part="text" class="bx-inline-message__text"><span part="prefix" class="bx-visually-hidden-text">{PREFIXES[variant]}</span><slot></slot></span>
+        {this.action ? <a part="action" class="bx-inline-message__action" href={this.actionHref || '#'}>{this.action}</a> : null}
+      </div>
+    );
+  }
+}

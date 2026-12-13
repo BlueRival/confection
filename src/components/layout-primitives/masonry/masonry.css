@@ -1,0 +1,40 @@
+/* Columns whose items keep their own height. Until the page is measured, and in print, the items fill rows as in a grid. */
+@layer bx.elements {
+  .bx-masonry {
+    --_column-width: 17.5rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--_column-width)), 1fr));
+    align-items: start;
+    gap: var(--bx-space-300);
+  }
+
+  .bx-masonry--column-sm {
+    --_column-width: 12.5rem;
+  }
+
+  .bx-masonry--column-lg {
+    --_column-width: 24rem;
+  }
+
+  .bx-masonry--gap-tight {
+    gap: var(--bx-space-200);
+  }
+
+  .bx-masonry--gap-loose {
+    gap: var(--bx-space-400);
+  }
+
+  /* Each item is a container, so what is in it responds to the width of its column. */
+  .bx-masonry__item {
+    container-type: inline-size;
+    min-inline-size: 0;
+  }
+
+  /* All items share one row of the grid, which is as tall as the tallest column. Each one starts as far down as the items above it reach. */
+  @media not print {
+    .bx-masonry--placed > .bx-masonry__item {
+      grid-area: 1 / var(--_column);
+      margin-block-start: var(--_top);
+    }
+  }
+}

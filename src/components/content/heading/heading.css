@@ -1,0 +1,85 @@
+/* Implements components/heading/spec.md, spec version 0.1.0. */
+/** A heading is a heading element at a stated level, with an appearance chosen separately from the level. */
+@layer bx.elements {
+  .bx-heading {
+    color: var(--bx-color-text-primary);
+    text-wrap: balance;
+    font-family: var(--bx-type-headline-md-font-family);
+    font-weight: var(--bx-type-headline-md-font-weight);
+    font-size: var(--bx-type-headline-md-size-fluid);
+    line-height: var(--bx-type-headline-md-line-height);
+    letter-spacing: var(--bx-type-headline-md-letter-spacing);
+  }
+
+  .bx-heading--display-lg {
+    font-family: var(--bx-type-display-lg-font-family);
+    font-weight: var(--bx-type-display-lg-font-weight);
+    font-size: var(--bx-type-display-lg-size-fluid);
+    line-height: var(--bx-type-display-lg-line-height);
+    letter-spacing: var(--bx-type-display-lg-letter-spacing);
+  }
+
+  .bx-heading--display-md {
+    font-family: var(--bx-type-display-md-font-family);
+    font-weight: var(--bx-type-display-md-font-weight);
+    font-size: var(--bx-type-display-md-size-fluid);
+    line-height: var(--bx-type-display-md-line-height);
+    letter-spacing: var(--bx-type-display-md-letter-spacing);
+  }
+
+  .bx-heading--display-sm {
+    font-family: var(--bx-type-display-sm-font-family);
+    font-weight: var(--bx-type-display-sm-font-weight);
+    font-size: var(--bx-type-display-sm-size-fluid);
+    line-height: var(--bx-type-display-sm-line-height);
+    letter-spacing: var(--bx-type-display-sm-letter-spacing);
+  }
+
+  .bx-heading--headline-lg {
+    font-family: var(--bx-type-headline-lg-font-family);
+    font-weight: var(--bx-type-headline-lg-font-weight);
+    font-size: var(--bx-type-headline-lg-size-fluid);
+    line-height: var(--bx-type-headline-lg-line-height);
+    letter-spacing: var(--bx-type-headline-lg-letter-spacing);
+  }
+
+  .bx-heading--headline-md {
+    font-family: var(--bx-type-headline-md-font-family);
+    font-weight: var(--bx-type-headline-md-font-weight);
+    font-size: var(--bx-type-headline-md-size-fluid);
+    line-height: var(--bx-type-headline-md-line-height);
+    letter-spacing: var(--bx-type-headline-md-letter-spacing);
+  }
+
+  .bx-heading--headline-sm {
+    font-family: var(--bx-type-headline-sm-font-family);
+    font-weight: var(--bx-type-headline-sm-font-weight);
+    font-size: var(--bx-type-headline-sm-size-fluid);
+    line-height: var(--bx-type-headline-sm-line-height);
+    letter-spacing: var(--bx-type-headline-sm-letter-spacing);
+  }
+
+  .bx-heading--title-lg {
+    font-family: var(--bx-type-title-lg-font-family);
+    font-weight: var(--bx-type-title-lg-font-weight);
+    font-size: var(--bx-type-title-lg-font-size);
+    line-height: var(--bx-type-title-lg-line-height);
+    letter-spacing: var(--bx-type-title-lg-letter-spacing);
+  }
+
+  .bx-heading--title-md {
+    font-family: var(--bx-type-title-md-font-family);
+    font-weight: var(--bx-type-title-md-font-weight);
+    font-size: var(--bx-type-title-md-font-size);
+    line-height: var(--bx-type-title-md-line-height);
+    letter-spacing: var(--bx-type-title-md-letter-spacing);
+  }
+
+  .bx-heading--title-sm {
+    font-family: var(--bx-type-title-sm-font-family);
+    font-weight: var(--bx-type-title-sm-font-weight);
+    font-size: var(--bx-type-title-sm-font-size);
+    line-height: var(--bx-type-title-sm-line-height);
+    letter-spacing: var(--bx-type-title-sm-letter-spacing);
+  }
+}

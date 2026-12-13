@@ -1,0 +1,78 @@
+/* Implements components/block-quote/spec.md, spec version 0.2.0. */
+@layer bx.elements {
+  .bx-block-quote {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bx-space-150);
+    min-width: 0;
+    margin: 0;
+    padding-inline-start: var(--bx-space-250);
+    border-inline-start: var(--bx-border-width-heavy) solid var(--bx-color-border-brand);
+  }
+
+  .bx-block-quote__text {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bx-space-150);
+    max-inline-size: 60ch;
+    margin: 0;
+    color: var(--bx-color-text-primary);
+    font-family: var(--bx-type-body-lg-font-family);
+    font-weight: var(--bx-type-body-lg-font-weight);
+    font-size: var(--bx-type-body-lg-font-size);
+    line-height: var(--bx-type-body-lg-line-height);
+    letter-spacing: var(--bx-type-body-lg-letter-spacing);
+    text-wrap: pretty;
+  }
+
+  /* The attribution starts with a short rule drawn relative to the text, so the file holds no dash character. */
+  .bx-block-quote__source {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--bx-space-050) var(--bx-space-100);
+    color: var(--bx-color-text-secondary);
+    font-family: var(--bx-type-label-md-font-family);
+    font-weight: var(--bx-type-label-md-font-weight);
+    font-size: var(--bx-type-label-md-font-size);
+    line-height: var(--bx-type-label-md-line-height);
+    letter-spacing: var(--bx-type-label-md-letter-spacing);
+  }
+
+  .bx-block-quote__source::before {
+    content: "";
+    flex: none;
+    inline-size: 1.5em;
+    block-size: 1px;
+    background: var(--bx-color-border-strong);
+  }
+
+  /* A thin vertical rule separates each part of the source line from the next. The rule ends the part before it, so when the line wraps the rule stays at the end of the line
+     with the part before it and never starts a line. */
+  .bx-block-quote__cite,
+  .bx-block-quote__detail {
+    display: flex;
+    align-items: center;
+    gap: var(--bx-space-100);
+  }
+
+  .bx-block-quote__source > :not(:last-child)::after {
+    content: "";
+    flex: none;
+    inline-size: 1px;
+    block-size: 1em;
+    background: var(--bx-color-border-strong);
+  }
+
+  .bx-block-quote__cite {
+    font-style: normal;
+    font-weight: var(--bx-font-weight-semibold);
+    color: var(--bx-color-text-primary);
+  }
+
+  @container (min-width: 480px) {
+    .bx-block-quote {
+      padding-inline-start: var(--bx-space-300);
+    }
+  }
+}

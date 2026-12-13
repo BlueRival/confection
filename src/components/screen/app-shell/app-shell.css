@@ -1,0 +1,142 @@
+/* Implements layouts/app-shell/spec.md, spec version 0.2.0. */
+@layer bx.elements {
+  /* The shell is the container for the header, the footer, and the arrangement of the regions. */
+  .bx-app-shell {
+    container-type: inline-size;
+    display: flex;
+    flex-direction: column;
+    min-block-size: 100%;
+    background: var(--bx-color-background-canvas);
+    color: var(--bx-color-text-primary);
+  }
+
+  /* A banner of the site, if it has one, and the app header. The banner scrolls away. The header sticks from the default range. */
+  .bx-app-shell__header {
+    position: relative;
+    z-index: var(--bx-z-sticky);
+  }
+
+  /* Body: navigation and work area. */
+  .bx-app-shell__body {
+    --_margin: var(--bx-grid-margin-compact);
+
+    display: grid;
+    flex: 1;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: var(--bx-space-300);
+    inline-size: 100%;
+    max-inline-size: var(--bx-content-max-width);
+    margin-inline: auto;
+    padding: var(--bx-space-300) var(--_margin) var(--bx-space-600);
+  }
+
+  .bx-app-shell__nav {
+    min-width: 0;
+  }
+
+  /* Work area: the main region and the optional supporting pane. The pane wraps below the main region when the
+     main region would be narrower than 480 pixels. */
+  .bx-app-shell__work {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    gap: var(--bx-space-400) var(--bx-space-500);
+    min-width: 0;
+  }
+
+  /* The main region is a container, so the content responds to its own width and not to the width of the page. */
+  .bx-app-shell__main {
+    container-type: inline-size;
+    flex: 999 1 calc(var(--bx-space-1200) * 5);
+    min-width: 0;
+    scroll-margin-block-start: calc(var(--bx-space-1000) * 2);
+  }
+
+  .bx-app-shell__main:focus {
+    outline: none;
+  }
+
+  .bx-app-shell__content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bx-space-400);
+  }
+
+  .bx-app-shell__pane {
+    container-type: inline-size;
+    flex: 1 1 calc(var(--bx-space-1200) * 3);
+    min-width: 0;
+    padding: var(--bx-space-250);
+    border: var(--bx-border-width-thin) solid var(--bx-color-border-subtle);
+    border-radius: var(--bx-radius-container);
+    background: var(--bx-color-background-surface);
+  }
+
+  /* Page header inside the main region: title group on the left, actions on the right. */
+  .bx-app-shell__page-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: var(--bx-space-200) var(--bx-space-300);
+  }
+
+  .bx-app-shell__titles {
+    display: flex;
+    flex: 1 1 calc(var(--bx-space-1200) * 3);
+    flex-direction: column;
+    gap: var(--bx-space-050);
+    min-width: 0;
+  }
+
+  .bx-app-shell__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--bx-space-100);
+  }
+
+  .bx-app-shell__footer {
+    margin-block-start: auto;
+  }
+
+  /* Without navigation the body is 1 column at every size. */
+  .bx-app-shell--no-nav .bx-app-shell__body {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  /* Default: 8 column grid margins, the header sticks. */
+  @container (min-width: 480px) {
+    .bx-app-shell__header {
+      position: sticky;
+      inset-block-start: 0;
+    }
+
+    .bx-app-shell__body {
+      --_margin: var(--bx-grid-margin-medium);
+
+      padding-block-start: var(--bx-space-400);
+    }
+  }
+
+  /* Wide: 12 column grid margins. The navigation is a column beside the work area. */
+  @container (min-width: 800px) {
+    .bx-app-shell__body {
+      --_margin: var(--bx-grid-margin-expanded);
+
+      gap: var(--bx-space-500);
+      padding-block-start: var(--bx-space-500);
+    }
+
+    .bx-app-shell:not(.bx-app-shell--no-nav) .bx-app-shell__body {
+      grid-template-columns: auto minmax(0, 1fr);
+    }
+
+    .bx-app-shell__nav {
+      position: sticky;
+      inset-block-start: calc(var(--bx-space-1000) * 2);
+      align-self: start;
+    }
+  }
+}

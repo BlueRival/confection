@@ -1,0 +1,80 @@
+import { describe, expect, it } from 'vitest';
+import { mount } from '../../../../spec-support/mount.ts';
+import './accordion-item.tsx';
+import './accordion.tsx';
+import { checkContract } from '../../../../spec-support/contract.ts';
+import { mountElement } from '../../../../spec-support/mount-sample.ts';
+import { rendered } from '../../../../spec-support/mount.ts';
+import { allInside, click, heard, inside } from '../../../../spec-support/user.ts';
+import { samples } from './accordion.samples.ts';
+
+describe('accordion', () => {
+  it('renders bx-accordion with its defaults', async () => {
+    const host = await mount('<bx-accordion></bx-accordion>');
+    expect(host.classList.contains('hydrated')).toBe(true);
+  });
+
+  interface ItemHost extends HTMLElement { open: boolean; setOpen(open: boolean, emit?: boolean): Promise<void> }
+  const FOUR = '<bx-accordion-item heading="A"><p>a</p></bx-accordion-item><bx-accordion-item heading="B" open><p>b</p></bx-accordion-item><bx-accordion-item heading="C"><p>c</p></bx-accordion-item>';
+  const itemsOf = (host: HTMLElement): ItemHost[] => [...host.querySelectorAll<ItemHost>('bx-accordion-item')];
+
+  it('opens and closes an item on a click, says it in aria-expanded, and tells the page once each time', async () => {
+    const host = await mountElement('bx-accordion', {}, FOUR);
+    const [first] = itemsOf(host);
+    const toggles = heard(host, 'bx-toggle');
+    const trigger = inside(first!, 'button');
+    await click(trigger);
+    expect([first!.open, trigger.getAttribute('aria-expanded'), toggles]).toEqual([true, 'true', [{ open: true }]]);
+    await click(trigger);
+    expect([first!.open, trigger.getAttribute('aria-expanded'), toggles]).toEqual([false, 'false', [{ open: true }, { open: false }]]);
+  });
+
+  it('tells the page only when setOpen is asked to emit and the state changes', async () => {
+    const host = await mountElement('bx-accordion', {}, FOUR);
+    const [first] = itemsOf(host);
+    const toggles = heard(host, 'bx-toggle');
+    await first!.setOpen(true);
+    expect([first!.open, toggles.length]).toEqual([true, 0]);
+    await first!.setOpen(true, true);
+    expect(toggles).toHaveLength(0);
+    await first!.setOpen(false, true);
+    expect(toggles).toEqual([{ open: false }]);
+  });
+
+  it('closes the other items when one opens only with single, and not without it', async () => {
+    const free = await mountElement('bx-accordion', {}, FOUR);
+    const [a1] = itemsOf(free);
+    await a1!.setOpen(true);
+    await rendered();
+    expect(itemsOf(free).map((item) => item.open)).toEqual([true, true, false]);
+    const single = await mountElement('bx-accordion', { single: true }, FOUR);
+    const [a2, b2, c2] = itemsOf(single);
+    expect([a2!.open, b2!.open, c2!.open]).toEqual([false, true, false]);
+    await click(inside(c2!, 'button'));
+    await rendered();
+    expect([a2!.open, b2!.open, c2!.open]).toEqual([false, false, true]);
+  });
+
+  it('takes the heading level of its items from the accordion, and opens or closes all with the show all button', async () => {
+    const host = await mountElement('bx-accordion', { headingLevel: 5, showAll: true }, FOUR);
+    expect(itemsOf(host).map((item) => inside(item, '[role="heading"]').getAttribute('aria-level'))).toEqual(['5', '5', '5']);
+    const all = inside(host, '.bx-accordion__toggle-all');
+    expect(all.textContent).toContain('Show all sections');
+    await click(all);
+    await rendered();
+    expect([itemsOf(host).map((item) => item.open), all.getAttribute('aria-expanded'), all.textContent]).toEqual([[true, true, true], 'true', 'Hide all sections']);
+    await click(all);
+    await rendered();
+    expect(itemsOf(host).map((item) => item.open)).toEqual([false, false, false]);
+    expect(allInside(await mountElement('bx-accordion', { showAll: true, single: true }, FOUR), '.bx-accordion__toggle-all')).toHaveLength(0);
+  });
+
+});
+
+checkContract(import.meta.dirname, samples, {
+  settings: ['headingLevel', 'single'],
+  classes: [
+    'bx-accordion__clip', 'bx-accordion__content', 'bx-accordion__heading', 'bx-accordion__item', 'bx-accordion__item--open',
+    'bx-accordion__panel--collapsible', 'bx-accordion__panel--open', 'bx-accordion__title', 'bx-accordion__trigger',
+  ],
+});

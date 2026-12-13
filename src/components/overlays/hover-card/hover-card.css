@@ -1,0 +1,71 @@
+@layer bx.elements {
+  .bx-hover-card {
+    --_gap: var(--bx-space-100);
+    position: relative;
+    display: inline-block;
+    max-inline-size: 100%;
+  }
+
+  /* A closed card is display none, so it is out of the layout, the Tab order, and the accessibility tree. The card itself has no surface: its
+     padding fills the gap to the trigger, so the pointer stays on the card on its way over. Its place is a real `left`
+     and not a translate: the page would count the room of a translated card twice and scroll sideways. */
+  .bx-hover-card__card {
+    position: absolute;
+    z-index: var(--bx-z-dropdown);
+    inset-block-start: 100%;
+    left: var(--_left, 0);
+    display: none;
+    /* A stack gives no width of its own, so the card needs a smallest width. */
+    inline-size: max-content;
+    min-inline-size: min(16rem, 100vw - 2 * var(--bx-space-200));
+    max-inline-size: min(22rem, 100vw - 2 * var(--bx-space-200));
+    padding-block-start: var(--_gap);
+    opacity: 0;
+    text-align: start;
+    white-space: normal;
+    transition:
+      opacity var(--bx-motion-duration-fast) var(--bx-motion-easing-exit),
+      display var(--bx-motion-duration-fast) allow-discrete;
+  }
+
+  /* No room below the trigger: the card opens above it. */
+  .bx-hover-card--above .bx-hover-card__card {
+    inset-block: auto 100%;
+    padding-block: 0 var(--_gap);
+  }
+
+  .bx-hover-card--open .bx-hover-card__card {
+    display: block;
+    opacity: 1;
+    transition:
+      opacity var(--bx-motion-duration-fast) var(--bx-motion-easing-enter),
+      display var(--bx-motion-duration-fast) allow-discrete;
+  }
+
+  @starting-style {
+    .bx-hover-card--open .bx-hover-card__card {
+      opacity: 0;
+    }
+  }
+
+  .bx-hover-card__surface {
+    display: flow-root;
+    padding: var(--bx-space-200);
+    border: var(--bx-border-width-thin) solid var(--bx-color-border-default);
+    border-radius: var(--bx-radius-container);
+    background: var(--bx-color-background-surface-raised);
+    box-shadow: var(--bx-elevation-3);
+    color: var(--bx-color-text-primary);
+    font-family: var(--bx-type-body-sm-font-family);
+    font-weight: var(--bx-type-body-sm-font-weight);
+    font-size: var(--bx-type-body-sm-font-size);
+    line-height: var(--bx-type-body-sm-line-height);
+    letter-spacing: var(--bx-type-body-sm-letter-spacing);
+  }
+
+  @media print {
+    .bx-hover-card__card {
+      display: none;
+    }
+  }
+}

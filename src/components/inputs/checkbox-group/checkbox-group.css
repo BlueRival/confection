@@ -1,0 +1,45 @@
+/* Implements components/checkbox-group/spec.md, spec version 0.1.0. The options use the checkbox classes. */
+@layer bx.elements {
+  .bx-checkbox-group {
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+  }
+
+  .bx-checkbox-group--error {
+    padding-inline-start: var(--bx-space-200);
+    border-inline-start: var(--bx-border-width-heavy) solid var(--bx-color-border-error);
+  }
+
+  /* Everything after the legend. The body is the container that decides whether inline options sit in a row. */
+  .bx-checkbox-group__body {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bx-space-100);
+    min-inline-size: 0;
+    margin-block-start: var(--bx-space-100);
+    container-type: inline-size;
+  }
+
+  .bx-checkbox-group__options {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bx-space-050);
+  }
+
+  /* Up to 3 short options sit in a row from the default range. */
+  @container (min-width: 480px) {
+    .bx-checkbox-group__options--inline {
+      flex-flow: row wrap;
+      column-gap: var(--bx-space-400);
+    }
+  }
+
+  /* The select-all option sits above the options, separated by a rule. */
+  .bx-checkbox-group__select-all {
+    padding-block-end: var(--bx-space-100);
+    margin-block-end: var(--bx-space-100);
+    border-block-end: var(--bx-border-width-thin) solid var(--bx-color-border-default);
+  }
+}

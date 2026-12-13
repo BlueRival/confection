@@ -1,0 +1,38 @@
+/* Implements components/figure-and-caption/spec.md, spec version 0.2.0. */
+@layer bx.elements {
+  .bx-figure-and-caption {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bx-space-150);
+    min-width: 0;
+  }
+
+  .bx-figure-and-caption__media {
+    overflow-x: auto;
+    border: var(--bx-border-width-thin) solid var(--bx-color-border-subtle);
+    border-radius: var(--bx-radius-container);
+    background: var(--bx-color-background-surface);
+  }
+
+  /* The consumer supplies the image or chart, so its elements are styled through the media part. */
+  .bx-figure-and-caption__media > :is(img, svg),
+  .bx-figure-and-caption__media ::slotted(:is(img, svg)) {
+    inline-size: 100%;
+    block-size: auto;
+  }
+
+  .bx-figure-and-caption__caption {
+    min-width: 0;
+  }
+
+  .bx-figure-and-caption__label {
+    color: var(--bx-color-text-primary);
+    font-weight: var(--bx-font-weight-bold);
+  }
+
+  .bx-figure-and-caption__source {
+    display: block;
+    margin-block-start: var(--bx-space-025);
+    color: var(--bx-color-text-tertiary);
+  }
+}

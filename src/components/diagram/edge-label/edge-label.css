@@ -1,0 +1,43 @@
+/* Implements components/edge-label/spec.md, spec version 0.1.0. */
+/** An edge label is text placed on a connector. */
+@layer bx.elements {
+  .bx-edge-label {
+    color: var(--bx-color-text-primary);
+  }
+
+  .bx-edge-label__plate {
+    fill: var(--bx-color-background-canvas);
+    stroke: none;
+    rx: var(--bx-radius-detail);
+    ry: var(--bx-radius-detail);
+  }
+
+  .bx-edge-label--on-surface .bx-edge-label__plate {
+    fill: var(--bx-color-background-surface);
+  }
+
+  .bx-edge-label--on-subtle .bx-edge-label__plate {
+    fill: var(--bx-color-background-surface-subtle);
+  }
+
+  .bx-edge-label__text {
+    font-family: var(--bx-type-caption-font-family);
+    font-weight: var(--bx-type-caption-font-weight);
+    font-size: var(--bx-type-caption-font-size);
+    line-height: var(--bx-type-caption-line-height);
+    letter-spacing: var(--bx-type-caption-letter-spacing);
+    fill: var(--bx-color-text-primary);
+    text-anchor: middle;
+    dominant-baseline: central;
+  }
+
+  /* A drawing keeps a readable size. A narrow figure scrolls it sideways, and a wide figure stops it from growing. */
+  .bx-edge-label__canvas {
+    display: block;
+    inline-size: 100%;
+    min-inline-size: 40em;
+    max-inline-size: 64em;
+    margin-inline: auto;
+    block-size: auto;
+  }
+}

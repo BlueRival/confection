@@ -1,0 +1,46 @@
+/* Implements components/confirmation-dialog/spec.md, spec version 0.1.0. */
+@layer bx.elements {
+  /* The content of a confirmation dialog's body. The window itself comes from modal-dialog.css. */
+  .bx-confirmation-dialog__content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bx-space-250);
+    min-inline-size: 0;
+  }
+
+  .bx-confirmation-dialog__summary {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--bx-space-200);
+  }
+
+  /* The warning mark. The shape names the warning, so the color is not the only cue. */
+  .bx-confirmation-dialog__icon {
+    flex: none;
+    inline-size: var(--bx-size-control-md);
+    block-size: var(--bx-size-control-md);
+    padding: var(--bx-space-100);
+    border: var(--bx-border-width-thin) solid var(--bx-color-status-warning-border);
+    border-radius: var(--bx-radius-pill);
+    background: var(--bx-color-status-warning-background);
+    color: var(--bx-color-status-warning-icon);
+  }
+
+  .bx-confirmation-dialog__message {
+    flex: 1;
+    min-inline-size: 0;
+    max-inline-size: 60ch;
+    margin: 0;
+    padding-block-start: var(--bx-space-050);
+    color: var(--bx-color-text-primary);
+    font-family: var(--bx-type-body-md-font-family);
+    font-weight: var(--bx-type-body-md-font-weight);
+    font-size: var(--bx-type-body-md-font-size);
+    line-height: var(--bx-type-body-md-line-height);
+    text-wrap: pretty;
+  }
+
+  .bx-confirmation-dialog__confirm-text {
+    inline-size: 100%;
+  }
+}

@@ -1,0 +1,1 @@
+:host { display: block; block-size: 100%; } :host(:fullscreen) { overflow: auto; background: Canvas; }

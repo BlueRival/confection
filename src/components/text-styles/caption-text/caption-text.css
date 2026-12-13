@@ -1,0 +1,12 @@
+/* Implements components/caption-text/spec.md, spec version 0.1.0. */
+/** Caption text is small text that describes a figure, a table, or a chart. */
+@layer bx.elements {
+  .bx-caption-text {
+    color: var(--bx-color-text-secondary);
+    font-family: var(--bx-type-caption-font-family);
+    font-weight: var(--bx-type-caption-font-weight);
+    font-size: var(--bx-type-caption-font-size);
+    line-height: var(--bx-type-caption-line-height);
+    letter-spacing: var(--bx-type-caption-letter-spacing);
+  }
+}

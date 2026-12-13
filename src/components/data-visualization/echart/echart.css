@@ -1,0 +1,49 @@
+/* Implements components/echart/spec.md, spec version 0.1.0. */
+@layer bx.elements {
+  .bx-echart {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bx-space-150);
+    min-inline-size: 0;
+    margin: 0;
+  }
+
+  .bx-echart__title {
+    margin: 0;
+    color: var(--bx-color-text-primary);
+    font-family: var(--bx-type-title-sm-font-family);
+    font-weight: var(--bx-type-title-sm-font-weight);
+    font-size: var(--bx-type-title-sm-font-size);
+    line-height: var(--bx-type-title-sm-line-height);
+  }
+
+  .bx-echart__description {
+    margin: 0;
+    max-inline-size: 72ch;
+    color: var(--bx-color-text-secondary);
+    font-family: var(--bx-type-body-sm-font-family);
+    font-size: var(--bx-type-body-sm-font-size);
+    line-height: var(--bx-type-body-sm-line-height);
+    text-wrap: pretty;
+  }
+
+  .bx-echart__chart {
+    inline-size: 100%;
+    min-inline-size: 0;
+    block-size: calc(var(--bx-space-1000) * 4);
+    border-radius: var(--bx-radius-container);
+  }
+
+  .bx-echart__chart--sm { block-size: calc(var(--bx-space-1000) * 2.5); }
+  .bx-echart__chart--md { block-size: calc(var(--bx-space-1000) * 4); }
+  .bx-echart__chart--lg { block-size: calc(var(--bx-space-1000) * 6); }
+
+  .bx-echart__table {
+    min-inline-size: 0;
+  }
+
+  .bx-echart__scroll {
+    max-block-size: calc(var(--bx-space-1000) * 4);
+    overflow: auto;
+  }
+}
