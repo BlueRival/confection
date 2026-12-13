@@ -38,7 +38,7 @@
     font-size: var(--bx-type-title-md-font-size);
   }
 
-  /* An account with no known name shows a person icon on a neutral circle. */
+  /* An account with no known name shows a person icon on a neutral circle. A photo stands on it too, inside a line that suits any photo. */
   .bx-avatar--neutral {
     border-color: var(--bx-color-border-default);
     background: var(--bx-color-background-surface-subtle);
@@ -62,7 +62,7 @@
     block-size: 55%;
   }
 
-  /* A picture the consumer supplies. It fills the circle. */
+  /* A photo fills the circle. */
   .bx-avatar__image {
     display: block;
     inline-size: 100%;

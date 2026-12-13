@@ -1,0 +1,50 @@
+@layer bx.elements {
+  .bx-avatar-group {
+    --_size: var(--bx-size-control-md);
+    --_overlap: var(--bx-space-100);
+
+    display: flex;
+    flex-wrap: wrap;
+    row-gap: var(--bx-space-050);
+    margin: 0;
+    /* The room that the overlap of the first circle takes back. */
+    padding: 0;
+    padding-inline-start: var(--_overlap);
+    list-style: none;
+  }
+
+  .bx-avatar-group--sm {
+    --_size: var(--bx-size-control-sm);
+    --_overlap: var(--bx-space-050);
+  }
+
+  .bx-avatar-group--lg {
+    --_size: var(--bx-space-800);
+  }
+
+  /* Each circle covers the edge of the one before it, with a line in the color of the surface between them. */
+  .bx-avatar-group__person,
+  .bx-avatar-group__more {
+    display: flex;
+    margin-inline-start: calc(-1 * var(--_overlap));
+    border-radius: var(--bx-radius-pill);
+    background: var(--bx-color-background-surface);
+    box-shadow: 0 0 0 var(--bx-border-width-thick) var(--bx-color-background-surface);
+  }
+
+  .bx-avatar-group__more {
+    box-sizing: border-box;
+    align-items: center;
+    justify-content: center;
+    min-inline-size: var(--_size);
+    block-size: var(--_size);
+    padding-inline: var(--bx-space-050);
+    border: var(--bx-border-width-thin) solid var(--bx-color-border-default);
+    background: var(--bx-color-background-surface-subtle);
+    color: var(--bx-color-text-primary);
+    font-family: var(--bx-type-label-sm-font-family);
+    font-weight: var(--bx-type-label-sm-font-weight);
+    font-size: var(--bx-type-label-sm-font-size);
+    line-height: 1;
+  }
+}

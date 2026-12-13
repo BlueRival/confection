@@ -9,14 +9,15 @@
 - A logo for an account or a service: use `image`. This system draws no logo.
 - An icon that stands for a thing: use `icon`.
 - A count or a state: use `badge`.
+- Several people in one place: use `avatar-group`.
 - A control that opens an account menu: use a `button` that contains the avatar.
 
 ## Content rules
 
 1. Use the initials of the person's display name: "Maria Santos" gives "MS". A single name gives 1 letter.
 2. Show the name next to the avatar whenever there is room. Set `decorative`, so the avatar is hidden from assistive technology.
-3. Use a picture only when the person supplied it. Never use a stock photograph or a generated face.
-4. Alt text for a picture states the name: "Maria Santos". A picture with the name beside it has empty alt text.
+3. Use a photo only when the person supplied it, with its address in `src`. Never use a stock photograph or a generated face.
+4. Set `name` for a photo too. It is what a screen reader says, and its initials show when the photo does not load.
 
 ## Accessibility
 
@@ -28,6 +29,7 @@
 
 ## Related items
 
+- `avatar-group`: several people in one row.
 - `image`: a picture or a logo.
 - `icon`: an interface icon.
 - `label-text`: the style of a name beside an avatar.
