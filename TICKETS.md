@@ -76,7 +76,7 @@ each spec file.
 | --- | --- |
 | base | [tickets/base/base.md](tickets/base/base.md) |
 
-## Components and layouts (333)
+## Components and layouts (334)
 
 | Element | Ticket |
 | --- | --- |
@@ -288,6 +288,7 @@ each spec file.
 | inputs/number-input | [tickets/components/inputs/number-input.md](tickets/components/inputs/number-input.md) |
 | inputs/one-time-code-input | [tickets/components/inputs/one-time-code-input.md](tickets/components/inputs/one-time-code-input.md) |
 | inputs/password-input | [tickets/components/inputs/password-input.md](tickets/components/inputs/password-input.md) |
+| inputs/password-strength | [tickets/components/inputs/password-strength.md](tickets/components/inputs/password-strength.md) |
 | inputs/period-picker | [tickets/components/inputs/period-picker.md](tickets/components/inputs/period-picker.md) |
 | inputs/period-selection | [tickets/components/inputs/period-selection.md](tickets/components/inputs/period-selection.md) |
 | inputs/radio-group | [tickets/components/inputs/radio-group.md](tickets/components/inputs/radio-group.md) |

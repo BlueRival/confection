@@ -1,5 +1,6 @@
 // The remaining characters under a field. It renders the character count inside its shadow root.
 import { Component, Element, Prop, State, Watch, h } from '@stencil/core';
+import { FollowedField } from '../../../shared/followed-field';
 
 // A screen reader hears the remaining count only when this many characters or fewer remain.
 const ANNOUNCE_AT = 20;
@@ -31,56 +32,22 @@ export class BxCharacterCount {
   @State() fieldLimit: number | null = null;
   @State() announcement = '';
 
-  private field: Element | null = null;
+  private readonly field = new FollowedField(this.host, (typed) => this.measure(typed));
   private timer = 0;
-  private readonly listener = (): void => this.measure(true);
 
   connectedCallback(): void {
     // The field may be later in the document than the count, so look once the document has been read.
-    queueMicrotask(() => this.attach());
+    queueMicrotask(() => this.field.attach(this.for));
   }
 
   disconnectedCallback(): void {
-    this.detach();
+    this.field.detach();
     clearTimeout(this.timer);
   }
 
   @Watch('for')
   onForChange(): void {
-    this.attach();
-  }
-
-  private detach(): void {
-    this.field?.removeEventListener('input', this.listener);
-    this.field?.removeEventListener('change', this.listener);
-    this.field = null;
-  }
-
-  // The field is the element named by `for`, or the field inside the slot.
-  private findField(): Element | null {
-    if (this.for) {
-      // The root of an element that is on a page is the document or a shadow root.
-      return this.host.isConnected ? (this.host.getRootNode() as Document | ShadowRoot).getElementById(this.for) : null;
-    }
-    const slotted = this.host.shadowRoot?.querySelector('slot')?.assignedElements({ flatten: true }) ?? [];
-    for (const el of slotted) {
-      if (el.matches('input, textarea, [name], bx-text-input, bx-textarea')) return el;
-      const inner = el.querySelector('input, textarea, bx-text-input, bx-textarea');
-      if (inner) return inner;
-    }
-    return null;
-  }
-
-  private attach(): void {
-    const field = this.findField();
-    if (field === this.field) { this.measure(false); return; }
-    this.detach();
-    this.field = field;
-    if (field) {
-      field.addEventListener('input', this.listener);
-      field.addEventListener('change', this.listener);
-    }
-    this.measure(false);
+    this.field.attach(this.for);
   }
 
   // The limit the field names itself: its maxlength attribute, or else its maxlength property.
@@ -93,10 +60,8 @@ export class BxCharacterCount {
 
   // Reads the field's text length and its own limit. A key press schedules an announcement, loading the page does not.
   private measure(typing: boolean): void {
-    const field = this.field;
-    const value: unknown = field ? Reflect.get(field, 'value') : undefined;
-    this.length = field ? String(value ?? '').length : 0;
-    this.fieldLimit = field ? this.limitOf(field) : null;
+    this.length = this.field.value.length;
+    this.fieldLimit = this.field.element ? this.limitOf(this.field.element) : null;
     if (!typing) return;
     clearTimeout(this.timer);
     this.timer = window.setTimeout(() => {
@@ -122,7 +87,7 @@ export class BxCharacterCount {
   }
 
   private readonly handleSlotChange = (): void => {
-    this.attach();
+    this.field.attach(this.for);
   };
 
   render() {

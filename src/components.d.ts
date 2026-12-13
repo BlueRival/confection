@@ -64,6 +64,7 @@ import { TourStep } from "./components/overlays/onboarding-tour/onboarding-tour.
 import { CodeCharacters } from "./components/inputs/one-time-code-input/one-time-code-input.helpers";
 import { FooterGroup } from "./components/page/page-footer-block/page-footer-block.types";
 import { HeaderLink } from "./components/page/page-header-block/page-header-block.types";
+import { PasswordRule } from "./components/inputs/password-strength/password-strength.types";
 import { SparkValue } from "./shared/sparkline/sparkline.types";
 import { PeriodPickerPreset } from "./components/inputs/period-picker/period-picker.helpers";
 import { PeriodPreset } from "./components/inputs/period-selection/period-selection.types";
@@ -147,6 +148,7 @@ export { TourStep } from "./components/overlays/onboarding-tour/onboarding-tour.
 export { CodeCharacters } from "./components/inputs/one-time-code-input/one-time-code-input.helpers";
 export { FooterGroup } from "./components/page/page-footer-block/page-footer-block.types";
 export { HeaderLink } from "./components/page/page-header-block/page-header-block.types";
+export { PasswordRule } from "./components/inputs/password-strength/password-strength.types";
 export { SparkValue } from "./shared/sparkline/sparkline.types";
 export { PeriodPickerPreset } from "./components/inputs/period-picker/period-picker.helpers";
 export { PeriodPreset } from "./components/inputs/period-selection/period-selection.types";
@@ -7182,6 +7184,26 @@ export namespace Components {
         "value": string;
     }
     /**
+     * The rules of a password field, each marked as the password meets it. It reads the field it names with `for`, or the
+     * field it wraps. It does not keep the password, and it does not guess how hard the password is to crack.
+     */
+    interface BxPasswordStrength {
+        /**
+          * The id of the password field.
+         */
+        "for"?: string;
+        /**
+          * The line above the rules.
+          * @default 'Your password must have:'
+         */
+        "heading": string;
+        /**
+          * The rules, in the order they are shown.
+          * @default []
+         */
+        "rules": PasswordRule[];
+    }
+    /**
      * A tiny line with no axes that shows a percentage over time. The scale always runs from 0 to 100, so the line's height
      * is the real value. An optional target is drawn as a line across the scale. The size comes from the container, like
      * `bx-sparkline`: the height is 1.5em and the width is 6em unless the container sets it. The large size is 3em by 12em.
@@ -14133,6 +14155,16 @@ declare global {
         new (): HTMLBxPasswordInputElement;
     };
     /**
+     * The rules of a password field, each marked as the password meets it. It reads the field it names with `for`, or the
+     * field it wraps. It does not keep the password, and it does not guess how hard the password is to crack.
+     */
+    interface HTMLBxPasswordStrengthElement extends Components.BxPasswordStrength, HTMLStencilElement {
+    }
+    var HTMLBxPasswordStrengthElement: {
+        prototype: HTMLBxPasswordStrengthElement;
+        new (): HTMLBxPasswordStrengthElement;
+    };
+    /**
      * A tiny line with no axes that shows a percentage over time. The scale always runs from 0 to 100, so the line's height
      * is the real value. An optional target is drawn as a line across the scale. The size comes from the container, like
      * `bx-sparkline`: the height is 1.5em and the width is 6em unless the container sets it. The large size is 3em by 12em.
@@ -15659,6 +15691,7 @@ declare global {
         "bx-page-header-block": HTMLBxPageHeaderBlockElement;
         "bx-pagination": HTMLBxPaginationElement;
         "bx-password-input": HTMLBxPasswordInputElement;
+        "bx-password-strength": HTMLBxPasswordStrengthElement;
         "bx-percent-sparkline": HTMLBxPercentSparklineElement;
         "bx-period-picker": HTMLBxPeriodPickerElement;
         "bx-period-selection": HTMLBxPeriodSelectionElement;
@@ -22905,6 +22938,26 @@ declare namespace LocalJSX {
         "value"?: string;
     }
     /**
+     * The rules of a password field, each marked as the password meets it. It reads the field it names with `for`, or the
+     * field it wraps. It does not keep the password, and it does not guess how hard the password is to crack.
+     */
+    interface BxPasswordStrength {
+        /**
+          * The id of the password field.
+         */
+        "for"?: string;
+        /**
+          * The line above the rules.
+          * @default 'Your password must have:'
+         */
+        "heading"?: string;
+        /**
+          * The rules, in the order they are shown.
+          * @default []
+         */
+        "rules"?: PasswordRule[];
+    }
+    /**
      * A tiny line with no axes that shows a percentage over time. The scale always runs from 0 to 100, so the line's height
      * is the real value. An optional target is drawn as a line across the scale. The size comes from the container, like
      * `bx-sparkline`: the height is 1.5em and the width is 6em unless the container sets it. The large size is 3em by 12em.
@@ -28307,6 +28360,10 @@ declare namespace LocalJSX {
         "maxlength": number;
         "shown": boolean;
     }
+    interface BxPasswordStrengthAttributes {
+        "for": string;
+        "heading": string;
+    }
     interface BxPercentSparklineAttributes {
         "skeletonActive": boolean;
         "label": string;
@@ -29220,6 +29277,7 @@ declare namespace LocalJSX {
         "bx-page-header-block": Omit<BxPageHeaderBlock, keyof BxPageHeaderBlockAttributes> & { [K in keyof BxPageHeaderBlock & keyof BxPageHeaderBlockAttributes]?: BxPageHeaderBlock[K] } & { [K in keyof BxPageHeaderBlock & keyof BxPageHeaderBlockAttributes as `attr:${K}`]?: BxPageHeaderBlockAttributes[K] } & { [K in keyof BxPageHeaderBlock & keyof BxPageHeaderBlockAttributes as `prop:${K}`]?: BxPageHeaderBlock[K] };
         "bx-pagination": Omit<BxPagination, keyof BxPaginationAttributes> & { [K in keyof BxPagination & keyof BxPaginationAttributes]?: BxPagination[K] } & { [K in keyof BxPagination & keyof BxPaginationAttributes as `attr:${K}`]?: BxPaginationAttributes[K] } & { [K in keyof BxPagination & keyof BxPaginationAttributes as `prop:${K}`]?: BxPagination[K] };
         "bx-password-input": Omit<BxPasswordInput, keyof BxPasswordInputAttributes> & { [K in keyof BxPasswordInput & keyof BxPasswordInputAttributes]?: BxPasswordInput[K] } & { [K in keyof BxPasswordInput & keyof BxPasswordInputAttributes as `attr:${K}`]?: BxPasswordInputAttributes[K] } & { [K in keyof BxPasswordInput & keyof BxPasswordInputAttributes as `prop:${K}`]?: BxPasswordInput[K] };
+        "bx-password-strength": Omit<BxPasswordStrength, keyof BxPasswordStrengthAttributes> & { [K in keyof BxPasswordStrength & keyof BxPasswordStrengthAttributes]?: BxPasswordStrength[K] } & { [K in keyof BxPasswordStrength & keyof BxPasswordStrengthAttributes as `attr:${K}`]?: BxPasswordStrengthAttributes[K] } & { [K in keyof BxPasswordStrength & keyof BxPasswordStrengthAttributes as `prop:${K}`]?: BxPasswordStrength[K] };
         "bx-percent-sparkline": Omit<BxPercentSparkline, keyof BxPercentSparklineAttributes> & { [K in keyof BxPercentSparkline & keyof BxPercentSparklineAttributes]?: BxPercentSparkline[K] } & { [K in keyof BxPercentSparkline & keyof BxPercentSparklineAttributes as `attr:${K}`]?: BxPercentSparklineAttributes[K] } & { [K in keyof BxPercentSparkline & keyof BxPercentSparklineAttributes as `prop:${K}`]?: BxPercentSparkline[K] };
         "bx-period-picker": Omit<BxPeriodPicker, keyof BxPeriodPickerAttributes> & { [K in keyof BxPeriodPicker & keyof BxPeriodPickerAttributes]?: BxPeriodPicker[K] } & { [K in keyof BxPeriodPicker & keyof BxPeriodPickerAttributes as `attr:${K}`]?: BxPeriodPickerAttributes[K] } & { [K in keyof BxPeriodPicker & keyof BxPeriodPickerAttributes as `prop:${K}`]?: BxPeriodPicker[K] };
         "bx-period-selection": Omit<BxPeriodSelection, keyof BxPeriodSelectionAttributes> & { [K in keyof BxPeriodSelection & keyof BxPeriodSelectionAttributes]?: BxPeriodSelection[K] } & { [K in keyof BxPeriodSelection & keyof BxPeriodSelectionAttributes as `attr:${K}`]?: BxPeriodSelectionAttributes[K] } & { [K in keyof BxPeriodSelection & keyof BxPeriodSelectionAttributes as `prop:${K}`]?: BxPeriodSelection[K] };
@@ -30399,6 +30457,11 @@ declare module "@stencil/core" {
              * @fires change - When the user commits a change.
              */
             "bx-password-input": LocalJSX.IntrinsicElements["bx-password-input"] & JSXBase.HTMLAttributes<HTMLBxPasswordInputElement>;
+            /**
+             * The rules of a password field, each marked as the password meets it. It reads the field it names with `for`, or the
+             * field it wraps. It does not keep the password, and it does not guess how hard the password is to crack.
+             */
+            "bx-password-strength": LocalJSX.IntrinsicElements["bx-password-strength"] & JSXBase.HTMLAttributes<HTMLBxPasswordStrengthElement>;
             /**
              * A tiny line with no axes that shows a percentage over time. The scale always runs from 0 to 100, so the line's height
              * is the real value. An optional target is drawn as a line across the scale. The size comes from the container, like
