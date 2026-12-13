@@ -1,0 +1,20 @@
+/** Keyboard key names a key that the reader presses, drawn as a key cap. It goes on the native kbd element inside a sentence or beside an action. */
+@layer bx.elements {
+  .bx-keyboard-key {
+    display: inline-block;
+    box-sizing: border-box;
+    min-inline-size: 1.75em;
+    padding: 0.1em 0.375em;
+    background: var(--bx-color-background-surface);
+    border: var(--bx-border-width-thin) solid var(--bx-color-control-border);
+    border-block-end-width: var(--bx-border-width-thick);
+    border-radius: var(--bx-radius-control);
+    color: var(--bx-color-text-primary);
+    font-family: var(--bx-type-label-md-font-family);
+    font-weight: var(--bx-type-label-md-font-weight);
+    font-size: 0.875em;
+    line-height: 1.4;
+    text-align: center;
+    white-space: nowrap;
+  }
+}

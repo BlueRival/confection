@@ -76,7 +76,7 @@ each spec file.
 | --- | --- |
 | base | [tickets/base/base.md](tickets/base/base.md) |
 
-## Components and layouts (336)
+## Components and layouts (337)
 
 | Element | Ticket |
 | --- | --- |
@@ -119,6 +119,7 @@ each spec file.
 | content/inline-code | [tickets/components/content/inline-code.md](tickets/components/content/inline-code.md) |
 | content/inset-text | [tickets/components/content/inset-text.md](tickets/components/content/inset-text.md) |
 | content/key-value-list | [tickets/components/content/key-value-list.md](tickets/components/content/key-value-list.md) |
+| content/keyboard-key | [tickets/components/content/keyboard-key.md](tickets/components/content/keyboard-key.md) |
 | content/link-list | [tickets/components/content/link-list.md](tickets/components/content/link-list.md) |
 | content/ordered-list | [tickets/components/content/ordered-list.md](tickets/components/content/ordered-list.md) |
 | content/paragraph | [tickets/components/content/paragraph.md](tickets/components/content/paragraph.md) |
