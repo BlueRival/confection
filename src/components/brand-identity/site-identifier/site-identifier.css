@@ -75,14 +75,11 @@
     font-size: var(--bx-type-label-md-font-size);
     line-height: var(--bx-type-label-md-line-height);
     letter-spacing: var(--bx-type-label-md-letter-spacing);
-    text-decoration: underline;
-    text-decoration-thickness: var(--bx-border-width-thin);
-    text-underline-offset: 0.25em;
+    text-decoration-line: underline;
   }
 
   .bx-site-identifier__link:hover {
     color: var(--bx-color-text-on-brand);
-    text-decoration-thickness: var(--bx-border-width-thick);
   }
 
   @container (min-width: 480px) {

@@ -2,7 +2,7 @@
 import { Component, Element, Prop, h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { headingTag } from '../../../shared/heading';
-import { ICON_SPACE, Icon } from '../../../shared/icon/icon';
+import { Icon } from '../../../shared/icon/icon';
 import { BxSkeletonElement, DEFAULT_SKELETON_ROWS, lineShape } from '../../../shared/skeleton';
 import type { SkeletonKind } from '../../../shared/skeleton';
 import type { SummaryRow } from './summary-card.types';
@@ -111,7 +111,7 @@ export class BxSummaryCard extends BxSkeletonElement {
       <div part="footer" class="bx-summary-card__footer">
         <a part="link" class="bx-summary-card__link" href={this.href || undefined}>
           {this.linkText}{this.heading ? <span class="bx-visually-hidden-text"> for {this.heading}</span> : null}
-          {ICON_SPACE}<Icon name="arrow-right" class="bx-summary-card__icon" />
+          <Icon name="arrow-right" class="bx-summary-card__icon" />
         </a>
       </div>
     );

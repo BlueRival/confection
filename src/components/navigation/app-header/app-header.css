@@ -128,14 +128,12 @@
     gap: var(--bx-space-025);
     min-width: 0;
     color: inherit;
-    text-decoration: none;
+    text-decoration-line: none;
   }
 
   .bx-app-header__identity[href]:hover {
     color: inherit;
-    text-decoration: underline;
-    text-decoration-thickness: var(--bx-border-width-thin);
-    text-underline-offset: 0.25em;
+    text-decoration-line: underline;
   }
 
   .bx-app-header__service {
@@ -196,7 +194,7 @@
     font-weight: var(--bx-font-weight-semibold);
     font-size: var(--bx-type-label-lg-font-size);
     line-height: var(--bx-type-label-lg-line-height);
-    text-decoration: none;
+    text-decoration-line: none;
     cursor: pointer;
     transition: background-color var(--bx-motion-duration-fast) var(--bx-motion-easing-standard);
   }

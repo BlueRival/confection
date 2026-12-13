@@ -2,7 +2,7 @@
 import { Component, Element, Prop, h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { headingTag } from '../../../shared/heading';
-import { ICON_SPACE, Icon } from '../../../shared/icon/icon';
+import { ICON_JOINER, Icon } from '../../../shared/icon/icon';
 import { NEW_TAB_ICON, NEW_TAB_REL, NEW_TAB_TARGET, NEW_TAB_TEXT } from '../../../shared/new-tab';
 import { SlotWatcher } from '../../../shared/slots';
 import type { CardVariant } from '../../../shared/setting-types';
@@ -60,7 +60,7 @@ export class BxLinkCard {
     return (
       <a part="link" class="bx-link-card__link" href={this.href || undefined} target={this.external ? NEW_TAB_TARGET : undefined} rel={this.external ? NEW_TAB_REL : undefined}>
         {this.heading}
-        {this.external ? [ICON_SPACE, <Icon name={NEW_TAB_ICON} class="bx-link-card__new-tab-icon" />, <span class="bx-visually-hidden-text">{NEW_TAB_TEXT}</span>] : null}
+        {this.external ? [ICON_JOINER, <Icon name={NEW_TAB_ICON} class="bx-link-card__new-tab-icon" />, <span class="bx-visually-hidden-text">{NEW_TAB_TEXT}</span>] : null}
       </a>
     );
   }

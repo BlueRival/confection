@@ -98,15 +98,12 @@
   .bx-stepper__link {
     border-radius: var(--bx-radius-control);
     color: var(--bx-color-text-link);
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 0.2em;
+    text-decoration-line: underline;
     transition: background-color var(--bx-motion-duration-fast) var(--bx-motion-easing-standard);
   }
 
   .bx-stepper__link:hover {
     color: var(--bx-color-text-link-hover);
-    text-decoration-thickness: var(--bx-border-width-thick);
   }
 
   .bx-stepper__link:active {

@@ -56,7 +56,7 @@
 
   .bx-section-landing-page__link {
     color: var(--bx-color-text-link);
-    text-decoration: none;
+    text-decoration-line: none;
   }
 
   .bx-section-landing-page__link::after {
@@ -66,8 +66,8 @@
   }
 
   .bx-section-landing-page__card:hover .bx-section-landing-page__link {
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
+    text-decoration-line: underline;
+    text-decoration-thickness: 0.125em;
   }
 
   .bx-section-landing-page__link:focus-visible {

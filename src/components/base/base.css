@@ -50,11 +50,20 @@
 
   :where(a) {
     color: var(--bx-color-text-link);
-    text-underline-offset: 0.2em;
   }
 
   :where(a:hover) {
     color: var(--bx-color-text-link-hover);
+  }
+
+  /* The line under a link: the same rule as in the shared base of the elements, which does not reach this page. */
+  :where(a, button, summary) {
+    text-decoration-thickness: 0.0625em;
+    text-underline-offset: 0.2em;
+  }
+
+  :where(a, button, summary):where(:hover, :focus-visible) {
+    text-decoration-thickness: 0.125em;
   }
 
   :where(:focus-visible) {

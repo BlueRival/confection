@@ -22,8 +22,8 @@ const shapes = (name: IconName) => (element?: SVGElement): void => {
   if (element && element.innerHTML !== markup) element.innerHTML = markup;
 };
 
-/** The space between a text and the icon that follows it in the same line. Where an icon ends a link text, the link writes it before the icon. */
-export const ICON_SPACE = ' ';
+/** Keeps an icon on the line of the last word before it. It has no width, so a line under the text ends with the text; the distance is the margin of the icon. */
+export const ICON_JOINER = '\u2060';
 
 export const Icon: FunctionalComponent<IconProps> = ({ name, class: className = 'bx-icon', label = '' }) => (
   <svg class={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" style={STROKE}

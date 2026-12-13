@@ -209,7 +209,7 @@
     }
 
     .bx-document-page__body :where(a) {
-      text-decoration: underline;
+      text-decoration-line: underline;
     }
   }
 }

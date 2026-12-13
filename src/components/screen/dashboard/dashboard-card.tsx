@@ -1,7 +1,7 @@
 import { Component, Prop, h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { headingTag } from '../../../shared/heading';
-import { ICON_SPACE, Icon } from '../../../shared/icon/icon';
+import { Icon } from '../../../shared/icon/icon';
 
 /**
  * One card of a dashboard. It holds a title, a line that says how fresh the data is and where it comes from, the one
@@ -49,7 +49,7 @@ export class BxDashboardCard {
     if (!this.linkLabel) return null;
     return (
       <div part="footer" class="bx-dashboard__card-footer">
-        <a part="link" class="bx-summary-card__link" href={this.linkHref}>{this.linkLabel}<span class="bx-visually-hidden-text"> for {this.heading}</span>{ICON_SPACE}<Icon name="arrow-right" class="bx-summary-card__icon" /></a>
+        <a part="link" class="bx-summary-card__link" href={this.linkHref}>{this.linkLabel}<span class="bx-visually-hidden-text"> for {this.heading}</span><Icon name="arrow-right" class="bx-summary-card__icon" /></a>
       </div>
     );
   }

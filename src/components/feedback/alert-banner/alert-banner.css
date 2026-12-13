@@ -121,13 +121,7 @@
   .bx-alert-banner__actions a {
     font-family: var(--bx-type-label-lg-font-family);
     font-weight: var(--bx-type-label-lg-font-weight);
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
-  }
-
-  .bx-alert-banner__body a:hover,
-  .bx-alert-banner__actions a:hover {
-    text-decoration-thickness: var(--bx-border-width-thick);
+    text-decoration-line: underline;
   }
 
   /* Slotted links. A document does not match this selector, so it sits in its own rule. */

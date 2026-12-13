@@ -9,9 +9,6 @@
     color: var(--_link-color);
     border-radius: var(--bx-radius-sm);
     text-decoration-line: underline;
-    text-decoration-thickness: 0.0625em;
-    text-decoration-skip-ink: auto;
-    text-underline-offset: 0.2em;
     overflow-wrap: break-word;
     transition:
       color var(--bx-motion-duration-fast) var(--bx-motion-easing-standard),
@@ -25,13 +22,11 @@
 
   .bx-link:hover {
     color: var(--_link-color-hover);
-    text-decoration-thickness: 0.125em;
   }
 
   .bx-link:focus-visible {
     outline: var(--bx-focus-ring-width) solid var(--_link-focus);
     outline-offset: var(--bx-focus-ring-offset);
-    text-decoration-thickness: 0.125em;
   }
 
   .bx-link--standalone {
@@ -67,6 +62,7 @@
     inline-size: 1em;
     block-size: 1em;
     flex: none;
+    margin-inline-start: 0.25em;
     vertical-align: -0.125em;
     transition: transform var(--bx-motion-duration-fast) var(--bx-motion-easing-standard);
   }
@@ -74,11 +70,10 @@
   .bx-link--external .bx-link__icon {
     inline-size: 0.875em;
     block-size: 0.875em;
-    margin-inline-start: 0.25em;
     vertical-align: -0.05em;
   }
 
-  .bx-link--standalone.bx-link--external .bx-link__icon {
+  .bx-link--standalone .bx-link__icon {
     margin-inline-start: 0;
   }
 

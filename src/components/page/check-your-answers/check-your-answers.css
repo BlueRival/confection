@@ -30,13 +30,10 @@
     align-items: center;
     min-block-size: var(--bx-size-target-comfortable);
     color: var(--bx-color-text-link);
-    text-decoration-thickness: 0.0625em;
-    text-underline-offset: 0.2em;
   }
 
   .bx-check-your-answers__link:hover {
     color: var(--bx-color-text-link-hover);
-    text-decoration-thickness: 0.125em;
   }
 
   .bx-check-your-answers__link:focus-visible {

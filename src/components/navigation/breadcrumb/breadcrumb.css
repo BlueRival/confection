@@ -55,14 +55,11 @@
   .bx-breadcrumb__link {
     padding-block: var(--bx-space-050);
     text-decoration-line: underline;
-    text-decoration-thickness: 0.0625em;
-    text-underline-offset: 0.2em;
   }
 
   .bx-breadcrumb__link:hover,
   .bx-breadcrumb__back:hover {
     color: var(--bx-color-text-link-hover);
-    text-decoration-thickness: 0.125em;
   }
 
   .bx-breadcrumb__link:focus-visible,
