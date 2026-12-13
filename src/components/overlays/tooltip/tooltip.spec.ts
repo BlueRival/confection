@@ -1,6 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { opensAbove, placeBoxes } from '../../../../spec-support/layout.ts';
 import { mount, rendered } from '../../../../spec-support/mount.ts';
+import { mockResizes } from '../../../../spec-support/observers.ts';
 import './tooltip.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
@@ -142,6 +143,32 @@ describe('where a tooltip opens', () => {
     } finally {
       restore();
       vi.restoreAllMocks();
+    }
+  });
+
+  it('places the open bubble again when its size changes, keeps all of it in the window, and stops when it closes', async () => {
+    const resized = mockResizes();
+    const { places, restore } = placeBoxes({ '.bx-tooltip': [150, 100, 100, 40], '.bx-tooltip__bubble': [0, 0, 80, 30] }, 320);
+    try {
+      const { host, container } = await around({ open: true });
+      const shift = (): string => inside(host, '.bx-tooltip__bubble').style.getPropertyValue('--_tooltip-shift');
+      const atEnd = (): boolean => container.classList.contains('bx-tooltip--align-end');
+      await rendered();
+      expect([atEnd(), shift()]).toEqual([false, '0px']);
+      places['.bx-tooltip__bubble'] = [0, 0, 245, 30];
+      await resized();
+      expect([atEnd(), shift()]).toEqual([true, '0px']);
+      places['.bx-tooltip__bubble'] = [0, 0, 288, 30];
+      await resized();
+      expect([atEnd(), shift()]).toEqual([true, '38px']);
+      await host.hide();
+      await rendered();
+      places['.bx-tooltip__bubble'] = [0, 0, 80, 30];
+      await resized();
+      expect(atEnd()).toBe(true);
+    } finally {
+      restore();
+      vi.unstubAllGlobals();
     }
   });
 

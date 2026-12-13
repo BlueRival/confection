@@ -82,6 +82,23 @@ describe('the brand fill of the primary family on an ink surface', () => {
   });
 });
 
+describe('the color that tints an item on the brand background', () => {
+  const tintOf = (hex: string) => {
+    const result = build(make([{ name: 'blue', hex }]));
+    return [...new Set((['light', 'dark'] as const).map((mode) => valuesOf(result, mode, ['color.state.on-brand'])['color.state.on-brand']))];
+  };
+
+  it('is the color of the text when the text stays at 4.5:1 on a pressed item, so the tint shows on a brand that is nearly black', () => {
+    expect(tintOf('#0A0A0A')).toEqual(['{color.white}']);
+    expect(tintOf('#FFE600')).toEqual(['{color.black}']);
+  });
+
+  it('is the opposite of the text when a tint of the text color would take the text below 4.5:1', () => {
+    expect(tintOf('#D7263D')).toEqual(['{color.black}']);
+    expect(tintOf('#FF5A36')).toEqual(['{color.white}']);
+  });
+});
+
 describe('the ink label in the description of the brand surface', () => {
   const inkSurface = (brand: readonly { name: string; hex: string; label?: string }[], extra: Record<string, unknown>, top: Record<string, unknown> = {}) =>
     descriptionOf(build(make(brand, { roles: { brandSurface: 'ink' }, ...extra }, top)), 'light', 'color.background.brand');

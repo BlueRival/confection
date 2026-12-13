@@ -15,7 +15,7 @@ export interface Room {
  */
 export function roomNeeded(section: HTMLElement): Room {
   const box = section.getBoundingClientRect();
-  // The margins of the section are part of its room: the page widens them for what opens upward or to a side.
+  // The margins of the section are part of its room: the page makes the one above taller for what opens upward. At the sides they reach the edges of the window.
   const style = getComputedStyle(section);
   const room = { top: box.top - parseFloat(style.marginTop), left: box.left - parseFloat(style.marginLeft), right: box.right + parseFloat(style.marginRight) };
   const need = { top: 0, left: 0, right: 0, bottom: section.scrollHeight - section.clientHeight };

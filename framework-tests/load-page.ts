@@ -50,16 +50,30 @@ const contrastSchema = z.object({ checked: z.number(), below: z.array(z.string()
 // The check of contrast and the rule it applies, sent into the page as one expression, because a function sent to a page cannot carry another.
 const MEASURE_CONTRAST = `(${textsBelowContrast.toString()})((${contrastMath.toString()})())`;
 
-// The file that an address names, inside the folder it belongs to, or null when the address leaves that folder or names no file.
-function fileOrNull(address: string, page: string, dist: string): string | null {
-  const name = decodeURIComponent(new URL(address).pathname);
-  const [base, rest] = name.startsWith(`${PACKAGE_PATH}/`) ? [dist, name.slice(PACKAGE_PATH.length + 1)] : [page, name === '/' ? 'index.html' : name.slice(1)];
-  const file = path.resolve(base, rest);
+/** The folders a page is answered from: its own, the built library, and the one of a brand, whose files stand in for those of the library. */
+export interface PageFolders {
+  readonly page: string;
+  readonly dist: string;
+  readonly brand?: string;
+}
+
+// The file of this name in a folder, or null when the name leaves the folder or there is no such file.
+function fileIn(folder: string, name: string): string | null {
+  const base = fs.realpathSync(folder);
+  const file = path.resolve(base, name);
   return file.startsWith(base + path.sep) && fs.existsSync(file) && fs.statSync(file).isFile() ? file : null;
 }
 
-const answer = (page: string, dist: string) => async (route: Route): Promise<void> => {
-  const file = fileOrNull(route.request().url(), fs.realpathSync(page), fs.realpathSync(dist));
+// The file that an address names, or null when there is none.
+function fileOrNull(address: string, at: PageFolders): string | null {
+  const name = decodeURIComponent(new URL(address).pathname);
+  if (!name.startsWith(`${PACKAGE_PATH}/`)) return fileIn(at.page, name === '/' ? 'index.html' : name.slice(1));
+  const inLibrary = name.slice(PACKAGE_PATH.length + 1);
+  return (at.brand === undefined ? null : fileIn(at.brand, inLibrary)) ?? fileIn(at.dist, inLibrary);
+}
+
+const answer = (at: PageFolders) => async (route: Route): Promise<void> => {
+  const file = fileOrNull(route.request().url(), at);
   if (file === null) return route.fulfill({ status: 404, body: 'Not found' });
   return route.fulfill({ status: 200, contentType: TYPES[path.extname(file)] ?? 'application/octet-stream', body: fs.readFileSync(file) });
 };
@@ -249,10 +263,8 @@ async function walk(page: Page): Promise<void> {
   for (let index = 0; index < count; index += 1) await samples.nth(index).scrollIntoViewIfNeeded();
 }
 
-/** One page to load: its folder, the folder of the built library, the settings of each sample of the sheet in its order, and whether a person watches. */
-export interface PageToLoad {
-  readonly page: string;
-  readonly dist: string;
+/** One page to load: its folders, the settings of each sample of the sheet in its order, and whether a person watches. */
+export interface PageToLoad extends PageFolders {
   readonly samples: readonly SampleSettings[];
   readonly watched: boolean;
   /** Whether this page does what comes out the same on every page: show each modal window alone, and read every text. */
@@ -262,13 +274,33 @@ export interface PageToLoad {
 }
 
 /** Opens the page of the folder `at.page` in the tab of a context, waits until it is drawn, and gives the tab and the list its errors go to. */
-export async function openPage(context: BrowserContext, at: Pick<PageToLoad, 'page' | 'dist'>): Promise<{ readonly page: Page; readonly errors: readonly string[] }> {
-  await context.route(`${ORIGIN}/**`, answer(at.page, at.dist));
+export async function openPage(context: BrowserContext, at: PageFolders): Promise<{ readonly page: Page; readonly errors: readonly string[] }> {
+  await context.route(`${ORIGIN}/**`, answer(at));
   const page = await context.newPage();
   const errors = collectErrors(page);
   await page.goto(`${ORIGIN}/`, { waitUntil: 'load' });
   await page.evaluate(drawn);
   return { page, errors };
+}
+
+const readContrast = async (page: Page): Promise<z.infer<typeof contrastSchema>> => contrastSchema.parse(await page.evaluate(MEASURE_CONTRAST));
+
+/** What a page in the look of a brand came to: its errors, how many kinds of text were measured, and the texts drawn with too little contrast. */
+export interface BrandReport {
+  readonly errors: readonly string[];
+  readonly checked: number;
+  readonly below: readonly string[];
+}
+
+/** Loads the page in the look of its brand, in a tab of its own, and reads the contrast of its texts. */
+export async function loadBrandPage(browser: Browser, at: PageFolders, scheme: 'light' | 'dark'): Promise<BrandReport> {
+  const context = await browser.newContext({ reducedMotion: 'reduce', colorScheme: scheme });
+  try {
+    const { page, errors } = await openPage(context, at);
+    return { ...(await readContrast(page)), errors };
+  } finally {
+    await context.close();
+  }
 }
 
 /** Loads the page in a tab of its own and reports what it came to. */
@@ -283,7 +315,7 @@ export async function loadPage(browser: Browser, at: PageToLoad): Promise<PageRe
     const samplesThatLeaveTheirRoom = (await hasRooms(page)) ? [] : z.array(z.string()).parse(await page.evaluate(SAMPLES_OUT_OF_ROOM));
     const drawings: unknown = at.scheme === 'light' ? JSON.parse(await page.evaluate(readDrawings)) : [];
     if (at.watched) await walk(page);
-    const contrast = at.alone ? contrastSchema.parse(await page.evaluate(MEASURE_CONTRAST)) : { checked: 0, below: [] };
+    const contrast = at.alone ? await readContrast(page) : { checked: 0, below: [] };
     const joined: unknown = at.alone ? await page.evaluate(wordsReadAsOne) : [];
     const broken: unknown = at.alone ? await page.evaluate(brokenSentences) : [];
     const background = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);

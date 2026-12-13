@@ -4,7 +4,7 @@
 import type { Browser, Page } from 'playwright';
 import { z } from 'zod';
 import { openPage } from './load-page.ts';
-import type { PageToLoad } from './load-page.ts';
+import type { PageFolders } from './load-page.ts';
 import type { SheetSample } from './samples.ts';
 
 /** The widths of the window, in pixels: a desktop, a tablet, and the narrowest phone, widest first. */
@@ -13,16 +13,20 @@ const HEIGHT = 900;
 
 /** Each element that has had a fault at some width, and what the fault was. */
 const HAD_A_FAULT: Readonly<Record<string, string>> = {
+  'alert-banner': 'a long action ran off the banner at 320 in a wide font',
   'approval-flow': 'a long email address under a stage ran off the card at 700',
   'calendar': 'the days ran off the window at 320',
   'card-collection': 'the cards and the search field ran off the window at 320',
   'column-chooser': 'the open panel ran off the side of the window at 320',
+  'cover-page': 'a long word of the title ran off the page at 320 in most fonts',
   'date-picker': 'the open calendar ran off the window at 320',
   'date-range-picker': 'the open calendar ran off the window at 320',
   'detail-page': 'the cards of the sections touched at every width',
   'echart': 'the chart kept its old width when the window became narrower',
   'hover-card': 'a card with a stack in it was a few pixels wide and its text ran off it at every width',
+  'keyboard-key': 'the keys of two lines touched at every width in a wide font',
   'policy-document': 'a long word of a heading ran off the sheet at 320',
+  'tooltip': 'a bubble open at load kept the place it was given for another font or another width',
   'user-menu': 'a menu open at load ran off the start side of the window at every width',
 };
 
@@ -65,6 +69,8 @@ function readFaults(): string[] {
     const right = style.overflowX === 'visible' && style.display !== 'inline' && part instanceof HTMLElement ? Math.max(box.right, box.left + part.scrollWidth) : box.right;
     return box.left < limit.left - ROUNDING || right > limit.right + ROUNDING;
   };
+  // What is in a closed part that opens has a place and draws nothing. A part without a box of its own can hold parts that draw.
+  const isDrawn = (part: Element, style: CSSStyleDeclaration): boolean => style.display === 'contents' || part.checkVisibility({ visibilityProperty: true });
   const hasBorder = (style: CSSStyleDeclaration): boolean =>
     ['static', 'relative'].includes(style.position) &&
     [style.borderTopWidth, style.borderBottomWidth, style.borderLeftWidth, style.borderTopLeftRadius].every((size) => parseFloat(size) > 0) &&
@@ -86,7 +92,7 @@ function readFaults(): string[] {
     for (let at = left.pop(); at !== undefined; at = left.pop()) {
       const { part } = at;
       const style = getComputedStyle(part);
-      if (style.display === 'none' || style.visibility === 'hidden') continue;
+      if (!isDrawn(part, style)) continue;
       const placed = isPlaced(part, style) && (at.limit !== null || part.matches(':popover-open'));
       const limit = placed ? { left: 0, right: innerWidth } : at.limit;
       if (runsOff(part, style, limit)) faults.push(`${section.title}: ${nameOf(part)} runs off`);
@@ -110,7 +116,7 @@ async function setWidth(page: Page, width: number): Promise<void> {
 }
 
 /** Loads the page of these samples in a tab of its own, and reads it at each width. */
-export async function loadNarrowPage(browser: Browser, at: Pick<PageToLoad, 'page' | 'dist'>): Promise<WidthReport> {
+export async function loadNarrowPage(browser: Browser, at: PageFolders): Promise<WidthReport> {
   const context = await browser.newContext({ reducedMotion: 'reduce', viewport: { width: WIDTHS[0], height: HEIGHT } });
   try {
     const { page, errors } = await openPage(context, at);

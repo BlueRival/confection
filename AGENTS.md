@@ -26,6 +26,7 @@ The library achieves compatibility with as many valid, polished corporate brands
 
 - Brand tests load the samples in one framework, with a few configs: at least two that hold the extremes of the controls together, and about four
   ordinary ones that differ from each other.
+  The brands are in `framework-tests/brands.ts` and the test is `framework-tests/brands.test.ts`.
 - Framework tests compare the frameworks with each other. Every framework draws each sample the same: no fault. One framework draws one sample
   differently: a fault of that component or that framework. One framework draws every sample differently: a fault of that framework.
 

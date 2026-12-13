@@ -27,6 +27,14 @@ export function luminance(hex: string): number {
   return luminanceRgb(hexToRgb(hex));
 }
 
+/** The color that a layer of one color makes at an alpha (0 to 1) over another, as a browser blends it in sRGB. */
+export function blend(layer: string, alpha: number, under: string): string {
+  const [r, g, b] = hexToRgb(layer);
+  const [underR, underG, underB] = hexToRgb(under);
+  const channelOf = (over: number, below: number): number => Math.round(over * alpha + below * (1 - alpha));
+  return rgbToHex([channelOf(r, underR), channelOf(g, underG), channelOf(b, underB)]);
+}
+
 /** The WCAG contrast ratio of two colors, each a 6-digit hex such as #0052D8. */
 export function contrast(hexA: string, hexB: string): number {
   const a = luminance(hexA);

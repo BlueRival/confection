@@ -13,9 +13,9 @@
     z-index: var(--bx-z-tooltip);
     inset-block-start: calc(100% + var(--bx-space-050));
     inset-inline-start: 50%;
-    translate: -50% 0;
+    translate: calc(-50% + var(--_tooltip-shift, 0px)) 0;
     inline-size: max-content;
-    max-inline-size: 32ch;
+    max-inline-size: min(32ch, 100vw - 2 * var(--bx-space-200));
     padding: var(--bx-space-050) var(--bx-space-150);
     border-radius: var(--bx-radius-control);
     background: var(--bx-color-background-inverse);
@@ -38,7 +38,7 @@
   }
 
   .bx-tooltip__bubble:dir(rtl) {
-    translate: 50% 0;
+    translate: calc(50% + var(--_tooltip-shift, 0px)) 0;
   }
 
   /* The transparent strip fills the gap to the trigger, so the pointer can move onto the bubble without closing it. */
@@ -57,13 +57,13 @@
 
   .bx-tooltip--align-start .bx-tooltip__bubble {
     inset-inline-start: 0;
-    translate: 0 0;
+    translate: var(--_tooltip-shift, 0px) 0;
   }
 
   .bx-tooltip--align-end .bx-tooltip__bubble {
     inset-inline-start: auto;
     inset-inline-end: 0;
-    translate: 0 0;
+    translate: var(--_tooltip-shift, 0px) 0;
   }
 
   /* No room below the trigger: the bubble opens above it. */

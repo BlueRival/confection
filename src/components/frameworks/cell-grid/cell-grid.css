@@ -185,12 +185,19 @@
     place-items: center;
     padding: var(--bx-space-200);
     background: var(--bx-color-background-overlay);
-    color: var(--bx-color-text-on-brand);
     font-family: var(--bx-type-label-lg-font-family);
     font-weight: var(--bx-type-label-lg-font-weight);
     font-size: var(--bx-type-label-lg-font-size);
     line-height: var(--bx-type-label-lg-line-height);
     text-align: center;
+  }
+
+  /* The message has a background of its own, because the cells show through the scrim. */
+  .bx-cell-grid__overlay--scrim > span {
+    padding: var(--bx-space-100) var(--bx-space-150);
+    border-radius: var(--bx-radius-control);
+    background: var(--bx-color-background-inverse);
+    color: var(--bx-color-text-inverse);
   }
 
   .bx-cell-grid__labels {

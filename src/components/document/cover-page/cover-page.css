@@ -61,10 +61,11 @@
     color: var(--bx-color-text-primary);
     font-family: var(--bx-type-display-md-font-family);
     font-weight: var(--bx-type-display-md-font-weight);
-    font-size: var(--bx-type-display-md-font-size);
+    font-size: var(--bx-type-display-md-size-fluid);
     line-height: var(--bx-type-display-md-line-height);
     letter-spacing: var(--bx-type-display-md-letter-spacing);
     text-wrap: balance;
+    overflow-wrap: anywhere;
   }
 
   .bx-cover-page__subtitle {
