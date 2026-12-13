@@ -1,4 +1,4 @@
-import { portrait } from '../../../../spec-support/portrait.ts';
+import { portrait } from '../../../shared/sample-portrait.ts';
 import type { Sample } from '../../../../spec-support/sample.ts';
 
 const MARIA = { name: 'Maria Santos', src: portrait('#cfe3ea', '#2f5d7c') };

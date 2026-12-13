@@ -10,6 +10,9 @@ import type { SheetSample } from './samples.ts';
 /** The list of components that the build writes, as far as the sheet reads it. */
 const docsSchema = z.object({ components: z.array(z.object({ tag: z.string(), slots: z.array(z.object({ name: z.string() })), props: z.array(z.object({ name: z.string(), type: z.string() })) })).min(1) });
 
+// The name of a slot as a page writes it. The docs name a slot of one row as "detail-<id>", and a page puts an id in its place.
+const filledIn = (slot: string): string => slot.replace(/<\w+>/g, '1');
+
 const componentSchema = z.object({ tag: z.string(), slots: z.array(z.string()).readonly(), labelled: z.boolean(), timed: z.boolean() }).readonly();
 /** What the sheet shows: the custom properties of the tokens, the components with the names of their slots, and the classes of the stylesheet. */
 export const sheetSchema = z.object({ prefix: z.string().min(1), tokens: z.array(z.string()).min(1).readonly(), components: z.array(componentSchema).min(1).readonly(), classes: z.array(z.string()).readonly(), samples: sheetSamplesSchema }).readonly();
@@ -50,7 +53,7 @@ export function readSheet(dist: string, samples: readonly SheetSample[]): Sheet 
   return sheetSchema.parse({
     prefix,
     tokens,
-    components: docs.components.map((component) => ({ tag: component.tag, slots: component.slots.map((slot) => slot.name), labelled: component.props.some((prop) => prop.name === LABEL), timed: component.props.some((prop) => prop.name === DURATION && prop.type === 'number') })),
+    components: docs.components.map((component) => ({ tag: component.tag, slots: component.slots.map((slot) => filledIn(slot.name)), labelled: component.props.some((prop) => prop.name === LABEL), timed: component.props.some((prop) => prop.name === DURATION && prop.type === 'number') })),
     classes: unique(blocks).filter((name) => !tags.has(name)),
     samples,
   });

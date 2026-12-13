@@ -1,4 +1,4 @@
-import { portrait } from '../../../../spec-support/portrait.ts';
+import { portrait } from '../../../shared/sample-portrait.ts';
 import type { Sample } from '../../../../spec-support/sample.ts';
 
 export const samples: readonly Sample[] = [
