@@ -25,7 +25,7 @@ than 5 percent, in either direction, has a theory of its cause. A theory is an i
 | Batch C | 5 | rating-input | 9 | 2026-12-12 21:42 | 2026-12-12 21:51 | 9.2 | +2% | Copied the shape of radio-group. The time includes about three minutes for item 7: two missing checks, and a mutation run that was started twice by mistake. |
 | Batch C | 6 | transfer-list | 13 | 2026-12-12 21:51 | 2026-12-12 21:58 | 6.7 | -49% | The estimate allowed for a new list control with its own form code. The form code of checkbox-group moved to a shared base class instead, and the buttons and checkboxes already existed. |
 | Batch C | C | batch check | 8 | 2026-12-12 21:58 | 2026-12-12 22:02 | 3.6 | -55% | The full run found a fault from item 7: character-count and password-strength failed when a server draws them. It was fixed and everything ran again. The packaging tests now run with every item. |
-| Batch D | 20 | keyboard-key | 4 | | | | | |
+| Batch D | 20 | keyboard-key | 4 | 2026-12-12 22:02 | 2026-12-12 22:03 | 1.9 | -53% | The key is a style on the native kbd element with no behavior, so there was little to build or test. |
 | Batch D | 18 | timeline | 6 | | | | | |
 | Batch D | 19 | hover-card | 9 | | | | | |
 | Batch D | 17 | masonry | 11 | | | | | |
