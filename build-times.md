@@ -69,4 +69,4 @@ Total estimate: 319 minutes.
 | Feature | P9 | tabs: icons and vertical | 8 | 2026-12-13 07:59 | 2026-12-13 08:02 | 3.1 | -62% | Vertical needed no new logic except the two arrow keys; the rest was style rules. One picture round moved the marker in narrow spaces. |
 | Feature | P10 | count or dot on an icon button | 5 | 2026-12-13 08:02 | 2026-12-13 08:04 | 1.9 | -63% | Close to a plain style task; the first picture showed the count covering small icons, which took a second round. |
 | Feature | P11 | segmented control: more than one choice | 7 | 2026-12-13 08:04 | 2026-12-13 08:07 | 2.5 | -65% | The single choice already had the segments, the form value and the look; only the toggle semantics and a list of values were new. |
-| Feature | P | full check of all of them | 8 | | | | | |
+| Feature | P | full check of all of them | 8 | 2026-12-13 08:07 | 2026-12-13 08:10 | 3.9 | -51% | The full check found two faults that the tests of single elements could not see. |
