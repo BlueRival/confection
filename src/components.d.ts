@@ -1362,6 +1362,33 @@ export namespace Components {
         "sortOptions": SortOption[];
     }
     /**
+     * One row of items of equal width that scrolls sideways. The reader swipes or scrolls the row, or uses the two buttons, which
+     * go to the items before and after the ones that show. It never moves on its own. The buttons are left out when every item fits.
+     * @fires bx-items-change - When other items show. `detail.first` and `detail.last` are the positions of the first and the last item that show whole, counted from 1.
+     */
+    interface BxCarousel {
+        /**
+          * The heading above the row. It also names the carousel for screen readers.
+          * @default ''
+         */
+        "heading": string;
+        /**
+          * The level of the heading, from 1 to 6, that fits the outline of the page.
+          * @default 2
+         */
+        "headingLevel": number;
+        /**
+          * The width of an item: sm (200 px), md (280 px), lg (384 px), or full, which shows one item at a time.
+          * @default 'md'
+         */
+        "itemWidth": 'sm' | 'md' | 'lg' | 'full';
+        /**
+          * The name for screen readers when there is no heading.
+          * @default ''
+         */
+        "label": string;
+    }
+    /**
      * A cell grid is a plot of square cells in rows or columns, such as a map of the slots of a resource. The `rows` and
      * `columns` attributes set its size, and the element draws every cell. A cell that needs a name, a state, or content is
      * a `bx-cell-grid-cell` between the tags, placed by `row` and `column` (each counted from 1, and 1 when left out) or by
@@ -11520,6 +11547,10 @@ export interface BxCardCollectionCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLBxCardCollectionElement;
 }
+export interface BxCarouselCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLBxCarouselElement;
+}
 export interface BxCheckYourAnswersCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLBxCheckYourAnswersElement;
@@ -12331,6 +12362,28 @@ declare global {
     var HTMLBxCardCollectionElement: {
         prototype: HTMLBxCardCollectionElement;
         new (): HTMLBxCardCollectionElement;
+    };
+    interface HTMLBxCarouselElementEventMap {
+        "bx-items-change": { first: number; last: number };
+    }
+    /**
+     * One row of items of equal width that scrolls sideways. The reader swipes or scrolls the row, or uses the two buttons, which
+     * go to the items before and after the ones that show. It never moves on its own. The buttons are left out when every item fits.
+     * @fires bx-items-change - When other items show. `detail.first` and `detail.last` are the positions of the first and the last item that show whole, counted from 1.
+     */
+    interface HTMLBxCarouselElement extends Components.BxCarousel, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLBxCarouselElementEventMap>(type: K, listener: (this: HTMLBxCarouselElement, ev: BxCarouselCustomEvent<HTMLBxCarouselElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLBxCarouselElementEventMap>(type: K, listener: (this: HTMLBxCarouselElement, ev: BxCarouselCustomEvent<HTMLBxCarouselElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLBxCarouselElement: {
+        prototype: HTMLBxCarouselElement;
+        new (): HTMLBxCarouselElement;
     };
     /**
      * A cell grid is a plot of square cells in rows or columns, such as a map of the slots of a resource. The `rows` and
@@ -15945,6 +15998,7 @@ declare global {
         "bx-callout": HTMLBxCalloutElement;
         "bx-card": HTMLBxCardElement;
         "bx-card-collection": HTMLBxCardCollectionElement;
+        "bx-carousel": HTMLBxCarouselElement;
         "bx-cell-grid": HTMLBxCellGridElement;
         "bx-cell-grid-cell": HTMLBxCellGridCellElement;
         "bx-character-count": HTMLBxCharacterCountElement;
@@ -17364,6 +17418,37 @@ declare namespace LocalJSX {
           * @default []
          */
         "sortOptions"?: SortOption[];
+    }
+    /**
+     * One row of items of equal width that scrolls sideways. The reader swipes or scrolls the row, or uses the two buttons, which
+     * go to the items before and after the ones that show. It never moves on its own. The buttons are left out when every item fits.
+     * @fires bx-items-change - When other items show. `detail.first` and `detail.last` are the positions of the first and the last item that show whole, counted from 1.
+     */
+    interface BxCarousel {
+        /**
+          * The heading above the row. It also names the carousel for screen readers.
+          * @default ''
+         */
+        "heading"?: string;
+        /**
+          * The level of the heading, from 1 to 6, that fits the outline of the page.
+          * @default 2
+         */
+        "headingLevel"?: number;
+        /**
+          * The width of an item: sm (200 px), md (280 px), lg (384 px), or full, which shows one item at a time.
+          * @default 'md'
+         */
+        "itemWidth"?: 'sm' | 'md' | 'lg' | 'full';
+        /**
+          * The name for screen readers when there is no heading.
+          * @default ''
+         */
+        "label"?: string;
+        /**
+          * When other items show. `detail.first` and `detail.last` are positions counted from 1.
+         */
+        "onBx-items-change"?: (event: BxCarouselCustomEvent<{ first: number; last: number }>) => void;
     }
     /**
      * A cell grid is a plot of square cells in rows or columns, such as a map of the slots of a resource. The `rows` and
@@ -27935,6 +28020,12 @@ declare namespace LocalJSX {
         "serverSide": boolean;
         "label": string;
     }
+    interface BxCarouselAttributes {
+        "heading": string;
+        "headingLevel": number;
+        "label": string;
+        "itemWidth": 'sm' | 'md' | 'lg' | 'full';
+    }
     interface BxCellGridAttributes {
         "rows": number;
         "columns": number;
@@ -29860,6 +29951,7 @@ declare namespace LocalJSX {
         "bx-callout": Omit<BxCallout, keyof BxCalloutAttributes> & { [K in keyof BxCallout & keyof BxCalloutAttributes]?: BxCallout[K] } & { [K in keyof BxCallout & keyof BxCalloutAttributes as `attr:${K}`]?: BxCalloutAttributes[K] } & { [K in keyof BxCallout & keyof BxCalloutAttributes as `prop:${K}`]?: BxCallout[K] };
         "bx-card": Omit<BxCard, keyof BxCardAttributes> & { [K in keyof BxCard & keyof BxCardAttributes]?: BxCard[K] } & { [K in keyof BxCard & keyof BxCardAttributes as `attr:${K}`]?: BxCardAttributes[K] } & { [K in keyof BxCard & keyof BxCardAttributes as `prop:${K}`]?: BxCard[K] };
         "bx-card-collection": Omit<BxCardCollection, keyof BxCardCollectionAttributes> & { [K in keyof BxCardCollection & keyof BxCardCollectionAttributes]?: BxCardCollection[K] } & { [K in keyof BxCardCollection & keyof BxCardCollectionAttributes as `attr:${K}`]?: BxCardCollectionAttributes[K] } & { [K in keyof BxCardCollection & keyof BxCardCollectionAttributes as `prop:${K}`]?: BxCardCollection[K] };
+        "bx-carousel": Omit<BxCarousel, keyof BxCarouselAttributes> & { [K in keyof BxCarousel & keyof BxCarouselAttributes]?: BxCarousel[K] } & { [K in keyof BxCarousel & keyof BxCarouselAttributes as `attr:${K}`]?: BxCarouselAttributes[K] } & { [K in keyof BxCarousel & keyof BxCarouselAttributes as `prop:${K}`]?: BxCarousel[K] };
         "bx-cell-grid": Omit<BxCellGrid, keyof BxCellGridAttributes> & { [K in keyof BxCellGrid & keyof BxCellGridAttributes]?: BxCellGrid[K] } & { [K in keyof BxCellGrid & keyof BxCellGridAttributes as `attr:${K}`]?: BxCellGridAttributes[K] } & { [K in keyof BxCellGrid & keyof BxCellGridAttributes as `prop:${K}`]?: BxCellGrid[K] };
         "bx-cell-grid-cell": Omit<BxCellGridCell, keyof BxCellGridCellAttributes> & { [K in keyof BxCellGridCell & keyof BxCellGridCellAttributes]?: BxCellGridCell[K] } & { [K in keyof BxCellGridCell & keyof BxCellGridCellAttributes as `attr:${K}`]?: BxCellGridCellAttributes[K] } & { [K in keyof BxCellGridCell & keyof BxCellGridCellAttributes as `prop:${K}`]?: BxCellGridCell[K] };
         "bx-character-count": Omit<BxCharacterCount, keyof BxCharacterCountAttributes> & { [K in keyof BxCharacterCount & keyof BxCharacterCountAttributes]?: BxCharacterCount[K] } & { [K in keyof BxCharacterCount & keyof BxCharacterCountAttributes as `attr:${K}`]?: BxCharacterCountAttributes[K] } & { [K in keyof BxCharacterCount & keyof BxCharacterCountAttributes as `prop:${K}`]?: BxCharacterCount[K] };
@@ -30275,6 +30367,12 @@ declare module "@stencil/core" {
              * @fires bx-sort - The user chose a sort option. `detail` is `{ value, key, direction }`.
              */
             "bx-card-collection": LocalJSX.IntrinsicElements["bx-card-collection"] & JSXBase.HTMLAttributes<HTMLBxCardCollectionElement>;
+            /**
+             * One row of items of equal width that scrolls sideways. The reader swipes or scrolls the row, or uses the two buttons, which
+             * go to the items before and after the ones that show. It never moves on its own. The buttons are left out when every item fits.
+             * @fires bx-items-change - When other items show. `detail.first` and `detail.last` are the positions of the first and the last item that show whole, counted from 1.
+             */
+            "bx-carousel": LocalJSX.IntrinsicElements["bx-carousel"] & JSXBase.HTMLAttributes<HTMLBxCarouselElement>;
             /**
              * A cell grid is a plot of square cells in rows or columns, such as a map of the slots of a resource. The `rows` and
              * `columns` attributes set its size, and the element draws every cell. A cell that needs a name, a state, or content is
