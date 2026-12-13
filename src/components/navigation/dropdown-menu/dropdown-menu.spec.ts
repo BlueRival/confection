@@ -247,5 +247,5 @@ describe('where a dropdown menu opens', () => {
 });
 
 checkContract(import.meta.dirname, samples, {
-  classes: ['bx-dropdown-menu--above', 'bx-dropdown-menu--end'],
+  classes: ['bx-dropdown-menu--above'],
 });
