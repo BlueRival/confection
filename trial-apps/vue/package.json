@@ -1,0 +1,18 @@
+{
+  "name": "trial-vue",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "library": "confection build brand.json && npm install --offline --no-audit --no-fund ./design-system",
+    "build": "tsc && vite build",
+    "start": "vite"
+  },
+  "dependencies": {
+    "vue": "3.5.47"
+  },
+  "devDependencies": {
+    "typescript": "7.0.2",
+    "vite": "8.4.2"
+  }
+}

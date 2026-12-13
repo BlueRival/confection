@@ -1,0 +1,30 @@
+{
+  "color": {
+    "seeds": {
+      "from": "keys",
+      "keys": [
+        {
+          "hex": "#00857C"
+        },
+        {
+          "hex": "#F26B4E"
+        }
+      ]
+    }
+  },
+  "type": {
+    "display": {
+      "family": "Manrope"
+    },
+    "text": {
+      "family": "Manrope"
+    },
+    "mono": {
+      "family": "JetBrains Mono"
+    }
+  },
+  "shape": {
+    "corners": 12,
+    "containers": "rounder"
+  }
+}

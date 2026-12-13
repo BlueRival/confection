@@ -1,0 +1,28 @@
+{
+  "color": {
+    "seeds": {
+      "from": "keys",
+      "keys": [
+        {
+          "hex": "#D7263D"
+        }
+      ]
+    }
+  },
+  "type": {
+    "display": {
+      "family": "Aleo"
+    },
+    "text": {
+      "family": "DM Sans"
+    },
+    "mono": {
+      "family": "Fira Code"
+    }
+  },
+  "shape": {
+    "corners": 2,
+    "lines": "strong",
+    "badges": "same"
+  }
+}

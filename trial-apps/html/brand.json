@@ -1,0 +1,31 @@
+{
+  "color": {
+    "seeds": {
+      "from": "keys",
+      "keys": [
+        {
+          "hex": "#5B3DF5"
+        },
+        {
+          "hex": "#14B8A6"
+        }
+      ]
+    }
+  },
+  "type": {
+    "display": {
+      "family": "Poppins"
+    },
+    "text": {
+      "family": "Inter"
+    },
+    "mono": {
+      "family": "JetBrains Mono"
+    }
+  },
+  "shape": {
+    "corners": 24,
+    "elevation": "layered",
+    "badges": "pill"
+  }
+}
