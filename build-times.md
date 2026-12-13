@@ -86,3 +86,18 @@ Total estimate: 319 minutes.
 | Batch | id | name | est | start | end | actual | delta | theory |
 |---|---|---|---|---|---|---|---|---|
 | Engines | E1 | all browser tests in Chromium, Firefox and WebKit | none | 2026-12-13 12:02 | 2026-12-13 13:20 | 78 | none | No estimate was written before the work. Most of the time went into results that changed from run to run: a chart drawn before its font came, and text in columns in Firefox. |
+
+## Up to the first release
+
+The estimates of this section start from the times above: work of a known kind took about 40 percent less than its estimate, and work that looked for an
+unknown fault took as long as estimated or longer.
+
+| Batch | id | name | est | start | end | actual | delta | theory |
+|---|---|---|---|---|---|---|---|---|
+| Release | R1 | the security warning about `glob` | 10 | | | | | |
+| Release | R2 | trial applications with the Angular CLI and with Vue files | 30 | | | | | |
+| Release | R3 | the explorer, made from `library.json` | 90 | | | | | |
+| Release | R4 | automatic tests on GitHub | 35 | | | | | |
+| Release | R5 | documentation site | 60 | | | | | |
+| Release | R6 | home page | 25 | | | | | |
+| Release | R7 | release process and npm package | 30 | | | | | |
