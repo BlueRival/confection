@@ -19,6 +19,7 @@ import { ScatterGroupInput, ScatterNote, ScatterReference } from "./shared/scatt
 import { ButtonType } from "./components/actions/button/button";
 import { IconName } from "./shared/icon/icon-paths";
 import { CalendarSelectDetail, DateDisabled } from "./components/inputs/calendar/calendar.types";
+import { CandlePointFocus } from "./components/data-visualization/candlestick-chart/candlestick-chart.types";
 import { CollectionCard, SortOption } from "./components/data-display/card-collection/card-collection.types";
 import { CheckboxGroupOption } from "./components/inputs/checkbox-group/checkbox-group.types";
 import { ClockFaceSelectDetail, MinuteStep } from "./components/inputs/clock-face/clock-face.types";
@@ -107,6 +108,7 @@ export { ScatterGroupInput, ScatterNote, ScatterReference } from "./shared/scatt
 export { ButtonType } from "./components/actions/button/button";
 export { IconName } from "./shared/icon/icon-paths";
 export { CalendarSelectDetail, DateDisabled } from "./components/inputs/calendar/calendar.types";
+export { CandlePointFocus } from "./components/data-visualization/candlestick-chart/candlestick-chart.types";
 export { CollectionCard, SortOption } from "./components/data-display/card-collection/card-collection.types";
 export { CheckboxGroupOption } from "./components/inputs/checkbox-group/checkbox-group.types";
 export { ClockFaceSelectDetail, MinuteStep } from "./components/inputs/clock-face/clock-face.types";
@@ -1267,6 +1269,83 @@ export namespace Components {
           * @default 'info'
          */
         "variant": 'info' | 'success' | 'neutral' | 'brand';
+    }
+    /**
+     * A chart that shows the first, highest, lowest, and last value of each period. `data` is [{ label, open, high, low, close }],
+     * oldest period first. A period that ended higher has a hollow body, and one that ended lower has a filled body. A period
+     * without all four values has no candle and reads "No data".
+     * @fires bx-point-focus - When a candle becomes the active reading, by pointer or keyboard. detail: { index, label, open, high, low, close }.
+     */
+    interface BxCandlestickChart {
+        /**
+          * The name of the column of periods in the table of the data.
+          * @default 'Period'
+         */
+        "categoryLabel": string;
+        /**
+          * The name of the last value of a period.
+          * @default 'Close'
+         */
+        "closeLabel": string;
+        /**
+          * The data to draw, as a list of rows.
+          * @default []
+         */
+        "data": ChartRow[];
+        /**
+          * How a value is written: as a number, a percent, or an amount of money.
+          * @default 'number'
+         */
+        "format": NumberFormat;
+        /**
+          * Leaves out the table of the data under the chart.
+          * @default false
+         */
+        "hideTable": boolean;
+        /**
+          * The name of the highest value of a period.
+          * @default 'High'
+         */
+        "highLabel": string;
+        /**
+          * The accessible name of the item, read by a screen reader.
+          * @default ''
+         */
+        "label": string;
+        /**
+          * The name of the lowest value of a period.
+          * @default 'Low'
+         */
+        "lowLabel": string;
+        /**
+          * The name of the first value of a period.
+          * @default 'Open'
+         */
+        "openLabel": string;
+        /**
+          * The height of the chart: sm, md, or lg.
+          * @default 'md'
+         */
+        "size": Size;
+        /**
+          * Sets the flag of this component. `skeleton(true)` is this component alone, with the parts it draws itself. `skeleton(true, { cascade: true })` is also every component placed inside it. `skeleton(false, { cascade: true })` says this component and what is placed inside it are loaded, whatever is above. `skeleton(false)` removes the flag of this component, and it follows what is above again.
+         */
+        "skeleton": (on: boolean, options?: { cascade?: boolean; }) => Promise<void>;
+        /**
+          * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
+          * @default false
+         */
+        "skeletonActive": boolean;
+        /**
+          * One sentence that says what the content shows.
+          * @default ''
+         */
+        "summary": string;
+        /**
+          * The unit written after a value.
+          * @default ''
+         */
+        "unit": string;
     }
     /**
      * A card groups the content about one subject inside a bounded surface. The heading, eyebrow, and meta line are
@@ -11616,6 +11695,10 @@ export interface BxCalendarCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLBxCalendarElement;
 }
+export interface BxCandlestickChartCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLBxCandlestickChartElement;
+}
 export interface BxCardCollectionCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLBxCardCollectionElement;
@@ -12404,6 +12487,29 @@ declare global {
     var HTMLBxCalloutElement: {
         prototype: HTMLBxCalloutElement;
         new (): HTMLBxCalloutElement;
+    };
+    interface HTMLBxCandlestickChartElementEventMap {
+        "bx-point-focus": CandlePointFocus;
+    }
+    /**
+     * A chart that shows the first, highest, lowest, and last value of each period. `data` is [{ label, open, high, low, close }],
+     * oldest period first. A period that ended higher has a hollow body, and one that ended lower has a filled body. A period
+     * without all four values has no candle and reads "No data".
+     * @fires bx-point-focus - When a candle becomes the active reading, by pointer or keyboard. detail: { index, label, open, high, low, close }.
+     */
+    interface HTMLBxCandlestickChartElement extends Components.BxCandlestickChart, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLBxCandlestickChartElementEventMap>(type: K, listener: (this: HTMLBxCandlestickChartElement, ev: BxCandlestickChartCustomEvent<HTMLBxCandlestickChartElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLBxCandlestickChartElementEventMap>(type: K, listener: (this: HTMLBxCandlestickChartElement, ev: BxCandlestickChartCustomEvent<HTMLBxCandlestickChartElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLBxCandlestickChartElement: {
+        prototype: HTMLBxCandlestickChartElement;
+        new (): HTMLBxCandlestickChartElement;
     };
     /**
      * A card groups the content about one subject inside a bounded surface. The heading, eyebrow, and meta line are
@@ -16095,6 +16201,7 @@ declare global {
         "bx-button-group": HTMLBxButtonGroupElement;
         "bx-calendar": HTMLBxCalendarElement;
         "bx-callout": HTMLBxCalloutElement;
+        "bx-candlestick-chart": HTMLBxCandlestickChartElement;
         "bx-card": HTMLBxCardElement;
         "bx-card-collection": HTMLBxCardCollectionElement;
         "bx-carousel": HTMLBxCarouselElement;
@@ -17423,6 +17530,83 @@ declare namespace LocalJSX {
           * @default 'info'
          */
         "variant"?: 'info' | 'success' | 'neutral' | 'brand';
+    }
+    /**
+     * A chart that shows the first, highest, lowest, and last value of each period. `data` is [{ label, open, high, low, close }],
+     * oldest period first. A period that ended higher has a hollow body, and one that ended lower has a filled body. A period
+     * without all four values has no candle and reads "No data".
+     * @fires bx-point-focus - When a candle becomes the active reading, by pointer or keyboard. detail: { index, label, open, high, low, close }.
+     */
+    interface BxCandlestickChart {
+        /**
+          * The name of the column of periods in the table of the data.
+          * @default 'Period'
+         */
+        "categoryLabel"?: string;
+        /**
+          * The name of the last value of a period.
+          * @default 'Close'
+         */
+        "closeLabel"?: string;
+        /**
+          * The data to draw, as a list of rows.
+          * @default []
+         */
+        "data"?: ChartRow[];
+        /**
+          * How a value is written: as a number, a percent, or an amount of money.
+          * @default 'number'
+         */
+        "format"?: NumberFormat;
+        /**
+          * Leaves out the table of the data under the chart.
+          * @default false
+         */
+        "hideTable"?: boolean;
+        /**
+          * The name of the highest value of a period.
+          * @default 'High'
+         */
+        "highLabel"?: string;
+        /**
+          * The accessible name of the item, read by a screen reader.
+          * @default ''
+         */
+        "label"?: string;
+        /**
+          * The name of the lowest value of a period.
+          * @default 'Low'
+         */
+        "lowLabel"?: string;
+        /**
+          * When a candle becomes the active reading, by pointer or keyboard. detail: { index, label, open, high, low, close }.
+         */
+        "onBx-point-focus"?: (event: BxCandlestickChartCustomEvent<CandlePointFocus>) => void;
+        /**
+          * The name of the first value of a period.
+          * @default 'Open'
+         */
+        "openLabel"?: string;
+        /**
+          * The height of the chart: sm, md, or lg.
+          * @default 'md'
+         */
+        "size"?: Size;
+        /**
+          * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
+          * @default false
+         */
+        "skeletonActive"?: boolean;
+        /**
+          * One sentence that says what the content shows.
+          * @default ''
+         */
+        "summary"?: string;
+        /**
+          * The unit written after a value.
+          * @default ''
+         */
+        "unit"?: string;
     }
     /**
      * A card groups the content about one subject inside a bounded surface. The heading, eyebrow, and meta line are
@@ -28174,6 +28358,20 @@ declare namespace LocalJSX {
         "variant": 'info' | 'success' | 'neutral' | 'brand';
         "heading": string;
     }
+    interface BxCandlestickChartAttributes {
+        "skeletonActive": boolean;
+        "label": string;
+        "summary": string;
+        "format": NumberFormat;
+        "unit": string;
+        "size": Size;
+        "hideTable": boolean;
+        "categoryLabel": string;
+        "openLabel": string;
+        "highLabel": string;
+        "lowLabel": string;
+        "closeLabel": string;
+    }
     interface BxCardAttributes {
         "skeletonActive": boolean;
         "variant": CardVariant;
@@ -30133,6 +30331,7 @@ declare namespace LocalJSX {
         "bx-button-group": Omit<BxButtonGroup, keyof BxButtonGroupAttributes> & { [K in keyof BxButtonGroup & keyof BxButtonGroupAttributes]?: BxButtonGroup[K] } & { [K in keyof BxButtonGroup & keyof BxButtonGroupAttributes as `attr:${K}`]?: BxButtonGroupAttributes[K] } & { [K in keyof BxButtonGroup & keyof BxButtonGroupAttributes as `prop:${K}`]?: BxButtonGroup[K] };
         "bx-calendar": Omit<BxCalendar, keyof BxCalendarAttributes> & { [K in keyof BxCalendar & keyof BxCalendarAttributes]?: BxCalendar[K] } & { [K in keyof BxCalendar & keyof BxCalendarAttributes as `attr:${K}`]?: BxCalendarAttributes[K] } & { [K in keyof BxCalendar & keyof BxCalendarAttributes as `prop:${K}`]?: BxCalendar[K] };
         "bx-callout": Omit<BxCallout, keyof BxCalloutAttributes> & { [K in keyof BxCallout & keyof BxCalloutAttributes]?: BxCallout[K] } & { [K in keyof BxCallout & keyof BxCalloutAttributes as `attr:${K}`]?: BxCalloutAttributes[K] } & { [K in keyof BxCallout & keyof BxCalloutAttributes as `prop:${K}`]?: BxCallout[K] };
+        "bx-candlestick-chart": Omit<BxCandlestickChart, keyof BxCandlestickChartAttributes> & { [K in keyof BxCandlestickChart & keyof BxCandlestickChartAttributes]?: BxCandlestickChart[K] } & { [K in keyof BxCandlestickChart & keyof BxCandlestickChartAttributes as `attr:${K}`]?: BxCandlestickChartAttributes[K] } & { [K in keyof BxCandlestickChart & keyof BxCandlestickChartAttributes as `prop:${K}`]?: BxCandlestickChart[K] };
         "bx-card": Omit<BxCard, keyof BxCardAttributes> & { [K in keyof BxCard & keyof BxCardAttributes]?: BxCard[K] } & { [K in keyof BxCard & keyof BxCardAttributes as `attr:${K}`]?: BxCardAttributes[K] } & { [K in keyof BxCard & keyof BxCardAttributes as `prop:${K}`]?: BxCard[K] };
         "bx-card-collection": Omit<BxCardCollection, keyof BxCardCollectionAttributes> & { [K in keyof BxCardCollection & keyof BxCardCollectionAttributes]?: BxCardCollection[K] } & { [K in keyof BxCardCollection & keyof BxCardCollectionAttributes as `attr:${K}`]?: BxCardCollectionAttributes[K] } & { [K in keyof BxCardCollection & keyof BxCardCollectionAttributes as `prop:${K}`]?: BxCardCollection[K] };
         "bx-carousel": Omit<BxCarousel, keyof BxCarouselAttributes> & { [K in keyof BxCarousel & keyof BxCarouselAttributes]?: BxCarousel[K] } & { [K in keyof BxCarousel & keyof BxCarouselAttributes as `attr:${K}`]?: BxCarouselAttributes[K] } & { [K in keyof BxCarousel & keyof BxCarouselAttributes as `prop:${K}`]?: BxCarousel[K] };
@@ -30538,6 +30737,13 @@ declare module "@stencil/core" {
              * between the tags.
              */
             "bx-callout": LocalJSX.IntrinsicElements["bx-callout"] & JSXBase.HTMLAttributes<HTMLBxCalloutElement>;
+            /**
+             * A chart that shows the first, highest, lowest, and last value of each period. `data` is [{ label, open, high, low, close }],
+             * oldest period first. A period that ended higher has a hollow body, and one that ended lower has a filled body. A period
+             * without all four values has no candle and reads "No data".
+             * @fires bx-point-focus - When a candle becomes the active reading, by pointer or keyboard. detail: { index, label, open, high, low, close }.
+             */
+            "bx-candlestick-chart": LocalJSX.IntrinsicElements["bx-candlestick-chart"] & JSXBase.HTMLAttributes<HTMLBxCandlestickChartElement>;
             /**
              * A card groups the content about one subject inside a bounded surface. The heading, eyebrow, and meta line are
              * attributes. The body is the content between the tags.

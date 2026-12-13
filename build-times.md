@@ -33,7 +33,7 @@ than 5 percent, in either direction, has a theory of its cause. A theory is an i
 | Batch D | 15 | carousel | 13 | 2026-12-12 22:30 | 2026-12-12 22:36 | 6.5 | -50% | The browser does the swiping and the stopping at an item, so only the buttons and the count were built. Some time went to a fault in the check: the full-page picture tool moved the row. |
 | Batch D | D | batch check | 8 | 2026-12-12 22:36 | 2026-12-12 22:44 | 8.0 | +0% | The sheet showed the hover card a few pixels wide, a fault the checks had missed. The fix, a stricter width check and six tests for coverage took the time. |
 | Batch E | 26 | range-bar-chart | 9 | 2026-12-12 22:44 | 2026-12-12 22:51 | 6.5 | -28% | The shared chart code and the horizontal bar chart gave the layout, the keyboard reading and the table; one look found axis lines running through the values, which was fixed. |
-| Batch E | 23 | candlestick-chart | 9 | | | | | |
+| Batch E | 23 | candlestick-chart | 9 | 2026-12-12 22:51 | 2026-12-12 23:00 | 8.9 | -1% | The tooltip covered the candle it described, so the shared code that places tooltips had to learn the width of a mark, and its first test proved nothing and was rewritten. Reading the older charts for their patterns also counts in the time. |
 | Batch E | 24a | funnel-chart | 8 | | | | | |
 | Batch E | 24b | pyramid-chart | 6 | | | | | |
 | Batch E | 25a | radial-bar-chart | 11 | | | | | |

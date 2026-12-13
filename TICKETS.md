@@ -76,7 +76,7 @@ each spec file.
 | --- | --- |
 | base | [tickets/base/base.md](tickets/base/base.md) |
 
-## Components and layouts (343)
+## Components and layouts (344)
 
 | Element | Ticket |
 | --- | --- |
@@ -152,6 +152,7 @@ each spec file.
 | data-visualization/bubble-chart | [tickets/components/data-visualization/bubble-chart.md](tickets/components/data-visualization/bubble-chart.md) |
 | data-visualization/burn-down-chart | [tickets/components/data-visualization/burn-down-chart.md](tickets/components/data-visualization/burn-down-chart.md) |
 | data-visualization/burn-up-chart | [tickets/components/data-visualization/burn-up-chart.md](tickets/components/data-visualization/burn-up-chart.md) |
+| data-visualization/candlestick-chart | [tickets/components/data-visualization/candlestick-chart.md](tickets/components/data-visualization/candlestick-chart.md) |
 | data-visualization/chart-annotation | [tickets/components/data-visualization/chart-annotation.md](tickets/components/data-visualization/chart-annotation.md) |
 | data-visualization/chart-axis | [tickets/components/data-visualization/chart-axis.md](tickets/components/data-visualization/chart-axis.md) |
 | data-visualization/chart-card | [tickets/components/data-visualization/chart-card.md](tickets/components/data-visualization/chart-card.md) |
