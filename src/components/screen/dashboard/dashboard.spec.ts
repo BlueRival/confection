@@ -13,10 +13,9 @@ describe('dashboard', () => {
 });
 
 checkContract(import.meta.dirname, samples, {
-  parts: ['controls'],
   settings: ['eyebrow', 'heading'],
   classes: [
     'bx-dashboard__body', 'bx-dashboard__card', 'bx-dashboard__card-footer', 'bx-dashboard__card-header', 'bx-dashboard__content',
-    'bx-dashboard__controls', 'bx-dashboard__message',
+    'bx-dashboard__message',
   ],
 });

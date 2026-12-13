@@ -59,6 +59,7 @@ export function placeBoxes(places: Record<string, Place>, windowWidth = WINDOW.w
     define(window, 'innerWidth', { value: windowWidth }),
     define(document.documentElement, 'clientWidth', { value: windowWidth }),
     define(proto, 'offsetParent', { get(this: HTMLElement) { return this.parentElement; } }),
+    define(proto, 'offsetTop', { get(this: HTMLElement) { return placeOf(this)[1] - (this.parentElement ? placeOf(this.parentElement)[1] : 0); } }),
     define(proto, 'offsetWidth', { get(this: HTMLElement) { return placeOf(this)[2]; } }),
     define(proto, 'offsetHeight', { get(this: HTMLElement) { return placeOf(this)[3]; } }),
     define(Element.prototype, 'getBoundingClientRect', { value(this: Element) { return new DOMRect(...placeOf(this)); } }),

@@ -44,7 +44,5 @@ describe('icon-button', () => {
 });
 
 checkContract(import.meta.dirname, samples, {
-  parts: ['button', 'icon'],
   settings: ['pressed', 'target'],
-  classes: ['bx-icon-button__icon--lg'],
 });

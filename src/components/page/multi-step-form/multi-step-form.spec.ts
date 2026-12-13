@@ -141,5 +141,4 @@ describe('multi-step form behavior', () => {
 checkContract(import.meta.dirname, samples, {
   slots: ['', 'done', 'saved'],
   settings: ['backLabel', 'heading', 'progressLabel', 'resumeLabel', 'savedHeading', 'stepLabel'],
-  classes: ['bx-multi-step-form__back'],
 });

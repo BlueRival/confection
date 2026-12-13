@@ -114,10 +114,5 @@ describe('confirmDialog', () => {
 });
 
 checkContract(import.meta.dirname, samples, {
-  parts: ['cancel-button', 'confirm-button', 'confirm-text', 'message'],
   settings: ['heading'],
-  classes: [
-    'bx-confirmation-dialog__confirm-text', 'bx-confirmation-dialog__content', 'bx-confirmation-dialog__icon', 'bx-confirmation-dialog__message',
-    'bx-confirmation-dialog__summary',
-  ],
 });

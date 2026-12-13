@@ -102,11 +102,10 @@ describe('check your answers behavior', () => {
 });
 
 checkContract(import.meta.dirname, samples, {
-  parts: ['content', 'declaration'],
   slots: ['status'],
   settings: ['declarationError', 'declarationLabel', 'eyebrow', 'heading', 'progress', 'progressLabel'],
   classes: [
-    'bx-check-your-answers', 'bx-check-your-answers__action', 'bx-check-your-answers__declaration', 'bx-check-your-answers__empty',
-    'bx-check-your-answers__link', 'bx-check-your-answers__list', 'bx-check-your-answers__row', 'bx-check-your-answers__section',
+    'bx-check-your-answers__action', 'bx-check-your-answers__empty', 'bx-check-your-answers__link', 'bx-check-your-answers__list',
+    'bx-check-your-answers__row', 'bx-check-your-answers__section',
   ],
 });

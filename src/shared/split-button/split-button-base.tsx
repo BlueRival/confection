@@ -7,7 +7,7 @@ import { Icon } from '../icon/icon';
 import { TYPEAHEAD_MS, typeahead } from '../typeahead';
 import type { MenuItem } from './split-button.types';
 import { placementWatch } from '../placement-watch';
-import { opensAbove } from '../popup';
+import { placeMenu } from '../popup';
 import type { MenuAlign, MenuButtonVariant, Size } from '../setting-types';
 
 let nextId = 0;
@@ -47,7 +47,7 @@ export abstract class BxMenuButtonBase {
   private focusOnOpen: 'first' | 'last' | null = null;
   private seen: { loading: boolean; open: boolean; align: string } | null = null;
 
-  private readonly placement = placementWatch(() => this.place());
+  private readonly placement = placementWatch(() => { this.place(); });
 
   private readonly outsidePointer = (event: PointerEvent): void => {
     if (this.open && !event.composedPath().includes(this.host)) this.open = false;
@@ -71,10 +71,13 @@ export abstract class BxMenuButtonBase {
     const before = this.seen;
     this.seen = { loading: this.loading, open: this.open, align: this.align };
     if (this.loading && (!before || !before.loading)) this.open = false;
-    if (before && before.open === this.open && before.align === this.align) return;
-    this.watchPlacement();
-    if (!this.open) return;
-    this.place();
+    const changed = !before || before.open !== this.open || before.align !== this.align;
+    if (changed) this.watchPlacement();
+    // A menu that has to move takes the focus once it is drawn on its side: before that, the page would scroll to the place the menu leaves.
+    if (this.open && !(changed && this.place())) this.moveFocusIn();
+  }
+
+  private moveFocusIn(): void {
     if (this.focusOnOpen === null) return;
     const items = this.menuItems();
     items[this.focusOnOpen === 'last' ? items.length - 1 : 0]?.focus();
@@ -105,23 +108,15 @@ export abstract class BxMenuButtonBase {
   }
 
   // Opens below and at the start edge. Flips above when there is no room below and more room above, for a trigger that is in the window. Aligns to the end
-  // edge when the menu would run past the right side of the window.
-  private place(): void {
-    const root = this.host.shadowRoot;
-    const menu = root?.querySelector<HTMLElement>('.bx-split-button__menu');
-    const parent = menu?.offsetParent;
-    // A menu that is not laid out, such as on a page that is still hidden, has no position to measure yet.
-    if (!menu || !(parent instanceof HTMLElement)) return;
-    const anchor = root?.querySelector('.bx-split-button');
-    if (!anchor) return;
-    const box = anchor.getBoundingClientRect();
-    const height = menu.offsetHeight;
-    const width = menu.offsetWidth;
-    const gap = this._above ? -(menu.offsetTop + height) : menu.offsetTop - parent.offsetHeight;
-    this._above = opensAbove(box, height + gap);
-    const overflowsEnd = box.left + width > window.innerWidth;
-    const fitsEnd = box.right - width >= 0;
-    this._end = this.align === 'end' ? fitsEnd : overflowsEnd && fitsEnd;
+  // edge when the menu would run past the right side of the window. Says whether the menu has to move, which takes another render.
+  private place(): boolean {
+    const menu = this.host.shadowRoot?.querySelector<HTMLElement>('.bx-split-button__menu');
+    const anchor = this.host.shadowRoot?.querySelector('.bx-split-button');
+    const placed = menu && anchor ? placeMenu(menu, anchor, this.align) : null;
+    if (placed === null || (placed.above === this._above && placed.end === this._end)) return false;
+    this._above = placed.above;
+    this._end = placed.end;
+    return true;
   }
 
   protected show(focus: 'first' | 'last'): void {

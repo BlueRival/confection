@@ -9166,6 +9166,35 @@ export namespace Components {
         "unit": string;
     }
     /**
+     * A floating button that opens 2 to 5 related actions above it, each with an icon and a name. It stays in the bottom corner of the window like
+     * `bx-floating-action-button`, and follows the Menu Button pattern of the WAI-ARIA Authoring Practices. Place it last in the page. It needs a `label`:
+     * the accessible name, and the text of the tooltip.
+     * Each entry of `items` is `{ label, value, icon, href, disabled }`.
+     * @fires bx-select - When the user chooses an action. `detail.value` is the action's `value`, or its `label` when it has no value.
+     */
+    interface BxSpeedDial {
+        /**
+          * The icon of the button while the actions are hidden.
+          * @default 'plus'
+         */
+        "icon": IconName;
+        /**
+          * The entries to show, as a list.
+          * @default []
+         */
+        "items": DropdownMenuItem[];
+        /**
+          * The accessible name of the button. It is also the text of the tooltip.
+          * @default ''
+         */
+        "label": string;
+        /**
+          * Whether the menu is open.
+          * @default false
+         */
+        "open": boolean;
+    }
+    /**
      * A turning ring that shows work in progress in a button-sized or small region. The host has `role="status"`.
      */
     interface BxSpinner {
@@ -11421,6 +11450,10 @@ export interface BxSideNavigationCustomEvent<T> extends CustomEvent<T> {
 export interface BxSignInPageCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLBxSignInPageElement;
+}
+export interface BxSpeedDialCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLBxSpeedDialElement;
 }
 export interface BxSplitButtonCustomEvent<T> extends CustomEvent<T> {
     detail: T;
@@ -14747,6 +14780,30 @@ declare global {
         prototype: HTMLBxSparklineElement;
         new (): HTMLBxSparklineElement;
     };
+    interface HTMLBxSpeedDialElementEventMap {
+        "bx-select": { value: string };
+    }
+    /**
+     * A floating button that opens 2 to 5 related actions above it, each with an icon and a name. It stays in the bottom corner of the window like
+     * `bx-floating-action-button`, and follows the Menu Button pattern of the WAI-ARIA Authoring Practices. Place it last in the page. It needs a `label`:
+     * the accessible name, and the text of the tooltip.
+     * Each entry of `items` is `{ label, value, icon, href, disabled }`.
+     * @fires bx-select - When the user chooses an action. `detail.value` is the action's `value`, or its `label` when it has no value.
+     */
+    interface HTMLBxSpeedDialElement extends Components.BxSpeedDial, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLBxSpeedDialElementEventMap>(type: K, listener: (this: HTMLBxSpeedDialElement, ev: BxSpeedDialCustomEvent<HTMLBxSpeedDialElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLBxSpeedDialElementEventMap>(type: K, listener: (this: HTMLBxSpeedDialElement, ev: BxSpeedDialCustomEvent<HTMLBxSpeedDialElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLBxSpeedDialElement: {
+        prototype: HTMLBxSpeedDialElement;
+        new (): HTMLBxSpeedDialElement;
+    };
     /**
      * A turning ring that shows work in progress in a button-sized or small region. The host has `role="status"`.
      */
@@ -15600,6 +15657,7 @@ declare global {
         "bx-slider": HTMLBxSliderElement;
         "bx-source-reference-line": HTMLBxSourceReferenceLineElement;
         "bx-sparkline": HTMLBxSparklineElement;
+        "bx-speed-dial": HTMLBxSpeedDialElement;
         "bx-spinner": HTMLBxSpinnerElement;
         "bx-split-button": HTMLBxSplitButtonElement;
         "bx-split-panel-screen": HTMLBxSplitPanelScreenElement;
@@ -24838,6 +24896,39 @@ declare namespace LocalJSX {
         "unit"?: string;
     }
     /**
+     * A floating button that opens 2 to 5 related actions above it, each with an icon and a name. It stays in the bottom corner of the window like
+     * `bx-floating-action-button`, and follows the Menu Button pattern of the WAI-ARIA Authoring Practices. Place it last in the page. It needs a `label`:
+     * the accessible name, and the text of the tooltip.
+     * Each entry of `items` is `{ label, value, icon, href, disabled }`.
+     * @fires bx-select - When the user chooses an action. `detail.value` is the action's `value`, or its `label` when it has no value.
+     */
+    interface BxSpeedDial {
+        /**
+          * The icon of the button while the actions are hidden.
+          * @default 'plus'
+         */
+        "icon"?: IconName;
+        /**
+          * The entries to show, as a list.
+          * @default []
+         */
+        "items"?: DropdownMenuItem[];
+        /**
+          * The accessible name of the button. It is also the text of the tooltip.
+          * @default ''
+         */
+        "label"?: string;
+        /**
+          * When the user chooses an item. `detail.value` is the item's `value`, or its `label` when it has no value.
+         */
+        "onBx-select"?: (event: BxSpeedDialCustomEvent<{ value: string }>) => void;
+        /**
+          * Whether the menu is open.
+          * @default false
+         */
+        "open"?: boolean;
+    }
+    /**
      * A turning ring that shows work in progress in a button-sized or small region. The host has `role="status"`.
      */
     interface BxSpinner {
@@ -27486,12 +27577,12 @@ declare namespace LocalJSX {
     }
     interface BxDropdownMenuAttributes {
         "label": string;
+        "open": boolean;
         "variant": MenuButtonVariant;
         "size": Size;
         "align": MenuAlign;
         "iconOnly": boolean;
         "disabled": boolean;
-        "open": boolean;
     }
     interface BxEchartAttributes {
         "heading": string;
@@ -27925,12 +28016,12 @@ declare namespace LocalJSX {
         "emptyText": string;
     }
     interface BxMenuButtonAttributes {
+        "open": boolean;
         "variant": MenuButtonVariant;
         "size": Size;
         "align": MenuAlign;
         "iconOnly": boolean;
         "disabled": boolean;
-        "open": boolean;
         "label": string;
         "leadingIcon": IconName;
     }
@@ -28498,6 +28589,11 @@ declare namespace LocalJSX {
         "area": boolean;
         "decorative": boolean;
     }
+    interface BxSpeedDialAttributes {
+        "open": boolean;
+        "label": string;
+        "icon": IconName;
+    }
     interface BxSpinnerAttributes {
         "label": string;
         "size": Size;
@@ -28840,10 +28936,10 @@ declare namespace LocalJSX {
     }
     interface BxUserMenuAttributes {
         "label": string;
+        "open": boolean;
         "size": Size;
         "iconOnly": boolean;
         "disabled": boolean;
-        "open": boolean;
         "align": MenuAlign;
         "variant": MenuButtonVariant;
         "name": string;
@@ -29068,6 +29164,7 @@ declare namespace LocalJSX {
         "bx-slider": Omit<BxSlider, keyof BxSliderAttributes> & { [K in keyof BxSlider & keyof BxSliderAttributes]?: BxSlider[K] } & { [K in keyof BxSlider & keyof BxSliderAttributes as `attr:${K}`]?: BxSliderAttributes[K] } & { [K in keyof BxSlider & keyof BxSliderAttributes as `prop:${K}`]?: BxSlider[K] };
         "bx-source-reference-line": Omit<BxSourceReferenceLine, keyof BxSourceReferenceLineAttributes> & { [K in keyof BxSourceReferenceLine & keyof BxSourceReferenceLineAttributes]?: BxSourceReferenceLine[K] } & { [K in keyof BxSourceReferenceLine & keyof BxSourceReferenceLineAttributes as `attr:${K}`]?: BxSourceReferenceLineAttributes[K] } & { [K in keyof BxSourceReferenceLine & keyof BxSourceReferenceLineAttributes as `prop:${K}`]?: BxSourceReferenceLine[K] };
         "bx-sparkline": Omit<BxSparkline, keyof BxSparklineAttributes> & { [K in keyof BxSparkline & keyof BxSparklineAttributes]?: BxSparkline[K] } & { [K in keyof BxSparkline & keyof BxSparklineAttributes as `attr:${K}`]?: BxSparklineAttributes[K] } & { [K in keyof BxSparkline & keyof BxSparklineAttributes as `prop:${K}`]?: BxSparkline[K] };
+        "bx-speed-dial": Omit<BxSpeedDial, keyof BxSpeedDialAttributes> & { [K in keyof BxSpeedDial & keyof BxSpeedDialAttributes]?: BxSpeedDial[K] } & { [K in keyof BxSpeedDial & keyof BxSpeedDialAttributes as `attr:${K}`]?: BxSpeedDialAttributes[K] } & { [K in keyof BxSpeedDial & keyof BxSpeedDialAttributes as `prop:${K}`]?: BxSpeedDial[K] };
         "bx-spinner": Omit<BxSpinner, keyof BxSpinnerAttributes> & { [K in keyof BxSpinner & keyof BxSpinnerAttributes]?: BxSpinner[K] } & { [K in keyof BxSpinner & keyof BxSpinnerAttributes as `attr:${K}`]?: BxSpinnerAttributes[K] } & { [K in keyof BxSpinner & keyof BxSpinnerAttributes as `prop:${K}`]?: BxSpinner[K] };
         "bx-split-button": Omit<BxSplitButton, keyof BxSplitButtonAttributes> & { [K in keyof BxSplitButton & keyof BxSplitButtonAttributes]?: BxSplitButton[K] } & { [K in keyof BxSplitButton & keyof BxSplitButtonAttributes as `attr:${K}`]?: BxSplitButtonAttributes[K] } & { [K in keyof BxSplitButton & keyof BxSplitButtonAttributes as `prop:${K}`]?: BxSplitButton[K] };
         "bx-split-panel-screen": Omit<BxSplitPanelScreen, keyof BxSplitPanelScreenAttributes> & { [K in keyof BxSplitPanelScreen & keyof BxSplitPanelScreenAttributes]?: BxSplitPanelScreen[K] } & { [K in keyof BxSplitPanelScreen & keyof BxSplitPanelScreenAttributes as `attr:${K}`]?: BxSplitPanelScreenAttributes[K] } & { [K in keyof BxSplitPanelScreen & keyof BxSplitPanelScreenAttributes as `prop:${K}`]?: BxSplitPanelScreen[K] };
@@ -30511,6 +30608,14 @@ declare module "@stencil/core" {
              * 1.5em of the text around it, and the width is 6em unless the container sets it.
              */
             "bx-sparkline": LocalJSX.IntrinsicElements["bx-sparkline"] & JSXBase.HTMLAttributes<HTMLBxSparklineElement>;
+            /**
+             * A floating button that opens 2 to 5 related actions above it, each with an icon and a name. It stays in the bottom corner of the window like
+             * `bx-floating-action-button`, and follows the Menu Button pattern of the WAI-ARIA Authoring Practices. Place it last in the page. It needs a `label`:
+             * the accessible name, and the text of the tooltip.
+             * Each entry of `items` is `{ label, value, icon, href, disabled }`.
+             * @fires bx-select - When the user chooses an action. `detail.value` is the action's `value`, or its `label` when it has no value.
+             */
+            "bx-speed-dial": LocalJSX.IntrinsicElements["bx-speed-dial"] & JSXBase.HTMLAttributes<HTMLBxSpeedDialElement>;
             /**
              * A turning ring that shows work in progress in a button-sized or small region. The host has `role="status"`.
              */

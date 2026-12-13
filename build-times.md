@@ -18,7 +18,7 @@ than 5 percent, in either direction, has a theory of its cause. A theory is an i
 | Batch B | 9 | command-palette | 13 | 2026-12-12 20:57 | 2026-12-12 21:07 | 9.2 | -29% | The window, the field and the list reuse the styles of modal-dialog and global-search. The minutes include a pause of the session, a focus fault found in the browser, and a sample the framework check rejected. |
 | Batch B | 11 | bottom-navigation | 6 | 2026-12-12 21:07 | 2026-12-12 21:10 | 3.8 | -36% | Links only, so no keyboard code, no placement code and no state; the current-page look came from primary-navigation. One pass of fixes to a sample and to the guidance. |
 | Batch B | 13 | floating-action-button | 5 | 2026-12-12 21:10 | 2026-12-12 21:15 | 4.2 | -16% | The button look, the tooltip and the edge placement already existed. Time includes one placement fault with bottom-navigation, found in the browser look, and two full runs to look into the test time. |
-| Batch B | 14 | speed-dial | 8 | | | | | |
+| Batch B | 14 | speed-dial | 8 | 2026-12-12 21:15 | 2026-12-12 21:27 | 11.5 | +43% | The button, menu keys, item styles and placement existed. The time went to three faults the item exposed: a placement fault in the shared menu code, the page scrolling on opening, and a fault in the contract check that had forced 59 needless exceptions. |
 | Batch B | B | batch check | 8 | | | | | |
 | Batch C | 8 | floating labels | 11 | | | | | |
 | Batch C | 7 | password-strength | 8 | | | | | |

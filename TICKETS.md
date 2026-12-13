@@ -76,7 +76,7 @@ each spec file.
 | --- | --- |
 | base | [tickets/base/base.md](tickets/base/base.md) |
 
-## Components and layouts (332)
+## Components and layouts (333)
 
 | Element | Ticket |
 | --- | --- |
@@ -89,6 +89,7 @@ each spec file.
 | actions/link | [tickets/components/actions/link.md](tickets/components/actions/link.md) |
 | actions/segmented-control | [tickets/components/actions/segmented-control.md](tickets/components/actions/segmented-control.md) |
 | actions/skip-link | [tickets/components/actions/skip-link.md](tickets/components/actions/skip-link.md) |
+| actions/speed-dial | [tickets/components/actions/speed-dial.md](tickets/components/actions/speed-dial.md) |
 | actions/split-button | [tickets/components/actions/split-button.md](tickets/components/actions/split-button.md) |
 | brand-identity/brand-band | [tickets/components/brand-identity/brand-band.md](tickets/components/brand-identity/brand-band.md) |
 | brand-identity/confidential-label | [tickets/components/brand-identity/confidential-label.md](tickets/components/brand-identity/confidential-label.md) |

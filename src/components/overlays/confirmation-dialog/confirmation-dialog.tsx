@@ -18,6 +18,7 @@ import type { ConfirmationVariant } from '../../../shared/setting-types';
  * @part confirm-text - The field for the required text.
  * @part cancel-button - The cancel button.
  * @part confirm-button - The confirm button.
+ * @part icon - Each icon it shows.
  */
 @Component({
   tag: 'bx-confirmation-dialog',
