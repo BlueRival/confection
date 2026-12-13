@@ -33,7 +33,7 @@ export function placeTooltip({ anchor, size: [w, h], bounds: [W, H], labels = []
   const above = anchor.y - h - 10;
   const below = (anchor.below ?? anchor.y) + 14;
   const shifts = [0, 1, -1, 2, -2, 3, -3].map((n) => Math.max(0, Math.min(room, centered + n * (w / 2))));
-  const along = [above, below].flatMap((y) => shifts.map((x) => ({ x, y })));
+  const along = shifts.flatMap((x) => [above, below].map((y) => ({ x, y })));
   const gap = (anchor.half ?? 0) + 14;
   const beside = [anchor.x + gap, anchor.x - gap - w].map((x) => ({ x: Math.max(0, Math.min(room, x)), y: Math.max(0, Math.min(H - h, anchor.y)) }));
   const clear = ({ x, y }: TooltipPlace): boolean => x >= 0 && y >= 0 && x + w <= W && y + h <= H

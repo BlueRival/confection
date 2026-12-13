@@ -21,12 +21,13 @@ interface CircleLabel { readonly text: string; readonly x: number; readonly y: n
 export interface Circle {
   readonly cx: number;
   readonly cy: number;
-  /** The radius of the inner circle, where the values start at zero. */
+  /** The radius of the inner circle, where the axis starts: at zero, or at the lowest ring when a value is below zero. */
   readonly hole: number;
   /** The radius of the outer ring. */
   readonly outer: number;
   readonly ticks: readonly number[];
   readonly labels: readonly CircleLabel[];
+  /** The number of a ring. It has no unit, because the rings are close to each other and to the names. */
   readonly tickText: (value: number) => string;
   /** The place at a radius on the spoke of a category. Half a category is a place between two spokes. */
   readonly at: (category: number, radius: number) => Point;
@@ -37,6 +38,12 @@ export interface Circle {
 export function nearestSpoke(dx: number, dy: number, count: number): number {
   const turn = (Math.atan2(dy, dx) + Math.PI / 2 + TURN) % TURN;
   return Math.round(turn / (TURN / count)) % count;
+}
+
+/** The category under the pointer: the one whose spoke is nearest, anywhere in the drawing. */
+export function spokeUnder(host: HTMLElement, event: PointerEvent, { cx, cy, labels }: Circle): number {
+  const box = host.shadowRoot?.querySelector('.bx-chart-axis__svg')?.getBoundingClientRect();
+  return box ? nearestSpoke(event.clientX - box.left - cx, event.clientY - box.top - cy, labels.length) : -1;
 }
 
 const directionOf = (category: number, count: number): Point => {
@@ -72,8 +79,9 @@ export function circleOf({ w, h: height, labels, values, fmt }: CircleInput): Ci
   const texts = labels.map((label) => wrapOrCut(label, labelChars(w), 1)[0] ?? '');
   const [cx, cy] = [w / 2, height / 2];
   const outer = outerRadius(w, height, texts);
-  const ticks = niceTicks(0, Math.max(0, ...values.map((value) => value ?? 0)), 3);
-  const scale = linearScale([0, Math.max(...ticks)], [outer * HOLE, outer]);
+  const numbers = values.map((value) => value ?? 0);
+  const ticks = niceTicks(Math.min(0, ...numbers), Math.max(0, ...numbers), 3);
+  const radius = linearScale([Math.min(...ticks), Math.max(...ticks)], [outer * HOLE, outer]);
   const at = (category: number, radius: number): Point => {
     const [cos, sin] = directionOf(category, texts.length);
     return [cx + radius * cos, cy + radius * sin];
@@ -82,7 +90,7 @@ export function circleOf({ w, h: height, labels, values, fmt }: CircleInput): Ci
     const [x, middle] = at(i, outer + LABEL_SPACE + FONT / 2);
     return { text, x, y: middle + FONT * 0.32, anchor: anchorOf(directionOf(i, texts.length)[0]) };
   });
-  return { cx, cy, hole: outer * HOLE, outer, ticks, labels: thinned(placed), tickText: tickFormat([...ticks], fmt), at, radius: (value) => scale(Math.max(0, value)) };
+  return { cx, cy, hole: outer * HOLE, outer, ticks, labels: thinned(placed), tickText: tickFormat([...ticks], { ...fmt, unit: '' }), at, radius };
 }
 
 /** The rings of the values, behind the marks. */
@@ -98,10 +106,12 @@ export function circleTexts({ ticks, labels, tickText, at, radius }: Circle, act
     const [x, y] = at(-0.5, radius(tick));
     return { text: tickText(tick), x, y: y + FONT * 0.32, anchor: 'middle' as const };
   });
-  const clear = keepClear(numbers.map(boxOf));
+  // The names of the categories come first: a number that would touch one, or a number farther out, is left out.
+  const names = labels.filter(({ shown }) => shown);
+  const clear = keepClear([...names, ...numbers].map(boxOf)).slice(names.length);
   return (
     <Fragment>
-      {numbers.filter((_, k) => clear[k]).map(({ text, x, y, anchor }) => <text class="bx-chart-circle__number" x={x} y={y} text-anchor={anchor} pointer-events="none">{text}</text>)}
+      {numbers.filter((_, k) => clear[k]).map(({ text, x, y, anchor }) => <text class="bx-chart-circle__number" data-under-tooltip x={x} y={y} text-anchor={anchor} pointer-events="none">{text}</text>)}
       {labels.map(({ text, x, y, anchor, shown }, i) => (shown
         ? <text class={`bx-chart-axis__category ${i === active ? 'bx-chart-axis__category--active' : ''}`} x={x} y={y} text-anchor={anchor} pointer-events="none">{text}</text>
         : null))}

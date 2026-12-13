@@ -6,4 +6,4 @@ export { axisLabels, categoryAxis, categoryText, dateAxisLabels, endLabel, gridI
 export { referenceLabelAt, labelBoxes, referenceLine } from './chart-parts.reference';
 export { annotationPlace, annotationSpot, chartAnnotation } from './chart-parts.annotation';
 export { SIDE_GAP, shareText, sideColumns, sideName, sideValue } from './chart-parts.sides';
-export { CIRCLE_HEIGHTS, circleOf, circleRings, circleTexts, nearestSpoke } from './chart-parts.circle';
+export { CIRCLE_HEIGHTS, circleOf, circleRings, circleTexts, nearestSpoke, spokeUnder } from './chart-parts.circle';

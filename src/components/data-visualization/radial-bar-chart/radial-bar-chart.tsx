@@ -3,7 +3,7 @@ import type { EventEmitter, VNode } from '@stencil/core';
 import { BxChart } from '../../../shared/chart';
 import { barPath, formatValue } from '../../../shared/chart.helpers';
 import type { ChartPoint, ChartReading } from '../../../shared/chart.helpers';
-import { CIRCLE_HEIGHTS, circleOf, circleRings, circleTexts, nearestSpoke } from '../../../shared/chart-parts/chart-parts';
+import { CIRCLE_HEIGHTS, circleOf, circleRings, circleTexts, spokeUnder } from '../../../shared/chart-parts/chart-parts';
 import type { Circle } from '../../../shared/chart-parts/chart-parts.circle';
 import { barWidth, hasBar, turnOf } from './radial-bar-chart.helpers';
 import type { RadialBarPoint, RadialBarPointFocus } from './radial-bar-chart.types';
@@ -62,26 +62,22 @@ export class BxRadialBarChart extends BxChart {
     if (point) this.bxPointFocus.emit({ index: this.active, label: point.label, value: point.value });
   }
 
-  private pick(event: PointerEvent, { cx, cy, labels }: Circle): void {
-    const box = this.host.shadowRoot?.querySelector('.bx-chart-axis__svg')?.getBoundingClientRect();
-    if (box) this.active = nearestSpoke(event.clientX - box.left - cx, event.clientY - box.top - cy, labels.length);
-  }
-
   protected override renderPlot(w: number, plotH: number): VNode | null {
     const points = this.categories;
     if (!points.length) return null;
-    const circle = circleOf({ w, h: plotH, labels: points.map(({ label }) => label), values: points.map(({ value }) => value), fmt: this.fmt });
+    const circle = circleOf({ w, h: plotH, labels: points.map(({ label }) => label), values: points.map(({ value }) => Math.max(0, value ?? 0)), fmt: this.fmt });
     const active = points[this.active];
     if (active) {
-      const [x, y] = circle.at(this.active, circle.radius(active.value ?? 0));
+      const [x, y] = circle.at(this.active, circle.radius(Math.max(0, active.value ?? 0)));
       this.anchor = { x, y };
     }
+    const pick = (event: PointerEvent): void => { this.active = spokeUnder(this.host, event, circle); };
     return (
       <Fragment>
         {circleRings(circle)}
         {points.map(({ value }, i) => this.renderBar(circle, value, i))}
         {circleTexts(circle, this.active)}
-        <rect class="bx-chart-axis__hit" x="0" y="0" width={w} height={plotH} onPointerMove={(e: PointerEvent) => { this.pick(e, circle); }} onPointerDown={(e: PointerEvent) => { this.pick(e, circle); }}></rect>
+        <rect class="bx-chart-axis__hit" x="0" y="0" width={w} height={plotH} onPointerMove={pick} onPointerDown={pick}></rect>
       </Fragment>
     );
   }
