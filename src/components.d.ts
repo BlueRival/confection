@@ -6058,6 +6058,23 @@ export namespace Components {
         "shape": 'cards' | 'table' | 'detail';
     }
     /**
+     * Columns of equal width whose items keep their own height, with the same gap everywhere. Each item goes in the column
+     * that is the shortest so far, so items are read, and reached with Tab, in the order of the page. The number of columns
+     * follows the width of the element.
+     */
+    interface BxMasonry {
+        /**
+          * The least width of a column: sm (200 px), md (280 px), or lg (384 px). As many columns as fit are used.
+          * @default 'md'
+         */
+        "columnWidth": 'sm' | 'md' | 'lg';
+        /**
+          * The space between the items: tight, default, or loose.
+          * @default 'default'
+         */
+        "gap": 'tight' | 'default' | 'loose';
+    }
+    /**
      * A grid of rows and columns with a symbol and a status name in each cell, such as the state of each compliance control
      * in each project. `rows` and `columns` are [{ key, label }]. `data` is [{ row, column, status, note }] by key.
      * `statuses` is [{ key, label, short, tone, shape }]; the default is Implemented, Partly implemented, Not implemented,
@@ -14017,6 +14034,17 @@ declare global {
         prototype: HTMLBxLoadingStateElement;
         new (): HTMLBxLoadingStateElement;
     };
+    /**
+     * Columns of equal width whose items keep their own height, with the same gap everywhere. Each item goes in the column
+     * that is the shortest so far, so items are read, and reached with Tab, in the order of the page. The number of columns
+     * follows the width of the element.
+     */
+    interface HTMLBxMasonryElement extends Components.BxMasonry, HTMLStencilElement {
+    }
+    var HTMLBxMasonryElement: {
+        prototype: HTMLBxMasonryElement;
+        new (): HTMLBxMasonryElement;
+    };
     interface HTMLBxMatrixGridElementEventMap {
         "bx-point-focus": { index: number; row: string | undefined; column: string | undefined; status: unknown; note: unknown };
     }
@@ -15960,6 +15988,7 @@ declare global {
         "bx-list-page": HTMLBxListPageElement;
         "bx-live-region-announcer": HTMLBxLiveRegionAnnouncerElement;
         "bx-loading-state": HTMLBxLoadingStateElement;
+        "bx-masonry": HTMLBxMasonryElement;
         "bx-matrix-grid": HTMLBxMatrixGridElement;
         "bx-menu-button": HTMLBxMenuButtonElement;
         "bx-menubar": HTMLBxMenubarElement;
@@ -22072,6 +22101,23 @@ declare namespace LocalJSX {
           * @default 'cards'
          */
         "shape"?: 'cards' | 'table' | 'detail';
+    }
+    /**
+     * Columns of equal width whose items keep their own height, with the same gap everywhere. Each item goes in the column
+     * that is the shortest so far, so items are read, and reached with Tab, in the order of the page. The number of columns
+     * follows the width of the element.
+     */
+    interface BxMasonry {
+        /**
+          * The least width of a column: sm (200 px), md (280 px), or lg (384 px). As many columns as fit are used.
+          * @default 'md'
+         */
+        "columnWidth"?: 'sm' | 'md' | 'lg';
+        /**
+          * The space between the items: tight, default, or loose.
+          * @default 'default'
+         */
+        "gap"?: 'tight' | 'default' | 'loose';
     }
     /**
      * A grid of rows and columns with a symbol and a status name in each cell, such as the state of each compliance control
@@ -28666,6 +28712,10 @@ declare namespace LocalJSX {
         "loading": boolean;
         "label": string;
     }
+    interface BxMasonryAttributes {
+        "columnWidth": 'sm' | 'md' | 'lg';
+        "gap": 'tight' | 'default' | 'loose';
+    }
     interface BxMatrixGridAttributes {
         "skeletonActive": boolean;
         "label": string;
@@ -29810,6 +29860,7 @@ declare namespace LocalJSX {
         "bx-list-page": Omit<BxListPage, keyof BxListPageAttributes> & { [K in keyof BxListPage & keyof BxListPageAttributes]?: BxListPage[K] } & { [K in keyof BxListPage & keyof BxListPageAttributes as `attr:${K}`]?: BxListPageAttributes[K] } & { [K in keyof BxListPage & keyof BxListPageAttributes as `prop:${K}`]?: BxListPage[K] };
         "bx-live-region-announcer": BxLiveRegionAnnouncer;
         "bx-loading-state": Omit<BxLoadingState, keyof BxLoadingStateAttributes> & { [K in keyof BxLoadingState & keyof BxLoadingStateAttributes]?: BxLoadingState[K] } & { [K in keyof BxLoadingState & keyof BxLoadingStateAttributes as `attr:${K}`]?: BxLoadingStateAttributes[K] } & { [K in keyof BxLoadingState & keyof BxLoadingStateAttributes as `prop:${K}`]?: BxLoadingState[K] };
+        "bx-masonry": Omit<BxMasonry, keyof BxMasonryAttributes> & { [K in keyof BxMasonry & keyof BxMasonryAttributes]?: BxMasonry[K] } & { [K in keyof BxMasonry & keyof BxMasonryAttributes as `attr:${K}`]?: BxMasonryAttributes[K] } & { [K in keyof BxMasonry & keyof BxMasonryAttributes as `prop:${K}`]?: BxMasonry[K] };
         "bx-matrix-grid": Omit<BxMatrixGrid, keyof BxMatrixGridAttributes> & { [K in keyof BxMatrixGrid & keyof BxMatrixGridAttributes]?: BxMatrixGrid[K] } & { [K in keyof BxMatrixGrid & keyof BxMatrixGridAttributes as `attr:${K}`]?: BxMatrixGridAttributes[K] } & { [K in keyof BxMatrixGrid & keyof BxMatrixGridAttributes as `prop:${K}`]?: BxMatrixGrid[K] };
         "bx-menu-button": Omit<BxMenuButton, keyof BxMenuButtonAttributes> & { [K in keyof BxMenuButton & keyof BxMenuButtonAttributes]?: BxMenuButton[K] } & { [K in keyof BxMenuButton & keyof BxMenuButtonAttributes as `attr:${K}`]?: BxMenuButtonAttributes[K] } & { [K in keyof BxMenuButton & keyof BxMenuButtonAttributes as `prop:${K}`]?: BxMenuButton[K] };
         "bx-menubar": Omit<BxMenubar, keyof BxMenubarAttributes> & { [K in keyof BxMenubar & keyof BxMenubarAttributes]?: BxMenubar[K] } & { [K in keyof BxMenubar & keyof BxMenubarAttributes as `attr:${K}`]?: BxMenubarAttributes[K] } & { [K in keyof BxMenubar & keyof BxMenubarAttributes as `prop:${K}`]?: BxMenubar[K] };
@@ -30863,6 +30914,12 @@ declare module "@stencil/core" {
              * busy while it loads, the shapes are hidden from assistive technology, and a hidden status message names what loads.
              */
             "bx-loading-state": LocalJSX.IntrinsicElements["bx-loading-state"] & JSXBase.HTMLAttributes<HTMLBxLoadingStateElement>;
+            /**
+             * Columns of equal width whose items keep their own height, with the same gap everywhere. Each item goes in the column
+             * that is the shortest so far, so items are read, and reached with Tab, in the order of the page. The number of columns
+             * follows the width of the element.
+             */
+            "bx-masonry": LocalJSX.IntrinsicElements["bx-masonry"] & JSXBase.HTMLAttributes<HTMLBxMasonryElement>;
             /**
              * A grid of rows and columns with a symbol and a status name in each cell, such as the state of each compliance control
              * in each project. `rows` and `columns` are [{ key, label }]. `data` is [{ row, column, status, note }] by key.
