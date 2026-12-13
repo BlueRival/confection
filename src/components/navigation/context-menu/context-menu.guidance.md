@@ -15,7 +15,7 @@
 2. Use sentence case and no final period. Keep the label to 1 to 4 words.
 3. Put the most used items first and destructive items last, below a divider.
 4. Use at most 7 items. A destructive item opens a `confirmation-dialog`.
-5. Headings, shortcuts and items that a person checks follow the rules of `dropdown-menu`.
+5. Headings, shortcuts, submenus and items that a person checks follow the rules of `dropdown-menu`.
 
 ## Accessibility
 

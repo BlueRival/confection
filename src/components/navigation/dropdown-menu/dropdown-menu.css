@@ -158,6 +158,75 @@
     color: inherit;
   }
 
+  /* An item that opens a submenu. A menu with one does not scroll, because that would cut off the submenu. */
+  .bx-dropdown-menu__menu:has(.bx-dropdown-menu__submenu) {
+    max-block-size: none;
+    overflow: visible;
+  }
+
+  .bx-dropdown-menu__entry {
+    position: relative;
+  }
+
+  .bx-dropdown-menu__entry > .bx-dropdown-menu__item[aria-expanded="true"] {
+    background: color-mix(in srgb, currentColor calc(var(--bx-opacity-state-pressed) * 100%), transparent);
+  }
+
+  .bx-dropdown-menu__more {
+    flex: none;
+    inline-size: 1.25em;
+    block-size: 1.25em;
+    margin-inline-start: auto;
+    color: var(--bx-color-text-secondary);
+  }
+
+  /* The first item of a submenu is level with the item that opens it. */
+  .bx-dropdown-menu__submenu {
+    position: absolute;
+    z-index: var(--bx-z-dropdown);
+    inset-block-start: calc((var(--bx-space-050) + var(--bx-border-width-thin)) * -1);
+    inset-inline-start: 100%;
+    display: none;
+    box-sizing: border-box;
+    inline-size: max-content;
+    min-inline-size: 24ch;
+    max-inline-size: 32ch;
+    padding-block: var(--bx-space-050);
+    border: var(--bx-border-width-thin) solid var(--bx-color-border-default);
+    border-radius: var(--bx-radius-container);
+    background: var(--bx-color-background-surface-raised);
+    box-shadow: var(--bx-elevation-3);
+  }
+
+  .bx-dropdown-menu__submenu--open {
+    display: block;
+  }
+
+  .bx-dropdown-menu__submenu--before {
+    inset-inline: auto 100%;
+  }
+
+  .bx-dropdown-menu__submenu--up {
+    inset-block: auto calc((var(--bx-space-050) + var(--bx-border-width-thin)) * -1);
+  }
+
+  /* No room at either side: the submenu opens inside the menu, under its item and indented. */
+  .bx-dropdown-menu__submenu--inside {
+    position: static;
+    inline-size: auto;
+    min-inline-size: 0;
+    max-inline-size: none;
+    padding: 0;
+    padding-inline-start: var(--bx-space-200);
+    border: 0;
+    border-radius: 0;
+    box-shadow: none;
+  }
+
+  .bx-dropdown-menu__entry:has(> .bx-dropdown-menu__submenu--inside) > .bx-dropdown-menu__item > .bx-dropdown-menu__more {
+    transform: rotate(0.25turn);
+  }
+
   .bx-dropdown-menu__heading {
     padding: var(--bx-space-100) var(--bx-space-200) var(--bx-space-050);
     color: var(--bx-color-text-secondary);

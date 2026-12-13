@@ -6,12 +6,11 @@ import { BxDropdownMenuBase } from '../../../shared/dropdown-menu/dropdown-menu-
 /**
  * A button that opens a list of actions. Follows the Menu Button pattern of the WAI-ARIA Authoring Practices.
  *
- * Each entry of `items` is `{ label, value, icon, href, warning, disabled, divider, heading, shortcut, type, checked }`. `divider: true` draws a line
- * above the item.
+ * Each entry of `items` is `{ label, value, icon, href, warning, disabled, divider, heading, shortcut, type, checked, items }`. An item with `items` opens a
+ * submenu. `divider: true` draws a line above the item.
  *
- * `heading` shows a heading above the
- * item and names the group of items from there to the next heading or line. `shortcut` is the text of the keys at the end of the item: the page listens for them.
- * `type` is `checkbox` or `radio`, for an item that shows a mark when it is `checked`. A checkbox leaves the menu open.
+ * `heading` shows a heading above the item and names the group of items from there to the next heading or line. `shortcut` is the text of the keys at the end
+ * of the item: the page listens for them. `type` is `checkbox` or `radio`, for an item that shows a mark when it is `checked`. A checkbox leaves the menu open.
  *
  * @fires bx-select - When the user chooses an item. `detail.value` is the item's `value`, or its `label` when it has
  *   no value.

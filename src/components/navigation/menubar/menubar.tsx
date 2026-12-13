@@ -2,23 +2,20 @@
 import { Component, Element, Event, Prop, State, h } from '@stencil/core';
 import type { EventEmitter } from '@stencil/core';
 import { applyDefaults } from '../../../shared/defaults';
-import type { DropdownMenuItem, MenuChoice } from '../../../shared/dropdown-menu/dropdown-menu.types';
+import type { DropdownMenuEntry, DropdownMenuItem, MenuChoice } from '../../../shared/dropdown-menu/dropdown-menu.types';
 import { choiceOf, itemsAfter } from '../../../shared/dropdown-menu/menu-choice';
 import { MENU_ITEMS, isLink, itemClasses, itemContent, itemRole, menuItems } from '../../../shared/dropdown-menu/menu-item';
 import { menuTyping, movedIndex, typesLetter } from '../../../shared/dropdown-menu/menu-keys';
 import type { MoveTarget } from '../../../shared/dropdown-menu/menu-keys';
-import { Icon } from '../../../shared/icon/icon';
+import { REST_MS, opensSubmenu, placeSubmenu, submenuItem } from '../../../shared/dropdown-menu/submenu';
+import type { SubmenuPlace } from '../../../shared/dropdown-menu/submenu';
 import { placementWatch } from '../../../shared/placement-watch';
 import { placePopup } from '../../../shared/popup';
-import { menusAfter, opensSubmenu, placeSubmenu } from './menubar.helpers';
-import type { SubmenuPlace } from './menubar.helpers';
-import type { MenubarItem, MenubarMenu } from './menubar.types';
+import type { MenubarMenu } from './menubar.types';
 
 // The defaults of the settings that hold a list: a setting that is not given takes its default (shared/defaults.ts).
 const DEFAULTS = { menus: [] as MenubarMenu[] };
 const CLOSED = -1;
-// How long the pointer rests on an entry before its submenu opens, so that a pointer on its way to an open submenu can cross other entries.
-const REST_MS = 200;
 const LISTS = '[role="menubar"], [role="menu"]';
 
 /** The entry that has the focus, the entries of the same list, and which list that is. */
@@ -32,12 +29,11 @@ interface Focused {
  * A row of menus that stays on the screen and holds the commands of an application, such as File, Edit and View. Follows the Menubar pattern of the WAI-ARIA
  * Authoring Practices.
  *
- * Each entry of `menus` is `{ label, items }`. Each of its items is `{ label, value, icon, href, warning, disabled, divider, heading, shortcut, type, checked, items }`. An item with `items` opens
- * a submenu. `divider: true` draws a line above the item.
+ * Each entry of `menus` is `{ label, items }`. Each of its items is `{ label, value, icon, href, warning, disabled, divider, heading, shortcut, type, checked,
+ * items }`. An item with `items` opens a submenu. `divider: true` draws a line above the item.
  *
- * `heading` shows a heading above the
- * item and names the group of items from there to the next heading or line. `shortcut` is the text of the keys at the end of the item: the page listens for them.
- * `type` is `checkbox` or `radio`, for an item that shows a mark when it is `checked`. A checkbox leaves the menu open.
+ * `heading` shows a heading above the item and names the group of items from there to the next heading or line. `shortcut` is the text of the keys at the end
+ * of the item: the page listens for them. `type` is `checkbox` or `radio`, for an item that shows a mark when it is `checked`. A checkbox leaves the menu open.
  *
  * @fires bx-select - When the user chooses an item. `detail.value` is the item's `value`, or its `label` when it has no value.
  * @part bar - The row of menu names.
@@ -254,53 +250,31 @@ export class BxMenubar {
     this.show(this._menu, item, this.focused()?.level === 'submenu' ? `item-${this._menu}-${this._item}` : null);
   }
 
-  private choose(event: Event, item: DropdownMenuItem): void {
+  private choose(event: Event, item: DropdownMenuEntry): void {
     if (item.disabled) {
       event.preventDefault();
       return;
     }
-    if (item.type) this.menus = menusAfter(this.menus, item);
+    if (item.type) this.menus = this.menus.map((menu) => ({ ...menu, items: itemsAfter(menu.items, item) }));
     this.bxSelect.emit(choiceOf(item));
     // A person may check several items, so a checkbox leaves the menu open.
     if (item.type !== 'checkbox') this.show(CLOSED, CLOSED, `name-${this._tab}`);
   }
 
-  private renderChoice(item: DropdownMenuItem, id: string) {
+  private renderChoice(item: DropdownMenuEntry, id: string) {
     const common = { id, part: 'item', ...itemRole(item), class: itemClasses(item), tabindex: '-1', onClick: (event: MouseEvent) => this.choose(event, item) };
     return isLink(item) ? <a {...common} href={item.href}>{itemContent(item)}</a> : <button {...common} type="button">{itemContent(item)}</button>;
   }
 
-  private renderSubmenu(items: readonly DropdownMenuItem[], id: string) {
-    const open = id === `${this._menu}-${this._item}`;
-    const classes = {
-      'bx-menubar__menu': true,
-      'bx-menubar__submenu': true,
-      'bx-menubar__menu--open': open,
-      'bx-menubar__submenu--before': open && this._side === 'before',
-      'bx-menubar__submenu--inside': open && this._side === 'inside',
-      'bx-menubar__submenu--up': open && this._up,
-    };
-    return (
-      <div part="menu" id={`submenu-${id}`} class={classes} role="menu" aria-labelledby={`item-${id}`} onPointerEnter={() => clearTimeout(this.resting)}>
-        {menuItems(items, (item, index) => this.renderChoice(item, `item-${id}-${index}`))}
-      </div>
-    );
-  }
-
-  private renderItem(item: MenubarItem, menu: number, index: number) {
+  private renderItem(item: DropdownMenuItem, menu: number, index: number) {
     const id = `${menu}-${index}`;
-    if (!opensSubmenu(item)) return <div role="none" onPointerEnter={(event) => this.enterItem(event, index)}>{this.renderChoice(item, `item-${id}`)}</div>;
-    return (
-      <div role="none" class="bx-menubar__entry">
-        <button part="item" id={`item-${id}`} type="button" role="menuitem" class={itemClasses(item)} tabindex="-1" aria-haspopup="menu"
-          aria-expanded={menu === this._menu && index === this._item ? 'true' : 'false'}
-          onClick={() => this.show(menu, index, `item-${id}-0`)} onPointerEnter={(event) => this.enterItem(event, index)}>
-          {itemContent(item)}
-          <Icon name="chevron-right" class="bx-menubar__more" />
-        </button>
-        {this.renderSubmenu(item.items ?? [], id)}
-      </div>
-    );
+    const enterItem = (event: PointerEvent): void => this.enterItem(event, index);
+    if (!opensSubmenu(item)) return <div role="none" onPointerEnter={enterItem}>{this.renderChoice(item, `item-${id}`)}</div>;
+    return submenuItem({
+      item, id, place: menu === this._menu && index === this._item ? { side: this._side, up: this._up } : null,
+      open: () => this.show(menu, index, `item-${id}-0`), enterItem, enterSubmenu: () => clearTimeout(this.resting),
+      renderEntry: (entry, entryId) => this.renderChoice(entry, entryId),
+    });
   }
 
   private renderMenu({ label, items }: MenubarMenu, index: number) {

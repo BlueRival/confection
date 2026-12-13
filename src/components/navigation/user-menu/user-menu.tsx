@@ -93,8 +93,8 @@ export class BxUserMenu extends BxDropdownMenuBase {
             <span class="bx-user-menu__identity-name">{this.name}</span>
             {this.account ? <span class="bx-user-menu__identity-account">{this.account}</span> : null}
           </div>
-          <div part="menu" id={`${this.uid}-menu`} role="menu" aria-labelledby="trigger" onKeyDown={this.handleMenuKeydown}>
-            {this.renderItems()}
+          <div part="menu" id={`${this.uid}-menu`} role="menu" aria-labelledby="trigger" onKeyDown={this.list.handleKeydown}>
+            {this.list.render()}
           </div>
         </div>
       </div>

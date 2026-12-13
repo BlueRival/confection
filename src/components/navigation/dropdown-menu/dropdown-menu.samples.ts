@@ -3,7 +3,8 @@ import type { Sample, SampleValue } from '../../../../spec-support/sample.ts';
 const items: SampleValue[] = [
   { label: 'Edit', value: 'edit', icon: 'edit' },
   { label: 'Duplicate', value: 'duplicate', icon: 'copy' },
-  { label: 'Export', value: 'export', icon: 'download', disabled: true },
+  { label: 'Share', value: 'share', icon: 'link', disabled: true },
+  { label: 'Export as', icon: 'download', items: [{ label: 'PDF', value: 'pdf' }, { label: 'Word', value: 'word' }] },
   { label: 'Delete', value: 'delete', icon: 'trash', warning: true, divider: true },
 ];
 

@@ -7,15 +7,14 @@ import { Icon } from '../../../shared/icon/icon';
 import type { IconName } from '../../../shared/icon/icon-paths';
 
 /**
- * A button that opens a menu, with a leading icon. It follows the Menu Button pattern of the WAI-ARIA Authoring
- * Practices and works like `bx-dropdown-menu`. Use it for the menu of a narrow header. Use `bx-dropdown-menu` for a group
- * of actions on a page.
+ * A button that opens a menu, with a leading icon. It follows the Menu Button pattern of the WAI-ARIA Authoring Practices and works like `bx-dropdown-menu`.
+ * Use it for the menu of a narrow header. Use `bx-dropdown-menu` for a group of actions on a page.
  *
- * Each entry of `items` is `{ label, value, icon, href, warning, disabled, divider, heading, shortcut, type, checked }`.
+ * Each entry of `items` is `{ label, value, icon, href, warning, disabled, divider, heading, shortcut, type, checked, items }`. An item with `items` opens a
+ * submenu.
  *
- * `heading` shows a heading above the
- * item and names the group of items from there to the next heading or line. `shortcut` is the text of the keys at the end of the item: the page listens for them.
- * `type` is `checkbox` or `radio`, for an item that shows a mark when it is `checked`. A checkbox leaves the menu open.
+ * `heading` shows a heading above the item and names the group of items from there to the next heading or line. `shortcut` is the text of the keys at the end
+ * of the item: the page listens for them. `type` is `checkbox` or `radio`, for an item that shows a mark when it is `checked`. A checkbox leaves the menu open.
  *
  * @fires bx-select - When the user chooses an item. `detail.value` is the item's `value`, or its `label`.
  * @part trigger - The button that opens the menu.
