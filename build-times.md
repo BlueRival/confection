@@ -70,3 +70,13 @@ Total estimate: 319 minutes.
 | Feature | P10 | count or dot on an icon button | 5 | 2026-12-13 08:02 | 2026-12-13 08:04 | 1.9 | -63% | Close to a plain style task; the first picture showed the count covering small icons, which took a second round. |
 | Feature | P11 | segmented control: more than one choice | 7 | 2026-12-13 08:04 | 2026-12-13 08:07 | 2.5 | -65% | The single choice already had the segments, the form value and the look; only the toggle semantics and a list of values were new. |
 | Feature | P | full check of all of them | 8 | 2026-12-13 08:07 | 2026-12-13 08:10 | 3.9 | -51% | The full check found two faults that the tests of single elements could not see. |
+
+## The package as a user installs it
+
+| Batch | id | name | est | start | end | actual | delta | theory |
+|---|---|---|---|---|---|---|---|---|
+| Package | I1 | the built library is in the package | 8 | 2026-12-13 10:29 | | | | |
+| Package | I2 | the builder runs once installed | 12 | | | | | |
+| Package | I3 | one command for users | 25 | | | | | |
+| Package | I4 | frameworks as optional requirements | 8 | | | | | |
+| Package | I5 | four trial apps from the packed file | 25 | | | | | |
