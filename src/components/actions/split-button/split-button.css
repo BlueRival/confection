@@ -158,7 +158,7 @@
   }
 
   .bx-split-button__item--warning {
-    color: var(--bx-color-text-warning);
+    color: var(--bx-color-text-error);
   }
 
   .bx-split-button__item[aria-disabled="true"] {

@@ -101,6 +101,18 @@ describe('the drawing of an echart', () => {
     expect(engine.options.at(-1)?.series).toMatchObject([{ name: 'Cost', data: [3] }]);
   });
 
+  it('takes the new width of its box and draws again when a narrower box wraps the legend onto more rows', async () => {
+    const series = Array.from({ length: 12 }, (_, i) => ({ type: 'line', name: `Service number ${i}`, data: [i] }));
+    const host = await mountElement('bx-echart', { option: { ...OPTION, legend: {}, series } });
+    host.style.setProperty('--bx-type-label-sm-font-size', '12px');
+    host.style.setProperty('--bx-space-200', '16px');
+    resized();
+    calls();
+    width = 100;
+    resized();
+    expect(calls()).toEqual(['resize', 'setOption']);
+  });
+
   it('draws again when the page theme changes, and keeps the range the reader zoomed to', async () => {
     await mountElement('bx-echart', { option: OPTION });
     calls();

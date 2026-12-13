@@ -2066,7 +2066,7 @@ export namespace Components {
      */
     interface BxColumnChooser {
         /**
-          * Which edge of the button the panel lines up with: start or end.
+          * Which edge of the button the panel lines up with: start or end. It takes the other edge when the panel would run past the side of the window.
           * @default 'start'
          */
         "align": MenuAlign;
@@ -17364,7 +17364,7 @@ declare namespace LocalJSX {
      */
     interface BxColumnChooser {
         /**
-          * Which edge of the button the panel lines up with: start or end.
+          * Which edge of the button the panel lines up with: start or end. It takes the other edge when the panel would run past the side of the window.
           * @default 'start'
          */
         "align"?: MenuAlign;

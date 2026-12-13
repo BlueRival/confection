@@ -1,6 +1,8 @@
 // Decides where a floating surface opens: below its anchor, or above when there is no room below and more room above,
-// and aligned to the anchor's start edge, or its end edge when the surface would run past the right side of the window.
+// and aligned to the edge of the anchor that the caller asks for, or to the other edge when the surface would run past a side of the window.
 // The surface is absolutely positioned inside a relatively positioned wrapper that the CSS styles.
+import type { MenuAlign } from './setting-types';
+
 const GAP = 8;
 
 export interface PopupPlacement {
@@ -17,10 +19,11 @@ export const opensAbove = (box: DOMRect, needed: number): boolean => {
   return inWindow(box) && needed > below && box.top > below;
 };
 
-export const placePopup = (popup: HTMLElement, anchor: Element): PopupPlacement => {
+export const placePopup = (popup: HTMLElement, anchor: Element, align: MenuAlign = 'start'): PopupPlacement => {
   const box = anchor.getBoundingClientRect();
   const width = popup.offsetWidth;
   const above = opensAbove(box, popup.offsetHeight + GAP);
-  const end = box.left + width > window.innerWidth && box.right - width >= 0;
+  const fitsEnd = box.right - width >= 0;
+  const end = fitsEnd && (align === 'end' || box.left + width > window.innerWidth);
   return { above, end };
 };

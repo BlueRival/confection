@@ -44,6 +44,7 @@
     flex-direction: column;
     gap: var(--bx-space-150);
     inline-size: max-content;
+    text-align: start;
     min-inline-size: 24ch;
     max-inline-size: min(var(--_max-inline, 100%), 44ch);
     max-block-size: var(--_max-block, 100%);

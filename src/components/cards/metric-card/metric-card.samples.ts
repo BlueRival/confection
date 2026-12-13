@@ -1,6 +1,6 @@
 import type { Sample } from '../../../../spec-support/sample.ts';
 
-const CHART = '<svg slot="chart" viewBox="0 0 120 32" role="img" aria-label="Spend rose through October"><path d="M0 26 L20 22 L40 24 L60 15 L80 17 L100 8 L120 6" style="fill: none; stroke: var(--bx-color-dataviz-categorical-1); stroke-width: 2"></path></svg>';
+const CHART = '<svg slot="chart" viewBox="0 0 160 32" role="img" aria-label="Spend rose through October"><path d="M0 26 L27 22 L53 24 L80 15 L107 17 L133 8 L160 6" style="fill: none; stroke: var(--bx-color-dataviz-categorical-1); stroke-width: 2; vector-effect: non-scaling-stroke"></path></svg>';
 
 export const samples: readonly Sample[] = [
   { name: 'A rise that is bad, with a chart and a link', tag: 'bx-metric-card', settings: { label: 'Spend this month', value: '$68,400', delta: '8.2%', direction: 'increase', sentiment: 'negative', context: 'compared with September', href: '#cost-report', linkText: 'View the cost report' }, html: CHART },

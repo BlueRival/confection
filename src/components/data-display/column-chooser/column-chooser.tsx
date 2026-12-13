@@ -1,10 +1,11 @@
 // Implements components/column-chooser/spec.md, spec version 0.1.0. Renders the css-elements column chooser, the
 // button, and the checkbox inside its shadow root.
-import { Component, Element, Prop, h, Event } from '@stencil/core';
+import { Component, Element, Prop, State, h, Event } from '@stencil/core';
 import type { EventEmitter } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { applyDefaults } from '../../../shared/defaults';
 import { Icon } from '../../../shared/icon/icon';
+import { placePopup } from '../../../shared/popup';
 import type { ChooserColumn } from './column-chooser.types';
 import type { MenuAlign } from '../../../shared/setting-types';
 
@@ -50,17 +51,20 @@ export class BxColumnChooser {
   @Prop({ mutable: true }) defaultHidden: string[] = [];
   /** The text of the button that opens the list. The accessible name when only the icon shows. */
   @Prop() label = 'Columns';
-  /** Which edge of the button the panel lines up with: start or end. */
+  /** Which edge of the button the panel lines up with: start or end. It takes the other edge when the panel would run past the side of the window. */
   @Prop({ reflect: true }) align: MenuAlign = 'start';
   /** Shows only the icon on the button. */
   @Prop({ reflect: true }) iconOnly = false;
   /** Whether the panel is open. */
   @Prop({ mutable: true, reflect: true }) open = false;
 
+  @State() _end = false;
+
   /** A column was shown or hidden. `detail.hidden` lists the hidden keys and `detail.visible` lists the shown keys, in table order. */
   @Event({ eventName: 'bx-columns-change', bubbles: true, composed: true, cancelable: false }) bxColumnsChange!: EventEmitter<{ hidden: string[]; visible: string[] }>;
 
   private readonly uid = `bx-column-chooser-${++nextId}`;
+  private placedFor = '';
 
   private readonly outside = (event: Event): void => {
     if (this.open && !event.composedPath().includes(this.host)) this.open = false;
@@ -76,6 +80,16 @@ export class BxColumnChooser {
 
   componentWillRender(): void {
     applyDefaults<BxColumnChooser>(this, DEFAULTS);
+  }
+
+  // An open panel is measured once for each opening and each `align`, because a closed panel has no size.
+  componentDidRender(): void {
+    const wanted = this.open ? this.align : '';
+    if (wanted === this.placedFor) return;
+    this.placedFor = wanted;
+    const panel = this.host.shadowRoot?.querySelector<HTMLElement>('.bx-column-chooser__panel');
+    const trigger = this.host.shadowRoot?.querySelector('.bx-button');
+    if (this.open && panel && trigger) this._end = placePopup(panel, trigger, this.align).end;
   }
 
   private visibleKeys(): string[] {
@@ -143,7 +157,7 @@ export class BxColumnChooser {
   render(): VNode {
     const visible = this.visibleKeys();
     const same = this.hidden.length === this.defaultHidden.length && this.hidden.every((k) => this.defaultHidden.includes(k));
-    const wrapper = { 'bx-column-chooser': true, 'bx-column-chooser--open': this.open, 'bx-column-chooser--end': this.align === 'end' };
+    const wrapper = { 'bx-column-chooser': true, 'bx-column-chooser--open': this.open, 'bx-column-chooser--end': this._end };
     return (
       <div class={wrapper} onKeyDown={this.handleKeydown} onFocusout={this.handleFocusout}>
         {this.renderTrigger()}

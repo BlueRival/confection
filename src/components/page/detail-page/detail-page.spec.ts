@@ -47,6 +47,6 @@ checkContract(import.meta.dirname, samples, {
   settings: ['tab'],
   classes: [
     'bx-detail-page__activity', 'bx-detail-page__activity-item', 'bx-detail-page__activity-text', 'bx-detail-page__activity-time',
-    'bx-detail-page__columns', 'bx-detail-page__panel', 'bx-detail-page__panel-header', 'bx-detail-page__sections',
+    'bx-detail-page__columns', 'bx-detail-page__panel', 'bx-detail-page__panel-header',
   ],
 });

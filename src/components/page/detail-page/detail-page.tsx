@@ -117,7 +117,7 @@ export class BxDetailPage {
         {this.header()}
         {this.slots.has('summary') ? <div part="summary"><slot name="summary"></slot></div> : null}
         {this.slots.has('message') ? <div part="message"><slot name="message"></slot></div> : null}
-        <div part="content" onBx-tab-change={this.onTabChange}><slot onSlotchange={this.handleSlotChange}></slot></div>
+        <div part="content" class="bx-detail-page__sections" onBx-tab-change={this.onTabChange}><slot onSlotchange={this.handleSlotChange}></slot></div>
       </div>
     );
   }

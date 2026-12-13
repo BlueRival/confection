@@ -16,7 +16,8 @@
 2. The chart shows at most 24 points and one line. It has no axis, no legend, and no tooltip.
 3. The chart label states the span and the direction in one sentence: "Monthly cloud spend, November 2025 to October 2026, fell from $498K to $412K".
 4. The link text names the report: "View cost report".
-5. The delta carries the change as text. The chart is a supporting picture and never the only place a fact appears.
+5. The drawing of the chart is 5 wide to 1 high, such as `viewBox="0 0 160 32"`, so the line runs from one edge of the card to the other. The line has `vector-effect: non-scaling-stroke`, so it keeps its thickness when the card gets wider.
+6. The delta carries the change as text. The chart is a supporting picture and never the only place a fact appears.
 
 ## Accessibility
 

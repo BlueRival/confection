@@ -119,7 +119,7 @@
   }
 
   .bx-dropdown-menu__item--warning {
-    color: var(--bx-color-text-warning);
+    color: var(--bx-color-text-error);
   }
 
   .bx-dropdown-menu__item[aria-disabled="true"] {
