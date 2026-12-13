@@ -7391,7 +7391,8 @@ export namespace Components {
      * The main sections of an application. It is a horizontal row at the wide range and a vertical list below it. It
      * responds to the width of the nearest container, so inside an app header it follows the header. An entry with
      * `children` is a group: a button that opens a panel of links, below the button in the row and in place in the list.
-     * It follows the Disclosure Navigation pattern of the WAI-ARIA Authoring Practices.
+     * It follows the Disclosure Navigation pattern of the WAI-ARIA Authoring Practices. With `overflow="more"` the entries
+     * that do not fit in the row move into a group of their own at its end.
      */
     interface BxPrimaryNavigation {
         /**
@@ -7404,6 +7405,16 @@ export namespace Components {
           * @default 'Primary'
          */
         "label": string;
+        /**
+          * The label of the group that holds the entries that do not fit.
+          * @default 'More'
+         */
+        "moreLabel": string;
+        /**
+          * What the row does with entries that do not fit: wrap puts them on a new line, more moves them into a group at the end of the row.
+          * @default 'wrap'
+         */
+        "overflow": 'wrap' | 'more';
         /**
           * The look of the navigation: default or on-brand.
           * @default 'default'
@@ -13978,7 +13989,8 @@ declare global {
      * The main sections of an application. It is a horizontal row at the wide range and a vertical list below it. It
      * responds to the width of the nearest container, so inside an app header it follows the header. An entry with
      * `children` is a group: a button that opens a panel of links, below the button in the row and in place in the list.
-     * It follows the Disclosure Navigation pattern of the WAI-ARIA Authoring Practices.
+     * It follows the Disclosure Navigation pattern of the WAI-ARIA Authoring Practices. With `overflow="more"` the entries
+     * that do not fit in the row move into a group of their own at its end.
      */
     interface HTMLBxPrimaryNavigationElement extends Components.BxPrimaryNavigation, HTMLStencilElement {
     }
@@ -22813,7 +22825,8 @@ declare namespace LocalJSX {
      * The main sections of an application. It is a horizontal row at the wide range and a vertical list below it. It
      * responds to the width of the nearest container, so inside an app header it follows the header. An entry with
      * `children` is a group: a button that opens a panel of links, below the button in the row and in place in the list.
-     * It follows the Disclosure Navigation pattern of the WAI-ARIA Authoring Practices.
+     * It follows the Disclosure Navigation pattern of the WAI-ARIA Authoring Practices. With `overflow="more"` the entries
+     * that do not fit in the row move into a group of their own at its end.
      */
     interface BxPrimaryNavigation {
         /**
@@ -22826,6 +22839,16 @@ declare namespace LocalJSX {
           * @default 'Primary'
          */
         "label"?: string;
+        /**
+          * The label of the group that holds the entries that do not fit.
+          * @default 'More'
+         */
+        "moreLabel"?: string;
+        /**
+          * What the row does with entries that do not fit: wrap puts them on a new line, more moves them into a group at the end of the row.
+          * @default 'wrap'
+         */
+        "overflow"?: 'wrap' | 'more';
         /**
           * The look of the navigation: default or on-brand.
           * @default 'default'
@@ -27832,6 +27855,8 @@ declare namespace LocalJSX {
     interface BxPrimaryNavigationAttributes {
         "label": string;
         "variant": 'default' | 'on-brand';
+        "overflow": 'wrap' | 'more';
+        "moreLabel": string;
     }
     interface BxPrintThisPageAttributes {
         "label": string;
@@ -29867,7 +29892,8 @@ declare module "@stencil/core" {
              * The main sections of an application. It is a horizontal row at the wide range and a vertical list below it. It
              * responds to the width of the nearest container, so inside an app header it follows the header. An entry with
              * `children` is a group: a button that opens a panel of links, below the button in the row and in place in the list.
-             * It follows the Disclosure Navigation pattern of the WAI-ARIA Authoring Practices.
+             * It follows the Disclosure Navigation pattern of the WAI-ARIA Authoring Practices. With `overflow="more"` the entries
+             * that do not fit in the row move into a group of their own at its end.
              */
             "bx-primary-navigation": LocalJSX.IntrinsicElements["bx-primary-navigation"] & JSXBase.HTMLAttributes<HTMLBxPrimaryNavigationElement>;
             /**

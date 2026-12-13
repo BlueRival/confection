@@ -64,8 +64,13 @@
     font-weight: var(--bx-font-weight-bold);
   }
 
-  .bx-primary-navigation__item {
+  .bx-primary-navigation__entry {
     position: relative;
+  }
+
+  /* The vertical list has room for every entry. */
+  .bx-primary-navigation__entry--more {
+    display: none;
   }
 
   .bx-primary-navigation__group {
@@ -111,9 +116,49 @@
     padding-inline-start: var(--bx-space-400);
   }
 
+  .bx-primary-navigation__heading {
+    display: block;
+    padding: var(--bx-space-150) var(--bx-space-200) var(--bx-space-050);
+    border-inline-start: var(--bx-border-width-heavy) solid transparent;
+    color: var(--bx-color-text-secondary);
+    font-family: var(--bx-type-label-sm-font-family);
+    font-weight: var(--bx-type-label-sm-font-weight);
+    font-size: var(--bx-type-label-sm-font-size);
+    line-height: var(--bx-type-label-sm-line-height);
+    letter-spacing: var(--bx-type-label-sm-letter-spacing);
+  }
+
+  /* A line sets a named group apart from what comes before and after it. */
+  .bx-primary-navigation__panel > li + li:has(> .bx-primary-navigation__heading),
+  .bx-primary-navigation__panel > li:has(> .bx-primary-navigation__heading) + li {
+    margin-block-start: var(--bx-space-050);
+    padding-block-start: var(--bx-space-050);
+    border-block-start: var(--bx-border-width-thin) solid var(--bx-color-border-default);
+  }
+
+  .bx-primary-navigation__links {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
   @container (min-width: 800px) {
     .bx-primary-navigation__list {
+      position: relative;
       flex-flow: row wrap;
+    }
+
+    .bx-primary-navigation__entry--more {
+      display: block;
+    }
+
+    /* An entry that does not fit is out of sight and out of the reading order, and keeps the width that the row measures. */
+    .bx-primary-navigation__entry--out {
+      position: absolute;
+      inset-block-start: 0;
+      inset-inline-start: 0;
+      inline-size: max-content;
+      visibility: hidden;
     }
 
     .bx-primary-navigation__link:not(.bx-primary-navigation__link--child) {
