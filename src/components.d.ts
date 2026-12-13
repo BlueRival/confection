@@ -88,6 +88,7 @@ import { SummaryRow } from "./components/cards/summary-card/summary-card.types";
 import { TableCell, TableColumn } from "./components/data-display/table/table.types";
 import { TaskSection } from "./components/data-display/task-list/task-list.types";
 import { ThemeChoice } from "./shared/theme-toggle/theme-toggle.helpers";
+import { TimelineEvent, TimelineStatus } from "./components/data-display/timeline/timeline.types";
 import { TransferItem } from "./components/inputs/transfer-list/transfer-list.types";
 import { TreeNode } from "./components/data-display/tree-view/tree-view.types";
 export { AddressErrors, AddressValues } from "./components/inputs/address-entry/address-entry.types";
@@ -173,6 +174,7 @@ export { SummaryRow } from "./components/cards/summary-card/summary-card.types";
 export { TableCell, TableColumn } from "./components/data-display/table/table.types";
 export { TaskSection } from "./components/data-display/task-list/task-list.types";
 export { ThemeChoice } from "./shared/theme-toggle/theme-toggle.helpers";
+export { TimelineEvent, TimelineStatus } from "./components/data-display/timeline/timeline.types";
 export { TransferItem } from "./components/inputs/transfer-list/transfer-list.types";
 export { TreeNode } from "./components/data-display/tree-view/tree-view.types";
 export namespace Components {
@@ -10917,6 +10919,49 @@ export namespace Components {
         "zoneName": string;
     }
     /**
+     * A timeline shows events in the order they happened, joined by a line. Each event is a `bx-timeline-event` between the
+     * tags, with its title as the `heading` attribute, when it happened as the `time` attribute, and its detail as the
+     * content. A list of events with plain text detail can also be set with the `events` property. The time is above the
+     * heading, and beside the line where there is room.
+     */
+    interface BxTimeline {
+        /**
+          * The events to show, as a list. Events with plain text detail, drawn before the events between the tags.
+          * @default []
+         */
+        "events": TimelineEvent[];
+        /**
+          * The level of the heading, from 1 to 6, that fits the outline of the page.
+          * @default 3
+         */
+        "headingLevel": number;
+    }
+    /**
+     * One event of a `bx-timeline`. It draws nothing itself: the timeline draws it.
+     */
+    interface BxTimelineEvent {
+        /**
+          * The same moment for a machine to read, such as "2026-10-30" or "2026-10-30T09:42".
+          * @default ''
+         */
+        "datetime": string;
+        /**
+          * The text of the heading. It says what happened.
+          * @default ''
+         */
+        "heading": string;
+        /**
+          * The kind of event, which sets its mark: neutral, info, success, warning, error, or upcoming.
+          * @default 'neutral'
+         */
+        "status": TimelineStatus;
+        /**
+          * When it happened, as the text to show.
+          * @default ''
+         */
+        "time": string;
+    }
+    /**
      * A short message about an action that just happened. Create one with the `showToast` function of `toast.helpers`, or
      * place `bx-toast` in a `bx-toast-region`.
      * @fires bx-action - When the user presses the action button.
@@ -15517,6 +15562,27 @@ declare global {
         prototype: HTMLBxTimeRangePickerElement;
         new (): HTMLBxTimeRangePickerElement;
     };
+    /**
+     * A timeline shows events in the order they happened, joined by a line. Each event is a `bx-timeline-event` between the
+     * tags, with its title as the `heading` attribute, when it happened as the `time` attribute, and its detail as the
+     * content. A list of events with plain text detail can also be set with the `events` property. The time is above the
+     * heading, and beside the line where there is room.
+     */
+    interface HTMLBxTimelineElement extends Components.BxTimeline, HTMLStencilElement {
+    }
+    var HTMLBxTimelineElement: {
+        prototype: HTMLBxTimelineElement;
+        new (): HTMLBxTimelineElement;
+    };
+    /**
+     * One event of a `bx-timeline`. It draws nothing itself: the timeline draws it.
+     */
+    interface HTMLBxTimelineEventElement extends Components.BxTimelineEvent, HTMLStencilElement {
+    }
+    var HTMLBxTimelineEventElement: {
+        prototype: HTMLBxTimelineEventElement;
+        new (): HTMLBxTimelineEventElement;
+    };
     interface HTMLBxToastElementEventMap {
         "bx-action": void;
         "bx-close": { reason: string };
@@ -15930,6 +15996,8 @@ declare global {
         "bx-throughput-chart": HTMLBxThroughputChartElement;
         "bx-time-picker": HTMLBxTimePickerElement;
         "bx-time-range-picker": HTMLBxTimeRangePickerElement;
+        "bx-timeline": HTMLBxTimelineElement;
+        "bx-timeline-event": HTMLBxTimelineEventElement;
         "bx-toast": HTMLBxToastElement;
         "bx-toast-region": HTMLBxToastRegionElement;
         "bx-tooltip": HTMLBxTooltipElement;
@@ -26929,6 +26997,49 @@ declare namespace LocalJSX {
         "zoneName"?: string;
     }
     /**
+     * A timeline shows events in the order they happened, joined by a line. Each event is a `bx-timeline-event` between the
+     * tags, with its title as the `heading` attribute, when it happened as the `time` attribute, and its detail as the
+     * content. A list of events with plain text detail can also be set with the `events` property. The time is above the
+     * heading, and beside the line where there is room.
+     */
+    interface BxTimeline {
+        /**
+          * The events to show, as a list. Events with plain text detail, drawn before the events between the tags.
+          * @default []
+         */
+        "events"?: TimelineEvent[];
+        /**
+          * The level of the heading, from 1 to 6, that fits the outline of the page.
+          * @default 3
+         */
+        "headingLevel"?: number;
+    }
+    /**
+     * One event of a `bx-timeline`. It draws nothing itself: the timeline draws it.
+     */
+    interface BxTimelineEvent {
+        /**
+          * The same moment for a machine to read, such as "2026-10-30" or "2026-10-30T09:42".
+          * @default ''
+         */
+        "datetime"?: string;
+        /**
+          * The text of the heading. It says what happened.
+          * @default ''
+         */
+        "heading"?: string;
+        /**
+          * The kind of event, which sets its mark: neutral, info, success, warning, error, or upcoming.
+          * @default 'neutral'
+         */
+        "status"?: TimelineStatus;
+        /**
+          * When it happened, as the text to show.
+          * @default ''
+         */
+        "time"?: string;
+    }
+    /**
      * A short message about an action that just happened. Create one with the `showToast` function of `toast.helpers`, or
      * place `bx-toast` in a `bx-toast-region`.
      * @fires bx-action - When the user presses the action button.
@@ -29378,6 +29489,15 @@ declare namespace LocalJSX {
         "zone": string;
         "zoneName": string;
     }
+    interface BxTimelineAttributes {
+        "headingLevel": number;
+    }
+    interface BxTimelineEventAttributes {
+        "heading": string;
+        "time": string;
+        "datetime": string;
+        "status": TimelineStatus;
+    }
     interface BxToastAttributes {
         "variant": ToastVariant;
         "actionLabel": string;
@@ -29688,6 +29808,8 @@ declare namespace LocalJSX {
         "bx-throughput-chart": Omit<BxThroughputChart, keyof BxThroughputChartAttributes> & { [K in keyof BxThroughputChart & keyof BxThroughputChartAttributes]?: BxThroughputChart[K] } & { [K in keyof BxThroughputChart & keyof BxThroughputChartAttributes as `attr:${K}`]?: BxThroughputChartAttributes[K] } & { [K in keyof BxThroughputChart & keyof BxThroughputChartAttributes as `prop:${K}`]?: BxThroughputChart[K] };
         "bx-time-picker": Omit<BxTimePicker, keyof BxTimePickerAttributes> & { [K in keyof BxTimePicker & keyof BxTimePickerAttributes]?: BxTimePicker[K] } & { [K in keyof BxTimePicker & keyof BxTimePickerAttributes as `attr:${K}`]?: BxTimePickerAttributes[K] } & { [K in keyof BxTimePicker & keyof BxTimePickerAttributes as `prop:${K}`]?: BxTimePicker[K] };
         "bx-time-range-picker": Omit<BxTimeRangePicker, keyof BxTimeRangePickerAttributes> & { [K in keyof BxTimeRangePicker & keyof BxTimeRangePickerAttributes]?: BxTimeRangePicker[K] } & { [K in keyof BxTimeRangePicker & keyof BxTimeRangePickerAttributes as `attr:${K}`]?: BxTimeRangePickerAttributes[K] } & { [K in keyof BxTimeRangePicker & keyof BxTimeRangePickerAttributes as `prop:${K}`]?: BxTimeRangePicker[K] };
+        "bx-timeline": Omit<BxTimeline, keyof BxTimelineAttributes> & { [K in keyof BxTimeline & keyof BxTimelineAttributes]?: BxTimeline[K] } & { [K in keyof BxTimeline & keyof BxTimelineAttributes as `attr:${K}`]?: BxTimelineAttributes[K] } & { [K in keyof BxTimeline & keyof BxTimelineAttributes as `prop:${K}`]?: BxTimeline[K] };
+        "bx-timeline-event": Omit<BxTimelineEvent, keyof BxTimelineEventAttributes> & { [K in keyof BxTimelineEvent & keyof BxTimelineEventAttributes]?: BxTimelineEvent[K] } & { [K in keyof BxTimelineEvent & keyof BxTimelineEventAttributes as `attr:${K}`]?: BxTimelineEventAttributes[K] } & { [K in keyof BxTimelineEvent & keyof BxTimelineEventAttributes as `prop:${K}`]?: BxTimelineEvent[K] };
         "bx-toast": Omit<BxToast, keyof BxToastAttributes> & { [K in keyof BxToast & keyof BxToastAttributes]?: BxToast[K] } & { [K in keyof BxToast & keyof BxToastAttributes as `attr:${K}`]?: BxToastAttributes[K] } & { [K in keyof BxToast & keyof BxToastAttributes as `prop:${K}`]?: BxToast[K] };
         "bx-toast-region": BxToastRegion;
         "bx-tooltip": Omit<BxTooltip, keyof BxTooltipAttributes> & { [K in keyof BxTooltip & keyof BxTooltipAttributes]?: BxTooltip[K] } & { [K in keyof BxTooltip & keyof BxTooltipAttributes as `attr:${K}`]?: BxTooltipAttributes[K] } & { [K in keyof BxTooltip & keyof BxTooltipAttributes as `prop:${K}`]?: BxTooltip[K] };
@@ -31329,6 +31451,17 @@ declare module "@stencil/core" {
              * @fires change - When the user commits a time, by leaving its field or by choosing it.
              */
             "bx-time-range-picker": LocalJSX.IntrinsicElements["bx-time-range-picker"] & JSXBase.HTMLAttributes<HTMLBxTimeRangePickerElement>;
+            /**
+             * A timeline shows events in the order they happened, joined by a line. Each event is a `bx-timeline-event` between the
+             * tags, with its title as the `heading` attribute, when it happened as the `time` attribute, and its detail as the
+             * content. A list of events with plain text detail can also be set with the `events` property. The time is above the
+             * heading, and beside the line where there is room.
+             */
+            "bx-timeline": LocalJSX.IntrinsicElements["bx-timeline"] & JSXBase.HTMLAttributes<HTMLBxTimelineElement>;
+            /**
+             * One event of a `bx-timeline`. It draws nothing itself: the timeline draws it.
+             */
+            "bx-timeline-event": LocalJSX.IntrinsicElements["bx-timeline-event"] & JSXBase.HTMLAttributes<HTMLBxTimelineEventElement>;
             /**
              * A short message about an action that just happened. Create one with the `showToast` function of `toast.helpers`, or
              * place `bx-toast` in a `bx-toast-region`.
