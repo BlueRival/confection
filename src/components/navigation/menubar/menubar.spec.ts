@@ -187,7 +187,7 @@ describe('menubar', () => {
       const { host, keys } = await bar();
       await keys('ArrowDown', 'ArrowDown', 'ArrowRight');
       await rendered();
-      const found = [...inside(host, '#submenu-0-1').classList].filter((one) => one.startsWith('bx-menubar__submenu--')).map((one) => one.split('--')[1]);
+      const found = [...inside(host, '#submenu-0-1').classList].filter((one) => /__submenu--(?!open)/.test(one)).map((one) => one.split('--')[1]);
       expect(found).toEqual(classes);
     } finally { restore(); }
   });
@@ -201,7 +201,7 @@ describe('menubar', () => {
       await keys('ArrowDown', 'ArrowDown', 'ArrowRight');
       places['#submenu-0-1'] = [0, 0, 80, 120];
       await resize(80);
-      expect(inside(host, '#submenu-0-1').classList.contains('bx-menubar__submenu--inside')).toBe(true);
+      expect(inside(host, '#submenu-0-1').classList.contains('bx-dropdown-menu__submenu--inside')).toBe(true);
     } finally { restore(); }
   });
 
@@ -218,5 +218,5 @@ describe('menubar', () => {
 
 // Every menu of a sample is closed. The tests above open them.
 checkContract(import.meta.dirname, samples, {
-  classes: ['bx-menubar__menu--open', 'bx-menubar__menu--above', 'bx-menubar__menu--end', 'bx-menubar__submenu--before', 'bx-menubar__submenu--inside', 'bx-menubar__submenu--up'],
+  classes: ['bx-menubar__menu--open', 'bx-menubar__menu--above', 'bx-menubar__menu--end'],
 });

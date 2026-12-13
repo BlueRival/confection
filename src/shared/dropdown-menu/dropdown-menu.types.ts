@@ -5,7 +5,7 @@ import type { IconName } from '../icon/icon-paths';
  * the next heading or line. `shortcut` is the text at the end of the item: the page listens for the keys. `type` makes the item one that a person checks: any number
  * of the items with a checkbox, or one of the items with a radio between two headings or lines.
  */
-export interface DropdownMenuItem {
+export interface DropdownMenuEntry {
   label: string;
   value?: string;
   icon?: IconName;
@@ -17,6 +17,11 @@ export interface DropdownMenuItem {
   shortcut?: string;
   type?: 'checkbox' | 'radio';
   checked?: boolean;
+}
+
+/** One item of a menu. An item with `items` opens a submenu, and does nothing else. */
+export interface DropdownMenuItem extends DropdownMenuEntry {
+  items?: DropdownMenuEntry[];
 }
 
 /** What a menu tells the page about a choice. `checked` is there for an item that a person checks. */

@@ -1,12 +1,10 @@
 // Implements components/context-menu/spec.md, spec version 0.1.0. Renders the css-elements dropdown menu classes
 // inside its shadow root and opens the menu at the pointer or the focused item.
-import { Component, Element, Event, Prop, h } from '@stencil/core';
+import { Component, Element, Event, Prop, State, h } from '@stencil/core';
 import type { EventEmitter } from '@stencil/core';
 import { applyDefaults } from '../../../shared/defaults';
-import { choiceOf, itemsAfter } from '../../../shared/dropdown-menu/menu-choice';
-import { MENU_ITEMS, itemClasses, itemContent, itemRole, menuItems } from '../../../shared/dropdown-menu/menu-item';
-import { menuTyping, movedIndex, typesLetter } from '../../../shared/dropdown-menu/menu-keys';
-import type { MoveTarget } from '../../../shared/dropdown-menu/menu-keys';
+import { MenuList, NO_SUBMENU } from '../../../shared/dropdown-menu/menu-list';
+import type { OpenSubmenu } from '../../../shared/dropdown-menu/menu-list';
 import type { DropdownMenuItem, MenuChoice } from '../../../shared/dropdown-menu/dropdown-menu.types';
 
 let nextId = 0;
@@ -18,15 +16,14 @@ const DEFAULTS = { items: [] as DropdownMenuItem[] };
 type DomElement = NonNullable<ReturnType<Document['elementFromPoint']>>;
 
 /**
- * A menu of actions that opens on a row or item by right click, Shift+F10, or the Menu key. It is a shortcut: every
- * action must also be available from a visible control.
+ * A menu of actions that opens on a row or item by right click, Shift+F10, or the Menu key. It is a shortcut: every action must also be available from a
+ * visible control.
  *
- * Each entry of `items` is `{ label, value, icon, warning, disabled, divider, heading, shortcut, type, checked }`. Mark the rows or items that open the
- * menu with a `data-context` attribute: its value comes back in `detail.context`.
+ * Each entry of `items` is `{ label, value, icon, href, warning, disabled, divider, heading, shortcut, type, checked, items }`. An item with `items` opens a
+ * submenu. Mark the rows or items that open the menu with a `data-context` attribute: its value comes back in `detail.context`.
  *
- * `heading` shows a heading above the
- * item and names the group of items from there to the next heading or line. `shortcut` is the text of the keys at the end of the item: the page listens for them.
- * `type` is `checkbox` or `radio`, for an item that shows a mark when it is `checked`. A checkbox leaves the menu open.
+ * `heading` shows a heading above the item and names the group of items from there to the next heading or line. `shortcut` is the text of the keys at the end
+ * of the item: the page listens for them. `type` is `checkbox` or `radio`, for an item that shows a mark when it is `checked`. A checkbox leaves the menu open.
  *
  * @slot - The content whose rows or items open the menu.
  * @fires bx-context-open - Before the menu opens. Cancelable. `detail.context` is the `data-context` value of the target.
@@ -53,6 +50,7 @@ export class BxContextMenu {
   @Prop() label = 'Actions';
   /** Whether the menu is open. */
   @Prop({ reflect: true, mutable: true }) open = false;
+  @State() _submenu: OpenSubmenu = NO_SUBMENU;
   /** Before the menu opens. Cancelable. `detail.context` is the `data-context` value of the target. */
   @Event({ eventName: 'bx-context-open', bubbles: true, composed: true, cancelable: true }) bxContextOpen!: EventEmitter<{ context: string }>;
   /** The user chose an item. `detail.value` is the item's value and `detail.context` is the context. */
@@ -61,7 +59,9 @@ export class BxContextMenu {
   private readonly uid = `bx-context-menu-${++nextId}`;
   private origin: DomElement | null = null;
   private context = '';
-  private readonly typing = menuTyping();
+  private readonly list = new MenuList(this, {
+    close: (restoreFocus) => this.close(restoreFocus), chosen: (choice) => this.bxSelect.emit({ ...choice, context: this.context }),
+  });
   private pending: { clientX: number; clientY: number } | null = null;
 
   private readonly outside = (event: Event): void => {
@@ -89,8 +89,13 @@ export class BxContextMenu {
     applyDefaults<BxContextMenu>(this, DEFAULTS);
   }
 
-  // The menu is placed after the render that opened it.
   componentDidRender(): void {
+    this.placeAtPointer();
+    this.list.afterRender(this.open);
+  }
+
+  // The menu is placed after the render that opened it.
+  private placeAtPointer(): void {
     if (!this.open || !this.pending) return;
     const { clientX, clientY } = this.pending;
     this.pending = null;
@@ -104,15 +109,11 @@ export class BxContextMenu {
     if (clientY + menu.offsetHeight > window.innerHeight) y = Math.max(0, clientY - menu.offsetHeight - host.top);
     menu.style.setProperty('--_x', `${x}px`);
     menu.style.setProperty('--_y', `${y}px`);
-    this.menuItems()[0]?.focus();
+    this.list.focus('first');
   }
 
   private menuElement(): HTMLElement | null {
     return this.host.shadowRoot?.querySelector<HTMLElement>('.bx-context-menu__menu') ?? null;
-  }
-
-  private menuItems(): HTMLElement[] {
-    return [...(this.host.shadowRoot?.querySelectorAll<HTMLElement>(MENU_ITEMS) ?? [])];
   }
 
   private contextOf(target: DomElement | null): string {
@@ -149,60 +150,14 @@ export class BxContextMenu {
     if (restoreFocus && this.origin instanceof HTMLElement) this.origin.focus();
   }
 
-  private activeIndex(items: HTMLElement[]): number {
-    const active = this.host.shadowRoot?.activeElement;
-    return active instanceof HTMLElement ? items.indexOf(active) : -1;
-  }
-
-  private move(target: MoveTarget): void {
-    const items = this.menuItems();
-    items[movedIndex(target, this.activeIndex(items), items.length)]?.focus();
-  }
-
-  private typeahead(key: string): void {
-    const items = this.menuItems();
-    this.typing(items, this.activeIndex(items), key)?.focus();
-  }
-
-  private readonly handleMenuKeydown = (event: KeyboardEvent): void => {
-    const { key } = event;
-    if (key === 'ArrowDown') this.move('next');
-    else if (key === 'ArrowUp') this.move('previous');
-    else if (key === 'Home') this.move('first');
-    else if (key === 'End') this.move('last');
-    else if (key === 'Escape') this.close(true);
-    else if (key === 'Tab') {
-      this.close();
-      return;
-    } else if (typesLetter(event)) this.typeahead(key);
-    else return;
-    event.preventDefault();
-  };
-
-  private choose(item: DropdownMenuItem): void {
-    if (item.disabled) return;
-    this.items = itemsAfter(this.items, item);
-    this.bxSelect.emit({ ...choiceOf(item), context: this.context });
-    // A person may check several items, so a checkbox leaves the menu open.
-    if (item.type !== 'checkbox') this.close(true);
-  }
-
-  private renderItem(item: DropdownMenuItem) {
-    return (
-      <button part="item" {...itemRole(item)} type="button" class={itemClasses(item)} tabindex="-1" onClick={() => this.choose(item)}>
-        {itemContent(item)}
-      </button>
-    );
-  }
-
   render() {
     return (
       <div class={{ 'bx-context-menu': true, 'bx-dropdown-menu--open': this.open }}
         onContextMenu={this.handleContextMenu} onKeyDown={this.handleKeydown}>
         <slot></slot>
         <div part="menu" id={`${this.uid}-menu`} class="bx-dropdown-menu__menu bx-context-menu__menu" role="menu"
-          aria-label={this.label} onKeyDown={this.handleMenuKeydown}>
-          {menuItems(this.items, (item) => this.renderItem(item))}
+          aria-label={this.label} onKeyDown={this.list.handleKeydown}>
+          {this.list.render()}
         </div>
       </div>
     );

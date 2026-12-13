@@ -187,4 +187,16 @@ describe('the checked items of a context menu', () => {
   });
 });
 
+describe('the submenu of a context menu', () => {
+  it('opens with Right, and says what a person chose in it with the context', async () => {
+    const { host, row, list, focused } = await rows({ items: [{ label: 'Export as', items: [{ label: 'PDF', value: 'pdf' }] }] });
+    const chosen = heard(host, 'bx-select');
+    await rightClick(host, row);
+    await press(list, 'ArrowRight');
+    expect(focused()).toBe('PDF');
+    await click(inside(host, '#item-0-0'));
+    expect([chosen, host.open]).toEqual([[{ value: 'pdf', context: 'file-1' }], false]);
+  });
+});
+
 checkContract(import.meta.dirname, samples);

@@ -42,6 +42,12 @@ describe('how a person uses a dropdown menu', () => {
     expect((await press(trigger, 'ArrowDown')).defaultPrevented).toBe(true);
   });
 
+  it('takes the focus by key when the page has opened it already', async () => {
+    const { trigger, focused } = await menu({ open: true });
+    await press(trigger, 'ArrowDown');
+    expect(focused()).toBe('Rename');
+  });
+
   it('moves the focus through the items by key, wraps at both ends, and goes to the first and last', async () => {
     const { trigger, list, focused } = await menu();
     await press(trigger, 'ArrowDown');
@@ -178,6 +184,69 @@ describe('the groups and the checked items of a dropdown menu', () => {
   });
 });
 
+const NESTED = [
+  { label: 'Open', value: 'open' }, { label: 'Export as', items: [{ label: 'PDF', value: 'pdf' }, { label: 'Word', value: 'word' }] },
+  { label: 'Move to', items: [{ label: 'Archive' }] }, { label: 'Share', disabled: true, items: [{ label: 'Mail' }] },
+];
+const openSubmenus = (host: HTMLElement): string[] => textsOf(host, '[aria-expanded="true"]:not([part="trigger"])');
+
+describe('the submenus of a dropdown menu', () => {
+  it('opens with Right, closes with Left and with Escape, and the focus goes in and back', async () => {
+    const { host, trigger, list, focused } = await menu({ items: NESTED });
+    await press(trigger, 'ArrowDown');
+    const steps: Array<[string | undefined, string[]]> = [];
+    for (const key of ['ArrowRight', 'ArrowDown', 'ArrowRight', 'ArrowDown', 'ArrowDown', 'ArrowLeft', 'ArrowRight', 'Escape', 'ArrowDown']) {
+      await press(list, key);
+      steps.push([focused(), openSubmenus(host)]);
+    }
+    const closed: string[] = [];
+    expect(steps).toEqual([
+      ['Open', closed], ['Export as', closed], ['PDF', ['Export as']], ['Word', ['Export as']], ['PDF', ['Export as']], ['Export as', closed],
+      ['PDF', ['Export as']], ['Export as', closed], ['Move to', closed],
+    ]);
+    expect(host.open).toBe(true);
+  });
+
+  it('opens by a click, says what a person chose in it, and closes the whole menu', async () => {
+    const { host, trigger, focused } = await menu({ items: NESTED });
+    const chosen = heard(host, 'bx-select');
+    await click(trigger);
+    await click(inside(host, '#item-1'));
+    expect(focused()).toBe('PDF');
+    await click(inside(host, '#item-1-1'));
+    expect([chosen, host.open, openSubmenus(host)]).toEqual([[{ value: 'word' }], false, []]);
+  });
+
+  it('opens when the mouse rests on its item, and the next one closes it and takes the focus out of it', async () => {
+    const { host, trigger, focused } = await menu({ items: NESTED });
+    await click(trigger);
+    await click(inside(host, '#item-1'));
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+    await point(inside(host, '#item-2'), 'pointerenter', { pointerType: 'mouse' });
+    expect(openSubmenus(host)).toEqual(['Export as']);
+    vi.advanceTimersByTime(250);
+    await rendered();
+    expect([openSubmenus(host), focused()]).toEqual([['Move to'], 'Export as']);
+  });
+
+  it('opens on the side that has room', async () => {
+    const { restore } = placeBoxes({ '#item-1': [600, 100, 200, 40], '#submenu-1': [0, 0, 250, 120] }, 820);
+    try {
+      const { host, trigger, list } = await menu({ items: NESTED });
+      await press(trigger, 'ArrowDown');
+      await press(list, 'ArrowDown');
+      await press(list, 'ArrowRight');
+      await rendered();
+      expect(inside(host, '#submenu-1').classList.contains('bx-dropdown-menu__submenu--before')).toBe(true);
+    } finally { restore(); }
+  });
+
+  it('does not open the submenu of a disabled item', async () => {
+    const { host } = await menu({ items: NESTED });
+    expect([inside(host, '#item-3').hasAttribute('aria-haspopup'), allInside(host, '#submenu-3')]).toEqual([false, []]);
+  });
+});
+
 describe('what a screen reader is told by a dropdown menu', () => {
   it('says whether the menu is open, which list it controls, and what names it', async () => {
     const { host, trigger, list } = await menu();
@@ -291,5 +360,5 @@ describe('where a dropdown menu opens', () => {
 });
 
 checkContract(import.meta.dirname, samples, {
-  classes: ['bx-dropdown-menu--above'],
+  classes: ['bx-dropdown-menu--above', 'bx-dropdown-menu__submenu--open', 'bx-dropdown-menu__submenu--before', 'bx-dropdown-menu__submenu--inside', 'bx-dropdown-menu__submenu--up'],
 });

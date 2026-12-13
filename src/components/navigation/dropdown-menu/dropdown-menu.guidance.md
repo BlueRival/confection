@@ -21,14 +21,15 @@
 6. A destructive item opens a `confirmation-dialog`. The menu does not delete on its own.
 7. Give each group of more than 2 items a short heading: "Columns", "Order". Keep items that a person checks in a group of their own.
 8. Use `type: 'checkbox'` for settings that go on and off, and `type: 'radio'` for one choice out of a few. Name the setting, not the action: "Show totals".
-9. Show a `shortcut` only when the page listens for those keys. The menu shows the text and does nothing with the keys.
+9. Use a submenu for choices of one kind, such as file formats, with at most 7 items. Name it so that the item and the choice read together: "Export as", then "PDF". A menu with a submenu does not scroll, so keep it to 10 items.
+10. Show a `shortcut` only when the page listens for those keys. The menu shows the text and does nothing with the keys.
 
 ## Accessibility
 
 - 1.4.1 Use of color: a warning item has a label that names the destructive result, and sits below a divider.
 - 1.4.3 Contrast (minimum): item text meets 4.5:1 on `color.background.surface-raised` in every state, in both modes.
 - 1.4.13 Content on hover or focus: the menu opens on activation only, stays open until dismissed, and Escape closes it.
-- 2.1.1 Keyboard: every action works from the keyboard.
+- 2.1.1 Keyboard: every action works from the keyboard. Right opens a submenu, and Left or Escape closes it.
 - 2.4.3 Focus order: focus moves into the menu on open and returns to the trigger on Escape and on choosing an item.
 - 2.4.7 Focus visible: the focus ring sits inside the item and meets 3:1.
 - 2.5.8 Target size (minimum): the trigger and every item are at least 40 px tall.
