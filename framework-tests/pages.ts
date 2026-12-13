@@ -191,7 +191,8 @@ createApp({ render: items }).mount('#sheet');
 ${setInner(sheet)}`;
 
 // In an Angular template each setting of a sample is bound to its value, which the component of the page holds, and the characters that a template
-// reads as its own syntax are written as character references.
+// reads as its own syntax are written as character references. The template keeps its spaces, as the other pages do: by default Angular takes out
+// the space between two elements.
 const angularOpen: OpenTag = (sample, index) => [sample.tag ?? '', ...Object.keys(sample.settings).map((name) => `[${name}]="settings[${index}]['${name}']"`)].join(' ');
 const ANGULAR_SYNTAX: Readonly<Record<string, string>> = { '{': '&#123;', '}': '&#125;', '@': '&#64;' };
 const angularText = (html: string): string => html.replace(/[{}@]/g, (character) => ANGULAR_SYNTAX[character] ?? character);
@@ -201,7 +202,7 @@ import { Component, provideZonelessChangeDetection } from '@angular/core';
 import { bootstrapApplication } from '@angular/platform-browser';
 import * as library from '${PACKAGE}/angular';
 const wrappers = Object.values(library).filter((one) => typeof one === 'function' && 'ɵcmp' in one);
-const Sheet = Component({ selector: 'main', imports: wrappers, template: ${JSON.stringify(sheetHtml(sheet, sampleHtml(angularOpen, angularText)))} })(
+const Sheet = Component({ selector: 'main', preserveWhitespaces: true, imports: wrappers, template: ${JSON.stringify(sheetHtml(sheet, sampleHtml(angularOpen, angularText)))} })(
   class Sheet {
     settings = ${JSON.stringify(sheet.samples.map((sample) => sample.settings))};
   },

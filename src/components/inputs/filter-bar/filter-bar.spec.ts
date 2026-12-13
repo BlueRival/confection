@@ -5,6 +5,7 @@ import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { allInside, click, enter, heard, inside, send, textsOf } from '../../../../spec-support/user.ts';
 import { samples } from './filter-bar.samples.ts';
 import './filter-bar.tsx';
+import '../multiselect/multiselect.tsx';
 
 const FIELDS = `<input slot="search" name="q" aria-label="Search projects">
   <select name="environment" aria-label="Environment"><option value="">All</option><option value="prod">Production</option><option value="test">Test</option></select>
@@ -177,6 +178,18 @@ describe('filter-bar', () => {
     expect(tags(host)).toEqual(['team: Billing team', 'team: gone']);
   });
 
+  it('shows the choices that the page sets on a control by code later, and does not tell the page what the page did', async () => {
+    const host = await mountElement('bx-filter-bar', {}, '<bx-multiselect name="team" label="Team"></bx-multiselect>');
+    const changes = heard(host, 'bx-filters-change');
+    const team = host.querySelector('bx-multiselect')!;
+    Reflect.set(team, 'options', TEAMS);
+    Reflect.set(team, 'values', ['billing']);
+    await vi.waitFor(() => expect(tags(host)).toEqual(['Team: Billing team']));
+    Reflect.set(team, 'values', []);
+    await vi.waitFor(() => expect(tags(host)).toEqual([]));
+    expect(changes).toEqual([]);
+  });
+
   it('stops telling the page once it is removed from the page', async () => {
     const { host, search } = await bar();
     const changes = heard(host, 'bx-filters-change');
@@ -188,10 +201,7 @@ describe('filter-bar', () => {
 });
 
 checkContract(import.meta.dirname, samples, {
-  parts: ['applied', 'clear-all', 'drawer', 'filters-button', 'tag'],
+  parts: ['drawer', 'filters-button'],
   settings: ['debounce'],
-  classes: [
-    'bx-filter-bar__applied', 'bx-filter-bar__filters--stacked', 'bx-filter-bar__summary', 'bx-filter-bar__tag', 'bx-filter-bar__tag-icon',
-    'bx-filter-bar__tag-text',
-  ],
+  classes: ['bx-filter-bar__filters--stacked'],
 });

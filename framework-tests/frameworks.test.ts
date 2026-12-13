@@ -7,6 +7,7 @@ import { beforeAll, describe, expect, it } from 'vitest';
 import { removeInside } from '../builder/pipeline/remove-tree.ts';
 import { loadPage } from './load-page.ts';
 import type { PageReport } from './load-page.ts';
+import { differences } from './drawing.ts';
 import { TARGETS, writeNarrowPage, writePage } from './pages.ts';
 import type { Target } from './pages.ts';
 import { readSamples } from './samples.ts';
@@ -25,6 +26,7 @@ const ANGULAR_PACKAGES = path.join(ROOT, 'wrappers', 'angular', 'node_modules');
 // The page that does what comes out the same on every page: it shows each modal window of the samples alone, and reads the contrast of every text.
 // The window and the colors are the library's own, so one page does them.
 const ALONE: Target = 'plain';
+const FRAMEWORKS = TARGETS.filter((target) => target !== ALONE);
 
 // The dark theme changes colors only, so one page shows it: the plain page, with the system of the reader asking for dark.
 let dark: PageReport;
@@ -128,6 +130,12 @@ it('keeps a sentence given to a component together when it has a link or a bold 
 
 it('has a space between two words on a line that look apart, so a screen reader does not read them as one', () => {
   expect(reportOf(ALONE).wordsReadAsOne).toEqual([]);
+});
+
+describe.each(FRAMEWORKS)('the samples drawn with %s', (target) => {
+  it('look the same as on the plain page', () => {
+    expect(differences(reportOf(ALONE).drawings, reportOf(target).drawings)).toEqual([]);
+  });
 });
 
 describe('the contact sheet of the elements that have had a fault at some width', () => {
