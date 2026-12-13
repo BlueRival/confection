@@ -2,8 +2,8 @@
 // inside its shadow root.
 import { AttachInternals, Component, Element, Prop, State, h } from '@stencil/core';
 import { BxFormControl } from '../../../shared/form-control';
-import { numberText } from '../../../shared/number-text';
 import { liveValue } from '../../../shared/live';
+import { numberOf, onTrack, withUnit } from '../../../shared/slider/track';
 
 /**
  * A control that picks a number on a track between a lowest and a highest value. It shows the chosen value and can
@@ -57,22 +57,15 @@ export class BxSlider extends BxFormControl {
 
   // The number the thumb sits on: the value, kept inside the range and on a step. With no value it is the midpoint.
   get number(): number {
-    const step = this.step > 0 ? this.step : 1;
-    const raw = String(this.value ?? '') === '' || Number.isNaN(Number(this.value))
-      ? (this.min + this.max) / 2 : Number(this.value);
-    const clamped = Math.min(this.max, Math.max(this.min, raw));
-    const snapped = this.min + Math.round((clamped - this.min) / step) * step;
-    return Number(Math.min(this.max, snapped).toFixed(10));
+    return onTrack(numberOf(this.value, (this.min + this.max) / 2), this);
   }
 
   override get formValue(): string | null {
     return String(this.number);
   }
 
-  // Text for the value, such as "30 days" or "75%". A unit that starts with a letter follows a space.
   private text(n: number): string {
-    const unit = this.unit ?? '';
-    return `${numberText(n)}${unit && /^[A-Za-z]/.test(unit) ? ' ' : ''}${unit}`;
+    return withUnit(n, this.unit ?? '');
   }
 
   override formResetCallback(): void {

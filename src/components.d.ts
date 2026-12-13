@@ -8477,6 +8477,109 @@ export namespace Components {
         "unit": string;
     }
     /**
+     * A control that picks a lowest and a highest number on one track, such as a price range. A thumb never passes the
+     * other one. A press on the track moves the thumb that is closer. The control submits two values.
+     * @fires input - While the user moves a thumb.
+     * @fires change - When the user commits a value.
+     */
+    interface BxRangeSlider {
+        /**
+          * Blocks the field.
+          * @default false
+         */
+        "disabled": boolean;
+        /**
+          * The highest value that is chosen. With no value it is the end of the track.
+          * @default ''
+         */
+        "end": string;
+        /**
+          * What a screen reader says for the second thumb, after the label.
+          * @default 'highest'
+         */
+        "endLabel": string;
+        /**
+          * The name the highest value is sent under with a form. The default is the name followed by "-end".
+          * @default ''
+         */
+        "endName": string;
+        /**
+          * States the problem and the fix. Makes the field invalid.
+          * @default ''
+         */
+        "error": string;
+        /**
+          * Hides the label visually. It stays available to screen readers.
+          * @default false
+         */
+        "hideLabel": boolean;
+        /**
+          * Hides the lowest and highest values under the track.
+          * @default false
+         */
+        "hideScale": boolean;
+        /**
+          * Help text under the label.
+          * @default ''
+         */
+        "hint": string;
+        /**
+          * The text of the label.
+          * @default ''
+         */
+        "label": string;
+        /**
+          * The highest value on the track.
+          * @default 100
+         */
+        "max": number;
+        /**
+          * The lowest value on the track.
+          * @default 0
+         */
+        "min": number;
+        /**
+          * The name the value is sent under with a form.
+          * @default ''
+         */
+        "name": string;
+        /**
+          * Adds "(optional)" to the label.
+          * @default false
+         */
+        "optional": boolean;
+        /**
+          * Marks the field as one that must be answered.
+          * @default false
+         */
+        "required": boolean;
+        /**
+          * The lowest value that is chosen. With no value it is the start of the track.
+          * @default ''
+         */
+        "start": string;
+        /**
+          * What a screen reader says for the first thumb, after the label.
+          * @default 'lowest'
+         */
+        "startLabel": string;
+        /**
+          * The name the lowest value is sent under with a form. The default is the name followed by "-start".
+          * @default ''
+         */
+        "startName": string;
+        /**
+          * The distance between two values a thumb can rest on.
+          * @default 1
+         */
+        "step": number;
+        /**
+          * Text shown after the values, such as a unit.
+          * @default ''
+         */
+        "unit": string;
+    }
+    /**
      * A ranked bar list compares items on one measure: each item has a label, a value, and a bar as wide as its share of the
      * largest item. The list order is the rank order. The items are a property: `items` is [{ label, value, percent }]. The
      * value is the figure with its unit, and the percent is the bar width from 0 to 100, where the largest item is 100.
@@ -15472,6 +15575,18 @@ declare global {
         new (): HTMLBxRangeBarChartElement;
     };
     /**
+     * A control that picks a lowest and a highest number on one track, such as a price range. A thumb never passes the
+     * other one. A press on the track moves the thumb that is closer. The control submits two values.
+     * @fires input - While the user moves a thumb.
+     * @fires change - When the user commits a value.
+     */
+    interface HTMLBxRangeSliderElement extends Components.BxRangeSlider, HTMLStencilElement {
+    }
+    var HTMLBxRangeSliderElement: {
+        prototype: HTMLBxRangeSliderElement;
+        new (): HTMLBxRangeSliderElement;
+    };
+    /**
      * A ranked bar list compares items on one measure: each item has a label, a value, and a bar as wide as its share of the
      * largest item. The list order is the rank order. The items are a property: `items` is [{ label, value, percent }]. The
      * value is the figure with its unit, and the percent is the bar width from 0 to 100, where the largest item is 100.
@@ -16826,6 +16941,7 @@ declare global {
         "bx-radial-line-chart": HTMLBxRadialLineChartElement;
         "bx-radio-group": HTMLBxRadioGroupElement;
         "bx-range-bar-chart": HTMLBxRangeBarChartElement;
+        "bx-range-slider": HTMLBxRangeSliderElement;
         "bx-ranked-bar-list": HTMLBxRankedBarListElement;
         "bx-rating-input": HTMLBxRatingInputElement;
         "bx-restricted-access-notice": HTMLBxRestrictedAccessNoticeElement;
@@ -25362,6 +25478,113 @@ declare namespace LocalJSX {
         "unit"?: string;
     }
     /**
+     * A control that picks a lowest and a highest number on one track, such as a price range. A thumb never passes the
+     * other one. A press on the track moves the thumb that is closer. The control submits two values.
+     * @fires input - While the user moves a thumb.
+     * @fires change - When the user commits a value.
+     */
+    interface BxRangeSlider {
+        /**
+          * Blocks the field.
+          * @default false
+         */
+        "disabled"?: boolean;
+        /**
+          * The highest value that is chosen. With no value it is the end of the track.
+          * @default ''
+         */
+        "end"?: string;
+        /**
+          * What a screen reader says for the second thumb, after the label.
+          * @default 'highest'
+         */
+        "endLabel"?: string;
+        /**
+          * The name the highest value is sent under with a form. The default is the name followed by "-end".
+          * @default ''
+         */
+        "endName"?: string;
+        /**
+          * States the problem and the fix. Makes the field invalid.
+          * @default ''
+         */
+        "error"?: string;
+        /**
+          * The `id` of a `<form>` element to associate this element with.
+         */
+        "form"?: string;
+        /**
+          * Hides the label visually. It stays available to screen readers.
+          * @default false
+         */
+        "hideLabel"?: boolean;
+        /**
+          * Hides the lowest and highest values under the track.
+          * @default false
+         */
+        "hideScale"?: boolean;
+        /**
+          * Help text under the label.
+          * @default ''
+         */
+        "hint"?: string;
+        /**
+          * The text of the label.
+          * @default ''
+         */
+        "label"?: string;
+        /**
+          * The highest value on the track.
+          * @default 100
+         */
+        "max"?: number;
+        /**
+          * The lowest value on the track.
+          * @default 0
+         */
+        "min"?: number;
+        /**
+          * The name the value is sent under with a form.
+          * @default ''
+         */
+        "name"?: string;
+        /**
+          * Adds "(optional)" to the label.
+          * @default false
+         */
+        "optional"?: boolean;
+        /**
+          * Marks the field as one that must be answered.
+          * @default false
+         */
+        "required"?: boolean;
+        /**
+          * The lowest value that is chosen. With no value it is the start of the track.
+          * @default ''
+         */
+        "start"?: string;
+        /**
+          * What a screen reader says for the first thumb, after the label.
+          * @default 'lowest'
+         */
+        "startLabel"?: string;
+        /**
+          * The name the lowest value is sent under with a form. The default is the name followed by "-start".
+          * @default ''
+         */
+        "startName"?: string;
+        /**
+          * The distance between two values a thumb can rest on.
+          * @default 1
+         */
+        "step"?: number;
+        /**
+          * Text shown after the values, such as a unit.
+          * @default ''
+         */
+        "unit"?: string;
+    }
+    /**
      * A ranked bar list compares items on one measure: each item has a label, a value, and a bar as wide as its share of the
      * largest item. The list order is the rank order. The items are a property: `items` is [{ label, value, percent }]. The
      * value is the figure with its unit, and the percent is the bar width from 0 to 100, where the largest item is 100.
@@ -30493,6 +30716,27 @@ declare namespace LocalJSX {
         "lowLabel": string;
         "highLabel": string;
     }
+    interface BxRangeSliderAttributes {
+        "label": string;
+        "hint": string;
+        "error": string;
+        "name": string;
+        "required": boolean;
+        "disabled": boolean;
+        "optional": boolean;
+        "hideLabel": boolean;
+        "start": string;
+        "end": string;
+        "startLabel": string;
+        "endLabel": string;
+        "startName": string;
+        "endName": string;
+        "min": number;
+        "max": number;
+        "step": number;
+        "unit": string;
+        "hideScale": boolean;
+    }
     interface BxRankedBarListAttributes {
         "label": string;
         "numbered": boolean;
@@ -31339,6 +31583,7 @@ declare namespace LocalJSX {
         "bx-radial-line-chart": Omit<BxRadialLineChart, keyof BxRadialLineChartAttributes> & { [K in keyof BxRadialLineChart & keyof BxRadialLineChartAttributes]?: BxRadialLineChart[K] } & { [K in keyof BxRadialLineChart & keyof BxRadialLineChartAttributes as `attr:${K}`]?: BxRadialLineChartAttributes[K] } & { [K in keyof BxRadialLineChart & keyof BxRadialLineChartAttributes as `prop:${K}`]?: BxRadialLineChart[K] };
         "bx-radio-group": Omit<BxRadioGroup, keyof BxRadioGroupAttributes> & { [K in keyof BxRadioGroup & keyof BxRadioGroupAttributes]?: BxRadioGroup[K] } & { [K in keyof BxRadioGroup & keyof BxRadioGroupAttributes as `attr:${K}`]?: BxRadioGroupAttributes[K] } & { [K in keyof BxRadioGroup & keyof BxRadioGroupAttributes as `prop:${K}`]?: BxRadioGroup[K] };
         "bx-range-bar-chart": Omit<BxRangeBarChart, keyof BxRangeBarChartAttributes> & { [K in keyof BxRangeBarChart & keyof BxRangeBarChartAttributes]?: BxRangeBarChart[K] } & { [K in keyof BxRangeBarChart & keyof BxRangeBarChartAttributes as `attr:${K}`]?: BxRangeBarChartAttributes[K] } & { [K in keyof BxRangeBarChart & keyof BxRangeBarChartAttributes as `prop:${K}`]?: BxRangeBarChart[K] };
+        "bx-range-slider": Omit<BxRangeSlider, keyof BxRangeSliderAttributes> & { [K in keyof BxRangeSlider & keyof BxRangeSliderAttributes]?: BxRangeSlider[K] } & { [K in keyof BxRangeSlider & keyof BxRangeSliderAttributes as `attr:${K}`]?: BxRangeSliderAttributes[K] } & { [K in keyof BxRangeSlider & keyof BxRangeSliderAttributes as `prop:${K}`]?: BxRangeSlider[K] };
         "bx-ranked-bar-list": Omit<BxRankedBarList, keyof BxRankedBarListAttributes> & { [K in keyof BxRankedBarList & keyof BxRankedBarListAttributes]?: BxRankedBarList[K] } & { [K in keyof BxRankedBarList & keyof BxRankedBarListAttributes as `attr:${K}`]?: BxRankedBarListAttributes[K] } & { [K in keyof BxRankedBarList & keyof BxRankedBarListAttributes as `prop:${K}`]?: BxRankedBarList[K] };
         "bx-rating-input": Omit<BxRatingInput, keyof BxRatingInputAttributes> & { [K in keyof BxRatingInput & keyof BxRatingInputAttributes]?: BxRatingInput[K] } & { [K in keyof BxRatingInput & keyof BxRatingInputAttributes as `attr:${K}`]?: BxRatingInputAttributes[K] } & { [K in keyof BxRatingInput & keyof BxRatingInputAttributes as `prop:${K}`]?: BxRatingInput[K] };
         "bx-restricted-access-notice": Omit<BxRestrictedAccessNotice, keyof BxRestrictedAccessNoticeAttributes> & { [K in keyof BxRestrictedAccessNotice & keyof BxRestrictedAccessNoticeAttributes]?: BxRestrictedAccessNotice[K] } & { [K in keyof BxRestrictedAccessNotice & keyof BxRestrictedAccessNoticeAttributes as `attr:${K}`]?: BxRestrictedAccessNoticeAttributes[K] } & { [K in keyof BxRestrictedAccessNotice & keyof BxRestrictedAccessNoticeAttributes as `prop:${K}`]?: BxRestrictedAccessNotice[K] };
@@ -32696,6 +32941,13 @@ declare module "@stencil/core" {
              * @fires bx-point-focus - When a bar becomes the active reading, by pointer or keyboard. detail: { index, label, from, to }.
              */
             "bx-range-bar-chart": LocalJSX.IntrinsicElements["bx-range-bar-chart"] & JSXBase.HTMLAttributes<HTMLBxRangeBarChartElement>;
+            /**
+             * A control that picks a lowest and a highest number on one track, such as a price range. A thumb never passes the
+             * other one. A press on the track moves the thumb that is closer. The control submits two values.
+             * @fires input - While the user moves a thumb.
+             * @fires change - When the user commits a value.
+             */
+            "bx-range-slider": LocalJSX.IntrinsicElements["bx-range-slider"] & JSXBase.HTMLAttributes<HTMLBxRangeSliderElement>;
             /**
              * A ranked bar list compares items on one measure: each item has a label, a value, and a bar as wide as its share of the
              * largest item. The list order is the rank order. The items are a property: `items` is [{ label, value, percent }]. The

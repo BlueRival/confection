@@ -1,0 +1,56 @@
+/* The track, the rail, the thumbs, and the text are those of the slider. This file lays two inputs on each other. */
+@layer bx.elements {
+  /* A sideways drag moves a thumb, and an up or down drag still scrolls the page. */
+  .bx-range-slider__track {
+    touch-action: pan-y;
+    cursor: pointer;
+  }
+
+  .bx-range-slider__rail::before {
+    content: none;
+  }
+
+  /* As long as the center of a thumb can travel: half a thumb shorter than the track at each end. */
+  .bx-range-slider__way {
+    position: absolute;
+    inset-inline: calc(var(--_slider-thumb) / 2);
+    block-size: var(--_slider-track);
+    pointer-events: none;
+  }
+
+  /* The fill runs from the center of the first thumb to the center of the second one. */
+  .bx-range-slider__fill {
+    position: absolute;
+    block-size: 100%;
+    background: var(--bx-color-control-selected);
+  }
+
+  .bx-range-slider__fill--disabled {
+    background: var(--bx-color-control-border-disabled);
+  }
+
+  /* Both inputs fill the track. Only their thumbs take the pointer, so neither one covers the other. */
+  .bx-range-slider__input {
+    grid-area: 1 / 1;
+    pointer-events: none;
+  }
+
+  .bx-range-slider__input--front,
+  .bx-range-slider__input:focus-visible {
+    z-index: 1;
+  }
+
+  .bx-range-slider__input::-webkit-slider-thumb {
+    pointer-events: auto;
+  }
+
+  .bx-range-slider__input::-moz-range-thumb {
+    pointer-events: auto;
+  }
+
+  @media (forced-colors: active) {
+    .bx-range-slider__fill {
+      background: Highlight;
+    }
+  }
+}

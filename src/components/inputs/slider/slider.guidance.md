@@ -6,6 +6,7 @@
 
 ## When not to use
 
+- The answer is a lowest and a highest number, such as a price range: use `range-slider`.
 - The user must enter an exact value, such as a dollar amount or a count. Prefer `number-input`. Typing an exact number is faster, easier to do with a keyboard or a screen reader, and easier to do with a tremor than placing a thumb on a track.
 - The range is unbounded or has very many steps.
 - The choice is between a few named options: use `radio-group` or `segmented-control`.
@@ -32,6 +33,7 @@
 
 ## Related items
 
+- `range-slider`: two thumbs on one track, for a lowest and a highest number.
 - `number-input`: the item to prefer for an exact value, and the field beside the track.
 - `form-field`: the label, hint, and error structure.
 - `radio-group`, `segmented-control`: choices between a few named options.
