@@ -9341,10 +9341,12 @@ export namespace Components {
      * A set of mutually exclusive options shown as joined segments, for switching a view or a mode, such as List, Board, and
      * Calendar. Put one `bx-segmented-control-option` inside it for each option, or set `options`. Follows the Radio Group
      * pattern of the WAI-ARIA Authoring Practices: the arrow keys move focus and choose the option.
+     * With `multiple` the user chooses any number of options, such as Bold and Italic. Each segment is then a button that is on or
+     * off, and the choice is in `values` in place of `value`.
      * Each entry of `options` is `{ value, label, icon, disabled }`. `value` defaults to `label`.
-     * @fires change - When the user chooses an option. `detail.value` is the value of the new option. The `value` property
-     * already holds it.
-     * @fires input - When the user chooses an option, before `change`. `detail.value` is the new value.
+     * @fires change - When the user chooses an option. `detail.value` is the value of the new option, and with `multiple`
+     * `detail.values` holds all chosen values. The `value` or `values` property already holds them.
+     * @fires input - When the user chooses an option, before `change`. `detail` is the same.
      */
     interface BxSegmentedControl {
         /**
@@ -9362,6 +9364,11 @@ export namespace Components {
           * @default ''
          */
         "label": string;
+        /**
+          * Lets the user choose any number of options. The choice is in `values`.
+          * @default false
+         */
+        "multiple": boolean;
         /**
           * The name the value is sent under with a form.
          */
@@ -9381,6 +9388,11 @@ export namespace Components {
           * @default ''
          */
         "value": string;
+        /**
+          * The values of the chosen options, when `multiple` is on.
+          * @default []
+         */
+        "values": string[];
     }
     /**
      * One option of a `bx-segmented-control`. The text inside it is the label. It draws nothing itself: the segmented
@@ -15882,10 +15894,12 @@ declare global {
      * A set of mutually exclusive options shown as joined segments, for switching a view or a mode, such as List, Board, and
      * Calendar. Put one `bx-segmented-control-option` inside it for each option, or set `options`. Follows the Radio Group
      * pattern of the WAI-ARIA Authoring Practices: the arrow keys move focus and choose the option.
+     * With `multiple` the user chooses any number of options, such as Bold and Italic. Each segment is then a button that is on or
+     * off, and the choice is in `values` in place of `value`.
      * Each entry of `options` is `{ value, label, icon, disabled }`. `value` defaults to `label`.
-     * @fires change - When the user chooses an option. `detail.value` is the value of the new option. The `value` property
-     * already holds it.
-     * @fires input - When the user chooses an option, before `change`. `detail.value` is the new value.
+     * @fires change - When the user chooses an option. `detail.value` is the value of the new option, and with `multiple`
+     * `detail.values` holds all chosen values. The `value` or `values` property already holds them.
+     * @fires input - When the user chooses an option, before `change`. `detail` is the same.
      */
     interface HTMLBxSegmentedControlElement extends Components.BxSegmentedControl, HTMLStencilElement {
     }
@@ -26450,10 +26464,12 @@ declare namespace LocalJSX {
      * A set of mutually exclusive options shown as joined segments, for switching a view or a mode, such as List, Board, and
      * Calendar. Put one `bx-segmented-control-option` inside it for each option, or set `options`. Follows the Radio Group
      * pattern of the WAI-ARIA Authoring Practices: the arrow keys move focus and choose the option.
+     * With `multiple` the user chooses any number of options, such as Bold and Italic. Each segment is then a button that is on or
+     * off, and the choice is in `values` in place of `value`.
      * Each entry of `options` is `{ value, label, icon, disabled }`. `value` defaults to `label`.
-     * @fires change - When the user chooses an option. `detail.value` is the value of the new option. The `value` property
-     * already holds it.
-     * @fires input - When the user chooses an option, before `change`. `detail.value` is the new value.
+     * @fires change - When the user chooses an option. `detail.value` is the value of the new option, and with `multiple`
+     * `detail.values` holds all chosen values. The `value` or `values` property already holds them.
+     * @fires input - When the user chooses an option, before `change`. `detail` is the same.
      */
     interface BxSegmentedControl {
         /**
@@ -26476,6 +26492,11 @@ declare namespace LocalJSX {
          */
         "label"?: string;
         /**
+          * Lets the user choose any number of options. The choice is in `values`.
+          * @default false
+         */
+        "multiple"?: boolean;
+        /**
           * The name the value is sent under with a form.
          */
         "name"?: string;
@@ -26494,6 +26515,11 @@ declare namespace LocalJSX {
           * @default ''
          */
         "value"?: string;
+        /**
+          * The values of the chosen options, when `multiple` is on.
+          * @default []
+         */
+        "values"?: string[];
     }
     /**
      * One option of a `bx-segmented-control`. The text inside it is the label. It draws nothing itself: the segmented
@@ -31033,6 +31059,7 @@ declare namespace LocalJSX {
     }
     interface BxSegmentedControlAttributes {
         "value": string;
+        "multiple": boolean;
         "label": string;
         "name": string;
         "size": Size;
@@ -33223,10 +33250,12 @@ declare module "@stencil/core" {
              * A set of mutually exclusive options shown as joined segments, for switching a view or a mode, such as List, Board, and
              * Calendar. Put one `bx-segmented-control-option` inside it for each option, or set `options`. Follows the Radio Group
              * pattern of the WAI-ARIA Authoring Practices: the arrow keys move focus and choose the option.
+             * With `multiple` the user chooses any number of options, such as Bold and Italic. Each segment is then a button that is on or
+             * off, and the choice is in `values` in place of `value`.
              * Each entry of `options` is `{ value, label, icon, disabled }`. `value` defaults to `label`.
-             * @fires change - When the user chooses an option. `detail.value` is the value of the new option. The `value` property
-             * already holds it.
-             * @fires input - When the user chooses an option, before `change`. `detail.value` is the new value.
+             * @fires change - When the user chooses an option. `detail.value` is the value of the new option, and with `multiple`
+             * `detail.values` holds all chosen values. The `value` or `values` property already holds them.
+             * @fires input - When the user chooses an option, before `change`. `detail` is the same.
              */
             "bx-segmented-control": LocalJSX.IntrinsicElements["bx-segmented-control"] & JSXBase.HTMLAttributes<HTMLBxSegmentedControlElement>;
             /**
