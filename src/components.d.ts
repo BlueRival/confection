@@ -75,6 +75,7 @@ import { PrimaryNavigationItem } from "./components/navigation/primary-navigatio
 import { ProcessListStep } from "./components/content/process-list/process-list.types";
 import { PyramidPointFocus } from "./components/data-visualization/pyramid-chart/pyramid-chart.types";
 import { RadarSeries } from "./components/data-visualization/radar-chart/radar-chart.types";
+import { RadialBarPointFocus } from "./components/data-visualization/radial-bar-chart/radial-bar-chart.types";
 import { RadioOption } from "./components/inputs/radio-group/radio-group";
 import { RangePointFocus } from "./components/data-visualization/range-bar-chart/range-bar-chart.types";
 import { RankedBarItem } from "./components/data-display/ranked-bar-list/ranked-bar-list.types";
@@ -166,6 +167,7 @@ export { PrimaryNavigationItem } from "./components/navigation/primary-navigatio
 export { ProcessListStep } from "./components/content/process-list/process-list.types";
 export { PyramidPointFocus } from "./components/data-visualization/pyramid-chart/pyramid-chart.types";
 export { RadarSeries } from "./components/data-visualization/radar-chart/radar-chart.types";
+export { RadialBarPointFocus } from "./components/data-visualization/radial-bar-chart/radial-bar-chart.types";
 export { RadioOption } from "./components/inputs/radio-group/radio-group";
 export { RangePointFocus } from "./components/data-visualization/range-bar-chart/range-bar-chart.types";
 export { RankedBarItem } from "./components/data-display/ranked-bar-list/ranked-bar-list.types";
@@ -8169,6 +8171,73 @@ export namespace Components {
         "unit": string;
     }
     /**
+     * A chart of one value for each part of a cycle, such as the hours of a day or the months of a year, with bars that go outward from an inner circle.
+     * The first category is at the top, and the others follow clockwise. `data` is [{ label, value }]. A category without a value has no bar and reads
+     * "No data".
+     * @fires bx-point-focus - When a category becomes the active reading, by pointer or keyboard. detail: { index, label, value }.
+     */
+    interface BxRadialBarChart {
+        /**
+          * The name of the column of categories in the table of the data.
+          * @default 'Category'
+         */
+        "categoryLabel": string;
+        /**
+          * The categorical color of the bars, from 1 to 8.
+          * @default 1
+         */
+        "color": number;
+        /**
+          * The data to draw, as a list of rows.
+          * @default []
+         */
+        "data": ChartRow[];
+        /**
+          * How a value is written: as a number, a percent, or an amount of money.
+          * @default 'number'
+         */
+        "format": NumberFormat;
+        /**
+          * Leaves out the table of the data under the chart.
+          * @default false
+         */
+        "hideTable": boolean;
+        /**
+          * The accessible name of the item, read by a screen reader.
+          * @default ''
+         */
+        "label": string;
+        /**
+          * The height of the chart: sm, md, or lg.
+          * @default 'md'
+         */
+        "size": Size;
+        /**
+          * Sets the flag of this component. `skeleton(true)` is this component alone, with the parts it draws itself. `skeleton(true, { cascade: true })` is also every component placed inside it. `skeleton(false, { cascade: true })` says this component and what is placed inside it are loaded, whatever is above. `skeleton(false)` removes the flag of this component, and it follows what is above again.
+         */
+        "skeleton": (on: boolean, options?: { cascade?: boolean; }) => Promise<void>;
+        /**
+          * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
+          * @default false
+         */
+        "skeletonActive": boolean;
+        /**
+          * One sentence that says what the content shows.
+          * @default ''
+         */
+        "summary": string;
+        /**
+          * The unit written after a value.
+          * @default ''
+         */
+        "unit": string;
+        /**
+          * The name of the column of values in the table of the data.
+          * @default 'Value'
+         */
+        "valueLabel": string;
+    }
+    /**
      * A group of options of which exactly one is chosen. The group is a fieldset with a legend, and each option is a
      * native radio button, so the arrow keys move and select as they do in any browser.
      * @fires input - Native input event, when the selected option changes.
@@ -12092,6 +12161,10 @@ export interface BxRadarChartCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLBxRadarChartElement;
 }
+export interface BxRadialBarChartCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLBxRadialBarChartElement;
+}
 export interface BxRangeBarChartCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLBxRangeBarChartElement;
@@ -15169,6 +15242,29 @@ declare global {
         prototype: HTMLBxRadarChartElement;
         new (): HTMLBxRadarChartElement;
     };
+    interface HTMLBxRadialBarChartElementEventMap {
+        "bx-point-focus": RadialBarPointFocus;
+    }
+    /**
+     * A chart of one value for each part of a cycle, such as the hours of a day or the months of a year, with bars that go outward from an inner circle.
+     * The first category is at the top, and the others follow clockwise. `data` is [{ label, value }]. A category without a value has no bar and reads
+     * "No data".
+     * @fires bx-point-focus - When a category becomes the active reading, by pointer or keyboard. detail: { index, label, value }.
+     */
+    interface HTMLBxRadialBarChartElement extends Components.BxRadialBarChart, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLBxRadialBarChartElementEventMap>(type: K, listener: (this: HTMLBxRadialBarChartElement, ev: BxRadialBarChartCustomEvent<HTMLBxRadialBarChartElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLBxRadialBarChartElementEventMap>(type: K, listener: (this: HTMLBxRadialBarChartElement, ev: BxRadialBarChartCustomEvent<HTMLBxRadialBarChartElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLBxRadialBarChartElement: {
+        prototype: HTMLBxRadialBarChartElement;
+        new (): HTMLBxRadialBarChartElement;
+    };
     /**
      * A group of options of which exactly one is chosen. The group is a fieldset with a legend, and each option is a
      * native radio button, so the arrow keys move and select as they do in any browser.
@@ -16538,6 +16634,7 @@ declare global {
         "bx-pull-quote": HTMLBxPullQuoteElement;
         "bx-pyramid-chart": HTMLBxPyramidChartElement;
         "bx-radar-chart": HTMLBxRadarChartElement;
+        "bx-radial-bar-chart": HTMLBxRadialBarChartElement;
         "bx-radio-group": HTMLBxRadioGroupElement;
         "bx-range-bar-chart": HTMLBxRangeBarChartElement;
         "bx-ranked-bar-list": HTMLBxRankedBarListElement;
@@ -24770,6 +24867,73 @@ declare namespace LocalJSX {
         "unit"?: string;
     }
     /**
+     * A chart of one value for each part of a cycle, such as the hours of a day or the months of a year, with bars that go outward from an inner circle.
+     * The first category is at the top, and the others follow clockwise. `data` is [{ label, value }]. A category without a value has no bar and reads
+     * "No data".
+     * @fires bx-point-focus - When a category becomes the active reading, by pointer or keyboard. detail: { index, label, value }.
+     */
+    interface BxRadialBarChart {
+        /**
+          * The name of the column of categories in the table of the data.
+          * @default 'Category'
+         */
+        "categoryLabel"?: string;
+        /**
+          * The categorical color of the bars, from 1 to 8.
+          * @default 1
+         */
+        "color"?: number;
+        /**
+          * The data to draw, as a list of rows.
+          * @default []
+         */
+        "data"?: ChartRow[];
+        /**
+          * How a value is written: as a number, a percent, or an amount of money.
+          * @default 'number'
+         */
+        "format"?: NumberFormat;
+        /**
+          * Leaves out the table of the data under the chart.
+          * @default false
+         */
+        "hideTable"?: boolean;
+        /**
+          * The accessible name of the item, read by a screen reader.
+          * @default ''
+         */
+        "label"?: string;
+        /**
+          * When a category becomes the active reading, by pointer or keyboard. detail: { index, label, value }.
+         */
+        "onBx-point-focus"?: (event: BxRadialBarChartCustomEvent<RadialBarPointFocus>) => void;
+        /**
+          * The height of the chart: sm, md, or lg.
+          * @default 'md'
+         */
+        "size"?: Size;
+        /**
+          * True while this component shows its skeleton, by its own flag or by one above it. The component sets it.
+          * @default false
+         */
+        "skeletonActive"?: boolean;
+        /**
+          * One sentence that says what the content shows.
+          * @default ''
+         */
+        "summary"?: string;
+        /**
+          * The unit written after a value.
+          * @default ''
+         */
+        "unit"?: string;
+        /**
+          * The name of the column of values in the table of the data.
+          * @default 'Value'
+         */
+        "valueLabel"?: string;
+    }
+    /**
      * A group of options of which exactly one is chosen. The group is a fieldset with a legend, and each option is a
      * native radio button, so the arrow keys move and select as they do in any browser.
      * @fires input - Native input event, when the selected option changes.
@@ -29964,6 +30128,18 @@ declare namespace LocalJSX {
         "max": number;
         "categoryLabel": string;
     }
+    interface BxRadialBarChartAttributes {
+        "skeletonActive": boolean;
+        "label": string;
+        "summary": string;
+        "format": NumberFormat;
+        "unit": string;
+        "size": Size;
+        "hideTable": boolean;
+        "color": number;
+        "categoryLabel": string;
+        "valueLabel": string;
+    }
     interface BxRadioGroupAttributes {
         "label": string;
         "hint": string;
@@ -30827,6 +31003,7 @@ declare namespace LocalJSX {
         "bx-pull-quote": Omit<BxPullQuote, keyof BxPullQuoteAttributes> & { [K in keyof BxPullQuote & keyof BxPullQuoteAttributes]?: BxPullQuote[K] } & { [K in keyof BxPullQuote & keyof BxPullQuoteAttributes as `attr:${K}`]?: BxPullQuoteAttributes[K] } & { [K in keyof BxPullQuote & keyof BxPullQuoteAttributes as `prop:${K}`]?: BxPullQuote[K] };
         "bx-pyramid-chart": Omit<BxPyramidChart, keyof BxPyramidChartAttributes> & { [K in keyof BxPyramidChart & keyof BxPyramidChartAttributes]?: BxPyramidChart[K] } & { [K in keyof BxPyramidChart & keyof BxPyramidChartAttributes as `attr:${K}`]?: BxPyramidChartAttributes[K] } & { [K in keyof BxPyramidChart & keyof BxPyramidChartAttributes as `prop:${K}`]?: BxPyramidChart[K] };
         "bx-radar-chart": Omit<BxRadarChart, keyof BxRadarChartAttributes> & { [K in keyof BxRadarChart & keyof BxRadarChartAttributes]?: BxRadarChart[K] } & { [K in keyof BxRadarChart & keyof BxRadarChartAttributes as `attr:${K}`]?: BxRadarChartAttributes[K] } & { [K in keyof BxRadarChart & keyof BxRadarChartAttributes as `prop:${K}`]?: BxRadarChart[K] };
+        "bx-radial-bar-chart": Omit<BxRadialBarChart, keyof BxRadialBarChartAttributes> & { [K in keyof BxRadialBarChart & keyof BxRadialBarChartAttributes]?: BxRadialBarChart[K] } & { [K in keyof BxRadialBarChart & keyof BxRadialBarChartAttributes as `attr:${K}`]?: BxRadialBarChartAttributes[K] } & { [K in keyof BxRadialBarChart & keyof BxRadialBarChartAttributes as `prop:${K}`]?: BxRadialBarChart[K] };
         "bx-radio-group": Omit<BxRadioGroup, keyof BxRadioGroupAttributes> & { [K in keyof BxRadioGroup & keyof BxRadioGroupAttributes]?: BxRadioGroup[K] } & { [K in keyof BxRadioGroup & keyof BxRadioGroupAttributes as `attr:${K}`]?: BxRadioGroupAttributes[K] } & { [K in keyof BxRadioGroup & keyof BxRadioGroupAttributes as `prop:${K}`]?: BxRadioGroup[K] };
         "bx-range-bar-chart": Omit<BxRangeBarChart, keyof BxRangeBarChartAttributes> & { [K in keyof BxRangeBarChart & keyof BxRangeBarChartAttributes]?: BxRangeBarChart[K] } & { [K in keyof BxRangeBarChart & keyof BxRangeBarChartAttributes as `attr:${K}`]?: BxRangeBarChartAttributes[K] } & { [K in keyof BxRangeBarChart & keyof BxRangeBarChartAttributes as `prop:${K}`]?: BxRangeBarChart[K] };
         "bx-ranked-bar-list": Omit<BxRankedBarList, keyof BxRankedBarListAttributes> & { [K in keyof BxRankedBarList & keyof BxRankedBarListAttributes]?: BxRankedBarList[K] } & { [K in keyof BxRankedBarList & keyof BxRankedBarListAttributes as `attr:${K}`]?: BxRankedBarListAttributes[K] } & { [K in keyof BxRankedBarList & keyof BxRankedBarListAttributes as `prop:${K}`]?: BxRankedBarList[K] };
@@ -32146,6 +32323,13 @@ declare module "@stencil/core" {
              * @fires bx-point-focus - When an axis becomes the active reading, by pointer or keyboard. detail: { index, label, values }.
              */
             "bx-radar-chart": LocalJSX.IntrinsicElements["bx-radar-chart"] & JSXBase.HTMLAttributes<HTMLBxRadarChartElement>;
+            /**
+             * A chart of one value for each part of a cycle, such as the hours of a day or the months of a year, with bars that go outward from an inner circle.
+             * The first category is at the top, and the others follow clockwise. `data` is [{ label, value }]. A category without a value has no bar and reads
+             * "No data".
+             * @fires bx-point-focus - When a category becomes the active reading, by pointer or keyboard. detail: { index, label, value }.
+             */
+            "bx-radial-bar-chart": LocalJSX.IntrinsicElements["bx-radial-bar-chart"] & JSXBase.HTMLAttributes<HTMLBxRadialBarChartElement>;
             /**
              * A group of options of which exactly one is chosen. The group is a fieldset with a legend, and each option is a
              * native radio button, so the arrow keys move and select as they do in any browser.

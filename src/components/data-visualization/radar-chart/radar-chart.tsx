@@ -7,10 +7,10 @@ import { BxChart } from '../../../shared/chart';
 import { niceTicks, formatValue, tickFormat } from '../../../shared/chart.helpers';
 import type { ChartPoint, ChartReading, ChartRow } from '../../../shared/chart.helpers';
 import { applyDefaults } from '../../../shared/defaults';
-import { wrapOrCut, labelBox, keepClear, AXIS_GLYPH } from '../../../shared/chart-parts/chart-parts';
+import { AXIS_GLYPH, CIRCLE_HEIGHTS, keepClear, labelBox, nearestSpoke, wrapOrCut } from '../../../shared/chart-parts/chart-parts';
 import { nth } from '../../../shared/chart-parts/chart-parts.labels';
 import type { Box } from '../../../shared/chart-parts/chart-parts.labels';
-import { HEIGHTS, MAX_AXES, MAX_SERIES, MIN_RADIUS, FONT, LINE } from './radar-chart.helpers';
+import { MAX_AXES, MAX_SERIES, MIN_RADIUS, FONT, LINE } from './radar-chart.helpers';
 import type { RadarLabelPlace, RadarPlot, RadarSeries } from './radar-chart.types';
 
 // The defaults of the settings that hold a list: a setting that is not given takes its default (shared/defaults.ts).
@@ -62,7 +62,7 @@ export class BxRadarChart extends BxChart {
     super.componentWillRender();
   }
 
-  override get height(): number { return HEIGHTS[this.size] ?? HEIGHTS.md; }
+  override get height(): number { return CIRCLE_HEIGHTS[this.size] ?? CIRCLE_HEIGHTS.md; }
   private get axes(): ChartRow[] { return this.data ?? []; }
   private slotOf(s: RadarSeries, i: number): number { return Math.min(2, Math.max(1, s.slot ?? i + 1)); }
   private get valid(): boolean { return this.axes.length >= 3 && this.axes.length <= MAX_AXES && this.series.length >= 1 && this.series.length <= MAX_SERIES; }
@@ -120,10 +120,7 @@ export class BxRadarChart extends BxChart {
     const svgEl = this.host.shadowRoot?.querySelector('.bx-chart-axis__svg');
     if (!svgEl) return;
     const box = svgEl.getBoundingClientRect();
-    const a = Math.atan2(event.clientY - box.top - cy, event.clientX - box.left - cx) + Math.PI / 2;
-    const turn = ((a % (2 * Math.PI)) + 2 * Math.PI) % (2 * Math.PI);
-    const i = Math.round(turn / ((2 * Math.PI) / n)) % n;
-    if (i !== this.active) this.active = i;
+    this.active = nearestSpoke(event.clientX - box.left - cx, event.clientY - box.top - cy, n);
   }
 
   // The chart takes the room of the card: the labels wrap to the width that lets the outer ring be the largest at which every label is inside the drawing.
