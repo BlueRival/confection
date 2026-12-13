@@ -11,6 +11,8 @@ The library achieves compatibility with as many valid, polished corporate brands
 
 - No company styles a component to make it fit its brand. A component that fits a brand only after its own styling is a defect of the component.
 - A component takes its font, colors, corners and lines from tokens. It never holds such a value itself.
+- A brand whose own font is not in the stock (`builder/stock/fonts`) uses the closest one that is. `npm run -s match:font -- <font file>` finds it and
+  prints the setting for the config. Every font file of the stock has been checked in all components; a font from outside has not.
 - Ease of use wins over a striking look every time, on every component and layout, marketing pages and slides included. A striking look of our own
   would keep the library from matching the brands it is for.
 - Two brands may differ as much as any two legitimate companies.

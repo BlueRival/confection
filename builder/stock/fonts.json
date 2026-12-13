@@ -151,7 +151,7 @@
         "system-ui",
         "sans-serif"
       ],
-      "tested": false
+      "tested": true
     },
     "Work Sans": {
       "category": "sans-grotesque",
@@ -172,7 +172,7 @@
         "system-ui",
         "sans-serif"
       ],
-      "tested": false
+      "tested": true
     },
     "Source Serif 4": {
       "category": "serif-transitional",
@@ -192,7 +192,7 @@
         "Georgia",
         "serif"
       ],
-      "tested": false
+      "tested": true
     },
     "JetBrains Mono": {
       "category": "mono",
@@ -211,7 +211,7 @@
         "Consolas",
         "monospace"
       ],
-      "tested": false
+      "tested": true
     },
     "Montserrat": {
       "category": "sans-geometric",
@@ -232,7 +232,7 @@
         "system-ui",
         "sans-serif"
       ],
-      "tested": false
+      "tested": true
     },
     "Poppins": {
       "category": "sans-geometric",
@@ -253,7 +253,7 @@
         "system-ui",
         "sans-serif"
       ],
-      "tested": false
+      "tested": true
     },
     "DM Sans": {
       "category": "sans-geometric",
@@ -274,7 +274,7 @@
         "system-ui",
         "sans-serif"
       ],
-      "tested": false
+      "tested": true
     },
     "System UI": {
       "category": "sans-grotesque",

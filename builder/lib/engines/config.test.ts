@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { CATEGORIES } from '../../config/categories.ts';
 import { parseConfig } from '../../config/parse-config.ts';
 import type { Config } from '../../config/schema.ts';
 import { RESERVED_TOKEN_NAMES } from '../../config/names.ts';
@@ -45,7 +46,7 @@ const failure = (config: Config): string => {
   }
   return 'no error';
 };
-const sansRole = (category: Role['category']): Role => ({ category });
+const roleOf = (category: Role['category']): Role => ({ category });
 
 describe('normalizeConfig of a full explicit config', () => {
   it('normalizes every section, upper cases hex colors, and keeps the words the config gives', () => {
@@ -253,12 +254,23 @@ describe('normalizeConfig type', () => {
     expect(run(withType({ iconStyle: named })).type.iconStyle).toBe(named);
   });
 
+  it.each(CATEGORIES)('finds a tested family for headings in the category %s', (category) => {
+    const { display } = run(withType({ display: roleOf(category) })).type;
+    expect([display.category, display.tested]).toEqual([category, true]);
+  });
+
+  it('stops on a category that has no tested family in the stock', () => {
+    const untested = { ...registry, json: (file: string) => JSON.parse(JSON.stringify(registry.json(file)).replaceAll('"tested":true', '"tested":false')) };
+    expect(() => normalizeConfig(withType({ display: roleOf('serif-slab'), text: { family: 'Inter' }, mono: { family: 'Fira Code' } }), context, untested)).toThrow(
+      'config.type.display: no tested family has the category "serif-slab"',
+    );
+  });
+
   it('lets a mono family set the headings', () => {
     expect(run(withType({ display: { family: 'Fira Code' } })).type.display.category).toBe('mono');
   });
 
   it.each([
-    ['a role with a category that has no tested family', withType({ display: sansRole('sans-geometric') }), 'config.type.display: no tested family has the category "sans-geometric"'],
     ['a family that is not in the registry', withType({ text: { family: 'Nowhere' } }), 'config.type.text.family: "Nowhere" is not in the font registry. Families: Cardo, Inter, Fira Code, Aleo, Atkinson Hyperlegible Next, Atkinson Hyperlegible Mono, Manrope, Work Sans, Source Serif 4, JetBrains Mono, Montserrat, Poppins, DM Sans, System UI, System Mono'],
     ['a category that is not the one of the family', withType({ display: { family: 'Inter', category: 'mono' } }), 'config.type.display.category: Inter is sans-grotesque, not mono'],
     ['a mono role with a family that is not mono', withType({ mono: { family: 'Inter' } }), 'config.type.mono: the mono role needs a mono family. Inter is sans-grotesque'],
