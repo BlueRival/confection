@@ -5469,10 +5469,23 @@ export namespace Components {
      */
     interface BxIconButton {
         /**
+          * A count on the corner of the button, such as 3 or 99+.
+         */
+        "badge"?: string;
+        /**
+          * What the count or the dot means, such as "3 unread". It follows the label in the accessible name and the tooltip.
+         */
+        "badgeLabel"?: string;
+        /**
           * Blocks the button. It stays focusable, so a keyboard user can still read its label.
           * @default false
          */
         "disabled": boolean;
+        /**
+          * Shows a dot on the corner of the button: there is something new. A `badge` takes its place.
+          * @default false
+         */
+        "dot": boolean;
         /**
           * Makes the button a link to this address.
          */
@@ -22469,10 +22482,23 @@ declare namespace LocalJSX {
      */
     interface BxIconButton {
         /**
+          * A count on the corner of the button, such as 3 or 99+.
+         */
+        "badge"?: string;
+        /**
+          * What the count or the dot means, such as "3 unread". It follows the label in the accessible name and the tooltip.
+         */
+        "badgeLabel"?: string;
+        /**
           * Blocks the button. It stays focusable, so a keyboard user can still read its label.
           * @default false
          */
         "disabled"?: boolean;
+        /**
+          * Shows a dot on the corner of the button: there is something new. A `badge` takes its place.
+          * @default false
+         */
+        "dot"?: boolean;
         /**
           * Makes the button a link to this address.
          */
@@ -30289,6 +30315,9 @@ declare namespace LocalJSX {
         "label": string;
         "variant": ButtonVariant;
         "size": Size;
+        "badge": string;
+        "dot": boolean;
+        "badgeLabel": string;
         "toggle": boolean;
         "pressed": boolean;
         "href": string;

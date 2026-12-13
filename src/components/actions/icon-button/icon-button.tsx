@@ -14,6 +14,7 @@ import type { ButtonVariant, Size } from '../../../shared/setting-types';
  * @fires bx-toggle - When the user changes a toggle button. `detail.pressed` is the new state.
  * @part button - The native button or link.
  * @part icon - The icon.
+ * @part badge - The count or the dot on the corner of the button.
  */
 @Component({
   tag: 'bx-icon-button',
@@ -34,6 +35,12 @@ export class BxIconButton {
   @Prop({ reflect: true }) variant: ButtonVariant = 'secondary';
   /** The size of the button. */
   @Prop({ reflect: true }) size: Size = 'md';
+  /** A count on the corner of the button, such as 3 or 99+. */
+  @Prop() badge?: string;
+  /** Shows a dot on the corner of the button: there is something new. A `badge` takes its place. */
+  @Prop() dot = false;
+  /** What the count or the dot means, such as "3 unread". It follows the label in the accessible name and the tooltip. */
+  @Prop() badgeLabel?: string;
   /** Makes the button keep an on and off state in `pressed`. */
   @Prop({ reflect: true }) toggle = false;
   /** Whether a toggle button is on. */
@@ -55,10 +62,29 @@ export class BxIconButton {
   private warned = false;
 
   componentWillRender(): void {
-    if (!this.label && !this.warned) {
-      this.warned = true;
-      console.warn('bx-icon-button needs a label: it is the accessible name of the button.', this.host);
-    }
+    if (this.warned) return;
+    const missing = this.missing();
+    if (!missing) return;
+    this.warned = true;
+    console.warn(`bx-icon-button needs a ${missing}`, this.host);
+  }
+
+  // What a screen reader user would not be told.
+  private missing(): string | null {
+    if (!this.label) return 'label: it is the accessible name of the button.';
+    if (this.dot && !this.badge && !this.badgeLabel) return 'badge-label: it says what the dot means.';
+    return null;
+  }
+
+  // The label, then the meaning of the count or the dot.
+  private name(): string {
+    const note = this.badge || this.dot ? this.badgeLabel || this.badge : '';
+    return [this.label, note].filter(Boolean).join(', ');
+  }
+
+  private mark() {
+    if (this.badge) return <span part="badge" class="bx-icon-button__badge" aria-hidden="true">{this.badge}</span>;
+    return this.dot ? <span part="badge" class="bx-icon-button__badge bx-icon-button__badge--dot" aria-hidden="true"></span> : null;
   }
 
   // A disabled button stays focusable, so a keyboard user can still read its label. aria-disabled blocks activation.
@@ -84,25 +110,33 @@ export class BxIconButton {
     };
   }
 
+  private glyph() {
+    return [
+      <Icon name={this.icon} class={this.size === 'lg' ? 'bx-button__icon bx-icon-button__icon--lg' : 'bx-button__icon'} />,
+      this.mark(),
+    ];
+  }
+
   private control() {
-    const glyph = <Icon name={this.icon} class={this.size === 'lg' ? 'bx-button__icon bx-icon-button__icon--lg' : 'bx-button__icon'} />;
+    const glyph = this.glyph();
+    const name = this.name() || undefined;
     if (this.href) {
       return (
         <a part="button" class={this.classes()} href={this.disabled ? undefined : this.href} target={this.target}
           role={this.disabled ? 'link' : undefined} aria-disabled={this.disabled ? 'true' : undefined}
-          aria-label={this.label || undefined} onClick={this.handleClick}>{glyph}</a>
+          aria-label={name} onClick={this.handleClick}>{glyph}</a>
       );
     }
     return (
       <button part="button" class={this.classes()} type="button" aria-disabled={this.disabled ? 'true' : undefined}
         aria-pressed={this.toggle ? (this.pressed ? 'true' : 'false') : undefined}
-        aria-label={this.label || undefined} onClick={this.handleClick}>{glyph}</button>
+        aria-label={name} onClick={this.handleClick}>{glyph}</button>
     );
   }
 
   render() {
     const control = this.control();
     if (this.noTooltip) return control;
-    return <bx-tooltip text={this.label} placement={this.tooltipPlacement} decorative>{control}</bx-tooltip>;
+    return <bx-tooltip text={this.name()} placement={this.tooltipPlacement} decorative>{control}</bx-tooltip>;
   }
 }

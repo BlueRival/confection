@@ -67,6 +67,6 @@ Total estimate: 319 minutes.
 | Feature | P7 | combobox: clear button and own values | 9 | 2026-12-13 07:51 | 2026-12-13 07:57 | 5.7 | -37% | The element was an empty class on a shared base, so both settings fit in one small file. The clock also includes a context reset and a picture blocked by an overlapping sample. |
 | Feature | P8 | text input: icon and clear button | 6 | 2026-12-13 07:57 | 2026-12-13 07:59 | 2.2 | -64% | The search input already had the same button and icon, so the pattern was known; only the fixed widths and the floating label needed new room. |
 | Feature | P9 | tabs: icons and vertical | 8 | 2026-12-13 07:59 | 2026-12-13 08:02 | 3.1 | -62% | Vertical needed no new logic except the two arrow keys; the rest was style rules. One picture round moved the marker in narrow spaces. |
-| Feature | P10 | count or dot on an icon button | 5 | | | | | |
+| Feature | P10 | count or dot on an icon button | 5 | 2026-12-13 08:02 | 2026-12-13 08:04 | 1.9 | -63% | Close to a plain style task; the first picture showed the count covering small icons, which took a second round. |
 | Feature | P11 | segmented control: more than one choice | 7 | | | | | |
 | Feature | P | full check of all of them | 8 | | | | | |

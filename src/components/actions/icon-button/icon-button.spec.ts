@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { mount } from '../../../../spec-support/mount.ts';
 import './icon-button.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
@@ -41,8 +41,27 @@ describe('icon-button', () => {
     expect([link.hasAttribute('href'), link.getAttribute('aria-disabled')]).toEqual([false, 'true']);
   });
 
+  it.each([
+    [{ badge: '3', badgeLabel: '3 unread' }, 'Inbox, 3 unread', '3'],
+    [{ badge: '3' }, 'Inbox, 3', '3'],
+    [{ dot: true, badgeLabel: 'new mail' }, 'Inbox, new mail', ''],
+    [{ dot: true, badge: '3' }, 'Inbox, 3', '3'],
+    [{ badgeLabel: 'new mail' }, 'Inbox', undefined],
+  ])('says what its count or dot means in its name and its tooltip: %o', async (settings, name, shown) => {
+    const host = await mountElement('bx-icon-button', { label: 'Inbox', ...settings });
+    const mark = host.shadowRoot?.querySelector('[part="badge"]');
+    expect([inside(host, 'button').getAttribute('aria-label'), Reflect.get(inside(host, 'bx-tooltip'), 'text'), mark?.textContent]).toEqual([name, name, shown]);
+  });
+
+  it('warns the developer once about a dot that says nothing to a screen reader', async () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+    await mountElement('bx-icon-button', { label: 'Inbox', dot: true });
+    const calls = warn.mock.calls.map(([text]) => text);
+    warn.mockRestore();
+    expect(calls).toEqual(['bx-icon-button needs a badge-label: it says what the dot means.']);
+  });
 });
 
 checkContract(import.meta.dirname, samples, {
-  settings: ['pressed', 'target'],
+  settings: ['badgeLabel', 'pressed', 'target'],
 });
