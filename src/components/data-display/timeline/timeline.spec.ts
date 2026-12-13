@@ -35,6 +35,11 @@ describe('timeline', () => {
     expect(allInside(host, '[part=detail]')).toHaveLength(1);
   });
 
+  it('draws a detail that is only a picture', async () => {
+    const pictured = await mountElement('bx-timeline', {}, '<bx-timeline-event heading="Opened"><img src="/a.jpg" alt="The new office"></bx-timeline-event>');
+    expect(allInside(pictured, '[part=detail]')).toHaveLength(1);
+  });
+
   it('hides the marks from screen readers', () => {
     expect(allInside(host, '[aria-hidden=true] > [part=marker]')).toHaveLength(2);
   });

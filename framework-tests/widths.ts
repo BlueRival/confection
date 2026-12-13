@@ -21,6 +21,7 @@ const HAD_A_FAULT: Readonly<Record<string, string>> = {
   'date-range-picker': 'the open calendar ran off the window at 320',
   'detail-page': 'the cards of the sections touched at every width',
   'echart': 'the chart kept its old width when the window became narrower',
+  'hover-card': 'a card with a stack in it was a few pixels wide and its text ran off it at every width',
   'policy-document': 'a long word of a heading ran off the sheet at 320',
   'user-menu': 'a menu open at load ran off the start side of the window at every width',
 };
@@ -46,7 +47,7 @@ type Edges = Pick<DOMRect, 'left' | 'right' | 'top' | 'bottom'>;
 function readFaults(): string[] {
   interface Step {
     readonly part: Element;
-    /** Where the part has to stay: its sample, or the window for what is placed outside the flow. Null inside a part that scrolls. */
+    /** Where the part has to stay: its sample, the window for what is placed outside the flow, or the placed part it is in. Null inside a part that scrolls. */
     readonly limit: Pick<Edges, 'left' | 'right'> | null;
   }
   const ROUNDING = 1;
@@ -86,11 +87,12 @@ function readFaults(): string[] {
       const { part } = at;
       const style = getComputedStyle(part);
       if (style.display === 'none' || style.visibility === 'hidden') continue;
-      const limit = isPlaced(part, style) && (at.limit !== null || part.matches(':popover-open')) ? { left: 0, right: innerWidth } : at.limit;
+      const placed = isPlaced(part, style) && (at.limit !== null || part.matches(':popover-open'));
+      const limit = placed ? { left: 0, right: innerWidth } : at.limit;
       if (runsOff(part, style, limit)) faults.push(`${section.title}: ${nameOf(part)} runs off`);
       const edges = part.getBoundingClientRect();
       if (edges.width > 40 && edges.height > 24 && hasBorder(style)) boxes.push({ name: nameOf(part), edges });
-      const inside = ['auto', 'scroll'].includes(style.overflowX) ? null : limit;
+      const inside = ['auto', 'scroll'].includes(style.overflowX) ? null : placed ? edges : limit;
       if (!(part instanceof SVGElement)) left.push(...below(part).map((one) => ({ part: one, limit: inside })));
     }
     const pairs = boxes.flatMap((one, index) => boxes.slice(index + 1).filter((other) => touch(one.edges, other.edges)).map((other) => `${section.title}: ${one.name} touches ${other.name}`));

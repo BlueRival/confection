@@ -31,7 +31,7 @@ than 5 percent, in either direction, has a theory of its cause. A theory is an i
 | Batch D | 17 | masonry | 11 | 2026-12-12 22:16 | 2026-12-12 22:23 | 7.1 | -35% | Four faults found by the looks and the tests (a field name that hid the children of the element, columns that never dropped, sample cards without padding, drawing on a server), each fixed in one round. |
 | Batch D | 16 | image-gallery | 6 | 2026-12-12 22:23 | 2026-12-12 22:30 | 6.6 | +10% | The dialog, its focus and its closing came from modal-dialog, so only the list and the moves were new; the rest is the looks, which found one fault (a small scroll in a low window). |
 | Batch D | 15 | carousel | 13 | 2026-12-12 22:30 | 2026-12-12 22:36 | 6.5 | -50% | The browser does the swiping and the stopping at an item, so only the buttons and the count were built. Some time went to a fault in the check: the full-page picture tool moved the row. |
-| Batch D | D | batch check | 8 | | | | | |
+| Batch D | D | batch check | 8 | 2026-12-12 22:36 | 2026-12-12 22:44 | 8.0 | +0% | The sheet showed the hover card a few pixels wide, a fault the checks had missed. The fix, a stricter width check and six tests for coverage took the time. |
 | Batch E | 26 | range-bar-chart | 9 | | | | | |
 | Batch E | 23 | candlestick-chart | 9 | | | | | |
 | Batch E | 24a | funnel-chart | 8 | | | | | |
