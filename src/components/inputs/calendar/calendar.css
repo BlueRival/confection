@@ -24,11 +24,14 @@
     gap: var(--cf-space-300) var(--cf-space-500);
   }
 
+  /* The month holds the width, because WebKit does not hold a table to a largest width. */
   .cf-calendar__month {
     display: flex;
     flex-direction: column;
     gap: var(--cf-space-150);
+    inline-size: calc(var(--cf-size-control-md) * 7);
     min-inline-size: 0;
+    max-inline-size: 100%;
   }
 
   .cf-calendar__header {
@@ -84,8 +87,7 @@
   .cf-calendar__grid {
     border-collapse: collapse;
     table-layout: fixed;
-    inline-size: calc(var(--cf-size-control-md) * 7);
-    max-inline-size: 100%;
+    inline-size: 100%;
   }
 
   .cf-calendar__weekday {
