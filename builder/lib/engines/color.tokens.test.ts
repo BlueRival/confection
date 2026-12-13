@@ -69,6 +69,7 @@ describe('the brand text and the brand fill of the primary family', () => {
       'color.brand.blue has 3.81:1 against the light surfaces, below 4.5:1. color.text.brand and color.border.brand use {color.blue.60} instead.',
       'Neither white nor the dark neutral reaches 4.5:1 on color.brand.blue (best 4.29:1). color.background.brand uses {color.blue.70} instead.',
       'The brand has no color named yellow, so warning fills use {color.yellow.20}.',
+      'color.brand.blue cannot fill a solid primary action: its text is not readable in every state, or the action does not show on the page. {color.blue.60} fills it instead.',
     ]);
   });
 
@@ -161,8 +162,36 @@ describe('the primary action', () => {
   const primary = (brand: readonly { name: string; hex: string }[], action: 'solid' | 'gradient' | 'bright') =>
     build(make(brand, { roles: { primaryAction: action } }));
 
-  it('is ramp grade 60 for a solid action', () => {
-    expect(valuesOf(primary([NAVY], 'solid'), 'light', ['color.action.primary.background', 'color.action.primary.background-end'])).toEqual({ 'color.action.primary.background': '{color.blue.60}', 'color.action.primary.background-end': undefined });
+  const FILL = ['color.action.primary.background', 'color.action.primary.background-hover', 'color.action.primary.background-pressed'];
+  const fillOf = (hex: string, mode: 'light' | 'dark') => Object.values(valuesOf(primary([{ name: 'blue', hex }], 'solid'), mode, FILL));
+
+  it('is the brand color itself for a solid action, with no end color', () => {
+    expect(valuesOf(primary([NAVY], 'solid'), 'light', ['color.action.primary.background', 'color.action.primary.background-end'])).toEqual({ 'color.action.primary.background': '{color.brand.blue}', 'color.action.primary.background-end': undefined });
+  });
+
+  it.each([
+    { name: 'is the brand color with two lighter states when the brand is nearly black', hex: '#0A0A0A', mode: 'light', fill: ['{color.brand.blue}', '{color.blue.80}', '{color.blue.70}'] },
+    { name: 'is the brand color with dark text when the brand is yellow', hex: '#FFE600', mode: 'light', fill: ['{color.brand.blue}', '{color.blue.20}', '{color.blue.30}'] },
+    { name: 'is ramp grade 60 when no text can be read on the brand color', hex: '#7A7A7A', mode: 'light', fill: ['{color.blue.60}', '{color.blue.70}', '{color.blue.80}'] },
+    { name: 'is ramp grade 60 when the brand color does not show on the white page', hex: '#FAFAFA', mode: 'light', fill: ['{color.blue.60}', '{color.blue.70}', '{color.blue.80}'] },
+    { name: 'is the brand color in the dark theme too when it shows there', hex: '#FFE600', mode: 'dark', fill: ['{color.brand.blue}', '{color.blue.20}', '{color.blue.30}'] },
+    { name: 'is ramp grade 30 in the dark theme when the brand color is too dark for it', hex: '#0A2A66', mode: 'dark', fill: ['{color.blue.30}', '{color.blue.20}', '{color.blue.40}'] },
+  ] as const)('$name', ({ hex, mode, fill }) => {
+    expect(fillOf(hex, mode)).toEqual(fill);
+  });
+
+  it('gives links, secondary actions, focus and checked controls the brand color where it can be read, and grade 60 where not', () => {
+    const paths = ['color.text.link', 'color.action.secondary.text', 'color.border.focus', 'color.control.selected', 'color.state.selected-border'];
+    const valueFor = (hex: string) => new Set(Object.values(valuesOf(primary([{ name: 'blue', hex }], 'solid'), 'light', paths)));
+    expect(valueFor('#0A2A66')).toEqual(new Set(['{color.brand.blue}']));
+    expect(valueFor('#FFE600')).toEqual(new Set(['{color.blue.60}']));
+  });
+
+  it('keeps the brand color on a checked control where it is strong enough for a shape and too weak for a link', () => {
+    const paths = ['color.text.link', 'color.border.focus', 'color.control.selected', 'color.control.selected-hover'];
+    expect(valuesOf(primary([{ name: 'blue', hex: '#D7263D' }], 'solid'), 'light', paths)).toEqual({
+      'color.text.link': '{color.blue.60}', 'color.border.focus': '{color.brand.blue}', 'color.control.selected': '{color.brand.blue}', 'color.control.selected-hover': '{color.blue.60}',
+    });
   });
 
   it('has an end color too for a gradient action', () => {

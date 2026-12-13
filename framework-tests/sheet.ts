@@ -8,9 +8,9 @@ import { sheetSamplesSchema } from './samples.ts';
 import type { SheetSample } from './samples.ts';
 
 /** The list of components that the build writes, as far as the sheet reads it. */
-const docsSchema = z.object({ components: z.array(z.object({ tag: z.string(), slots: z.array(z.object({ name: z.string() })), props: z.array(z.object({ name: z.string() })) })).min(1) });
+const docsSchema = z.object({ components: z.array(z.object({ tag: z.string(), slots: z.array(z.object({ name: z.string() })), props: z.array(z.object({ name: z.string(), type: z.string() })) })).min(1) });
 
-const componentSchema = z.object({ tag: z.string(), slots: z.array(z.string()).readonly(), labelled: z.boolean() }).readonly();
+const componentSchema = z.object({ tag: z.string(), slots: z.array(z.string()).readonly(), labelled: z.boolean(), timed: z.boolean() }).readonly();
 /** What the sheet shows: the custom properties of the tokens, the components with the names of their slots, and the classes of the stylesheet. */
 export const sheetSchema = z.object({ prefix: z.string().min(1), tokens: z.array(z.string()).min(1).readonly(), components: z.array(componentSchema).min(1).readonly(), classes: z.array(z.string()).readonly(), samples: sheetSamplesSchema }).readonly();
 export type Sheet = z.infer<typeof sheetSchema>;
@@ -18,6 +18,11 @@ export type SheetComponent = z.infer<typeof componentSchema>;
 
 /** The setting that names a component to assistive technology. A component that has it gets a word for it on the sheet, as a page would give it. */
 export const LABEL = 'label';
+/**
+ * The setting for how long a component stays. One that has it gets zero, which is no limit: a toast takes itself off the page after its time, and
+ * would be missing from a sheet that a busy machine reads later than that.
+ */
+export const DURATION = 'duration';
 /** The slot of a component that has no name. */
 export const DEFAULT_SLOT = '';
 
@@ -45,7 +50,7 @@ export function readSheet(dist: string, samples: readonly SheetSample[]): Sheet 
   return sheetSchema.parse({
     prefix,
     tokens,
-    components: docs.components.map((component) => ({ tag: component.tag, slots: component.slots.map((slot) => slot.name), labelled: component.props.some((prop) => prop.name === LABEL) })),
+    components: docs.components.map((component) => ({ tag: component.tag, slots: component.slots.map((slot) => slot.name), labelled: component.props.some((prop) => prop.name === LABEL), timed: component.props.some((prop) => prop.name === DURATION && prop.type === 'number') })),
     classes: unique(blocks).filter((name) => !tags.has(name)),
     samples,
   });
