@@ -1,10 +1,11 @@
 // The tests of the built library in a browser: the contact sheet loaded once for each way an application loads the library. Each page loads in a tab
 // of its own, all at once in one browser, and has no error of any kind. They need a whole build (npm run build:all). Which pages fail says where to
 // look: all four is the library itself, the plain page alone is how the page loads it, one framework alone is the wrappers of that framework.
+// All of it runs once in each engine, and the pages of one engine are compared with each other, never with those of another.
 import path from 'node:path';
-import { chromium } from 'playwright';
-import { beforeAll, describe, expect, it } from 'vitest';
+import { beforeAll, describe, expect, inject, it } from 'vitest';
 import { removeInside } from '../builder/pipeline/remove-tree.ts';
+import { launch } from '../library-tests/engines.ts';
 import { loadPage } from './load-page.ts';
 import type { PageReport } from './load-page.ts';
 import { differences } from './drawing.ts';
@@ -49,7 +50,7 @@ beforeAll(async () => {
   const narrow = path.join(PAGES, 'widths');
   await Promise.all([...TARGETS.map((target) => writePage(target, sheet, path.join(PAGES, target), roots)), writeNarrowPage(samplesWithFaults(sheet.samples), narrow, roots)]);
   const show = readShow(process.env);
-  const browser = await chromium.launch({ headless: !show.watched, slowMo: show.pause });
+  const browser = await launch(inject('engine'), { headless: !show.watched, slowMo: show.pause });
   try {
     const samples = sheet.samples.map((sample) => ({ settings: sample.settings, inner: sample.inner }));
     const load = (target: Target, scheme: 'light' | 'dark' = 'light'): Promise<PageReport> =>

@@ -1,10 +1,11 @@
 // The tests of the built library in the look of six brands: two at the far ends of the four controls (color, font, corners, lines), and four ordinary
 // ones. A brand changes three stylesheets and no component, so one framework shows it: the plain page. Each brand is checked for what a brand can
-// break: a text its colors make hard to read, and a part that its font, its corners, or its lines push off the page.
+// break: a text its colors make hard to read, and a part that its font, its corners, or its lines push off the page. Every engine does the second.
+// The first is about colors, which every engine computes the same, and it takes two whole pages for each brand, so Chromium alone does it.
 import path from 'node:path';
-import { chromium } from 'playwright';
-import { beforeAll, describe, expect, it } from 'vitest';
+import { beforeAll, describe, expect, inject, it } from 'vitest';
 import { removeInside } from '../builder/pipeline/remove-tree.ts';
+import { launch } from '../library-tests/engines.ts';
 import { BRAND_NAMES, writeBrands } from './brands.ts';
 import type { Brand } from './brands.ts';
 import { loadBrandPage } from './load-page.ts';
@@ -20,9 +21,12 @@ const DIST = path.join(ROOT, 'dist');
 // Each run has a folder of its own for its pages, so two runs at once do not write the same files. The run removes it when it is done.
 const PAGES = path.join(ROOT, '.frameworks', `brands-${process.pid}`);
 
+const SCHEMES = ['light', 'dark'] as const;
+const READS_COLORS = inject('engine') === 'chromium';
+
 interface Reports {
-  readonly light: BrandReport;
-  readonly dark: BrandReport;
+  /** One for each scheme, and none in an engine that does not read the colors. */
+  readonly colors: readonly BrandReport[];
   readonly widths: WidthReport;
 }
 const reports = new Map<Brand, Reports>();
@@ -36,11 +40,12 @@ beforeAll(async () => {
   const { samples } = readSheet(DIST, await readSamples(path.join(ROOT, 'src')));
   const roots = { root: ROOT, angularPackages: path.join(ROOT, 'wrappers', 'angular', 'node_modules') };
   const [all, narrow, brands] = [path.join(PAGES, 'all'), path.join(PAGES, 'widths'), path.join(PAGES, 'brands')];
-  const browser = await chromium.launch();
+  const browser = await launch(inject('engine'));
   const load = async (name: Brand): Promise<void> => {
     const at = (page: string): PageFolders => ({ page, dist: DIST, brand: path.join(brands, name) });
-    const [light, dark, widths] = await Promise.all([loadBrandPage(browser, at(all), 'light'), loadBrandPage(browser, at(all), 'dark'), loadNarrowPage(browser, at(narrow))]);
-    reports.set(name, { light, dark, widths });
+    const schemes = READS_COLORS ? SCHEMES : [];
+    const [colors, widths] = await Promise.all([Promise.all(schemes.map((scheme) => loadBrandPage(browser, at(all), scheme))), loadNarrowPage(browser, at(narrow))]);
+    reports.set(name, { colors, widths });
   };
   try {
     await Promise.all([writeBrands(ROOT, brands), writeNarrowPage(samples, all, roots), writeNarrowPage(samplesWithFaults(samples), narrow, roots)]);
@@ -53,14 +58,17 @@ beforeAll(async () => {
 
 describe.each(BRAND_NAMES)('the library in the look of the brand %s', (brand) => {
   it('has no error of any kind', () => {
-    const { light, dark, widths } = reportOf(brand);
-    expect([...light.errors, ...dark.errors, ...widths.errors]).toEqual([]);
+    const { colors, widths } = reportOf(brand);
+    expect([...colors, widths].flatMap((page) => page.errors)).toEqual([]);
   });
 
-  it.each(['light', 'dark'] as const)('draws every text that is meant to be read with enough contrast in the %s theme', (scheme) => {
-    expect(reportOf(brand)[scheme].checked).toBeGreaterThan(0);
-    expect(reportOf(brand)[scheme].below).toEqual([]);
-  });
+  if (READS_COLORS) {
+    it.each(SCHEMES)('draws every text that is meant to be read with enough contrast in the %s theme', (scheme) => {
+      const report = reportOf(brand).colors[SCHEMES.indexOf(scheme)];
+      expect(report?.checked).toBeGreaterThan(0);
+      expect(report?.below).toEqual([]);
+    });
+  }
 
   it.each(WIDTHS)('runs nothing off the window and lets no two boxes touch at %i pixels', (width) => {
     expect(reportOf(brand).widths.faults[String(width)]).toEqual([]);

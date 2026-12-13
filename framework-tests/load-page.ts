@@ -13,7 +13,7 @@ import { brokenSentences } from './broken-sentences.ts';
 import { wordsReadAsOne } from './joined-words.ts';
 import { drawingSchema, readDrawings } from './drawing.ts';
 
-const ORIGIN = 'http://sheet.test';
+const ORIGIN = 'http://localhost';
 const TYPES: Readonly<Record<string, string>> = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.woff2': 'font/woff2', '.json': 'application/json' };
 
 /** The settings of one sample: of its own component, and of the components inside it by name. */
