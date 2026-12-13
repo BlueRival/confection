@@ -11,11 +11,16 @@ import { BxDataTableBase } from '../../../shared/data-table/data-table-base';
  * @slot toolbar - Search and filters above the table.
  * @slot bulk-actions - Buttons for actions on the selected rows. Shown in the bulk bar while rows are selected.
  * @slot footer - Content below the table, such as `bx-pagination`.
+ * @slot detail-<id> - With `expandable`, the detail of the row with that id. It shows under the row while the row is open.
  * @fires bx-selection-change - The selection changed. `detail.ids` lists the selected row ids.
+ * @fires bx-row-toggle - The user opened or closed the detail of a row. `detail.id` is the row id and `detail.open` says whether it is open now.
  * @fires bx-sort - The user changed the sort. `detail.key` and `detail.direction`.
  * @part summary - The text "2 of 12 projects selected" below the table.
  * @part base - The outer block of the data table.
  * @part row - A body row.
+ * @part row-toggle - The button that opens and closes the detail of a row.
+ * @part detail-row - The row under an open row.
+ * @part detail - The cell that holds the detail.
  * @part checkbox - A selection checkbox.
  * @part bulk-bar - The bar shown while rows are selected.
  * @part caption - The table caption.

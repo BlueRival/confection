@@ -11,4 +11,4 @@ describe('selectable-table', () => {
   });
 });
 
-checkContract(import.meta.dirname, samples);
+checkContract(import.meta.dirname, samples, { slots: ['detail-<id>'] });

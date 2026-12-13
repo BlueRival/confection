@@ -2960,6 +2960,7 @@ export namespace Components {
      * objects, each with a unique `id`.
      * @fires bx-sort - The user changed the sort. `detail.key` is the column key and `detail.direction` is `ascending`, `descending`, or `none`. With `server-side`, the consumer replaces `rows`.
      * @fires bx-selection-change - The selection changed. `detail.ids` lists the selected row ids.
+     * @fires bx-row-toggle - The user opened or closed the detail of a row. `detail.id` is the row id and `detail.open` says whether it is open now.
      */
     interface BxDataTable {
         /**
@@ -2987,6 +2988,11 @@ export namespace Components {
          */
         "emptyMessage": string;
         /**
+          * Adds a button to each row that opens its detail under it. The detail is the content of the slot `detail-<id>` with the id of the row.
+          * @default false
+         */
+        "expandable": boolean;
+        /**
           * Hides the caption visually. It stays available to screen readers.
           * @default false
          */
@@ -2996,6 +3002,11 @@ export namespace Components {
           * @default false
          */
         "loading": boolean;
+        /**
+          * The ids of the rows whose detail is open.
+          * @default []
+         */
+        "openIds": SelectedIds;
         /**
           * The rows to show, as a list.
           * @default []
@@ -9450,6 +9461,7 @@ export namespace Components {
      * A data table with a checkbox on each row and a summary of how many rows are selected. It is a `bx-data-table` with row
      * selection already on, and has all of its properties, slots, events, and parts.
      * @fires bx-selection-change - The selection changed. `detail.ids` lists the selected row ids.
+     * @fires bx-row-toggle - The user opened or closed the detail of a row. `detail.id` is the row id and `detail.open` says whether it is open now.
      * @fires bx-sort - The user changed the sort. `detail.key` and `detail.direction`.
      */
     interface BxSelectableTable {
@@ -9478,6 +9490,11 @@ export namespace Components {
          */
         "emptyMessage": string;
         /**
+          * Adds a button to each row that opens its detail under it. The detail is the content of the slot `detail-<id>` with the id of the row.
+          * @default false
+         */
+        "expandable": boolean;
+        /**
           * Hides the caption visually. It stays available to screen readers.
           * @default false
          */
@@ -9492,6 +9509,11 @@ export namespace Components {
           * @default false
          */
         "loading": boolean;
+        /**
+          * The ids of the rows whose detail is open.
+          * @default []
+         */
+        "openIds": SelectedIds;
         /**
           * The rows to show, as a list.
           * @default []
@@ -13565,6 +13587,7 @@ declare global {
     interface HTMLBxDataTableElementEventMap {
         "bx-selection-change": { ids: SelectedIds };
         "bx-sort": { key: string; direction: SortDirection };
+        "bx-row-toggle": { id: string | number; open: boolean };
     }
     /**
      * A data table shows rows of records in sortable columns, with optional row selection and bulk actions.
@@ -13573,6 +13596,7 @@ declare global {
      * objects, each with a unique `id`.
      * @fires bx-sort - The user changed the sort. `detail.key` is the column key and `detail.direction` is `ascending`, `descending`, or `none`. With `server-side`, the consumer replaces `rows`.
      * @fires bx-selection-change - The selection changed. `detail.ids` lists the selected row ids.
+     * @fires bx-row-toggle - The user opened or closed the detail of a row. `detail.id` is the row id and `detail.open` says whether it is open now.
      */
     interface HTMLBxDataTableElement extends Components.BxDataTable, HTMLStencilElement {
         addEventListener<K extends keyof HTMLBxDataTableElementEventMap>(type: K, listener: (this: HTMLBxDataTableElement, ev: BxDataTableCustomEvent<HTMLBxDataTableElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
@@ -15848,11 +15872,13 @@ declare global {
     interface HTMLBxSelectableTableElementEventMap {
         "bx-selection-change": { ids: SelectedIds };
         "bx-sort": { key: string; direction: SortDirection };
+        "bx-row-toggle": { id: string | number; open: boolean };
     }
     /**
      * A data table with a checkbox on each row and a summary of how many rows are selected. It is a `bx-data-table` with row
      * selection already on, and has all of its properties, slots, events, and parts.
      * @fires bx-selection-change - The selection changed. `detail.ids` lists the selected row ids.
+     * @fires bx-row-toggle - The user opened or closed the detail of a row. `detail.id` is the row id and `detail.open` says whether it is open now.
      * @fires bx-sort - The user changed the sort. `detail.key` and `detail.direction`.
      */
     interface HTMLBxSelectableTableElement extends Components.BxSelectableTable, HTMLStencilElement {
@@ -19857,6 +19883,7 @@ declare namespace LocalJSX {
      * objects, each with a unique `id`.
      * @fires bx-sort - The user changed the sort. `detail.key` is the column key and `detail.direction` is `ascending`, `descending`, or `none`. With `server-side`, the consumer replaces `rows`.
      * @fires bx-selection-change - The selection changed. `detail.ids` lists the selected row ids.
+     * @fires bx-row-toggle - The user opened or closed the detail of a row. `detail.id` is the row id and `detail.open` says whether it is open now.
      */
     interface BxDataTable {
         /**
@@ -19880,6 +19907,11 @@ declare namespace LocalJSX {
          */
         "emptyMessage"?: string;
         /**
+          * Adds a button to each row that opens its detail under it. The detail is the content of the slot `detail-<id>` with the id of the row.
+          * @default false
+         */
+        "expandable"?: boolean;
+        /**
           * Hides the caption visually. It stays available to screen readers.
           * @default false
          */
@@ -19890,6 +19922,10 @@ declare namespace LocalJSX {
          */
         "loading"?: boolean;
         /**
+          * The user opened or closed the detail of a row. `detail.id` is the row id and `detail.open` says whether it is open now.
+         */
+        "onBx-row-toggle"?: (event: BxDataTableCustomEvent<{ id: string | number; open: boolean }>) => void;
+        /**
           * The selection changed. `detail.ids` lists the selected row ids.
          */
         "onBx-selection-change"?: (event: BxDataTableCustomEvent<{ ids: SelectedIds }>) => void;
@@ -19897,6 +19933,11 @@ declare namespace LocalJSX {
           * The user changed the sort. `detail.key` is the column key and `detail.direction` is `ascending`, `descending`, or `none`. With `server-side`, the consumer replaces `rows`.
          */
         "onBx-sort"?: (event: BxDataTableCustomEvent<{ key: string; direction: SortDirection }>) => void;
+        /**
+          * The ids of the rows whose detail is open.
+          * @default []
+         */
+        "openIds"?: SelectedIds;
         /**
           * The rows to show, as a list.
           * @default []
@@ -26487,6 +26528,7 @@ declare namespace LocalJSX {
      * A data table with a checkbox on each row and a summary of how many rows are selected. It is a `bx-data-table` with row
      * selection already on, and has all of its properties, slots, events, and parts.
      * @fires bx-selection-change - The selection changed. `detail.ids` lists the selected row ids.
+     * @fires bx-row-toggle - The user opened or closed the detail of a row. `detail.id` is the row id and `detail.open` says whether it is open now.
      * @fires bx-sort - The user changed the sort. `detail.key` and `detail.direction`.
      */
     interface BxSelectableTable {
@@ -26511,6 +26553,11 @@ declare namespace LocalJSX {
          */
         "emptyMessage"?: string;
         /**
+          * Adds a button to each row that opens its detail under it. The detail is the content of the slot `detail-<id>` with the id of the row.
+          * @default false
+         */
+        "expandable"?: boolean;
+        /**
           * Hides the caption visually. It stays available to screen readers.
           * @default false
          */
@@ -26526,6 +26573,10 @@ declare namespace LocalJSX {
          */
         "loading"?: boolean;
         /**
+          * The user opened or closed the detail of a row. `detail.id` is the row id and `detail.open` says whether it is open now.
+         */
+        "onBx-row-toggle"?: (event: BxSelectableTableCustomEvent<{ id: string | number; open: boolean }>) => void;
+        /**
           * The selection changed. `detail.ids` lists the selected row ids.
          */
         "onBx-selection-change"?: (event: BxSelectableTableCustomEvent<{ ids: SelectedIds }>) => void;
@@ -26533,6 +26584,11 @@ declare namespace LocalJSX {
           * The user changed the sort. `detail.key` is the column key and `detail.direction` is `ascending`, `descending`, or `none`. With `server-side`, the consumer replaces `rows`.
          */
         "onBx-sort"?: (event: BxSelectableTableCustomEvent<{ key: string; direction: SortDirection }>) => void;
+        /**
+          * The ids of the rows whose detail is open.
+          * @default []
+         */
+        "openIds"?: SelectedIds;
         /**
           * The rows to show, as a list.
           * @default []
@@ -29705,6 +29761,7 @@ declare namespace LocalJSX {
         "caption": string;
         "hideCaption": boolean;
         "selectable": boolean;
+        "expandable": boolean;
         "stickyHeader": boolean;
         "stickyFirstColumn": boolean;
         "striped": boolean;
@@ -30903,6 +30960,7 @@ declare namespace LocalJSX {
         "skeletonActive": boolean;
         "caption": string;
         "hideCaption": boolean;
+        "expandable": boolean;
         "stickyHeader": boolean;
         "stickyFirstColumn": boolean;
         "striped": boolean;
@@ -32108,6 +32166,7 @@ declare module "@stencil/core" {
              * objects, each with a unique `id`.
              * @fires bx-sort - The user changed the sort. `detail.key` is the column key and `detail.direction` is `ascending`, `descending`, or `none`. With `server-side`, the consumer replaces `rows`.
              * @fires bx-selection-change - The selection changed. `detail.ids` lists the selected row ids.
+             * @fires bx-row-toggle - The user opened or closed the detail of a row. `detail.id` is the row id and `detail.open` says whether it is open now.
              */
             "bx-data-table": LocalJSX.IntrinsicElements["bx-data-table"] & JSXBase.HTMLAttributes<HTMLBxDataTableElement>;
             /**
@@ -33080,6 +33139,7 @@ declare module "@stencil/core" {
              * A data table with a checkbox on each row and a summary of how many rows are selected. It is a `bx-data-table` with row
              * selection already on, and has all of its properties, slots, events, and parts.
              * @fires bx-selection-change - The selection changed. `detail.ids` lists the selected row ids.
+             * @fires bx-row-toggle - The user opened or closed the detail of a row. `detail.id` is the row id and `detail.open` says whether it is open now.
              * @fires bx-sort - The user changed the sort. `detail.key` and `detail.direction`.
              */
             "bx-selectable-table": LocalJSX.IntrinsicElements["bx-selectable-table"] & JSXBase.HTMLAttributes<HTMLBxSelectableTableElement>;

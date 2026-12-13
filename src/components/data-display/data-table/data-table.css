@@ -3,6 +3,8 @@
   .bx-data-table {
     --_select-width: var(--bx-size-control-lg);
     --_control: var(--bx-size-control-md);
+    --_lead-columns: 0;
+    --_cell-inset: var(--bx-space-200);
 
     display: block;
     color: var(--bx-color-text-primary);
@@ -11,6 +13,17 @@
   .bx-data-table--compact {
     --_select-width: var(--bx-size-control-compact-lg);
     --_control: var(--bx-size-control-compact-md);
+    --_cell-inset: var(--bx-space-150);
+  }
+
+  /* How many narrow columns stand before the columns of data: the boxes, the buttons that open a row, or both. */
+  .bx-data-table--selectable,
+  .bx-data-table--expandable {
+    --_lead-columns: 1;
+  }
+
+  .bx-data-table--selectable.bx-data-table--expandable {
+    --_lead-columns: 2;
   }
 
   /* Toolbar, bulk bar, and footer */
@@ -115,11 +128,20 @@
     --_row-bg: var(--_row-base);
   }
 
-  .bx-data-table--striped .bx-data-table__row:nth-child(even) {
+  /* The detail of an open row stands on the ground of that row. */
+  .bx-data-table__detail-row {
+    --_row-base: var(--bx-color-background-surface);
+
+    background: var(--_row-base);
+  }
+
+  .bx-data-table--striped .bx-data-table__row:nth-child(even of .bx-data-table__row),
+  .bx-data-table--striped .bx-data-table__row:nth-child(even of .bx-data-table__row) + .bx-data-table__detail-row {
     --_row-base: var(--bx-color-background-surface-subtle);
   }
 
-  .bx-data-table__row--selected {
+  .bx-data-table__row--selected,
+  .bx-data-table__row--selected + .bx-data-table__detail-row {
     --_row-base: var(--bx-color-state-selected);
   }
 
@@ -200,9 +222,11 @@
     color: var(--bx-color-text-primary);
   }
 
-  /* Selection column */
+  /* Selection column, and the column of the buttons that open a row */
   .bx-data-table__select-head,
-  .bx-data-table__select-cell {
+  .bx-data-table__select-cell,
+  .bx-data-table__toggle-head,
+  .bx-data-table__toggle-cell {
     inline-size: var(--_select-width);
     min-inline-size: var(--_select-width);
     max-inline-size: var(--_select-width);
@@ -211,7 +235,9 @@
 
   /* The box has no padding around it at any density, so it does not make a compact row taller. */
   .bx-data-table .bx-data-table__select-head,
-  .bx-data-table .bx-data-table__select-cell {
+  .bx-data-table .bx-data-table__select-cell,
+  .bx-data-table .bx-data-table__toggle-head,
+  .bx-data-table .bx-data-table__toggle-cell {
     padding: 0;
   }
 
@@ -227,6 +253,58 @@
   /* The checkbox look comes from the checkbox item. The empty label column of its grid is removed so the box centers. */
   .bx-data-table__checkbox {
     margin-inline-end: calc(-1 * var(--bx-space-150));
+  }
+
+  .bx-data-table__toggle {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: 100%;
+    min-block-size: var(--_control);
+    padding: 0;
+    border: 0;
+    border-radius: var(--bx-radius-control);
+    background: transparent;
+    color: var(--bx-color-text-secondary);
+    cursor: pointer;
+    transition: background-color var(--bx-motion-duration-fast) var(--bx-motion-easing-standard);
+  }
+
+  .bx-data-table__toggle:hover {
+    background: color-mix(in srgb, currentColor calc(var(--bx-opacity-state-hover) * 100%), transparent);
+  }
+
+  .bx-data-table__toggle:active {
+    background: color-mix(in srgb, currentColor calc(var(--bx-opacity-state-pressed) * 100%), transparent);
+  }
+
+  .bx-data-table__toggle:focus-visible {
+    outline: var(--bx-focus-ring-width) solid var(--bx-focus-ring-color);
+    outline-offset: calc(-1 * var(--bx-focus-ring-width));
+  }
+
+  .bx-data-table__toggle-icon {
+    inline-size: var(--bx-space-250);
+    block-size: var(--bx-space-250);
+    transition: transform var(--bx-motion-duration-fast) var(--bx-motion-easing-standard);
+  }
+
+  .bx-data-table__toggle-icon--open {
+    transform: rotate(0.25turn);
+  }
+
+  .bx-data-table__toggle-icon:dir(rtl) {
+    scale: -1 1;
+  }
+
+  /* An open row and its detail are one block, so no line stands between them. The detail starts where the text of the first column starts. */
+  .bx-data-table .bx-data-table__row--open {
+    border-block-end: 0;
+  }
+
+  .bx-data-table .bx-data-table__detail {
+    padding-block: var(--bx-space-050) var(--bx-space-200);
+    padding-inline-start: calc(var(--_lead-columns) * var(--_select-width) + var(--_cell-inset));
   }
 
   /* Sticky columns. Below the default container range the first data column is sticky; the attribute extends that
@@ -262,15 +340,22 @@
   }
 
   .bx-data-table--sticky-first-column .bx-data-table__select-head,
-  .bx-data-table--sticky-first-column .bx-data-table__select-cell {
+  .bx-data-table--sticky-first-column .bx-data-table__select-cell,
+  .bx-data-table--sticky-first-column .bx-data-table__toggle-head,
+  .bx-data-table--sticky-first-column .bx-data-table__toggle-cell {
     position: sticky;
     inset-inline-start: 0;
     z-index: var(--bx-z-raised);
   }
 
-  .bx-data-table--sticky-first-column.bx-data-table--selectable .bx-data-table__cell--first,
-  .bx-data-table--sticky-first-column.bx-data-table--selectable .bx-data-table__head-cell--first {
+  .bx-data-table--sticky-first-column.bx-data-table--selectable .bx-data-table__toggle-head,
+  .bx-data-table--sticky-first-column.bx-data-table--selectable .bx-data-table__toggle-cell {
     inset-inline-start: var(--_select-width);
+  }
+
+  .bx-data-table--sticky-first-column .bx-data-table__cell--first,
+  .bx-data-table--sticky-first-column .bx-data-table__head-cell--first {
+    inset-inline-start: calc(var(--_lead-columns) * var(--_select-width));
   }
 
   @container (min-width: 480px) {
@@ -302,8 +387,9 @@
   /* Narrow range: the table takes the stacked form of the table (table.css), so nothing is cut at the edge. The header row stays, as a wrapping row of the sort buttons and the
      select all box, so that sorting and selecting all are still there. A cell keeps no sticky place and wraps its text. */
   @container (width < 480px) {
-    .bx-data-table__table thead {
+    .bx-data-table .bx-data-table__table thead {
       position: static;
+      display: block;
       inline-size: auto;
       block-size: auto;
       margin: 0;
@@ -311,7 +397,7 @@
       clip-path: none;
     }
 
-    .bx-data-table__table thead tr {
+    .bx-data-table .bx-data-table__table thead tr {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -321,11 +407,16 @@
       border-block-end: var(--bx-border-width-thin) solid var(--bx-color-border-default);
     }
 
-    .bx-data-table__table thead th {
+    .bx-data-table .bx-data-table__table thead th {
       display: block;
       padding-inline: 0;
       border-block-end: 0;
       background: transparent;
+    }
+
+    /* Each cell shows the name of its column, so the header keeps only what can be used: a name with no button is gone, and so is a header with none. */
+    .bx-data-table .bx-data-table__table thead :is(tr, th):not(:has(button, input)) {
+      display: none;
     }
 
     .bx-data-table__cell {
@@ -351,14 +442,46 @@
       text-align: start;
     }
 
+    .bx-data-table__select-head .bx-data-table__select-label,
     .bx-data-table__select-cell .bx-data-table__select-label {
       justify-content: flex-start;
+    }
+
+    /* The button that opens a row stands at the end of the first line of its block. */
+    .bx-data-table__row {
+      position: relative;
+      background: var(--_row-bg);
+    }
+
+    .bx-data-table .bx-data-table__toggle-cell {
+      position: absolute;
+      inset-block-start: var(--bx-space-050);
+      inset-inline: auto 0;
+      background: transparent;
+    }
+
+    .bx-data-table .bx-data-table__toggle-cell::before {
+      content: none;
+    }
+
+    .bx-data-table__toggle {
+      inline-size: var(--_select-width);
+    }
+
+    .bx-data-table--expandable .bx-data-table__cell--first {
+      padding-inline-end: var(--_select-width);
+    }
+
+    .bx-data-table .bx-data-table__detail {
+      display: block;
+      padding-inline-start: var(--_cell-inset);
     }
   }
 
   /* Sticky header. The scroller has a maximum height, so the header cells stay at its top edge. */
   .bx-data-table--sticky-header .bx-data-table__head-cell,
-  .bx-data-table--sticky-header .bx-data-table__select-head {
+  .bx-data-table--sticky-header .bx-data-table__select-head,
+  .bx-data-table--sticky-header .bx-data-table__toggle-head {
     position: sticky;
     inset-block-start: 0;
     z-index: calc(var(--bx-z-raised) + 1);
