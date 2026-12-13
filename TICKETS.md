@@ -76,7 +76,7 @@ each spec file.
 | --- | --- |
 | base | [tickets/base/base.md](tickets/base/base.md) |
 
-## Components and layouts (329)
+## Components and layouts (330)
 
 | Element | Ticket |
 | --- | --- |
@@ -312,6 +312,7 @@ each spec file.
 | navigation/app-header | [tickets/components/navigation/app-header.md](tickets/components/navigation/app-header.md) |
 | navigation/back-link | [tickets/components/navigation/back-link.md](tickets/components/navigation/back-link.md) |
 | navigation/breadcrumb | [tickets/components/navigation/breadcrumb.md](tickets/components/navigation/breadcrumb.md) |
+| navigation/command-palette | [tickets/components/navigation/command-palette.md](tickets/components/navigation/command-palette.md) |
 | navigation/context-menu | [tickets/components/navigation/context-menu.md](tickets/components/navigation/context-menu.md) |
 | navigation/dropdown-menu | [tickets/components/navigation/dropdown-menu.md](tickets/components/navigation/dropdown-menu.md) |
 | navigation/global-search | [tickets/components/navigation/global-search.md](tickets/components/navigation/global-search.md) |

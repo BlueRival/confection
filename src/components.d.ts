@@ -25,6 +25,7 @@ import { ColumnAnnotation } from "./components/data-visualization/column-chart/c
 import { ChooserColumn } from "./components/data-display/column-chooser/column-chooser.types";
 import { BarLineSeries } from "./shared/combo-chart/combo-chart.types";
 import { ComboEntry, ComboFilter } from "./shared/combobox/combobox.types";
+import { PaletteCommand } from "./components/navigation/command-palette/command-palette.types";
 import { ConfirmationLink } from "./components/page/confirmation-page/confirmation-page.types";
 import { DropdownMenuItem } from "./shared/dropdown-menu/dropdown-menu.types";
 import { DataColumn, DataRow, SelectedIds, SortDirection } from "./shared/data-table/data-table.types";
@@ -106,6 +107,7 @@ export { ColumnAnnotation } from "./components/data-visualization/column-chart/c
 export { ChooserColumn } from "./components/data-display/column-chooser/column-chooser.types";
 export { BarLineSeries } from "./shared/combo-chart/combo-chart.types";
 export { ComboEntry, ComboFilter } from "./shared/combobox/combobox.types";
+export { PaletteCommand } from "./components/navigation/command-palette/command-palette.types";
 export { ConfirmationLink } from "./components/page/confirmation-page/confirmation-page.types";
 export { DropdownMenuItem } from "./shared/dropdown-menu/dropdown-menu.types";
 export { DataColumn, DataRow, SelectedIds, SortDirection } from "./shared/data-table/data-table.types";
@@ -2269,6 +2271,53 @@ export namespace Components {
           * @default ''
          */
         "valueLabel": string;
+    }
+    /**
+     * A window that finds a command or a page by a few typed letters and runs it, without leaving the keyboard. Follows the Combobox pattern of the WAI-ARIA
+     * Authoring Practices.
+     * Each command is `{ label, value, group, icon, description, keywords, href }`.
+     * @fires bx-select - The user chose a command. Cancelable. `detail.value` is its `value`, or its `label` when it has no value. Unless canceled, the page goes to its `href`.
+     * @fires bx-close - The palette has closed. `detail.reason` is `select`, `escape`, `close-button`, `backdrop`, `hotkey`, or `method`.
+     */
+    interface BxCommandPalette {
+        /**
+          * Closes the palette.
+         */
+        "close": () => Promise<void>;
+        /**
+          * The commands to find, as a list.
+          * @default []
+         */
+        "commands": PaletteCommand[];
+        /**
+          * A letter that opens and closes the palette together with Ctrl, or Command on a Mac: `k`. Empty means the page opens it.
+          * @default ''
+         */
+        "hotkey": string;
+        /**
+          * The accessible name of the window and of its field.
+          * @default 'Commands'
+         */
+        "label": string;
+        /**
+          * The text shown when no command matches.
+          * @default 'No commands found. Try another word.'
+         */
+        "noResultsText": string;
+        /**
+          * Whether the palette is open.
+          * @default false
+         */
+        "open": boolean;
+        /**
+          * Example text shown while the field is empty.
+          * @default 'Search commands'
+         */
+        "placeholder": string;
+        /**
+          * Opens the palette.
+         */
+        "show": () => Promise<void>;
     }
     /**
      * A confidence indicator shows how much to trust an estimate, as 3 segments and a word. The `level` attribute is
@@ -11095,6 +11144,10 @@ export interface BxComboboxCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLBxComboboxElement;
 }
+export interface BxCommandPaletteCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLBxCommandPaletteElement;
+}
 export interface BxConfirmationDialogCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLBxConfirmationDialogElement;
@@ -12162,6 +12215,31 @@ declare global {
     var HTMLBxComboboxElement: {
         prototype: HTMLBxComboboxElement;
         new (): HTMLBxComboboxElement;
+    };
+    interface HTMLBxCommandPaletteElementEventMap {
+        "bx-select": { value: string };
+        "bx-close": { reason: string };
+    }
+    /**
+     * A window that finds a command or a page by a few typed letters and runs it, without leaving the keyboard. Follows the Combobox pattern of the WAI-ARIA
+     * Authoring Practices.
+     * Each command is `{ label, value, group, icon, description, keywords, href }`.
+     * @fires bx-select - The user chose a command. Cancelable. `detail.value` is its `value`, or its `label` when it has no value. Unless canceled, the page goes to its `href`.
+     * @fires bx-close - The palette has closed. `detail.reason` is `select`, `escape`, `close-button`, `backdrop`, `hotkey`, or `method`.
+     */
+    interface HTMLBxCommandPaletteElement extends Components.BxCommandPalette, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLBxCommandPaletteElementEventMap>(type: K, listener: (this: HTMLBxCommandPaletteElement, ev: BxCommandPaletteCustomEvent<HTMLBxCommandPaletteElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLBxCommandPaletteElementEventMap>(type: K, listener: (this: HTMLBxCommandPaletteElement, ev: BxCommandPaletteCustomEvent<HTMLBxCommandPaletteElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLBxCommandPaletteElement: {
+        prototype: HTMLBxCommandPaletteElement;
+        new (): HTMLBxCommandPaletteElement;
     };
     /**
      * A confidence indicator shows how much to trust an estimate, as 3 segments and a word. The `level` attribute is
@@ -15305,6 +15383,7 @@ declare global {
         "bx-column-chooser": HTMLBxColumnChooserElement;
         "bx-combo-chart": HTMLBxComboChartElement;
         "bx-combobox": HTMLBxComboboxElement;
+        "bx-command-palette": HTMLBxCommandPaletteElement;
         "bx-confidence-indicator": HTMLBxConfidenceIndicatorElement;
         "bx-confidential-label": HTMLBxConfidentialLabelElement;
         "bx-confirmation-dialog": HTMLBxConfirmationDialogElement;
@@ -17643,6 +17722,53 @@ declare namespace LocalJSX {
           * @default ''
          */
         "valueLabel"?: string;
+    }
+    /**
+     * A window that finds a command or a page by a few typed letters and runs it, without leaving the keyboard. Follows the Combobox pattern of the WAI-ARIA
+     * Authoring Practices.
+     * Each command is `{ label, value, group, icon, description, keywords, href }`.
+     * @fires bx-select - The user chose a command. Cancelable. `detail.value` is its `value`, or its `label` when it has no value. Unless canceled, the page goes to its `href`.
+     * @fires bx-close - The palette has closed. `detail.reason` is `select`, `escape`, `close-button`, `backdrop`, `hotkey`, or `method`.
+     */
+    interface BxCommandPalette {
+        /**
+          * The commands to find, as a list.
+          * @default []
+         */
+        "commands"?: PaletteCommand[];
+        /**
+          * A letter that opens and closes the palette together with Ctrl, or Command on a Mac: `k`. Empty means the page opens it.
+          * @default ''
+         */
+        "hotkey"?: string;
+        /**
+          * The accessible name of the window and of its field.
+          * @default 'Commands'
+         */
+        "label"?: string;
+        /**
+          * The text shown when no command matches.
+          * @default 'No commands found. Try another word.'
+         */
+        "noResultsText"?: string;
+        /**
+          * The palette has closed. `detail.reason` is `select`, `escape`, `close-button`, `backdrop`, `hotkey`, or `method`.
+         */
+        "onBx-close"?: (event: BxCommandPaletteCustomEvent<{ reason: string }>) => void;
+        /**
+          * The user chose a command. Cancelable. `detail.value` is its `value`, or its `label` when it has no value. Unless canceled, the page goes to its `href`.
+         */
+        "onBx-select"?: (event: BxCommandPaletteCustomEvent<{ value: string }>) => void;
+        /**
+          * Whether the palette is open.
+          * @default false
+         */
+        "open"?: boolean;
+        /**
+          * Example text shown while the field is empty.
+          * @default 'Search commands'
+         */
+        "placeholder"?: string;
     }
     /**
      * A confidence indicator shows how much to trust an estimate, as 3 segments and a word. The `level` attribute is
@@ -26982,6 +27108,13 @@ declare namespace LocalJSX {
         "debounce": number;
         "open": boolean;
     }
+    interface BxCommandPaletteAttributes {
+        "open": boolean;
+        "label": string;
+        "placeholder": string;
+        "noResultsText": string;
+        "hotkey": string;
+    }
     interface BxConfidenceIndicatorAttributes {
         "level": 'high' | 'medium' | 'low';
         "detail": string;
@@ -28663,6 +28796,7 @@ declare namespace LocalJSX {
         "bx-column-chooser": Omit<BxColumnChooser, keyof BxColumnChooserAttributes> & { [K in keyof BxColumnChooser & keyof BxColumnChooserAttributes]?: BxColumnChooser[K] } & { [K in keyof BxColumnChooser & keyof BxColumnChooserAttributes as `attr:${K}`]?: BxColumnChooserAttributes[K] } & { [K in keyof BxColumnChooser & keyof BxColumnChooserAttributes as `prop:${K}`]?: BxColumnChooser[K] };
         "bx-combo-chart": Omit<BxComboChart, keyof BxComboChartAttributes> & { [K in keyof BxComboChart & keyof BxComboChartAttributes]?: BxComboChart[K] } & { [K in keyof BxComboChart & keyof BxComboChartAttributes as `attr:${K}`]?: BxComboChartAttributes[K] } & { [K in keyof BxComboChart & keyof BxComboChartAttributes as `prop:${K}`]?: BxComboChart[K] };
         "bx-combobox": Omit<BxCombobox, keyof BxComboboxAttributes> & { [K in keyof BxCombobox & keyof BxComboboxAttributes]?: BxCombobox[K] } & { [K in keyof BxCombobox & keyof BxComboboxAttributes as `attr:${K}`]?: BxComboboxAttributes[K] } & { [K in keyof BxCombobox & keyof BxComboboxAttributes as `prop:${K}`]?: BxCombobox[K] };
+        "bx-command-palette": Omit<BxCommandPalette, keyof BxCommandPaletteAttributes> & { [K in keyof BxCommandPalette & keyof BxCommandPaletteAttributes]?: BxCommandPalette[K] } & { [K in keyof BxCommandPalette & keyof BxCommandPaletteAttributes as `attr:${K}`]?: BxCommandPaletteAttributes[K] } & { [K in keyof BxCommandPalette & keyof BxCommandPaletteAttributes as `prop:${K}`]?: BxCommandPalette[K] };
         "bx-confidence-indicator": Omit<BxConfidenceIndicator, keyof BxConfidenceIndicatorAttributes> & { [K in keyof BxConfidenceIndicator & keyof BxConfidenceIndicatorAttributes]?: BxConfidenceIndicator[K] } & { [K in keyof BxConfidenceIndicator & keyof BxConfidenceIndicatorAttributes as `attr:${K}`]?: BxConfidenceIndicatorAttributes[K] } & { [K in keyof BxConfidenceIndicator & keyof BxConfidenceIndicatorAttributes as `prop:${K}`]?: BxConfidenceIndicator[K] };
         "bx-confidential-label": Omit<BxConfidentialLabel, keyof BxConfidentialLabelAttributes> & { [K in keyof BxConfidentialLabel & keyof BxConfidentialLabelAttributes]?: BxConfidentialLabel[K] } & { [K in keyof BxConfidentialLabel & keyof BxConfidentialLabelAttributes as `attr:${K}`]?: BxConfidentialLabelAttributes[K] } & { [K in keyof BxConfidentialLabel & keyof BxConfidentialLabelAttributes as `prop:${K}`]?: BxConfidentialLabel[K] };
         "bx-confirmation-dialog": Omit<BxConfirmationDialog, keyof BxConfirmationDialogAttributes> & { [K in keyof BxConfirmationDialog & keyof BxConfirmationDialogAttributes]?: BxConfirmationDialog[K] } & { [K in keyof BxConfirmationDialog & keyof BxConfirmationDialogAttributes as `attr:${K}`]?: BxConfirmationDialogAttributes[K] } & { [K in keyof BxConfirmationDialog & keyof BxConfirmationDialogAttributes as `prop:${K}`]?: BxConfirmationDialog[K] };
@@ -29173,6 +29307,14 @@ declare module "@stencil/core" {
              * @fires bx-filter-error - When the `filter` function fails. `detail.text` is the failure message and `detail.error` is the error.
              */
             "bx-combobox": LocalJSX.IntrinsicElements["bx-combobox"] & JSXBase.HTMLAttributes<HTMLBxComboboxElement>;
+            /**
+             * A window that finds a command or a page by a few typed letters and runs it, without leaving the keyboard. Follows the Combobox pattern of the WAI-ARIA
+             * Authoring Practices.
+             * Each command is `{ label, value, group, icon, description, keywords, href }`.
+             * @fires bx-select - The user chose a command. Cancelable. `detail.value` is its `value`, or its `label` when it has no value. Unless canceled, the page goes to its `href`.
+             * @fires bx-close - The palette has closed. `detail.reason` is `select`, `escape`, `close-button`, `backdrop`, `hotkey`, or `method`.
+             */
+            "bx-command-palette": LocalJSX.IntrinsicElements["bx-command-palette"] & JSXBase.HTMLAttributes<HTMLBxCommandPaletteElement>;
             /**
              * A confidence indicator shows how much to trust an estimate, as 3 segments and a word. The `level` attribute is
              * `high` (3 segments filled), `medium` (2), or `low` (1). The element writes the word, such as "High confidence". The
