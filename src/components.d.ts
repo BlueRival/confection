@@ -7927,6 +7927,74 @@ export namespace Components {
         "size": 'medium' | 'small';
     }
     /**
+     * A rating in stars. Each star is a native radio button, so the arrow keys move and select as they do in any browser.
+     * With `readonly` it shows a rating, such as the average of many, and takes no answer.
+     * @fires input - Native input event, when the rating changes.
+     * @fires change - When the user chooses or clears a rating.
+     */
+    interface BxRatingInput {
+        /**
+          * Blocks the field.
+          * @default false
+         */
+        "disabled": boolean;
+        /**
+          * States the problem and the fix. Makes the field invalid.
+          * @default ''
+         */
+        "error": string;
+        /**
+          * Hides the label visually. It stays available to screen readers.
+          * @default false
+         */
+        "hideLabel": boolean;
+        /**
+          * Help text under the label.
+          * @default ''
+         */
+        "hint": string;
+        /**
+          * The text of the label.
+          * @default ''
+         */
+        "label": string;
+        /**
+          * The number of stars, from 2 to 10.
+          * @default 5
+         */
+        "max": number;
+        /**
+          * The name the value is sent under with a form.
+          * @default ''
+         */
+        "name": string;
+        /**
+          * Adds "(optional)" to the label.
+          * @default false
+         */
+        "optional": boolean;
+        /**
+          * Shows the rating and takes no answer. The value can then have a decimal, such as 4.3.
+          * @default false
+         */
+        "readonly": boolean;
+        /**
+          * Marks the field as one that must be answered.
+          * @default false
+         */
+        "required": boolean;
+        /**
+          * The current value, sent with the form under the name.
+          * @default ''
+         */
+        "value": string;
+        /**
+          * What each rating means, from one star up, for example "Very poor" to "Very good".
+          * @default []
+         */
+        "words": string[];
+    }
+    /**
      * A restricted access notice tells users that content has legal limits on who may see or use it, and what the user
      * must do. The `variant` attribute sets the form: `page`, `section`, `export`, `document`, or `marker`. The short
      * texts are attributes. The content between the tags is an extra region below the notice, such as the
@@ -14435,6 +14503,18 @@ declare global {
         new (): HTMLBxRankedBarListElement;
     };
     /**
+     * A rating in stars. Each star is a native radio button, so the arrow keys move and select as they do in any browser.
+     * With `readonly` it shows a rating, such as the average of many, and takes no answer.
+     * @fires input - Native input event, when the rating changes.
+     * @fires change - When the user chooses or clears a rating.
+     */
+    interface HTMLBxRatingInputElement extends Components.BxRatingInput, HTMLStencilElement {
+    }
+    var HTMLBxRatingInputElement: {
+        prototype: HTMLBxRatingInputElement;
+        new (): HTMLBxRatingInputElement;
+    };
+    /**
      * A restricted access notice tells users that content has legal limits on who may see or use it, and what the user
      * must do. The `variant` attribute sets the form: `page`, `section`, `export`, `document`, or `marker`. The short
      * texts are attributes. The content between the tags is an extra region below the notice, such as the
@@ -15708,6 +15788,7 @@ declare global {
         "bx-radar-chart": HTMLBxRadarChartElement;
         "bx-radio-group": HTMLBxRadioGroupElement;
         "bx-ranked-bar-list": HTMLBxRankedBarListElement;
+        "bx-rating-input": HTMLBxRatingInputElement;
         "bx-restricted-access-notice": HTMLBxRestrictedAccessNoticeElement;
         "bx-review-decision": HTMLBxReviewDecisionElement;
         "bx-ring-progress": HTMLBxRingProgressElement;
@@ -23701,6 +23782,78 @@ declare namespace LocalJSX {
         "size"?: 'medium' | 'small';
     }
     /**
+     * A rating in stars. Each star is a native radio button, so the arrow keys move and select as they do in any browser.
+     * With `readonly` it shows a rating, such as the average of many, and takes no answer.
+     * @fires input - Native input event, when the rating changes.
+     * @fires change - When the user chooses or clears a rating.
+     */
+    interface BxRatingInput {
+        /**
+          * Blocks the field.
+          * @default false
+         */
+        "disabled"?: boolean;
+        /**
+          * States the problem and the fix. Makes the field invalid.
+          * @default ''
+         */
+        "error"?: string;
+        /**
+          * The `id` of a `<form>` element to associate this element with.
+         */
+        "form"?: string;
+        /**
+          * Hides the label visually. It stays available to screen readers.
+          * @default false
+         */
+        "hideLabel"?: boolean;
+        /**
+          * Help text under the label.
+          * @default ''
+         */
+        "hint"?: string;
+        /**
+          * The text of the label.
+          * @default ''
+         */
+        "label"?: string;
+        /**
+          * The number of stars, from 2 to 10.
+          * @default 5
+         */
+        "max"?: number;
+        /**
+          * The name the value is sent under with a form.
+          * @default ''
+         */
+        "name"?: string;
+        /**
+          * Adds "(optional)" to the label.
+          * @default false
+         */
+        "optional"?: boolean;
+        /**
+          * Shows the rating and takes no answer. The value can then have a decimal, such as 4.3.
+          * @default false
+         */
+        "readonly"?: boolean;
+        /**
+          * Marks the field as one that must be answered.
+          * @default false
+         */
+        "required"?: boolean;
+        /**
+          * The current value, sent with the form under the name.
+          * @default ''
+         */
+        "value"?: string;
+        /**
+          * What each rating means, from one star up, for example "Very poor" to "Very good".
+          * @default []
+         */
+        "words"?: string[];
+    }
+    /**
      * A restricted access notice tells users that content has legal limits on who may see or use it, and what the user
      * must do. The `variant` attribute sets the form: `page`, `section`, `export`, `document`, or `marker`. The short
      * texts are attributes. The content between the tags is an extra region below the notice, such as the
@@ -28501,6 +28654,19 @@ declare namespace LocalJSX {
         "numbered": boolean;
         "size": 'medium' | 'small';
     }
+    interface BxRatingInputAttributes {
+        "label": string;
+        "hint": string;
+        "error": string;
+        "name": string;
+        "required": boolean;
+        "disabled": boolean;
+        "optional": boolean;
+        "hideLabel": boolean;
+        "value": string;
+        "max": number;
+        "readonly": boolean;
+    }
     interface BxRestrictedAccessNoticeAttributes {
         "variant": 'page' | 'section' | 'export' | 'document' | 'marker';
         "label": string;
@@ -29294,6 +29460,7 @@ declare namespace LocalJSX {
         "bx-radar-chart": Omit<BxRadarChart, keyof BxRadarChartAttributes> & { [K in keyof BxRadarChart & keyof BxRadarChartAttributes]?: BxRadarChart[K] } & { [K in keyof BxRadarChart & keyof BxRadarChartAttributes as `attr:${K}`]?: BxRadarChartAttributes[K] } & { [K in keyof BxRadarChart & keyof BxRadarChartAttributes as `prop:${K}`]?: BxRadarChart[K] };
         "bx-radio-group": Omit<BxRadioGroup, keyof BxRadioGroupAttributes> & { [K in keyof BxRadioGroup & keyof BxRadioGroupAttributes]?: BxRadioGroup[K] } & { [K in keyof BxRadioGroup & keyof BxRadioGroupAttributes as `attr:${K}`]?: BxRadioGroupAttributes[K] } & { [K in keyof BxRadioGroup & keyof BxRadioGroupAttributes as `prop:${K}`]?: BxRadioGroup[K] };
         "bx-ranked-bar-list": Omit<BxRankedBarList, keyof BxRankedBarListAttributes> & { [K in keyof BxRankedBarList & keyof BxRankedBarListAttributes]?: BxRankedBarList[K] } & { [K in keyof BxRankedBarList & keyof BxRankedBarListAttributes as `attr:${K}`]?: BxRankedBarListAttributes[K] } & { [K in keyof BxRankedBarList & keyof BxRankedBarListAttributes as `prop:${K}`]?: BxRankedBarList[K] };
+        "bx-rating-input": Omit<BxRatingInput, keyof BxRatingInputAttributes> & { [K in keyof BxRatingInput & keyof BxRatingInputAttributes]?: BxRatingInput[K] } & { [K in keyof BxRatingInput & keyof BxRatingInputAttributes as `attr:${K}`]?: BxRatingInputAttributes[K] } & { [K in keyof BxRatingInput & keyof BxRatingInputAttributes as `prop:${K}`]?: BxRatingInput[K] };
         "bx-restricted-access-notice": Omit<BxRestrictedAccessNotice, keyof BxRestrictedAccessNoticeAttributes> & { [K in keyof BxRestrictedAccessNotice & keyof BxRestrictedAccessNoticeAttributes]?: BxRestrictedAccessNotice[K] } & { [K in keyof BxRestrictedAccessNotice & keyof BxRestrictedAccessNoticeAttributes as `attr:${K}`]?: BxRestrictedAccessNoticeAttributes[K] } & { [K in keyof BxRestrictedAccessNotice & keyof BxRestrictedAccessNoticeAttributes as `prop:${K}`]?: BxRestrictedAccessNotice[K] };
         "bx-review-decision": Omit<BxReviewDecision, keyof BxReviewDecisionAttributes> & { [K in keyof BxReviewDecision & keyof BxReviewDecisionAttributes]?: BxReviewDecision[K] } & { [K in keyof BxReviewDecision & keyof BxReviewDecisionAttributes as `attr:${K}`]?: BxReviewDecisionAttributes[K] } & { [K in keyof BxReviewDecision & keyof BxReviewDecisionAttributes as `prop:${K}`]?: BxReviewDecision[K] };
         "bx-ring-progress": Omit<BxRingProgress, keyof BxRingProgressAttributes> & { [K in keyof BxRingProgress & keyof BxRingProgressAttributes]?: BxRingProgress[K] } & { [K in keyof BxRingProgress & keyof BxRingProgressAttributes as `attr:${K}`]?: BxRingProgressAttributes[K] } & { [K in keyof BxRingProgress & keyof BxRingProgressAttributes as `prop:${K}`]?: BxRingProgress[K] };
@@ -30573,6 +30740,13 @@ declare module "@stencil/core" {
              * value is the figure with its unit, and the percent is the bar width from 0 to 100, where the largest item is 100.
              */
             "bx-ranked-bar-list": LocalJSX.IntrinsicElements["bx-ranked-bar-list"] & JSXBase.HTMLAttributes<HTMLBxRankedBarListElement>;
+            /**
+             * A rating in stars. Each star is a native radio button, so the arrow keys move and select as they do in any browser.
+             * With `readonly` it shows a rating, such as the average of many, and takes no answer.
+             * @fires input - Native input event, when the rating changes.
+             * @fires change - When the user chooses or clears a rating.
+             */
+            "bx-rating-input": LocalJSX.IntrinsicElements["bx-rating-input"] & JSXBase.HTMLAttributes<HTMLBxRatingInputElement>;
             /**
              * A restricted access notice tells users that content has legal limits on who may see or use it, and what the user
              * must do. The `variant` attribute sets the form: `page`, `section`, `export`, `document`, or `marker`. The short
