@@ -275,7 +275,7 @@
         "$description": "Large key figure in a statistic block.",
         "$extensions": {
           "bx": {
-            "fontVariantNumeric": "tabular-nums"
+            "fontVariantNumeric": "normal"
           }
         }
       },
@@ -291,7 +291,7 @@
         "$description": "Medium key figure in a statistic block.",
         "$extensions": {
           "bx": {
-            "fontVariantNumeric": "tabular-nums"
+            "fontVariantNumeric": "normal"
           }
         }
       }

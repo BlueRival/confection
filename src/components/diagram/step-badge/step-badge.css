@@ -29,7 +29,6 @@
     fill: var(--bx-color-text-inverse);
     text-anchor: middle;
     dominant-baseline: central;
-    font-variant-numeric: tabular-nums;
   }
 
   /* A drawing keeps a readable size. A narrow figure scrolls it sideways, and a wide figure stops it from growing. */

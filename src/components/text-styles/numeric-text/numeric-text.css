@@ -8,7 +8,7 @@
     font-size: var(--bx-type-body-md-font-size);
     line-height: var(--bx-type-body-md-line-height);
     letter-spacing: var(--bx-type-body-md-letter-spacing);
-    font-variant-numeric: var(--bx-type-kpi-md-font-variant-numeric);
+    font-variant-numeric: tabular-nums;
     text-align: end;
     white-space: nowrap;
   }

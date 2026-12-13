@@ -31,7 +31,6 @@
     font-family: var(--bx-type-kpi-md-font-family);
     font-weight: var(--bx-type-kpi-md-font-weight);
     font-size: var(--bx-type-kpi-md-font-size);
-    font-variant-numeric: tabular-nums;
   }
 
   .bx-gauge__band-name {

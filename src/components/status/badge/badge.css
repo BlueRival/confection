@@ -17,7 +17,6 @@
     font-size: var(--bx-type-label-sm-font-size);
     line-height: var(--bx-type-label-sm-line-height);
     letter-spacing: var(--bx-type-label-sm-letter-spacing);
-    font-variant-numeric: tabular-nums;
     white-space: nowrap;
   }
 

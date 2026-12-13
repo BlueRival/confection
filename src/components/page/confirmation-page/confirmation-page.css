@@ -66,7 +66,6 @@
   /* The reference is one identifier: it never breaks at a hyphen. */
   .bx-confirmation-page__reference-number {
     font-weight: var(--bx-font-weight-bold);
-    font-variant-numeric: tabular-nums;
     white-space: nowrap;
   }
 

@@ -86,7 +86,6 @@
   .bx-citation-reference__marker {
     padding-inline: 0.15em;
     font-weight: var(--bx-font-weight-semibold);
-    font-variant-numeric: tabular-nums;
     text-decoration-line: none;
     white-space: nowrap;
   }
