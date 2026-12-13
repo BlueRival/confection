@@ -33,7 +33,7 @@ The library is written to `dist/`.
 
 ## Use it with your brand
 
-Write a config. Every key is optional, and what you leave out has a default.
+Write a config. Every section is optional, and a section you leave out has a default. `type` names all three fonts when it is given.
 
 ```json
 {
@@ -41,12 +41,12 @@ Write a config. Every key is optional, and what you leave out has a default.
   "prefix": "acme",
   "name": "Acme",
   "color": { "seeds": { "from": "keys", "keys": [{ "hex": "#0B2545" }, { "hex": "#B8860B" }] } },
-  "type": { "display": { "family": "Source Serif 4" }, "text": { "family": "Work Sans" } },
+  "type": { "display": { "family": "Source Serif 4" }, "text": { "family": "Work Sans" }, "mono": { "family": "JetBrains Mono" } },
   "shape": { "corners": 4, "lines": "fine" }
 }
 ```
 
-`prefix` is the start of every element name, so `acme` gives `<acme-button>`. Without it the prefix is `cf`.
+`prefix` is the start of every element name, 2 to 4 lower case letters, so `acme` gives `<acme-button>`. Without it the prefix is `cf`.
 
 Build with the config:
 
@@ -68,7 +68,10 @@ npm run -s match:font -- path/to/font.ttf
 <link rel="stylesheet" href="dist/components/tokens.css">
 <link rel="stylesheet" href="dist/components/elements.css">
 <link rel="stylesheet" href="dist/components/icons.css">
-<script type="module" src="dist/components/define-all.js"></script>
+<script type="module">
+  import { defineAll } from './dist/components/define-all.js';
+  defineAll();
+</script>
 
 <cf-button>Save</cf-button>
 ```
@@ -81,4 +84,4 @@ npm test
 
 ## License
 
-MIT. Each font in `builder/stock/fonts` has its own license beside it.
+MIT. The fonts in `builder/stock/fonts` are under the SIL Open Font License 1.1. Each has its license text beside it.
