@@ -7389,11 +7389,13 @@ export namespace Components {
     }
     /**
      * The main sections of an application. It is a horizontal row at the wide range and a vertical list below it. It
-     * responds to the width of the nearest container, so inside an app header it follows the header.
+     * responds to the width of the nearest container, so inside an app header it follows the header. An entry with
+     * `children` is a group: a button that opens a panel of links, below the button in the row and in place in the list.
+     * It follows the Disclosure Navigation pattern of the WAI-ARIA Authoring Practices.
      */
     interface BxPrimaryNavigation {
         /**
-          * The entries to show, as a list.
+          * The entries to show, as a list. An entry with `children` is a group that opens a panel of links.
           * @default []
          */
         "items": PrimaryNavigationItem[];
@@ -13974,7 +13976,9 @@ declare global {
     };
     /**
      * The main sections of an application. It is a horizontal row at the wide range and a vertical list below it. It
-     * responds to the width of the nearest container, so inside an app header it follows the header.
+     * responds to the width of the nearest container, so inside an app header it follows the header. An entry with
+     * `children` is a group: a button that opens a panel of links, below the button in the row and in place in the list.
+     * It follows the Disclosure Navigation pattern of the WAI-ARIA Authoring Practices.
      */
     interface HTMLBxPrimaryNavigationElement extends Components.BxPrimaryNavigation, HTMLStencilElement {
     }
@@ -22807,11 +22811,13 @@ declare namespace LocalJSX {
     }
     /**
      * The main sections of an application. It is a horizontal row at the wide range and a vertical list below it. It
-     * responds to the width of the nearest container, so inside an app header it follows the header.
+     * responds to the width of the nearest container, so inside an app header it follows the header. An entry with
+     * `children` is a group: a button that opens a panel of links, below the button in the row and in place in the list.
+     * It follows the Disclosure Navigation pattern of the WAI-ARIA Authoring Practices.
      */
     interface BxPrimaryNavigation {
         /**
-          * The entries to show, as a list.
+          * The entries to show, as a list. An entry with `children` is a group that opens a panel of links.
           * @default []
          */
         "items"?: PrimaryNavigationItem[];
@@ -29859,7 +29865,9 @@ declare module "@stencil/core" {
             "bx-previous-and-next-pager": LocalJSX.IntrinsicElements["bx-previous-and-next-pager"] & JSXBase.HTMLAttributes<HTMLBxPreviousAndNextPagerElement>;
             /**
              * The main sections of an application. It is a horizontal row at the wide range and a vertical list below it. It
-             * responds to the width of the nearest container, so inside an app header it follows the header.
+             * responds to the width of the nearest container, so inside an app header it follows the header. An entry with
+             * `children` is a group: a button that opens a panel of links, below the button in the row and in place in the list.
+             * It follows the Disclosure Navigation pattern of the WAI-ARIA Authoring Practices.
              */
             "bx-primary-navigation": LocalJSX.IntrinsicElements["bx-primary-navigation"] & JSXBase.HTMLAttributes<HTMLBxPrimaryNavigationElement>;
             /**

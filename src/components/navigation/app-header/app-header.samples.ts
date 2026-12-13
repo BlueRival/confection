@@ -2,7 +2,7 @@ import type { Sample, SampleValue } from '../../../../spec-support/sample.ts';
 
 const ITEMS: SampleValue = [
   { href: '#home', label: 'Home', current: true },
-  { href: '#projects', label: 'Projects' },
+  { label: 'Projects', children: [{ href: '#active', label: 'Active projects' }, { href: '#closed', label: 'Closed projects' }] },
   { href: '#reports', label: 'Reports' },
 ];
 
