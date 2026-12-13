@@ -127,7 +127,7 @@ describe('untestedReport', () => {
   });
 
   it('names each untested family once, with the roles that use it', () => {
-    expect(untestedReport(named('Manrope', 'Manrope', 'JetBrains Mono'))).toEqual(['Untested fonts in use: Manrope (display, text), JetBrains Mono (mono). No full test run has been made with them.']);
+    expect(untestedReport(named('System UI', 'System UI', 'System Mono'))).toEqual(['Untested fonts in use: System UI (display, text), System Mono (mono). No full test run has been made with them.']);
   });
 });
 
