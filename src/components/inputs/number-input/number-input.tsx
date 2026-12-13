@@ -1,7 +1,7 @@
 // A single-line field for a number, with an optional prefix and suffix. It renders the form field and text input
 // inside its shadow root.
 import { AttachInternals, Component, Element, Listen, Prop, State, h } from '@stencil/core';
-import { BxTextControl } from '../../../shared/text-control';
+import { CfTextControl } from '../../../shared/text-control';
 import { liveValue } from '../../../shared/live';
 
 // Digits with an optional minus sign, optional groups of thousands separated by commas, and an optional decimal part.
@@ -21,7 +21,7 @@ const format = (n: number): string => n.toLocaleString('en-US', { maximumFractio
  * @part icon - Each icon it shows.
  */
 @Component({
-  tag: 'bx-number-input',
+  tag: 'cf-number-input',
   styleUrls: [
     '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../form-field/form-field.css',
     '../../feedback/inline-validation-message/inline-validation-message.css', '../text-input/text-input.css', 'number-input.css',
@@ -30,7 +30,7 @@ const format = (n: number): string => n.toLocaleString('en-US', { maximumFractio
   shadow: { delegatesFocus: true },
   formAssociated: true,
 })
-export class BxNumberInput extends BxTextControl {
+export class CfNumberInput extends CfTextControl {
   @Element() host!: HTMLElement;
   @AttachInternals() internals!: ElementInternals;
 
@@ -133,12 +133,12 @@ export class BxNumberInput extends BxTextControl {
 
   private classes(): Record<string, boolean> {
     return {
-      'bx-text-input': true,
-      'bx-number-input': true,
-      'bx-text-input--sm': this.size === 'sm',
-      [`bx-text-input--width-${this.width}`]: Boolean(this.width),
-      'bx-text-input--has-prefix': Boolean(this.prefixText),
-      'bx-text-input--has-suffix': Boolean(this.suffixText),
+      'cf-text-input': true,
+      'cf-number-input': true,
+      'cf-text-input--sm': this.size === 'sm',
+      [`cf-text-input--width-${this.width}`]: Boolean(this.width),
+      'cf-text-input--has-prefix': Boolean(this.prefixText),
+      'cf-text-input--has-suffix': Boolean(this.suffixText),
     };
   }
 
@@ -155,13 +155,13 @@ export class BxNumberInput extends BxTextControl {
 
   render() {
     return (
-      <div part="field" class={{ 'bx-form-field': true, 'bx-form-field--error': Boolean(this.shownError) }}>
+      <div part="field" class={{ 'cf-form-field': true, 'cf-form-field--error': Boolean(this.shownError) }}>
         {this.renderAbove()}
         {this.prefixText || this.suffixText ? (
-          <div class="bx-text-input__wrapper">
-            {this.prefixText ? <span class="bx-text-input__prefix" aria-hidden="true">{this.prefixText}</span> : null}
+          <div class="cf-text-input__wrapper">
+            {this.prefixText ? <span class="cf-text-input__prefix" aria-hidden="true">{this.prefixText}</span> : null}
             {this.renderBox(this.input())}
-            {this.suffixText ? <span class="bx-text-input__suffix" aria-hidden="true">{this.suffixText}</span> : null}
+            {this.suffixText ? <span class="cf-text-input__suffix" aria-hidden="true">{this.suffixText}</span> : null}
           </div>
         ) : this.renderBox(this.input())}
       </div>

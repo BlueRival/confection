@@ -1,54 +1,54 @@
 /* Implements components/chart-with-table-fallback/spec.md, spec version 0.1.0. */
 /** A chart with table fallback gives a chart a text summary, a data table one action away, values that the keyboard can reach, and a way to tell each series apart without color. */
-@layer bx.elements {
-  .bx-chart-with-table-fallback {
+@layer cf.elements {
+  .cf-chart-with-table-fallback {
     display: flex;
     flex-direction: column;
-    gap: var(--bx-space-150);
+    gap: var(--cf-space-150);
     min-inline-size: 0;
     margin: 0;
   }
 
-  .bx-chart-with-table-fallback__chart {
+  .cf-chart-with-table-fallback__chart {
     display: flex;
     align-items: center;
     justify-content: center;
     aspect-ratio: 3 / 1;
-    min-block-size: calc(var(--bx-space-400) * 6);
-    background: var(--bx-color-background-surface-sunken);
-    border-radius: var(--bx-radius-container);
-    color: var(--bx-color-text-secondary);
-    font-family: var(--bx-type-label-md-font-family);
-    font-size: var(--bx-type-label-md-font-size);
+    min-block-size: calc(var(--cf-space-400) * 6);
+    background: var(--cf-color-background-surface-sunken);
+    border-radius: var(--cf-radius-container);
+    color: var(--cf-color-text-secondary);
+    font-family: var(--cf-type-label-md-font-family);
+    font-size: var(--cf-type-label-md-font-size);
   }
 
-  .bx-chart-with-table-fallback__summary {
+  .cf-chart-with-table-fallback__summary {
     max-inline-size: 72ch;
     margin: 0;
-    color: var(--bx-color-text-secondary);
-    font-family: var(--bx-type-body-sm-font-family);
-    font-weight: var(--bx-type-body-sm-font-weight);
-    font-size: var(--bx-type-body-sm-font-size);
-    line-height: var(--bx-type-body-sm-line-height);
+    color: var(--cf-color-text-secondary);
+    font-family: var(--cf-type-body-sm-font-family);
+    font-weight: var(--cf-type-body-sm-font-weight);
+    font-size: var(--cf-type-body-sm-font-size);
+    line-height: var(--cf-type-body-sm-line-height);
   }
 
-  .bx-chart-with-table-fallback__toggle {
+  .cf-chart-with-table-fallback__toggle {
     inline-size: fit-content;
-    color: var(--bx-color-text-link);
-    font-family: var(--bx-type-label-md-font-family);
-    font-weight: var(--bx-font-weight-semibold);
-    font-size: var(--bx-type-label-md-font-size);
+    color: var(--cf-color-text-link);
+    font-family: var(--cf-type-label-md-font-family);
+    font-weight: var(--cf-font-weight-semibold);
+    font-size: var(--cf-type-label-md-font-size);
     text-decoration-line: underline;
     cursor: pointer;
   }
 
-  .bx-chart-with-table-fallback__table {
-    margin-block-start: var(--bx-space-150);
+  .cf-chart-with-table-fallback__table {
+    margin-block-start: var(--cf-space-150);
     overflow-x: auto;
   }
 
   @media print {
-    .bx-chart-with-table-fallback__toggle {
+    .cf-chart-with-table-fallback__toggle {
       display: none;
     }
   }

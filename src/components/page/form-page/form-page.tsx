@@ -14,13 +14,13 @@ const NARROW = 480;
  * heading, and lead are attributes. The fields are the content between the tags. The `form` element is the page's own:
  * put the tag inside `<form novalidate>`, and the fields and the submit button between the tags join that form, so the
  * browser submits it and the page validates on its `submit` event. Put the form in the main region of the page, for
- * example inside a `bx-app-shell`.
+ * example inside a `cf-app-shell`.
  *
- * @slot - The fields: `bx-text-input`, `bx-select`, `bx-radio-group`, and the like.
- * @slot nav - The line above the page: a `bx-breadcrumb`, or a Back button on a step of a longer form.
- * @slot errors - The `bx-error-summary`. It is drawn above the heading.
- * @slot progress - A `bx-progress-bar` between the eyebrow and the heading, for a step of a longer form.
- * @slot status - A message about the last submit, such as a `bx-callout` that says the form was saved.
+ * @slot - The fields: `cf-text-input`, `cf-select`, `cf-radio-group`, and the like.
+ * @slot nav - The line above the page: a `cf-breadcrumb`, or a Back button on a step of a longer form.
+ * @slot errors - The `cf-error-summary`. It is drawn above the heading.
+ * @slot progress - A `cf-progress-bar` between the eyebrow and the heading, for a step of a longer form.
+ * @slot status - A message about the last submit, such as a `cf-callout` that says the form was saved.
  * @slot actions - The buttons of the form. The first is the submit button, with `type="submit"`.
  * @slot aside - Help beside the form from the wide range, and under it below that: links and contact details.
  * @part base - The page.
@@ -38,14 +38,14 @@ const NARROW = 480;
  * @part aside-title - The heading of the aside.
  */
 @Component({
-  tag: 'bx-form-page',
+  tag: 'cf-form-page',
   styleUrls: [
     '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'form-page.css',
     '../../text-styles/eyebrow-label/eyebrow-label.css', '../../text-styles/page-title/page-title.css', 'form-page.host.css',
   ],
   shadow: true,
 })
-export class BxFormPage {
+export class CfFormPage {
   @Element() host!: HTMLElement;
 
   /** A short line above the heading that names the category. */
@@ -86,7 +86,7 @@ export class BxFormPage {
     if (!isSlot(slot)) return;
     const narrow = this.host.getBoundingClientRect().width < NARROW;
     for (const button of slot.assignedElements({ flatten: true })) {
-      if (button.localName !== 'bx-button') continue;
+      if (button.localName !== 'cf-button') continue;
       if (narrow && !button.hasAttribute('full-width')) {
         button.setAttribute('full-width', '');
         this.widened.add(button);
@@ -107,19 +107,19 @@ export class BxFormPage {
   private renderHeadingGroup(): VNode {
     const Title = headingTag(this.headingLevel, 1);
     return (
-      <div part="heading-group" class="bx-form-page__heading-group">
-        {this.eyebrow ? <p part="eyebrow" class="bx-eyebrow-label">{this.eyebrow}</p> : null}
+      <div part="heading-group" class="cf-form-page__heading-group">
+        {this.eyebrow ? <p part="eyebrow" class="cf-eyebrow-label">{this.eyebrow}</p> : null}
         <slot name="progress"></slot>
-        <Title part="title" class="bx-page-title" tabindex="-1">{this.heading}</Title>
-        {this.lead ? <p part="lead" class="bx-form-page__lead">{this.lead}</p> : null}
+        <Title part="title" class="cf-page-title" tabindex="-1">{this.heading}</Title>
+        {this.lead ? <p part="lead" class="cf-form-page__lead">{this.lead}</p> : null}
       </div>
     );
   }
 
   private renderAside(): VNode {
     return (
-      <aside part="aside" class="bx-form-page__aside" aria-labelledby={this.asideHeading ? 'aside-title' : undefined} aria-label={this.asideHeading ? undefined : 'Help'}>
-        {this.asideHeading ? <h2 part="aside-title" class="bx-form-page__aside-title" id="aside-title">{this.asideHeading}</h2> : null}
+      <aside part="aside" class="cf-form-page__aside" aria-labelledby={this.asideHeading ? 'aside-title' : undefined} aria-label={this.asideHeading ? undefined : 'Help'}>
+        {this.asideHeading ? <h2 part="aside-title" class="cf-form-page__aside-title" id="aside-title">{this.asideHeading}</h2> : null}
         <slot name="aside"></slot>
       </aside>
     );
@@ -128,16 +128,16 @@ export class BxFormPage {
   render(): VNode {
     const hasAside = this.slots.has('aside');
     return (
-      <div part="base" class={hasAside ? 'bx-form-page bx-form-page--with-aside' : 'bx-form-page'}>
-        <div part="body" class="bx-form-page__body">
-          {this.slots.has('nav') ? <div part="nav" class="bx-form-page__nav"><slot name="nav"></slot></div> : null}
-          <div part="column" class="bx-form-page__column">
+      <div part="base" class={hasAside ? 'cf-form-page cf-form-page--with-aside' : 'cf-form-page'}>
+        <div part="body" class="cf-form-page__body">
+          {this.slots.has('nav') ? <div part="nav" class="cf-form-page__nav"><slot name="nav"></slot></div> : null}
+          <div part="column" class="cf-form-page__column">
             <slot name="errors"></slot>
             {this.renderHeadingGroup()}
             <slot name="status"></slot>
-            <div part="form" class="bx-form-page__form">
-              <div part="fields" class="bx-form-page__fields"><slot></slot></div>
-              {this.slots.has('actions') ? <div part="actions" class="bx-form-page__actions"><slot name="actions" onSlotchange={this.onActionsChange}></slot></div> : null}
+            <div part="form" class="cf-form-page__form">
+              <div part="fields" class="cf-form-page__fields"><slot></slot></div>
+              {this.slots.has('actions') ? <div part="actions" class="cf-form-page__actions"><slot name="actions" onSlotchange={this.onActionsChange}></slot></div> : null}
             </div>
           </div>
           {hasAside ? this.renderAside() : null}

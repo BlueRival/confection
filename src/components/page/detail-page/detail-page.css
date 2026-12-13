@@ -1,55 +1,55 @@
 /* Implements layouts/detail-page/spec.md, spec version 0.2.0. */
-@layer bx.elements {
+@layer cf.elements {
   /* The page is a container, so the panels follow the width of the main region. */
-  .bx-detail-page {
+  .cf-detail-page {
     container-type: inline-size;
     display: flex;
     flex-direction: column;
-    gap: var(--bx-space-300);
+    gap: var(--cf-space-300);
   }
 
-  .bx-detail-page__title-row {
+  .cf-detail-page__title-row {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: var(--bx-space-100) var(--bx-space-200);
+    gap: var(--cf-space-100) var(--cf-space-200);
   }
 
-  .bx-detail-page__sections {
+  .cf-detail-page__sections {
     display: flex;
     flex-direction: column;
-    gap: var(--bx-space-300);
+    gap: var(--cf-space-300);
   }
 
-  .bx-detail-page__columns {
+  .cf-detail-page__columns {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: var(--bx-space-300);
+    gap: var(--cf-space-300);
   }
 
   /* A panel groups the fields or the rows of 1 section of the record. */
-  .bx-detail-page__panel {
+  .cf-detail-page__panel {
     display: flex;
     flex-direction: column;
-    gap: var(--bx-space-200);
+    gap: var(--cf-space-200);
     min-width: 0;
     block-size: 100%;
-    padding: var(--bx-space-250);
-    border: var(--bx-border-width-thin) solid var(--bx-color-border-subtle);
-    border-radius: var(--bx-radius-container);
-    background: var(--bx-color-background-surface);
+    padding: var(--cf-space-250);
+    border: var(--cf-border-width-thin) solid var(--cf-color-border-subtle);
+    border-radius: var(--cf-radius-container);
+    background: var(--cf-color-background-surface);
   }
 
-  .bx-detail-page__panel-header {
+  .cf-detail-page__panel-header {
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
     justify-content: space-between;
-    gap: var(--bx-space-050) var(--bx-space-200);
+    gap: var(--cf-space-050) var(--cf-space-200);
   }
 
   /* The activity history: newest first, a marker and a line for each entry. */
-  .bx-detail-page__activity {
+  .cf-detail-page__activity {
     display: flex;
     flex-direction: column;
     margin: 0;
@@ -57,64 +57,64 @@
     list-style: none;
   }
 
-  .bx-detail-page__activity-item {
+  .cf-detail-page__activity-item {
     position: relative;
     display: flex;
     flex-direction: column;
-    gap: var(--bx-space-025);
-    padding-block-end: var(--bx-space-250);
-    padding-inline-start: var(--bx-space-400);
+    gap: var(--cf-space-025);
+    padding-block-end: var(--cf-space-250);
+    padding-inline-start: var(--cf-space-400);
   }
 
-  .bx-detail-page__activity-item::before {
+  .cf-detail-page__activity-item::before {
     content: "";
     position: absolute;
-    inset-block-start: var(--bx-space-050);
+    inset-block-start: var(--cf-space-050);
     inset-inline-start: 0;
-    inline-size: var(--bx-space-150);
-    block-size: var(--bx-space-150);
-    border: var(--bx-border-width-thick) solid var(--bx-color-border-brand);
-    border-radius: var(--bx-radius-pill);
-    background: var(--bx-color-background-surface);
+    inline-size: var(--cf-space-150);
+    block-size: var(--cf-space-150);
+    border: var(--cf-border-width-thick) solid var(--cf-color-border-brand);
+    border-radius: var(--cf-radius-pill);
+    background: var(--cf-color-background-surface);
   }
 
-  .bx-detail-page__activity-item::after {
+  .cf-detail-page__activity-item::after {
     content: "";
     position: absolute;
-    inset-block: var(--bx-space-250) 0;
-    inset-inline-start: calc(var(--bx-space-050) + var(--bx-space-025));
-    inline-size: var(--bx-border-width-thin);
-    background: var(--bx-color-border-default);
+    inset-block: var(--cf-space-250) 0;
+    inset-inline-start: calc(var(--cf-space-050) + var(--cf-space-025));
+    inline-size: var(--cf-border-width-thin);
+    background: var(--cf-color-border-default);
   }
 
-  .bx-detail-page__activity-item:last-child {
+  .cf-detail-page__activity-item:last-child {
     padding-block-end: 0;
   }
 
-  .bx-detail-page__activity-item:last-child::after {
+  .cf-detail-page__activity-item:last-child::after {
     display: none;
   }
 
-  .bx-detail-page__activity-time {
-    color: var(--bx-color-text-secondary);
-    font-family: var(--bx-type-body-sm-font-family);
-    font-size: var(--bx-type-body-sm-font-size);
-    line-height: var(--bx-type-body-sm-line-height);
+  .cf-detail-page__activity-time {
+    color: var(--cf-color-text-secondary);
+    font-family: var(--cf-type-body-sm-font-family);
+    font-size: var(--cf-type-body-sm-font-size);
+    line-height: var(--cf-type-body-sm-line-height);
   }
 
-  .bx-detail-page__activity-text {
-    font-family: var(--bx-type-body-md-font-family);
-    font-size: var(--bx-type-body-md-font-size);
-    line-height: var(--bx-type-body-md-line-height);
+  .cf-detail-page__activity-text {
+    font-family: var(--cf-type-body-md-font-family);
+    font-size: var(--cf-type-body-md-font-size);
+    line-height: var(--cf-type-body-md-line-height);
   }
 
   @container (min-width: 800px) {
-    .bx-detail-page__columns {
+    .cf-detail-page__columns {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .bx-detail-page__panel {
-      padding: var(--bx-space-300);
+    .cf-detail-page__panel {
+      padding: var(--cf-space-300);
     }
   }
 }

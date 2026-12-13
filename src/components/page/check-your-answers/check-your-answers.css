@@ -1,72 +1,72 @@
 /* Implements layouts/check-your-answers/spec.md, spec version 0.2.0. */
-@layer bx.elements {
-  .bx-check-your-answers {
+@layer cf.elements {
+  .cf-check-your-answers {
     display: flex;
     flex-direction: column;
-    gap: var(--bx-space-400);
+    gap: var(--cf-space-400);
     min-inline-size: 0;
   }
 
-  .bx-check-your-answers__section {
+  .cf-check-your-answers__section {
     display: flex;
     flex-direction: column;
-    gap: var(--bx-space-150);
+    gap: var(--cf-space-150);
     min-inline-size: 0;
   }
 
   /* The row adds an action to the key-value list row. On narrow the key, value, and action stack. */
-  .bx-check-your-answers__action {
+  .cf-check-your-answers__action {
     min-inline-size: 0;
     margin: 0;
-    font-family: var(--bx-type-label-lg-font-family);
-    font-weight: var(--bx-type-label-lg-font-weight);
-    font-size: var(--bx-type-label-lg-font-size);
-    line-height: var(--bx-type-label-lg-line-height);
-    letter-spacing: var(--bx-type-label-lg-letter-spacing);
+    font-family: var(--cf-type-label-lg-font-family);
+    font-weight: var(--cf-type-label-lg-font-weight);
+    font-size: var(--cf-type-label-lg-font-size);
+    line-height: var(--cf-type-label-lg-line-height);
+    letter-spacing: var(--cf-type-label-lg-letter-spacing);
   }
 
-  .bx-check-your-answers__link {
+  .cf-check-your-answers__link {
     display: inline-flex;
     align-items: center;
-    min-block-size: var(--bx-size-target-comfortable);
-    color: var(--bx-color-text-link);
+    min-block-size: var(--cf-size-target-comfortable);
+    color: var(--cf-color-text-link);
   }
 
-  .bx-check-your-answers__link:hover {
-    color: var(--bx-color-text-link-hover);
+  .cf-check-your-answers__link:hover {
+    color: var(--cf-color-text-link-hover);
   }
 
-  .bx-check-your-answers__link:focus-visible {
-    border-radius: var(--bx-radius-detail);
-    outline: var(--bx-focus-ring-width) solid var(--bx-focus-ring-color);
-    outline-offset: var(--bx-focus-ring-offset);
+  .cf-check-your-answers__link:focus-visible {
+    border-radius: var(--cf-radius-detail);
+    outline: var(--cf-focus-ring-width) solid var(--cf-focus-ring-color);
+    outline-offset: var(--cf-focus-ring-offset);
   }
 
-  .bx-check-your-answers__empty {
-    color: var(--bx-color-text-secondary);
+  .cf-check-your-answers__empty {
+    color: var(--cf-color-text-secondary);
   }
 
-  .bx-check-your-answers__declaration {
+  .cf-check-your-answers__declaration {
     display: flex;
     flex-direction: column;
-    gap: var(--bx-space-150);
-    padding: var(--bx-space-250);
-    border: var(--bx-border-width-thin) solid var(--bx-color-border-subtle);
-    border-radius: var(--bx-radius-container);
-    background: var(--bx-color-background-surface-subtle);
+    gap: var(--cf-space-150);
+    padding: var(--cf-space-250);
+    border: var(--cf-border-width-thin) solid var(--cf-color-border-subtle);
+    border-radius: var(--cf-radius-container);
+    background: var(--cf-color-background-surface-subtle);
   }
 
   @container (min-width: 480px) {
-    .bx-check-your-answers__list .bx-check-your-answers__row {
+    .cf-check-your-answers__list .cf-check-your-answers__row {
       grid-template-columns: minmax(0, 1fr) minmax(0, 2fr) 8ch;
       align-items: center;
     }
 
-    .bx-check-your-answers__link {
-      min-block-size: var(--bx-size-target-min);
+    .cf-check-your-answers__link {
+      min-block-size: var(--cf-size-target-min);
     }
 
-    .bx-check-your-answers__action {
+    .cf-check-your-answers__action {
       justify-self: end;
     }
   }

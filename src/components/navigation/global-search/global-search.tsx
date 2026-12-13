@@ -16,9 +16,9 @@ let nextId = 0;
  *
  * `suggestions` is an array of `{ label, type, href, description }`.
  *
- * @fires bx-search-input - The query changed. `detail.query` is the text.
- * @fires bx-search-select - The user chose a suggestion. Cancelable. `detail` is `{ label, type, href }`. Unless canceled, the page goes to `href`.
- * @fires bx-search - The user sent the query. Cancelable. `detail.query` is the text. Unless canceled, the page goes to `action` with the query.
+ * @fires cf-search-input - The query changed. `detail.query` is the text.
+ * @fires cf-search-select - The user chose a suggestion. Cancelable. `detail` is `{ label, type, href }`. Unless canceled, the page goes to `href`.
+ * @fires cf-search - The user sent the query. Cancelable. `detail.query` is the text. Unless canceled, the page goes to `action` with the query.
  * @part form - The search form.
  * @part label - The field label.
  * @part field - The bordered area around the input and button.
@@ -30,19 +30,19 @@ let nextId = 0;
  * @part icon - Each icon it shows.
  */
 @Component({
-  tag: 'bx-global-search',
+  tag: 'cf-global-search',
   styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../../actions/button/button.css', 'global-search.css', 'global-search.host.css'],
   shadow: true,
 })
-export class BxGlobalSearch {
+export class CfGlobalSearch {
   @Element() host!: HTMLElement;
 
   /** The query changed. `detail.query` is the text. */
-  @Event({ eventName: 'bx-search-input', bubbles: true, composed: true, cancelable: false }) bxSearchInput!: EventEmitter<{ query: string }>;
+  @Event({ eventName: 'cf-search-input', bubbles: true, composed: true, cancelable: false }) cfSearchInput!: EventEmitter<{ query: string }>;
   /** The user chose a suggestion. Cancelable. `detail` is `{ label, type, href }`. Unless canceled, the page goes to `href`. */
-  @Event({ eventName: 'bx-search-select', bubbles: true, composed: true, cancelable: true }) bxSearchSelect!: EventEmitter<{ label: string; type: string; href: string }>;
+  @Event({ eventName: 'cf-search-select', bubbles: true, composed: true, cancelable: true }) cfSearchSelect!: EventEmitter<{ label: string; type: string; href: string }>;
   /** The user sent the query. Cancelable. `detail.query` is the text. Unless canceled, the page goes to `action` with the query. */
-  @Event({ eventName: 'bx-search', bubbles: true, composed: true, cancelable: true }) bxSearch!: EventEmitter<{ query: string }>;
+  @Event({ eventName: 'cf-search', bubbles: true, composed: true, cancelable: true }) cfSearch!: EventEmitter<{ query: string }>;
 
   /** Suggestions to show, as a list. */
   @Prop() suggestions: SearchSuggestion[] = [];
@@ -69,7 +69,7 @@ export class BxGlobalSearch {
 
   @State() _active = -1;
 
-  private readonly uid = `bx-global-search-${++nextId}`;
+  private readonly uid = `cf-global-search-${++nextId}`;
 
   // The suggestions shown now, in display order: grouped by type, types in order of first appearance.
   private get shown(): SearchSuggestion[] {
@@ -118,7 +118,7 @@ export class BxGlobalSearch {
   private choose(option: SearchOption): void {
     this.open = false;
     this._active = -1;
-    const proceed = !this.bxSearchSelect.emit({ label: option.label, type: option.type ?? '', href: option.href ?? '' }).defaultPrevented;
+    const proceed = !this.cfSearchSelect.emit({ label: option.label, type: option.type ?? '', href: option.href ?? '' }).defaultPrevented;
     if (proceed && option.href) window.location.assign(option.href);
   }
 
@@ -127,7 +127,7 @@ export class BxGlobalSearch {
     if (!query) return;
     this.open = false;
     this._active = -1;
-    const proceed = !this.bxSearch.emit({ query }).defaultPrevented;
+    const proceed = !this.cfSearch.emit({ query }).defaultPrevented;
     if (proceed && this.action) {
       const url = new URL(this.action, window.location.href);
       url.searchParams.set(this.name, query);
@@ -138,7 +138,7 @@ export class BxGlobalSearch {
   private readonly handleInput = (event: Event): void => {
     this.value = (event.target as HTMLInputElement).value;
     this.open = this.canOpen;
-    this.bxSearchInput.emit({ query: this.value });
+    this.cfSearchInput.emit({ query: this.value });
   };
 
   private pressEnter(): void {
@@ -153,7 +153,7 @@ export class BxGlobalSearch {
       this._active = -1;
     } else if (this.value) {
       this.value = '';
-      this.bxSearchInput.emit({ query: '' });
+      this.cfSearchInput.emit({ query: '' });
     }
   }
 
@@ -203,28 +203,28 @@ export class BxGlobalSearch {
     const selected = index === this._active ? 'true' : 'false';
     if (option.all) {
       return (
-        <div part="option" id={id} role="option" aria-selected={selected} class="bx-global-search__option bx-global-search__all"
+        <div part="option" id={id} role="option" aria-selected={selected} class="cf-global-search__option cf-global-search__all"
           onPointerDown={this.keepFocus} onClick={() => this.send()}>
-          <Icon name="search" class="bx-global-search__all-icon" /><span>{option.label}</span>
+          <Icon name="search" class="cf-global-search__all-icon" /><span>{option.label}</span>
         </div>
       );
     }
     return (
-      <div part="option" id={id} role="option" aria-selected={selected} class="bx-global-search__option"
+      <div part="option" id={id} role="option" aria-selected={selected} class="cf-global-search__option"
         onPointerDown={this.keepFocus} onClick={() => this.choose(option)}>
-        <span class="bx-global-search__option-title">{option.label}</span>
-        {option.description ? <span class="bx-global-search__option-detail">{option.description}</span> : null}
+        <span class="cf-global-search__option-title">{option.label}</span>
+        {option.description ? <span class="cf-global-search__option-detail">{option.description}</span> : null}
       </div>
     );
   }
 
   private renderGroups(shown: SearchSuggestion[]) {
-    if (!shown.length) return <div class="bx-global-search__empty">No suggestions. Press Enter to search all results.</div>;
+    if (!shown.length) return <div class="cf-global-search__empty">No suggestions. Press Enter to search all results.</div>;
     const types = [...new Set(shown.map((s) => s.type ?? ''))];
     let index = -1;
     return types.map((type, g) => (
-      <div part="group" class="bx-global-search__group" role="group" aria-labelledby={type ? `${this.uid}-group-${g}` : undefined}>
-        {type ? <div id={`${this.uid}-group-${g}`} class="bx-global-search__group-label" role="presentation">{type}</div> : null}
+      <div part="group" class="cf-global-search__group" role="group" aria-labelledby={type ? `${this.uid}-group-${g}` : undefined}>
+        {type ? <div id={`${this.uid}-group-${g}`} class="cf-global-search__group-label" role="presentation">{type}</div> : null}
         {shown.filter((s) => (s.type ?? '') === type).map((s) => this.renderOption(s, ++index))}
       </div>
     ));
@@ -235,24 +235,24 @@ export class BxGlobalSearch {
     const all = this.options[shown.length];
     const activeId = this.open && this._active >= 0 ? `${this.uid}-option-${this._active}` : undefined;
     return (
-      <form part="form" role="search" class={{ 'bx-global-search': true, 'bx-global-search--open': this.open }}
+      <form part="form" role="search" class={{ 'cf-global-search': true, 'cf-global-search--open': this.open }}
         onSubmit={this.handleSubmit} onFocusin={this.handleFocusin} onFocusout={this.handleFocusout}>
-        <label part="label" htmlFor="input" class={this.showLabel ? 'bx-global-search__label' : 'bx-visually-hidden-text'}>{this.label}</label>
-        <div part="field" class="bx-global-search__field">
-          <Icon name="search" class="bx-global-search__icon" />
-          <input part="input" id="input" class="bx-global-search__input" type="text" name={this.name} value={this.value}
+        <label part="label" htmlFor="input" class={this.showLabel ? 'cf-global-search__label' : 'cf-visually-hidden-text'}>{this.label}</label>
+        <div part="field" class="cf-global-search__field">
+          <Icon name="search" class="cf-global-search__icon" />
+          <input part="input" id="input" class="cf-global-search__input" type="text" name={this.name} value={this.value}
             placeholder={this.placeholder} autocomplete="off" disabled={this.disabled}
             role="combobox" aria-expanded={this.open ? 'true' : 'false'} aria-controls={`${this.uid}-popup`}
             aria-autocomplete="list" aria-activedescendant={activeId}
             onInput={this.handleInput} onKeyDown={this.handleKeydown} />
-          <button part="submit" type="submit" class="bx-button bx-button--primary bx-button--icon-only bx-global-search__submit"
-            aria-label="Search" disabled={this.disabled}><Icon name="search" class="bx-button__icon" /></button>
+          <button part="submit" type="submit" class="cf-button cf-button--primary cf-button--icon-only cf-global-search__submit"
+            aria-label="Search" disabled={this.disabled}><Icon name="search" class="cf-button__icon" /></button>
         </div>
-        <div part="popup" id={`${this.uid}-popup`} class="bx-global-search__popup" role="listbox" aria-label="Suggestions">
+        <div part="popup" id={`${this.uid}-popup`} class="cf-global-search__popup" role="listbox" aria-label="Suggestions">
           {this.renderGroups(shown)}
           {all ? this.renderOption(all, shown.length) : null}
         </div>
-        <div class="bx-visually-hidden-text" role="status" aria-live="polite">{this.status(shown.length)}</div>
+        <div class="cf-visually-hidden-text" role="status" aria-live="polite">{this.status(shown.length)}</div>
       </form>
     );
   }

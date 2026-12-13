@@ -13,8 +13,8 @@ interface CardHost extends HTMLElement { open: boolean; show: () => Promise<void
 
 // A card about a link, with a link in the card. The frame hears the pointer and the focus.
 async function card(settings: Record<string, unknown> = {}): Promise<{ host: CardHost; frame: HTMLElement; link: HTMLElement; inner: HTMLElement }> {
-  const host = await mountElement<CardHost>('bx-hover-card', { delay: 300, ...settings }, '<a slot="trigger" href="#dana">Dana</a><a class="inner" href="#mail">Email</a>');
-  return { host, frame: inside(host, '.bx-hover-card'), link: host.querySelector<HTMLElement>('[slot]')!, inner: host.querySelector<HTMLElement>('.inner')! };
+  const host = await mountElement<CardHost>('cf-hover-card', { delay: 300, ...settings }, '<a slot="trigger" href="#dana">Dana</a><a class="inner" href="#mail">Email</a>');
+  return { host, frame: inside(host, '.cf-hover-card'), link: host.querySelector<HTMLElement>('[slot]')!, inner: host.querySelector<HTMLElement>('.inner')! };
 }
 
 // Moves the mock clock on and draws what it changed.
@@ -70,8 +70,8 @@ describe('opening a hover card', () => {
 
   it('tells the page when it has opened and when it has closed', async () => {
     const { host } = await card();
-    const opened = heard(host, 'bx-open');
-    const closed = heard(host, 'bx-close');
+    const opened = heard(host, 'cf-open');
+    const closed = heard(host, 'cf-close');
     await host.show();
     await rendered();
     expect([opened.length, closed.length]).toEqual([1, 0]);
@@ -141,7 +141,7 @@ describe('placing a hover card', () => {
     { where: 'above a link at the bottom', left: 100, top: 740, moved: '0px', above: true },
   ])('opens $where', async ({ left, top, moved, above, direction = 'ltr' }) => {
     document.documentElement.style.direction = direction;
-    const layout = placeBoxes({ '.bx-hover-card': [left, top, 60, 20], '.bx-hover-card__card': CARD });
+    const layout = placeBoxes({ '.cf-hover-card': [left, top, 60, 20], '.cf-hover-card__card': CARD });
     try {
       const { host, frame } = await card({ open: true });
       await rendered();
@@ -154,16 +154,16 @@ describe('placing a hover card', () => {
   });
 
   it('moves back into a window that has become narrower, for as long as it is open', async () => {
-    const layout = placeBoxes({ '.bx-hover-card': [100, 100, 60, 20], '.bx-hover-card__card': CARD });
+    const layout = placeBoxes({ '.cf-hover-card': [100, 100, 60, 20], '.cf-hover-card__card': CARD });
     try {
       const { host } = await card({ open: true });
       const moved = (): string => inside(host, '[part=card]').style.getPropertyValue('--_left');
-      layout.places['.bx-hover-card'] = [1200, 100, 60, 20];
+      layout.places['.cf-hover-card'] = [1200, 100, 60, 20];
       window.dispatchEvent(new Event('resize'));
       expect(moved()).toBe('-236px');
       await host.hide();
       await rendered();
-      layout.places['.bx-hover-card'] = [100, 100, 60, 20];
+      layout.places['.cf-hover-card'] = [100, 100, 60, 20];
       window.dispatchEvent(new Event('resize'));
       expect(moved()).toBe('-236px');
     } finally {
@@ -172,4 +172,4 @@ describe('placing a hover card', () => {
   });
 });
 
-checkContract(import.meta.dirname, samples, { classes: ['bx-hover-card--above'], settings: ['delay'] });
+checkContract(import.meta.dirname, samples, { classes: ['cf-hover-card--above'], settings: ['delay'] });

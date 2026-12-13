@@ -16,11 +16,11 @@ interface ComboHost extends HTMLElement { value: string; open: boolean; options:
 
 // The combobox of four fruits, its input, the option that a screen reader is told is active, and what the status region says.
 async function fruit(settings: Record<string, unknown> = {}): Promise<{ host: ComboHost; input: HTMLInputElement; active: () => string | undefined; said: () => string }> {
-  const host = await mountElement<ComboHost>('bx-combobox', { label: 'Fruit', options: FRUIT, ...settings });
+  const host = await mountElement<ComboHost>('cf-combobox', { label: 'Fruit', options: FRUIT, ...settings });
   const input = inside<HTMLInputElement>(host, 'input');
   const active = (): string | undefined => {
     const id = input.getAttribute('aria-activedescendant');
-    return id === null ? undefined : inside(host, `#${id} .bx-combobox__option-label`).textContent;
+    return id === null ? undefined : inside(host, `#${id} .cf-combobox__option-label`).textContent;
   };
   return { host, input, active, said: () => inside(host, '[role="status"]').textContent };
 }
@@ -31,8 +31,8 @@ afterEach(() => {
 });
 
 describe('combobox', () => {
-  it('renders bx-combobox with its defaults', async () => {
-    const host = await mount('<bx-combobox></bx-combobox>');
+  it('renders cf-combobox with its defaults', async () => {
+    const host = await mount('<cf-combobox></cf-combobox>');
     expect(host.classList.contains('hydrated')).toBe(true);
   });
 
@@ -43,7 +43,7 @@ describe('combobox', () => {
     await enter(input, 'cit');
     expect([textsOf(host, '[role="option"]'), said()]).toEqual([['Citron'], '1 result available']);
     await enter(input, 'zzz');
-    expect([textsOf(host, '[role="option"]'), textsOf(host, '.bx-combobox__message'), said(), active()]).toEqual([[], ['No results found'], 'No results found', undefined]);
+    expect([textsOf(host, '[role="option"]'), textsOf(host, '.cf-combobox__message'), said(), active()]).toEqual([[], ['No results found'], 'No results found', undefined]);
   });
 
   it('opens and moves with the arrow keys, wraps at the ends, and skips a disabled option', async () => {
@@ -104,7 +104,7 @@ describe('combobox', () => {
   it('closes and commits the text on a press outside, and stays open for a press inside', async () => {
     const { host, input } = await fruit();
     await enter(input, 'citron');
-    await point(inside(host, '.bx-combobox__popup'), 'pointerdown');
+    await point(inside(host, '.cf-combobox__popup'), 'pointerdown');
     expect([host.open, host.value]).toEqual([true, '']);
     await point(document.body, 'pointerdown');
     expect([host.open, host.value, input.value]).toEqual([false, 'citron', 'Citron']);
@@ -113,7 +113,7 @@ describe('combobox', () => {
   it('chooses a clicked option but not a disabled one, and does not open when it is disabled', async () => {
     const { host, input } = await fruit({ required: true });
     expect(internalsOf(host).validationMessage).toBe('Choose an option');
-    await click(inside(host, '.bx-combobox__toggle'));
+    await click(inside(host, '.cf-combobox__toggle'));
     const [, banana, cherry] = [...host.shadowRoot!.querySelectorAll<HTMLElement>('[role="option"]')];
     await click(banana!);
     expect([host.value, host.open]).toEqual(['', true]);
@@ -136,7 +136,7 @@ describe('combobox', () => {
     expect(asked).toEqual([]);
     await vi.advanceTimersByTimeAsync(1);
     await rendered();
-    expect([asked, textsOf(host, '.bx-combobox__message')]).toEqual([['ap'], ['Loading results']]);
+    expect([asked, textsOf(host, '.cf-combobox__message')]).toEqual([['ap'], ['Loading results']]);
     await enter(input, 'ch');
     await vi.advanceTimersByTimeAsync(100);
     answers.get('ch')?.([{ value: 'cherry', label: 'Cherry' }]);
@@ -144,29 +144,29 @@ describe('combobox', () => {
     answers.get('ap')?.([{ value: 'apple', label: 'Apple' }]);
     await vi.advanceTimersByTimeAsync(0);
     await rendered();
-    expect([textsOf(host, '[role="option"]'), textsOf(host, '.bx-combobox__message')]).toEqual([['Cherry'], []]);
+    expect([textsOf(host, '[role="option"]'), textsOf(host, '.cf-combobox__message')]).toEqual([['Cherry'], []]);
   });
 
-  it('shows the failure text, tells the page with bx-filter-error, and tries again on the next key', async () => {
+  it('shows the failure text, tells the page with cf-filter-error, and tries again on the next key', async () => {
     vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
     const error = new Error('offline');
     const log = vi.spyOn(console, 'error').mockImplementation(() => undefined);
     let down = true;
     const filter = (): Promise<unknown> => (down ? Promise.reject(error) : Promise.resolve([{ value: 'apple', label: 'Apple' }]));
     const { host, input, said } = await fruit({ filter, options: [], debounce: 10 });
-    const failures = heard(host, 'bx-filter-error');
+    const failures = heard(host, 'cf-filter-error');
     await enter(input, 'a');
     await vi.advanceTimersByTimeAsync(10);
     await rendered();
     const text = 'Results could not be loaded. Try again.';
     expect(log).toHaveBeenCalledTimes(1);
     expect(failures).toEqual([{ text, error }]);
-    expect([textsOf(host, '.bx-combobox__message'), textsOf(host, '[role="option"]'), said()]).toEqual([[text], [], text]);
+    expect([textsOf(host, '.cf-combobox__message'), textsOf(host, '[role="option"]'), said()]).toEqual([[text], [], text]);
     down = false;
     await enter(input, 'ap');
     await vi.advanceTimersByTimeAsync(10);
     await rendered();
-    expect([textsOf(host, '.bx-combobox__message'), textsOf(host, '[role="option"]'), failures.length]).toEqual([[], ['Apple'], 1]);
+    expect([textsOf(host, '.cf-combobox__message'), textsOf(host, '[role="option"]'), failures.length]).toEqual([[], ['Apple'], 1]);
   });
 });
 
@@ -194,7 +194,7 @@ describe('where the list of a combobox opens', () => {
 
   it('opens and closes with the toggle button, and keeps the focus in the field', async () => {
     const { host, input } = await fruit();
-    const toggle = inside(host, '.bx-combobox__toggle');
+    const toggle = inside(host, '.cf-combobox__toggle');
     await click(toggle);
     expect([host.open, toggle.getAttribute('aria-expanded'), input.getAttribute('aria-expanded')]).toEqual([true, 'true', 'true']);
     await click(toggle);
@@ -203,7 +203,7 @@ describe('where the list of a combobox opens', () => {
 
   it('keeps the focus in the field while the toggle button or an option is pressed', async () => {
     const { host } = await fruit({ open: true });
-    const pressed = [inside(host, '.bx-combobox__toggle'), allInside(host, '[role="option"]')[0]!];
+    const pressed = [inside(host, '.cf-combobox__toggle'), allInside(host, '[role="option"]')[0]!];
     for (const target of pressed) expect((await point(target, 'mousedown')).defaultPrevented).toBe(true);
   });
 
@@ -216,12 +216,12 @@ describe('where the list of a combobox opens', () => {
   it('shows the hint of an option, and finds the option by it', async () => {
     const { host, input } = await fruit({ options: [{ value: 'apple', label: 'Apple', hint: 'Grown here' }, { value: 'cherry', label: 'Cherry' }] });
     await enter(input, 'grown');
-    expect([textsOf(host, '.bx-combobox__option-label'), textsOf(host, '.bx-combobox__option-hint')]).toEqual([['Apple'], ['Grown here']]);
+    expect([textsOf(host, '.cf-combobox__option-label'), textsOf(host, '.cf-combobox__option-hint')]).toEqual([['Apple'], ['Grown here']]);
   });
 
   it('submits the form when Enter is pressed with the list closed, with the typed name chosen first', async () => {
-    const form = await mount<HTMLFormElement>('<form><bx-combobox label="Fruit"></bx-combobox></form>');
-    const host = inside(form, 'bx-combobox') as ComboHost;
+    const form = await mount<HTMLFormElement>('<form><cf-combobox label="Fruit"></cf-combobox></form>');
+    const host = inside(form, 'cf-combobox') as ComboHost;
     Reflect.set(host, 'options', FRUIT);
     await rendered();
     const submit = vi.spyOn(form, 'requestSubmit').mockImplementation(() => undefined);
@@ -235,7 +235,7 @@ describe('where the list of a combobox opens', () => {
   it('makes the option under the pointer active, and shows a given error as the validity', async () => {
     const { host, input, active } = await fruit({ error: 'Pick a fruit' });
     expect(internalsOf(host).validationMessage).toBe('Pick a fruit');
-    await click(inside(host, '.bx-combobox__toggle'));
+    await click(inside(host, '.cf-combobox__toggle'));
     const options = allInside(host, '[role="option"]');
     await point(options[2]!, 'mousemove');
     expect(active()).toBe('Cherry');
@@ -304,9 +304,9 @@ describe('a combobox that takes values of its user', () => {
 // What a floating label does is checked in the text input. This checks when the label of this field rests in its box.
 it('rests a floating label in the box only while the field is empty', async () => {
   const rests = async (settings: Record<string, unknown>): Promise<boolean> => {
-    const box = inside(await mountElement('bx-combobox', { label: 'Answer', floatingLabel: true, ...settings }), '.bx-floating-label');
+    const box = inside(await mountElement('cf-combobox', { label: 'Answer', floatingLabel: true, ...settings }), '.cf-floating-label');
     expect(box.querySelector('#control')).not.toBeNull();
-    return box.classList.contains('bx-floating-label--resting');
+    return box.classList.contains('cf-floating-label--resting');
   };
   expect([await rests({ options: [{ value: 'a', label: 'Apple' }] }), await rests({ value: 'a', options: [{ value: 'a', label: 'Apple' }] })]).toEqual([true, false]);
 });
@@ -315,7 +315,7 @@ checkContract(import.meta.dirname, samples, {
   parts: ['message'],
   settings: ['allowCustom', 'customText', 'debounce', 'filterErrorText', 'loadingText', 'name', 'noResultsText', 'optional', 'valueLabel'],
   classes: [
-    'bx-combobox--above', 'bx-combobox__checkbox', 'bx-combobox__message', 'bx-combobox__option--active', 'bx-combobox__option--multiple',
-    'bx-combobox__option-hint', 'bx-combobox__option--custom',
+    'cf-combobox--above', 'cf-combobox__checkbox', 'cf-combobox__message', 'cf-combobox__option--active', 'cf-combobox__option--multiple',
+    'cf-combobox__option-hint', 'cf-combobox__option--custom',
   ],
 });

@@ -30,7 +30,7 @@
 
 ## Related items
 
-- `empty-state`: the empty state of a page or list. This component uses the markup of the empty-state component (the `bx-empty-state` classes) and adds only chart sizes.
+- `empty-state`: the empty state of a page or list. This component uses the markup of the empty-state component (the `cf-empty-state` classes) and adds only chart sizes.
 - `no-results-state`, `error-state`, `loading-state`: the other reasons for no content.
 - `chart-card`: the card that holds a chart and this message.
 - `scatter-plot`, `bubble-chart`, `heatmap`, `matrix-grid`, `status-strip`, `gantt-chart`, `roadmap-chart`: charts that show it.

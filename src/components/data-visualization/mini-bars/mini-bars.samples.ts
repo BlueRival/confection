@@ -4,7 +4,7 @@ const DAYS = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 const named = (labels: string[], values: Array<number | null>) => values.map((value, i) => ({ label: labels[i]!, value }));
 
 export const samples: readonly Sample[] = [
-  { name: 'Failed sign-ins, last 7 days', tag: 'bx-mini-bars', settings: { label: 'Failed sign-ins, last 7 days', format: 'number', data: named(DAYS, [12, 9, 14, 7, 11, 3, 4]) }, html: '' },
-  { name: 'Spend, last bar emphasized', tag: 'bx-mini-bars', settings: { label: 'Spend, last 7 days', format: 'currency', color: 2, emphasizeLast: true, data: named(DAYS, [2210, 2290, 2340, 2260, 2410, 1480, 1390]) }, html: '' },
-  { name: 'Budget change by month, with a gap', tag: 'bx-mini-bars', settings: { label: 'Budget change by month', format: 'percent', color: 4, data: named(['May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct'], [3.1, 5.4, -2.2, null, -4.6, 2.7]) }, html: '' },
+  { name: 'Failed sign-ins, last 7 days', tag: 'cf-mini-bars', settings: { label: 'Failed sign-ins, last 7 days', format: 'number', data: named(DAYS, [12, 9, 14, 7, 11, 3, 4]) }, html: '' },
+  { name: 'Spend, last bar emphasized', tag: 'cf-mini-bars', settings: { label: 'Spend, last 7 days', format: 'currency', color: 2, emphasizeLast: true, data: named(DAYS, [2210, 2290, 2340, 2260, 2410, 1480, 1390]) }, html: '' },
+  { name: 'Budget change by month, with a gap', tag: 'cf-mini-bars', settings: { label: 'Budget change by month', format: 'percent', color: 4, data: named(['May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct'], [3.1, 5.4, -2.2, null, -4.6, 2.7]) }, html: '' },
 ];

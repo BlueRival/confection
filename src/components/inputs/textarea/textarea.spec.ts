@@ -7,8 +7,8 @@ import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { enter, inside, textsOf } from '../../../../spec-support/user.ts';
 
 describe('textarea', () => {
-  it('renders bx-textarea with its defaults', async () => {
-    const host = await mount('<bx-textarea></bx-textarea>');
+  it('renders cf-textarea with its defaults', async () => {
+    const host = await mount('<cf-textarea></cf-textarea>');
     expect(host.classList.contains('hydrated')).toBe(true);
   });
 });
@@ -17,7 +17,7 @@ afterEach(() => { vi.useRealTimers(); });
 
 describe('how a textarea counts what is typed', () => {
   it('counts down with the right word, marks too much, and tells a screen reader near the limit once typing stops', async () => {
-    const host = await mountElement('bx-textarea', { maxlength: 30, characterCount: true });
+    const host = await mountElement('cf-textarea', { maxlength: 30, characterCount: true });
     const field = inside<HTMLTextAreaElement>(host, 'textarea');
     const count = (): string | undefined => textsOf(host, '[part="count"]')[0];
     const spoken = (): string | undefined => textsOf(host, '[aria-live]')[0];
@@ -33,11 +33,11 @@ describe('how a textarea counts what is typed', () => {
     await rendered();
     expect(spoken()).toBe('1 character remaining');
     await enter(field, 'x'.repeat(32));
-    expect([count(), inside(host, '[part="count"]').classList.contains('bx-textarea__count--over')]).toEqual(['2 characters too many', true]);
+    expect([count(), inside(host, '[part="count"]').classList.contains('cf-textarea__count--over')]).toEqual(['2 characters too many', true]);
   });
 
   it('draws no count without a maximum length', async () => {
-    const host = await mountElement('bx-textarea', { characterCount: true });
+    const host = await mountElement('cf-textarea', { characterCount: true });
     expect(textsOf(host, '[part="count"]')).toEqual([]);
   });
 });
@@ -45,14 +45,14 @@ describe('how a textarea counts what is typed', () => {
 // What a floating label does is checked in the text input. This checks when the label of this field rests in its box.
 it('rests a floating label in the box only while the field is empty', async () => {
   const rests = async (settings: Record<string, unknown>): Promise<boolean> => {
-    const box = inside(await mountElement('bx-textarea', { label: 'Answer', floatingLabel: true, ...settings }), '.bx-floating-label');
+    const box = inside(await mountElement('cf-textarea', { label: 'Answer', floatingLabel: true, ...settings }), '.cf-floating-label');
     expect(box.querySelector('#control')).not.toBeNull();
-    return box.classList.contains('bx-floating-label--resting');
+    return box.classList.contains('cf-floating-label--resting');
   };
   expect([await rests({}), await rests({ value: 'Two lines' })]).toEqual([true, false]);
 });
 
 checkContract(import.meta.dirname, samples, {
   settings: ['characterCount', 'optional', 'value'],
-  classes: ['bx-textarea__count--over'],
+  classes: ['cf-textarea__count--over'],
 });

@@ -1,10 +1,10 @@
 // Implements components/multi-series-line-chart/spec.md, spec version 0.2.0. Renders the css-elements multi-series line
-// chart layout and nests `bx-line-chart` inside its shadow root.
+// chart layout and nests `cf-line-chart` inside its shadow root.
 import { Component, Element, Prop, h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import type { ChartRow } from '../../../shared/chart.helpers';
 import { headingTag } from '../../../shared/heading';
-import { BxSkeletonElement } from '../../../shared/skeleton';
+import { CfSkeletonElement } from '../../../shared/skeleton';
 import type { LineSeries } from '../../../shared/line-chart/line-chart.types';
 import { MAX_SINGLE, sharedRange } from './multi-series-line-chart.helpers';
 import type { NumberFormat, Size } from '../../../shared/setting-types';
@@ -13,7 +13,7 @@ import type { NumberFormat, Size } from '../../../shared/setting-types';
  * A multi-series line chart compares up to 4 series over time in one line chart, and shows a row of small line charts,
  * one for each series, when there are more. The label, format, size, summary, and the ends of the value axis are
  * attributes. `series` is [{ key, label }] and `data` is [{ date: '2026-10-01', values: { [key]: number } }], as in
- * `bx-line-chart`. In small multiples every panel keeps the color of its series and shares one value range.
+ * `cf-line-chart`. In small multiples every panel keeps the color of its series and shares one value range.
  *
  * @part base - The chart, or the grid of panels.
  * @part chart - The line chart, when there is one chart.
@@ -22,14 +22,14 @@ import type { NumberFormat, Size } from '../../../shared/setting-types';
  * @part panel-chart - The line chart of one panel.
  */
 @Component({
-  tag: 'bx-multi-series-line-chart',
+  tag: 'cf-multi-series-line-chart',
   styleUrls: [
     '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'multi-series-line-chart.css',
     '../../media/skeleton-shape/skeleton-shape.css', '../../feedback/skeleton-loader/skeleton-loader.css', 'multi-series-line-chart.host.css',
   ],
   shadow: true,
 })
-export class BxMultiSeriesLineChart extends BxSkeletonElement {
+export class CfMultiSeriesLineChart extends CfSkeletonElement {
   @Element() host!: HTMLElement;
 
   protected override skeletonKind = 'area' as const;
@@ -62,10 +62,10 @@ export class BxMultiSeriesLineChart extends BxSkeletonElement {
   private renderPanel(s: LineSeries, index: number, min: number | undefined, max: number | undefined): VNode {
     const Heading = headingTag(this.headingLevel);
     return (
-      <div part="panel" class="bx-multi-series-line-chart__panel">
-        <Heading part="title" class="bx-multi-series-line-chart__title">{s.label}</Heading>
-        <bx-line-chart part="panel-chart" label={`${s.label}, ${this.label}`} format={this.format} size={this.size}
-          min={min} max={max} series={[{ key: s.key, label: s.label, slot: s.slot ?? index + 1 }]} data={this.data}></bx-line-chart>
+      <div part="panel" class="cf-multi-series-line-chart__panel">
+        <Heading part="title" class="cf-multi-series-line-chart__title">{s.label}</Heading>
+        <cf-line-chart part="panel-chart" label={`${s.label}, ${this.label}`} format={this.format} size={this.size}
+          min={min} max={max} series={[{ key: s.key, label: s.label, slot: s.slot ?? index + 1 }]} data={this.data}></cf-line-chart>
       </div>
     );
   }
@@ -74,11 +74,11 @@ export class BxMultiSeriesLineChart extends BxSkeletonElement {
     const series = this.series ?? [];
     if (!this.multiples) {
       return (
-        <bx-line-chart part="chart" label={this.label} format={this.format} size={this.size} summary={this.summary || undefined}
-          min={this.min} max={this.max} series={series} data={this.data}></bx-line-chart>
+        <cf-line-chart part="chart" label={this.label} format={this.format} size={this.size} summary={this.summary || undefined}
+          min={this.min} max={this.max} series={series} data={this.data}></cf-line-chart>
       );
     }
     const [min, max] = sharedRange(this.data ?? [], series, this.min, this.max);
-    return <div part="base" class="bx-multi-series-line-chart">{series.map((s, index) => this.renderPanel(s, index, min, max))}</div>;
+    return <div part="base" class="cf-multi-series-line-chart">{series.map((s, index) => this.renderPanel(s, index, min, max))}</div>;
   }
 }

@@ -30,7 +30,7 @@ const DEFAULTS = {
  * @part band - The brand band.
  */
 @Component({
-  tag: 'bx-app-footer',
+  tag: 'cf-app-footer',
   styleUrls: [
     '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../../brand-identity/brand-band/brand-band.css',
     '../../layout-primitives/container/container.css', '../../brand-identity/site-identifier/site-identifier.css',
@@ -38,7 +38,7 @@ const DEFAULTS = {
   ],
   shadow: true,
 })
-export class BxAppFooter {
+export class CfAppFooter {
   @Element() host!: HTMLElement;
 
   /** The columns of links, each with a heading. */
@@ -65,20 +65,20 @@ export class BxAppFooter {
   }
 
   componentWillRender(): void {
-    applyDefaults<BxAppFooter>(this, DEFAULTS);
+    applyDefaults<CfAppFooter>(this, DEFAULTS);
   }
 
   private renderSections() {
     if (!this.sections.length) return null;
     return (
-      <div part="sections" class="bx-app-footer__sections">
-        <div class="bx-app-footer__inner">
-          <ul class="bx-app-footer__grid">
+      <div part="sections" class="cf-app-footer__sections">
+        <div class="cf-app-footer__inner">
+          <ul class="cf-app-footer__grid">
             {this.sections.map((section, index) => (
-              <li class="bx-app-footer__section">
-                <h2 class="bx-app-footer__heading" id={`section-${index}`}>{section.heading}</h2>
-                <ul class="bx-app-footer__list" aria-labelledby={`section-${index}`}>
-                  {section.links.map((link) => <li><a class="bx-app-footer__link" href={link.href}>{link.label}</a></li>)}
+              <li class="cf-app-footer__section">
+                <h2 class="cf-app-footer__heading" id={`section-${index}`}>{section.heading}</h2>
+                <ul class="cf-app-footer__list" aria-labelledby={`section-${index}`}>
+                  {section.links.map((link) => <li><a class="cf-app-footer__link" href={link.href}>{link.label}</a></li>)}
                 </ul>
               </li>
             ))}
@@ -90,18 +90,18 @@ export class BxAppFooter {
 
   private renderIdentifier() {
     return (
-      <div part="identifier" class="bx-app-footer__identifier">
-        <section class="bx-site-identifier" aria-label="Site identifier">
-          <div class="bx-container">
-            <div class="bx-site-identifier__inner">
-              <div class="bx-site-identifier__identity">
-                {this.slots.has('logo') ? <slot name="logo" {...{ class: 'bx-app-footer__logo' }}></slot> : null}
-                <p class="bx-site-identifier__account">{this.accountName}</p>
+      <div part="identifier" class="cf-app-footer__identifier">
+        <section class="cf-site-identifier" aria-label="Site identifier">
+          <div class="cf-container">
+            <div class="cf-site-identifier__inner">
+              <div class="cf-site-identifier__identity">
+                {this.slots.has('logo') ? <slot name="logo" {...{ class: 'cf-app-footer__logo' }}></slot> : null}
+                <p class="cf-site-identifier__account">{this.accountName}</p>
               </div>
-              <ul class="bx-site-identifier__links">
-                {this.metaLinks.map((link) => <li><a class="bx-site-identifier__link" href={link.href}>{link.label}</a></li>)}
+              <ul class="cf-site-identifier__links">
+                {this.metaLinks.map((link) => <li><a class="cf-site-identifier__link" href={link.href}>{link.label}</a></li>)}
               </ul>
-              {values.brand.officialSite ? <p class="bx-site-identifier__statement">{spaced('An official', values.brand.officialWebsite)}</p> : null}
+              {values.brand.officialSite ? <p class="cf-site-identifier__statement">{spaced('An official', values.brand.officialWebsite)}</p> : null}
             </div>
           </div>
         </section>
@@ -111,18 +111,18 @@ export class BxAppFooter {
 
   render() {
     const classes = {
-      'bx-app-footer': true,
-      'bx-app-footer--default': this.variant !== 'light',
-      'bx-app-footer--light': this.variant === 'light',
+      'cf-app-footer': true,
+      'cf-app-footer--default': this.variant !== 'light',
+      'cf-app-footer--light': this.variant === 'light',
     };
     return (
       <footer part="footer" class={classes}>
-        {this.hideBrandBand ? null : <div part="band" class="bx-brand-band" aria-hidden="true"></div>}
+        {this.hideBrandBand ? null : <div part="band" class="cf-brand-band" aria-hidden="true"></div>}
         {this.renderSections()}
         {this.renderIdentifier()}
         {this.copyright ? (
-          <div part="legal" class="bx-app-footer__legal">
-            <div class="bx-app-footer__inner"><p>{this.copyright}</p></div>
+          <div part="legal" class="cf-app-footer__legal">
+            <div class="cf-app-footer__inner"><p>{this.copyright}</p></div>
           </div>
         ) : null}
       </footer>

@@ -5,8 +5,8 @@ import { checkContract } from '../../../../spec-support/contract.ts';
 import { samples } from './table.samples.ts';
 
 describe('table', () => {
-  it('renders bx-table with its defaults', async () => {
-    const host = await mount('<bx-table></bx-table>');
+  it('renders cf-table with its defaults', async () => {
+    const host = await mount('<cf-table></cf-table>');
     expect(host.classList.contains('hydrated')).toBe(true);
   });
 });

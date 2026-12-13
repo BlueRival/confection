@@ -14,9 +14,9 @@ const isToast = (element: Element): element is HTMLElement & ToastApi => 'leavin
   && 'dismiss' in element && typeof element.dismiss === 'function';
 
 function regionOfPage(): Element {
-  const found = document.querySelector('bx-toast-region');
+  const found = document.querySelector('cf-toast-region');
   if (found) return found;
-  const region = document.createElement('bx-toast-region');
+  const region = document.createElement('cf-toast-region');
   document.body.append(region);
   priming.set(region, new Promise<void>((ok) => {
     setTimeout(() => {
@@ -30,7 +30,7 @@ function regionOfPage(): Element {
 // Adds the toast to the region and dismisses the oldest visible ones beyond the limit.
 function place(region: Element, toast: Element): void {
   region.append(toast);
-  const visible = [...region.querySelectorAll('bx-toast')].filter(isToast).filter((t) => !t.leaving);
+  const visible = [...region.querySelectorAll('cf-toast')].filter(isToast).filter((t) => !t.leaving);
   visible.slice(0, Math.max(0, visible.length - MAX_VISIBLE)).forEach((t) => { void t.dismiss('limit'); });
 }
 
@@ -40,10 +40,10 @@ function place(region: Element, toast: Element): void {
  * the order they were shown.
  */
 export function showToast({ message, variant = 'info', actionLabel = '', onAction, duration = DEFAULT_DURATION }: ToastOptions = {}): HTMLElement & ToastApi {
-  const toast = Object.assign(document.createElement('bx-toast'), { variant, actionLabel, duration });
+  const toast = Object.assign(document.createElement('cf-toast'), { variant, actionLabel, duration });
   toast.textContent = message ?? '';
-  if (onAction) toast.addEventListener('bx-action', () => onAction());
-  if (!isToast(toast)) throw new Error('bx-toast is not defined on this page');
+  if (onAction) toast.addEventListener('cf-action', () => onAction());
+  if (!isToast(toast)) throw new Error('cf-toast is not defined on this page');
   const region = regionOfPage();
   const waiting = priming.get(region);
   if (waiting) void waiting.then(() => place(region, toast));

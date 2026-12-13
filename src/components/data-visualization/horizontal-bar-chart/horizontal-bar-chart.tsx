@@ -3,7 +3,7 @@
 import { Component, Element, Fragment, Prop, h, Event } from '@stencil/core';
 import type { EventEmitter } from '@stencil/core';
 import type { VNode } from '@stencil/core';
-import { BxChart } from '../../../shared/chart';
+import { CfChart } from '../../../shared/chart';
 import { linearScale, bandScale, tickFormat, formatValue, wrapLabel, barPath, GLYPH } from '../../../shared/chart.helpers';
 import type { ChartPoint } from '../../../shared/chart.helpers';
 import { fitTicks } from '../../../shared/chart-parts/chart-parts';
@@ -14,14 +14,14 @@ import type { HorizontalBarPlot, HorizontalBarPointFocus } from './horizontal-ba
 /**
  * A chart that compares one value across categories as horizontal bars, with the category names at the left.
  *
- * @fires bx-point-focus - When a bar becomes the active reading, by pointer or keyboard. detail: { index, label, value }.
+ * @fires cf-point-focus - When a bar becomes the active reading, by pointer or keyboard. detail: { index, label, value }.
  * @part figure - The figure that holds the plot, the summary, and the data table.
  * @part plot - The focusable plot area.
  * @part tooltip - The tooltip.
  * @part table - The data table disclosure.
  */
 @Component({
-  tag: 'bx-horizontal-bar-chart',
+  tag: 'cf-horizontal-bar-chart',
   styleUrls: [
     '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../../data-display/table/table.css',
     '../chart-axis/chart-axis.css', '../chart-tooltip/chart-tooltip.css', '../chart-data-table/chart-data-table.css',
@@ -30,7 +30,7 @@ import type { HorizontalBarPlot, HorizontalBarPointFocus } from './horizontal-ba
   ],
   shadow: true,
 })
-export class BxHorizontalBarChart extends BxChart {
+export class CfHorizontalBarChart extends CfChart {
   @Element() host!: HTMLElement;
 
   /** The categorical color of the bars, from 1 to 8. */
@@ -42,7 +42,7 @@ export class BxHorizontalBarChart extends BxChart {
   /** The name of the value column in the table of the data. */
   @Prop() valueLabel = 'Value';
   /** When a bar becomes the active reading, by pointer or keyboard. detail: { index, label, value }. */
-  @Event({ eventName: 'bx-point-focus', bubbles: true, composed: true, cancelable: false }) bxPointFocus!: EventEmitter<HorizontalBarPointFocus>;
+  @Event({ eventName: 'cf-point-focus', bubbles: true, composed: true, cancelable: false }) cfPointFocus!: EventEmitter<HorizontalBarPointFocus>;
 
   protected override kind = 'Horizontal bar chart';
 
@@ -63,7 +63,7 @@ export class BxHorizontalBarChart extends BxChart {
     super.componentDidRender();
     if (this.activeChanged() && this.active >= 0) {
       const p = this.points[this.active];
-      this.bxPointFocus.emit({ index: this.active, ...p });
+      this.cfPointFocus.emit({ index: this.active, ...p });
     }
   }
 
@@ -101,8 +101,8 @@ export class BxHorizontalBarChart extends BxChart {
   private renderTick(m: HorizontalBarPlot, t: number): VNode {
     return (
       <Fragment>
-        <line class={t === 0 ? 'bx-chart-axis__baseline' : 'bx-chart-axis__grid'} x1={Math.round(m.x(t)) + 0.5} x2={Math.round(m.x(t)) + 0.5} y1={TOP} y2={m.plotBottom}></line>
-        <text class="bx-chart-axis__tick" x={m.x(t)} y={m.plotBottom + 18} text-anchor="middle">{m.fmtTick(t)}</text>
+        <line class={t === 0 ? 'cf-chart-axis__baseline' : 'cf-chart-axis__grid'} x1={Math.round(m.x(t)) + 0.5} x2={Math.round(m.x(t)) + 0.5} y1={TOP} y2={m.plotBottom}></line>
+        <text class="cf-chart-axis__tick" x={m.x(t)} y={m.plotBottom + 18} text-anchor="middle">{m.fmtTick(t)}</text>
       </Fragment>
     );
   }
@@ -118,14 +118,14 @@ export class BxHorizontalBarChart extends BxChart {
     const rowLines = m.lines[i] ?? [];
     return (
       <Fragment>
-        <rect class={`bx-chart-axis__hit ${active ? 'bx-chart-axis__hit--active' : ''}`} x="0" y={band.start(i)} width={w} height={band.band}
+        <rect class={`cf-chart-axis__hit ${active ? 'cf-chart-axis__hit--active' : ''}`} x="0" y={band.start(i)} width={w} height={band.band}
           rx="4" onPointerEnter={() => { this.active = i; }}></rect>
-        <text class={`bx-chart-axis__category ${active ? 'bx-chart-axis__category--active' : ''}`} x={left - 10} y={band.center(i)} text-anchor="end" pointer-events="none">
+        <text class={`cf-chart-axis__category ${active ? 'cf-chart-axis__category--active' : ''}`} x={left - 10} y={band.center(i)} text-anchor="end" pointer-events="none">
           {rowLines.map((line, n) => <tspan x={left - 10} dy={n ? '1.2em' : rowLines.length > 1 ? '-0.28em' : '0.32em'}>{line}</tspan>)}
         </text>
-        <path class={`bx-horizontal-bar-chart__bar bx-horizontal-bar-chart__bar--s${this.color} ${active ? 'bx-horizontal-bar-chart__bar--active' : ''}`}
+        <path class={`cf-horizontal-bar-chart__bar cf-horizontal-bar-chart__bar--s${this.color} ${active ? 'cf-horizontal-bar-chart__bar--active' : ''}`}
           d={barPath(left, by, barW, band.mark, { horizontal: true })} pointer-events="none"></path>
-        <text class="bx-chart-axis__value" x={x(v) + 8} y={band.center(i)} dy="0.32em" pointer-events="none">{m.valueText[i]}</text>
+        <text class="cf-chart-axis__value" x={x(v) + 8} y={band.center(i)} dy="0.32em" pointer-events="none">{m.valueText[i]}</text>
       </Fragment>
     );
   }

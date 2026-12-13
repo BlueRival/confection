@@ -1,75 +1,75 @@
 /* Implements components/fieldset/spec.md, spec version 0.1.0. */
-@layer bx.elements {
-  .bx-fieldset {
+@layer cf.elements {
+  .cf-fieldset {
     min-inline-size: 0;
     margin: 0;
     padding: 0;
     border: 0;
   }
 
-  .bx-fieldset--error {
-    padding-inline-start: var(--bx-space-200);
-    border-inline-start: var(--bx-border-width-heavy) solid var(--bx-color-border-error);
+  .cf-fieldset--error {
+    padding-inline-start: var(--cf-space-200);
+    border-inline-start: var(--cf-border-width-heavy) solid var(--cf-color-border-error);
   }
 
   /* The legend is the question or the name of the group. It names every field inside. */
-  .bx-fieldset__legend {
+  .cf-fieldset__legend {
     padding: 0;
-    color: var(--bx-color-text-primary);
-    font-family: var(--bx-type-label-lg-font-family);
-    font-weight: var(--bx-type-label-lg-font-weight);
-    font-size: var(--bx-type-label-lg-font-size);
-    line-height: var(--bx-type-label-lg-line-height);
-    letter-spacing: var(--bx-type-label-lg-letter-spacing);
+    color: var(--cf-color-text-primary);
+    font-family: var(--cf-type-label-lg-font-family);
+    font-weight: var(--cf-type-label-lg-font-weight);
+    font-size: var(--cf-type-label-lg-font-size);
+    line-height: var(--cf-type-label-lg-line-height);
+    letter-spacing: var(--cf-type-label-lg-letter-spacing);
   }
 
   /* The only question on the page: the legend is the page heading. */
-  .bx-fieldset__legend--page-heading {
-    color: var(--bx-color-text-primary);
-    font-family: var(--bx-type-headline-lg-font-family);
-    font-weight: var(--bx-type-headline-lg-font-weight);
-    font-size: var(--bx-type-headline-lg-size-fluid);
-    line-height: var(--bx-type-headline-lg-line-height);
-    letter-spacing: var(--bx-type-headline-lg-letter-spacing);
+  .cf-fieldset__legend--page-heading {
+    color: var(--cf-color-text-primary);
+    font-family: var(--cf-type-headline-lg-font-family);
+    font-weight: var(--cf-type-headline-lg-font-weight);
+    font-size: var(--cf-type-headline-lg-size-fluid);
+    line-height: var(--cf-type-headline-lg-line-height);
+    letter-spacing: var(--cf-type-headline-lg-letter-spacing);
     text-wrap: balance;
   }
 
   /* A heading element inside the legend inherits the legend type. */
-  .bx-fieldset__heading {
+  .cf-fieldset__heading {
     margin: 0;
     font: inherit;
     letter-spacing: inherit;
   }
 
   /* Everything after the legend. */
-  .bx-fieldset__body {
+  .cf-fieldset__body {
     display: flex;
     flex-direction: column;
-    gap: var(--bx-space-150);
+    gap: var(--cf-space-150);
     min-inline-size: 0;
-    margin-block-start: var(--bx-space-150);
+    margin-block-start: var(--cf-space-150);
   }
 
-  .bx-fieldset__hint {
+  .cf-fieldset__hint {
     max-inline-size: 60ch;
     margin: 0;
-    color: var(--bx-color-text-secondary);
-    font-family: var(--bx-type-body-sm-font-family);
-    font-weight: var(--bx-type-body-sm-font-weight);
-    font-size: var(--bx-type-body-sm-font-size);
-    line-height: var(--bx-type-body-sm-line-height);
+    color: var(--cf-color-text-secondary);
+    font-family: var(--cf-type-body-sm-font-family);
+    font-weight: var(--cf-type-body-sm-font-weight);
+    font-size: var(--cf-type-body-sm-font-size);
+    line-height: var(--cf-type-body-sm-line-height);
   }
 
   /* Fields inside a group that are one answer sit in a row from the default range. */
-  .bx-fieldset__row {
+  .cf-fieldset__row {
     display: flex;
     flex-direction: column;
-    gap: var(--bx-space-200);
+    gap: var(--cf-space-200);
     container-type: inline-size;
   }
 
   @container (min-width: 480px) {
-    .bx-fieldset__row {
+    .cf-fieldset__row {
       flex-direction: row;
       align-items: flex-start;
     }

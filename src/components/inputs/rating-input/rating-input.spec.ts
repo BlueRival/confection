@@ -10,8 +10,8 @@ import { samples } from './rating-input.samples.ts';
 checkContract(import.meta.dirname, samples, { settings: ['name', 'value'] });
 
 const radios = (host: HTMLElement): HTMLInputElement[] => allInside(host, 'input') as HTMLInputElement[];
-const filled = (host: HTMLElement): number => allInside(host, '.bx-rating-input__star--on').length;
-const fills = (host: HTMLElement): string[] => allInside(host, '.bx-rating-input__fill').map((fill) => fill.style.inlineSize);
+const filled = (host: HTMLElement): number => allInside(host, '.cf-rating-input__star--on').length;
+const fills = (host: HTMLElement): string[] => allInside(host, '.cf-rating-input__fill').map((fill) => fill.style.inlineSize);
 
 async function choose(host: HTMLElement, star: number): Promise<void> {
   const radio = radios(host)[star - 1]!;
@@ -22,7 +22,7 @@ async function choose(host: HTMLElement, star: number): Promise<void> {
 
 describe('rating-input', () => {
   it('fills the stars up to the one the user chooses, says it in words, and gives it to the form', async () => {
-    const host = await mountElement('bx-rating-input', { words: ['Poor', 'Fair', 'Good'], max: 3 });
+    const host = await mountElement('cf-rating-input', { words: ['Poor', 'Fair', 'Good'], max: 3 });
     const changes = heard(host, 'change');
     expect([filled(host), textsOf(host, '[part="text"]'), internalsOf(host).value]).toEqual([0, [], null]);
     await choose(host, 2);
@@ -30,12 +30,12 @@ describe('rating-input', () => {
   });
 
   it('names each star for a screen reader, with its word when there is one', async () => {
-    const host = await mountElement('bx-rating-input', { words: ['Poor'], max: 2 });
+    const host = await mountElement('cf-rating-input', { words: ['Poor'], max: 2 });
     expect(radios(host).map((radio) => radio.getAttribute('aria-label'))).toEqual(['1 out of 2, Poor', '2 out of 2']);
   });
 
   it('takes the rating away, tells the page, and keeps focus on the stars', async () => {
-    const host = await mountElement('bx-rating-input', { value: '4' });
+    const host = await mountElement('cf-rating-input', { value: '4' });
     const events = [heard(host, 'input'), heard(host, 'change')];
     await click(inside(host, '[part="clear"]'));
     expect([Reflect.get(host, 'value'), internalsOf(host).value, filled(host), radios(host).some((radio) => radio.checked)]).toEqual(['', null, 0, false]);
@@ -45,12 +45,12 @@ describe('rating-input', () => {
 
   it('has no clear button without a rating, when a rating is required, or when it is disabled', async () => {
     for (const settings of [{}, { value: '4', required: true }, { value: '4', disabled: true }]) {
-      expect(allInside(await mountElement('bx-rating-input', settings), '[part="clear"]')).toEqual([]);
+      expect(allInside(await mountElement('cf-rating-input', settings), '[part="clear"]')).toEqual([]);
     }
   });
 
   it('is invalid while a required rating is not given, and goes back to its first rating on reset', async () => {
-    const host = await mountElement('bx-rating-input', { required: true });
+    const host = await mountElement('cf-rating-input', { required: true });
     expect(internalsOf(host).validity['valueMissing']).toBe(true);
     await choose(host, 3);
     expect(internalsOf(host).validity['valueMissing']).toBeFalsy();
@@ -60,14 +60,14 @@ describe('rating-input', () => {
   });
 
   it('shows a rating with part of a star filled, and takes no answer', async () => {
-    const host = await mountElement('bx-rating-input', { value: '3.26', readonly: true });
+    const host = await mountElement('cf-rating-input', { value: '3.26', readonly: true });
     expect(fills(host)).toEqual(['100%', '100%', '100%', '30%', '0%']);
     expect([textsOf(host, '[part="text"]'), radios(host)]).toEqual([['3.3 out of 5'], []]);
   });
 
   it('keeps a shown rating between no stars and all stars, and says when there is none', async () => {
     const shown = async (value: string): Promise<unknown> => {
-      const host = await mountElement('bx-rating-input', { value, readonly: true, max: 2 });
+      const host = await mountElement('cf-rating-input', { value, readonly: true, max: 2 });
       return [fills(host), textsOf(host, '[part="text"]')];
     };
     expect(await shown('9')).toEqual([['100%', '100%'], ['2 out of 2']]);
@@ -77,7 +77,7 @@ describe('rating-input', () => {
 
   it('has from 2 to 10 stars, and 5 when the number makes no sense', async () => {
     for (const [max, stars] of [[1, 2], [7, 7], [50, 10], [Number.NaN, 5], [0, 5]] as const) {
-      expect(radios(await mountElement('bx-rating-input', { max })).length).toBe(stars);
+      expect(radios(await mountElement('cf-rating-input', { max })).length).toBe(stars);
     }
   });
 });

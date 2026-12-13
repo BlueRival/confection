@@ -26,14 +26,14 @@ const HIDDEN: Readonly<Record<string, string>> = { increase: 'Increase of ', dec
  * @part icon - The arrow icon at the end of the link.
  */
 @Component({
-  tag: 'bx-metric-card',
+  tag: 'cf-metric-card',
   styleUrls: [
     '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../card/card.css',
     '../../data-display/stat-block/stat-block.css', 'metric-card.css', 'metric-card.host.css',
   ],
   shadow: true,
 })
-export class BxMetricCard {
+export class CfMetricCard {
   @Element() host!: HTMLElement;
 
   /** The look of the surface. */
@@ -68,14 +68,14 @@ export class BxMetricCard {
   private renderChange(direction: string): VNode | null {
     if (!(this.delta || this.context)) return null;
     const deltaClasses = {
-      'bx-stat-block__delta': true,
-      [`bx-stat-block__delta--${direction}`]: true,
-      [`bx-stat-block__delta--${this.sentiment}`]: this.sentiment !== 'neutral',
+      'cf-stat-block__delta': true,
+      [`cf-stat-block__delta--${direction}`]: true,
+      [`cf-stat-block__delta--${this.sentiment}`]: this.sentiment !== 'neutral',
     };
     return (
-      <p part="change" class="bx-stat-block__footer">
-        {this.delta ? <span part="delta" class={deltaClasses}><span class="bx-visually-hidden-text">{HIDDEN[direction]}</span>{this.delta}</span> : null}
-        {this.context ? <span part="context" class="bx-stat-block__context">{this.context}</span> : null}
+      <p part="change" class="cf-stat-block__footer">
+        {this.delta ? <span part="delta" class={deltaClasses}><span class="cf-visually-hidden-text">{HIDDEN[direction]}</span>{this.delta}</span> : null}
+        {this.context ? <span part="context" class="cf-stat-block__context">{this.context}</span> : null}
       </p>
     );
   }
@@ -83,25 +83,25 @@ export class BxMetricCard {
   private renderFooter(): VNode | null {
     if (!this.linkText) return null;
     return (
-      <footer part="footer" class="bx-metric-card__footer">
-        <a part="link" class="bx-metric-card__link" href={this.href || undefined}>{this.linkText}<Icon name="arrow-right" class="bx-metric-card__icon" /></a>
+      <footer part="footer" class="cf-metric-card__footer">
+        <a part="link" class="cf-metric-card__link" href={this.href || undefined}>{this.linkText}<Icon name="arrow-right" class="cf-metric-card__icon" /></a>
       </footer>
     );
   }
 
   render() {
-    const classes = { 'bx-card': true, 'bx-metric-card': true, [`bx-card--${this.variant}`]: this.variant !== 'outlined' };
+    const classes = { 'cf-card': true, 'cf-metric-card': true, [`cf-card--${this.variant}`]: this.variant !== 'outlined' };
     const direction = HIDDEN[this.direction] ? this.direction : 'none';
     return (
       <article part="base" class={classes}>
-        <div class="bx-card__content">
-          <div part="stat" class="bx-stat-block">
-            <p part="label" class="bx-stat-block__label">{this.label}</p>
-            <p part="value" class="bx-stat-block__value">{this.value}</p>
+        <div class="cf-card__content">
+          <div part="stat" class="cf-stat-block">
+            <p part="label" class="cf-stat-block__label">{this.label}</p>
+            <p part="value" class="cf-stat-block__value">{this.value}</p>
             {this.renderChange(direction)}
           </div>
         </div>
-        {this.slots.has('chart') ? <div part="chart" class="bx-metric-card__chart"><slot name="chart"></slot></div> : null}
+        {this.slots.has('chart') ? <div part="chart" class="cf-metric-card__chart"><slot name="chart"></slot></div> : null}
         {this.renderFooter()}
       </article>
     );

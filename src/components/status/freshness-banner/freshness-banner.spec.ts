@@ -5,8 +5,8 @@ import { checkContract } from '../../../../spec-support/contract.ts';
 import { samples } from './freshness-banner.samples.ts';
 
 describe('freshness-banner', () => {
-  it('renders bx-freshness-banner with its defaults', async () => {
-    const host = await mount('<bx-freshness-banner></bx-freshness-banner>');
+  it('renders cf-freshness-banner with its defaults', async () => {
+    const host = await mount('<cf-freshness-banner></cf-freshness-banner>');
     expect(host.classList.contains('hydrated')).toBe(true);
   });
 });

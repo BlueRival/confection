@@ -1,50 +1,50 @@
 /* Implements components/link-card/spec.md, spec version 0.2.0. */
-@layer bx.elements {
+@layer cf.elements {
   /* The shell comes from card.css. This block adds the whole-card link: the title link stretches over the card. */
-  .bx-link-card {
+  .cf-link-card {
     transition:
-      border-color var(--bx-motion-duration-fast) var(--bx-motion-easing-standard),
-      box-shadow var(--bx-motion-duration-fast) var(--bx-motion-easing-standard);
+      border-color var(--cf-motion-duration-fast) var(--cf-motion-easing-standard),
+      box-shadow var(--cf-motion-duration-fast) var(--cf-motion-easing-standard);
   }
 
-  .bx-link-card:hover {
-    border-color: var(--bx-color-border-brand);
-    box-shadow: var(--bx-elevation-2);
+  .cf-link-card:hover {
+    border-color: var(--cf-color-border-brand);
+    box-shadow: var(--cf-elevation-2);
   }
 
-  .bx-link-card__link {
-    color: var(--bx-color-text-link);
+  .cf-link-card__link {
+    color: var(--cf-color-text-link);
     text-decoration-line: underline;
   }
 
-  .bx-link-card__link:visited {
-    color: var(--bx-color-text-link-visited);
+  .cf-link-card__link:visited {
+    color: var(--cf-color-text-link-visited);
   }
 
-  .bx-link-card:hover .bx-link-card__link {
-    color: var(--bx-color-text-link-hover);
+  .cf-link-card:hover .cf-link-card__link {
+    color: var(--cf-color-text-link-hover);
     text-decoration-thickness: 0.125em;
   }
 
   /* The hit area. The link covers the whole card, so the card is one tab stop. */
-  .bx-link-card__link::after {
+  .cf-link-card__link::after {
     content: "";
     position: absolute;
     inset: 0;
-    border-radius: var(--bx-radius-container);
+    border-radius: var(--cf-radius-container);
   }
 
-  .bx-link-card__link:focus-visible {
+  .cf-link-card__link:focus-visible {
     outline: none;
   }
 
-  .bx-link-card:has(.bx-link-card__link:focus-visible) {
-    outline: var(--bx-focus-ring-width) solid var(--bx-focus-ring-color);
-    outline-offset: var(--bx-focus-ring-offset);
+  .cf-link-card:has(.cf-link-card__link:focus-visible) {
+    outline: var(--cf-focus-ring-width) solid var(--cf-focus-ring-color);
+    outline-offset: var(--cf-focus-ring-offset);
   }
 
   /* The external-site icon after the link text of an external card, the size and place it has in the link item. */
-  .bx-link-card__new-tab-icon {
+  .cf-link-card__new-tab-icon {
     display: inline-block;
     flex: none;
     inline-size: 0.875em;
@@ -53,36 +53,36 @@
     vertical-align: -0.05em;
   }
 
-  .bx-link-card__cue {
+  .cf-link-card__cue {
     display: inline-flex;
     align-items: center;
-    gap: var(--bx-space-050);
+    gap: var(--cf-space-050);
     margin-block-start: auto;
-    color: var(--bx-color-text-brand);
-    font-family: var(--bx-type-label-md-font-family);
-    font-weight: var(--bx-font-weight-semibold);
-    font-size: var(--bx-type-label-md-font-size);
-    line-height: var(--bx-type-label-md-line-height);
+    color: var(--cf-color-text-brand);
+    font-family: var(--cf-type-label-md-font-family);
+    font-weight: var(--cf-font-weight-semibold);
+    font-size: var(--cf-type-label-md-font-size);
+    line-height: var(--cf-type-label-md-line-height);
   }
 
-  .bx-link-card__icon {
+  .cf-link-card__icon {
     flex: none;
     inline-size: 1.25em;
     block-size: 1.25em;
-    transition: transform var(--bx-motion-duration-fast) var(--bx-motion-easing-standard);
+    transition: transform var(--cf-motion-duration-fast) var(--cf-motion-easing-standard);
   }
 
-  .bx-link-card:hover .bx-link-card__icon {
-    transform: translateX(var(--bx-space-050));
+  .cf-link-card:hover .cf-link-card__icon {
+    transform: translateX(var(--cf-space-050));
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .bx-link-card,
-    .bx-link-card__icon {
+    .cf-link-card,
+    .cf-link-card__icon {
       transition: none;
     }
 
-    .bx-link-card:hover .bx-link-card__icon {
+    .cf-link-card:hover .cf-link-card__icon {
       transform: none;
     }
   }

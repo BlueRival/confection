@@ -9,8 +9,8 @@ import { checkContract } from '../../../../spec-support/contract.ts';
 import { checkReading } from '../../../../spec-support/chart-reading.ts';
 
 describe('stacked-bar-chart', () => {
-  it('renders bx-stacked-bar-chart with its defaults', async () => {
-    const host = await mount('<bx-stacked-bar-chart></bx-stacked-bar-chart>');
+  it('renders cf-stacked-bar-chart with its defaults', async () => {
+    const host = await mount('<cf-stacked-bar-chart></cf-stacked-bar-chart>');
     expect(host.classList.contains('hydrated')).toBe(true);
   });
 
@@ -18,31 +18,31 @@ describe('stacked-bar-chart', () => {
 });
 
 // A label inside a fill is small text. The palette has a label color for each series color, which reaches 4.5:1 on it.
-describe('the labels inside the fills of bx-stacked-bar-chart', () => {
+describe('the labels inside the fills of cf-stacked-bar-chart', () => {
   it('name the series of their fill', async () => {
-    const root = await drawChart('bx-stacked-bar-chart', samples[0]?.settings ?? {});
-    const labels = labelsOffTheirFill(root, 'bx-stacked-bar-chart__segment-label');
+    const root = await drawChart('cf-stacked-bar-chart', samples[0]?.settings ?? {});
+    const labels = labelsOffTheirFill(root, 'cf-stacked-bar-chart__segment-label');
     expect(labels.inFills).toBeGreaterThan(0);
     expect(labels.off).toEqual([]);
   });
 
   it('take the label color of their series', () => {
-    expect(seriesWithoutLabelColor(path.join(import.meta.dirname, 'stacked-bar-chart.css'), 'bx-stacked-bar-chart__segment-label')).toEqual([]);
+    expect(seriesWithoutLabelColor(path.join(import.meta.dirname, 'stacked-bar-chart.css'), 'cf-stacked-bar-chart__segment-label')).toEqual([]);
   });
 });
 
 checkContract(import.meta.dirname, samples, {
   parts: ['tooltip'],
   classes: [
-    'bx-stacked-bar-chart__key', 'bx-stacked-bar-chart__key--s2', 'bx-stacked-bar-chart__key--s3', 'bx-stacked-bar-chart__key--s4',
-    'bx-stacked-bar-chart__key--s5', 'bx-stacked-bar-chart__key--s6', 'bx-stacked-bar-chart__key--s7', 'bx-stacked-bar-chart__key--s8',
-    'bx-stacked-bar-chart__key--severity-critical', 'bx-stacked-bar-chart__key--severity-high', 'bx-stacked-bar-chart__key--severity-low',
-    'bx-stacked-bar-chart__key--severity-medium', 'bx-stacked-bar-chart__segment--active', 'bx-stacked-bar-chart__segment--s6', 'bx-stacked-bar-chart__segment--s7',
-    'bx-stacked-bar-chart__segment--s8', 'bx-stacked-bar-chart__segment--severity-critical', 'bx-stacked-bar-chart__segment--severity-high',
-    'bx-stacked-bar-chart__segment--severity-low', 'bx-stacked-bar-chart__segment--severity-medium', 'bx-stacked-bar-chart__segment-label--s3', 'bx-stacked-bar-chart__segment-label--s5', 'bx-stacked-bar-chart__segment-label--s6',
-    'bx-stacked-bar-chart__segment-label--s7', 'bx-stacked-bar-chart__segment-label--s8', 'bx-stacked-bar-chart__segment-label--severity-critical',
-    'bx-stacked-bar-chart__segment-label--severity-high', 'bx-stacked-bar-chart__segment-label--severity-low',
-    'bx-stacked-bar-chart__segment-label--severity-medium', 'bx-stacked-bar-chart__tip', 'bx-stacked-bar-chart__tip-row',
-    'bx-stacked-bar-chart__tip-value',
+    'cf-stacked-bar-chart__key', 'cf-stacked-bar-chart__key--s2', 'cf-stacked-bar-chart__key--s3', 'cf-stacked-bar-chart__key--s4',
+    'cf-stacked-bar-chart__key--s5', 'cf-stacked-bar-chart__key--s6', 'cf-stacked-bar-chart__key--s7', 'cf-stacked-bar-chart__key--s8',
+    'cf-stacked-bar-chart__key--severity-critical', 'cf-stacked-bar-chart__key--severity-high', 'cf-stacked-bar-chart__key--severity-low',
+    'cf-stacked-bar-chart__key--severity-medium', 'cf-stacked-bar-chart__segment--active', 'cf-stacked-bar-chart__segment--s6', 'cf-stacked-bar-chart__segment--s7',
+    'cf-stacked-bar-chart__segment--s8', 'cf-stacked-bar-chart__segment--severity-critical', 'cf-stacked-bar-chart__segment--severity-high',
+    'cf-stacked-bar-chart__segment--severity-low', 'cf-stacked-bar-chart__segment--severity-medium', 'cf-stacked-bar-chart__segment-label--s3', 'cf-stacked-bar-chart__segment-label--s5', 'cf-stacked-bar-chart__segment-label--s6',
+    'cf-stacked-bar-chart__segment-label--s7', 'cf-stacked-bar-chart__segment-label--s8', 'cf-stacked-bar-chart__segment-label--severity-critical',
+    'cf-stacked-bar-chart__segment-label--severity-high', 'cf-stacked-bar-chart__segment-label--severity-low',
+    'cf-stacked-bar-chart__segment-label--severity-medium', 'cf-stacked-bar-chart__tip', 'cf-stacked-bar-chart__tip-row',
+    'cf-stacked-bar-chart__tip-value',
   ],
 });

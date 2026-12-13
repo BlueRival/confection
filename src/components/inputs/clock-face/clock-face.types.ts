@@ -4,7 +4,7 @@ export type MinuteStep = 5 | 10 | 15 | 30;
 /** Which dial shows. */
 export type ClockView = 'hour' | 'minute';
 
-/** What the `bx-select` event of the clock face carries: the time as hh:mm in 24 hours. */
+/** What the `cf-select` event of the clock face carries: the time as hh:mm in 24 hours. */
 export interface ClockFaceSelectDetail {
   value: string;
 }

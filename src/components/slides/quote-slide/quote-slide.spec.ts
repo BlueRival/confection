@@ -7,8 +7,8 @@ import { samples } from './quote-slide.samples.ts';
 const sheet = fs.readFileSync(path.join(import.meta.dirname, 'quote-slide.css'), 'utf8');
 
 describe('quote-slide', () => {
-  it('styles the class bx-quote-slide', () => {
-    expect(sheet).toMatch(/\.bx-quote-slide(?![a-z0-9-])/);
+  it('styles the class cf-quote-slide', () => {
+    expect(sheet).toMatch(/\.cf-quote-slide(?![a-z0-9-])/);
   });
 });
 

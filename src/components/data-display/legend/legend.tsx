@@ -17,11 +17,11 @@ const LAST_SLOT = 8;
  * @part value - The value of the series. Drawn with `show-values`.
  */
 @Component({
-  tag: 'bx-legend',
+  tag: 'cf-legend',
   styleUrls: ['../../../shared/shadow-base.css', 'legend.css', '../../../generated/palette-shadow.css', 'legend.host.css'],
   shadow: true,
 })
-export class BxLegend {
+export class CfLegend {
   @Element() host!: HTMLElement;
 
   /** The direction of the entries: horizontal or vertical. */
@@ -36,12 +36,12 @@ export class BxLegend {
   @Prop() items: LegendItem[] = [];
 
   private renderItem(item: LegendItem, index: number, shape: string) {
-    const swatch = { 'bx-legend__swatch': true, [`bx-legend__swatch--${item.slot ?? Math.min(index + 1, LAST_SLOT)}`]: true, [`bx-legend__swatch--${shape}`]: shape !== 'square' };
+    const swatch = { 'cf-legend__swatch': true, [`cf-legend__swatch--${item.slot ?? Math.min(index + 1, LAST_SLOT)}`]: true, [`cf-legend__swatch--${shape}`]: shape !== 'square' };
     return (
-      <li part="item" class="bx-legend__item">
+      <li part="item" class="cf-legend__item">
         <span part="swatch" class={swatch} aria-hidden="true" data-color={item.color || undefined}></span>
-        <span part="label" class="bx-legend__label">{item.label}</span>
-        {this.showValues && item.value ? <span part="value" class="bx-legend__value">{item.value}</span> : null}
+        <span part="label" class="cf-legend__label">{item.label}</span>
+        {this.showValues && item.value ? <span part="value" class="cf-legend__value">{item.value}</span> : null}
       </li>
     );
   }
@@ -49,7 +49,7 @@ export class BxLegend {
   render() {
     const shape = this.shape === 'line' || this.shape === 'dot' ? this.shape : 'square';
     return (
-      <ul part="base" class={{ 'bx-legend': true, 'bx-legend--vertical': this.layout === 'vertical' }} role="list" aria-label={this.label || 'Chart legend'}>
+      <ul part="base" class={{ 'cf-legend': true, 'cf-legend--vertical': this.layout === 'vertical' }} role="list" aria-label={this.label || 'Chart legend'}>
         {(this.items ?? []).map((item, index) => this.renderItem(item, index, shape))}
       </ul>
     );

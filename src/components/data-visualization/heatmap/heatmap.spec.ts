@@ -8,8 +8,8 @@ import { allInside, heard, inside, point, press, textsOf } from '../../../../spe
 import { samples } from './heatmap.samples.ts';
 
 describe('heatmap', () => {
-  it('renders bx-heatmap with its defaults', async () => {
-    const host = await mount('<bx-heatmap></bx-heatmap>');
+  it('renders cf-heatmap with its defaults', async () => {
+    const host = await mount('<cf-heatmap></cf-heatmap>');
     expect(host.classList.contains('hydrated')).toBe(true);
   });
 
@@ -17,9 +17,9 @@ describe('heatmap', () => {
   const live = (host: HTMLElement): string => textsOf(host, '[aria-live="polite"]').join('');
 
   it('reads each cell with its row, column and value, "No data" for a missing cell, and tells the page the cell once', async () => {
-    const host = await mountElement('bx-heatmap', { ...AXES, data: [{ row: 'r1', column: 'jan', value: 5 }, { row: 'r1', column: 'feb', value: 0 }, { row: 'r2', column: 'feb', value: -3 }] });
+    const host = await mountElement('cf-heatmap', { ...AXES, data: [{ row: 'r1', column: 'jan', value: 5 }, { row: 'r1', column: 'feb', value: 0 }, { row: 'r2', column: 'feb', value: -3 }] });
     const plot = inside(host, '[part="plot"]');
-    const told = heard(host, 'bx-point-focus');
+    const told = heard(host, 'cf-point-focus');
     const steps: string[] = [];
     for (const key of ['ArrowRight', 'ArrowRight', 'ArrowDown', 'ArrowLeft']) {
       await press(plot, key);
@@ -35,7 +35,7 @@ describe('heatmap', () => {
   });
 
   it('writes the table with the row column name, one column for each column, and "No data" for a pair with no item', async () => {
-    const host = await mountElement('bx-heatmap', { ...AXES, rowLabel: 'Account', data: [{ row: 'r1', column: 'jan', value: 1200 }] });
+    const host = await mountElement('cf-heatmap', { ...AXES, rowLabel: 'Account', data: [{ row: 'r1', column: 'jan', value: 1200 }] });
     expect(textsOf(host, 'thead th')).toEqual(['Account', 'Jan', 'Feb']);
     expect(textsOf(host, 'tbody th, tbody td')).toEqual(['Records', '1,200', 'No data', 'Orders', 'No data', 'No data']);
   });
@@ -43,23 +43,23 @@ describe('heatmap', () => {
   it('names the lowest and highest value on the scale, from the data or from min and max when they are set', async () => {
     const data = [{ row: 'r1', column: 'jan', value: -4 }, { row: 'r2', column: 'feb', value: 9 }];
     const scale = (host: HTMLElement): string | null => inside(host, '[part="legend"]').getAttribute('aria-label');
-    expect(scale(await mountElement('bx-heatmap', { ...AXES, data }))).toBe('Color scale from the lowest value, -4, to the highest value, 9.');
-    expect(scale(await mountElement('bx-heatmap', { ...AXES, data, min: 0, max: 100 }))).toBe('Color scale from the lowest value, 0, to the highest value, 100.');
-    expect(scale(await mountElement('bx-heatmap', { ...AXES, data: [{ row: 'r1', column: 'jan', value: 7 }] }))).toBe('Color scale from the lowest value, 7, to the highest value, 7.');
+    expect(scale(await mountElement('cf-heatmap', { ...AXES, data }))).toBe('Color scale from the lowest value, -4, to the highest value, 9.');
+    expect(scale(await mountElement('cf-heatmap', { ...AXES, data, min: 0, max: 100 }))).toBe('Color scale from the lowest value, 0, to the highest value, 100.');
+    expect(scale(await mountElement('cf-heatmap', { ...AXES, data: [{ row: 'r1', column: 'jan', value: 7 }] }))).toBe('Color scale from the lowest value, 7, to the highest value, 7.');
   });
 
   it('shows the empty state with its own heading and text when there is no data, no rows, or no columns', async () => {
     const data = [{ row: 'r1', column: 'jan', value: 1 }];
     const states = [{ ...AXES, data: [] }, { ...AXES, rows: [], data }, { ...AXES, columns: [], data }];
     for (const state of states) {
-      const host = await mountElement('bx-heatmap', { ...state, emptyHeading: 'Nothing yet', emptyText: 'Try later.' });
-      expect(Reflect.get(inside(host, 'bx-chart-empty-state'), 'heading')).toBe('Nothing yet');
+      const host = await mountElement('cf-heatmap', { ...state, emptyHeading: 'Nothing yet', emptyText: 'Try later.' });
+      expect(Reflect.get(inside(host, 'cf-chart-empty-state'), 'heading')).toBe('Nothing yet');
       expect(allInside(host, '[part="plot"], [part="legend"], [part="table"]')).toHaveLength(0);
     }
   });
 
   it('goes to the end or start of the row with End and Home, to the last or first cell with Control, and Escape clears the reading', async () => {
-    const host = await mountElement('bx-heatmap', { ...AXES, data: [{ row: 'r1', column: 'jan', value: 1 }, { row: 'r2', column: 'feb', value: 2 }] });
+    const host = await mountElement('cf-heatmap', { ...AXES, data: [{ row: 'r1', column: 'jan', value: 1 }, { row: 'r2', column: 'feb', value: 2 }] });
     const plot = inside(host, '[part="plot"]');
     await press(plot, 'End', { ctrlKey: true });
     expect(live(host)).toBe('Orders, Feb: 2');
@@ -74,8 +74,8 @@ describe('heatmap', () => {
   });
 
   it('reads the cell that the pointer is over, and none when the pointer is over a label', async () => {
-    const host = await mountElement('bx-heatmap', { ...AXES, data: [{ row: 'r2', column: 'feb', value: 2 }] });
-    const area = inside(host, '.bx-chart-axis__hit');
+    const host = await mountElement('cf-heatmap', { ...AXES, data: [{ row: 'r2', column: 'feb', value: 2 }] });
+    const area = inside(host, '.cf-chart-axis__hit');
     const bottom = Number(area.getAttribute('height'));
     await point(area, 'pointermove', { clientX: 890, clientY: bottom - 5 });
     expect(live(host)).toBe('Orders, Feb: 2');
@@ -93,6 +93,6 @@ checkContract(import.meta.dirname, samples, {
   parts: ['tooltip'],
   settings: ['emptyHeading', 'emptyText'],
   classes: [
-    'bx-heatmap', 'bx-heatmap__cell--active',
+    'cf-heatmap', 'cf-heatmap__cell--active',
   ],
 });

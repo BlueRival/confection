@@ -5,13 +5,13 @@ import { checkContract } from '../../../../spec-support/contract.ts';
 import { samples } from './app-footer.samples.ts';
 
 describe('app-footer', () => {
-  it('renders bx-app-footer with its defaults', async () => {
-    const host = await mount('<bx-app-footer></bx-app-footer>');
+  it('renders cf-app-footer with its defaults', async () => {
+    const host = await mount('<cf-app-footer></cf-app-footer>');
     expect(host.classList.contains('hydrated')).toBe(true);
   });
 });
 
 checkContract(import.meta.dirname, samples, {
   slots: ['logo'],
-  classes: ['bx-app-footer__logo'],
+  classes: ['cf-app-footer__logo'],
 });

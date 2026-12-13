@@ -15,7 +15,7 @@ import type { AddressErrors, AddressField, AddressValues } from './address-entry
  *
  * @fires input - Native input event, on each change to the text of a field.
  * @fires change - When the user commits a change to a field.
- * @fires bx-address-invalid - When the form is submitted and the address has problems. The submit is stopped. Detail:
+ * @fires cf-address-invalid - When the form is submitted and the address has problems. The submit is stopped. Detail:
  *   `{ errors }`, the messages by field name.
  * @part base - The outer container.
  * @part error-summary - The summary of the problems.
@@ -28,7 +28,7 @@ import type { AddressErrors, AddressField, AddressValues } from './address-entry
  * @part zip - The ZIP code field.
  */
 @Component({
-  tag: 'bx-address-entry',
+  tag: 'cf-address-entry',
   styleUrls: [
     '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../form-field/form-field.css',
     'address-entry.css', 'address-entry.host.css',
@@ -36,7 +36,7 @@ import type { AddressErrors, AddressField, AddressValues } from './address-entry
   shadow: true,
   formAssociated: true,
 })
-export class BxAddressEntry {
+export class CfAddressEntry {
   @Element() host!: HTMLElement;
   @AttachInternals() internals!: ElementInternals;
 
@@ -56,7 +56,7 @@ export class BxAddressEntry {
   @State() shownErrors: AddressErrors = {};
   @State() summary: Array<{ href: string; message: string }> = [];
   /** When the form is submitted and the address has problems. The submit is stopped. Detail: `{ errors }`, the messages by field name. */
-  @Event({ eventName: 'bx-address-invalid', bubbles: true, composed: true, cancelable: false }) bxAddressInvalid!: EventEmitter<{ errors: AddressErrors }>;
+  @Event({ eventName: 'cf-address-invalid', bubbles: true, composed: true, cancelable: false }) cfAddressInvalid!: EventEmitter<{ errors: AddressErrors }>;
 
   private scope: Node | null = null;
 
@@ -138,7 +138,7 @@ export class BxAddressEntry {
     if (!form || event.target !== form || this.check()) return;
     event.preventDefault();
     event.stopPropagation();
-    this.bxAddressInvalid.emit({ errors: { ...this.shownErrors } });
+    this.cfAddressInvalid.emit({ errors: { ...this.shownErrors } });
   };
 
   // A field that shows an error is checked again as the user types. The summary clears when every error is fixed, and
@@ -162,23 +162,23 @@ export class BxAddressEntry {
   private renderField(field: AddressField) {
     const value = this.current()[field.name] ?? '';
     const error = this.shownErrors[field.name] ?? '';
-    const classes = error ? 'bx-address-entry__field--error' : '';
+    const classes = error ? 'cf-address-entry__field--error' : '';
     return field.control === 'select'
-      ? <bx-select part={field.name} class={classes} id={`f-${field.name}`} name={field.name} label={field.label} error={error}
-          autocomplete={field.autocomplete} options={STATES} value={value} disabled={this.disabled}></bx-select>
-      : <bx-text-input part={field.name} class={classes} id={`f-${field.name}`} name={field.name} label={field.label} error={error}
+      ? <cf-select part={field.name} class={classes} id={`f-${field.name}`} name={field.name} label={field.label} error={error}
+          autocomplete={field.autocomplete} options={STATES} value={value} disabled={this.disabled}></cf-select>
+      : <cf-text-input part={field.name} class={classes} id={`f-${field.name}`} name={field.name} label={field.label} error={error}
           optional={Boolean(field.optional)} autocomplete={field.autocomplete} inputmode={field.inputmode ?? ''} width={field.width ?? ''}
-          value={value} disabled={this.disabled}></bx-text-input>;
+          value={value} disabled={this.disabled}></cf-text-input>;
   }
 
   render() {
     return (
-      <div part="base" class="bx-address-entry">
-        <bx-error-summary part="error-summary" errors={this.summary}></bx-error-summary>
-        <fieldset part="group" class="bx-form-field" disabled={this.disabled} onInput={this.handleField} onChange={this.handleChange}>
-          <legend part="legend" class="bx-form-field__label bx-address-entry__legend">{this.legend}{this.optionalAddress
-            ? [' ', <span class="bx-form-field__optional">(optional)</span>] : null}</legend>
-          <div class="bx-address-entry__fields">
+      <div part="base" class="cf-address-entry">
+        <cf-error-summary part="error-summary" errors={this.summary}></cf-error-summary>
+        <fieldset part="group" class="cf-form-field" disabled={this.disabled} onInput={this.handleField} onChange={this.handleChange}>
+          <legend part="legend" class="cf-form-field__label cf-address-entry__legend">{this.legend}{this.optionalAddress
+            ? [' ', <span class="cf-form-field__optional">(optional)</span>] : null}</legend>
+          <div class="cf-address-entry__fields">
             {FIELDS.map((field) => this.renderField(field))}
           </div>
         </fieldset>

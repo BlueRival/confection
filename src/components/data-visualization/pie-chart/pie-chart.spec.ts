@@ -9,8 +9,8 @@ import { checkContract } from '../../../../spec-support/contract.ts';
 import { checkReading } from '../../../../spec-support/chart-reading.ts';
 
 describe('pie-chart', () => {
-  it('renders bx-pie-chart with its defaults', async () => {
-    const host = await mount('<bx-pie-chart></bx-pie-chart>');
+  it('renders cf-pie-chart with its defaults', async () => {
+    const host = await mount('<cf-pie-chart></cf-pie-chart>');
     expect(host.classList.contains('hydrated')).toBe(true);
   });
 
@@ -18,22 +18,22 @@ describe('pie-chart', () => {
 });
 
 // A label inside a fill is small text. The palette has a label color for each series color, which reaches 4.5:1 on it.
-describe('the labels inside the fills of bx-pie-chart', () => {
+describe('the labels inside the fills of cf-pie-chart', () => {
   it('name the series of their fill', async () => {
-    const root = await drawChart('bx-pie-chart', samples[2]?.settings ?? {});
-    const labels = labelsOffTheirFill(root, 'bx-pie-chart__label');
+    const root = await drawChart('cf-pie-chart', samples[2]?.settings ?? {});
+    const labels = labelsOffTheirFill(root, 'cf-pie-chart__label');
     expect(labels.inFills).toBeGreaterThan(0);
     expect(labels.off).toEqual([]);
   });
 
   it('take the label color of their series', () => {
-    expect(seriesWithoutLabelColor(path.join(import.meta.dirname, 'pie-chart.css'), 'bx-pie-chart__label')).toEqual([]);
+    expect(seriesWithoutLabelColor(path.join(import.meta.dirname, 'pie-chart.css'), 'cf-pie-chart__label')).toEqual([]);
   });
 });
 
 checkContract(import.meta.dirname, samples, {
   parts: ['tooltip'],
   settings: ['centerLabel'],
-  classes: ['bx-pie-chart__label--s5', 'bx-pie-chart__label--s6', 'bx-pie-chart__label--s7', 'bx-pie-chart__label--s8',
+  classes: ['cf-pie-chart__label--s5', 'cf-pie-chart__label--s6', 'cf-pie-chart__label--s7', 'cf-pie-chart__label--s8',
   ],
 });

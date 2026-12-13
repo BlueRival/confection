@@ -1,17 +1,17 @@
-// One link of a bx-link-list. It draws nothing itself.
+// One link of a cf-link-list. It draws nothing itself.
 import { Component, Element, Prop } from '@stencil/core';
 import { redrawParent } from '../../../shared/slots';
 
 /**
- * One link of a `bx-link-list`. It draws nothing itself: the list draws it.
+ * One link of a `cf-link-list`. It draws nothing itself: the list draws it.
  *
  * @slot - The link text.
  */
 @Component({
-  tag: 'bx-link-list-item',
+  tag: 'cf-link-list-item',
   shadow: false,
 })
-export class BxLinkListItem {
+export class CfLinkListItem {
   @Element() host!: HTMLElement;
 
   /** The address the link opens. */

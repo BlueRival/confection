@@ -7,8 +7,8 @@ import { samples } from './label-text.samples.ts';
 const sheet = fs.readFileSync(path.join(import.meta.dirname, 'label-text.css'), 'utf8');
 
 describe('label-text', () => {
-  it('styles the class bx-label-text', () => {
-    expect(sheet).toMatch(/\.bx-label-text(?![a-z0-9-])/);
+  it('styles the class cf-label-text', () => {
+    expect(sheet).toMatch(/\.cf-label-text(?![a-z0-9-])/);
   });
 });
 

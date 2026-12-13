@@ -1,63 +1,63 @@
 /* Implements components/loading-state/spec.md, spec version 0.1.0. */
-@layer bx.elements {
-  .bx-loading-state {
+@layer cf.elements {
+  .cf-loading-state {
     display: flex;
     flex-direction: column;
-    gap: var(--bx-space-200);
+    gap: var(--cf-space-200);
     min-inline-size: 0;
   }
 
   /* One placeholder card or row, laid out like the content it stands for. */
-  .bx-loading-state__item {
+  .cf-loading-state__item {
     display: flex;
     flex-direction: column;
-    gap: var(--bx-space-150);
-    padding: var(--bx-space-200);
-    border: var(--bx-border-width-thin) solid var(--bx-color-border-subtle);
-    border-radius: var(--bx-radius-container);
-    background: var(--bx-color-background-surface);
+    gap: var(--cf-space-150);
+    padding: var(--cf-space-200);
+    border: var(--cf-border-width-thin) solid var(--cf-color-border-subtle);
+    border-radius: var(--cf-radius-container);
+    background: var(--cf-color-background-surface);
   }
 
-  .bx-loading-state__row {
+  .cf-loading-state__row {
     display: flex;
     align-items: center;
-    gap: var(--bx-space-200);
-    padding-block: var(--bx-space-150);
-    border-block-end: var(--bx-border-width-thin) solid var(--bx-color-border-subtle);
+    gap: var(--cf-space-200);
+    padding-block: var(--cf-space-150);
+    border-block-end: var(--cf-border-width-thin) solid var(--cf-color-border-subtle);
   }
 
-  .bx-loading-state__cell {
+  .cf-loading-state__cell {
     flex: 1 1 0;
     min-inline-size: 0;
   }
 
-  .bx-loading-state__cell--wide {
+  .cf-loading-state__cell--wide {
     flex-grow: 3;
   }
 
   /* A row shows fewer cells in the narrow range, matching the narrow form of the table. */
-  .bx-loading-state__cell--optional {
+  .cf-loading-state__cell--optional {
     display: none;
   }
 
-  .bx-loading-state__grid {
+  .cf-loading-state__grid {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: var(--bx-space-200);
+    gap: var(--cf-space-200);
   }
 
   @container (min-width: 480px) {
-    .bx-loading-state__grid {
+    .cf-loading-state__grid {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 
-    .bx-loading-state__cell--optional {
+    .cf-loading-state__cell--optional {
       display: block;
     }
   }
 
   @container (min-width: 800px) {
-    .bx-loading-state__grid--three {
+    .cf-loading-state__grid--three {
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
   }

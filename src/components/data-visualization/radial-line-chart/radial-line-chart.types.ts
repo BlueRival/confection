@@ -5,7 +5,7 @@ export interface RadialLineSeries {
   readonly slot?: number;
 }
 
-/** The detail of `bx-point-focus`: one category, and the value of each series by its key. */
+/** The detail of `cf-point-focus`: one category, and the value of each series by its key. */
 export interface RadialLinePointFocus {
   readonly index: number;
   readonly label: string;

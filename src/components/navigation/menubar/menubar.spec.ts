@@ -17,7 +17,7 @@ const MENUS = [
 
 // A bar, and what a person sees and does: the entry that has the focus, the names of the open menus, and a key pressed where the focus is.
 async function bar() {
-  const host = await mountElement('bx-menubar', { menus: MENUS, label: 'Document' }, '');
+  const host = await mountElement('cf-menubar', { menus: MENUS, label: 'Document' }, '');
   const active = (): HTMLElement => {
     const found = host.shadowRoot?.activeElement;
     if (!(found instanceof HTMLElement)) throw new Error('Nothing in the bar has the focus');
@@ -38,8 +38,8 @@ async function bar() {
 afterEach(() => { vi.useRealTimers(); });
 
 describe('menubar', () => {
-  it('renders bx-menubar with its defaults', async () => {
-    const host = await mount('<bx-menubar></bx-menubar>');
+  it('renders cf-menubar with its defaults', async () => {
+    const host = await mount('<cf-menubar></cf-menubar>');
     expect(inside(host, '[role="menubar"]').getAttribute('aria-label')).toBe('Commands');
   });
 
@@ -94,7 +94,7 @@ describe('menubar', () => {
 
   it('says what was chosen, closes, and returns the focus to the name of the menu', async () => {
     const { host, focused, opened, keys, name } = await bar();
-    const chosen = heard(host, 'bx-select');
+    const chosen = heard(host, 'cf-select');
     await keys('ArrowDown', 'ArrowDown', 'ArrowRight');
     await click(name('Word'));
     expect([chosen, opened(), focused()]).toEqual([[{ value: 'Word' }], [], 'File']);
@@ -104,7 +104,7 @@ describe('menubar', () => {
 
   it('does nothing for an item that is disabled, with or without a submenu', async () => {
     const { host, opened, keys, name } = await bar();
-    const chosen = heard(host, 'bx-select');
+    const chosen = heard(host, 'cf-select');
     await keys('ArrowUp');
     await click(name('Delete'));
     expect([chosen, opened()]).toEqual([[], ['File']]);
@@ -116,8 +116,8 @@ describe('menubar', () => {
   it('checks an item of a menu and a radio of a submenu', async () => {
     const zoom = [{ label: 'Full size', value: 'full', type: 'radio', checked: true }, { label: 'Half size', value: 'half', type: 'radio' }];
     const menus = [{ label: 'View', items: [{ label: 'Ruler', value: 'ruler', type: 'checkbox' }, { label: 'Zoom', items: zoom }] }];
-    const host = await mountElement('bx-menubar', { menus }, '');
-    const chosen = heard(host, 'bx-select');
+    const host = await mountElement('cf-menubar', { menus }, '');
+    const chosen = heard(host, 'cf-select');
     const checked = (): string[] => textsOf(host, '[aria-checked="true"]');
     await click(inside(host, '#name-0'));
     await click(inside(host, '#item-0-0'));
@@ -172,7 +172,7 @@ describe('menubar', () => {
       await way();
       expect(opened()).toEqual([]);
     }
-    expect(inside(host, '#menu-0').classList.contains('bx-menubar__menu--open')).toBe(false);
+    expect(inside(host, '#menu-0').classList.contains('cf-menubar__menu--open')).toBe(false);
   });
 
   const sides: readonly (readonly [string, string[], number, Place])[] = [
@@ -201,7 +201,7 @@ describe('menubar', () => {
       await keys('ArrowDown', 'ArrowDown', 'ArrowRight');
       places['#submenu-0-1'] = [0, 0, 80, 120];
       await resize(80);
-      expect(inside(host, '#submenu-0-1').classList.contains('bx-dropdown-menu__submenu--inside')).toBe(true);
+      expect(inside(host, '#submenu-0-1').classList.contains('cf-dropdown-menu__submenu--inside')).toBe(true);
     } finally { restore(); }
   });
 
@@ -211,12 +211,12 @@ describe('menubar', () => {
       const { host, keys } = await bar();
       await keys('ArrowDown');
       await rendered();
-      expect([...inside(host, '#menu-0').classList]).toEqual(expect.arrayContaining(['bx-menubar__menu--above', 'bx-menubar__menu--end']));
+      expect([...inside(host, '#menu-0').classList]).toEqual(expect.arrayContaining(['cf-menubar__menu--above', 'cf-menubar__menu--end']));
     } finally { restore(); }
   });
 });
 
 // Every menu of a sample is closed. The tests above open them.
 checkContract(import.meta.dirname, samples, {
-  classes: ['bx-menubar__menu--open', 'bx-menubar__menu--above', 'bx-menubar__menu--end'],
+  classes: ['cf-menubar__menu--open', 'cf-menubar__menu--above', 'cf-menubar__menu--end'],
 });

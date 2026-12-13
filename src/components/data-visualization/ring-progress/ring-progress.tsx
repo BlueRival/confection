@@ -16,11 +16,11 @@ import type { Size } from '../../../shared/setting-types';
  * @part caption - The amounts behind the percent, such as "41 of 50 systems".
  */
 @Component({
-  tag: 'bx-ring-progress',
+  tag: 'cf-ring-progress',
   styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'ring-progress.css', 'ring-progress.host.css'],
   shadow: true,
 })
-export class BxRingProgress {
+export class CfRingProgress {
   @Element() host!: HTMLElement;
 
   /** The part of the whole that is done, in the same unit as max. */
@@ -47,14 +47,14 @@ export class BxRingProgress {
     const c = d / 2;
     const slot = Math.min(8, Math.max(1, this.color));
     return (
-      <div class="bx-ring-progress__ring" part="ring" role="progressbar" aria-label={this.label || 'Progress'}
+      <div class="cf-ring-progress__ring" part="ring" role="progressbar" aria-label={this.label || 'Progress'}
         aria-valuemin="0" aria-valuemax="100" aria-valuenow={pct} aria-valuetext={this.caption ? `${text}, ${this.caption}` : text}>
-        <svg class="bx-ring-progress__svg" width={d} height={d} viewBox={`0 0 ${d} ${d}`} aria-hidden="true">
-          <circle class={`bx-ring-progress__track bx-ring-progress__track--s${slot}`} cx={c} cy={c} r={r} stroke-width={stroke}></circle>
-          {pct > 0 ? <circle class={`bx-ring-progress__arc bx-ring-progress__arc--s${slot}`} cx={c} cy={c} r={r} stroke-width={stroke}
+        <svg class="cf-ring-progress__svg" width={d} height={d} viewBox={`0 0 ${d} ${d}`} aria-hidden="true">
+          <circle class={`cf-ring-progress__track cf-ring-progress__track--s${slot}`} cx={c} cy={c} r={r} stroke-width={stroke}></circle>
+          {pct > 0 ? <circle class={`cf-ring-progress__arc cf-ring-progress__arc--s${slot}`} cx={c} cy={c} r={r} stroke-width={stroke}
             pathLength="100" stroke-dasharray={`${pct} 100`} transform={`rotate(-90 ${c} ${c})`}></circle> : null}
         </svg>
-        <span class="bx-ring-progress__value" part="value">{text}</span>
+        <span class="cf-ring-progress__value" part="value">{text}</span>
       </div>
     );
   }
@@ -64,10 +64,10 @@ export class BxRingProgress {
     const { d, stroke } = SIZES[size] ?? DEFAULT_SIZE;
     const pct = this.percent;
     return (
-      <div class={`bx-ring-progress bx-ring-progress--${size}`} part="container">
+      <div class={`cf-ring-progress cf-ring-progress--${size}`} part="container">
         {this.renderRing(d, stroke, pct, formatValue(pct, { format: 'percent' }))}
-        {this.label ? <p class="bx-ring-progress__label" part="label">{this.label}</p> : null}
-        {this.caption ? <p class="bx-ring-progress__caption" part="caption">{this.caption}</p> : null}
+        {this.label ? <p class="cf-ring-progress__label" part="label">{this.label}</p> : null}
+        {this.caption ? <p class="cf-ring-progress__caption" part="caption">{this.caption}</p> : null}
       </div>
     );
   }

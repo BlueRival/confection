@@ -7,15 +7,15 @@ import { inside, send } from '../../../../spec-support/user.ts';
 import { samples } from './confirmation-page.samples.ts';
 
 describe('confirmation-page', () => {
-  it('renders bx-confirmation-page with its defaults', async () => {
-    const host = await mount('<bx-confirmation-page></bx-confirmation-page>');
+  it('renders cf-confirmation-page with its defaults', async () => {
+    const host = await mount('<cf-confirmation-page></cf-confirmation-page>');
     expect(host.classList.contains('hydrated')).toBe(true);
   });
 });
 
 describe('confirmation page behavior', () => {
   it('the skip link moves the focus to the main region and stops the native jump', async () => {
-    const host = await mountElement('bx-confirmation-page', { heading: 'Done' }, '<p slot="header">Header</p>');
+    const host = await mountElement('cf-confirmation-page', { heading: 'Done' }, '<p slot="header">Header</p>');
     const link = inside(host, '[part="skip-link"]');
     const main = inside(host, 'main');
     main.scrollIntoView = vi.fn();
@@ -24,8 +24,8 @@ describe('confirmation page behavior', () => {
   });
 
   it('draws the skip link only when there is a banner or a header', async () => {
-    const plain = await mountElement('bx-confirmation-page', { heading: 'Done' });
-    const banner = await mountElement('bx-confirmation-page', { heading: 'Done' }, '<p slot="banner">Notice</p>');
+    const plain = await mountElement('cf-confirmation-page', { heading: 'Done' });
+    const banner = await mountElement('cf-confirmation-page', { heading: 'Done' }, '<p slot="banner">Notice</p>');
     expect([plain.shadowRoot?.querySelector('[part="skip-link"]'), banner.shadowRoot?.querySelector('[part="skip-link"]') !== null]).toEqual([null, true]);
   });
 });

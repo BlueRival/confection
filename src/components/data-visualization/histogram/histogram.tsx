@@ -3,7 +3,7 @@
 import { Component, Element, Fragment, Prop, h, Event } from '@stencil/core';
 import type { EventEmitter } from '@stencil/core';
 import type { VNode } from '@stencil/core';
-import { BxChart } from '../../../shared/chart';
+import { CfChart } from '../../../shared/chart';
 import { niceTicks, linearScale, tickFormat, formatValue, barPath, GLYPH } from '../../../shared/chart.helpers';
 import type { ChartReading } from '../../../shared/chart.helpers';
 import { tickColumn } from '../../../shared/chart-parts/chart-parts';
@@ -33,14 +33,14 @@ interface Plot {
  * edges, or uses `bin-width` or `bin-count`. `format` and `unit` describe the measured values, and the vertical axis
  * counts them.
  *
- * @fires bx-point-focus - When a bin becomes the active reading, by pointer or keyboard. detail: { index, from, to, count }.
+ * @fires cf-point-focus - When a bin becomes the active reading, by pointer or keyboard. detail: { index, from, to, count }.
  * @part figure - The figure that holds the plot, the summary, and the data table.
  * @part plot - The focusable plot area.
  * @part tooltip - The tooltip.
  * @part table - The data table disclosure.
  */
 @Component({
-  tag: 'bx-histogram',
+  tag: 'cf-histogram',
   styleUrls: [
     '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../../data-display/table/table.css',
     '../chart-axis/chart-axis.css', '../chart-tooltip/chart-tooltip.css', '../chart-data-table/chart-data-table.css',
@@ -49,7 +49,7 @@ interface Plot {
   ],
   shadow: true,
 })
-export class BxHistogram extends BxChart {
+export class CfHistogram extends CfChart {
   @Element() host!: HTMLElement;
 
   /** The categorical color of the bars, from 1 to 8. */
@@ -68,7 +68,7 @@ export class BxHistogram extends BxChart {
   @Prop() rangeLabel = 'Range';
 
   /** When a bin becomes the active reading, by pointer or keyboard. detail: { index, from, to, count }. */
-  @Event({ eventName: 'bx-point-focus', bubbles: true, composed: true, cancelable: false }) bxPointFocus!: EventEmitter<{ index: number; from: number; to: number; count: number }>;
+  @Event({ eventName: 'cf-point-focus', bubbles: true, composed: true, cancelable: false }) cfPointFocus!: EventEmitter<{ index: number; from: number; to: number; count: number }>;
 
   protected override kind = 'Histogram';
 
@@ -95,7 +95,7 @@ export class BxHistogram extends BxChart {
     super.componentDidRender();
     if (this.activeChanged() && this.active >= 0) {
       const p = this.points[this.active];
-      if (p) this.bxPointFocus.emit({ index: this.active, from: p.from, to: p.to, count: p.value });
+      if (p) this.cfPointFocus.emit({ index: this.active, from: p.from, to: p.to, count: p.value });
     }
   }
 
@@ -128,7 +128,7 @@ export class BxHistogram extends BxChart {
         {m.ticks.map((t) => this.renderTick(m, t))}
         {m.bins.map((b, i) => this.renderBin(m, b, i))}
         {m.edges.map((e, i) => (i % m.every === 0
-          ? <text class="bx-chart-axis__category" x={m.x(e)} y={m.h - m.bottom + 20} text-anchor="middle" pointer-events="none">{this.edgeText(e)}</text> : null))}
+          ? <text class="cf-chart-axis__category" x={m.x(e)} y={m.h - m.bottom + 20} text-anchor="middle" pointer-events="none">{this.edgeText(e)}</text> : null))}
       </Fragment>
     );
   }
@@ -136,8 +136,8 @@ export class BxHistogram extends BxChart {
   private renderTick(m: Plot, t: number): VNode {
     return (
       <Fragment>
-        <line class={t === 0 ? 'bx-chart-axis__baseline' : 'bx-chart-axis__grid'} x1={m.left} x2={m.w} y1={Math.round(m.y(t)) + 0.5} y2={Math.round(m.y(t)) + 0.5}></line>
-        <text class="bx-chart-axis__tick" x={m.left - 8} y={m.y(t)} dy="0.32em" text-anchor="end">{m.fmtTick(t)}</text>
+        <line class={t === 0 ? 'cf-chart-axis__baseline' : 'cf-chart-axis__grid'} x1={m.left} x2={m.w} y1={Math.round(m.y(t)) + 0.5} y2={Math.round(m.y(t)) + 0.5}></line>
+        <text class="cf-chart-axis__tick" x={m.left - 8} y={m.y(t)} dy="0.32em" text-anchor="end">{m.fmtTick(t)}</text>
       </Fragment>
     );
   }
@@ -153,11 +153,11 @@ export class BxHistogram extends BxChart {
     if (active) this.anchor = { x: (x0 + x1) / 2, y: by - (b.count === m.max ? 22 : 0) };
     return (
       <Fragment>
-        <rect class={`bx-chart-axis__hit ${active ? 'bx-chart-axis__hit--active' : ''}`} x={x0} y={m.top - 4} width={x1 - x0} height={m.h - m.bottom - m.top + 8}
+        <rect class={`cf-chart-axis__hit ${active ? 'cf-chart-axis__hit--active' : ''}`} x={x0} y={m.top - 4} width={x1 - x0} height={m.h - m.bottom - m.top + 8}
           rx="4" onPointerEnter={() => { this.active = i; }}></rect>
-        <path class={`bx-histogram__bar bx-histogram__bar--s${this.color} ${active ? 'bx-histogram__bar--active' : ''}`}
+        <path class={`cf-histogram__bar cf-histogram__bar--s${this.color} ${active ? 'cf-histogram__bar--active' : ''}`}
           d={barPath(boxX, by, bw, m.y(0) - by)} pointer-events="none"></path>
-        {b.count === m.max && m.max > 0 ? <text class="bx-chart-axis__value bx-histogram__value" x={(x0 + x1) / 2} y={by - 6} text-anchor="middle" pointer-events="none">{formatValue(b.count)}</text> : null}
+        {b.count === m.max && m.max > 0 ? <text class="cf-chart-axis__value cf-histogram__value" x={(x0 + x1) / 2} y={by - 6} text-anchor="middle" pointer-events="none">{formatValue(b.count)}</text> : null}
       </Fragment>
     );
   }

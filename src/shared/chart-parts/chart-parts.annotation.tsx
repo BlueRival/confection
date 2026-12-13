@@ -7,12 +7,12 @@ import type { Box } from './chart-parts.labels';
 type Mark = readonly [number, number, number];
 type Bounds = readonly [number, number, number, number];
 
-// How many boxes a box of w by h at { bx, by } comes within the label gap of: the square around each mark, that is the ring around the point (x, y) and the marks to
+// How many boxes a box of w by h at { cf, by } comes within the label gap of: the square around each mark, that is the ring around the point (x, y) and the marks to
 // avoid ([x, y, radius]), and the boxes taken by other labels. Marks are measured as squares, the way the labels of a reference line measure them. Returns the function of
 // the place of the box.
-const coverage = ({ x, y, w, h, ring, avoid, taken }: { x: number; y: number; w: number; h: number; ring: number; avoid: readonly Mark[]; taken: readonly Box[] }): ((place: { bx: number; by: number }) => number) => {
+const coverage = ({ x, y, w, h, ring, avoid, taken }: { x: number; y: number; w: number; h: number; ring: number; avoid: readonly Mark[]; taken: readonly Box[] }): ((place: { cf: number; by: number }) => number) => {
   const marks = [[x, y, ring] as const, ...avoid].map(([mx, my, radius]): Box => ({ x0: mx - radius, y0: my - radius, x1: mx + radius, y1: my + radius }));
-  return ({ bx, by }) => [...marks, ...taken].filter((box) => boxesTouch({ x0: bx, y0: by, x1: bx + w, y1: by + h }, box)).length;
+  return ({ cf, by }) => [...marks, ...taken].filter((box) => boxesTouch({ x0: cf, y0: by, x1: cf + w, y1: by + h }, box)).length;
 };
 
 export interface PlaceOptions {
@@ -28,7 +28,7 @@ export interface PlaceOptions {
 
 export interface AnnotationPlace {
   side: string;
-  bx: number;
+  cf: number;
   by: number;
   fits: boolean;
   inside: boolean;
@@ -47,14 +47,14 @@ export function annotationPlace({ x, y, w, h, bounds, ring, avoid = [], taken = 
   const gap = 22;
   const withinX = (v: number): number => Math.max(x0, Math.min(x1 - w, v));
   const withinY = (v: number): number => Math.max(y0, Math.min(y1 - h, v));
-  const right = { side: 'right', bx: x + gap, by: withinY(y - h / 2) };
+  const right = { side: 'right', cf: x + gap, by: withinY(y - h / 2) };
   const sides = [
     right,
-    { side: 'left', bx: x - gap - w, by: withinY(y - h / 2) },
-    { side: 'above', bx: withinX(x - w / 2), by: y - gap - h },
-    { side: 'below', bx: withinX(x - w / 2), by: y + gap },
+    { side: 'left', cf: x - gap - w, by: withinY(y - h / 2) },
+    { side: 'above', cf: withinX(x - w / 2), by: y - gap - h },
+    { side: 'below', cf: withinX(x - w / 2), by: y + gap },
   ];
-  const inside = ({ bx, by }: { bx: number; by: number }): boolean => bx >= x0 && by >= y0 && bx + w <= x1 && by + h <= y1;
+  const inside = ({ cf, by }: { cf: number; by: number }): boolean => cf >= x0 && by >= y0 && cf + w <= x1 && by + h <= y1;
   const covered = coverage({ x, y, w, h, ring, avoid, taken });
   const fitting = sides.find((one) => inside(one) && covered(one) === 0);
   const least = sides.filter(inside).reduce<typeof right | null>((best, one) => (best === null || covered(one) < covered(best) ? one : best), null) ?? right;
@@ -72,18 +72,18 @@ export interface AnnotationSpot extends AnnotationPlace {
 /**
  * The place nearest to the point (x, y) where a box of w by h is inside bounds and keeps the label gap from the ring of the point, the marks to avoid, and the boxes in
  * `taken`: the bounds are searched every SPOT_STEP px. It is used when no side of the point has room, so a crowded chart still gives the box a clear place, joined to its
- * point by the leader. Returns { side: 'free', bx, by, away, fits, inside, covers } where `away` is the distance from the point to the box, or null when no place is clear.
+ * point by the leader. Returns { side: 'free', cf, by, away, fits, inside, covers } where `away` is the distance from the point to the box, or null when no place is clear.
  */
 export function annotationSpot({ x, y, w, h, bounds, ring, avoid = [], taken = [] }: PlaceOptions): AnnotationSpot | null {
   if (!bounds.every(Number.isFinite)) return null;
   const [x0, y0, x1, y1] = bounds;
   const covered = coverage({ x, y, w, h, ring, avoid, taken });
   const along = (lo: number, hi: number): number[] => (hi < lo ? [] : [...Array.from({ length: Math.floor((hi - lo) / SPOT_STEP) + 1 }, (_, n) => lo + n * SPOT_STEP), hi]);
-  const away = (bx: number, by: number): number => Math.hypot(x - Math.max(bx, Math.min(bx + w, x)), y - Math.max(by, Math.min(by + h, y)));
+  const away = (cf: number, by: number): number => Math.hypot(x - Math.max(cf, Math.min(cf + w, x)), y - Math.max(by, Math.min(by + h, y)));
   let best: AnnotationSpot | null = null;
   for (const by of along(y0, y1 - h)) {
-    for (const bx of along(x0, x1 - w)) {
-      if (covered({ bx, by }) === 0 && (best === null || away(bx, by) < best.away)) best = { side: 'free', bx, by, away: away(bx, by), fits: true, inside: true, covers: 0 };
+    for (const cf of along(x0, x1 - w)) {
+      if (covered({ cf, by }) === 0 && (best === null || away(cf, by) < best.away)) best = { side: 'free', cf, by, away: away(cf, by), fits: true, inside: true, covers: 0 };
     }
   }
   return best;
@@ -144,7 +144,7 @@ function chosenShape(shapes: readonly [Shaped, ...Shaped[]], { x, y, bounds = [0
 export function chartAnnotation(options: AnnotationOptions): VNode {
   const { x, y, ring = 10 } = options;
   // The height is not named h here: that name is the function that the JSX below calls.
-  const { lines, w, h: boxH, bx: boxX, by } = chosenShape(shapesOf(options), options);
+  const { lines, w, h: boxH, cf: boxX, by } = chosenShape(shapesOf(options), options);
   // The leader runs from the ring to the nearest point of the edge of the box.
   const cx = Math.max(boxX, Math.min(boxX + w, x));
   const cy = Math.max(by, Math.min(by + boxH, y));
@@ -154,11 +154,11 @@ export function chartAnnotation(options: AnnotationOptions): VNode {
   const sx = x + (dx / len) * ring;
   const sy = y + (dy / len) * ring;
   return (
-    <g class="bx-chart-annotation" part="annotation">
-      <circle class="bx-chart-annotation__ring" cx={x} cy={y} r={ring}></circle>
-      <line class="bx-chart-annotation__leader" x1={sx} y1={sy} x2={cx} y2={cy}></line>
-      <rect class="bx-chart-annotation__box" x={boxX} y={by} width={w} height={boxH} rx="4"></rect>
-      <text class="bx-chart-annotation__text" x={boxX + 8} y={by + 5}>
+    <g class="cf-chart-annotation" part="annotation">
+      <circle class="cf-chart-annotation__ring" cx={x} cy={y} r={ring}></circle>
+      <line class="cf-chart-annotation__leader" x1={sx} y1={sy} x2={cx} y2={cy}></line>
+      <rect class="cf-chart-annotation__box" x={boxX} y={by} width={w} height={boxH} rx="4"></rect>
+      <text class="cf-chart-annotation__text" x={boxX + 8} y={by + 5}>
         {lines.map((l, i) => <tspan x={boxX + 8} dy={i ? 16 : 13}>{l}</tspan>)}
       </text>
     </g>

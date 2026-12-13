@@ -7,8 +7,8 @@ import { samples } from './inset-text.samples.ts';
 const sheet = fs.readFileSync(path.join(import.meta.dirname, 'inset-text.css'), 'utf8');
 
 describe('inset-text', () => {
-  it('styles the class bx-inset-text', () => {
-    expect(sheet).toMatch(/\.bx-inset-text(?![a-z0-9-])/);
+  it('styles the class cf-inset-text', () => {
+    expect(sheet).toMatch(/\.cf-inset-text(?![a-z0-9-])/);
   });
 });
 

@@ -245,7 +245,7 @@ const TEXT: Rule[] = [
     },
   ],
   [sticky('\\}\\}'), (m, f) => (f.jsx ? undefined : 'punctuation')],
-  // A line of attributes with no tag (a fence of a written page shows one, such as class="bx-icon"): the name, the equal sign, and the value, at the start of a run of text.
+  // A line of attributes with no tag (a fence of a written page shows one, such as class="cf-icon"): the name, the equal sign, and the value, at the start of a run of text.
   [sticky('[A-Za-z_:@#*][\\w:.@#*-]*(?==["\'])'), (m, f, stack, at) => (f.jsx || (at > 0 && !/\s/.test(f.view.charAt(at - 1))) ? undefined : ((f.fragment = 1), 'attribute'))],
   [sticky('=(?=["\'])'), (m, f) => (f.fragment === 1 ? ((f.fragment = 2), 'punctuation') : undefined)],
   [sticky('"[^"\\n]*"?|\'[^\'\\n]*\'?'), (m, f) => (f.fragment === 2 ? ((f.fragment = 0), 'string') : undefined)],

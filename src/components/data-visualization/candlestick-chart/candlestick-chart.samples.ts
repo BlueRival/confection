@@ -11,7 +11,7 @@ const daily = STEPS.map((step, i) => {
 export const samples: readonly Sample[] = [
   {
     name: 'Share price by week',
-    tag: 'bx-candlestick-chart',
+    tag: 'cf-candlestick-chart',
     settings: {
       label: 'Share price by week', format: 'currency', categoryLabel: 'Week',
       data: [
@@ -25,13 +25,13 @@ export const samples: readonly Sample[] = [
   },
   {
     name: 'Electricity price by day, 24 days, large',
-    tag: 'bx-candlestick-chart',
+    tag: 'cf-candlestick-chart',
     settings: { label: 'Electricity price by day', format: 'currency', size: 'lg', categoryLabel: 'Day', data: daily, summary: 'The price rose from $62 to $80 over 24 days.' },
     html: '',
   },
   {
     name: 'Exchange rate by month, one with no data, small',
-    tag: 'bx-candlestick-chart',
+    tag: 'cf-candlestick-chart',
     settings: {
       label: 'Exchange rate by month', size: 'sm', categoryLabel: 'Month', openLabel: 'First', highLabel: 'Highest', lowLabel: 'Lowest', closeLabel: 'Last',
       data: [

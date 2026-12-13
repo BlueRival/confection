@@ -1,18 +1,18 @@
-// One event of a bx-timeline. It draws nothing itself.
+// One event of a cf-timeline. It draws nothing itself.
 import { Component, Element, Prop } from '@stencil/core';
 import { redrawParent } from '../../../shared/slots';
 import type { TimelineStatus } from './timeline.types';
 
 /**
- * One event of a `bx-timeline`. It draws nothing itself: the timeline draws it.
+ * One event of a `cf-timeline`. It draws nothing itself: the timeline draws it.
  *
  * @slot - The detail of the event: what changed, who did it, or a link to more.
  */
 @Component({
-  tag: 'bx-timeline-event',
+  tag: 'cf-timeline-event',
   shadow: false,
 })
-export class BxTimelineEvent {
+export class CfTimelineEvent {
   @Element() host!: HTMLElement;
 
   /** The text of the heading. It says what happened. */

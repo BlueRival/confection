@@ -19,28 +19,28 @@ const DEFAULTS = { items: [] as BottomNavigationItem[] };
  * @part icon - Each icon it shows.
  */
 @Component({
-  tag: 'bx-bottom-navigation',
+  tag: 'cf-bottom-navigation',
   styleUrls: ['../../../shared/shadow-base.css', 'bottom-navigation.css', 'bottom-navigation.host.css'],
   shadow: true,
 })
-export class BxBottomNavigation {
+export class CfBottomNavigation {
   /** The sections to show, as a list. */
   @Prop({ mutable: true }) items: BottomNavigationItem[] = [];
   /** The accessible name of the navigation. */
   @Prop() label = 'Main';
 
   componentWillRender(): void {
-    applyDefaults<BxBottomNavigation>(this, DEFAULTS);
+    applyDefaults<CfBottomNavigation>(this, DEFAULTS);
   }
 
   render() {
     return (
-      <nav part="navigation" class="bx-bottom-navigation" aria-label={this.label}>
-        <ul part="list" class="bx-bottom-navigation__list">
+      <nav part="navigation" class="cf-bottom-navigation" aria-label={this.label}>
+        <ul part="list" class="cf-bottom-navigation__list">
           {this.items.map(({ label, href, icon, current }) => (
-            <li class="bx-bottom-navigation__item">
-              <a part="link" class="bx-bottom-navigation__link" href={href} aria-current={current ? 'page' : undefined}>
-                <Icon name={icon} class="bx-bottom-navigation__icon" />
+            <li class="cf-bottom-navigation__item">
+              <a part="link" class="cf-bottom-navigation__link" href={href} aria-current={current ? 'page' : undefined}>
+                <Icon name={icon} class="cf-bottom-navigation__icon" />
                 <span>{label}</span>
               </a>
             </li>

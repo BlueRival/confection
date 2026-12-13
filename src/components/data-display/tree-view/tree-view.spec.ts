@@ -16,7 +16,7 @@ interface TreeHost extends HTMLElement { expanded: string[]; selected: string }
 
 // The tree of three top nodes, its rows by node id, and the id of the row that has the focus.
 async function tree(settings: Record<string, unknown> = {}): Promise<{ host: TreeHost; row: (id: string) => HTMLElement; focused: () => string | undefined }> {
-  const host = await mountElement<TreeHost>('bx-tree-view', { nodes: TREE, ...settings });
+  const host = await mountElement<TreeHost>('cf-tree-view', { nodes: TREE, ...settings });
   return {
     host,
     row: (id) => inside(host, `[data-id="${id}"]`),
@@ -25,8 +25,8 @@ async function tree(settings: Record<string, unknown> = {}): Promise<{ host: Tre
 }
 
 describe('tree-view', () => {
-  it('renders bx-tree-view with its defaults', async () => {
-    const host = await mount('<bx-tree-view></bx-tree-view>');
+  it('renders cf-tree-view with its defaults', async () => {
+    const host = await mount('<cf-tree-view></cf-tree-view>');
     expect(host.classList.contains('hydrated')).toBe(true);
   });
 
@@ -44,7 +44,7 @@ describe('tree-view', () => {
 
   it('opens a branch with ArrowRight, goes into it, and closes it or goes to the parent with ArrowLeft, and tells the page once', async () => {
     const { host, row, focused } = await tree();
-    const toggles = heard(host, 'bx-toggle');
+    const toggles = heard(host, 'cf-toggle');
     await press(row('a'), 'ArrowRight');
     expect([host.expanded, row('a').getAttribute('aria-expanded'), toggles]).toEqual([['a'], 'true', [{ id: 'a', expanded: true }]]);
     await press(row('a'), 'ArrowRight');
@@ -59,7 +59,7 @@ describe('tree-view', () => {
 
   it('selects with Enter and Space and a click, and tells the page each time with the node', async () => {
     const { host, row } = await tree({ expanded: ['a'] });
-    const selects = heard(host, 'bx-select');
+    const selects = heard(host, 'cf-select');
     await press(row('b'), 'Enter');
     expect([host.selected, row('b').getAttribute('aria-selected'), row('a').getAttribute('aria-selected')]).toEqual(['b', 'true', 'false']);
     await press(row('a1'), ' ');
@@ -70,7 +70,7 @@ describe('tree-view', () => {
 
   it('opens every branch of the level with the star key, and only the ones that are closed', async () => {
     const { host, row } = await tree({ expanded: ['c'] });
-    const toggles = heard(host, 'bx-toggle');
+    const toggles = heard(host, 'cf-toggle');
     await press(row('b'), '*');
     expect(host.expanded).toEqual(['c', 'a']);
     expect(toggles).toEqual([{ id: 'a', expanded: true }]);
@@ -94,7 +94,7 @@ describe('tree-view', () => {
 
   it('opens and closes a branch with its toggle without selecting it', async () => {
     const { host, row } = await tree();
-    const selects = heard(host, 'bx-select');
+    const selects = heard(host, 'cf-select');
     const toggle = (): HTMLElement => inside(row('a'), '[part="toggle"]');
     await click(toggle());
     expect(allInside(host, '[role="group"]')).toHaveLength(1);

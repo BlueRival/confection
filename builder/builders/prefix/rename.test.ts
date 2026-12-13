@@ -3,19 +3,19 @@ import { isRenamed, renamePrefix } from './rename.ts';
 
 describe('renamePrefix', () => {
   it.each([
-    ['a tag', '<bx-button>', '<ab-button>'],
-    ['a class', '.bx-card__title', '.ab-card__title'],
-    ['a custom property', 'var(--bx-space-200)', 'var(--ab-space-200)'],
-    ['a cascade layer', '@layer bx.elements', '@layer ab.elements'],
-    ['a listener of an event', 'onBx-change={go}', 'onAb-change={go}'],
-    ['the prefix inside a longer word', 'inbx-store', 'inbx-store'],
-    ['the prefix as a plain word', 'a bx of things', 'a bx of things'],
+    ['a tag', '<cf-button>', '<ab-button>'],
+    ['a class', '.cf-card__title', '.ab-card__title'],
+    ['a custom property', 'var(--cf-space-200)', 'var(--ab-space-200)'],
+    ['a cascade layer', '@layer cf.elements', '@layer ab.elements'],
+    ['a listener of an event', 'onCf-change={go}', 'onAb-change={go}'],
+    ['the prefix inside a longer word', 'incf-store', 'incf-store'],
+    ['the prefix as a plain word', 'a cf of things', 'a cf of things'],
   ])('renames %s', (_what, from, to) => {
-    expect(renamePrefix(from, 'bx', 'ab')).toBe(to);
+    expect(renamePrefix(from, 'cf', 'ab')).toBe(to);
   });
 
   it('gives the text back when the prefix is the same', () => {
-    expect(renamePrefix('<bx-button>', 'bx', 'bx')).toBe('<bx-button>');
+    expect(renamePrefix('<cf-button>', 'cf', 'cf')).toBe('<cf-button>');
   });
 });
 

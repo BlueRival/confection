@@ -20,7 +20,7 @@ import { registryOf } from './lib/engines/registry.ts';
 import { STOCK_FOLDER } from './pipeline/stock-folder.ts';
 
 const CASES = [
-  { name: 'no config', fixture: undefined, prefix: 'bx', fontFolders: ['atkinson-hyperlegible-next', 'fira-code'], primary: 'blue' },
+  { name: 'no config', fixture: undefined, prefix: 'cf', fontFolders: ['atkinson-hyperlegible-next', 'fira-code'], primary: 'blue' },
   { name: 'one color and system fonts', fixture: 'lean', prefix: 'lnx', fontFolders: [], primary: 'green' },
   { name: 'brand colors and web fonts', fixture: 'public', prefix: 'ec', fontFolders: ['aleo', 'atkinson-hyperlegible-next', 'atkinson-hyperlegible-mono'], primary: 'blue' },
 ] as const;
@@ -128,7 +128,7 @@ describe.each(CASES)('a config with $name', ({ name, prefix, fontFolders, primar
   });
 
   it('gives the style that the icon sheet is drawn in', () => {
-    const sheet = iconSheet(prefix, [['dot', '<circle cx="12" cy="12" r="1" style="r:var(--bx-icon-dot-cap)"/>']], readIconStyle(runOf(name).outputs.light));
+    const sheet = iconSheet(prefix, [['dot', '<circle cx="12" cy="12" r="1" style="r:var(--cf-icon-dot-cap)"/>']], readIconStyle(runOf(name).outputs.light));
     expect(ICON_SHEET).toBe('icons.css');
     expect(sheet).toContain(`.${prefix}-icon-dot {`);
   });

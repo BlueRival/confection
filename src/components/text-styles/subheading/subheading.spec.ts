@@ -7,8 +7,8 @@ import { samples } from './subheading.samples.ts';
 const sheet = fs.readFileSync(path.join(import.meta.dirname, 'subheading.css'), 'utf8');
 
 describe('subheading', () => {
-  it('styles the class bx-subheading', () => {
-    expect(sheet).toMatch(/\.bx-subheading(?![a-z0-9-])/);
+  it('styles the class cf-subheading', () => {
+    expect(sheet).toMatch(/\.cf-subheading(?![a-z0-9-])/);
   });
 });
 

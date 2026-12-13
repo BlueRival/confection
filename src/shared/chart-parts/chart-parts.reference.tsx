@@ -88,20 +88,20 @@ export interface ReferenceLineOptions {
 
 // The horizontal line and its label.
 function horizontalLine({ at, from, to, label = '', variant = 'target', avoid = [], taken = [] }: ReferenceLineOptions): VNode {
-  const lineCls = `bx-reference-line__line bx-reference-line__line--${variant}`;
+  const lineCls = `cf-reference-line__line cf-reference-line__line--${variant}`;
   const pos = Math.round(at) + 0.5;
   const place = label ? referenceLabelAt({ at: pos, from, to, text: label, avoid, taken }) : null;
   return (
-    <g class="bx-reference-line" part="reference-line">
+    <g class="cf-reference-line" part="reference-line">
       <line class={lineCls} x1={from} x2={to} y1={pos} y2={pos}></line>
-      {place ? <text class="bx-reference-line__label" x={place.x} y={place.y} text-anchor="end">{place.lines.length > 1 ? place.lines.map((line, n) => <tspan x={place.x} dy={n ? REFERENCE_STEP : 0}>{line}</tspan>) : label}</text> : null}
+      {place ? <text class="cf-reference-line__label" x={place.x} y={place.y} text-anchor="end">{place.lines.length > 1 ? place.lines.map((line, n) => <tspan x={place.x} dy={n ? REFERENCE_STEP : 0}>{line}</tspan>) : label}</text> : null}
     </g>
   );
 }
 
 // The vertical line and its label, or its chip when the variant is today.
 function verticalLine({ at, from, to, label = '', variant = 'target', bounds, taken = [] }: ReferenceLineOptions): VNode {
-  const lineCls = `bx-reference-line__line bx-reference-line__line--${variant}`;
+  const lineCls = `cf-reference-line__line cf-reference-line__line--${variant}`;
   const pos = Math.round(at) + 0.5;
   const [min, max] = bounds ?? [-Infinity, Infinity];
   const pieces = clearSpans(pos, [from, to], taken).map(([y1, y2]) => <line class={lineCls} x1={pos} x2={pos} y1={y1} y2={y2}></line>);
@@ -109,10 +109,10 @@ function verticalLine({ at, from, to, label = '', variant = 'target', bounds, ta
     const w = textWidth(label) + 16;
     const x = Math.max(min, Math.min(max - w, pos - w / 2));
     return (
-      <g class="bx-reference-line" part="reference-line">
+      <g class="cf-reference-line" part="reference-line">
         {pieces}
-        <rect class="bx-reference-line__chip" x={x} y={from - 22} width={w} height="20" rx="4"></rect>
-        <text class="bx-reference-line__chip-text" x={x + w / 2} y={from - 12} dy="0.32em" text-anchor="middle">{label}</text>
+        <rect class="cf-reference-line__chip" x={x} y={from - 22} width={w} height="20" rx="4"></rect>
+        <text class="cf-reference-line__chip-text" x={x + w / 2} y={from - 12} dy="0.32em" text-anchor="middle">{label}</text>
       </g>
     );
   }
@@ -124,9 +124,9 @@ function verticalLine({ at, from, to, label = '', variant = 'target', bounds, ta
   const fits = ({ anchor, x }: { anchor: Anchor; x: number }): boolean => (anchor === 'end' ? x - w >= min : x + w <= max) && !taken.some((box) => boxesTouch(labelBox({ x, y, text: label, anchor }), box));
   const side = [start, end].find(fits) ?? (pos + 6 + w > max ? end : start);
   return (
-    <g class="bx-reference-line" part="reference-line">
+    <g class="cf-reference-line" part="reference-line">
       {pieces}
-      {label ? <text class="bx-reference-line__label" x={side.x} y={y} text-anchor={side.anchor}>{label}</text> : null}
+      {label ? <text class="cf-reference-line__label" x={side.x} y={y} text-anchor={side.anchor}>{label}</text> : null}
     </g>
   );
 }

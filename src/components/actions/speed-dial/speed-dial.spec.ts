@@ -11,7 +11,7 @@ const ITEMS = [
   { label: 'Add a folder', value: 'folder', icon: 'folder' }, { label: 'Upload a document', icon: 'upload' },
   { label: 'Help', icon: 'info', href: '#help' },
 ];
-const dial = async (settings = {}): Promise<HTMLElement> => mountElement('bx-speed-dial', { label: 'Add', items: ITEMS, ...settings });
+const dial = async (settings = {}): Promise<HTMLElement> => mountElement('cf-speed-dial', { label: 'Add', items: ITEMS, ...settings });
 const trigger = (host: HTMLElement): HTMLElement => inside(host, '[part="trigger"]');
 const focused = (host: HTMLElement): string | null | undefined => host.shadowRoot?.activeElement?.textContent;
 
@@ -19,7 +19,7 @@ describe('speed-dial', () => {
   it('is a button with a name and a tooltip, that says it opens a menu', async () => {
     const button = trigger(await dial());
     expect(['aria-label', 'aria-haspopup', 'aria-expanded'].map((name) => button.getAttribute(name))).toEqual(['Add', 'menu', 'false']);
-    expect(Reflect.get(inside(await dial(), 'bx-tooltip'), 'text')).toBe('Add');
+    expect(Reflect.get(inside(await dial(), 'cf-tooltip'), 'text')).toBe('Add');
   });
 
   it('opens on a press with the focus on the first action, and closes on the next press', async () => {
@@ -35,7 +35,7 @@ describe('speed-dial', () => {
     const icon = (): string => inside(host, '[part="trigger"] svg').innerHTML;
     const closed = icon();
     await click(trigger(host));
-    expect([icon() === closed, Reflect.get(inside(host, 'bx-tooltip'), 'disabled')]).toEqual([false, true]);
+    expect([icon() === closed, Reflect.get(inside(host, 'cf-tooltip'), 'disabled')]).toEqual([false, true]);
   });
 
   it('goes to the action nearest to the button with the up arrow', async () => {
@@ -46,7 +46,7 @@ describe('speed-dial', () => {
 
   it('tells the page which action was chosen, closes, and puts the focus back on the button', async () => {
     const host = await dial();
-    const chosen = heard(host, 'bx-select');
+    const chosen = heard(host, 'cf-select');
     await click(trigger(host));
     await click(allInside(host, '[part="item"]')[0]!);
     expect([chosen, trigger(host).getAttribute('aria-expanded'), host.shadowRoot?.activeElement === trigger(host)])
@@ -54,13 +54,13 @@ describe('speed-dial', () => {
   });
 
   it('is at the end edge from its first drawing, before its place is measured', () => {
-    const host = document.createElement('bx-speed-dial');
+    const host = document.createElement('cf-speed-dial');
     const { resolve, promise } = Promise.withResolvers<boolean>();
     const watch = new MutationObserver(() => {
-      const drawn = host.shadowRoot?.querySelector('.bx-speed-dial');
+      const drawn = host.shadowRoot?.querySelector('.cf-speed-dial');
       if (!drawn) return;
       watch.disconnect();
-      resolve(drawn.classList.contains('bx-dropdown-menu--end'));
+      resolve(drawn.classList.contains('cf-dropdown-menu--end'));
     });
     Object.assign(host, { label: 'Add', items: ITEMS, open: true });
     document.body.append(host);
@@ -69,10 +69,10 @@ describe('speed-dial', () => {
   });
 
   it('lines its actions up with the end edge of the button, above it', async () => {
-    const { restore } = placeBoxes({ '.bx-button': [800, 720, 56, 56], '.bx-dropdown-menu__menu': [600, 560, 256, 150] });
+    const { restore } = placeBoxes({ '.cf-button': [800, 720, 56, 56], '.cf-dropdown-menu__menu': [600, 560, 256, 150] });
     try {
-      const classes = inside(await dial({ open: true }), '.bx-speed-dial').classList;
-      expect(['above', 'end'].map((side) => classes.contains(`bx-dropdown-menu--${side}`))).toEqual([true, true]);
+      const classes = inside(await dial({ open: true }), '.cf-speed-dial').classList;
+      expect(['above', 'end'].map((side) => classes.contains(`cf-dropdown-menu--${side}`))).toEqual([true, true]);
     } finally {
       restore();
     }
@@ -83,7 +83,7 @@ describe('speed-dial', () => {
     const host = await dial({ label: '' });
     Reflect.set(host, 'icon', 'edit');
     await rendered();
-    expect(warn.mock.calls.map(([text]) => text)).toEqual(['bx-speed-dial needs a label: it is the accessible name of the button.']);
+    expect(warn.mock.calls.map(([text]) => text)).toEqual(['cf-speed-dial needs a label: it is the accessible name of the button.']);
     warn.mockRestore();
   });
 });

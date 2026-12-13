@@ -7,8 +7,8 @@ import { samples } from './decision-node.samples.ts';
 const sheet = fs.readFileSync(path.join(import.meta.dirname, 'decision-node.css'), 'utf8');
 
 describe('decision-node', () => {
-  it('styles the class bx-decision-node', () => {
-    expect(sheet).toMatch(/\.bx-decision-node(?![a-z0-9-])/);
+  it('styles the class cf-decision-node', () => {
+    expect(sheet).toMatch(/\.cf-decision-node(?![a-z0-9-])/);
   });
 });
 

@@ -7,11 +7,11 @@ import { samples } from './slide-footer.samples.ts';
 const sheet = fs.readFileSync(path.join(import.meta.dirname, 'slide-footer.css'), 'utf8');
 
 describe('slide-footer', () => {
-  it('styles the class bx-slide-footer', () => {
-    expect(sheet).toMatch(/\.bx-slide-footer(?![a-z0-9-])/);
+  it('styles the class cf-slide-footer', () => {
+    expect(sheet).toMatch(/\.cf-slide-footer(?![a-z0-9-])/);
   });
 });
 
 checkContract(import.meta.dirname, samples, {
-  classes: ['bx-slide-footer__logo'],
+  classes: ['cf-slide-footer__logo'],
 });

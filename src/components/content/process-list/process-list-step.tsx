@@ -1,17 +1,17 @@
-// One step of a bx-process-list. It draws nothing itself.
+// One step of a cf-process-list. It draws nothing itself.
 import { Component, Element, Prop } from '@stencil/core';
 import { redrawParent } from '../../../shared/slots';
 
 /**
- * One step of a `bx-process-list`. It draws nothing itself: the list draws it.
+ * One step of a `cf-process-list`. It draws nothing itself: the list draws it.
  *
  * @slot - The detail of the step: what to do and what to expect.
  */
 @Component({
-  tag: 'bx-process-list-step',
+  tag: 'cf-process-list-step',
   shadow: false,
 })
-export class BxProcessListStep {
+export class CfProcessListStep {
   @Element() host!: HTMLElement;
 
   /** The text of the heading. */

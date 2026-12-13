@@ -2,12 +2,12 @@ import type { Sample, SampleValue } from '../../../../spec-support/sample.ts';
 
 // The part of a page that the tour explains. Each sample has its own names for the four parts, so that a step points at the parts of its own sample.
 const page = (id: string): string =>
-  '<div style="display: grid; gap: var(--bx-space-400); justify-items: start; align-content: start; min-block-size: 30rem">' +
-  `<div id="tour-${id}-search"><bx-search-input label="Search projects"></bx-search-input></div>` +
-  `<div id="tour-${id}-budget"><bx-number-input label="Budget alert, in dollars" prefix-text="$" width="10" value="50,000"></bx-number-input></div>` +
-  `<div id="tour-${id}-findings"><bx-stat-block label="Open findings" value="24"></bx-stat-block></div>` +
-  `<div id="tour-${id}-export"><bx-button variant="secondary">Export the findings</bx-button></div>` +
-  '</div><bx-onboarding-tour data-inner="tour"></bx-onboarding-tour>';
+  '<div style="display: grid; gap: var(--cf-space-400); justify-items: start; align-content: start; min-block-size: 30rem">' +
+  `<div id="tour-${id}-search"><cf-search-input label="Search projects"></cf-search-input></div>` +
+  `<div id="tour-${id}-budget"><cf-number-input label="Budget alert, in dollars" prefix-text="$" width="10" value="50,000"></cf-number-input></div>` +
+  `<div id="tour-${id}-findings"><cf-stat-block label="Open findings" value="24"></cf-stat-block></div>` +
+  `<div id="tour-${id}-export"><cf-button variant="secondary">Export the findings</cf-button></div>` +
+  '</div><cf-onboarding-tour data-inner="tour"></cf-onboarding-tour>';
 
 const steps = (id: string): SampleValue => [
   { target: `#tour-${id}-search`, placement: 'end', heading: 'Search projects', body: 'Type a project name or ID to find a project in your team. Results update as you type.' },

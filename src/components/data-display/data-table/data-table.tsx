@@ -1,6 +1,6 @@
 // Implements components/data-table/spec.md, spec version 0.1.0. Renders the css-elements table classes and the data-table classes inside its shadow root.
 import { Component, Element } from '@stencil/core';
-import { BxDataTableBase } from '../../../shared/data-table/data-table-base';
+import { CfDataTableBase } from '../../../shared/data-table/data-table-base';
 
 /**
  * A data table shows rows of records in sortable columns, with optional row selection and bulk actions.
@@ -11,11 +11,11 @@ import { BxDataTableBase } from '../../../shared/data-table/data-table-base';
  *
  * @slot toolbar - Search and filters above the table.
  * @slot bulk-actions - Buttons for actions on the selected rows. Shown in the bulk bar while rows are selected.
- * @slot footer - Content below the table, such as `bx-pagination`.
+ * @slot footer - Content below the table, such as `cf-pagination`.
  * @slot detail-<id> - With `expandable`, the detail of the row with that id. It shows under the row while the row is open.
- * @fires bx-sort - The user changed the sort. `detail.key` is the column key and `detail.direction` is `ascending`, `descending`, or `none`. With `server-side`, the consumer replaces `rows`.
- * @fires bx-selection-change - The selection changed. `detail.ids` lists the selected row ids.
- * @fires bx-row-toggle - The user opened or closed the detail of a row. `detail.id` is the row id and `detail.open` says whether it is open now.
+ * @fires cf-sort - The user changed the sort. `detail.key` is the column key and `detail.direction` is `ascending`, `descending`, or `none`. With `server-side`, the consumer replaces `rows`.
+ * @fires cf-selection-change - The selection changed. `detail.ids` lists the selected row ids.
+ * @fires cf-row-toggle - The user opened or closed the detail of a row. `detail.id` is the row id and `detail.open` says whether it is open now.
  * @part base - The outer block.
  * @part toolbar - The toolbar area.
  * @part bulk-bar - The bar shown while rows are selected.
@@ -37,7 +37,7 @@ import { BxDataTableBase } from '../../../shared/data-table/data-table-base';
  * @part icon - Each icon it shows.
  */
 @Component({
-  tag: 'bx-data-table',
+  tag: 'cf-data-table',
   styleUrls: [
     '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../table/table.css', '../numeric-cell/numeric-cell.css', '../../status/status-pill/status-pill.css',
     '../../status/badge/badge.css', '../../actions/button/button.css', '../../inputs/checkbox/checkbox.css', 'data-table.css',
@@ -45,6 +45,6 @@ import { BxDataTableBase } from '../../../shared/data-table/data-table-base';
   ],
   shadow: true,
 })
-export class BxDataTable extends BxDataTableBase {
+export class CfDataTable extends CfDataTableBase {
   @Element() host!: HTMLElement;
 }

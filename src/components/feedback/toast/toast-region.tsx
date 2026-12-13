@@ -9,12 +9,12 @@ import { Component, h } from '@stencil/core';
  * @part list - The column of toasts.
  */
 @Component({
-  tag: 'bx-toast-region',
+  tag: 'cf-toast-region',
   styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'toast.css', 'toast-region.host.css'],
   shadow: true,
 })
-export class BxToastRegion {
+export class CfToastRegion {
   render() {
-    return <div part="region" class="bx-toast-region"><div part="list" class="bx-toast-region__list"><slot></slot></div></div>;
+    return <div part="region" class="cf-toast-region"><div part="list" class="cf-toast-region__list"><slot></slot></div></div>;
   }
 }

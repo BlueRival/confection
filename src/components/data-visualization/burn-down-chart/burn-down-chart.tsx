@@ -1,7 +1,7 @@
 // Implements components/burn-down-chart/spec.md, spec version 0.1.0. Renders the css-elements chart axis, tooltip,
 // data table, legend, and burn-down chart classes inside its shadow root.
 import { Component, Element, Prop } from '@stencil/core';
-import { BxBurnChartBase } from '../../../shared/burn-down-chart/burn-chart-base';
+import { CfBurnChartBase } from '../../../shared/burn-down-chart/burn-chart-base';
 import type { BurnLine } from '../../../shared/burn-down-chart/burn-chart.types';
 
 /**
@@ -9,7 +9,7 @@ import type { BurnLine } from '../../../shared/burn-down-chart/burn-chart.types'
  * [{ date: '2026-10-05', remaining }], one row for every calendar day from the start to the end, with `remaining` left
  * out (or `null`) for days that have not happened. `total` is the work at the start, and defaults to the first value.
  *
- * @fires bx-point-focus - When a date becomes the active reading, by pointer or keyboard. detail: { index, date, values }.
+ * @fires cf-point-focus - When a date becomes the active reading, by pointer or keyboard. detail: { index, date, values }.
  * @part figure - The figure that holds the legend, the plot, the summary, and the data table.
  * @part legend - The key to the remaining line and the ideal line.
  * @part plot - The focusable plot area.
@@ -17,7 +17,7 @@ import type { BurnLine } from '../../../shared/burn-down-chart/burn-chart.types'
  * @part table - The data table disclosure.
  */
 @Component({
-  tag: 'bx-burn-down-chart',
+  tag: 'cf-burn-down-chart',
   styleUrls: [
     '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../../data-display/table/table.css', '../../data-display/legend/legend.css',
     '../chart-axis/chart-axis.css', '../chart-tooltip/chart-tooltip.css', '../chart-data-table/chart-data-table.css',
@@ -26,7 +26,7 @@ import type { BurnLine } from '../../../shared/burn-down-chart/burn-chart.types'
   ],
   shadow: true,
 })
-export class BxBurnDownChart extends BxBurnChartBase {
+export class CfBurnDownChart extends CfBurnChartBase {
   @Element() host!: HTMLElement;
 
   /** The work that remains at the start. The default is the first value. */
@@ -36,7 +36,7 @@ export class BxBurnDownChart extends BxBurnChartBase {
 
   protected override kind = 'Burn-down chart';
 
-  protected override get prefix(): string { return 'bx-burn-down-chart'; }
+  protected override get prefix(): string { return 'cf-burn-down-chart'; }
 
   protected override get lines(): BurnLine[] {
     const values = this.dates.map((d) => (typeof d.remaining === 'number' ? d.remaining : null));

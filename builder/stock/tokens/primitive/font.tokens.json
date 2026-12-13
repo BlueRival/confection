@@ -192,7 +192,7 @@
         "$value": -0.01,
         "$description": "Display type, headlines, and key figures.",
         "$extensions": {
-          "bx": {
+          "cf": {
             "unit": "em"
           }
         }
@@ -202,7 +202,7 @@
         "$value": 0,
         "$description": "Body text, titles, labels, and code.",
         "$extensions": {
-          "bx": {
+          "cf": {
             "unit": "em"
           }
         }
@@ -212,7 +212,7 @@
         "$value": 0.08,
         "$description": "Uppercase eyebrow text above a heading.",
         "$extensions": {
-          "bx": {
+          "cf": {
             "unit": "em"
           }
         }

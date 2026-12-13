@@ -5,8 +5,8 @@ import { checkContract } from '../../../../spec-support/contract.ts';
 import { samples } from './link.samples.ts';
 
 describe('link', () => {
-  it('renders bx-link with its defaults', async () => {
-    const host = await mount('<bx-link></bx-link>');
+  it('renders cf-link with its defaults', async () => {
+    const host = await mount('<cf-link></cf-link>');
     expect(host.classList.contains('hydrated')).toBe(true);
   });
 });

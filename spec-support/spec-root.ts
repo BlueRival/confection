@@ -14,7 +14,7 @@ export const SPEC_COMPILED = path.join(SPEC_ROOT, 'compiled');
 /** The token files of the spec files, as the engines write them. */
 export const SPEC_TOKEN_FILES = path.join(SPEC_ROOT, '.build', 'foundations', 'tokens');
 /** The prefix the source is written with, which is the prefix of the config of the spec files. */
-export const PREFIX = 'bx';
+export const PREFIX = 'cf';
 /** How the name of a spec file ends. */
 export const SPEC_END = '.spec.ts';
 /** How the name of the test of a module ends that is no element itself. */

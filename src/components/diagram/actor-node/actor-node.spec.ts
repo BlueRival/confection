@@ -7,8 +7,8 @@ import { samples } from './actor-node.samples.ts';
 const sheet = fs.readFileSync(path.join(import.meta.dirname, 'actor-node.css'), 'utf8');
 
 describe('actor-node', () => {
-  it('styles the class bx-actor-node', () => {
-    expect(sheet).toMatch(/\.bx-actor-node(?![a-z0-9-])/);
+  it('styles the class cf-actor-node', () => {
+    expect(sheet).toMatch(/\.cf-actor-node(?![a-z0-9-])/);
   });
 });
 

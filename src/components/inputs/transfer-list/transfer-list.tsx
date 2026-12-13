@@ -3,7 +3,7 @@ import { AttachInternals, Component, Element, Prop, State, h } from '@stencil/co
 import type { VNode } from '@stencil/core';
 import { applyDefaults } from '../../../shared/defaults';
 import { Icon } from '../../../shared/icon/icon';
-import { BxListControl } from '../../../shared/list-control';
+import { CfListControl } from '../../../shared/list-control';
 import { liveChecked } from '../../../shared/live';
 import { checkedIn, listsOf } from './transfer-list.helpers';
 import type { Lists, Side } from './transfer-list.helpers';
@@ -35,7 +35,7 @@ const DEFAULTS = { value: [] as string[], items: [] as TransferItem[] };
  * @part icon - Each icon it shows.
  */
 @Component({
-  tag: 'bx-transfer-list',
+  tag: 'cf-transfer-list',
   styleUrls: [
     '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../form-field/form-field.css',
     '../../feedback/inline-validation-message/inline-validation-message.css', '../checkbox/checkbox.css', '../../actions/button/button.css',
@@ -44,7 +44,7 @@ const DEFAULTS = { value: [] as string[], items: [] as TransferItem[] };
   shadow: { delegatesFocus: true },
   formAssociated: true,
 })
-export class BxTransferList extends BxListControl {
+export class CfTransferList extends CfListControl {
   @Element() host!: HTMLElement;
   @AttachInternals() internals!: ElementInternals;
 
@@ -59,12 +59,12 @@ export class BxTransferList extends BxListControl {
   @State() announcement = '';
 
   override connectedCallback(): void {
-    applyDefaults<BxTransferList>(this, DEFAULTS);
+    applyDefaults<CfTransferList>(this, DEFAULTS);
     super.connectedCallback();
   }
 
   componentWillRender(): void {
-    applyDefaults<BxTransferList>(this, DEFAULTS);
+    applyDefaults<CfTransferList>(this, DEFAULTS);
   }
 
   // The first checkbox. The validity and the error anchor on it.
@@ -116,20 +116,20 @@ export class BxTransferList extends BxListControl {
 
   private renderBox(): VNode[] {
     return [
-      <span part="box" class="bx-checkbox__box" aria-hidden="true"></span>,
-      <Icon name="check" class="bx-checkbox__icon bx-checkbox__icon--check" />,
-      <Icon name="minus" class="bx-checkbox__icon bx-checkbox__icon--minus" />,
+      <span part="box" class="cf-checkbox__box" aria-hidden="true"></span>,
+      <Icon name="check" class="cf-checkbox__icon cf-checkbox__icon--check" />,
+      <Icon name="minus" class="cf-checkbox__icon cf-checkbox__icon--minus" />,
     ];
   }
 
   private renderItem(item: TransferItem, id: string): VNode {
     const checked = !item.disabled && this.checked.includes(item.value);
     return (
-      <div part="item" key={item.value} class="bx-checkbox">
-        <input part="input" id={id} class="bx-checkbox__input" type="checkbox" value={item.value} checked={checked} ref={liveChecked(checked)}
+      <div part="item" key={item.value} class="cf-checkbox">
+        <input part="input" id={id} class="cf-checkbox__input" type="checkbox" value={item.value} checked={checked} ref={liveChecked(checked)}
           disabled={this.disabled || item.disabled} onInput={this.keepInside} onChange={this.handleItem} />
         {this.renderBox()}
-        <label part="label" class="bx-checkbox__label" htmlFor={id}>{item.label}</label>
+        <label part="label" class="cf-checkbox__label" htmlFor={id}>{item.label}</label>
       </div>
     );
   }
@@ -140,11 +140,11 @@ export class BxTransferList extends BxListControl {
     const all = count > 0 && count === movable.length;
     const id = `${side}-all`;
     return (
-      <div part="select-all" class="bx-checkbox bx-transfer-list__select-all">
-        <input part="input" id={id} class="bx-checkbox__input" type="checkbox" checked={all} ref={liveChecked(all)} data-some={String(count > 0 && !all)}
+      <div part="select-all" class="cf-checkbox cf-transfer-list__select-all">
+        <input part="input" id={id} class="cf-checkbox__input" type="checkbox" checked={all} ref={liveChecked(all)} data-some={String(count > 0 && !all)}
           disabled={this.disabled || movable.length === 0} onInput={this.keepInside} onChange={() => { this.check(movable, !all); }} />
         {this.renderBox()}
-        <label part="label" class="bx-checkbox__label" htmlFor={id}>Select all</label>
+        <label part="label" class="cf-checkbox__label" htmlFor={id}>Select all</label>
       </div>
     );
   }
@@ -152,15 +152,15 @@ export class BxTransferList extends BxListControl {
   private renderPanel(side: Side): VNode {
     const list = this.lists[side];
     return (
-      <div part="panel" class="bx-transfer-list__panel" role="group" aria-labelledby={`${side}-heading`}>
-        <div class="bx-transfer-list__header">
-          <span part="heading" id={`${side}-heading`} class="bx-transfer-list__heading">{this.headingOf(side)}</span>
-          <span part="count" class="bx-transfer-list__count">{checkedIn(list, this.checked).length} of {list.length} selected</span>
+      <div part="panel" class="cf-transfer-list__panel" role="group" aria-labelledby={`${side}-heading`}>
+        <div class="cf-transfer-list__header">
+          <span part="heading" id={`${side}-heading`} class="cf-transfer-list__heading">{this.headingOf(side)}</span>
+          <span part="count" class="cf-transfer-list__count">{checkedIn(list, this.checked).length} of {list.length} selected</span>
         </div>
         {this.renderSelectAll(side)}
-        <div part="list" class="bx-transfer-list__list">
+        <div part="list" class="cf-transfer-list__list">
           {list.map((item) => this.renderItem(item, `item-${this.items.indexOf(item)}`))}
-          {list.length === 0 ? <p part="empty" class="bx-transfer-list__empty">No items</p> : null}
+          {list.length === 0 ? <p part="empty" class="cf-transfer-list__empty">No items</p> : null}
         </div>
       </div>
     );
@@ -171,30 +171,30 @@ export class BxTransferList extends BxListControl {
     const add = from === 'available';
     const idle = this.disabled || checkedIn(this.lists[from], this.checked).length === 0;
     return (
-      <button part={add ? 'add' : 'remove'} class="bx-button bx-button--secondary bx-transfer-list__button" type="button"
+      <button part={add ? 'add' : 'remove'} class="cf-button cf-button--secondary cf-transfer-list__button" type="button"
         disabled={this.disabled} aria-disabled={idle ? 'true' : undefined} onClick={() => { this.move(from); }}>
-        {add ? null : <Icon name="arrow-left" class="bx-transfer-list__arrow" />}
+        {add ? null : <Icon name="arrow-left" class="cf-transfer-list__arrow" />}
         {add ? 'Add' : 'Remove'}
-        {add ? <Icon name="arrow-right" class="bx-transfer-list__arrow" /> : null}
+        {add ? <Icon name="arrow-right" class="cf-transfer-list__arrow" /> : null}
       </button>
     );
   }
 
   render(): VNode {
     return (
-      <fieldset part="group" class={{ 'bx-transfer-list': true, 'bx-transfer-list--error': Boolean(this.error) }}
+      <fieldset part="group" class={{ 'cf-transfer-list': true, 'cf-transfer-list--error': Boolean(this.error) }}
         disabled={this.disabled} aria-describedby={this.describedBy}>
         {this.renderLabel('legend')}
-        <div class="bx-transfer-list__body">
+        <div class="cf-transfer-list__body">
           {this.renderHint()}
           {this.renderError()}
-          <div class="bx-transfer-list__panels">
+          <div class="cf-transfer-list__panels">
             {this.renderPanel('available')}
-            <div part="actions" class="bx-transfer-list__actions">{this.renderButton('available')}{this.renderButton('chosen')}</div>
+            <div part="actions" class="cf-transfer-list__actions">{this.renderButton('available')}{this.renderButton('chosen')}</div>
             {this.renderPanel('chosen')}
           </div>
         </div>
-        <p class="bx-visually-hidden-text" aria-live="polite">{this.announcement}</p>
+        <p class="cf-visually-hidden-text" aria-live="polite">{this.announcement}</p>
       </fieldset>
     );
   }

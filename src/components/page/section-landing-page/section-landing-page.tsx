@@ -18,16 +18,16 @@ const DEFAULTS = {
 
 /**
  * A section landing page introduces one section of a service and links to each of its pages from a grid of cards. The
- * eyebrow, the section name, and the intro are attributes. The pages are `bx-section-landing-card` tags between the
- * tags. For a section of 7 to 12 pages, put the cards inside `bx-section-landing-group` tags, one for each set. The
+ * eyebrow, the section name, and the intro are attributes. The pages are `cf-section-landing-card` tags between the
+ * tags. For a section of 7 to 12 pages, put the cards inside `cf-section-landing-group` tags, one for each set. The
  * cards and the groups can also be set with the `cards` property, `[{ heading, href, meta, description }]`, or the
  * `groups` property, `[{ heading, cards }]`. The breadcrumb and the closing sentence are named slots. The `label`
  * names the list of cards of a flat page for assistive technology. A region with no content is not drawn. The section name is the `h1` of the page, counted from `heading-level`. A group heading is the
  * next level. A card title is the level after the group heading in a grouped page, and the next level after the page
  * heading in a flat page.
  *
- * @slot - The cards, as `bx-section-landing-card` tags, or the groups, as `bx-section-landing-group` tags. The page draws them.
- * @slot breadcrumb - The path to this page, a `bx-breadcrumb`.
+ * @slot - The cards, as `cf-section-landing-card` tags, or the groups, as `cf-section-landing-group` tags. The page draws them.
+ * @slot breadcrumb - The path to this page, a `cf-breadcrumb`.
  * @slot footer - One sentence that points to help or to a parent section. Put it in a `span`.
  * @part base - The page.
  * @part breadcrumb - The region of the breadcrumb.
@@ -46,7 +46,7 @@ const DEFAULTS = {
  * @part icon - Each icon it shows.
  */
 @Component({
-  tag: 'bx-section-landing-page',
+  tag: 'cf-section-landing-page',
   styleUrls: [
     '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'section-landing-page.css',
     '../../cards/card/card.css', '../../layout-primitives/grid/grid.css', '../../text-styles/body-text/body-text.css',
@@ -55,7 +55,7 @@ const DEFAULTS = {
   ],
   shadow: true,
 })
-export class BxSectionLandingPage {
+export class CfSectionLandingPage {
   @Element() host!: HTMLElement;
 
   /** A short line above the heading that names the category. */
@@ -88,24 +88,24 @@ export class BxSectionLandingPage {
   }
 
   componentWillRender(): void {
-    applyDefaults<BxSectionLandingPage>(this, DEFAULTS);
+    applyDefaults<CfSectionLandingPage>(this, DEFAULTS);
   }
 
   private renderCard(Title: HeadingTag, { heading, href, meta, description }: LandingCard): VNode {
     return (
-      <article part="card" class="bx-card bx-section-landing-page__card"><div class="bx-section-landing-page__card-content">
-        <Title part="card-title" class="bx-card__title bx-section-landing-page__card-title"><a part="card-link" class="bx-section-landing-page__link" href={href || undefined}>{heading}</a><Icon name="arrow-right" class="bx-section-landing-page__arrow" /></Title>
-        {description ? <p class="bx-body-text">{description}</p> : null}
-        {meta ? <p part="card-count" class="bx-section-landing-page__meta">{meta}</p> : null}
+      <article part="card" class="cf-card cf-section-landing-page__card"><div class="cf-section-landing-page__card-content">
+        <Title part="card-title" class="cf-card__title cf-section-landing-page__card-title"><a part="card-link" class="cf-section-landing-page__link" href={href || undefined}>{heading}</a><Icon name="arrow-right" class="cf-section-landing-page__arrow" /></Title>
+        {description ? <p class="cf-body-text">{description}</p> : null}
+        {meta ? <p part="card-count" class="cf-section-landing-page__meta">{meta}</p> : null}
       </div></article>
     );
   }
 
   private renderGroup(group: LandingGroup, index: number, GroupTitle: HeadingTag, CardTitle: HeadingTag): VNode {
     return (
-      <section part="group" class="bx-section-landing-page__group" aria-labelledby={`group-${index}`}>
-        <GroupTitle part="group-title" class="bx-section-heading" id={`group-${index}`}>{group.heading}</GroupTitle>
-        <div part="grid" class="bx-grid bx-grid--cols-3">{group.cards.map((card) => this.renderCard(CardTitle, card))}</div>
+      <section part="group" class="cf-section-landing-page__group" aria-labelledby={`group-${index}`}>
+        <GroupTitle part="group-title" class="cf-section-heading" id={`group-${index}`}>{group.heading}</GroupTitle>
+        <div part="grid" class="cf-grid cf-grid--cols-3">{group.cards.map((card) => this.renderCard(CardTitle, card))}</div>
       </section>
     );
   }
@@ -117,21 +117,21 @@ export class BxSectionLandingPage {
     if (grouped) return list.map((group, index) => this.renderGroup(group, index, GroupTitle, CardTitle));
     const cards = list[0]?.cards ?? [];
     if (!cards.length) return null;
-    return <section aria-label={this.label}><div part="grid" class="bx-grid bx-grid--cols-3">{cards.map((card) => this.renderCard(CardTitle, card))}</div></section>;
+    return <section aria-label={this.label}><div part="grid" class="cf-grid cf-grid--cols-3">{cards.map((card) => this.renderCard(CardTitle, card))}</div></section>;
   }
 
   render(): VNode {
     const Title = headingTag(this.headingLevel, 1);
     return (
-      <div part="base" class="bx-section-landing-page">
+      <div part="base" class="cf-section-landing-page">
         {this.slots.has('breadcrumb') ? <div part="breadcrumb"><slot name="breadcrumb"></slot></div> : null}
-        <header part="header" class="bx-section-landing-page__header">
-          {this.eyebrow ? <p part="eyebrow" class="bx-eyebrow-label">{this.eyebrow}</p> : null}
-          <Title part="title" class="bx-page-title">{this.heading}</Title>
-          {this.lead ? <p part="intro" class="bx-lead-paragraph">{this.lead}</p> : null}
+        <header part="header" class="cf-section-landing-page__header">
+          {this.eyebrow ? <p part="eyebrow" class="cf-eyebrow-label">{this.eyebrow}</p> : null}
+          <Title part="title" class="cf-page-title">{this.heading}</Title>
+          {this.lead ? <p part="intro" class="cf-lead-paragraph">{this.lead}</p> : null}
         </header>
         {this.renderBody()}
-        {this.slots.has('footer') ? <p part="footer" class="bx-section-landing-page__footer bx-body-text"><slot name="footer"></slot></p> : null}
+        {this.slots.has('footer') ? <p part="footer" class="cf-section-landing-page__footer cf-body-text"><slot name="footer"></slot></p> : null}
       </div>
     );
   }

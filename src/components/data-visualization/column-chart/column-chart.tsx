@@ -3,7 +3,7 @@
 import { Component, Element, Fragment, Prop, h, Event } from '@stencil/core';
 import type { EventEmitter } from '@stencil/core';
 import type { VNode } from '@stencil/core';
-import { BxChart } from '../../../shared/chart';
+import { CfChart } from '../../../shared/chart';
 import { niceTicks, linearScale, bandScale, tickFormat, formatValue, barPath, barBox, GLYPH } from '../../../shared/chart.helpers';
 import { referenceLine, chartAnnotation, tickColumn, labelBoxes } from '../../../shared/chart-parts/chart-parts';
 import { nth } from '../../../shared/chart-parts/chart-parts.labels';
@@ -16,7 +16,7 @@ import type { ColumnAnnotation, ColumnPlot, ColumnPoint } from './column-chart.t
  * `references` is [{ value, label, variant }] and draws a reference line for each. `annotations` is [{ label, text }] and
  * labels the column whose data label equals `label`.
  *
- * @fires bx-point-focus - When a column becomes the active reading, by pointer or keyboard. detail: { index, label, value }.
+ * @fires cf-point-focus - When a column becomes the active reading, by pointer or keyboard. detail: { index, label, value }.
  * @part figure - The figure that holds the plot, the summary, and the data table.
  * @part plot - The focusable plot area.
  * @part reference-line - A reference line.
@@ -25,7 +25,7 @@ import type { ColumnAnnotation, ColumnPlot, ColumnPoint } from './column-chart.t
  * @part table - The data table disclosure.
  */
 @Component({
-  tag: 'bx-column-chart',
+  tag: 'cf-column-chart',
   styleUrls: [
     '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../../data-display/table/table.css',
     '../chart-axis/chart-axis.css', '../chart-tooltip/chart-tooltip.css', '../chart-data-table/chart-data-table.css',
@@ -34,7 +34,7 @@ import type { ColumnAnnotation, ColumnPlot, ColumnPoint } from './column-chart.t
   ],
   shadow: true,
 })
-export class BxColumnChart extends BxChart {
+export class CfColumnChart extends CfChart {
   @Element() host!: HTMLElement;
 
   /** The categorical color of the columns, from 1 to 8. */
@@ -49,7 +49,7 @@ export class BxColumnChart extends BxChart {
   @Prop() valueLabel = 'Value';
 
   /** When a column becomes the active reading, by pointer or keyboard. detail: { index, label, value }. */
-  @Event({ eventName: 'bx-point-focus', bubbles: true, composed: true, cancelable: false }) bxPointFocus!: EventEmitter<{ index: number; label: string; value: number | null | undefined }>;
+  @Event({ eventName: 'cf-point-focus', bubbles: true, composed: true, cancelable: false }) cfPointFocus!: EventEmitter<{ index: number; label: string; value: number | null | undefined }>;
 
   protected override kind = 'Column chart';
 
@@ -61,7 +61,7 @@ export class BxColumnChart extends BxChart {
     super.componentDidRender();
     if (this.activeChanged() && this.active >= 0) {
       const { label, value } = this.points[this.active] ?? { label: '', value: undefined };
-      this.bxPointFocus.emit({ index: this.active, label, value });
+      this.cfPointFocus.emit({ index: this.active, label, value });
     }
   }
 
@@ -117,8 +117,8 @@ export class BxColumnChart extends BxChart {
   private renderTick(m: ColumnPlot, t: number): VNode {
     return (
       <Fragment>
-        <line class={t === 0 ? 'bx-chart-axis__baseline' : 'bx-chart-axis__grid'} x1={m.left} x2={m.w} y1={Math.round(m.y(t)) + 0.5} y2={Math.round(m.y(t)) + 0.5}></line>
-        <text class="bx-chart-axis__tick" x={m.left - 8} y={m.y(t)} dy="0.32em" text-anchor="end">{m.fmtTick(t)}</text>
+        <line class={t === 0 ? 'cf-chart-axis__baseline' : 'cf-chart-axis__grid'} x1={m.left} x2={m.w} y1={Math.round(m.y(t)) + 0.5} y2={Math.round(m.y(t)) + 0.5}></line>
+        <text class="cf-chart-axis__tick" x={m.left - 8} y={m.y(t)} dy="0.32em" text-anchor="end">{m.fmtTick(t)}</text>
       </Fragment>
     );
   }
@@ -135,12 +135,12 @@ export class BxColumnChart extends BxChart {
     const at = m.valueAt(i);
     return (
       <Fragment>
-        <rect class={`bx-chart-axis__hit ${active ? 'bx-chart-axis__hit--active' : ''}`} x={x.start(i)} y={m.top - 4} width={x.band} height={m.h - m.bottom - m.top + 8}
+        <rect class={`cf-chart-axis__hit ${active ? 'cf-chart-axis__hit--active' : ''}`} x={x.start(i)} y={m.top - 4} width={x.band} height={m.h - m.bottom - m.top + 8}
           rx="4" onPointerEnter={() => { this.active = i; }}></rect>
-        <path class={`bx-column-chart__bar bx-column-chart__bar--s${this.color} ${active ? 'bx-column-chart__bar--active' : ''}`}
+        <path class={`cf-column-chart__bar cf-column-chart__bar--s${this.color} ${active ? 'cf-column-chart__bar--active' : ''}`}
           d={barPath(x.center(i) - x.mark / 2, cy, x.mark, height, { down: v < 0 })} pointer-events="none"></path>
-        {m.shown(i) ? <text class="bx-chart-axis__value bx-column-chart__value" x={at.x} y={at.y} text-anchor="middle" pointer-events="none">{m.valueText(v)}</text> : null}
-        {i % m.every === 0 ? <text class={`bx-chart-axis__category ${active ? 'bx-chart-axis__category--active' : ''}`} x={x.center(i)} y={m.h - m.bottom + 20} text-anchor="middle" pointer-events="none">{p.axis}</text> : null}
+        {m.shown(i) ? <text class="cf-chart-axis__value cf-column-chart__value" x={at.x} y={at.y} text-anchor="middle" pointer-events="none">{m.valueText(v)}</text> : null}
+        {i % m.every === 0 ? <text class={`cf-chart-axis__category ${active ? 'cf-chart-axis__category--active' : ''}`} x={x.center(i)} y={m.h - m.bottom + 20} text-anchor="middle" pointer-events="none">{p.axis}</text> : null}
       </Fragment>
     );
   }

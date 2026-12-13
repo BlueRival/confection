@@ -1,69 +1,69 @@
 /* Implements components/meter-and-progress-chart/spec.md, spec version 0.1.0. */
-@layer bx.elements {
+@layer cf.elements {
   /* The track is a lighter step of the fill's own color, so the unfilled part still reads as part of the same measure. */
-  .bx-meter-and-progress-chart__track {
-    fill: color-mix(in srgb, var(--bx-color-dataviz-categorical-1) 18%, transparent);
+  .cf-meter-and-progress-chart__track {
+    fill: color-mix(in srgb, var(--cf-color-dataviz-categorical-1) 18%, transparent);
   }
 
-  .bx-meter-and-progress-chart__track--s2 { fill: color-mix(in srgb, var(--bx-color-dataviz-categorical-2) 18%, transparent); }
-  .bx-meter-and-progress-chart__track--s3 { fill: color-mix(in srgb, var(--bx-color-dataviz-categorical-3) 18%, transparent); }
-  .bx-meter-and-progress-chart__track--s4 { fill: color-mix(in srgb, var(--bx-color-dataviz-categorical-4) 18%, transparent); }
-  .bx-meter-and-progress-chart__track--s5 { fill: color-mix(in srgb, var(--bx-color-dataviz-categorical-5) 18%, transparent); }
-  .bx-meter-and-progress-chart__track--s6 { fill: color-mix(in srgb, var(--bx-color-dataviz-categorical-6) 18%, transparent); }
-  .bx-meter-and-progress-chart__track--s7 { fill: color-mix(in srgb, var(--bx-color-dataviz-categorical-7) 18%, transparent); }
-  .bx-meter-and-progress-chart__track--s8 { fill: color-mix(in srgb, var(--bx-color-dataviz-categorical-8) 18%, transparent); }
+  .cf-meter-and-progress-chart__track--s2 { fill: color-mix(in srgb, var(--cf-color-dataviz-categorical-2) 18%, transparent); }
+  .cf-meter-and-progress-chart__track--s3 { fill: color-mix(in srgb, var(--cf-color-dataviz-categorical-3) 18%, transparent); }
+  .cf-meter-and-progress-chart__track--s4 { fill: color-mix(in srgb, var(--cf-color-dataviz-categorical-4) 18%, transparent); }
+  .cf-meter-and-progress-chart__track--s5 { fill: color-mix(in srgb, var(--cf-color-dataviz-categorical-5) 18%, transparent); }
+  .cf-meter-and-progress-chart__track--s6 { fill: color-mix(in srgb, var(--cf-color-dataviz-categorical-6) 18%, transparent); }
+  .cf-meter-and-progress-chart__track--s7 { fill: color-mix(in srgb, var(--cf-color-dataviz-categorical-7) 18%, transparent); }
+  .cf-meter-and-progress-chart__track--s8 { fill: color-mix(in srgb, var(--cf-color-dataviz-categorical-8) 18%, transparent); }
 
-  .bx-meter-and-progress-chart__fill {
-    fill: var(--bx-color-dataviz-categorical-1);
-    transition: opacity var(--bx-motion-duration-fast) var(--bx-motion-easing-standard);
+  .cf-meter-and-progress-chart__fill {
+    fill: var(--cf-color-dataviz-categorical-1);
+    transition: opacity var(--cf-motion-duration-fast) var(--cf-motion-easing-standard);
   }
 
-  .bx-meter-and-progress-chart__fill--s2 { fill: var(--bx-color-dataviz-categorical-2); }
-  .bx-meter-and-progress-chart__fill--s3 { fill: var(--bx-color-dataviz-categorical-3); }
-  .bx-meter-and-progress-chart__fill--s4 { fill: var(--bx-color-dataviz-categorical-4); }
-  .bx-meter-and-progress-chart__fill--s5 { fill: var(--bx-color-dataviz-categorical-5); }
-  .bx-meter-and-progress-chart__fill--s6 { fill: var(--bx-color-dataviz-categorical-6); }
-  .bx-meter-and-progress-chart__fill--s7 { fill: var(--bx-color-dataviz-categorical-7); }
-  .bx-meter-and-progress-chart__fill--s8 { fill: var(--bx-color-dataviz-categorical-8); }
+  .cf-meter-and-progress-chart__fill--s2 { fill: var(--cf-color-dataviz-categorical-2); }
+  .cf-meter-and-progress-chart__fill--s3 { fill: var(--cf-color-dataviz-categorical-3); }
+  .cf-meter-and-progress-chart__fill--s4 { fill: var(--cf-color-dataviz-categorical-4); }
+  .cf-meter-and-progress-chart__fill--s5 { fill: var(--cf-color-dataviz-categorical-5); }
+  .cf-meter-and-progress-chart__fill--s6 { fill: var(--cf-color-dataviz-categorical-6); }
+  .cf-meter-and-progress-chart__fill--s7 { fill: var(--cf-color-dataviz-categorical-7); }
+  .cf-meter-and-progress-chart__fill--s8 { fill: var(--cf-color-dataviz-categorical-8); }
 
-  .bx-meter-and-progress-chart__fill--active {
+  .cf-meter-and-progress-chart__fill--active {
     opacity: 0.8;
   }
 
   /* The target tick is 2 px wide in the text color, with a 2 px ring in the surface color on each side so it stays
      visible where it crosses the fill. */
-  .bx-meter-and-progress-chart__target {
-    stroke: var(--bx-color-text-primary);
-    stroke-width: var(--bx-border-width-thick);
+  .cf-meter-and-progress-chart__target {
+    stroke: var(--cf-color-text-primary);
+    stroke-width: var(--cf-border-width-thick);
     shape-rendering: crispEdges;
   }
 
-  .bx-meter-and-progress-chart__target-ring {
-    stroke: var(--bx-color-background-surface);
-    stroke-width: calc(var(--bx-border-width-thick) * 3);
+  .cf-meter-and-progress-chart__target-ring {
+    stroke: var(--cf-color-background-surface);
+    stroke-width: calc(var(--cf-border-width-thick) * 3);
     shape-rendering: crispEdges;
   }
 
-  .bx-meter-and-progress-chart__target-label {
-    fill: var(--bx-color-text-secondary);
-    font-family: var(--bx-type-label-sm-font-family);
-    font-size: var(--bx-type-label-sm-font-size);
+  .cf-meter-and-progress-chart__target-label {
+    fill: var(--cf-color-text-secondary);
+    font-family: var(--cf-type-label-sm-font-family);
+    font-size: var(--cf-type-label-sm-font-size);
     font-variant-numeric: tabular-nums;
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .bx-meter-and-progress-chart__fill {
+    .cf-meter-and-progress-chart__fill {
       transition: none;
     }
   }
 
   @media (forced-colors: active) {
-    .bx-meter-and-progress-chart__track {
+    .cf-meter-and-progress-chart__track {
       fill: Canvas;
       stroke: CanvasText;
     }
 
-    .bx-meter-and-progress-chart__fill {
+    .cf-meter-and-progress-chart__fill {
       fill: Highlight;
     }
   }

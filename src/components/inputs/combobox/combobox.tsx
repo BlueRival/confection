@@ -1,7 +1,7 @@
 // An editable combobox with a list of suggestions. It renders the form field, the text input, and the combobox inside its shadow root.
 import { AttachInternals, Component, Element, Prop, h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
-import { BxComboboxBase } from '../../../shared/combobox/combobox-base';
+import { CfComboboxBase } from '../../../shared/combobox/combobox-base';
 import type { ComboOption } from '../../../shared/combobox/combobox.types';
 import { Icon } from '../../../shared/icon/icon';
 
@@ -13,7 +13,7 @@ import { Icon } from '../../../shared/icon/icon';
  * `options` is a list of `{ value, label, hint, group, disabled }`. `filter` is an optional function that takes the
  * typed text and returns the options, or a Promise of them, for a list that lives on a server. While the Promise is
  * pending the list shows a loading message. When the function throws or the Promise rejects, the popup shows
- * `filter-error-text` and no list, the status region announces it, the element fires `bx-filter-error`, and the error is
+ * `filter-error-text` and no list, the status region announces it, the element fires `cf-filter-error`, and the error is
  * written to the console. The next key tries again. A value that is not in `options` shows `value-label` until the user chooses another.
  *
  * With `allow-custom` the user may also keep the typed text as the value. The list then ends with a choice that takes the text as it
@@ -21,7 +21,7 @@ import { Icon } from '../../../shared/icon/icon';
  *
  * @fires input - When the chosen option changes.
  * @fires change - When the user chooses an option, or clears the field.
- * @fires bx-filter-error - When the `filter` function fails. `detail.text` is the failure message and `detail.error` is the error.
+ * @fires cf-filter-error - When the `filter` function fails. `detail.text` is the failure message and `detail.error` is the error.
  * @part field - The form field around the label, hint, error, and input.
  * @part control - The box that holds the input and the button.
  * @part input - The native text input.
@@ -35,7 +35,7 @@ import { Icon } from '../../../shared/icon/icon';
  * @part icon - Each icon it shows.
  */
 @Component({
-  tag: 'bx-combobox',
+  tag: 'cf-combobox',
   styleUrls: [
     '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../form-field/form-field.css',
     '../../feedback/inline-validation-message/inline-validation-message.css', '../text-input/text-input.css', 'combobox.css',
@@ -44,7 +44,7 @@ import { Icon } from '../../../shared/icon/icon';
   shadow: { delegatesFocus: true },
   formAssociated: true,
 })
-export class BxCombobox extends BxComboboxBase {
+export class CfCombobox extends CfComboboxBase {
   @Element() host!: HTMLElement;
   @AttachInternals() internals!: ElementInternals;
 
@@ -56,7 +56,7 @@ export class BxCombobox extends BxComboboxBase {
   @Prop() customText = 'Use "{text}"';
 
   protected override get inputClasses(): Record<string, boolean> {
-    return { ...super.inputClasses, 'bx-combobox__input--clearable': this.clearable };
+    return { ...super.inputClasses, 'cf-combobox__input--clearable': this.clearable };
   }
 
   protected override isCustom(option: ComboOption): boolean {
@@ -90,9 +90,9 @@ export class BxCombobox extends BxComboboxBase {
   protected override renderSuffix(): VNode | null {
     if (!this.clearable || this.disabled || this.isEmpty) return null;
     return (
-      <button part="clear" type="button" tabindex="-1" class="bx-combobox__toggle bx-combobox__clear" aria-label={`Clear ${this.label}`}
+      <button part="clear" type="button" tabindex="-1" class="cf-combobox__toggle cf-combobox__clear" aria-label={`Clear ${this.label}`}
         onMouseDown={(e: MouseEvent) => e.preventDefault()} onClick={() => { this.clear(); this.control?.focus(); }}>
-        <Icon name="close" class="bx-combobox__clear-icon" />
+        <Icon name="close" class="cf-combobox__clear-icon" />
       </button>
     );
   }

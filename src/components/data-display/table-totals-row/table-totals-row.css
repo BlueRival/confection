@@ -1,41 +1,41 @@
 /* Implements components/table-totals-row/spec.md, spec version 0.1.0. */
 /** A table totals row closes a table with the total or subtotal of its numeric columns. */
-@layer bx.elements {
+@layer cf.elements {
   /* The row sets its borders on itself, which the collapsed borders of the table draw. */
-  .bx-table-totals-row {
-    background: var(--bx-color-background-surface-subtle);
-    border-block-start: var(--bx-border-width-thick) solid var(--bx-color-border-strong);
-    color: var(--bx-color-text-primary);
-    font-weight: var(--bx-font-weight-bold);
+  .cf-table-totals-row {
+    background: var(--cf-color-background-surface-subtle);
+    border-block-start: var(--cf-border-width-thick) solid var(--cf-color-border-strong);
+    color: var(--cf-color-text-primary);
+    font-weight: var(--cf-font-weight-bold);
   }
 
-  .bx-table-totals-row--subtotal {
+  .cf-table-totals-row--subtotal {
     background: transparent;
-    border-block-start: var(--bx-border-width-thin) solid var(--bx-color-border-default);
-    font-weight: var(--bx-font-weight-semibold);
+    border-block-start: var(--cf-border-width-thin) solid var(--cf-color-border-default);
+    font-weight: var(--cf-font-weight-semibold);
   }
 
-  .bx-table-totals-row__label,
-  .bx-table-totals-row__cell,
-  .bx-table-totals-row__value {
-    padding: var(--bx-space-150) var(--bx-space-200);
+  .cf-table-totals-row__label,
+  .cf-table-totals-row__cell,
+  .cf-table-totals-row__value {
+    padding: var(--cf-space-150) var(--cf-space-200);
     vertical-align: middle;
   }
 
-  .bx-table-totals-row__label,
-  .bx-table-totals-row__cell {
+  .cf-table-totals-row__label,
+  .cf-table-totals-row__cell {
     text-align: start;
   }
 
-  .bx-table-totals-row__value {
+  .cf-table-totals-row__value {
     text-align: end;
     font-variant-numeric: tabular-nums;
     white-space: nowrap;
   }
 
-  .bx-table-totals-row--compact .bx-table-totals-row__label,
-  .bx-table-totals-row--compact .bx-table-totals-row__cell,
-  .bx-table-totals-row--compact .bx-table-totals-row__value {
-    padding: var(--bx-space-100) var(--bx-space-150);
+  .cf-table-totals-row--compact .cf-table-totals-row__label,
+  .cf-table-totals-row--compact .cf-table-totals-row__cell,
+  .cf-table-totals-row--compact .cf-table-totals-row__value {
+    padding: var(--cf-space-100) var(--cf-space-150);
   }
 }

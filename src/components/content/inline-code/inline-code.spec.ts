@@ -7,8 +7,8 @@ import { samples } from './inline-code.samples.ts';
 const sheet = fs.readFileSync(path.join(import.meta.dirname, 'inline-code.css'), 'utf8');
 
 describe('inline-code', () => {
-  it('styles the class bx-inline-code', () => {
-    expect(sheet).toMatch(/\.bx-inline-code(?![a-z0-9-])/);
+  it('styles the class cf-inline-code', () => {
+    expect(sheet).toMatch(/\.cf-inline-code(?![a-z0-9-])/);
   });
 });
 

@@ -7,8 +7,8 @@ import { samples } from './phased-plan-sequence.samples.ts';
 const sheet = fs.readFileSync(path.join(import.meta.dirname, 'phased-plan-sequence.css'), 'utf8');
 
 describe('phased-plan-sequence', () => {
-  it('styles the class bx-phased-plan-sequence', () => {
-    expect(sheet).toMatch(/\.bx-phased-plan-sequence(?![a-z0-9-])/);
+  it('styles the class cf-phased-plan-sequence', () => {
+    expect(sheet).toMatch(/\.cf-phased-plan-sequence(?![a-z0-9-])/);
   });
 });
 

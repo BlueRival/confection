@@ -5,8 +5,8 @@ import { checkContract } from '../../../../spec-support/contract.ts';
 import { samples } from './error-callout.samples.ts';
 
 describe('error-callout', () => {
-  it('renders bx-error-callout with its defaults', async () => {
-    const host = await mount('<bx-error-callout></bx-error-callout>');
+  it('renders cf-error-callout with its defaults', async () => {
+    const host = await mount('<cf-error-callout></cf-error-callout>');
     expect(host.classList.contains('hydrated')).toBe(true);
   });
 });

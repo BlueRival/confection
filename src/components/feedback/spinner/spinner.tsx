@@ -10,11 +10,11 @@ import type { Size } from '../../../shared/setting-types';
  * @part label - The text label. Visually hidden unless `show-label` is set, and visible under reduced motion.
  */
 @Component({
-  tag: 'bx-spinner',
+  tag: 'cf-spinner',
   styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'spinner.css', 'spinner.host.css'],
   shadow: true,
 })
-export class BxSpinner {
+export class CfSpinner {
   @Element() host!: HTMLElement;
 
   /** The text that names what is loading. */
@@ -30,9 +30,9 @@ export class BxSpinner {
 
   render() {
     return (
-      <span part="container" class={{ 'bx-spinner': true, 'bx-spinner--sm': this.size === 'sm', 'bx-spinner--lg': this.size === 'lg' }}>
-        <span part="ring" class="bx-spinner__ring" aria-hidden="true"></span>
-        <span part="label" class={{ 'bx-spinner__label': true, 'bx-spinner__label--hidden': !this.showLabel }}>{this.label}</span>
+      <span part="container" class={{ 'cf-spinner': true, 'cf-spinner--sm': this.size === 'sm', 'cf-spinner--lg': this.size === 'lg' }}>
+        <span part="ring" class="cf-spinner__ring" aria-hidden="true"></span>
+        <span part="label" class={{ 'cf-spinner__label': true, 'cf-spinner__label--hidden': !this.showLabel }}>{this.label}</span>
       </span>
     );
   }

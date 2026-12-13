@@ -20,20 +20,20 @@ interface TableHost extends HTMLElement { selectedIds: string[]; rows: typeof RO
 
 // The table of four rows, the names it shows in order, and the live text that a screen reader hears.
 async function table(settings: Record<string, unknown> = {}): Promise<{ host: TableHost; names: () => string[]; live: () => string }> {
-  const host = await mountElement<TableHost>('bx-data-table', { columns: COLUMNS, rows: ROWS, caption: 'Files', ...settings });
+  const host = await mountElement<TableHost>('cf-data-table', { columns: COLUMNS, rows: ROWS, caption: 'Files', ...settings });
   return { host, names: () => textsOf(host, 'tbody th[scope="row"]'), live: () => textsOf(host, '[role="status"]')[0] ?? '' };
 }
 const header = (host: HTMLElement, label: string): HTMLElement => allInside(host, 'thead th').find((one) => (one.textContent ?? '').includes(label))!;
 
 describe('data-table', () => {
-  it('renders bx-data-table with its defaults', async () => {
-    const host = await mount('<bx-data-table></bx-data-table>');
+  it('renders cf-data-table with its defaults', async () => {
+    const host = await mount('<cf-data-table></cf-data-table>');
     expect(host.classList.contains('hydrated')).toBe(true);
   });
 
   it('sorts by a column with its button through ascending, descending, and none, and says what it did once for each press', async () => {
     const { host, names, live } = await table();
-    const sorts = heard(host, 'bx-sort');
+    const sorts = heard(host, 'cf-sort');
     const press = (label: string): Promise<MouseEvent> => click(inside(header(host, label), 'button'));
     const steps: unknown[] = [];
     for (let i = 0; i < 3; i += 1) {
@@ -61,7 +61,7 @@ describe('data-table', () => {
 
   it('only tells the page the sort when the table is server side, and keeps the rows as they are', async () => {
     const { host, names } = await table({ serverSide: true });
-    const sorts = heard(host, 'bx-sort');
+    const sorts = heard(host, 'cf-sort');
     await click(inside(header(host, 'Name'), 'button'));
     expect(sorts).toEqual([{ key: 'name', direction: 'ascending' }]);
     expect([names(), host.getAttribute('sort-direction')]).toEqual([['beta', 'Alpha', 'gamma', 'delta'], 'ascending']);
@@ -69,8 +69,8 @@ describe('data-table', () => {
 
   it('selects rows and all rows with the checkboxes, tells the page each time, and shows the state of the all checkbox', async () => {
     const { host, live } = await table({ selectable: true });
-    const changes = heard(host, 'bx-selection-change');
-    const all = (): HTMLInputElement => inside<HTMLInputElement>(host, '.bx-data-table__select-head input');
+    const changes = heard(host, 'cf-selection-change');
+    const all = (): HTMLInputElement => inside<HTMLInputElement>(host, '.cf-data-table__select-head input');
     const boxes = (): HTMLInputElement[] => allInside(host, 'tbody input[type="checkbox"]') as HTMLInputElement[];
     expect(all().disabled).toBe(false);
     await click(boxes()[1]!);
@@ -89,15 +89,15 @@ describe('data-table', () => {
 
   it('shows the bar of actions while rows are selected, and clears the selection from its button and from the method, with the focus on the all checkbox', async () => {
     const { host } = await table({ selectable: true, selectedIds: ['r1', 'r2'] });
-    const changes = heard(host, 'bx-selection-change');
-    expect(textsOf(host, '[part="bulk-bar"] .bx-data-table__bulk-count')).toEqual(['2 selected']);
-    await click(inside(host, '.bx-data-table__bulk-clear'));
+    const changes = heard(host, 'cf-selection-change');
+    expect(textsOf(host, '[part="bulk-bar"] .cf-data-table__bulk-count')).toEqual(['2 selected']);
+    await click(inside(host, '.cf-data-table__bulk-clear'));
     expect([host.selectedIds, host.shadowRoot?.querySelector('[part="bulk-bar"]'), changes]).toEqual([[], null, [{ ids: [] }]]);
-    expect(host.shadowRoot?.activeElement).toBe(inside(host, '.bx-data-table__select-head input'));
+    expect(host.shadowRoot?.activeElement).toBe(inside(host, '.cf-data-table__select-head input'));
     host.selectedIds = ['r3'];
     await send(host, new Event('x'));
     await host.clearSelection();
-    expect([host.selectedIds, changes.length, host.shadowRoot?.activeElement]).toEqual([[], 2, inside(host, '.bx-data-table__select-head input')]);
+    expect([host.selectedIds, changes.length, host.shadowRoot?.activeElement]).toEqual([[], 2, inside(host, '.cf-data-table__select-head input')]);
   });
 
   it('keeps the table and the checkbox that was pressed in the page when the bar of actions comes and goes', async () => {
@@ -106,13 +106,13 @@ describe('data-table', () => {
     await click(box);
     expect(inside(host, '[part="bulk-bar"]')).toBeTruthy();
     expect([scroller.isConnected, box.isConnected]).toEqual([true, true]);
-    await click(inside(host, '.bx-data-table__bulk-clear'));
+    await click(inside(host, '.cf-data-table__bulk-clear'));
     expect([scroller.isConnected, box.isConnected]).toEqual([true, true]);
   });
 
   it('drops a selected row that leaves the rows, and tells the page once', async () => {
     const { host } = await table({ selectable: true, selectedIds: ['r1', 'r4'] });
-    const changes = heard(host, 'bx-selection-change');
+    const changes = heard(host, 'cf-selection-change');
     host.rows = ROWS.filter((row) => row.id !== 'r4');
     await send(host, new Event('x'));
     expect([host.selectedIds, changes]).toEqual([['r1'], [{ ids: ['r1'] }]]);
@@ -129,7 +129,7 @@ describe('data-table', () => {
     const none = await table({ rows: [], selectable: true, emptyMessage: 'Nothing here.' });
     expect(textsOf(none.host, '[part="empty"]')).toEqual(['Nothing here.']);
     expect(inside(none.host, '[part="empty"]').getAttribute('colspan')).toBe('4');
-    expect(inside<HTMLInputElement>(none.host, '.bx-data-table__select-head input').disabled).toBe(true);
+    expect(inside<HTMLInputElement>(none.host, '.cf-data-table__select-head input').disabled).toBe(true);
     const busy = await table({ loading: true, selectable: true });
     expect([inside(busy.host, 'table').getAttribute('aria-busy'), busy.live(), allInside(busy.host, 'tbody tr[data-skeleton-row]').length]).toEqual(['true', 'Loading', 5]);
   });
@@ -146,7 +146,7 @@ describe('data-table', () => {
   it('opens the detail of a row under it and closes it again, says so to a screen reader, and tells the page', async () => {
     const { host } = await table({ expandable: true, selectable: true });
     host.insertAdjacentHTML('beforeend', '<p slot="detail-r2">More</p>');
-    const toggles = heard(host, 'bx-row-toggle');
+    const toggles = heard(host, 'cf-row-toggle');
     const button = (): HTMLElement => allInside(host, 'tbody button')[1]!;
     expect([button().getAttribute('aria-label'), button().getAttribute('aria-expanded'), button().hasAttribute('aria-controls')]).toEqual(['Details of Alpha', 'false', false]);
     await click(button());
@@ -172,7 +172,7 @@ describe('data-table', () => {
 checkContract(import.meta.dirname, samples, {
   slots: ['detail-<id>'],
   classes: [
-    'bx-data-table__cell--end', 'bx-data-table__frame--more-end', 'bx-data-table__frame--more-start', 'bx-data-table__skeleton',
-    'bx-data-table__skeleton--box',
+    'cf-data-table__cell--end', 'cf-data-table__frame--more-end', 'cf-data-table__frame--more-start', 'cf-data-table__skeleton',
+    'cf-data-table__skeleton--box',
   ],
 });

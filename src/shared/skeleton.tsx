@@ -21,7 +21,7 @@
 //   - It takes no click: a click on it, or on anything it draws, reaches no listener.
 //   - It takes no focus: the skeleton is drawn in place of the content, and has nothing in it that takes focus.
 //
-// A component with skeleton mode extends BxSkeletonElement, at the end of this file, and lists the two stylesheets of the
+// A component with skeleton mode extends CfSkeletonElement, at the end of this file, and lists the two stylesheets of the
 // skeleton last in its styleUrls: media/skeleton-shape/skeleton-shape.css and feedback/skeleton-loader/skeleton-loader.css.
 import { Method, Prop, h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
@@ -73,7 +73,7 @@ export const DEFAULT_SKELETON_ROWS = 5;
 
 export type SkeletonKind = 'area' | 'rows' | 'lines' | 'line';
 
-const shapeClass = (variant: string): string => (variant ? `bx-skeleton-shape bx-skeleton-shape--${variant}` : 'bx-skeleton-shape');
+const shapeClass = (variant: string): string => (variant ? `cf-skeleton-shape cf-skeleton-shape--${variant}` : 'cf-skeleton-shape');
 
 export const shape = (variant = ''): VNode => <span class={shapeClass(variant)}></span>;
 // A shape that stands for one line of the text around it: the height of that text's line, in the size of that text, so a row of shapes is as
@@ -86,14 +86,14 @@ export const skeletonColumns = <T extends { readonly label: string }>(columns: r
 export const skeletonLabel = (column: { readonly label: string }): string | VNode => column.label || lineShape('short');
 // The area of a component that states its height in pixels is that tall, so the page does not move when the data arrives. One that states none has the shape of a picture.
 const area = (height: unknown): VNode => (typeof height === 'number' && height > 0
-  ? <span class="bx-skeleton-shape bx-skeleton-shape--panel" style={{ blockSize: `${height}px` }}></span>
+  ? <span class="cf-skeleton-shape cf-skeleton-shape--panel" style={{ blockSize: `${height}px` }}></span>
   : shape('block'));
 // The drawings, by what the component shows when its data is there.
 const DRAWINGS: Record<SkeletonKind, (height: unknown, rows: number) => VNode | VNode[]> = {
   // A chart, a map, or a grid of cells: one area.
   area,
   // A table or a list: as many rows as the component says, each the height of a row of data.
-  rows: (_height, rows) => Array.from({ length: rows }, () => <div class="bx-skeleton-loader__row">{shape()}</div>),
+  rows: (_height, rows) => Array.from({ length: rows }, () => <div class="cf-skeleton-loader__row">{shape()}</div>),
   // Lines of text: a heading and three lines.
   lines: () => [shape('title'), shape(), shape(), shape('medium')],
   // A small chart that sits in a line of text or in a cell.
@@ -104,7 +104,7 @@ const DRAWINGS: Record<SkeletonKind, (height: unknown, rows: number) => VNode | 
 // it states one, and `rows` is the number of rows of a list. It is hidden from assistive technology, because the component
 // itself says that it is busy.
 export const skeletonOf = (kind: SkeletonKind, height: unknown, rows: number): VNode => (
-  <div part="skeleton" class={kind === 'rows' ? 'bx-skeleton-loader__layout bx-skeleton-loader__layout--rows' : 'bx-skeleton-loader__layout'} aria-hidden="true">
+  <div part="skeleton" class={kind === 'rows' ? 'cf-skeleton-loader__layout cf-skeleton-loader__layout--rows' : 'cf-skeleton-loader__layout'} aria-hidden="true">
     {DRAWINGS[kind](height, rows)}
   </div>
 );
@@ -121,7 +121,7 @@ function refresh(): void {
 // keeps the frame of its loaded form (its title, its header, the padding and the borders of its rows) draws it in
 // renderSkeleton(rows), with the shapes of its content inside that frame. The root element of that drawing has
 // `part="skeleton"`, `aria-hidden="true"`, and `inert`, and each row of shapes has the attribute `data-skeleton-row`.
-export abstract class BxSkeletonElement {
+export abstract class CfSkeletonElement {
   abstract host: HTMLElement;
   // What a subclass may declare as a setting: the rows of its list.
   declare skeletonRows?: number;

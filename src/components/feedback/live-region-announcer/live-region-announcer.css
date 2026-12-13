@@ -1,7 +1,7 @@
 /* Implements components/live-region-announcer/spec.md, spec version 0.1.0. The regions are visually hidden and stay in
    the accessibility tree. */
-@layer bx.elements {
-  .bx-live-region-announcer {
+@layer cf.elements {
+  .cf-live-region-announcer {
     position: absolute;
     inline-size: 1px;
     block-size: 1px;
@@ -13,7 +13,7 @@
     border: 0;
   }
 
-  .bx-live-region-announcer__region {
+  .cf-live-region-announcer__region {
     margin: 0;
     padding: 0;
   }

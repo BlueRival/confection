@@ -158,7 +158,7 @@ function firstOfEachTag(samples: readonly Sample[]): Sample[] {
   return samples.filter((sample, index) => sample.tag !== undefined && samples.findIndex((other) => other.tag === sample.tag) === index);
 }
 
-const SHEET_CLASS = /\.(bx-[a-z0-9_-]+)/g;
+const SHEET_CLASS = /\.(cf-[a-z0-9_-]+)/g;
 
 /** The classes the stylesheets of the folder style, other than those of the host, each once, in order of name. */
 export function sheetClasses(folder: string): string[] {

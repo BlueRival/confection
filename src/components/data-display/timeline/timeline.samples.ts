@@ -3,16 +3,16 @@ import type { Sample } from '../../../../spec-support/sample.ts';
 export const samples: readonly Sample[] = [
   {
     name: 'History of a request, newest first',
-    tag: 'bx-timeline',
+    tag: 'cf-timeline',
     settings: {},
-    html: `<bx-timeline-event heading="Account opens" time="November 6, 2026" datetime="2026-11-06" status="upcoming"></bx-timeline-event>
-<bx-timeline-event heading="Request approved" time="November 3, 2026" datetime="2026-11-03" status="success">Dana Ortiz approved the request. <a href="#decision">Read the decision</a></bx-timeline-event>
-<bx-timeline-event heading="More information asked for" time="October 31, 2026" datetime="2026-10-31" status="warning">The team asked for the name of the billing contact.</bx-timeline-event>
-<bx-timeline-event heading="Request sent" time="October 30, 2026" datetime="2026-10-30"></bx-timeline-event>`,
+    html: `<cf-timeline-event heading="Account opens" time="November 6, 2026" datetime="2026-11-06" status="upcoming"></cf-timeline-event>
+<cf-timeline-event heading="Request approved" time="November 3, 2026" datetime="2026-11-03" status="success">Dana Ortiz approved the request. <a href="#decision">Read the decision</a></cf-timeline-event>
+<cf-timeline-event heading="More information asked for" time="October 31, 2026" datetime="2026-10-31" status="warning">The team asked for the name of the billing contact.</cf-timeline-event>
+<cf-timeline-event heading="Request sent" time="October 30, 2026" datetime="2026-10-30"></cf-timeline-event>`,
   },
   {
     name: 'One day of an outage, from a list of events',
-    tag: 'bx-timeline',
+    tag: 'cf-timeline',
     settings: {
       headingLevel: 4,
       events: [
@@ -25,7 +25,7 @@ export const samples: readonly Sample[] = [
   },
   {
     name: 'Events with no time',
-    tag: 'bx-timeline',
+    tag: 'cf-timeline',
     settings: { events: [{ heading: 'Draft' }, { heading: 'Review' }, { heading: 'Published', status: 'upcoming' }] },
     html: '',
   },

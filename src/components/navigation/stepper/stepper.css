@@ -1,7 +1,7 @@
 /* Implements components/stepper/spec.md, spec version 0.1.0. The markers match approval-flow. */
-@layer bx.elements {
-  .bx-stepper {
-    --_marker-size: var(--bx-space-400);
+@layer cf.elements {
+  .cf-stepper {
+    --_marker-size: var(--cf-space-400);
 
     display: flex;
     flex-direction: column;
@@ -11,157 +11,157 @@
     container-type: inline-size;
   }
 
-  .bx-stepper__step {
+  .cf-stepper__step {
     position: relative;
     display: grid;
     grid-template-columns: var(--_marker-size) minmax(0, 1fr);
-    column-gap: var(--bx-space-150);
+    column-gap: var(--cf-space-150);
     align-items: start;
-    padding-block-end: var(--bx-space-300);
+    padding-block-end: var(--cf-space-300);
   }
 
-  .bx-stepper__step:last-child {
+  .cf-stepper__step:last-child {
     padding-block-end: 0;
   }
 
   /* The connector from this marker to the next one. */
-  .bx-stepper__step:not(:last-child)::after {
+  .cf-stepper__step:not(:last-child)::after {
     content: "";
     position: absolute;
-    inset-block: calc(var(--_marker-size) + var(--bx-space-050)) var(--bx-space-050);
+    inset-block: calc(var(--_marker-size) + var(--cf-space-050)) var(--cf-space-050);
     inset-inline-start: calc(var(--_marker-size) / 2);
-    border-inline-start: var(--bx-border-width-thick) solid var(--bx-color-border-default);
+    border-inline-start: var(--cf-border-width-thick) solid var(--cf-color-border-default);
   }
 
-  .bx-stepper__step--done:not(:last-child)::after {
-    border-color: var(--bx-color-border-brand);
+  .cf-stepper__step--done:not(:last-child)::after {
+    border-color: var(--cf-color-border-brand);
   }
 
-  .bx-stepper__marker {
+  .cf-stepper__marker {
     grid-row: 1 / span 2;
     display: inline-flex;
     align-items: center;
     justify-content: center;
     inline-size: var(--_marker-size);
     block-size: var(--_marker-size);
-    border: var(--bx-border-width-thick) solid var(--bx-color-border-strong);
-    border-radius: var(--bx-radius-pill);
-    background: var(--bx-color-background-surface);
-    color: var(--bx-color-text-secondary);
-    font-family: var(--bx-type-label-md-font-family);
-    font-weight: var(--bx-type-label-md-font-weight);
-    font-size: var(--bx-type-label-md-font-size);
+    border: var(--cf-border-width-thick) solid var(--cf-color-border-strong);
+    border-radius: var(--cf-radius-pill);
+    background: var(--cf-color-background-surface);
+    color: var(--cf-color-text-secondary);
+    font-family: var(--cf-type-label-md-font-family);
+    font-weight: var(--cf-type-label-md-font-weight);
+    font-size: var(--cf-type-label-md-font-size);
     line-height: 1;
   }
 
-  .bx-stepper__marker-icon {
-    inline-size: var(--bx-space-250);
-    block-size: var(--bx-space-250);
+  .cf-stepper__marker-icon {
+    inline-size: var(--cf-space-250);
+    block-size: var(--cf-space-250);
   }
 
-  .bx-stepper__step--done .bx-stepper__marker {
-    border-color: var(--bx-color-control-selected);
-    background: var(--bx-color-control-selected);
-    color: var(--bx-color-control-on-selected);
+  .cf-stepper__step--done .cf-stepper__marker {
+    border-color: var(--cf-color-control-selected);
+    background: var(--cf-color-control-selected);
+    color: var(--cf-color-control-on-selected);
   }
 
-  .bx-stepper__step--current .bx-stepper__marker {
-    border-color: var(--bx-color-border-brand);
-    background: var(--bx-color-background-brand-subtle);
-    color: var(--bx-color-text-brand);
+  .cf-stepper__step--current .cf-stepper__marker {
+    border-color: var(--cf-color-border-brand);
+    background: var(--cf-color-background-brand-subtle);
+    color: var(--cf-color-text-brand);
   }
 
-  .bx-stepper__step--error .bx-stepper__marker {
-    border-color: var(--bx-color-status-error-border);
-    background: var(--bx-color-status-error-background);
-    color: var(--bx-color-status-error-text);
+  .cf-stepper__step--error .cf-stepper__marker {
+    border-color: var(--cf-color-status-error-border);
+    background: var(--cf-color-status-error-background);
+    color: var(--cf-color-status-error-text);
   }
 
-  .bx-stepper__label {
-    padding-block-start: var(--bx-space-050);
-    color: var(--bx-color-text-primary);
-    font-family: var(--bx-type-label-lg-font-family);
-    font-weight: var(--bx-type-label-lg-font-weight);
-    font-size: var(--bx-type-label-lg-font-size);
-    line-height: var(--bx-type-label-lg-line-height);
-    letter-spacing: var(--bx-type-label-lg-letter-spacing);
+  .cf-stepper__label {
+    padding-block-start: var(--cf-space-050);
+    color: var(--cf-color-text-primary);
+    font-family: var(--cf-type-label-lg-font-family);
+    font-weight: var(--cf-type-label-lg-font-weight);
+    font-size: var(--cf-type-label-lg-font-size);
+    line-height: var(--cf-type-label-lg-line-height);
+    letter-spacing: var(--cf-type-label-lg-letter-spacing);
   }
 
-  .bx-stepper__step--current .bx-stepper__label {
-    font-weight: var(--bx-font-weight-semibold);
+  .cf-stepper__step--current .cf-stepper__label {
+    font-weight: var(--cf-font-weight-semibold);
   }
 
-  .bx-stepper__step--upcoming .bx-stepper__label {
-    color: var(--bx-color-text-secondary);
+  .cf-stepper__step--upcoming .cf-stepper__label {
+    color: var(--cf-color-text-secondary);
   }
 
-  .bx-stepper__link {
-    border-radius: var(--bx-radius-control);
-    color: var(--bx-color-text-link);
+  .cf-stepper__link {
+    border-radius: var(--cf-radius-control);
+    color: var(--cf-color-text-link);
     text-decoration-line: underline;
-    transition: background-color var(--bx-motion-duration-fast) var(--bx-motion-easing-standard);
+    transition: background-color var(--cf-motion-duration-fast) var(--cf-motion-easing-standard);
   }
 
-  .bx-stepper__link:hover {
-    color: var(--bx-color-text-link-hover);
+  .cf-stepper__link:hover {
+    color: var(--cf-color-text-link-hover);
   }
 
-  .bx-stepper__link:active {
-    background: color-mix(in srgb, currentColor calc(var(--bx-opacity-state-pressed) * 100%), transparent);
+  .cf-stepper__link:active {
+    background: color-mix(in srgb, currentColor calc(var(--cf-opacity-state-pressed) * 100%), transparent);
   }
 
-  .bx-stepper__link:focus-visible {
-    outline: var(--bx-focus-ring-width) solid var(--bx-focus-ring-color);
-    outline-offset: var(--bx-focus-ring-offset);
+  .cf-stepper__link:focus-visible {
+    outline: var(--cf-focus-ring-width) solid var(--cf-focus-ring-color);
+    outline-offset: var(--cf-focus-ring-offset);
   }
 
-  .bx-stepper__status {
-    color: var(--bx-color-text-secondary);
-    font-family: var(--bx-type-body-sm-font-family);
-    font-weight: var(--bx-type-body-sm-font-weight);
-    font-size: var(--bx-type-body-sm-font-size);
-    line-height: var(--bx-type-body-sm-line-height);
+  .cf-stepper__status {
+    color: var(--cf-color-text-secondary);
+    font-family: var(--cf-type-body-sm-font-family);
+    font-weight: var(--cf-type-body-sm-font-weight);
+    font-size: var(--cf-type-body-sm-font-size);
+    line-height: var(--cf-type-body-sm-line-height);
   }
 
-  .bx-stepper__step--error .bx-stepper__status {
-    color: var(--bx-color-status-error-text);
-    font-weight: var(--bx-font-weight-semibold);
+  .cf-stepper__step--error .cf-stepper__status {
+    color: var(--cf-color-status-error-text);
+    font-weight: var(--cf-font-weight-semibold);
   }
 
   /* From the default range up, the steps run in a row and each connector reaches the next marker. */
   @container (min-width: 480px) {
-    .bx-stepper:not(.bx-stepper--vertical) {
+    .cf-stepper:not(.cf-stepper--vertical) {
       flex-direction: row;
-      gap: var(--bx-space-100);
+      gap: var(--cf-space-100);
     }
 
-    .bx-stepper:not(.bx-stepper--vertical) .bx-stepper__step {
+    .cf-stepper:not(.cf-stepper--vertical) .cf-stepper__step {
       flex: 1 1 0;
       grid-template-columns: minmax(0, 1fr);
       grid-template-rows: auto;
       align-content: start;
-      row-gap: var(--bx-space-100);
+      row-gap: var(--cf-space-100);
       padding-block-end: 0;
-      padding-inline-end: var(--bx-space-150);
+      padding-inline-end: var(--cf-space-150);
     }
 
-    .bx-stepper:not(.bx-stepper--vertical) .bx-stepper__marker {
+    .cf-stepper:not(.cf-stepper--vertical) .cf-stepper__marker {
       grid-row: auto;
     }
 
-    .bx-stepper:not(.bx-stepper--vertical) .bx-stepper__label {
+    .cf-stepper:not(.cf-stepper--vertical) .cf-stepper__label {
       padding-block-start: 0;
     }
 
-    .bx-stepper:not(.bx-stepper--vertical) .bx-stepper__step:not(:last-child)::after {
+    .cf-stepper:not(.cf-stepper--vertical) .cf-stepper__step:not(:last-child)::after {
       inset-block: calc(var(--_marker-size) / 2) auto;
-      inset-inline: calc(var(--_marker-size) + var(--bx-space-100)) calc(var(--bx-space-100) * -1);
+      inset-inline: calc(var(--_marker-size) + var(--cf-space-100)) calc(var(--cf-space-100) * -1);
       border-inline-start: 0;
-      border-block-start: var(--bx-border-width-thick) solid var(--bx-color-border-default);
+      border-block-start: var(--cf-border-width-thick) solid var(--cf-color-border-default);
     }
 
-    .bx-stepper:not(.bx-stepper--vertical) .bx-stepper__step--done:not(:last-child)::after {
-      border-color: var(--bx-color-border-brand);
+    .cf-stepper:not(.cf-stepper--vertical) .cf-stepper__step--done:not(:last-child)::after {
+      border-color: var(--cf-color-border-brand);
     }
   }
 }

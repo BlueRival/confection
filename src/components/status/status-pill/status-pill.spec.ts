@@ -7,8 +7,8 @@ import { samples } from './status-pill.samples.ts';
 const sheet = fs.readFileSync(path.join(import.meta.dirname, 'status-pill.css'), 'utf8');
 
 describe('status-pill', () => {
-  it('styles the class bx-status-pill', () => {
-    expect(sheet).toMatch(/\.bx-status-pill(?![a-z0-9-])/);
+  it('styles the class cf-status-pill', () => {
+    expect(sheet).toMatch(/\.cf-status-pill(?![a-z0-9-])/);
   });
 });
 

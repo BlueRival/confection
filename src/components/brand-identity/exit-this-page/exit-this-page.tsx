@@ -12,7 +12,7 @@ const SAYS = ['', 'Shift', 'Shift, Shift'];
  * within 1 second replace the page with the neutral site, so Back does not return to it. It does not clear the
  * browser history. See the spec for what else a service must do.
  *
- * @fires bx-exit - Before the page is replaced. Cancelable. `detail.reason` is `click`, `keyboard`, or `method`.
+ * @fires cf-exit - Before the page is replaced. Cancelable. `detail.reason` is `click`, `keyboard`, or `method`.
  *   Clear client storage here.
  * @part offset - The spacer in the page flow that keeps the page header clear of the bar.
  * @part container - The fixed strip.
@@ -23,11 +23,11 @@ const SAYS = ['', 'Shift', 'Shift, Shift'];
  * @part status - The visually hidden live region.
  */
 @Component({
-  tag: 'bx-exit-this-page',
+  tag: 'cf-exit-this-page',
   styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'exit-this-page.css', 'exit-this-page.host.css'],
   shadow: true,
 })
-export class BxExitThisPage {
+export class CfExitThisPage {
   @Element() host!: HTMLElement;
 
   /** The address of the neutral site that replaces the page. */
@@ -38,7 +38,7 @@ export class BxExitThisPage {
   @Prop() hint = 'Press Shift 3 times';
 
   /** Before the page is replaced. Cancelable. `detail.reason` is `click`, `keyboard`, or `method`. */
-  @Event({ eventName: 'bx-exit', bubbles: true, composed: true, cancelable: true }) bxExit!: EventEmitter<{ reason: string }>;
+  @Event({ eventName: 'cf-exit', bubbles: true, composed: true, cancelable: true }) cfExit!: EventEmitter<{ reason: string }>;
 
   @State() shown = '';
   @State() announcement = '';
@@ -55,7 +55,7 @@ export class BxExitThisPage {
     clearTimeout(this.timer);
   }
 
-  /** Fires the cancelable bx-exit event, then replaces the page. Returns false when a listener canceled the exit. */
+  /** Fires the cancelable cf-exit event, then replaces the page. Returns false when a listener canceled the exit. */
   @Method()
   async exit(reason = 'method'): Promise<boolean> {
     return this.leave(reason);
@@ -68,7 +68,7 @@ export class BxExitThisPage {
 
   private leave(reason: string): boolean {
     clearTimeout(this.timer);
-    const proceed = !this.bxExit.emit({ reason }).defaultPrevented;
+    const proceed = !this.cfExit.emit({ reason }).defaultPrevented;
     if (!proceed) {
       this.resetCount();
       return false;
@@ -112,15 +112,15 @@ export class BxExitThisPage {
 
   render() {
     return [
-      <div part="offset" class="bx-exit-this-page__offset"></div>,
-      <div part="container" class="bx-exit-this-page">
-        <div part="bar" class="bx-exit-this-page__bar">
-          <a part="link" class="bx-exit-this-page__link" href={this.href} onClick={this.handleClick}>
-            <span part="label" class="bx-exit-this-page__label">{this.label}</span>
-            <span part="hint" class="bx-exit-this-page__hint" aria-hidden="true">{this.shown || this.hint}</span>
+      <div part="offset" class="cf-exit-this-page__offset"></div>,
+      <div part="container" class="cf-exit-this-page">
+        <div part="bar" class="cf-exit-this-page__bar">
+          <a part="link" class="cf-exit-this-page__link" href={this.href} onClick={this.handleClick}>
+            <span part="label" class="cf-exit-this-page__label">{this.label}</span>
+            <span part="hint" class="cf-exit-this-page__hint" aria-hidden="true">{this.shown || this.hint}</span>
           </a>
         </div>
-        <p part="status" class="bx-exit-this-page__status" role="status">{this.announcement}</p>
+        <p part="status" class="cf-exit-this-page__status" role="status">{this.announcement}</p>
       </div>,
     ];
   }

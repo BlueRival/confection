@@ -1,21 +1,21 @@
 /* Implements components/divider/spec.md, spec version 0.1.0. */
 /** A divider is a horizontal line that separates content. */
-@layer bx.elements {
-  .bx-divider {
+@layer cf.elements {
+  .cf-divider {
     inline-size: 100%;
     block-size: 0;
     margin: 0;
     padding: 0;
     border: 0;
-    border-block-start: var(--bx-border-width-thin) solid var(--bx-color-border-subtle);
+    border-block-start: var(--cf-border-width-thin) solid var(--cf-color-border-subtle);
     overflow: visible;
   }
 
-  .bx-divider--strong {
-    border-block-start: var(--bx-border-width-thick) solid var(--bx-color-border-strong);
+  .cf-divider--strong {
+    border-block-start: var(--cf-border-width-thick) solid var(--cf-color-border-strong);
   }
 
-  .bx-divider--spaced {
-    margin-block: var(--bx-space-400);
+  .cf-divider--spaced {
+    margin-block: var(--cf-space-400);
   }
 }

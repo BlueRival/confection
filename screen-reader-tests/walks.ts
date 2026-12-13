@@ -18,15 +18,15 @@ export interface Walk {
 type Settings = SheetSample['settings'];
 const walk = (name: string, tag: string, settings: Settings, html: string, steps: readonly Step[]): Walk => ({
   name,
-  sample: { element: tag, name, tag: `bx-${tag}`, settings, html, inner: {} },
+  sample: { element: tag, name, tag: `cf-${tag}`, settings, html, inner: {} },
   steps,
 });
 
 const TEAMS = [{ value: 'records', label: 'Records team' }, { value: 'storefront', label: 'Storefront team' }];
 const PLACES = [{ value: 'test', label: 'Test' }, { value: 'production', label: 'Production' }];
 const TREE = [{ id: 'data', label: 'Data team', children: [{ id: 'reports', label: 'Reports' }] }, { id: 'web', label: 'Web team' }];
-const TABS = '<bx-tabs-panel label="Overview">A summary.</bx-tabs-panel><bx-tabs-panel label="Activity">Recent changes.</bx-tabs-panel>';
-const DIALOG = '<bx-text-input label="Amount"></bx-text-input><bx-button slot="footer">Save alert</bx-button>';
+const TABS = '<cf-tabs-panel label="Overview">A summary.</cf-tabs-panel><cf-tabs-panel label="Activity">Recent changes.</cf-tabs-panel>';
+const DIALOG = '<cf-text-input label="Amount"></cf-text-input><cf-button slot="footer">Save alert</cf-button>';
 
 export const WALKS: readonly Walk[] = [
   walk('a button', 'button', { variant: 'primary' }, 'Submit request', [{ does: 'Tab', says: ['Submit request', 'button'] }]),

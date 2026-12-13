@@ -1,34 +1,34 @@
 /* Implements components/cluster/spec.md, spec version 0.1.0. */
 /** A cluster places its children in a row that wraps onto more lines when it runs out of width. */
-@layer bx.elements {
-  .bx-cluster {
+@layer cf.elements {
+  .cf-cluster {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: var(--bx-space-100) var(--bx-space-200);
+    gap: var(--cf-space-100) var(--cf-space-200);
   }
 
-  .bx-cluster--tight {
-    gap: var(--bx-space-050) var(--bx-space-100);
+  .cf-cluster--tight {
+    gap: var(--cf-space-050) var(--cf-space-100);
   }
 
-  .bx-cluster--loose {
-    gap: var(--bx-space-200) var(--bx-space-400);
+  .cf-cluster--loose {
+    gap: var(--cf-space-200) var(--cf-space-400);
   }
 
-  .bx-cluster--end {
+  .cf-cluster--end {
     justify-content: flex-end;
   }
 
-  .bx-cluster--between {
+  .cf-cluster--between {
     justify-content: space-between;
   }
 
-  .bx-cluster--nowrap {
+  .cf-cluster--nowrap {
     flex-wrap: nowrap;
   }
 
-  .bx-cluster--baseline {
+  .cf-cluster--baseline {
     align-items: baseline;
   }
 }

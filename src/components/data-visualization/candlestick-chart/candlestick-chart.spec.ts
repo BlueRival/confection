@@ -9,14 +9,14 @@ import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { inside, textsOf } from '../../../../spec-support/user.ts';
 import { samples } from './candlestick-chart.samples.ts';
 
-const TAG = 'bx-candlestick-chart';
+const TAG = 'cf-candlestick-chart';
 const RISE = { label: 'A', open: 20, high: 40, low: 10, close: 30 };
 const FALL = { label: 'B', open: 30, high: 40, low: 10, close: 20 };
 const SAME = { label: 'C', open: 20, high: 40, low: 10, close: 20 };
 
 const numbers = (mark: Element | null, ...names: string[]): number[] => names.map((name) => Number(mark?.getAttribute(name)));
-const bodies = (root: ParentNode): number[][] => [...root.querySelectorAll('.bx-candlestick-chart__body')].map((body) => numbers(body, 'y', 'height'));
-const kinds = (root: ParentNode): string[] => [...root.querySelectorAll('.bx-candlestick-chart__candle')].map((candle) => /candle--(\w+)/.exec(candle.getAttribute('class') ?? '')?.[1] ?? '');
+const bodies = (root: ParentNode): number[][] => [...root.querySelectorAll('.cf-candlestick-chart__body')].map((body) => numbers(body, 'y', 'height'));
+const kinds = (root: ParentNode): string[] => [...root.querySelectorAll('.cf-candlestick-chart__candle')].map((candle) => /candle--(\w+)/.exec(candle.getAttribute('class') ?? '')?.[1] ?? '');
 
 describe('candlestick-chart', () => {
   checkReading(samples);
@@ -32,7 +32,7 @@ describe('candlestick-chart', () => {
 
   it('draws the line from the highest to the lowest value and the body from the first to the last', async () => {
     const root = await drawn(TAG, { data: [RISE] }, [600, 300]);
-    const [top = 0, bottom = 0] = numbers(root.querySelector('.bx-candlestick-chart__line'), 'y1', 'y2');
+    const [top = 0, bottom = 0] = numbers(root.querySelector('.cf-candlestick-chart__line'), 'y1', 'y2');
     const [[y = 0, height = 0] = []] = bodies(root);
     const unit = (bottom - top) / 30;
     expect(unit).toBeGreaterThan(0);
@@ -50,7 +50,7 @@ describe('candlestick-chart', () => {
   });
 
   it('names in the key only the kinds of candles it has', async () => {
-    const names = async (data: object[]): Promise<string[]> => textsOf(await mountElement(TAG, { data }), '.bx-legend__label');
+    const names = async (data: object[]): Promise<string[]> => textsOf(await mountElement(TAG, { data }), '.cf-legend__label');
     expect(await names([RISE, RISE])).toEqual(['Rise']);
     expect(await names([SAME, FALL, RISE])).toEqual(['Rise', 'Fall', 'Unchanged']);
     expect(await names([{ label: 'D' }])).toEqual([]);
@@ -58,14 +58,14 @@ describe('candlestick-chart', () => {
 
   it('starts its axis near the lowest value, not at zero', async () => {
     const root = await drawn(TAG, { data: [{ label: 'A', open: 920, high: 1000, low: 900, close: 980 }] }, [600, 300]);
-    expect(root.querySelector('.bx-chart-axis__tick')?.textContent).toBe('900');
+    expect(root.querySelector('.cf-chart-axis__tick')?.textContent).toBe('900');
   });
 
   it('leaves the place of a period empty when one of its values is missing or is not a number, also when no period has values', async () => {
     const broken = [{ ...RISE, open: null }, { ...RISE, high: 'high' }, { ...RISE, low: Number.NaN }, { label: 'D', open: 1, high: 2, low: 1 }];
     const root = await drawn(TAG, { data: broken }, [600, 300]);
     expect(kinds(root)).toEqual([]);
-    expect(root.querySelectorAll('.bx-chart-axis__hit')).toHaveLength(4);
+    expect(root.querySelectorAll('.cf-chart-axis__hit')).toHaveLength(4);
     expect(root.innerHTML).not.toMatch(/NaN|Infinity/);
     expect(kinds(await drawn(TAG, { data: [RISE, ...broken, FALL] }, [600, 300]))).toEqual(['rise', 'fall']);
   });
@@ -77,13 +77,13 @@ describe('candlestick-chart', () => {
   });
 
   it('puts the tooltip beside the candle it describes when there is no room above or below', async () => {
-    const layout = placeBoxes({ '.bx-chart-tooltip': [0, 0, 100, 120] });
+    const layout = placeBoxes({ '.cf-chart-tooltip': [0, 0, 100, 120] });
     try {
       const host = await mountElement(TAG, { data: [RISE, FALL] });
       Object.defineProperties(inside(host, '[part="plot"]'), { clientWidth: { value: 960 }, clientHeight: { value: 280 } });
-      const [middle = 0] = numbers(host.shadowRoot?.querySelector('.bx-candlestick-chart__candle--fall line') ?? null, 'x1');
+      const [middle = 0] = numbers(host.shadowRoot?.querySelector('.cf-candlestick-chart__candle--fall line') ?? null, 'x1');
       await readKeys(host, ['ArrowRight', 'ArrowRight']);
-      const left = Number.parseFloat(inside(host, '.bx-chart-tooltip').style.getPropertyValue('inset-inline-start'));
+      const left = Number.parseFloat(inside(host, '.cf-chart-tooltip').style.getPropertyValue('inset-inline-start'));
       // The body reaches 12 px from the middle, and the tooltip keeps a gap from it.
       expect(left).toBeGreaterThan(middle + 16);
     } finally {
@@ -99,4 +99,4 @@ describe('candlestick-chart', () => {
   });
 });
 
-checkContract(import.meta.dirname, samples, { parts: ['tooltip'], classes: ['bx-candlestick-chart__tip', 'bx-candlestick-chart__tip-value'] });
+checkContract(import.meta.dirname, samples, { parts: ['tooltip'], classes: ['cf-candlestick-chart__tip', 'cf-candlestick-chart__tip-value'] });

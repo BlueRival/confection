@@ -17,11 +17,11 @@ import { SlotWatcher } from '../../../shared/slots';
  * @part content - The block that shows when open.
  */
 @Component({
-  tag: 'bx-disclosure',
+  tag: 'cf-disclosure',
   styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'disclosure.css', 'disclosure.host.css'],
   shadow: true,
 })
-export class BxDisclosure {
+export class CfDisclosure {
   @Element() host!: HTMLElement;
 
   /** The text of the heading that opens and closes the content. */
@@ -52,13 +52,13 @@ export class BxDisclosure {
   };
 
   render(): VNode {
-    const classes = { 'bx-disclosure': true, 'bx-disclosure--animated': true, 'bx-disclosure--boxed': this.boxed };
+    const classes = { 'cf-disclosure': true, 'cf-disclosure--animated': true, 'cf-disclosure--boxed': this.boxed };
     return (
       <details part="base" class={classes} name={this.name || undefined} open={this.open} onToggle={this.handleToggle}>
-        <summary part="summary" class="bx-disclosure__summary">
-          <span>{this.summary}</span><Icon name="chevron-down" class="bx-disclosure__icon" />
+        <summary part="summary" class="cf-disclosure__summary">
+          <span>{this.summary}</span><Icon name="chevron-down" class="cf-disclosure__icon" />
         </summary>
-        <div part="content" class={{ 'bx-disclosure__content': true, 'bx-disclosure__content--text': this.slots.hasText() }}><slot></slot></div>
+        <div part="content" class={{ 'cf-disclosure__content': true, 'cf-disclosure__content--text': this.slots.hasText() }}><slot></slot></div>
       </details>
     );
   }

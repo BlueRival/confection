@@ -1,29 +1,29 @@
 /* Implements components/address-entry/spec.md, spec version 0.2.0. */
-@layer bx.elements {
+@layer cf.elements {
   /* The summary of problems sits above the group, with the space between a summary and a form. */
-  .bx-address-entry {
+  .cf-address-entry {
     display: flex;
     flex-direction: column;
-    gap: var(--bx-space-300);
+    gap: var(--cf-space-300);
     min-inline-size: 0;
   }
 
   /* A legend ignores the gap of its fieldset, so it carries its own space above the first field. */
-  .bx-address-entry__legend {
+  .cf-address-entry__legend {
     float: none;
-    margin-block-end: var(--bx-space-200);
+    margin-block-end: var(--cf-space-200);
   }
 
   /* A field with a problem has a bar and padding at its start (form-field). The bar hangs out to the start by that width, so the label and the control of every field start at the same place. */
-  .bx-address-entry__field--error {
-    margin-inline-start: calc(-1 * (var(--bx-border-width-heavy) + var(--bx-space-200)));
+  .cf-address-entry__field--error {
+    margin-inline-start: calc(-1 * (var(--cf-border-width-heavy) + var(--cf-space-200)));
   }
 
   /* The five fields, one under the other. */
-  .bx-address-entry__fields {
+  .cf-address-entry__fields {
     display: flex;
     flex-direction: column;
-    gap: var(--bx-space-300);
+    gap: var(--cf-space-300);
     min-inline-size: 0;
   }
 }

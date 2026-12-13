@@ -1,4 +1,4 @@
-// Writes the semantic color files for light and dark from the role table in template/design-system/stock/semantic-roles.json.
+// Writes the semantic color files for light and dark from the role table in builder/stock/semantic-roles.json.
 // The table names a role and a grade for every token. This module picks the brand-dependent variants and chooses
 // the text color on every fill by contrast, so a fill never gets white text by assumption.
 import { z } from 'zod';
@@ -88,7 +88,7 @@ const bandGroupSchema = z.object({ group: z.literal('band') }).readonly();
 const groupSchema = z.discriminatedUnion('group', [categoricalSchema, sequentialSchema, divergingSchema, bandGroupSchema]);
 type Group = z.infer<typeof groupSchema>;
 
-/** The role table (template/design-system/stock/semantic-roles.json): the tokens and the groups of tokens. */
+/** The role table (builder/stock/semantic-roles.json): the tokens and the groups of tokens. */
 const registrySchema = z
   .object({ tokens: z.array(z.union([entrySchema, groupSchema])).readonly() })
   .superRefine(({ tokens }, context) => {

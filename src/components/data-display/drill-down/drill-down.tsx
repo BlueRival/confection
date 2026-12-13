@@ -16,17 +16,17 @@ const DEFAULTS = {
  * A drill-down is the frame of a page that a figure opens: the breadcrumb of the levels passed through, the title of the
  * level, the line that states the carried period and filter, and the figures of the level between the tags. A link in the
  * figures whose `href` is an id after `#` opens that level. The drill-down moves to it, keeps the trail, the filter, and the
- * scroll position of every level, moves focus to the new title, and fires `bx-drill-open`. The page then sets the content
+ * scroll position of every level, moves focus to the new title, and fires `cf-drill-open`. The page then sets the content
  * and the attributes of the new level. The breadcrumb and the browser Back button return to a level and fire
- * `bx-drill-back`.
+ * `cf-drill-back`.
  *
  * `trail` is the levels above the current one, [{ id, title }]. `filters` is [{ value, label, text }]: the choices of the
  * filter that every level carries. `text` is the words in the context line and defaults to the label.
  *
  * @slot - The figures of the level: stat blocks, a table, or a list.
- * @fires bx-drill-open - A link in the figures opened a level. detail: { level, title, trail, filter }.
- * @fires bx-drill-back - The user returned to a level above. detail: { level, title, trail, filter }.
- * @fires bx-filter-change - The user changed the filter. detail: { filter }. The change applies to this level and below.
+ * @fires cf-drill-open - A link in the figures opened a level. detail: { level, title, trail, filter }.
+ * @fires cf-drill-back - The user returned to a level above. detail: { level, title, trail, filter }.
+ * @fires cf-filter-change - The user changed the filter. detail: { filter }. The change applies to this level and below.
  * @part header - The eyebrow and the title.
  * @part breadcrumb - The breadcrumb of the levels. Drawn below the first level.
  * @part eyebrow - The category line above the title.
@@ -36,14 +36,14 @@ const DEFAULTS = {
  * @part figures - The region that holds the figures.
  */
 @Component({
-  tag: 'bx-drill-down',
+  tag: 'cf-drill-down',
   styleUrls: [
     '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'drill-down.css',
     '../../text-styles/page-title/page-title.css', '../../text-styles/eyebrow-label/eyebrow-label.css', 'drill-down.host.css',
   ],
   shadow: true,
 })
-export class BxDrillDown {
+export class CfDrillDown {
   @Element() host!: HTMLElement;
 
   /** The text of the heading. */
@@ -68,11 +68,11 @@ export class BxDrillDown {
   @Prop({ mutable: true }) trail: DrillLevel[] = [];
 
   /** A link in the figures opened a level. detail: { level, title, trail, filter }. */
-  @Event({ eventName: 'bx-drill-open', bubbles: true, composed: true, cancelable: false }) bxDrillOpen!: EventEmitter<DrillChange>;
+  @Event({ eventName: 'cf-drill-open', bubbles: true, composed: true, cancelable: false }) cfDrillOpen!: EventEmitter<DrillChange>;
   /** The user returned to a level above. detail: { level, title, trail, filter }. */
-  @Event({ eventName: 'bx-drill-back', bubbles: true, composed: true, cancelable: false }) bxDrillBack!: EventEmitter<DrillChange>;
+  @Event({ eventName: 'cf-drill-back', bubbles: true, composed: true, cancelable: false }) cfDrillBack!: EventEmitter<DrillChange>;
   /** The user changed the filter. detail: { filter }. The change applies to this level and below. */
-  @Event({ eventName: 'bx-filter-change', bubbles: true, composed: true, cancelable: false }) bxFilterChange!: EventEmitter<{ filter: string }>;
+  @Event({ eventName: 'cf-filter-change', bubbles: true, composed: true, cancelable: false }) cfFilterChange!: EventEmitter<{ filter: string }>;
 
   private focusTitle = false;
   private scrollTo: number | null = null;
@@ -93,7 +93,7 @@ export class BxDrillDown {
   }
 
   componentWillRender(): void {
-    applyDefaults<BxDrillDown>(this, DEFAULTS);
+    applyDefaults<CfDrillDown>(this, DEFAULTS);
   }
 
   componentDidRender(): void {
@@ -130,7 +130,7 @@ export class BxDrillDown {
     this.focusTitle = true;
     this.scrollTo = 0;
     history.pushState({ depth: this.trail.length }, '');
-    this.bxDrillOpen.emit(this.levelDetail);
+    this.cfDrillOpen.emit(this.levelDetail);
   }
 
   private back(index: number, push = true): void {
@@ -143,7 +143,7 @@ export class BxDrillDown {
     this.focusTitle = true;
     this.scrollTo = target.scroll ?? 0;
     if (push) history.pushState({ depth: this.trail.length }, '');
-    this.bxDrillBack.emit(this.levelDetail);
+    this.cfDrillBack.emit(this.levelDetail);
   }
 
   private readonly handleCrumbClick = (event: Event): void => {
@@ -156,17 +156,17 @@ export class BxDrillDown {
 
   private readonly handleFilterChange = (event: Event): void => {
     this.filter = (event.target as HTMLInputElement).value;
-    this.bxFilterChange.emit({ filter: this.filter });
+    this.cfFilterChange.emit({ filter: this.filter });
   };
 
   private renderContext(chosen: DrillFilter | undefined): VNode | null {
     if (!(this.period || chosen)) return null;
     return (
-      <div part="context" class="bx-drill-down__context">
-        <p class="bx-drill-down__context-text"><strong>{this.period}</strong>{chosen ? `, ${chosen.text ?? chosen.label}` : null}</p>
+      <div part="context" class="cf-drill-down__context">
+        <p class="cf-drill-down__context-text"><strong>{this.period}</strong>{chosen ? `, ${chosen.text ?? chosen.label}` : null}</p>
         {this.filters.length && !this.fixedFilter ? (
-          <div part="filter" class="bx-drill-down__filter">
-            <bx-select label={this.filterLabel} options={this.filters} value={this.filter} onChange={this.handleFilterChange}></bx-select>
+          <div part="filter" class="cf-drill-down__filter">
+            <cf-select label={this.filterLabel} options={this.filters} value={this.filter} onChange={this.handleFilterChange}></cf-select>
           </div>
         ) : null}
       </div>
@@ -178,13 +178,13 @@ export class BxDrillDown {
     const chosen = this.filters.find((f) => f.value === this.filter);
     const crumbs = [...this.trail.map((level, index) => ({ text: level.title, href: `#level-${index}` })), { text: this.heading }];
     return [
-      this.trail.length ? <bx-breadcrumb part="breadcrumb" trail={crumbs} onClick={this.handleCrumbClick}></bx-breadcrumb> : null,
-      <div part="header" class="bx-drill-down__header">
-        {this.eyebrow ? <p part="eyebrow" class="bx-eyebrow-label">{this.eyebrow}</p> : null}
-        <Heading part="title" class="bx-page-title" tabindex={-1}>{this.heading}</Heading>
+      this.trail.length ? <cf-breadcrumb part="breadcrumb" trail={crumbs} onClick={this.handleCrumbClick}></cf-breadcrumb> : null,
+      <div part="header" class="cf-drill-down__header">
+        {this.eyebrow ? <p part="eyebrow" class="cf-eyebrow-label">{this.eyebrow}</p> : null}
+        <Heading part="title" class="cf-page-title" tabindex={-1}>{this.heading}</Heading>
       </div>,
       this.renderContext(chosen),
-      <div part="figures" class="bx-drill-down__figures"><slot></slot></div>,
+      <div part="figures" class="cf-drill-down__figures"><slot></slot></div>,
     ];
   }
 }

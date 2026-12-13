@@ -1,16 +1,16 @@
 /* Implements layouts/two-column-document/spec.md, spec version 0.1.0. */
 /** A two-column document is a US Letter document whose body text runs in 2 columns under a single-column masthead. */
-@layer bx.elements {
+@layer cf.elements {
   /* Page 1 starts the logo 30 pt from the top, 4.902 percent of the sheet width. */
-  .bx-two-column-document__body {
-    gap: var(--bx-space-300);
+  .cf-two-column-document__body {
+    gap: var(--cf-space-300);
   }
 
-  .bx-two-column-document__body--first {
+  .cf-two-column-document__body--first {
     padding-block-start: 4.902%;
   }
 
-  .bx-two-column-document__logo {
+  .cf-two-column-document__logo {
     flex: none;
     inline-size: 32.1429%;
     aspect-ratio: 3 / 1;
@@ -18,128 +18,128 @@
     align-items: center;
   }
 
-  .bx-two-column-document__logo img {
+  .cf-two-column-document__logo img {
     max-inline-size: 100%;
     max-block-size: 100%;
     object-fit: contain;
     object-position: left center;
   }
 
-  .bx-two-column-document__logo:empty {
-    border: var(--bx-border-width-thin) dashed var(--bx-color-border-default);
+  .cf-two-column-document__logo:empty {
+    border: var(--cf-border-width-thin) dashed var(--cf-color-border-default);
   }
 
-  .bx-two-column-document__masthead {
+  .cf-two-column-document__masthead {
     display: flex;
     flex-direction: column;
-    gap: var(--bx-space-100);
-    padding-block-end: var(--bx-space-150);
-    border-block-end: var(--bx-border-width-thick) solid var(--bx-color-border-strong);
+    gap: var(--cf-space-100);
+    padding-block-end: var(--cf-space-150);
+    border-block-end: var(--cf-border-width-thick) solid var(--cf-color-border-strong);
   }
 
-  .bx-two-column-document__name {
-    color: var(--bx-color-text-primary);
-    font-family: var(--bx-type-display-sm-font-family);
-    font-weight: var(--bx-type-display-sm-font-weight);
-    font-size: var(--bx-type-display-sm-font-size);
-    line-height: var(--bx-type-display-sm-line-height);
-    letter-spacing: var(--bx-type-display-sm-letter-spacing);
+  .cf-two-column-document__name {
+    color: var(--cf-color-text-primary);
+    font-family: var(--cf-type-display-sm-font-family);
+    font-weight: var(--cf-type-display-sm-font-weight);
+    font-size: var(--cf-type-display-sm-font-size);
+    line-height: var(--cf-type-display-sm-line-height);
+    letter-spacing: var(--cf-type-display-sm-letter-spacing);
   }
 
-  .bx-two-column-document__issue-row {
+  .cf-two-column-document__issue-row {
     display: flex;
     justify-content: space-between;
-    gap: var(--bx-space-200);
+    gap: var(--cf-space-200);
   }
 
-  .bx-two-column-document__issue,
-  .bx-two-column-document__classification {
+  .cf-two-column-document__issue,
+  .cf-two-column-document__classification {
     margin: 0;
-    font-family: var(--bx-type-eyebrow-font-family);
-    font-weight: var(--bx-type-eyebrow-font-weight);
-    font-size: var(--bx-type-eyebrow-font-size);
-    line-height: var(--bx-type-eyebrow-line-height);
-    letter-spacing: var(--bx-type-eyebrow-letter-spacing);
-    text-transform: var(--bx-type-eyebrow-text-transform);
+    font-family: var(--cf-type-eyebrow-font-family);
+    font-weight: var(--cf-type-eyebrow-font-weight);
+    font-size: var(--cf-type-eyebrow-font-size);
+    line-height: var(--cf-type-eyebrow-line-height);
+    letter-spacing: var(--cf-type-eyebrow-letter-spacing);
+    text-transform: var(--cf-type-eyebrow-text-transform);
   }
 
-  .bx-two-column-document__issue {
-    color: var(--bx-color-text-brand);
+  .cf-two-column-document__issue {
+    color: var(--cf-color-text-brand);
   }
 
-  .bx-two-column-document__classification {
-    color: var(--bx-color-text-secondary);
+  .cf-two-column-document__classification {
+    color: var(--cf-color-text-secondary);
   }
 
   /* Two columns of 243 pt with a gutter of 18 pt. The columns end at the same height. */
-  .bx-two-column-document__columns {
+  .cf-two-column-document__columns {
     column-count: 2;
-    column-gap: var(--bx-space-300);
+    column-gap: var(--cf-space-300);
     column-fill: balance;
-    color: var(--bx-color-text-primary);
-    font-family: var(--bx-type-body-sm-font-family);
-    font-weight: var(--bx-type-body-sm-font-weight);
-    font-size: var(--bx-type-body-sm-font-size);
-    line-height: var(--bx-type-body-sm-line-height);
-    letter-spacing: var(--bx-type-body-sm-letter-spacing);
+    color: var(--cf-color-text-primary);
+    font-family: var(--cf-type-body-sm-font-family);
+    font-weight: var(--cf-type-body-sm-font-weight);
+    font-size: var(--cf-type-body-sm-font-size);
+    line-height: var(--cf-type-body-sm-line-height);
+    letter-spacing: var(--cf-type-body-sm-letter-spacing);
   }
 
-  .bx-two-column-document__columns--rule {
-    column-rule: var(--bx-border-width-thin) solid var(--bx-color-border-subtle);
+  .cf-two-column-document__columns--rule {
+    column-rule: var(--cf-border-width-thin) solid var(--cf-color-border-subtle);
   }
 
-  .bx-two-column-document__article {
-    margin-block-end: var(--bx-space-300);
+  .cf-two-column-document__article {
+    margin-block-end: var(--cf-space-300);
     break-inside: auto;
   }
 
-  .bx-two-column-document__article > * + * {
-    margin-block-start: var(--bx-space-100);
+  .cf-two-column-document__article > * + * {
+    margin-block-start: var(--cf-space-100);
   }
 
-  .bx-two-column-document__heading {
+  .cf-two-column-document__heading {
     break-after: avoid;
-    color: var(--bx-color-text-primary);
-    font-family: var(--bx-type-title-lg-font-family);
-    font-weight: var(--bx-type-title-lg-font-weight);
-    font-size: var(--bx-type-title-lg-font-size);
-    line-height: var(--bx-type-title-lg-line-height);
-    letter-spacing: var(--bx-type-title-lg-letter-spacing);
+    color: var(--cf-color-text-primary);
+    font-family: var(--cf-type-title-lg-font-family);
+    font-weight: var(--cf-type-title-lg-font-weight);
+    font-size: var(--cf-type-title-lg-font-size);
+    line-height: var(--cf-type-title-lg-line-height);
+    letter-spacing: var(--cf-type-title-lg-letter-spacing);
     text-wrap: balance;
   }
 
   /* The lead article heading spans both columns. */
-  .bx-two-column-document__heading--lead {
+  .cf-two-column-document__heading--lead {
     column-span: all;
-    margin-block-end: var(--bx-space-100);
-    font-family: var(--bx-type-headline-sm-font-family);
-    font-weight: var(--bx-type-headline-sm-font-weight);
-    font-size: var(--bx-type-headline-sm-font-size);
-    line-height: var(--bx-type-headline-sm-line-height);
-    letter-spacing: var(--bx-type-headline-sm-letter-spacing);
+    margin-block-end: var(--cf-space-100);
+    font-family: var(--cf-type-headline-sm-font-family);
+    font-weight: var(--cf-type-headline-sm-font-weight);
+    font-size: var(--cf-type-headline-sm-font-size);
+    line-height: var(--cf-type-headline-sm-line-height);
+    letter-spacing: var(--cf-type-headline-sm-letter-spacing);
   }
 
-  .bx-two-column-document__lead {
-    color: var(--bx-color-text-secondary);
-    font-family: var(--bx-type-body-md-font-family);
-    font-weight: var(--bx-type-body-md-font-weight);
-    font-size: var(--bx-type-body-md-font-size);
-    line-height: var(--bx-type-body-md-line-height);
+  .cf-two-column-document__lead {
+    color: var(--cf-color-text-secondary);
+    font-family: var(--cf-type-body-md-font-family);
+    font-weight: var(--cf-type-body-md-font-weight);
+    font-size: var(--cf-type-body-md-font-size);
+    line-height: var(--cf-type-body-md-line-height);
   }
 
-  .bx-two-column-document__subheading {
+  .cf-two-column-document__subheading {
     break-after: avoid;
-    color: var(--bx-color-text-primary);
-    font-family: var(--bx-type-title-sm-font-family);
-    font-weight: var(--bx-type-title-sm-font-weight);
-    font-size: var(--bx-type-title-sm-font-size);
-    line-height: var(--bx-type-title-sm-line-height);
+    color: var(--cf-color-text-primary);
+    font-family: var(--cf-type-title-sm-font-family);
+    font-weight: var(--cf-type-title-sm-font-weight);
+    font-size: var(--cf-type-title-sm-font-size);
+    line-height: var(--cf-type-title-sm-line-height);
   }
 
   /* A spanning block crosses both columns and never splits. */
-  .bx-two-column-document__spanning {
+  .cf-two-column-document__spanning {
     column-span: all;
-    margin-block-end: var(--bx-space-300);
+    margin-block-end: var(--cf-space-300);
     break-inside: avoid;
   }
 }

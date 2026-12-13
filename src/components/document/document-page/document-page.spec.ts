@@ -7,14 +7,14 @@ import { samples } from './document-page.samples.ts';
 const sheet = fs.readFileSync(path.join(import.meta.dirname, 'document-page.css'), 'utf8');
 
 describe('document-page', () => {
-  it('styles the class bx-document-page', () => {
-    expect(sheet).toMatch(/\.bx-document-page(?![a-z0-9-])/);
+  it('styles the class cf-document-page', () => {
+    expect(sheet).toMatch(/\.cf-document-page(?![a-z0-9-])/);
   });
 });
 
 checkContract(import.meta.dirname, samples, {
   classes: [
-    'bx-document-page--compact-margins', 'bx-document-page--inset-band', 'bx-document-page__band', 'bx-document-page__figure',
-    'bx-document-page__figure-list', 'bx-document-page__figures', 'bx-document-page__figures-period',
+    'cf-document-page--compact-margins', 'cf-document-page--inset-band', 'cf-document-page__band', 'cf-document-page__figure',
+    'cf-document-page__figure-list', 'cf-document-page__figures', 'cf-document-page__figures-period',
   ],
 });

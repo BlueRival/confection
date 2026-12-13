@@ -1,24 +1,24 @@
 /* Implements components/bar-chart/spec.md, spec version 0.1.0. */
-@layer bx.elements {
-  .bx-bar-chart__bar {
-    fill: var(--bx-color-dataviz-categorical-1);
-    transition: opacity var(--bx-motion-duration-fast) var(--bx-motion-easing-standard);
+@layer cf.elements {
+  .cf-bar-chart__bar {
+    fill: var(--cf-color-dataviz-categorical-1);
+    transition: opacity var(--cf-motion-duration-fast) var(--cf-motion-easing-standard);
   }
 
-  .bx-bar-chart__bar--s2 { fill: var(--bx-color-dataviz-categorical-2); }
-  .bx-bar-chart__bar--s3 { fill: var(--bx-color-dataviz-categorical-3); }
-  .bx-bar-chart__bar--s4 { fill: var(--bx-color-dataviz-categorical-4); }
-  .bx-bar-chart__bar--s5 { fill: var(--bx-color-dataviz-categorical-5); }
-  .bx-bar-chart__bar--s6 { fill: var(--bx-color-dataviz-categorical-6); }
-  .bx-bar-chart__bar--s7 { fill: var(--bx-color-dataviz-categorical-7); }
-  .bx-bar-chart__bar--s8 { fill: var(--bx-color-dataviz-categorical-8); }
+  .cf-bar-chart__bar--s2 { fill: var(--cf-color-dataviz-categorical-2); }
+  .cf-bar-chart__bar--s3 { fill: var(--cf-color-dataviz-categorical-3); }
+  .cf-bar-chart__bar--s4 { fill: var(--cf-color-dataviz-categorical-4); }
+  .cf-bar-chart__bar--s5 { fill: var(--cf-color-dataviz-categorical-5); }
+  .cf-bar-chart__bar--s6 { fill: var(--cf-color-dataviz-categorical-6); }
+  .cf-bar-chart__bar--s7 { fill: var(--cf-color-dataviz-categorical-7); }
+  .cf-bar-chart__bar--s8 { fill: var(--cf-color-dataviz-categorical-8); }
 
-  .bx-bar-chart__bar--active {
+  .cf-bar-chart__bar--active {
     opacity: 0.8;
   }
 
   @media (forced-colors: active) {
-    .bx-bar-chart__bar {
+    .cf-bar-chart__bar {
       fill: CanvasText;
     }
   }

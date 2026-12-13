@@ -1,9 +1,9 @@
 import type { Sample } from '../../../../spec-support/sample.ts';
 
 const table = (label: string, columns: string[], rows: string[][], open: boolean): string => {
-  const head = columns.map((c, i) => `<th scope="col" class="bx-table__header-cell${i ? ' bx-chart-data-table__number' : ''}">${c}</th>`).join('');
-  const body = rows.map((r) => `<tr class="bx-table__row">${r.map((c, i) => (i ? `<td class="bx-table__cell bx-chart-data-table__number">${c}</td>` : `<th scope="row" class="bx-table__cell bx-table__cell--row-header">${c}</th>`)).join('')}</tr>`).join('');
-  return `<details class="bx-chart-data-table"${open ? ' open' : ''}><summary class="bx-chart-data-table__toggle">Show the data as a table</summary><div class="bx-table__wrapper bx-chart-data-table__scroll"><table class="bx-table bx-table--compact bx-chart-data-table__table"><caption class="bx-visually-hidden-text">${label}</caption><thead class="bx-table__head"><tr class="bx-table__row">${head}</tr></thead><tbody class="bx-table__body">${body}</tbody></table></div></details>`;
+  const head = columns.map((c, i) => `<th scope="col" class="cf-table__header-cell${i ? ' cf-chart-data-table__number' : ''}">${c}</th>`).join('');
+  const body = rows.map((r) => `<tr class="cf-table__row">${r.map((c, i) => (i ? `<td class="cf-table__cell cf-chart-data-table__number">${c}</td>` : `<th scope="row" class="cf-table__cell cf-table__cell--row-header">${c}</th>`)).join('')}</tr>`).join('');
+  return `<details class="cf-chart-data-table"${open ? ' open' : ''}><summary class="cf-chart-data-table__toggle">Show the data as a table</summary><div class="cf-table__wrapper cf-chart-data-table__scroll"><table class="cf-table cf-table--compact cf-chart-data-table__table"><caption class="cf-visually-hidden-text">${label}</caption><thead class="cf-table__head"><tr class="cf-table__row">${head}</tr></thead><tbody class="cf-table__body">${body}</tbody></table></div></details>`;
 };
 
 export const samples: readonly Sample[] = [

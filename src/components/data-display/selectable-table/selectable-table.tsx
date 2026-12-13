@@ -2,19 +2,19 @@
 // row selection on, and adds a summary line. It adds no selection logic.
 import { Component, Element, Prop, h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
-import { BxDataTableBase } from '../../../shared/data-table/data-table-base';
+import { CfDataTableBase } from '../../../shared/data-table/data-table-base';
 
 /**
- * A data table with a checkbox on each row and a summary of how many rows are selected. It is a `bx-data-table` with row
+ * A data table with a checkbox on each row and a summary of how many rows are selected. It is a `cf-data-table` with row
  * selection already on, and has all of its properties, slots, events, and parts.
  *
  * @slot toolbar - Search and filters above the table.
  * @slot bulk-actions - Buttons for actions on the selected rows. Shown in the bulk bar while rows are selected.
- * @slot footer - Content below the table, such as `bx-pagination`.
+ * @slot footer - Content below the table, such as `cf-pagination`.
  * @slot detail-<id> - With `expandable`, the detail of the row with that id. It shows under the row while the row is open.
- * @fires bx-selection-change - The selection changed. `detail.ids` lists the selected row ids.
- * @fires bx-row-toggle - The user opened or closed the detail of a row. `detail.id` is the row id and `detail.open` says whether it is open now.
- * @fires bx-sort - The user changed the sort. `detail.key` and `detail.direction`.
+ * @fires cf-selection-change - The selection changed. `detail.ids` lists the selected row ids.
+ * @fires cf-row-toggle - The user opened or closed the detail of a row. `detail.id` is the row id and `detail.open` says whether it is open now.
+ * @fires cf-sort - The user changed the sort. `detail.key` and `detail.direction`.
  * @part summary - The text "2 of 12 projects selected" below the table.
  * @part base - The outer block of the data table.
  * @part row - A body row.
@@ -36,7 +36,7 @@ import { BxDataTableBase } from '../../../shared/data-table/data-table-base';
  * @part toolbar - The toolbar area.
  */
 @Component({
-  tag: 'bx-selectable-table',
+  tag: 'cf-selectable-table',
   styleUrls: [
     '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../table/table.css', '../numeric-cell/numeric-cell.css', '../../status/status-pill/status-pill.css',
     '../../status/badge/badge.css', '../../actions/button/button.css', '../../inputs/checkbox/checkbox.css', '../data-table/data-table.css',
@@ -45,7 +45,7 @@ import { BxDataTableBase } from '../../../shared/data-table/data-table-base';
   ],
   shadow: true,
 })
-export class BxSelectableTable extends BxDataTableBase {
+export class CfSelectableTable extends CfDataTableBase {
   @Element() host!: HTMLElement;
 
   /** Adds a checkbox to each row, a checkbox for all rows, and the bar of actions. On by default for this table. */
@@ -55,9 +55,9 @@ export class BxSelectableTable extends BxDataTableBase {
 
   override renderLoaded(): VNode {
     return (
-      <div class="bx-selectable-table">
+      <div class="cf-selectable-table">
         {super.renderLoaded()}
-        <p part="summary" class="bx-selectable-table__summary">{this.selectedIds.length} of {this.rows.length} {this.itemName} selected</p>
+        <p part="summary" class="cf-selectable-table__summary">{this.selectedIds.length} of {this.rows.length} {this.itemName} selected</p>
       </div>
     );
   }

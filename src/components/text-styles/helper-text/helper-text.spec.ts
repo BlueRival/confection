@@ -7,8 +7,8 @@ import { samples } from './helper-text.samples.ts';
 const sheet = fs.readFileSync(path.join(import.meta.dirname, 'helper-text.css'), 'utf8');
 
 describe('helper-text', () => {
-  it('styles the class bx-helper-text', () => {
-    expect(sheet).toMatch(/\.bx-helper-text(?![a-z0-9-])/);
+  it('styles the class cf-helper-text', () => {
+    expect(sheet).toMatch(/\.cf-helper-text(?![a-z0-9-])/);
   });
 });
 

@@ -19,12 +19,12 @@ interface DrawnLink {
 }
 
 /**
- * A link list shows several links to related pages under a heading. Each link is a `bx-link-list-item` between the
+ * A link list shows several links to related pages under a heading. Each link is a `cf-link-list-item` between the
  * tags, with the address as `href`, the link text as its content, and an optional `description`. A list of links with
  * plain text can also be set with the `links` property. The list is a `nav` element named by its heading. A link with `external` opens a new tab,
  * shows the external-site icon in place of the arrow, and names that in hidden text, as the link does.
  *
- * @slot - The links: `bx-link-list-item` elements.
+ * @slot - The links: `cf-link-list-item` elements.
  * @part base - The `nav` element.
  * @part title - The heading, at `heading-level`.
  * @part list - The list of links, a `ul` element.
@@ -34,11 +34,11 @@ interface DrawnLink {
  * @part icon - Each icon it shows.
  */
 @Component({
-  tag: 'bx-link-list',
+  tag: 'cf-link-list',
   styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'link-list.css', 'link-list.host.css'],
   shadow: true,
 })
-export class BxLinkList {
+export class CfLinkList {
   @Element() host!: HTMLElement;
 
   /** The text of the heading. */
@@ -50,7 +50,7 @@ export class BxLinkList {
   /** The links to show, as a list. Plain text links, drawn before the links between the tags. */
   @Prop({ mutable: true }) links: LinkListLink[] = [];
 
-  private readonly items = new ChildItems(() => this.host, 'bx-link-list-item', 'link');
+  private readonly items = new ChildItems(() => this.host, 'cf-link-list-item', 'link');
 
   connectedCallback(): void {
     this.items.connect();
@@ -61,7 +61,7 @@ export class BxLinkList {
   }
 
   componentWillRender(): void {
-    applyDefaults<BxLinkList>(this, DEFAULTS);
+    applyDefaults<CfLinkList>(this, DEFAULTS);
   }
 
   private drawnLinks(): DrawnLink[] {
@@ -78,12 +78,12 @@ export class BxLinkList {
 
   private renderLink({ text, href, description, external }: DrawnLink): VNode {
     return (
-      <li part="item" class="bx-link-list__item">
-        <a part="link" class="bx-link-list__link" href={href || '#'} target={external ? NEW_TAB_TARGET : undefined} rel={external ? NEW_TAB_REL : undefined}>
-          <span>{text}</span><Icon name={external ? NEW_TAB_ICON : 'arrow-right'} class="bx-link-list__icon" />
-          {external ? <span class="bx-visually-hidden-text">{NEW_TAB_TEXT}</span> : null}
+      <li part="item" class="cf-link-list__item">
+        <a part="link" class="cf-link-list__link" href={href || '#'} target={external ? NEW_TAB_TARGET : undefined} rel={external ? NEW_TAB_REL : undefined}>
+          <span>{text}</span><Icon name={external ? NEW_TAB_ICON : 'arrow-right'} class="cf-link-list__icon" />
+          {external ? <span class="cf-visually-hidden-text">{NEW_TAB_TEXT}</span> : null}
         </a>
-        {description ? <p part="description" class="bx-link-list__description">{description}</p> : null}
+        {description ? <p part="description" class="cf-link-list__description">{description}</p> : null}
       </li>
     );
   }
@@ -91,9 +91,9 @@ export class BxLinkList {
   render() {
     const Heading = headingTag(this.headingLevel, 2);
     return (
-      <nav part="base" class={{ 'bx-link-list': true, 'bx-link-list--compact': this.compact }} aria-labelledby={this.heading ? 'title' : undefined}>
-        {this.heading ? <Heading part="title" class="bx-link-list__title" id="title">{this.heading}</Heading> : null}
-        <ul part="list" class="bx-link-list__list">
+      <nav part="base" class={{ 'cf-link-list': true, 'cf-link-list--compact': this.compact }} aria-labelledby={this.heading ? 'title' : undefined}>
+        {this.heading ? <Heading part="title" class="cf-link-list__title" id="title">{this.heading}</Heading> : null}
+        <ul part="list" class="cf-link-list__list">
           {this.drawnLinks().map((link) => this.renderLink(link))}
         </ul>
       </nav>

@@ -24,7 +24,7 @@
 - 3.3.8 Accessible authentication: the code can be pasted whole, with or without spaces and hyphens.
 - 4.1.2 Name, role, value: it is one native text input. The boxes are drawing only and are hidden from screen readers.
 - 2.1.1 Keyboard: the arrow keys, Backspace, and selection work as in every text field.
-- 3.2.2 On input: the element moves the focus nowhere. A page that continues on `bx-complete` states that in the hint.
+- 3.2.2 On input: the element moves the focus nowhere. A page that continues on `cf-complete` states that in the hint.
 - 2.5.8 Target size: the field is 48 px tall.
 
 ## Related items

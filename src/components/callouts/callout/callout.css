@@ -1,101 +1,101 @@
 /* Implements components/callout/spec.md, spec version 0.2.0. */
-@layer bx.elements {
+@layer cf.elements {
   /* The tone (surface, borders, icon and title color) sits in :where() so the variants of this item and of
      warning-callout and error-callout replace it at any source order. */
-  :where(.bx-callout) {
-    background: var(--bx-color-status-info-background);
-    border-color: var(--bx-color-status-info-border);
-    border-inline-start-color: var(--bx-color-status-info-icon);
-    color: var(--bx-color-status-info-text);
+  :where(.cf-callout) {
+    background: var(--cf-color-status-info-background);
+    border-color: var(--cf-color-status-info-border);
+    border-inline-start-color: var(--cf-color-status-info-icon);
+    color: var(--cf-color-status-info-text);
   }
 
-  .bx-callout {
+  .cf-callout {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
     align-items: start;
-    column-gap: var(--bx-space-150);
+    column-gap: var(--cf-space-150);
     min-width: 0;
-    padding: var(--bx-space-200) var(--bx-space-250);
+    padding: var(--cf-space-200) var(--cf-space-250);
     border-style: solid;
-    border-width: var(--bx-border-width-thin);
-    border-inline-start-width: var(--bx-border-width-heavy);
-    border-start-end-radius: var(--bx-radius-container);
-    border-end-end-radius: var(--bx-radius-container);
+    border-width: var(--cf-border-width-thin);
+    border-inline-start-width: var(--cf-border-width-heavy);
+    border-start-end-radius: var(--cf-radius-container);
+    border-end-end-radius: var(--cf-radius-container);
   }
 
-  .bx-callout--success {
-    background: var(--bx-color-status-success-background);
-    border-color: var(--bx-color-status-success-border);
-    border-inline-start-color: var(--bx-color-status-success-icon);
-    color: var(--bx-color-status-success-text);
+  .cf-callout--success {
+    background: var(--cf-color-status-success-background);
+    border-color: var(--cf-color-status-success-border);
+    border-inline-start-color: var(--cf-color-status-success-icon);
+    color: var(--cf-color-status-success-text);
   }
 
-  .bx-callout--neutral {
-    background: var(--bx-color-status-neutral-background);
-    border-color: var(--bx-color-status-neutral-border);
-    border-inline-start-color: var(--bx-color-status-neutral-icon);
-    color: var(--bx-color-status-neutral-text);
+  .cf-callout--neutral {
+    background: var(--cf-color-status-neutral-background);
+    border-color: var(--cf-color-status-neutral-border);
+    border-inline-start-color: var(--cf-color-status-neutral-icon);
+    color: var(--cf-color-status-neutral-text);
   }
 
-  .bx-callout--brand {
-    background: var(--bx-color-background-brand-subtle);
-    border-color: var(--bx-color-border-subtle);
-    border-inline-start-color: var(--bx-color-border-brand);
-    color: var(--bx-color-text-brand);
+  .cf-callout--brand {
+    background: var(--cf-color-background-brand-subtle);
+    border-color: var(--cf-color-border-subtle);
+    border-inline-start-color: var(--cf-color-border-brand);
+    color: var(--cf-color-text-brand);
   }
 
-  .bx-callout__icon {
+  .cf-callout__icon {
     flex: none;
     inline-size: 1.5em;
     block-size: 1.5em;
     color: inherit;
   }
 
-  .bx-callout__content {
+  .cf-callout__content {
     display: flex;
     flex-direction: column;
-    gap: var(--bx-space-050);
+    gap: var(--cf-space-050);
     min-width: 0;
   }
 
-  .bx-callout__title {
+  .cf-callout__title {
     color: inherit;
-    font-family: var(--bx-type-title-sm-font-family);
-    font-weight: var(--bx-type-title-sm-font-weight);
-    font-size: var(--bx-type-title-sm-font-size);
-    line-height: var(--bx-type-title-sm-line-height);
-    letter-spacing: var(--bx-type-title-sm-letter-spacing);
+    font-family: var(--cf-type-title-sm-font-family);
+    font-weight: var(--cf-type-title-sm-font-weight);
+    font-size: var(--cf-type-title-sm-font-size);
+    line-height: var(--cf-type-title-sm-line-height);
+    letter-spacing: var(--cf-type-title-sm-letter-spacing);
     text-wrap: balance;
   }
 
-  .bx-callout__body {
+  .cf-callout__body {
     display: flex;
     flex-direction: column;
-    gap: var(--bx-space-100);
-    color: var(--bx-color-text-primary);
-    font-family: var(--bx-type-body-md-font-family);
-    font-weight: var(--bx-type-body-md-font-weight);
-    font-size: var(--bx-type-body-md-font-size);
-    line-height: var(--bx-type-body-md-line-height);
+    gap: var(--cf-space-100);
+    color: var(--cf-color-text-primary);
+    font-family: var(--cf-type-body-md-font-family);
+    font-weight: var(--cf-type-body-md-font-weight);
+    font-size: var(--cf-type-body-md-font-size);
+    line-height: var(--cf-type-body-md-line-height);
     text-wrap: pretty;
   }
 
   /* Text with a link or a bold word in it stays one sentence. In a column each piece would take a row of its own. */
-  .bx-callout__body--text {
+  .cf-callout__body--text {
     display: block;
   }
 
-  .bx-callout__actions {
+  .cf-callout__actions {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: var(--bx-space-100) var(--bx-space-200);
-    margin-block-start: var(--bx-space-100);
+    gap: var(--cf-space-100) var(--cf-space-200);
+    margin-block-start: var(--cf-space-100);
   }
 
   @container (min-width: 480px) {
-    .bx-callout {
-      padding: var(--bx-space-250) var(--bx-space-300);
+    .cf-callout {
+      padding: var(--cf-space-250) var(--cf-space-300);
     }
   }
 }

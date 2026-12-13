@@ -20,7 +20,7 @@ const SESSIONS = Array.from({ length: 14 }, (_, i) => ({
 const GAP = Array.from({ length: 12 }, (_, i) => ({ date: day(i + 1), values: { compute: 1000 + 12 * i, analytics: i === 5 ? null : 380 + 6 * i, storage: 340 + 2 * i } }));
 
 export const samples: readonly Sample[] = [
-  { name: 'Daily spend by service', tag: 'bx-stacked-area-chart', settings: { label: 'Daily spend by service, October 2026', format: 'currency', series: SERVICES, data: SPEND, summary: 'Compute is the largest service every day and total spend rises through October.' }, html: '' },
-  { name: 'Sessions by device, small', tag: 'bx-stacked-area-chart', settings: { label: 'Signed-in sessions by device, last 14 days', format: 'number', size: 'sm', series: [{ key: 'desktop', label: 'Desktop' }, { key: 'phone', label: 'Phone' }, { key: 'tablet', label: 'Tablet' }], data: SESSIONS, summary: 'Sessions drop on weekends, most of all on desktop.' }, html: '' },
-  { name: 'With a missing value, large', tag: 'bx-stacked-area-chart', settings: { label: 'Daily spend by service, October 2026', format: 'currency', size: 'lg', series: SERVICES.slice(0, 3), data: GAP, summary: 'Analytics has no value on October 6.' }, html: '' },
+  { name: 'Daily spend by service', tag: 'cf-stacked-area-chart', settings: { label: 'Daily spend by service, October 2026', format: 'currency', series: SERVICES, data: SPEND, summary: 'Compute is the largest service every day and total spend rises through October.' }, html: '' },
+  { name: 'Sessions by device, small', tag: 'cf-stacked-area-chart', settings: { label: 'Signed-in sessions by device, last 14 days', format: 'number', size: 'sm', series: [{ key: 'desktop', label: 'Desktop' }, { key: 'phone', label: 'Phone' }, { key: 'tablet', label: 'Tablet' }], data: SESSIONS, summary: 'Sessions drop on weekends, most of all on desktop.' }, html: '' },
+  { name: 'With a missing value, large', tag: 'cf-stacked-area-chart', settings: { label: 'Daily spend by service, October 2026', format: 'currency', size: 'lg', series: SERVICES.slice(0, 3), data: GAP, summary: 'Analytics has no value on October 6.' }, html: '' },
 ];

@@ -9,7 +9,7 @@ import { reactOutputTarget } from '@stencil/react-output-target';
 import { vueOutputTarget } from '@stencil/vue-output-target';
 
 // The name consumers import the library by, and where the source of the wrappers of each framework is written before it is compiled.
-const PACKAGE = 'design-system-library';
+const PACKAGE = 'confection';
 const WRAPPERS = '.build/wrappers';
 
 // The builder names the source to compile when the config has a prefix other than the one the source is written with: a renamed copy and its
@@ -37,7 +37,7 @@ const wantsMinified = (): boolean => Reflect.get(Object(JSON.parse(fs.readFileSy
 
 // Stencil's own CSS parser fails without a word on an @media rule nested in an @layer, and then leaves the whole stylesheet as written. esbuild
 // minifies each stylesheet before Stencil reads it.
-// The id of a stylesheet that a component imports carries the component in a query, as in button.css?tag=bx-button.
+// The id of a stylesheet that a component imports carries the component in a query, as in button.css?tag=cf-button.
 const isStylesheet = (id: string): boolean => (id.split('?')[0] ?? '').endsWith('.css');
 const minifyCss = {
   name: 'minify-css',

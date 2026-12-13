@@ -2,7 +2,7 @@
 import { Component, Element, Prop, h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { applyDefaults } from '../../../shared/defaults';
-import { BxSkeletonElement, DEFAULT_SKELETON_ROWS, lineShape } from '../../../shared/skeleton';
+import { CfSkeletonElement, DEFAULT_SKELETON_ROWS, lineShape } from '../../../shared/skeleton';
 import type { SkeletonKind } from '../../../shared/skeleton';
 import { ChildItems, itemText } from '../../../shared/slots';
 import { isIdentifier, marked } from '../../../shared/text-kinds';
@@ -16,11 +16,11 @@ const DEFAULTS = {
 
 /**
  * A key-value list shows pairs of a label and a value, such as the facts about a project. Each pair is a
- * `bx-key-value-list-row` between the tags, with the label as an attribute and the value as its content. A list of plain
+ * `cf-key-value-list-row` between the tags, with the label as an attribute and the value as its content. A list of plain
  * text pairs can also be set with the `rows` property. The list is a `dl` element, so assistive technology announces
  * the terms and their descriptions.
  *
- * @slot - The rows: `bx-key-value-list-row` elements.
+ * @slot - The rows: `cf-key-value-list-row` elements.
  * @part base - The list, a `dl` element.
  * @part row - One pair of a label and a value.
  * @part key - The label of a pair, a `dt` element.
@@ -28,14 +28,14 @@ const DEFAULTS = {
  * @part skeleton - The placeholder shapes, drawn while the data loads.
  */
 @Component({
-  tag: 'bx-key-value-list',
+  tag: 'cf-key-value-list',
   styleUrls: [
     '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'key-value-list.css',
     '../../media/skeleton-shape/skeleton-shape.css', '../../feedback/skeleton-loader/skeleton-loader.css', 'key-value-list.host.css',
   ],
   shadow: true,
 })
-export class BxKeyValueList extends BxSkeletonElement {
+export class CfKeyValueList extends CfSkeletonElement {
   @Element() host!: HTMLElement;
 
   /** The look of the list: default, bordered, or inline. */
@@ -47,7 +47,7 @@ export class BxKeyValueList extends BxSkeletonElement {
 
   protected override skeletonKind: SkeletonKind = 'rows';
 
-  private readonly items = new ChildItems(() => this.host, 'bx-key-value-list-row', 'row');
+  private readonly items = new ChildItems(() => this.host, 'cf-key-value-list-row', 'row');
 
   override connectedCallback(): void {
     super.connectedCallback();
@@ -60,11 +60,11 @@ export class BxKeyValueList extends BxSkeletonElement {
   }
 
   componentWillRender(): void {
-    applyDefaults<BxKeyValueList>(this, DEFAULTS);
+    applyDefaults<CfKeyValueList>(this, DEFAULTS);
   }
 
   private listClasses(): Record<string, boolean> {
-    return { 'bx-key-value-list': true, [`bx-key-value-list--${this.variant}`]: this.variant !== 'default' };
+    return { 'cf-key-value-list': true, [`cf-key-value-list--${this.variant}`]: this.variant !== 'default' };
   }
 
   // The skeleton keeps the list of the loaded form: the same classes and rows, with a shape for each key and each value.
@@ -72,9 +72,9 @@ export class BxKeyValueList extends BxSkeletonElement {
     return (
       <dl part="skeleton" class={this.listClasses()} aria-hidden="true" inert>
         {Array.from({ length: rows }, () => (
-          <div class="bx-key-value-list__row" data-skeleton-row>
-            <dt class="bx-key-value-list__key">{lineShape('short')}</dt>
-            <dd class="bx-key-value-list__value">{lineShape()}</dd>
+          <div class="cf-key-value-list__row" data-skeleton-row>
+            <dt class="cf-key-value-list__key">{lineShape('short')}</dt>
+            <dd class="cf-key-value-list__value">{lineShape()}</dd>
           </div>
         ))}
       </dl>
@@ -85,9 +85,9 @@ export class BxKeyValueList extends BxSkeletonElement {
   private renderRow(key: string, value: unknown, text: string): VNode {
     const whole = isIdentifier(text);
     return (
-      <div part="row" class="bx-key-value-list__row">
-        <dt part="key" class="bx-key-value-list__key">{key}</dt>
-        <dd part="value" class="bx-key-value-list__value" data-whole={whole} title={whole ? text : undefined}>{value}</dd>
+      <div part="row" class="cf-key-value-list__row">
+        <dt part="key" class="cf-key-value-list__key">{key}</dt>
+        <dd part="value" class="cf-key-value-list__value" data-whole={whole} title={whole ? text : undefined}>{value}</dd>
       </div>
     );
   }

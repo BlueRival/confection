@@ -11,20 +11,20 @@ import type { ButtonVariant, Size } from '../../../shared/setting-types';
  * renders a link that looks like a button.
  *
  * @fires click - Native click. Not fired while disabled.
- * @fires bx-toggle - When the user changes a toggle button. `detail.pressed` is the new state.
+ * @fires cf-toggle - When the user changes a toggle button. `detail.pressed` is the new state.
  * @part button - The native button or link.
  * @part icon - The icon.
  * @part badge - The count or the dot on the corner of the button.
  */
 @Component({
-  tag: 'bx-icon-button',
+  tag: 'cf-icon-button',
   styleUrls: [
     '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../button/button.css',
     'icon-button.css', 'icon-button.host.css',
   ],
   shadow: { delegatesFocus: true },
 })
-export class BxIconButton {
+export class CfIconButton {
   @Element() host!: HTMLElement;
 
   /** The name of the icon to show. */
@@ -57,7 +57,7 @@ export class BxIconButton {
   @Prop() tooltipPlacement: 'top' | 'bottom' = 'bottom';
 
   /** When the user changes a toggle button. `detail.pressed` is the new state. */
-  @Event({ eventName: 'bx-toggle', bubbles: true, composed: true, cancelable: false }) bxToggle!: EventEmitter<{ pressed: boolean }>;
+  @Event({ eventName: 'cf-toggle', bubbles: true, composed: true, cancelable: false }) cfToggle!: EventEmitter<{ pressed: boolean }>;
 
   private warned = false;
 
@@ -66,7 +66,7 @@ export class BxIconButton {
     const missing = this.missing();
     if (!missing) return;
     this.warned = true;
-    console.warn(`bx-icon-button needs a ${missing}`, this.host);
+    console.warn(`cf-icon-button needs a ${missing}`, this.host);
   }
 
   // What a screen reader user would not be told.
@@ -83,8 +83,8 @@ export class BxIconButton {
   }
 
   private mark() {
-    if (this.badge) return <span part="badge" class="bx-icon-button__badge" aria-hidden="true">{this.badge}</span>;
-    return this.dot ? <span part="badge" class="bx-icon-button__badge bx-icon-button__badge--dot" aria-hidden="true"></span> : null;
+    if (this.badge) return <span part="badge" class="cf-icon-button__badge" aria-hidden="true">{this.badge}</span>;
+    return this.dot ? <span part="badge" class="cf-icon-button__badge cf-icon-button__badge--dot" aria-hidden="true"></span> : null;
   }
 
   // A disabled button stays focusable, so a keyboard user can still read its label. aria-disabled blocks activation.
@@ -96,23 +96,23 @@ export class BxIconButton {
     }
     if (this.toggle && !this.href) {
       this.pressed = !this.pressed;
-      this.bxToggle.emit({ pressed: this.pressed });
+      this.cfToggle.emit({ pressed: this.pressed });
     }
   };
 
   private classes(): Record<string, boolean> {
     return {
-      'bx-button': true,
-      'bx-button--icon-only': true,
-      'bx-icon-button': true,
-      [`bx-button--${this.variant}`]: true,
-      [`bx-button--${this.size}`]: this.size !== 'md',
+      'cf-button': true,
+      'cf-button--icon-only': true,
+      'cf-icon-button': true,
+      [`cf-button--${this.variant}`]: true,
+      [`cf-button--${this.size}`]: this.size !== 'md',
     };
   }
 
   private glyph() {
     return [
-      <Icon name={this.icon} class={this.size === 'lg' ? 'bx-button__icon bx-icon-button__icon--lg' : 'bx-button__icon'} />,
+      <Icon name={this.icon} class={this.size === 'lg' ? 'cf-button__icon cf-icon-button__icon--lg' : 'cf-button__icon'} />,
       this.mark(),
     ];
   }
@@ -137,6 +137,6 @@ export class BxIconButton {
   render() {
     const control = this.control();
     if (this.noTooltip) return control;
-    return <bx-tooltip text={this.name()} placement={this.tooltipPlacement} decorative>{control}</bx-tooltip>;
+    return <cf-tooltip text={this.name()} placement={this.tooltipPlacement} decorative>{control}</cf-tooltip>;
   }
 }

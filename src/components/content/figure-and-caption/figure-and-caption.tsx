@@ -16,11 +16,11 @@ import { SlotWatcher } from '../../../shared/slots';
  * @part source - The line that names where the data comes from.
  */
 @Component({
-  tag: 'bx-figure-and-caption',
+  tag: 'cf-figure-and-caption',
   styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../../text-styles/caption-text/caption-text.css', 'figure-and-caption.css', 'figure-and-caption.host.css'],
   shadow: true,
 })
-export class BxFigureAndCaption {
+export class CfFigureAndCaption {
   @Element() host!: HTMLElement;
 
   /** The number of the figure at the start of the caption, such as "Figure 2.". */
@@ -41,12 +41,12 @@ export class BxFigureAndCaption {
   render() {
     const hasCaption = Boolean(this.label || this.source || this.slots.has('caption'));
     return (
-      <figure part="base" class="bx-figure-and-caption">
-        <div part="media" class="bx-figure-and-caption__media"><slot></slot></div>
+      <figure part="base" class="cf-figure-and-caption">
+        <div part="media" class="cf-figure-and-caption__media"><slot></slot></div>
         {hasCaption ? (
-          <figcaption part="caption" class="bx-figure-and-caption__caption bx-caption-text">
-            {this.label ? <strong part="label" class="bx-figure-and-caption__label">{this.label}</strong> : null}{' '}<slot name="caption"></slot>
-            {this.source ? <span part="source" class="bx-figure-and-caption__source">{this.source}</span> : null}
+          <figcaption part="caption" class="cf-figure-and-caption__caption cf-caption-text">
+            {this.label ? <strong part="label" class="cf-figure-and-caption__label">{this.label}</strong> : null}{' '}<slot name="caption"></slot>
+            {this.source ? <span part="source" class="cf-figure-and-caption__source">{this.source}</span> : null}
           </figcaption>
         ) : null}
       </figure>

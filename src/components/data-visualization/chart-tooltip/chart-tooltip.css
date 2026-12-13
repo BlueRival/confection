@@ -1,41 +1,41 @@
 /* Implements components/chart-tooltip/spec.md, spec version 0.1.0. */
 /** A chart tooltip is a small panel next to the active mark that shows its value and name. */
-@layer bx.elements {
-  .bx-chart-tooltip {
+@layer cf.elements {
+  .cf-chart-tooltip {
     position: absolute;
-    z-index: var(--bx-z-tooltip);
+    z-index: var(--cf-z-tooltip);
     display: flex;
     flex-direction: column;
-    gap: var(--bx-space-025);
+    gap: var(--cf-space-025);
     max-inline-size: 32ch;
-    padding: var(--bx-space-100) var(--bx-space-150);
-    border-radius: var(--bx-radius-container);
-    background: var(--bx-color-background-inverse);
-    color: var(--bx-color-text-inverse);
-    box-shadow: var(--bx-elevation-3);
+    padding: var(--cf-space-100) var(--cf-space-150);
+    border-radius: var(--cf-radius-container);
+    background: var(--cf-color-background-inverse);
+    color: var(--cf-color-text-inverse);
+    box-shadow: var(--cf-elevation-3);
     pointer-events: none;
   }
 
-  .bx-chart-tooltip__value {
-    font-family: var(--bx-type-label-lg-font-family);
-    font-weight: var(--bx-font-weight-bold);
-    font-size: var(--bx-type-label-lg-font-size);
-    line-height: var(--bx-type-label-lg-line-height);
+  .cf-chart-tooltip__value {
+    font-family: var(--cf-type-label-lg-font-family);
+    font-weight: var(--cf-font-weight-bold);
+    font-size: var(--cf-type-label-lg-font-size);
+    line-height: var(--cf-type-label-lg-line-height);
     font-variant-numeric: tabular-nums;
   }
 
-  .bx-chart-tooltip__label {
-    font-family: var(--bx-type-label-sm-font-family);
-    font-size: var(--bx-type-label-sm-font-size);
-    line-height: var(--bx-type-label-sm-line-height);
+  .cf-chart-tooltip__label {
+    font-family: var(--cf-type-label-sm-font-family);
+    font-size: var(--cf-type-label-sm-font-size);
+    line-height: var(--cf-type-label-sm-line-height);
   }
 
-  .bx-chart-tooltip__key {
+  .cf-chart-tooltip__key {
     display: inline-block;
-    inline-size: var(--bx-space-150);
-    block-size: var(--bx-border-width-thick);
-    margin-inline-end: var(--bx-space-050);
+    inline-size: var(--cf-space-150);
+    block-size: var(--cf-border-width-thick);
+    margin-inline-end: var(--cf-space-050);
     vertical-align: middle;
-    border-radius: var(--bx-radius-pill);
+    border-radius: var(--cf-radius-pill);
   }
 }

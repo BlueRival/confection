@@ -5,8 +5,8 @@ import { checkContract } from '../../../../spec-support/contract.ts';
 import { samples } from './pull-quote.samples.ts';
 
 describe('pull-quote', () => {
-  it('renders bx-pull-quote with its defaults', async () => {
-    const host = await mount('<bx-pull-quote></bx-pull-quote>');
+  it('renders cf-pull-quote with its defaults', async () => {
+    const host = await mount('<cf-pull-quote></cf-pull-quote>');
     expect(host.classList.contains('hydrated')).toBe(true);
   });
 });

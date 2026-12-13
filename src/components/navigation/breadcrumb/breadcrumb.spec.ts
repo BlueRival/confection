@@ -8,26 +8,26 @@ import { inside, textsOf } from '../../../../spec-support/user.ts';
 import { samples } from './breadcrumb.samples.ts';
 
 describe('breadcrumb', () => {
-  it('renders bx-breadcrumb with its defaults', async () => {
-    const host = await mount('<bx-breadcrumb></bx-breadcrumb>');
+  it('renders cf-breadcrumb with its defaults', async () => {
+    const host = await mount('<cf-breadcrumb></cf-breadcrumb>');
     expect(host.classList.contains('hydrated')).toBe(true);
   });
 });
 
 describe('breadcrumb behavior', () => {
   it('marks the last level as the current page, links the others, and offers a link back to the parent', async () => {
-    const host = await mountElement('bx-breadcrumb', { trail: [{ text: 'Home', href: '/' }, { text: 'Guides', href: '/g' }, { text: 'Rules' }] });
+    const host = await mountElement('cf-breadcrumb', { trail: [{ text: 'Home', href: '/' }, { text: 'Guides', href: '/g' }, { text: 'Rules' }] });
     expect([textsOf(host, '[part="link"]'), textsOf(host, '[part="current"]'), inside(host, '[part="current"]').getAttribute('aria-current'), textsOf(host, '[part="back"]'), inside(host, '[part="back"]').getAttribute('href')]).toEqual([['Home', 'Guides'], ['Rules'], 'page', ['Back to Guides'], '/g']);
   });
 
   it('reads the child tags, draws again when one changes, and has no back link for one level', async () => {
-    const host = await mountElement('bx-breadcrumb', {}, '<bx-breadcrumb-item href="/">Home</bx-breadcrumb-item><bx-breadcrumb-item>Now</bx-breadcrumb-item>');
+    const host = await mountElement('cf-breadcrumb', {}, '<cf-breadcrumb-item href="/">Home</cf-breadcrumb-item><cf-breadcrumb-item>Now</cf-breadcrumb-item>');
     expect([textsOf(host, '[part="item"]'), textsOf(host, '[part="back"]')]).toEqual([['Home', 'Now'], ['Back to Home']]);
-    host.querySelector('bx-breadcrumb-item')?.setAttribute('href', '/home');
+    host.querySelector('cf-breadcrumb-item')?.setAttribute('href', '/home');
     await rendered();
     await rendered();
     expect(inside(host, '[part="back"]').getAttribute('href')).toBe('/home');
-    const single = await mountElement('bx-breadcrumb', { trail: [{ text: 'Only' }] });
+    const single = await mountElement('cf-breadcrumb', { trail: [{ text: 'Only' }] });
     expect(single.shadowRoot?.querySelector('[part="back"]')).toBeNull();
   });
 });

@@ -3,7 +3,7 @@
 import { Component, Element, Fragment, Prop, h, Event } from '@stencil/core';
 import type { EventEmitter } from '@stencil/core';
 import type { VNode } from '@stencil/core';
-import { BxChart } from '../../../shared/chart';
+import { CfChart } from '../../../shared/chart';
 import { formatValue } from '../../../shared/chart.helpers';
 import type { ChartPoint, ChartReading } from '../../../shared/chart.helpers';
 import { referenceLine, time, todayString, LONG, MONTH, DAY } from '../../../shared/chart-parts/chart-parts';
@@ -19,7 +19,7 @@ import type { GanttFrame, GanttLayout, GanttPhase, GanttPhaseSlot, GanttRow, Gan
  * start. `phases` is [{ key, label, slot }], and each phase takes the categorical color of its position or its `slot`.
  * A wide container shows a task list column beside the bars; a narrow one shows each task name above its bar.
  *
- * @fires bx-point-focus - When a task becomes the active reading, by pointer or keyboard. detail: { index, ...task }.
+ * @fires cf-point-focus - When a task becomes the active reading, by pointer or keyboard. detail: { index, ...task }.
  * @part figure - The figure that holds the legend, the plot, the summary, and the data table.
  * @part legend - The legend of the phases.
  * @part plot - The focusable plot area.
@@ -28,7 +28,7 @@ import type { GanttFrame, GanttLayout, GanttPhase, GanttPhaseSlot, GanttRow, Gan
  * @part reference-line - The line that marks today.
  */
 @Component({
-  tag: 'bx-gantt-chart',
+  tag: 'cf-gantt-chart',
   styleUrls: [
     '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../../data-display/table/table.css', '../../data-display/legend/legend.css',
     '../chart-axis/chart-axis.css', '../chart-tooltip/chart-tooltip.css', '../chart-data-table/chart-data-table.css',
@@ -37,7 +37,7 @@ import type { GanttFrame, GanttLayout, GanttPhase, GanttPhaseSlot, GanttRow, Gan
   ],
   shadow: true,
 })
-export class BxGanttChart extends BxChart {
+export class CfGanttChart extends CfChart {
   @Element() host!: HTMLElement;
 
   /** The tasks to show, as a list. */
@@ -54,7 +54,7 @@ export class BxGanttChart extends BxChart {
   @Prop() emptyText = '';
 
   /** When a task becomes the active reading, by pointer or keyboard. detail: { index, ...task }. */
-  @Event({ eventName: 'bx-point-focus', bubbles: true, composed: true, cancelable: false }) bxPointFocus!: EventEmitter<GanttPointFocus>;
+  @Event({ eventName: 'cf-point-focus', bubbles: true, composed: true, cancelable: false }) cfPointFocus!: EventEmitter<GanttPointFocus>;
 
   protected override kind = 'Gantt chart';
 
@@ -88,12 +88,12 @@ export class BxGanttChart extends BxChart {
   override componentDidRender(): void {
     super.componentDidRender();
     if (this.activeChanged() && this.active >= 0) {
-      this.bxPointFocus.emit({ index: this.active, ...this.ordered[this.active] });
+      this.cfPointFocus.emit({ index: this.active, ...this.ordered[this.active] });
     }
   }
 
   private pick(event: PointerEvent): void {
-    const svgEl = this.host.shadowRoot?.querySelector('.bx-chart-axis__svg');
+    const svgEl = this.host.shadowRoot?.querySelector('.cf-chart-axis__svg');
     if (!svgEl) return;
     const y = event.clientY - svgEl.getBoundingClientRect().top;
     const hit = this.layout(this.width).rows.find((row) => y >= row.top && y < row.top + row.height);
@@ -108,7 +108,7 @@ export class BxGanttChart extends BxChart {
 
   override renderLoaded(): VNode {
     if (!this.hasData) {
-      return <bx-chart-empty-state size={this.size} heading={this.emptyHeading} text={this.emptyText} icon="calendar"></bx-chart-empty-state>;
+      return <cf-chart-empty-state size={this.size} heading={this.emptyHeading} text={this.emptyText} icon="calendar"></cf-chart-empty-state>;
     }
     return super.renderLoaded();
   }
@@ -154,10 +154,10 @@ export class BxGanttChart extends BxChart {
   // The bands behind the phase rows, and the band of the row that is being read.
   private renderBands(f: GanttFrame, rows: readonly GanttRow[]): VNode[] {
     const bands = rows.filter((g) => g.r.type === 'group')
-      .map((g) => <rect class="bx-gantt-chart__group-band" x="0" y={g.top} width={f.w} height={g.height - 2} rx="4"></rect>);
+      .map((g) => <rect class="cf-gantt-chart__group-band" x="0" y={g.top} width={f.w} height={g.height - 2} rx="4"></rect>);
     const active = this.active >= 0 ? this.ordered[this.active] : null;
     const row = active ? f.geo[active.id] : undefined;
-    return row ? [...bands, <rect class="bx-gantt-chart__row-active" x="0" y={row.top} width={f.w} height={row.height} rx="4"></rect>] : bands;
+    return row ? [...bands, <rect class="cf-gantt-chart__row-active" x="0" y={row.top} width={f.w} height={row.height} rx="4"></rect>] : bands;
   }
 
   protected override renderPlot(w: number): VNode {
@@ -166,10 +166,10 @@ export class BxGanttChart extends BxChart {
     this.placeAnchor(f);
     return (
       <Fragment>
-        <rect class="bx-chart-axis__hit" x="0" y={HEADER} width={w} height={f.bottom - HEADER} onPointerMove={this.onPick} onPointerDown={this.onPick}></rect>
+        <rect class="cf-chart-axis__hit" x="0" y={HEADER} width={w} height={f.bottom - HEADER} onPointerMove={this.onPick} onPointerDown={this.onPick}></rect>
         {this.renderBands(f, rows)}
         {headerCells(f, HEADER)}
-        <line class="bx-chart-axis__baseline" x1={f.x0} x2={f.x1} y1={HEADER - 2 + 0.5} y2={HEADER - 2 + 0.5}></line>
+        <line class="cf-chart-axis__baseline" x1={f.x0} x2={f.x1} y1={HEADER - 2 + 0.5} y2={HEADER - 2 + 0.5}></line>
         {this.renderToday(f)}
         {headerLabels(f)}
         {rows.map((g) => this.renderRow(g, f))}

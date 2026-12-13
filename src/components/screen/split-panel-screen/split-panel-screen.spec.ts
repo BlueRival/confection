@@ -17,14 +17,14 @@ afterEach(() => restores.splice(0).reverse().forEach((restore) => restore()));
 // A panel of this width in pixels, whose keyboard step is 10 pixels.
 async function panel(settings: Record<string, unknown> = {}, html = ''): Promise<{ host: PanelHost; divider: HTMLElement }> {
   restores.push(layOut(0, 'none'));
-  const host = await mountElement<PanelHost>('bx-split-panel-screen', { open: true, panelHeading: 'Details', size: 30, ...settings }, html);
-  host.style.setProperty('--bx-space-200', '10px');
+  const host = await mountElement<PanelHost>('cf-split-panel-screen', { open: true, panelHeading: 'Details', size: 30, ...settings }, html);
+  host.style.setProperty('--cf-space-200', '10px');
   return { host, divider: inside(host, '[role="separator"]') };
 }
 
 describe('split-panel-screen', () => {
-  it('renders bx-split-panel-screen with its defaults', async () => {
-    const host = await mount('<bx-split-panel-screen></bx-split-panel-screen>');
+  it('renders cf-split-panel-screen with its defaults', async () => {
+    const host = await mount('<cf-split-panel-screen></cf-split-panel-screen>');
     expect(host.classList.contains('hydrated')).toBe(true);
   });
 });
@@ -32,7 +32,7 @@ describe('split-panel-screen', () => {
 describe('split panel behavior', () => {
   it('resizes with the arrow keys, Home, End and Enter, within 20 and 50 percent, and tells the page each change once', async () => {
     const { host, divider } = await panel();
-    const sizes = heard(host, 'bx-resize');
+    const sizes = heard(host, 'cf-resize');
     await press(divider, 'ArrowLeft');
     expect([host.size, divider.getAttribute('aria-valuenow'), divider.getAttribute('aria-valuetext')]).toEqual([35, '35', 'Panel is 35 percent']);
     await press(divider, 'ArrowRight');
@@ -67,7 +67,7 @@ describe('split panel behavior', () => {
 
   it('resizes by dragging the divider, and stops when the pointer is released', async () => {
     const { host, divider } = await panel();
-    const sizes = heard(host, 'bx-resize');
+    const sizes = heard(host, 'cf-resize');
     await point(divider, 'pointermove', { clientX: 100 });
     expect(sizes).toEqual([]);
     await point(divider, 'pointerdown', { pointerId: 1 });
@@ -82,9 +82,9 @@ describe('split panel behavior', () => {
 
   it('closes with the close button and the back button, tells the page once, and puts the focus back on the control that was used', async () => {
     const { host } = await panel({ loading: true });
-    const closes = heard(host, 'bx-close');
+    const closes = heard(host, 'cf-close');
     // The DOM here does not send a click on slotted content through the slot, so the control that was used sits in the main region itself.
-    const used = inside(host, '.bx-split-panel-screen__main');
+    const used = inside(host, '.cf-split-panel-screen__main');
     used.setAttribute('tabindex', '0');
     await click(used);
     await click(inside(host, '[part="close-button"]'));
@@ -107,7 +107,7 @@ describe('split panel behavior', () => {
 
   it('shows a loading placeholder in place of the panel body, and says the status and label to a screen reader', async () => {
     const { host } = await panel({ loading: true, status: 'Showing the details', label: 'Projects', loadingLabel: 'Fetching' });
-    expect(Reflect.get(inside(host, '[part="panel-body"] bx-skeleton-loader'), 'label')).toBe('Fetching');
+    expect(Reflect.get(inside(host, '[part="panel-body"] cf-skeleton-loader'), 'label')).toBe('Fetching');
     expect(host.shadowRoot?.querySelector('slot[name="panel"]')).toBeNull();
     expect([inside(host, '[role="status"]').textContent, inside(host, 'section').getAttribute('aria-label')]).toEqual(['Showing the details', 'Projects']);
     host.loading = false;
@@ -117,16 +117,16 @@ describe('split panel behavior', () => {
 
   it('closes with Escape in the panel only when the panel replaces the main content', async () => {
     const { host } = await panel();
-    const closes = heard(host, 'bx-close');
+    const closes = heard(host, 'cf-close');
     await press(inside(host, 'aside'), 'Escape');
     expect([host.open, closes.length]).toEqual([true, 0]);
-    inside(host, '.bx-split-panel-screen__main').style.display = 'none';
+    inside(host, '.cf-split-panel-screen__main').style.display = 'none';
     await press(inside(host, 'aside'), 'Escape');
     expect([host.open, closes.length]).toEqual([false, 1]);
   });
 
   it('marks the trigger of the shown record as expanded for a screen reader, and speaks its action', async () => {
-    const trigger = await mountElement('bx-split-panel-trigger', { expanded: true, action: 'Show more' }, 'storefront');
+    const trigger = await mountElement('cf-split-panel-trigger', { expanded: true, action: 'Show more' }, 'storefront');
     expect([inside(trigger, 'button').getAttribute('aria-expanded'), inside(trigger, '[part="hidden-text"]').textContent]).toEqual(['true', '. Show more']);
     Reflect.set(trigger, 'expanded', false);
     await click(trigger);
@@ -136,5 +136,5 @@ describe('split panel behavior', () => {
 
 checkContract(import.meta.dirname, samples, {
   settings: ['loadingLabel'],
-  classes: ['bx-split-panel-screen__trigger'],
+  classes: ['cf-split-panel-screen__trigger'],
 });

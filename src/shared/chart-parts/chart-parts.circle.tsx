@@ -44,7 +44,7 @@ export function nearestSpoke(dx: number, dy: number, count: number): number {
 
 /** The category under the pointer: the one whose spoke is nearest, anywhere in the drawing. */
 export function spokeUnder(host: HTMLElement, event: PointerEvent, { cx, cy, labels }: Circle): number {
-  const box = host.shadowRoot?.querySelector('.bx-chart-axis__svg')?.getBoundingClientRect();
+  const box = host.shadowRoot?.querySelector('.cf-chart-axis__svg')?.getBoundingClientRect();
   return box ? nearestSpoke(event.clientX - box.left - cx, event.clientY - box.top - cy, labels.length) : -1;
 }
 
@@ -98,7 +98,7 @@ export function circleOf({ w, h: height, labels, values, fmt }: CircleInput): Ci
 /** The rings of the values, behind the marks. */
 export const circleRings = ({ cx, cy, ticks, radius }: Circle): VNode => (
   <Fragment>
-    {ticks.map((tick) => <circle class={`bx-chart-circle__ring ${tick === 0 ? 'bx-chart-circle__ring--zero' : ''}`} cx={cx} cy={cy} r={radius(tick)}></circle>)}
+    {ticks.map((tick) => <circle class={`cf-chart-circle__ring ${tick === 0 ? 'cf-chart-circle__ring--zero' : ''}`} cx={cx} cy={cy} r={radius(tick)}></circle>)}
   </Fragment>
 );
 
@@ -114,10 +114,10 @@ export function circleTexts({ ticks, labels, tickText, unit, at, radius }: Circl
   const [unitClear, ...clear] = keepClear([...names, corner, ...numbers].map(boxOf)).slice(names.length);
   return (
     <Fragment>
-      {unit && unitClear ? <text class="bx-chart-circle__unit" x={corner.x} y={corner.y} pointer-events="none">{unit}</text> : null}
-      {numbers.filter((_, k) => clear[k]).map(({ text, x, y, anchor }) => <text class="bx-chart-circle__number" data-under-tooltip x={x} y={y} text-anchor={anchor} pointer-events="none">{text}</text>)}
+      {unit && unitClear ? <text class="cf-chart-circle__unit" x={corner.x} y={corner.y} pointer-events="none">{unit}</text> : null}
+      {numbers.filter((_, k) => clear[k]).map(({ text, x, y, anchor }) => <text class="cf-chart-circle__number" data-under-tooltip x={x} y={y} text-anchor={anchor} pointer-events="none">{text}</text>)}
       {labels.map(({ text, x, y, anchor, shown }, i) => (shown
-        ? <text class={`bx-chart-axis__category ${i === active ? 'bx-chart-axis__category--active' : ''}`} x={x} y={y} text-anchor={anchor} pointer-events="none">{text}</text>
+        ? <text class={`cf-chart-axis__category ${i === active ? 'cf-chart-axis__category--active' : ''}`} x={x} y={y} text-anchor={anchor} pointer-events="none">{text}</text>
         : null))}
     </Fragment>
   );

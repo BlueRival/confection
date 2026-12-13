@@ -29,10 +29,10 @@ export function sortRows(rows: readonly DataRow[], key: string, direction: strin
 export function cellClasses(column: SkeletonColumn, extra: Record<string, boolean> = {}): Record<string, boolean> {
   const end = Boolean(column.numeric) || column.align === 'end';
   return {
-    'bx-table__cell': true,
-    'bx-data-table__cell': true,
-    'bx-numeric-cell': Boolean(column.numeric),
-    'bx-data-table__cell--end': end && !column.numeric,
+    'cf-table__cell': true,
+    'cf-data-table__cell': true,
+    'cf-numeric-cell': Boolean(column.numeric),
+    'cf-data-table__cell--end': end && !column.numeric,
     ...extra,
   };
 }
@@ -48,12 +48,12 @@ export interface CheckboxSettings {
 // The checkbox markup of the checkbox item, with the label supplied as an accessible name.
 export function dataTableCheckbox({ label, checked, indeterminate = false, disabled = false, onChange }: CheckboxSettings): VNode {
   return (
-    <span class="bx-checkbox bx-data-table__checkbox">
-      <input type="checkbox" class="bx-checkbox__input" part="checkbox" aria-label={label}
+    <span class="cf-checkbox cf-data-table__checkbox">
+      <input type="checkbox" class="cf-checkbox__input" part="checkbox" aria-label={label}
         checked={checked} indeterminate={indeterminate} disabled={disabled} onChange={onChange} />
-      <span class="bx-checkbox__box"></span>
-      <Icon name="check" class="bx-checkbox__icon bx-checkbox__icon--check" />
-      <Icon name="minus" class="bx-checkbox__icon bx-checkbox__icon--minus" />
+      <span class="cf-checkbox__box"></span>
+      <Icon name="check" class="cf-checkbox__icon cf-checkbox__icon--check" />
+      <Icon name="minus" class="cf-checkbox__icon cf-checkbox__icon--minus" />
     </span>
   );
 }

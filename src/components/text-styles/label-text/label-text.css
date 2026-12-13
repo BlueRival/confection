@@ -1,29 +1,29 @@
 /* Implements components/label-text/spec.md, spec version 0.1.0. */
 /** Label text is short bold text that names a control, a value, or a tag. */
-@layer bx.elements {
-  .bx-label-text {
+@layer cf.elements {
+  .cf-label-text {
     max-inline-size: 40ch;
-    color: var(--bx-color-text-primary);
-    font-family: var(--bx-type-label-md-font-family);
-    font-weight: var(--bx-type-label-md-font-weight);
-    font-size: var(--bx-type-label-md-font-size);
-    line-height: var(--bx-type-label-md-line-height);
-    letter-spacing: var(--bx-type-label-md-letter-spacing);
+    color: var(--cf-color-text-primary);
+    font-family: var(--cf-type-label-md-font-family);
+    font-weight: var(--cf-type-label-md-font-weight);
+    font-size: var(--cf-type-label-md-font-size);
+    line-height: var(--cf-type-label-md-line-height);
+    letter-spacing: var(--cf-type-label-md-letter-spacing);
   }
 
-  .bx-label-text--sm {
-    font-family: var(--bx-type-label-sm-font-family);
-    font-weight: var(--bx-type-label-sm-font-weight);
-    font-size: var(--bx-type-label-sm-font-size);
-    line-height: var(--bx-type-label-sm-line-height);
-    letter-spacing: var(--bx-type-label-sm-letter-spacing);
+  .cf-label-text--sm {
+    font-family: var(--cf-type-label-sm-font-family);
+    font-weight: var(--cf-type-label-sm-font-weight);
+    font-size: var(--cf-type-label-sm-font-size);
+    line-height: var(--cf-type-label-sm-line-height);
+    letter-spacing: var(--cf-type-label-sm-letter-spacing);
   }
 
-  .bx-label-text--lg {
-    font-family: var(--bx-type-label-lg-font-family);
-    font-weight: var(--bx-type-label-lg-font-weight);
-    font-size: var(--bx-type-label-lg-font-size);
-    line-height: var(--bx-type-label-lg-line-height);
-    letter-spacing: var(--bx-type-label-lg-letter-spacing);
+  .cf-label-text--lg {
+    font-family: var(--cf-type-label-lg-font-family);
+    font-weight: var(--cf-type-label-lg-font-weight);
+    font-size: var(--cf-type-label-lg-font-size);
+    line-height: var(--cf-type-label-lg-line-height);
+    letter-spacing: var(--cf-type-label-lg-letter-spacing);
   }
 }

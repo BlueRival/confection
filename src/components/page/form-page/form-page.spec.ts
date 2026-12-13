@@ -7,8 +7,8 @@ import { inside } from '../../../../spec-support/user.ts';
 import { samples } from './form-page.samples.ts';
 
 describe('form-page', () => {
-  it('renders bx-form-page with its defaults', async () => {
-    const host = await mount('<bx-form-page></bx-form-page>');
+  it('renders cf-form-page with its defaults', async () => {
+    const host = await mount('<cf-form-page></cf-form-page>');
     expect(host.classList.contains('hydrated')).toBe(true);
   });
 });
@@ -21,9 +21,9 @@ describe('form page behavior', () => {
     let notify: ResizeObserverCallback = () => {};
     vi.stubGlobal('ResizeObserver', class { constructor(callback: ResizeObserverCallback) { notify = callback; } observe(): void {} unobserve(): void {} disconnect(): void {} });
     let width = 600;
-    const host = await mountElement('bx-form-page', { heading: 'Form' }, '<bx-button slot="actions">Save</bx-button><bx-button slot="actions" full-width>Cancel</bx-button><a slot="actions" href="#x">Link</a>');
+    const host = await mountElement('cf-form-page', { heading: 'Form' }, '<cf-button slot="actions">Save</cf-button><cf-button slot="actions" full-width>Cancel</cf-button><a slot="actions" href="#x">Link</a>');
     host.getBoundingClientRect = () => ({ width } as DOMRect);
-    return { host, buttons: [...host.querySelectorAll('bx-button')], resizeTo: async (next) => { width = next; notify([], {} as ResizeObserver); await rendered(); } };
+    return { host, buttons: [...host.querySelectorAll('cf-button')], resizeTo: async (next) => { width = next; notify([], {} as ResizeObserver); await rendered(); } };
   }
 
   it('makes the action buttons full width below 480 pixels and lets go again when the page is wide, but keeps a width the author gave', async () => {
@@ -38,15 +38,15 @@ describe('form page behavior', () => {
   });
 
   it('moves the focus to the heading with focusHeading, and draws the aside only when it has content', async () => {
-    const host = await mountElement<HTMLElement & { focusHeading: () => Promise<void> }>('bx-form-page', { heading: 'Form', asideHeading: '' }, '<p slot="aside">Help</p>');
+    const host = await mountElement<HTMLElement & { focusHeading: () => Promise<void> }>('cf-form-page', { heading: 'Form', asideHeading: '' }, '<p slot="aside">Help</p>');
     await host.focusHeading();
     expect([host.shadowRoot?.activeElement === inside(host, '[part="title"]'), inside(host, '[part="aside"]').getAttribute('aria-label')]).toEqual([true, 'Help']);
-    const bare = await mountElement('bx-form-page', { heading: 'Form' });
+    const bare = await mountElement('cf-form-page', { heading: 'Form' });
     expect(bare.shadowRoot?.querySelector('[part="aside"]')).toBeNull();
   });
 });
 
 checkContract(import.meta.dirname, samples, {
   settings: ['asideHeading'],
-  classes: ['bx-form-page__action', 'bx-form-page__aside-list'],
+  classes: ['cf-form-page__action', 'cf-form-page__aside-list'],
 });

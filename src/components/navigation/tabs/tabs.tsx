@@ -7,10 +7,10 @@ import { Icon } from '../../../shared/icon/icon';
 import { resizeObserver } from '../../../shared/observers';
 
 /**
- * A set of tabs that switch between panels of related content. Put one `bx-tabs-panel` for each tab inside it.
+ * A set of tabs that switch between panels of related content. Put one `cf-tabs-panel` for each tab inside it.
  *
- * @slot - The `bx-tabs-panel` elements.
- * @fires bx-tab-change - When the user selects a tab. `detail.index` is the zero-based index of the new tab.
+ * @slot - The `cf-tabs-panel` elements.
+ * @fires cf-tab-change - When the user selects a tab. `detail.index` is the zero-based index of the new tab.
  * @part container - The wrapper around the tab bar and the panels.
  * @part header - The tab bar with its bottom hairline.
  * @part tablist - The scrolling list of tabs.
@@ -20,11 +20,11 @@ import { resizeObserver } from '../../../shared/observers';
  * @part badge - The count on a tab.
  */
 @Component({
-  tag: 'bx-tabs',
+  tag: 'cf-tabs',
   styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'tabs.css', 'tabs.host.css'],
   shadow: true,
 })
-export class BxTabs {
+export class CfTabs {
   @Element() host!: HTMLElement;
 
   /** The position of the selected tab, counted from 0. */
@@ -40,14 +40,14 @@ export class BxTabs {
   @State() _fadeStart = false;
   @State() _fadeEnd = false;
   /** When the user selects a tab. `detail.index` is the zero-based index of the new tab. */
-  @Event({ eventName: 'bx-tab-change', bubbles: true, composed: true, cancelable: false }) bxTabChange!: EventEmitter<{ index: number }>;
+  @Event({ eventName: 'cf-tab-change', bubbles: true, composed: true, cancelable: false }) cfTabChange!: EventEmitter<{ index: number }>;
 
   private readonly resize = resizeObserver(() => this.updateFades());
   // What the last drawing saw, to find what changed since then.
   private seen: { panels: TabsPanelElement[]; variant: string; selected: number } | null = null;
   private focusAfterRender: number | null = null;
 
-  @Listen('bx-tabs-panel-update')
+  @Listen('cf-tabs-panel-update')
   panelUpdated(): void {
     forceUpdate(this.host);
   }
@@ -61,7 +61,7 @@ export class BxTabs {
   }
 
   private list(): HTMLElement | null {
-    return this.host.shadowRoot?.querySelector<HTMLElement>('.bx-tabs__list') ?? null;
+    return this.host.shadowRoot?.querySelector<HTMLElement>('.cf-tabs__list') ?? null;
   }
 
   private tabs(): HTMLElement[] {
@@ -137,7 +137,7 @@ export class BxTabs {
       else this.tabs()[index]?.focus({ preventScroll: true });
     }
     if (changed) {
-      this.bxTabChange.emit({ index });
+      this.cfTabChange.emit({ index });
     }
   }
 
@@ -177,14 +177,14 @@ export class BxTabs {
 
   private renderTab(panel: TabsPanelElement, i: number) {
     return (
-      <button part="tab" type="button" role="tab" class="bx-tabs__tab"
+      <button part="tab" type="button" role="tab" class="cf-tabs__tab"
         aria-selected={i === this.selected ? 'true' : 'false'}
         aria-disabled={panel.disabled ? 'true' : undefined}
         tabindex={i === this.selected ? '0' : '-1'}
         onClick={() => this.select(i)}>
-        {panel.iconStart ? <Icon name={panel.iconStart} class="bx-tabs__icon" /> : null}
-        <span part="label" class="bx-tabs__label" data-label={panel.label ?? ''}>{panel.label}</span>
-        {panel.badge ? <span part="badge" class="bx-tabs__badge">{panel.badge}</span> : null}
+        {panel.iconStart ? <Icon name={panel.iconStart} class="cf-tabs__icon" /> : null}
+        <span part="label" class="cf-tabs__label" data-label={panel.label ?? ''}>{panel.label}</span>
+        {panel.badge ? <span part="badge" class="cf-tabs__badge">{panel.badge}</span> : null}
       </button>
     );
   }
@@ -192,10 +192,10 @@ export class BxTabs {
   render() {
     const vertical = this.orientation === 'vertical';
     return (
-      <div part="container" class={{ 'bx-tabs': true, 'bx-tabs--contained': this.variant === 'contained', 'bx-tabs--vertical': vertical }}>
-        <div part="header" class="bx-tabs__header">
+      <div part="container" class={{ 'cf-tabs': true, 'cf-tabs--contained': this.variant === 'contained', 'cf-tabs--vertical': vertical }}>
+        <div part="header" class="cf-tabs__header">
           <div part="tablist" role="tablist" aria-label={this.label || undefined} aria-orientation={vertical ? 'vertical' : undefined}
-            class={{ 'bx-tabs__list': true, 'bx-tabs__list--fade-start': this._fadeStart, 'bx-tabs__list--fade-end': this._fadeEnd }}
+            class={{ 'cf-tabs__list': true, 'cf-tabs__list--fade-start': this._fadeStart, 'cf-tabs__list--fade-end': this._fadeEnd }}
             onKeyDown={this.handleKeydown} onScroll={this.updateFades}>
             {this._panels.map((panel, i) => this.renderTab(panel, i))}
           </div>

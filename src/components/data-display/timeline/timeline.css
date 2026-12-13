@@ -1,151 +1,151 @@
-@layer bx.elements {
-  .bx-timeline {
+@layer cf.elements {
+  .cf-timeline {
     container-type: inline-size;
   }
 
-  .bx-timeline__list {
+  .cf-timeline__list {
     margin: 0;
     padding: 0;
     list-style: none;
   }
 
-  .bx-timeline__event {
+  .cf-timeline__event {
     display: grid;
-    grid-template-columns: var(--bx-size-target-min) minmax(0, 1fr);
+    grid-template-columns: var(--cf-size-target-min) minmax(0, 1fr);
     grid-template-rows: auto 1fr;
-    column-gap: var(--bx-space-150);
+    column-gap: var(--cf-space-150);
   }
 
   /* The mark sits in the middle of the first line of text. The line runs from it to the next mark. */
-  .bx-timeline__rail {
+  .cf-timeline__rail {
     grid-column: 1;
     grid-row: 1 / span 2;
     display: flex;
     flex-direction: column;
     align-items: center;
-    font-size: var(--bx-type-title-md-font-size);
-    line-height: var(--bx-type-title-md-line-height);
+    font-size: var(--cf-type-title-md-font-size);
+    line-height: var(--cf-type-title-md-line-height);
   }
 
-  .bx-timeline__marker {
+  .cf-timeline__marker {
     flex: none;
     display: flex;
     align-items: center;
     justify-content: center;
-    inline-size: var(--bx-size-target-min);
+    inline-size: var(--cf-size-target-min);
     block-size: 1lh;
   }
 
-  .bx-timeline__event:not(:last-child) .bx-timeline__rail::after {
+  .cf-timeline__event:not(:last-child) .cf-timeline__rail::after {
     content: "";
     flex: 1;
-    inline-size: var(--bx-border-width-thick);
-    background: var(--bx-color-border-default);
+    inline-size: var(--cf-border-width-thick);
+    background: var(--cf-color-border-default);
   }
 
-  .bx-timeline__marker--neutral::before,
-  .bx-timeline__marker--upcoming::before {
+  .cf-timeline__marker--neutral::before,
+  .cf-timeline__marker--upcoming::before {
     content: "";
     box-sizing: border-box;
     inline-size: 12px;
     block-size: 12px;
-    border: var(--bx-border-width-thick) solid var(--bx-color-border-strong);
-    border-radius: var(--bx-radius-pill);
+    border: var(--cf-border-width-thick) solid var(--cf-color-border-strong);
+    border-radius: var(--cf-radius-pill);
   }
 
-  .bx-timeline__marker--neutral::before {
-    background: var(--bx-color-border-strong);
+  .cf-timeline__marker--neutral::before {
+    background: var(--cf-color-border-strong);
     forced-color-adjust: none;
   }
 
-  .bx-timeline__icon {
+  .cf-timeline__icon {
     inline-size: 20px;
     block-size: 20px;
   }
 
-  .bx-timeline__marker--info { color: var(--bx-color-status-info-icon); }
-  .bx-timeline__marker--success { color: var(--bx-color-status-success-icon); }
-  .bx-timeline__marker--warning { color: var(--bx-color-status-warning-icon); }
-  .bx-timeline__marker--error { color: var(--bx-color-status-error-icon); }
+  .cf-timeline__marker--info { color: var(--cf-color-status-info-icon); }
+  .cf-timeline__marker--success { color: var(--cf-color-status-success-icon); }
+  .cf-timeline__marker--warning { color: var(--cf-color-status-warning-icon); }
+  .cf-timeline__marker--error { color: var(--cf-color-status-error-icon); }
 
-  .bx-timeline__time {
+  .cf-timeline__time {
     grid-column: 2;
     grid-row: 1;
-    color: var(--bx-color-text-secondary);
-    font-family: var(--bx-type-body-sm-font-family);
-    font-weight: var(--bx-type-body-sm-font-weight);
-    font-size: var(--bx-type-body-sm-font-size);
-    line-height: calc(var(--bx-type-title-md-font-size) * var(--bx-type-title-md-line-height));
+    color: var(--cf-color-text-secondary);
+    font-family: var(--cf-type-body-sm-font-family);
+    font-weight: var(--cf-type-body-sm-font-weight);
+    font-size: var(--cf-type-body-sm-font-size);
+    line-height: calc(var(--cf-type-title-md-font-size) * var(--cf-type-title-md-line-height));
   }
 
-  .bx-timeline__content {
+  .cf-timeline__content {
     grid-column: 2;
     grid-row: 2;
     min-inline-size: 0;
-    padding-block-end: var(--bx-space-300);
+    padding-block-end: var(--cf-space-300);
   }
 
-  .bx-timeline__list:not(.bx-timeline__list--timed) .bx-timeline__content {
+  .cf-timeline__list:not(.cf-timeline__list--timed) .cf-timeline__content {
     grid-row: 1 / span 2;
   }
 
-  .bx-timeline__event:last-child .bx-timeline__content {
+  .cf-timeline__event:last-child .cf-timeline__content {
     padding-block-end: 0;
   }
 
-  .bx-timeline__title {
+  .cf-timeline__title {
     margin: 0;
-    color: var(--bx-color-text-primary);
-    font-family: var(--bx-type-title-md-font-family);
-    font-weight: var(--bx-type-title-md-font-weight);
-    font-size: var(--bx-type-title-md-font-size);
-    line-height: var(--bx-type-title-md-line-height);
-    letter-spacing: var(--bx-type-title-md-letter-spacing);
+    color: var(--cf-color-text-primary);
+    font-family: var(--cf-type-title-md-font-family);
+    font-weight: var(--cf-type-title-md-font-weight);
+    font-size: var(--cf-type-title-md-font-size);
+    line-height: var(--cf-type-title-md-line-height);
+    letter-spacing: var(--cf-type-title-md-letter-spacing);
     overflow-wrap: anywhere;
     text-wrap: balance;
   }
 
-  .bx-timeline__detail {
+  .cf-timeline__detail {
     max-inline-size: 60ch;
-    margin-block-start: var(--bx-space-050);
-    color: var(--bx-color-text-secondary);
-    font-family: var(--bx-type-body-md-font-family);
-    font-weight: var(--bx-type-body-md-font-weight);
-    font-size: var(--bx-type-body-md-font-size);
-    line-height: var(--bx-type-body-md-line-height);
-    letter-spacing: var(--bx-type-body-md-letter-spacing);
+    margin-block-start: var(--cf-space-050);
+    color: var(--cf-color-text-secondary);
+    font-family: var(--cf-type-body-md-font-family);
+    font-weight: var(--cf-type-body-md-font-weight);
+    font-size: var(--cf-type-body-md-font-size);
+    line-height: var(--cf-type-body-md-line-height);
+    letter-spacing: var(--cf-type-body-md-letter-spacing);
     text-wrap: pretty;
   }
 
-  /* The detail is the content of a bx-timeline-event. The event takes no box, so its paragraphs sit in the column. */
-  .bx-timeline__detail ::slotted(*) {
+  /* The detail is the content of a cf-timeline-event. The event takes no box, so its paragraphs sit in the column. */
+  .cf-timeline__detail ::slotted(*) {
     display: contents;
   }
 
   @container (min-width: 600px) {
-    .bx-timeline__list--timed .bx-timeline__event {
-      grid-template-columns: 9rem var(--bx-size-target-min) minmax(0, 1fr);
+    .cf-timeline__list--timed .cf-timeline__event {
+      grid-template-columns: 9rem var(--cf-size-target-min) minmax(0, 1fr);
       grid-template-rows: auto;
     }
 
-    .bx-timeline__list--timed .bx-timeline__time {
+    .cf-timeline__list--timed .cf-timeline__time {
       grid-column: 1;
       text-align: end;
     }
 
-    .bx-timeline__list--timed .bx-timeline__rail {
+    .cf-timeline__list--timed .cf-timeline__rail {
       grid-column: 2;
       grid-row: 1;
     }
 
-    .bx-timeline__list--timed .bx-timeline__content {
+    .cf-timeline__list--timed .cf-timeline__content {
       grid-column: 3;
       grid-row: 1;
     }
   }
 
   @media print {
-    .bx-timeline__event {
+    .cf-timeline__event {
       break-inside: avoid;
     }
   }

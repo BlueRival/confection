@@ -1,24 +1,24 @@
 /* Implements components/character-count/spec.md, spec version 0.1.0. The text matches the textarea count. */
-@layer bx.elements {
-  .bx-character-count {
+@layer cf.elements {
+  .cf-character-count {
     margin: 0;
-    color: var(--bx-color-text-secondary);
-    font-family: var(--bx-type-body-sm-font-family);
-    font-weight: var(--bx-type-body-sm-font-weight);
-    font-size: var(--bx-type-body-sm-font-size);
-    line-height: var(--bx-type-body-sm-line-height);
+    color: var(--cf-color-text-secondary);
+    font-family: var(--cf-type-body-sm-font-family);
+    font-weight: var(--cf-type-body-sm-font-weight);
+    font-size: var(--cf-type-body-sm-font-size);
+    line-height: var(--cf-type-body-sm-line-height);
   }
 
-  .bx-character-count--over {
-    color: var(--bx-color-text-error);
-    font-weight: var(--bx-font-weight-semibold);
+  .cf-character-count--over {
+    color: var(--cf-color-text-error);
+    font-weight: var(--cf-font-weight-semibold);
   }
 
   /* The wrapper stacks the field and its count. */
-  .bx-character-count__wrapper {
+  .cf-character-count__wrapper {
     display: flex;
     flex-direction: column;
-    gap: var(--bx-space-100);
+    gap: var(--cf-space-100);
     min-inline-size: 0;
   }
 }

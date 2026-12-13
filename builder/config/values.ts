@@ -1,4 +1,4 @@
-// Small functions on plain values that the config modules share. The JavaScript modules of the builder import them from factory/lib/util.mjs.
+// Small functions on plain values that the config modules share.
 
 /** True for a map of keys: not null and not a list. */
 export const isMap = (value: unknown): value is Record<string, unknown> => value !== null && typeof value === 'object' && !Array.isArray(value);

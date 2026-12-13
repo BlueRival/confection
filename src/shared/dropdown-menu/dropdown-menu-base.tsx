@@ -4,9 +4,9 @@ import { Prop, h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { Icon } from '../icon/icon';
 import type { MenuAlign, MenuButtonVariant, Size } from '../setting-types';
-import { BxMenuBase } from './menu-base';
+import { CfMenuBase } from './menu-base';
 
-export abstract class BxDropdownMenuBase extends BxMenuBase {
+export abstract class CfDropdownMenuBase extends CfMenuBase {
   /** The look of the button that opens the menu: primary, secondary, or tertiary. */
   @Prop({ reflect: true }) variant: MenuButtonVariant = 'secondary';
   /** The size of the button that opens the menu: sm, md, or lg. */
@@ -28,17 +28,17 @@ export abstract class BxDropdownMenuBase extends BxMenuBase {
 
   // What the trigger button holds. The menu button replaces it.
   protected renderTriggerContent(): VNode | VNode[] {
-    if (this.iconOnly) return <Icon name="more-horizontal" class="bx-button__icon bx-dropdown-menu__dots" />;
-    return [<span>{this.label}</span>, <Icon name="chevron-down" class="bx-button__icon bx-dropdown-menu__chevron" />];
+    if (this.iconOnly) return <Icon name="more-horizontal" class="cf-button__icon cf-dropdown-menu__dots" />;
+    return [<span>{this.label}</span>, <Icon name="chevron-down" class="cf-button__icon cf-dropdown-menu__chevron" />];
   }
 
   render() {
     const buttonClasses = {
-      'bx-button': true,
-      [`bx-button--${this.variant}`]: true,
-      'bx-button--sm': this.size === 'sm',
-      'bx-button--lg': this.size === 'lg',
-      'bx-button--icon-only': this.iconOnly,
+      'cf-button': true,
+      [`cf-button--${this.variant}`]: true,
+      'cf-button--sm': this.size === 'sm',
+      'cf-button--lg': this.size === 'lg',
+      'cf-button--icon-only': this.iconOnly,
     };
     return (
       <div class={this.wrapperClasses()} onFocusout={this.handleFocusout}>

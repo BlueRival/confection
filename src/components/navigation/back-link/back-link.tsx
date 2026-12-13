@@ -11,11 +11,11 @@ import { Icon } from '../../../shared/icon/icon';
  * @part text - The text, "Back to" and the name of the parent page.
  */
 @Component({
-  tag: 'bx-back-link',
+  tag: 'cf-back-link',
   styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'back-link.css', 'back-link.host.css'],
   shadow: true,
 })
-export class BxBackLink {
+export class CfBackLink {
   @Element() host!: HTMLElement;
 
   /** The name of the parent page. The link text is "Back to" and this name. */
@@ -25,7 +25,7 @@ export class BxBackLink {
 
   render() {
     return (
-      <a part="base" class="bx-back-link" href={this.href || '#'}><Icon name="arrow-left" class="bx-back-link__icon" /><span part="text" class="bx-back-link__text">{this.parent ? `Back to ${this.parent}` : 'Back'}</span></a>
+      <a part="base" class="cf-back-link" href={this.href || '#'}><Icon name="arrow-left" class="cf-back-link__icon" /><span part="text" class="cf-back-link__text">{this.parent ? `Back to ${this.parent}` : 'Back'}</span></a>
     );
   }
 }

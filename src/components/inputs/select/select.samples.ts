@@ -12,7 +12,7 @@ const REGIONS: SampleValue = [
 ];
 
 export const samples: readonly Sample[] = [
-  { name: 'With a placeholder and hint', tag: 'bx-select', settings: { label: 'Team', hint: 'The team that owns the workload.', placeholder: 'Select a team', options: TEAMS, required: true }, html: '' },
-  { name: 'Open with groups', tag: 'bx-select', settings: { label: 'Region', placeholder: 'Select a region', options: REGIONS, open: true }, html: '' },
-  { name: 'Small with a chosen value and an error', tag: 'bx-select', settings: { label: 'Team', size: 'sm', value: 'billing', options: TEAMS, error: 'Select the team that owns the workload', open: true }, html: '' },
+  { name: 'With a placeholder and hint', tag: 'cf-select', settings: { label: 'Team', hint: 'The team that owns the workload.', placeholder: 'Select a team', options: TEAMS, required: true }, html: '' },
+  { name: 'Open with groups', tag: 'cf-select', settings: { label: 'Region', placeholder: 'Select a region', options: REGIONS, open: true }, html: '' },
+  { name: 'Small with a chosen value and an error', tag: 'cf-select', settings: { label: 'Team', size: 'sm', value: 'billing', options: TEAMS, error: 'Select the team that owns the workload', open: true }, html: '' },
 ];

@@ -1,16 +1,16 @@
 {{>head}}
 {{>brand-band}}
 {{>header}}
-<tr><td class="px" bgcolor="var(--bx-color-background-surface)" style="background-color:var(--bx-color-background-surface);padding:var(--bx-space-400) var(--bx-space-400) var(--bx-space-200);">
-<h1 style="margin:0 0 var(--bx-space-200);color:var(--bx-color-text-primary);font-family:var(--bx-type-headline-sm-font-family);font-size:var(--bx-type-headline-sm-font-size);font-weight:var(--bx-type-headline-sm-font-weight);line-height:var(--bx-type-headline-sm-line-height);letter-spacing:var(--bx-type-headline-sm-letter-spacing);">{{title}}</h1>
-<p style="margin:0 0 var(--bx-space-200);color:var(--bx-color-text-primary);font-family:var(--bx-type-body-lg-font-family);font-size:var(--bx-type-body-lg-font-size);font-weight:var(--bx-type-body-lg-font-weight);line-height:var(--bx-type-body-lg-line-height);">{{lead}}</p>
+<tr><td class="px" bgcolor="var(--cf-color-background-surface)" style="background-color:var(--cf-color-background-surface);padding:var(--cf-space-400) var(--cf-space-400) var(--cf-space-200);">
+<h1 style="margin:0 0 var(--cf-space-200);color:var(--cf-color-text-primary);font-family:var(--cf-type-headline-sm-font-family);font-size:var(--cf-type-headline-sm-font-size);font-weight:var(--cf-type-headline-sm-font-weight);line-height:var(--cf-type-headline-sm-line-height);letter-spacing:var(--cf-type-headline-sm-letter-spacing);">{{title}}</h1>
+<p style="margin:0 0 var(--cf-space-200);color:var(--cf-color-text-primary);font-family:var(--cf-type-body-lg-font-family);font-size:var(--cf-type-body-lg-font-size);font-weight:var(--cf-type-body-lg-font-weight);line-height:var(--cf-type-body-lg-line-height);">{{lead}}</p>
 {{#each paragraphs}}
-<p style="margin:0 0 var(--bx-space-200);color:var(--bx-color-text-primary);font-family:var(--bx-type-body-md-font-family);font-size:var(--bx-type-body-md-font-size);font-weight:var(--bx-type-body-md-font-weight);line-height:var(--bx-type-body-md-line-height);">{{.}}</p>
+<p style="margin:0 0 var(--cf-space-200);color:var(--cf-color-text-primary);font-family:var(--cf-type-body-md-font-family);font-size:var(--cf-type-body-md-font-size);font-weight:var(--cf-type-body-md-font-weight);line-height:var(--cf-type-body-md-line-height);">{{.}}</p>
 {{/each}}
 {{#if list}}
-<ul style="margin:0 0 var(--bx-space-200);padding:0 0 0 var(--bx-space-300);color:var(--bx-color-text-primary);font-family:var(--bx-type-body-md-font-family);font-size:var(--bx-type-body-md-font-size);line-height:var(--bx-type-body-md-line-height);">
+<ul style="margin:0 0 var(--cf-space-200);padding:0 0 0 var(--cf-space-300);color:var(--cf-color-text-primary);font-family:var(--cf-type-body-md-font-family);font-size:var(--cf-type-body-md-font-size);line-height:var(--cf-type-body-md-line-height);">
 {{#each list}}
-<li style="margin:0 0 var(--bx-space-050);padding:0;">{{.}}</li>
+<li style="margin:0 0 var(--cf-space-050);padding:0;">{{.}}</li>
 {{/each}}
 </ul>
 {{/if}}
@@ -25,6 +25,6 @@
 {{/if}}
 {{>sign-off}}
 </td></tr>
-<tr><td height="32" bgcolor="var(--bx-color-background-surface)" style="height:32px;font-size:0;line-height:0;background-color:var(--bx-color-background-surface);">&nbsp;</td></tr>
+<tr><td height="32" bgcolor="var(--cf-color-background-surface)" style="height:32px;font-size:0;line-height:0;background-color:var(--cf-color-background-surface);">&nbsp;</td></tr>
 {{>footer}}
 {{>tail}}

@@ -5,8 +5,8 @@ import { checkContract } from '../../../../spec-support/contract.ts';
 import { samples } from './empty-state.samples.ts';
 
 describe('empty-state', () => {
-  it('renders bx-empty-state with its defaults', async () => {
-    const host = await mount('<bx-empty-state></bx-empty-state>');
+  it('renders cf-empty-state with its defaults', async () => {
+    const host = await mount('<cf-empty-state></cf-empty-state>');
     expect(host.classList.contains('hydrated')).toBe(true);
   });
 });

@@ -8,7 +8,7 @@ const ITEMS: SampleValue = [
 ];
 
 export const samples: readonly Sample[] = [
-  { name: 'Horizontal squares', tag: 'bx-legend', settings: { items: ITEMS, label: 'Spend by service' }, html: '' },
-  { name: 'Vertical dots with values', tag: 'bx-legend', settings: { items: ITEMS, layout: 'vertical', shape: 'dot', showValues: true, label: 'Spend by service' }, html: '' },
-  { name: 'Lines and severity colors', tag: 'bx-legend', settings: { shape: 'line', label: 'Findings by severity', items: [{ label: 'Critical', slot: 'severity-critical' }, { label: 'High', slot: 'severity-high' }, { label: 'Medium', slot: 'severity-medium' }, { label: 'Low', slot: 'severity-low' }] }, html: '' },
+  { name: 'Horizontal squares', tag: 'cf-legend', settings: { items: ITEMS, label: 'Spend by service' }, html: '' },
+  { name: 'Vertical dots with values', tag: 'cf-legend', settings: { items: ITEMS, layout: 'vertical', shape: 'dot', showValues: true, label: 'Spend by service' }, html: '' },
+  { name: 'Lines and severity colors', tag: 'cf-legend', settings: { shape: 'line', label: 'Findings by severity', items: [{ label: 'Critical', slot: 'severity-critical' }, { label: 'High', slot: 'severity-high' }, { label: 'Medium', slot: 'severity-medium' }, { label: 'Low', slot: 'severity-low' }] }, html: '' },
 ];

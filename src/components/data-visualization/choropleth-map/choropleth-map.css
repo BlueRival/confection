@@ -1,90 +1,90 @@
 /* Implements components/choropleth-map/spec.md, spec version 0.2.0. */
-@layer bx.elements {
-  .bx-choropleth-map__tile {
-    fill: var(--bx-color-status-neutral-background);
-    stroke: var(--bx-color-border-default);
-    stroke-width: var(--bx-border-width-thin);
-    transition: opacity var(--bx-motion-duration-fast) var(--bx-motion-easing-standard);
+@layer cf.elements {
+  .cf-choropleth-map__tile {
+    fill: var(--cf-color-status-neutral-background);
+    stroke: var(--cf-color-border-default);
+    stroke-width: var(--cf-border-width-thin);
+    transition: opacity var(--cf-motion-duration-fast) var(--cf-motion-easing-standard);
   }
 
   /* A tile with no value has a dashed outline as well as a light fill, so it does not read as the lowest class. */
-  .bx-choropleth-map__tile--empty {
-    stroke: var(--bx-color-border-strong);
-    stroke-dasharray: var(--bx-space-050) var(--bx-space-050);
+  .cf-choropleth-map__tile--empty {
+    stroke: var(--cf-color-border-strong);
+    stroke-dasharray: var(--cf-space-050) var(--cf-space-050);
   }
 
   /* Steps of the sequential blue ramp. The ramp reverses in dark mode, so the same step is light in one mode and dark
      in the other. */
-  .bx-choropleth-map__tile--b1 { fill: var(--bx-color-dataviz-sequential-blue-1); }
-  .bx-choropleth-map__tile--b2 { fill: var(--bx-color-dataviz-sequential-blue-2); }
-  .bx-choropleth-map__tile--b3 { fill: var(--bx-color-dataviz-sequential-blue-3); }
-  .bx-choropleth-map__tile--b4 { fill: var(--bx-color-dataviz-sequential-blue-4); }
-  .bx-choropleth-map__tile--b5 { fill: var(--bx-color-dataviz-sequential-blue-5); }
-  .bx-choropleth-map__tile--b6 { fill: var(--bx-color-dataviz-sequential-blue-6); }
-  .bx-choropleth-map__tile--b7 { fill: var(--bx-color-dataviz-sequential-blue-7); }
-  .bx-choropleth-map__tile--b8 { fill: var(--bx-color-dataviz-sequential-blue-8); }
-  .bx-choropleth-map__tile--b9 { fill: var(--bx-color-dataviz-sequential-blue-9); }
+  .cf-choropleth-map__tile--b1 { fill: var(--cf-color-dataviz-sequential-blue-1); }
+  .cf-choropleth-map__tile--b2 { fill: var(--cf-color-dataviz-sequential-blue-2); }
+  .cf-choropleth-map__tile--b3 { fill: var(--cf-color-dataviz-sequential-blue-3); }
+  .cf-choropleth-map__tile--b4 { fill: var(--cf-color-dataviz-sequential-blue-4); }
+  .cf-choropleth-map__tile--b5 { fill: var(--cf-color-dataviz-sequential-blue-5); }
+  .cf-choropleth-map__tile--b6 { fill: var(--cf-color-dataviz-sequential-blue-6); }
+  .cf-choropleth-map__tile--b7 { fill: var(--cf-color-dataviz-sequential-blue-7); }
+  .cf-choropleth-map__tile--b8 { fill: var(--cf-color-dataviz-sequential-blue-8); }
+  .cf-choropleth-map__tile--b9 { fill: var(--cf-color-dataviz-sequential-blue-9); }
 
-  .bx-choropleth-map__outline {
+  .cf-choropleth-map__outline {
     fill: none;
-    stroke: var(--bx-color-text-primary);
-    stroke-width: var(--bx-border-width-thick);
+    stroke: var(--cf-color-text-primary);
+    stroke-width: var(--cf-border-width-thick);
     pointer-events: none;
   }
 
-  .bx-choropleth-map__abbr {
-    fill: var(--bx-color-text-secondary);
-    font-family: var(--bx-type-label-sm-font-family);
-    font-weight: var(--bx-font-weight-semibold);
-    font-size: var(--bx-type-label-sm-font-size);
+  .cf-choropleth-map__abbr {
+    fill: var(--cf-color-text-secondary);
+    font-family: var(--cf-type-label-sm-font-family);
+    font-weight: var(--cf-font-weight-semibold);
+    font-size: var(--cf-type-label-sm-font-size);
   }
 
-  .bx-choropleth-map__amount {
-    font-family: var(--bx-type-label-sm-font-family);
-    font-size: var(--bx-type-label-sm-font-size);
+  .cf-choropleth-map__amount {
+    font-family: var(--cf-type-label-sm-font-family);
+    font-size: var(--cf-type-label-sm-font-size);
     font-variant-numeric: tabular-nums;
   }
 
   /* Label color follows the fill under it: text tokens that flip with the mode, and one fixed dark for the mid step. */
-  .bx-choropleth-map__label--b1 { fill: var(--bx-color-text-primary); }
-  .bx-choropleth-map__label--b2 { fill: var(--bx-color-text-primary); }
-  .bx-choropleth-map__label--b3 { fill: var(--bx-color-text-primary); }
-  .bx-choropleth-map__label--b4 { fill: var(--bx-color-text-primary); }
-  .bx-choropleth-map__label--b5 { fill: var(--bx-color-dataviz-ink-on-pale); }
-  .bx-choropleth-map__label--b6 { fill: var(--bx-color-text-inverse); }
-  .bx-choropleth-map__label--b7 { fill: var(--bx-color-text-inverse); }
-  .bx-choropleth-map__label--b8 { fill: var(--bx-color-text-inverse); }
-  .bx-choropleth-map__label--b9 { fill: var(--bx-color-text-inverse); }
+  .cf-choropleth-map__label--b1 { fill: var(--cf-color-text-primary); }
+  .cf-choropleth-map__label--b2 { fill: var(--cf-color-text-primary); }
+  .cf-choropleth-map__label--b3 { fill: var(--cf-color-text-primary); }
+  .cf-choropleth-map__label--b4 { fill: var(--cf-color-text-primary); }
+  .cf-choropleth-map__label--b5 { fill: var(--cf-color-dataviz-ink-on-pale); }
+  .cf-choropleth-map__label--b6 { fill: var(--cf-color-text-inverse); }
+  .cf-choropleth-map__label--b7 { fill: var(--cf-color-text-inverse); }
+  .cf-choropleth-map__label--b8 { fill: var(--cf-color-text-inverse); }
+  .cf-choropleth-map__label--b9 { fill: var(--cf-color-text-inverse); }
 
-  .bx-choropleth-map__key--b1 { color: var(--bx-color-dataviz-sequential-blue-1); }
-  .bx-choropleth-map__key--b2 { color: var(--bx-color-dataviz-sequential-blue-2); }
-  .bx-choropleth-map__key--b3 { color: var(--bx-color-dataviz-sequential-blue-3); }
-  .bx-choropleth-map__key--b4 { color: var(--bx-color-dataviz-sequential-blue-4); }
-  .bx-choropleth-map__key--b5 { color: var(--bx-color-dataviz-sequential-blue-5); }
-  .bx-choropleth-map__key--b6 { color: var(--bx-color-dataviz-sequential-blue-6); }
-  .bx-choropleth-map__key--b7 { color: var(--bx-color-dataviz-sequential-blue-7); }
-  .bx-choropleth-map__key--b8 { color: var(--bx-color-dataviz-sequential-blue-8); }
-  .bx-choropleth-map__key--b9 { color: var(--bx-color-dataviz-sequential-blue-9); }
-  .bx-choropleth-map__key--empty {
-    color: var(--bx-color-status-neutral-background);
-    outline: var(--bx-border-width-thin) dashed var(--bx-color-border-strong);
-    outline-offset: calc(-1 * var(--bx-border-width-thin));
+  .cf-choropleth-map__key--b1 { color: var(--cf-color-dataviz-sequential-blue-1); }
+  .cf-choropleth-map__key--b2 { color: var(--cf-color-dataviz-sequential-blue-2); }
+  .cf-choropleth-map__key--b3 { color: var(--cf-color-dataviz-sequential-blue-3); }
+  .cf-choropleth-map__key--b4 { color: var(--cf-color-dataviz-sequential-blue-4); }
+  .cf-choropleth-map__key--b5 { color: var(--cf-color-dataviz-sequential-blue-5); }
+  .cf-choropleth-map__key--b6 { color: var(--cf-color-dataviz-sequential-blue-6); }
+  .cf-choropleth-map__key--b7 { color: var(--cf-color-dataviz-sequential-blue-7); }
+  .cf-choropleth-map__key--b8 { color: var(--cf-color-dataviz-sequential-blue-8); }
+  .cf-choropleth-map__key--b9 { color: var(--cf-color-dataviz-sequential-blue-9); }
+  .cf-choropleth-map__key--empty {
+    color: var(--cf-color-status-neutral-background);
+    outline: var(--cf-border-width-thin) dashed var(--cf-color-border-strong);
+    outline-offset: calc(-1 * var(--cf-border-width-thin));
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .bx-choropleth-map__tile {
+    .cf-choropleth-map__tile {
       transition: none;
     }
   }
 
   @media (forced-colors: active) {
-    .bx-choropleth-map__tile {
+    .cf-choropleth-map__tile {
       fill: Canvas;
       stroke: CanvasText;
     }
 
-    .bx-choropleth-map__abbr,
-    .bx-choropleth-map__amount {
+    .cf-choropleth-map__abbr,
+    .cf-choropleth-map__amount {
       fill: CanvasText;
     }
   }

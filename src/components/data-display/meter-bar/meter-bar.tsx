@@ -15,11 +15,11 @@ import type { VNode } from '@stencil/core';
  * @part status - The line that names the state. Drawn for a warning or an error.
  */
 @Component({
-  tag: 'bx-meter-bar',
+  tag: 'cf-meter-bar',
   styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'meter-bar.css', 'meter-bar.host.css'],
   shadow: true,
 })
-export class BxMeterBar {
+export class CfMeterBar {
   @Element() host!: HTMLElement;
 
   /** What is measured. */
@@ -37,24 +37,24 @@ export class BxMeterBar {
 
   // The fill width is the custom property --meter-bar-value, set on the fill after each render.
   componentDidRender(): void {
-    this.host.shadowRoot?.querySelector<HTMLElement>('.bx-meter-bar__fill')?.style.setProperty('--meter-bar-value', String(this.percent));
+    this.host.shadowRoot?.querySelector<HTMLElement>('.cf-meter-bar__fill')?.style.setProperty('--meter-bar-value', String(this.percent));
   }
 
   render(): VNode {
     const alarming = this.state === 'warning' || this.state === 'error';
     const classes = {
-      'bx-meter-bar': true,
-      [`bx-meter-bar--${this.state}`]: alarming,
-      'bx-meter-bar--sm': this.size === 'small',
+      'cf-meter-bar': true,
+      [`cf-meter-bar--${this.state}`]: alarming,
+      'cf-meter-bar--sm': this.size === 'small',
     };
     return (
       <div part="base" class={classes}>
-        <div part="header" class="bx-meter-bar__header">
-          <span part="label" class="bx-meter-bar__label">{this.label}</span>
-          <span part="value" class="bx-meter-bar__value">{this.value}</span>
+        <div part="header" class="cf-meter-bar__header">
+          <span part="label" class="cf-meter-bar__label">{this.label}</span>
+          <span part="value" class="cf-meter-bar__value">{this.value}</span>
         </div>
-        <div part="track" class="bx-meter-bar__track" aria-hidden="true"><div part="fill" class="bx-meter-bar__fill"></div></div>
-        {this.status && alarming ? <p part="status" class="bx-meter-bar__status">{this.status}</p> : null}
+        <div part="track" class="cf-meter-bar__track" aria-hidden="true"><div part="fill" class="cf-meter-bar__fill"></div></div>
+        {this.status && alarming ? <p part="status" class="cf-meter-bar__status">{this.status}</p> : null}
       </div>
     );
   }

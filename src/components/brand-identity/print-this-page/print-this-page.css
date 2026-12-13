@@ -1,57 +1,57 @@
 /* Implements components/print-this-page/spec.md, spec version 0.1.0. */
-@layer bx.elements {
-  .bx-print-this-page {
+@layer cf.elements {
+  .cf-print-this-page {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: var(--bx-space-100);
-    min-block-size: var(--bx-size-control-md);
-    padding: 0 var(--bx-space-250);
-    border: var(--bx-border-width-thin) solid var(--bx-color-action-secondary-border);
-    border-radius: var(--bx-radius-control);
-    background: var(--bx-color-action-secondary-background);
-    color: var(--bx-color-action-secondary-text);
-    font-family: var(--bx-type-label-lg-font-family);
-    font-weight: var(--bx-font-weight-semibold);
-    font-size: var(--bx-type-label-lg-font-size);
-    line-height: var(--bx-type-label-lg-line-height);
-    letter-spacing: var(--bx-type-label-lg-letter-spacing);
+    gap: var(--cf-space-100);
+    min-block-size: var(--cf-size-control-md);
+    padding: 0 var(--cf-space-250);
+    border: var(--cf-border-width-thin) solid var(--cf-color-action-secondary-border);
+    border-radius: var(--cf-radius-control);
+    background: var(--cf-color-action-secondary-background);
+    color: var(--cf-color-action-secondary-text);
+    font-family: var(--cf-type-label-lg-font-family);
+    font-weight: var(--cf-font-weight-semibold);
+    font-size: var(--cf-type-label-lg-font-size);
+    line-height: var(--cf-type-label-lg-line-height);
+    letter-spacing: var(--cf-type-label-lg-letter-spacing);
     white-space: nowrap;
     cursor: pointer;
     user-select: none;
     transition:
-      background-color var(--bx-motion-duration-fast) var(--bx-motion-easing-standard),
-      border-color var(--bx-motion-duration-fast) var(--bx-motion-easing-standard);
+      background-color var(--cf-motion-duration-fast) var(--cf-motion-easing-standard),
+      border-color var(--cf-motion-duration-fast) var(--cf-motion-easing-standard);
   }
 
-  .bx-print-this-page:hover {
-    background: var(--bx-color-action-secondary-background-hover);
+  .cf-print-this-page:hover {
+    background: var(--cf-color-action-secondary-background-hover);
   }
 
-  .bx-print-this-page:active {
-    background: var(--bx-color-action-secondary-background-pressed);
+  .cf-print-this-page:active {
+    background: var(--cf-color-action-secondary-background-pressed);
   }
 
-  .bx-print-this-page:focus-visible {
-    outline: var(--bx-focus-ring-width) solid var(--bx-focus-ring-color);
-    outline-offset: var(--bx-focus-ring-offset);
+  .cf-print-this-page:focus-visible {
+    outline: var(--cf-focus-ring-width) solid var(--cf-focus-ring-color);
+    outline-offset: var(--cf-focus-ring-offset);
   }
 
-  .bx-print-this-page__icon {
+  .cf-print-this-page__icon {
     inline-size: 1.25em;
     block-size: 1.25em;
     flex: none;
   }
 
   @media (forced-colors: active) {
-    .bx-print-this-page {
+    .cf-print-this-page {
       border-color: ButtonText;
     }
   }
 
   /* The button prints nothing. The page's own print theme styles everything else. */
   @media print {
-    .bx-print-this-page {
+    .cf-print-this-page {
       display: none;
     }
   }

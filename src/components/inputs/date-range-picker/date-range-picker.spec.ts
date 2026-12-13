@@ -16,19 +16,19 @@ interface RangeHost extends HTMLElement {
 
 // A range picker with a fixed today, and the parts of it that a person uses.
 async function range(settings: Record<string, unknown> = {}): Promise<{ host: RangeHost; start: HTMLInputElement; end: HTMLInputElement }> {
-  const host = await mountElement<RangeHost>('bx-date-range-picker', { label: 'Stay', today: '2026-10-14', ...settings });
+  const host = await mountElement<RangeHost>('cf-date-range-picker', { label: 'Stay', today: '2026-10-14', ...settings });
   return { host, start: inside<HTMLInputElement>(host, '#start'), end: inside<HTMLInputElement>(host, '#end') };
 }
 
-const day = (host: HTMLElement, date: string): HTMLElement => inside(inside(host, 'bx-calendar'), `[data-date="${date}"]`);
+const day = (host: HTMLElement, date: string): HTMLElement => inside(inside(host, 'cf-calendar'), `[data-date="${date}"]`);
 // Chooses a date in the calendar with Enter, as the keyboard does.
 const choose = (host: HTMLElement, date: string): Promise<KeyboardEvent> => press(day(host, date), 'Enter');
-const errorsOf = (host: HTMLElement): string[] => textsOf(host, '.bx-inline-validation-message');
+const errorsOf = (host: HTMLElement): string[] => textsOf(host, '.cf-inline-validation-message');
 const status = (host: HTMLElement): string => textsOf(host, '[role="status"]')[0] ?? '';
 
 describe('date-range-picker', () => {
-  it('renders bx-date-range-picker with its defaults', async () => {
-    const host = await mount('<bx-date-range-picker></bx-date-range-picker>');
+  it('renders cf-date-range-picker with its defaults', async () => {
+    const host = await mount('<cf-date-range-picker></cf-date-range-picker>');
     expect(host.classList.contains('hydrated')).toBe(true);
   });
 
@@ -90,20 +90,20 @@ describe('date-range-picker', () => {
 
   it('opens from the field that Alt+Arrow Down is pressed in, moves the focus into the calendar, and closes with Escape and the focus on that button', async () => {
     const { host, end } = await range({ start: '2026-10-20', end: '2026-10-22' });
-    const endButton = inside(host, '.bx-date-range-picker__item--end .bx-date-picker__button');
+    const endButton = inside(host, '.cf-date-range-picker__item--end .cf-date-picker__button');
     await press(end, 'ArrowDown');
     expect(host.open).toBe(false);
     await press(end, 'ArrowDown', { altKey: true });
     await rendered();
-    expect([host.open, endButton.getAttribute('aria-expanded'), inside(host, 'bx-calendar').shadowRoot?.activeElement]).toEqual([true, 'true', day(host, '2026-10-20')]);
-    await press(inside(host, 'bx-calendar'), 'Escape');
+    expect([host.open, endButton.getAttribute('aria-expanded'), inside(host, 'cf-calendar').shadowRoot?.activeElement]).toEqual([true, 'true', day(host, '2026-10-20')]);
+    await press(inside(host, 'cf-calendar'), 'Escape');
     expect([host.open, host.shadowRoot?.activeElement]).toEqual([false, endButton]);
   });
 
   it('chooses a range in the calendar: the first date sets the start and keeps it open, the second sets the end, tells the page once, and closes', async () => {
     const { host, start, end } = await range();
     const [inputs, changes] = [heard(host, 'input'), heard(host, 'change')];
-    await click(inside(host, '.bx-date-range-picker__item--start .bx-date-picker__button'));
+    await click(inside(host, '.cf-date-range-picker__item--start .cf-date-picker__button'));
     expect(status(host)).toBe('Choose a start date, then an end date.');
     await choose(host, '2026-10-20');
     expect([host.start, host.end, start.value, host.open, inputs.length, changes.length]).toEqual(['2026-10-20', '', '10/20/2026', true, 1, 0]);
@@ -127,8 +127,8 @@ describe('date-range-picker', () => {
   });
 
   it('submits the form when Enter is pressed in a field, and a form reset puts back the dates it started with', async () => {
-    const form = await mount<HTMLFormElement>('<form><bx-date-range-picker label="Stay" start="2026-10-20" end="2026-10-25"></bx-date-range-picker></form>');
-    const host = inside(form, 'bx-date-range-picker') as RangeHost;
+    const form = await mount<HTMLFormElement>('<form><cf-date-range-picker label="Stay" start="2026-10-20" end="2026-10-25"></cf-date-range-picker></form>');
+    const host = inside(form, 'cf-date-range-picker') as RangeHost;
     await rendered();
     const submit = vi.spyOn(form, 'requestSubmit').mockImplementation(() => undefined);
     const start = inside<HTMLInputElement>(host, '#start');
@@ -161,9 +161,9 @@ describe('date-range-picker', () => {
     expect(host.open).toBe(true);
     await point(document.body, 'pointerdown');
     expect(host.open).toBe(false);
-    await click(inside(host, '.bx-date-picker__button'));
+    await click(inside(host, '.cf-date-picker__button'));
     expect(host.open).toBe(true);
-    await click(inside(host, '.bx-date-picker__button'));
+    await click(inside(host, '.cf-date-picker__button'));
     expect(host.open).toBe(false);
   });
 
@@ -178,7 +178,7 @@ describe('date-range-picker', () => {
 
   it('names each button with its date, and opens the calendar from the end button', async () => {
     const { host } = await range({ start: '2026-10-20', end: '2026-10-25' });
-    const buttons = allInside(host, '.bx-date-picker__button');
+    const buttons = allInside(host, '.cf-date-picker__button');
     expect(buttons.map((b) => b.getAttribute('aria-label'))).toEqual(['Choose start date, October 20, 2026', 'Choose end date, October 25, 2026']);
     await click(buttons[1]!);
     expect([host.open, buttons[1]!.getAttribute('aria-expanded'), buttons[0]!.getAttribute('aria-expanded')]).toEqual([true, 'true', 'true']);

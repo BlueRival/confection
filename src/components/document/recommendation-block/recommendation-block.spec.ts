@@ -7,8 +7,8 @@ import { samples } from './recommendation-block.samples.ts';
 const sheet = fs.readFileSync(path.join(import.meta.dirname, 'recommendation-block.css'), 'utf8');
 
 describe('recommendation-block', () => {
-  it('styles the class bx-recommendation-block', () => {
-    expect(sheet).toMatch(/\.bx-recommendation-block(?![a-z0-9-])/);
+  it('styles the class cf-recommendation-block', () => {
+    expect(sheet).toMatch(/\.cf-recommendation-block(?![a-z0-9-])/);
   });
 });
 

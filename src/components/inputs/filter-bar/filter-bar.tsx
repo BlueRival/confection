@@ -10,9 +10,9 @@ import { resizeObserver } from '../../../shared/observers';
 const WIDE = 800;
 
 // The typing of a slot element in JSX allows no `part` or `class`, so these are given as a spread.
-const SEARCH_SLOT = { part: 'search', class: 'bx-filter-bar__search' };
-const FILTERS_SLOT = { part: 'filters', class: 'bx-filter-bar__filters' };
-const STACKED_SLOT = { class: 'bx-filter-bar__filters bx-filter-bar__filters--stacked' };
+const SEARCH_SLOT = { part: 'search', class: 'cf-filter-bar__search' };
+const FILTERS_SLOT = { part: 'filters', class: 'cf-filter-bar__filters' };
+const STACKED_SLOT = { class: 'cf-filter-bar__filters cf-filter-bar__filters--stacked' };
 
 interface OptionEntry { value?: unknown; label?: unknown; options?: unknown }
 
@@ -56,14 +56,14 @@ const textOf = (control: Element, name: string): string => {
  * `search` slot. The bar shows each active filter as a removable tag, a "Clear all" button, and the result count. In a
  * narrow container the filters move into a drawer behind a "Filters" button.
  *
- * The controls are `bx-select`, `bx-combobox`, `bx-multiselect`, `bx-text-input`, or a native control. A filter is
- * active when its value is not empty. A `bx-multiselect` makes one tag for each chosen value. The bar listens to the
+ * The controls are `cf-select`, `cf-combobox`, `cf-multiselect`, `cf-text-input`, or a native control. A filter is
+ * active when its value is not empty. A `cf-multiselect` makes one tag for each chosen value. The bar listens to the
  * `input` and `change` events of the controls. It never decides which records match: the page does, and sets `count`
  * and `total`.
  *
  * @slot search - The search field.
  * @slot - The filter controls.
- * @fires bx-filters-change - When a control changes, or the user removes a tag or chooses Clear all. `detail.filters`
+ * @fires cf-filters-change - When a control changes, or the user removes a tag or chooses Clear all. `detail.filters`
  *   lists the active filters as `{ name, label, value, text, search }`.
  * @part bar - The block around the bar and what is under it.
  * @part search - The search slot.
@@ -77,11 +77,11 @@ const textOf = (control: Element, name: string): string => {
  * @part drawer - The drawer that holds the filters on a narrow container.
  */
 @Component({
-  tag: 'bx-filter-bar',
+  tag: 'cf-filter-bar',
   styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../../actions/button/button.css', 'filter-bar.css', 'filter-bar.host.css'],
   shadow: true,
 })
-export class BxFilterBar {
+export class CfFilterBar {
   @Element() host!: HTMLElement;
 
   /** The number of results the page shows now. */
@@ -97,7 +97,7 @@ export class BxFilterBar {
   @State() _open = false;
   @State() _filters: ActiveFilter[] = [];
   /** When a control changes, or the user removes a tag or chooses Clear all. `detail.filters` lists the active filters as `{ name, label, value, text, search }`. */
-  @Event({ eventName: 'bx-filters-change', bubbles: true, composed: true, cancelable: false }) bxFiltersChange!: EventEmitter<{ filters: FilterDetail[] }>;
+  @Event({ eventName: 'cf-filters-change', bubbles: true, composed: true, cancelable: false }) cfFiltersChange!: EventEmitter<{ filters: FilterDetail[] }>;
 
   private timer = 0;
   private resizeObserver?: ResizeObserver;
@@ -161,7 +161,7 @@ export class BxFilterBar {
 
   private fire(): void {
     const filters: FilterDetail[] = this._filters.map(({ name, label, value, text, search }) => ({ name, label, value, text, search }));
-    this.bxFiltersChange.emit({ filters });
+    this.cfFiltersChange.emit({ filters });
   }
 
   // Sets a control back to no filter and tells the page through the control's own events.
@@ -198,7 +198,7 @@ export class BxFilterBar {
     const target = this.focusAfter;
     this.focusAfter = null;
     if (target === null) return;
-    const tags = Array.from(this.host.shadowRoot?.querySelectorAll<HTMLElement>('.bx-filter-bar__tag') ?? []);
+    const tags = Array.from(this.host.shadowRoot?.querySelectorAll<HTMLElement>('.cf-filter-bar__tag') ?? []);
     const tag = typeof target === 'number' ? tags[Math.min(target, tags.length - 1)] : undefined;
     if (tag) tag.focus();
     else this.focusSearch();
@@ -222,19 +222,19 @@ export class BxFilterBar {
     if (!this._filters.length) return null;
     const showClear = this._filters.length >= 2 || this._filters.some((f) => f.search);
     return (
-      <div class="bx-filter-bar__summary">
-        <ul part="applied" class="bx-filter-bar__applied" aria-label="Applied filters">
+      <div class="cf-filter-bar__summary">
+        <ul part="applied" class="cf-filter-bar__applied" aria-label="Applied filters">
           {this._filters.map((f, i) => (
             <li>
-              <button part="tag" type="button" class="bx-filter-bar__tag" aria-label={`Remove filter: ${f.text}`}
+              <button part="tag" type="button" class="cf-filter-bar__tag" aria-label={`Remove filter: ${f.text}`}
                 onClick={() => this.removeFilter(i)}>
-                <span class="bx-filter-bar__tag-text">{f.text}</span>
-                <Icon name="close" class="bx-filter-bar__tag-icon" />
+                <span class="cf-filter-bar__tag-text">{f.text}</span>
+                <Icon name="close" class="cf-filter-bar__tag-icon" />
               </button>
             </li>
           ))}
         </ul>
-        {showClear ? <button part="clear-all" type="button" class="bx-button bx-button--tertiary bx-button--sm"
+        {showClear ? <button part="clear-all" type="button" class="cf-button cf-button--tertiary cf-button--sm"
           onClick={() => this.clearAll()}>Clear all</button> : null}
       </div>
     );
@@ -245,9 +245,9 @@ export class BxFilterBar {
     return this._wide
       ? <slot {...FILTERS_SLOT} onSlotchange={this.refresh}></slot>
       : (
-        <button part="filters-button" type="button" class="bx-button bx-button--secondary" aria-haspopup="dialog"
+        <button part="filters-button" type="button" class="cf-button cf-button--secondary" aria-haspopup="dialog"
           aria-expanded={this._open ? 'true' : 'false'} onClick={() => { this._open = true; }}>
-          <Icon name="filter" class="bx-button__icon" /><span>{n ? `Filters (${n})` : 'Filters'}</span>
+          <Icon name="filter" class="cf-button__icon" /><span>{n ? `Filters (${n})` : 'Filters'}</span>
         </button>
       );
   }
@@ -257,24 +257,24 @@ export class BxFilterBar {
     const count = this.count;
     const results = count === undefined ? 'Show results' : `Show ${count} ${count === 1 ? 'result' : 'results'}`;
     return (
-      <bx-drawer part="drawer" heading="Filters" open={this._open} onBx-close={() => { this._open = false; }}>
+      <cf-drawer part="drawer" heading="Filters" open={this._open} onCf-close={() => { this._open = false; }}>
         <slot {...STACKED_SLOT} onSlotchange={this.refresh}></slot>
-        <button slot="footer" type="button" class="bx-button bx-button--primary" onClick={() => { this._open = false; }}>{results}</button>
-      </bx-drawer>
+        <button slot="footer" type="button" class="cf-button cf-button--primary" onClick={() => { this._open = false; }}>{results}</button>
+      </cf-drawer>
     );
   }
 
   render() {
     const countText = this.countText;
     return (
-      <div part="bar" class={{ 'bx-filter-bar': true, 'bx-filter-bar--wide': this._wide }}>
-        <div class="bx-filter-bar__row">
+      <div part="bar" class={{ 'cf-filter-bar': true, 'cf-filter-bar--wide': this._wide }}>
+        <div class="cf-filter-bar__row">
           <slot name="search" {...SEARCH_SLOT} onSlotchange={this.refresh}></slot>
           {this.renderFilters()}
         </div>
         {this.renderDrawer()}
         {this.renderTags()}
-        {countText ? <p part="count" class="bx-filter-bar__count" role="status">{countText}</p> : null}
+        {countText ? <p part="count" class="cf-filter-bar__count" role="status">{countText}</p> : null}
       </div>
     );
   }

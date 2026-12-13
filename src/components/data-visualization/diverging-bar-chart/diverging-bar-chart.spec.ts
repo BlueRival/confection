@@ -9,8 +9,8 @@ import { boxesOf } from '../../../../spec-support/mark-box.ts';
 import { drawn } from '../../../../spec-support/drawn.ts';
 
 describe('diverging-bar-chart', () => {
-  it('renders bx-diverging-bar-chart with its defaults', async () => {
-    const host = await mount('<bx-diverging-bar-chart></bx-diverging-bar-chart>');
+  it('renders cf-diverging-bar-chart with its defaults', async () => {
+    const host = await mount('<cf-diverging-bar-chart></cf-diverging-bar-chart>');
     expect(host.classList.contains('hydrated')).toBe(true);
   });
 
@@ -21,25 +21,25 @@ describe('diverging-bar-chart by a person', () => {
   const DATA = [{ label: 'One', value: 10 }, { label: 'Two', value: 0 }, { label: 'Three', value: -5 }, { label: 'Four', value: null }];
 
   it('reads the bars from the largest down, with a zero, a negative and a missing value, and tells the page once for each move', async () => {
-    const host = await mountElement('bx-diverging-bar-chart', { data: DATA, format: 'number' });
+    const host = await mountElement('cf-diverging-bar-chart', { data: DATA, format: 'number' });
     const { texts, told } = await readKeys(host, ['ArrowRight', 'ArrowRight', 'ArrowRight', 'ArrowRight', 'ArrowLeft']);
     expect(texts).toEqual(['One, increase: +10', 'Two, no change: 0', 'Four, no change: No data', 'Three, decrease: -5', 'Four, no change: No data']);
     expect(indexesOf(told)).toEqual([0, 1, 2, 3, 2]);
   });
 
   it('draws a bar twice as long for twice the value, a negative bar on the other side of the same axis, and none for zero', async () => {
-    const root = await drawn('bx-diverging-bar-chart', { data: [{ label: 'Big', value: 10 }, { label: 'Half', value: 5 }, { label: 'Zero', value: 0 }, { label: 'Down', value: -5 }], format: 'number' }, [600, 300]);
-    const [big, half, down] = boxesOf(root, '.bx-diverging-bar-chart__bar');
+    const root = await drawn('cf-diverging-bar-chart', { data: [{ label: 'Big', value: 10 }, { label: 'Half', value: 5 }, { label: 'Zero', value: 0 }, { label: 'Down', value: -5 }], format: 'number' }, [600, 300]);
+    const [big, half, down] = boxesOf(root, '.cf-diverging-bar-chart__bar');
     expect(big?.width).toBeCloseTo(2 * (half?.width ?? 0), 3);
     expect(down?.width).toBeCloseTo(half?.width ?? 0, 3);
     expect(half?.x0).toBeCloseTo(down?.x1 ?? 0, 3);
-    expect(boxesOf(root, '.bx-diverging-bar-chart__bar')).toHaveLength(3);
+    expect(boxesOf(root, '.cf-diverging-bar-chart__bar')).toHaveLength(3);
   });
 });
 
 checkContract(import.meta.dirname, samples, {
   parts: ['tooltip'],
   settings: ['sort'],
-  classes: ['bx-diverging-bar-chart__bar--active',
+  classes: ['cf-diverging-bar-chart__bar--active',
   ],
 });

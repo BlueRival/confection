@@ -16,11 +16,11 @@ const VARIANTS = ['default', 'standalone', 'subtle', 'on-brand'];
  * @part hidden-text - The visually hidden text "(opens in a new tab)".
  */
 @Component({
-  tag: 'bx-link',
+  tag: 'cf-link',
   styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'link.css', 'link.host.css'],
   shadow: { delegatesFocus: true },
 })
-export class BxLink {
+export class CfLink {
   /** The address the link goes to. */
   @Prop() href = '';
   /** How the link looks: default, standalone, subtle, or on-brand. */
@@ -31,23 +31,23 @@ export class BxLink {
   @Prop({ reflect: true }) arrow = false;
 
   private trailingIcon() {
-    if (this.external) return [ICON_JOINER, <Icon name={NEW_TAB_ICON} class="bx-link__icon" />];
-    return this.arrow ? [ICON_JOINER, <Icon name="arrow-right" class="bx-link__icon" />] : null;
+    if (this.external) return [ICON_JOINER, <Icon name={NEW_TAB_ICON} class="cf-link__icon" />];
+    return this.arrow ? [ICON_JOINER, <Icon name="arrow-right" class="cf-link__icon" />] : null;
   }
 
   render() {
     const variant = VARIANTS.includes(this.variant) ? this.variant : 'default';
     const classes = {
-      'bx-link': true,
-      'bx-link--standalone': variant === 'standalone',
-      'bx-link--on-brand': variant === 'on-brand',
-      'bx-link--subtle': variant === 'subtle',
-      'bx-link--external': this.external,
+      'cf-link': true,
+      'cf-link--standalone': variant === 'standalone',
+      'cf-link--on-brand': variant === 'on-brand',
+      'cf-link--subtle': variant === 'subtle',
+      'cf-link--external': this.external,
     };
     return (
       <a part="base" class={classes} href={this.href || undefined} target={this.external ? NEW_TAB_TARGET : undefined}
         rel={this.external ? NEW_TAB_REL : undefined}><slot></slot>{this.trailingIcon()}{
-        this.external ? <span part="hidden-text" class="bx-visually-hidden-text">{NEW_TAB_TEXT}</span> : null}</a>
+        this.external ? <span part="hidden-text" class="cf-visually-hidden-text">{NEW_TAB_TEXT}</span> : null}</a>
     );
   }
 }

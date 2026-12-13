@@ -7,8 +7,8 @@ import { samples } from './revision-history-table.samples.ts';
 const sheet = fs.readFileSync(path.join(import.meta.dirname, 'revision-history-table.css'), 'utf8');
 
 describe('revision-history-table', () => {
-  it('styles the class bx-revision-history-table', () => {
-    expect(sheet).toMatch(/\.bx-revision-history-table(?![a-z0-9-])/);
+  it('styles the class cf-revision-history-table', () => {
+    expect(sheet).toMatch(/\.cf-revision-history-table(?![a-z0-9-])/);
   });
 });
 

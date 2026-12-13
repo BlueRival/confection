@@ -1,6 +1,6 @@
 import { Component, Element, Event, Fragment, Prop, h } from '@stencil/core';
 import type { EventEmitter, VNode } from '@stencil/core';
-import { BxChart } from '../../../shared/chart';
+import { CfChart } from '../../../shared/chart';
 import { HEIGHTS, formatValue } from '../../../shared/chart.helpers';
 import type { ChartPoint, ChartReading } from '../../../shared/chart.helpers';
 import { SIDE_GAP, shareText, sideColumns, sideName, sideValue, spreadLabels, textWidth } from '../../../shared/chart-parts/chart-parts';
@@ -11,14 +11,14 @@ import type { LevelShape, PyramidLevel, PyramidPlot, PyramidPointFocus } from '.
  * A chart that shows the levels of an order as a pyramid, with the top level first. The area of each level follows its value. `data` is
  * [{ label, value }]. A level without a value has no shape and reads "No data".
  *
- * @fires bx-point-focus - When a level becomes the active reading, by pointer or keyboard. detail: { index, label, value }.
+ * @fires cf-point-focus - When a level becomes the active reading, by pointer or keyboard. detail: { index, label, value }.
  * @part figure - The figure that holds the plot, the summary, and the data table.
  * @part plot - The focusable plot area.
  * @part tooltip - The tooltip.
  * @part table - The data table disclosure.
  */
 @Component({
-  tag: 'bx-pyramid-chart',
+  tag: 'cf-pyramid-chart',
   styleUrls: [
     '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../../data-display/table/table.css',
     '../chart-axis/chart-axis.css', '../chart-tooltip/chart-tooltip.css', '../chart-data-table/chart-data-table.css',
@@ -27,7 +27,7 @@ import type { LevelShape, PyramidLevel, PyramidPlot, PyramidPointFocus } from '.
   ],
   shadow: true,
 })
-export class BxPyramidChart extends BxChart {
+export class CfPyramidChart extends CfChart {
   @Element() host!: HTMLElement;
 
   /** The categorical color of the levels, from 1 to 8. */
@@ -37,7 +37,7 @@ export class BxPyramidChart extends BxChart {
   /** The name of the column of values in the table of the data. */
   @Prop() valueLabel = 'Value';
   /** When a level becomes the active reading, by pointer or keyboard. detail: { index, label, value }. */
-  @Event({ eventName: 'bx-point-focus', bubbles: true, composed: true, cancelable: false }) bxPointFocus!: EventEmitter<PyramidPointFocus>;
+  @Event({ eventName: 'cf-point-focus', bubbles: true, composed: true, cancelable: false }) cfPointFocus!: EventEmitter<PyramidPointFocus>;
 
   protected override kind = 'Pyramid chart';
 
@@ -63,10 +63,10 @@ export class BxPyramidChart extends BxChart {
     const level = this.levels[this.active];
     if (!level) return null;
     return (
-      <div class="bx-chart-tooltip" part="tooltip" aria-hidden="true">
-        <span class="bx-chart-tooltip__value">{formatValue(level.value, this.fmt)}</span>
-        <span class="bx-chart-tooltip__label">{level.label}</span>
-        {level.share === null ? null : <span class="bx-chart-tooltip__label">{shareText(level.share)} of the total</span>}
+      <div class="cf-chart-tooltip" part="tooltip" aria-hidden="true">
+        <span class="cf-chart-tooltip__value">{formatValue(level.value, this.fmt)}</span>
+        <span class="cf-chart-tooltip__label">{level.label}</span>
+        {level.share === null ? null : <span class="cf-chart-tooltip__label">{shareText(level.share)} of the total</span>}
       </div>
     );
   }
@@ -74,7 +74,7 @@ export class BxPyramidChart extends BxChart {
   override componentDidRender(): void {
     super.componentDidRender();
     const level = this.activeChanged() ? this.levels[this.active] : undefined;
-    if (level) this.bxPointFocus.emit({ index: this.active, label: level.label, value: level.value });
+    if (level) this.cfPointFocus.emit({ index: this.active, label: level.label, value: level.value });
   }
 
   private measure(w: number): PyramidPlot {
@@ -111,7 +111,7 @@ export class BxPyramidChart extends BxChart {
     const y = m.rows[i] ?? 0;
     return (
       <Fragment>
-        <rect class="bx-chart-axis__hit" x={-m.shift} y={y - ROW / 2} width={this.width} height={ROW} onPointerEnter={() => { this.active = i; }}></rect>
+        <rect class="cf-chart-axis__hit" x={-m.shift} y={y - ROW / 2} width={this.width} height={ROW} onPointerEnter={() => { this.active = i; }}></rect>
         {sideName(m.lines[i] ?? [], y, i === this.active)}
         {sideValue({ value: m.text(level.value), share: this.shareOf(level) }, m.right + SIDE_GAP, y)}
       </Fragment>
@@ -128,8 +128,8 @@ export class BxPyramidChart extends BxChart {
     const bend = Math.max(name, center - base / 2 - SIDE_GAP / 2);
     return (
       <Fragment>
-        <path class="bx-chart-axis__leader" d={`M${name},${rows[i]} L${bend},${rows[i]} L${center - half},${middle}`} pointer-events="none"></path>
-        <path class={`bx-pyramid-chart__level bx-pyramid-chart__level--s${this.color} ${active ? 'bx-pyramid-chart__level--active' : ''}`}
+        <path class="cf-chart-axis__leader" d={`M${name},${rows[i]} L${bend},${rows[i]} L${center - half},${middle}`} pointer-events="none"></path>
+        <path class={`cf-pyramid-chart__level cf-pyramid-chart__level--s${this.color} ${active ? 'cf-pyramid-chart__level--active' : ''}`}
           d={`M${center - half0},${y0} L${center + half0},${y0} L${center + half1},${y1} L${center - half1},${y1} Z`}
           onPointerEnter={() => { this.active = i; }}></path>
       </Fragment>

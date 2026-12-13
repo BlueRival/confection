@@ -17,7 +17,7 @@ interface SearchHost extends HTMLElement { value: string; open: boolean }
 
 // The search field with its suggestions, its input, and the option that a screen reader is told is active.
 async function search(settings: Record<string, unknown> = {}): Promise<{ host: SearchHost; input: HTMLInputElement; active: () => string | undefined }> {
-  const host = await mountElement<SearchHost>('bx-global-search', { suggestions: FOUND, ...settings });
+  const host = await mountElement<SearchHost>('cf-global-search', { suggestions: FOUND, ...settings });
   const input = inside<HTMLInputElement>(host, 'input');
   const active = (): string | undefined => {
     const id = input.getAttribute('aria-activedescendant');
@@ -27,25 +27,25 @@ async function search(settings: Record<string, unknown> = {}): Promise<{ host: S
 }
 
 describe('global-search', () => {
-  it('renders bx-global-search with its defaults', async () => {
-    const host = await mount('<bx-global-search></bx-global-search>');
+  it('renders cf-global-search with its defaults', async () => {
+    const host = await mount('<cf-global-search></cf-global-search>');
     expect(host.classList.contains('hydrated')).toBe(true);
   });
 
   it('opens when enough is typed, groups the matches by type, and tells the page and a screen reader', async () => {
     const { host, input } = await search();
-    const typed = heard(host, 'bx-search-input');
+    const typed = heard(host, 'cf-search-input');
     await enter(input, 'b');
     expect(host.open).toBe(false);
     await enter(input, 'budget');
     expect([host.open, input.getAttribute('aria-expanded')]).toEqual([true, 'true']);
-    expect(textsOf(host, '.bx-global-search__group-label')).toEqual(['Report', 'Meeting']);
+    expect(textsOf(host, '.cf-global-search__group-label')).toEqual(['Report', 'Meeting']);
     expect(textsOf(host, '[role="option"]')).toEqual(['Budget 2026Yearly planning', 'Quarterly budget', 'Budget review', 'See all results for "budget"']);
     expect(textsOf(host, '[role="status"]')).toEqual(['3 suggestions available']);
     expect(typed).toEqual([{ query: 'b' }, { query: 'budget' }]);
     await enter(input, 'budgetx');
     expect(textsOf(host, '[role="status"]')).toEqual(['No suggestions']);
-    expect(textsOf(host, '.bx-global-search__empty')).toEqual(['No suggestions. Press Enter to search all results.']);
+    expect(textsOf(host, '.cf-global-search__empty')).toEqual(['No suggestions. Press Enter to search all results.']);
   });
 
   it('moves with the arrow keys through the suggestions and the all results entry, and wraps around', async () => {
@@ -62,8 +62,8 @@ describe('global-search', () => {
 
   it('chooses the active suggestion with Enter, once, and goes nowhere when the page cancels it', async () => {
     const { host, input } = await search({ value: 'review' });
-    const chosen = heard(host, 'bx-search-select');
-    host.addEventListener('bx-search-select', (event) => event.preventDefault());
+    const chosen = heard(host, 'cf-search-select');
+    host.addEventListener('cf-search-select', (event) => event.preventDefault());
     await press(input, ['ArrowDown', 'Enter']);
     expect(chosen).toEqual([{ label: 'Budget review', type: 'Meeting', href: '#budget-review' }]);
     expect(host.open).toBe(false);
@@ -72,8 +72,8 @@ describe('global-search', () => {
 
   it('sends the trimmed query with Enter on no suggestion and on the all results entry, and not when it is empty', async () => {
     const { host, input } = await search();
-    const sent = heard(host, 'bx-search');
-    host.addEventListener('bx-search', (event) => event.preventDefault());
+    const sent = heard(host, 'cf-search');
+    host.addEventListener('cf-search', (event) => event.preventDefault());
     await press(input, 'Enter');
     expect(sent).toEqual([]);
     await enter(input, '  budget ');
@@ -81,7 +81,7 @@ describe('global-search', () => {
     await press(input, ['ArrowDown', 'ArrowDown', 'ArrowDown', 'ArrowDown', 'Enter']);
     expect(sent).toEqual([{ query: 'budget' }, { query: 'budget' }]);
     expect(host.open).toBe(false);
-    await click(inside(host, '.bx-global-search__submit'));
+    await click(inside(host, '.cf-global-search__submit'));
     expect(sent).toHaveLength(3);
   });
 
@@ -91,7 +91,7 @@ describe('global-search', () => {
     await press(input, 'Enter');
     await press(input, ['ArrowDown', 'ArrowDown', 'Enter']);
     expect(assign.mock.calls.map(([url]) => String(url).replace(window.location.origin, ''))).toEqual(['/find?q=budget', '#quarterly']);
-    for (const name of ['bx-search', 'bx-search-select']) host.addEventListener(name, (event) => event.preventDefault());
+    for (const name of ['cf-search', 'cf-search-select']) host.addEventListener(name, (event) => event.preventDefault());
     await press(input, 'Enter');
     await press(input, ['ArrowDown', 'Enter']);
     expect(assign).toHaveBeenCalledTimes(2);
@@ -109,7 +109,7 @@ describe('global-search', () => {
 
   it('closes with Escape, then clears the text with the next Escape, and closes with Tab', async () => {
     const { host, input } = await search({ value: 'budget' });
-    const typed = heard(host, 'bx-search-input');
+    const typed = heard(host, 'cf-search-input');
     await press(input, 'ArrowDown');
     expect(host.open).toBe(true);
     await press(input, 'Escape');
@@ -130,8 +130,8 @@ describe('global-search', () => {
     await leave(input);
     expect(host.open).toBe(false);
     await press(input, 'ArrowDown');
-    const chosen = heard(host, 'bx-search-select');
-    host.addEventListener('bx-search-select', (event) => event.preventDefault());
+    const chosen = heard(host, 'cf-search-select');
+    host.addEventListener('cf-search-select', (event) => event.preventDefault());
     // A press on a suggestion leaves the focus in the field, or the list would close before the click.
     const presses = await Promise.all(allInside(host, '[role="option"]').map((option) => point(option, 'pointerdown')));
     expect(presses.map((one) => one.defaultPrevented)).toEqual([true, true, true, true]);

@@ -31,11 +31,11 @@ function meets(password: string, rule: PasswordRule): boolean {
  * @part icon - The check mark of a rule that is met.
  */
 @Component({
-  tag: 'bx-password-strength',
+  tag: 'cf-password-strength',
   styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'password-strength.css', 'password-strength.host.css'],
   shadow: true,
 })
-export class BxPasswordStrength {
+export class CfPasswordStrength {
   @Element() host!: HTMLElement;
 
   /** The id of the password field. */
@@ -63,7 +63,7 @@ export class BxPasswordStrength {
   }
 
   componentWillRender(): void {
-    applyDefaults<BxPasswordStrength>(this, DEFAULTS);
+    applyDefaults<CfPasswordStrength>(this, DEFAULTS);
   }
 
   @Watch('for')
@@ -96,26 +96,26 @@ export class BxPasswordStrength {
 
   private renderRule(rule: PasswordRule, met: boolean) {
     return (
-      <li part="rule" class={{ 'bx-password-strength__rule': true, 'bx-password-strength__rule--met': met }}>
-        <span class="bx-password-strength__mark" aria-hidden="true">{met ? <Icon name="check" class="bx-password-strength__icon" /> : null}</span>
-        <span>{rule.text}<span class="bx-visually-hidden-text">{met ? ', met' : ', not met yet'}</span></span>
+      <li part="rule" class={{ 'cf-password-strength__rule': true, 'cf-password-strength__rule--met': met }}>
+        <span class="cf-password-strength__mark" aria-hidden="true">{met ? <Icon name="check" class="cf-password-strength__icon" /> : null}</span>
+        <span>{rule.text}<span class="cf-visually-hidden-text">{met ? ', met' : ', not met yet'}</span></span>
       </li>
     );
   }
 
   render() {
     return (
-      <div part="wrapper" class="bx-password-strength">
+      <div part="wrapper" class="cf-password-strength">
         <slot onSlotchange={this.handleSlotChange}></slot>
         {this.rules.length > 0 ? (
           <div>
-            <p part="heading" id="heading" class="bx-password-strength__heading">{this.heading}</p>
-            <ul part="list" class="bx-password-strength__rules" role="list" aria-labelledby="heading">
+            <p part="heading" id="heading" class="cf-password-strength__heading">{this.heading}</p>
+            <ul part="list" class="cf-password-strength__rules" role="list" aria-labelledby="heading">
               {this.rules.map((rule, i) => this.renderRule(rule, this.met[i] ?? false))}
             </ul>
           </div>
         ) : null}
-        <p class="bx-visually-hidden-text" aria-live="polite">{this.announcement}</p>
+        <p class="cf-visually-hidden-text" aria-live="polite">{this.announcement}</p>
       </div>
     );
   }

@@ -23,24 +23,24 @@ const PERIODS: SampleValue = [{ value: '7', label: 'Last 7 days' }, { value: '30
 const TEAMS: SampleValue = [{ value: 'all', label: 'All teams' }, { value: 'storefront', label: 'Storefront' }, { value: 'booking', label: 'Booking' }, { value: 'records', label: 'Records team' }];
 const SEVERITIES: SampleValue = [{ value: 'all', label: 'All severities' }, { value: 'critical', label: 'Critical' }, { value: 'high', label: 'High' }];
 
-const select = (name: string, label: string, hint = ''): string => `<bx-select slot="filters" data-inner="${name}" label="${label}"${hint ? ` hint="${hint}"` : ''}></bx-select>`;
-const menu = (title: string, name: string): string => `<bx-dropdown-menu slot="actions" data-inner="${name}" icon-only variant="tertiary" size="sm" align="end" label="Actions for ${title}"></bx-dropdown-menu>`;
+const select = (name: string, label: string, hint = ''): string => `<cf-select slot="filters" data-inner="${name}" label="${label}"${hint ? ` hint="${hint}"` : ''}></cf-select>`;
+const menu = (title: string, name: string): string => `<cf-dropdown-menu slot="actions" data-inner="${name}" icon-only variant="tertiary" size="sm" align="end" label="Actions for ${title}"></cf-dropdown-menu>`;
 const ACTIONS: SampleValue = [{ label: 'Download CSV', value: 'csv', icon: 'download' }, { label: 'View full screen', value: 'fullscreen', icon: 'external' }];
 const card = (heading: string, takeaway: string, chart: string, id: string, eyebrow = 'Last 30 days'): string =>
-  `<bx-chart-card eyebrow="${eyebrow}" heading="${heading}" level="3" takeaway="${takeaway}" as-of="October 30, 2026, 6:00 a.m. UTC" source="Billing export">${menu(heading, `${id}-menu`)}${chart}</bx-chart-card>`;
-const item = (body: string, wide = false): string => `<bx-chart-page-item${wide ? ' wide' : ''}>${body}</bx-chart-page-item>`;
+  `<cf-chart-card eyebrow="${eyebrow}" heading="${heading}" level="3" takeaway="${takeaway}" as-of="October 30, 2026, 6:00 a.m. UTC" source="Billing export">${menu(heading, `${id}-menu`)}${chart}</cf-chart-card>`;
+const item = (body: string, wide = false): string => `<cf-chart-page-item${wide ? ' wide' : ''}>${body}</cf-chart-page-item>`;
 const menus = (...ids: string[]): Record<string, SampleValue> => Object.fromEntries(ids.map((id) => [`${id}-menu`, { items: ACTIONS }]));
 
-const lineChart = (name: string, area = false): string => `<bx-line-chart data-inner="${name}" label="Daily spend, October 2026" format="currency"${area ? ' area' : ''} summary="Spend rose slowly through October and stayed under the daily budget."></bx-line-chart>`;
-const hbar = (name: string): string => `<bx-horizontal-bar-chart data-inner="${name}" label="Spend by service" format="currency" category-label="Service" value-label="Spend, last 30 days" summary="Compute is the largest service."></bx-horizontal-bar-chart>`;
-const donut = (name: string): string => `<bx-donut-chart data-inner="${name}" label="Spend by environment" center-label="Spend" format="currency" category-label="Environment" value-label="Spend" summary="Production is the largest environment of 3."></bx-donut-chart>`;
-const bar = (name: string): string => `<bx-bar-chart data-inner="${name}" label="Open findings by severity" category-label="Severity" value-label="Open findings" summary="Low severity findings are the most common."></bx-bar-chart>`;
-const stacked = (name: string): string => `<bx-stacked-bar-chart data-inner="${name}" label="Spend by team and service" format="currency" category-label="Team" summary="Compute and analytics are the two largest services for every team."></bx-stacked-bar-chart>`;
+const lineChart = (name: string, area = false): string => `<cf-line-chart data-inner="${name}" label="Daily spend, October 2026" format="currency"${area ? ' area' : ''} summary="Spend rose slowly through October and stayed under the daily budget."></cf-line-chart>`;
+const hbar = (name: string): string => `<cf-horizontal-bar-chart data-inner="${name}" label="Spend by service" format="currency" category-label="Service" value-label="Spend, last 30 days" summary="Compute is the largest service."></cf-horizontal-bar-chart>`;
+const donut = (name: string): string => `<cf-donut-chart data-inner="${name}" label="Spend by environment" center-label="Spend" format="currency" category-label="Environment" value-label="Spend" summary="Production is the largest environment of 3."></cf-donut-chart>`;
+const bar = (name: string): string => `<cf-bar-chart data-inner="${name}" label="Open findings by severity" category-label="Severity" value-label="Open findings" summary="Low severity findings are the most common."></cf-bar-chart>`;
+const stacked = (name: string): string => `<cf-stacked-bar-chart data-inner="${name}" label="Spend by team and service" format="currency" category-label="Team" summary="Compute and analytics are the two largest services for every team."></cf-stacked-bar-chart>`;
 
 export const samples: readonly Sample[] = [
   {
     name: 'Filters and five charts',
-    tag: 'bx-chart-page',
+    tag: 'cf-chart-page',
     settings: {
       eyebrow: 'Budgets and security',
       heading: 'Platform spend and findings',
@@ -69,7 +69,7 @@ export const samples: readonly Sample[] = [
   },
   {
     name: 'No filters, two charts',
-    tag: 'bx-chart-page',
+    tag: 'cf-chart-page',
     settings: { heading: 'Spend by environment', headingLevel: 2, statement: 'September 2026, production and test' },
     html: [item(card('Storefront spend', 'Storefront spend grew 6 percent.', lineChart('single', true), 'f', 'October 2026')), item(card('Spend by environment', 'Test is a fifth of spend.', donut('split'), 'g', 'September 2026'))].join(''),
     inner: {
@@ -80,7 +80,7 @@ export const samples: readonly Sample[] = [
   },
   {
     name: 'Custom filters label',
-    tag: 'bx-chart-page',
+    tag: 'cf-chart-page',
     settings: { eyebrow: 'Security', heading: 'Open findings', lead: 'Findings that are open in the storefront projects.', filterLabel: 'Choose what to show', statement: 'As of October 30, 2026' },
     html: [select('severity', 'Severity'), item(card('Findings by severity', '125 findings are open.', bar('open'), 'h', 'As of October 30, 2026'), true)].join(''),
     inner: { severity: { options: SEVERITIES, value: 'all' }, open: { data: FINDINGS }, ...menus('h') },

@@ -9,8 +9,8 @@ import { checkContract } from '../../../../spec-support/contract.ts';
 import { checkReading } from '../../../../spec-support/chart-reading.ts';
 
 describe('proportion-bar', () => {
-  it('renders bx-proportion-bar with its defaults', async () => {
-    const host = await mount('<bx-proportion-bar></bx-proportion-bar>');
+  it('renders cf-proportion-bar with its defaults', async () => {
+    const host = await mount('<cf-proportion-bar></cf-proportion-bar>');
     expect(host.classList.contains('hydrated')).toBe(true);
   });
 
@@ -18,26 +18,26 @@ describe('proportion-bar', () => {
 });
 
 // A label inside a fill is small text. The palette has a label color for each series color, which reaches 4.5:1 on it.
-describe('the labels inside the fills of bx-proportion-bar', () => {
+describe('the labels inside the fills of cf-proportion-bar', () => {
   it('name the series of their fill', async () => {
-    const root = await drawChart('bx-proportion-bar', samples[0]?.settings ?? {});
-    const labels = labelsOffTheirFill(root, 'bx-proportion-bar__label');
+    const root = await drawChart('cf-proportion-bar', samples[0]?.settings ?? {});
+    const labels = labelsOffTheirFill(root, 'cf-proportion-bar__label');
     expect(labels.inFills).toBeGreaterThan(0);
     expect(labels.off).toEqual([]);
   });
 
   it('take the label color of their series', () => {
-    expect(seriesWithoutLabelColor(path.join(import.meta.dirname, 'proportion-bar.css'), 'bx-proportion-bar__label')).toEqual([]);
+    expect(seriesWithoutLabelColor(path.join(import.meta.dirname, 'proportion-bar.css'), 'cf-proportion-bar__label')).toEqual([]);
   });
 });
 
 checkContract(import.meta.dirname, samples, {
   parts: ['tooltip'],
   settings: ['dense', 'size'],
-  classes: ['bx-proportion-bar__label--other', 'bx-proportion-bar__label--s5', 'bx-proportion-bar__label--s6',
-    'bx-proportion-bar__label--s7', 'bx-proportion-bar__label--s8', 'bx-proportion-bar__label--severity-critical',
-    'bx-proportion-bar__label--severity-high', 'bx-proportion-bar__label--severity-low', 'bx-proportion-bar__label--severity-medium', 'bx-proportion-bar__segment--active', 'bx-proportion-bar__segment--s6',
-    'bx-proportion-bar__segment--s7', 'bx-proportion-bar__segment--s8',
-    'bx-proportion-bar__swatch--other',
+  classes: ['cf-proportion-bar__label--other', 'cf-proportion-bar__label--s5', 'cf-proportion-bar__label--s6',
+    'cf-proportion-bar__label--s7', 'cf-proportion-bar__label--s8', 'cf-proportion-bar__label--severity-critical',
+    'cf-proportion-bar__label--severity-high', 'cf-proportion-bar__label--severity-low', 'cf-proportion-bar__label--severity-medium', 'cf-proportion-bar__segment--active', 'cf-proportion-bar__segment--s6',
+    'cf-proportion-bar__segment--s7', 'cf-proportion-bar__segment--s8',
+    'cf-proportion-bar__swatch--other',
   ],
 });

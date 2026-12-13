@@ -3,7 +3,7 @@ import type { Sample } from '../../../../spec-support/sample.ts';
 export const samples: readonly Sample[] = [
   {
     name: 'Budget used, watch band',
-    tag: 'bx-gauge',
+    tag: 'cf-gauge',
     settings: {
       label: 'Share of the FY2026 cloud budget used', format: 'percent', value: 82, min: 0, max: 100,
       bands: [{ from: 0, to: 70, label: 'On track', tone: 'good' }, { from: 70, to: 90, label: 'Watch', tone: 'caution' }, { from: 90, to: 100, label: 'Over', tone: 'bad' }],
@@ -13,7 +13,7 @@ export const samples: readonly Sample[] = [
   },
   {
     name: 'Patch compliance, target met, large',
-    tag: 'bx-gauge',
+    tag: 'cf-gauge',
     settings: {
       label: 'Servers patched within 30 days', format: 'percent', size: 'lg', value: 96.4, min: 0, max: 100,
       bands: [{ from: 0, to: 80, label: 'Below target', tone: 'bad' }, { from: 80, to: 95, label: 'Near target', tone: 'caution' }, { from: 95, to: 100, label: 'Target met', tone: 'good' }],
@@ -23,7 +23,7 @@ export const samples: readonly Sample[] = [
   },
   {
     name: 'Error rate, small, over budget',
-    tag: 'bx-gauge',
+    tag: 'cf-gauge',
     settings: {
       label: 'Requests that failed, last hour', format: 'percent', size: 'sm', value: 3.4, min: 0, max: 5,
       bands: [{ from: 0, to: 1, label: 'Healthy', tone: 'good' }, { from: 1, to: 3, label: 'Elevated', tone: 'caution' }, { from: 3, to: 5, label: 'Critical', tone: 'bad' }],

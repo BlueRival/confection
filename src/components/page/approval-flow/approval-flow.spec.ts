@@ -8,15 +8,15 @@ import { checkContract } from '../../../../spec-support/contract.ts';
 import { samples } from './approval-flow.samples.ts';
 
 describe('approval-flow', () => {
-  it('renders bx-approval-flow with its defaults', async () => {
-    const host = await mount('<bx-approval-flow></bx-approval-flow>');
+  it('renders cf-approval-flow with its defaults', async () => {
+    const host = await mount('<cf-approval-flow></cf-approval-flow>');
     expect(host.classList.contains('hydrated')).toBe(true);
   });
 });
 
-const STAGES = ['Request', 'Review', 'Decision', 'Notification'].map((name) => `<bx-approval-stage name="${name}" detail="${name} detail"></bx-approval-stage>`).join('');
+const STAGES = ['Request', 'Review', 'Decision', 'Notification'].map((name) => `<cf-approval-stage name="${name}" detail="${name} detail"></cf-approval-stage>`).join('');
 
-const flow = (settings: Record<string, unknown> = {}): Promise<HTMLElement> => mountElement('bx-approval-flow', { number: 'REQ-1', ...settings }, STAGES);
+const flow = (settings: Record<string, unknown> = {}): Promise<HTMLElement> => mountElement('cf-approval-flow', { number: 'REQ-1', ...settings }, STAGES);
 const actionButton = (host: HTMLElement, label: string): HTMLElement => {
   const found = allInside(host, '[part="action"]').find((button) => button.textContent?.trim() === label);
   if (!found) throw new Error(`no action ${label}`);
@@ -28,9 +28,9 @@ describe('approval-flow behavior', () => {
   it('submits a draft: tells the page the action, then the new state, and shows the status, the stages, the actions, and the announcement', async () => {
     const host = await flow();
     const order: string[] = [];
-    host.addEventListener('bx-action', () => order.push('action'));
-    host.addEventListener('bx-state-change', () => order.push('state'));
-    const changes = heard(host, 'bx-state-change');
+    host.addEventListener('cf-action', () => order.push('action'));
+    host.addEventListener('cf-state-change', () => order.push('state'));
+    const changes = heard(host, 'cf-state-change');
     expect(textsOf(host, '[part="status-pill"]')).toEqual(['Draft']);
     expect(markers(host)).toEqual(['current', 'upcoming', 'upcoming', 'upcoming']);
     await click(actionButton(host, 'Submit for approval'));
@@ -45,12 +45,12 @@ describe('approval-flow behavior', () => {
 
   it('tells the page about delete without changing the state, and restarts a rejected request as a draft', async () => {
     const host = await flow();
-    const actions = heard(host, 'bx-action');
-    const changes = heard(host, 'bx-state-change');
+    const actions = heard(host, 'cf-action');
+    const changes = heard(host, 'cf-state-change');
     await click(actionButton(host, 'Delete draft'));
     expect([actions, changes, host.getAttribute('state')]).toEqual([[{ action: 'delete' }], [], 'Draft']);
     const rejected = await flow({ state: 'Rejected' });
-    const restarted = heard(rejected, 'bx-state-change');
+    const restarted = heard(rejected, 'cf-state-change');
     await click(actionButton(rejected, 'Start a new request'));
     expect(restarted).toEqual([{ state: 'Draft', previous: 'Rejected', action: 'restart' }]);
   });
@@ -58,25 +58,25 @@ describe('approval-flow behavior', () => {
   it('resubmits a returned request', async () => {
     const host = await flow({ state: 'Returned' });
     expect(markers(host)).toEqual(['done', 'done', 'returned', 'done']);
-    const changes = heard(host, 'bx-state-change');
+    const changes = heard(host, 'cf-state-change');
     await click(actionButton(host, 'Edit and resubmit'));
     expect(changes).toEqual([{ state: 'Submitted', previous: 'Returned', action: 'resubmit' }]);
   });
 
   it('asks before it withdraws, and returns to Draft only when the person confirms', async () => {
     const host = await flow({ state: 'In review' });
-    const changes = heard(host, 'bx-state-change');
-    const actions = heard(host, 'bx-action');
+    const changes = heard(host, 'cf-state-change');
+    const actions = heard(host, 'cf-action');
     for (const confirm of [false, true]) {
       await click(actionButton(host, 'Withdraw request'));
-      const dialog = document.body.querySelector('bx-confirmation-dialog');
+      const dialog = document.body.querySelector('cf-confirmation-dialog');
       expect(dialog).not.toBeNull();
       expect(Reflect.get(dialog!, 'heading')).toBe('Withdraw this request?');
       expect(Reflect.get(dialog!, 'message')).toContain('REQ-1');
-      if (confirm) await send(dialog!, new CustomEvent('bx-confirm'));
-      await send(dialog!, new CustomEvent('bx-close'));
+      if (confirm) await send(dialog!, new CustomEvent('cf-confirm'));
+      await send(dialog!, new CustomEvent('cf-close'));
       expect(changes.length).toBe(confirm ? 1 : 0);
-      expect(document.body.querySelector('bx-confirmation-dialog')).toBeNull();
+      expect(document.body.querySelector('cf-confirmation-dialog')).toBeNull();
     }
     expect(actions).toEqual([{ action: 'withdraw' }, { action: 'withdraw' }]);
     expect(changes).toEqual([{ state: 'Draft', previous: 'In review', action: 'withdraw' }]);
@@ -88,9 +88,9 @@ describe('approval-flow behavior', () => {
     expect(allInside(none, '[part="next"]')).toEqual([]);
     const host = await flow({ nextWho: 'Marcus Bell', nextWhen: 'November 3' });
     expect([textsOf(host, '[part="next-who"]'), textsOf(host, '[part="next-when"]')]).toEqual([['Marcus Bell'], ['November 3']]);
-    expect(inside(host, '[part="next"]').classList.contains('bx-approval-flow__next--closed')).toBe(false);
+    expect(inside(host, '[part="next"]').classList.contains('cf-approval-flow__next--closed')).toBe(false);
     const rejected = await flow({ state: 'Rejected', nextWho: 'Nobody' });
-    expect(inside(rejected, '[part="next"]').classList.contains('bx-approval-flow__next--closed')).toBe(true);
+    expect(inside(rejected, '[part="next"]').classList.contains('cf-approval-flow__next--closed')).toBe(true);
     expect(allInside(rejected, '[part="next-when"]')).toEqual([]);
   });
 
@@ -99,7 +99,7 @@ describe('approval-flow behavior', () => {
     const host = await flow({ events, headingLevel: 3, activityHeading: 'History' });
     expect(inside(host, '[part="activity-title"]').localName).toBe('h3');
     expect(textsOf(host, '[part="activity-title"]')).toEqual(['History']);
-    expect([textsOf(host, '.bx-approval-flow__event-date'), textsOf(host, '.bx-approval-flow__event-text')]).toEqual([['Nov 2', 'Oct 30'], ['Returned', 'Submitted']]);
+    expect([textsOf(host, '.cf-approval-flow__event-date'), textsOf(host, '.cf-approval-flow__event-text')]).toEqual([['Nov 2', 'Oct 30'], ['Returned', 'Submitted']]);
     expect(allInside(await flow(), '[part="activity"]')).toEqual([]);
   });
 });

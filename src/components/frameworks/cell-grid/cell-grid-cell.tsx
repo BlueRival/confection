@@ -1,19 +1,19 @@
-// One cell of a bx-cell-grid. It draws nothing itself.
+// One cell of a cf-cell-grid. It draws nothing itself.
 import { Component, Element, Prop } from '@stencil/core';
 import { redrawParent } from '../../../shared/slots';
 
 /**
- * One cell of a `bx-cell-grid` that differs from an empty cell. It draws nothing itself: the grid draws it. Place it
+ * One cell of a `cf-cell-grid` that differs from an empty cell. It draws nothing itself: the grid draws it. Place it
  * with `row` and `column`, or with `number`, counted from 1.
  *
  * @slot - What the cell holds: a letter, or a marker. A cell with a `label` is an image to assistive technology, so what
  *   it holds is hidden from it.
  */
 @Component({
-  tag: 'bx-cell-grid-cell',
+  tag: 'cf-cell-grid-cell',
   shadow: false,
 })
-export class BxCellGridCell {
+export class CfCellGridCell {
   @Element() host!: HTMLElement;
 
   /** The row of the cell, counted from 1. */

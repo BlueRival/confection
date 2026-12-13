@@ -1,6 +1,6 @@
 // Base class for every form control: everything but the value, which is the label, the hint, the error, and the tie to
-// the form. BxFormControl (form-control.tsx) adds a value that is one text, which is what nearly every control has. A
-// control whose value is something else, such as a list, extends BxField and declares its own value. BxField joins the host element to its form through ElementInternals, so the
+// the form. CfFormControl (form-control.tsx) adds a value that is one text, which is what nearly every control has. A
+// control whose value is something else, such as a list, extends CfField and declares its own value. CfField joins the host element to its form through ElementInternals, so the
 // control submits, resets, disables, and validates like a native input. A subclass renders one native control with
 // the id "control" and uses this class for everything that is shared. The subclass is the component: it sets
 // `formAssociated: true` and `shadow: { delegatesFocus: true }`, and declares the host element and the internals
@@ -12,7 +12,7 @@ import { Icon } from './icon/icon';
 
 export type NativeControl = HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement;
 
-export abstract class BxField {
+export abstract class CfField {
   abstract host: HTMLElement;
   abstract internals: ElementInternals;
 
@@ -82,23 +82,23 @@ export abstract class BxField {
 
   // The label, hint, and error that sit above every control, in the form-field structure.
   renderLabel(tag: 'label' | 'legend' = 'label'): VNode {
-    const optional = this.optional && !this.required ? [' ', <span class="bx-form-field__optional">(optional)</span>] : null;
-    const classes = `bx-form-field__label${this.hideLabel ? ' bx-visually-hidden-text' : ''}`;
+    const optional = this.optional && !this.required ? [' ', <span class="cf-form-field__optional">(optional)</span>] : null;
+    const classes = `cf-form-field__label${this.hideLabel ? ' cf-visually-hidden-text' : ''}`;
     return tag === 'legend'
       ? <legend class={classes}>{this.label}{optional}</legend>
       : <label class={classes} id="label" htmlFor="control">{this.label}{optional}</label>;
   }
 
   renderHint(): VNode | null {
-    return this.hint ? <p class="bx-form-field__hint" id="hint">{this.hint}</p> : null;
+    return this.hint ? <p class="cf-form-field__hint" id="hint">{this.hint}</p> : null;
   }
 
   // Chromium takes the role of paragraph away from a `p` that is a flex box. Without the role a screen reader leaves the error out when it reads the group.
   renderError(): VNode | null {
     return this.shownError ? (
-      <p role="paragraph" class="bx-inline-validation-message" id="error">
-        <Icon name="error" class="bx-inline-validation-message__icon" />
-        <span class="bx-visually-hidden-text">Error: </span>{this.shownError}
+      <p role="paragraph" class="cf-inline-validation-message" id="error">
+        <Icon name="error" class="cf-inline-validation-message__icon" />
+        <span class="cf-visually-hidden-text">Error: </span>{this.shownError}
       </p>
     ) : null;
   }

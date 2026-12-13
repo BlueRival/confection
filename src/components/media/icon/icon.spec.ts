@@ -7,8 +7,8 @@ import { samples } from './icon.samples.ts';
 const sheet = fs.readFileSync(path.join(import.meta.dirname, 'icon.css'), 'utf8');
 
 describe('icon', () => {
-  it('styles the class bx-icon', () => {
-    expect(sheet).toMatch(/\.bx-icon(?![a-z0-9-])/);
+  it('styles the class cf-icon', () => {
+    expect(sheet).toMatch(/\.cf-icon(?![a-z0-9-])/);
   });
 });
 

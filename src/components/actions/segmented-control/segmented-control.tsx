@@ -8,7 +8,7 @@ import type { Size } from '../../../shared/setting-types';
 
 /**
  * A set of mutually exclusive options shown as joined segments, for switching a view or a mode, such as List, Board, and
- * Calendar. Put one `bx-segmented-control-option` inside it for each option, or set `options`. Follows the Radio Group
+ * Calendar. Put one `cf-segmented-control-option` inside it for each option, or set `options`. Follows the Radio Group
  * pattern of the WAI-ARIA Authoring Practices: the arrow keys move focus and choose the option.
  *
  * With `multiple` the user chooses any number of options, such as Bold and Italic. Each segment is then a button that is on or
@@ -16,7 +16,7 @@ import type { Size } from '../../../shared/setting-types';
  *
  * Each entry of `options` is `{ value, label, icon, disabled }`. `value` defaults to `label`.
  *
- * @slot - The `bx-segmented-control-option` elements.
+ * @slot - The `cf-segmented-control-option` elements.
  * @fires change - When the user chooses an option. `detail.value` is the value of the new option, and with `multiple`
  *   `detail.values` holds all chosen values. The `value` or `values` property already holds them.
  * @fires input - When the user chooses an option, before `change`. `detail` is the same.
@@ -26,12 +26,12 @@ import type { Size } from '../../../shared/setting-types';
  * @part icon - The icon of a segment.
  */
 @Component({
-  tag: 'bx-segmented-control',
+  tag: 'cf-segmented-control',
   styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'segmented-control.css', 'segmented-control.host.css'],
   shadow: true,
   formAssociated: true,
 })
-export class BxSegmentedControl {
+export class CfSegmentedControl {
   @Element() host!: HTMLElement;
   @AttachInternals() internals!: ElementInternals;
 
@@ -111,7 +111,7 @@ export class BxSegmentedControl {
 
   private collect(): void {
     this.fromChildren = [...this.host.children]
-      .filter((el) => el.localName === 'bx-segmented-control-option')
+      .filter((el) => el.localName === 'cf-segmented-control-option')
       .map((el) => {
         const label = (el.textContent ?? '').trim();
         return { value: el.getAttribute('value') ?? label, label, icon: el.getAttribute('icon') ?? '', disabled: el.hasAttribute('disabled') };
@@ -185,11 +185,11 @@ export class BxSegmentedControl {
     const off = segment.disabled || this.disabled;
     const narrow = Boolean(segment.icon);
     return (
-      <button part="segment" type="button" {...this.semantics(segment, index, selected, tabStop)} class={{ 'bx-segmented-control__segment': true, 'bx-segmented-control__segment--icon-narrow': narrow }}
+      <button part="segment" type="button" {...this.semantics(segment, index, selected, tabStop)} class={{ 'cf-segmented-control__segment': true, 'cf-segmented-control__segment--icon-narrow': narrow }}
         aria-disabled={off ? 'true' : undefined} aria-label={segment.icon ? segment.label : undefined}
         onClick={() => (this.multiple ? this.flip(segment) : this.choose(segment.value))}>
-        {isIconName(segment.icon) ? <Icon name={segment.icon} class="bx-segmented-control__icon" /> : null}
-        <span part="label" class={{ 'bx-segmented-control__label': true, 'bx-segmented-control__label--icon-narrow': narrow }} data-text={segment.label}>{segment.label}</span>
+        {isIconName(segment.icon) ? <Icon name={segment.icon} class="cf-segmented-control__icon" /> : null}
+        <span part="label" class={{ 'cf-segmented-control__label': true, 'cf-segmented-control__label--icon-narrow': narrow }} data-text={segment.label}>{segment.label}</span>
       </button>
     );
   }
@@ -200,10 +200,10 @@ export class BxSegmentedControl {
     // With no selection, the first enabled segment is the Tab stop.
     const tabStop = selected >= 0 ? selected : segments.findIndex((s) => !s.disabled);
     const classes = {
-      'bx-segmented-control': true,
-      'bx-segmented-control--sm': this.size === 'sm',
-      'bx-segmented-control--lg': this.size === 'lg',
-      'bx-segmented-control--full-width': this.fullWidth,
+      'cf-segmented-control': true,
+      'cf-segmented-control--sm': this.size === 'sm',
+      'cf-segmented-control--lg': this.size === 'lg',
+      'cf-segmented-control--full-width': this.fullWidth,
     };
     return (
       <div part="container" class={classes} role={this.multiple ? 'group' : 'radiogroup'} aria-label={this.label || undefined}

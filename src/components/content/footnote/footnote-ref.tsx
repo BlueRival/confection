@@ -1,4 +1,4 @@
-// A reference mark that points to a note of a bx-footnote.
+// A reference mark that points to a note of a cf-footnote.
 import { Component, Element, Prop, forceUpdate, h } from '@stencil/core';
 
 /**
@@ -10,11 +10,11 @@ import { Component, Element, Prop, forceUpdate, h } from '@stencil/core';
  * @part link - The link to the note.
  */
 @Component({
-  tag: 'bx-footnote-ref',
+  tag: 'cf-footnote-ref',
   styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'footnote.css', 'footnote-ref.host.css'],
   shadow: true,
 })
-export class BxFootnoteRef {
+export class CfFootnoteRef {
   @Element() host!: HTMLElement;
 
   /** The `id` of the note the mark links to. */
@@ -27,7 +27,7 @@ export class BxFootnoteRef {
   render() {
     return (
       <sup part="base">
-        <a part="link" class="bx-footnote__ref" href={`#${this.note}`} aria-label={`Footnote ${(this.host.textContent ?? '').trim()}`}>
+        <a part="link" class="cf-footnote__ref" href={`#${this.note}`} aria-label={`Footnote ${(this.host.textContent ?? '').trim()}`}>
           <slot onSlotchange={this.handleSlotChange}></slot>
         </a>
       </sup>

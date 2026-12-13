@@ -1,40 +1,40 @@
 /* Implements layouts/appendix-slide/spec.md, spec version 0.1.0. */
 /** The appendix slide holds supporting detail, such as a full table or a chart data table, after the closing slide and is reached by a direct jump. */
-@layer bx.elements {
+@layer cf.elements {
   /* The appendix holds more content at the same type size as the main slides, so the table uses the compact cell padding
      and restates the body size. This file sorts after the table file. */
-  .bx-appendix-slide__table {
-    font-size: var(--bx-type-body-lg-font-size);
-    line-height: var(--bx-type-body-lg-line-height);
+  .cf-appendix-slide__table {
+    font-size: var(--cf-type-body-lg-font-size);
+    line-height: var(--cf-type-body-lg-line-height);
   }
 
   /* 1 column on narrow screens. From the wide range: 2 columns of definitions. */
-  .bx-appendix-slide__list {
+  .cf-appendix-slide__list {
     display: grid;
     grid-template-columns: minmax(0, 1fr);
-    gap: var(--bx-space-100) var(--bx-space-600);
+    gap: var(--cf-space-100) var(--cf-space-600);
     margin: 0;
     padding: 0;
     list-style: none;
   }
 
-  .bx-appendix-slide__item {
-    padding-block: var(--bx-space-100);
-    border-block-end: var(--bx-border-width-thin) solid var(--bx-color-border-subtle);
+  .cf-appendix-slide__item {
+    padding-block: var(--cf-space-100);
+    border-block-end: var(--cf-border-width-thin) solid var(--cf-color-border-subtle);
     text-wrap: pretty;
   }
 
-  .bx-appendix-slide__term {
-    color: var(--bx-color-text-primary);
-    font-weight: var(--bx-font-weight-bold);
+  .cf-appendix-slide__term {
+    color: var(--cf-color-text-primary);
+    font-weight: var(--cf-font-weight-bold);
   }
 
-  .bx-appendix-slide__diagram {
+  .cf-appendix-slide__diagram {
     min-width: 0;
   }
 
   @container (min-width: 800px) {
-    .bx-appendix-slide__list {
+    .cf-appendix-slide__list {
       grid-template-columns: repeat(2, minmax(0, 1fr));
     }
   }

@@ -14,7 +14,7 @@ const NODES: SampleValue = [
 ];
 
 export const samples: readonly Sample[] = [
-  { name: 'Collapsed', tag: 'bx-tree-view', settings: { nodes: NODES, label: 'Organization' }, html: '' },
-  { name: 'Branches open, one selected', tag: 'bx-tree-view', settings: { nodes: NODES, expanded: ['org', 'records', 'data'], selected: 'storefront-prod', label: 'Organization' }, html: '' },
-  { name: 'All open', tag: 'bx-tree-view', settings: { nodes: NODES, expanded: ['org', 'records', 'data', 'finance'], selected: 'finance', label: 'Projects by team' }, html: '' },
+  { name: 'Collapsed', tag: 'cf-tree-view', settings: { nodes: NODES, label: 'Organization' }, html: '' },
+  { name: 'Branches open, one selected', tag: 'cf-tree-view', settings: { nodes: NODES, expanded: ['org', 'records', 'data'], selected: 'storefront-prod', label: 'Organization' }, html: '' },
+  { name: 'All open', tag: 'cf-tree-view', settings: { nodes: NODES, expanded: ['org', 'records', 'data', 'finance'], selected: 'finance', label: 'Projects by team' }, html: '' },
 ];

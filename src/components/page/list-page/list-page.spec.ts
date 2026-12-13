@@ -5,13 +5,13 @@ import { checkContract } from '../../../../spec-support/contract.ts';
 import { samples } from './list-page.samples.ts';
 
 describe('list-page', () => {
-  it('renders bx-list-page with its defaults', async () => {
-    const host = await mount('<bx-list-page></bx-list-page>');
+  it('renders cf-list-page with its defaults', async () => {
+    const host = await mount('<cf-list-page></cf-list-page>');
     expect(host.classList.contains('hydrated')).toBe(true);
   });
 });
 
 checkContract(import.meta.dirname, samples, {
   settings: ['eyebrow', 'heading', 'total'],
-  classes: ['bx-list-page__count', 'bx-list-page__filter', 'bx-list-page__filter--search'],
+  classes: ['cf-list-page__count', 'cf-list-page__filter', 'cf-list-page__filter--search'],
 });

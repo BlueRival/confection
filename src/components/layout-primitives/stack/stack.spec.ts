@@ -7,11 +7,11 @@ import { samples } from './stack.samples.ts';
 const sheet = fs.readFileSync(path.join(import.meta.dirname, 'stack.css'), 'utf8');
 
 describe('stack', () => {
-  it('styles the class bx-stack', () => {
-    expect(sheet).toMatch(/\.bx-stack(?![a-z0-9-])/);
+  it('styles the class cf-stack', () => {
+    expect(sheet).toMatch(/\.cf-stack(?![a-z0-9-])/);
   });
 });
 
 checkContract(import.meta.dirname, samples, {
-  classes: ['bx-stack--loose'],
+  classes: ['cf-stack--loose'],
 });

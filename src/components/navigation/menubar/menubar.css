@@ -1,58 +1,58 @@
 /* The row of menu names, and the raised lists they open. The items use the dropdown-menu classes. */
-@layer bx.elements {
-  .bx-menubar {
+@layer cf.elements {
+  .cf-menubar {
     position: relative;
     display: flex;
     flex-wrap: wrap;
-    gap: var(--bx-space-050);
-    padding: var(--bx-space-050);
-    border: var(--bx-border-width-thin) solid var(--bx-color-border-default);
-    border-radius: var(--bx-radius-container);
-    background: var(--bx-color-background-surface);
+    gap: var(--cf-space-050);
+    padding: var(--cf-space-050);
+    border: var(--cf-border-width-thin) solid var(--cf-color-border-default);
+    border-radius: var(--cf-radius-container);
+    background: var(--cf-color-background-surface);
   }
 
-  .bx-menubar__entry {
+  .cf-menubar__entry {
     position: relative;
   }
 
-  .bx-menubar__name {
-    min-block-size: var(--bx-size-control-md);
+  .cf-menubar__name {
+    min-block-size: var(--cf-size-control-md);
     margin: 0;
-    padding: 0 var(--bx-space-150);
+    padding: 0 var(--cf-space-150);
     border: 0;
-    border-radius: var(--bx-radius-control);
+    border-radius: var(--cf-radius-control);
     background: transparent;
-    color: var(--bx-color-text-primary);
-    font-family: var(--bx-type-label-md-font-family);
-    font-weight: var(--bx-type-label-md-font-weight);
-    font-size: var(--bx-type-label-md-font-size);
-    line-height: var(--bx-type-label-md-line-height);
+    color: var(--cf-color-text-primary);
+    font-family: var(--cf-type-label-md-font-family);
+    font-weight: var(--cf-type-label-md-font-weight);
+    font-size: var(--cf-type-label-md-font-size);
+    line-height: var(--cf-type-label-md-line-height);
     cursor: pointer;
-    transition: background-color var(--bx-motion-duration-fast) var(--bx-motion-easing-standard);
+    transition: background-color var(--cf-motion-duration-fast) var(--cf-motion-easing-standard);
   }
 
   /* Hover, open, and pressed use a state layer: a tint of the text color. */
-  .bx-menubar__name:hover {
-    background: color-mix(in srgb, currentColor calc(var(--bx-opacity-state-hover) * 100%), transparent);
+  .cf-menubar__name:hover {
+    background: color-mix(in srgb, currentColor calc(var(--cf-opacity-state-hover) * 100%), transparent);
   }
 
-  .bx-menubar__name[aria-expanded="true"],
-  .bx-menubar__name:active {
-    background: color-mix(in srgb, currentColor calc(var(--bx-opacity-state-pressed) * 100%), transparent);
+  .cf-menubar__name[aria-expanded="true"],
+  .cf-menubar__name:active {
+    background: color-mix(in srgb, currentColor calc(var(--cf-opacity-state-pressed) * 100%), transparent);
   }
 
-  .bx-menubar__name:focus-visible {
-    outline: var(--bx-focus-ring-width) solid var(--bx-focus-ring-color);
-    outline-offset: calc(var(--bx-focus-ring-width) * -1);
+  .cf-menubar__name:focus-visible {
+    outline: var(--cf-focus-ring-width) solid var(--cf-focus-ring-color);
+    outline-offset: calc(var(--cf-focus-ring-width) * -1);
   }
 
   /* A closed menu is display none, so it is out of the layout and the accessibility tree. A menu does not scroll, because that would cut off its submenus. */
-  .bx-menubar__menu {
+  .cf-menubar__menu {
     /* A menu starts below the bar, not below its name: the bar has padding and a border under the name. */
-    --_gap: calc(var(--bx-space-050) * 2 + var(--bx-border-width-thin));
+    --_gap: calc(var(--cf-space-050) * 2 + var(--cf-border-width-thin));
 
     position: absolute;
-    z-index: var(--bx-z-dropdown);
+    z-index: var(--cf-z-dropdown);
     inset-block-start: calc(100% + var(--_gap));
     inset-inline-start: 0;
     display: none;
@@ -60,33 +60,33 @@
     inline-size: max-content;
     min-inline-size: 24ch;
     max-inline-size: 32ch;
-    padding-block: var(--bx-space-050);
-    border: var(--bx-border-width-thin) solid var(--bx-color-border-default);
-    border-radius: var(--bx-radius-container);
-    background: var(--bx-color-background-surface-raised);
-    box-shadow: var(--bx-elevation-3);
+    padding-block: var(--cf-space-050);
+    border: var(--cf-border-width-thin) solid var(--cf-color-border-default);
+    border-radius: var(--cf-radius-container);
+    background: var(--cf-color-background-surface-raised);
+    box-shadow: var(--cf-elevation-3);
   }
 
-  .bx-menubar__menu--open {
+  .cf-menubar__menu--open {
     display: block;
   }
 
-  .bx-menubar__menu--end {
+  .cf-menubar__menu--end {
     inset-inline: auto 0;
   }
 
-  .bx-menubar__menu--above {
+  .cf-menubar__menu--above {
     inset-block: auto calc(100% + var(--_gap));
   }
 
   /* A narrow bar: a menu is as wide as the bar, so no menu runs past the side of the window. */
   @container (max-width: 32rem) {
-    .bx-menubar > .bx-menubar__entry {
+    .cf-menubar > .cf-menubar__entry {
       position: static;
     }
 
-    .bx-menubar > .bx-menubar__entry > .bx-menubar__menu {
-      --_gap: var(--bx-space-050);
+    .cf-menubar > .cf-menubar__entry > .cf-menubar__menu {
+      --_gap: var(--cf-space-050);
 
       inset-inline: 0;
       inline-size: auto;
@@ -95,15 +95,15 @@
   }
 
   @media (forced-colors: active) {
-    .bx-menubar__menu {
+    .cf-menubar__menu {
       border-color: CanvasText;
     }
 
-    .bx-menubar__name:focus-visible {
+    .cf-menubar__name:focus-visible {
       outline-color: Highlight;
     }
 
-    .bx-menubar__name[aria-expanded="true"] {
+    .cf-menubar__name[aria-expanded="true"] {
       color: Highlight;
     }
   }

@@ -1,30 +1,30 @@
 /* Implements components/unsubscribe-line/spec.md, spec version 0.1.0. */
 /** An unsubscribe line is the last line of an email that lets the recipient stop receiving the messages. */
-@layer bx.elements {
+@layer cf.elements {
   /* An email cell. Only properties that mail clients support appear here. */
-  .bx-unsubscribe-line {
-    padding: var(--bx-space-200) var(--bx-space-400);
-    background-color: var(--bx-color-background-surface-subtle);
-    border-top: var(--bx-border-width-thin) solid var(--bx-color-border-default);
-    color: var(--bx-color-text-secondary);
-    font-family: var(--bx-type-caption-font-family);
-    font-weight: var(--bx-type-caption-font-weight);
-    font-size: var(--bx-type-caption-font-size);
-    line-height: var(--bx-type-caption-line-height);
+  .cf-unsubscribe-line {
+    padding: var(--cf-space-200) var(--cf-space-400);
+    background-color: var(--cf-color-background-surface-subtle);
+    border-top: var(--cf-border-width-thin) solid var(--cf-color-border-default);
+    color: var(--cf-color-text-secondary);
+    font-family: var(--cf-type-caption-font-family);
+    font-weight: var(--cf-type-caption-font-weight);
+    font-size: var(--cf-type-caption-font-size);
+    line-height: var(--cf-type-caption-line-height);
   }
 
-  .bx-unsubscribe-line__text {
+  .cf-unsubscribe-line__text {
     margin: 0;
   }
 
-  .bx-unsubscribe-line__link {
-    color: var(--bx-color-text-link);
-    font-weight: var(--bx-font-weight-semibold);
+  .cf-unsubscribe-line__link {
+    color: var(--cf-color-text-link);
+    font-weight: var(--cf-font-weight-semibold);
     text-decoration: underline;
   }
 
-  .bx-unsubscribe-line__separator {
-    padding: 0 var(--bx-space-100);
-    color: var(--bx-color-border-strong);
+  .cf-unsubscribe-line__separator {
+    padding: 0 var(--cf-space-100);
+    color: var(--cf-color-border-strong);
   }
 }

@@ -3,7 +3,7 @@
 import { Component, Element, Fragment, Prop, h, Event } from '@stencil/core';
 import type { EventEmitter } from '@stencil/core';
 import type { VNode } from '@stencil/core';
-import { BxChart } from '../../../shared/chart';
+import { CfChart } from '../../../shared/chart';
 import type { ChartPoint, ChartReading } from '../../../shared/chart.helpers';
 import { referenceLine } from '../../../shared/chart-parts/chart-parts';
 import {
@@ -21,7 +21,7 @@ const REACH = 24;
  * `2026-Q4` and `status` as `planned`, `in-progress`, or `done`. Status shows as a shape, the bar style, and a word.
  * A narrow container turns the lanes into sections and puts each name above its bar.
  *
- * @fires bx-point-focus - When an initiative becomes the active reading, by pointer or keyboard. detail: { index, ...initiative }.
+ * @fires cf-point-focus - When an initiative becomes the active reading, by pointer or keyboard. detail: { index, ...initiative }.
  * @part figure - The figure that holds the key, the plot, the summary, and the data table.
  * @part legend - The key of the 3 statuses.
  * @part plot - The focusable plot area.
@@ -30,7 +30,7 @@ const REACH = 24;
  * @part reference-line - The line that marks today.
  */
 @Component({
-  tag: 'bx-roadmap-chart',
+  tag: 'cf-roadmap-chart',
   styleUrls: [
     '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../../data-display/table/table.css', '../../data-display/legend/legend.css',
     '../chart-axis/chart-axis.css', '../chart-tooltip/chart-tooltip.css', '../chart-data-table/chart-data-table.css',
@@ -39,7 +39,7 @@ const REACH = 24;
   ],
   shadow: true,
 })
-export class BxRoadmapChart extends BxChart {
+export class CfRoadmapChart extends CfChart {
   @Element() host!: HTMLElement;
 
   /** The rows that group the bars, each with a key and a label. */
@@ -57,7 +57,7 @@ export class BxRoadmapChart extends BxChart {
   /** The text shown when there is nothing to show. */
   @Prop() emptyText = '';
   /** When an initiative becomes the active reading, by pointer or keyboard. detail: { index, ...initiative }. */
-  @Event({ eventName: 'bx-point-focus', bubbles: true, composed: true, cancelable: false }) bxPointFocus!: EventEmitter<RoadmapPointFocus>;
+  @Event({ eventName: 'cf-point-focus', bubbles: true, composed: true, cancelable: false }) cfPointFocus!: EventEmitter<RoadmapPointFocus>;
 
   protected override kind = 'Roadmap chart';
 
@@ -94,13 +94,13 @@ export class BxRoadmapChart extends BxChart {
   override componentDidRender(): void {
     super.componentDidRender();
     if (this.activeChanged() && this.active >= 0) {
-      this.bxPointFocus.emit({ index: this.active, ...this.ordered[this.active] });
+      this.cfPointFocus.emit({ index: this.active, ...this.ordered[this.active] });
     }
   }
 
   // The initiative nearest the pointer, within 24 px of its bar.
   private pick(event: PointerEvent): void {
-    const svgEl = this.host.shadowRoot?.querySelector('.bx-chart-axis__svg');
+    const svgEl = this.host.shadowRoot?.querySelector('.cf-chart-axis__svg');
     if (!svgEl) return;
     const box = svgEl.getBoundingClientRect();
     const x = event.clientX - box.left;
@@ -120,7 +120,7 @@ export class BxRoadmapChart extends BxChart {
 
   override renderLoaded(): VNode {
     if (!this.hasData) {
-      return <bx-chart-empty-state size={this.size} heading={this.emptyHeading} text={this.emptyText} icon="calendar"></bx-chart-empty-state>;
+      return <cf-chart-empty-state size={this.size} heading={this.emptyHeading} text={this.emptyText} icon="calendar"></cf-chart-empty-state>;
     }
     return super.renderLoaded();
   }
@@ -136,10 +136,10 @@ export class BxRoadmapChart extends BxChart {
     if (active) this.anchor = { x: Math.min(active.boxX + active.bw / 2, l.x1 - 30), y: active.by };
     return (
       <Fragment>
-        <rect class="bx-chart-axis__hit" x="0" y={HEADER} width={w} height={l.bottom - HEADER} onPointerMove={this.onPick} onPointerDown={this.onPick}></rect>
+        <rect class="cf-chart-axis__hit" x="0" y={HEADER} width={w} height={l.bottom - HEADER} onPointerMove={this.onPick} onPointerDown={this.onPick}></rect>
         {l.blocks.map((b) => laneHead(b, l.compact, w))}
         {quarterGrid(l)}
-        <line class="bx-chart-axis__baseline" x1={l.x0} x2={l.x1} y1={HEADER - 2 + 0.5} y2={HEADER - 2 + 0.5}></line>
+        <line class="cf-chart-axis__baseline" x1={l.x0} x2={l.x1} y1={HEADER - 2 + 0.5} y2={HEADER - 2 + 0.5}></line>
         {this.renderToday(l)}
         {quarterLabels(l)}
         {l.bars.map((bar) => barOf(bar, l, bar.i === this.active))}

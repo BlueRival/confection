@@ -5,8 +5,8 @@ import { Icon } from '../../../shared/icon/icon';
 
 /**
  * One section of a settings screen: a heading, a description, and the settings. The content between the tags is the
- * settings: `bx-switch` tags (each saves at once), `bx-settings-row` tags (a setting with an action), or a `form` with
- * its fields and a `bx-settings-actions` row at the end. The `name` is the id that the navigation links to. The
+ * settings: `cf-switch` tags (each saves at once), `cf-settings-row` tags (a setting with an action), or a `form` with
+ * its fields and a `cf-settings-actions` row at the end. The `name` is the id that the navigation links to. The
  * `status` is a message announced politely, such as the result of a switch. An `irreversible` section marks the actions
  * that cannot be undone with a warning border and a warning heading.
  *
@@ -19,11 +19,11 @@ import { Icon } from '../../../shared/icon/icon';
  * @part status - The status line under the settings.
  */
 @Component({
-  tag: 'bx-settings-section',
+  tag: 'cf-settings-section',
   styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'settings-screen.css', '../../text-styles/section-heading/section-heading.css', 'settings-section.host.css'],
   shadow: true,
 })
-export class BxSettingsSection {
+export class CfSettingsSection {
   @Element() host!: HTMLElement;
 
   /** The id of the section, which its link in the navigation points to. */
@@ -52,16 +52,16 @@ export class BxSettingsSection {
 
   render(): VNode {
     const Title = headingTag(this.headingLevel, 2);
-    const statusClasses = { 'bx-settings-screen__status': Boolean(this.status), 'bx-settings-screen__status--saved': this.saved, 'bx-settings-screen__status--block': true };
+    const statusClasses = { 'cf-settings-screen__status': Boolean(this.status), 'cf-settings-screen__status--saved': this.saved, 'cf-settings-screen__status--block': true };
     return (
-      <section part="base" class={{ 'bx-settings-screen__section': true, 'bx-settings-screen__section--irreversible': this.irreversible }} aria-labelledby="title">
-        <div part="header" class="bx-settings-screen__section-header">
-          <Title part="title" class="bx-section-heading bx-settings-screen__heading" id="title" tabindex="-1">{this.heading}</Title>
-          {this.description ? <p part="description" class="bx-settings-screen__description">{this.description}</p> : null}
+      <section part="base" class={{ 'cf-settings-screen__section': true, 'cf-settings-screen__section--irreversible': this.irreversible }} aria-labelledby="title">
+        <div part="header" class="cf-settings-screen__section-header">
+          <Title part="title" class="cf-section-heading cf-settings-screen__heading" id="title" tabindex="-1">{this.heading}</Title>
+          {this.description ? <p part="description" class="cf-settings-screen__description">{this.description}</p> : null}
         </div>
-        <div part="body" class="bx-settings-screen__group">
+        <div part="body" class="cf-settings-screen__group">
           <slot></slot>
-          <p part="status" class={statusClasses} role="status">{this.status && this.saved ? <Icon name="check" class="bx-settings-screen__status-icon" /> : null}{this.status || null}</p>
+          <p part="status" class={statusClasses} role="status">{this.status && this.saved ? <Icon name="check" class="cf-settings-screen__status-icon" /> : null}{this.status || null}</p>
         </div>
       </section>
     );

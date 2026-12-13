@@ -1,31 +1,31 @@
 /* Implements components/slide-footer/spec.md, spec version 0.1.0. */
 /** A slide footer is the line at the bottom of a slide that holds the logo slot, the deck name, and the slide number. */
-@layer bx.elements {
+@layer cf.elements {
   /* The footer is a row at the bottom edge of the slide. Its side padding matches the heading of slide-title. */
-  .bx-slide-footer {
+  .cf-slide-footer {
     display: flex;
     align-items: center;
     gap: 5.5556%;
     min-width: 0;
-    padding: var(--bx-space-150) var(--bx-space-300) var(--bx-space-200);
-    color: var(--bx-color-text-secondary);
-    font-family: var(--bx-type-label-md-font-family);
-    font-weight: var(--bx-type-label-md-font-weight);
-    font-size: var(--bx-type-label-md-font-size);
-    line-height: var(--bx-type-label-md-line-height);
-    letter-spacing: var(--bx-type-label-md-letter-spacing);
+    padding: var(--cf-space-150) var(--cf-space-300) var(--cf-space-200);
+    color: var(--cf-color-text-secondary);
+    font-family: var(--cf-type-label-md-font-family);
+    font-weight: var(--cf-type-label-md-font-weight);
+    font-size: var(--cf-type-label-md-font-size);
+    line-height: var(--cf-type-label-md-line-height);
+    letter-spacing: var(--cf-type-label-md-letter-spacing);
   }
 
   /* The logo slot is 288 by 54 px on the 1920 px canvas, 16.67 percent of the safe width. The consumer supplies it. */
-  .bx-slide-footer__logo {
+  .cf-slide-footer__logo {
     display: flex;
     align-items: center;
     flex: 0 0 16.6667%;
     min-inline-size: 0;
-    max-block-size: var(--bx-space-800);
+    max-block-size: var(--cf-space-800);
   }
 
-  .bx-slide-footer__logo img {
+  .cf-slide-footer__logo img {
     max-inline-size: 100%;
     max-block-size: 100%;
     inline-size: auto;
@@ -34,7 +34,7 @@
     object-position: left center;
   }
 
-  .bx-slide-footer__name {
+  .cf-slide-footer__name {
     flex: 0 1 55.5556%;
     min-width: 0;
     margin: 0;
@@ -43,18 +43,18 @@
     white-space: nowrap;
   }
 
-  .bx-slide-footer__number {
+  .cf-slide-footer__number {
     flex: none;
     margin-inline-start: auto;
   }
 
-  .bx-slide-footer--on-brand {
-    color: var(--bx-color-text-on-brand);
+  .cf-slide-footer--on-brand {
+    color: var(--cf-color-text-on-brand);
   }
 
   @container (min-width: 480px) {
-    .bx-slide-footer {
-      padding: var(--bx-space-200) var(--bx-space-600) var(--bx-space-300);
+    .cf-slide-footer {
+      padding: var(--cf-space-200) var(--cf-space-600) var(--cf-space-300);
     }
   }
 }

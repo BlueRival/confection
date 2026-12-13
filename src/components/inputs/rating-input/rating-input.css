@@ -1,58 +1,58 @@
 /* A filled star and an empty star differ by their fill and not by the hue alone, and the rating is also in words. */
-@layer bx.elements {
-  .bx-rating-input {
+@layer cf.elements {
+  .cf-rating-input {
     min-inline-size: 0;
     margin: 0;
     padding: 0;
     border: 0;
   }
 
-  .bx-rating-input--error {
-    padding-inline-start: var(--bx-space-200);
-    border-inline-start: var(--bx-border-width-heavy) solid var(--bx-color-border-error);
+  .cf-rating-input--error {
+    padding-inline-start: var(--cf-space-200);
+    border-inline-start: var(--cf-border-width-heavy) solid var(--cf-color-border-error);
   }
 
-  .bx-rating-input__body {
+  .cf-rating-input__body {
     display: flex;
     flex-direction: column;
-    gap: var(--bx-space-100);
+    gap: var(--cf-space-100);
     min-inline-size: 0;
-    margin-block-start: var(--bx-space-100);
+    margin-block-start: var(--cf-space-100);
   }
 
-  .bx-rating-input__row {
+  .cf-rating-input__row {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    column-gap: var(--bx-space-150);
+    column-gap: var(--cf-space-150);
     min-inline-size: 0;
   }
 
   /* The stars get narrower before they leave the row, so ten of them fit a phone. */
-  .bx-rating-input__stars {
+  .cf-rating-input__stars {
     display: flex;
     min-inline-size: 0;
     max-inline-size: 100%;
   }
 
-  .bx-rating-input__star {
+  .cf-rating-input__star {
     position: relative;
     display: grid;
     flex: 0 1 auto;
     place-items: center;
-    inline-size: var(--bx-size-target-comfortable);
-    min-inline-size: var(--bx-size-target-min);
-    block-size: var(--bx-size-target-comfortable);
-    border-radius: var(--bx-radius-control);
-    color: var(--bx-color-control-border);
+    inline-size: var(--cf-size-target-comfortable);
+    min-inline-size: var(--cf-size-target-min);
+    block-size: var(--cf-size-target-comfortable);
+    border-radius: var(--cf-radius-control);
+    color: var(--cf-color-control-border);
   }
 
   /* The outer edge of the first star lines up with the label above it. */
-  .bx-rating-input:not(.bx-rating-input--readonly) .bx-rating-input__stars {
-    margin-inline-start: calc(var(--bx-space-100) * -1);
+  .cf-rating-input:not(.cf-rating-input--readonly) .cf-rating-input__stars {
+    margin-inline-start: calc(var(--cf-space-100) * -1);
   }
 
-  .bx-rating-input__icon {
+  .cf-rating-input__icon {
     display: block;
     flex: none;
     inline-size: 1.75rem;
@@ -61,7 +61,7 @@
   }
 
   /* The radio button is invisible and covers its star. */
-  .bx-rating-input__input {
+  .cf-rating-input__input {
     position: absolute;
     inset: 0;
     z-index: 1;
@@ -72,85 +72,85 @@
     cursor: pointer;
   }
 
-  .bx-rating-input__star--on {
-    color: var(--bx-color-control-selected);
+  .cf-rating-input__star--on {
+    color: var(--cf-color-control-selected);
   }
 
-  .bx-rating-input__star--on .bx-rating-input__icon,
-  .bx-rating-input__fill .bx-rating-input__icon {
+  .cf-rating-input__star--on .cf-rating-input__icon,
+  .cf-rating-input__fill .cf-rating-input__icon {
     fill: currentColor;
   }
 
-  .bx-rating-input__star:has(.bx-rating-input__input:focus-visible) {
-    outline: var(--bx-focus-ring-width) solid var(--bx-focus-ring-color);
-    outline-offset: calc(var(--bx-focus-ring-width) * -1);
+  .cf-rating-input__star:has(.cf-rating-input__input:focus-visible) {
+    outline: var(--cf-focus-ring-width) solid var(--cf-focus-ring-color);
+    outline-offset: calc(var(--cf-focus-ring-width) * -1);
   }
 
   /* Under the pointer the stars show the rating that a click would give. */
   @media (hover: hover) {
-    .bx-rating-input__stars:has(.bx-rating-input__input:enabled:hover) .bx-rating-input__star {
-      color: var(--bx-color-control-selected-hover);
+    .cf-rating-input__stars:has(.cf-rating-input__input:enabled:hover) .cf-rating-input__star {
+      color: var(--cf-color-control-selected-hover);
     }
 
-    .bx-rating-input__star:has(.bx-rating-input__input:enabled:hover) ~ .bx-rating-input__star {
-      color: var(--bx-color-control-border);
+    .cf-rating-input__star:has(.cf-rating-input__input:enabled:hover) ~ .cf-rating-input__star {
+      color: var(--cf-color-control-border);
     }
 
-    .bx-rating-input__stars:has(.bx-rating-input__input:enabled:hover) .bx-rating-input__icon {
+    .cf-rating-input__stars:has(.cf-rating-input__input:enabled:hover) .cf-rating-input__icon {
       fill: currentColor;
     }
 
-    .bx-rating-input__star:has(.bx-rating-input__input:enabled:hover) ~ .bx-rating-input__star .bx-rating-input__icon {
+    .cf-rating-input__star:has(.cf-rating-input__input:enabled:hover) ~ .cf-rating-input__star .cf-rating-input__icon {
       fill: none;
     }
   }
 
-  .bx-rating-input__star:has(.bx-rating-input__input:disabled) {
-    color: var(--bx-color-control-border-disabled);
+  .cf-rating-input__star:has(.cf-rating-input__input:disabled) {
+    color: var(--cf-color-control-border-disabled);
   }
 
-  .bx-rating-input__input:disabled {
+  .cf-rating-input__input:disabled {
     cursor: not-allowed;
   }
 
-  .bx-rating-input__text {
-    color: var(--bx-color-text-secondary);
-    font-family: var(--bx-type-body-md-font-family);
-    font-weight: var(--bx-type-body-md-font-weight);
-    font-size: var(--bx-type-body-md-font-size);
-    line-height: var(--bx-type-body-md-line-height);
+  .cf-rating-input__text {
+    color: var(--cf-color-text-secondary);
+    font-family: var(--cf-type-body-md-font-family);
+    font-weight: var(--cf-type-body-md-font-weight);
+    font-size: var(--cf-type-body-md-font-size);
+    line-height: var(--cf-type-body-md-line-height);
   }
 
   /* A rating that is only shown has no targets, so its stars are the size of the text beside them. */
-  .bx-rating-input--readonly .bx-rating-input__row {
-    margin-block-start: var(--bx-space-050);
-    column-gap: var(--bx-space-100);
+  .cf-rating-input--readonly .cf-rating-input__row {
+    margin-block-start: var(--cf-space-050);
+    column-gap: var(--cf-space-100);
   }
 
-  .bx-rating-input--readonly .bx-rating-input__star {
+  .cf-rating-input--readonly .cf-rating-input__star {
     flex: none;
     inline-size: auto;
     min-inline-size: 0;
     block-size: auto;
   }
 
-  .bx-rating-input--readonly .bx-rating-input__icon {
+  .cf-rating-input--readonly .cf-rating-input__icon {
     inline-size: 1.25rem;
     block-size: 1.25rem;
     max-inline-size: none;
   }
 
-  .bx-rating-input__fill {
+  .cf-rating-input__fill {
     position: absolute;
     inset-block: 0;
     inset-inline-start: 0;
     overflow: hidden;
-    color: var(--bx-color-control-selected);
+    color: var(--cf-color-control-selected);
   }
 
   @media (forced-colors: active) {
-    .bx-rating-input__star--on,
-    .bx-rating-input__fill {
+    .cf-rating-input__star--on,
+    .cf-rating-input__fill {
       color: Highlight;
     }
   }

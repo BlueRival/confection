@@ -7,11 +7,11 @@ import { samples } from './title-slide.samples.ts';
 const sheet = fs.readFileSync(path.join(import.meta.dirname, 'title-slide.css'), 'utf8');
 
 describe('title-slide', () => {
-  it('styles the class bx-title-slide', () => {
-    expect(sheet).toMatch(/\.bx-title-slide(?![a-z0-9-])/);
+  it('styles the class cf-title-slide', () => {
+    expect(sheet).toMatch(/\.cf-title-slide(?![a-z0-9-])/);
   });
 });
 
 checkContract(import.meta.dirname, samples, {
-  classes: ['bx-title-slide__logo'],
+  classes: ['cf-title-slide__logo'],
 });

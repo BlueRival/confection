@@ -3,7 +3,7 @@
 import { Fragment, Prop, h, Event } from '@stencil/core';
 import type { EventEmitter } from '@stencil/core';
 import type { VNode } from '@stencil/core';
-import { BxChart } from '../chart';
+import { CfChart } from '../chart';
 import { formatValue } from '../chart.helpers';
 import type { ChartPoint, ChartReading, ChartRow } from '../chart.helpers';
 import { applyDefaults } from '../defaults';
@@ -38,7 +38,7 @@ interface Plot {
   paths: Path[][];
 }
 
-export abstract class BxLineChartBase extends BxChart {
+export abstract class CfLineChartBase extends CfChart {
   /** The series to draw, each with its name and values. */
   @Prop({ mutable: true }) series: LineSeries[] = [];
   /** Fills the area under the line. */
@@ -58,12 +58,12 @@ export abstract class BxLineChartBase extends BxChart {
   /** The name of the date column in the table of the data. */
   @Prop() dateLabel = 'Date';
   /** When a date becomes the active reading, by pointer or keyboard. detail: { index, date, values }. */
-  @Event({ eventName: 'bx-point-focus', bubbles: true, composed: true, cancelable: false }) bxPointFocus!: EventEmitter<{ index: number; date: string | undefined; values: Readonly<Record<string, number | null | undefined>> | undefined }>;
+  @Event({ eventName: 'cf-point-focus', bubbles: true, composed: true, cancelable: false }) cfPointFocus!: EventEmitter<{ index: number; date: string | undefined; values: Readonly<Record<string, number | null | undefined>> | undefined }>;
 
   protected override kind = 'Line chart';
 
   override componentWillRender(): void {
-    applyDefaults<BxLineChartBase>(this, DEFAULTS);
+    applyDefaults<CfLineChartBase>(this, DEFAULTS);
     super.componentWillRender();
   }
 
@@ -87,7 +87,7 @@ export abstract class BxLineChartBase extends BxChart {
   override componentDidRender(): void {
     // The tooltip sits beside the crosshair at the top of the plot, so it never covers the lines being read.
     const root = this.host.shadowRoot;
-    const tip = root?.querySelector<HTMLElement>('.bx-chart-tooltip');
+    const tip = root?.querySelector<HTMLElement>('.cf-chart-tooltip');
     if (tip && this.anchor) {
       const plot = root?.querySelector('[part="plot"]');
       const total = plot?.clientWidth ?? this.width;
@@ -99,13 +99,13 @@ export abstract class BxLineChartBase extends BxChart {
     }
     if (this.activeChanged() && this.active >= 0) {
       const d = this.dates[this.active];
-      this.bxPointFocus.emit({ index: this.active, date: d?.date, values: d?.values });
+      this.cfPointFocus.emit({ index: this.active, date: d?.date, values: d?.values });
     }
   }
 
   // The nearest date to a pointer position becomes the active reading.
   protected pick(event: PointerEvent, xs: readonly number[]): void {
-    const svgEl = this.host.shadowRoot?.querySelector('.bx-chart-axis__svg');
+    const svgEl = this.host.shadowRoot?.querySelector('.cf-chart-axis__svg');
     if (!svgEl || !xs.length) return;
     const x = event.clientX - svgEl.getBoundingClientRect().left;
     let best = 0;
@@ -116,31 +116,31 @@ export abstract class BxLineChartBase extends BxChart {
   protected override renderLegend(): VNode | null {
     if (this.series.length < 2 || this.hideLegend) return null;
     return (
-      <ul class="bx-legend" part="legend" role="list" aria-label="Series">
+      <ul class="cf-legend" part="legend" role="list" aria-label="Series">
         {this.series.map((s, i) => (
-          <li class="bx-legend__item">
-            <span class={`bx-legend__swatch bx-legend__swatch--line bx-legend__swatch--${this.slotOf(s, i)}`} aria-hidden="true"></span>
-            <span class="bx-legend__label">{s.label}</span>
+          <li class="cf-legend__item">
+            <span class={`cf-legend__swatch cf-legend__swatch--line cf-legend__swatch--${this.slotOf(s, i)}`} aria-hidden="true"></span>
+            <span class="cf-legend__label">{s.label}</span>
           </li>
         ))}
       </ul>
     );
   }
 
-  protected override get figureClass(): string { return 'bx-chart-axis bx-line-chart'; }
+  protected override get figureClass(): string { return 'cf-chart-axis cf-line-chart'; }
   protected override get readUnit(): string { return 'date'; }
 
   protected override renderTooltip(): VNode | null {
     const d = this.dates[this.active];
     if (!d) return null;
     return (
-      <div class="bx-chart-tooltip" part="tooltip" aria-hidden="true">
-        <span class="bx-chart-tooltip__label">{LONG.format(time(d.date))}</span>
+      <div class="cf-chart-tooltip" part="tooltip" aria-hidden="true">
+        <span class="cf-chart-tooltip__label">{LONG.format(time(d.date))}</span>
         {this.series.map((s, i) => (
-          <div class="bx-line-chart__tooltip-row">
-            <span class={`bx-chart-tooltip__key bx-line-chart__key--s${this.slotOf(s, i)}`}></span>
-            <span class="bx-chart-tooltip__value">{formatValue(d.values?.[s.key] ?? null, this.fmt)}</span>
-            <span class="bx-chart-tooltip__label">{s.label}</span>
+          <div class="cf-line-chart__tooltip-row">
+            <span class={`cf-chart-tooltip__key cf-line-chart__key--s${this.slotOf(s, i)}`}></span>
+            <span class="cf-chart-tooltip__value">{formatValue(d.values?.[s.key] ?? null, this.fmt)}</span>
+            <span class="cf-chart-tooltip__label">{s.label}</span>
           </div>
         ))}
       </div>
@@ -174,8 +174,8 @@ export abstract class BxLineChartBase extends BxChart {
   private renderTicks(p: Plot): VNode[] {
     return p.ticks.map((t) => (
       <Fragment>
-        <line class={t === 0 ? 'bx-chart-axis__baseline' : 'bx-chart-axis__grid'} x1={p.left} x2={p.w - p.right + 8} y1={Math.round(p.y(t)) + 0.5} y2={Math.round(p.y(t)) + 0.5}></line>
-        <text class="bx-chart-axis__tick" x={p.left - 8} y={p.y(t)} dy="0.32em" text-anchor="end">{p.fmtTick(t)}</text>
+        <line class={t === 0 ? 'cf-chart-axis__baseline' : 'cf-chart-axis__grid'} x1={p.left} x2={p.w - p.right + 8} y1={Math.round(p.y(t)) + 0.5} y2={Math.round(p.y(t)) + 0.5}></line>
+        <text class="cf-chart-axis__tick" x={p.left - 8} y={p.y(t)} dy="0.32em" text-anchor="end">{p.fmtTick(t)}</text>
       </Fragment>
     ));
   }
@@ -184,7 +184,7 @@ export abstract class BxLineChartBase extends BxChart {
   private renderDateLabels(p: Plot, plotH: number): VNode[] {
     const y = plotH - p.bottom + 20;
     const labels = dateAxisLabels({ ts: p.ts, room: p.w - p.right - p.left, x: p.x, text: (t) => SHORT.format(t), start: p.left, y, size: LABEL_FONT });
-    return labels.map(({ text, x: lx, anchor }) => <text class="bx-chart-axis__category" x={lx} y={y} text-anchor={anchor}>{text}</text>);
+    return labels.map(({ text, x: lx, anchor }) => <text class="cf-chart-axis__category" x={lx} y={y} text-anchor={anchor}>{text}</text>);
   }
 
   private renderReferences(p: Plot): VNode[] {
@@ -197,7 +197,7 @@ export abstract class BxLineChartBase extends BxChart {
     const first = this.series[0];
     if (!(this.area && this.series.length === 1 && first)) return null;
     const d = `${pathFor(p.paths[0] ?? [])}L${nth(p.xs, -1).toFixed(1)},${p.base}L${nth(p.xs, 0).toFixed(1)},${p.base}Z`;
-    return <path class={`bx-line-chart__area bx-line-chart__area--s${this.slotOf(first, 0)}`} d={d}></path>;
+    return <path class={`cf-line-chart__area cf-line-chart__area--s${this.slotOf(first, 0)}`} d={d}></path>;
   }
 
   // The end of each line: a ring, a dot, and a label. Lines that end close together get their labels moved apart, each joined to its line's end by a leader.
@@ -205,8 +205,8 @@ export abstract class BxLineChartBase extends BxChart {
     const ends = this.series.flatMap((s, i) => { const l = p.last[i]; return l ? [{ s, i, l, ly: p.y(l.v) }] : []; });
     const labelYs = spreadLabels(ends.map((e) => e.ly), { gap: valueRow, lo: p.top, hi: p.base });
     return [
-      ...ends.map(({ l, ly }) => <circle class="bx-line-chart__ring" cx={nth(p.xs, l.i)} cy={ly} r="6"></circle>),
-      ...ends.map(({ s, i, l, ly }) => <circle class={`bx-line-chart__dot bx-line-chart__dot--s${this.slotOf(s, i)}`} cx={nth(p.xs, l.i)} cy={ly} r="4"></circle>),
+      ...ends.map(({ l, ly }) => <circle class="cf-line-chart__ring" cx={nth(p.xs, l.i)} cy={ly} r="6"></circle>),
+      ...ends.map(({ s, i, l, ly }) => <circle class={`cf-line-chart__dot cf-line-chart__dot--s${this.slotOf(s, i)}`} cx={nth(p.xs, l.i)} cy={ly} r="4"></circle>),
       ...ends.flatMap(({ l, ly }, n) => endLabel({ x: nth(p.xs, l.i), y: ly, labelY: nth(labelYs, n), text: p.labelOf(l.v) })),
     ];
   }
@@ -217,8 +217,8 @@ export abstract class BxLineChartBase extends BxChart {
     return this.series.flatMap((s, i) => {
       const v = row.values?.[s.key];
       return typeof v === 'number' ? [
-        <circle class="bx-line-chart__ring" cx={cx} cy={p.y(v)} r="6"></circle>,
-        <circle class={`bx-line-chart__dot bx-line-chart__dot--s${this.slotOf(s, i)}`} cx={cx} cy={p.y(v)} r="4"></circle>,
+        <circle class="cf-line-chart__ring" cx={cx} cy={p.y(v)} r="6"></circle>,
+        <circle class={`cf-line-chart__dot cf-line-chart__dot--s${this.slotOf(s, i)}`} cx={cx} cy={p.y(v)} r="4"></circle>,
       ] : [];
     });
   }
@@ -242,12 +242,12 @@ export abstract class BxLineChartBase extends BxChart {
         {this.renderDateLabels(p, plotH)}
         {this.renderReferences(p)}
         {this.renderArea(p)}
-        {activeRow ? <line class="bx-line-chart__crosshair" x1={hit} x2={hit} y1={p.top} y2={p.base}></line> : null}
-        {this.series.map((s, i) => <path class={`bx-line-chart__line bx-line-chart__line--s${this.slotOf(s, i)}`} d={pathFor(p.paths[i] ?? [])}></path>)}
+        {activeRow ? <line class="cf-line-chart__crosshair" x1={hit} x2={hit} y1={p.top} y2={p.base}></line> : null}
+        {this.series.map((s, i) => <path class={`cf-line-chart__line cf-line-chart__line--s${this.slotOf(s, i)}`} d={pathFor(p.paths[i] ?? [])}></path>)}
         {this.renderEnds(p)}
         {activeRow ? this.renderActive(p, activeRow) : null}
         <g pointer-events="none">{(this.annotations ?? []).map((a) => this.renderAnnotation(a, p))}</g>
-        <rect class="bx-chart-axis__hit" x={p.left} y={p.top} width={Math.max(0, p.w - p.right - p.left + 8)} height={p.base - p.top}
+        <rect class="cf-chart-axis__hit" x={p.left} y={p.top} width={Math.max(0, p.w - p.right - p.left + 8)} height={p.base - p.top}
           onPointerMove={(e: PointerEvent) => this.pick(e, p.xs)} onPointerDown={(e: PointerEvent) => this.pick(e, p.xs)}></rect>
       </Fragment>
     );

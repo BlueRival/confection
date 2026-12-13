@@ -14,13 +14,13 @@ const CONTENT = '<a href="/owner">Owner page</a><button slot="footer">Copy</butt
 
 // A closed popover with its default trigger, and the events that it sends.
 async function closed(settings: Record<string, unknown> = {}): Promise<{ host: PopoverHost; trigger: HTMLElement; panel: HTMLElement; opened: unknown[]; closes: unknown[] }> {
-  const host = await mountElement<PopoverHost>('bx-popover', { heading: 'Project owner', ...settings }, CONTENT);
-  return { host, trigger: inside(host, '.bx-popover__default-trigger'), panel: inside(host, '[role="dialog"]'), opened: heard(host, 'bx-open'), closes: heard(host, 'bx-close') };
+  const host = await mountElement<PopoverHost>('cf-popover', { heading: 'Project owner', ...settings }, CONTENT);
+  return { host, trigger: inside(host, '.cf-popover__default-trigger'), panel: inside(host, '[role="dialog"]'), opened: heard(host, 'cf-open'), closes: heard(host, 'cf-close') };
 }
 
 describe('popover', () => {
-  it('renders bx-popover with its defaults', async () => {
-    const host = await mount('<bx-popover></bx-popover>');
+  it('renders cf-popover with its defaults', async () => {
+    const host = await mount('<cf-popover></cf-popover>');
     expect(host.classList.contains('hydrated')).toBe(true);
   });
 });
@@ -95,7 +95,7 @@ describe('using a popover', () => {
 
   it('shows the footer only when it has something in it', async () => {
     const { host } = await closed();
-    const bare = await mountElement<PopoverHost>('bx-popover', {}, 'Text');
+    const bare = await mountElement<PopoverHost>('cf-popover', {}, 'Text');
     const shown = async (one: HTMLElement): Promise<boolean> => { await send(inside(one, 'slot[name="footer"]'), new Event('slotchange')); return !inside(one, '[part="footer"]').hidden; };
     expect([await shown(host), await shown(bare)]).toEqual([true, false]);
   });
@@ -105,7 +105,7 @@ describe('using a popover', () => {
     expect(titled.panel.getAttribute('aria-labelledby')).toBe(inside(titled.host, '[part="heading"]').id);
     expect(titled.panel.hasAttribute('aria-label')).toBe(false);
     expect(inside(titled.host, '[part="close-button"]').getAttribute('aria-label')).toBe('Close');
-    const labelled = await mountElement<PopoverHost>('bx-popover', { label: 'Project details' }, 'Text');
+    const labelled = await mountElement<PopoverHost>('cf-popover', { label: 'Project details' }, 'Text');
     const panel = inside(labelled, '[role="dialog"]');
     expect([panel.getAttribute('aria-label'), panel.hasAttribute('aria-labelledby'), labelled.shadowRoot?.querySelector('[part="header"]')]).toEqual(['Project details', false, null]);
   });
@@ -127,9 +127,9 @@ describe('where a popover opens', () => {
   // An open popover with a panel of 300 by 200 pixels, its trigger in the given box, and the call that changes a box while it is open.
   async function placed(placement: string, trigger: Place, direction = 'ltr'): Promise<{ host: PopoverHost; panel: HTMLElement; place: (selector: string, box: Place) => void }> {
     styled(direction);
-    const layout = placeBoxes({ '.bx-popover': trigger, '.bx-popover__panel': [0, 0, 300, 200] });
+    const layout = placeBoxes({ '.cf-popover': trigger, '.cf-popover__panel': [0, 0, 300, 200] });
     restore = layout.restore;
-    const host = await mountElement<PopoverHost>('bx-popover', { heading: 'Project owner', placement, open: true }, CONTENT);
+    const host = await mountElement<PopoverHost>('cf-popover', { heading: 'Project owner', placement, open: true }, CONTENT);
     return { host, panel: inside(host, '[role="dialog"]'), place: (selector, box) => { layout.places[selector] = box; } };
   }
 
@@ -146,12 +146,12 @@ describe('where a popover opens', () => {
   it('is placed again when the page scrolls and when its content grows, for as long as it is open', async () => {
     const resize = mockResizes();
     const { host, place } = await placed('start', [100, 500, 60, 40]);
-    const above = (): boolean => inside(host, '[role="dialog"]').parentElement!.classList.contains('bx-popover--above');
+    const above = (): boolean => inside(host, '[role="dialog"]').parentElement!.classList.contains('cf-popover--above');
     expect(above()).toBe(false);
-    place('.bx-popover__panel', [0, 0, 300, 400]);
+    place('.cf-popover__panel', [0, 0, 300, 400]);
     await resize();
     expect(above()).toBe(true);
-    place('.bx-popover', [100, 50, 60, 40]);
+    place('.cf-popover', [100, 50, 60, 40]);
     await send(window, new Event('scroll'));
     expect(above()).toBe(false);
   });
@@ -173,11 +173,11 @@ describe('where a popover opens', () => {
     { where: 'below the window, where a person sees neither side', placement: 'start', top: 5000, above: false },
   ])('opens $where: above is $above', async ({ placement, top, above }) => {
     styled('ltr');
-    const open = (): Promise<HTMLElement> => mount(`<bx-popover heading="Project owner" trigger-label="Details" placement="${placement}" open>The team owns the project.</bx-popover>`);
-    expect(await opensAbove(open, top, { surface: 'bx-popover__panel', above: 'bx-popover--above' })).toBe(above);
+    const open = (): Promise<HTMLElement> => mount(`<cf-popover heading="Project owner" trigger-label="Details" placement="${placement}" open>The team owns the project.</cf-popover>`);
+    expect(await opensAbove(open, top, { surface: 'cf-popover__panel', above: 'cf-popover--above' })).toBe(above);
   });
 });
 
 checkContract(import.meta.dirname, samples, {
-  classes: ['bx-popover--above'],
+  classes: ['cf-popover--above'],
 });

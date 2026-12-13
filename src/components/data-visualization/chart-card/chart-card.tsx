@@ -7,7 +7,7 @@ import { Component, Element, Prop, h } from '@stencil/core';
  *
  * @slot - The chart.
  * @slot legend - A legend for a chart that does not draw its own.
- * @slot actions - A `bx-dropdown-menu` of actions, such as Download CSV and View full screen.
+ * @slot actions - A `cf-dropdown-menu` of actions, such as Download CSV and View full screen.
  * @part card - The card.
  * @part header - The eyebrow, title, and actions.
  * @part title - The title.
@@ -16,14 +16,14 @@ import { Component, Element, Prop, h } from '@stencil/core';
  * @part freshness - The line that states when the data was updated.
  */
 @Component({
-  tag: 'bx-chart-card',
+  tag: 'cf-chart-card',
   styleUrls: [
     '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css',
     '../../cards/card/card.css', 'chart-card.css', 'chart-card.host.css',
   ],
   shadow: true,
 })
-export class BxChartCard {
+export class CfChartCard {
   @Element() host!: HTMLElement;
 
   /** A short line above the title. */
@@ -41,24 +41,24 @@ export class BxChartCard {
 
   private renderFreshness() {
     if (!this.asOf) return null;
-    return <p class="bx-card__footer bx-chart-card__freshness" part="freshness">Data as of {this.asOf}{this.source ? `. Source: ${this.source}.` : null}</p>;
+    return <p class="cf-card__footer cf-chart-card__freshness" part="freshness">Data as of {this.asOf}{this.source ? `. Source: ${this.source}.` : null}</p>;
   }
 
   render() {
     const level = Math.min(6, Math.max(1, this.level));
     return (
-      <article class="bx-card bx-chart-card" part="card" aria-labelledby="title">
-        <div class="bx-card__content">
-          <header class="bx-card__header bx-chart-card__header" part="header">
-            <div class="bx-chart-card__heading">
-              {this.eyebrow ? <p class="bx-card__eyebrow">{this.eyebrow}</p> : null}
-              <div class="bx-card__title" id="title" part="title" role="heading" aria-level={level}>{this.heading}</div>
+      <article class="cf-card cf-chart-card" part="card" aria-labelledby="title">
+        <div class="cf-card__content">
+          <header class="cf-card__header cf-chart-card__header" part="header">
+            <div class="cf-chart-card__heading">
+              {this.eyebrow ? <p class="cf-card__eyebrow">{this.eyebrow}</p> : null}
+              <div class="cf-card__title" id="title" part="title" role="heading" aria-level={level}>{this.heading}</div>
             </div>
-            <div class="bx-chart-card__actions"><slot name="actions"></slot></div>
+            <div class="cf-chart-card__actions"><slot name="actions"></slot></div>
           </header>
-          {this.takeaway ? <p class="bx-chart-card__takeaway" part="takeaway">{this.takeaway}</p> : null}
-          <div class="bx-chart-card__legend"><slot name="legend"></slot></div>
-          <div class="bx-card__body bx-chart-card__chart" part="chart"><slot></slot></div>
+          {this.takeaway ? <p class="cf-chart-card__takeaway" part="takeaway">{this.takeaway}</p> : null}
+          <div class="cf-chart-card__legend"><slot name="legend"></slot></div>
+          <div class="cf-card__body cf-chart-card__chart" part="chart"><slot></slot></div>
           {this.renderFreshness()}
         </div>
       </article>

@@ -7,8 +7,8 @@ import { samples } from './queue-node.samples.ts';
 const sheet = fs.readFileSync(path.join(import.meta.dirname, 'queue-node.css'), 'utf8');
 
 describe('queue-node', () => {
-  it('styles the class bx-queue-node', () => {
-    expect(sheet).toMatch(/\.bx-queue-node(?![a-z0-9-])/);
+  it('styles the class cf-queue-node', () => {
+    expect(sheet).toMatch(/\.cf-queue-node(?![a-z0-9-])/);
   });
 });
 

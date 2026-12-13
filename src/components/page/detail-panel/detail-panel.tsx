@@ -5,11 +5,11 @@ import { ChildItems, SlotWatcher, itemText } from '../../../shared/slots';
 import { marked } from '../../../shared/text-kinds';
 
 /**
- * One section of a record: a bordered panel with a title, the content between the tags, and, when `bx-activity-item`
+ * One section of a record: a bordered panel with a title, the content between the tags, and, when `cf-activity-item`
  * tags are inside, the history of the record as a list. A link to a longer view, such as "View all activity", goes in the
- * `link` slot beside the title. Put the panels in a `bx-tabs-panel` of a `bx-detail-page`.
+ * `link` slot beside the title. Put the panels in a `cf-tabs-panel` of a `cf-detail-page`.
  *
- * @slot - The content of the section: a `bx-key-value-list`, a `bx-progress-bar`, a table, or text.
+ * @slot - The content of the section: a `cf-key-value-list`, a `cf-progress-bar`, a table, or text.
  * @slot link - A link beside the title.
  * @part base - The panel.
  * @part header - The row of the title and the link. It is drawn only when there is a link.
@@ -19,14 +19,14 @@ import { marked } from '../../../shared/text-kinds';
  * @part time - The time of an entry.
  */
 @Component({
-  tag: 'bx-detail-panel',
+  tag: 'cf-detail-panel',
   styleUrls: [
     '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../detail-page/detail-page.css',
     '../../cards/card/card.css', 'detail-panel.host.css',
   ],
   shadow: true,
 })
-export class BxDetailPanel {
+export class CfDetailPanel {
   @Element() host!: HTMLElement;
 
   /** The text of the heading. */
@@ -34,7 +34,7 @@ export class BxDetailPanel {
   /** The level of the heading, from 1 to 6, that fits the outline of the page. */
   @Prop({ reflect: true }) headingLevel = 2;
 
-  private readonly items = new ChildItems(() => this.host, 'bx-activity-item', 'activity');
+  private readonly items = new ChildItems(() => this.host, 'cf-activity-item', 'activity');
   private readonly slots = new SlotWatcher(() => this.host);
 
   connectedCallback(): void {
@@ -49,11 +49,11 @@ export class BxDetailPanel {
 
   private renderActivity(items: Element[]) {
     return (
-      <ol part="activity" class="bx-detail-page__activity">
+      <ol part="activity" class="cf-detail-page__activity">
         {items.map((item, index) => (
-          <li part="item" class="bx-detail-page__activity-item">
-            <time part="time" class="bx-detail-page__activity-time">{marked(itemText(item, 'time'))}</time>
-            <span class="bx-detail-page__activity-text"><slot name={this.items.slotName(index)}></slot></span>
+          <li part="item" class="cf-detail-page__activity-item">
+            <time part="time" class="cf-detail-page__activity-time">{marked(itemText(item, 'time'))}</time>
+            <span class="cf-detail-page__activity-text"><slot name={this.items.slotName(index)}></slot></span>
           </li>
         ))}
       </ol>
@@ -62,13 +62,13 @@ export class BxDetailPanel {
 
   render() {
     const Title = headingTag(this.headingLevel, 2);
-    const title = <Title part="title" class="bx-card__title" id="title">{this.heading}</Title>;
+    const title = <Title part="title" class="cf-card__title" id="title">{this.heading}</Title>;
     const items = this.items.elements;
     const head = this.slots.has('link')
-      ? <div part="header" class="bx-detail-page__panel-header">{title}<slot name="link"></slot></div>
+      ? <div part="header" class="cf-detail-page__panel-header">{title}<slot name="link"></slot></div>
       : this.heading ? title : null;
     return (
-      <section part="base" class="bx-detail-page__panel" aria-labelledby={this.heading ? 'title' : undefined}>
+      <section part="base" class="cf-detail-page__panel" aria-labelledby={this.heading ? 'title' : undefined}>
         {head}
         <slot></slot>
         {items.length ? this.renderActivity(items) : null}

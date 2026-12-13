@@ -5,8 +5,8 @@ import { checkContract } from '../../../../spec-support/contract.ts';
 import { samples } from './activity-item.samples.ts';
 
 describe('activity-item', () => {
-  it('renders bx-activity-item with its defaults', async () => {
-    const host = await mount('<bx-activity-item></bx-activity-item>');
+  it('renders cf-activity-item with its defaults', async () => {
+    const host = await mount('<cf-activity-item></cf-activity-item>');
     expect(host.classList.contains('hydrated')).toBe(true);
   });
 });

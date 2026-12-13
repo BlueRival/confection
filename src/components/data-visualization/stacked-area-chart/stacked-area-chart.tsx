@@ -6,7 +6,7 @@ import { formatValue, linearScale, niceTicks, tickFormat } from '../../../shared
 import type { ChartReading, ChartRow } from '../../../shared/chart.helpers';
 import { AXIS_GLYPH, FONT as LABEL_FONT, LONG, NAME_SHARE, SHORT, dateAxisLabels, tickColumn, time, wrapOrCut } from '../../../shared/chart-parts/chart-parts';
 import { nth } from '../../../shared/chart-parts/chart-parts.labels';
-import { BxLineChartBase } from '../../../shared/line-chart/line-chart-base';
+import { CfLineChartBase } from '../../../shared/line-chart/line-chart-base';
 import type { LineSeries } from '../../../shared/line-chart/line-chart.types';
 import { bandName } from './stacked-area-chart.parts';
 import { NAME_LINE, spreadNames } from './stacked-area-chart.helpers';
@@ -36,7 +36,7 @@ interface Stack {
  * first series at the bottom. `series` is [{ key, label, slot? }]. `data` is [{ date: '2026-10-01', values: { [key]:
  * number } }], in date order. A missing value counts as 0.
  *
- * @fires bx-point-focus - When a date becomes the active reading, by pointer or keyboard. detail: { index, date, values }.
+ * @fires cf-point-focus - When a date becomes the active reading, by pointer or keyboard. detail: { index, date, values }.
  * @part figure - The figure that holds the legend, the plot, the summary, and the data table.
  * @part legend - The list of series.
  * @part plot - The focusable plot area.
@@ -44,7 +44,7 @@ interface Stack {
  * @part table - The data table disclosure.
  */
 @Component({
-  tag: 'bx-stacked-area-chart',
+  tag: 'cf-stacked-area-chart',
   styleUrls: [
     '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../../data-display/table/table.css', '../../data-display/legend/legend.css',
     '../chart-axis/chart-axis.css', '../chart-tooltip/chart-tooltip.css', '../chart-data-table/chart-data-table.css',
@@ -54,7 +54,7 @@ interface Stack {
   ],
   shadow: true,
 })
-export class BxStackedAreaChart extends BxLineChartBase {
+export class CfStackedAreaChart extends CfLineChartBase {
   @Element() host!: HTMLElement;
 
   protected override kind = 'Stacked area chart';
@@ -74,17 +74,17 @@ export class BxStackedAreaChart extends BxLineChartBase {
     return r ? { ...r, value: `${r.value}. Total ${formatValue(this.total(this.dates[i] ?? {}), this.fmt)}` } : r;
   }
 
-  protected override get figureClass(): string { return 'bx-chart-axis'; }
+  protected override get figureClass(): string { return 'cf-chart-axis'; }
   protected override get readUnit(): string { return 'value'; }
 
   protected override renderLegend(): VNode | null {
     if (this.series.length < 2 || this.hideLegend) return null;
     return (
-      <ul class="bx-legend" part="legend" role="list" aria-label="Series">
+      <ul class="cf-legend" part="legend" role="list" aria-label="Series">
         {this.series.map((s, i) => (
-          <li class="bx-legend__item">
-            <span class={`bx-legend__swatch bx-legend__swatch--${this.slotOf(s, i)}`} aria-hidden="true"></span>
-            <span class="bx-legend__label">{s.label}</span>
+          <li class="cf-legend__item">
+            <span class={`cf-legend__swatch cf-legend__swatch--${this.slotOf(s, i)}`} aria-hidden="true"></span>
+            <span class="cf-legend__label">{s.label}</span>
           </li>
         ))}
       </ul>
@@ -97,19 +97,19 @@ export class BxStackedAreaChart extends BxLineChartBase {
     if (!d) return null;
     const rows = this.series.map((s, i) => ({ s, i })).reverse();
     return (
-      <div class="bx-chart-tooltip" part="tooltip" aria-hidden="true">
-        <span class="bx-chart-tooltip__label">{LONG.format(time(d.date))}</span>
-        <div class="bx-stacked-area-chart__tip">
+      <div class="cf-chart-tooltip" part="tooltip" aria-hidden="true">
+        <span class="cf-chart-tooltip__label">{LONG.format(time(d.date))}</span>
+        <div class="cf-stacked-area-chart__tip">
           {rows.map(({ s, i }) => (
-            <div class="bx-stacked-area-chart__tip-row">
-              <span class={`bx-stacked-area-chart__key bx-stacked-area-chart__key--s${this.slotOf(s, i)}`}></span>
+            <div class="cf-stacked-area-chart__tip-row">
+              <span class={`cf-stacked-area-chart__key cf-stacked-area-chart__key--s${this.slotOf(s, i)}`}></span>
               <span>{s.label}</span>
-              <span class="bx-stacked-area-chart__tip-value">{formatValue(this.num(d, s), this.fmt)}</span>
+              <span class="cf-stacked-area-chart__tip-value">{formatValue(this.num(d, s), this.fmt)}</span>
             </div>
           ))}
-          <div class="bx-stacked-area-chart__tip-row bx-stacked-area-chart__tip-row--total">
+          <div class="cf-stacked-area-chart__tip-row cf-stacked-area-chart__tip-row--total">
             <span>Total</span>
-            <span class="bx-stacked-area-chart__tip-value">{formatValue(this.total(d), this.fmt)}</span>
+            <span class="cf-stacked-area-chart__tip-value">{formatValue(this.total(d), this.fmt)}</span>
           </div>
         </div>
       </div>
@@ -153,15 +153,15 @@ export class BxStackedAreaChart extends BxLineChartBase {
   private renderStackTicks(p: Stack): VNode[] {
     return p.ticks.map((t) => (
       <Fragment>
-        <line class={t === 0 ? 'bx-chart-axis__baseline' : 'bx-chart-axis__grid'} x1={p.left} x2={p.w - p.right + 8} y1={Math.round(p.y(t)) + 0.5} y2={Math.round(p.y(t)) + 0.5}></line>
-        <text class="bx-chart-axis__tick" x={p.left - 8} y={p.y(t)} dy="0.32em" text-anchor="end">{p.fmtTick(t)}</text>
+        <line class={t === 0 ? 'cf-chart-axis__baseline' : 'cf-chart-axis__grid'} x1={p.left} x2={p.w - p.right + 8} y1={Math.round(p.y(t)) + 0.5} y2={Math.round(p.y(t)) + 0.5}></line>
+        <text class="cf-chart-axis__tick" x={p.left - 8} y={p.y(t)} dy="0.32em" text-anchor="end">{p.fmtTick(t)}</text>
       </Fragment>
     ));
   }
 
   private renderStackDates(p: Stack, plotH: number): VNode[] {
     const labels = dateAxisLabels({ ts: p.ts, room: p.w - p.right - p.left, x: p.x, text: (t) => SHORT.format(t), start: p.left, y: plotH - p.bottom + 20 });
-    return labels.map(({ text, x: lx, anchor }) => <text class="bx-chart-axis__category" x={lx} y={plotH - p.bottom + 20} text-anchor={anchor}>{text}</text>);
+    return labels.map(({ text, x: lx, anchor }) => <text class="cf-chart-axis__category" x={lx} y={plotH - p.bottom + 20} text-anchor={anchor}>{text}</text>);
   }
 
   // The path of the upper edge of band i, and of the lower edge (the base for the first band).
@@ -170,7 +170,7 @@ export class BxStackedAreaChart extends BxLineChartBase {
 
   private renderBands(p: Stack): VNode[] {
     return this.series.map((s, i) => (
-      <path class={`bx-stacked-area-chart__band bx-stacked-area-chart__band--s${this.slotOf(s, i)}`} d={`M${this.edge(p, i).join('L')}L${this.lower(p, i).reverse().join('L')}Z`}></path>
+      <path class={`cf-stacked-area-chart__band cf-stacked-area-chart__band--s${this.slotOf(s, i)}`} d={`M${this.edge(p, i).join('L')}L${this.lower(p, i).reverse().join('L')}Z`}></path>
     ));
   }
 
@@ -184,8 +184,8 @@ export class BxStackedAreaChart extends BxLineChartBase {
   private renderStackActive(p: Stack): VNode[] {
     const cx = nth(p.xs, this.active);
     return this.series.flatMap((s, i) => [
-      <circle class="bx-line-chart__ring" cx={cx} cy={p.y(nth(p.tops[i] ?? [], this.active))} r="6"></circle>,
-      <circle class={`bx-line-chart__dot bx-line-chart__dot--s${this.slotOf(s, i)}`} cx={cx} cy={p.y(nth(p.tops[i] ?? [], this.active))} r="4"></circle>,
+      <circle class="cf-line-chart__ring" cx={cx} cy={p.y(nth(p.tops[i] ?? [], this.active))} r="6"></circle>,
+      <circle class={`cf-line-chart__dot cf-line-chart__dot--s${this.slotOf(s, i)}`} cx={cx} cy={p.y(nth(p.tops[i] ?? [], this.active))} r="4"></circle>,
     ]);
   }
 
@@ -200,11 +200,11 @@ export class BxStackedAreaChart extends BxLineChartBase {
         {this.renderStackTicks(p)}
         {this.renderStackDates(p, plotH)}
         {this.renderBands(p)}
-        {activeRow ? <line class="bx-line-chart__crosshair" x1={hit} x2={hit} y1={p.top} y2={p.base}></line> : null}
-        {this.series.map((s, i) => <path class={`bx-line-chart__line bx-line-chart__line--s${this.slotOf(s, i)}`} d={`M${this.edge(p, i).join('L')}`}></path>)}
+        {activeRow ? <line class="cf-line-chart__crosshair" x1={hit} x2={hit} y1={p.top} y2={p.base}></line> : null}
+        {this.series.map((s, i) => <path class={`cf-line-chart__line cf-line-chart__line--s${this.slotOf(s, i)}`} d={`M${this.edge(p, i).join('L')}`}></path>)}
         {this.renderNames(p)}
         {activeRow ? this.renderStackActive(p) : null}
-        <rect class="bx-chart-axis__hit" x={p.left} y={p.top} width={Math.max(0, p.w - p.right - p.left + 8)} height={p.base - p.top}
+        <rect class="cf-chart-axis__hit" x={p.left} y={p.top} width={Math.max(0, p.w - p.right - p.left + 8)} height={p.base - p.top}
           onPointerMove={(e: PointerEvent) => this.pick(e, p.xs)} onPointerDown={(e: PointerEvent) => this.pick(e, p.xs)}></rect>
       </Fragment>
     );

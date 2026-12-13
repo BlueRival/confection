@@ -1,13 +1,13 @@
 // Implements components/area-chart/spec.md, spec version 0.1.0. Extends the line chart: one series drawn as a line with
 // the area under it filled, on an axis that starts at zero.
 import { Component, Element, Prop } from '@stencil/core';
-import { BxLineChartBase } from '../../../shared/line-chart/line-chart-base';
+import { CfLineChartBase } from '../../../shared/line-chart/line-chart-base';
 
 /**
  * A chart that shows the size of one series over time as a filled area. `series` is [{ key, label }] and holds one
  * series; any further series are ignored. `data` is [{ date: '2026-10-01', values: { [key]: number } }], in date order.
  *
- * @fires bx-point-focus - When a date becomes the active reading, by pointer or keyboard. detail: { index, date, values }.
+ * @fires cf-point-focus - When a date becomes the active reading, by pointer or keyboard. detail: { index, date, values }.
  * @part figure - The figure that holds the plot, the summary, and the data table.
  * @part plot - The focusable plot area.
  * @part reference-line - A reference line.
@@ -16,7 +16,7 @@ import { BxLineChartBase } from '../../../shared/line-chart/line-chart-base';
  * @part table - The data table disclosure.
  */
 @Component({
-  tag: 'bx-area-chart',
+  tag: 'cf-area-chart',
   styleUrls: [
     '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../../data-display/table/table.css', '../../data-display/legend/legend.css',
     '../chart-axis/chart-axis.css', '../chart-tooltip/chart-tooltip.css', '../chart-data-table/chart-data-table.css',
@@ -25,7 +25,7 @@ import { BxLineChartBase } from '../../../shared/line-chart/line-chart-base';
   ],
   shadow: true,
 })
-export class BxAreaChart extends BxLineChartBase {
+export class CfAreaChart extends CfLineChartBase {
   @Element() host!: HTMLElement;
 
   /** Fills the area under the line. The area chart always fills it. */

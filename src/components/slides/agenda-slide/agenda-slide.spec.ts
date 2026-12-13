@@ -7,8 +7,8 @@ import { samples } from './agenda-slide.samples.ts';
 const sheet = fs.readFileSync(path.join(import.meta.dirname, 'agenda-slide.css'), 'utf8');
 
 describe('agenda-slide', () => {
-  it('styles the class bx-agenda-slide', () => {
-    expect(sheet).toMatch(/\.bx-agenda-slide(?![a-z0-9-])/);
+  it('styles the class cf-agenda-slide', () => {
+    expect(sheet).toMatch(/\.cf-agenda-slide(?![a-z0-9-])/);
   });
 });
 

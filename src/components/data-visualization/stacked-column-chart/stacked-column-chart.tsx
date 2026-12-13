@@ -6,7 +6,7 @@ import { GLYPH, HEIGHTS, bandScale, barPath, colorClass, formatValue, linearScal
 import { tickColumn } from '../../../shared/chart-parts/chart-parts';
 import { nth } from '../../../shared/chart-parts/chart-parts.labels';
 import { long, short } from '../../../shared/column-chart/column-chart.helpers';
-import { BxStackedBarChartBase } from '../../../shared/stacked-bar-chart/stacked-bar-chart-base';
+import { CfStackedBarChartBase } from '../../../shared/stacked-bar-chart/stacked-bar-chart-base';
 import { GAP, spansOf } from '../../../shared/stacked-bar-chart/stacked-bar-chart.helpers';
 import type { StackPoint, StackSpan } from '../../../shared/stacked-bar-chart/stacked-bar-chart.types';
 import type { ColumnStack } from './stacked-column-chart.types';
@@ -17,7 +17,7 @@ const FONT = 12;
  * A chart that shows the total for each date or period as a vertical column that splits into labeled parts. `series` is
  * [{ key, label, color? }]. `data` is [{ label, values: { [key]: number } }], in the order to show.
  *
- * @fires bx-point-focus - When a column becomes the active reading, by pointer or keyboard. detail: { index, label, value, values }.
+ * @fires cf-point-focus - When a column becomes the active reading, by pointer or keyboard. detail: { index, label, value, values }.
  * @part figure - The figure that holds the legend, the plot, the summary, and the data table.
  * @part legend - The list of series.
  * @part plot - The focusable plot area.
@@ -25,7 +25,7 @@ const FONT = 12;
  * @part table - The data table disclosure.
  */
 @Component({
-  tag: 'bx-stacked-column-chart',
+  tag: 'cf-stacked-column-chart',
   styleUrls: [
     '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../../data-display/table/table.css', '../../data-display/legend/legend.css',
     '../chart-axis/chart-axis.css', '../chart-tooltip/chart-tooltip.css', '../chart-data-table/chart-data-table.css',
@@ -34,7 +34,7 @@ const FONT = 12;
   ],
   shadow: true,
 })
-export class BxStackedColumnChart extends BxStackedBarChartBase {
+export class CfStackedColumnChart extends CfStackedBarChartBase {
   @Element() host!: HTMLElement;
 
   /** The order of the columns: total (largest first) or none (the order of the data). */
@@ -54,7 +54,7 @@ export class BxStackedColumnChart extends BxStackedBarChartBase {
     const sy = c.y(to) + (index < count - 1 ? GAP / 2 : 0);
     const ey = c.y(from) - (index > 0 ? GAP / 2 : 0);
     return (
-      <path class={`bx-stacked-bar-chart__segment bx-stacked-bar-chart__segment--${colorClass(s.color)} ${active ? 'bx-stacked-bar-chart__segment--active' : ''}`}
+      <path class={`cf-stacked-bar-chart__segment cf-stacked-bar-chart__segment--${colorClass(s.color)} ${active ? 'cf-stacked-bar-chart__segment--active' : ''}`}
         d={barPath(c.x.center(i) - c.x.mark / 2, sy, c.x.mark, ey - sy, { radius: index === count - 1 ? 4 : 0 })} pointer-events="none"></path>
     );
   }
@@ -67,11 +67,11 @@ export class BxStackedColumnChart extends BxStackedBarChartBase {
     if (active) this.anchor = { x: c.x.center(i), y: colTop - (showsTotal ? 22 : 0) };
     return (
       <Fragment>
-        <rect class={`bx-chart-axis__hit ${active ? 'bx-chart-axis__hit--active' : ''}`} x={c.x.start(i)} y={c.top - 4} width={c.x.band} height={plotH - c.bottom - c.top + 8}
+        <rect class={`cf-chart-axis__hit ${active ? 'cf-chart-axis__hit--active' : ''}`} x={c.x.start(i)} y={c.top - 4} width={c.x.band} height={plotH - c.bottom - c.top + 8}
           rx="4" onPointerEnter={() => { this.active = i; }}></rect>
         {spansOf(p).map((span) => this.renderPart(span, c, active, i))}
-        {showsTotal ? <text class="bx-chart-axis__value bx-stacked-column-chart__total" x={c.x.center(i)} y={colTop - 6} text-anchor="middle" pointer-events="none">{formatValue(p.value, { ...this.fmt, compact: p.value >= 10000 })}</text> : null}
-        {i % c.every === 0 ? <text class={`bx-chart-axis__category ${active ? 'bx-chart-axis__category--active' : ''}`} x={c.x.center(i)} y={plotH - c.bottom + 20} text-anchor="middle" pointer-events="none">{p.axis}</text> : null}
+        {showsTotal ? <text class="cf-chart-axis__value cf-stacked-column-chart__total" x={c.x.center(i)} y={colTop - 6} text-anchor="middle" pointer-events="none">{formatValue(p.value, { ...this.fmt, compact: p.value >= 10000 })}</text> : null}
+        {i % c.every === 0 ? <text class={`cf-chart-axis__category ${active ? 'cf-chart-axis__category--active' : ''}`} x={c.x.center(i)} y={plotH - c.bottom + 20} text-anchor="middle" pointer-events="none">{p.axis}</text> : null}
       </Fragment>
     );
   }
@@ -94,8 +94,8 @@ export class BxStackedColumnChart extends BxStackedBarChartBase {
       <Fragment>
         {ticks.map((t) => (
           <Fragment>
-            <line class={t === 0 ? 'bx-chart-axis__baseline' : 'bx-chart-axis__grid'} x1={left} x2={w} y1={Math.round(y(t)) + 0.5} y2={Math.round(y(t)) + 0.5}></line>
-            <text class="bx-chart-axis__tick" x={left - 8} y={y(t)} dy="0.32em" text-anchor="end">{fmtTick(t)}</text>
+            <line class={t === 0 ? 'cf-chart-axis__baseline' : 'cf-chart-axis__grid'} x1={left} x2={w} y1={Math.round(y(t)) + 0.5} y2={Math.round(y(t)) + 0.5}></line>
+            <text class="cf-chart-axis__tick" x={left - 8} y={y(t)} dy="0.32em" text-anchor="end">{fmtTick(t)}</text>
           </Fragment>
         ))}
         {pts.map((p, i) => this.renderColumn(p, i, c, plotH))}

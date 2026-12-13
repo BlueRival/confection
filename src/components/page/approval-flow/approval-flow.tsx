@@ -18,7 +18,7 @@ const DEFAULTS = {
 /**
  * An approval flow shows a request moving from submission through review to a decision, with its status, who acts
  * next, and by when. The element owns the state of the request: `state` sets the status pill, the marker of each stage,
- * the next-step panel, and the actions of the requester. The stages are `bx-approval-stage` tags between the tags, with
+ * the next-step panel, and the actions of the requester. The stages are `cf-approval-stage` tags between the tags, with
  * the stage name and the detail line as attributes. The request number, the next step, and the activity heading are
  * attributes, and the activity list is the `events` property: [{ date, text }]. The content between the tags is a
  * summary beside the flow, such as the request details.
@@ -26,9 +26,9 @@ const DEFAULTS = {
  * The element changes its own state when the requester acts, asks for confirmation before it withdraws a request,
  * announces the new state in a polite status region, and tells the page what happened with events.
  *
- * @slot - The summary beside the flow, such as a card with the request details. Add the stages as `bx-approval-stage` tags.
- * @fires bx-action - The requester selected an action. `detail.action` is `submit`, `delete`, `withdraw`, `resubmit`, or `restart`.
- * @fires bx-state-change - The element changed its own state after an action. `detail` is `{ state, previous, action }`.
+ * @slot - The summary beside the flow, such as a card with the request details. Add the stages as `cf-approval-stage` tags.
+ * @fires cf-action - The requester selected an action. `detail.action` is `submit`, `delete`, `withdraw`, `resubmit`, or `restart`.
+ * @fires cf-state-change - The element changed its own state after an action. `detail` is `{ state, previous, action }`.
  * @part base - The layout that holds the flow, the activity, and the summary.
  * @part card - The card around the flow.
  * @part flow - The flow: the header, the tracker, the next step, and the actions.
@@ -54,7 +54,7 @@ const DEFAULTS = {
  * @part icon - Each icon it shows.
  */
 @Component({
-  tag: 'bx-approval-flow',
+  tag: 'cf-approval-flow',
   styleUrls: [
     '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'approval-flow.css',
     '../../status/status-pill/status-pill.css', '../../text-styles/section-heading/section-heading.css',
@@ -62,13 +62,13 @@ const DEFAULTS = {
   ],
   shadow: true,
 })
-export class BxApprovalFlow {
+export class CfApprovalFlow {
   @Element() host!: HTMLElement;
 
   /** The requester selected an action. `detail.action` is `submit`, `delete`, `withdraw`, `resubmit`, or `restart`. */
-  @Event({ eventName: 'bx-action', bubbles: true, composed: true, cancelable: false }) bxAction!: EventEmitter<{ action: string }>;
+  @Event({ eventName: 'cf-action', bubbles: true, composed: true, cancelable: false }) cfAction!: EventEmitter<{ action: string }>;
   /** The element changed its own state after an action. `detail` is `{ state, previous, action }`. */
-  @Event({ eventName: 'bx-state-change', bubbles: true, composed: true, cancelable: false }) bxStateChange!: EventEmitter<{ state: ApprovalState; previous: ApprovalState; action: string }>;
+  @Event({ eventName: 'cf-state-change', bubbles: true, composed: true, cancelable: false }) cfStateChange!: EventEmitter<{ state: ApprovalState; previous: ApprovalState; action: string }>;
 
   /** The status of the request: Draft, Submitted, In review, Approved, Returned, or Rejected. */
   @Prop({ reflect: true, mutable: true }) state: ApprovalState = 'Draft';
@@ -88,7 +88,7 @@ export class BxApprovalFlow {
   @State() announcement = '';
 
   private readonly slots = new SlotWatcher(() => this.host);
-  private readonly stageItems = new ChildItems(() => this.host, 'bx-approval-stage', 'stage');
+  private readonly stageItems = new ChildItems(() => this.host, 'cf-approval-stage', 'stage');
 
   connectedCallback(): void {
     this.slots.connect();
@@ -101,12 +101,12 @@ export class BxApprovalFlow {
   }
 
   componentWillRender(): void {
-    applyDefaults<BxApprovalFlow>(this, DEFAULTS);
+    applyDefaults<CfApprovalFlow>(this, DEFAULTS);
   }
 
   // The requester selected an action. The page hears it first. Then the element changes its own state.
   private async act(action: string): Promise<void> {
-    this.bxAction.emit({ action });
+    this.cfAction.emit({ action });
     if (action === 'withdraw') {
       const confirmed = await confirmDialog({
         heading: 'Withdraw this request?',
@@ -126,24 +126,24 @@ export class BxApprovalFlow {
     const previous = this.state;
     this.state = state;
     this.announcement = `Request status: ${state}.`;
-    this.bxStateChange.emit({ state, previous, action });
+    this.cfStateChange.emit({ state, previous, action });
   }
 
   private renderStage(stage: Element, index: number, mark: StageMark): VNode {
     const glyph = MARKER_ICON[mark];
     return (
-      <li part="stage" class={{ 'bx-approval-flow__stage': true, [`bx-approval-flow__stage--${mark}`]: true }}
+      <li part="stage" class={{ 'cf-approval-flow__stage': true, [`cf-approval-flow__stage--${mark}`]: true }}
         aria-current={mark === 'current' || mark === 'returned' || mark === 'rejected' ? 'step' : undefined}>
-        <span part="marker" class="bx-approval-flow__marker" aria-hidden="true">{glyph ? <Icon name={glyph} class="bx-approval-flow__marker-icon" /> : index + 1}</span>
-        <span part="stage-name" class="bx-approval-flow__stage-name">{itemText(stage, 'name')}<span class="bx-visually-hidden-text">: {MARKER_WORD[mark]}</span></span>
-        <span part="stage-detail" class="bx-approval-flow__stage-detail">{itemText(stage, 'detail')}</span>
+        <span part="marker" class="cf-approval-flow__marker" aria-hidden="true">{glyph ? <Icon name={glyph} class="cf-approval-flow__marker-icon" /> : index + 1}</span>
+        <span part="stage-name" class="cf-approval-flow__stage-name">{itemText(stage, 'name')}<span class="cf-visually-hidden-text">: {MARKER_WORD[mark]}</span></span>
+        <span part="stage-detail" class="cf-approval-flow__stage-detail">{itemText(stage, 'detail')}</span>
       </li>
     );
   }
 
   private renderTracker(stages: Element[], marks: readonly StageMark[]): VNode {
     return (
-      <ol part="tracker" class="bx-approval-flow__tracker" aria-label="Request progress">
+      <ol part="tracker" class="cf-approval-flow__tracker" aria-label="Request progress">
         {stages.map((stage, index) => this.renderStage(stage, index, marks[index] ?? 'upcoming'))}
       </ol>
     );
@@ -151,12 +151,12 @@ export class BxApprovalFlow {
 
   private renderNext(closed: boolean): VNode {
     return (
-      <div part="next" class={{ 'bx-approval-flow__next': true, 'bx-approval-flow__next--closed': closed }}>
-        <Icon name={closed ? 'check' : 'clock'} class="bx-approval-flow__next-icon" />
-        <div class="bx-approval-flow__next-body">
-          <p class="bx-approval-flow__next-label">Next step</p>
-          {this.nextWho ? <p part="next-who" class="bx-approval-flow__next-who">{this.nextWho}</p> : null}
-          {this.nextWhen ? <p part="next-when" class="bx-approval-flow__next-when">{this.nextWhen}</p> : null}
+      <div part="next" class={{ 'cf-approval-flow__next': true, 'cf-approval-flow__next--closed': closed }}>
+        <Icon name={closed ? 'check' : 'clock'} class="cf-approval-flow__next-icon" />
+        <div class="cf-approval-flow__next-body">
+          <p class="cf-approval-flow__next-label">Next step</p>
+          {this.nextWho ? <p part="next-who" class="cf-approval-flow__next-who">{this.nextWho}</p> : null}
+          {this.nextWhen ? <p part="next-when" class="cf-approval-flow__next-when">{this.nextWhen}</p> : null}
         </div>
       </div>
     );
@@ -165,13 +165,13 @@ export class BxApprovalFlow {
   private renderActivity(): VNode {
     const Title = headingTag(this.headingLevel, 2);
     return (
-      <div part="activity" class="bx-stack">
-        <Title part="activity-title" class="bx-section-heading">{this.activityHeading}</Title>
-        <ol part="events" class="bx-approval-flow__activity">
+      <div part="activity" class="cf-stack">
+        <Title part="activity-title" class="cf-section-heading">{this.activityHeading}</Title>
+        <ol part="events" class="cf-approval-flow__activity">
           {this.events.map(({ date, text }) => (
-            <li part="event" class="bx-approval-flow__event">
-              <span class="bx-approval-flow__event-date">{date}</span>
-              <p class="bx-approval-flow__event-text">{text}</p>
+            <li part="event" class="cf-approval-flow__event">
+              <span class="cf-approval-flow__event-date">{date}</span>
+              <p class="cf-approval-flow__event-text">{text}</p>
             </li>
           ))}
         </ol>
@@ -183,8 +183,8 @@ export class BxApprovalFlow {
     const actions = ACTIONS[this.state] ?? [];
     if (!actions.length) return null;
     return (
-      <div part="actions" class="bx-approval-flow__actions">
-        {actions.map(([variant, label, key]) => <bx-button part="action" variant={variant} onClick={() => void this.act(key)}>{label}</bx-button>)}
+      <div part="actions" class="cf-approval-flow__actions">
+        {actions.map(([variant, label, key]) => <cf-button part="action" variant={variant} onClick={() => void this.act(key)}>{label}</cf-button>)}
       </div>
     );
   }
@@ -192,10 +192,10 @@ export class BxApprovalFlow {
   private renderFlow(stages: Element[]): VNode {
     const tone = TONES[this.state] ?? '';
     return (
-      <section part="flow" class="bx-approval-flow" aria-label="Approval status">
-        <div part="header" class="bx-approval-flow__header">
-          {this.number ? <span part="number" class="bx-approval-flow__number">{this.number}</span> : null}
-          <span part="status-pill" class={{ 'bx-status-pill': true, [`bx-status-pill--${tone}`]: Boolean(tone) }}>{this.state}</span>
+      <section part="flow" class="cf-approval-flow" aria-label="Approval status">
+        <div part="header" class="cf-approval-flow__header">
+          {this.number ? <span part="number" class="cf-approval-flow__number">{this.number}</span> : null}
+          <span part="status-pill" class={{ 'cf-status-pill': true, [`cf-status-pill--${tone}`]: Boolean(tone) }}>{this.state}</span>
         </div>
         {stages.length ? this.renderTracker(stages, MARKS[this.state] ?? MARKS['Draft'] ?? []) : null}
         {this.nextWho || this.nextWhen ? this.renderNext(this.state === 'Rejected') : null}
@@ -209,13 +209,13 @@ export class BxApprovalFlow {
     const stages = this.stageItems.elements;
     const hasSummary = this.slots.has();
     return (
-      <div part="base" class={{ 'bx-approval-flow__layout': hasSummary }}>
-        <div class="bx-stack bx-stack--loose">
-          <bx-card part="card">{this.renderFlow(stages)}</bx-card>
+      <div part="base" class={{ 'cf-approval-flow__layout': hasSummary }}>
+        <div class="cf-stack cf-stack--loose">
+          <cf-card part="card">{this.renderFlow(stages)}</cf-card>
           {this.events?.length ? this.renderActivity() : null}
         </div>
         {hasSummary ? <div part="summary"><slot></slot></div> : null}
-        <p part="status" class="bx-visually-hidden-text" role="status" aria-live="polite">{this.announcement}</p>
+        <p part="status" class="cf-visually-hidden-text" role="status" aria-live="polite">{this.announcement}</p>
       </div>
     );
   }

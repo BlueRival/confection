@@ -1,11 +1,11 @@
 /* Implements components/warning-callout/spec.md, spec version 0.2.0. */
-@layer bx.elements {
+@layer cf.elements {
   /* Structure comes from callout.css. This block sets the warning tone: the surface, the borders, and the
      color that the icon and the title inherit. */
-  .bx-warning-callout {
-    background: var(--bx-color-status-warning-background);
-    border-color: var(--bx-color-status-warning-border);
-    border-inline-start-color: var(--bx-color-status-warning-icon);
-    color: var(--bx-color-status-warning-text);
+  .cf-warning-callout {
+    background: var(--cf-color-status-warning-background);
+    border-color: var(--cf-color-status-warning-border);
+    border-inline-start-color: var(--cf-color-status-warning-icon);
+    color: var(--cf-color-status-warning-text);
   }
 }

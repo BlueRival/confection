@@ -78,7 +78,7 @@ export const rolesSchema = z
 
 const categorySchema = z.enum(CATEGORIES);
 
-/** A font family of template/design-system/stock/fonts.json. */
+/** A font family of builder/stock/fonts.json. */
 const fontEntrySchema = z.object({
   category: categorySchema,
   system: z.boolean().optional(),
@@ -90,7 +90,7 @@ const fontEntrySchema = z.object({
   tested: z.boolean(),
 });
 
-/** template/design-system/stock/fonts.json: the font families, the word for each category, and what each role is for. */
+/** builder/stock/fonts.json: the font families, the word for each category, and what each role is for. */
 const fontRegistrySchema = z
   .object({
     note: z.string(),

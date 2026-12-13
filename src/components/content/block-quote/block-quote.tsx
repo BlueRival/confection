@@ -14,11 +14,11 @@ import type { VNode } from '@stencil/core';
  * @part detail - The detail and the source label, each after a thin rule.
  */
 @Component({
-  tag: 'bx-block-quote',
+  tag: 'cf-block-quote',
   styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'block-quote.css', 'block-quote.host.css'],
   shadow: true,
 })
-export class BxBlockQuote {
+export class CfBlockQuote {
   @Element() host!: HTMLElement;
 
   /** The name of the source of the quote. Without it no source line is shown. */
@@ -31,18 +31,18 @@ export class BxBlockQuote {
   private renderSource(): VNode | null {
     if (!this.name) return null;
     return (
-      <figcaption part="source" class="bx-block-quote__source">
-        <cite part="cite" class="bx-block-quote__cite">{this.name}</cite>
-        {this.detail ? <span part="detail" class="bx-block-quote__detail">{this.detail}</span> : null}
-        {this.sourceLabel ? <span part="detail" class="bx-block-quote__detail">{this.sourceLabel}</span> : null}
+      <figcaption part="source" class="cf-block-quote__source">
+        <cite part="cite" class="cf-block-quote__cite">{this.name}</cite>
+        {this.detail ? <span part="detail" class="cf-block-quote__detail">{this.detail}</span> : null}
+        {this.sourceLabel ? <span part="detail" class="cf-block-quote__detail">{this.sourceLabel}</span> : null}
       </figcaption>
     );
   }
 
   render() {
     return (
-      <figure part="base" class="bx-block-quote">
-        <blockquote part="quote" class="bx-block-quote__text"><slot></slot></blockquote>
+      <figure part="base" class="cf-block-quote">
+        <blockquote part="quote" class="cf-block-quote__text"><slot></slot></blockquote>
         {this.renderSource()}
       </figure>
     );

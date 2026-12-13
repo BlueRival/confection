@@ -7,8 +7,8 @@ import { samples } from './one-pager.samples.ts';
 const sheet = fs.readFileSync(path.join(import.meta.dirname, 'one-pager.css'), 'utf8');
 
 describe('one-pager', () => {
-  it('styles the class bx-one-pager', () => {
-    expect(sheet).toMatch(/\.bx-one-pager(?![a-z0-9-])/);
+  it('styles the class cf-one-pager', () => {
+    expect(sheet).toMatch(/\.cf-one-pager(?![a-z0-9-])/);
   });
 });
 

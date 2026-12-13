@@ -1,30 +1,30 @@
 /* Implements components/button/spec.md, spec version 0.2.0. */
-@layer bx.elements {
-  .bx-button {
-    --_button-background: var(--bx-color-action-primary-background);
-    --_button-background-end: var(--bx-color-action-primary-background-end, var(--_button-background));
-    --_button-background-hover: var(--bx-color-action-primary-background-hover);
-    --_button-background-pressed: var(--bx-color-action-primary-background-pressed);
-    --_button-text: var(--bx-color-action-primary-text);
+@layer cf.elements {
+  .cf-button {
+    --_button-background: var(--cf-color-action-primary-background);
+    --_button-background-end: var(--cf-color-action-primary-background-end, var(--_button-background));
+    --_button-background-hover: var(--cf-color-action-primary-background-hover);
+    --_button-background-pressed: var(--cf-color-action-primary-background-pressed);
+    --_button-text: var(--cf-color-action-primary-text);
     --_button-border: transparent;
 
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: var(--bx-space-100);
-    min-block-size: var(--bx-size-control-md);
-    min-inline-size: var(--bx-size-control-md);
+    gap: var(--cf-space-100);
+    min-block-size: var(--cf-size-control-md);
+    min-inline-size: var(--cf-size-control-md);
     max-inline-size: 100%;
-    padding: var(--bx-space-050) var(--bx-space-250);
-    border: var(--bx-border-width-thin) solid var(--_button-border);
-    border-radius: var(--bx-radius-control);
+    padding: var(--cf-space-050) var(--cf-space-250);
+    border: var(--cf-border-width-thin) solid var(--_button-border);
+    border-radius: var(--cf-radius-control);
     background: linear-gradient(135deg, var(--_button-background), var(--_button-background-end));
     color: var(--_button-text);
-    font-family: var(--bx-type-label-lg-font-family);
-    font-weight: var(--bx-font-weight-semibold);
-    font-size: var(--bx-type-label-lg-font-size);
-    line-height: var(--bx-type-label-lg-line-height);
-    letter-spacing: var(--bx-type-label-lg-letter-spacing);
+    font-family: var(--cf-type-label-lg-font-family);
+    font-weight: var(--cf-font-weight-semibold);
+    font-size: var(--cf-type-label-lg-font-size);
+    line-height: var(--cf-type-label-lg-line-height);
+    letter-spacing: var(--cf-type-label-lg-letter-spacing);
     text-align: center;
     text-decoration: none;
     /* A label that does not fit on one line wraps inside the button. */
@@ -33,131 +33,131 @@
     cursor: pointer;
     user-select: none;
     transition:
-      background-color var(--bx-motion-duration-fast) var(--bx-motion-easing-standard),
-      border-color var(--bx-motion-duration-fast) var(--bx-motion-easing-standard),
-      box-shadow var(--bx-motion-duration-fast) var(--bx-motion-easing-standard);
+      background-color var(--cf-motion-duration-fast) var(--cf-motion-easing-standard),
+      border-color var(--cf-motion-duration-fast) var(--cf-motion-easing-standard),
+      box-shadow var(--cf-motion-duration-fast) var(--cf-motion-easing-standard);
   }
 
-  .bx-button:hover {
+  .cf-button:hover {
     background: var(--_button-background-hover);
     color: var(--_button-text);
   }
 
-  .bx-button:active {
+  .cf-button:active {
     background: var(--_button-background-pressed);
   }
 
-  .bx-button:focus-visible {
-    outline: var(--bx-focus-ring-width) solid var(--bx-focus-ring-color);
-    outline-offset: var(--bx-focus-ring-offset);
+  .cf-button:focus-visible {
+    outline: var(--cf-focus-ring-width) solid var(--cf-focus-ring-color);
+    outline-offset: var(--cf-focus-ring-offset);
   }
 
-  .bx-button--primary {
-    box-shadow: var(--bx-elevation-1);
+  .cf-button--primary {
+    box-shadow: var(--cf-elevation-1);
   }
 
-  .bx-button--secondary {
-    --_button-background: var(--bx-color-action-secondary-background);
+  .cf-button--secondary {
+    --_button-background: var(--cf-color-action-secondary-background);
     --_button-background-end: var(--_button-background);
-    --_button-background-hover: var(--bx-color-action-secondary-background-hover);
-    --_button-background-pressed: var(--bx-color-action-secondary-background-pressed);
-    --_button-text: var(--bx-color-action-secondary-text);
-    --_button-border: var(--bx-color-action-secondary-border);
+    --_button-background-hover: var(--cf-color-action-secondary-background-hover);
+    --_button-background-pressed: var(--cf-color-action-secondary-background-pressed);
+    --_button-text: var(--cf-color-action-secondary-text);
+    --_button-border: var(--cf-color-action-secondary-border);
   }
 
-  .bx-button--tertiary {
+  .cf-button--tertiary {
     --_button-background: transparent;
     --_button-background-end: var(--_button-background);
-    --_button-background-hover: var(--bx-color-state-hover);
-    --_button-background-pressed: var(--bx-color-state-pressed);
-    --_button-text: var(--bx-color-text-link);
-    padding-inline: var(--bx-space-150);
+    --_button-background-hover: var(--cf-color-state-hover);
+    --_button-background-pressed: var(--cf-color-state-pressed);
+    --_button-text: var(--cf-color-text-link);
+    padding-inline: var(--cf-space-150);
   }
 
-  .bx-button--warning {
-    --_button-background: var(--bx-color-action-warning-background);
+  .cf-button--warning {
+    --_button-background: var(--cf-color-action-warning-background);
     --_button-background-end: var(--_button-background);
-    --_button-background-hover: var(--bx-color-action-warning-background-hover);
-    --_button-background-pressed: var(--bx-color-action-warning-background-pressed);
-    --_button-text: var(--bx-color-action-warning-text);
+    --_button-background-hover: var(--cf-color-action-warning-background-hover);
+    --_button-background-pressed: var(--cf-color-action-warning-background-pressed);
+    --_button-text: var(--cf-color-action-warning-text);
   }
 
   /* A system with no accent action has no accent tokens. Each value then falls back to the primary action, so the button looks like the primary button. */
-  .bx-button--accent {
-    --_button-background: var(--bx-color-action-accent-background, var(--bx-color-action-primary-background));
-    --_button-background-end: var(--bx-color-action-accent-background, var(--bx-color-action-primary-background-end, var(--bx-color-action-primary-background)));
-    --_button-background-hover: var(--bx-color-action-accent-background-hover, var(--bx-color-action-primary-background-hover));
-    --_button-background-pressed: var(--bx-color-action-accent-background-pressed, var(--bx-color-action-primary-background-pressed));
-    --_button-text: var(--bx-color-action-accent-text, var(--bx-color-action-primary-text));
+  .cf-button--accent {
+    --_button-background: var(--cf-color-action-accent-background, var(--cf-color-action-primary-background));
+    --_button-background-end: var(--cf-color-action-accent-background, var(--cf-color-action-primary-background-end, var(--cf-color-action-primary-background)));
+    --_button-background-hover: var(--cf-color-action-accent-background-hover, var(--cf-color-action-primary-background-hover));
+    --_button-background-pressed: var(--cf-color-action-accent-background-pressed, var(--cf-color-action-primary-background-pressed));
+    --_button-text: var(--cf-color-action-accent-text, var(--cf-color-action-primary-text));
   }
 
-  .bx-button--sm {
-    min-block-size: var(--bx-size-control-sm);
-    min-inline-size: var(--bx-size-control-sm);
-    padding-inline: var(--bx-space-150);
-    font-size: var(--bx-type-label-md-font-size);
-    line-height: var(--bx-type-label-md-line-height);
+  .cf-button--sm {
+    min-block-size: var(--cf-size-control-sm);
+    min-inline-size: var(--cf-size-control-sm);
+    padding-inline: var(--cf-space-150);
+    font-size: var(--cf-type-label-md-font-size);
+    line-height: var(--cf-type-label-md-line-height);
   }
 
-  .bx-button--lg {
-    min-block-size: var(--bx-size-control-lg);
-    min-inline-size: var(--bx-size-control-lg);
-    padding-inline: var(--bx-space-300);
+  .cf-button--lg {
+    min-block-size: var(--cf-size-control-lg);
+    min-inline-size: var(--cf-size-control-lg);
+    padding-inline: var(--cf-space-300);
   }
 
-  .bx-button--full-width {
+  .cf-button--full-width {
     display: flex;
     inline-size: 100%;
   }
 
-  .bx-button--icon-only {
+  .cf-button--icon-only {
     padding-inline: 0;
   }
 
-  .bx-button__icon {
+  .cf-button__icon {
     inline-size: 1.25em;
     block-size: 1.25em;
     flex: none;
   }
 
-  .bx-button__spinner {
+  .cf-button__spinner {
     inline-size: 1.25em;
     block-size: 1.25em;
     flex: none;
-    border: var(--bx-border-width-thick) solid currentColor;
+    border: var(--cf-border-width-thick) solid currentColor;
     border-inline-end-color: transparent;
-    border-radius: var(--bx-radius-pill);
-    animation: bx-button-spin var(--bx-motion-duration-deliberate) linear infinite;
+    border-radius: var(--cf-radius-pill);
+    animation: cf-button-spin var(--cf-motion-duration-deliberate) linear infinite;
   }
 
-  .bx-button[disabled],
-  .bx-button[aria-disabled="true"] {
+  .cf-button[disabled],
+  .cf-button[aria-disabled="true"] {
     cursor: not-allowed;
     box-shadow: none;
-    background: var(--bx-color-control-background-disabled);
-    border-color: var(--bx-color-control-border-disabled);
-    color: var(--bx-color-text-disabled);
+    background: var(--cf-color-control-background-disabled);
+    border-color: var(--cf-color-control-border-disabled);
+    color: var(--cf-color-text-disabled);
   }
 
-  .bx-button--tertiary[disabled],
-  .bx-button--tertiary[aria-disabled="true"] {
+  .cf-button--tertiary[disabled],
+  .cf-button--tertiary[aria-disabled="true"] {
     background: transparent;
     border-color: transparent;
   }
 
-  .bx-button--loading,
-  .bx-button--loading:hover {
+  .cf-button--loading,
+  .cf-button--loading:hover {
     cursor: progress;
   }
 
-  @keyframes bx-button-spin {
+  @keyframes cf-button-spin {
     to {
       transform: rotate(1turn);
     }
   }
 
   @media (forced-colors: active) {
-    .bx-button {
+    .cf-button {
       border-color: ButtonText;
     }
   }

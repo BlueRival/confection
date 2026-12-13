@@ -1,6 +1,6 @@
 :host {
   display: flex;
   flex-direction: column;
-  gap: var(--bx-space-400);
+  gap: var(--cf-space-400);
   container-type: inline-size;
 }

@@ -8,8 +8,8 @@ import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { allInside, heard, send } from '../../../../spec-support/user.ts';
 
 describe('radio-group', () => {
-  it('renders bx-radio-group with its defaults', async () => {
-    const host = await mount('<bx-radio-group></bx-radio-group>');
+  it('renders cf-radio-group with its defaults', async () => {
+    const host = await mount('<cf-radio-group></cf-radio-group>');
     expect(host.classList.contains('hydrated')).toBe(true);
   });
 });
@@ -20,7 +20,7 @@ const radios = (host: HTMLElement): HTMLInputElement[] => allInside(host, 'input
 
 describe('how a radio group works in a form', () => {
   it('sets its value and fires change once when a person chooses, and sends the value to the form', async () => {
-    const host = await mountElement('bx-radio-group', { name: 'pick', options: OPTIONS });
+    const host = await mountElement('cf-radio-group', { name: 'pick', options: OPTIONS });
     const changes = heard(host, 'change');
     expect([Reflect.get(host, 'value'), internalsOf(host).value]).toEqual(['', null]);
     const [first, , third] = radios(host);
@@ -31,7 +31,7 @@ describe('how a radio group works in a form', () => {
   });
 
   it('turns off a disabled option, or every option when the group is disabled', async () => {
-    const host = await mountElement('bx-radio-group', { options: OPTIONS });
+    const host = await mountElement('cf-radio-group', { options: OPTIONS });
     expect(radios(host).map((radio) => radio.disabled)).toEqual([false, true, false]);
     Reflect.set(host, 'disabled', true);
     await rendered();
@@ -39,7 +39,7 @@ describe('how a radio group works in a form', () => {
   });
 
   it('goes back to no choice on reset, and is invalid while it is required and nothing is chosen', async () => {
-    const host = await mountElement('bx-radio-group', { options: OPTIONS, value: 'a', required: true });
+    const host = await mountElement('cf-radio-group', { options: OPTIONS, value: 'a', required: true });
     Reflect.set(host, 'value', 'c');
     await rendered();
     expect(radios(host).map((radio) => radio.checked)).toEqual([false, false, true]);

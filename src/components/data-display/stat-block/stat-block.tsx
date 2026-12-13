@@ -19,11 +19,11 @@ import type { ChangeDirection, ChangeSentiment } from '../../../shared/setting-t
  * @part context - What the change is compared with.
  */
 @Component({
-  tag: 'bx-stat-block',
+  tag: 'cf-stat-block',
   styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'stat-block.css', '../drill-down/drill-down.css', 'stat-block.host.css'],
   shadow: true,
 })
-export class BxStatBlock {
+export class CfStatBlock {
   /** What the number counts or measures. */
   @Prop() label = '';
   /** The number, as text. */

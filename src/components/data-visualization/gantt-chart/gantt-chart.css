@@ -1,160 +1,160 @@
 /* Implements components/gantt-chart/spec.md, spec version 0.1.0. */
-@layer bx.elements {
-  .bx-gantt-chart {
+@layer cf.elements {
+  .cf-gantt-chart {
     display: flex;
     flex-direction: column;
-    gap: var(--bx-space-150);
+    gap: var(--cf-space-150);
     min-inline-size: 0;
   }
 
   /* A task takes the color of its phase. The bar is the phase color at 28% over the surface with a 1 px outline, and the
      completed share is the full phase color. */
-  .bx-gantt-chart__task {
-    --series: var(--bx-color-dataviz-categorical-1);
+  .cf-gantt-chart__task {
+    --series: var(--cf-color-dataviz-categorical-1);
   }
 
-  .bx-gantt-chart__task--s2 { --series: var(--bx-color-dataviz-categorical-2); }
-  .bx-gantt-chart__task--s3 { --series: var(--bx-color-dataviz-categorical-3); }
-  .bx-gantt-chart__task--s4 { --series: var(--bx-color-dataviz-categorical-4); }
-  .bx-gantt-chart__task--s5 { --series: var(--bx-color-dataviz-categorical-5); }
-  .bx-gantt-chart__task--s6 { --series: var(--bx-color-dataviz-categorical-6); }
-  .bx-gantt-chart__task--s7 { --series: var(--bx-color-dataviz-categorical-7); }
-  .bx-gantt-chart__task--s8 { --series: var(--bx-color-dataviz-categorical-8); }
+  .cf-gantt-chart__task--s2 { --series: var(--cf-color-dataviz-categorical-2); }
+  .cf-gantt-chart__task--s3 { --series: var(--cf-color-dataviz-categorical-3); }
+  .cf-gantt-chart__task--s4 { --series: var(--cf-color-dataviz-categorical-4); }
+  .cf-gantt-chart__task--s5 { --series: var(--cf-color-dataviz-categorical-5); }
+  .cf-gantt-chart__task--s6 { --series: var(--cf-color-dataviz-categorical-6); }
+  .cf-gantt-chart__task--s7 { --series: var(--cf-color-dataviz-categorical-7); }
+  .cf-gantt-chart__task--s8 { --series: var(--cf-color-dataviz-categorical-8); }
 
-  .bx-gantt-chart__bar {
-    fill: color-mix(in srgb, var(--series) 28%, var(--bx-color-background-surface));
+  .cf-gantt-chart__bar {
+    fill: color-mix(in srgb, var(--series) 28%, var(--cf-color-background-surface));
     stroke: var(--series);
-    stroke-width: var(--bx-border-width-thin);
+    stroke-width: var(--cf-border-width-thin);
     pointer-events: none;
   }
 
-  .bx-gantt-chart__progress {
+  .cf-gantt-chart__progress {
     fill: var(--series);
     pointer-events: none;
   }
 
-  .bx-gantt-chart__phase-bar {
+  .cf-gantt-chart__phase-bar {
     fill: var(--series);
     pointer-events: none;
   }
 
-  .bx-gantt-chart__milestone {
+  .cf-gantt-chart__milestone {
     fill: var(--series);
-    stroke: var(--bx-color-background-surface);
-    stroke-width: var(--bx-border-width-thick);
+    stroke: var(--cf-color-background-surface);
+    stroke-width: var(--cf-border-width-thick);
     stroke-linejoin: round;
     paint-order: stroke;
     pointer-events: none;
   }
 
-  .bx-gantt-chart__group-band {
-    fill: var(--bx-color-background-surface-subtle);
+  .cf-gantt-chart__group-band {
+    fill: var(--cf-color-background-surface-subtle);
     pointer-events: none;
   }
 
-  .bx-gantt-chart__row-active {
-    fill: color-mix(in srgb, var(--bx-color-text-primary) calc(var(--bx-opacity-state-hover) * 100%), transparent);
+  .cf-gantt-chart__row-active {
+    fill: color-mix(in srgb, var(--cf-color-text-primary) calc(var(--cf-opacity-state-hover) * 100%), transparent);
     pointer-events: none;
   }
 
-  .bx-gantt-chart__group-label {
-    fill: var(--bx-color-text-primary);
-    font-family: var(--bx-type-label-md-font-family);
-    font-weight: var(--bx-type-label-md-font-weight);
-    font-size: var(--bx-type-label-md-font-size);
+  .cf-gantt-chart__group-label {
+    fill: var(--cf-color-text-primary);
+    font-family: var(--cf-type-label-md-font-family);
+    font-weight: var(--cf-type-label-md-font-weight);
+    font-size: var(--cf-type-label-md-font-size);
     pointer-events: none;
   }
 
-  .bx-gantt-chart__task-label {
-    fill: var(--bx-color-text-primary);
-    font-family: var(--bx-type-body-sm-font-family);
-    font-weight: var(--bx-type-body-sm-font-weight);
-    font-size: var(--bx-type-body-sm-font-size);
+  .cf-gantt-chart__task-label {
+    fill: var(--cf-color-text-primary);
+    font-family: var(--cf-type-body-sm-font-family);
+    font-weight: var(--cf-type-body-sm-font-weight);
+    font-size: var(--cf-type-body-sm-font-size);
     pointer-events: none;
   }
 
-  .bx-gantt-chart__task-label--active {
-    font-weight: var(--bx-font-weight-semibold);
+  .cf-gantt-chart__task-label--active {
+    font-weight: var(--cf-font-weight-semibold);
   }
 
   /* In the narrow layout the today line crosses the text above the bars, so that text has a halo in the surface color. */
-  .bx-gantt-chart__task-label--outside,
-  .bx-gantt-chart__range--outside {
+  .cf-gantt-chart__task-label--outside,
+  .cf-gantt-chart__range--outside {
     paint-order: stroke;
-    stroke: var(--bx-color-background-surface);
-    stroke-width: var(--bx-border-width-heavy);
+    stroke: var(--cf-color-background-surface);
+    stroke-width: var(--cf-border-width-heavy);
     stroke-linejoin: round;
   }
 
-  .bx-gantt-chart__group-label--band {
+  .cf-gantt-chart__group-label--band {
     paint-order: stroke;
-    stroke: var(--bx-color-background-surface-subtle);
-    stroke-width: var(--bx-border-width-heavy);
+    stroke: var(--cf-color-background-surface-subtle);
+    stroke-width: var(--cf-border-width-heavy);
     stroke-linejoin: round;
   }
 
-  .bx-gantt-chart__range {
-    fill: var(--bx-color-text-secondary);
-    font-family: var(--bx-type-label-sm-font-family);
-    font-weight: var(--bx-type-label-sm-font-weight);
-    font-size: var(--bx-type-label-sm-font-size);
+  .cf-gantt-chart__range {
+    fill: var(--cf-color-text-secondary);
+    font-family: var(--cf-type-label-sm-font-family);
+    font-weight: var(--cf-type-label-sm-font-weight);
+    font-size: var(--cf-type-label-sm-font-size);
     font-variant-numeric: tabular-nums;
     pointer-events: none;
   }
 
-  .bx-gantt-chart__year {
-    fill: var(--bx-color-text-primary);
-    font-family: var(--bx-type-label-sm-font-family);
-    font-weight: var(--bx-font-weight-bold);
-    font-size: var(--bx-type-label-sm-font-size);
+  .cf-gantt-chart__year {
+    fill: var(--cf-color-text-primary);
+    font-family: var(--cf-type-label-sm-font-family);
+    font-weight: var(--cf-font-weight-bold);
+    font-size: var(--cf-type-label-sm-font-size);
     paint-order: stroke;
-    stroke: var(--bx-color-background-surface);
-    stroke-width: var(--bx-border-width-heavy);
+    stroke: var(--cf-color-background-surface);
+    stroke-width: var(--cf-border-width-heavy);
     stroke-linejoin: round;
   }
 
-  .bx-gantt-chart__month {
-    fill: var(--bx-color-text-secondary);
-    font-family: var(--bx-type-label-sm-font-family);
-    font-weight: var(--bx-type-label-sm-font-weight);
-    font-size: var(--bx-type-label-sm-font-size);
+  .cf-gantt-chart__month {
+    fill: var(--cf-color-text-secondary);
+    font-family: var(--cf-type-label-sm-font-family);
+    font-weight: var(--cf-type-label-sm-font-weight);
+    font-size: var(--cf-type-label-sm-font-size);
     paint-order: stroke;
-    stroke: var(--bx-color-background-surface);
-    stroke-width: var(--bx-border-width-heavy);
+    stroke: var(--cf-color-background-surface);
+    stroke-width: var(--cf-border-width-heavy);
     stroke-linejoin: round;
   }
 
-  .bx-gantt-chart__dependency {
+  .cf-gantt-chart__dependency {
     fill: none;
-    stroke: var(--bx-color-text-secondary);
-    stroke-width: var(--bx-border-width-thin);
+    stroke: var(--cf-color-text-secondary);
+    stroke-width: var(--cf-border-width-thin);
     stroke-linejoin: round;
     pointer-events: none;
   }
 
-  .bx-gantt-chart__arrow {
-    fill: var(--bx-color-text-secondary);
+  .cf-gantt-chart__arrow {
+    fill: var(--cf-color-text-secondary);
     pointer-events: none;
   }
 
-  .bx-gantt-chart__swatch--diamond {
+  .cf-gantt-chart__swatch--diamond {
     border-radius: 0;
     clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
   }
 
-  .bx-gantt-chart__swatch--neutral {
-    color: var(--bx-color-text-secondary);
+  .cf-gantt-chart__swatch--neutral {
+    color: var(--cf-color-text-secondary);
   }
 
   @media (forced-colors: active) {
-    .bx-gantt-chart__bar {
+    .cf-gantt-chart__bar {
       fill: Canvas;
       stroke: CanvasText;
     }
 
-    .bx-gantt-chart__progress,
-    .bx-gantt-chart__phase-bar,
-    .bx-gantt-chart__milestone {
+    .cf-gantt-chart__progress,
+    .cf-gantt-chart__phase-bar,
+    .cf-gantt-chart__milestone {
       fill: CanvasText;
     }
   }

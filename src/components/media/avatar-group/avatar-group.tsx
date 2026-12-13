@@ -11,11 +11,11 @@ import type { GroupPerson } from './avatar-group.types';
  * @part more - The circle with the number of people who are not shown.
  */
 @Component({
-  tag: 'bx-avatar-group',
+  tag: 'cf-avatar-group',
   styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'avatar-group.css', 'avatar-group.host.css'],
   shadow: true,
 })
-export class BxAvatarGroup {
+export class CfAvatarGroup {
   @Element() host!: HTMLElement;
 
   /** The people, the most important first. */
@@ -29,9 +29,9 @@ export class BxAvatarGroup {
 
   private renderMore(count: number) {
     return (
-      <li part="more" class="bx-avatar-group__more">
+      <li part="more" class="cf-avatar-group__more">
         <span aria-hidden="true">{`+${count}`}</span>
-        <span class="bx-visually-hidden-text">{`and ${count} more`}</span>
+        <span class="cf-visually-hidden-text">{`and ${count} more`}</span>
       </li>
     );
   }
@@ -40,11 +40,11 @@ export class BxAvatarGroup {
     const people = this.people ?? [];
     const shown = people.slice(0, Math.max(1, this.max));
     const rest = people.length - shown.length;
-    const classes = { 'bx-avatar-group': true, [`bx-avatar-group--${this.size}`]: this.size === 'sm' || this.size === 'lg' };
+    const classes = { 'cf-avatar-group': true, [`cf-avatar-group--${this.size}`]: this.size === 'sm' || this.size === 'lg' };
     return (
       <ul part="base" class={classes} role="list" aria-label={this.label || undefined}>
         {shown.map(({ name, src = '', color = '' }) => (
-          <li part="person" class="bx-avatar-group__person"><bx-avatar name={name} src={src} color={color} size={this.size}></bx-avatar></li>
+          <li part="person" class="cf-avatar-group__person"><cf-avatar name={name} src={src} color={color} size={this.size}></cf-avatar></li>
         ))}
         {rest > 0 ? this.renderMore(rest) : null}
       </ul>

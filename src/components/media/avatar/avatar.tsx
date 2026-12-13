@@ -17,11 +17,11 @@ import type { Size } from '../../../shared/setting-types';
  * @part icon - The person icon of the `neutral` avatar.
  */
 @Component({
-  tag: 'bx-avatar',
+  tag: 'cf-avatar',
   styleUrls: ['../../../shared/shadow-base.css', 'avatar.css', '../../../generated/palette-shadow.css', 'avatar.host.css'],
   shadow: true,
 })
-export class BxAvatar {
+export class CfAvatar {
   @Element() host!: HTMLElement;
 
   /** The name of the person or the account. The initials come from it. */
@@ -50,15 +50,15 @@ export class BxAvatar {
   }
 
   private renderContent() {
-    if (this.showsPhoto()) return <img part="image" class="bx-avatar__image" src={this.src} alt="" onError={() => { this.failed = true; }} />;
-    if (this.neutral) return <Icon name="person" class="bx-avatar__icon" />;
-    return <span part="initials" class="bx-avatar__initials">{initialsOf(this.name)}</span>;
+    if (this.showsPhoto()) return <img part="image" class="cf-avatar__image" src={this.src} alt="" onError={() => { this.failed = true; }} />;
+    if (this.neutral) return <Icon name="person" class="cf-avatar__icon" />;
+    return <span part="initials" class="cf-avatar__initials">{initialsOf(this.name)}</span>;
   }
 
   render() {
     const named = !this.decorative && Boolean(this.name);
     const quiet = this.neutral || this.showsPhoto();
-    const classes = { 'bx-avatar': true, [`bx-avatar--${this.size}`]: this.size === 'sm' || this.size === 'lg', 'bx-avatar--neutral': quiet };
+    const classes = { 'cf-avatar': true, [`cf-avatar--${this.size}`]: this.size === 'sm' || this.size === 'lg', 'cf-avatar--neutral': quiet };
     return (
       <span part="base" class={classes} data-color={this.color && !quiet ? this.color : undefined}
         role={named ? 'img' : undefined} aria-label={named ? this.name : undefined} aria-hidden={named ? undefined : 'true'}>

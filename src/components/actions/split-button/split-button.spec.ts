@@ -9,8 +9,8 @@ import { allInside, click, heard, inside, leave, point, press, send, textsOf } f
 import { samples } from './split-button.samples.ts';
 
 describe('split-button', () => {
-  it('renders bx-split-button with its defaults', async () => {
-    const host = await mount('<bx-split-button></bx-split-button>');
+  it('renders cf-split-button with its defaults', async () => {
+    const host = await mount('<cf-split-button></cf-split-button>');
     expect(host.classList.contains('hydrated')).toBe(true);
   });
 });
@@ -24,7 +24,7 @@ interface SplitHost extends HTMLElement { open: boolean; items: unknown[] }
 
 // The split button with its main button, toggle and menu, and the text of the item that has the focus.
 async function split(settings: Record<string, unknown> = {}): Promise<{ host: SplitHost; main: HTMLElement; toggle: HTMLElement; list: HTMLElement; focused: () => string | undefined }> {
-  const host = await mountElement<SplitHost>('bx-split-button', { items: ITEMS, ...settings }, 'Save');
+  const host = await mountElement<SplitHost>('cf-split-button', { items: ITEMS, ...settings }, 'Save');
   const focused = (): string | undefined => host.shadowRoot?.activeElement?.textContent?.trim();
   return { host, main: inside(host, '[part="main"]'), toggle: inside(host, '[part="toggle"]'), list: inside(host, '[role="menu"]'), focused };
 }
@@ -99,7 +99,7 @@ describe('how a person uses a split button', () => {
 describe('what a split button tells the page', () => {
   it('tells the page the value of the chosen item once, closes, puts the focus on the toggle, and sends no click', async () => {
     const { host, toggle, list } = await split();
-    const [chosen, clicks] = [heard(host, 'bx-select'), heard(host, 'click')];
+    const [chosen, clicks] = [heard(host, 'cf-select'), heard(host, 'click')];
     await click(toggle);
     await click(allInside(list, '[role="menuitem"]')[0]!);
     expect([chosen, clicks, host.open, host.shadowRoot?.activeElement === toggle]).toEqual([[{ value: 'draft' }], [], false, true]);
@@ -111,7 +111,7 @@ describe('what a split button tells the page', () => {
 
   it('says nothing and stays open for a disabled item, and a link item is a link that a space follows', async () => {
     const { host, toggle, list } = await split();
-    const chosen = heard(host, 'bx-select');
+    const chosen = heard(host, 'cf-select');
     await click(toggle);
     const disabled = allInside(list, '[role="menuitem"]')[1]!;
     expect(disabled.getAttribute('aria-disabled')).toBe('true');
@@ -147,7 +147,7 @@ describe('what a screen reader is told by a split button', () => {
     await click(toggle);
     expect([host.open, toggle.getAttribute('aria-expanded')]).toEqual([false, 'false']);
     expect(allInside(host, '[role="separator"]')).toHaveLength(1);
-    expect(inside(host, '.bx-split-button__item--warning').textContent).toBe('Discard');
+    expect(inside(host, '.cf-split-button__item--warning').textContent).toBe('Discard');
   });
 
   it('tells a screen reader that it is busy while loading, and closes an open menu when loading starts', async () => {
@@ -179,7 +179,7 @@ describe('what the settings of a split button change', () => {
 });
 
 const openMenu = async (): Promise<HTMLElement> => {
-  const host = await mount<HTMLElement & { items: { label: string }[] }>('<bx-split-button open>Save request</bx-split-button>');
+  const host = await mount<HTMLElement & { items: { label: string }[] }>('<cf-split-button open>Save request</cf-split-button>');
   host.items = [{ label: 'Save as draft' }, { label: 'Save and close' }];
   return host;
 };
@@ -189,15 +189,15 @@ describe('where the menu of a split button opens', () => {
     { where: 'near the bottom of the window, with more room above', top: 700, above: true },
     { where: 'below the window, where a person sees neither side', top: 5000, above: false },
   ])('opens $where: above is $above', async ({ top, above }) => {
-    expect(await opensAbove(openMenu, top, { surface: 'bx-split-button__menu', above: 'bx-split-button--above' })).toBe(above);
+    expect(await opensAbove(openMenu, top, { surface: 'cf-split-button__menu', above: 'cf-split-button--above' })).toBe(above);
   });
 
   it('moves the focus into the menu only once the menu is on its side, so that the page does not scroll to the place it leaves', async () => {
-    const { restore } = placeBoxes({ '.bx-split-button': [16, 740, 300, 40], '.bx-split-button__menu': [16, 784, 249, 120] });
+    const { restore } = placeBoxes({ '.cf-split-button': [16, 740, 300, 40], '.cf-split-button__menu': [16, 784, 249, 120] });
     try {
       const { host, toggle, list } = await split();
       const sides: number[] = [];
-      list.addEventListener('focusin', () => { sides.push(allInside(host, '.bx-split-button--above').length); });
+      list.addEventListener('focusin', () => { sides.push(allInside(host, '.cf-split-button--above').length); });
       await click(toggle);
       await rendered();
       expect(sides).toEqual([1]);
@@ -208,22 +208,22 @@ describe('where the menu of a split button opens', () => {
 
   it('lines the open menu up again when its size, the size of its button or the window changes, and not after it closes', async () => {
     const resized = mockResizes();
-    const { places, restore } = placeBoxes({ '.bx-split-button': [16, 0, 300, 40], '.bx-split-button__menu': [16, 44, 249, 120] });
+    const { places, restore } = placeBoxes({ '.cf-split-button': [16, 0, 300, 40], '.cf-split-button__menu': [16, 44, 249, 120] });
     try {
       const host = await openMenu();
       Reflect.set(host, 'align', 'end');
       await rendered();
-      const atEnd = (): boolean => allInside(host, '.bx-split-button--end').length === 1;
+      const atEnd = (): boolean => allInside(host, '.cf-split-button--end').length === 1;
       expect(atEnd()).toBe(true);
-      places['.bx-split-button'] = [16, 0, 195, 40];
+      places['.cf-split-button'] = [16, 0, 195, 40];
       await resized();
       expect(atEnd()).toBe(false);
-      places['.bx-split-button'] = [400, 0, 195, 40];
+      places['.cf-split-button'] = [400, 0, 195, 40];
       await send(window, new Event('resize'));
       expect(atEnd()).toBe(true);
       Reflect.set(host, 'open', false);
       await rendered();
-      places['.bx-split-button'] = [16, 0, 195, 40];
+      places['.cf-split-button'] = [16, 0, 195, 40];
       await resized();
       await send(window, new Event('resize'));
       expect(atEnd()).toBe(true);
@@ -235,5 +235,5 @@ describe('where the menu of a split button opens', () => {
 });
 
 checkContract(import.meta.dirname, samples, {
-  classes: ['bx-split-button--above', 'bx-split-button--end'],
+  classes: ['cf-split-button--above', 'cf-split-button--end'],
 });

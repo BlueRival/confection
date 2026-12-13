@@ -25,11 +25,11 @@ const many: SampleValue[] = [
 ];
 
 export const samples: readonly Sample[] = [
-  { name: 'Default navigation', tag: 'bx-primary-navigation', settings: { items }, html: '' },
+  { name: 'Default navigation', tag: 'cf-primary-navigation', settings: { items }, html: '' },
   {
     name: 'Navigation on a brand color, with a More button for the entries that do not fit',
-    html: '<div style="max-inline-size: 54rem; background: var(--bx-color-background-brand)"><bx-primary-navigation variant="on-brand" overflow="more" label="Main" data-inner="navigation"></bx-primary-navigation></div>',
+    html: '<div style="max-inline-size: 54rem; background: var(--cf-color-background-brand)"><cf-primary-navigation variant="on-brand" overflow="more" label="Main" data-inner="navigation"></cf-primary-navigation></div>',
     inner: { navigation: { items: many } },
   },
-  { name: 'Groups that open a panel', tag: 'bx-primary-navigation', settings: { items: groups, label: 'Sections' }, html: '' },
+  { name: 'Groups that open a panel', tag: 'cf-primary-navigation', settings: { items: groups, label: 'Sections' }, html: '' },
 ];

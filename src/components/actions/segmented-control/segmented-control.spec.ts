@@ -11,18 +11,18 @@ import { samples } from './segmented-control.samples.ts';
 
 interface SegmentedHost extends HTMLElement { value: string; values: string[] }
 
-const OPTIONS = '<bx-segmented-control-option value="day">Day</bx-segmented-control-option><bx-segmented-control-option value="week">Week</bx-segmented-control-option><bx-segmented-control-option value="month" disabled>Month</bx-segmented-control-option>';
+const OPTIONS = '<cf-segmented-control-option value="day">Day</cf-segmented-control-option><cf-segmented-control-option value="week">Week</cf-segmented-control-option><cf-segmented-control-option value="month" disabled>Month</cf-segmented-control-option>';
 
 // The control of three periods, the last one off, and its segments. 
 async function period(settings: Record<string, unknown> = {}): Promise<{ host: SegmentedHost; segments: HTMLElement[] }> {
-  const host = await mountElement<SegmentedHost>('bx-segmented-control', { label: 'Period', ...settings }, OPTIONS);
+  const host = await mountElement<SegmentedHost>('cf-segmented-control', { label: 'Period', ...settings }, OPTIONS);
   await rendered();
   return { host, segments: allInside(host, '[role="radio"]') };
 }
 
 describe('segmented-control', () => {
-  it('renders bx-segmented-control with its defaults', async () => {
-    const host = await mount('<bx-segmented-control></bx-segmented-control>');
+  it('renders cf-segmented-control with its defaults', async () => {
+    const host = await mount('<cf-segmented-control></cf-segmented-control>');
     expect(host.classList.contains('hydrated')).toBe(true);
   });
 
@@ -75,7 +75,7 @@ describe('segmented-control', () => {
   });
 
   it('turns each option on and off with multiple, keeps the order of the segments, and tells the page', async () => {
-    const host = await mountElement<SegmentedHost>('bx-segmented-control', { label: 'Period', multiple: true, name: 'p' }, OPTIONS);
+    const host = await mountElement<SegmentedHost>('cf-segmented-control', { label: 'Period', multiple: true, name: 'p' }, OPTIONS);
     const segments = allInside(host, '[part="segment"]');
     const changes = heard(host, 'change');
     for (const index of [1, 0, 2, 1]) await click(segments[index]!);
@@ -86,7 +86,7 @@ describe('segmented-control', () => {
   });
 
   it('sends every chosen value with the form, and goes back to the first values on reset', async () => {
-    const host = await mountElement<SegmentedHost>('bx-segmented-control', { label: 'Period', multiple: true, name: 'p', values: ['day', 'week'] }, OPTIONS);
+    const host = await mountElement<SegmentedHost>('cf-segmented-control', { label: 'Period', multiple: true, name: 'p', values: ['day', 'week'] }, OPTIONS);
     const sent = (): unknown => (internalsOf(host).value as FormData).getAll('p');
     expect(sent()).toEqual(['day', 'week']);
     await click(allInside(host, '[part="segment"]')[0]!);
@@ -97,11 +97,11 @@ describe('segmented-control', () => {
   });
 
   it('takes its options from the setting, with the label as the value', async () => {
-    const host = await mountElement<SegmentedHost>('bx-segmented-control', { label: 'View', options: [{ label: 'List' }, { value: 'b', label: 'Board', icon: 'chart' }] });
+    const host = await mountElement<SegmentedHost>('cf-segmented-control', { label: 'View', options: [{ label: 'List' }, { value: 'b', label: 'Board', icon: 'chart' }] });
     expect(allInside(host, '[role="radio"]').map((s) => s.getAttribute('aria-label') ?? s.textContent)).toEqual(['List', 'Board']);
     await click(allInside(host, '[role="radio"]')[0]!);
     expect(host.value).toBe('List');
-    const empty = await mountElement<SegmentedHost>('bx-segmented-control', { label: 'None' });
+    const empty = await mountElement<SegmentedHost>('cf-segmented-control', { label: 'None' });
     expect(allInside(empty, '[role="radio"]')).toHaveLength(0);
     await press(inside(empty, '[role="radiogroup"]'), 'ArrowRight');
     expect(empty.value).toBe('');
@@ -109,7 +109,7 @@ describe('segmented-control', () => {
 
   it('shows an option that a page adds inside it later, and lets it be chosen', async () => {
     const { host } = await period();
-    const added = Object.assign(document.createElement('bx-segmented-control-option'), { value: 'year', textContent: 'Year' });
+    const added = Object.assign(document.createElement('cf-segmented-control-option'), { value: 'year', textContent: 'Year' });
     host.append(added);
     await rendered();
     const segments = allInside(host, '[role="radio"]');

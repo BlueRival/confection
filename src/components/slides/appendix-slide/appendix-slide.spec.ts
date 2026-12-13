@@ -7,8 +7,8 @@ import { samples } from './appendix-slide.samples.ts';
 const sheet = fs.readFileSync(path.join(import.meta.dirname, 'appendix-slide.css'), 'utf8');
 
 describe('appendix-slide', () => {
-  it('styles the class bx-appendix-slide', () => {
-    expect(sheet).toMatch(/\.bx-appendix-slide(?![a-z0-9-])/);
+  it('styles the class cf-appendix-slide', () => {
+    expect(sheet).toMatch(/\.cf-appendix-slide(?![a-z0-9-])/);
   });
 });
 

@@ -5,8 +5,8 @@ import { checkContract } from '../../../../spec-support/contract.ts';
 import { samples } from './status-dot.samples.ts';
 
 describe('status-dot', () => {
-  it('renders bx-status-dot with its defaults', async () => {
-    const host = await mount('<bx-status-dot></bx-status-dot>');
+  it('renders cf-status-dot with its defaults', async () => {
+    const host = await mount('<cf-status-dot></cf-status-dot>');
     expect(host.classList.contains('hydrated')).toBe(true);
   });
 });

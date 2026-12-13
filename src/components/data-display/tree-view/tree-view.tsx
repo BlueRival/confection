@@ -19,8 +19,8 @@ const DEFAULTS = { nodes: [] as TreeNode[], expanded: [] as string[] };
  *
  * `nodes` is an array of `{ id, label, detail, icon, children }`. `expanded` is the array of expanded node ids.
  *
- * @fires bx-select - The user selected a node. `detail.id` is its id and `detail.node` is the node.
- * @fires bx-toggle - The user expanded or collapsed a branch. `detail.id` is its id and `detail.expanded` is the new state.
+ * @fires cf-select - The user selected a node. `detail.id` is its id and `detail.node` is the node.
+ * @fires cf-toggle - The user expanded or collapsed a branch. `detail.id` is its id and `detail.expanded` is the new state.
  * @part tree - The root list.
  * @part item - One node row.
  * @part toggle - The chevron of a branch.
@@ -30,11 +30,11 @@ const DEFAULTS = { nodes: [] as TreeNode[], expanded: [] as string[] };
  * @part group - The list of children of a branch.
  */
 @Component({
-  tag: 'bx-tree-view',
+  tag: 'cf-tree-view',
   styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'tree-view.css', 'tree-view.host.css'],
   shadow: true,
 })
-export class BxTreeView {
+export class CfTreeView {
   @Element() host!: HTMLElement;
 
   /** The tree, as nodes with an id, a label, and children. */
@@ -47,21 +47,21 @@ export class BxTreeView {
   @Prop() label = 'Hierarchy';
 
   /** The user selected a node. `detail.id` is its id and `detail.node` is the node. */
-  @Event({ eventName: 'bx-select', bubbles: true, composed: true, cancelable: false }) bxSelect!: EventEmitter<{ id: string; node: TreeNode }>;
+  @Event({ eventName: 'cf-select', bubbles: true, composed: true, cancelable: false }) cfSelect!: EventEmitter<{ id: string; node: TreeNode }>;
 
   /** The user expanded or collapsed a branch. `detail.id` is its id and `detail.expanded` is the new state. */
-  @Event({ eventName: 'bx-toggle', bubbles: true, composed: true, cancelable: false }) bxToggle!: EventEmitter<{ id: string; expanded: boolean }>;
+  @Event({ eventName: 'cf-toggle', bubbles: true, composed: true, cancelable: false }) cfToggle!: EventEmitter<{ id: string; expanded: boolean }>;
 
   @State() focusId = '';
 
-  private readonly uid = `bx-tree-view-${++nextId}`;
+  private readonly uid = `cf-tree-view-${++nextId}`;
   private typed = '';
   private typedTimer = 0;
   // The id of the row that takes focus once the next drawing is done.
   private pendingFocus = '';
 
   componentWillRender(): void {
-    applyDefaults<BxTreeView>(this, DEFAULTS);
+    applyDefaults<CfTreeView>(this, DEFAULTS);
   }
 
   componentDidRender(): void {
@@ -93,13 +93,13 @@ export class BxTreeView {
   private setExpanded(node: TreeNode, expanded: boolean): void {
     if (!this.isBranch(node) || this.expanded.includes(node.id) === expanded) return;
     this.expanded = expanded ? [...this.expanded, node.id] : this.expanded.filter((id) => id !== node.id);
-    this.bxToggle.emit({ id: node.id, expanded });
+    this.cfToggle.emit({ id: node.id, expanded });
   }
 
   private select(node: TreeNode): void {
     this.selected = node.id;
     this.focusId = node.id;
-    this.bxSelect.emit({ id: node.id, node });
+    this.cfSelect.emit({ id: node.id, node });
   }
 
   // The row takes focus after the drawing that makes it the tab stop, so the order is explicit.
@@ -157,10 +157,10 @@ export class BxTreeView {
   }
 
   private renderToggle(node: TreeNode, open: boolean) {
-    if (!this.isBranch(node)) return <span class="bx-tree-view__toggle-space"></span>;
+    if (!this.isBranch(node)) return <span class="cf-tree-view__toggle-space"></span>;
     return (
       <span part="toggle" onClick={(e: MouseEvent) => { e.stopPropagation(); this.focusId = node.id; this.setExpanded(node, !open); }}>
-        <Icon name="chevron-right" class={open ? 'bx-tree-view__toggle bx-tree-view__toggle--open' : 'bx-tree-view__toggle'} />
+        <Icon name="chevron-right" class={open ? 'cf-tree-view__toggle cf-tree-view__toggle--open' : 'cf-tree-view__toggle'} />
       </span>
     );
   }
@@ -169,8 +169,8 @@ export class BxTreeView {
     const open = this.isOpen(node);
     const id = `${this.uid}-${node.id}`;
     return (
-      <li class="bx-tree-view__node" role="none">
-        <div part="item" role="treeitem" id={id} data-id={node.id} class="bx-tree-view__row"
+      <li class="cf-tree-view__node" role="none">
+        <div part="item" role="treeitem" id={id} data-id={node.id} class="cf-tree-view__row"
           aria-level={String(level)} aria-setsize={String(size)} aria-posinset={String(i + 1)}
           aria-expanded={this.isBranch(node) ? String(open) : undefined} aria-selected={node.id === this.selected ? 'true' : 'false'}
           aria-owns={open ? `${id}-group` : undefined}
@@ -179,13 +179,13 @@ export class BxTreeView {
           onFocus={() => { this.focusId = node.id; }}
           onKeyDown={(e: KeyboardEvent) => this.handleKeydown(e, node)}>
           {this.renderToggle(node, open)}
-          {node.icon ? <Icon name={node.icon} class="bx-tree-view__icon" /> : null}
-          <span class="bx-tree-view__text">
-            <span part="label" class="bx-tree-view__label" title={node.label}>{node.label}</span>
-            {node.detail ? <span part="detail" class="bx-tree-view__detail">{node.detail}</span> : null}
+          {node.icon ? <Icon name={node.icon} class="cf-tree-view__icon" /> : null}
+          <span class="cf-tree-view__text">
+            <span part="label" class="cf-tree-view__label" title={node.label}>{node.label}</span>
+            {node.detail ? <span part="detail" class="cf-tree-view__detail">{node.detail}</span> : null}
           </span>
         </div>
-        {open ? <ul part="group" id={`${id}-group`} class="bx-tree-view__group" role="group">{children}</ul> : null}
+        {open ? <ul part="group" id={`${id}-group`} class="cf-tree-view__group" role="group">{children}</ul> : null}
       </li>
     );
   }
@@ -193,6 +193,6 @@ export class BxTreeView {
   render() {
     const tabStop = this.tabStop();
     const rows = buildRows<VNode>(this.nodes, this.expanded, (entry) => this.renderRow(entry, tabStop));
-    return <ul part="tree" class="bx-tree-view" role="tree" aria-label={this.label}>{rows}</ul>;
+    return <ul part="tree" class="cf-tree-view" role="tree" aria-label={this.label}>{rows}</ul>;
   }
 }

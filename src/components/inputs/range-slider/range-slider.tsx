@@ -1,7 +1,7 @@
 // A track with two thumbs that pick a lowest and a highest number. It uses the classes of the slider.
 import { AttachInternals, Component, Element, Prop, h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
-import { BxField } from '../../../shared/field';
+import { CfField } from '../../../shared/field';
 import { liveValue } from '../../../shared/live';
 import { numberText } from '../../../shared/number-text';
 import { numberOf, onTrack, withUnit } from '../../../shared/slider/track';
@@ -23,7 +23,7 @@ type End = 'start' | 'end';
  * @part icon - Each icon it shows.
  */
 @Component({
-  tag: 'bx-range-slider',
+  tag: 'cf-range-slider',
   styleUrls: [
     '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../form-field/form-field.css',
     '../../feedback/inline-validation-message/inline-validation-message.css', '../slider/slider.css', 'range-slider.css', 'range-slider.host.css',
@@ -31,7 +31,7 @@ type End = 'start' | 'end';
   shadow: { delegatesFocus: true },
   formAssociated: true,
 })
-export class BxRangeSlider extends BxField {
+export class CfRangeSlider extends CfField {
   @Element() host!: HTMLElement;
   @AttachInternals() internals!: ElementInternals;
 
@@ -111,7 +111,7 @@ export class BxRangeSlider extends BxField {
 
   // The number under the pointer. The way is as long as the center of a thumb can travel.
   private numberAt(event: PointerEvent, track: HTMLElement): number {
-    const { left, width } = (track.querySelector('.bx-range-slider__way') ?? track).getBoundingClientRect();
+    const { left, width } = (track.querySelector('.cf-range-slider__way') ?? track).getBoundingClientRect();
     const share = (event.clientX - left) / Math.max(1, width);
     const along = getComputedStyle(track).direction === 'rtl' ? 1 - share : share;
     return this.min + along * (this.max - this.min);
@@ -151,7 +151,7 @@ export class BxRangeSlider extends BxField {
     const front = which === 'start' && n > (this.min + this.max) / 2;
     return (
       <input part={which} id={which === 'start' ? 'control' : 'end'} type="range"
-        class={{ 'bx-slider__input': true, 'bx-range-slider__input': true, 'bx-range-slider__input--front': front }}
+        class={{ 'cf-slider__input': true, 'cf-range-slider__input': true, 'cf-range-slider__input--front': front }}
         min={this.min} max={this.max} step={this.step} value={String(n)} ref={liveValue(String(n))} disabled={this.disabled}
         aria-label={`${this.label}, ${which === 'start' ? this.startLabel : this.endLabel}`} aria-valuetext={withUnit(n, this.unit)}
         aria-invalid={this.shownError ? 'true' : undefined}
@@ -162,11 +162,11 @@ export class BxRangeSlider extends BxField {
   private renderTrack({ start, end }: Record<End, number>): VNode {
     const share = (n: number): string => `${(n / (this.max - this.min || 1)) * 100}%`;
     return (
-      <div part="track" class="bx-slider__track bx-range-slider__track" onPointerDown={this.handlePointerDown} onPointerMove={this.handlePointerMove}
+      <div part="track" class="cf-slider__track cf-range-slider__track" onPointerDown={this.handlePointerDown} onPointerMove={this.handlePointerMove}
         onPointerUp={this.handlePointerEnd} onPointerCancel={this.handlePointerEnd}>
-        <span class={{ 'bx-slider__rail': true, 'bx-range-slider__rail': true, 'bx-slider__rail--disabled': this.disabled }} aria-hidden="true"></span>
-        <span class="bx-range-slider__way" aria-hidden="true">
-          <span class={{ 'bx-range-slider__fill': true, 'bx-range-slider__fill--disabled': this.disabled }}
+        <span class={{ 'cf-slider__rail': true, 'cf-range-slider__rail': true, 'cf-slider__rail--disabled': this.disabled }} aria-hidden="true"></span>
+        <span class="cf-range-slider__way" aria-hidden="true">
+          <span class={{ 'cf-range-slider__fill': true, 'cf-range-slider__fill--disabled': this.disabled }}
             style={{ insetInlineStart: share(start - this.min), inlineSize: share(end - start) }}></span>
         </span>
         {this.renderInput('start', start)}
@@ -179,17 +179,17 @@ export class BxRangeSlider extends BxField {
     const numbers = this.numbers;
     return (
       <div part="field" role="group" aria-labelledby="label" aria-describedby={this.describedBy}
-        class={{ 'bx-slider': true, 'bx-slider--error': Boolean(this.error) }}>
-        <div class="bx-slider__header">
+        class={{ 'cf-slider': true, 'cf-slider--error': Boolean(this.error) }}>
+        <div class="cf-slider__header">
           {this.renderLabel()}
-          <output part="value" class="bx-slider__value" htmlFor="control end">{`${numberText(numbers.start)} to ${withUnit(numbers.end, this.unit)}`}</output>
+          <output part="value" class="cf-slider__value" htmlFor="control end">{`${numberText(numbers.start)} to ${withUnit(numbers.end, this.unit)}`}</output>
         </div>
         {this.renderHint()}
         {this.renderError()}
-        <div class="bx-slider__control">
+        <div class="cf-slider__control">
           {this.renderTrack(numbers)}
           {this.hideScale ? null : (
-            <div part="scale" class="bx-slider__scale" aria-hidden="true">
+            <div part="scale" class="cf-slider__scale" aria-hidden="true">
               <span>{withUnit(this.min, this.unit)}</span><span>{withUnit(this.max, this.unit)}</span>
             </div>
           )}

@@ -14,11 +14,11 @@ const HIDDEN: Record<string, string> = { increase: 'Increase of ', decrease: 'De
  * @part amount - The amount of the change.
  */
 @Component({
-  tag: 'bx-delta-indicator',
+  tag: 'cf-delta-indicator',
   styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'delta-indicator.css', 'delta-indicator.host.css'],
   shadow: true,
 })
-export class BxDeltaIndicator {
+export class CfDeltaIndicator {
   /** Where the figure went: increase, decrease, or none. */
   @Prop({ reflect: true }) direction: ChangeDirection = 'none';
   /** Whether the change is good or bad: positive, negative, or neutral. */
@@ -31,14 +31,14 @@ export class BxDeltaIndicator {
   render(): VNode {
     const direction = HIDDEN[this.direction] ? this.direction : 'none';
     const classes = {
-      'bx-delta-indicator': true,
-      [`bx-delta-indicator--${direction}`]: true,
-      [`bx-delta-indicator--${this.sentiment}`]: this.sentiment === 'positive' || this.sentiment === 'negative',
-      'bx-delta-indicator--sm': this.size === 'small',
+      'cf-delta-indicator': true,
+      [`cf-delta-indicator--${direction}`]: true,
+      [`cf-delta-indicator--${this.sentiment}`]: this.sentiment === 'positive' || this.sentiment === 'negative',
+      'cf-delta-indicator--sm': this.size === 'small',
     };
     return (
       <span part="base" class={classes}>
-        <span part="direction" class="bx-visually-hidden-text">{HIDDEN[direction]}</span><span part="amount">{this.amount}</span>
+        <span part="direction" class="cf-visually-hidden-text">{HIDDEN[direction]}</span><span part="amount">{this.amount}</span>
       </span>
     );
   }

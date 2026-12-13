@@ -16,11 +16,11 @@ const ANNOUNCE_DELAY = 1000;
  * @part count - The visible count.
  */
 @Component({
-  tag: 'bx-character-count',
+  tag: 'cf-character-count',
   styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'character-count.css', 'character-count.host.css'],
   shadow: true,
 })
-export class BxCharacterCount {
+export class CfCharacterCount {
   @Element() host!: HTMLElement;
 
   /** The id of the field to count. */
@@ -93,10 +93,10 @@ export class BxCharacterCount {
   render() {
     const over = this.remaining !== null && this.remaining < 0;
     return (
-      <div part="wrapper" class="bx-character-count__wrapper">
+      <div part="wrapper" class="cf-character-count__wrapper">
         <slot onSlotchange={this.handleSlotChange}></slot>
-        <p part="count" class={{ 'bx-character-count': true, 'bx-character-count--over': over }} aria-hidden="true">{this.countText}</p>
-        <p class="bx-visually-hidden-text" aria-live="polite">{this.announcement}</p>
+        <p part="count" class={{ 'cf-character-count': true, 'cf-character-count--over': over }} aria-hidden="true">{this.countText}</p>
+        <p class="cf-visually-hidden-text" aria-live="polite">{this.announcement}</p>
       </div>
     );
   }

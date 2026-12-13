@@ -7,8 +7,8 @@ import { samples } from './retired-marker.samples.ts';
 const sheet = fs.readFileSync(path.join(import.meta.dirname, 'retired-marker.css'), 'utf8');
 
 describe('retired-marker', () => {
-  it('styles the class bx-retired-marker', () => {
-    expect(sheet).toMatch(/\.bx-retired-marker(?![a-z0-9-])/);
+  it('styles the class cf-retired-marker', () => {
+    expect(sheet).toMatch(/\.cf-retired-marker(?![a-z0-9-])/);
   });
 });
 

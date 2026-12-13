@@ -13,21 +13,21 @@ interface IndexedNotice {
 }
 
 const pill = (part: string, tone: string, text: string): VNode => (
-  <span part={part} class={{ 'bx-status-pill': true, [`bx-status-pill--${tone}`]: tone !== 'neutral' }}>{text}</span>
+  <span part={part} class={{ 'cf-status-pill': true, [`cf-status-pill--${tone}`]: tone !== 'neutral' }}>{text}</span>
 );
 
 /**
  * A status page is a public page for a service. It shows the overall status, the active incidents, the planned
  * maintenance, the status of each service, and a history of the past 90 days. The overall status is computed from the
- * `bx-status-service` tags: the most severe state of any service wins. The services are `bx-status-service` tags
- * between the tags, and the incidents and the maintenance are `bx-status-notice` tags. The page sorts the notices
+ * `cf-status-service` tags: the most severe state of any service wins. The services are `cf-status-service` tags
+ * between the tags, and the incidents and the maintenance are `cf-status-notice` tags. The page sorts the notices
  * into the two sections. The title is the `h1` of the page unless `heading-level` says otherwise. The sections are one
  * level below it, and the notices two levels below it. The page does not draw the frame of the portal. Put it in a
- * `bx-app-shell`.
+ * `cf-app-shell`.
  *
- * @slot - The services, as `bx-status-service` tags, and the notices, as `bx-status-notice` tags.
+ * @slot - The services, as `cf-status-service` tags, and the notices, as `cf-status-notice` tags.
  * @slot lead - The line under the title: when the status was checked, how often, and the link to subscribe.
- * @slot history - The table of the past 90 days, normally a `bx-table`.
+ * @slot history - The table of the past 90 days, normally a `cf-table`.
  * @slot history-link - The link to the full history, below the table.
  * @part base - The page.
  * @part heading - The group of the eyebrow, the title, and the lead.
@@ -57,7 +57,7 @@ const pill = (part: string, tone: string, text: string): VNode => (
  * @part icon - Each icon it shows.
  */
 @Component({
-  tag: 'bx-status-page',
+  tag: 'cf-status-page',
   styleUrls: [
     '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'status-page.css',
     '../../status/status-pill/status-pill.css', '../../text-styles/eyebrow-label/eyebrow-label.css', '../../text-styles/page-title/page-title.css',
@@ -66,7 +66,7 @@ const pill = (part: string, tone: string, text: string): VNode => (
   ],
   shadow: true,
 })
-export class BxStatusPage {
+export class CfStatusPage {
   @Element() host!: HTMLElement;
 
   /** A short line above the heading that names the category. */
@@ -79,8 +79,8 @@ export class BxStatusPage {
   @Prop() summary = '';
 
   private readonly slots = new SlotWatcher(() => this.host);
-  private readonly serviceItems = new ChildItems(() => this.host, 'bx-status-service', 'service');
-  private readonly noticeItems = new ChildItems(() => this.host, 'bx-status-notice', 'notice');
+  private readonly serviceItems = new ChildItems(() => this.host, 'cf-status-service', 'service');
+  private readonly noticeItems = new ChildItems(() => this.host, 'cf-status-notice', 'notice');
 
   connectedCallback(): void {
     this.slots.connect();
@@ -102,14 +102,14 @@ export class BxStatusPage {
     const incident = kindOf(item) === 'incident';
     const time = datetime ? <time dateTime={datetime}>{when}</time> : when;
     return (
-      <article part="notice" class="bx-status-page__notice">
-        <div class="bx-status-page__notice-head">
-          <NoticeTitle part="notice-title" class="bx-status-page__notice-title">{heading}</NoticeTitle>
+      <article part="notice" class="cf-status-page__notice">
+        <div class="cf-status-page__notice-head">
+          <NoticeTitle part="notice-title" class="cf-status-page__notice-title">{heading}</NoticeTitle>
           {stage ? pill('notice-stage', STAGE_TONE[stage] ?? 'neutral', stage) : null}
         </div>
-        <p part="notice-text" class="bx-status-page__notice-text"><slot name={this.noticeItems.slotName(index)}></slot></p>
-        <p part="notice-meta" class="bx-caption-text">{incident ? ['Started ', time, '.'] : [time, '.']}{' '}
-          <bx-link href={itemText(item, 'href') || '#'}>{incident ? 'Read the incident updates' : 'Read the maintenance notice'}<span class="bx-visually-hidden-text"> for {heading}</span></bx-link></p>
+        <p part="notice-text" class="cf-status-page__notice-text"><slot name={this.noticeItems.slotName(index)}></slot></p>
+        <p part="notice-meta" class="cf-caption-text">{incident ? ['Started ', time, '.'] : [time, '.']}{' '}
+          <cf-link href={itemText(item, 'href') || '#'}>{incident ? 'Read the incident updates' : 'Read the maintenance notice'}<span class="cf-visually-hidden-text"> for {heading}</span></cf-link></p>
       </article>
     );
   }
@@ -118,21 +118,21 @@ export class BxStatusPage {
     const list = notices.filter(({ item }) => kindOf(item) === section.kind);
     const SectionTitle = heads.section;
     return (
-      <section part={section.part} class="bx-status-page__section" aria-labelledby={section.id}>
-        <SectionTitle part="section-title" class="bx-section-heading" id={section.id}>{section.title}</SectionTitle>
+      <section part={section.part} class="cf-status-page__section" aria-labelledby={section.id}>
+        <SectionTitle part="section-title" class="cf-section-heading" id={section.id}>{section.title}</SectionTitle>
         {list.length === 0
-          ? <p part="none" class="bx-status-page__none">{section.none}</p>
-          : <div part="notices" class="bx-status-page__notices">{list.map(({ item, index }) => this.renderNotice(item, index, heads.notice))}</div>}
+          ? <p part="none" class="cf-status-page__none">{section.none}</p>
+          : <div part="notices" class="cf-status-page__notices">{list.map(({ item, index }) => this.renderNotice(item, index, heads.notice))}</div>}
       </section>
     );
   }
 
   private renderOverall(overall: OverallStatus, SectionTitle: StatusHeadings['section']): VNode {
     return (
-      <section part="overall" class={`bx-status-page__overall bx-status-page__overall--${overall.tone}`} aria-labelledby="overall-title">
-        <Icon name={overall.icon} class="bx-status-page__overall-icon" />
-        <SectionTitle part="overall-title" class="bx-status-page__overall-title" id="overall-title">{overall.title}</SectionTitle>
-        {this.summary ? <p part="overall-text" class="bx-status-page__overall-text">{this.summary}</p> : null}
+      <section part="overall" class={`cf-status-page__overall cf-status-page__overall--${overall.tone}`} aria-labelledby="overall-title">
+        <Icon name={overall.icon} class="cf-status-page__overall-icon" />
+        <SectionTitle part="overall-title" class="cf-status-page__overall-title" id="overall-title">{overall.title}</SectionTitle>
+        {this.summary ? <p part="overall-text" class="cf-status-page__overall-text">{this.summary}</p> : null}
       </section>
     );
   }
@@ -140,10 +140,10 @@ export class BxStatusPage {
   private renderService(service: Element): VNode {
     const state = itemText(service, 'state') || 'Operational';
     return (
-      <li part="service" class="bx-status-page__service">
-        <div class="bx-status-page__service-text">
-          <p part="service-name" class="bx-status-page__service-name">{itemText(service, 'name')}</p>
-          {itemText(service, 'description') ? <p part="service-description" class="bx-status-page__service-description">{itemText(service, 'description')}</p> : null}
+      <li part="service" class="cf-status-page__service">
+        <div class="cf-status-page__service-text">
+          <p part="service-name" class="cf-status-page__service-name">{itemText(service, 'name')}</p>
+          {itemText(service, 'description') ? <p part="service-description" class="cf-status-page__service-description">{itemText(service, 'description')}</p> : null}
         </div>
         {pill('service-state', SERVICE_TONE[state] ?? 'neutral', state)}
       </li>
@@ -153,9 +153,9 @@ export class BxStatusPage {
   private renderServices(services: Element[], SectionTitle: StatusHeadings['section']): VNode | null {
     if (!services.length) return null;
     return (
-      <section part="services" class="bx-status-page__section" aria-labelledby="services-title">
-        <SectionTitle part="section-title" class="bx-section-heading" id="services-title">Services</SectionTitle>
-        <ul part="service-list" class="bx-status-page__services">
+      <section part="services" class="cf-status-page__section" aria-labelledby="services-title">
+        <SectionTitle part="section-title" class="cf-section-heading" id="services-title">Services</SectionTitle>
+        <ul part="service-list" class="cf-status-page__services">
           {services.map((service) => this.renderService(service))}
         </ul>
       </section>
@@ -165,10 +165,10 @@ export class BxStatusPage {
   private renderHistory(SectionTitle: StatusHeadings['section']): VNode | null {
     if (!this.slots.has('history')) return null;
     return (
-      <section part="history" class="bx-status-page__section" aria-labelledby="history-title">
-        <SectionTitle part="section-title" class="bx-section-heading" id="history-title">Past 90 days</SectionTitle>
+      <section part="history" class="cf-status-page__section" aria-labelledby="history-title">
+        <SectionTitle part="section-title" class="cf-section-heading" id="history-title">Past 90 days</SectionTitle>
         <slot name="history"></slot>
-        {this.slots.has('history-link') ? <p class="bx-caption-text"><slot name="history-link"></slot></p> : null}
+        {this.slots.has('history-link') ? <p class="cf-caption-text"><slot name="history-link"></slot></p> : null}
       </section>
     );
   }
@@ -181,16 +181,16 @@ export class BxStatusPage {
     const notices = this.noticeItems.elements.map((item, index) => ({ item, index }));
     const overall = overallOf(services);
     return (
-      <div part="base" class="bx-status-page">
-        <header part="heading" class="bx-status-page__heading">
-          {this.eyebrow ? <p part="eyebrow" class="bx-eyebrow-label">{this.eyebrow}</p> : null}
-          <Title part="title" class="bx-page-title">{this.heading}</Title>
-          {this.slots.has('lead') ? <p part="lead" class="bx-body-text"><slot name="lead"></slot></p> : null}
+      <div part="base" class="cf-status-page">
+        <header part="heading" class="cf-status-page__heading">
+          {this.eyebrow ? <p part="eyebrow" class="cf-eyebrow-label">{this.eyebrow}</p> : null}
+          <Title part="title" class="cf-page-title">{this.heading}</Title>
+          {this.slots.has('lead') ? <p part="lead" class="cf-body-text"><slot name="lead"></slot></p> : null}
         </header>
 
         {overall ? this.renderOverall(overall, heads.section) : null}
 
-        <div class="bx-status-page__columns">
+        <div class="cf-status-page__columns">
           {this.renderNoticeSection({ part: 'incidents', id: 'incidents-title', title: 'Active incidents', none: 'No active incidents.', kind: 'incident' }, notices, heads)}
           {this.renderNoticeSection({ part: 'maintenance', id: 'maintenance-title', title: 'Planned maintenance', none: 'No planned maintenance.', kind: 'maintenance' }, notices, heads)}
         </div>

@@ -5,8 +5,8 @@ import { checkContract } from '../../../../spec-support/contract.ts';
 import { samples } from './confidential-label.samples.ts';
 
 describe('confidential-label', () => {
-  it('renders bx-confidential-label with its defaults', async () => {
-    const host = await mount('<bx-confidential-label></bx-confidential-label>');
+  it('renders cf-confidential-label with its defaults', async () => {
+    const host = await mount('<cf-confidential-label></cf-confidential-label>');
     expect(host.classList.contains('hydrated')).toBe(true);
   });
 });

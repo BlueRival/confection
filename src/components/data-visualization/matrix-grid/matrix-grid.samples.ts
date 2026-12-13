@@ -23,19 +23,19 @@ const lines = (list: ReadonlyArray<{ key: string; label: string }>) => list.map(
 export const samples: readonly Sample[] = [
   {
     name: 'Eight controls, six projects',
-    tag: 'bx-matrix-grid',
+    tag: 'cf-matrix-grid',
     settings: { label: 'Compliance controls by project, October 2026', rowLabel: 'Control', rows: lines(CONTROLS), columns: PROJECTS, data: cells(CONTROLS, PROJECTS), summary: 'Multi-factor sign-in is in place everywhere. Backups are the weakest control: 2 projects have not implemented them.' },
     html: '',
   },
   {
     name: 'Four controls, four projects',
-    tag: 'bx-matrix-grid',
+    tag: 'cf-matrix-grid',
     settings: { label: 'Compliance controls by project, October 2026', rowLabel: 'Control', rows: lines(CONTROLS.slice(0, 4)), columns: PROJECTS.slice(0, 4), data: cells(CONTROLS.slice(0, 4), PROJECTS.slice(0, 4)), summary: 'Three of the 16 cells are partly implemented.' },
     html: '',
   },
   {
     name: 'Custom statuses',
-    tag: 'bx-matrix-grid',
+    tag: 'cf-matrix-grid',
     settings: {
       label: 'Release readiness by service', rowLabel: 'Check',
       statuses: [{ key: 'pass', label: 'Passed', short: 'Pass', tone: 'good', shape: 'circle' }, { key: 'warn', label: 'Passed with warnings', short: 'Warn', tone: 'caution', shape: 'triangle' }, { key: 'fail', label: 'Failed', short: 'Fail', tone: 'bad', shape: 'square' }, { key: 'skip', label: 'Skipped', short: 'Skip', tone: 'neutral', shape: 'dash' }],

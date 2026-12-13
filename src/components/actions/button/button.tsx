@@ -14,12 +14,12 @@ export type ButtonType = 'button' | 'submit' | 'reset';
  * @part icon - Each icon it shows.
  */
 @Component({
-  tag: 'bx-button',
+  tag: 'cf-button',
   styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'button.css', 'button.host.css'],
   shadow: { delegatesFocus: true },
   formAssociated: true,
 })
-export class BxButton {
+export class CfButton {
   @Element() host!: HTMLElement;
   @AttachInternals() internals!: ElementInternals;
 
@@ -74,24 +74,24 @@ export class BxButton {
   private classes(): Record<string, boolean> {
     const iconOnly = Boolean(this.label) && !(this.host.textContent ?? '').trim();
     return {
-      'bx-button': true,
-      [`bx-button--${this.variant}`]: true,
-      [`bx-button--${this.size}`]: this.size !== 'md',
-      'bx-button--full-width': this.fullWidth,
-      'bx-button--icon-only': iconOnly,
-      'bx-button--loading': this.loading,
+      'cf-button': true,
+      [`cf-button--${this.variant}`]: true,
+      [`cf-button--${this.size}`]: this.size !== 'md',
+      'cf-button--full-width': this.fullWidth,
+      'cf-button--icon-only': iconOnly,
+      'cf-button--loading': this.loading,
     };
   }
 
   private content() {
     const start = this.loading
-      ? <span class="bx-button__spinner" aria-hidden="true"></span>
-      : this.iconStart && <Icon name={this.iconStart} class="bx-button__icon" />;
+      ? <span class="cf-button__spinner" aria-hidden="true"></span>
+      : this.iconStart && <Icon name={this.iconStart} class="cf-button__icon" />;
     return [
       start,
       <slot></slot>,
-      this.loading && <span class="bx-visually-hidden-text">Loading</span>,
-      this.iconEnd && !this.loading && <Icon name={this.iconEnd} class="bx-button__icon" />,
+      this.loading && <span class="cf-visually-hidden-text">Loading</span>,
+      this.iconEnd && !this.loading && <Icon name={this.iconEnd} class="cf-button__icon" />,
     ];
   }
 

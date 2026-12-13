@@ -18,7 +18,7 @@ const isVariant = (value: string): value is Variant => Object.hasOwn(ICONS, valu
  *
  * @slot - The message body.
  * @slot actions - Links or buttons for the next step.
- * @fires bx-close - When the user dismisses the banner. Cancelable. `detail.reason` is `close-button`.
+ * @fires cf-close - When the user dismisses the banner. Cancelable. `detail.reason` is `close-button`.
  * @part container - The banner surface.
  * @part icon - The variant icon.
  * @part heading - The title text.
@@ -27,11 +27,11 @@ const isVariant = (value: string): value is Variant => Object.hasOwn(ICONS, valu
  * @part dismiss - The dismiss button.
  */
 @Component({
-  tag: 'bx-alert-banner',
+  tag: 'cf-alert-banner',
   styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'alert-banner.css', 'alert-banner.host.css'],
   shadow: true,
 })
-export class BxAlertBanner {
+export class CfAlertBanner {
   @Element() host!: HTMLElement;
 
   /** The kind of message: info, success, warning, error, or emergency. */
@@ -51,37 +51,37 @@ export class BxAlertBanner {
   };
 
   /** When the user dismisses the banner. Cancelable. */
-  @Event({ eventName: 'bx-close', bubbles: true, composed: true, cancelable: true }) bxClose!: EventEmitter<{ reason: 'close-button' }>;
+  @Event({ eventName: 'cf-close', bubbles: true, composed: true, cancelable: true }) cfClose!: EventEmitter<{ reason: 'close-button' }>;
 
   private readonly dismiss = (): void => {
-    if (!this.bxClose.emit({ reason: 'close-button' }).defaultPrevented) this.host.hidden = true;
+    if (!this.cfClose.emit({ reason: 'close-button' }).defaultPrevented) this.host.hidden = true;
   };
 
   private message(variant: Variant) {
-    const label = <span class="bx-visually-hidden-text">{LABELS[variant]}: </span>;
+    const label = <span class="cf-visually-hidden-text">{LABELS[variant]}: </span>;
     return (
-      <div class="bx-alert-banner__message">
-        {this.heading ? <p part="heading" class="bx-alert-banner__title">{label}{marked(this.heading)}</p> : label}
-        <div part="body" class="bx-alert-banner__body"><slot></slot></div>
+      <div class="cf-alert-banner__message">
+        {this.heading ? <p part="heading" class="cf-alert-banner__title">{label}{marked(this.heading)}</p> : label}
+        <div part="body" class="cf-alert-banner__body"><slot></slot></div>
       </div>
     );
   }
 
   render() {
     const variant = isVariant(this.variant) ? this.variant : 'info';
-    const classes = { 'bx-alert-banner': true, [`bx-alert-banner--${variant}`]: variant !== 'info' };
+    const classes = { 'cf-alert-banner': true, [`cf-alert-banner--${variant}`]: variant !== 'info' };
     return (
       <div part="container" class={classes} role={this.live ? 'alert' : 'status'}>
-        <Icon name={ICONS[variant]} class="bx-alert-banner__icon" />
-        <div class="bx-alert-banner__content">
+        <Icon name={ICONS[variant]} class="cf-alert-banner__icon" />
+        <div class="cf-alert-banner__content">
           {this.message(variant)}
-          <div part="actions" class="bx-alert-banner__actions" hidden={!this.hasActions}>
+          <div part="actions" class="cf-alert-banner__actions" hidden={!this.hasActions}>
             <slot name="actions" onSlotchange={this.handleActionsChange}></slot>
           </div>
         </div>
         {this.dismissible ? (
-          <button part="dismiss" class="bx-alert-banner__dismiss" type="button" aria-label="Dismiss" onClick={this.dismiss}>
-            <Icon name="close" class="bx-alert-banner__dismiss-icon" />
+          <button part="dismiss" class="cf-alert-banner__dismiss" type="button" aria-label="Dismiss" onClick={this.dismiss}>
+            <Icon name="close" class="cf-alert-banner__dismiss-icon" />
           </button>
         ) : null}
       </div>

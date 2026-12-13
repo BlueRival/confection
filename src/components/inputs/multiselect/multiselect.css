@@ -1,47 +1,47 @@
 /* Implements components/multiselect/spec.md, spec version 0.1.0. The list is the combobox list; this file styles the
    field that holds the tags, and the tags. */
-@layer bx.elements {
-  .bx-multiselect__field {
+@layer cf.elements {
+  .cf-multiselect__field {
     flex-wrap: wrap;
     align-items: center;
-    gap: var(--bx-space-050) var(--bx-space-100);
-    min-block-size: var(--bx-size-control-md);
-    padding-block: var(--bx-space-050);
-    padding-inline: var(--bx-space-100) calc(var(--bx-size-control-md) + var(--bx-space-050));
-    border: var(--bx-border-width-thin) solid var(--bx-color-control-border);
-    border-radius: var(--bx-radius-control);
-    background: var(--bx-color-control-background);
+    gap: var(--cf-space-050) var(--cf-space-100);
+    min-block-size: var(--cf-size-control-md);
+    padding-block: var(--cf-space-050);
+    padding-inline: var(--cf-space-100) calc(var(--cf-size-control-md) + var(--cf-space-050));
+    border: var(--cf-border-width-thin) solid var(--cf-color-control-border);
+    border-radius: var(--cf-radius-control);
+    background: var(--cf-color-control-background);
     cursor: text;
     transition:
-      border-color var(--bx-motion-duration-fast) var(--bx-motion-easing-standard),
-      box-shadow var(--bx-motion-duration-fast) var(--bx-motion-easing-standard);
+      border-color var(--cf-motion-duration-fast) var(--cf-motion-easing-standard),
+      box-shadow var(--cf-motion-duration-fast) var(--cf-motion-easing-standard);
   }
 
-  .bx-multiselect__field:hover {
-    border-color: var(--bx-color-control-border-hover);
+  .cf-multiselect__field:hover {
+    border-color: var(--cf-color-control-border-hover);
   }
 
-  .bx-multiselect__field:focus-within {
-    border-color: var(--bx-color-border-focus);
-    outline: var(--bx-focus-ring-width) solid var(--bx-focus-ring-color);
+  .cf-multiselect__field:focus-within {
+    border-color: var(--cf-color-border-focus);
+    outline: var(--cf-focus-ring-width) solid var(--cf-focus-ring-color);
     outline-offset: 0;
   }
 
-  .bx-multiselect__field--error {
-    border-color: var(--bx-color-border-error);
-    box-shadow: inset 0 0 0 1px var(--bx-color-border-error);
+  .cf-multiselect__field--error {
+    border-color: var(--cf-color-border-error);
+    box-shadow: inset 0 0 0 1px var(--cf-color-border-error);
   }
 
-  .bx-multiselect__field--disabled {
+  .cf-multiselect__field--disabled {
     cursor: not-allowed;
-    border-color: var(--bx-color-control-border-disabled);
-    background: var(--bx-color-control-background-disabled);
+    border-color: var(--cf-color-control-border-disabled);
+    background: var(--cf-color-control-background-disabled);
   }
 
-  .bx-multiselect__tags {
+  .cf-multiselect__tags {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--bx-space-050);
+    gap: var(--cf-space-050);
     min-inline-size: 0;
     max-inline-size: 100%;
     margin: 0;
@@ -50,109 +50,109 @@
   }
 
   /* A tag is a chosen option: a name and a button that removes it. */
-  .bx-multiselect__tag {
+  .cf-multiselect__tag {
     display: inline-flex;
     align-items: center;
-    gap: var(--bx-space-050);
-    min-block-size: calc(var(--bx-size-control-md) - var(--bx-space-150));
+    gap: var(--cf-space-050);
+    min-block-size: calc(var(--cf-size-control-md) - var(--cf-space-150));
     max-inline-size: 100%;
-    padding-inline-start: var(--bx-space-100);
-    border: var(--bx-border-width-thin) solid var(--bx-color-border-brand);
-    border-radius: var(--bx-radius-control);
-    background: var(--bx-color-background-brand-subtle);
-    color: var(--bx-color-text-brand);
-    font-family: var(--bx-type-label-md-font-family);
-    font-weight: var(--bx-font-weight-medium);
-    font-size: var(--bx-type-label-md-font-size);
-    line-height: var(--bx-type-label-md-line-height);
-    letter-spacing: var(--bx-type-label-md-letter-spacing);
+    padding-inline-start: var(--cf-space-100);
+    border: var(--cf-border-width-thin) solid var(--cf-color-border-brand);
+    border-radius: var(--cf-radius-control);
+    background: var(--cf-color-background-brand-subtle);
+    color: var(--cf-color-text-brand);
+    font-family: var(--cf-type-label-md-font-family);
+    font-weight: var(--cf-font-weight-medium);
+    font-size: var(--cf-type-label-md-font-size);
+    line-height: var(--cf-type-label-md-line-height);
+    letter-spacing: var(--cf-type-label-md-letter-spacing);
   }
 
-  .bx-multiselect__tag-label {
+  .cf-multiselect__tag-label {
     min-inline-size: 0;
     overflow-wrap: anywhere;
   }
 
-  .bx-multiselect__remove {
+  .cf-multiselect__remove {
     display: inline-flex;
     align-items: center;
     justify-content: center;
     align-self: stretch;
-    inline-size: calc(var(--bx-size-control-md) - var(--bx-space-200));
+    inline-size: calc(var(--cf-size-control-md) - var(--cf-space-200));
     margin: 0;
     padding: 0;
     border: 0;
-    border-start-end-radius: var(--bx-radius-control);
-    border-end-end-radius: var(--bx-radius-control);
+    border-start-end-radius: var(--cf-radius-control);
+    border-end-end-radius: var(--cf-radius-control);
     background: transparent;
     color: currentColor;
     cursor: pointer;
-    transition: background-color var(--bx-motion-duration-fast) var(--bx-motion-easing-standard);
+    transition: background-color var(--cf-motion-duration-fast) var(--cf-motion-easing-standard);
   }
 
-  .bx-multiselect__remove:hover {
-    background: color-mix(in srgb, currentColor calc(var(--bx-opacity-state-hover) * 100%), transparent);
+  .cf-multiselect__remove:hover {
+    background: color-mix(in srgb, currentColor calc(var(--cf-opacity-state-hover) * 100%), transparent);
   }
 
-  .bx-multiselect__remove:active {
-    background: color-mix(in srgb, currentColor calc(var(--bx-opacity-state-pressed) * 100%), transparent);
+  .cf-multiselect__remove:active {
+    background: color-mix(in srgb, currentColor calc(var(--cf-opacity-state-pressed) * 100%), transparent);
   }
 
-  .bx-multiselect__remove:focus-visible {
-    outline: var(--bx-focus-ring-width) solid var(--bx-focus-ring-color);
-    outline-offset: calc(var(--bx-focus-ring-width) * -1);
+  .cf-multiselect__remove:focus-visible {
+    outline: var(--cf-focus-ring-width) solid var(--cf-focus-ring-color);
+    outline-offset: calc(var(--cf-focus-ring-width) * -1);
   }
 
-  .bx-multiselect__remove[disabled] {
-    color: var(--bx-color-text-disabled);
+  .cf-multiselect__remove[disabled] {
+    color: var(--cf-color-text-disabled);
     cursor: not-allowed;
   }
 
-  .bx-multiselect__remove-icon {
+  .cf-multiselect__remove-icon {
     inline-size: 1em;
     block-size: 1em;
   }
 
   /* The input has no border of its own. The field draws it. */
-  .bx-multiselect__input {
+  .cf-multiselect__input {
     flex: 1 1 8ch;
     min-inline-size: 8ch;
-    min-block-size: calc(var(--bx-size-control-md) - var(--bx-space-150));
+    min-block-size: calc(var(--cf-size-control-md) - var(--cf-space-150));
     margin: 0;
-    padding: 0 var(--bx-space-050);
+    padding: 0 var(--cf-space-050);
     border: 0;
     background: transparent;
-    color: var(--bx-color-text-primary);
-    font-family: var(--bx-type-body-md-font-family);
-    font-weight: var(--bx-type-body-md-font-weight);
-    font-size: var(--bx-type-body-md-font-size);
-    line-height: var(--bx-type-body-md-line-height);
+    color: var(--cf-color-text-primary);
+    font-family: var(--cf-type-body-md-font-family);
+    font-weight: var(--cf-type-body-md-font-weight);
+    font-size: var(--cf-type-body-md-font-size);
+    line-height: var(--cf-type-body-md-line-height);
   }
 
-  .bx-multiselect__input::placeholder {
-    color: var(--bx-color-control-placeholder);
+  .cf-multiselect__input::placeholder {
+    color: var(--cf-color-control-placeholder);
     opacity: 1;
   }
 
-  .bx-multiselect__input:focus-visible {
+  .cf-multiselect__input:focus-visible {
     outline: none;
   }
 
-  .bx-multiselect__input[disabled] {
+  .cf-multiselect__input[disabled] {
     cursor: not-allowed;
-    color: var(--bx-color-text-disabled);
+    color: var(--cf-color-text-disabled);
   }
 
-  .bx-multiselect__count {
-    color: var(--bx-color-text-secondary);
-    font-family: var(--bx-type-body-sm-font-family);
-    font-weight: var(--bx-type-body-sm-font-weight);
-    font-size: var(--bx-type-body-sm-font-size);
-    line-height: var(--bx-type-body-sm-line-height);
+  .cf-multiselect__count {
+    color: var(--cf-color-text-secondary);
+    font-family: var(--cf-type-body-sm-font-family);
+    font-weight: var(--cf-type-body-sm-font-weight);
+    font-size: var(--cf-type-body-sm-font-size);
+    line-height: var(--cf-type-body-sm-line-height);
   }
 
   @media (forced-colors: active) {
-    .bx-multiselect__tag {
+    .cf-multiselect__tag {
       border-color: CanvasText;
     }
   }

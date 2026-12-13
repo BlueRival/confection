@@ -7,8 +7,8 @@ import { samples } from './slide-eyebrow.samples.ts';
 const sheet = fs.readFileSync(path.join(import.meta.dirname, 'slide-eyebrow.css'), 'utf8');
 
 describe('slide-eyebrow', () => {
-  it('styles the class bx-slide-eyebrow', () => {
-    expect(sheet).toMatch(/\.bx-slide-eyebrow(?![a-z0-9-])/);
+  it('styles the class cf-slide-eyebrow', () => {
+    expect(sheet).toMatch(/\.cf-slide-eyebrow(?![a-z0-9-])/);
   });
 });
 

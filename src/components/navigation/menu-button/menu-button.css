@@ -1,19 +1,19 @@
 /* Implements components/menu-button/spec.md, spec version 0.1.0. The menu, items, and trigger use the button and
    dropdown-menu classes; this file styles the leading icon. */
-@layer bx.elements {
-  .bx-menu-button__icon {
+@layer cf.elements {
+  .cf-menu-button__icon {
     inline-size: 1.25em;
     block-size: 1.25em;
     flex: none;
-    transition: transform var(--bx-motion-duration-fast) var(--bx-motion-easing-standard);
+    transition: transform var(--cf-motion-duration-fast) var(--cf-motion-easing-standard);
   }
 
-  .bx-menu-button__icon--open {
+  .cf-menu-button__icon--open {
     transform: rotate(0.25turn);
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .bx-menu-button__icon--open {
+    .cf-menu-button__icon--open {
       transform: none;
     }
   }

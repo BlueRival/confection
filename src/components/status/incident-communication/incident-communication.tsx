@@ -15,7 +15,7 @@ const STATUS_TONES: Readonly<Record<string, string>> = { operational: 'success',
 const DEFAULTS = { updates: [] as IncidentUpdate[], affected: [] as AffectedService[] };
 
 const pill = (tone: string, word: string): VNode => (
-  <span part="status" class={`bx-status-pill${tone ? ` bx-status-pill--${tone}` : ''}`}>{word}</span>
+  <span part="status" class={`cf-status-pill${tone ? ` cf-status-pill--${tone}` : ''}`}>{word}</span>
 );
 
 /**
@@ -43,14 +43,14 @@ const pill = (tone: string, word: string): VNode => (
  * @part links - The region that holds the default slot.
  */
 @Component({
-  tag: 'bx-incident-communication',
+  tag: 'cf-incident-communication',
   styleUrls: [
     '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../../text-styles/eyebrow-label/eyebrow-label.css',
     '../../layout-primitives/stack/stack.css', '../status-pill/status-pill.css', 'incident-communication.css', 'incident-communication.host.css',
   ],
   shadow: true,
 })
-export class BxIncidentCommunication {
+export class CfIncidentCommunication {
   @Element() host!: HTMLElement;
 
   /** The text of the heading. */
@@ -83,24 +83,24 @@ export class BxIncidentCommunication {
   }
 
   componentWillRender(): void {
-    applyDefaults<BxIncidentCommunication>(this, DEFAULTS);
+    applyDefaults<CfIncidentCommunication>(this, DEFAULTS);
   }
 
   private renderUpdates(Label: HeadingTag): VNode {
     return (
-      <section class="bx-stack bx-stack--tight" aria-labelledby="updates-heading">
-        <Label class="bx-incident-communication__label" id="updates-heading">Updates, newest first</Label>
-        <ol part="updates" class="bx-incident-communication__updates">
+      <section class="cf-stack cf-stack--tight" aria-labelledby="updates-heading">
+        <Label class="cf-incident-communication__label" id="updates-heading">Updates, newest first</Label>
+        <ol part="updates" class="cf-incident-communication__updates">
           {this.updates.map((update, index) => {
             const tone = STAGE_TONES[String(update.stage).toLowerCase()] ?? '';
-            const current = index === 0 ? ' bx-incident-communication__update--current' : '';
+            const current = index === 0 ? ' cf-incident-communication__update--current' : '';
             return (
-              <li part="update" class={`bx-incident-communication__update${tone ? ` bx-incident-communication__update--${tone}` : ''}${current}`}>
-                <div class="bx-incident-communication__update-head">
+              <li part="update" class={`cf-incident-communication__update${tone ? ` cf-incident-communication__update--${tone}` : ''}${current}`}>
+                <div class="cf-incident-communication__update-head">
                   {pill(tone, update.stage)}
-                  <span class="bx-incident-communication__time"><time dateTime={update.datetime || undefined}>{update.at}</time></span>
+                  <span class="cf-incident-communication__time"><time dateTime={update.datetime || undefined}>{update.at}</time></span>
                 </div>
-                <p class="bx-incident-communication__text">{update.text}</p>
+                <p class="cf-incident-communication__text">{update.text}</p>
               </li>
             );
           })}
@@ -111,11 +111,11 @@ export class BxIncidentCommunication {
 
   private renderAffected(Label: HeadingTag): VNode {
     return (
-      <section class="bx-stack bx-stack--tight" aria-labelledby="affected-heading">
-        <Label class="bx-incident-communication__label" id="affected-heading">Affected services</Label>
-        <ul part="affected" class="bx-incident-communication__affected">
+      <section class="cf-stack cf-stack--tight" aria-labelledby="affected-heading">
+        <Label class="cf-incident-communication__label" id="affected-heading">Affected services</Label>
+        <ul part="affected" class="cf-incident-communication__affected">
           {this.affected.map((service) => (
-            <li class="bx-incident-communication__service"><span>{service.name}</span>{pill(STATUS_TONES[String(service.status).toLowerCase()] ?? '', service.status)}</li>
+            <li class="cf-incident-communication__service"><span>{service.name}</span>{pill(STATUS_TONES[String(service.status).toLowerCase()] ?? '', service.status)}</li>
           ))}
         </ul>
       </section>
@@ -124,9 +124,9 @@ export class BxIncidentCommunication {
 
   private renderAction(Label: HeadingTag): VNode {
     return (
-      <div part="action" class="bx-incident-communication__action">
-        <Label class="bx-incident-communication__action-title">What to do now</Label>
-        <p class="bx-incident-communication__action-text">{this.action}</p>
+      <div part="action" class="cf-incident-communication__action">
+        <Label class="cf-incident-communication__action-title">What to do now</Label>
+        <p class="cf-incident-communication__action-text">{this.action}</p>
       </div>
     );
   }
@@ -135,22 +135,22 @@ export class BxIncidentCommunication {
     const Title = headingTag(this.headingLevel, 2);
     const Inner = headingTag(Math.min(6, (Number(this.headingLevel) || 2) + 1), 3);
     return (
-      <article part="base" class="bx-incident-communication" aria-labelledby="title">
-        <header part="header" class="bx-incident-communication__header">
-          <div class="bx-incident-communication__heading">
-            {this.eyebrow ? <p part="eyebrow" class="bx-eyebrow-label">{this.eyebrow}</p> : null}
-            <Title part="title" class="bx-incident-communication__title" id="title">{this.heading}</Title>
+      <article part="base" class="cf-incident-communication" aria-labelledby="title">
+        <header part="header" class="cf-incident-communication__header">
+          <div class="cf-incident-communication__heading">
+            {this.eyebrow ? <p part="eyebrow" class="cf-eyebrow-label">{this.eyebrow}</p> : null}
+            <Title part="title" class="cf-incident-communication__title" id="title">{this.heading}</Title>
           </div>
           {this.stage ? pill(STAGE_TONES[this.stage.toLowerCase()] ?? '', this.stage) : null}
         </header>
-        <div class="bx-incident-communication__layout">
-          <div part="main" class="bx-incident-communication__main">
+        <div class="cf-incident-communication__layout">
+          <div part="main" class="cf-incident-communication__main">
             {this.action ? this.renderAction(Inner) : null}
             {this.updates.length ? this.renderUpdates(Inner) : null}
           </div>
-          <aside part="side" class="bx-incident-communication__side">
+          <aside part="side" class="cf-incident-communication__side">
             {this.affected.length ? this.renderAffected(Inner) : null}
-            {this.nextUpdate ? <p part="next" class="bx-incident-communication__next">Next update by <time dateTime={this.nextUpdateDatetime || undefined}>{this.nextUpdate}</time></p> : null}
+            {this.nextUpdate ? <p part="next" class="cf-incident-communication__next">Next update by <time dateTime={this.nextUpdateDatetime || undefined}>{this.nextUpdate}</time></p> : null}
             {this.slots.has() ? <div part="links"><slot></slot></div> : null}
           </aside>
         </div>

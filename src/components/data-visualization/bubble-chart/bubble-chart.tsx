@@ -4,7 +4,7 @@ import { Component, Element, Prop, h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { formatValue } from '../../../shared/chart.helpers';
 import type { FormatOptions } from '../../../shared/chart.helpers';
-import { BxScatterPlotBase } from '../../../shared/scatter-plot/scatter-plot-base';
+import { CfScatterPlotBase } from '../../../shared/scatter-plot/scatter-plot-base';
 import type { ScatterItem } from '../../../shared/scatter-plot/scatter-plot.types';
 import { LARGEST, bubbleKey } from './bubble-chart.parts';
 import type { NumberFormat } from '../../../shared/setting-types';
@@ -14,7 +14,7 @@ import type { NumberFormat } from '../../../shared/setting-types';
  * The area of a bubble is proportional to `size`, so a bubble with 4 times the value has 4 times the area and twice the
  * radius. Bubbles of at most 3 groups take the colors of the scatter plot. All other properties are the scatter plot's.
  *
- * @fires bx-point-focus - When a bubble becomes the active reading, by pointer or keyboard. detail: { index, id, label, group, x, y, size }.
+ * @fires cf-point-focus - When a bubble becomes the active reading, by pointer or keyboard. detail: { index, id, label, group, x, y, size }.
  * @part figure - The figure that holds the legend, the plot, the summary, and the data table.
  * @part legend - The legend of the groups and the size key.
  * @part plot - The focusable plot area.
@@ -24,7 +24,7 @@ import type { NumberFormat } from '../../../shared/setting-types';
  * @part size-key - The key that shows what the bubble sizes mean.
  */
 @Component({
-  tag: 'bx-bubble-chart',
+  tag: 'cf-bubble-chart',
   styleUrls: [
     '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../../data-display/table/table.css', '../../data-display/legend/legend.css',
     '../chart-axis/chart-axis.css', '../chart-tooltip/chart-tooltip.css', '../chart-data-table/chart-data-table.css',
@@ -33,7 +33,7 @@ import type { NumberFormat } from '../../../shared/setting-types';
   ],
   shadow: true,
 })
-export class BxBubbleChart extends BxScatterPlotBase {
+export class CfBubbleChart extends CfScatterPlotBase {
   @Element() host!: HTMLElement;
 
   /** The name of what the area of a bubble shows. */
@@ -57,7 +57,7 @@ export class BxBubbleChart extends BxScatterPlotBase {
 
   protected override mark(p: ScatterItem, x: number, y: number): VNode {
     const g = this.groupOf(p);
-    return <circle class={`bx-bubble-chart__bubble bx-bubble-chart__bubble--${g.other ? 'other' : `s${g.slot}`}`} cx={x} cy={y} r={Math.max(1, this.radius(p))}></circle>;
+    return <circle class={`cf-bubble-chart__bubble cf-bubble-chart__bubble--${g.other ? 'other' : `s${g.slot}`}`} cx={x} cy={y} r={Math.max(1, this.radius(p))}></circle>;
   }
 
   protected override renderSizeKey(): VNode {

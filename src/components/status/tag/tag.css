@@ -1,69 +1,69 @@
 /* Implements components/tag/spec.md, spec version 0.1.0. */
-@layer bx.elements {
-  .bx-tag {
+@layer cf.elements {
+  .cf-tag {
     display: inline-flex;
     align-items: center;
-    gap: var(--bx-space-050);
+    gap: var(--cf-space-050);
     max-inline-size: 100%;
-    padding: var(--bx-space-025) var(--bx-space-100);
-    border: var(--bx-border-width-thin) solid var(--bx-color-border-default);
-    border-radius: var(--bx-radius-control);
+    padding: var(--cf-space-025) var(--cf-space-100);
+    border: var(--cf-border-width-thin) solid var(--cf-color-border-default);
+    border-radius: var(--cf-radius-control);
     background: transparent;
-    color: var(--bx-color-text-primary);
-    font-family: var(--bx-type-label-md-font-family);
-    font-weight: var(--bx-font-weight-medium);
-    font-size: var(--bx-type-label-md-font-size);
-    line-height: var(--bx-type-label-md-line-height);
-    letter-spacing: var(--bx-type-label-md-letter-spacing);
+    color: var(--cf-color-text-primary);
+    font-family: var(--cf-type-label-md-font-family);
+    font-weight: var(--cf-font-weight-medium);
+    font-size: var(--cf-type-label-md-font-size);
+    line-height: var(--cf-type-label-md-line-height);
+    letter-spacing: var(--cf-type-label-md-letter-spacing);
   }
 
-  .bx-tag--brand {
-    border-color: var(--bx-color-border-brand);
-    background: var(--bx-color-background-brand-subtle);
-    color: var(--bx-color-text-brand);
+  .cf-tag--brand {
+    border-color: var(--cf-color-border-brand);
+    background: var(--cf-color-background-brand-subtle);
+    color: var(--cf-color-text-brand);
   }
 
   /* A palette color. The data-color attribute picks the colors; no attribute keeps the default look. */
-  .bx-tag[data-color] {
-    border-color: var(--bx-palette-border, var(--bx-color-border-default));
-    background: var(--bx-palette-background, transparent);
-    color: var(--bx-palette-foreground, var(--bx-color-text-primary));
+  .cf-tag[data-color] {
+    border-color: var(--cf-palette-border, var(--cf-color-border-default));
+    background: var(--cf-palette-background, transparent);
+    color: var(--cf-palette-foreground, var(--cf-color-text-primary));
   }
 
-  .bx-tag__icon {
+  .cf-tag__icon {
     flex: none;
     inline-size: 1.125em;
     block-size: 1.125em;
-    color: var(--bx-color-text-secondary);
+    color: var(--cf-color-text-secondary);
   }
 
-  .bx-tag--brand .bx-tag__icon {
+  .cf-tag--brand .cf-tag__icon {
     color: currentColor;
   }
 
-  .bx-tag[data-color] .bx-tag__icon {
-    color: var(--bx-palette-icon, var(--bx-color-text-secondary));
+  .cf-tag[data-color] .cf-tag__icon {
+    color: var(--cf-palette-icon, var(--cf-color-text-secondary));
   }
 
   /* The label is a button or a link: it takes the whole tag up to the remove button. */
-  .bx-tag--action {
+  .cf-tag--action {
     gap: 0;
     padding: 0;
   }
 
-  .bx-tag--removable {
+  .cf-tag--removable {
     padding-block: 0;
     padding-inline-end: 0;
   }
 
-  .bx-tag__control {
+  .cf-tag__control {
     display: inline-flex;
     align-items: center;
-    gap: var(--bx-space-050);
+    gap: var(--cf-space-050);
     min-inline-size: 0;
-    min-block-size: var(--bx-size-target-min);
+    min-block-size: var(--cf-size-target-min);
     margin: 0;
-    padding: var(--bx-space-025) var(--bx-space-100);
+    padding: var(--cf-space-025) var(--cf-space-100);
     border: 0;
     border-radius: inherit;
     background: transparent;
@@ -73,21 +73,21 @@
     text-align: start;
     text-decoration: none;
     cursor: pointer;
-    transition: background-color var(--bx-motion-duration-fast) var(--bx-motion-easing-standard);
+    transition: background-color var(--cf-motion-duration-fast) var(--cf-motion-easing-standard);
   }
 
-  .bx-tag--removable .bx-tag__control {
-    padding-inline-end: var(--bx-space-050);
+  .cf-tag--removable .cf-tag__control {
+    padding-inline-end: var(--cf-space-050);
   }
 
-  .bx-tag__remove {
+  .cf-tag__remove {
     display: inline-flex;
     flex: none;
     align-items: center;
     align-self: stretch;
     justify-content: center;
-    inline-size: var(--bx-size-target-min);
-    min-block-size: var(--bx-size-target-min);
+    inline-size: var(--cf-size-target-min);
+    min-block-size: var(--cf-size-target-min);
     margin: 0;
     padding: 0;
     border: 0;
@@ -95,31 +95,31 @@
     background: transparent;
     color: inherit;
     cursor: pointer;
-    transition: background-color var(--bx-motion-duration-fast) var(--bx-motion-easing-standard);
+    transition: background-color var(--cf-motion-duration-fast) var(--cf-motion-easing-standard);
   }
 
-  .bx-tag__control:hover,
-  .bx-tag__remove:hover {
-    background: color-mix(in srgb, currentColor calc(var(--bx-opacity-state-hover) * 100%), transparent);
+  .cf-tag__control:hover,
+  .cf-tag__remove:hover {
+    background: color-mix(in srgb, currentColor calc(var(--cf-opacity-state-hover) * 100%), transparent);
   }
 
-  .bx-tag__control:active,
-  .bx-tag__remove:active {
-    background: color-mix(in srgb, currentColor calc(var(--bx-opacity-state-pressed) * 100%), transparent);
+  .cf-tag__control:active,
+  .cf-tag__remove:active {
+    background: color-mix(in srgb, currentColor calc(var(--cf-opacity-state-pressed) * 100%), transparent);
   }
 
-  .bx-tag__control:focus-visible,
-  .bx-tag__remove:focus-visible {
-    outline: var(--bx-focus-ring-width) solid var(--bx-focus-ring-color);
-    outline-offset: calc(var(--bx-focus-ring-width) * -1);
+  .cf-tag__control:focus-visible,
+  .cf-tag__remove:focus-visible {
+    outline: var(--cf-focus-ring-width) solid var(--cf-focus-ring-color);
+    outline-offset: calc(var(--cf-focus-ring-width) * -1);
   }
 
-  .bx-tag__remove-icon {
+  .cf-tag__remove-icon {
     inline-size: 1em;
     block-size: 1em;
   }
 
-  .bx-tag__label {
+  .cf-tag__label {
     min-width: 0;
     overflow-wrap: anywhere;
   }

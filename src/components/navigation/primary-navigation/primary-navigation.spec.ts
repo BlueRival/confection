@@ -12,10 +12,10 @@ const ITEMS = [
   { label: 'Records', children: [{ href: '#search', label: 'Search' }, { href: '#requests', label: 'Requests', current: true }] },
   { label: 'Help', children: [{ href: '#guides', label: 'Guides' }] },
 ];
-const GROUP = '.bx-primary-navigation__group';
-const PANEL = '.bx-primary-navigation__panel';
+const GROUP = '.cf-primary-navigation__group';
+const PANEL = '.cf-primary-navigation__panel';
 
-const navigation = (): Promise<HTMLElement> => mountElement('bx-primary-navigation', { items: ITEMS });
+const navigation = (): Promise<HTMLElement> => mountElement('cf-primary-navigation', { items: ITEMS });
 const expanded = (host: HTMLElement): (string | null)[] => allInside(host, GROUP).map((one) => one.getAttribute('aria-expanded'));
 const openLinks = (host: HTMLElement): string[] => textsOf(host, `${PANEL}--open a`);
 
@@ -106,24 +106,24 @@ describe('primary-navigation', () => {
     const { restore } = placeBoxes({ [GROUP]: [left, 0, 150, 48], [PANEL]: [left, 52, 300, 200] });
     try {
       const host = await opened();
-      expect(inside(host, `${PANEL}--open`).classList.contains('bx-primary-navigation__panel--end')).toBe(end);
+      expect(inside(host, `${PANEL}--open`).classList.contains('cf-primary-navigation__panel--end')).toBe(end);
     } finally {
       restore();
     }
   });
 
   describe('with overflow set to more', () => {
-    const ENTRY = '.bx-primary-navigation__entry';
+    const ENTRY = '.cf-primary-navigation__entry';
     const MORE = `${ENTRY}--more`;
-    const LIST = '.bx-primary-navigation__list';
+    const LIST = '.cf-primary-navigation__list';
     const SECTIONS = [{ href: '#home', label: 'Home' }, { href: '#reports', label: 'Reports' }, ...ITEMS.slice(1)];
-    const inRow = (host: HTMLElement): string[] => textsOf(host, `${ENTRY}:not(${ENTRY}--out) > .bx-primary-navigation__link`);
+    const inRow = (host: HTMLElement): string[] => textsOf(host, `${ENTRY}:not(${ENTRY}--out) > .cf-primary-navigation__link`);
 
     // A row of the given width. Each entry is 100 pixels wide, and the More button 80.
     async function row(width: number, settings: Record<string, unknown> = { overflow: 'more' }) {
       const resized = mockResizes();
       const layout = placeBoxes({ [LIST]: [0, 0, width, 48], [MORE]: [0, 0, 80, 48], [ENTRY]: [0, 0, 100, 48] });
-      const host = await mountElement('bx-primary-navigation', { items: SECTIONS, ...settings });
+      const host = await mountElement('cf-primary-navigation', { items: SECTIONS, ...settings });
       const resize = async (to: number): Promise<void> => { layout.places[LIST] = [0, 0, to, 48]; await resized(); };
       return { host, resize, restore: layout.restore };
     }
@@ -184,5 +184,5 @@ describe('primary-navigation', () => {
 checkContract(import.meta.dirname, samples, {
   parts: ['heading'],
   settings: ['moreLabel'],
-  classes: ['bx-primary-navigation__heading', 'bx-primary-navigation__links', 'bx-primary-navigation__panel--open', 'bx-primary-navigation__panel--end'],
+  classes: ['cf-primary-navigation__heading', 'cf-primary-navigation__links', 'cf-primary-navigation__panel--open', 'cf-primary-navigation__panel--end'],
 });

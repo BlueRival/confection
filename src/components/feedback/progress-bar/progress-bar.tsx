@@ -16,13 +16,13 @@ const isNumber = (value: number | null | undefined): value is number => value !=
  * @part icon - Each icon it shows.
  */
 @Component({
-  tag: 'bx-progress-bar',
+  tag: 'cf-progress-bar',
   styleUrls: [
     '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'progress-bar.css', 'progress-bar.host.css',
   ],
   shadow: true,
 })
-export class BxProgressBar {
+export class CfProgressBar {
   @Element() host!: HTMLElement;
 
   /** The text that names the task. */
@@ -48,12 +48,12 @@ export class BxProgressBar {
   }
 
   componentDidRender(): void {
-    this.host.shadowRoot?.querySelector<HTMLElement>('.bx-progress-bar__fill')?.style.setProperty('--progress-bar-value', String(this.percent()));
+    this.host.shadowRoot?.querySelector<HTMLElement>('.cf-progress-bar__fill')?.style.setProperty('--progress-bar-value', String(this.percent()));
   }
 
   private marker() {
-    if (this.variant === 'success') return <Icon name="success" class="bx-progress-bar__value-icon" label="Complete" />;
-    if (this.variant === 'error') return <Icon name="error" class="bx-progress-bar__value-icon" label="Failed" />;
+    if (this.variant === 'success') return <Icon name="success" class="cf-progress-bar__value-icon" label="Complete" />;
+    if (this.variant === 'error') return <Icon name="error" class="cf-progress-bar__value-icon" label="Failed" />;
     return null;
   }
 
@@ -63,20 +63,20 @@ export class BxProgressBar {
     const marker = this.marker();
     return (
       <div part="container" class={{
-        'bx-progress-bar': true,
-        'bx-progress-bar--sm': this.size === 'sm',
-        'bx-progress-bar--success': this.variant === 'success',
-        'bx-progress-bar--error': this.variant === 'error',
-        'bx-progress-bar--indeterminate': !determinate,
+        'cf-progress-bar': true,
+        'cf-progress-bar--sm': this.size === 'sm',
+        'cf-progress-bar--success': this.variant === 'success',
+        'cf-progress-bar--error': this.variant === 'error',
+        'cf-progress-bar--indeterminate': !determinate,
       }}>
-        <div class="bx-progress-bar__header">
-          <span part="label" class="bx-progress-bar__label" id="label">{this.label}</span>
-          <span part="value-text" class="bx-progress-bar__value-text" hidden={!text && !marker}>{marker}{text}</span>
+        <div class="cf-progress-bar__header">
+          <span part="label" class="cf-progress-bar__label" id="label">{this.label}</span>
+          <span part="value-text" class="cf-progress-bar__value-text" hidden={!text && !marker}>{marker}{text}</span>
         </div>
-        <div part="track" class="bx-progress-bar__track" role="progressbar" aria-labelledby="label"
+        <div part="track" class="cf-progress-bar__track" role="progressbar" aria-labelledby="label"
           aria-valuemin={this.min} aria-valuemax={this.max}
           aria-valuenow={isNumber(this.value) ? this.value : undefined} aria-valuetext={text || undefined}>
-          <div part="fill" class="bx-progress-bar__fill"></div>
+          <div part="fill" class="cf-progress-bar__fill"></div>
         </div>
       </div>
     );

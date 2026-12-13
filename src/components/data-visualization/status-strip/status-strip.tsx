@@ -3,7 +3,7 @@
 import { Component, Element, Fragment, Prop, h, Event } from '@stencil/core';
 import type { EventEmitter } from '@stencil/core';
 import type { VNode } from '@stencil/core';
-import { BxChart } from '../../../shared/chart';
+import { CfChart } from '../../../shared/chart';
 import type { ChartPoint, ChartReading, ChartRow } from '../../../shared/chart.helpers';
 import { time, LONG, SHORT } from '../../../shared/chart-parts/chart-parts';
 import { BLOCK, GAP, PITCH, STRIDE, STATUS, statusOf, statusLabel } from './status-strip.helpers';
@@ -14,7 +14,7 @@ import type { StripLayout } from './status-strip.types';
  * `data` is [{ date: '2026-08-03', status: 'operational' | 'degraded' | 'outage' | 'nodata', note }], in date order.
  * Status shows as a block height and a color. A narrow container wraps the days into equal rows.
  *
- * @fires bx-point-focus - When a day becomes the active reading, by pointer or keyboard. detail: { index, date, status, note }.
+ * @fires cf-point-focus - When a day becomes the active reading, by pointer or keyboard. detail: { index, date, status, note }.
  * @part figure - The figure that holds the legend, the strip, the summary, and the data table.
  * @part legend - The key of the statuses.
  * @part plot - The focusable strip.
@@ -22,7 +22,7 @@ import type { StripLayout } from './status-strip.types';
  * @part table - The data table disclosure.
  */
 @Component({
-  tag: 'bx-status-strip',
+  tag: 'cf-status-strip',
   styleUrls: [
     '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../../data-display/table/table.css', '../../data-display/legend/legend.css',
     '../chart-axis/chart-axis.css', '../chart-tooltip/chart-tooltip.css', '../chart-data-table/chart-data-table.css',
@@ -31,7 +31,7 @@ import type { StripLayout } from './status-strip.types';
   ],
   shadow: true,
 })
-export class BxStatusStrip extends BxChart {
+export class CfStatusStrip extends CfChart {
   @Element() host!: HTMLElement;
 
   /** The heading shown when there is nothing to show. */
@@ -39,7 +39,7 @@ export class BxStatusStrip extends BxChart {
   /** The text shown when there is nothing to show. */
   @Prop() emptyText = '';
   /** When a day becomes the active reading, by pointer or keyboard. detail: { index, date, status, note }. */
-  @Event({ eventName: 'bx-point-focus', bubbles: true, composed: true, cancelable: false }) bxPointFocus!: EventEmitter<Record<string, unknown>>;
+  @Event({ eventName: 'cf-point-focus', bubbles: true, composed: true, cancelable: false }) cfPointFocus!: EventEmitter<Record<string, unknown>>;
 
   protected override kind = 'Status strip';
 
@@ -86,13 +86,13 @@ export class BxStatusStrip extends BxChart {
     super.componentDidRender();
     if (this.activeChanged() && this.active >= 0) {
       const d = this.days[this.active];
-      this.bxPointFocus.emit({ index: this.active, ...d });
+      this.cfPointFocus.emit({ index: this.active, ...d });
     }
   }
 
   // The day under the pointer, from its place in the strip.
   private pick(event: PointerEvent): void {
-    const svgEl = this.host.shadowRoot?.querySelector('.bx-chart-axis__svg');
+    const svgEl = this.host.shadowRoot?.querySelector('.cf-chart-axis__svg');
     if (!svgEl) return;
     const box = svgEl.getBoundingClientRect();
     const { perRow, rows } = this.layout;
@@ -107,12 +107,12 @@ export class BxStatusStrip extends BxChart {
     if (!this.days.length) return null;
     const present = Object.keys(STATUS).filter((s) => s !== 'nodata' || this.days.some((d) => d.status === 'nodata'));
     return (
-      <ul class="bx-legend" part="legend" role="list" aria-label="Status">
+      <ul class="cf-legend" part="legend" role="list" aria-label="Status">
         {present.map((s) => (
-          <li class="bx-legend__item">
-            <svg class="bx-status-strip__key" width="10" height="16" viewBox="0 0 10 16" aria-hidden="true">
-              <rect class={`bx-status-strip__block bx-status-strip__block--${s}`} x="1" y="3" width="8" height="10" rx="1"></rect></svg>
-            <span class="bx-legend__label">{STATUS[s]?.label}</span>
+          <li class="cf-legend__item">
+            <svg class="cf-status-strip__key" width="10" height="16" viewBox="0 0 10 16" aria-hidden="true">
+              <rect class={`cf-status-strip__block cf-status-strip__block--${s}`} x="1" y="3" width="8" height="10" rx="1"></rect></svg>
+            <span class="cf-legend__label">{STATUS[s]?.label}</span>
           </li>))}
       </ul>
     );
@@ -120,7 +120,7 @@ export class BxStatusStrip extends BxChart {
 
   override renderLoaded(): VNode {
     if (!this.days.length) {
-      return <bx-chart-empty-state size="sm" heading={this.emptyHeading} text={this.emptyText} icon="clock"></bx-chart-empty-state>;
+      return <cf-chart-empty-state size="sm" heading={this.emptyHeading} text={this.emptyText} icon="clock"></cf-chart-empty-state>;
     }
     return super.renderLoaded();
   }
@@ -129,10 +129,10 @@ export class BxStatusStrip extends BxChart {
     const d = this.days[this.active];
     if (!d) return null;
     return (
-      <div class="bx-chart-tooltip" part="tooltip" aria-hidden="true">
-        <span class="bx-chart-tooltip__value">{statusLabel(d)}</span>
-        <span class="bx-chart-tooltip__label">{LONG.format(time(d.date))}</span>
-        {d.note ? <span class="bx-chart-tooltip__label">{String(d.note)}</span> : null}
+      <div class="cf-chart-tooltip" part="tooltip" aria-hidden="true">
+        <span class="cf-chart-tooltip__value">{statusLabel(d)}</span>
+        <span class="cf-chart-tooltip__label">{LONG.format(time(d.date))}</span>
+        {d.note ? <span class="cf-chart-tooltip__label">{String(d.note)}</span> : null}
       </div>
     );
   }
@@ -145,11 +145,11 @@ export class BxStatusStrip extends BxChart {
     if (this.active >= 0) this.anchor = { x: (this.active % perRow) * pitch + bw / 2, y: Math.floor(this.active / perRow) * STRIDE };
     return (
       <Fragment>
-        <rect class="bx-chart-axis__hit" x="0" y="0" width={w} height={rows * STRIDE - 10}
+        <rect class="cf-chart-axis__hit" x="0" y="0" width={w} height={rows * STRIDE - 10}
           onPointerMove={(e: PointerEvent) => this.pick(e)} onPointerDown={(e: PointerEvent) => this.pick(e)}></rect>
         {days.map((d, i) => this.renderBlock(d, i, perRow, pitch, bw))}
         {Array.from({ length: rows }, (_, r) => this.renderRowLabels(r, perRow, pitch, w))}
-        {this.active >= 0 ? <rect class="bx-status-strip__active" x={(this.active % perRow) * pitch - 1} y={Math.floor(this.active / perRow) * STRIDE - 3} width={bw + 2} height={BLOCK + 6} rx="3"></rect> : null}
+        {this.active >= 0 ? <rect class="cf-status-strip__active" x={(this.active % perRow) * pitch - 1} y={Math.floor(this.active / perRow) * STRIDE - 3} width={bw + 2} height={BLOCK + 6} rx="3"></rect> : null}
       </Fragment>
     );
   }
@@ -160,8 +160,8 @@ export class BxStatusStrip extends BxChart {
     const x = (i % perRow) * pitch;
     const y = Math.floor(i / perRow) * STRIDE + BLOCK * (1 - share);
     return s === 'nodata'
-      ? <rect class="bx-status-strip__block bx-status-strip__block--nodata" x={x + 0.5} y={y + 0.5} width={bw - 1} height={BLOCK * share - 1} rx="1"></rect>
-      : <rect class={`bx-status-strip__block bx-status-strip__block--${s}`} x={x} y={y} width={bw} height={BLOCK * share} rx={Math.min(2, bw / 2)}></rect>;
+      ? <rect class="cf-status-strip__block cf-status-strip__block--nodata" x={x + 0.5} y={y + 0.5} width={bw - 1} height={BLOCK * share - 1} rx="1"></rect>
+      : <rect class={`cf-status-strip__block cf-status-strip__block--${s}`} x={x} y={y} width={bw} height={BLOCK * share} rx={Math.min(2, bw / 2)}></rect>;
   }
 
   // The first and the last date of one row.
@@ -171,8 +171,8 @@ export class BxStatusStrip extends BxChart {
     const last = days[Math.min(days.length, (r + 1) * perRow) - 1];
     return (
       <Fragment>
-        <text class="bx-chart-axis__category" x="0" y={r * STRIDE + BLOCK + 20}>{SHORT.format(time(first?.date))}</text>
-        <text class="bx-chart-axis__category" x={Math.min(w, Math.min(days.length - r * perRow, perRow) * pitch - GAP)} y={r * STRIDE + BLOCK + 20} text-anchor="end">{SHORT.format(time(last?.date))}</text>
+        <text class="cf-chart-axis__category" x="0" y={r * STRIDE + BLOCK + 20}>{SHORT.format(time(first?.date))}</text>
+        <text class="cf-chart-axis__category" x={Math.min(w, Math.min(days.length - r * perRow, perRow) * pitch - GAP)} y={r * STRIDE + BLOCK + 20} text-anchor="end">{SHORT.format(time(last?.date))}</text>
       </Fragment>
     );
   }

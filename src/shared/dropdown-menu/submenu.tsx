@@ -41,20 +41,20 @@ export interface SubmenuView {
 }
 
 const submenuClasses = (place: SubmenuPlace | null): Record<string, boolean> => ({
-  'bx-dropdown-menu__submenu': true,
-  'bx-dropdown-menu__submenu--open': place !== null,
-  'bx-dropdown-menu__submenu--before': place?.side === 'before',
-  'bx-dropdown-menu__submenu--inside': place?.side === 'inside',
-  'bx-dropdown-menu__submenu--up': Boolean(place?.up),
+  'cf-dropdown-menu__submenu': true,
+  'cf-dropdown-menu__submenu--open': place !== null,
+  'cf-dropdown-menu__submenu--before': place?.side === 'before',
+  'cf-dropdown-menu__submenu--inside': place?.side === 'inside',
+  'cf-dropdown-menu__submenu--up': Boolean(place?.up),
 });
 
 /** An item with its submenu. */
 export const submenuItem = ({ item, id, place, open, enterItem, enterSubmenu, renderEntry }: SubmenuView) => (
-  <div role="none" class="bx-dropdown-menu__entry">
+  <div role="none" class="cf-dropdown-menu__entry">
     <button part="item" id={`item-${id}`} type="button" role="menuitem" class={itemClasses(item)} tabindex="-1" aria-haspopup="menu"
       aria-expanded={place ? 'true' : 'false'} onClick={open} onPointerEnter={enterItem}>
       {itemContent(item)}
-      <Icon name="chevron-right" class="bx-dropdown-menu__more" />
+      <Icon name="chevron-right" class="cf-dropdown-menu__more" />
     </button>
     <div part="menu" id={`submenu-${id}`} class={submenuClasses(place)} role="menu" aria-labelledby={`item-${id}`} onPointerEnter={enterSubmenu}>
       {menuItems(item.items ?? [], (entry, index) => renderEntry(entry, `item-${id}-${index}`))}

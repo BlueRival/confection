@@ -1,20 +1,20 @@
 /* Implements components/language-selector/spec.md, spec version 0.1.0. The control uses the select classes; this file
    styles the label and the width. */
-@layer bx.elements {
-  .bx-language-selector {
+@layer cf.elements {
+  .cf-language-selector {
     display: flex;
     flex-direction: column;
-    gap: var(--bx-space-100);
+    gap: var(--cf-space-100);
     inline-size: 24ch;
     max-inline-size: 100%;
   }
 
-  .bx-language-selector__label {
-    color: var(--bx-color-text-primary);
-    font-family: var(--bx-type-label-md-font-family);
-    font-weight: var(--bx-font-weight-semibold);
-    font-size: var(--bx-type-label-md-font-size);
-    line-height: var(--bx-type-label-md-line-height);
-    letter-spacing: var(--bx-type-label-md-letter-spacing);
+  .cf-language-selector__label {
+    color: var(--cf-color-text-primary);
+    font-family: var(--cf-type-label-md-font-family);
+    font-weight: var(--cf-font-weight-semibold);
+    font-size: var(--cf-type-label-md-font-size);
+    line-height: var(--cf-type-label-md-line-height);
+    letter-spacing: var(--cf-type-label-md-letter-spacing);
   }
 }

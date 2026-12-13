@@ -11,7 +11,7 @@ import type { IconName } from '../../../shared/icon/icon-paths';
  * moves the focus to the next tag.
  *
  * @fires click - Native click.
- * @fires bx-remove - When the user presses the remove button. `detail.label` is the label of the tag.
+ * @fires cf-remove - When the user presses the remove button. `detail.label` is the label of the tag.
  * @part base - The outlined label.
  * @part control - The button or the link around the label, with `clickable` or `href`.
  * @part remove - The button that removes the tag, with `removable`.
@@ -19,11 +19,11 @@ import type { IconName } from '../../../shared/icon/icon-paths';
  * @part label - The category name.
  */
 @Component({
-  tag: 'bx-tag',
+  tag: 'cf-tag',
   styleUrls: ['../../../shared/shadow-base.css', 'tag.css', '../../../generated/palette-shadow.css', 'tag.host.css'],
   shadow: true,
 })
-export class BxTag {
+export class CfTag {
   @Element() host!: HTMLElement;
 
   /** The category name. */
@@ -42,37 +42,37 @@ export class BxTag {
   @Prop({ reflect: true }) removable = false;
 
   /** When the user presses the remove button. `detail.label` is the label of the tag. */
-  @Event({ eventName: 'bx-remove', bubbles: true, composed: true, cancelable: false }) bxRemove!: EventEmitter<{ label: string }>;
+  @Event({ eventName: 'cf-remove', bubbles: true, composed: true, cancelable: false }) cfRemove!: EventEmitter<{ label: string }>;
 
   // The click of the remove button stays inside: a listener for the click of the tag hears the label only.
   private readonly remove = (event: MouseEvent): void => {
     event.stopPropagation();
-    this.bxRemove.emit({ label: this.label });
+    this.cfRemove.emit({ label: this.label });
   };
 
   private renderContent(): VNode | VNode[] {
     const content = [
-      this.iconName ? <Icon name={this.iconName} class="bx-tag__icon" /> : null,
-      <span part="label" class="bx-tag__label">{this.label}</span>,
+      this.iconName ? <Icon name={this.iconName} class="cf-tag__icon" /> : null,
+      <span part="label" class="cf-tag__label">{this.label}</span>,
     ];
-    if (this.href) return <a part="control" class="bx-tag__control" href={this.href}>{content}</a>;
-    if (this.clickable) return <button part="control" type="button" class="bx-tag__control">{content}</button>;
+    if (this.href) return <a part="control" class="cf-tag__control" href={this.href}>{content}</a>;
+    if (this.clickable) return <button part="control" type="button" class="cf-tag__control">{content}</button>;
     return content;
   }
 
   render() {
     const classes = {
-      'bx-tag': true,
-      'bx-tag--brand': this.variant === 'brand',
-      'bx-tag--action': this.clickable || Boolean(this.href),
-      'bx-tag--removable': this.removable,
+      'cf-tag': true,
+      'cf-tag--brand': this.variant === 'brand',
+      'cf-tag--action': this.clickable || Boolean(this.href),
+      'cf-tag--removable': this.removable,
     };
     return (
       <span part="base" class={classes} data-color={this.color || undefined}>
         {this.renderContent()}
         {this.removable ? (
-          <button part="remove" type="button" class="bx-tag__remove" aria-label={`Remove ${this.label}`} onClick={this.remove}>
-            <Icon name="close" class="bx-tag__remove-icon" />
+          <button part="remove" type="button" class="cf-tag__remove" aria-label={`Remove ${this.label}`} onClick={this.remove}>
+            <Icon name="close" class="cf-tag__remove-icon" />
           </button>
         ) : null}
       </span>

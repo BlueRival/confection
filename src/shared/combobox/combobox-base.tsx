@@ -3,14 +3,14 @@
 import { Prop, State, Event, h } from '@stencil/core';
 import type { EventEmitter } from '@stencil/core';
 import type { VNode } from '@stencil/core';
-import { BxTextControl } from '../text-control';
+import { CfTextControl } from '../text-control';
 import { Icon } from '../icon/icon';
 import { liveValue } from '../live';
 import { placePopup } from '../popup';
 import { flatten, gather } from './combobox.helpers';
 import type { ActiveStart, ComboEntry, ComboFilter, ComboOption } from './combobox.types';
 
-export abstract class BxComboboxBase extends BxTextControl {
+export abstract class CfComboboxBase extends CfTextControl {
   /** The choices, as a list. */
   @Prop() options: ComboEntry[] = [];
   /** A function that gets the typed text and returns the choices, in place of matching in the list. */
@@ -40,7 +40,7 @@ export abstract class BxComboboxBase extends BxTextControl {
   @State() _end = false;
   @State() _announce = '';
   /** When the `filter` function fails. `detail.text` is the failure message and `detail.error` is the error. */
-  @Event({ eventName: 'bx-filter-error', bubbles: true, composed: true, cancelable: false }) bxFilterError!: EventEmitter<{ text: string; error: unknown }>;
+  @Event({ eventName: 'cf-filter-error', bubbles: true, composed: true, cancelable: false }) cfFilterError!: EventEmitter<{ text: string; error: unknown }>;
 
   protected editing = false;
   protected chosen: ComboOption | null = null;
@@ -69,7 +69,7 @@ export abstract class BxComboboxBase extends BxTextControl {
 
   // Overridden by subclasses that choose many values.
   protected get multiple(): boolean { return false; }
-  protected get inputClasses(): Record<string, boolean> { return { 'bx-text-input': true, 'bx-combobox__input': true }; }
+  protected get inputClasses(): Record<string, boolean> { return { 'cf-text-input': true, 'cf-combobox__input': true }; }
   protected get fieldClass(): string { return ''; }
   protected get wrapperClass(): string { return ''; }
   protected get hasValue(): boolean { return this.value !== '' && this.value != null; }
@@ -80,10 +80,10 @@ export abstract class BxComboboxBase extends BxTextControl {
   protected renderTags(): VNode | null { return null; }
   protected renderSuffix(): VNode | null { return null; }
   protected renderCount(): VNode | null { return null; }
-  protected renderToggleIcon(): VNode { return <Icon name="chevron-down" class="bx-combobox__toggle-icon" />; }
+  protected renderToggleIcon(): VNode { return <Icon name="chevron-down" class="cf-combobox__toggle-icon" />; }
 
   protected get popup(): HTMLElement | null {
-    return this.host.shadowRoot?.querySelector<HTMLElement>('.bx-combobox__popup') ?? null;
+    return this.host.shadowRoot?.querySelector<HTMLElement>('.cf-combobox__popup') ?? null;
   }
 
   // Every option the control knows: the consumer's options and the last results.
@@ -136,7 +136,7 @@ export abstract class BxComboboxBase extends BxTextControl {
 
   private placeList(): void {
     const popup = this.popup;
-    const anchor = this.host.shadowRoot?.querySelector('.bx-combobox__control');
+    const anchor = this.host.shadowRoot?.querySelector('.cf-combobox__control');
     if (!popup || !anchor) return;
     ({ above: this._above, end: this._end } = placePopup(popup, anchor));
   }
@@ -167,7 +167,7 @@ export abstract class BxComboboxBase extends BxTextControl {
     try {
       results = flatten((await filter(query)) ?? []);
     } catch (error) {
-      console.error('bx-combobox: the filter function failed.', error);
+      console.error('cf-combobox: the filter function failed.', error);
       failure = { error };
     }
     if (request !== this.request) return;
@@ -182,7 +182,7 @@ export abstract class BxComboboxBase extends BxTextControl {
     this._failed = true;
     this._active = -1;
     this._announce = this.filterErrorText;
-    this.bxFilterError.emit({ text: this.filterErrorText, error });
+    this.cfFilterError.emit({ text: this.filterErrorText, error });
   }
 
   // Runs after the list changed: highlights the first match while the user types, and announces the count.
@@ -270,7 +270,7 @@ export abstract class BxComboboxBase extends BxTextControl {
     this._query = '';
   }
 
-  // The text of the field changed. This is not the base class's `handleInput`, which a subclass of BxTextControl may not redeclare.
+  // The text of the field changed. This is not the base class's `handleInput`, which a subclass of CfTextControl may not redeclare.
   protected handleTextInput(event: Event): void {
     this.editing = true;
     this._text = (event.target as HTMLInputElement).value;
@@ -356,25 +356,25 @@ export abstract class BxComboboxBase extends BxTextControl {
 
   private renderOption(option: ComboOption, index: number): VNode {
     const selected = this.isSelected(option);
-    const mark = selected ? <Icon name="check" class="bx-combobox__mark-icon" /> : null;
+    const mark = selected ? <Icon name="check" class="cf-combobox__mark-icon" /> : null;
     return (
       <div part="option" role="option" id={`option-${index}`} aria-selected={selected ? 'true' : 'false'}
         aria-disabled={option.disabled ? 'true' : undefined}
         class={{
-          'bx-combobox__option': true,
-          'bx-combobox__option--active': index === this._active,
-          'bx-combobox__option--selected': selected,
-          'bx-combobox__option--multiple': this.multiple,
-          'bx-combobox__option--custom': this.isCustom(option),
+          'cf-combobox__option': true,
+          'cf-combobox__option--active': index === this._active,
+          'cf-combobox__option--selected': selected,
+          'cf-combobox__option--multiple': this.multiple,
+          'cf-combobox__option--custom': this.isCustom(option),
         }}
         onMouseDown={(e: MouseEvent) => e.preventDefault()} onClick={() => this.choose(option)}
         onMouseMove={() => { if (this._active !== index) this._active = index; }}>
-        {this.multiple ? <span class="bx-combobox__checkbox" aria-hidden="true">{mark}</span> : null}
-        <span class="bx-combobox__option-text">
-          <span class="bx-combobox__option-label">{option.label}</span>
-          {option.hint ? <span class="bx-combobox__option-hint">{option.hint}</span> : null}
+        {this.multiple ? <span class="cf-combobox__checkbox" aria-hidden="true">{mark}</span> : null}
+        <span class="cf-combobox__option-text">
+          <span class="cf-combobox__option-label">{option.label}</span>
+          {option.hint ? <span class="cf-combobox__option-hint">{option.hint}</span> : null}
         </span>
-        {this.multiple ? null : <span class="bx-combobox__check" aria-hidden="true">{mark}</span>}
+        {this.multiple ? null : <span class="cf-combobox__check" aria-hidden="true">{mark}</span>}
       </div>
     );
   }
@@ -384,7 +384,7 @@ export abstract class BxComboboxBase extends BxTextControl {
     let group: string | undefined;
     this.listed.forEach((option, index) => {
       if (option.group && option.group !== group) {
-        nodes.push(<div part="group" class="bx-combobox__group" role="presentation">{option.group}</div>);
+        nodes.push(<div part="group" class="cf-combobox__group" role="presentation">{option.group}</div>);
       }
       group = option.group;
       nodes.push(this.renderOption(option, index));
@@ -415,34 +415,34 @@ export abstract class BxComboboxBase extends BxTextControl {
     const list = this.listed;
     const message = this.messageText(list);
     return (
-      <div part="popup" class="bx-combobox__popup">
+      <div part="popup" class="cf-combobox__popup">
         <div part="listbox" id="listbox" role="listbox" aria-label={this.label}
-          aria-multiselectable={this.multiple ? 'true' : undefined} class="bx-combobox__listbox" hidden={list.length === 0}>
+          aria-multiselectable={this.multiple ? 'true' : undefined} class="cf-combobox__listbox" hidden={list.length === 0}>
           {this.renderList()}
         </div>
-        {message ? <p part="message" class="bx-combobox__message" aria-live="off">{message}</p> : null}
+        {message ? <p part="message" class="cf-combobox__message" aria-live="off">{message}</p> : null}
       </div>
     );
   }
 
   render(): VNode {
     const wrapper = {
-      'bx-combobox': true,
-      [this.wrapperClass || 'bx-combobox']: true,
-      'bx-combobox--open': this.open,
-      'bx-combobox--above': this._above,
-      'bx-combobox--end': this._end,
+      'cf-combobox': true,
+      [this.wrapperClass || 'cf-combobox']: true,
+      'cf-combobox--open': this.open,
+      'cf-combobox--above': this._above,
+      'cf-combobox--end': this._end,
     };
     return (
-      <div part="field" class={{ 'bx-form-field': true, 'bx-form-field--error': Boolean(this.shownError) }}>
+      <div part="field" class={{ 'cf-form-field': true, 'cf-form-field--error': Boolean(this.shownError) }}>
         {this.renderAbove()}
         <div class={wrapper} onFocusout={(e: FocusEvent) => this.handleFocusout(e)}>
           {this.renderBox(
-            <div part="control" class={`bx-combobox__control ${this.fieldClass}`}>
+            <div part="control" class={`cf-combobox__control ${this.fieldClass}`}>
               {this.renderTags()}
               {this.renderInput()}
               {this.renderSuffix()}
-              <button part="toggle" type="button" tabindex="-1" class="bx-combobox__toggle" disabled={this.disabled}
+              <button part="toggle" type="button" tabindex="-1" class="cf-combobox__toggle" disabled={this.disabled}
                 aria-label="Show options" aria-expanded={this.open ? 'true' : 'false'} aria-controls="listbox"
                 onMouseDown={(e: MouseEvent) => e.preventDefault()} onClick={() => this.toggle()}>
                 {this.renderToggleIcon()}
@@ -452,7 +452,7 @@ export abstract class BxComboboxBase extends BxTextControl {
           {this.renderPopup()}
         </div>
         {this.renderCount()}
-        <p class="bx-visually-hidden-text" role="status">{this._announce}</p>
+        <p class="cf-visually-hidden-text" role="status">{this._announce}</p>
       </div>
     );
   }

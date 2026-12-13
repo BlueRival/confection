@@ -8,9 +8,9 @@ import type { GanttFrame, GanttRow, GanttTask } from './gantt-chart.types';
 export function legendOf(phases: readonly { slot: number; label: string }[], hasMilestones: boolean): VNode | null {
   if (!phases.length && !hasMilestones) return null;
   return (
-    <ul class="bx-legend" part="legend" role="list" aria-label="Phases">
-      {phases.map((p) => <li class="bx-legend__item"><span class={`bx-legend__swatch bx-legend__swatch--${p.slot}`} aria-hidden="true"></span><span class="bx-legend__label">{p.label}</span></li>)}
-      {hasMilestones ? <li class="bx-legend__item"><span class="bx-legend__swatch bx-gantt-chart__swatch--diamond bx-gantt-chart__swatch--neutral" aria-hidden="true"></span><span class="bx-legend__label">Milestone</span></li> : null}
+    <ul class="cf-legend" part="legend" role="list" aria-label="Phases">
+      {phases.map((p) => <li class="cf-legend__item"><span class={`cf-legend__swatch cf-legend__swatch--${p.slot}`} aria-hidden="true"></span><span class="cf-legend__label">{p.label}</span></li>)}
+      {hasMilestones ? <li class="cf-legend__item"><span class="cf-legend__swatch cf-gantt-chart__swatch--diamond cf-gantt-chart__swatch--neutral" aria-hidden="true"></span><span class="cf-legend__label">Milestone</span></li> : null}
     </ul>
   );
 }
@@ -20,7 +20,7 @@ export function headerCells(f: GanttFrame, top: number): VNode {
   const { line } = f;
   return (
     <Fragment>
-      {line.cells.map((m) => <line class="bx-chart-axis__grid" x1={Math.round(line.x(m)) + 0.5} x2={Math.round(line.x(m)) + 0.5} y1={top - 2} y2={f.bottom}></line>)}
+      {line.cells.map((m) => <line class="cf-chart-axis__grid" x1={Math.round(line.x(m)) + 0.5} x2={Math.round(line.x(m)) + 0.5} y1={top - 2} y2={f.bottom}></line>)}
     </Fragment>
   );
 }
@@ -31,8 +31,8 @@ export function headerLabels(f: GanttFrame): VNode {
     <Fragment>
       {line.cells.map((m, i) => (
         <Fragment>
-          {isYearStart(m, i) ? <text class="bx-gantt-chart__year" x={line.x(m) + 4} y="36">{yearOf(m)}</text> : null}
-          <text class="bx-gantt-chart__month" x={(line.x(m) + line.x(line.cellEnd(m))) / 2} y="52" text-anchor="middle">{monthText(line, m, MONTH)}</text>
+          {isYearStart(m, i) ? <text class="cf-gantt-chart__year" x={line.x(m) + 4} y="36">{yearOf(m)}</text> : null}
+          <text class="cf-gantt-chart__month" x={(line.x(m) + line.x(line.cellEnd(m))) / 2} y="52" text-anchor="middle">{monthText(line, m, MONTH)}</text>
         </Fragment>))}
     </Fragment>
   );
@@ -47,9 +47,9 @@ export function groupRow(g: GanttRow, f: GanttFrame, tasks: readonly GanttTask[]
   const gs = Math.min(...tasks.map((t) => time(t.start)));
   const ge = Math.max(...tasks.map((t) => time(endOf(t)) + DAY));
   return (
-    <g class={`bx-gantt-chart__task bx-gantt-chart__task--s${slot}`}>
-      <text class={`bx-gantt-chart__group-label ${f.compact ? 'bx-gantt-chart__group-label--band' : ''}`} x={g.nameX} y={g.baseline}>{lineText(g)}</text>
-      {f.compact ? null : <rect class="bx-gantt-chart__phase-bar" x={x(gs)} y={g.top + (g.height - 2) / 2 - 3} width={Math.max(2, x(ge) - x(gs))} height="6" rx="3"></rect>}
+    <g class={`cf-gantt-chart__task cf-gantt-chart__task--s${slot}`}>
+      <text class={`cf-gantt-chart__group-label ${f.compact ? 'cf-gantt-chart__group-label--band' : ''}`} x={g.nameX} y={g.baseline}>{lineText(g)}</text>
+      {f.compact ? null : <rect class="cf-gantt-chart__phase-bar" x={x(gs)} y={g.top + (g.height - 2) / 2 - 3} width={Math.max(2, x(ge) - x(gs))} height="6" rx="3"></rect>}
     </g>
   );
 }
@@ -59,14 +59,14 @@ function mark(t: GanttTask, f: GanttFrame, y: number): VNode {
   const xs = x(time(t.start));
   if (t.milestone) {
     const mid = y + f.barH / 2;
-    return <polygon class="bx-gantt-chart__milestone" points={`${xs},${mid - 9} ${xs + 9},${mid} ${xs},${mid + 9} ${xs - 9},${mid}`}></polygon>;
+    return <polygon class="cf-gantt-chart__milestone" points={`${xs},${mid - 9} ${xs + 9},${mid} ${xs},${mid + 9} ${xs - 9},${mid}`}></polygon>;
   }
   const xe = barEnd(t, x);
   const done = Math.max(0, Math.min(100, t.progress ?? 0));
   return (
     <Fragment>
-      <rect class="bx-gantt-chart__bar" x={xs + 0.5} y={y + 0.5} width={Math.max(4, xe - xs - 1)} height={f.barH - 1} rx="4"></rect>
-      {done > 0 ? <rect class="bx-gantt-chart__progress" x={xs} y={y} width={Math.max(2, ((xe - xs) * done) / 100)} height={f.barH} rx="4"></rect> : null}
+      <rect class="cf-gantt-chart__bar" x={xs + 0.5} y={y + 0.5} width={Math.max(4, xe - xs - 1)} height={f.barH - 1} rx="4"></rect>
+      {done > 0 ? <rect class="cf-gantt-chart__progress" x={xs} y={y} width={Math.max(2, ((xe - xs) * done) / 100)} height={f.barH} rx="4"></rect> : null}
     </Fragment>
   );
 }
@@ -75,9 +75,9 @@ function mark(t: GanttTask, f: GanttFrame, y: number): VNode {
 export function taskRow(g: GanttRow, f: GanttFrame, t: GanttTask, slot: number): VNode {
   const isActive = g.index === f.activeIndex;
   return (
-    <g class={`bx-gantt-chart__task bx-gantt-chart__task--s${slot}`}>
-      <text class={`bx-gantt-chart__task-label ${f.compact ? 'bx-gantt-chart__task-label--outside' : ''} ${isActive ? 'bx-gantt-chart__task-label--active' : ''}`} x={g.nameX} y={g.baseline}>{lineText(g)}</text>
-      {f.compact ? <text class="bx-gantt-chart__range bx-gantt-chart__range--outside" x={f.w - 8} y={g.baseline} text-anchor="end">{g.range}</text> : null}
+    <g class={`cf-gantt-chart__task cf-gantt-chart__task--s${slot}`}>
+      <text class={`cf-gantt-chart__task-label ${f.compact ? 'cf-gantt-chart__task-label--outside' : ''} ${isActive ? 'cf-gantt-chart__task-label--active' : ''}`} x={g.nameX} y={g.baseline}>{lineText(g)}</text>
+      {f.compact ? <text class="cf-gantt-chart__range cf-gantt-chart__range--outside" x={f.w - 8} y={g.baseline} text-anchor="end">{g.range}</text> : null}
       {mark(t, f, f.barY(g))}
     </g>
   );
@@ -101,8 +101,8 @@ export function dependency(task: GanttTask, pred: GanttTask, f: GanttFrame): VNo
     : [[xe, y1], [xe + d, y1], [xe + d, mid], [xs - d - 6, mid], [xs - d - 6, y2], [xs - 6, y2]];
   return (
     <Fragment>
-      <path class="bx-gantt-chart__dependency" d={connectorPath(points, f.boxes)}></path>
-      <polygon class="bx-gantt-chart__arrow" points={`${xs},${y2} ${xs - 6},${y2 - 3.5} ${xs - 6},${y2 + 3.5}`}></polygon>
+      <path class="cf-gantt-chart__dependency" d={connectorPath(points, f.boxes)}></path>
+      <polygon class="cf-gantt-chart__arrow" points={`${xs},${y2} ${xs - 6},${y2 - 3.5} ${xs - 6},${y2 + 3.5}`}></polygon>
     </Fragment>
   );
 }

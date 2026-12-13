@@ -11,11 +11,11 @@ export function cellContent(cell: TableCell): VNode | string | number | MarkedPa
   if (cell === null || cell === undefined || typeof cell !== 'object') return marked(cell ?? '');
   if (cell.slot !== undefined) return <slot name={cell.slot}></slot>;
   if (cell.tone !== undefined) {
-    return <span class={{ 'bx-status-pill': true, [`bx-status-pill--${cell.tone}`]: cell.tone !== 'neutral' }}>{cell.text}</span>;
+    return <span class={{ 'cf-status-pill': true, [`cf-status-pill--${cell.tone}`]: cell.tone !== 'neutral' }}>{cell.text}</span>;
   }
   if (cell.direction !== undefined) {
-    return <bx-delta-indicator direction={cell.direction} sentiment={cell.sentiment ?? 'neutral'} amount={cell.amount}></bx-delta-indicator>;
+    return <cf-delta-indicator direction={cell.direction} sentiment={cell.sentiment ?? 'neutral'} amount={cell.amount}></cf-delta-indicator>;
   }
-  if (cell.href !== undefined) return <a class="bx-link" href={cell.href}>{marked(cell.text)}</a>;
+  if (cell.href !== undefined) return <a class="cf-link" href={cell.href}>{marked(cell.text)}</a>;
   return marked(cell.text ?? '');
 }

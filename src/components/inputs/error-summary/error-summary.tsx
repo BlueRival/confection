@@ -7,7 +7,7 @@ import { Icon } from '../../../shared/icon/icon';
  * A box at the top of a form that lists every error, each as a link to its field. It takes focus when errors
  * appear, so a screen reader reads the problem first.
  *
- * @fires bx-select-error - When the user activates an error link. Cancelable. Detail: `{ href, message }`. Cancel it to
+ * @fires cf-select-error - When the user activates an error link. Cancelable. Detail: `{ href, message }`. Cancel it to
  *   handle the move to the field yourself.
  * @part summary - The box. It has the alert role and takes focus.
  * @part heading - The heading.
@@ -16,11 +16,11 @@ import { Icon } from '../../../shared/icon/icon';
  * @part icon - Each icon it shows.
  */
 @Component({
-  tag: 'bx-error-summary',
+  tag: 'cf-error-summary',
   styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'error-summary.css', 'error-summary.host.css'],
   shadow: true,
 })
-export class BxErrorSummary {
+export class CfErrorSummary {
   @Element() host!: HTMLElement;
 
   /** The text of the heading. */
@@ -28,7 +28,7 @@ export class BxErrorSummary {
   /** The errors to list. Each has the href of its field and the message. Set as a property, not an attribute. */
   @Prop() errors: Array<{ href: string; message: string }> = [];
   /** When the user activates an error link. Cancelable. Detail: `{ href, message }`. Cancel it to handle the move to the field yourself. */
-  @Event({ eventName: 'bx-select-error', bubbles: true, composed: true, cancelable: true }) bxSelectError!: EventEmitter<{ href: string; message: string }>;
+  @Event({ eventName: 'cf-select-error', bubbles: true, composed: true, cancelable: true }) cfSelectError!: EventEmitter<{ href: string; message: string }>;
 
   private focusWanted = false;
 
@@ -77,12 +77,12 @@ export class BxErrorSummary {
   }
 
   private handleClick(event: Event, error: { href: string; message: string }): void {
-    const proceed = !this.bxSelectError.emit({ href: error.href, message: error.message }).defaultPrevented;
+    const proceed = !this.cfSelectError.emit({ href: error.href, message: error.message }).defaultPrevented;
     event.preventDefault();
     if (!proceed) return;
     const target = this.findTarget(error.href);
     if (!target) return;
-    // A bx-* control delegates focus to the control inside it. Its host holds the label, so the host is scrolled to.
+    // A cf-* control delegates focus to the control inside it. Its host holds the label, so the host is scrolled to.
     target.focus({ preventScroll: true });
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     this.scrollTarget(target).scrollIntoView({ block: 'center', behavior: reduce ? 'auto' : 'smooth' });
@@ -91,14 +91,14 @@ export class BxErrorSummary {
   render() {
     if (!this.hasErrors) return null;
     return (
-      <div part="summary" class="bx-error-summary" role="alert" tabindex={-1} aria-labelledby="heading">
-        <div class="bx-error-summary__header">
-          <Icon name="error" class="bx-error-summary__icon" />
-          <h2 part="heading" class="bx-error-summary__heading" id="heading">{this.heading}</h2>
+      <div part="summary" class="cf-error-summary" role="alert" tabindex={-1} aria-labelledby="heading">
+        <div class="cf-error-summary__header">
+          <Icon name="error" class="cf-error-summary__icon" />
+          <h2 part="heading" class="cf-error-summary__heading" id="heading">{this.heading}</h2>
         </div>
-        <ul part="list" class="bx-error-summary__list" role="list">
+        <ul part="list" class="cf-error-summary__list" role="list">
           {this.errors.map((error) => (
-            <li><a part="link" class="bx-error-summary__link" href={error.href}
+            <li><a part="link" class="cf-error-summary__link" href={error.href}
               onClick={(event: Event) => this.handleClick(event, error)}>{error.message}</a></li>
           ))}
         </ul>

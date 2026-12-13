@@ -16,7 +16,7 @@ interface Controls { host: HTMLElement; search: HTMLInputElement; environment: H
 
 // The bar over a search field, a native select, and a multi-choice control, with the bar's settings.
 async function bar(settings: Record<string, unknown> = {}): Promise<Controls> {
-  const host = await mountElement('bx-filter-bar', settings, FIELDS);
+  const host = await mountElement('cf-filter-bar', settings, FIELDS);
   const found = (selector: string): HTMLElement => {
     const element = host.querySelector<HTMLElement>(selector);
     if (element === null) throw new Error(`No ${selector}`);
@@ -49,14 +49,14 @@ afterEach(() => {
 });
 
 describe('filter-bar', () => {
-  it('renders bx-filter-bar with its defaults', async () => {
-    const host = await mount('<bx-filter-bar></bx-filter-bar>');
+  it('renders cf-filter-bar with its defaults', async () => {
+    const host = await mount('<cf-filter-bar></cf-filter-bar>');
     expect(host.classList.contains('hydrated')).toBe(true);
   });
 
   it('shows a tag for each active filter and tells the page the filters with their exact detail', async () => {
     const { host, search, environment } = await bar({ noun: 'projects' });
-    const changes = heard(host, 'bx-filters-change');
+    const changes = heard(host, 'cf-filters-change');
     await type(search, 'storefront');
     await choose(environment, 'prod');
     expect(tags(host)).toEqual(['Search: storefront', 'Environment: Production']);
@@ -72,7 +72,7 @@ describe('filter-bar', () => {
 
   it('waits for the debounce, and tells the page once with the last text', async () => {
     const { host, search } = await bar({ debounce: 300 });
-    const changes = heard(host, 'bx-filters-change');
+    const changes = heard(host, 'cf-filters-change');
     search.value = 'sto';
     search.dispatchEvent(new Event('input', { bubbles: true }));
     await vi.advanceTimersByTimeAsync(200);
@@ -86,7 +86,7 @@ describe('filter-bar', () => {
 
   it('makes one tag for each chosen value of a multi-choice control, and removing a tag keeps the others', async () => {
     const { host, team } = await bar();
-    const changes = heard(host, 'bx-filters-change');
+    const changes = heard(host, 'cf-filters-change');
     Reflect.set(team, 'values', ['records', 'billing']);
     await settle(send(team, new Event('change', { bubbles: true })));
     expect(tags(host)).toEqual(['team: Records team', 'team: Billing team']);
@@ -179,9 +179,9 @@ describe('filter-bar', () => {
   });
 
   it('shows the choices that the page sets on a control by code later, and does not tell the page what the page did', async () => {
-    const host = await mountElement('bx-filter-bar', {}, '<bx-multiselect name="team" label="Team"></bx-multiselect>');
-    const changes = heard(host, 'bx-filters-change');
-    const team = host.querySelector('bx-multiselect')!;
+    const host = await mountElement('cf-filter-bar', {}, '<cf-multiselect name="team" label="Team"></cf-multiselect>');
+    const changes = heard(host, 'cf-filters-change');
+    const team = host.querySelector('cf-multiselect')!;
     Reflect.set(team, 'options', TEAMS);
     Reflect.set(team, 'values', ['billing']);
     await vi.waitFor(() => expect(tags(host)).toEqual(['Team: Billing team']));
@@ -192,7 +192,7 @@ describe('filter-bar', () => {
 
   it('stops telling the page once it is removed from the page', async () => {
     const { host, search } = await bar();
-    const changes = heard(host, 'bx-filters-change');
+    const changes = heard(host, 'cf-filters-change');
     host.remove();
     await type(search, 'a');
     await settle(send(search, new Event('change', { bubbles: true })));
@@ -203,5 +203,5 @@ describe('filter-bar', () => {
 checkContract(import.meta.dirname, samples, {
   parts: ['drawer', 'filters-button'],
   settings: ['debounce'],
-  classes: ['bx-filter-bar__filters--stacked'],
+  classes: ['cf-filter-bar__filters--stacked'],
 });

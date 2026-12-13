@@ -1,7 +1,7 @@
 /* Implements components/search-input/spec.md, spec version 0.1.0. The input uses the text input classes and the clear
    button uses the button classes. */
-@layer bx.elements {
-  .bx-search-input {
+@layer cf.elements {
+  .cf-search-input {
     position: relative;
     display: flex;
     align-items: center;
@@ -9,32 +9,32 @@
   }
 
   /* Room for the search icon at the start and the clear button at the end. */
-  .bx-search-input__input {
-    padding-inline-start: calc(var(--bx-space-150) + 1.25em + var(--bx-space-100));
-    padding-inline-end: calc(var(--bx-size-control-sm) + var(--bx-space-100));
+  .cf-search-input__input {
+    padding-inline-start: calc(var(--cf-space-150) + 1.25em + var(--cf-space-100));
+    padding-inline-end: calc(var(--cf-size-control-sm) + var(--cf-space-100));
   }
 
   /* The browser's own clear control is replaced by the clear button. */
-  .bx-search-input__input::-webkit-search-cancel-button,
-  .bx-search-input__input::-webkit-search-decoration {
+  .cf-search-input__input::-webkit-search-cancel-button,
+  .cf-search-input__input::-webkit-search-decoration {
     appearance: none;
   }
 
-  .bx-search-input__icon {
+  .cf-search-input__icon {
     position: absolute;
-    inset-inline-start: var(--bx-space-150);
+    inset-inline-start: var(--cf-space-150);
     inline-size: 1.25em;
     block-size: 1.25em;
-    color: var(--bx-color-text-secondary);
+    color: var(--cf-color-text-secondary);
     pointer-events: none;
   }
 
-  .bx-search-input__clear {
+  .cf-search-input__clear {
     position: absolute;
-    inset-inline-end: var(--bx-space-050);
+    inset-inline-end: var(--cf-space-050);
   }
 
-  .bx-search-input__input:disabled ~ .bx-search-input__icon {
-    color: var(--bx-color-text-disabled);
+  .cf-search-input__input:disabled ~ .cf-search-input__icon {
+    color: var(--cf-color-text-disabled);
   }
 }

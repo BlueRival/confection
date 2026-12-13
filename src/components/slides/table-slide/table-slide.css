@@ -1,40 +1,40 @@
 /* Implements layouts/table-slide/spec.md, spec version 0.1.0. */
 /** The table slide presents one table of up to 6 rows and 5 columns under a title that states what the table shows. */
-@layer bx.elements {
+@layer cf.elements {
   /* The table sets its own type size, so the slide sizes are restated here. This file sorts after the table file. */
-  .bx-table-slide__table {
-    font-size: var(--bx-type-body-lg-font-size);
-    line-height: var(--bx-type-body-lg-line-height);
+  .cf-table-slide__table {
+    font-size: var(--cf-type-body-lg-font-size);
+    line-height: var(--cf-type-body-lg-line-height);
   }
 
   /* The focus row is the row the title discusses. It has a heavier border and the word Focus in its first cell. */
-  .bx-table-slide__row--focus {
-    background: var(--bx-color-background-brand-subtle);
-    outline: var(--bx-border-width-thick) solid var(--bx-color-border-brand);
-    outline-offset: calc(-1 * var(--bx-border-width-thick));
+  .cf-table-slide__row--focus {
+    background: var(--cf-color-background-brand-subtle);
+    outline: var(--cf-border-width-thick) solid var(--cf-color-border-brand);
+    outline-offset: calc(-1 * var(--cf-border-width-thick));
   }
 
-  .bx-table-slide__focus-tag {
-    margin-inline-end: var(--bx-space-050);
-    padding: var(--bx-space-025) var(--bx-space-100);
-    background: var(--bx-color-background-brand);
-    border-radius: var(--bx-radius-detail);
-    color: var(--bx-color-text-on-brand);
-    font-family: var(--bx-type-label-md-font-family);
-    font-weight: var(--bx-type-label-md-font-weight);
-    font-size: var(--bx-type-label-md-font-size);
-    line-height: var(--bx-type-label-md-line-height);
-    letter-spacing: var(--bx-type-label-md-letter-spacing);
+  .cf-table-slide__focus-tag {
+    margin-inline-end: var(--cf-space-050);
+    padding: var(--cf-space-025) var(--cf-space-100);
+    background: var(--cf-color-background-brand);
+    border-radius: var(--cf-radius-detail);
+    color: var(--cf-color-text-on-brand);
+    font-family: var(--cf-type-label-md-font-family);
+    font-weight: var(--cf-type-label-md-font-weight);
+    font-size: var(--cf-type-label-md-font-size);
+    line-height: var(--cf-type-label-md-line-height);
+    letter-spacing: var(--cf-type-label-md-letter-spacing);
   }
 
-  .bx-table-slide__note {
+  .cf-table-slide__note {
     margin: auto 0 0;
     text-wrap: pretty;
   }
 
   @container (min-width: 800px) {
-    .bx-table-slide__table {
-      font-size: var(--bx-type-title-md-font-size);
+    .cf-table-slide__table {
+      font-size: var(--cf-type-title-md-font-size);
     }
   }
 }

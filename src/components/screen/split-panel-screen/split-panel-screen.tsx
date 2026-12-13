@@ -16,8 +16,8 @@ import { DEFAULT, MAX, MIN, clamp, openerOf, tokenPx } from './split-panel-scree
  *
  * @slot - The main content, normally a table of records.
  * @slot panel - The body of the panel. Not drawn while `loading` is set.
- * @fires bx-close - The reader closed the panel, with the close button, the back button, or Escape.
- * @fires bx-resize - The panel size changed. The detail holds `size`, in percent.
+ * @fires cf-close - The reader closed the panel, with the close button, the back button, or Escape.
+ * @fires cf-resize - The panel size changed. The detail holds `size`, in percent.
  * @part base - The screen.
  * @part body - The grid that holds the main content, the divider, and the panel.
  * @part main - The region of the main content.
@@ -31,17 +31,17 @@ import { DEFAULT, MAX, MIN, clamp, openerOf, tokenPx } from './split-panel-scree
  * @part icon - Each icon it shows.
  */
 @Component({
-  tag: 'bx-split-panel-screen',
+  tag: 'cf-split-panel-screen',
   styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'split-panel-screen.css', 'split-panel-screen.host.css'],
   shadow: true,
 })
-export class BxSplitPanelScreen {
+export class CfSplitPanelScreen {
   @Element() host!: HTMLElement;
 
   /** The reader closed the panel, with the close button, the back button, or Escape. */
-  @Event({ eventName: 'bx-close', bubbles: true, composed: true, cancelable: false }) bxClose!: EventEmitter<void>;
+  @Event({ eventName: 'cf-close', bubbles: true, composed: true, cancelable: false }) cfClose!: EventEmitter<void>;
   /** The panel size changed. The detail holds `size`, in percent. */
-  @Event({ eventName: 'bx-resize', bubbles: true, composed: true, cancelable: false }) bxResize!: EventEmitter<{ size: number }>;
+  @Event({ eventName: 'cf-resize', bubbles: true, composed: true, cancelable: false }) cfResize!: EventEmitter<{ size: number }>;
 
   /** Where the panel sits at the wide range: side or bottom. */
   @Prop({ reflect: true }) variant: 'side' | 'bottom' = 'side';
@@ -99,13 +99,13 @@ export class BxSplitPanelScreen {
   }
 
   private body(): HTMLElement | null {
-    const body = this.host.shadowRoot?.querySelector('.bx-split-panel-screen__body');
+    const body = this.host.shadowRoot?.querySelector('.cf-split-panel-screen__body');
     return body instanceof HTMLElement ? body : null;
   }
 
   // The panel replaces the main content below the wide range, so the main content is not displayed.
   private narrow(): boolean {
-    const main = this.host.shadowRoot?.querySelector('.bx-split-panel-screen__main');
+    const main = this.host.shadowRoot?.querySelector('.cf-split-panel-screen__main');
     return main ? getComputedStyle(main).display === 'none' : false;
   }
 
@@ -122,7 +122,7 @@ export class BxSplitPanelScreen {
   private readonly handleClose = (): void => {
     this.open = false;
     this.loading = false;
-    this.bxClose.emit();
+    this.cfClose.emit();
     this.returnTo = this.opener;
   };
 
@@ -130,7 +130,7 @@ export class BxSplitPanelScreen {
     const next = clamp(size);
     if (next === this.size) return;
     this.size = next;
-    this.bxResize.emit({ size: next });
+    this.cfResize.emit({ size: next });
   }
 
   private readonly handlePointerDown = (event: PointerEvent): void => {
@@ -165,7 +165,7 @@ export class BxSplitPanelScreen {
   private readonly handleDividerKey = (event: KeyboardEvent): void => {
     const rtl = getComputedStyle(this.host).direction === 'rtl';
     const box = this.body()?.getBoundingClientRect();
-    const step = box ? (tokenPx(this.host, '--bx-space-200') / (this.horizontal ? box.height : box.width)) * 100 : 0;
+    const step = box ? (tokenPx(this.host, '--cf-space-200') / (this.horizontal ? box.height : box.width)) * 100 : 0;
     const grow = this.horizontal ? 'ArrowUp' : (rtl ? 'ArrowRight' : 'ArrowLeft');
     const shrink = this.horizontal ? 'ArrowDown' : (rtl ? 'ArrowLeft' : 'ArrowRight');
     if (event.key === grow) this.setSize(this.size + step);
@@ -187,7 +187,7 @@ export class BxSplitPanelScreen {
 
   private renderDivider(size: number): VNode {
     return (
-      <div part="divider" class="bx-split-panel-screen__divider" role="separator" tabindex="0" aria-label="Resize panel"
+      <div part="divider" class="cf-split-panel-screen__divider" role="separator" tabindex="0" aria-label="Resize panel"
         aria-orientation={this.horizontal ? 'horizontal' : 'vertical'} aria-controls="panel"
         aria-valuenow={size} aria-valuemin={MIN} aria-valuemax={MAX} aria-valuetext={`Panel is ${size} percent`}
         onKeyDown={this.handleDividerKey} onPointerDown={this.handlePointerDown} onPointerMove={this.handlePointerMove} onPointerUp={this.handlePointerUp}
@@ -198,16 +198,16 @@ export class BxSplitPanelScreen {
   private renderPanel(): VNode {
     const Title = headingTag(this.headingLevel, 2);
     return (
-      <aside part="panel" class="bx-split-panel-screen__panel" id="panel" aria-labelledby="title" onKeyDown={this.handlePanelKey}>
-        <div part="panel-header" class="bx-split-panel-screen__panel-header">
-          <button part="back" class="bx-split-panel-screen__back" type="button" onClick={this.handleClose}>
-            <Icon name="arrow-left" class="bx-split-panel-screen__back-icon" />{this.backLabel}
+      <aside part="panel" class="cf-split-panel-screen__panel" id="panel" aria-labelledby="title" onKeyDown={this.handlePanelKey}>
+        <div part="panel-header" class="cf-split-panel-screen__panel-header">
+          <button part="back" class="cf-split-panel-screen__back" type="button" onClick={this.handleClose}>
+            <Icon name="arrow-left" class="cf-split-panel-screen__back-icon" />{this.backLabel}
           </button>
-          <Title part="title" class="bx-split-panel-screen__title" id="title" tabindex="-1">{this.panelHeading}</Title>
-          <bx-button part="close-button" class="bx-split-panel-screen__close-button" variant="tertiary" size="sm" iconStart="close" onClick={this.handleClose}>{this.closeLabel}</bx-button>
+          <Title part="title" class="cf-split-panel-screen__title" id="title" tabindex="-1">{this.panelHeading}</Title>
+          <cf-button part="close-button" class="cf-split-panel-screen__close-button" variant="tertiary" size="sm" iconStart="close" onClick={this.handleClose}>{this.closeLabel}</cf-button>
         </div>
-        <div part="panel-body" class="bx-split-panel-screen__panel-body">
-          {this.loading ? <bx-skeleton-loader loading preset="text" label={this.loadingLabel}></bx-skeleton-loader> : <slot name="panel"></slot>}
+        <div part="panel-body" class="cf-split-panel-screen__panel-body">
+          {this.loading ? <cf-skeleton-loader loading preset="text" label={this.loadingLabel}></cf-skeleton-loader> : <slot name="panel"></slot>}
         </div>
       </aside>
     );
@@ -216,14 +216,14 @@ export class BxSplitPanelScreen {
   render(): VNode {
     const size = Math.round(this.size);
     return (
-      <section part="base" class="bx-split-panel-screen" data-panel={this.open ? 'open' : 'closed'} data-variant={this.variant}
+      <section part="base" class="cf-split-panel-screen" data-panel={this.open ? 'open' : 'closed'} data-variant={this.variant}
         data-dragging={this.dragging ? '' : undefined} aria-label={this.label || undefined}>
-        <div part="body" class="bx-split-panel-screen__body">
-          <div part="main" class="bx-split-panel-screen__main" onClick={this.handleRemember}><slot></slot></div>
+        <div part="body" class="cf-split-panel-screen__body">
+          <div part="main" class="cf-split-panel-screen__main" onClick={this.handleRemember}><slot></slot></div>
           {this.renderDivider(size)}
           {this.renderPanel()}
         </div>
-        <p class="bx-visually-hidden-text" role="status">{this.status}</p>
+        <p class="cf-visually-hidden-text" role="status">{this.status}</p>
       </section>
     );
   }

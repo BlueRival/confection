@@ -32,14 +32,14 @@ const DEFAULTS = { filters: [] as string[], suggestions: [] as string[] };
  * @part icon - Each icon it shows.
  */
 @Component({
-  tag: 'bx-no-results-state',
+  tag: 'cf-no-results-state',
   styleUrls: [
     '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../empty-state/empty-state.css',
     'no-results-state.css', 'no-results-state.host.css',
   ],
   shadow: true,
 })
-export class BxNoResultsState {
+export class CfNoResultsState {
   @Element() host!: HTMLElement;
 
   /** The name of the things that were not found, such as results or orders. */
@@ -58,7 +58,7 @@ export class BxNoResultsState {
   @Event({ eventName: 'clear', bubbles: true, composed: true, cancelable: false }) clear!: EventEmitter<void>;
 
   componentWillRender(): void {
-    applyDefaults<BxNoResultsState>(this, DEFAULTS);
+    applyDefaults<CfNoResultsState>(this, DEFAULTS);
   }
 
   private readonly handleClear = (): void => {
@@ -76,7 +76,7 @@ export class BxNoResultsState {
 
   private renderTitle() {
     const shown = this.query.length > 60 ? `${this.query.slice(0, 60)}...` : this.query;
-    const query = <span part="query" class="bx-no-results-state__query">"{shown}"</span>;
+    const query = <span part="query" class="cf-no-results-state__query">"{shown}"</span>;
     if (this.query && this.filters.length) return <Fragment>No {this.noun} match {query} with these filters</Fragment>;
     return this.query ? <Fragment>No {this.noun} match {query}</Fragment> : <Fragment>No {this.noun} match these filters</Fragment>;
   }
@@ -87,13 +87,13 @@ export class BxNoResultsState {
     const text = this.filters.length ? `${this.filters.join(' and ')}.` : this.searched ? `We searched ${this.searched}.` : '';
     const fixes = this.fixes();
     return (
-      <section part="base" class="bx-empty-state bx-empty-state--bordered" aria-labelledby="title">
-        <span part="art" class="bx-empty-state__art" aria-hidden="true"><Icon name="search" class="bx-empty-state__icon" /></span>
-        <Heading part="title" class="bx-empty-state__title" id="title">{this.renderTitle()}</Heading>
-        {text ? <p part="text" class="bx-empty-state__text">{text}</p> : null}
-        {fixes.length ? <ul part="suggestions" class="bx-no-results-state__suggestions">{fixes.map((fix) => <li>{fix}</li>)}</ul> : null}
-        <div part="actions" class="bx-empty-state__actions">
-          <bx-button part="clear" variant={searchOnly ? 'secondary' : 'primary'} onClick={this.handleClear}>{searchOnly ? 'Clear search' : 'Clear filters'}</bx-button>
+      <section part="base" class="cf-empty-state cf-empty-state--bordered" aria-labelledby="title">
+        <span part="art" class="cf-empty-state__art" aria-hidden="true"><Icon name="search" class="cf-empty-state__icon" /></span>
+        <Heading part="title" class="cf-empty-state__title" id="title">{this.renderTitle()}</Heading>
+        {text ? <p part="text" class="cf-empty-state__text">{text}</p> : null}
+        {fixes.length ? <ul part="suggestions" class="cf-no-results-state__suggestions">{fixes.map((fix) => <li>{fix}</li>)}</ul> : null}
+        <div part="actions" class="cf-empty-state__actions">
+          <cf-button part="clear" variant={searchOnly ? 'secondary' : 'primary'} onClick={this.handleClear}>{searchOnly ? 'Clear search' : 'Clear filters'}</cf-button>
           <slot name="actions"></slot>
         </div>
       </section>

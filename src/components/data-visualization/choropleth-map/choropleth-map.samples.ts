@@ -7,7 +7,7 @@ const RATE = STATES.map((state, i) => ({ state, value: Math.round((1.2 + 5.8 * s
 const MISSING = ['Alaska', 'Hawaii', 'Maine', 'Montana', 'Wyoming', 'Vermont'];
 
 export const samples: readonly Sample[] = [
-  { name: 'Cases per 1,000 residents', tag: 'bx-choropleth-map', settings: { label: 'Cases per 1,000 residents by state, September 2026', format: 'number', valueLabel: 'Cases per 1,000 residents', data: CASES, summary: 'Case rates vary widely between states.' }, html: '' },
-  { name: 'Percent of cases open', tag: 'bx-choropleth-map', settings: { label: 'Share of cases open longer than 30 days by state, September 2026', format: 'percent', valueLabel: 'Cases open longer than 30 days', data: RATE, summary: 'The share of older cases is below 8% in every state.' }, html: '' },
-  { name: 'States missing data', tag: 'bx-choropleth-map', settings: { label: 'Cases per 1,000 residents by state, September 2026', format: 'number', valueLabel: 'Cases per 1,000 residents', data: CASES.filter((d) => !MISSING.includes(d.state)), summary: '6 states reported no data for September 2026.' }, html: '' },
+  { name: 'Cases per 1,000 residents', tag: 'cf-choropleth-map', settings: { label: 'Cases per 1,000 residents by state, September 2026', format: 'number', valueLabel: 'Cases per 1,000 residents', data: CASES, summary: 'Case rates vary widely between states.' }, html: '' },
+  { name: 'Percent of cases open', tag: 'cf-choropleth-map', settings: { label: 'Share of cases open longer than 30 days by state, September 2026', format: 'percent', valueLabel: 'Cases open longer than 30 days', data: RATE, summary: 'The share of older cases is below 8% in every state.' }, html: '' },
+  { name: 'States missing data', tag: 'cf-choropleth-map', settings: { label: 'Cases per 1,000 residents by state, September 2026', format: 'number', valueLabel: 'Cases per 1,000 residents', data: CASES.filter((d) => !MISSING.includes(d.state)), summary: '6 states reported no data for September 2026.' }, html: '' },
 ];

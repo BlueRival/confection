@@ -9,8 +9,8 @@ import { boxesOf } from '../../../../spec-support/mark-box.ts';
 import { drawn } from '../../../../spec-support/drawn.ts';
 
 describe('grouped-bar-chart', () => {
-  it('renders bx-grouped-bar-chart with its defaults', async () => {
-    const host = await mount('<bx-grouped-bar-chart></bx-grouped-bar-chart>');
+  it('renders cf-grouped-bar-chart with its defaults', async () => {
+    const host = await mount('<cf-grouped-bar-chart></cf-grouped-bar-chart>');
     expect(host.classList.contains('hydrated')).toBe(true);
   });
 
@@ -22,15 +22,15 @@ describe('grouped-bar-chart by a person', () => {
   const DATA = [{ label: 'One', values: { a: 10, b: 5 } }, { label: 'Two', values: { a: 0, b: -4 } }, { label: 'Three', values: { a: 20 } }];
 
   it('reads each group with its series, a zero, a negative and a missing value, and tells the page once for each move', async () => {
-    const host = await mountElement('bx-grouped-bar-chart', { series: SERIES, data: DATA, format: 'number' });
+    const host = await mountElement('cf-grouped-bar-chart', { series: SERIES, data: DATA, format: 'number' });
     const { texts, told } = await readKeys(host, ['ArrowRight', 'ArrowRight', 'ArrowRight', 'ArrowLeft', 'End']);
     expect(texts).toEqual(['One: Alpha 10, Beta 5', 'Two: Alpha 0, Beta -4', 'Three: Alpha 20, Beta No data', 'Two: Alpha 0, Beta -4', 'Three: Alpha 20, Beta No data']);
     expect(indexesOf(told)).toEqual([0, 1, 2, 1, 2]);
   });
 
   it('draws a bar twice as tall for a value twice as large, a negative bar as tall as its size, and no bar for a zero or a missing value', async () => {
-    const root = await drawn('bx-grouped-bar-chart', { series: SERIES, data: DATA, format: 'number' }, [600, 300]);
-    const bars = boxesOf(root, '.bx-bar-chart__bar');
+    const root = await drawn('cf-grouped-bar-chart', { series: SERIES, data: DATA, format: 'number' }, [600, 300]);
+    const bars = boxesOf(root, '.cf-bar-chart__bar');
     const [a1, b1, a2, b2, a3] = bars;
     expect(a1?.height).toBeCloseTo(2 * (b1?.height ?? 0), 3);
     expect(a3?.height).toBeCloseTo(2 * (a1?.height ?? 0), 3);
@@ -45,8 +45,8 @@ checkContract(import.meta.dirname, samples, {
   parts: ['tooltip'],
   settings: ['color', 'valueLabel'],
   classes: [
-    'bx-grouped-bar-chart__key', 'bx-grouped-bar-chart__key--s2', 'bx-grouped-bar-chart__key--s3', 'bx-grouped-bar-chart__key--s4',
-    'bx-grouped-bar-chart__key--s5', 'bx-grouped-bar-chart__key--s6', 'bx-grouped-bar-chart__key--s7', 'bx-grouped-bar-chart__key--s8',
-    'bx-grouped-bar-chart__tip', 'bx-grouped-bar-chart__tip-row', 'bx-grouped-bar-chart__tip-value',
+    'cf-grouped-bar-chart__key', 'cf-grouped-bar-chart__key--s2', 'cf-grouped-bar-chart__key--s3', 'cf-grouped-bar-chart__key--s4',
+    'cf-grouped-bar-chart__key--s5', 'cf-grouped-bar-chart__key--s6', 'cf-grouped-bar-chart__key--s7', 'cf-grouped-bar-chart__key--s8',
+    'cf-grouped-bar-chart__tip', 'cf-grouped-bar-chart__tip-row', 'cf-grouped-bar-chart__tip-value',
   ],
 });

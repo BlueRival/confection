@@ -7,8 +7,8 @@ import { samples } from './character-count.samples.ts';
 import { enter, textsOf } from '../../../../spec-support/user.ts';
 
 describe('character-count', () => {
-  it('renders bx-character-count with its defaults', async () => {
-    const host = await mount('<bx-character-count></bx-character-count>');
+  it('renders cf-character-count with its defaults', async () => {
+    const host = await mount('<cf-character-count></cf-character-count>');
     expect(host.classList.contains('hydrated')).toBe(true);
   });
 });
@@ -20,7 +20,7 @@ const spoken = (host: HTMLElement): string | undefined => textsOf(host, '[aria-l
 async function counted(html: string): Promise<HTMLElement> {
   await mount(html);
   await rendered();
-  const host = document.querySelector<HTMLElement>('bx-character-count')!;
+  const host = document.querySelector<HTMLElement>('cf-character-count')!;
   await vi.waitFor(() => expect(host.classList.contains('hydrated')).toBe(true));
   await rendered();
   return host;
@@ -28,7 +28,7 @@ async function counted(html: string): Promise<HTMLElement> {
 
 describe('how the count follows the field', () => {
   it('counts what is in the field and what is typed, with the right word, and says when there is too much', async () => {
-    const host = await counted('<bx-character-count><label>Note <textarea maxlength="5">abc</textarea></label></bx-character-count>');
+    const host = await counted('<cf-character-count><label>Note <textarea maxlength="5">abc</textarea></label></cf-character-count>');
     const field = host.querySelector('textarea')!;
     expect(countOf(host)).toBe('2 characters remaining');
     for (const [text, count] of [['abcd', '1 character remaining'], ['abcde', '0 characters remaining'], ['abcdef', '1 character too many'], ['abcdefg', '2 characters too many']] as const) {
@@ -38,13 +38,13 @@ describe('how the count follows the field', () => {
   });
 
   it('counts the text that the page sets on a library field by code later', async () => {
-    const host = await counted('<bx-character-count limit="10"><bx-textarea label="Note"></bx-textarea></bx-character-count>');
-    Reflect.set(host.querySelector('bx-textarea')!, 'value', 'abcd');
+    const host = await counted('<cf-character-count limit="10"><cf-textarea label="Note"></cf-textarea></cf-character-count>');
+    Reflect.set(host.querySelector('cf-textarea')!, 'value', 'abcd');
     await vi.waitFor(() => expect(countOf(host)).toBe('6 characters remaining'));
   });
 
   it('tells a screen reader only near the limit, and only once the person stops typing', async () => {
-    const host = await counted('<bx-character-count limit="30"><input></bx-character-count>');
+    const host = await counted('<cf-character-count limit="30"><input></cf-character-count>');
     const field = host.querySelector('input')!;
     vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
     await enter(field, 'a');
@@ -63,7 +63,7 @@ describe('how the count follows the field', () => {
   });
 
   it('counts the field that "for" names, and another field when "for" changes', async () => {
-    const host = await counted('<bx-character-count for="one" limit="10"></bx-character-count><input id="one" value="abc"><input id="two" value="a">');
+    const host = await counted('<cf-character-count for="one" limit="10"></cf-character-count><input id="one" value="abc"><input id="two" value="a">');
     expect(countOf(host)).toBe('7 characters remaining');
     host.setAttribute('for', 'two');
     await rendered();
@@ -74,11 +74,11 @@ describe('how the count follows the field', () => {
   });
 
   it('says nothing for a field with no limit', async () => {
-    expect(countOf(await counted('<bx-character-count><input value="abc"></bx-character-count>'))).toBe('');
+    expect(countOf(await counted('<cf-character-count><input value="abc"></cf-character-count>'))).toBe('');
   });
 });
 
 checkContract(import.meta.dirname, samples, {
   settings: ['for'],
-  classes: ['bx-character-count--over'],
+  classes: ['cf-character-count--over'],
 });

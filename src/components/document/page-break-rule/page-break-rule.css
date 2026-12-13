@@ -1,65 +1,65 @@
 /* Implements components/page-break-rule/spec.md, spec version 0.1.0. */
 /** A page break rule decides where the content of a printed document may and may not break across pages. */
-@layer bx.elements {
-  .bx-page-break-rule {
+@layer cf.elements {
+  .cf-page-break-rule {
     display: flow-root;
     min-width: 0;
     orphans: 2;
     widows: 2;
   }
 
-  .bx-page-break-rule--keep-together {
+  .cf-page-break-rule--keep-together {
     break-inside: avoid;
     page-break-inside: avoid;
   }
 
-  .bx-page-break-rule--keep-with-next {
+  .cf-page-break-rule--keep-with-next {
     break-after: avoid;
     page-break-after: avoid;
   }
 
-  .bx-page-break-rule--start-new-page {
+  .cf-page-break-rule--start-new-page {
     break-before: page;
     page-break-before: always;
   }
 
-  .bx-page-break-rule--end-page {
+  .cf-page-break-rule--end-page {
     break-after: page;
     page-break-after: always;
   }
 
   /* The annotated variant marks the rule on screen. It prints as plain content. */
-  .bx-page-break-rule--annotated {
-    padding-inline-start: var(--bx-space-200);
-    border-inline-start: var(--bx-border-width-thick) dashed var(--bx-color-border-brand);
+  .cf-page-break-rule--annotated {
+    padding-inline-start: var(--cf-space-200);
+    border-inline-start: var(--cf-border-width-thick) dashed var(--cf-color-border-brand);
   }
 
-  .bx-page-break-rule__marker {
+  .cf-page-break-rule__marker {
     display: flex;
     align-items: center;
-    gap: var(--bx-space-100);
-    margin: 0 0 var(--bx-space-100);
-    color: var(--bx-color-text-brand);
-    font-family: var(--bx-type-label-sm-font-family);
-    font-weight: var(--bx-type-label-sm-font-weight);
-    font-size: var(--bx-type-label-sm-font-size);
-    line-height: var(--bx-type-label-sm-line-height);
-    letter-spacing: var(--bx-type-label-sm-letter-spacing);
+    gap: var(--cf-space-100);
+    margin: 0 0 var(--cf-space-100);
+    color: var(--cf-color-text-brand);
+    font-family: var(--cf-type-label-sm-font-family);
+    font-weight: var(--cf-type-label-sm-font-weight);
+    font-size: var(--cf-type-label-sm-font-size);
+    line-height: var(--cf-type-label-sm-line-height);
+    letter-spacing: var(--cf-type-label-sm-letter-spacing);
   }
 
-  .bx-page-break-rule__marker::after {
+  .cf-page-break-rule__marker::after {
     content: "";
     flex: 1;
-    border-block-start: var(--bx-border-width-thin) dashed var(--bx-color-border-brand);
+    border-block-start: var(--cf-border-width-thin) dashed var(--cf-color-border-brand);
   }
 
   @media print {
-    .bx-page-break-rule--annotated {
+    .cf-page-break-rule--annotated {
       padding-inline-start: 0;
       border-inline-start: 0;
     }
 
-    .bx-page-break-rule__marker {
+    .cf-page-break-rule__marker {
       display: none;
     }
   }

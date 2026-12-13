@@ -7,15 +7,15 @@ import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { click, heard, inside, textsOf } from '../../../../spec-support/user.ts';
 
 describe('no-results-state', () => {
-  it('renders bx-no-results-state with its defaults', async () => {
-    const host = await mount('<bx-no-results-state></bx-no-results-state>');
+  it('renders cf-no-results-state with its defaults', async () => {
+    const host = await mount('<cf-no-results-state></cf-no-results-state>');
     expect(host.classList.contains('hydrated')).toBe(true);
   });
 });
 
 describe('how a no results state is used', () => {
   it('tells the page once per press of the clear button, named for what it clears', async () => {
-    const host = await mountElement('bx-no-results-state', { query: 'zzz' });
+    const host = await mountElement('cf-no-results-state', { query: 'zzz' });
     const clears = heard(host, 'clear');
     expect(textsOf(host, '[part="clear"]')).toEqual(['Clear search']);
     await click(inside(host, '[part="clear"]'));
@@ -29,5 +29,5 @@ describe('how a no results state is used', () => {
 
 checkContract(import.meta.dirname, samples, {
   settings: ['searched'],
-  classes: ['bx-no-results-state__heading'],
+  classes: ['cf-no-results-state__heading'],
 });

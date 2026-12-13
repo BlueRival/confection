@@ -1,78 +1,78 @@
 /* Implements layouts/layer-stack-slide/spec.md, spec version 0.1.0. */
 /** The layer stack slide shows 3 to 5 layers as horizontal bars from the most specific layer at the top to the most foundational at the bottom, with the owner of each layer. */
-@layer bx.elements {
+@layer cf.elements {
   /* The bars are stacked with 16 px between them on the 1920 px canvas. */
-  .bx-layer-stack-slide__stack {
+  .cf-layer-stack-slide__stack {
     display: flex;
     flex: 1;
     flex-direction: column;
     justify-content: center;
-    gap: var(--bx-space-200);
+    gap: var(--cf-space-200);
     margin: 0;
     padding: 0;
     list-style: none;
   }
 
-  .bx-layer-stack-slide__layer {
+  .cf-layer-stack-slide__layer {
     position: relative;
     display: grid;
     grid-template-columns: minmax(0, 1fr);
     align-items: center;
-    gap: var(--bx-space-050);
-    padding: var(--bx-space-200) var(--bx-space-300);
-    background: var(--bx-color-background-surface-subtle);
-    border: var(--bx-border-width-thin) solid var(--bx-color-border-default);
-    border-radius: var(--bx-radius-container);
+    gap: var(--cf-space-050);
+    padding: var(--cf-space-200) var(--cf-space-300);
+    background: var(--cf-color-background-surface-subtle);
+    border: var(--cf-border-width-thin) solid var(--cf-color-border-default);
+    border-radius: var(--cf-radius-container);
   }
 
-  .bx-layer-stack-slide__layer--focus {
-    background: var(--bx-color-background-brand-subtle);
-    border: var(--bx-border-width-heavy) solid var(--bx-color-border-brand);
+  .cf-layer-stack-slide__layer--focus {
+    background: var(--cf-color-background-brand-subtle);
+    border: var(--cf-border-width-heavy) solid var(--cf-color-border-brand);
   }
 
-  .bx-layer-stack-slide__name {
+  .cf-layer-stack-slide__name {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: var(--bx-space-100);
+    gap: var(--cf-space-100);
     margin: 0;
-    color: var(--bx-color-text-primary);
-    font-family: var(--bx-type-title-lg-font-family);
-    font-weight: var(--bx-font-weight-bold);
-    font-size: var(--bx-type-title-lg-font-size);
-    line-height: var(--bx-type-title-lg-line-height);
-    letter-spacing: var(--bx-type-title-lg-letter-spacing);
+    color: var(--cf-color-text-primary);
+    font-family: var(--cf-type-title-lg-font-family);
+    font-weight: var(--cf-font-weight-bold);
+    font-size: var(--cf-type-title-lg-font-size);
+    line-height: var(--cf-type-title-lg-line-height);
+    letter-spacing: var(--cf-type-title-lg-letter-spacing);
   }
 
-  .bx-layer-stack-slide__tag {
-    padding: var(--bx-space-025) var(--bx-space-100);
-    background: var(--bx-color-background-brand);
-    border-radius: var(--bx-radius-detail);
-    color: var(--bx-color-text-on-brand);
-    font-family: var(--bx-type-label-md-font-family);
-    font-weight: var(--bx-type-label-md-font-weight);
-    font-size: var(--bx-type-label-md-font-size);
-    line-height: var(--bx-type-label-md-line-height);
-    letter-spacing: var(--bx-type-label-md-letter-spacing);
+  .cf-layer-stack-slide__tag {
+    padding: var(--cf-space-025) var(--cf-space-100);
+    background: var(--cf-color-background-brand);
+    border-radius: var(--cf-radius-detail);
+    color: var(--cf-color-text-on-brand);
+    font-family: var(--cf-type-label-md-font-family);
+    font-weight: var(--cf-type-label-md-font-weight);
+    font-size: var(--cf-type-label-md-font-size);
+    line-height: var(--cf-type-label-md-line-height);
+    letter-spacing: var(--cf-type-label-md-letter-spacing);
   }
 
-  .bx-layer-stack-slide__description {
+  .cf-layer-stack-slide__description {
     margin: 0;
     text-wrap: pretty;
   }
 
-  .bx-layer-stack-slide__owner {
+  .cf-layer-stack-slide__owner {
     margin: 0;
-    color: var(--bx-color-text-secondary);
+    color: var(--cf-color-text-secondary);
   }
 
   @container (min-width: 800px) {
-    .bx-layer-stack-slide__layer {
+    .cf-layer-stack-slide__layer {
       grid-template-columns: minmax(0, 3fr) minmax(0, 5fr) minmax(0, 2fr);
-      gap: var(--bx-space-300);
+      gap: var(--cf-space-300);
     }
 
-    .bx-layer-stack-slide__owner {
+    .cf-layer-stack-slide__owner {
       text-align: end;
     }
   }

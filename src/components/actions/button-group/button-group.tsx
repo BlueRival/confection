@@ -4,7 +4,7 @@ import { focusable, isEnabled, whenReady } from './button-group.helpers';
 import { mutationObserver, resizeObserver } from '../../../shared/observers';
 
 /**
- * A set of related buttons shown as one unit. Put `bx-button`, `bx-icon-button`, or native buttons inside it. With
+ * A set of related buttons shown as one unit. Put `cf-button`, `cf-icon-button`, or native buttons inside it. With
  * `toolbar` the group is a toolbar: 1 Tab stop for the whole group, and the arrow keys move between the buttons.
  * Follows the Toolbar pattern of the WAI-ARIA Authoring Practices. Without `toolbar` it is a labeled group and every
  * button is a Tab stop.
@@ -13,11 +13,11 @@ import { mutationObserver, resizeObserver } from '../../../shared/observers';
  * @part group - The element with the `group` or `toolbar` role that holds the buttons.
  */
 @Component({
-  tag: 'bx-button-group',
+  tag: 'cf-button-group',
   styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'button-group.css', 'button-group.host.css'],
   shadow: true,
 })
-export class BxButtonGroup {
+export class CfButtonGroup {
   @Element() host!: HTMLElement;
 
   /** The accessible name of the group. */
@@ -74,7 +74,7 @@ export class BxButtonGroup {
       this.stacked = false;
       return;
     }
-    const group = this.host.shadowRoot?.querySelector('.bx-button-group');
+    const group = this.host.shadowRoot?.querySelector('.cf-button-group');
     if (!group) return;
     if (!this.stacked) {
       if (group.scrollWidth > group.clientWidth + 1) {
@@ -154,10 +154,10 @@ export class BxButtonGroup {
   render() {
     const vertical = this.orientation === 'vertical';
     const classes = {
-      'bx-button-group': true,
-      'bx-button-group--attached': this.variant !== 'spaced',
-      'bx-button-group--vertical': vertical,
-      'bx-button-group--stacked': this.stacked && !vertical,
+      'cf-button-group': true,
+      'cf-button-group--attached': this.variant !== 'spaced',
+      'cf-button-group--vertical': vertical,
+      'cf-button-group--stacked': this.stacked && !vertical,
     };
     return (
       <div part="group" class={classes} role={this.toolbar ? 'toolbar' : 'group'} aria-label={this.label || undefined}

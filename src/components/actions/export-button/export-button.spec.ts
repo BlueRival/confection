@@ -7,13 +7,13 @@ import { allInside, click, heard, inside, press, textsOf } from '../../../../spe
 import { samples } from './export-button.samples.ts';
 
 describe('export-button', () => {
-  it('renders bx-export-button with its defaults', async () => {
-    const host = await mount('<bx-export-button></bx-export-button>');
+  it('renders cf-export-button with its defaults', async () => {
+    const host = await mount('<cf-export-button></cf-export-button>');
     expect(host.classList.contains('hydrated')).toBe(true);
   });
 
   it('names every format by what the file is, never by a product', async () => {
-    const host = await mount('<bx-export-button open></bx-export-button>');
+    const host = await mount('<cf-export-button open></cf-export-button>');
     const names = [...(host.shadowRoot?.querySelectorAll('[role="menuitem"]') ?? [])].map((one) => one.textContent?.trim());
     expect(names).toEqual(['CSV (.csv)', 'Spreadsheet (.xlsx)', 'PDF (.pdf)']);
   });
@@ -21,12 +21,12 @@ describe('export-button', () => {
 
 interface ExportHost extends HTMLElement { open: boolean }
 
-const exporter = (settings: Record<string, unknown> = {}): Promise<ExportHost> => mountElement<ExportHost>('bx-export-button', settings);
+const exporter = (settings: Record<string, unknown> = {}): Promise<ExportHost> => mountElement<ExportHost>('cf-export-button', settings);
 
 describe('what an export button does differently from a split button', () => {
-  it('asks for the chosen format once, and sends bx-export in place of bx-select, when it has several formats', async () => {
+  it('asks for the chosen format once, and sends cf-export in place of cf-select, when it has several formats', async () => {
     const host = await exporter({ formats: ['csv', { value: 'json', label: 'JSON lines' }, 'xls'] });
-    const [asked, selected, clicks] = [heard(host, 'bx-export'), heard(host, 'bx-select'), heard(host, 'click')];
+    const [asked, selected, clicks] = [heard(host, 'cf-export'), heard(host, 'cf-select'), heard(host, 'click')];
     const trigger = inside(host, '[part="trigger"]');
     expect([trigger.getAttribute('aria-haspopup'), trigger.getAttribute('aria-expanded'), textsOf(host, '[part="trigger"] span')]).toEqual(['menu', 'false', ['Export']]);
     expect(textsOf(host, '[role="menuitem"]')).toEqual(['CSV (.csv)', 'JSON lines', 'XLS']);
@@ -38,7 +38,7 @@ describe('what an export button does differently from a split button', () => {
 
   it('exports at once and has no menu with one format, and names the format on the button', async () => {
     const host = await exporter({ formats: ['xlsx'] });
-    const asked = heard(host, 'bx-export');
+    const asked = heard(host, 'cf-export');
     const trigger = inside(host, '[part="trigger"]');
     expect([textsOf(host, '[part="trigger"] span'), allInside(host, '[role="menu"]'), trigger.hasAttribute('aria-haspopup')]).toEqual([['Export Spreadsheet'], [], false]);
     await press(trigger, 'ArrowDown');
@@ -49,14 +49,14 @@ describe('what an export button does differently from a split button', () => {
 
   it('asks for nothing from a button that is disabled or loading, and says that it is preparing the file', async () => {
     const host = await exporter({ formats: ['csv'] });
-    const asked = heard(host, 'bx-export');
+    const asked = heard(host, 'cf-export');
     const trigger = inside(host, '[part="trigger"]');
-    expect(document.querySelector('bx-live-region-announcer')).toBeNull();
+    expect(document.querySelector('cf-live-region-announcer')).toBeNull();
     Reflect.set(host, 'loading', true);
     await rendered();
     await click(trigger);
-    expect([asked, trigger.getAttribute('aria-busy'), trigger.getAttribute('aria-disabled'), textsOf(host, '.bx-visually-hidden-text')]).toEqual([[], 'true', 'true', ['Preparing export']]);
-    expect(document.querySelector('bx-live-region-announcer')).not.toBeNull();
+    expect([asked, trigger.getAttribute('aria-busy'), trigger.getAttribute('aria-disabled'), textsOf(host, '.cf-visually-hidden-text')]).toEqual([[], 'true', 'true', ['Preparing export']]);
+    expect(document.querySelector('cf-live-region-announcer')).not.toBeNull();
     Reflect.set(host, 'loading', false);
     Reflect.set(host, 'disabled', true);
     await rendered();

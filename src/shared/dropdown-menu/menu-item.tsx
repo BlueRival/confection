@@ -8,7 +8,7 @@ import { menuSections } from './menu-choice';
 export const MENU_ITEMS = '[role="menuitem"], [role="menuitemcheckbox"], [role="menuitemradio"]';
 
 export const itemClasses = (item: DropdownMenuEntry): Record<string, boolean> =>
-  ({ 'bx-dropdown-menu__item': true, 'bx-dropdown-menu__item--warning': Boolean(item.warning) });
+  ({ 'cf-dropdown-menu__item': true, 'cf-dropdown-menu__item--warning': Boolean(item.warning) });
 
 /** What a screen reader is told about an item: its kind, and whether it is checked or disabled. */
 export const itemRole = (item: DropdownMenuEntry) => ({
@@ -21,17 +21,17 @@ export const itemRole = (item: DropdownMenuEntry) => ({
 export const isLink = (item: DropdownMenuEntry): boolean => Boolean(item.href) && !item.disabled && !item.type;
 
 const mark = (item: DropdownMenuEntry) => (
-  <span part="mark" class={{ 'bx-dropdown-menu__icon': true, 'bx-dropdown-menu__mark': item.type === 'radio' && Boolean(item.checked) }}>
-    {item.type === 'checkbox' && item.checked ? <Icon name="check" class="bx-dropdown-menu__icon" /> : null}
+  <span part="mark" class={{ 'cf-dropdown-menu__icon': true, 'cf-dropdown-menu__mark': item.type === 'radio' && Boolean(item.checked) }}>
+    {item.type === 'checkbox' && item.checked ? <Icon name="check" class="cf-dropdown-menu__icon" /> : null}
   </span>
 );
 
 export const itemContent = (item: DropdownMenuEntry) => (
   <Fragment>
     {item.type ? mark(item) : null}
-    {item.icon ? <Icon name={item.icon} class="bx-dropdown-menu__icon" /> : null}
+    {item.icon ? <Icon name={item.icon} class="cf-dropdown-menu__icon" /> : null}
     <span>{item.label}</span>
-    {item.shortcut ? <span part="shortcut" class="bx-dropdown-menu__shortcut">{` ${item.shortcut}`}</span> : null}
+    {item.shortcut ? <span part="shortcut" class="cf-dropdown-menu__shortcut">{` ${item.shortcut}`}</span> : null}
   </Fragment>
 );
 
@@ -41,9 +41,9 @@ export const menuItems = <Item extends DropdownMenuEntry>(items: readonly Item[]
     const entries = group.map((item, place) => renderItem(item, start + place));
     return (
       <Fragment>
-        {group[0]?.divider ? <div part="divider" class="bx-dropdown-menu__divider" role="separator"></div> : null}
+        {group[0]?.divider ? <div part="divider" class="cf-dropdown-menu__divider" role="separator"></div> : null}
         {heading
-          ? <div role="group" aria-label={heading}><div part="heading" class="bx-dropdown-menu__heading" aria-hidden="true">{heading}</div>{entries}</div>
+          ? <div role="group" aria-label={heading}><div part="heading" class="cf-dropdown-menu__heading" aria-hidden="true">{heading}</div>{entries}</div>
           : entries}
       </Fragment>
     );

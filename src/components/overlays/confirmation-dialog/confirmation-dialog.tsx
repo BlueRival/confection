@@ -1,5 +1,5 @@
 // Implements components/confirmation-dialog/spec.md, spec version 0.1.0. Renders the css-elements confirmation dialog
-// inside its shadow root, on bx-modal-dialog.
+// inside its shadow root, on cf-modal-dialog.
 import { Component, Element, Event, Method, Prop, State, h } from '@stencil/core';
 import type { EventEmitter } from '@stencil/core';
 import { whenDrawn } from '../../../shared/drawn';
@@ -10,9 +10,9 @@ import type { ConfirmationVariant } from '../../../shared/setting-types';
  * A dialog that asks the user to confirm an action. `confirmDialog(options)` opens one and returns a Promise of true
  * or false.
  *
- * @fires bx-confirm - When the user presses the confirm button.
- * @fires bx-cancel - When the user cancels with the cancel button, Escape, the close button, or the backdrop.
- * @fires bx-close - When the dialog has closed. Comes from the modal dialog inside.
+ * @fires cf-confirm - When the user presses the confirm button.
+ * @fires cf-cancel - When the user cancels with the cancel button, Escape, the close button, or the backdrop.
+ * @fires cf-close - When the dialog has closed. Comes from the modal dialog inside.
  * @part dialog - The modal dialog.
  * @part message - The message text.
  * @part confirm-text - The field for the required text.
@@ -21,11 +21,11 @@ import type { ConfirmationVariant } from '../../../shared/setting-types';
  * @part icon - Each icon it shows.
  */
 @Component({
-  tag: 'bx-confirmation-dialog',
+  tag: 'cf-confirmation-dialog',
   styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'confirmation-dialog.css', 'confirmation-dialog.host.css'],
   shadow: true,
 })
-export class BxConfirmationDialog {
+export class CfConfirmationDialog {
   @Element() host!: HTMLElement;
 
   /** Whether the dialog is open. */
@@ -45,9 +45,9 @@ export class BxConfirmationDialog {
 
   @State() typed = '';
   /** When the user presses the confirm button. */
-  @Event({ eventName: 'bx-confirm', bubbles: true, composed: true, cancelable: false }) bxConfirm!: EventEmitter<void>;
+  @Event({ eventName: 'cf-confirm', bubbles: true, composed: true, cancelable: false }) cfConfirm!: EventEmitter<void>;
   /** When the user cancels with the cancel button, Escape, the close button, or the backdrop. */
-  @Event({ eventName: 'bx-cancel', bubbles: true, composed: true, cancelable: false }) bxCancel!: EventEmitter<void>;
+  @Event({ eventName: 'cf-cancel', bubbles: true, composed: true, cancelable: false }) cfCancel!: EventEmitter<void>;
 
   private decided = false;
 
@@ -64,7 +64,7 @@ export class BxConfirmationDialog {
   }
 
   private closeModal(): void {
-    const modal = this.host.shadowRoot?.querySelector('bx-modal-dialog');
+    const modal = this.host.shadowRoot?.querySelector('cf-modal-dialog');
     const close: unknown = modal ? Reflect.get(modal, 'close') : undefined;
     if (modal && typeof close === 'function') void close.call(modal, 'method');
   }
@@ -76,7 +76,7 @@ export class BxConfirmationDialog {
   private readonly handleConfirm = (): void => {
     if (!this.canConfirm()) return;
     this.decided = true;
-    this.bxConfirm.emit();
+    this.cfConfirm.emit();
     this.closeModal();
   };
 
@@ -93,7 +93,7 @@ export class BxConfirmationDialog {
 
   private readonly handleClose = (): void => {
     this.open = false;
-    if (!this.decided) this.bxCancel.emit();
+    if (!this.decided) this.cfCancel.emit();
     this.decided = false;
     this.typed = '';
   };
@@ -111,28 +111,28 @@ export class BxConfirmationDialog {
 
   private renderConfirmText() {
     return (
-      <bx-text-input part="confirm-text" class="bx-confirmation-dialog__confirm-text" label={`Type ${this.requireText} to confirm`}
+      <cf-text-input part="confirm-text" class="cf-confirmation-dialog__confirm-text" label={`Type ${this.requireText} to confirm`}
         hint={`The ${this.confirmLabel} button turns on when the text matches exactly.`} autocomplete="off" spellcheck="false"
-        value={this.typed} onInput={this.handleTyped} onKeyDown={this.handleKeydown}></bx-text-input>
+        value={this.typed} onInput={this.handleTyped} onKeyDown={this.handleKeydown}></cf-text-input>
     );
   }
 
   render() {
     const warning = this.variant === 'warning';
     return (
-      <bx-modal-dialog part="dialog" size="sm" alert heading={this.heading} open={this.open} persistent={Boolean(this.requireText)}
-        onBx-open={this.handleOpen} onBx-close={this.handleClose}>
-        <div class="bx-confirmation-dialog__content">
-          <div class="bx-confirmation-dialog__summary">
-            {warning ? <Icon name="warning" class="bx-confirmation-dialog__icon" /> : null}
-            <p part="message" class="bx-confirmation-dialog__message">{this.message}</p>
+      <cf-modal-dialog part="dialog" size="sm" alert heading={this.heading} open={this.open} persistent={Boolean(this.requireText)}
+        onCf-open={this.handleOpen} onCf-close={this.handleClose}>
+        <div class="cf-confirmation-dialog__content">
+          <div class="cf-confirmation-dialog__summary">
+            {warning ? <Icon name="warning" class="cf-confirmation-dialog__icon" /> : null}
+            <p part="message" class="cf-confirmation-dialog__message">{this.message}</p>
           </div>
           {this.requireText ? this.renderConfirmText() : null}
         </div>
-        <bx-button slot="footer" part="cancel-button" variant="secondary" onClick={this.handleCancel}>{this.cancelLabel}</bx-button>
-        <bx-button slot="footer" part="confirm-button" variant={warning ? 'warning' : 'primary'} disabled={!this.canConfirm()}
-          onClick={this.handleConfirm}>{this.confirmLabel}</bx-button>
-      </bx-modal-dialog>
+        <cf-button slot="footer" part="cancel-button" variant="secondary" onClick={this.handleCancel}>{this.cancelLabel}</cf-button>
+        <cf-button slot="footer" part="confirm-button" variant={warning ? 'warning' : 'primary'} disabled={!this.canConfirm()}
+          onClick={this.handleConfirm}>{this.confirmLabel}</cf-button>
+      </cf-modal-dialog>
     );
   }
 }

@@ -11,11 +11,11 @@ const DEFAULT_DURATION = 6000;
 
 /**
  * A short message about an action that just happened. Create one with the `showToast` function of `toast.helpers`, or
- * place `bx-toast` in a `bx-toast-region`.
+ * place `cf-toast` in a `cf-toast-region`.
  *
  * @slot - The message text.
- * @fires bx-action - When the user presses the action button.
- * @fires bx-close - When the toast starts to leave. `detail.reason` is `timeout`, `close-button`, `action`, `limit`, or `method`.
+ * @fires cf-action - When the user presses the action button.
+ * @fires cf-close - When the toast starts to leave. `detail.reason` is `timeout`, `close-button`, `action`, `limit`, or `method`.
  * @part container - The toast surface.
  * @part icon - The variant icon.
  * @part message - The message text.
@@ -23,11 +23,11 @@ const DEFAULT_DURATION = 6000;
  * @part close - The close button.
  */
 @Component({
-  tag: 'bx-toast',
+  tag: 'cf-toast',
   styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'toast.css', 'toast.host.css'],
   shadow: true,
 })
-export class BxToast {
+export class CfToast {
   @Element() host!: HTMLElement;
 
   /** The kind of message: info, success, warning, or error. An error toast never closes by itself. */
@@ -39,9 +39,9 @@ export class BxToast {
   /** Marks the toast as leaving, which starts its exit. */
   @Prop({ reflect: true, mutable: true }) leaving = false;
   /** When the user presses the action button. */
-  @Event({ eventName: 'bx-action', bubbles: true, composed: true, cancelable: false }) bxAction!: EventEmitter<void>;
+  @Event({ eventName: 'cf-action', bubbles: true, composed: true, cancelable: false }) cfAction!: EventEmitter<void>;
   /** When the toast starts to leave. `detail.reason` is `timeout`, `close-button`, `action`, `limit`, or `method`. */
-  @Event({ eventName: 'bx-close', bubbles: true, composed: true, cancelable: false }) bxClose!: EventEmitter<{ reason: string }>;
+  @Event({ eventName: 'cf-close', bubbles: true, composed: true, cancelable: false }) cfClose!: EventEmitter<{ reason: string }>;
 
   private remaining = 0;
   private timer = 0;
@@ -135,7 +135,7 @@ export class BxToast {
     });
   };
 
-  /** Plays the exit motion, then removes the toast. `reason` is reported in `bx-close`. */
+  /** Plays the exit motion, then removes the toast. `reason` is reported in `cf-close`. */
   @Method()
   async dismiss(reason = 'method'): Promise<void> {
     await this.leave(reason);
@@ -146,14 +146,14 @@ export class BxToast {
     const drawn = new Promise<void>((resolve) => { this.leavingDrawn = resolve; });
     this.leaving = true;
     clearTimeout(this.timer);
-    this.bxClose.emit({ reason });
+    this.cfClose.emit({ reason });
     await drawn;
     await Promise.allSettled((this.host.shadowRoot?.querySelector('[part="container"]')?.getAnimations({ subtree: true }) ?? []).map((a) => a.finished));
     this.host.remove();
   }
 
   private readonly handleAction = (): void => {
-    this.bxAction.emit();
+    this.cfAction.emit();
     void this.leave('action');
   };
 
@@ -164,14 +164,14 @@ export class BxToast {
   render() {
     const variant = ICONS[this.variant] ? this.variant : 'info';
     return (
-      <div part="container" class={{ 'bx-toast': true, [`bx-toast--${variant}`]: variant !== 'info', 'bx-toast--leaving': this.leaving }}>
-        <Icon name={ICONS[variant] ?? 'info'} class="bx-toast__icon" />
-        <div class="bx-toast__body">
-          <p part="message" class="bx-toast__message"><span class="bx-visually-hidden-text">{`${LABELS[variant]}: `}</span><slot></slot></p>
-          {this.actionLabel ? <button part="action" class="bx-toast__action" type="button" onClick={this.handleAction}>{this.actionLabel}</button> : null}
+      <div part="container" class={{ 'cf-toast': true, [`cf-toast--${variant}`]: variant !== 'info', 'cf-toast--leaving': this.leaving }}>
+        <Icon name={ICONS[variant] ?? 'info'} class="cf-toast__icon" />
+        <div class="cf-toast__body">
+          <p part="message" class="cf-toast__message"><span class="cf-visually-hidden-text">{`${LABELS[variant]}: `}</span><slot></slot></p>
+          {this.actionLabel ? <button part="action" class="cf-toast__action" type="button" onClick={this.handleAction}>{this.actionLabel}</button> : null}
         </div>
-        <button part="close" class="bx-toast__close" type="button" aria-label="Close" onClick={this.handleClose}>
-          <Icon name="close" class="bx-toast__close-icon" />
+        <button part="close" class="cf-toast__close" type="button" aria-label="Close" onClick={this.handleClose}>
+          <Icon name="close" class="cf-toast__close-icon" />
         </button>
       </div>
     );

@@ -25,7 +25,7 @@ use([
   CalendarComponent, TitleComponent, LegacyGridContainLabel, LabelLayout, SVGRenderer,
 ]);
 
-const WARNING = 'bx-echart: color settings in the option were removed. Colors come from the design system. Use the color-start attribute to move where the palette begins.';
+const WARNING = 'cf-echart: color settings in the option were removed. Colors come from the design system. Use the color-start attribute to move where the palette begins.';
 
 /**
  * A chart drawn with Apache ECharts for large zoomable data, flows (Sankey), calendar heatmaps, and graphs. The
@@ -42,14 +42,14 @@ const WARNING = 'bx-echart: color settings in the option were removed. Colors co
  * @part table - The data table disclosure.
  */
 @Component({
-  tag: 'bx-echart',
+  tag: 'cf-echart',
   styleUrls: [
     '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../../data-display/table/table.css',
     '../chart-data-table/chart-data-table.css', 'echart.css', 'echart.host.css',
   ],
   shadow: true,
 })
-export class BxEchart {
+export class CfEchart {
   @Element() host!: HTMLElement;
 
   /** The chart to draw, as an ECharts option. The element sets the colors and the fonts. */
@@ -195,19 +195,19 @@ export class BxEchart {
     const table = this.table;
     if (!table?.columns?.length) return null;
     const numeric = this.numericColumns(table);
-    const end = (i: number): string => (numeric[i] ? 'bx-chart-data-table__number' : '');
+    const end = (i: number): string => (numeric[i] ? 'cf-chart-data-table__number' : '');
     const show = (cell: string | number | undefined): string | number | undefined => (typeof cell === 'number' ? cell.toLocaleString('en-US') : cell);
     return (
-      <details class="bx-chart-data-table bx-echart__table" part="table">
-        <summary class="bx-chart-data-table__toggle">Show the data as a table</summary>
-        <div class="bx-table__wrapper bx-chart-data-table__scroll bx-echart__scroll">
-          <table class="bx-table bx-table--compact bx-chart-data-table__table">
-            <caption class="bx-visually-hidden-text">{this.heading}</caption>
-            <thead class="bx-table__head"><tr class="bx-table__row">{table.columns.map((c, i) => (
-              <th scope="col" class={`bx-table__header-cell ${end(i)}`}>{c}</th>))}</tr></thead>
-            <tbody class="bx-table__body">{table.rows.map((row) => <tr class="bx-table__row">{row.map((cell, i) => (i
-              ? <td class={`bx-table__cell ${end(i)}`}>{show(cell)}</td>
-              : <th scope="row" class={`bx-table__cell bx-table__cell--row-header ${end(i)}`}>{show(cell)}</th>))}</tr>)}</tbody>
+      <details class="cf-chart-data-table cf-echart__table" part="table">
+        <summary class="cf-chart-data-table__toggle">Show the data as a table</summary>
+        <div class="cf-table__wrapper cf-chart-data-table__scroll cf-echart__scroll">
+          <table class="cf-table cf-table--compact cf-chart-data-table__table">
+            <caption class="cf-visually-hidden-text">{this.heading}</caption>
+            <thead class="cf-table__head"><tr class="cf-table__row">{table.columns.map((c, i) => (
+              <th scope="col" class={`cf-table__header-cell ${end(i)}`}>{c}</th>))}</tr></thead>
+            <tbody class="cf-table__body">{table.rows.map((row) => <tr class="cf-table__row">{row.map((cell, i) => (i
+              ? <td class={`cf-table__cell ${end(i)}`}>{show(cell)}</td>
+              : <th scope="row" class={`cf-table__cell cf-table__cell--row-header ${end(i)}`}>{show(cell)}</th>))}</tr>)}</tbody>
           </table>
         </div>
       </details>
@@ -226,10 +226,10 @@ export class BxEchart {
   render() {
     const size = ['sm', 'md', 'lg'].includes(this.height) ? this.height : 'md';
     return (
-      <figure class="bx-echart" part="figure">
-        {this.heading && !this.hideHeading ? <p class="bx-echart__title" part="title">{this.heading}</p> : null}
-        {this.description ? <p class="bx-echart__description" part="description">{this.description}</p> : null}
-        <div class={`bx-echart__chart bx-echart__chart--${size}`} part="chart" role="img" aria-label={this.accessibleName()} ref={this.setBox}></div>
+      <figure class="cf-echart" part="figure">
+        {this.heading && !this.hideHeading ? <p class="cf-echart__title" part="title">{this.heading}</p> : null}
+        {this.description ? <p class="cf-echart__description" part="description">{this.description}</p> : null}
+        <div class={`cf-echart__chart cf-echart__chart--${size}`} part="chart" role="img" aria-label={this.accessibleName()} ref={this.setBox}></div>
         {this.guardedTable()}
       </figure>
     );

@@ -9,5 +9,5 @@ export interface ActiveFilter {
   key: string;
 }
 
-// An active filter as the page receives it in the detail of bx-filters-change.
+// An active filter as the page receives it in the detail of cf-filters-change.
 export type FilterDetail = Omit<ActiveFilter, 'control' | 'key'>;

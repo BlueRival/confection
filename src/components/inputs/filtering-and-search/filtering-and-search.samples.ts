@@ -9,18 +9,18 @@ const ROWS: SampleValue = [
   { id: 'r3', project: 'billing-orders-api-prod', team: 'Billing team', environment: 'Production', cost: '$27,980' },
   { id: 'r4', project: 'platform-log-pipeline-prod', team: 'Platform team', environment: 'Production', cost: '$14,370' },
 ];
-const FILTERS = '<bx-select slot="filters" data-inner="team" label="Team"></bx-select><bx-select slot="filters" data-inner="environment" label="Environment"></bx-select>';
-const TABLE = '<bx-data-table data-inner="projects" caption="Projects" hide-caption></bx-data-table>';
+const FILTERS = '<cf-select slot="filters" data-inner="team" label="Team"></cf-select><cf-select slot="filters" data-inner="environment" label="Environment"></cf-select>';
+const TABLE = '<cf-data-table data-inner="projects" caption="Projects" hide-caption></cf-data-table>';
 const inner = (team: string, environment: string, rows: SampleValue) => ({ team: { options: TEAMS, value: team }, environment: { options: ENVIRONMENTS, value: environment }, projects: { columns: COLUMNS, rows } });
 
 export const samples: readonly Sample[] = [
-  { name: 'Search and filters', tag: 'bx-filtering-and-search', settings: { searchLabel: 'Search projects', searchPlaceholder: 'Project name', countText: '4 projects' }, html: FILTERS + TABLE, inner: inner('', '', ROWS) },
+  { name: 'Search and filters', tag: 'cf-filtering-and-search', settings: { searchLabel: 'Search projects', searchPlaceholder: 'Project name', countText: '4 projects' }, html: FILTERS + TABLE, inner: inner('', '', ROWS) },
   {
     name: 'With applied filters',
-    tag: 'bx-filtering-and-search',
+    tag: 'cf-filtering-and-search',
     settings: { q: 'storefront', searchLabel: 'Search projects', countText: '2 projects', applied: [{ key: 'team', label: 'Team: Records team' }, { key: 'environment', label: 'Environment: Production' }] },
     html: FILTERS + TABLE,
     inner: inner('records', 'production', ROWS.slice(0, 1)),
   },
-  { name: 'Filter panel open', tag: 'bx-filtering-and-search', settings: { open: true, doneLabel: 'Show results', searchLabel: 'Search projects', countText: '4 projects' }, html: FILTERS + TABLE, inner: inner('', '', ROWS) },
+  { name: 'Filter panel open', tag: 'cf-filtering-and-search', settings: { open: true, doneLabel: 'Show results', searchLabel: 'Search projects', countText: '4 projects' }, html: FILTERS + TABLE, inner: inner('', '', ROWS) },
 ];

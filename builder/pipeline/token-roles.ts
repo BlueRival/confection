@@ -1,12 +1,11 @@
-// The token roles: which token of the template fills each role that the factory needs. A role is a name of the factory, `<area>.<use>`, where the use is the
-// name the factory's code gives the value (`office.cell-padding`, `office.canvas`). A template declares its roles in `.factory/token-roles.json`, and the
-// factory reads the token names from there, so that its code names no token of the product. This is the one definition of the file: the factory's mock
-// template and the real template are both tested against it. The file grows one area at a time; today it holds the roles of the Office service, the token engines, the agent files, and the specimens.
+// The token roles: which token of the stock fills each role that the builder needs. A role is a name of the builder, `<area>.<use>`, where the use is
+// the name the builder's code gives the value (`office.cell-padding`, `office.canvas`). The stock declares its roles in `builder/stock/token-roles.json`,
+// and the builder reads the token names from there, so that its code names no token. This is the one definition of the file.
 import { z } from 'zod';
 import { parsedJson } from './schemas.ts';
 
-/** The file of the token roles, below the template. */
-export const TOKEN_ROLES_FILE = '.factory/token-roles.json';
+/** The file of the token roles. */
+export const TOKEN_ROLES_FILE = 'builder/stock/token-roles.json';
 
 /** The roles of the Office service: the color table of the model (the key of the table follows `office.`), the three font stacks, the lengths, the prefix of the chart colors, and the groups of the numbered categorical colors, of the status colors, and of the type styles. */
 export const OFFICE_ROLES = [
@@ -76,8 +75,8 @@ const contrastPairSchema = z.strictObject({ fg: tokenNameSchema, bg: tokenNameSc
 export type ContrastPair = z.infer<typeof contrastPairSchema>;
 
 /**
- * The token roles file: every role of an area that the factory has, each with a token name (`roles`), and the roles whose value is a list (`lists`).
- * A role that is missing, and a role that the factory does not have, are both refused.
+ * The token roles file: every role of an area that the builder has, each with a token name (`roles`), and the roles whose value is a list (`lists`).
+ * A role that is missing, and a role that the builder does not have, are both refused.
  */
 export const tokenRolesSchema = z
   .strictObject({

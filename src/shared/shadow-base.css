@@ -1,10 +1,10 @@
 /* Defaults inside every component's shadow root. The document's base.css does not reach into shadow roots.
    Spec: governance/standards/accessibility.md. */
-@layer bx.base {
+@layer cf.base {
   :host {
     box-sizing: border-box;
-    font-family: var(--bx-type-body-md-font-family);
-    color: var(--bx-color-text-primary);
+    font-family: var(--cf-type-body-md-font-family);
+    color: var(--cf-color-text-primary);
   }
 
   :host([hidden]) {
@@ -21,8 +21,8 @@
     margin: 0;
   }
 
-  /* A time with its zone, an identifier, and each piece of an email address never break inside themselves: an element of the class bx-whole is on one line. */
-  :where(.bx-whole) {
+  /* A time with its zone, an identifier, and each piece of an email address never break inside themselves: an element of the class cf-whole is on one line. */
+  :where(.cf-whole) {
     white-space: nowrap;
   }
 
@@ -38,7 +38,7 @@
   }
 
   :where(a) {
-    color: var(--bx-color-text-link);
+    color: var(--cf-color-text-link);
   }
 
   /* The line under a link has one look everywhere: thin, and thicker under the pointer and on focus. A component only turns the line on or off,
@@ -53,8 +53,8 @@
   }
 
   :where(:focus-visible) {
-    outline: var(--bx-focus-ring-width) solid var(--bx-focus-ring-color);
-    outline-offset: var(--bx-focus-ring-offset);
+    outline: var(--cf-focus-ring-width) solid var(--cf-focus-ring-color);
+    outline-offset: var(--cf-focus-ring-offset);
   }
 
   @media (prefers-reduced-motion: reduce) {

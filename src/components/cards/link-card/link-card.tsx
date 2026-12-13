@@ -22,13 +22,13 @@ import type { CardVariant } from '../../../shared/setting-types';
  * @part icon - The arrow icon of the cue, and the external-site icon of an external link.
  */
 @Component({
-  tag: 'bx-link-card',
+  tag: 'cf-link-card',
   styleUrls: [
     '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../card/card.css', 'link-card.css', 'link-card.host.css',
   ],
   shadow: true,
 })
-export class BxLinkCard {
+export class CfLinkCard {
   @Element() host!: HTMLElement;
 
   /** The look of the surface. */
@@ -58,9 +58,9 @@ export class BxLinkCard {
 
   private renderLink(): VNode {
     return (
-      <a part="link" class="bx-link-card__link" href={this.href || undefined} target={this.external ? NEW_TAB_TARGET : undefined} rel={this.external ? NEW_TAB_REL : undefined}>
+      <a part="link" class="cf-link-card__link" href={this.href || undefined} target={this.external ? NEW_TAB_TARGET : undefined} rel={this.external ? NEW_TAB_REL : undefined}>
         {this.heading}
-        {this.external ? [ICON_JOINER, <Icon name={NEW_TAB_ICON} class="bx-link-card__new-tab-icon" />, <span class="bx-visually-hidden-text">{NEW_TAB_TEXT}</span>] : null}
+        {this.external ? [ICON_JOINER, <Icon name={NEW_TAB_ICON} class="cf-link-card__new-tab-icon" />, <span class="cf-visually-hidden-text">{NEW_TAB_TEXT}</span>] : null}
       </a>
     );
   }
@@ -69,21 +69,21 @@ export class BxLinkCard {
     if (!(this.eyebrow || this.heading)) return null;
     const Heading = headingTag(this.headingLevel);
     return (
-      <header part="header" class="bx-card__header">
-        {this.eyebrow ? <p part="eyebrow" class="bx-card__eyebrow">{this.eyebrow}</p> : null}
-        {this.heading ? <Heading part="title" class="bx-card__title">{this.renderLink()}</Heading> : null}
+      <header part="header" class="cf-card__header">
+        {this.eyebrow ? <p part="eyebrow" class="cf-card__eyebrow">{this.eyebrow}</p> : null}
+        {this.heading ? <Heading part="title" class="cf-card__title">{this.renderLink()}</Heading> : null}
       </header>
     );
   }
 
   render() {
-    const classes = { 'bx-card': true, 'bx-link-card': true, [`bx-card--${this.variant}`]: this.variant !== 'outlined' };
+    const classes = { 'cf-card': true, 'cf-link-card': true, [`cf-card--${this.variant}`]: this.variant !== 'outlined' };
     return (
       <article part="base" class={classes}>
-        <div class="bx-card__content">
+        <div class="cf-card__content">
           {this.renderHeader()}
-          {this.slots.has() ? <div part="body" class={{ 'bx-card__body': true, 'bx-card__body--text': this.slots.hasText() }}><slot></slot></div> : null}
-          {this.cue ? <span part="cue" class="bx-link-card__cue" aria-hidden="true">{this.cue}<Icon name="arrow-right" class="bx-link-card__icon" /></span> : null}
+          {this.slots.has() ? <div part="body" class={{ 'cf-card__body': true, 'cf-card__body--text': this.slots.hasText() }}><slot></slot></div> : null}
+          {this.cue ? <span part="cue" class="cf-link-card__cue" aria-hidden="true">{this.cue}<Icon name="arrow-right" class="cf-link-card__icon" /></span> : null}
         </div>
       </article>
     );

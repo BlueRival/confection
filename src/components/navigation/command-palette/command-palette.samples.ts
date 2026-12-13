@@ -2,7 +2,7 @@ import type { Sample } from '../../../../spec-support/sample.ts';
 
 export const samples: readonly Sample[] = [
   {
-    name: 'Commands and pages of a project application', tag: 'bx-command-palette', html: '',
+    name: 'Commands and pages of a project application', tag: 'cf-command-palette', html: '',
     settings: {
       open: true, hotkey: 'k',
       commands: [
@@ -15,10 +15,10 @@ export const samples: readonly Sample[] = [
     },
   },
   {
-    name: 'One list without groups', tag: 'bx-command-palette', html: '',
+    name: 'One list without groups', tag: 'cf-command-palette', html: '',
     settings: { open: true, label: 'Reports', placeholder: 'Search reports', commands: [{ label: 'Income by month', value: 'income' }, { label: 'Open invoices', value: 'invoices' }] },
   },
   {
-    name: 'No commands', tag: 'bx-command-palette', html: '', settings: { open: true, noResultsText: 'No commands on this page.' },
+    name: 'No commands', tag: 'cf-command-palette', html: '', settings: { open: true, noResultsText: 'No commands on this page.' },
   },
 ];

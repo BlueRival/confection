@@ -44,7 +44,7 @@ const RESULTS: Record<string, ResultLook> = {
  * @part icon - Each icon it shows.
  */
 @Component({
-  tag: 'bx-review-decision',
+  tag: 'cf-review-decision',
   styleUrls: [
     '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css',
     '../../layout-primitives/stack/stack.css', '../../layout-primitives/cluster/cluster.css',
@@ -53,7 +53,7 @@ const RESULTS: Record<string, ResultLook> = {
   ],
   shadow: true,
 })
-export class BxReviewDecision {
+export class CfReviewDecision {
   @Element() host!: HTMLElement;
 
   /** The heading above the summary of the request. */
@@ -99,25 +99,25 @@ export class BxReviewDecision {
   private renderCheck(check: ReviewCheck) {
     const tone = TONES[check.result];
     return (
-      <li part="check" class="bx-review-decision__check">
-        <span class="bx-review-decision__check-name">{check.name}</span>
-        <p class="bx-review-decision__check-detail">{check.detail}{check.link ? ' ' : null}{check.link ? <a class="bx-link" href={check.href ?? '#'}>{check.link}</a> : null}</p>
-        <span class="bx-review-decision__check-result"><span class={{ 'bx-status-pill': true, [`bx-status-pill--${tone}`]: Boolean(tone) }}>{check.result}</span></span>
+      <li part="check" class="cf-review-decision__check">
+        <span class="cf-review-decision__check-name">{check.name}</span>
+        <p class="cf-review-decision__check-detail">{check.detail}{check.link ? ' ' : null}{check.link ? <a class="cf-link" href={check.href ?? '#'}>{check.link}</a> : null}</p>
+        <span class="cf-review-decision__check-result"><span class={{ 'cf-status-pill': true, [`cf-status-pill--${tone}`]: Boolean(tone) }}>{check.result}</span></span>
       </li>
     );
   }
 
   private renderResult(Heading: HeadingTag) {
     const [iconName, tone, word] = RESULTS[this.result] ?? APPROVED;
-    const classes = { 'bx-review-decision__result': true, [`bx-review-decision__result--${this.result}`]: tone !== 'success' };
+    const classes = { 'cf-review-decision__result': true, [`cf-review-decision__result--${this.result}`]: tone !== 'success' };
     return (
       <section part="result" class={classes} aria-labelledby="result-title">
-        <div class="bx-cluster bx-cluster--tight">
-          <Icon name={iconName} class="bx-icon" />
-          <span class={`bx-status-pill bx-status-pill--${tone}`}>{word}</span>
+        <div class="cf-cluster cf-cluster--tight">
+          <Icon name={iconName} class="cf-icon" />
+          <span class={`cf-status-pill cf-status-pill--${tone}`}>{word}</span>
         </div>
-        <Heading part="result-title" class="bx-review-decision__result-title" id="result-title" tabIndex={-1}>{this.resultHeading}</Heading>
-        {this.resultText ? <p part="result-text" class="bx-review-decision__result-text">{this.resultText}</p> : null}
+        <Heading part="result-title" class="cf-review-decision__result-title" id="result-title" tabIndex={-1}>{this.resultHeading}</Heading>
+        {this.resultText ? <p part="result-text" class="cf-review-decision__result-text">{this.resultText}</p> : null}
         {this.slots.has('result-actions') ? <div part="result-actions"><slot name="result-actions"></slot></div> : null}
       </section>
     );
@@ -126,17 +126,17 @@ export class BxReviewDecision {
   private renderMain(Heading: HeadingTag) {
     const checks = this.evidence ?? [];
     return (
-      <div part="main" class="bx-review-decision__main">
+      <div part="main" class="cf-review-decision__main">
         {this.slots.has('summary') ? (
-          <div part="summary" class="bx-stack">
-            <Heading part="summary-heading" class="bx-section-heading">{this.summaryHeading}</Heading>
+          <div part="summary" class="cf-stack">
+            <Heading part="summary-heading" class="cf-section-heading">{this.summaryHeading}</Heading>
             <slot name="summary"></slot>
           </div>
         ) : null}
         {checks.length ? (
-          <div part="evidence" class="bx-stack">
-            <Heading part="evidence-heading" class="bx-section-heading">{this.evidenceHeading}</Heading>
-            <ul part="evidence-list" class="bx-review-decision__evidence">{checks.map((check) => this.renderCheck(check))}</ul>
+          <div part="evidence" class="cf-stack">
+            <Heading part="evidence-heading" class="cf-section-heading">{this.evidenceHeading}</Heading>
+            <ul part="evidence-list" class="cf-review-decision__evidence">{checks.map((check) => this.renderCheck(check))}</ul>
           </div>
         ) : null}
       </div>
@@ -146,8 +146,8 @@ export class BxReviewDecision {
   private renderDecision(Heading: HeadingTag) {
     if (this.result) return this.renderResult(Heading);
     return this.slots.has('decision') ? (
-      <div part="decision" class="bx-review-decision__decision">
-        <Heading part="decision-heading" class="bx-section-heading">{this.decisionHeading}</Heading>
+      <div part="decision" class="cf-review-decision__decision">
+        <Heading part="decision-heading" class="cf-section-heading">{this.decisionHeading}</Heading>
         <slot name="decision"></slot>
       </div>
     ) : null;
@@ -156,7 +156,7 @@ export class BxReviewDecision {
   render() {
     const Heading = headingTag(this.headingLevel, 2);
     return (
-      <div part="base" class="bx-review-decision">
+      <div part="base" class="cf-review-decision">
         {this.renderMain(Heading)}
         <div>{this.renderDecision(Heading)}</div>
       </div>

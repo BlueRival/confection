@@ -19,11 +19,11 @@ import { SlotWatcher } from '../../../shared/slots';
  * @part icon - Each icon it shows.
  */
 @Component({
-  tag: 'bx-empty-state',
+  tag: 'cf-empty-state',
   styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'empty-state.css', 'empty-state.host.css'],
   shadow: true,
 })
-export class BxEmptyState {
+export class CfEmptyState {
   @Element() host!: HTMLElement;
 
   /** The title of the empty state. */
@@ -48,12 +48,12 @@ export class BxEmptyState {
   render() {
     const Heading = headingTag(this.headingLevel, 2);
     return (
-      <section part="base" class={{ 'bx-empty-state': true, 'bx-empty-state--bordered': this.bordered }}
+      <section part="base" class={{ 'cf-empty-state': true, 'cf-empty-state--bordered': this.bordered }}
         aria-labelledby={this.heading ? 'title' : undefined}>
-        <span part="art" class="bx-empty-state__art" aria-hidden="true"><Icon name={this.iconName} class="bx-empty-state__icon" /></span>
-        {this.heading ? <Heading part="title" class="bx-empty-state__title" id="title">{this.heading}</Heading> : null}
-        {this.slots.has() ? <p part="text" class="bx-empty-state__text"><slot></slot></p> : null}
-        {this.slots.has('actions') ? <div part="actions" class="bx-empty-state__actions"><slot name="actions"></slot></div> : null}
+        <span part="art" class="cf-empty-state__art" aria-hidden="true"><Icon name={this.iconName} class="cf-empty-state__icon" /></span>
+        {this.heading ? <Heading part="title" class="cf-empty-state__title" id="title">{this.heading}</Heading> : null}
+        {this.slots.has() ? <p part="text" class="cf-empty-state__text"><slot></slot></p> : null}
+        {this.slots.has('actions') ? <div part="actions" class="cf-empty-state__actions"><slot name="actions"></slot></div> : null}
       </section>
     );
   }

@@ -108,7 +108,7 @@ describe('a config with another prefix and other color families', () => {
 
   it('has its prefix in every tag of the copy and in the generated files', () => {
     expect(text('lean', '.build', 'src', 'components', 'actions', 'button', 'button.tsx')).toContain("tag: 'lnx-button'");
-    expect(text('lean', 'src', 'generated', 'elements.css')).not.toMatch(/[.-]bx-/);
+    expect(text('lean', 'src', 'generated', 'elements.css')).not.toMatch(/[.-]cf-/);
     expect(text('lean', '.build', 'src', 'generated', 'tokens.css')).toBe(text('lean', 'src', 'generated', 'tokens.css'));
   });
 
@@ -168,11 +168,11 @@ describe('the items that the step before the build hands on', () => {
   it('carry the prefix of the config in their classes and their samples', () => {
     expect(itemsOf('lean').prefix).toBe('lnx');
     expect(itemOf('lean', 'heading')?.classes.blocks).toEqual(['lnx-heading']);
-    expect(JSON.stringify(itemsOf('lean'))).not.toMatch(/\bbx-[a-z]/);
+    expect(JSON.stringify(itemsOf('lean'))).not.toMatch(/\bcf-[a-z]/);
   });
 
   it('carry the classes of every rule that the build writes, with those of the base styles beside the items', () => {
-    const scale = [...text('source', 'src', 'generated', 'heatmap-info-scale.css').matchAll(/\.(bx-[\w-]+)/g)].map((found) => found[1]);
+    const scale = [...text('source', 'src', 'generated', 'heatmap-info-scale.css').matchAll(/\.(cf-[\w-]+)/g)].map((found) => found[1]);
     expect(scale.length).toBe(9);
     expect(itemOf('source', 'heatmap')?.classes.variants).toEqual(expect.arrayContaining(scale));
     expect(itemsOf('lean').baseClasses.blocks).toEqual(['lnx-whole']);
@@ -186,7 +186,7 @@ describe('the items that the step before the build hands on', () => {
     expect(itemsOf('lean').items.flatMap((item) => item.tokens).filter((token) => !known.has(token.name))).toEqual([]);
     expect(names('source', 'heatmap').some((token) => token.startsWith('color.dataviz.'))).toBe(true);
     const host = fs.readFileSync(path.join(SOURCE, 'components', 'data-display', 'drill-down', 'drill-down.host.css'), 'utf8');
-    const read = [...host.matchAll(/var\(--bx-([\w-]+)/g)].map((found) => found[1]);
+    const read = [...host.matchAll(/var\(--cf-([\w-]+)/g)].map((found) => found[1]);
     expect(names('source', 'drill-down').map((token) => token.replaceAll('.', '-'))).toEqual(expect.arrayContaining(read));
   });
 

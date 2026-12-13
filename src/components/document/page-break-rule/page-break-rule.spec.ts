@@ -7,8 +7,8 @@ import { samples } from './page-break-rule.samples.ts';
 const sheet = fs.readFileSync(path.join(import.meta.dirname, 'page-break-rule.css'), 'utf8');
 
 describe('page-break-rule', () => {
-  it('styles the class bx-page-break-rule', () => {
-    expect(sheet).toMatch(/\.bx-page-break-rule(?![a-z0-9-])/);
+  it('styles the class cf-page-break-rule', () => {
+    expect(sheet).toMatch(/\.cf-page-break-rule(?![a-z0-9-])/);
   });
 });
 

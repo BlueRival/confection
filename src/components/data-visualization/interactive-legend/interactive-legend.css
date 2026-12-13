@@ -1,130 +1,130 @@
 /* Implements components/interactive-legend/spec.md, spec version 0.1.0. */
-@layer bx.elements {
-  .bx-interactive-legend {
+@layer cf.elements {
+  .cf-interactive-legend {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: var(--bx-space-100) var(--bx-space-200);
+    gap: var(--cf-space-100) var(--cf-space-200);
     margin: 0;
     padding: 0;
     list-style: none;
   }
 
-  .bx-interactive-legend__item {
+  .cf-interactive-legend__item {
     display: flex;
     min-width: 0;
   }
 
-  .bx-interactive-legend__button {
+  .cf-interactive-legend__button {
     display: inline-flex;
     align-items: center;
-    gap: var(--bx-space-100);
-    min-block-size: var(--bx-size-control-sm);
+    gap: var(--cf-space-100);
+    min-block-size: var(--cf-size-control-sm);
     max-inline-size: 100%;
-    padding: var(--bx-space-050) var(--bx-space-150);
-    border: var(--bx-border-width-thin) solid var(--bx-color-border-default);
-    border-radius: var(--bx-radius-pill);
-    background: var(--bx-color-background-surface);
-    color: var(--bx-color-text-primary);
-    font-family: var(--bx-type-label-sm-font-family);
-    font-weight: var(--bx-type-label-sm-font-weight);
-    font-size: var(--bx-type-label-sm-font-size);
-    line-height: var(--bx-type-label-sm-line-height);
+    padding: var(--cf-space-050) var(--cf-space-150);
+    border: var(--cf-border-width-thin) solid var(--cf-color-border-default);
+    border-radius: var(--cf-radius-pill);
+    background: var(--cf-color-background-surface);
+    color: var(--cf-color-text-primary);
+    font-family: var(--cf-type-label-sm-font-family);
+    font-weight: var(--cf-type-label-sm-font-weight);
+    font-size: var(--cf-type-label-sm-font-size);
+    line-height: var(--cf-type-label-sm-line-height);
     text-align: start;
     cursor: pointer;
   }
 
-  .bx-interactive-legend__button:hover {
-    background: color-mix(in srgb, currentColor calc(var(--bx-opacity-state-hover) * 100%), var(--bx-color-background-surface));
+  .cf-interactive-legend__button:hover {
+    background: color-mix(in srgb, currentColor calc(var(--cf-opacity-state-hover) * 100%), var(--cf-color-background-surface));
   }
 
-  .bx-interactive-legend__button:active {
-    background: color-mix(in srgb, currentColor calc(var(--bx-opacity-state-pressed) * 100%), var(--bx-color-background-surface));
+  .cf-interactive-legend__button:active {
+    background: color-mix(in srgb, currentColor calc(var(--cf-opacity-state-pressed) * 100%), var(--cf-color-background-surface));
   }
 
   /* A hidden series has a faint swatch, a dashed outline, a muted name, and a crossed-out eye. */
-  .bx-interactive-legend__button[aria-pressed="false"] {
+  .cf-interactive-legend__button[aria-pressed="false"] {
     border-style: dashed;
-    border-color: var(--bx-color-border-strong);
-    color: var(--bx-color-text-secondary);
+    border-color: var(--cf-color-border-strong);
+    color: var(--cf-color-text-secondary);
   }
 
-  .bx-interactive-legend__button[aria-disabled="true"] {
+  .cf-interactive-legend__button[aria-disabled="true"] {
     cursor: default;
   }
 
-  .bx-interactive-legend__swatch {
+  .cf-interactive-legend__swatch {
     flex: none;
     inline-size: 0.875em;
     block-size: 0.875em;
-    border-radius: var(--bx-radius-detail);
+    border-radius: var(--cf-radius-detail);
     background: currentColor;
-    color: var(--bx-color-dataviz-categorical-1);
+    color: var(--cf-color-dataviz-categorical-1);
     forced-color-adjust: none;
   }
 
-  .bx-interactive-legend__swatch--dot { border-radius: var(--bx-radius-pill); }
-  .bx-interactive-legend__swatch--triangle { border-radius: 0; clip-path: polygon(50% 0, 100% 100%, 0 100%); }
-  .bx-interactive-legend__swatch--diamond { border-radius: 0; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
+  .cf-interactive-legend__swatch--dot { border-radius: var(--cf-radius-pill); }
+  .cf-interactive-legend__swatch--triangle { border-radius: 0; clip-path: polygon(50% 0, 100% 100%, 0 100%); }
+  .cf-interactive-legend__swatch--diamond { border-radius: 0; clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%); }
 
-  .bx-interactive-legend__swatch--line {
+  .cf-interactive-legend__swatch--line {
     inline-size: 1.75em;
     block-size: 0;
     border-radius: 0;
     background: none;
-    border-block-start: var(--bx-border-width-thick) solid currentColor;
+    border-block-start: var(--cf-border-width-thick) solid currentColor;
   }
 
-  .bx-interactive-legend__button[aria-pressed="false"] .bx-interactive-legend__swatch {
+  .cf-interactive-legend__button[aria-pressed="false"] .cf-interactive-legend__swatch {
     opacity: 0.3;
   }
 
-  .bx-interactive-legend__swatch--1 { color: var(--bx-color-dataviz-categorical-1); }
-  .bx-interactive-legend__swatch--2 { color: var(--bx-color-dataviz-categorical-2); }
-  .bx-interactive-legend__swatch--3 { color: var(--bx-color-dataviz-categorical-3); }
-  .bx-interactive-legend__swatch--4 { color: var(--bx-color-dataviz-categorical-4); }
-  .bx-interactive-legend__swatch--5 { color: var(--bx-color-dataviz-categorical-5); }
-  .bx-interactive-legend__swatch--6 { color: var(--bx-color-dataviz-categorical-6); }
-  .bx-interactive-legend__swatch--7 { color: var(--bx-color-dataviz-categorical-7); }
-  .bx-interactive-legend__swatch--8 { color: var(--bx-color-dataviz-categorical-8); }
-  .bx-interactive-legend__swatch--neutral { color: var(--bx-color-dataviz-status-neutral); }
+  .cf-interactive-legend__swatch--1 { color: var(--cf-color-dataviz-categorical-1); }
+  .cf-interactive-legend__swatch--2 { color: var(--cf-color-dataviz-categorical-2); }
+  .cf-interactive-legend__swatch--3 { color: var(--cf-color-dataviz-categorical-3); }
+  .cf-interactive-legend__swatch--4 { color: var(--cf-color-dataviz-categorical-4); }
+  .cf-interactive-legend__swatch--5 { color: var(--cf-color-dataviz-categorical-5); }
+  .cf-interactive-legend__swatch--6 { color: var(--cf-color-dataviz-categorical-6); }
+  .cf-interactive-legend__swatch--7 { color: var(--cf-color-dataviz-categorical-7); }
+  .cf-interactive-legend__swatch--8 { color: var(--cf-color-dataviz-categorical-8); }
+  .cf-interactive-legend__swatch--neutral { color: var(--cf-color-dataviz-status-neutral); }
 
-  .bx-interactive-legend__label {
+  .cf-interactive-legend__label {
     min-width: 0;
     overflow-wrap: anywhere;
   }
 
-  .bx-interactive-legend__value {
-    color: var(--bx-color-text-secondary);
+  .cf-interactive-legend__value {
+    color: var(--cf-color-text-secondary);
     font-variant-numeric: tabular-nums;
   }
 
-  .bx-interactive-legend__state {
+  .cf-interactive-legend__state {
     flex: none;
     inline-size: 1em;
     block-size: 1em;
   }
 
-  .bx-interactive-legend__reset {
-    min-block-size: var(--bx-size-control-sm);
-    padding: var(--bx-space-050) var(--bx-space-100);
+  .cf-interactive-legend__reset {
+    min-block-size: var(--cf-size-control-sm);
+    padding: var(--cf-space-050) var(--cf-space-100);
     border: 0;
     background: none;
-    color: var(--bx-color-text-link);
-    font-family: var(--bx-type-label-sm-font-family);
-    font-weight: var(--bx-type-label-sm-font-weight);
-    font-size: var(--bx-type-label-sm-font-size);
+    color: var(--cf-color-text-link);
+    font-family: var(--cf-type-label-sm-font-family);
+    font-weight: var(--cf-type-label-sm-font-weight);
+    font-size: var(--cf-type-label-sm-font-size);
     text-decoration-line: underline;
     cursor: pointer;
   }
 
   @media (forced-colors: active) {
-    .bx-interactive-legend__button {
+    .cf-interactive-legend__button {
       border-color: ButtonText;
     }
 
-    .bx-interactive-legend__button[aria-pressed="true"] {
-      font-weight: var(--bx-font-weight-bold);
+    .cf-interactive-legend__button[aria-pressed="true"] {
+      font-weight: var(--cf-font-weight-bold);
     }
   }
 }

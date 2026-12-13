@@ -13,7 +13,7 @@ const DEFAULTS = { pictures: [] as GalleryPicture[] };
  * A set of small pictures in a grid. A press on one shows it large in a dialog, where the two buttons and the arrow keys go
  * to the picture before and after it.
  *
- * @fires bx-picture-change - When another picture is shown large, and when the dialog closes. `detail.current` is the position of the picture, counted from 1, or 0 when none is shown.
+ * @fires cf-picture-change - When another picture is shown large, and when the dialog closes. `detail.current` is the position of the picture, counted from 1, or 0 when none is shown.
  * @part list - The list of small pictures.
  * @part button - The button around each small picture.
  * @part caption - The line under a picture, in the list and in the dialog.
@@ -24,11 +24,11 @@ const DEFAULTS = { pictures: [] as GalleryPicture[] };
  * @part icon - Each icon it shows.
  */
 @Component({
-  tag: 'bx-image-gallery',
+  tag: 'cf-image-gallery',
   styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../../actions/button/button.css', 'image-gallery.css', 'image-gallery.host.css'],
   shadow: true,
 })
-export class BxImageGallery {
+export class CfImageGallery {
   @Element() host!: HTMLElement;
 
   /** The pictures: a list of `{ src, alt, caption, thumbnail }`. `alt` says what the picture shows. `thumbnail` is a smaller file for the list. */
@@ -45,10 +45,10 @@ export class BxImageGallery {
   /** What a screen reader says after a move to another picture. Empty until then, because opening the dialog reads its heading. */
   @State() said = '';
   /** When another picture is shown large, and when the dialog closes. */
-  @Event({ eventName: 'bx-picture-change', bubbles: true, composed: true, cancelable: false }) bxPictureChange!: EventEmitter<{ current: number }>;
+  @Event({ eventName: 'cf-picture-change', bubbles: true, composed: true, cancelable: false }) cfPictureChange!: EventEmitter<{ current: number }>;
 
   componentWillRender(): void {
-    applyDefaults<BxImageGallery>(this, DEFAULTS);
+    applyDefaults<CfImageGallery>(this, DEFAULTS);
   }
 
   private position(): string {
@@ -58,7 +58,7 @@ export class BxImageGallery {
   private change(current: number): void {
     if (current === this.current) return;
     this.current = current;
-    this.bxPictureChange.emit({ current });
+    this.cfPictureChange.emit({ current });
   }
 
   private goTo(wanted: number): void {
@@ -68,7 +68,7 @@ export class BxImageGallery {
     this.said = `${this.position()}: ${this.pictures[next - 1]?.alt ?? ''}`;
   }
 
-  // The events of the dialog stay inside: the page hears of both from bx-picture-change.
+  // The events of the dialog stay inside: the page hears of both from cf-picture-change.
   private readonly handleOpen = (event: Event): void => event.stopPropagation();
 
   private readonly handleClose = (event: Event): void => {
@@ -90,25 +90,25 @@ export class BxImageGallery {
 
   private renderThumbnail(picture: GalleryPicture, index: number) {
     return (
-      <li class="bx-image-gallery__item">
-        <button part="button" class="bx-image-gallery__button" type="button" aria-haspopup="dialog" onClick={() => this.change(index + 1)}>
-          <img class="bx-image-gallery__thumbnail" src={picture.thumbnail || picture.src} alt={picture.alt} loading="lazy" />
+      <li class="cf-image-gallery__item">
+        <button part="button" class="cf-image-gallery__button" type="button" aria-haspopup="dialog" onClick={() => this.change(index + 1)}>
+          <img class="cf-image-gallery__thumbnail" src={picture.thumbnail || picture.src} alt={picture.alt} loading="lazy" />
         </button>
-        {this.captions && picture.caption ? <p part="caption" class="bx-image-gallery__caption">{picture.caption}</p> : null}
+        {this.captions && picture.caption ? <p part="caption" class="cf-image-gallery__caption">{picture.caption}</p> : null}
       </li>
     );
   }
 
   // A button with nowhere to go stays focusable, so a person who presses it to the end does not lose their place.
   private renderButtons() {
-    const classes = 'bx-button bx-button--secondary';
+    const classes = 'cf-button cf-button--secondary';
     return (
-      <div slot="footer" class="bx-image-gallery__buttons">
+      <div slot="footer" class="cf-image-gallery__buttons">
         <button part="previous-button" class={classes} type="button" aria-disabled={this.current <= 1 ? 'true' : undefined} onClick={() => this.goTo(this.current - 1)}>
-          <Icon name="chevron-left" class="bx-button__icon bx-image-gallery__arrow" />Previous
+          <Icon name="chevron-left" class="cf-button__icon cf-image-gallery__arrow" />Previous
         </button>
         <button part="next-button" class={classes} type="button" aria-disabled={this.current >= this.pictures.length ? 'true' : undefined} onClick={() => this.goTo(this.current + 1)}>
-          Next<Icon name="chevron-right" class="bx-button__icon bx-image-gallery__arrow" />
+          Next<Icon name="chevron-right" class="cf-button__icon cf-image-gallery__arrow" />
         </button>
       </div>
     );
@@ -117,19 +117,19 @@ export class BxImageGallery {
   render() {
     const picture = this.pictures[this.current - 1];
     return [
-      <ul part="list" role="list" class={{ 'bx-image-gallery': true, [`bx-image-gallery--${this.size}`]: this.size !== 'md' }} aria-label={this.label || undefined}>
+      <ul part="list" role="list" class={{ 'cf-image-gallery': true, [`cf-image-gallery--${this.size}`]: this.size !== 'md' }} aria-label={this.label || undefined}>
         {this.pictures.map((one, index) => this.renderThumbnail(one, index))}
       </ul>,
-      <bx-modal-dialog part="dialog" size="lg" open={picture !== undefined} heading={this.position()} onBx-open={this.handleOpen} onBx-close={this.handleClose} onKeyDown={this.handleKeydown}>
+      <cf-modal-dialog part="dialog" size="lg" open={picture !== undefined} heading={this.position()} onCf-open={this.handleOpen} onCf-close={this.handleClose} onKeyDown={this.handleKeydown}>
         {picture ? (
-          <figure class="bx-image-gallery__large">
-            <img part="picture" class="bx-image-gallery__picture" key={picture.src} src={picture.src} alt={picture.alt} />
-            <figcaption part="caption" class="bx-image-gallery__caption">{picture.caption}</figcaption>
+          <figure class="cf-image-gallery__large">
+            <img part="picture" class="cf-image-gallery__picture" key={picture.src} src={picture.src} alt={picture.alt} />
+            <figcaption part="caption" class="cf-image-gallery__caption">{picture.caption}</figcaption>
           </figure>
         ) : null}
-        <p class="bx-visually-hidden-text" role="status">{this.said}</p>
+        <p class="cf-visually-hidden-text" role="status">{this.said}</p>
         {this.renderButtons()}
-      </bx-modal-dialog>,
+      </cf-modal-dialog>,
     ];
   }
 }

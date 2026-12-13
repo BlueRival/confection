@@ -7,11 +7,11 @@ import { samples } from './slide-frame.samples.ts';
 const sheet = fs.readFileSync(path.join(import.meta.dirname, 'slide-frame.css'), 'utf8');
 
 describe('slide-frame', () => {
-  it('styles the class bx-slide-frame', () => {
-    expect(sheet).toMatch(/\.bx-slide-frame(?![a-z0-9-])/);
+  it('styles the class cf-slide-frame', () => {
+    expect(sheet).toMatch(/\.cf-slide-frame(?![a-z0-9-])/);
   });
 });
 
 checkContract(import.meta.dirname, samples, {
-  classes: ['bx-slide-frame__title--display-md', 'bx-slide-frame__title--display-sm'],
+  classes: ['cf-slide-frame__title--display-md', 'cf-slide-frame__title--display-sm'],
 });

@@ -9,19 +9,19 @@ import { samples } from './pagination.samples.ts';
 interface PageHost extends HTMLElement { page: number; pageSize: number; current: number; pages: number }
 
 // The pagination of 236 items in pages of 20, with the page set.
-const pager = (settings: Record<string, unknown> = {}): Promise<PageHost> => mountElement<PageHost>('bx-pagination', { totalItems: 236, pageSize: 20, page: 3, ...settings });
-const shown = (host: HTMLElement): string[] => textsOf(host, '.bx-pagination__item--page, .bx-pagination__item--ellipsis');
+const pager = (settings: Record<string, unknown> = {}): Promise<PageHost> => mountElement<PageHost>('cf-pagination', { totalItems: 236, pageSize: 20, page: 3, ...settings });
+const shown = (host: HTMLElement): string[] => textsOf(host, '.cf-pagination__item--page, .cf-pagination__item--ellipsis');
 const control = (host: HTMLElement, name: string): HTMLElement => inside(host, `[aria-label="${name}"]`);
 
 describe('pagination', () => {
-  it('renders bx-pagination with its defaults', async () => {
-    const host = await mount('<bx-pagination></bx-pagination>');
+  it('renders cf-pagination with its defaults', async () => {
+    const host = await mount('<cf-pagination></cf-pagination>');
     expect(host.classList.contains('hydrated')).toBe(true);
   });
 
   it('moves with the page buttons, tells the page once for each move, and does nothing at the ends or on the current page', async () => {
     const host = await pager({ page: 1 });
-    const changes = heard(host, 'bx-page-change');
+    const changes = heard(host, 'cf-page-change');
     await click(control(host, 'Previous page'));
     await click(control(host, 'Page 1, current page'));
     expect([changes.length, control(host, 'Previous page').getAttribute('aria-disabled')]).toEqual([0, 'true']);
@@ -63,7 +63,7 @@ describe('pagination', () => {
   });
 
   it('keeps the page inside the pages that exist, and counts pages from the page count when there is no item count', async () => {
-    const host = await mountElement<PageHost>('bx-pagination', { totalPages: 4, page: 9 });
+    const host = await mountElement<PageHost>('cf-pagination', { totalPages: 4, page: 9 });
     expect([host.current, host.pages, host.page]).toEqual([4, 4, 9]);
     expect(textsOf(host, '[part="status"]')).toEqual(['Page 4 of 4']);
     expect(host.shadowRoot?.querySelector('[part="summary"]')).toBeNull();
@@ -72,7 +72,7 @@ describe('pagination', () => {
 
   it('keeps the first item in view when the page size changes, and tells the page the size and the page once', async () => {
     const host = await pager({ pageSizeOptions: '10, 20, 50' });
-    const sizes = heard(host, 'bx-page-size-change');
+    const sizes = heard(host, 'cf-page-size-change');
     const select = inside<HTMLSelectElement>(host, 'select');
     expect(allInside(select, 'option').map((one) => one.textContent)).toEqual(['10', '20', '50']);
     select.value = '10';
@@ -92,7 +92,7 @@ describe('pagination', () => {
 
   it('is made of links with the address of each page, and tells the page nothing, when it has an address template', async () => {
     const host = await pager({ hrefTemplate: '/list?p={page}', page: 1 });
-    const changes = heard(host, 'bx-page-change');
+    const changes = heard(host, 'cf-page-change');
     expect(control(host, 'Page 2').getAttribute('href')).toBe('/list?p=2');
     expect(control(host, 'Next page').getAttribute('href')).toBe('/list?p=2');
     expect(control(host, 'Previous page').hasAttribute('href')).toBe(false);

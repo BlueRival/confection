@@ -1,34 +1,34 @@
 /* Implements layouts/architecture-diagram-slide/spec.md, spec version 0.1.0. */
 /** The architecture diagram slide shows one simplified diagram of at most 9 nodes with numbered steps, a step list, and a legend under a title that states what the diagram proves. */
-@layer bx.elements {
+@layer cf.elements {
   /* 1 column on narrow screens. With the step list, from the wide range: the diagram takes 2 of 3 parts and the steps 1. */
-  .bx-architecture-diagram-slide__layout {
+  .cf-architecture-diagram-slide__layout {
     display: grid;
     flex: 1;
     grid-template-columns: minmax(0, 1fr);
     align-content: start;
-    gap: var(--bx-space-300);
+    gap: var(--cf-space-300);
   }
 
-  .bx-architecture-diagram-slide__diagram {
+  .cf-architecture-diagram-slide__diagram {
     display: flex;
     flex-direction: column;
-    gap: var(--bx-space-150);
+    gap: var(--cf-space-150);
     min-width: 0;
   }
 
   /* The drawing keeps a readable size. Below that width the figure scrolls. */
-  .bx-architecture-diagram-slide__canvas {
+  .cf-architecture-diagram-slide__canvas {
     display: block;
     inline-size: 100%;
     min-inline-size: 30em;
     block-size: auto;
   }
 
-  .bx-architecture-diagram-slide__steps {
+  .cf-architecture-diagram-slide__steps {
     display: flex;
     flex-direction: column;
-    gap: var(--bx-space-200);
+    gap: var(--cf-space-200);
     margin: 0;
     padding: 0;
     list-style: none;
@@ -36,35 +36,35 @@
   }
 
   /* The number matches the step marker on the diagram: a dark circle with a light number. */
-  .bx-architecture-diagram-slide__step {
+  .cf-architecture-diagram-slide__step {
     display: grid;
-    grid-template-columns: var(--bx-space-400) minmax(0, 1fr);
-    column-gap: var(--bx-space-150);
+    grid-template-columns: var(--cf-space-400) minmax(0, 1fr);
+    column-gap: var(--cf-space-150);
     align-items: start;
     counter-increment: step;
     text-wrap: pretty;
   }
 
-  .bx-architecture-diagram-slide__step::before {
+  .cf-architecture-diagram-slide__step::before {
     content: counter(step);
     display: flex;
     align-items: center;
     justify-content: center;
-    inline-size: var(--bx-space-400);
-    block-size: var(--bx-space-400);
-    border-radius: var(--bx-radius-pill);
-    background: var(--bx-color-background-inverse);
-    color: var(--bx-color-text-inverse);
-    font-family: var(--bx-type-label-lg-font-family);
-    font-weight: var(--bx-type-label-lg-font-weight);
-    font-size: var(--bx-type-label-lg-font-size);
+    inline-size: var(--cf-space-400);
+    block-size: var(--cf-space-400);
+    border-radius: var(--cf-radius-pill);
+    background: var(--cf-color-background-inverse);
+    color: var(--cf-color-text-inverse);
+    font-family: var(--cf-type-label-lg-font-family);
+    font-weight: var(--cf-type-label-lg-font-weight);
+    font-size: var(--cf-type-label-lg-font-size);
     font-variant-numeric: tabular-nums;
   }
 
   @container (min-width: 800px) {
-    .bx-architecture-diagram-slide__layout--steps {
+    .cf-architecture-diagram-slide__layout--steps {
       grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
-      gap: var(--bx-space-500);
+      gap: var(--cf-space-500);
     }
   }
 }

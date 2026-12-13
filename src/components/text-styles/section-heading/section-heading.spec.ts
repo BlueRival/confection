@@ -7,8 +7,8 @@ import { samples } from './section-heading.samples.ts';
 const sheet = fs.readFileSync(path.join(import.meta.dirname, 'section-heading.css'), 'utf8');
 
 describe('section-heading', () => {
-  it('styles the class bx-section-heading', () => {
-    expect(sheet).toMatch(/\.bx-section-heading(?![a-z0-9-])/);
+  it('styles the class cf-section-heading', () => {
+    expect(sheet).toMatch(/\.cf-section-heading(?![a-z0-9-])/);
   });
 });
 

@@ -10,10 +10,10 @@ let nextId = 0;
 
 /**
  * Controls that move between pages of a long list. With `href-template` the controls are links. Without it they are
- * buttons, and the component fires `bx-page-change`.
+ * buttons, and the component fires `cf-page-change`.
  *
- * @fires bx-page-change - When the user selects a page in button mode. `detail.page` is the new page, starting at 1.
- * @fires bx-page-size-change - When the user picks a page size. `detail.pageSize` is the new size and `detail.page`
+ * @fires cf-page-change - When the user selects a page in button mode. `detail.page` is the new page, starting at 1.
+ * @fires cf-page-size-change - When the user picks a page size. `detail.pageSize` is the new size and `detail.page`
  *   is the page that keeps the first visible item in view.
  * @part summary - The "Showing 21 to 40 of 236 results" text.
  * @part page-size - The page size select.
@@ -27,11 +27,11 @@ let nextId = 0;
  * @part icon - Each icon it shows.
  */
 @Component({
-  tag: 'bx-pagination',
+  tag: 'cf-pagination',
   styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'pagination.css', 'pagination.host.css'],
   shadow: true,
 })
-export class BxPagination {
+export class CfPagination {
   @Element() host!: HTMLElement;
 
   /** The current page, starting at 1. */
@@ -55,11 +55,11 @@ export class BxPagination {
   /** The current page, kept inside 1 and the number of pages. Kept up to date by the component. */
   @Prop({ mutable: true }) current = 1;
   /** When the user selects a page in button mode. `detail.page` is the new page, starting at 1. */
-  @Event({ eventName: 'bx-page-change', bubbles: true, composed: true, cancelable: false }) bxPageChange!: EventEmitter<{ page: number }>;
+  @Event({ eventName: 'cf-page-change', bubbles: true, composed: true, cancelable: false }) cfPageChange!: EventEmitter<{ page: number }>;
   /** When the user picks a page size. `detail.pageSize` is the new size and `detail.page` is the page that keeps the first visible item in view. */
-  @Event({ eventName: 'bx-page-size-change', bubbles: true, composed: true, cancelable: false }) bxPageSizeChange!: EventEmitter<{ pageSize: number; page: number }>;
+  @Event({ eventName: 'cf-page-size-change', bubbles: true, composed: true, cancelable: false }) cfPageSizeChange!: EventEmitter<{ pageSize: number; page: number }>;
 
-  private readonly uid = `bx-pagination-${++nextId}`;
+  private readonly uid = `cf-pagination-${++nextId}`;
   private restoreKey = '';
 
   componentWillRender(): void {
@@ -98,7 +98,7 @@ export class BxPagination {
     if (page < 1 || page > this.pageCount() || page === this.currentPage()) return;
     this.restoreKey = key;
     this.page = page;
-    this.bxPageChange.emit({ page });
+    this.cfPageChange.emit({ page });
   }
 
   private readonly handleSize = (event: Event): void => {
@@ -106,7 +106,7 @@ export class BxPagination {
     const first = (this.currentPage() - 1) * (this.pageSize ?? 0) + 1;
     this.pageSize = size;
     this.page = Math.floor((first - 1) / size) + 1;
-    this.bxPageSizeChange.emit({ pageSize: size, page: this.page });
+    this.cfPageSizeChange.emit({ pageSize: size, page: this.page });
   };
 
   private renderControl(kind: 'previous' | 'next', targetPage: number) {
@@ -114,20 +114,20 @@ export class BxPagination {
     const isPrevious = kind === 'previous';
     const text = isPrevious ? 'Previous' : 'Next';
     const content = [
-      isPrevious ? <Icon name="chevron-left" class="bx-pagination__icon" /> : null,
+      isPrevious ? <Icon name="chevron-left" class="cf-pagination__icon" /> : null,
       <span>{text}</span>,
-      isPrevious ? null : <Icon name="chevron-right" class="bx-pagination__icon" />,
+      isPrevious ? null : <Icon name="chevron-right" class="cf-pagination__icon" />,
     ];
     const name = `${text} page`;
     if (this.hrefTemplate) {
       return (
-        <a part={kind} class="bx-pagination__control" data-key={kind} aria-label={name}
+        <a part={kind} class="cf-pagination__control" data-key={kind} aria-label={name}
           href={disabled ? undefined : this.href(targetPage)} role={disabled ? 'link' : undefined}
           aria-disabled={disabled ? 'true' : undefined}>{content}</a>
       );
     }
     return (
-      <button part={kind} type="button" class="bx-pagination__control" data-key={kind}
+      <button part={kind} type="button" class="cf-pagination__control" data-key={kind}
         aria-label={name} aria-disabled={disabled ? 'true' : undefined}
         onClick={() => this.go(targetPage, kind)}>{content}</button>
     );
@@ -138,19 +138,19 @@ export class BxPagination {
     const label = isCurrent ? `Page ${n}, current page` : `Page ${n}`;
     if (this.hrefTemplate) {
       return (
-        <a part={isCurrent ? 'page current' : 'page'} class="bx-pagination__page" data-key={`p${n}`} href={this.href(n)}
+        <a part={isCurrent ? 'page current' : 'page'} class="cf-pagination__page" data-key={`p${n}`} href={this.href(n)}
           aria-label={label} aria-current={isCurrent ? 'page' : undefined}>{n}</a>
       );
     }
     return (
-      <button part={isCurrent ? 'page current' : 'page'} type="button" class="bx-pagination__page" data-key={`p${n}`}
+      <button part={isCurrent ? 'page current' : 'page'} type="button" class="cf-pagination__page" data-key={`p${n}`}
         aria-label={label} aria-current={isCurrent ? 'page' : undefined} onClick={() => this.go(n, `p${n}`)}>{n}</button>
     );
   }
 
   private renderEntry(entry: PageEntry) {
-    if (entry.type === 'page') return <li key={`p${entry.n}`} class="bx-pagination__item bx-pagination__item--page">{this.renderPage(entry.n)}</li>;
-    return <li key={entry.key} class="bx-pagination__item bx-pagination__item--ellipsis" aria-hidden="true"><span part="ellipsis" class="bx-pagination__ellipsis">...</span></li>;
+    if (entry.type === 'page') return <li key={`p${entry.n}`} class="cf-pagination__item cf-pagination__item--page">{this.renderPage(entry.n)}</li>;
+    return <li key={entry.key} class="cf-pagination__item cf-pagination__item--ellipsis" aria-hidden="true"><span part="ellipsis" class="cf-pagination__ellipsis">...</span></li>;
   }
 
   private renderSummary() {
@@ -161,7 +161,7 @@ export class BxPagination {
     const from = total === 0 ? 0 : (current - 1) * size + 1;
     const to = Math.min(current * size, total);
     const text = total === 0 ? `No ${this.noun}` : `Showing ${from} to ${to} of ${total} ${this.noun}`;
-    return <p part="summary" class="bx-pagination__summary" aria-live={this.hrefTemplate ? undefined : 'polite'}>{text}</p>;
+    return <p part="summary" class="cf-pagination__summary" aria-live={this.hrefTemplate ? undefined : 'polite'}>{text}</p>;
   }
 
   private renderPageSize() {
@@ -170,10 +170,10 @@ export class BxPagination {
     if (!options.length || !(size > 0)) return null;
     const sizes = options.includes(size) ? options : [...options, size].sort((a, b) => a - b);
     return (
-      <div class="bx-pagination__page-size">
-        <label class="bx-pagination__page-size-label" htmlFor={`${this.uid}-size`}>Rows per page</label>
-        <div class="bx-pagination__select-wrapper">
-          <select part="page-size" id={`${this.uid}-size`} class="bx-pagination__select" onChange={this.handleSize}>
+      <div class="cf-pagination__page-size">
+        <label class="cf-pagination__page-size-label" htmlFor={`${this.uid}-size`}>Rows per page</label>
+        <div class="cf-pagination__select-wrapper">
+          <select part="page-size" id={`${this.uid}-size`} class="cf-pagination__select" onChange={this.handleSize}>
             {sizes.map((option) => <option value={option} selected={option === size}>{option}</option>)}
           </select>
         </div>
@@ -187,15 +187,15 @@ export class BxPagination {
     const current = this.currentPage();
     const pages = this.pageCount();
     return (
-      <div class="bx-pagination">
-        <div class="bx-pagination__bar">
-          {summary === null && pageSize === null ? null : <div class="bx-pagination__info">{summary}{pageSize}</div>}
-          <nav part="nav" class="bx-pagination__nav" aria-label={this.label}>
-            <ul class="bx-pagination__list">
-              <li class="bx-pagination__item">{this.renderControl('previous', current - 1)}</li>
+      <div class="cf-pagination">
+        <div class="cf-pagination__bar">
+          {summary === null && pageSize === null ? null : <div class="cf-pagination__info">{summary}{pageSize}</div>}
+          <nav part="nav" class="cf-pagination__nav" aria-label={this.label}>
+            <ul class="cf-pagination__list">
+              <li class="cf-pagination__item">{this.renderControl('previous', current - 1)}</li>
               {pageEntries(pages, current).map((entry) => this.renderEntry(entry))}
-              <li part="status" class="bx-pagination__item bx-pagination__item--status">Page {current} of {pages}</li>
-              <li class="bx-pagination__item">{this.renderControl('next', current + 1)}</li>
+              <li part="status" class="cf-pagination__item cf-pagination__item--status">Page {current} of {pages}</li>
+              <li class="cf-pagination__item">{this.renderControl('next', current + 1)}</li>
             </ul>
           </nav>
         </div>

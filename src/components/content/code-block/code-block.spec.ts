@@ -9,8 +9,8 @@ import { ELLIPSIS, dedent, shortenStart } from './code-block.helpers.ts';
 import { samples } from './code-block.samples.ts';
 
 describe('code-block', () => {
-  it('renders bx-code-block with its defaults', async () => {
-    const host = await mount('<bx-code-block></bx-code-block>');
+  it('renders cf-code-block with its defaults', async () => {
+    const host = await mount('<cf-code-block></cf-code-block>');
     expect(host.classList.contains('hydrated')).toBe(true);
   });
 });
@@ -33,7 +33,7 @@ describe('a code block', () => {
   it('copies the code without the indent of the page, says so, and is ready again after two seconds', async () => {
     const written: string[] = [];
     mockClipboard(async (text) => void written.push(text));
-    const host = await mountElement<CodeBlock>('bx-code-block', { maxLines: 1 }, CODE);
+    const host = await mountElement<CodeBlock>('cf-code-block', { maxLines: 1 }, CODE);
     vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
     await host.copy();
     expect(written).toEqual(['one\n  two\nthree']);
@@ -44,14 +44,14 @@ describe('a code block', () => {
 
   it('does not say that the code is copied when the browser refuses', async () => {
     mockClipboard(() => Promise.reject(new Error('refused')));
-    const host = await mountElement<CodeBlock>('bx-code-block', {}, CODE);
+    const host = await mountElement<CodeBlock>('cf-code-block', {}, CODE);
     await host.copy();
     await click(inside(host, '[part="copy"]'));
     expect(inside(host, '[part="status"]').textContent).toBe('');
   });
 
   it('shows the first lines of long code, all of them on request, and the first lines again', async () => {
-    const host = await mountElement('bx-code-block', { maxLines: 2 }, CODE);
+    const host = await mountElement('cf-code-block', { maxLines: 2 }, CODE);
     const toggle = inside(host, '[part="toggle"]');
     expect([codeOf(host), toggle.textContent, toggle.getAttribute('aria-expanded')]).toEqual(['one\n  two', 'Show all 3 lines', 'false']);
     await click(toggle);
@@ -61,7 +61,7 @@ describe('a code block', () => {
   });
 
   it('shows the new code when the page changes it', async () => {
-    const host = await mountElement('bx-code-block', {}, 'old');
+    const host = await mountElement('cf-code-block', {}, 'old');
     host.textContent = 'new';
     await vi.waitFor(() => expect(codeOf(host)).toBe('new'));
     await rendered();
@@ -69,7 +69,7 @@ describe('a code block', () => {
 
   it('cuts the file name again when its box becomes narrow, and then gives the whole name as its title', async () => {
     const resized = mockResizes();
-    const host = await mountElement('bx-code-block', { fileName: 'folder/settings.json' }, 'a');
+    const host = await mountElement('cf-code-block', { fileName: 'folder/settings.json' }, 'a');
     const file = inside(host, '[part="file"]');
     expect([file.textContent, file.title]).toEqual(['folder/settings.json', '']);
     Object.defineProperty(file, 'clientWidth', { value: 10 });
@@ -79,13 +79,13 @@ describe('a code block', () => {
   });
 
   it('has no button for more lines when every line shows', async () => {
-    const host = await mountElement('bx-code-block', { maxLines: 3 }, CODE);
+    const host = await mountElement('cf-code-block', { maxLines: 3 }, CODE);
     expect(codeOf(host)).toBe('one\n  two\nthree');
     expect(rootOf(host).querySelector('[part="toggle"]')).toBeNull();
   });
 
   it('names its scroll region by the file, else by the language', async () => {
-    const nameWith = async (settings: Record<string, unknown>): Promise<string | null> => inside(await mountElement('bx-code-block', settings, 'a'), '[part="pre"]').getAttribute('aria-label');
+    const nameWith = async (settings: Record<string, unknown>): Promise<string | null> => inside(await mountElement('cf-code-block', settings, 'a'), '[part="pre"]').getAttribute('aria-label');
     expect(await nameWith({ fileName: 'a.json', language: 'JSON' })).toBe('Code of a.json');
     expect(await nameWith({ language: 'JSON' })).toBe('JSON code');
     expect(await nameWith({})).toBe('Code');
@@ -105,7 +105,7 @@ checkContract(import.meta.dirname, samples, {
   slots: [''],
   settings: ['maxLines'],
   classes: [
-    'bx-code-block__more', 'bx-code-block__syntax--comment', 'bx-code-block__syntax--keyword', 'bx-code-block__syntax--number',
-    'bx-code-block__syntax--property', 'bx-code-block__syntax--tag',
+    'cf-code-block__more', 'cf-code-block__syntax--comment', 'cf-code-block__syntax--keyword', 'cf-code-block__syntax--number',
+    'cf-code-block__syntax--property', 'cf-code-block__syntax--tag',
   ],
 });

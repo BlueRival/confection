@@ -33,7 +33,7 @@ function compareCards(a: { card: CollectionCard; index: number }, b: { card: Col
  * `cards` is an array of `{ id, title, description, href, eyebrow, meta, status }`, where `status` is `{ label, tone }`.
  * `sortOptions` is an array of `{ value, label, key, direction }`.
  *
- * @fires bx-sort - The user chose a sort option. `detail` is `{ value, key, direction }`.
+ * @fires cf-sort - The user chose a sort option. `detail` is `{ value, key, direction }`.
  * @part header - The row with the count and the sort control.
  * @part count - The count of cards.
  * @part sort - The sort select.
@@ -44,14 +44,14 @@ function compareCards(a: { card: CollectionCard; index: number }, b: { card: Col
  * @part icon - Each icon it shows.
  */
 @Component({
-  tag: 'bx-card-collection',
+  tag: 'cf-card-collection',
   styleUrls: [
     '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../../cards/card/card.css', '../../inputs/select/select.css',
     '../../status/status-pill/status-pill.css', 'card-collection.css', 'card-collection.host.css',
   ],
   shadow: true,
 })
-export class BxCardCollection {
+export class CfCardCollection {
   @Element() host!: HTMLElement;
 
   /** The cards to show, as a list. */
@@ -72,10 +72,10 @@ export class BxCardCollection {
   @Prop() label = '';
 
   /** The user chose a sort option. `detail` is `{ value, key, direction }`. */
-  @Event({ eventName: 'bx-sort', bubbles: true, composed: true, cancelable: false }) bxSort!: EventEmitter<{ value: string; key: string | undefined; direction: SortOrder | undefined }>;
+  @Event({ eventName: 'cf-sort', bubbles: true, composed: true, cancelable: false }) cfSort!: EventEmitter<{ value: string; key: string | undefined; direction: SortOrder | undefined }>;
 
   componentWillRender(): void {
-    applyDefaults<BxCardCollection>(this, DEFAULTS);
+    applyDefaults<CfCardCollection>(this, DEFAULTS);
   }
 
   private ordered(): CollectionCard[] {
@@ -96,15 +96,15 @@ export class BxCardCollection {
   private readonly handleSort = (event: Event): void => {
     this.sort = (event.target as HTMLSelectElement).value;
     const option = this.sortOptions.find((o) => o.value === this.sort);
-    this.bxSort.emit({ value: this.sort, key: option?.key, direction: option?.direction });
+    this.cfSort.emit({ value: this.sort, key: option?.key, direction: option?.direction });
   };
 
   private renderFooter(card: CollectionCard): VNode | null {
     if (!(card.status || card.meta)) return null;
     const tone = card.status?.tone;
     return (
-      <div class="bx-card__footer">
-        {card.status ? <span class={{ 'bx-status-pill': true, [`bx-status-pill--${tone}`]: Boolean(tone) }}>{card.status.label}</span> : null}
+      <div class="cf-card__footer">
+        {card.status ? <span class={{ 'cf-status-pill': true, [`cf-status-pill--${tone}`]: Boolean(tone) }}>{card.status.label}</span> : null}
         {card.meta ? <span>{card.meta}</span> : null}
       </div>
     );
@@ -112,14 +112,14 @@ export class BxCardCollection {
 
   private renderCard(card: CollectionCard): VNode {
     return (
-      <li class="bx-card-collection__item">
-        <article part="card" class="bx-card bx-card--elevated bx-card-collection__card">
-          <div class="bx-card__content">
-            <div class="bx-card__header">
-              {card.eyebrow ? <p class="bx-card__eyebrow">{card.eyebrow}</p> : null}
-              <h3 class="bx-card__title"><a part="link" class="bx-card-collection__link" href={card.href ?? '#'}>{card.title}</a></h3>
+      <li class="cf-card-collection__item">
+        <article part="card" class="cf-card cf-card--elevated cf-card-collection__card">
+          <div class="cf-card__content">
+            <div class="cf-card__header">
+              {card.eyebrow ? <p class="cf-card__eyebrow">{card.eyebrow}</p> : null}
+              <h3 class="cf-card__title"><a part="link" class="cf-card-collection__link" href={card.href ?? '#'}>{card.title}</a></h3>
             </div>
-            {card.description ? <div class="bx-card__body"><p>{card.description}</p></div> : null}
+            {card.description ? <div class="cf-card__body"><p>{card.description}</p></div> : null}
             {this.renderFooter(card)}
           </div>
         </article>
@@ -130,13 +130,13 @@ export class BxCardCollection {
   private renderSort(): VNode | null {
     if (this.sortOptions.length <= 1) return null;
     return (
-      <div class="bx-card-collection__sort">
-        <label class="bx-card-collection__sort-label" htmlFor="sort">Sort by</label>
-        <div class="bx-select bx-card-collection__sort-field">
-          <select part="sort" id="sort" class="bx-select__control bx-select__control--sm" onChange={this.handleSort}>
-            {this.sortOptions.map((o) => <option class="bx-select__option" value={o.value} selected={o.value === this.sort}>{o.label}</option>)}
+      <div class="cf-card-collection__sort">
+        <label class="cf-card-collection__sort-label" htmlFor="sort">Sort by</label>
+        <div class="cf-select cf-card-collection__sort-field">
+          <select part="sort" id="sort" class="cf-select__control cf-select__control--sm" onChange={this.handleSort}>
+            {this.sortOptions.map((o) => <option class="cf-select__option" value={o.value} selected={o.value === this.sort}>{o.label}</option>)}
           </select>
-          <Icon name="chevron-down" class="bx-select__icon" />
+          <Icon name="chevron-down" class="cf-select__icon" />
         </div>
       </div>
     );
@@ -145,14 +145,14 @@ export class BxCardCollection {
   render(): VNode {
     const cards = this.ordered();
     return (
-      <div class="bx-card-collection">
-        <div part="header" class="bx-card-collection__header">
-          <p part="count" class="bx-card-collection__count" role="status" aria-live="polite">{this.countText()}</p>
+      <div class="cf-card-collection">
+        <div part="header" class="cf-card-collection__header">
+          <p part="count" class="cf-card-collection__count" role="status" aria-live="polite">{this.countText()}</p>
           {this.renderSort()}
         </div>
         {cards.length
-          ? <ul part="list" class="bx-card-collection__list" aria-label={this.label || undefined}>{cards.map((c) => this.renderCard(c))}</ul>
-          : <p part="empty" class="bx-card-collection__empty">{this.emptyMessage}</p>}
+          ? <ul part="list" class="cf-card-collection__list" aria-label={this.label || undefined}>{cards.map((c) => this.renderCard(c))}</ul>
+          : <p part="empty" class="cf-card-collection__empty">{this.emptyMessage}</p>}
       </div>
     );
   }

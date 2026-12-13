@@ -3,7 +3,7 @@
 import { Fragment, Prop, h, Event } from '@stencil/core';
 import type { EventEmitter } from '@stencil/core';
 import type { VNode } from '@stencil/core';
-import { BxChart } from '../chart';
+import { CfChart } from '../chart';
 import { GLYPH, VALUE_FONT, VALUE_GLYPH, bandScale, barPath, colorClass, formatValue, isSeverity, linearScale, swatchClass, tickFormat, wrapLabel } from '../chart.helpers';
 import type { BandScale } from '../chart.helpers';
 import { fitTicks, nameChars } from '../chart-parts/chart-parts';
@@ -24,7 +24,7 @@ interface BarPlot {
   totalText: string[];
 }
 
-export abstract class BxStackedBarChartBase extends BxChart {
+export abstract class CfStackedBarChartBase extends CfChart {
   /** The series to draw, each with its name and values. */
   @Prop() series: StackSeries[] = [];
   /** The order of the bars: total (largest first) or none (the order of the data). */
@@ -32,7 +32,7 @@ export abstract class BxStackedBarChartBase extends BxChart {
   /** The name of the category column in the table of the data. */
   @Prop() categoryLabel = 'Category';
   /** When a bar becomes the active reading, by pointer or keyboard. detail: { index, label, value, values }. */
-  @Event({ eventName: 'bx-point-focus', bubbles: true, composed: true, cancelable: false }) bxPointFocus!: EventEmitter<{ index: number; label: string | undefined; value: number | null | undefined; values: Record<string, number | null | undefined> }>;
+  @Event({ eventName: 'cf-point-focus', bubbles: true, composed: true, cancelable: false }) cfPointFocus!: EventEmitter<{ index: number; label: string | undefined; value: number | null | undefined; values: Record<string, number | null | undefined> }>;
 
   protected override kind = 'Stacked bar chart';
 
@@ -62,7 +62,7 @@ export abstract class BxStackedBarChartBase extends BxChart {
     if (this.activeChanged() && this.active >= 0) {
       const p = this.points[this.active];
       const values = Object.fromEntries((p?.segments ?? []).map((s) => [s.key, s.value]));
-      this.bxPointFocus.emit({ index: this.active, label: p?.label, value: p?.value, values });
+      this.cfPointFocus.emit({ index: this.active, label: p?.label, value: p?.value, values });
     }
   }
 
@@ -71,15 +71,15 @@ export abstract class BxStackedBarChartBase extends BxChart {
     const p = this.points[this.active];
     if (!r || !p) return null;
     return (
-      <div class="bx-chart-tooltip" part="tooltip" aria-hidden="true">
-        <span class="bx-chart-tooltip__value">{r.total}</span>
-        <span class="bx-chart-tooltip__label">{r.label}, total</span>
-        <div class="bx-stacked-bar-chart__tip">
+      <div class="cf-chart-tooltip" part="tooltip" aria-hidden="true">
+        <span class="cf-chart-tooltip__value">{r.total}</span>
+        <span class="cf-chart-tooltip__label">{r.label}, total</span>
+        <div class="cf-stacked-bar-chart__tip">
           {p.segments.map((s) => (
-            <div class="bx-stacked-bar-chart__tip-row">
-              <span class={`bx-stacked-bar-chart__key bx-stacked-bar-chart__key--${colorClass(s.color)}`}></span>
+            <div class="cf-stacked-bar-chart__tip-row">
+              <span class={`cf-stacked-bar-chart__key cf-stacked-bar-chart__key--${colorClass(s.color)}`}></span>
               <span>{s.label}</span>
-              <span class="bx-stacked-bar-chart__tip-value">{formatValue(s.value, this.fmt)}</span>
+              <span class="cf-stacked-bar-chart__tip-value">{formatValue(s.value, this.fmt)}</span>
             </div>
           ))}
         </div>
@@ -91,11 +91,11 @@ export abstract class BxStackedBarChartBase extends BxChart {
     const parts = this.parts;
     if (parts.length < 2) return null;
     return (
-      <ul class="bx-legend" part="legend" role="list" aria-label="Series">
+      <ul class="cf-legend" part="legend" role="list" aria-label="Series">
         {parts.map((p) => (
-          <li class="bx-legend__item">
-            <span class={`bx-legend__swatch bx-legend__swatch--${swatchClass(p.color)}`} aria-hidden="true"></span>
-            <span class="bx-legend__label">{p.label}</span>
+          <li class="cf-legend__item">
+            <span class={`cf-legend__swatch cf-legend__swatch--${swatchClass(p.color)}`} aria-hidden="true"></span>
+            <span class="cf-legend__label">{p.label}</span>
           </li>
         ))}
       </ul>
@@ -131,10 +131,10 @@ export abstract class BxStackedBarChartBase extends BxChart {
     const fits = ex - sx >= text.length * FONT * GLYPH * 1.05 + 2 * SEGMENT_PADDING;
     return (
       <Fragment>
-        <path class={`bx-stacked-bar-chart__segment bx-stacked-bar-chart__segment--${colorClass(s.color)} ${active ? 'bx-stacked-bar-chart__segment--active' : ''}`}
+        <path class={`cf-stacked-bar-chart__segment cf-stacked-bar-chart__segment--${colorClass(s.color)} ${active ? 'cf-stacked-bar-chart__segment--active' : ''}`}
           d={barPath(sx, by, ex - sx, p.band.mark, { horizontal: true, radius: index === count - 1 ? 4 : 0 })} pointer-events="none"></path>
         {fits ? (
-          <text class={`bx-stacked-bar-chart__segment-label bx-stacked-bar-chart__segment-label--${colorClass(s.color)}`}
+          <text class={`cf-stacked-bar-chart__segment-label cf-stacked-bar-chart__segment-label--${colorClass(s.color)}`}
             x={(sx + ex) / 2} y={p.band.center(i)} dy="0.32em" text-anchor="middle" pointer-events="none">{text}</text>
         ) : null}
       </Fragment>
@@ -148,13 +148,13 @@ export abstract class BxStackedBarChartBase extends BxChart {
     if (active) this.anchor = { x: p.x(pt.value), y: p.band.start(i), below: p.band.center(i) - p.band.mark / 2 + p.band.mark };
     return (
       <Fragment>
-        <rect class={`bx-chart-axis__hit ${active ? 'bx-chart-axis__hit--active' : ''}`} x="0" y={p.band.start(i)} width={p.w} height={p.band.band}
+        <rect class={`cf-chart-axis__hit ${active ? 'cf-chart-axis__hit--active' : ''}`} x="0" y={p.band.start(i)} width={p.w} height={p.band.band}
           rx="4" onPointerEnter={() => { this.active = i; }}></rect>
-        <text class={`bx-chart-axis__category ${active ? 'bx-chart-axis__category--active' : ''}`} x={p.left - 10} y={p.band.center(i)} text-anchor="end" pointer-events="none">
+        <text class={`cf-chart-axis__category ${active ? 'cf-chart-axis__category--active' : ''}`} x={p.left - 10} y={p.band.center(i)} text-anchor="end" pointer-events="none">
           {rowLines.map((line, n) => <tspan x={p.left - 10} dy={n ? '1.2em' : rowLines.length > 1 ? '-0.28em' : '0.32em'}>{line}</tspan>)}
         </text>
         {spansOf(pt).map((span) => this.renderSegment(span, i, p))}
-        <text class="bx-chart-axis__value" x={p.x(pt.value) + 8} y={p.band.center(i)} dy="0.32em" pointer-events="none">{p.totalText[i]}</text>
+        <text class="cf-chart-axis__value" x={p.x(pt.value) + 8} y={p.band.center(i)} dy="0.32em" pointer-events="none">{p.totalText[i]}</text>
       </Fragment>
     );
   }
@@ -167,8 +167,8 @@ export abstract class BxStackedBarChartBase extends BxChart {
       <Fragment>
         {p.ticks.map((t) => (
           <Fragment>
-            <line class={t === 0 ? 'bx-chart-axis__baseline' : 'bx-chart-axis__grid'} x1={Math.round(p.x(t)) + 0.5} x2={Math.round(p.x(t)) + 0.5} y1={TOP} y2={p.plotBottom}></line>
-            <text class="bx-chart-axis__tick" x={p.x(t)} y={p.plotBottom + 18} text-anchor="middle">{p.fmtTick(t)}</text>
+            <line class={t === 0 ? 'cf-chart-axis__baseline' : 'cf-chart-axis__grid'} x1={Math.round(p.x(t)) + 0.5} x2={Math.round(p.x(t)) + 0.5} y1={TOP} y2={p.plotBottom}></line>
+            <text class="cf-chart-axis__tick" x={p.x(t)} y={p.plotBottom + 18} text-anchor="middle">{p.fmtTick(t)}</text>
           </Fragment>
         ))}
         {pts.map((pt, i) => this.renderBar(pt, i, p))}

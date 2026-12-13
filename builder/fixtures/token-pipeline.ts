@@ -27,7 +27,7 @@ export interface TokenRun {
 export async function runTokens(config: Config, folder: string): Promise<TokenRun> {
   const registry = registryOf(STOCK_FOLDER);
   const tokenRoles = parseTokenRoles(registry.text('token-roles.json'));
-  const tokens = generateTokens(config, { templatePrefix: 'bx', registry, tokenRoles });
+  const tokens = generateTokens(config, { templatePrefix: 'cf', registry, tokenRoles });
   const files = [...tokens.files].map(([name, text]) => {
     const file = path.join(folder, name);
     fs.mkdirSync(path.dirname(file), { recursive: true });

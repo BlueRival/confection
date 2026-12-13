@@ -8,13 +8,13 @@ import { checkContract } from '../../../../spec-support/contract.ts';
 import { samples } from './key-value-list.samples.ts';
 
 describe('key-value-list', () => {
-  it('renders bx-key-value-list with its defaults', async () => {
-    const host = await mount('<bx-key-value-list></bx-key-value-list>');
+  it('renders cf-key-value-list with its defaults', async () => {
+    const host = await mount('<cf-key-value-list></cf-key-value-list>');
     expect(host.classList.contains('hydrated')).toBe(true);
   });
 });
 
-const LIST = 'bx-key-value-list';
+const LIST = 'cf-key-value-list';
 const skeletonRows = (host: HTMLElement): number => allInside(host, '[data-skeleton-row]').length;
 const settle = async (): Promise<void> => { await rendered(); await rendered(); };
 
@@ -52,9 +52,9 @@ describe('skeleton mode, through key-value-list', () => {
   });
 
   it('reaches a component inside only when the flag cascades, and the nearest flag wins, also for one added later', async () => {
-    const inner = '<bx-key-value-list></bx-key-value-list>';
-    await mount(`<bx-key-value-list skeleton="on">${inner}</bx-key-value-list><bx-key-value-list skeleton="cascade">${inner}</bx-key-value-list>
-      <bx-key-value-list skeleton="cascade"><bx-key-value-list skeleton="off"></bx-key-value-list></bx-key-value-list>`);
+    const inner = '<cf-key-value-list></cf-key-value-list>';
+    await mount(`<cf-key-value-list skeleton="on">${inner}</cf-key-value-list><cf-key-value-list skeleton="cascade">${inner}</cf-key-value-list>
+      <cf-key-value-list skeleton="cascade"><cf-key-value-list skeleton="off"></cf-key-value-list></cf-key-value-list>`);
     await Promise.all([...document.body.querySelectorAll(LIST)].map(ready));
     await settle();
     const [own, cascading, loaded] = [...document.body.children] as HTMLElement[];

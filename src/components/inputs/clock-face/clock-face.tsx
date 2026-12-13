@@ -13,7 +13,7 @@ import type { ClockFaceSelectDetail, ClockOption, ClockView, MinuteStep, TimeLim
  * `value` holds the time as hh:mm in 24 hours, such as `14:30`. It stays empty until both the hour and the minute are
  * chosen.
  *
- * @fires bx-select - When the user chooses a time. `detail.value` is the time as hh:mm in 24 hours.
+ * @fires cf-select - When the user chooses a time. `detail.value` is the time as hh:mm in 24 hours.
  * @part clock - The surface around the time and the dial.
  * @part time - The row with the hour, the minute, and the choice of a.m. or p.m.
  * @part unit - The button that shows the hour or the minute and opens its dial.
@@ -23,11 +23,11 @@ import type { ClockFaceSelectDetail, ClockOption, ClockView, MinuteStep, TimeLim
  * @part option - One number on the dial.
  */
 @Component({
-  tag: 'bx-clock-face',
+  tag: 'cf-clock-face',
   styleUrls: ['../../../shared/shadow-base.css', 'clock-face.css', 'clock-face.host.css'],
   shadow: true,
 })
-export class BxClockFace {
+export class CfClockFace {
   @Element() host!: HTMLElement;
 
   /** The chosen time, as hh:mm in 24 hours. Empty when no time is chosen. */
@@ -53,7 +53,7 @@ export class BxClockFace {
   private pendingFocus = false;
 
   /** When the user chooses a time. `detail.value` is the time as hh:mm in 24 hours. */
-  @Event({ eventName: 'bx-select', bubbles: true, composed: true, cancelable: false }) bxSelect!: EventEmitter<ClockFaceSelectDetail>;
+  @Event({ eventName: 'cf-select', bubbles: true, composed: true, cancelable: false }) cfSelect!: EventEmitter<ClockFaceSelectDetail>;
 
   private get limits(): TimeLimits {
     return { min: this.min, max: this.max, step: this.step };
@@ -110,7 +110,7 @@ export class BxClockFace {
   private setTime(time: number | null): void {
     if (time === null) return;
     this.value = textOf(time);
-    this.bxSelect.emit({ value: this.value });
+    this.cfSelect.emit({ value: this.value });
   }
 
   private choose(option: ClockOption | undefined): void {
@@ -137,10 +137,10 @@ export class BxClockFace {
     }
   }
 
-  // The event of the control inside stays inside. The page hears bx-select.
+  // The event of the control inside stays inside. The page hears cf-select.
   private readonly handleHalf = (event: Event): void => {
     event.stopPropagation();
-    this.chooseHalf((event.currentTarget as HTMLBxSegmentedControlElement).value === 'pm');
+    this.chooseHalf((event.currentTarget as HTMLCfSegmentedControlElement).value === 'pm');
   };
 
   private indexOf(event: Event): number {
@@ -180,7 +180,7 @@ export class BxClockFace {
   private renderUnit(view: ClockView, text: string): VNode {
     const name = view === 'hour' ? 'Hour' : 'Minute';
     return (
-      <button part="unit" type="button" class="bx-clock-face__unit" aria-pressed={this.view === view ? 'true' : 'false'}
+      <button part="unit" type="button" class="cf-clock-face__unit" aria-pressed={this.view === view ? 'true' : 'false'}
         aria-label={`${name}, ${text || 'not chosen'}`} onClick={() => this.show(view)}>{text || '--'}</button>
     );
   }
@@ -188,13 +188,13 @@ export class BxClockFace {
   private renderTime(): VNode {
     const { hour, time } = this;
     return (
-      <div part="time" class="bx-clock-face__time">
+      <div part="time" class="cf-clock-face__time">
         {this.renderUnit('hour', hour === null ? '' : String(hour % 12 || 12))}
-        <span class="bx-clock-face__colon" aria-hidden="true">:</span>
+        <span class="cf-clock-face__colon" aria-hidden="true">:</span>
         {this.renderUnit('minute', time === null ? '' : pad(time % 60))}
-        <bx-segmented-control part="half" class="bx-clock-face__half" label="a.m. or p.m." value={this.late ? 'pm' : 'am'}
+        <cf-segmented-control part="half" class="cf-clock-face__half" label="a.m. or p.m." value={this.late ? 'pm' : 'am'}
           options={[{ value: 'am', label: 'a.m.', disabled: !this.hasTimes(false) }, { value: 'pm', label: 'p.m.', disabled: !this.hasTimes(true) }]}
-          onInput={this.handleHalf}></bx-segmented-control>
+          onInput={this.handleHalf}></cf-segmented-control>
       </div>
     );
   }
@@ -206,7 +206,7 @@ export class BxClockFace {
     const angle = (this.view === 'hour' ? (at % 12) / 12 : (at % 60) / 60) * 2 * Math.PI;
     const [x, y] = [40 * Math.sin(angle), -40 * Math.cos(angle)].map((n) => n.toFixed(2));
     return (
-      <svg part="hand" class="bx-clock-face__hand" viewBox="-50 -50 100 100" aria-hidden="true">
+      <svg part="hand" class="cf-clock-face__hand" viewBox="-50 -50 100 100" aria-hidden="true">
         <line x1="0" y1="0" x2={x} y2={y}></line>
         <circle r="1.5"></circle>
         <circle cx={x} cy={y} r="2"></circle>
@@ -218,11 +218,11 @@ export class BxClockFace {
     const { options } = this;
     const { tabStop } = this;
     return (
-      <div part="dial" class="bx-clock-face__dial" role="listbox" aria-label={this.view === 'hour' ? 'Hours' : 'Minutes'}
+      <div part="dial" class="cf-clock-face__dial" role="listbox" aria-label={this.view === 'hour' ? 'Hours' : 'Minutes'}
         onClick={this.handleClick} onKeyDown={this.handleKeydown}>
         {this.renderHand()}
         {options.map((option, i) => (
-          <div part="option" role="option" class="bx-clock-face__option" style={{ '--_turn': `${option.turn}deg` }} data-index={String(i)}
+          <div part="option" role="option" class="cf-clock-face__option" style={{ '--_turn': `${option.turn}deg` }} data-index={String(i)}
             tabindex={i === tabStop ? '0' : '-1'} aria-label={option.name} aria-selected={option.selected ? 'true' : 'false'}
             aria-disabled={option.blocked ? 'true' : undefined}>{option.text}</div>
         ))}
@@ -233,7 +233,7 @@ export class BxClockFace {
   render(): VNode {
     const chosen = formatTime(this.time === null ? '' : this.value);
     return (
-      <div part="clock" class={{ 'bx-clock-face': true, 'bx-clock-face--plain': this.plain }} role="group"
+      <div part="clock" class={{ 'cf-clock-face': true, 'cf-clock-face--plain': this.plain }} role="group"
         aria-label={chosen ? `${this.label}, ${chosen}` : this.label}>
         {this.renderTime()}
         {this.renderDial()}

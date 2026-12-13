@@ -1,57 +1,57 @@
 /* Implements components/gauge/spec.md, spec version 0.1.0. */
-@layer bx.elements {
-  .bx-gauge__band {
-    fill: var(--bx-color-dataviz-status-neutral);
-    transition: opacity var(--bx-motion-duration-fast) var(--bx-motion-easing-standard);
+@layer cf.elements {
+  .cf-gauge__band {
+    fill: var(--cf-color-dataviz-status-neutral);
+    transition: opacity var(--cf-motion-duration-fast) var(--cf-motion-easing-standard);
   }
 
-  .bx-gauge__band--good { fill: var(--bx-color-dataviz-status-good); }
-  .bx-gauge__band--caution { fill: var(--bx-color-dataviz-status-caution); }
-  .bx-gauge__band--bad { fill: var(--bx-color-dataviz-status-bad); }
+  .cf-gauge__band--good { fill: var(--cf-color-dataviz-status-good); }
+  .cf-gauge__band--caution { fill: var(--cf-color-dataviz-status-caution); }
+  .cf-gauge__band--bad { fill: var(--cf-color-dataviz-status-bad); }
 
-  .bx-gauge__band--active {
+  .cf-gauge__band--active {
     opacity: 0.8;
   }
 
-  .bx-gauge__key--good { color: var(--bx-color-dataviz-status-good); }
-  .bx-gauge__key--caution { color: var(--bx-color-dataviz-status-caution); }
-  .bx-gauge__key--bad { color: var(--bx-color-dataviz-status-bad); }
-  .bx-gauge__key--neutral { color: var(--bx-color-dataviz-status-neutral); }
+  .cf-gauge__key--good { color: var(--cf-color-dataviz-status-good); }
+  .cf-gauge__key--caution { color: var(--cf-color-dataviz-status-caution); }
+  .cf-gauge__key--bad { color: var(--cf-color-dataviz-status-bad); }
+  .cf-gauge__key--neutral { color: var(--cf-color-dataviz-status-neutral); }
 
-  .bx-gauge__marker-ring {
-    fill: var(--bx-color-background-surface);
+  .cf-gauge__marker-ring {
+    fill: var(--cf-color-background-surface);
   }
 
-  .bx-gauge__marker {
-    fill: var(--bx-color-text-primary);
+  .cf-gauge__marker {
+    fill: var(--cf-color-text-primary);
   }
 
-  .bx-gauge__reading {
-    fill: var(--bx-color-text-primary);
-    font-family: var(--bx-type-kpi-md-font-family);
-    font-weight: var(--bx-type-kpi-md-font-weight);
-    font-size: var(--bx-type-kpi-md-font-size);
+  .cf-gauge__reading {
+    fill: var(--cf-color-text-primary);
+    font-family: var(--cf-type-kpi-md-font-family);
+    font-weight: var(--cf-type-kpi-md-font-weight);
+    font-size: var(--cf-type-kpi-md-font-size);
   }
 
-  .bx-gauge__band-name {
-    fill: var(--bx-color-text-secondary);
-    font-family: var(--bx-type-label-md-font-family);
-    font-weight: var(--bx-font-weight-semibold);
-    font-size: var(--bx-type-label-md-font-size);
+  .cf-gauge__band-name {
+    fill: var(--cf-color-text-secondary);
+    font-family: var(--cf-type-label-md-font-family);
+    font-weight: var(--cf-font-weight-semibold);
+    font-size: var(--cf-type-label-md-font-size);
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .bx-gauge__band {
+    .cf-gauge__band {
       transition: none;
     }
   }
 
   @media (forced-colors: active) {
-    .bx-gauge__band {
+    .cf-gauge__band {
       fill: CanvasText;
     }
 
-    .bx-gauge__marker {
+    .cf-gauge__marker {
       fill: Highlight;
     }
   }

@@ -1,46 +1,46 @@
 /* Implements components/theme-toggle/spec.md, spec version 0.1.0. */
-@layer bx.elements {
-  .bx-theme-toggle {
+@layer cf.elements {
+  .cf-theme-toggle {
     display: flex;
     flex-direction: column;
-    gap: var(--bx-space-100);
+    gap: var(--cf-space-100);
     min-inline-size: 0;
     margin: 0;
     padding: 0;
     border: 0;
   }
 
-  .bx-theme-toggle__legend {
+  .cf-theme-toggle__legend {
     padding: 0;
-    color: var(--bx-color-text-secondary);
-    font-family: var(--bx-type-label-md-font-family);
-    font-weight: var(--bx-font-weight-semibold);
-    font-size: var(--bx-type-label-md-font-size);
-    line-height: var(--bx-type-label-md-line-height);
-    letter-spacing: var(--bx-type-label-md-letter-spacing);
+    color: var(--cf-color-text-secondary);
+    font-family: var(--cf-type-label-md-font-family);
+    font-weight: var(--cf-font-weight-semibold);
+    font-size: var(--cf-type-label-md-font-size);
+    line-height: var(--cf-type-label-md-line-height);
+    letter-spacing: var(--cf-type-label-md-letter-spacing);
   }
 
-  .bx-theme-toggle__options {
+  .cf-theme-toggle__options {
     display: flex;
     inline-size: fit-content;
     max-inline-size: 100%;
-    border: var(--bx-border-width-thin) solid var(--bx-color-control-border);
-    border-radius: var(--bx-radius-control);
+    border: var(--cf-border-width-thin) solid var(--cf-color-control-border);
+    border-radius: var(--cf-radius-control);
     overflow: hidden;
-    background: var(--bx-color-control-background);
+    background: var(--cf-color-control-background);
   }
 
-  .bx-theme-toggle__option {
+  .cf-theme-toggle__option {
     position: relative;
     display: flex;
     flex: 1 1 0;
   }
 
-  .bx-theme-toggle__option + .bx-theme-toggle__option {
-    border-inline-start: var(--bx-border-width-thin) solid var(--bx-color-control-border);
+  .cf-theme-toggle__option + .cf-theme-toggle__option {
+    border-inline-start: var(--cf-border-width-thin) solid var(--cf-color-control-border);
   }
 
-  .bx-theme-toggle__input {
+  .cf-theme-toggle__input {
     position: absolute;
     inset: 0;
     inline-size: 100%;
@@ -50,63 +50,63 @@
     cursor: pointer;
   }
 
-  .bx-theme-toggle__face {
+  .cf-theme-toggle__face {
     display: flex;
     flex: 1;
     align-items: center;
     justify-content: center;
-    gap: var(--bx-space-100);
-    min-block-size: var(--bx-size-control-md);
-    padding: 0 var(--bx-space-200);
-    color: var(--bx-color-text-primary);
-    font-family: var(--bx-type-label-lg-font-family);
-    font-weight: var(--bx-font-weight-medium);
-    font-size: var(--bx-type-label-lg-font-size);
-    line-height: var(--bx-type-label-lg-line-height);
-    letter-spacing: var(--bx-type-label-lg-letter-spacing);
+    gap: var(--cf-space-100);
+    min-block-size: var(--cf-size-control-md);
+    padding: 0 var(--cf-space-200);
+    color: var(--cf-color-text-primary);
+    font-family: var(--cf-type-label-lg-font-family);
+    font-weight: var(--cf-font-weight-medium);
+    font-size: var(--cf-type-label-lg-font-size);
+    line-height: var(--cf-type-label-lg-line-height);
+    letter-spacing: var(--cf-type-label-lg-letter-spacing);
     white-space: nowrap;
     pointer-events: none;
-    transition: background-color var(--bx-motion-duration-fast) var(--bx-motion-easing-standard);
+    transition: background-color var(--cf-motion-duration-fast) var(--cf-motion-easing-standard);
   }
 
-  .bx-theme-toggle--compact .bx-theme-toggle__face {
-    min-block-size: var(--bx-size-control-sm);
-    padding-inline: var(--bx-space-150);
-    font-size: var(--bx-type-label-md-font-size);
+  .cf-theme-toggle--compact .cf-theme-toggle__face {
+    min-block-size: var(--cf-size-control-sm);
+    padding-inline: var(--cf-space-150);
+    font-size: var(--cf-type-label-md-font-size);
   }
 
-  .bx-theme-toggle__check {
+  .cf-theme-toggle__check {
     inline-size: 1.25em;
     block-size: 1.25em;
     display: none;
   }
 
-  .bx-theme-toggle__option--selected .bx-theme-toggle__check {
+  .cf-theme-toggle__option--selected .cf-theme-toggle__check {
     display: block;
   }
 
-  .bx-theme-toggle__option:hover .bx-theme-toggle__face {
-    background: color-mix(in srgb, currentColor calc(var(--bx-opacity-state-hover) * 100%), transparent);
+  .cf-theme-toggle__option:hover .cf-theme-toggle__face {
+    background: color-mix(in srgb, currentColor calc(var(--cf-opacity-state-hover) * 100%), transparent);
   }
 
-  .bx-theme-toggle__option:active .bx-theme-toggle__face {
-    background: color-mix(in srgb, currentColor calc(var(--bx-opacity-state-pressed) * 100%), transparent);
+  .cf-theme-toggle__option:active .cf-theme-toggle__face {
+    background: color-mix(in srgb, currentColor calc(var(--cf-opacity-state-pressed) * 100%), transparent);
   }
 
-  .bx-theme-toggle__option--selected .bx-theme-toggle__face,
-  .bx-theme-toggle__option--selected:hover .bx-theme-toggle__face {
-    background: var(--bx-color-control-selected);
-    color: var(--bx-color-control-on-selected);
-    font-weight: var(--bx-font-weight-semibold);
+  .cf-theme-toggle__option--selected .cf-theme-toggle__face,
+  .cf-theme-toggle__option--selected:hover .cf-theme-toggle__face {
+    background: var(--cf-color-control-selected);
+    color: var(--cf-color-control-on-selected);
+    font-weight: var(--cf-font-weight-semibold);
   }
 
-  .bx-theme-toggle__input:focus-visible {
-    outline: var(--bx-focus-ring-width) solid var(--bx-focus-ring-color);
-    outline-offset: calc(var(--bx-focus-ring-width) * -1);
+  .cf-theme-toggle__input:focus-visible {
+    outline: var(--cf-focus-ring-width) solid var(--cf-focus-ring-color);
+    outline-offset: calc(var(--cf-focus-ring-width) * -1);
   }
 
   @media (forced-colors: active) {
-    .bx-theme-toggle__option--selected .bx-theme-toggle__face {
+    .cf-theme-toggle__option--selected .cf-theme-toggle__face {
       background: Highlight;
       color: HighlightText;
     }

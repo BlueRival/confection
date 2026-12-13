@@ -5,12 +5,12 @@ import { checkContract } from '../../../../spec-support/contract.ts';
 import { samples } from './chart-card.samples.ts';
 
 describe('chart-card', () => {
-  it('renders bx-chart-card with its defaults', async () => {
-    const host = await mount('<bx-chart-card></bx-chart-card>');
+  it('renders cf-chart-card with its defaults', async () => {
+    const host = await mount('<cf-chart-card></cf-chart-card>');
     expect(host.classList.contains('hydrated')).toBe(true);
   });
 });
 
 checkContract(import.meta.dirname, samples, {
-  classes: ['bx-chart-card__placeholder'],
+  classes: ['cf-chart-card__placeholder'],
 });

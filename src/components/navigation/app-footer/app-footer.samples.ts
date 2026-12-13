@@ -5,7 +5,7 @@ const links = (names: readonly string[]) => names.map((label) => ({ label, href:
 export const samples: readonly Sample[] = [
   {
     name: 'Default footer with three columns',
-    tag: 'bx-app-footer',
+    tag: 'cf-app-footer',
     settings: {
       accountName: 'Records team',
       copyright: 'Copyright 2026 Records team. All rights reserved.',
@@ -19,7 +19,7 @@ export const samples: readonly Sample[] = [
   },
   {
     name: 'Light footer with two columns',
-    tag: 'bx-app-footer',
+    tag: 'cf-app-footer',
     settings: {
       variant: 'light',
       accountName: 'Storefront',
@@ -33,7 +33,7 @@ export const samples: readonly Sample[] = [
   },
   {
     name: 'Footer without the brand band and with custom meta links',
-    tag: 'bx-app-footer',
+    tag: 'cf-app-footer',
     settings: {
       hideBrandBand: true,
       accountName: 'Operations',

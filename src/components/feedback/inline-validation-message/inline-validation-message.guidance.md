@@ -21,7 +21,7 @@
 - 3.3.3 Error suggestion: the message states the fix.
 - 1.4.1 Use of color: an icon and the hidden "Error:" prefix carry the type.
 - 1.4.3 Contrast (minimum): the text meets 4.5:1 on the surface in both modes.
-- The control joins the message with `aria-describedby` and sets `aria-invalid="true"`. The `id` of the control's message is on the `bx-inline-validation-message` tag.
+- The control joins the message with `aria-describedby` and sets `aria-invalid="true"`. The `id` of the control's message is on the `cf-inline-validation-message` tag.
 - ARIA pattern: None. Do not add `role="alert"`: the `error-summary` announces errors after submit.
 
 ## Related items

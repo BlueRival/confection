@@ -1,5 +1,5 @@
 /* Document defaults that every item relies on. Spec: governance/standards/accessibility.md. */
-@layer bx.base {
+@layer cf.base {
   *,
   *::before,
   *::after {
@@ -14,12 +14,12 @@
 
   :where(body) {
     margin: 0;
-    background: var(--bx-color-background-canvas);
-    color: var(--bx-color-text-primary);
-    font-family: var(--bx-type-body-md-font-family);
-    font-weight: var(--bx-type-body-md-font-weight);
-    font-size: var(--bx-type-body-md-font-size);
-    line-height: var(--bx-type-body-md-line-height);
+    background: var(--cf-color-background-canvas);
+    color: var(--cf-color-text-primary);
+    font-family: var(--cf-type-body-md-font-family);
+    font-weight: var(--cf-type-body-md-font-weight);
+    font-size: var(--cf-type-body-md-font-size);
+    line-height: var(--cf-type-body-md-line-height);
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
     text-rendering: optimizeLegibility;
@@ -32,13 +32,13 @@
   /* Density: an app sets data-density="compact" on html or on a region, and every control in it is 1 step shorter.
      Use compact for internal tools with dense data. Public services keep the default. */
   :where([data-density="compact"]) {
-    --bx-size-control-sm: var(--bx-size-control-compact-sm);
-    --bx-size-control-md: var(--bx-size-control-compact-md);
-    --bx-size-control-lg: var(--bx-size-control-compact-lg);
+    --cf-size-control-sm: var(--cf-size-control-compact-sm);
+    --cf-size-control-md: var(--cf-size-control-compact-md);
+    --cf-size-control-lg: var(--cf-size-control-compact-lg);
   }
 
-  /* A time with its zone, an identifier, and each piece of an email address never break inside themselves: an element of the class bx-whole is on one line. */
-  :where(.bx-whole) {
+  /* A time with its zone, an identifier, and each piece of an email address never break inside themselves: an element of the class cf-whole is on one line. */
+  :where(.cf-whole) {
     white-space: nowrap;
   }
 
@@ -49,11 +49,11 @@
   }
 
   :where(a) {
-    color: var(--bx-color-text-link);
+    color: var(--cf-color-text-link);
   }
 
   :where(a:hover) {
-    color: var(--bx-color-text-link-hover);
+    color: var(--cf-color-text-link-hover);
   }
 
   /* The line under a link: the same rule as in the shared base of the elements, which does not reach this page. */
@@ -67,8 +67,8 @@
   }
 
   :where(:focus-visible) {
-    outline: var(--bx-focus-ring-width) solid var(--bx-focus-ring-color);
-    outline-offset: var(--bx-focus-ring-offset);
+    outline: var(--cf-focus-ring-width) solid var(--cf-focus-ring-color);
+    outline-offset: var(--cf-focus-ring-offset);
   }
 
   @media (prefers-reduced-motion: reduce) {

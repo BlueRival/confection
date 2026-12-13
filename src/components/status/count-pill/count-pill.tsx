@@ -11,11 +11,11 @@ const TONES = ['neutral', 'brand', 'error'];
  * @part hidden-text - The visually hidden words that say what the number counts, when `counts` is set.
  */
 @Component({
-  tag: 'bx-count-pill',
+  tag: 'cf-count-pill',
   styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'count-pill.css', 'count-pill.host.css'],
   shadow: true,
 })
-export class BxCountPill {
+export class CfCountPill {
   @Element() host!: HTMLElement;
 
   /** The number to show, as text. */
@@ -27,9 +27,9 @@ export class BxCountPill {
 
   render() {
     const tone = TONES.includes(this.tone) ? this.tone : 'neutral';
-    const classes = { 'bx-count-pill': true, [`bx-count-pill--${tone}`]: tone !== 'neutral' };
+    const classes = { 'cf-count-pill': true, [`cf-count-pill--${tone}`]: tone !== 'neutral' };
     return (
-      <span part="base" class={classes}>{this.count}{this.counts ? <span part="hidden-text" class="bx-visually-hidden-text">{` ${this.counts}`}</span> : null}</span>
+      <span part="base" class={classes}>{this.count}{this.counts ? <span part="hidden-text" class="cf-visually-hidden-text">{` ${this.counts}`}</span> : null}</span>
     );
   }
 }

@@ -8,8 +8,8 @@ import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { allInside, click, enter, heard, inside, textsOf } from '../../../../spec-support/user.ts';
 
 describe('feedback-widget', () => {
-  it('renders bx-feedback-widget with its defaults', async () => {
-    const host = await mount('<bx-feedback-widget></bx-feedback-widget>');
+  it('renders cf-feedback-widget with its defaults', async () => {
+    const host = await mount('<cf-feedback-widget></cf-feedback-widget>');
     expect(host.classList.contains('hydrated')).toBe(true);
   });
 });
@@ -18,8 +18,8 @@ const answerWith = (host: HTMLElement, answer: 'yes' | 'no'): Promise<MouseEvent
 
 describe('how a person gives feedback', () => {
   it('sends a yes at once, thanks the person, and puts the focus on the thanks', async () => {
-    const host = await mountElement('bx-feedback-widget');
-    const sent = heard(host, 'bx-feedback');
+    const host = await mountElement('cf-feedback-widget');
+    const sent = heard(host, 'cf-feedback');
     await answerWith(host, 'yes');
     expect([sent, textsOf(host, '[role="status"]')]).toEqual([[{ helpful: true, comment: '' }], ['Thank you for your feedback.']]);
     expect(host.shadowRoot?.activeElement).toBe(inside(host, '[part="thanks"]'));
@@ -27,8 +27,8 @@ describe('how a person gives feedback', () => {
   });
 
   it('asks for a comment after a no, and sends the comment without the space around it', async () => {
-    const host = await mountElement('bx-feedback-widget');
-    const sent = heard(host, 'bx-feedback');
+    const host = await mountElement('cf-feedback-widget');
+    const sent = heard(host, 'cf-feedback');
     await answerWith(host, 'no');
     expect([sent, allInside(host, '[part="choice"]').map((one) => one.getAttribute('aria-pressed'))]).toEqual([[], ['false', 'true']]);
     await enter(inside(host, '[part="comment"]'), '  Add a map  ');
@@ -39,13 +39,13 @@ describe('how a person gives feedback', () => {
   it.each([
     { commentOn: 'both', answer: 'yes', asks: true }, { commentOn: 'none', answer: 'no', asks: false },
   ] as const)('with commentOn $commentOn, a $answer leads to a comment: $asks', async ({ commentOn, answer, asks }) => {
-    const host = await mountElement('bx-feedback-widget', { commentOn });
+    const host = await mountElement('cf-feedback-widget', { commentOn });
     await answerWith(host, answer);
     expect(allInside(host, '[part="comment"]')).toHaveLength(asks ? 1 : 0);
   });
 
   it('returns to the question when the page resets it, with no answer and no comment', async () => {
-    const host = await mountElement<HTMLElement & { reset(): Promise<void> }>('bx-feedback-widget');
+    const host = await mountElement<HTMLElement & { reset(): Promise<void> }>('cf-feedback-widget');
     await answerWith(host, 'no');
     await enter(inside(host, '[part="comment"]'), 'Old text');
     await click(inside(host, '[part="send"]'));

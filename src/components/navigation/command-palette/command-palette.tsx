@@ -15,8 +15,8 @@ const DEFAULTS = { commands: [] as PaletteCommand[] };
  *
  * Each command is `{ label, value, group, icon, description, keywords, href }`.
  *
- * @fires bx-select - The user chose a command. Cancelable. `detail.value` is its `value`, or its `label` when it has no value. Unless canceled, the page goes to its `href`.
- * @fires bx-close - The palette has closed. `detail.reason` is `select`, `escape`, `close-button`, `backdrop`, `hotkey`, or `method`.
+ * @fires cf-select - The user chose a command. Cancelable. `detail.value` is its `value`, or its `label` when it has no value. Unless canceled, the page goes to its `href`.
+ * @fires cf-close - The palette has closed. `detail.reason` is `select`, `escape`, `close-button`, `backdrop`, `hotkey`, or `method`.
  * @part dialog - The native dialog element.
  * @part surface - The visible window.
  * @part input - The search field.
@@ -27,12 +27,12 @@ const DEFAULTS = { commands: [] as PaletteCommand[] };
  * @part icon - Each icon it shows.
  */
 @Component({
-  tag: 'bx-command-palette',
+  tag: 'cf-command-palette',
   styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../../overlays/modal-dialog/modal-dialog.css', '../global-search/global-search.css',
     'command-palette.css', 'command-palette.host.css'],
   shadow: true,
 })
-export class BxCommandPalette {
+export class CfCommandPalette {
   @Element() host!: HTMLElement;
 
   /** Whether the palette is open. */
@@ -51,9 +51,9 @@ export class BxCommandPalette {
   @State() _query = '';
   @State() _active = 0;
   /** The user chose a command. Cancelable. `detail.value` is its `value`, or its `label` when it has no value. Unless canceled, the page goes to its `href`. */
-  @Event({ eventName: 'bx-select', bubbles: true, composed: true, cancelable: true }) bxSelect!: EventEmitter<{ value: string }>;
+  @Event({ eventName: 'cf-select', bubbles: true, composed: true, cancelable: true }) cfSelect!: EventEmitter<{ value: string }>;
   /** The palette has closed. `detail.reason` is `select`, `escape`, `close-button`, `backdrop`, `hotkey`, or `method`. */
-  @Event({ eventName: 'bx-close', bubbles: true, composed: true, cancelable: false }) bxClose!: EventEmitter<{ reason: string }>;
+  @Event({ eventName: 'cf-close', bubbles: true, composed: true, cancelable: false }) cfClose!: EventEmitter<{ reason: string }>;
 
   private release: (() => void) | null = null;
   private reason = 'method';
@@ -98,7 +98,7 @@ export class BxCommandPalette {
   }
 
   componentWillRender(): void {
-    applyDefaults<BxCommandPalette>(this, DEFAULTS);
+    applyDefaults<CfCommandPalette>(this, DEFAULTS);
   }
 
   componentDidRender(): void {
@@ -122,7 +122,7 @@ export class BxCommandPalette {
     this.release?.();
     this.release = null;
     this._query = '';
-    this.bxClose.emit({ reason: this.reason });
+    this.cfClose.emit({ reason: this.reason });
     this.reason = 'method';
   }
 
@@ -134,7 +134,7 @@ export class BxCommandPalette {
   private choose(command: PaletteCommand | undefined): void {
     if (!command) return;
     this.closeFor('select');
-    const proceed = !this.bxSelect.emit({ value: command.value ?? command.label }).defaultPrevented;
+    const proceed = !this.cfSelect.emit({ value: command.value ?? command.label }).defaultPrevented;
     if (proceed && command.href) window.location.assign(command.href);
   }
 
@@ -185,11 +185,11 @@ export class BxCommandPalette {
   private renderOption(command: PaletteCommand, index: number) {
     return (
       <div part="option" id={`option-${index}`} role="option" aria-selected={index === this._active ? 'true' : 'false'}
-        class="bx-global-search__option bx-command-palette__option" onClick={() => this.choose(command)}>
-        {command.icon ? <Icon name={command.icon} class="bx-command-palette__option-icon" /> : null}
-        <span class="bx-command-palette__option-text">
-          <span class="bx-global-search__option-title">{command.label}</span>
-          {command.description ? <span class="bx-global-search__option-detail">{command.description}</span> : null}
+        class="cf-global-search__option cf-command-palette__option" onClick={() => this.choose(command)}>
+        {command.icon ? <Icon name={command.icon} class="cf-command-palette__option-icon" /> : null}
+        <span class="cf-command-palette__option-text">
+          <span class="cf-global-search__option-title">{command.label}</span>
+          {command.description ? <span class="cf-global-search__option-detail">{command.description}</span> : null}
         </span>
       </div>
     );
@@ -198,8 +198,8 @@ export class BxCommandPalette {
   private renderGroup({ name, first, commands }: PaletteGroup) {
     const id = `group-${first}`;
     return (
-      <div part="group" class="bx-global-search__group" role="group" aria-labelledby={name ? id : undefined}>
-        {name ? <div id={id} class="bx-global-search__group-label" role="presentation">{name}</div> : null}
+      <div part="group" class="cf-global-search__group" role="group" aria-labelledby={name ? id : undefined}>
+        {name ? <div id={id} class="cf-global-search__group-label" role="presentation">{name}</div> : null}
         {commands.map((command, index) => this.renderOption(command, first + index))}
       </div>
     );
@@ -207,13 +207,13 @@ export class BxCommandPalette {
 
   private renderField(count: number) {
     return (
-      <div class="bx-command-palette__field">
-        <Icon name="search" class="bx-global-search__icon" />
-        <input part="input" id="input" class="bx-global-search__input" type="text" value={this._query} placeholder={this.placeholder} autocomplete="off"
+      <div class="cf-command-palette__field">
+        <Icon name="search" class="cf-global-search__icon" />
+        <input part="input" id="input" class="cf-global-search__input" type="text" value={this._query} placeholder={this.placeholder} autocomplete="off"
           aria-label={this.label} role="combobox" aria-expanded={count > 0 ? 'true' : 'false'} aria-controls="list" aria-autocomplete="list"
           aria-activedescendant={count > 0 ? `option-${this._active}` : undefined} onInput={this.handleInput} onKeyDown={this.handleInputKeydown} />
-        <button part="close-button" id="close" class="bx-modal-dialog__close" type="button" aria-label="Close" onClick={() => this.closeFor('close-button')}>
-          <Icon name="close" class="bx-modal-dialog__close-icon" />
+        <button part="close-button" id="close" class="cf-modal-dialog__close" type="button" aria-label="Close" onClick={() => this.closeFor('close-button')}>
+          <Icon name="close" class="cf-modal-dialog__close-icon" />
         </button>
       </div>
     );
@@ -224,13 +224,13 @@ export class BxCommandPalette {
     const count = groups.reduce((total, group) => total + group.commands.length, 0);
     const status = count > 0 ? `${count} ${count === 1 ? 'command' : 'commands'} available` : this.noResultsText;
     return (
-      <dialog part="dialog" class="bx-modal-dialog bx-command-palette" aria-label={this.label} onCancel={this.handleCancel} onKeyDown={this.handleKeydown}>
-        <div class="bx-modal-dialog__frame bx-command-palette__frame" onPointerDown={this.handleBackdrop}>
-          <div part="surface" class="bx-modal-dialog__surface bx-command-palette__surface" onMouseDown={this.keepFocus}>
+      <dialog part="dialog" class="cf-modal-dialog cf-command-palette" aria-label={this.label} onCancel={this.handleCancel} onKeyDown={this.handleKeydown}>
+        <div class="cf-modal-dialog__frame cf-command-palette__frame" onPointerDown={this.handleBackdrop}>
+          <div part="surface" class="cf-modal-dialog__surface cf-command-palette__surface" onMouseDown={this.keepFocus}>
             {this.renderField(count)}
-            <div part="list" id="list" class="bx-command-palette__list" role="listbox" aria-label={this.label} hidden={count === 0}>{groups.map((group) => this.renderGroup(group))}</div>
-            {count > 0 ? null : <p class="bx-global-search__empty">{this.noResultsText}</p>}
-            <div class="bx-visually-hidden-text" role="status">{this.open ? status : ''}</div>
+            <div part="list" id="list" class="cf-command-palette__list" role="listbox" aria-label={this.label} hidden={count === 0}>{groups.map((group) => this.renderGroup(group))}</div>
+            {count > 0 ? null : <p class="cf-global-search__empty">{this.noResultsText}</p>}
+            <div class="cf-visually-hidden-text" role="status">{this.open ? status : ''}</div>
           </div>
         </div>
       </dialog>

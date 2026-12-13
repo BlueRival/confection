@@ -10,15 +10,15 @@ import type { ListAndDetailView } from './list-and-detail.types';
 /**
  * A list and a detail side by side: a list of records on one side and the selected record on the other. Below the wide
  * range only one of them shows, and a back button returns from the detail to the list. The records are
- * `bx-list-and-detail-item` tags between the tags. The detail of the selected record is the content of the default slot,
+ * `cf-list-and-detail-item` tags between the tags. The detail of the selected record is the content of the default slot,
  * the status next to its title is the `status` slot, and its actions are the `actions` slot. The consumer puts in the
- * detail of the record that `selected` names, and changes it when `bx-select` fires.
+ * detail of the record that `selected` names, and changes it when `cf-select` fires.
  *
  * @slot - The body of the detail: the facts and the sections about the selected record.
  * @slot status - The status of the selected record, shown next to its title, as a status pill.
  * @slot actions - The actions on the selected record. The first one is the primary action.
- * @fires bx-select - The reader chose a record, with the pointer or the keyboard. The detail holds `value`.
- * @fires bx-view-change - The view changed below the wide range. The detail holds `view`, `list` or `detail`.
+ * @fires cf-select - The reader chose a record, with the pointer or the keyboard. The detail holds `value`.
+ * @fires cf-view-change - The view changed below the wide range. The detail holds `view`, `list` or `detail`.
  * @part base - The layout.
  * @part list-pane - The pane that holds the list header and the list.
  * @part list-header - The header of the list.
@@ -36,7 +36,7 @@ import type { ListAndDetailView } from './list-and-detail.types';
  * @part icon - Each icon it shows.
  */
 @Component({
-  tag: 'bx-list-and-detail',
+  tag: 'cf-list-and-detail',
   styleUrls: [
     '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'list-and-detail.css', '../../cards/card/card.css',
     '../../text-styles/caption-text/caption-text.css', '../../text-styles/eyebrow-label/eyebrow-label.css',
@@ -44,13 +44,13 @@ import type { ListAndDetailView } from './list-and-detail.types';
   ],
   shadow: true,
 })
-export class BxListAndDetail {
+export class CfListAndDetail {
   @Element() host!: HTMLElement;
 
   /** The reader chose a record, with the pointer or the keyboard. The detail holds `value`. */
-  @Event({ eventName: 'bx-select', bubbles: true, composed: true, cancelable: false }) bxSelect!: EventEmitter<{ value: string }>;
+  @Event({ eventName: 'cf-select', bubbles: true, composed: true, cancelable: false }) cfSelect!: EventEmitter<{ value: string }>;
   /** The view changed below the wide range. The detail holds `view`, `list` or `detail`. */
-  @Event({ eventName: 'bx-view-change', bubbles: true, composed: true, cancelable: false }) bxViewChange!: EventEmitter<{ view: ListAndDetailView }>;
+  @Event({ eventName: 'cf-view-change', bubbles: true, composed: true, cancelable: false }) cfViewChange!: EventEmitter<{ view: ListAndDetailView }>;
 
   /** The text of the heading. */
   @Prop() heading = '';
@@ -73,7 +73,7 @@ export class BxListAndDetail {
   /** A message announced to screen readers politely, such as the result of an action on a record. */
   @Prop() status = '';
 
-  private readonly items = new ChildItems(() => this.host, 'bx-list-and-detail-item', 'item');
+  private readonly items = new ChildItems(() => this.host, 'cf-list-and-detail-item', 'item');
   private readonly slots = new SlotWatcher(() => this.host);
   // Focus that moves once the next draw is done: to the selected option, or to the heading of the detail.
   private pendingFocus: 'selected' | 'detail' | null = null;
@@ -96,7 +96,7 @@ export class BxListAndDetail {
   }
 
   private listHidden(): boolean {
-    const pane = this.host.shadowRoot?.querySelector('.bx-list-and-detail__list-pane');
+    const pane = this.host.shadowRoot?.querySelector('.cf-list-and-detail__list-pane');
     return pane ? getComputedStyle(pane).display === 'none' : false;
   }
 
@@ -120,13 +120,13 @@ export class BxListAndDetail {
   private setView(view: ListAndDetailView): void {
     if (view === this.view) return;
     this.view = view;
-    this.bxViewChange.emit({ view });
+    this.cfViewChange.emit({ view });
   }
 
   private select(value: string): void {
     if (value === this.selected) return;
     this.selected = value;
-    this.bxSelect.emit({ value });
+    this.cfSelect.emit({ value });
   }
 
   // Below the wide range the detail is its own view, so focus moves to its heading.
@@ -170,12 +170,12 @@ export class BxListAndDetail {
     const value = itemText(item, 'value');
     const isSelected = value === this.selected;
     return (
-      <li part="item" class="bx-list-and-detail__item" role="option" aria-selected={isSelected ? 'true' : 'false'}
+      <li part="item" class="cf-list-and-detail__item" role="option" aria-selected={isSelected ? 'true' : 'false'}
         tabindex={isSelected || (!found && index === 0) ? '0' : '-1'}
         onClick={() => this.choose(value)}>
-        <span class="bx-list-and-detail__item-title" title={itemText(item, 'heading')}>{itemText(item, 'heading')}</span>
-        <span class="bx-list-and-detail__item-aside"><slot name={this.items.slotName(index)}></slot></span>
-        {itemText(item, 'meta') ? <span class="bx-list-and-detail__item-meta">{itemText(item, 'meta')}</span> : null}
+        <span class="cf-list-and-detail__item-title" title={itemText(item, 'heading')}>{itemText(item, 'heading')}</span>
+        <span class="cf-list-and-detail__item-aside"><slot name={this.items.slotName(index)}></slot></span>
+        {itemText(item, 'meta') ? <span class="cf-list-and-detail__item-meta">{itemText(item, 'meta')}</span> : null}
       </li>
     );
   }
@@ -183,12 +183,12 @@ export class BxListAndDetail {
   private renderListPane(items: Element[], found: boolean): VNode {
     const Title = headingTag(this.headingLevel, 2);
     return (
-      <div part="list-pane" class="bx-list-and-detail__list-pane">
-        <div part="list-header" class="bx-list-and-detail__list-header">
-          <Title part="list-title" class="bx-card__title" id="list-title">{this.heading}</Title>
-          {this.summary ? <span part="summary" class="bx-caption-text">{this.summary}</span> : null}
+      <div part="list-pane" class="cf-list-and-detail__list-pane">
+        <div part="list-header" class="cf-list-and-detail__list-header">
+          <Title part="list-title" class="cf-card__title" id="list-title">{this.heading}</Title>
+          {this.summary ? <span part="summary" class="cf-caption-text">{this.summary}</span> : null}
         </div>
-        <ul part="list" class="bx-list-and-detail__list" role="listbox" aria-labelledby="list-title" onKeyDown={this.handleListKeydown}>
+        <ul part="list" class="cf-list-and-detail__list" role="listbox" aria-labelledby="list-title" onKeyDown={this.handleListKeydown}>
           {items.map((item, index) => this.renderItem(item, index, found))}
         </ul>
       </div>
@@ -196,22 +196,22 @@ export class BxListAndDetail {
   }
 
   private renderDetail(found: Element | undefined): VNode | (VNode | null)[] {
-    if (!found) return <p part="empty" class="bx-list-and-detail__empty" id="detail-title">{this.emptyText}</p>;
+    if (!found) return <p part="empty" class="cf-list-and-detail__empty" id="detail-title">{this.emptyText}</p>;
     const Title = headingTag(this.headingLevel, 2);
     const heading = itemText(found, 'heading');
     return [
-        <button part="back" class="bx-list-and-detail__back" type="button" onClick={this.handleBack}>
-          <Icon name="arrow-left" class="bx-list-and-detail__back-icon" />{this.backLabel}
+        <button part="back" class="cf-list-and-detail__back" type="button" onClick={this.handleBack}>
+          <Icon name="arrow-left" class="cf-list-and-detail__back-icon" />{this.backLabel}
         </button>,
-        <header part="detail-header" class="bx-list-and-detail__detail-header">
-          {this.detailEyebrow ? <p part="eyebrow" class="bx-eyebrow-label">{this.detailEyebrow}</p> : null}
-          <div class="bx-list-and-detail__detail-title">
-            <Title part="detail-title" class="bx-section-heading bx-list-and-detail__heading" id="detail-title" tabindex="-1" title={heading}>{heading}</Title>
+        <header part="detail-header" class="cf-list-and-detail__detail-header">
+          {this.detailEyebrow ? <p part="eyebrow" class="cf-eyebrow-label">{this.detailEyebrow}</p> : null}
+          <div class="cf-list-and-detail__detail-title">
+            <Title part="detail-title" class="cf-section-heading cf-list-and-detail__heading" id="detail-title" tabindex="-1" title={heading}>{heading}</Title>
             <slot name="status"></slot>
           </div>
         </header>,
         <slot></slot>,
-        this.slots.has('actions') ? <div part="actions" class="bx-list-and-detail__actions"><slot name="actions"></slot></div> : null,
+        this.slots.has('actions') ? <div part="actions" class="cf-list-and-detail__actions"><slot name="actions"></slot></div> : null,
     ];
   }
 
@@ -219,12 +219,12 @@ export class BxListAndDetail {
     const items = this.items.elements;
     const found = items.find((item) => itemText(item, 'value') === this.selected);
     return (
-      <section part="base" class="bx-list-and-detail" data-view={this.view} aria-label={this.label || this.heading || undefined} onKeyDown={this.handleEscape}>
+      <section part="base" class="cf-list-and-detail" data-view={this.view} aria-label={this.label || this.heading || undefined} onKeyDown={this.handleEscape}>
         {this.renderListPane(items, Boolean(found))}
-        <article part="detail" class="bx-list-and-detail__detail" aria-labelledby="detail-title">
+        <article part="detail" class="cf-list-and-detail__detail" aria-labelledby="detail-title">
           {this.renderDetail(found)}
         </article>
-        <p class="bx-visually-hidden-text" role="status">{this.status}</p>
+        <p class="cf-visually-hidden-text" role="status">{this.status}</p>
       </section>
     );
   }

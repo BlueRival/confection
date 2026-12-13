@@ -15,12 +15,12 @@ const DEFAULT_PERIOD = 'last30';
 /**
  * Period selection lets a user choose the time period a page reports on, and states that period in words above the
  * data. The user picks a preset, or "Custom range" and types two dates. The data is the content between the tags. The
- * element does not know the data: it fires `bx-period-change` with the new range, and the page puts the matching
+ * element does not know the data: it fires `cf-period-change` with the new range, and the page puts the matching
  * numbers between the tags. Today is the current date in the time zone of `time-zone` (an IANA name such as "Europe/Paris"), or in the
  * reader's time zone when `time-zone` is not set, unless `today` is set.
  *
  * @slot - The data under the controls: the numbers, chart, or table that the period controls.
- * @fires bx-period-change - When the shown period changes, and once when the element first shows a period. Detail:
+ * @fires cf-period-change - When the shown period changes, and once when the element first shows a period. Detail:
  *   `{ start, end, label, period }`. `start` and `end` are ISO dates, `label` is the period in words, and `period` is
  *   the preset or `custom`.
  * @part base - The outer container.
@@ -34,14 +34,14 @@ const DEFAULT_PERIOD = 'last30';
  * @part status - The live region that announces the new period.
  */
 @Component({
-  tag: 'bx-period-selection',
+  tag: 'cf-period-selection',
   styleUrls: [
     '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../../layout-primitives/stack/stack.css',
     'period-selection.css', 'period-selection.host.css',
   ],
   shadow: true,
 })
-export class BxPeriodSelection {
+export class CfPeriodSelection {
   @Element() host!: HTMLElement;
 
   /** The chosen period: a preset value or custom. */
@@ -65,7 +65,7 @@ export class BxPeriodSelection {
   @State() errors: RangeError[] = [];
   @State() announcement = '';
   /** When the shown period changes, and once when the element first shows a period. Detail: `{ start, end, label, period }`. `start` and `end` are ISO dates, `label` is the period in words, and `period` is the preset or `custom`. */
-  @Event({ eventName: 'bx-period-change', bubbles: true, composed: true, cancelable: false }) bxPeriodChange!: EventEmitter<{ start: string; end: string; label: string; period: string }>;
+  @Event({ eventName: 'cf-period-change', bubbles: true, composed: true, cancelable: false }) cfPeriodChange!: EventEmitter<{ start: string; end: string; label: string; period: string }>;
 
   private fired = '';
   private readonly slots = new SlotWatcher(() => this.host);
@@ -109,7 +109,7 @@ export class BxPeriodSelection {
     const { start, end, preset } = this.applied;
     if (this.fired === `${start}|${end}`) return;
     this.fired = `${start}|${end}`;
-    this.bxPeriodChange.emit({ start, end, label: this.statement(), period: preset });
+    this.cfPeriodChange.emit({ start, end, label: this.statement(), period: preset });
   }
 
   // Applies the custom range, or keeps the previous period and lists the problems. Returns true when it applied.
@@ -142,18 +142,18 @@ export class BxPeriodSelection {
 
   private renderRange() {
     return (
-      <div part="range-fields" class="bx-period-selection__range">
-        <div class="bx-period-selection__field">
-          <bx-text-input id="period-from" label="From" hint="For example, 07/01/2026" width="20" inputmode="numeric"
+      <div part="range-fields" class="cf-period-selection__range">
+        <div class="cf-period-selection__field">
+          <cf-text-input id="period-from" label="From" hint="For example, 07/01/2026" width="20" inputmode="numeric"
             autocomplete="off" value={this.from} error={this.fieldError('from')}
-            onInput={(event: Event) => { this.from = (event.target as HTMLInputElement).value; }}></bx-text-input>
+            onInput={(event: Event) => { this.from = (event.target as HTMLInputElement).value; }}></cf-text-input>
         </div>
-        <div class="bx-period-selection__field">
-          <bx-text-input id="period-to" label="To" hint="For example, 10/30/2026" width="20" inputmode="numeric"
+        <div class="cf-period-selection__field">
+          <cf-text-input id="period-to" label="To" hint="For example, 10/30/2026" width="20" inputmode="numeric"
             autocomplete="off" value={this.to} error={this.fieldError('to')}
-            onInput={(event: Event) => { this.to = (event.target as HTMLInputElement).value; }}></bx-text-input>
+            onInput={(event: Event) => { this.to = (event.target as HTMLInputElement).value; }}></cf-text-input>
         </div>
-        <div class="bx-period-selection__actions"><bx-button part="apply" type="submit">Apply period</bx-button></div>
+        <div class="cf-period-selection__actions"><cf-button part="apply" type="submit">Apply period</cf-button></div>
       </div>
     );
   }
@@ -162,14 +162,14 @@ export class BxPeriodSelection {
     const problems = this.errors.length;
     const hint = spaced('The', values.brand.adjective, 'fiscal year starts', `${values.fiscal.startMonth}\u00a01.`);
     return (
-      <form part="controls" class="bx-period-selection" noValidate aria-label={this.label} onSubmit={this.handleSubmit}>
-        {problems ? <bx-error-summary part="error-summary"
+      <form part="controls" class="cf-period-selection" noValidate aria-label={this.label} onSubmit={this.handleSubmit}>
+        {problems ? <cf-error-summary part="error-summary"
           heading={`Fix ${problems} ${problems === 1 ? 'problem' : 'problems'} before you apply the period`}
-          errors={this.errors}></bx-error-summary> : null}
-        <div class="bx-period-selection__controls">
-          <div class="bx-period-selection__field bx-period-selection__field--select">
-            <bx-select part="select" id="period-select" label="Period" hint={hint}
-              options={this.presets} value={this.period} onChange={this.handlePeriod}></bx-select>
+          errors={this.errors}></cf-error-summary> : null}
+        <div class="cf-period-selection__controls">
+          <div class="cf-period-selection__field cf-period-selection__field--select">
+            <cf-select part="select" id="period-select" label="Period" hint={hint}
+              options={this.presets} value={this.period} onChange={this.handlePeriod}></cf-select>
           </div>
           {this.period === 'custom' ? this.renderRange() : null}
         </div>
@@ -181,14 +181,14 @@ export class BxPeriodSelection {
     const { start, end, note } = this.applied;
     const Heading = headingTag(this.headingLevel, 2);
     return (
-      <div part="base" class="bx-stack">
+      <div part="base" class="cf-stack">
         {this.renderControls()}
-        <div class="bx-stack bx-stack--tight">
-          <Heading part="statement" class="bx-period-selection__statement" id="statement">{words(start, end)}{note
-            ? [' ', <span class="bx-period-selection__detail">({note})</span>] : null}</Heading>
-          {this.slots.has() ? <div part="data" class="bx-period-selection__data"><slot></slot></div> : null}
+        <div class="cf-stack cf-stack--tight">
+          <Heading part="statement" class="cf-period-selection__statement" id="statement">{words(start, end)}{note
+            ? [' ', <span class="cf-period-selection__detail">({note})</span>] : null}</Heading>
+          {this.slots.has() ? <div part="data" class="cf-period-selection__data"><slot></slot></div> : null}
         </div>
-        <p part="status" class="bx-visually-hidden-text" role="status">{this.announcement}</p>
+        <p part="status" class="cf-visually-hidden-text" role="status">{this.announcement}</p>
       </div>
     );
   }

@@ -5,8 +5,8 @@ import { checkContract } from '../../../../spec-support/contract.ts';
 import { samples } from './draft-marker.samples.ts';
 
 describe('draft-marker', () => {
-  it('renders bx-draft-marker with its defaults', async () => {
-    const host = await mount('<bx-draft-marker></bx-draft-marker>');
+  it('renders cf-draft-marker with its defaults', async () => {
+    const host = await mount('<cf-draft-marker></cf-draft-marker>');
     expect(host.classList.contains('hydrated')).toBe(true);
   });
 });

@@ -1,40 +1,40 @@
 /* Implements components/status-dot/spec.md, spec version 0.1.0. */
-@layer bx.elements {
-  .bx-status-dot {
-    --_dot: var(--bx-color-status-neutral-icon);
+@layer cf.elements {
+  .cf-status-dot {
+    --_dot: var(--cf-color-status-neutral-icon);
     display: inline-flex;
     align-items: flex-start;
-    gap: var(--bx-space-100);
-    color: var(--bx-color-text-primary);
-    font-family: var(--bx-type-body-md-font-family);
-    font-weight: var(--bx-type-body-md-font-weight);
-    font-size: var(--bx-type-body-md-font-size);
-    line-height: var(--bx-type-body-md-line-height);
-    letter-spacing: var(--bx-type-body-md-letter-spacing);
+    gap: var(--cf-space-100);
+    color: var(--cf-color-text-primary);
+    font-family: var(--cf-type-body-md-font-family);
+    font-weight: var(--cf-type-body-md-font-weight);
+    font-size: var(--cf-type-body-md-font-size);
+    line-height: var(--cf-type-body-md-line-height);
+    letter-spacing: var(--cf-type-body-md-letter-spacing);
   }
 
   /* The dot sits on the first line of text. The text always names the state. */
-  .bx-status-dot::before {
+  .cf-status-dot::before {
     content: "";
     flex: none;
     inline-size: 0.625em;
     block-size: 0.625em;
     margin-block-start: 0.4em;
-    border-radius: var(--bx-radius-pill);
+    border-radius: var(--cf-radius-pill);
     background: var(--_dot);
     forced-color-adjust: none;
   }
 
-  .bx-status-dot--success { --_dot: var(--bx-color-status-success-icon); }
-  .bx-status-dot--warning { --_dot: var(--bx-color-status-warning-icon); }
-  .bx-status-dot--error { --_dot: var(--bx-color-status-error-icon); }
-  .bx-status-dot--info { --_dot: var(--bx-color-status-info-icon); }
+  .cf-status-dot--success { --_dot: var(--cf-color-status-success-icon); }
+  .cf-status-dot--warning { --_dot: var(--cf-color-status-warning-icon); }
+  .cf-status-dot--error { --_dot: var(--cf-color-status-error-icon); }
+  .cf-status-dot--info { --_dot: var(--cf-color-status-info-icon); }
 
-  .bx-status-dot__label {
-    font-weight: var(--bx-font-weight-semibold);
+  .cf-status-dot__label {
+    font-weight: var(--cf-font-weight-semibold);
   }
 
-  .bx-status-dot__detail {
-    color: var(--bx-color-text-secondary);
+  .cf-status-dot__detail {
+    color: var(--cf-color-text-secondary);
   }
 }

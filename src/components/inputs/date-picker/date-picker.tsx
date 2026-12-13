@@ -1,7 +1,7 @@
 // A text field for a date, with a button that opens a calendar. It renders the form field, text input, button, and date picker inside its shadow root, and the calendar inside its popup.
 import { AttachInternals, Component, Element, Method, Prop, State, Watch, h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
-import { BxTextControl } from '../../../shared/text-control';
+import { CfTextControl } from '../../../shared/text-control';
 import { blocked, checkText, formatLong, formatUS, isValidISO, todayOf } from '../../../shared/dates';
 import type { CheckTextOptions } from '../../../shared/dates';
 import { Icon } from '../../../shared/icon/icon';
@@ -26,7 +26,7 @@ import type { CalendarElement, CalendarSelectDetail, DateDisabled } from '../cal
  * @part icon - Each icon it shows.
  */
 @Component({
-  tag: 'bx-date-picker',
+  tag: 'cf-date-picker',
   styleUrls: [
     '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../form-field/form-field.css',
     '../../feedback/inline-validation-message/inline-validation-message.css', '../text-input/text-input.css',
@@ -36,7 +36,7 @@ import type { CalendarElement, CalendarSelectDetail, DateDisabled } from '../cal
   shadow: { delegatesFocus: true },
   formAssociated: true,
 })
-export class BxDatePicker extends BxTextControl {
+export class CfDatePicker extends CfTextControl {
   @Element() host!: HTMLElement;
   @AttachInternals() internals!: ElementInternals;
 
@@ -88,11 +88,11 @@ export class BxDatePicker extends BxTextControl {
   }
 
   get calendar(): CalendarElement | null {
-    return this.host.shadowRoot?.querySelector<CalendarElement>('bx-calendar') ?? null;
+    return this.host.shadowRoot?.querySelector<CalendarElement>('cf-calendar') ?? null;
   }
 
   get button(): HTMLElement | null {
-    return this.host.shadowRoot?.querySelector<HTMLElement>('.bx-date-picker__button') ?? null;
+    return this.host.shadowRoot?.querySelector<HTMLElement>('.cf-date-picker__button') ?? null;
   }
 
   // A date the consumer sets fills the text. A date the user typed does not rewrite what was typed.
@@ -116,15 +116,15 @@ export class BxDatePicker extends BxTextControl {
 
   override renderHint(): VNode {
     const format = `Use the format MM/DD/YYYY, for example ${this.example}.`;
-    return <p class="bx-form-field__hint" id="hint">{this.hint ? `${this.hint} ` : ''}{format}</p>;
+    return <p class="cf-form-field__hint" id="hint">{this.hint ? `${this.hint} ` : ''}{format}</p>;
   }
 
   override renderError(): VNode | null {
     const message = this.shownError;
     return message ? (
-      <p role="paragraph" class="bx-inline-validation-message" id="error">
-        <Icon name="error" class="bx-inline-validation-message__icon" />
-        <span class="bx-visually-hidden-text">Error: </span>{message}
+      <p role="paragraph" class="cf-inline-validation-message" id="error">
+        <Icon name="error" class="cf-inline-validation-message__icon" />
+        <span class="cf-visually-hidden-text">Error: </span>{message}
       </p>
     ) : null;
   }
@@ -147,8 +147,8 @@ export class BxDatePicker extends BxTextControl {
     super.componentDidRender();
     if (this.placeWanted) {
       this.placeWanted = false;
-      const popup = this.host.shadowRoot?.querySelector<HTMLElement>('.bx-date-picker__popup');
-      const field = this.host.shadowRoot?.querySelector('.bx-date-picker__field');
+      const popup = this.host.shadowRoot?.querySelector<HTMLElement>('.cf-date-picker__popup');
+      const field = this.host.shadowRoot?.querySelector('.cf-date-picker__field');
       if (popup && field) ({ above: this._above, end: this._end } = placePopup(popup, field));
     }
     if (this.focusWanted) {
@@ -268,16 +268,16 @@ export class BxDatePicker extends BxTextControl {
 
   private renderField(): VNode {
     return (
-      <div class="bx-date-picker__field">
-        <input part="input" id="control" class="bx-text-input bx-date-picker__input" type="text" inputMode="numeric"
+      <div class="cf-date-picker__field">
+        <input part="input" id="control" class="cf-text-input cf-date-picker__input" type="text" inputMode="numeric"
           autocomplete="off" name={this.name || undefined} value={this._text} ref={liveValue(this._text)}
           required={this.required} disabled={this.disabled} aria-invalid={this.shownError ? 'true' : undefined}
           aria-describedby={this.describedBy} onInput={this.handleFieldInput} onChange={this.handleFieldChange}
           onKeyDown={this.handleInputKeydown} />
-        <button part="button" type="button" class="bx-date-picker__button" disabled={this.disabled}
+        <button part="button" type="button" class="cf-date-picker__button" disabled={this.disabled}
           aria-haspopup="dialog" aria-expanded={this.open ? 'true' : 'false'} aria-controls="popup"
           aria-label={this.value ? `Change date, ${formatLong(this.value)}` : 'Choose date'} onClick={this.handleToggle}>
-          <Icon name="calendar" class="bx-date-picker__icon" />
+          <Icon name="calendar" class="cf-date-picker__icon" />
         </button>
       </div>
     );
@@ -285,14 +285,14 @@ export class BxDatePicker extends BxTextControl {
 
   private renderPopup(): VNode {
     return (
-      <div part="popup" id="popup" class="bx-date-picker__popup" role="dialog" aria-label="Choose date" tabindex="-1">
-        <bx-calendar part="calendar" plain value={this.value || undefined} today={this.today || undefined}
+      <div part="popup" id="popup" class="cf-date-picker__popup" role="dialog" aria-label="Choose date" tabindex="-1">
+        <cf-calendar part="calendar" plain value={this.value || undefined} today={this.today || undefined}
           timeZone={this.timeZone || undefined} min={this.min || undefined} max={this.max || undefined}
-          isDateDisabled={this.isDateDisabled} onBx-select={this.handleSelect}></bx-calendar>
-        <div class="bx-date-picker__footer">
-          <button type="button" class="bx-button bx-button--tertiary bx-button--sm"
+          isDateDisabled={this.isDateDisabled} onCf-select={this.handleSelect}></cf-calendar>
+        <div class="cf-date-picker__footer">
+          <button type="button" class="cf-button cf-button--tertiary cf-button--sm"
             disabled={blocked(this.todayDate, this.limits)} onClick={this.handleToday}>Today</button>
-          <button type="button" class="bx-button bx-button--tertiary bx-button--sm" onClick={this.handleClose}>Close</button>
+          <button type="button" class="cf-button cf-button--tertiary cf-button--sm" onClick={this.handleClose}>Close</button>
         </div>
       </div>
     );
@@ -300,14 +300,14 @@ export class BxDatePicker extends BxTextControl {
 
   render(): VNode {
     const picker = {
-      'bx-date-picker': true,
-      'bx-date-picker--open': this.open,
-      'bx-date-picker--above': this._above,
-      'bx-date-picker--end': this._end,
-      'bx-date-picker--full-width': this.fullWidth,
+      'cf-date-picker': true,
+      'cf-date-picker--open': this.open,
+      'cf-date-picker--above': this._above,
+      'cf-date-picker--end': this._end,
+      'cf-date-picker--full-width': this.fullWidth,
     };
     return (
-      <div part="field" class={{ 'bx-form-field': true, 'bx-form-field--error': Boolean(this.shownError) }}>
+      <div part="field" class={{ 'cf-form-field': true, 'cf-form-field--error': Boolean(this.shownError) }}>
         {this.renderAbove()}
         <div class={picker} onKeyDown={this.handleKeydown} onFocusout={this.handleFocusout}>
           {this.renderBox(this.renderField())}

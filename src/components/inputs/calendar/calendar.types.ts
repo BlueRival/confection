@@ -1,7 +1,7 @@
 /** A function that takes an ISO date and returns true when the date cannot be chosen. */
 export type DateDisabled = (iso: string) => boolean;
 
-/** What the `bx-select` event of the calendar carries: `value` in single mode, `start` and `end` in range mode. */
+/** What the `cf-select` event of the calendar carries: `value` in single mode, `start` and `end` in range mode. */
 export interface CalendarSelectDetail {
   value?: string;
   start?: string;

@@ -7,11 +7,11 @@ import { samples } from './document-title-block.samples.ts';
 const sheet = fs.readFileSync(path.join(import.meta.dirname, 'document-title-block.css'), 'utf8');
 
 describe('document-title-block', () => {
-  it('styles the class bx-document-title-block', () => {
-    expect(sheet).toMatch(/\.bx-document-title-block(?![a-z0-9-])/);
+  it('styles the class cf-document-title-block', () => {
+    expect(sheet).toMatch(/\.cf-document-title-block(?![a-z0-9-])/);
   });
 });
 
 checkContract(import.meta.dirname, samples, {
-  classes: ['bx-document-title-block--preview'],
+  classes: ['cf-document-title-block--preview'],
 });

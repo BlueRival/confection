@@ -32,6 +32,6 @@ describe('hideNames', () => {
   it('gives a name that starts with an underscore its code everywhere, also where it is watched by its name', () => {
     expect(hideNames("@State() _active = 0;\n@Watch('_active') changed(): void { this._active = 1; }")).toBe(`@State() ${code('active')} = 0;\n@Watch('${code('active')}') changed(): void { this.${code('active')} = 1; }`);
     expect(hideNames('  private _open = 1;\n  run(): void { this._open = 2; }')).toBe(`  private ${code('open')} = 1;\n  run(): void { this.${code('open')} = 2; }`);
-    expect(hideNames('class="bx-tab__label"; --bx-_gap; __filename')).toBe('class="bx-tab__label"; --bx-_gap; __filename');
+    expect(hideNames('class="cf-tab__label"; --cf-_gap; __filename')).toBe('class="cf-tab__label"; --cf-_gap; __filename');
   });
 });

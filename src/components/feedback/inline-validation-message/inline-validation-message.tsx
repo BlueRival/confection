@@ -15,23 +15,23 @@ const PREFIXES: Readonly<Record<string, string>> = { error: 'Error: ', success: 
  * @part text - The message text, with its hidden prefix.
  */
 @Component({
-  tag: 'bx-inline-validation-message',
+  tag: 'cf-inline-validation-message',
   styleUrls: [
     '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'inline-validation-message.css',
     'inline-validation-message.host.css',
   ],
   shadow: true,
 })
-export class BxInlineValidationMessage {
+export class CfInlineValidationMessage {
   /** The kind of message: error or success. */
   @Prop({ reflect: true }) variant: 'error' | 'success' = 'error';
 
   render() {
     const variant = this.variant === 'success' ? 'success' : 'error';
     return (
-      <p part="base" role="paragraph" class={{ 'bx-inline-validation-message': true, 'bx-inline-validation-message--success': variant === 'success' }}>
-        <Icon name={variant} class="bx-inline-validation-message__icon" />
-        <span part="text"><span part="prefix" class="bx-visually-hidden-text">{PREFIXES[variant]}</span><slot></slot></span>
+      <p part="base" role="paragraph" class={{ 'cf-inline-validation-message': true, 'cf-inline-validation-message--success': variant === 'success' }}>
+        <Icon name={variant} class="cf-inline-validation-message__icon" />
+        <span part="text"><span part="prefix" class="cf-visually-hidden-text">{PREFIXES[variant]}</span><slot></slot></span>
       </p>
     );
   }

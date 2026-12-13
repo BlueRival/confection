@@ -1,45 +1,45 @@
 /* Implements components/status-card/spec.md, spec version 0.2.0. */
-@layer bx.elements {
+@layer cf.elements {
   /* The shell comes from card.css and the pill from status-pill.css. This block sets the status row and the
      freshness line. */
-  .bx-status-card__status {
+  .cf-status-card__status {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: var(--bx-space-100) var(--bx-space-150);
+    gap: var(--cf-space-100) var(--cf-space-150);
   }
 
-  .bx-status-card__detail {
+  .cf-status-card__detail {
     min-width: 0;
-    color: var(--bx-color-text-secondary);
-    font-family: var(--bx-type-body-sm-font-family);
-    font-weight: var(--bx-type-body-sm-font-weight);
-    font-size: var(--bx-type-body-sm-font-size);
-    line-height: var(--bx-type-body-sm-line-height);
+    color: var(--cf-color-text-secondary);
+    font-family: var(--cf-type-body-sm-font-family);
+    font-weight: var(--cf-type-body-sm-font-weight);
+    font-size: var(--cf-type-body-sm-font-size);
+    line-height: var(--cf-type-body-sm-line-height);
   }
 
-  .bx-status-card__freshness {
+  .cf-status-card__freshness {
     display: inline-flex;
     align-items: center;
-    gap: var(--bx-space-050);
+    gap: var(--cf-space-050);
     margin: 0;
-    color: var(--bx-color-text-secondary);
-    font-family: var(--bx-type-caption-font-family);
-    font-weight: var(--bx-type-caption-font-weight);
-    font-size: var(--bx-type-caption-font-size);
-    line-height: var(--bx-type-caption-line-height);
+    color: var(--cf-color-text-secondary);
+    font-family: var(--cf-type-caption-font-family);
+    font-weight: var(--cf-type-caption-font-weight);
+    font-size: var(--cf-type-caption-font-size);
+    line-height: var(--cf-type-caption-line-height);
     font-variant-numeric: tabular-nums;
   }
 
-  .bx-status-card__icon {
+  .cf-status-card__icon {
     flex: none;
     inline-size: 1.25em;
     block-size: 1.25em;
   }
 
   /* Stale: the data is older than its refresh interval. The warning icon and the word "Stale" carry the meaning. */
-  .bx-status-card__freshness--stale {
-    color: var(--bx-color-status-warning-text);
-    font-weight: var(--bx-font-weight-semibold);
+  .cf-status-card__freshness--stale {
+    color: var(--cf-color-status-warning-text);
+    font-weight: var(--cf-font-weight-semibold);
   }
 }

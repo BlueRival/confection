@@ -4,7 +4,7 @@
 // own because Stencil reads a base class only through an import.
 import { Prop, State, Watch, h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
-import { BxSkeletonElement } from './skeleton';
+import { CfSkeletonElement } from './skeleton';
 import { marked } from './text-kinds';
 import { placeTooltip } from './place-tooltip';
 import type { TooltipAnchor } from './place-tooltip';
@@ -18,7 +18,7 @@ import type { NumberFormat, Size } from './setting-types';
  * Base class of every chart. A subclass sets `kind` (for the keyboard hint), implements `points` (the readable values,
  * in reading order, as { label, value, series }), `tableColumns` and `tableRows`, and `renderPlot(width, height)`.
  */
-export abstract class BxChart extends BxSkeletonElement {
+export abstract class CfChart extends CfSkeletonElement {
   protected override skeletonKind = 'area' as const;
 
   /** The data to draw, as a list of rows. */
@@ -130,7 +130,7 @@ export abstract class BxChart extends BxSkeletonElement {
   // Places the tooltip next to the active mark, where it covers no label (placeTooltip). Subclasses set this.anchor = { x, y } while rendering.
   componentDidRender(): void {
     const root = this.host.shadowRoot;
-    const tip = root?.querySelector<HTMLElement>('.bx-chart-tooltip');
+    const tip = root?.querySelector<HTMLElement>('.cf-chart-tooltip');
     if (tip && this.anchor) {
       const plot = root?.querySelector('[part="plot"]');
       const { x, y } = placeTooltip({
@@ -147,9 +147,9 @@ export abstract class BxChart extends BxSkeletonElement {
   protected renderTooltip(): VNode | null {
     const r = this.reading();
     return r ? (
-      <div class="bx-chart-tooltip" part="tooltip" aria-hidden="true">
-        <span class="bx-chart-tooltip__value">{r.value}</span>
-        <span class="bx-chart-tooltip__label">{r.label}</span>
+      <div class="cf-chart-tooltip" part="tooltip" aria-hidden="true">
+        <span class="cf-chart-tooltip__value">{r.value}</span>
+        <span class="cf-chart-tooltip__label">{r.label}</span>
       </div>
     ) : null;
   }
@@ -157,19 +157,19 @@ export abstract class BxChart extends BxSkeletonElement {
   protected renderTable(): VNode | null {
     if (this.hideTable) return null;
     const numeric = this.tableNumeric;
-    const end = (i: number): Record<string, boolean> => ({ 'bx-chart-data-table__number': numeric[i] === true });
+    const end = (i: number): Record<string, boolean> => ({ 'cf-chart-data-table__number': numeric[i] === true });
     return (
-      <details class="bx-chart-data-table" part="table">
-        <summary class="bx-chart-data-table__toggle">Show the data as a table</summary>
-        <div class="bx-table__wrapper bx-chart-data-table__scroll">
-          <table class="bx-table bx-table--compact bx-chart-data-table__table">
-            <caption class="bx-visually-hidden-text">{this.label}</caption>
-            <thead class="bx-table__head"><tr class="bx-table__row">{this.tableColumns.map((c, i) => (
-              <th scope="col" class={{ 'bx-table__header-cell': true, ...end(i) }}>{c}</th>))}</tr></thead>
-            <tbody class="bx-table__body">{this.tableRows.map((row) => (
-              <tr class="bx-table__row">{row.map((cell, i) => (i
-                ? <td class={{ 'bx-table__cell': true, ...end(i) }}>{marked(cell)}</td>
-                : <th scope="row" class={{ 'bx-table__cell': true, 'bx-table__cell--row-header': true, ...end(i) }}>{marked(cell)}</th>))}</tr>))}</tbody>
+      <details class="cf-chart-data-table" part="table">
+        <summary class="cf-chart-data-table__toggle">Show the data as a table</summary>
+        <div class="cf-table__wrapper cf-chart-data-table__scroll">
+          <table class="cf-table cf-table--compact cf-chart-data-table__table">
+            <caption class="cf-visually-hidden-text">{this.label}</caption>
+            <thead class="cf-table__head"><tr class="cf-table__row">{this.tableColumns.map((c, i) => (
+              <th scope="col" class={{ 'cf-table__header-cell': true, ...end(i) }}>{c}</th>))}</tr></thead>
+            <tbody class="cf-table__body">{this.tableRows.map((row) => (
+              <tr class="cf-table__row">{row.map((cell, i) => (i
+                ? <td class={{ 'cf-table__cell': true, ...end(i) }}>{marked(cell)}</td>
+                : <th scope="row" class={{ 'cf-table__cell': true, 'cf-table__cell--row-header': true, ...end(i) }}>{marked(cell)}</th>))}</tr>))}</tbody>
           </table>
         </div>
       </details>
@@ -182,9 +182,9 @@ export abstract class BxChart extends BxSkeletonElement {
   }
 
   // Extra classes on the figure, for a chart whose stylesheet styles the figure itself.
-  protected get figureClass(): string { return 'bx-chart-axis'; }
+  protected get figureClass(): string { return 'cf-chart-axis'; }
   // Extra classes on the focusable plot area.
-  protected get plotClass(): string { return 'bx-chart-axis__plot'; }
+  protected get plotClass(): string { return 'cf-chart-axis__plot'; }
   // What one arrow key press reads, for the plot's accessible name: "each value", "each date", "each bar".
   protected get readUnit(): string { return 'value'; }
   // The width and height of the drawing handed to renderPlot(). A chart whose drawing is not the full width returns its own.
@@ -204,7 +204,7 @@ export abstract class BxChart extends BxSkeletonElement {
         aria-label={`${this.label}. ${this.kind}. Use the arrow keys to read each ${this.readUnit}.`}
         aria-describedby={this.summary ? 'summary' : undefined}
         onKeyDown={this.onKey} onBlur={this.clearActive} onPointerLeave={this.clearActive}>
-        {this.width ? <svg class="bx-chart-axis__svg" width={pw} height={ph} viewBox={`0 0 ${pw} ${ph}`} aria-hidden="true">{this.renderPlot(pw, ph)}</svg> : null}
+        {this.width ? <svg class="cf-chart-axis__svg" width={pw} height={ph} viewBox={`0 0 ${pw} ${ph}`} aria-hidden="true">{this.renderPlot(pw, ph)}</svg> : null}
         {this.renderTooltip()}
       </div>
     );
@@ -222,8 +222,8 @@ export abstract class BxChart extends BxSkeletonElement {
     return (
       <figure class={this.figureClass} part="figure">
         {this.renderBody()}
-        {this.summary ? <figcaption class="bx-chart-axis__summary" id="summary">{this.summary}</figcaption> : null}
-        <p class="bx-visually-hidden-text" aria-live="polite">{r ? `${r.label}: ${r.value}` : ''}</p>
+        {this.summary ? <figcaption class="cf-chart-axis__summary" id="summary">{this.summary}</figcaption> : null}
+        <p class="cf-visually-hidden-text" aria-live="polite">{r ? `${r.label}: ${r.value}` : ''}</p>
         {this.renderTable()}
       </figure>
     );

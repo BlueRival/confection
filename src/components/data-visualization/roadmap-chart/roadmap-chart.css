@@ -1,160 +1,160 @@
 /* Implements components/roadmap-chart/spec.md, spec version 0.1.0. */
-@layer bx.elements {
-  .bx-roadmap-chart {
+@layer cf.elements {
+  .cf-roadmap-chart {
     display: flex;
     flex-direction: column;
-    gap: var(--bx-space-150);
+    gap: var(--cf-space-150);
     min-inline-size: 0;
   }
 
   /* Status is shown by the fill and outline of the bar, by a shape beside the name, and by the word. Planned is an empty
      dashed outline, In progress is a tint with a solid outline, and Done is solid. */
-  .bx-roadmap-chart__bar {
+  .cf-roadmap-chart__bar {
     pointer-events: none;
   }
 
-  .bx-roadmap-chart__bar--planned {
-    fill: var(--bx-color-background-surface);
-    stroke: var(--bx-color-border-strong);
-    stroke-width: var(--bx-border-width-thick);
+  .cf-roadmap-chart__bar--planned {
+    fill: var(--cf-color-background-surface);
+    stroke: var(--cf-color-border-strong);
+    stroke-width: var(--cf-border-width-thick);
     stroke-dasharray: 5 4;
   }
 
-  .bx-roadmap-chart__bar--in-progress {
-    fill: color-mix(in srgb, var(--bx-color-dataviz-categorical-1) 16%, var(--bx-color-background-surface));
-    stroke: var(--bx-color-dataviz-categorical-1);
-    stroke-width: var(--bx-border-width-thick);
+  .cf-roadmap-chart__bar--in-progress {
+    fill: color-mix(in srgb, var(--cf-color-dataviz-categorical-1) 16%, var(--cf-color-background-surface));
+    stroke: var(--cf-color-dataviz-categorical-1);
+    stroke-width: var(--cf-border-width-thick);
   }
 
-  .bx-roadmap-chart__bar--done {
-    fill: var(--bx-color-dataviz-categorical-1);
+  .cf-roadmap-chart__bar--done {
+    fill: var(--cf-color-dataviz-categorical-1);
     stroke: none;
   }
 
-  .bx-roadmap-chart__ring {
+  .cf-roadmap-chart__ring {
     fill: none;
-    stroke-width: var(--bx-border-width-thick);
+    stroke-width: var(--cf-border-width-thick);
     pointer-events: none;
   }
 
-  .bx-roadmap-chart__ring--planned { stroke: var(--bx-color-text-primary); }
-  .bx-roadmap-chart__ring--in-progress { stroke: var(--bx-color-dataviz-categorical-1); }
-  .bx-roadmap-chart__ring--done {
-    fill: var(--bx-color-dataviz-ink-on-strong);
+  .cf-roadmap-chart__ring--planned { stroke: var(--cf-color-text-primary); }
+  .cf-roadmap-chart__ring--in-progress { stroke: var(--cf-color-dataviz-categorical-1); }
+  .cf-roadmap-chart__ring--done {
+    fill: var(--cf-color-dataviz-ink-on-strong);
     stroke: none;
   }
 
-  .bx-roadmap-chart__half {
-    fill: var(--bx-color-dataviz-categorical-1);
+  .cf-roadmap-chart__half {
+    fill: var(--cf-color-dataviz-categorical-1);
     stroke: none;
     pointer-events: none;
   }
 
-  .bx-roadmap-chart__check {
+  .cf-roadmap-chart__check {
     fill: none;
-    stroke: var(--bx-color-dataviz-categorical-1);
-    stroke-width: var(--bx-border-width-thick);
+    stroke: var(--cf-color-dataviz-categorical-1);
+    stroke-width: var(--cf-border-width-thick);
     stroke-linecap: round;
     stroke-linejoin: round;
     pointer-events: none;
   }
 
-  .bx-roadmap-chart__name {
-    fill: var(--bx-color-text-primary);
-    font-family: var(--bx-type-label-md-font-family);
-    font-weight: var(--bx-type-label-md-font-weight);
-    font-size: var(--bx-type-label-md-font-size);
+  .cf-roadmap-chart__name {
+    fill: var(--cf-color-text-primary);
+    font-family: var(--cf-type-label-md-font-family);
+    font-weight: var(--cf-type-label-md-font-weight);
+    font-size: var(--cf-type-label-md-font-size);
     pointer-events: none;
   }
 
-  .bx-roadmap-chart__status {
-    fill: var(--bx-color-text-secondary);
-    font-family: var(--bx-type-label-sm-font-family);
-    font-weight: var(--bx-type-label-sm-font-weight);
-    font-size: var(--bx-type-label-sm-font-size);
+  .cf-roadmap-chart__status {
+    fill: var(--cf-color-text-secondary);
+    font-family: var(--cf-type-label-sm-font-family);
+    font-weight: var(--cf-type-label-sm-font-weight);
+    font-size: var(--cf-type-label-sm-font-size);
     pointer-events: none;
   }
 
-  .bx-roadmap-chart__name--done,
-  .bx-roadmap-chart__status--done {
-    fill: var(--bx-color-dataviz-ink-on-strong);
+  .cf-roadmap-chart__name--done,
+  .cf-roadmap-chart__status--done {
+    fill: var(--cf-color-dataviz-ink-on-strong);
   }
 
   /* In the narrow layout the today line crosses the text above the bars, so that text has a halo in the surface color. */
-  .bx-roadmap-chart__name--outside,
-  .bx-roadmap-chart__status--outside {
+  .cf-roadmap-chart__name--outside,
+  .cf-roadmap-chart__status--outside {
     paint-order: stroke;
-    stroke: var(--bx-color-background-surface);
-    stroke-width: var(--bx-border-width-heavy);
+    stroke: var(--cf-color-background-surface);
+    stroke-width: var(--cf-border-width-heavy);
     stroke-linejoin: round;
   }
 
-  .bx-roadmap-chart__lane-label--band {
+  .cf-roadmap-chart__lane-label--band {
     paint-order: stroke;
-    stroke: var(--bx-color-background-surface-subtle);
-    stroke-width: var(--bx-border-width-heavy);
+    stroke: var(--cf-color-background-surface-subtle);
+    stroke-width: var(--cf-border-width-heavy);
     stroke-linejoin: round;
   }
 
-  .bx-roadmap-chart__bar--active {
+  .cf-roadmap-chart__bar--active {
     fill: none;
-    stroke: var(--bx-color-text-primary);
-    stroke-width: var(--bx-border-width-thick);
+    stroke: var(--cf-color-text-primary);
+    stroke-width: var(--cf-border-width-thick);
     stroke-dasharray: none;
   }
 
-  .bx-roadmap-chart__lane-label {
-    fill: var(--bx-color-text-primary);
-    font-family: var(--bx-type-label-md-font-family);
-    font-weight: var(--bx-type-label-md-font-weight);
-    font-size: var(--bx-type-label-md-font-size);
+  .cf-roadmap-chart__lane-label {
+    fill: var(--cf-color-text-primary);
+    font-family: var(--cf-type-label-md-font-family);
+    font-weight: var(--cf-type-label-md-font-weight);
+    font-size: var(--cf-type-label-md-font-size);
     pointer-events: none;
   }
 
-  .bx-roadmap-chart__lane-band {
-    fill: var(--bx-color-background-surface-subtle);
+  .cf-roadmap-chart__lane-band {
+    fill: var(--cf-color-background-surface-subtle);
     pointer-events: none;
   }
 
-  .bx-roadmap-chart__year {
-    fill: var(--bx-color-text-primary);
-    font-family: var(--bx-type-label-sm-font-family);
-    font-weight: var(--bx-font-weight-bold);
-    font-size: var(--bx-type-label-sm-font-size);
+  .cf-roadmap-chart__year {
+    fill: var(--cf-color-text-primary);
+    font-family: var(--cf-type-label-sm-font-family);
+    font-weight: var(--cf-font-weight-bold);
+    font-size: var(--cf-type-label-sm-font-size);
     paint-order: stroke;
-    stroke: var(--bx-color-background-surface);
-    stroke-width: var(--bx-border-width-heavy);
+    stroke: var(--cf-color-background-surface);
+    stroke-width: var(--cf-border-width-heavy);
     stroke-linejoin: round;
   }
 
-  .bx-roadmap-chart__quarter {
-    fill: var(--bx-color-text-secondary);
-    font-family: var(--bx-type-label-sm-font-family);
-    font-weight: var(--bx-type-label-sm-font-weight);
-    font-size: var(--bx-type-label-sm-font-size);
+  .cf-roadmap-chart__quarter {
+    fill: var(--cf-color-text-secondary);
+    font-family: var(--cf-type-label-sm-font-family);
+    font-weight: var(--cf-type-label-sm-font-weight);
+    font-size: var(--cf-type-label-sm-font-size);
     paint-order: stroke;
-    stroke: var(--bx-color-background-surface);
-    stroke-width: var(--bx-border-width-heavy);
+    stroke: var(--cf-color-background-surface);
+    stroke-width: var(--cf-border-width-heavy);
     stroke-linejoin: round;
   }
 
-  .bx-roadmap-chart__key {
+  .cf-roadmap-chart__key {
     flex: none;
   }
 
   @media (forced-colors: active) {
-    .bx-roadmap-chart__bar--in-progress,
-    .bx-roadmap-chart__bar--planned {
+    .cf-roadmap-chart__bar--in-progress,
+    .cf-roadmap-chart__bar--planned {
       fill: Canvas;
       stroke: CanvasText;
     }
 
-    .bx-roadmap-chart__bar--done {
+    .cf-roadmap-chart__bar--done {
       fill: CanvasText;
     }
 
-    .bx-roadmap-chart__name--done,
-    .bx-roadmap-chart__status--done {
+    .cf-roadmap-chart__name--done,
+    .cf-roadmap-chart__status--done {
       fill: Canvas;
     }
   }

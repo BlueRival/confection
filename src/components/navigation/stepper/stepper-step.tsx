@@ -8,11 +8,11 @@ import { Component, Element, Prop, h } from '@stencil/core';
  * @slot - The name of the step.
  */
 @Component({
-  tag: 'bx-stepper-step',
+  tag: 'cf-stepper-step',
   styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'stepper-step.host.css'],
   shadow: true,
 })
-export class BxStepperStep {
+export class CfStepperStep {
   @Element() host!: HTMLElement;
 
   /** The address the link opens. */

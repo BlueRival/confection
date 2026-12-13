@@ -7,8 +7,8 @@ import { samples } from './numeric-cell.samples.ts';
 const sheet = fs.readFileSync(path.join(import.meta.dirname, 'numeric-cell.css'), 'utf8');
 
 describe('numeric-cell', () => {
-  it('styles the class bx-numeric-cell', () => {
-    expect(sheet).toMatch(/\.bx-numeric-cell(?![a-z0-9-])/);
+  it('styles the class cf-numeric-cell', () => {
+    expect(sheet).toMatch(/\.cf-numeric-cell(?![a-z0-9-])/);
   });
 });
 

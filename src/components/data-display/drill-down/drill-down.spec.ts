@@ -15,21 +15,21 @@ interface DrillHost extends HTMLElement { level: string; heading: string; filter
 
 // The drill-down at the level "teams" with links in its figures, and the link by id.
 async function drill(settings: Record<string, unknown> = {}): Promise<{ host: DrillHost; link: (id: string) => HTMLElement }> {
-  const host = await mountElement<DrillHost>('bx-drill-down', { heading: 'Spend', level: 'teams', period: 'November 2026', filters: FILTERS, filter: 'all', ...settings }, FIGURES);
+  const host = await mountElement<DrillHost>('cf-drill-down', { heading: 'Spend', level: 'teams', period: 'November 2026', filters: FILTERS, filter: 'all', ...settings }, FIGURES);
   return { host, link: (id) => host.querySelector<HTMLElement>(`#${id}`)! };
 }
 
 afterEach(() => { vi.restoreAllMocks(); });
 
 describe('drill-down', () => {
-  it('renders bx-drill-down with its defaults', async () => {
-    const host = await mount('<bx-drill-down></bx-drill-down>');
+  it('renders cf-drill-down with its defaults', async () => {
+    const host = await mount('<cf-drill-down></cf-drill-down>');
     expect(host.classList.contains('hydrated')).toBe(true);
   });
 
   it('opens the level of a link in the figures, keeps the trail and the filter, moves the focus to the title, and tells the page once', async () => {
     const { host, link } = await drill({ eyebrow: 'Costs' });
-    const opens = heard(host, 'bx-drill-open');
+    const opens = heard(host, 'cf-drill-open');
     const open = await click(link('open-data'));
     expect(open.defaultPrevented).toBe(true);
     expect([host.level, host.heading, host.getAttribute('level')]).toEqual(['data', 'Data team', 'data']);
@@ -37,12 +37,12 @@ describe('drill-down', () => {
     expect(opens).toEqual([{ level: 'data', title: 'Data team', trail: host.trail, filter: 'all' }]);
     expect(host.shadowRoot?.activeElement).toBe(inside(host, '[part="title"]'));
     expect(document.title).toBe('Data team');
-    expect(Reflect.get(inside(host, 'bx-breadcrumb'), 'trail')).toEqual([{ text: 'Spend', href: '#level-0' }, { text: 'Data team' }]);
+    expect(Reflect.get(inside(host, 'cf-breadcrumb'), 'trail')).toEqual([{ text: 'Spend', href: '#level-0' }, { text: 'Data team' }]);
   });
 
   it('leaves links that are not a level, and other clicks, alone', async () => {
     const { host, link } = await drill();
-    const opens = heard(host, 'bx-drill-open');
+    const opens = heard(host, 'cf-drill-open');
     for (const id of ['plain', 'bare', 'b']) await click(link(id));
     expect([opens.length, host.level, host.trail]).toEqual([0, 'teams', []]);
     expect(inside(host, '[part="title"]').tagName).toBe('H1');
@@ -51,18 +51,18 @@ describe('drill-down', () => {
   it('returns to a level from the breadcrumb, with its filter, and tells the page', async () => {
     const trail = [{ id: 'teams', title: 'Spend', filter: 'all' }, { id: 'data', title: 'Data team', filter: 'data' }];
     const { host } = await drill({ heading: 'Compute', level: 'compute', filter: 'data', trail });
-    const backs = heard(host, 'bx-drill-back');
-    const crumb = inside(inside(host, 'bx-breadcrumb'), 'a[href="#level-0"]');
+    const backs = heard(host, 'cf-drill-back');
+    const crumb = inside(inside(host, 'cf-breadcrumb'), 'a[href="#level-0"]');
     const event = await click(crumb);
     expect(event.defaultPrevented).toBe(true);
     expect([host.level, host.heading, host.filter, host.trail]).toEqual(['teams', 'Spend', 'all', []]);
     expect(backs).toEqual([{ level: 'teams', title: 'Spend', trail: [], filter: 'all' }]);
-    expect(host.shadowRoot?.querySelector('bx-breadcrumb')).toBeNull();
+    expect(host.shadowRoot?.querySelector('cf-breadcrumb')).toBeNull();
   });
 
   it('returns one level with the browser Back button, and does nothing at the top', async () => {
     const { host, link } = await drill();
-    const backs = heard(host, 'bx-drill-back');
+    const backs = heard(host, 'cf-drill-back');
     await send(window, new PopStateEvent('popstate'));
     expect(backs).toHaveLength(0);
     await click(link('open-data'));
@@ -78,27 +78,27 @@ describe('drill-down', () => {
     const done = new Promise<number>((resolve) => { scrolled = resolve; });
     vi.spyOn(window, 'scrollTo').mockImplementation(((_x: number, y: number) => { if (y !== 0) scrolled(y); }) as typeof window.scrollTo);
     const { host } = await drill({ trail: [{ id: 'top', title: 'Top', filter: 'all', scroll: 340 }] });
-    await click(inside(inside(host, 'bx-breadcrumb'), 'a[href="#level-0"]'));
+    await click(inside(inside(host, 'cf-breadcrumb'), 'a[href="#level-0"]'));
     expect(await done).toBe(340);
   });
 
   it('says the period and the filter in the context line, with the label when a choice has no text', async () => {
     const { host } = await drill();
-    expect(textsOf(host, '.bx-drill-down__context-text')).toEqual(['November 2026, all teams']);
+    expect(textsOf(host, '.cf-drill-down__context-text')).toEqual(['November 2026, all teams']);
     host.filter = 'data';
     await send(host, new Event('x'));
-    expect(textsOf(host, '.bx-drill-down__context-text')).toEqual(['November 2026, Data team']);
+    expect(textsOf(host, '.cf-drill-down__context-text')).toEqual(['November 2026, Data team']);
   });
 
   it('tells the page the new filter, and shows no field for it when it is fixed or has no choices', async () => {
     const { host } = await drill();
-    const changes = heard(host, 'bx-filter-change');
-    const select = inside(host, 'bx-select');
+    const changes = heard(host, 'cf-filter-change');
+    const select = inside(host, 'cf-select');
     Reflect.set(select, 'value', 'data');
     await send(select, new Event('change', { bubbles: true }));
     expect([host.filter, changes]).toEqual(['data', [{ filter: 'data' }]]);
     const fixed = await drill({ fixedFilter: true });
-    expect(fixed.host.shadowRoot?.querySelector('bx-select')).toBeNull();
+    expect(fixed.host.shadowRoot?.querySelector('cf-select')).toBeNull();
     const none = await drill({ filters: [], filter: '', period: '' });
     expect(none.host.shadowRoot?.querySelector('[part="context"]')).toBeNull();
   });
@@ -111,5 +111,5 @@ describe('drill-down', () => {
 
 checkContract(import.meta.dirname, samples, {
   settings: ['filterLabel', 'level'],
-  classes: ['bx-drill-down__item', 'bx-drill-down__link'],
+  classes: ['cf-drill-down__item', 'cf-drill-down__link'],
 });

@@ -10,10 +10,10 @@ import { SlotWatcher } from '../../../shared/slots';
  * Below the wide range the navigation opens from a menu button as a full-width panel under the bar.
  *
  * @slot logo - An img with the logo, supplied by the consumer and used as supplied. Use the mark on a light surface and the lockup on a dark one.
- * @slot navigation - The main sections, normally a `bx-primary-navigation` with `variant="on-brand"`.
+ * @slot navigation - The main sections, normally a `cf-primary-navigation` with `variant="on-brand"`.
  * @slot search - A search field.
  * @slot actions - Buttons for the user menu and help.
- * @fires bx-toggle - When the navigation panel opens or closes. The detail holds `open`.
+ * @fires cf-toggle - When the navigation panel opens or closes. The detail holds `open`.
  * @part header - The native header element.
  * @part band - The brand band along the top edge.
  * @part bar - The bar that holds the content.
@@ -23,14 +23,14 @@ import { SlotWatcher } from '../../../shared/slots';
  * @part icon - Each icon it shows.
  */
 @Component({
-  tag: 'bx-app-header',
+  tag: 'cf-app-header',
   styleUrls: [
     '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../../brand-identity/brand-band/brand-band.css',
     'app-header.css', 'app-header.host.css',
   ],
   shadow: true,
 })
-export class BxAppHeader {
+export class CfAppHeader {
   @Element() host!: HTMLElement;
 
   /** The name of the service. */
@@ -48,7 +48,7 @@ export class BxAppHeader {
   /** Whether the navigation panel is open. */
   @Prop({ reflect: true, mutable: true }) menuOpen = false;
   /** When the navigation panel opens or closes. The detail holds `open`. */
-  @Event({ eventName: 'bx-toggle', bubbles: true, composed: true, cancelable: false }) bxToggle!: EventEmitter<{ open: boolean }>;
+  @Event({ eventName: 'cf-toggle', bubbles: true, composed: true, cancelable: false }) cfToggle!: EventEmitter<{ open: boolean }>;
 
   private readonly slots = new SlotWatcher(() => this.host);
 
@@ -70,7 +70,7 @@ export class BxAppHeader {
     if (event.key === 'Escape' && this.menuOpen) {
       event.preventDefault();
       this.setMenu(false);
-      this.host.shadowRoot?.querySelector<HTMLElement>('.bx-app-header__menu-button')?.focus();
+      this.host.shadowRoot?.querySelector<HTMLElement>('.cf-app-header__menu-button')?.focus();
     }
   };
 
@@ -86,7 +86,7 @@ export class BxAppHeader {
   private setMenu(open: boolean): void {
     if (open === this.menuOpen) return;
     this.menuOpen = open;
-    this.bxToggle.emit({ open });
+    this.cfToggle.emit({ open });
   }
 
   // A click on a link in the panel closes it, for single-page applications that do not reload.
@@ -96,20 +96,20 @@ export class BxAppHeader {
 
   private renderIdentity() {
     const names = [
-      <span class="bx-app-header__service">{this.serviceName}</span>,
-      this.accountName ? <span class="bx-app-header__account">{this.accountName}</span> : null,
+      <span class="cf-app-header__service">{this.serviceName}</span>,
+      this.accountName ? <span class="cf-app-header__account">{this.accountName}</span> : null,
     ];
     return this.href
-      ? <a part="identity" class="bx-app-header__identity" href={this.href}>{names}</a>
-      : <div part="identity" class="bx-app-header__identity">{names}</div>;
+      ? <a part="identity" class="cf-app-header__identity" href={this.href}>{names}</a>
+      : <div part="identity" class="cf-app-header__identity">{names}</div>;
   }
 
   private renderMenuButton() {
     return (
-      <button part="menu-button" class="bx-app-header__menu-button" type="button" aria-controls="navigation"
+      <button part="menu-button" class="cf-app-header__menu-button" type="button" aria-controls="navigation"
         aria-expanded={this.menuOpen ? 'true' : 'false'} aria-label={this.menuLabel}
         onClick={() => this.setMenu(!this.menuOpen)}>
-        <Icon name={this.menuOpen ? 'close' : 'menu'} class="bx-app-header__icon" />
+        <Icon name={this.menuOpen ? 'close' : 'menu'} class="cf-app-header__icon" />
       </button>
     );
   }
@@ -117,30 +117,30 @@ export class BxAppHeader {
   render() {
     const hasNavigation = this.slots.has('navigation');
     const classes = {
-      'bx-app-header': true,
-      'bx-app-header--light': this.variant === 'light',
-      'bx-app-header--collapsible': hasNavigation,
-      'bx-app-header--menu-open': hasNavigation && this.menuOpen,
+      'cf-app-header': true,
+      'cf-app-header--light': this.variant === 'light',
+      'cf-app-header--collapsible': hasNavigation,
+      'cf-app-header--menu-open': hasNavigation && this.menuOpen,
     };
     return (
       <header part="header" class={classes}>
-        {this.hideBrandBand ? null : <div part="band" class="bx-brand-band" aria-hidden="true"></div>}
-        <div part="bar" class="bx-app-header__bar">
-          <div class="bx-app-header__inner">
-            <div class="bx-app-header__start">
+        {this.hideBrandBand ? null : <div part="band" class="cf-brand-band" aria-hidden="true"></div>}
+        <div part="bar" class="cf-app-header__bar">
+          <div class="cf-app-header__inner">
+            <div class="cf-app-header__start">
               {hasNavigation ? this.renderMenuButton() : null}
-              <div class="bx-app-header__logo" hidden={!this.slots.has('logo')}>
-                <slot name="logo" {...{ class: 'bx-app-header__logo-slot' }}></slot>
+              <div class="cf-app-header__logo" hidden={!this.slots.has('logo')}>
+                <slot name="logo" {...{ class: 'cf-app-header__logo-slot' }}></slot>
               </div>
               {this.renderIdentity()}
             </div>
             {hasNavigation ? (
-              <div part="navigation" id="navigation" class="bx-app-header__navigation" onClick={this.handleNavigationClick}>
+              <div part="navigation" id="navigation" class="cf-app-header__navigation" onClick={this.handleNavigationClick}>
                 <slot name="navigation"></slot>
               </div>
             ) : null}
-            <div class="bx-app-header__search" hidden={!this.slots.has('search')}><slot name="search"></slot></div>
-            <div class="bx-app-header__actions" hidden={!this.slots.has('actions')}><slot name="actions"></slot></div>
+            <div class="cf-app-header__search" hidden={!this.slots.has('search')}><slot name="search"></slot></div>
+            <div class="cf-app-header__actions" hidden={!this.slots.has('actions')}><slot name="actions"></slot></div>
           </div>
         </div>
       </header>

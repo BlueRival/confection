@@ -2,7 +2,7 @@
 import { AttachInternals, Component, Element, Method, Prop, State, h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { Icon } from '../../../shared/icon/icon';
-import { BxComboboxBase } from '../../../shared/combobox/combobox-base';
+import { CfComboboxBase } from '../../../shared/combobox/combobox-base';
 import type { ActiveStart, ComboOption } from '../../../shared/combobox/combobox.types';
 import { formatTime, pad, parseTime, toMinutes } from '../../../shared/times';
 
@@ -25,7 +25,7 @@ import { formatTime, pad, parseTime, toMinutes } from '../../../shared/times';
  * @part icon - Each icon it shows.
  */
 @Component({
-  tag: 'bx-time-picker',
+  tag: 'cf-time-picker',
   styleUrls: [
     '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../form-field/form-field.css',
     '../../feedback/inline-validation-message/inline-validation-message.css', '../text-input/text-input.css',
@@ -35,7 +35,7 @@ import { formatTime, pad, parseTime, toMinutes } from '../../../shared/times';
   shadow: { delegatesFocus: true },
   formAssociated: true,
 })
-export class BxTimePicker extends BxComboboxBase {
+export class CfTimePicker extends CfComboboxBase {
   @Element() host!: HTMLElement;
   @AttachInternals() internals!: ElementInternals;
 
@@ -60,9 +60,9 @@ export class BxTimePicker extends BxComboboxBase {
     this.defaultTime = this.host.getAttribute('value') ?? '';
   }
 
-  protected override get wrapperClass(): string { return 'bx-time-picker'; }
+  protected override get wrapperClass(): string { return 'cf-time-picker'; }
   protected override get inputClasses(): Record<string, boolean> {
-    return { 'bx-text-input': true, 'bx-combobox__input': true, 'bx-time-picker__input': true };
+    return { 'cf-text-input': true, 'cf-combobox__input': true, 'cf-time-picker__input': true };
   }
 
   // The times in the list, from `min` to `max` at each `step`.
@@ -115,15 +115,15 @@ export class BxTimePicker extends BxComboboxBase {
 
   override renderHint(): VNode {
     const parts = [this.hint, `Enter a time such as 9:30 a.m.${this.zoneSentence}`];
-    return <p class="bx-form-field__hint" id="hint">{parts.filter(Boolean).join(' ')}</p>;
+    return <p class="cf-form-field__hint" id="hint">{parts.filter(Boolean).join(' ')}</p>;
   }
 
   protected override renderToggleIcon(): VNode {
-    return <Icon name="clock" class="bx-combobox__toggle-icon bx-time-picker__icon" />;
+    return <Icon name="clock" class="cf-combobox__toggle-icon cf-time-picker__icon" />;
   }
 
   protected override renderSuffix(): VNode | null {
-    return this.zone ? <span part="zone" class="bx-time-picker__zone" aria-hidden="true">{this.zone}</span> : null;
+    return this.zone ? <span part="zone" class="cf-time-picker__zone" aria-hidden="true">{this.zone}</span> : null;
   }
 
   override syncValidity(): void {

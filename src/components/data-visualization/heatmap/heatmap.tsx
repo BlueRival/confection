@@ -3,7 +3,7 @@
 import { Component, Element, Fragment, Prop, h, Event } from '@stencil/core';
 import type { EventEmitter } from '@stencil/core';
 import type { VNode } from '@stencil/core';
-import { BxChart } from '../../../shared/chart';
+import { CfChart } from '../../../shared/chart';
 import { formatValue, wrapLabel, GLYPH } from '../../../shared/chart.helpers';
 import { gridIndex, textWidth, thinEvery, LABEL_GAP, AXIS_GLYPH } from '../../../shared/chart-parts/chart-parts';
 import { FONT, GAP, HEADER, ROW, scaleNameOf, stepOf } from './heatmap.helpers';
@@ -16,7 +16,7 @@ import type { InfoScale } from '../../../generated/values';
  * comes from a 9-step sequential scale (`scale`: blue, the scale of the info color, or red). The value shows in a cell when it fits, in the
  * tooltip, in the keyboard reading, and in the data table.
  *
- * @fires bx-point-focus - When a cell becomes the active reading, by pointer or keyboard. detail: { index, row, column, value }.
+ * @fires cf-point-focus - When a cell becomes the active reading, by pointer or keyboard. detail: { index, row, column, value }.
  * @part figure - The figure that holds the scale, the plot, the summary, and the data table.
  * @part legend - The color scale with its lowest and highest value.
  * @part plot - The focusable grid.
@@ -24,7 +24,7 @@ import type { InfoScale } from '../../../generated/values';
  * @part table - The data table disclosure.
  */
 @Component({
-  tag: 'bx-heatmap',
+  tag: 'cf-heatmap',
   styleUrls: [
     '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../../data-display/table/table.css',
     '../chart-axis/chart-axis.css', '../chart-tooltip/chart-tooltip.css', '../chart-data-table/chart-data-table.css',
@@ -33,7 +33,7 @@ import type { InfoScale } from '../../../generated/values';
   ],
   shadow: true,
 })
-export class BxHeatmap extends BxChart {
+export class CfHeatmap extends CfChart {
   @Element() host!: HTMLElement;
 
   /** The rows to show, as a list of { key, label, short }. */
@@ -56,7 +56,7 @@ export class BxHeatmap extends BxChart {
   @Prop() emptyText = '';
 
   /** When a cell becomes the active reading, by pointer or keyboard. detail: { index, row, column, value }. */
-  @Event({ eventName: 'bx-point-focus', bubbles: true, composed: true, cancelable: false }) bxPointFocus!: EventEmitter<{ index: number; row: string; column: string; value: number | null | undefined }>;
+  @Event({ eventName: 'cf-point-focus', bubbles: true, composed: true, cancelable: false }) cfPointFocus!: EventEmitter<{ index: number; row: string; column: string; value: number | null | undefined }>;
 
   protected override kind = 'Heatmap';
 
@@ -99,7 +99,7 @@ export class BxHeatmap extends BxChart {
     if (this.activeChanged() && this.active >= 0) {
       const p = this.points[this.active];
       if (!p) return;
-      this.bxPointFocus.emit({ index: this.active, row: p.row, column: p.column, value: p.value });
+      this.cfPointFocus.emit({ index: this.active, row: p.row, column: p.column, value: p.value });
     }
   }
 
@@ -111,7 +111,7 @@ export class BxHeatmap extends BxChart {
   }
 
   private pick(event: PointerEvent): void {
-    const svgEl = this.host.shadowRoot?.querySelector('.bx-chart-axis__svg');
+    const svgEl = this.host.shadowRoot?.querySelector('.cf-chart-axis__svg');
     if (!svgEl) return;
     const box = svgEl.getBoundingClientRect();
     const { labelW, colW } = this.layout(this.width);
@@ -130,21 +130,21 @@ export class BxHeatmap extends BxChart {
     const [lo, hi] = this.domain;
     const text = (v: number): string => formatValue(v, { ...this.fmt, compact: Math.abs(v) >= 10000 });
     return (
-      <div class="bx-heatmap__scale" part="legend" role="img"
+      <div class="cf-heatmap__scale" part="legend" role="img"
         aria-label={`Color scale from the lowest value, ${text(lo)}, to the highest value, ${text(hi)}.`}>
-        <span class="bx-heatmap__scale-title">{this.valueLabel}</span>
-        <span class="bx-heatmap__scale-value">{text(lo)}</span>
-        <svg class="bx-heatmap__scale-svg" width="198" height="14" viewBox="0 0 198 14" aria-hidden="true">
-          {Array.from({ length: 9 }, (_, i) => <rect class={`bx-heatmap__cell bx-heatmap__cell--${this.scaleClass()}-${i + 1}`} x={i * 22} y="0" width="22" height="14"></rect>)}
+        <span class="cf-heatmap__scale-title">{this.valueLabel}</span>
+        <span class="cf-heatmap__scale-value">{text(lo)}</span>
+        <svg class="cf-heatmap__scale-svg" width="198" height="14" viewBox="0 0 198 14" aria-hidden="true">
+          {Array.from({ length: 9 }, (_, i) => <rect class={`cf-heatmap__cell cf-heatmap__cell--${this.scaleClass()}-${i + 1}`} x={i * 22} y="0" width="22" height="14"></rect>)}
         </svg>
-        <span class="bx-heatmap__scale-value">{text(hi)}</span>
+        <span class="cf-heatmap__scale-value">{text(hi)}</span>
       </div>
     );
   }
 
   override renderLoaded(): VNode {
     if (!this.hasData) {
-      return <bx-chart-empty-state size={this.size} heading={this.emptyHeading} text={this.emptyText} icon="chart"></bx-chart-empty-state>;
+      return <cf-chart-empty-state size={this.size} heading={this.emptyHeading} text={this.emptyText} icon="chart"></cf-chart-empty-state>;
     }
     return super.renderLoaded();
   }
@@ -168,12 +168,12 @@ export class BxHeatmap extends BxChart {
 
     return (
       <Fragment>
-        <rect class="bx-chart-axis__hit" x="0" y="0" width={w} height={HEADER + rows.length * ch}
+        <rect class="cf-chart-axis__hit" x="0" y="0" width={w} height={HEADER + rows.length * ch}
           onPointerMove={(e: PointerEvent) => this.pick(e)} onPointerDown={(e: PointerEvent) => this.pick(e)}></rect>
-        {cols.map((_, c) => (c % every ? null : <text class={`bx-chart-axis__category ${c === activeCol ? 'bx-chart-axis__category--active' : ''}`}
+        {cols.map((_, c) => (c % every ? null : <text class={`cf-chart-axis__category ${c === activeCol ? 'cf-chart-axis__category--active' : ''}`}
           x={labelW + c * colW + colW / 2} y={HEADER - 10} text-anchor="middle" pointer-events="none">{columnTexts[c]}</text>))}
         {rows.map((row, r) => this.renderRow(row, r, { labelW, colW, labelChars, active: r === activeRow }))}
-        {this.active >= 0 ? <rect class="bx-heatmap__cell bx-heatmap__cell--active" x={labelW + activeCol * colW} y={HEADER + activeRow * ch}
+        {this.active >= 0 ? <rect class="cf-heatmap__cell cf-heatmap__cell--active" x={labelW + activeCol * colW} y={HEADER + activeRow * ch}
           width={colW - GAP} height={ch - GAP} rx="2"></rect> : null}
       </Fragment>
     );
@@ -184,7 +184,7 @@ export class BxHeatmap extends BxChart {
     const ch = this.cellHeight;
     return (
       <Fragment>
-        <text class={`bx-chart-axis__category ${active ? 'bx-chart-axis__category--active' : ''}`} x="0" y={HEADER + r * ch + ch / 2} pointer-events="none">
+        <text class={`cf-chart-axis__category ${active ? 'cf-chart-axis__category--active' : ''}`} x="0" y={HEADER + r * ch + ch / 2} pointer-events="none">
           {wrapLabel(row.label, labelChars).slice(0, ch >= 38 ? 2 : 1).map((line, n, all) => <tspan x="0" dy={n ? '1.2em' : all.length > 1 ? '-0.2em' : '0.32em'}>{line}</tspan>)}
         </text>
         {this.columnList.map((_, c) => this.renderCell(r, c, labelW + c * colW, colW))}
@@ -199,8 +199,8 @@ export class BxHeatmap extends BxChart {
     if (v === null) {
       return (
         <Fragment>
-          <rect class="bx-heatmap__cell bx-heatmap__cell--empty" x={x} y={y} width={colW - GAP} height={ch - GAP} rx="2"></rect>
-          <path class="bx-heatmap__none" d={`M${x + (colW - GAP) / 2 - 5},${y + (ch - GAP) / 2}h10`}></path>
+          <rect class="cf-heatmap__cell cf-heatmap__cell--empty" x={x} y={y} width={colW - GAP} height={ch - GAP} rx="2"></rect>
+          <path class="cf-heatmap__none" d={`M${x + (colW - GAP) / 2 - 5},${y + (ch - GAP) / 2}h10`}></path>
         </Fragment>
       );
     }
@@ -209,8 +209,8 @@ export class BxHeatmap extends BxChart {
     const fits = textWidth(label, FONT) + 10 <= colW - GAP;
     return (
       <Fragment>
-        <rect class={`bx-heatmap__cell bx-heatmap__cell--${this.scaleClass()}-${step}`} x={x} y={y} width={colW - GAP} height={ch - GAP} rx="2"></rect>
-        {fits ? <text class={`bx-heatmap__value bx-heatmap__value--${step <= 4 ? 'low' : step === 5 ? 'mid' : 'high'}`} x={x + (colW - GAP) / 2} y={y + (ch - GAP) / 2} dy="0.32em" text-anchor="middle">{label}</text> : null}
+        <rect class={`cf-heatmap__cell cf-heatmap__cell--${this.scaleClass()}-${step}`} x={x} y={y} width={colW - GAP} height={ch - GAP} rx="2"></rect>
+        {fits ? <text class={`cf-heatmap__value cf-heatmap__value--${step <= 4 ? 'low' : step === 5 ? 'mid' : 'high'}`} x={x + (colW - GAP) / 2} y={y + (ch - GAP) / 2} dy="0.32em" text-anchor="middle">{label}</text> : null}
       </Fragment>
     );
   }

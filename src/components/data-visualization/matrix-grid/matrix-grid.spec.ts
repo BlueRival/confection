@@ -9,8 +9,8 @@ import { allInside, heard, inside, point, press, textsOf } from '../../../../spe
 import { samples } from './matrix-grid.samples.ts';
 
 describe('matrix-grid', () => {
-  it('renders bx-matrix-grid with its defaults', async () => {
-    const host = await mount('<bx-matrix-grid></bx-matrix-grid>');
+  it('renders cf-matrix-grid with its defaults', async () => {
+    const host = await mount('<cf-matrix-grid></cf-matrix-grid>');
     expect(host.classList.contains('hydrated')).toBe(true);
   });
 
@@ -19,9 +19,9 @@ describe('matrix-grid', () => {
   const live = (host: HTMLElement): string => textsOf(host, '[aria-live="polite"]').join('');
 
   it('tells a screen reader the status and note of each cell, "No status" for a cell with none, and moves by row with the down arrow', async () => {
-    const host = await mountElement('bx-matrix-grid', { ...LINES, data: DATA });
+    const host = await mountElement('cf-matrix-grid', { ...LINES, data: DATA });
     const plot = inside(host, '[part="plot"]');
-    const told = heard(host, 'bx-point-focus');
+    const told = heard(host, 'cf-point-focus');
     const steps: string[] = [];
     for (const key of ['ArrowRight', 'ArrowRight', 'ArrowDown', 'ArrowLeft', 'ArrowUp']) {
       await press(plot, key);
@@ -35,32 +35,32 @@ describe('matrix-grid', () => {
   });
 
   it('writes the table with one row for each row, the status names, and "No status" where a cell has no known status', async () => {
-    const host = await mountElement('bx-matrix-grid', { ...LINES, data: DATA, rowLabel: 'Control' });
+    const host = await mountElement('cf-matrix-grid', { ...LINES, data: DATA, rowLabel: 'Control' });
     expect(textsOf(host, 'thead th')).toEqual(['Control', 'North', 'South']);
     expect(textsOf(host, 'tbody th, tbody td')).toEqual(['Alpha', 'Implemented', 'Partly implemented', 'Beta', 'No status', 'No status']);
   });
 
   it('shows the empty state with the given heading, and no key or table, when there are no rows or no columns', async () => {
-    const none = await mountElement('bx-matrix-grid', { rows: [], columns: LINES.columns, data: [], emptyHeading: 'No controls', emptyText: 'Add one.' });
-    expect(Reflect.get(inside(none, 'bx-chart-empty-state'), 'heading')).toBe('No controls');
+    const none = await mountElement('cf-matrix-grid', { rows: [], columns: LINES.columns, data: [], emptyHeading: 'No controls', emptyText: 'Add one.' });
+    expect(Reflect.get(inside(none, 'cf-chart-empty-state'), 'heading')).toBe('No controls');
     expect(allInside(none, '[part="legend"], [part="plot"], [part="table"]')).toHaveLength(0);
-    const noColumns = await mountElement('bx-matrix-grid', { rows: LINES.rows, columns: [], data: [] });
-    expect(Reflect.get(inside(noColumns, 'bx-chart-empty-state'), 'heading')).toBe('Nothing to compare yet');
+    const noColumns = await mountElement('cf-matrix-grid', { rows: LINES.rows, columns: [], data: [] });
+    expect(Reflect.get(inside(noColumns, 'cf-chart-empty-state'), 'heading')).toBe('Nothing to compare yet');
   });
 
   it('keys and reads the custom statuses, and falls back to the default statuses when the list is empty', async () => {
-    const custom = await mountElement('bx-matrix-grid', { ...LINES, data: [{ row: 'a', column: 'x', status: 'ok' }], statuses: [{ key: 'ok', label: 'Fine', short: 'OK', tone: 'good', shape: 'circle' }] });
-    expect(textsOf(custom, '.bx-legend__label')).toEqual(['Fine']);
+    const custom = await mountElement('cf-matrix-grid', { ...LINES, data: [{ row: 'a', column: 'x', status: 'ok' }], statuses: [{ key: 'ok', label: 'Fine', short: 'OK', tone: 'good', shape: 'circle' }] });
+    expect(textsOf(custom, '.cf-legend__label')).toEqual(['Fine']);
     await press(inside(custom, '[part="plot"]'), 'ArrowRight');
     expect(live(custom)).toBe('Alpha, North: Fine');
-    const empty = await mountElement('bx-matrix-grid', { ...LINES, data: DATA, statuses: [] });
-    expect(textsOf(empty, '.bx-legend__label')).toEqual(['Implemented', 'Partly implemented', 'Not implemented', 'Not applicable']);
+    const empty = await mountElement('cf-matrix-grid', { ...LINES, data: DATA, statuses: [] });
+    expect(textsOf(empty, '.cf-legend__label')).toEqual(['Implemented', 'Partly implemented', 'Not implemented', 'Not applicable']);
   });
 
   it('sends the event once for each move, and not when the key changes nothing or the data loses the cell', async () => {
-    const host = await mountElement('bx-matrix-grid', { ...LINES, data: DATA });
+    const host = await mountElement('cf-matrix-grid', { ...LINES, data: DATA });
     const plot = inside(host, '[part="plot"]');
-    const told = heard(host, 'bx-point-focus');
+    const told = heard(host, 'cf-point-focus');
     await press(plot, ['Home', 'Home', 'Tab', 'x']);
     expect(told).toHaveLength(1);
     await press(plot, 'End');
@@ -70,8 +70,8 @@ describe('matrix-grid', () => {
   });
 
   it('reads the cell that the pointer is over, and none when the pointer is over a label', async () => {
-    const host = await mountElement('bx-matrix-grid', { ...LINES, data: DATA });
-    const area = inside(host, '.bx-chart-axis__hit');
+    const host = await mountElement('cf-matrix-grid', { ...LINES, data: DATA });
+    const area = inside(host, '.cf-chart-axis__hit');
     await point(area, 'pointermove', { clientX: 890, clientY: Number(area.getAttribute('height')) - 5 });
     expect(live(host)).toBe('Beta, South: No status');
     await point(area, 'pointermove', { clientX: 10, clientY: Number(area.getAttribute('height')) - 5 });
@@ -80,15 +80,15 @@ describe('matrix-grid', () => {
 
   it('turns the column labels to read upward when they do not fit, with no label over its neighbor', async () => {
     const columns = Array.from({ length: 30 }, (_, i) => ({ key: `c${i}`, label: `Requirement number ${i + 1}` }));
-    const root = await drawChart('bx-matrix-grid', { rows: LINES.rows, columns, data: [] }, 400);
-    const turned = [...root.querySelectorAll('.bx-chart-axis__category[transform]')];
+    const root = await drawChart('cf-matrix-grid', { rows: LINES.rows, columns, data: [] }, 400);
+    const turned = [...root.querySelectorAll('.cf-chart-axis__category[transform]')];
     const places = turned.map((label) => Number(label.getAttribute('x')));
     expect(turned.length).toBeGreaterThan(1);
     expect(turned.length).toBeLessThan(30);
     expect(turned.every((label) => label.getAttribute('transform')?.startsWith('rotate(-90 '))).toBe(true);
     expect(Math.min(...places.slice(1).map((x, i) => x - (places[i] ?? 0)))).toBeGreaterThanOrEqual(13);
-    const wide = await drawChart('bx-matrix-grid', { ...LINES, data: DATA });
-    expect(wide.querySelectorAll('.bx-chart-axis__category[transform]')).toHaveLength(0);
+    const wide = await drawChart('cf-matrix-grid', { ...LINES, data: DATA });
+    expect(wide.querySelectorAll('.cf-chart-axis__category[transform]')).toHaveLength(0);
   });
 
   checkReading(samples, { atEnd: 'stays', keepsPlaces: true });
@@ -97,5 +97,5 @@ describe('matrix-grid', () => {
 checkContract(import.meta.dirname, samples, {
   parts: ['tooltip'],
   settings: ['emptyHeading', 'emptyText', 'format', 'size', 'unit'],
-  classes: ['bx-matrix-grid', 'bx-matrix-grid__cell--active', 'bx-matrix-grid__shape--neutral',],
+  classes: ['cf-matrix-grid', 'cf-matrix-grid__cell--active', 'cf-matrix-grid__shape--neutral',],
 });

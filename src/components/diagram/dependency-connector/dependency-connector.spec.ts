@@ -7,8 +7,8 @@ import { samples } from './dependency-connector.samples.ts';
 const sheet = fs.readFileSync(path.join(import.meta.dirname, 'dependency-connector.css'), 'utf8');
 
 describe('dependency-connector', () => {
-  it('styles the class bx-dependency-connector', () => {
-    expect(sheet).toMatch(/\.bx-dependency-connector(?![a-z0-9-])/);
+  it('styles the class cf-dependency-connector', () => {
+    expect(sheet).toMatch(/\.cf-dependency-connector(?![a-z0-9-])/);
   });
 });
 

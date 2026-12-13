@@ -1,38 +1,38 @@
 /* Implements components/slide-eyebrow/spec.md, spec version 0.1.0. */
 /** A slide eyebrow is the small label above a slide title that names the section or the audience. */
-@layer bx.elements {
-  .bx-slide-eyebrow {
+@layer cf.elements {
+  .cf-slide-eyebrow {
     display: flex;
     align-items: baseline;
-    gap: var(--bx-space-100);
+    gap: var(--cf-space-100);
     margin: 0;
-    color: var(--bx-color-text-brand);
-    font-family: var(--bx-type-eyebrow-font-family);
-    font-weight: var(--bx-type-eyebrow-font-weight);
-    font-size: var(--bx-type-eyebrow-font-size);
-    line-height: var(--bx-type-eyebrow-line-height);
-    letter-spacing: var(--bx-type-eyebrow-letter-spacing);
-    text-transform: var(--bx-type-eyebrow-text-transform);
+    color: var(--cf-color-text-brand);
+    font-family: var(--cf-type-eyebrow-font-family);
+    font-weight: var(--cf-type-eyebrow-font-weight);
+    font-size: var(--cf-type-eyebrow-font-size);
+    line-height: var(--cf-type-eyebrow-line-height);
+    letter-spacing: var(--cf-type-eyebrow-letter-spacing);
+    text-transform: var(--cf-type-eyebrow-text-transform);
   }
 
-  .bx-slide-eyebrow__index {
+  .cf-slide-eyebrow__index {
     flex: none;
   }
 
-  .bx-slide-eyebrow__label {
+  .cf-slide-eyebrow__label {
     min-width: 0;
   }
 
   /* The ruled variant starts the eyebrow with a short rule. */
-  .bx-slide-eyebrow--ruled::before {
+  .cf-slide-eyebrow--ruled::before {
     content: "";
     flex: none;
     inline-size: 2em;
     align-self: center;
-    border-block-start: var(--bx-border-width-thick) solid currentColor;
+    border-block-start: var(--cf-border-width-thick) solid currentColor;
   }
 
-  .bx-slide-eyebrow--on-brand {
-    color: var(--bx-color-text-on-brand);
+  .cf-slide-eyebrow--on-brand {
+    color: var(--cf-color-text-on-brand);
   }
 }

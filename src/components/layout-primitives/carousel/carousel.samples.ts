@@ -1,16 +1,16 @@
 import type { Sample } from '../../../../spec-support/sample.ts';
 
-const guide = (href: string, heading: string, text: string): string => `<bx-link-card heading="${heading}" href="#${href}">${text}</bx-link-card>`;
+const guide = (href: string, heading: string, text: string): string => `<cf-link-card heading="${heading}" href="#${href}">${text}</cf-link-card>`;
 
 const scene = (label: string, sky: string, ground: string, art: string): string =>
-  `<bx-image ratio="21x9" caption="${label}."><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 360" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${label}"><rect width="840" height="360" fill="${sky}"/>${art}<path d="M0 290 Q320 240 840 300 V360 H0Z" fill="${ground}"/></svg></bx-image>`;
+  `<cf-image ratio="21x9" caption="${label}."><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 840 360" preserveAspectRatio="xMidYMid slice" role="img" aria-label="${label}"><rect width="840" height="360" fill="${sky}"/>${art}<path d="M0 290 Q320 240 840 300 V360 H0Z" fill="${ground}"/></svg></cf-image>`;
 
 const office = (city: string, hours: string): string =>
-  `<article class="bx-card bx-card--subtle"><div class="bx-card__content"><h3 class="bx-card__title">${city}</h3><p>${hours}</p></div></article>`;
+  `<article class="cf-card cf-card--subtle"><div class="cf-card__content"><h3 class="cf-card__title">${city}</h3><p>${hours}</p></div></article>`;
 
 export const samples: readonly Sample[] = [
   {
-    name: 'Guides', tag: 'bx-carousel', settings: { heading: 'Related guides' },
+    name: 'Guides', tag: 'cf-carousel', settings: { heading: 'Related guides' },
     html: [
       guide('request', 'Request a new project', 'What to prepare, who approves, and how long it takes.'),
       guide('access', 'Give a person access', 'Add a person to a project and choose what they can do.'),
@@ -22,7 +22,7 @@ export const samples: readonly Sample[] = [
     ].join(''),
   },
   {
-    name: 'One picture at a time, without a heading', tag: 'bx-carousel', settings: { itemWidth: 'full', label: 'Pictures of the trail' },
+    name: 'One picture at a time, without a heading', tag: 'cf-carousel', settings: { itemWidth: 'full', label: 'Pictures of the trail' },
     html: [
       scene('The trail head below the ridge', '#dbe8f4', '#2f6b4f', '<path d="M0 300 L240 90 L400 230 L560 60 L840 290 V360 H0Z" fill="#4a82b8"/>'),
       scene('Dunes at the halfway point', '#f8ead2', '#c08440', '<circle cx="620" cy="90" r="36" fill="#f2b84b"/><path d="M0 250 Q220 130 460 240 T840 210 V360 H0Z" fill="#dba860"/>'),
@@ -30,7 +30,7 @@ export const samples: readonly Sample[] = [
     ].join(''),
   },
   {
-    name: 'Narrow items that all fit', tag: 'bx-carousel', settings: { heading: 'Offices', headingLevel: 3, itemWidth: 'sm' },
+    name: 'Narrow items that all fit', tag: 'cf-carousel', settings: { heading: 'Offices', headingLevel: 3, itemWidth: 'sm' },
     html: [office('Denver', 'Open from 8 to 5.'), office('Pueblo', 'Open from 9 to 4.'), office('Durango', 'Open on Tuesdays.')].join(''),
   },
 ];

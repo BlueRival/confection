@@ -6,8 +6,8 @@ import { samples } from './form-field.samples.ts';
 import { click, inside } from '../../../../spec-support/user.ts';
 
 describe('form-field', () => {
-  it('renders bx-form-field with its defaults', async () => {
-    const host = await mount('<bx-form-field></bx-form-field>');
+  it('renders cf-form-field with its defaults', async () => {
+    const host = await mount('<cf-form-field></cf-form-field>');
     expect(host.classList.contains('hydrated')).toBe(true);
   });
 });
@@ -16,7 +16,7 @@ const told = (control: Element): (string | null)[] => ['aria-label', 'aria-descr
 
 describe('what a form field tells a screen reader about the control between its tags', () => {
   it('names, describes and marks the control, and takes that off again when it no longer holds', async () => {
-    const host = await mount('<bx-form-field label="Plate" hint="On the card" error="Enter a plate"><div><input></div></bx-form-field>');
+    const host = await mount('<cf-form-field label="Plate" hint="On the card" error="Enter a plate"><div><input></div></cf-form-field>');
     const control = host.querySelector('input')!;
     expect(told(control)).toEqual(['Plate', 'On the card Error: Enter a plate', 'true']);
     Reflect.set(host, 'error', '');
@@ -27,23 +27,23 @@ describe('what a form field tells a screen reader about the control between its 
   });
 
   it('leaves a name and a description that the page gave', async () => {
-    const host = await mount('<bx-form-field label="Plate" hint="On the card"><input aria-label="My own" aria-describedby="note"></bx-form-field>');
+    const host = await mount('<cf-form-field label="Plate" hint="On the card"><input aria-label="My own" aria-describedby="note"></cf-form-field>');
     expect(told(host.querySelector('input')!)).toEqual(['My own', null, null]);
   });
 
   it('names a group as a whole, and not its controls', async () => {
-    const host = await mount('<bx-form-field group label="Contact" hint="Choose one" error="Choose a way"><input type="radio"></bx-form-field>');
+    const host = await mount('<cf-form-field group label="Contact" hint="Choose one" error="Choose a way"><input type="radio"></cf-form-field>');
     const group = inside(host, '[role="group"]');
     expect([group.getAttribute('aria-labelledby'), group.getAttribute('aria-describedby')]).toEqual(['label', 'hint error']);
     expect(told(host.querySelector('input')!)).toEqual([null, null, null]);
   });
 
   it('puts the focus in the control on a click on the label, and switches a checkbox or a radio', async () => {
-    const text = await mount('<bx-form-field label="Plate"><input></bx-form-field>');
+    const text = await mount('<cf-form-field label="Plate"><input></cf-form-field>');
     await click(inside(text, '[part="label"]'));
     expect(document.activeElement).toBe(text.querySelector('input'));
     for (const type of ['checkbox', 'radio']) {
-      const box = await mount(`<bx-form-field label="Agree"><input type="${type}"></bx-form-field>`);
+      const box = await mount(`<cf-form-field label="Agree"><input type="${type}"></cf-form-field>`);
       await click(inside(box, '[part="label"]'));
       expect(box.querySelector('input')!.checked).toBe(true);
     }

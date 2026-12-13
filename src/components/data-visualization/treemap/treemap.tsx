@@ -3,7 +3,7 @@
 import { Component, Element, Fragment, Prop, h, Event } from '@stencil/core';
 import type { EventEmitter } from '@stencil/core';
 import type { VNode } from '@stencil/core';
-import { BxChart } from '../../../shared/chart';
+import { CfChart } from '../../../shared/chart';
 import { formatValue, GLYPH } from '../../../shared/chart.helpers';
 import type { ChartReading } from '../../../shared/chart.helpers';
 import { fitLines } from '../../../shared/chart-parts/chart-parts';
@@ -15,7 +15,7 @@ import type { Rect, TreemapGroup, TreemapPoint } from './treemap.types';
  * groups, [{ label, children: [{ label, value }] }], or a flat list of [{ label, value }]. Each group has one color and
  * a legend entry. More than 8 groups are combined: the 7 largest stay and the rest become "Other".
  *
- * @fires bx-point-focus - When a tile becomes the active reading, by pointer or keyboard. detail: { index, label, group, value, share }.
+ * @fires cf-point-focus - When a tile becomes the active reading, by pointer or keyboard. detail: { index, label, group, value, share }.
  * @part figure - The figure that holds the legend, the plot, the summary, and the data table.
  * @part legend - The groups, each with its total.
  * @part plot - The focusable plot area.
@@ -23,7 +23,7 @@ import type { Rect, TreemapGroup, TreemapPoint } from './treemap.types';
  * @part table - The data table disclosure.
  */
 @Component({
-  tag: 'bx-treemap',
+  tag: 'cf-treemap',
   styleUrls: [
     '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../../data-display/table/table.css', '../../data-display/legend/legend.css',
     '../chart-axis/chart-axis.css', '../chart-tooltip/chart-tooltip.css', '../chart-data-table/chart-data-table.css',
@@ -32,7 +32,7 @@ import type { Rect, TreemapGroup, TreemapPoint } from './treemap.types';
   ],
   shadow: true,
 })
-export class BxTreemap extends BxChart {
+export class CfTreemap extends CfChart {
   @Element() host!: HTMLElement;
 
   /** The name of the item column in the table of the data. */
@@ -40,7 +40,7 @@ export class BxTreemap extends BxChart {
   /** The name of the value column in the table of the data. */
   @Prop() valueLabel = 'Value';
   /** When a tile becomes the active reading, by pointer or keyboard. detail: { index, label, group, value, share }. */
-  @Event({ eventName: 'bx-point-focus', bubbles: true, composed: true, cancelable: false }) bxPointFocus!: EventEmitter<{ index: number; label: string; group: string | undefined; value: number; share: number }>;
+  @Event({ eventName: 'cf-point-focus', bubbles: true, composed: true, cancelable: false }) cfPointFocus!: EventEmitter<{ index: number; label: string; group: string | undefined; value: number; share: number }>;
 
   protected override kind = 'Treemap';
 
@@ -75,7 +75,7 @@ export class BxTreemap extends BxChart {
     super.componentDidRender();
     if (this.activeChanged() && this.active >= 0) {
       const p = this.points[this.active];
-      if (p) this.bxPointFocus.emit({ index: this.active, label: p.name, group: p.group, value: p.value, share: p.share });
+      if (p) this.cfPointFocus.emit({ index: this.active, label: p.name, group: p.group, value: p.value, share: p.share });
     }
   }
 
@@ -83,12 +83,12 @@ export class BxTreemap extends BxChart {
     const groups = this.groups;
     if (groups.length < 2 || groups.every((g) => g.flat)) return null;
     return (
-      <ul class="bx-legend" part="legend" role="list" aria-label="Groups">
+      <ul class="cf-legend" part="legend" role="list" aria-label="Groups">
         {groups.map((g) => (
-          <li class="bx-legend__item">
-            <span class={`bx-legend__swatch ${g.slot === 'other' ? 'bx-treemap__key--other' : `bx-legend__swatch--${g.slot}`}`} aria-hidden="true"></span>
-            <span class="bx-legend__label">{g.label}</span>
-            <span class="bx-legend__value">{formatValue(g.total, { ...this.fmt, compact: g.total >= 10000 })}</span>
+          <li class="cf-legend__item">
+            <span class={`cf-legend__swatch ${g.slot === 'other' ? 'cf-treemap__key--other' : `cf-legend__swatch--${g.slot}`}`} aria-hidden="true"></span>
+            <span class="cf-legend__label">{g.label}</span>
+            <span class="cf-legend__value">{formatValue(g.total, { ...this.fmt, compact: g.total >= 10000 })}</span>
           </li>))}
       </ul>
     );
@@ -118,7 +118,7 @@ export class BxTreemap extends BxChart {
   private renderTile(p: TreemapPoint, i: number, r: Rect): VNode {
     const active = i === this.active;
     if (active) this.anchor = { x: r.x + r.w / 2, y: r.y + Math.min(r.h, 40) };
-    const label = `bx-treemap__label bx-treemap__label--${p.slot === 'other' ? 'other' : `s${p.slot}`}`;
+    const label = `cf-treemap__label cf-treemap__label--${p.slot === 'other' ? 'other' : `s${p.slot}`}`;
     // A name shows whole in at most 2 lines or not at all: its value stays in the data table. The amount shows below the name when the tile is tall enough for it
     // and it fits the width.
     const chars = Math.floor((r.w - 2 * PAD) / (FONT * GLYPH));
@@ -129,10 +129,10 @@ export class BxTreemap extends BxChart {
     const showAmount = lines !== null && showName && r.h >= roomFor(lines.length + 1) && amount.length <= chars;
     return (
       <Fragment>
-        <rect class={`bx-treemap__tile bx-treemap__tile--${p.slot === 'other' ? 'other' : `s${p.slot}`} ${active ? 'bx-treemap__tile--active' : ''}`}
+        <rect class={`cf-treemap__tile cf-treemap__tile--${p.slot === 'other' ? 'other' : `s${p.slot}`} ${active ? 'cf-treemap__tile--active' : ''}`}
           x={r.x} y={r.y} width={r.w} height={r.h} rx="2" onPointerEnter={() => { this.active = i; }}></rect>
-        {showName && lines ? <text class={`bx-treemap__name ${label}`} x={r.x + PAD} y={r.y + PAD + 10} pointer-events="none">{lines.map((line, n) => <tspan x={r.x + PAD} dy={n ? LINE : 0}>{line}</tspan>)}</text> : null}
-        {showAmount && lines ? <text class={`bx-treemap__amount ${label}`} x={r.x + PAD} y={r.y + PAD + 10 + lines.length * LINE} pointer-events="none">{amount}</text> : null}
+        {showName && lines ? <text class={`cf-treemap__name ${label}`} x={r.x + PAD} y={r.y + PAD + 10} pointer-events="none">{lines.map((line, n) => <tspan x={r.x + PAD} dy={n ? LINE : 0}>{line}</tspan>)}</text> : null}
+        {showAmount && lines ? <text class={`cf-treemap__amount ${label}`} x={r.x + PAD} y={r.y + PAD + 10 + lines.length * LINE} pointer-events="none">{amount}</text> : null}
       </Fragment>
     );
   }

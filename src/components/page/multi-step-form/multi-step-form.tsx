@@ -8,36 +8,36 @@ import type { FormView, StepError } from './multi-step-form.types';
 
 /**
  * A multi-step form splits a long request into short steps with a visible position, a way back, and a final review. The
- * steps are `bx-form-step` tags between the tags, and each holds the fields of one step. The tag owns the position: it
+ * steps are `cf-form-step` tags between the tags, and each holds the fields of one step. The tag owns the position: it
  * shows the current step with its Back button, the step indicator, the progress bar, and the Continue button, and it
  * moves between the steps, the review page, and the saved page. The page keeps the answers and checks them: it listens
- * for `bx-continue`, shows errors with the `errors` property, and cancels the event to stay on the step. The review page
- * is a `bx-check-your-answers` in the `review` slot. The `view` says which page shows: `step`, `review`, `saved`, or
+ * for `cf-continue`, shows errors with the `errors` property, and cancels the event to stay on the step. The review page
+ * is a `cf-check-your-answers` in the `review` slot. The `view` says which page shows: `step`, `review`, `saved`, or
  * `done`.
  *
- * @slot - The steps, as `bx-form-step` tags. Only the current one shows, and the others keep their answers.
- * @slot review - The review page, a `bx-check-your-answers`, shown when `view` is `review`.
+ * @slot - The steps, as `cf-form-step` tags. Only the current one shows, and the others keep their answers.
+ * @slot review - The review page, a `cf-check-your-answers`, shown when `view` is `review`.
  * @slot saved - The text of the saved page: where the request is saved and who can open it.
  * @slot done - The page shown after the reader submits, such as a confirmation, when `view` is `done`.
- * @fires bx-continue - The reader chose Continue. Cancelable: the page checks the answers of the step and cancels the event to stay. The detail holds `step`.
- * @fires bx-save - The reader chose the save button. Cancelable. The detail holds `step`.
- * @fires bx-step-change - The tag moved to another step or page. The detail holds `step`, `view`, and `returning`.
+ * @fires cf-continue - The reader chose Continue. Cancelable: the page checks the answers of the step and cancels the event to stay. The detail holds `step`.
+ * @fires cf-save - The reader chose the save button. Cancelable. The detail holds `step`.
+ * @fires cf-step-change - The tag moved to another step or page. The detail holds `step`, `view`, and `returning`.
  * @part page - The form page that holds the current step.
  */
 @Component({
-  tag: 'bx-multi-step-form',
+  tag: 'cf-multi-step-form',
   styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'multi-step-form.css', '../form-page/form-page.css', 'multi-step-form.host.css'],
   shadow: true,
 })
-export class BxMultiStepForm {
+export class CfMultiStepForm {
   @Element() host!: HTMLElement;
 
   /** The reader chose Continue. Cancelable: the page checks the answers of the step and cancels the event to stay. The detail holds `step`. */
-  @Event({ eventName: 'bx-continue', bubbles: true, composed: true, cancelable: true }) bxContinue!: EventEmitter<{ step: number }>;
+  @Event({ eventName: 'cf-continue', bubbles: true, composed: true, cancelable: true }) cfContinue!: EventEmitter<{ step: number }>;
   /** The reader chose the save button. Cancelable. The detail holds `step`. */
-  @Event({ eventName: 'bx-save', bubbles: true, composed: true, cancelable: true }) bxSave!: EventEmitter<{ step: number }>;
+  @Event({ eventName: 'cf-save', bubbles: true, composed: true, cancelable: true }) cfSave!: EventEmitter<{ step: number }>;
   /** The tag moved to another step or page. The detail holds `step`, `view`, and `returning`. */
-  @Event({ eventName: 'bx-step-change', bubbles: true, composed: true, cancelable: false }) bxStepChange!: EventEmitter<{ step: number; view: FormView; returning: boolean }>;
+  @Event({ eventName: 'cf-step-change', bubbles: true, composed: true, cancelable: false }) cfStepChange!: EventEmitter<{ step: number; view: FormView; returning: boolean }>;
 
   /** The text of the heading. */
   @Prop() heading = '';
@@ -66,7 +66,7 @@ export class BxMultiStepForm {
   /** The heading of the saved page. */
   @Prop() savedHeading = 'Your request is saved';
 
-  private readonly steps = new ChildItems(() => this.host, 'bx-form-step', 'step');
+  private readonly steps = new ChildItems(() => this.host, 'cf-form-step', 'step');
   private focusName = '';
   // True when the view or the step changed after the first draw: focus moves once the new page is drawn.
   private moved = false;
@@ -97,7 +97,7 @@ export class BxMultiStepForm {
     this.errors = [];
     this.view = view;
     this.step = step;
-    this.bxStepChange.emit({ step, view, returning: this.returning });
+    this.cfStepChange.emit({ step, view, returning: this.returning });
   }
 
   private get stepCount(): number {
@@ -113,7 +113,7 @@ export class BxMultiStepForm {
       const done = this.host.querySelector('[slot="done"]');
       focusIn(done?.shadowRoot?.querySelector('main') ?? done?.querySelector('h1'));
     } else {
-      const page = this.host.shadowRoot?.querySelector('bx-form-page');
+      const page = this.host.shadowRoot?.querySelector('cf-form-page');
       if (page) await whenDrawn(page);
       callMethod(page, 'focusHeading');
     }
@@ -128,7 +128,7 @@ export class BxMultiStepForm {
 
   private readonly handleContinue = (event: Event): void => {
     event.preventDefault();
-    const proceed = !this.bxContinue.emit({ step: this.step }).defaultPrevented;
+    const proceed = !this.cfContinue.emit({ step: this.step }).defaultPrevented;
     if (!proceed) return;
     if (this.returning || this.step >= this.stepCount - 1) {
       this.returning = false;
@@ -147,7 +147,7 @@ export class BxMultiStepForm {
   };
 
   private readonly handleSave = (): void => {
-    const proceed = !this.bxSave.emit({ step: this.step }).defaultPrevented;
+    const proceed = !this.cfSave.emit({ step: this.step }).defaultPrevented;
     if (proceed) this.show('saved');
   };
 
@@ -170,31 +170,31 @@ export class BxMultiStepForm {
     const percent = this.returning ? 100 : Math.round((this.step / Math.max(1, steps.length)) * 100);
     return (
       <form noValidate onSubmit={this.handleContinue} onKeyDown={this.handleKeydown}>
-        <bx-form-page part="page" eyebrow={`${this.stepLabel} ${this.step + 1} of ${steps.length}`} heading={current ? itemText(current, 'heading') : ''}
+        <cf-form-page part="page" eyebrow={`${this.stepLabel} ${this.step + 1} of ${steps.length}`} heading={current ? itemText(current, 'heading') : ''}
           heading-level={this.headingLevel}>
-          {this.step > 0 || this.returning ? <bx-button slot="nav" class="bx-multi-step-form__back" variant="tertiary" iconStart="arrow-left" onClick={this.handleBack}>{this.backLabel}</bx-button> : null}
-          <bx-error-summary slot="errors" errors={this.errors}></bx-error-summary>
-          <bx-progress-bar slot="progress" size="sm" label={this.progressLabel} value={percent} valueText={`${percent} percent complete`}></bx-progress-bar>
+          {this.step > 0 || this.returning ? <cf-button slot="nav" class="cf-multi-step-form__back" variant="tertiary" iconStart="arrow-left" onClick={this.handleBack}>{this.backLabel}</cf-button> : null}
+          <cf-error-summary slot="errors" errors={this.errors}></cf-error-summary>
+          <cf-progress-bar slot="progress" size="sm" label={this.progressLabel} value={percent} valueText={`${percent} percent complete`}></cf-progress-bar>
           <slot name={this.steps.slotName(this.step)}></slot>
-          <bx-button slot="actions" type="submit">{this.continueLabel}</bx-button>
-          {this.saveLabel ? <bx-button slot="actions" variant="secondary" onClick={this.handleSave}>{this.saveLabel}</bx-button> : null}
-        </bx-form-page>
+          <cf-button slot="actions" type="submit">{this.continueLabel}</cf-button>
+          {this.saveLabel ? <cf-button slot="actions" variant="secondary" onClick={this.handleSave}>{this.saveLabel}</cf-button> : null}
+        </cf-form-page>
       </form>
     );
   }
 
   private renderSaved(): VNode {
     return (
-      <bx-form-page part="page" eyebrow={this.heading || undefined} heading={this.savedHeading} heading-level={this.headingLevel}>
-        <div slot="status" role="status"><bx-success-callout><slot name="saved"></slot></bx-success-callout></div>
-        <bx-button slot="actions" onClick={this.handleResume}>{this.resumeLabel}</bx-button>
-      </bx-form-page>
+      <cf-form-page part="page" eyebrow={this.heading || undefined} heading={this.savedHeading} heading-level={this.headingLevel}>
+        <div slot="status" role="status"><cf-success-callout><slot name="saved"></slot></cf-success-callout></div>
+        <cf-button slot="actions" onClick={this.handleResume}>{this.resumeLabel}</cf-button>
+      </cf-form-page>
     );
   }
 
   render(): VNode {
-    if (this.view === 'review') return <slot name="review" onBx-back={this.handleBack} onBx-change={this.handleChange}></slot>;
-    if (this.view === 'done') return <div class="bx-form-page"><div class="bx-form-page__body"><div class="bx-form-page__column"><slot name="done"></slot></div></div></div>;
+    if (this.view === 'review') return <slot name="review" onCf-back={this.handleBack} onCf-change={this.handleChange}></slot>;
+    if (this.view === 'done') return <div class="cf-form-page"><div class="cf-form-page__body"><div class="cf-form-page__column"><slot name="done"></slot></div></div></div>;
     if (this.view === 'saved') return this.renderSaved();
     return this.renderStep();
   }

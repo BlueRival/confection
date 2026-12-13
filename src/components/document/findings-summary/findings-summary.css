@@ -1,103 +1,103 @@
 /* Implements components/findings-summary/spec.md, spec version 0.1.0. */
 /** A findings summary shows how many findings exist at each severity, how that changed since the last period, and which findings are overdue. */
-@layer bx.elements {
-  .bx-findings-summary {
+@layer cf.elements {
+  .cf-findings-summary {
     display: flex;
     flex-direction: column;
-    gap: var(--bx-space-300);
+    gap: var(--cf-space-300);
     min-width: 0;
   }
 
-  .bx-findings-summary__scope {
-    color: var(--bx-color-text-secondary);
-    font-family: var(--bx-type-caption-font-family);
-    font-weight: var(--bx-type-caption-font-weight);
-    font-size: var(--bx-type-caption-font-size);
-    line-height: var(--bx-type-caption-line-height);
-    letter-spacing: var(--bx-type-caption-letter-spacing);
+  .cf-findings-summary__scope {
+    color: var(--cf-color-text-secondary);
+    font-family: var(--cf-type-caption-font-family);
+    font-weight: var(--cf-type-caption-font-weight);
+    font-size: var(--cf-type-caption-font-size);
+    line-height: var(--cf-type-caption-line-height);
+    letter-spacing: var(--cf-type-caption-letter-spacing);
   }
 
-  .bx-findings-summary__total,
-  .bx-findings-summary__severity-table,
-  .bx-findings-summary__top-findings,
-  .bx-findings-summary__note {
+  .cf-findings-summary__total,
+  .cf-findings-summary__severity-table,
+  .cf-findings-summary__top-findings,
+  .cf-findings-summary__note {
     min-width: 0;
   }
 
-  .bx-findings-summary__total {
-    padding: var(--bx-space-200) var(--bx-space-250);
-    background: var(--bx-color-background-surface-subtle);
-    border: var(--bx-border-width-thin) solid var(--bx-color-border-subtle);
-    border-radius: var(--bx-radius-container);
+  .cf-findings-summary__total {
+    padding: var(--cf-space-200) var(--cf-space-250);
+    background: var(--cf-color-background-surface-subtle);
+    border: var(--cf-border-width-thin) solid var(--cf-color-border-subtle);
+    border-radius: var(--cf-radius-container);
   }
 
   /* An overdue count above 0 is semibold error text. The column name carries the word "overdue". */
-  .bx-findings-summary__overdue {
-    color: var(--bx-color-text-error);
-    font-weight: var(--bx-font-weight-semibold);
+  .cf-findings-summary__overdue {
+    color: var(--cf-color-text-error);
+    font-weight: var(--cf-font-weight-semibold);
   }
 
-  .bx-findings-summary__chart {
+  .cf-findings-summary__chart {
     display: grid;
-    gap: var(--bx-space-150);
+    gap: var(--cf-space-150);
     margin: 0;
     padding: 0;
     list-style: none;
   }
 
-  .bx-findings-summary__chart-item {
+  .cf-findings-summary__chart-item {
     display: grid;
     grid-template-columns: 11ch minmax(0, 1fr) 4ch;
     align-items: center;
-    gap: var(--bx-space-150);
+    gap: var(--cf-space-150);
   }
 
-  .bx-findings-summary__chart-label {
-    color: var(--bx-color-text-primary);
-    font-family: var(--bx-type-label-md-font-family);
-    font-weight: var(--bx-type-label-md-font-weight);
-    font-size: var(--bx-type-label-md-font-size);
-    line-height: var(--bx-type-label-md-line-height);
+  .cf-findings-summary__chart-label {
+    color: var(--cf-color-text-primary);
+    font-family: var(--cf-type-label-md-font-family);
+    font-weight: var(--cf-type-label-md-font-weight);
+    font-size: var(--cf-type-label-md-font-size);
+    line-height: var(--cf-type-label-md-line-height);
   }
 
-  .bx-findings-summary__chart-bar {
-    block-size: var(--bx-space-200);
-    background: var(--bx-color-background-surface-subtle);
-    border-inline-start: var(--bx-border-width-thin) solid var(--bx-color-border-strong);
+  .cf-findings-summary__chart-bar {
+    block-size: var(--cf-space-200);
+    background: var(--cf-color-background-surface-subtle);
+    border-inline-start: var(--cf-border-width-thin) solid var(--cf-color-border-strong);
   }
 
   /* The fill width is a number from 0 to 100 in --findings-summary-value, set on the fill. The largest item is 100. */
-  .bx-findings-summary__chart-fill {
+  .cf-findings-summary__chart-fill {
     inline-size: min(100%, calc(var(--findings-summary-value, 0) * 1%));
     block-size: 100%;
-    background: var(--bx-color-severity-critical);
-    border-start-end-radius: var(--bx-radius-detail);
-    border-end-end-radius: var(--bx-radius-detail);
+    background: var(--cf-color-severity-critical);
+    border-start-end-radius: var(--cf-radius-detail);
+    border-end-end-radius: var(--cf-radius-detail);
   }
 
   /* The bars use the 4 severity colors in order, and each bar has its level written beside it. */
-  .bx-findings-summary__chart-fill--critical {
-    background: var(--bx-color-severity-critical);
+  .cf-findings-summary__chart-fill--critical {
+    background: var(--cf-color-severity-critical);
   }
 
-  .bx-findings-summary__chart-fill--high {
-    background: var(--bx-color-severity-high);
+  .cf-findings-summary__chart-fill--high {
+    background: var(--cf-color-severity-high);
   }
 
-  .bx-findings-summary__chart-fill--medium {
-    background: var(--bx-color-severity-medium);
+  .cf-findings-summary__chart-fill--medium {
+    background: var(--cf-color-severity-medium);
   }
 
-  .bx-findings-summary__chart-fill--low {
-    background: var(--bx-color-severity-low);
+  .cf-findings-summary__chart-fill--low {
+    background: var(--cf-color-severity-low);
   }
 
-  .bx-findings-summary__chart-value {
-    color: var(--bx-color-text-primary);
-    font-family: var(--bx-type-label-md-font-family);
-    font-weight: var(--bx-font-weight-bold);
-    font-size: var(--bx-type-label-md-font-size);
-    line-height: var(--bx-type-label-md-line-height);
+  .cf-findings-summary__chart-value {
+    color: var(--cf-color-text-primary);
+    font-family: var(--cf-type-label-md-font-family);
+    font-weight: var(--cf-font-weight-bold);
+    font-size: var(--cf-type-label-md-font-size);
+    line-height: var(--cf-type-label-md-line-height);
     font-variant-numeric: tabular-nums;
     text-align: end;
   }

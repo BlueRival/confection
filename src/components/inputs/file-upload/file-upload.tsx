@@ -1,7 +1,7 @@
 // A control that attaches one or more files. It renders the form field, file upload, and button inside its shadow root.
 import { AttachInternals, Component, Element, Method, Prop, State, Watch, h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
-import { BxFormControl } from '../../../shared/form-control';
+import { CfFormControl } from '../../../shared/form-control';
 import { Icon } from '../../../shared/icon/icon';
 import { MB, articleFor, list, sameFile, sizeText, typeName } from './file-upload.helpers';
 import type { FileEntry } from './file-upload.types';
@@ -21,7 +21,7 @@ import type { FileEntry } from './file-upload.types';
  * @part icon - Each icon it shows.
  */
 @Component({
-  tag: 'bx-file-upload',
+  tag: 'cf-file-upload',
   styleUrls: [
     '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../form-field/form-field.css',
     '../../feedback/inline-validation-message/inline-validation-message.css', '../../actions/button/button.css',
@@ -30,7 +30,7 @@ import type { FileEntry } from './file-upload.types';
   shadow: { delegatesFocus: true },
   formAssociated: true,
 })
-export class BxFileUpload extends BxFormControl {
+export class CfFileUpload extends CfFormControl {
   @Element() host!: HTMLElement;
   @AttachInternals() internals!: ElementInternals;
 
@@ -198,20 +198,20 @@ export class BxFileUpload extends BxFormControl {
   private renderFile(entry: FileEntry): VNode {
     const name = entry.file.name;
     return (
-      <li key={entry.id} part="file" class={{ 'bx-file-upload__file': true, 'bx-file-upload__file--error': Boolean(entry.error) }}>
-        <Icon name="document" class="bx-file-upload__file-icon" />
-        <div class="bx-file-upload__file-text">
-          <span class="bx-file-upload__file-name">{name}</span>
-          <span class="bx-file-upload__file-size">{sizeText(entry.file.size)}</span>
+      <li key={entry.id} part="file" class={{ 'cf-file-upload__file': true, 'cf-file-upload__file--error': Boolean(entry.error) }}>
+        <Icon name="document" class="cf-file-upload__file-icon" />
+        <div class="cf-file-upload__file-text">
+          <span class="cf-file-upload__file-name">{name}</span>
+          <span class="cf-file-upload__file-size">{sizeText(entry.file.size)}</span>
         </div>
-        <button part="remove" type="button" class="bx-button bx-button--tertiary bx-button--sm bx-file-upload__remove"
+        <button part="remove" type="button" class="cf-button cf-button--tertiary cf-button--sm cf-file-upload__remove"
           disabled={this.disabled} onClick={() => this.removeFile(entry)}>
-          <span>Remove<span class="bx-visually-hidden-text"> {name}</span></span>
+          <span>Remove<span class="cf-visually-hidden-text"> {name}</span></span>
         </button>
         {entry.error ? (
-          <p role="paragraph" class="bx-inline-validation-message bx-file-upload__file-error">
-            <Icon name="error" class="bx-inline-validation-message__icon" />
-            <span class="bx-visually-hidden-text">Error: </span>{entry.error}
+          <p role="paragraph" class="cf-inline-validation-message cf-file-upload__file-error">
+            <Icon name="error" class="cf-inline-validation-message__icon" />
+            <span class="cf-visually-hidden-text">Error: </span>{entry.error}
           </p>
         ) : null}
       </li>
@@ -221,40 +221,40 @@ export class BxFileUpload extends BxFormControl {
   private renderZone(): VNode {
     const limits = this.limitsText;
     const zone = {
-      'bx-file-upload__zone': true,
-      'bx-file-upload__zone--dragging': this.dragging,
-      'bx-file-upload__zone--disabled': this.disabled,
-      'bx-file-upload__zone--error': Boolean(this.error),
+      'cf-file-upload__zone': true,
+      'cf-file-upload__zone--dragging': this.dragging,
+      'cf-file-upload__zone--disabled': this.disabled,
+      'cf-file-upload__zone--error': Boolean(this.error),
     };
     const multiple = this.multiple ? 'Drag and drop files here, or' : 'Drag and drop a file here, or';
     return (
       <div part="zone" class={zone} onDragEnter={this.handleDragEnter} onDragOver={this.handleDragOver}
         onDragLeave={this.handleDragLeave} onDrop={this.handleDrop}>
-        <Icon name="upload" class="bx-file-upload__icon" />
-        <p class="bx-file-upload__prompt">{this.dragging ? 'Drop to add the files' : multiple}</p>
-        <input part="input" id="control" class="bx-file-upload__input" type="file" multiple={this.multiple}
+        <Icon name="upload" class="cf-file-upload__icon" />
+        <p class="cf-file-upload__prompt">{this.dragging ? 'Drop to add the files' : multiple}</p>
+        <input part="input" id="control" class="cf-file-upload__input" type="file" multiple={this.multiple}
           accept={this.accept || undefined} disabled={this.disabled}
           aria-invalid={this.shownError ? 'true' : undefined} aria-describedby={this.describedBy}
           onChange={this.handlePick} />
-        {limits ? <p part="limits" class="bx-file-upload__limits">{limits}</p> : null}
+        {limits ? <p part="limits" class="cf-file-upload__limits">{limits}</p> : null}
       </div>
     );
   }
 
   render(): VNode {
     return (
-      <div part="field" class={{ 'bx-form-field': true, 'bx-form-field--error': Boolean(this.shownError) }}>
+      <div part="field" class={{ 'cf-form-field': true, 'cf-form-field--error': Boolean(this.shownError) }}>
         {this.renderLabel()}
         {this.renderHint()}
         {this.renderError()}
-        <div class="bx-file-upload">
+        <div class="cf-file-upload">
           {this.renderZone()}
           {this.entries.length ? (
-            <ul part="list" class="bx-file-upload__list" aria-label="Chosen files">
+            <ul part="list" class="cf-file-upload__list" aria-label="Chosen files">
               {this.entries.map((e) => this.renderFile(e))}
             </ul>
           ) : null}
-          <p class="bx-visually-hidden-text" role="status">{this.announcement}</p>
+          <p class="cf-visually-hidden-text" role="status">{this.announcement}</p>
         </div>
       </div>
     );

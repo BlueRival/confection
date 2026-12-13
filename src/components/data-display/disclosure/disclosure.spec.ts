@@ -7,13 +7,13 @@ import { heard, inside, send } from '../../../../spec-support/user.ts';
 import { samples } from './disclosure.samples.ts';
 
 describe('disclosure', () => {
-  it('renders bx-disclosure with its defaults', async () => {
-    const host = await mount('<bx-disclosure></bx-disclosure>');
+  it('renders cf-disclosure with its defaults', async () => {
+    const host = await mount('<cf-disclosure></cf-disclosure>');
     expect(host.classList.contains('hydrated')).toBe(true);
   });
 
   it('opens and closes with the details element, says the new state in its event once, and keeps open in step', async () => {
-    const host = await mountElement<HTMLElement & { open: boolean }>('bx-disclosure', { summary: 'More' }, 'Body');
+    const host = await mountElement<HTMLElement & { open: boolean }>('cf-disclosure', { summary: 'More' }, 'Body');
     const toggles = heard(host, 'toggle');
     const details = inside<HTMLDetailsElement>(host, 'details');
     details.open = true;
@@ -26,13 +26,13 @@ describe('disclosure', () => {
   });
 
   it('opens its details when the open setting is set, and passes the name for a group', async () => {
-    const host = await mountElement<HTMLElement>('bx-disclosure', { summary: 'More', open: true, name: 'group' }, 'Body');
+    const host = await mountElement<HTMLElement>('cf-disclosure', { summary: 'More', open: true, name: 'group' }, 'Body');
     const details = inside<HTMLDetailsElement>(host, 'details');
     expect([details.open, details.getAttribute('name')]).toEqual([true, 'group']);
   });
 
   it('closes and opens when the page changes the setting after it is drawn', async () => {
-    const host = await mountElement<HTMLElement & { open: boolean }>('bx-disclosure', { summary: 'More', open: true }, 'Body');
+    const host = await mountElement<HTMLElement & { open: boolean }>('cf-disclosure', { summary: 'More', open: true }, 'Body');
     const details = inside<HTMLDetailsElement>(host, 'details');
     host.open = false;
     await rendered();

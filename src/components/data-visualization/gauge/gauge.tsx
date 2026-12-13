@@ -3,7 +3,7 @@
 import { Component, Element, Fragment, Prop, h, Event } from '@stencil/core';
 import type { EventEmitter } from '@stencil/core';
 import type { VNode } from '@stencil/core';
-import { BxChart } from '../../../shared/chart';
+import { CfChart } from '../../../shared/chart';
 import { formatValue } from '../../../shared/chart.helpers';
 import type { ChartPoint, ChartReading } from '../../../shared/chart.helpers';
 import { applyDefaults } from '../../../shared/defaults';
@@ -18,7 +18,7 @@ const DEFAULTS = { bands: [] as GaugeBand[] };
  * dial, and `bands` is [{ from, to, label, tone }] where `tone` is good, caution, bad, or neutral. The bands should cover
  * the whole range from `min` to `max`.
  *
- * @fires bx-point-focus - When the value or a band becomes the active reading, by pointer or keyboard. detail: { index, label, value }.
+ * @fires cf-point-focus - When the value or a band becomes the active reading, by pointer or keyboard. detail: { index, label, value }.
  * @part figure - The figure that holds the legend, the plot, the summary, and the data table.
  * @part legend - The bands, each with its range.
  * @part plot - The focusable plot area.
@@ -26,7 +26,7 @@ const DEFAULTS = { bands: [] as GaugeBand[] };
  * @part table - The data table disclosure.
  */
 @Component({
-  tag: 'bx-gauge',
+  tag: 'cf-gauge',
   styleUrls: [
     '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../../data-display/table/table.css', '../../data-display/legend/legend.css',
     '../chart-axis/chart-axis.css', '../chart-tooltip/chart-tooltip.css', '../chart-data-table/chart-data-table.css',
@@ -35,7 +35,7 @@ const DEFAULTS = { bands: [] as GaugeBand[] };
   ],
   shadow: true,
 })
-export class BxGauge extends BxChart {
+export class CfGauge extends CfChart {
   @Element() host!: HTMLElement;
 
   /** The number the dial shows, between the lowest and the highest value. */
@@ -48,12 +48,12 @@ export class BxGauge extends BxChart {
   @Prop({ mutable: true }) bands: GaugeBand[] = [];
 
   /** When the value or a band becomes the active reading, by pointer or keyboard. detail: { index, label, value }. */
-  @Event({ eventName: 'bx-point-focus', bubbles: true, composed: true, cancelable: false }) bxPointFocus!: EventEmitter<{ index: number; label: string | undefined; value: number | undefined }>;
+  @Event({ eventName: 'cf-point-focus', bubbles: true, composed: true, cancelable: false }) cfPointFocus!: EventEmitter<{ index: number; label: string | undefined; value: number | undefined }>;
 
   protected override kind = 'Gauge';
 
   override componentWillRender(): void {
-    applyDefaults<BxGauge>(this, DEFAULTS);
+    applyDefaults<CfGauge>(this, DEFAULTS);
     super.componentWillRender();
   }
 
@@ -100,7 +100,7 @@ export class BxGauge extends BxChart {
     if (this.activeChanged() && this.active >= 0) {
       const r = this.reading();
       const value = this.active === 0 ? this.value : this.ranges[this.active - 1]?.from;
-      this.bxPointFocus.emit({ index: this.active, label: r?.label, value });
+      this.cfPointFocus.emit({ index: this.active, label: r?.label, value });
     }
   }
 
@@ -108,12 +108,12 @@ export class BxGauge extends BxChart {
     const r = this.ranges;
     if (r.length < 2) return null;
     return (
-      <ul class="bx-legend" part="legend" role="list" aria-label="Bands">
+      <ul class="cf-legend" part="legend" role="list" aria-label="Bands">
         {r.map((b) => (
-          <li class="bx-legend__item">
-            <span class={`bx-legend__swatch bx-gauge__key--${b.tone}`} aria-hidden="true"></span>
-            <span class="bx-legend__label">{b.label}</span>
-            <span class="bx-legend__value">{this.rangeText(b)}</span>
+          <li class="cf-legend__item">
+            <span class={`cf-legend__swatch cf-gauge__key--${b.tone}`} aria-hidden="true"></span>
+            <span class="cf-legend__label">{b.label}</span>
+            <span class="cf-legend__value">{this.rangeText(b)}</span>
           </li>))}
       </ul>
     );
@@ -145,10 +145,10 @@ export class BxGauge extends BxChart {
       <Fragment>
         {ranges.map((b, i) => this.renderBand(d, ranges, b, i))}
         {edges.map((v) => this.renderEdge(d, v))}
-        <text class="bx-gauge__reading" x={d.cx} y={d.cy - 26} text-anchor="middle" pointer-events="none">{this.text(this.value)}</text>
-        <text class="bx-gauge__band-name" x={d.cx} y={d.cy - 4} text-anchor="middle" pointer-events="none">{this.current.label}</text>
-        <circle class="bx-gauge__marker-ring" cx={mx} cy={my} r="8" onPointerEnter={() => { this.active = 0; }}></circle>
-        <circle class="bx-gauge__marker" cx={mx} cy={my} r="6" pointer-events="none"></circle>
+        <text class="cf-gauge__reading" x={d.cx} y={d.cy - 26} text-anchor="middle" pointer-events="none">{this.text(this.value)}</text>
+        <text class="cf-gauge__band-name" x={d.cx} y={d.cy - 4} text-anchor="middle" pointer-events="none">{this.current.label}</text>
+        <circle class="cf-gauge__marker-ring" cx={mx} cy={my} r="8" onPointerEnter={() => { this.active = 0; }}></circle>
+        <circle class="cf-gauge__marker" cx={mx} cy={my} r="6" pointer-events="none"></circle>
       </Fragment>
     );
   }
@@ -172,7 +172,7 @@ export class BxGauge extends BxChart {
     const a0 = d.angle(b.from) - (i > 0 ? gapAngle : 0);
     const a1 = d.angle(b.to) + (i < ranges.length - 1 ? gapAngle : 0);
     const path = `M${pt(R, a0)}A${R},${R} 0 0 1 ${pt(R, a1)}L${pt(inner, a1)}A${inner},${inner} 0 0 0 ${pt(inner, a0)}Z`;
-    return <path class={`bx-gauge__band bx-gauge__band--${b.tone} ${this.active === i + 1 ? 'bx-gauge__band--active' : ''}`} d={path} onPointerEnter={() => { this.active = i + 1; }}></path>;
+    return <path class={`cf-gauge__band cf-gauge__band--${b.tone} ${this.active === i + 1 ? 'cf-gauge__band--active' : ''}`} d={path} onPointerEnter={() => { this.active = i + 1; }}></path>;
   }
 
   private renderEdge(d: GaugeDial, v: number): VNode {
@@ -181,6 +181,6 @@ export class BxGauge extends BxChart {
     const [x, y] = end ? [d.cx + (v === this.min ? -1 : 1) * d.mid, d.cy + 18] : d.at(d.radius + 10, a);
     const c = Math.cos(a);
     const anchor = end ? 'middle' : c > 0.25 ? 'start' : c < -0.25 ? 'end' : 'middle';
-    return <text class="bx-chart-axis__tick" x={x} y={end ? y : y - (Math.abs(c) < 0.25 ? 2 : -4)} text-anchor={anchor}>{this.text(v)}</text>;
+    return <text class="cf-chart-axis__tick" x={x} y={end ? y : y - (Math.abs(c) < 0.25 ? 2 : -4)} text-anchor={anchor}>{this.text(v)}</text>;
   }
 }

@@ -20,7 +20,7 @@ import { parseTokenRoles, tokenOf } from './pipeline/token-roles.ts';
 import { ICON_PATHS } from '../src/shared/icon/icon-paths.ts';
 
 /** The prefix the source of the library is written with. */
-export const SOURCE_PREFIX = 'bx';
+export const SOURCE_PREFIX = 'cf';
 
 /** Where a theme is made: the folder its token files are written to, and the stylesheet whose background is the surface that code stands on. */
 export interface ThemePlace {

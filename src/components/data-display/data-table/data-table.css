@@ -1,232 +1,232 @@
-/* Implements components/data-table/spec.md, spec version 0.1.0. Builds on the bx-table classes. */
-@layer bx.elements {
-  .bx-data-table {
-    --_select-width: var(--bx-size-control-lg);
-    --_control: var(--bx-size-control-md);
+/* Implements components/data-table/spec.md, spec version 0.1.0. Builds on the cf-table classes. */
+@layer cf.elements {
+  .cf-data-table {
+    --_select-width: var(--cf-size-control-lg);
+    --_control: var(--cf-size-control-md);
     --_lead-columns: 0;
-    --_cell-inset: var(--bx-space-200);
+    --_cell-inset: var(--cf-space-200);
 
     display: block;
-    color: var(--bx-color-text-primary);
+    color: var(--cf-color-text-primary);
   }
 
-  .bx-data-table--compact {
-    --_select-width: var(--bx-size-control-compact-lg);
-    --_control: var(--bx-size-control-compact-md);
-    --_cell-inset: var(--bx-space-150);
+  .cf-data-table--compact {
+    --_select-width: var(--cf-size-control-compact-lg);
+    --_control: var(--cf-size-control-compact-md);
+    --_cell-inset: var(--cf-space-150);
   }
 
   /* How many narrow columns stand before the columns of data: the boxes, the buttons that open a row, or both. */
-  .bx-data-table--selectable,
-  .bx-data-table--expandable {
+  .cf-data-table--selectable,
+  .cf-data-table--expandable {
     --_lead-columns: 1;
   }
 
-  .bx-data-table--selectable.bx-data-table--expandable {
+  .cf-data-table--selectable.cf-data-table--expandable {
     --_lead-columns: 2;
   }
 
   /* Toolbar, bulk bar, and footer */
-  .bx-data-table__toolbar {
-    margin-block-end: var(--bx-space-150);
+  .cf-data-table__toolbar {
+    margin-block-end: var(--cf-space-150);
   }
 
-  .bx-data-table__footer {
-    margin-block-start: var(--bx-space-150);
+  .cf-data-table__footer {
+    margin-block-start: var(--cf-space-150);
   }
 
-  .bx-data-table__toolbar--empty,
-  .bx-data-table__footer--empty {
+  .cf-data-table__toolbar--empty,
+  .cf-data-table__footer--empty {
     display: none;
   }
 
-  .bx-data-table__bulk {
+  .cf-data-table__bulk {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: var(--bx-space-100) var(--bx-space-200);
-    margin-block-end: var(--bx-space-150);
-    padding: var(--bx-space-100) var(--bx-space-200);
-    border: var(--bx-border-width-thin) solid var(--bx-color-state-selected-border);
-    border-radius: var(--bx-radius-container);
-    background: var(--bx-color-state-selected);
-    color: var(--bx-color-text-primary);
-    animation: bx-data-table-enter var(--bx-motion-duration-moderate) var(--bx-motion-easing-enter);
+    gap: var(--cf-space-100) var(--cf-space-200);
+    margin-block-end: var(--cf-space-150);
+    padding: var(--cf-space-100) var(--cf-space-200);
+    border: var(--cf-border-width-thin) solid var(--cf-color-state-selected-border);
+    border-radius: var(--cf-radius-container);
+    background: var(--cf-color-state-selected);
+    color: var(--cf-color-text-primary);
+    animation: cf-data-table-enter var(--cf-motion-duration-moderate) var(--cf-motion-easing-enter);
   }
 
-  .bx-data-table__bulk-count {
-    font-family: var(--bx-type-label-md-font-family);
-    font-weight: var(--bx-font-weight-semibold);
-    font-size: var(--bx-type-label-md-font-size);
-    line-height: var(--bx-type-label-md-line-height);
+  .cf-data-table__bulk-count {
+    font-family: var(--cf-type-label-md-font-family);
+    font-weight: var(--cf-font-weight-semibold);
+    font-size: var(--cf-type-label-md-font-size);
+    line-height: var(--cf-type-label-md-line-height);
     font-variant-numeric: tabular-nums;
   }
 
-  .bx-data-table__bulk-actions {
+  .cf-data-table__bulk-actions {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: var(--bx-space-100);
+    gap: var(--cf-space-100);
   }
 
-  .bx-data-table__bulk-clear {
+  .cf-data-table__bulk-clear {
     margin-inline-start: auto;
   }
 
   /* The frame draws the border and holds the edge shadows. It is the container the table responds to. */
-  .bx-data-table__frame {
+  .cf-data-table__frame {
     position: relative;
     container-type: inline-size;
     overflow: hidden;
-    background: var(--bx-color-background-surface);
-    border: var(--bx-border-width-thin) solid var(--bx-color-border-subtle);
-    border-radius: var(--bx-radius-container);
+    background: var(--cf-color-background-surface);
+    border: var(--cf-border-width-thin) solid var(--cf-color-border-subtle);
+    border-radius: var(--cf-radius-container);
   }
 
   /* End edge shadow. The start edge shadow belongs to the sticky first column. */
-  .bx-data-table__frame::after {
+  .cf-data-table__frame::after {
     content: "";
     position: absolute;
     inset-block: 0;
     inset-inline-end: 0;
-    inline-size: var(--bx-space-200);
-    background: linear-gradient(to left, color-mix(in srgb, var(--bx-color-text-primary) 18%, transparent), transparent);
+    inline-size: var(--cf-space-200);
+    background: linear-gradient(to left, color-mix(in srgb, var(--cf-color-text-primary) 18%, transparent), transparent);
     opacity: 0;
     pointer-events: none;
-    z-index: calc(var(--bx-z-raised) + 2);
-    transition: opacity var(--bx-motion-duration-fast) var(--bx-motion-easing-standard);
+    z-index: calc(var(--cf-z-raised) + 2);
+    transition: opacity var(--cf-motion-duration-fast) var(--cf-motion-easing-standard);
   }
 
-  .bx-data-table__frame:dir(rtl)::after {
-    background: linear-gradient(to right, color-mix(in srgb, var(--bx-color-text-primary) 18%, transparent), transparent);
+  .cf-data-table__frame:dir(rtl)::after {
+    background: linear-gradient(to right, color-mix(in srgb, var(--cf-color-text-primary) 18%, transparent), transparent);
   }
 
-  .bx-data-table__frame--more-end::after {
+  .cf-data-table__frame--more-end::after {
     opacity: 1;
   }
 
-  .bx-data-table__scroller {
+  .cf-data-table__scroller {
     overflow: auto;
     overscroll-behavior-x: contain;
   }
 
-  .bx-data-table__scroller:focus-visible {
-    outline-offset: calc(-1 * var(--bx-focus-ring-width));
+  .cf-data-table__scroller:focus-visible {
+    outline-offset: calc(-1 * var(--cf-focus-ring-width));
   }
 
-  .bx-data-table--sticky-header .bx-data-table__scroller {
-    max-block-size: calc(var(--bx-size-control-lg) * 10);
+  .cf-data-table--sticky-header .cf-data-table__scroller {
+    max-block-size: calc(var(--cf-size-control-lg) * 10);
   }
 
-  .bx-data-table__table {
+  .cf-data-table__table {
     inline-size: 100%;
   }
 
   /* Rows. The cell background carries the state so that sticky cells stay opaque. */
-  .bx-data-table__row {
-    --_row-base: var(--bx-color-background-surface);
+  .cf-data-table__row {
+    --_row-base: var(--cf-color-background-surface);
     --_row-bg: var(--_row-base);
   }
 
   /* The detail of an open row stands on the ground of that row. */
-  .bx-data-table__detail-row {
-    --_row-base: var(--bx-color-background-surface);
+  .cf-data-table__detail-row {
+    --_row-base: var(--cf-color-background-surface);
 
     background: var(--_row-base);
   }
 
-  .bx-data-table--striped .bx-data-table__row:nth-child(even of .bx-data-table__row),
-  .bx-data-table--striped .bx-data-table__row:nth-child(even of .bx-data-table__row) + .bx-data-table__detail-row {
-    --_row-base: var(--bx-color-background-surface-subtle);
+  .cf-data-table--striped .cf-data-table__row:nth-child(even of .cf-data-table__row),
+  .cf-data-table--striped .cf-data-table__row:nth-child(even of .cf-data-table__row) + .cf-data-table__detail-row {
+    --_row-base: var(--cf-color-background-surface-subtle);
   }
 
-  .bx-data-table__row--selected,
-  .bx-data-table__row--selected + .bx-data-table__detail-row {
-    --_row-base: var(--bx-color-state-selected);
+  .cf-data-table__row--selected,
+  .cf-data-table__row--selected + .cf-data-table__detail-row {
+    --_row-base: var(--cf-color-state-selected);
   }
 
-  .bx-data-table__row:hover {
-    --_row-bg: color-mix(in srgb, var(--bx-color-text-primary) calc(var(--bx-opacity-state-hover) * 100%), var(--_row-base));
+  .cf-data-table__row:hover {
+    --_row-bg: color-mix(in srgb, var(--cf-color-text-primary) calc(var(--cf-opacity-state-hover) * 100%), var(--_row-base));
   }
 
   /* Narrow range: cells keep one line, so the table scrolls sideways. From the default range, cells wrap. */
-  .bx-data-table__cell {
+  .cf-data-table__cell {
     background: var(--_row-bg);
     white-space: nowrap;
-    transition: background-color var(--bx-motion-duration-fast) var(--bx-motion-easing-standard);
+    transition: background-color var(--cf-motion-duration-fast) var(--cf-motion-easing-standard);
   }
 
-  .bx-data-table__cell--end {
+  .cf-data-table__cell--end {
     text-align: end;
   }
 
   /* The selected mark is a bar on the leading edge, in addition to the checked box and the fill. */
-  .bx-data-table__row--selected .bx-data-table__cell--lead {
-    box-shadow: inset var(--bx-border-width-heavy) 0 0 0 var(--bx-color-state-selected-border);
+  .cf-data-table__row--selected .cf-data-table__cell--lead {
+    box-shadow: inset var(--cf-border-width-heavy) 0 0 0 var(--cf-color-state-selected-border);
   }
 
-  .bx-data-table__row--selected .bx-data-table__cell--lead:dir(rtl) {
-    box-shadow: inset calc(-1 * var(--bx-border-width-heavy)) 0 0 0 var(--bx-color-state-selected-border);
+  .cf-data-table__row--selected .cf-data-table__cell--lead:dir(rtl) {
+    box-shadow: inset calc(-1 * var(--cf-border-width-heavy)) 0 0 0 var(--cf-color-state-selected-border);
   }
 
   /* Header cells */
   /* One line of text is as tall as the box that selects all rows, so the two are on one line at every font and line height. */
-  .bx-data-table__head-cell,
-  .bx-data-table--compact .bx-data-table__head-cell {
+  .cf-data-table__head-cell,
+  .cf-data-table--compact .cf-data-table__head-cell {
     padding-block: calc((var(--_control) - 1lh) / 2);
   }
 
-  .bx-data-table__head-cell[aria-sort="ascending"],
-  .bx-data-table__head-cell[aria-sort="descending"] {
-    color: var(--bx-color-text-primary);
+  .cf-data-table__head-cell[aria-sort="ascending"],
+  .cf-data-table__head-cell[aria-sort="descending"] {
+    color: var(--cf-color-text-primary);
   }
 
-  .bx-data-table__sort {
+  .cf-data-table__sort {
     display: inline-flex;
     align-items: center;
-    gap: var(--bx-space-050);
-    margin: calc(-1 * var(--bx-space-050)) calc(-1 * var(--bx-space-100));
-    padding: var(--bx-space-050) var(--bx-space-100);
+    gap: var(--cf-space-050);
+    margin: calc(-1 * var(--cf-space-050)) calc(-1 * var(--cf-space-100));
+    padding: var(--cf-space-050) var(--cf-space-100);
     border: 0;
-    border-radius: var(--bx-radius-control);
+    border-radius: var(--cf-radius-control);
     background: transparent;
     color: inherit;
     font: inherit;
     letter-spacing: inherit;
     white-space: nowrap;
     cursor: pointer;
-    transition: background-color var(--bx-motion-duration-fast) var(--bx-motion-easing-standard);
+    transition: background-color var(--cf-motion-duration-fast) var(--cf-motion-easing-standard);
   }
 
-  .bx-data-table__sort:hover {
-    background: color-mix(in srgb, currentColor calc(var(--bx-opacity-state-hover) * 100%), transparent);
+  .cf-data-table__sort:hover {
+    background: color-mix(in srgb, currentColor calc(var(--cf-opacity-state-hover) * 100%), transparent);
   }
 
-  .bx-data-table__sort:active {
-    background: color-mix(in srgb, currentColor calc(var(--bx-opacity-state-pressed) * 100%), transparent);
+  .cf-data-table__sort:active {
+    background: color-mix(in srgb, currentColor calc(var(--cf-opacity-state-pressed) * 100%), transparent);
   }
 
-  .bx-data-table__sort:focus-visible {
-    outline: var(--bx-focus-ring-width) solid var(--bx-focus-ring-color);
+  .cf-data-table__sort:focus-visible {
+    outline: var(--cf-focus-ring-width) solid var(--cf-focus-ring-color);
     outline-offset: 0;
   }
 
-  .bx-data-table__sort-icon {
+  .cf-data-table__sort-icon {
     inline-size: 1.125em;
     block-size: 1.125em;
     flex: none;
-    color: var(--bx-color-text-tertiary);
+    color: var(--cf-color-text-tertiary);
   }
 
-  .bx-data-table__sort-icon--active {
-    color: var(--bx-color-text-primary);
+  .cf-data-table__sort-icon--active {
+    color: var(--cf-color-text-primary);
   }
 
   /* Selection column, and the column of the buttons that open a row */
-  .bx-data-table__select-head,
-  .bx-data-table__select-cell,
-  .bx-data-table__toggle-head,
-  .bx-data-table__toggle-cell {
+  .cf-data-table__select-head,
+  .cf-data-table__select-cell,
+  .cf-data-table__toggle-head,
+  .cf-data-table__toggle-cell {
     inline-size: var(--_select-width);
     min-inline-size: var(--_select-width);
     max-inline-size: var(--_select-width);
@@ -234,14 +234,14 @@
   }
 
   /* The box has no padding around it at any density, so it does not make a compact row taller. */
-  .bx-data-table .bx-data-table__select-head,
-  .bx-data-table .bx-data-table__select-cell,
-  .bx-data-table .bx-data-table__toggle-head,
-  .bx-data-table .bx-data-table__toggle-cell {
+  .cf-data-table .cf-data-table__select-head,
+  .cf-data-table .cf-data-table__select-cell,
+  .cf-data-table .cf-data-table__toggle-head,
+  .cf-data-table .cf-data-table__toggle-cell {
     padding: 0;
   }
 
-  .bx-data-table__select-label {
+  .cf-data-table__select-label {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -251,11 +251,11 @@
   }
 
   /* The checkbox look comes from the checkbox item. The empty label column of its grid is removed so the box centers. */
-  .bx-data-table__checkbox {
-    margin-inline-end: calc(-1 * var(--bx-space-150));
+  .cf-data-table__checkbox {
+    margin-inline-end: calc(-1 * var(--cf-space-150));
   }
 
-  .bx-data-table__toggle {
+  .cf-data-table__toggle {
     display: flex;
     align-items: center;
     justify-content: center;
@@ -263,123 +263,123 @@
     min-block-size: var(--_control);
     padding: 0;
     border: 0;
-    border-radius: var(--bx-radius-control);
+    border-radius: var(--cf-radius-control);
     background: transparent;
-    color: var(--bx-color-text-secondary);
+    color: var(--cf-color-text-secondary);
     cursor: pointer;
-    transition: background-color var(--bx-motion-duration-fast) var(--bx-motion-easing-standard);
+    transition: background-color var(--cf-motion-duration-fast) var(--cf-motion-easing-standard);
   }
 
-  .bx-data-table__toggle:hover {
-    background: color-mix(in srgb, currentColor calc(var(--bx-opacity-state-hover) * 100%), transparent);
+  .cf-data-table__toggle:hover {
+    background: color-mix(in srgb, currentColor calc(var(--cf-opacity-state-hover) * 100%), transparent);
   }
 
-  .bx-data-table__toggle:active {
-    background: color-mix(in srgb, currentColor calc(var(--bx-opacity-state-pressed) * 100%), transparent);
+  .cf-data-table__toggle:active {
+    background: color-mix(in srgb, currentColor calc(var(--cf-opacity-state-pressed) * 100%), transparent);
   }
 
-  .bx-data-table__toggle:focus-visible {
-    outline: var(--bx-focus-ring-width) solid var(--bx-focus-ring-color);
-    outline-offset: calc(-1 * var(--bx-focus-ring-width));
+  .cf-data-table__toggle:focus-visible {
+    outline: var(--cf-focus-ring-width) solid var(--cf-focus-ring-color);
+    outline-offset: calc(-1 * var(--cf-focus-ring-width));
   }
 
-  .bx-data-table__toggle-icon {
-    inline-size: var(--bx-space-250);
-    block-size: var(--bx-space-250);
-    transition: transform var(--bx-motion-duration-fast) var(--bx-motion-easing-standard);
+  .cf-data-table__toggle-icon {
+    inline-size: var(--cf-space-250);
+    block-size: var(--cf-space-250);
+    transition: transform var(--cf-motion-duration-fast) var(--cf-motion-easing-standard);
   }
 
-  .bx-data-table__toggle-icon--open {
+  .cf-data-table__toggle-icon--open {
     transform: rotate(0.25turn);
   }
 
-  .bx-data-table__toggle-icon:dir(rtl) {
+  .cf-data-table__toggle-icon:dir(rtl) {
     scale: -1 1;
   }
 
   /* An open row and its detail are one block, so no line stands between them. The detail starts where the text of the first column starts. */
-  .bx-data-table .bx-data-table__row--open {
+  .cf-data-table .cf-data-table__row--open {
     border-block-end: 0;
   }
 
-  .bx-data-table .bx-data-table__detail {
-    padding-block: var(--bx-space-050) var(--bx-space-200);
+  .cf-data-table .cf-data-table__detail {
+    padding-block: var(--cf-space-050) var(--cf-space-200);
     padding-inline-start: calc(var(--_lead-columns) * var(--_select-width) + var(--_cell-inset));
   }
 
   /* Sticky columns. Below the default container range the first data column is sticky; the attribute extends that
      to every range and adds the selection column. */
-  .bx-data-table__cell--first,
-  .bx-data-table__head-cell--first {
+  .cf-data-table__cell--first,
+  .cf-data-table__head-cell--first {
     position: sticky;
     inset-inline-start: 0;
-    z-index: var(--bx-z-raised);
+    z-index: var(--cf-z-raised);
   }
 
-  .bx-data-table__cell--first::after,
-  .bx-data-table__head-cell--first::after {
+  .cf-data-table__cell--first::after,
+  .cf-data-table__head-cell--first::after {
     content: "";
     position: absolute;
     inset-block: 0;
     inset-inline-start: 100%;
-    inline-size: var(--bx-space-150);
-    background: linear-gradient(to right, color-mix(in srgb, var(--bx-color-text-primary) 18%, transparent), transparent);
+    inline-size: var(--cf-space-150);
+    background: linear-gradient(to right, color-mix(in srgb, var(--cf-color-text-primary) 18%, transparent), transparent);
     opacity: 0;
     pointer-events: none;
-    transition: opacity var(--bx-motion-duration-fast) var(--bx-motion-easing-standard);
+    transition: opacity var(--cf-motion-duration-fast) var(--cf-motion-easing-standard);
   }
 
-  .bx-data-table__cell--first:dir(rtl)::after,
-  .bx-data-table__head-cell--first:dir(rtl)::after {
-    background: linear-gradient(to left, color-mix(in srgb, var(--bx-color-text-primary) 18%, transparent), transparent);
+  .cf-data-table__cell--first:dir(rtl)::after,
+  .cf-data-table__head-cell--first:dir(rtl)::after {
+    background: linear-gradient(to left, color-mix(in srgb, var(--cf-color-text-primary) 18%, transparent), transparent);
   }
 
-  .bx-data-table__frame--more-start .bx-data-table__cell--first::after,
-  .bx-data-table__frame--more-start .bx-data-table__head-cell--first::after {
+  .cf-data-table__frame--more-start .cf-data-table__cell--first::after,
+  .cf-data-table__frame--more-start .cf-data-table__head-cell--first::after {
     opacity: 1;
   }
 
-  .bx-data-table--sticky-first-column .bx-data-table__select-head,
-  .bx-data-table--sticky-first-column .bx-data-table__select-cell,
-  .bx-data-table--sticky-first-column .bx-data-table__toggle-head,
-  .bx-data-table--sticky-first-column .bx-data-table__toggle-cell {
+  .cf-data-table--sticky-first-column .cf-data-table__select-head,
+  .cf-data-table--sticky-first-column .cf-data-table__select-cell,
+  .cf-data-table--sticky-first-column .cf-data-table__toggle-head,
+  .cf-data-table--sticky-first-column .cf-data-table__toggle-cell {
     position: sticky;
     inset-inline-start: 0;
-    z-index: var(--bx-z-raised);
+    z-index: var(--cf-z-raised);
   }
 
-  .bx-data-table--sticky-first-column.bx-data-table--selectable .bx-data-table__toggle-head,
-  .bx-data-table--sticky-first-column.bx-data-table--selectable .bx-data-table__toggle-cell {
+  .cf-data-table--sticky-first-column.cf-data-table--selectable .cf-data-table__toggle-head,
+  .cf-data-table--sticky-first-column.cf-data-table--selectable .cf-data-table__toggle-cell {
     inset-inline-start: var(--_select-width);
   }
 
-  .bx-data-table--sticky-first-column .bx-data-table__cell--first,
-  .bx-data-table--sticky-first-column .bx-data-table__head-cell--first {
+  .cf-data-table--sticky-first-column .cf-data-table__cell--first,
+  .cf-data-table--sticky-first-column .cf-data-table__head-cell--first {
     inset-inline-start: calc(var(--_lead-columns) * var(--_select-width));
   }
 
   @container (min-width: 480px) {
-    .bx-data-table__cell {
+    .cf-data-table__cell {
       white-space: normal;
     }
 
-    .bx-data-table__cell--first,
-    .bx-data-table__head-cell--first {
+    .cf-data-table__cell--first,
+    .cf-data-table__head-cell--first {
       position: static;
     }
 
-    .bx-data-table__cell--first::after,
-    .bx-data-table__head-cell--first::after {
+    .cf-data-table__cell--first::after,
+    .cf-data-table__head-cell--first::after {
       content: none;
     }
 
-    .bx-data-table--sticky-first-column .bx-data-table__cell--first,
-    .bx-data-table--sticky-first-column .bx-data-table__head-cell--first {
+    .cf-data-table--sticky-first-column .cf-data-table__cell--first,
+    .cf-data-table--sticky-first-column .cf-data-table__head-cell--first {
       position: sticky;
     }
 
-    .bx-data-table--sticky-first-column .bx-data-table__cell--first::after,
-    .bx-data-table--sticky-first-column .bx-data-table__head-cell--first::after {
+    .cf-data-table--sticky-first-column .cf-data-table__cell--first::after,
+    .cf-data-table--sticky-first-column .cf-data-table__head-cell--first::after {
       content: "";
     }
   }
@@ -387,7 +387,7 @@
   /* Narrow range: the table takes the stacked form of the table (table.css), so nothing is cut at the edge. The header row stays, as a wrapping row of the sort buttons and the
      select all box, so that sorting and selecting all are still there. A cell keeps no sticky place and wraps its text. */
   @container (width < 480px) {
-    .bx-data-table .bx-data-table__table thead {
+    .cf-data-table .cf-data-table__table thead {
       position: static;
       display: block;
       inline-size: auto;
@@ -397,17 +397,17 @@
       clip-path: none;
     }
 
-    .bx-data-table .bx-data-table__table thead tr {
+    .cf-data-table .cf-data-table__table thead tr {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 0 var(--bx-space-100);
-      padding-inline: var(--bx-space-200);
-      background: var(--bx-color-background-surface-subtle);
-      border-block-end: var(--bx-border-width-thin) solid var(--bx-color-border-default);
+      gap: 0 var(--cf-space-100);
+      padding-inline: var(--cf-space-200);
+      background: var(--cf-color-background-surface-subtle);
+      border-block-end: var(--cf-border-width-thin) solid var(--cf-color-border-default);
     }
 
-    .bx-data-table .bx-data-table__table thead th {
+    .cf-data-table .cf-data-table__table thead th {
       display: block;
       padding-inline: 0;
       border-block-end: 0;
@@ -415,160 +415,160 @@
     }
 
     /* Each cell shows the name of its column, so the header keeps only what can be used: a name with no button is gone, and so is a header with none. */
-    .bx-data-table .bx-data-table__table thead :is(tr, th):not(:has(button, input)) {
+    .cf-data-table .cf-data-table__table thead :is(tr, th):not(:has(button, input)) {
       display: none;
     }
 
-    .bx-data-table__cell {
+    .cf-data-table__cell {
       white-space: normal;
     }
 
-    .bx-data-table__cell--first,
-    .bx-data-table__head-cell--first,
-    .bx-data-table--sticky-first-column .bx-data-table__select-head,
-    .bx-data-table--sticky-first-column .bx-data-table__select-cell {
+    .cf-data-table__cell--first,
+    .cf-data-table__head-cell--first,
+    .cf-data-table--sticky-first-column .cf-data-table__select-head,
+    .cf-data-table--sticky-first-column .cf-data-table__select-cell {
       position: static;
     }
 
-    .bx-data-table__cell--first::after,
-    .bx-data-table__head-cell--first::after {
+    .cf-data-table__cell--first::after,
+    .cf-data-table__head-cell--first::after {
       content: none;
     }
 
-    .bx-data-table__select-cell {
+    .cf-data-table__select-cell {
       inline-size: auto;
       min-inline-size: 0;
       max-inline-size: none;
       text-align: start;
     }
 
-    .bx-data-table__select-head .bx-data-table__select-label,
-    .bx-data-table__select-cell .bx-data-table__select-label {
+    .cf-data-table__select-head .cf-data-table__select-label,
+    .cf-data-table__select-cell .cf-data-table__select-label {
       justify-content: flex-start;
     }
 
     /* The button that opens a row stands at the end of the first line of its block. */
-    .bx-data-table__row {
+    .cf-data-table__row {
       position: relative;
       background: var(--_row-bg);
     }
 
-    .bx-data-table .bx-data-table__toggle-cell {
+    .cf-data-table .cf-data-table__toggle-cell {
       position: absolute;
-      inset-block-start: var(--bx-space-050);
+      inset-block-start: var(--cf-space-050);
       inset-inline: auto 0;
       background: transparent;
     }
 
-    .bx-data-table .bx-data-table__toggle-cell::before {
+    .cf-data-table .cf-data-table__toggle-cell::before {
       content: none;
     }
 
-    .bx-data-table__toggle {
+    .cf-data-table__toggle {
       inline-size: var(--_select-width);
     }
 
-    .bx-data-table--expandable .bx-data-table__cell--first {
+    .cf-data-table--expandable .cf-data-table__cell--first {
       padding-inline-end: var(--_select-width);
     }
 
-    .bx-data-table .bx-data-table__detail {
+    .cf-data-table .cf-data-table__detail {
       display: block;
       padding-inline-start: var(--_cell-inset);
     }
   }
 
   /* Sticky header. The scroller has a maximum height, so the header cells stay at its top edge. */
-  .bx-data-table--sticky-header .bx-data-table__head-cell,
-  .bx-data-table--sticky-header .bx-data-table__select-head,
-  .bx-data-table--sticky-header .bx-data-table__toggle-head {
+  .cf-data-table--sticky-header .cf-data-table__head-cell,
+  .cf-data-table--sticky-header .cf-data-table__select-head,
+  .cf-data-table--sticky-header .cf-data-table__toggle-head {
     position: sticky;
     inset-block-start: 0;
-    z-index: calc(var(--bx-z-raised) + 1);
-    box-shadow: inset 0 -1px 0 0 var(--bx-color-border-default);
+    z-index: calc(var(--cf-z-raised) + 1);
+    box-shadow: inset 0 -1px 0 0 var(--cf-color-border-default);
   }
 
-  .bx-data-table--sticky-header .bx-data-table__head-cell--first {
-    z-index: calc(var(--bx-z-raised) + 2);
+  .cf-data-table--sticky-header .cf-data-table__head-cell--first {
+    z-index: calc(var(--cf-z-raised) + 2);
   }
 
   /* Loading */
-  .bx-data-table__skeleton {
+  .cf-data-table__skeleton {
     display: block;
     inline-size: 70%;
     block-size: 1em;
     margin-block: 0.25em;
-    border-radius: var(--bx-radius-detail);
-    background-color: color-mix(in srgb, var(--bx-color-text-primary) 8%, transparent);
+    border-radius: var(--cf-radius-detail);
+    background-color: color-mix(in srgb, var(--cf-color-text-primary) 8%, transparent);
     background-image: linear-gradient(
       90deg,
       transparent 0%,
-      color-mix(in srgb, var(--bx-color-text-primary) 10%, transparent) 50%,
+      color-mix(in srgb, var(--cf-color-text-primary) 10%, transparent) 50%,
       transparent 100%
     );
     background-repeat: no-repeat;
     background-size: 50% 100%;
     background-position: -100% 0;
-    animation: bx-data-table-shimmer calc(var(--bx-motion-duration-deliberate) * 3) linear infinite;
+    animation: cf-data-table-shimmer calc(var(--cf-motion-duration-deliberate) * 3) linear infinite;
   }
 
-  .bx-data-table__skeleton--box {
-    inline-size: var(--bx-space-250);
-    block-size: var(--bx-space-250);
+  .cf-data-table__skeleton--box {
+    inline-size: var(--cf-space-250);
+    block-size: var(--cf-space-250);
     margin-inline: auto;
   }
 
   /* Empty */
-  .bx-data-table__empty {
-    padding: var(--bx-space-600) var(--bx-space-200);
+  .cf-data-table__empty {
+    padding: var(--cf-space-600) var(--cf-space-200);
     text-align: center;
   }
 
-  .bx-data-table__empty-content {
+  .cf-data-table__empty-content {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: var(--bx-space-100);
-    color: var(--bx-color-text-secondary);
+    gap: var(--cf-space-100);
+    color: var(--cf-color-text-secondary);
   }
 
-  .bx-data-table__empty-icon {
-    inline-size: var(--bx-space-400);
-    block-size: var(--bx-space-400);
-    color: var(--bx-color-text-tertiary);
+  .cf-data-table__empty-icon {
+    inline-size: var(--cf-space-400);
+    block-size: var(--cf-space-400);
+    color: var(--cf-color-text-tertiary);
   }
 
-  .bx-data-table__empty-message {
+  .cf-data-table__empty-message {
     max-inline-size: 60ch;
   }
 
-  @keyframes bx-data-table-shimmer {
+  @keyframes cf-data-table-shimmer {
     to {
       background-position: 200% 0;
     }
   }
 
-  @keyframes bx-data-table-enter {
+  @keyframes cf-data-table-enter {
     from {
       opacity: 0;
-      transform: translateY(calc(-1 * var(--bx-space-100)));
+      transform: translateY(calc(-1 * var(--cf-space-100)));
     }
   }
 
   @media (prefers-reduced-motion: reduce) {
-    .bx-data-table__skeleton {
+    .cf-data-table__skeleton {
       animation: none;
       background-image: none;
     }
 
-    .bx-data-table__bulk {
+    .cf-data-table__bulk {
       animation: none;
     }
   }
 
   @media (forced-colors: active) {
-    .bx-data-table__row--selected .bx-data-table__cell--lead {
-      box-shadow: inset var(--bx-border-width-heavy) 0 0 0 Highlight;
+    .cf-data-table__row--selected .cf-data-table__cell--lead {
+      box-shadow: inset var(--cf-border-width-heavy) 0 0 0 Highlight;
     }
   }
 }

@@ -7,11 +7,11 @@ import { samples } from './diagram-legend.samples.ts';
 const sheet = fs.readFileSync(path.join(import.meta.dirname, 'diagram-legend.css'), 'utf8');
 
 describe('diagram-legend', () => {
-  it('styles the class bx-diagram-legend', () => {
-    expect(sheet).toMatch(/\.bx-diagram-legend(?![a-z0-9-])/);
+  it('styles the class cf-diagram-legend', () => {
+    expect(sheet).toMatch(/\.cf-diagram-legend(?![a-z0-9-])/);
   });
 });
 
 checkContract(import.meta.dirname, samples, {
-  classes: ['bx-diagram-legend__canvas'],
+  classes: ['cf-diagram-legend__canvas'],
 });

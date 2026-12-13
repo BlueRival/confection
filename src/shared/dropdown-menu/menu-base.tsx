@@ -15,7 +15,7 @@ let nextId = 0;
 // The defaults of the settings that hold a list: a setting that is not given takes its default (shared/defaults.ts).
 const DEFAULTS = { items: [] as DropdownMenuItem[] };
 
-export abstract class BxMenuBase {
+export abstract class CfMenuBase {
   abstract host: HTMLElement;
 
   /** The text of the button that opens the menu. */
@@ -29,10 +29,10 @@ export abstract class BxMenuBase {
   @State() _end = false;
   @State() _submenu: OpenSubmenu = NO_SUBMENU;
   /** When the user chooses an item. `detail.value` is the item's `value`, or its `label` when it has no value. `detail.checked` says whether an item with a `type` is now checked. */
-  @Event({ eventName: 'bx-select', bubbles: true, composed: true, cancelable: false }) bxSelect!: EventEmitter<MenuChoice>;
+  @Event({ eventName: 'cf-select', bubbles: true, composed: true, cancelable: false }) cfSelect!: EventEmitter<MenuChoice>;
 
-  protected readonly uid = `bx-dropdown-menu-${++nextId}`;
-  protected readonly list = new MenuList(this, { close: (restoreFocus) => this.close(restoreFocus), chosen: (choice) => this.bxSelect.emit(choice) });
+  protected readonly uid = `cf-dropdown-menu-${++nextId}`;
+  protected readonly list = new MenuList(this, { close: (restoreFocus) => this.close(restoreFocus), chosen: (choice) => this.cfSelect.emit(choice) });
   private focusOnOpen: 'first' | 'last' | null = null;
   private seen: { open: boolean; align: string } | null = null;
 
@@ -66,7 +66,7 @@ export abstract class BxMenuBase {
   }
 
   componentWillRender(): void {
-    applyDefaults<BxMenuBase>(this, DEFAULTS);
+    applyDefaults<CfMenuBase>(this, DEFAULTS);
     // Until its place is measured, the menu is at the edge it asks for, so it does not jump there from the other one.
     if (this.seen === null) this._end = this.edge() === 'end';
   }
@@ -88,12 +88,12 @@ export abstract class BxMenuBase {
   }
 
   private trigger(): HTMLElement | null {
-    return this.host.shadowRoot?.querySelector<HTMLElement>('.bx-button') ?? null;
+    return this.host.shadowRoot?.querySelector<HTMLElement>('.cf-button') ?? null;
   }
 
   // Runs when the menu opens or closes, and when an element with an open menu joins the page again.
   private watchPlacement(): void {
-    const parts = [this.trigger(), this.host.shadowRoot?.querySelector('.bx-dropdown-menu__menu')];
+    const parts = [this.trigger(), this.host.shadowRoot?.querySelector('.cf-dropdown-menu__menu')];
     if (this.open) this.placement.start(parts.filter((part) => part instanceof Element));
     else this.placement.stop();
   }
@@ -101,7 +101,7 @@ export abstract class BxMenuBase {
   // Opens below and at the start edge. Flips above when there is no room below and more room above, for a trigger that is in the window. Aligns to the end
   // edge when the menu would run past the right side of the window. Says whether the menu has to move, which takes another render.
   private place(): boolean {
-    const menu = this.host.shadowRoot?.querySelector<HTMLElement>('.bx-dropdown-menu__menu');
+    const menu = this.host.shadowRoot?.querySelector<HTMLElement>('.cf-dropdown-menu__menu');
     const anchor = this.trigger();
     const placed = menu && anchor ? placeMenu(menu, anchor, this.edge()) : null;
     if (placed === null || (placed.above === this._above && placed.end === this._end)) return false;
@@ -148,17 +148,17 @@ export abstract class BxMenuBase {
 
   protected wrapperClasses(): Record<string, boolean> {
     return {
-      'bx-dropdown-menu': true,
-      'bx-dropdown-menu--open': this.open,
-      'bx-dropdown-menu--above': this._above,
-      'bx-dropdown-menu--end': this._end,
+      'cf-dropdown-menu': true,
+      'cf-dropdown-menu--open': this.open,
+      'cf-dropdown-menu--above': this._above,
+      'cf-dropdown-menu--end': this._end,
     };
   }
 
   /** The list of items. The button that opens it has the id `trigger`, and names it. */
   protected renderMenu() {
     return (
-      <div part="menu" id={`${this.uid}-menu`} class="bx-dropdown-menu__menu" role="menu" aria-labelledby="trigger"
+      <div part="menu" id={`${this.uid}-menu`} class="cf-dropdown-menu__menu" role="menu" aria-labelledby="trigger"
         onKeyDown={this.list.handleKeydown}>
         {this.list.render()}
       </div>

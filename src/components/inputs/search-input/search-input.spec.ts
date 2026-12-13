@@ -11,13 +11,13 @@ interface SearchHost extends HTMLElement { value: string }
 
 // A search field with this setting, its native input, and the clear button when there is one.
 async function field(settings: Record<string, unknown> = {}): Promise<{ host: SearchHost; input: HTMLInputElement; clearButton: () => HTMLElement | null }> {
-  const host = await mountElement<SearchHost>('bx-search-input', { label: 'Search', ...settings });
+  const host = await mountElement<SearchHost>('cf-search-input', { label: 'Search', ...settings });
   return { host, input: inside<HTMLInputElement>(host, 'input'), clearButton: () => host.shadowRoot?.querySelector<HTMLElement>('[part="clear"]') ?? null };
 }
 
 describe('search-input', () => {
-  it('renders bx-search-input with its defaults', async () => {
-    const host = await mount('<bx-search-input></bx-search-input>');
+  it('renders cf-search-input with its defaults', async () => {
+    const host = await mount('<cf-search-input></cf-search-input>');
     expect(host.classList.contains('hydrated')).toBe(true);
   });
 
@@ -34,7 +34,7 @@ describe('search-input', () => {
 
   it('runs the search on Enter with the text, once, and not while an input method composes', async () => {
     const { host, input } = await field({ value: 'billing' });
-    const searches = heard(host, 'bx-search');
+    const searches = heard(host, 'cf-search');
     const enterKey = await press(input, 'Enter');
     expect(searches).toEqual([{ value: 'billing' }]);
     expect(enterKey.defaultPrevented).toBe(true);
@@ -43,7 +43,7 @@ describe('search-input', () => {
     expect(searches).toHaveLength(1);
   });
 
-  it('submits its form on Enter, unless the page cancels bx-search', async () => {
+  it('submits its form on Enter, unless the page cancels cf-search', async () => {
     const form = document.createElement('form');
     const submit = vi.fn((event: Event) => event.preventDefault());
     form.addEventListener('submit', submit);
@@ -52,7 +52,7 @@ describe('search-input', () => {
     form.append(host);
     await press(input, 'Enter');
     expect(submit).toHaveBeenCalledTimes(1);
-    host.addEventListener('bx-search', (event) => event.preventDefault());
+    host.addEventListener('cf-search', (event) => event.preventDefault());
     await press(input, 'Enter');
     expect(submit).toHaveBeenCalledTimes(1);
     form.remove();
@@ -60,7 +60,7 @@ describe('search-input', () => {
 
   it('clears with Escape, tells the page, and puts the focus in the input', async () => {
     const { host, input } = await field({ value: 'billing' });
-    const [clears, inputs] = [heard(host, 'bx-clear'), heard(host, 'input')];
+    const [clears, inputs] = [heard(host, 'cf-clear'), heard(host, 'input')];
     const escape = await press(input, 'Escape');
     expect([host.value, input.value, internalsOf(host).value, clears.length, inputs.length]).toEqual(['', '', '', 1, 1]);
     expect(escape.defaultPrevented).toBe(true);
@@ -74,7 +74,7 @@ describe('search-input', () => {
     expect(clearButton()).toBeNull();
     await enter(input, 'storefront');
     expect(clearButton()?.getAttribute('aria-label')).toBe('Remove text');
-    const clears = heard(host, 'bx-clear');
+    const clears = heard(host, 'cf-clear');
     await click(clearButton() as HTMLElement);
     expect([host.value, clears.length, clearButton()]).toEqual(['', 1, null]);
     expect(host.shadowRoot?.activeElement).toBe(input);
@@ -87,7 +87,7 @@ describe('search-input', () => {
 
   it('gives the input its size, placeholder, search type, and search key hint', async () => {
     const { input } = await field({ size: 'sm', placeholder: 'Project name', required: true });
-    expect([input.classList.contains('bx-text-input--sm'), input.placeholder, input.type, input.getAttribute('enterkeyhint')]).toEqual([true, 'Project name', 'search', 'search']);
+    expect([input.classList.contains('cf-text-input--sm'), input.placeholder, input.type, input.getAttribute('enterkeyhint')]).toEqual([true, 'Project name', 'search', 'search']);
   });
 });
 

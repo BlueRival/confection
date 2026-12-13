@@ -1,16 +1,16 @@
-// One service of a bx-status-page. It draws nothing itself.
+// One service of a cf-status-page. It draws nothing itself.
 import { Component, Element, Prop } from '@stencil/core';
 import { redrawParent } from '../../../shared/slots';
 
 /**
- * One service of a `bx-status-page`. It draws nothing itself: the page draws it as a list item with a status pill, and
+ * One service of a `cf-status-page`. It draws nothing itself: the page draws it as a list item with a status pill, and
  * uses its state to compute the overall status. The state is `Operational`, `Degraded`, `Outage`, or `Maintenance`.
  */
 @Component({
-  tag: 'bx-status-service',
+  tag: 'cf-status-service',
   shadow: false,
 })
-export class BxStatusService {
+export class CfStatusService {
   @Element() host!: HTMLElement;
 
   /** The name of the service. */

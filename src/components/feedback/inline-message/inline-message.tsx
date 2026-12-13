@@ -21,13 +21,13 @@ const LIVE = ['status', 'alert'];
  * @part action - The action link.
  */
 @Component({
-  tag: 'bx-inline-message',
+  tag: 'cf-inline-message',
   styleUrls: [
     '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'inline-message.css', 'inline-message.host.css',
   ],
   shadow: true,
 })
-export class BxInlineMessage {
+export class CfInlineMessage {
   /** The kind of message: info, success, warning, or error. */
   @Prop({ reflect: true }) variant: 'info' | 'success' | 'warning' | 'error' = 'info';
   /** The text of the action link. */
@@ -40,11 +40,11 @@ export class BxInlineMessage {
   render() {
     const variant = PREFIXES[this.variant] ? this.variant : 'info';
     return (
-      <div part="base" class={{ 'bx-inline-message': true, [`bx-inline-message--${variant}`]: variant !== 'info' }}
+      <div part="base" class={{ 'cf-inline-message': true, [`cf-inline-message--${variant}`]: variant !== 'info' }}
         role={LIVE.includes(this.live) ? this.live : undefined}>
-        <Icon name={ICONS[variant] ?? 'info'} class="bx-inline-message__icon" />
-        <span part="text" class="bx-inline-message__text"><span part="prefix" class="bx-visually-hidden-text">{PREFIXES[variant]}</span><slot></slot></span>
-        {this.action ? <a part="action" class="bx-inline-message__action" href={this.actionHref || '#'}>{this.action}</a> : null}
+        <Icon name={ICONS[variant] ?? 'info'} class="cf-inline-message__icon" />
+        <span part="text" class="cf-inline-message__text"><span part="prefix" class="cf-visually-hidden-text">{PREFIXES[variant]}</span><slot></slot></span>
+        {this.action ? <a part="action" class="cf-inline-message__action" href={this.actionHref || '#'}>{this.action}</a> : null}
       </div>
     );
   }

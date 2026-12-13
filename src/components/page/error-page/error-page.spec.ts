@@ -6,8 +6,8 @@ import { checkContract } from '../../../../spec-support/contract.ts';
 import { samples } from './error-page.samples.ts';
 
 describe('error-page', () => {
-  it('renders bx-error-page with its defaults', async () => {
-    const host = await mount('<bx-error-page></bx-error-page>');
+  it('renders cf-error-page with its defaults', async () => {
+    const host = await mount('<cf-error-page></cf-error-page>');
     expect(host.classList.contains('hydrated')).toBe(true);
   });
 });

@@ -3,7 +3,7 @@ import type { Sample } from '../../../../spec-support/sample.ts';
 export const samples: readonly Sample[] = [
   {
     name: 'Online orders, from visit to purchase',
-    tag: 'bx-funnel-chart',
+    tag: 'cf-funnel-chart',
     settings: {
       label: 'Online orders, from visit to purchase', valueLabel: 'Visitors',
       data: [
@@ -16,7 +16,7 @@ export const samples: readonly Sample[] = [
   },
   {
     name: 'Job applications by step, one with no data, large',
-    tag: 'bx-funnel-chart',
+    tag: 'cf-funnel-chart',
     settings: {
       label: 'Job applications by step', size: 'lg', color: 4, categoryLabel: 'Step', valueLabel: 'Applicants',
       data: [{ label: 'Applied', value: 320 }, { label: 'Phone call', value: 96 }, { label: 'Work sample', value: null }, { label: 'Interview', value: 24 }, { label: 'Offer', value: 3 }],
@@ -26,7 +26,7 @@ export const samples: readonly Sample[] = [
   },
   {
     name: 'Permit requests by step, small',
-    tag: 'bx-funnel-chart',
+    tag: 'cf-funnel-chart',
     settings: {
       label: 'Permit requests by step', size: 'sm', color: 2, categoryLabel: 'Step', valueLabel: 'Requests',
       data: [{ label: 'Received', value: 840 }, { label: 'Complete', value: 655 }, { label: 'Approved', value: 610 }],

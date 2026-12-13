@@ -1,4 +1,4 @@
-// The lists of a bx-incident-communication.
+// The lists of a cf-incident-communication.
 import type { ServiceState } from '../../../shared/setting-types';
 
 /** One update of an incident. */

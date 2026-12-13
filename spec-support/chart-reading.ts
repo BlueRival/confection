@@ -31,7 +31,7 @@ export function checkReading(samples: readonly Sample[], { plot = '[part="plot"]
     const [sample] = samples;
     if (sample === undefined) throw new Error('The chart has no sample');
     const host = await mountSample(sample);
-    const told = heard(host, 'bx-point-focus');
+    const told = heard(host, 'cf-point-focus');
     const reading = (): string => textsOf(host, '[aria-live="polite"]').join('');
     const after = async (keys: string | string[]): Promise<string> => {
       await press(inside(host, plot), keys);
@@ -121,9 +121,9 @@ export async function brokenBy(sample: Sample, plot: string): Promise<string[]> 
   return broken;
 }
 
-/** Presses each key on the plot, and gives the live text after each key and every bx-point-focus detail. */
+/** Presses each key on the plot, and gives the live text after each key and every cf-point-focus detail. */
 export async function readKeys(host: HTMLElement, keys: readonly string[]): Promise<{ texts: string[]; told: unknown[] }> {
-  const told = heard(host, 'bx-point-focus');
+  const told = heard(host, 'cf-point-focus');
   const texts: string[] = [];
   for (const key of keys) {
     await press(inside(host, '[part="plot"]'), key);
@@ -132,5 +132,5 @@ export async function readKeys(host: HTMLElement, keys: readonly string[]): Prom
   return { texts, told };
 }
 
-/** The index of each bx-point-focus detail. */
+/** The index of each cf-point-focus detail. */
 export const indexesOf = (told: readonly unknown[]): unknown[] => told.map((detail) => Reflect.get(detail as object, 'index'));

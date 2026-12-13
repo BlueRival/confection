@@ -1,7 +1,7 @@
 /* Implements components/copy-to-clipboard/spec.md, spec version 0.1.0. The button uses the button classes; this file
    styles the state and the inline value around it. */
-@layer bx.elements {
-  .bx-copy-to-clipboard {
+@layer cf.elements {
+  .cf-copy-to-clipboard {
     display: inline-flex;
     align-items: stretch;
     max-inline-size: 100%;
@@ -9,61 +9,61 @@
   }
 
   /* The copied and failed states change the icon and the label as well as the color. */
-  .bx-copy-to-clipboard__button--copied,
-  .bx-copy-to-clipboard__button--copied:hover {
-    border-color: var(--bx-color-status-success-border);
-    background: var(--bx-color-status-success-background);
-    color: var(--bx-color-status-success-text);
+  .cf-copy-to-clipboard__button--copied,
+  .cf-copy-to-clipboard__button--copied:hover {
+    border-color: var(--cf-color-status-success-border);
+    background: var(--cf-color-status-success-background);
+    color: var(--cf-color-status-success-text);
   }
 
-  .bx-copy-to-clipboard__button--failed,
-  .bx-copy-to-clipboard__button--failed:hover {
-    border-color: var(--bx-color-border-error);
-    background: var(--bx-color-background-surface);
-    color: var(--bx-color-text-error);
+  .cf-copy-to-clipboard__button--failed,
+  .cf-copy-to-clipboard__button--failed:hover {
+    border-color: var(--cf-color-border-error);
+    background: var(--cf-color-background-surface);
+    color: var(--cf-color-text-error);
   }
 
   /* The inline form: the value and the button join into one control. */
-  .bx-copy-to-clipboard--inline {
+  .cf-copy-to-clipboard--inline {
     display: inline-flex;
     inline-size: auto;
     min-inline-size: 0;
   }
 
-  .bx-copy-to-clipboard__value {
+  .cf-copy-to-clipboard__value {
     display: flex;
     align-items: center;
     min-inline-size: min-content;
-    min-block-size: var(--bx-size-control-md);
-    padding: 0 var(--bx-space-150);
-    border: var(--bx-border-width-thin) solid var(--bx-color-control-border);
+    min-block-size: var(--cf-size-control-md);
+    padding: 0 var(--cf-space-150);
+    border: var(--cf-border-width-thin) solid var(--cf-color-control-border);
     border-inline-end: 0;
-    border-start-start-radius: var(--bx-radius-control);
-    border-end-start-radius: var(--bx-radius-control);
-    background: var(--bx-color-background-surface-subtle);
-    color: var(--bx-color-text-primary);
-    font-family: var(--bx-type-code-md-font-family);
-    font-weight: var(--bx-type-code-md-font-weight);
-    font-size: var(--bx-type-code-md-font-size);
-    line-height: var(--bx-type-code-md-line-height);
+    border-start-start-radius: var(--cf-radius-control);
+    border-end-start-radius: var(--cf-radius-control);
+    background: var(--cf-color-background-surface-subtle);
+    color: var(--cf-color-text-primary);
+    font-family: var(--cf-type-code-md-font-family);
+    font-weight: var(--cf-type-code-md-font-weight);
+    font-size: var(--cf-type-code-md-font-size);
+    line-height: var(--cf-type-code-md-line-height);
     overflow-wrap: anywhere;
   }
 
-  .bx-copy-to-clipboard--sm .bx-copy-to-clipboard__value {
-    min-block-size: var(--bx-size-control-sm);
+  .cf-copy-to-clipboard--sm .cf-copy-to-clipboard__value {
+    min-block-size: var(--cf-size-control-sm);
   }
 
-  .bx-copy-to-clipboard--lg .bx-copy-to-clipboard__value {
-    min-block-size: var(--bx-size-control-lg);
+  .cf-copy-to-clipboard--lg .cf-copy-to-clipboard__value {
+    min-block-size: var(--cf-size-control-lg);
   }
 
-  .bx-copy-to-clipboard--inline .bx-copy-to-clipboard__button {
+  .cf-copy-to-clipboard--inline .cf-copy-to-clipboard__button {
     border-start-start-radius: 0;
     border-end-start-radius: 0;
   }
 
   @media (forced-colors: active) {
-    .bx-copy-to-clipboard__value {
+    .cf-copy-to-clipboard__value {
       border-color: ButtonText;
     }
   }

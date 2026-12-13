@@ -7,8 +7,8 @@ import { samples } from './grid.samples.ts';
 const sheet = fs.readFileSync(path.join(import.meta.dirname, 'grid.css'), 'utf8');
 
 describe('grid', () => {
-  it('styles the class bx-grid', () => {
-    expect(sheet).toMatch(/\.bx-grid(?![a-z0-9-])/);
+  it('styles the class cf-grid', () => {
+    expect(sheet).toMatch(/\.cf-grid(?![a-z0-9-])/);
   });
 });
 

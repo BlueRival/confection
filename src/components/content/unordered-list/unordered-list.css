@@ -1,44 +1,44 @@
 /* Implements components/unordered-list/spec.md, spec version 0.2.0. */
-@layer bx.elements {
-  .bx-unordered-list {
-    padding-inline-start: var(--bx-space-300);
+@layer cf.elements {
+  .cf-unordered-list {
+    padding-inline-start: var(--cf-space-300);
     list-style-type: square;
   }
 
-  .bx-unordered-list__item::marker {
-    color: var(--bx-color-text-brand);
+  .cf-unordered-list__item::marker {
+    color: var(--cf-color-text-brand);
     font-size: 1.25em;
   }
 
-  .bx-unordered-list__item + .bx-unordered-list__item {
-    margin-block-start: var(--bx-space-100);
+  .cf-unordered-list__item + .cf-unordered-list__item {
+    margin-block-start: var(--cf-space-100);
   }
 
-  .bx-unordered-list--spaced .bx-unordered-list__item + .bx-unordered-list__item {
-    margin-block-start: var(--bx-space-200);
+  .cf-unordered-list--spaced .cf-unordered-list__item + .cf-unordered-list__item {
+    margin-block-start: var(--cf-space-200);
   }
 
-  .bx-unordered-list--plain {
+  .cf-unordered-list--plain {
     padding-inline-start: 0;
     list-style-type: none;
   }
 
-  .bx-unordered-list--nested {
-    margin-block-start: var(--bx-space-100);
+  .cf-unordered-list--nested {
+    margin-block-start: var(--cf-space-100);
     list-style-type: circle;
   }
 
   /* The consumer supplies the items, so the item rules also apply to the li elements in the default slot. */
   ::slotted(li)::marker {
-    color: var(--bx-color-text-brand);
+    color: var(--cf-color-text-brand);
     font-size: 1.25em;
   }
 
   ::slotted(li:not(:first-child)) {
-    margin-block-start: var(--bx-space-100);
+    margin-block-start: var(--cf-space-100);
   }
 
-  .bx-unordered-list--spaced ::slotted(li:not(:first-child)) {
-    margin-block-start: var(--bx-space-200);
+  .cf-unordered-list--spaced ::slotted(li:not(:first-child)) {
+    margin-block-start: var(--cf-space-200);
   }
 }

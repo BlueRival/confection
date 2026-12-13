@@ -7,8 +7,8 @@ import { samples } from './badge.samples.ts';
 const sheet = fs.readFileSync(path.join(import.meta.dirname, 'badge.css'), 'utf8');
 
 describe('badge', () => {
-  it('styles the class bx-badge', () => {
-    expect(sheet).toMatch(/\.bx-badge(?![a-z0-9-])/);
+  it('styles the class cf-badge', () => {
+    expect(sheet).toMatch(/\.cf-badge(?![a-z0-9-])/);
   });
 });
 

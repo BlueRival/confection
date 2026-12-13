@@ -1,200 +1,200 @@
 /* Implements components/side-navigation/spec.md, spec version 0.1.0. */
-@layer bx.elements {
-  .bx-side-navigation {
-    --_side-width: calc(var(--bx-space-1200) * 3);
-    --_rail-width: calc(var(--bx-size-control-lg) + var(--bx-space-300));
+@layer cf.elements {
+  .cf-side-navigation {
+    --_side-width: calc(var(--cf-space-1200) * 3);
+    --_rail-width: calc(var(--cf-size-control-lg) + var(--cf-space-300));
 
     display: block;
     inline-size: 100%;
     min-width: 0;
-    color: var(--bx-color-text-primary);
+    color: var(--cf-color-text-primary);
   }
 
   /* The disclosure button for the narrow range. Markup with no JavaScript omits it and shows the list. */
-  .bx-side-navigation__toggle {
+  .cf-side-navigation__toggle {
     display: none;
     align-items: center;
     justify-content: space-between;
-    gap: var(--bx-space-150);
+    gap: var(--cf-space-150);
     inline-size: 100%;
-    min-block-size: var(--bx-size-control-lg);
-    padding-inline: var(--bx-space-200);
-    border: var(--bx-border-width-thin) solid var(--bx-color-border-default);
-    border-radius: var(--bx-radius-control);
-    background: var(--bx-color-background-surface);
-    color: var(--bx-color-text-primary);
-    font-family: var(--bx-type-label-lg-font-family);
-    font-weight: var(--bx-font-weight-semibold);
-    font-size: var(--bx-type-label-lg-font-size);
-    line-height: var(--bx-type-label-lg-line-height);
-    letter-spacing: var(--bx-type-label-lg-letter-spacing);
+    min-block-size: var(--cf-size-control-lg);
+    padding-inline: var(--cf-space-200);
+    border: var(--cf-border-width-thin) solid var(--cf-color-border-default);
+    border-radius: var(--cf-radius-control);
+    background: var(--cf-color-background-surface);
+    color: var(--cf-color-text-primary);
+    font-family: var(--cf-type-label-lg-font-family);
+    font-weight: var(--cf-font-weight-semibold);
+    font-size: var(--cf-type-label-lg-font-size);
+    line-height: var(--cf-type-label-lg-line-height);
+    letter-spacing: var(--cf-type-label-lg-letter-spacing);
     text-align: start;
     cursor: pointer;
-    transition: background-color var(--bx-motion-duration-fast) var(--bx-motion-easing-standard);
+    transition: background-color var(--cf-motion-duration-fast) var(--cf-motion-easing-standard);
   }
 
-  .bx-side-navigation--adaptive .bx-side-navigation__toggle {
+  .cf-side-navigation--adaptive .cf-side-navigation__toggle {
     display: flex;
   }
 
-  .bx-side-navigation__toggle:hover {
-    background: var(--bx-color-state-hover);
+  .cf-side-navigation__toggle:hover {
+    background: var(--cf-color-state-hover);
   }
 
-  .bx-side-navigation__toggle:active {
-    background: var(--bx-color-state-pressed);
+  .cf-side-navigation__toggle:active {
+    background: var(--cf-color-state-pressed);
   }
 
-  .bx-side-navigation__icon {
+  .cf-side-navigation__icon {
     inline-size: 1.25em;
     block-size: 1.25em;
     flex: none;
   }
 
-  .bx-side-navigation__list,
-  .bx-side-navigation__sublist {
+  .cf-side-navigation__list,
+  .cf-side-navigation__sublist {
     display: flex;
     flex-direction: column;
-    gap: var(--bx-space-025);
+    gap: var(--cf-space-025);
     margin: 0;
     padding: 0;
     list-style: none;
   }
 
-  .bx-side-navigation__sublist[hidden] {
+  .cf-side-navigation__sublist[hidden] {
     display: none;
   }
 
-  .bx-side-navigation--adaptive .bx-side-navigation__list {
+  .cf-side-navigation--adaptive .cf-side-navigation__list {
     display: none;
-    margin-block-start: var(--bx-space-100);
+    margin-block-start: var(--cf-space-100);
   }
 
-  .bx-side-navigation--adaptive.bx-side-navigation--open .bx-side-navigation__list {
+  .cf-side-navigation--adaptive.cf-side-navigation--open .cf-side-navigation__list {
     display: flex;
   }
 
-  .bx-side-navigation__row {
+  .cf-side-navigation__row {
     display: flex;
     align-items: stretch;
   }
 
-  .bx-side-navigation__link {
+  .cf-side-navigation__link {
     display: flex;
     flex: 1;
     align-items: center;
-    gap: var(--bx-space-150);
+    gap: var(--cf-space-150);
     min-width: 0;
-    min-block-size: var(--bx-size-target-comfortable);
-    padding-inline: var(--bx-space-150);
-    border-inline-start: var(--bx-border-width-heavy) solid transparent;
-    color: var(--bx-color-text-primary);
-    font-family: var(--bx-type-body-md-font-family);
-    font-weight: var(--bx-font-weight-medium);
-    font-size: var(--bx-type-body-md-font-size);
-    line-height: var(--bx-type-body-md-line-height);
+    min-block-size: var(--cf-size-target-comfortable);
+    padding-inline: var(--cf-space-150);
+    border-inline-start: var(--cf-border-width-heavy) solid transparent;
+    color: var(--cf-color-text-primary);
+    font-family: var(--cf-type-body-md-font-family);
+    font-weight: var(--cf-font-weight-medium);
+    font-size: var(--cf-type-body-md-font-size);
+    line-height: var(--cf-type-body-md-line-height);
     text-decoration: none;
-    transition: background-color var(--bx-motion-duration-fast) var(--bx-motion-easing-standard);
+    transition: background-color var(--cf-motion-duration-fast) var(--cf-motion-easing-standard);
   }
 
-  .bx-side-navigation__link:hover {
-    background: color-mix(in srgb, currentColor calc(var(--bx-opacity-state-hover) * 100%), transparent);
-    color: var(--bx-color-text-primary);
+  .cf-side-navigation__link:hover {
+    background: color-mix(in srgb, currentColor calc(var(--cf-opacity-state-hover) * 100%), transparent);
+    color: var(--cf-color-text-primary);
   }
 
-  .bx-side-navigation__link:active {
-    background: color-mix(in srgb, currentColor calc(var(--bx-opacity-state-pressed) * 100%), transparent);
+  .cf-side-navigation__link:active {
+    background: color-mix(in srgb, currentColor calc(var(--cf-opacity-state-pressed) * 100%), transparent);
   }
 
-  .bx-side-navigation__link:focus-visible,
-  .bx-side-navigation__toggle:focus-visible,
-  .bx-side-navigation__expander:focus-visible {
-    outline: var(--bx-focus-ring-width) solid var(--bx-focus-ring-color);
-    outline-offset: calc(-1 * var(--bx-focus-ring-width));
+  .cf-side-navigation__link:focus-visible,
+  .cf-side-navigation__toggle:focus-visible,
+  .cf-side-navigation__expander:focus-visible {
+    outline: var(--cf-focus-ring-width) solid var(--cf-focus-ring-color);
+    outline-offset: calc(-1 * var(--cf-focus-ring-width));
   }
 
-  .bx-side-navigation__link[aria-current="page"] {
-    border-inline-start-color: var(--bx-color-state-selected-border);
-    background: var(--bx-color-state-selected);
-    font-weight: var(--bx-font-weight-bold);
+  .cf-side-navigation__link[aria-current="page"] {
+    border-inline-start-color: var(--cf-color-state-selected-border);
+    background: var(--cf-color-state-selected);
+    font-weight: var(--cf-font-weight-bold);
   }
 
-  .bx-side-navigation__link--parent {
-    font-weight: var(--bx-font-weight-semibold);
+  .cf-side-navigation__link--parent {
+    font-weight: var(--cf-font-weight-semibold);
   }
 
-  .bx-side-navigation__link--child {
-    padding-inline-start: var(--bx-space-500);
-    font-weight: var(--bx-font-weight-regular);
-    color: var(--bx-color-text-secondary);
+  .cf-side-navigation__link--child {
+    padding-inline-start: var(--cf-space-500);
+    font-weight: var(--cf-font-weight-regular);
+    color: var(--cf-color-text-secondary);
   }
 
-  .bx-side-navigation__link--child[aria-current="page"] {
-    color: var(--bx-color-text-primary);
-    font-weight: var(--bx-font-weight-bold);
+  .cf-side-navigation__link--child[aria-current="page"] {
+    color: var(--cf-color-text-primary);
+    font-weight: var(--cf-font-weight-bold);
   }
 
-  .bx-side-navigation__label {
+  .cf-side-navigation__label {
     min-width: 0;
     overflow-wrap: anywhere;
   }
 
-  .bx-side-navigation__expander {
+  .cf-side-navigation__expander {
     display: inline-flex;
     flex: none;
     align-items: center;
     justify-content: center;
-    inline-size: var(--bx-size-target-comfortable);
+    inline-size: var(--cf-size-target-comfortable);
     padding: 0;
     border: 0;
     background: transparent;
-    color: var(--bx-color-text-secondary);
+    color: var(--cf-color-text-secondary);
     cursor: pointer;
-    transition: background-color var(--bx-motion-duration-fast) var(--bx-motion-easing-standard);
+    transition: background-color var(--cf-motion-duration-fast) var(--cf-motion-easing-standard);
   }
 
-  .bx-side-navigation__expander:hover {
-    background: color-mix(in srgb, currentColor calc(var(--bx-opacity-state-hover) * 100%), transparent);
+  .cf-side-navigation__expander:hover {
+    background: color-mix(in srgb, currentColor calc(var(--cf-opacity-state-hover) * 100%), transparent);
   }
 
-  .bx-side-navigation__expander:active {
-    background: color-mix(in srgb, currentColor calc(var(--bx-opacity-state-pressed) * 100%), transparent);
+  .cf-side-navigation__expander:active {
+    background: color-mix(in srgb, currentColor calc(var(--cf-opacity-state-pressed) * 100%), transparent);
   }
 
   @container (min-width: 480px) {
-    .bx-side-navigation__link,
-    .bx-side-navigation__expander {
-      min-block-size: var(--bx-size-control-md);
+    .cf-side-navigation__link,
+    .cf-side-navigation__expander {
+      min-block-size: var(--cf-size-control-md);
     }
   }
 
   /* Wide: the list is always shown, at a fixed width, and the disclosure button goes away. */
   @container (min-width: 800px) {
-    .bx-side-navigation {
+    .cf-side-navigation {
       inline-size: var(--_side-width);
     }
 
-    .bx-side-navigation--adaptive .bx-side-navigation__toggle {
+    .cf-side-navigation--adaptive .cf-side-navigation__toggle {
       display: none;
     }
 
-    .bx-side-navigation--adaptive .bx-side-navigation__list {
+    .cf-side-navigation--adaptive .cf-side-navigation__list {
       display: flex;
       margin-block-start: 0;
     }
 
     /* The rail: icons only, with the label as the accessible name and the tooltip. */
-    .bx-side-navigation--collapsed {
+    .cf-side-navigation--collapsed {
       inline-size: var(--_rail-width);
     }
 
-    .bx-side-navigation--collapsed .bx-side-navigation__link {
+    .cf-side-navigation--collapsed .cf-side-navigation__link {
       justify-content: center;
-      min-block-size: var(--bx-size-control-lg);
+      min-block-size: var(--cf-size-control-lg);
       padding-inline: 0;
     }
 
-    .bx-side-navigation--collapsed .bx-side-navigation__label {
+    .cf-side-navigation--collapsed .cf-side-navigation__label {
       position: absolute;
       inline-size: 1px;
       block-size: 1px;
@@ -203,25 +203,25 @@
       white-space: nowrap;
     }
 
-    .bx-side-navigation--collapsed .bx-side-navigation__expander,
-    .bx-side-navigation--collapsed .bx-side-navigation__sublist {
+    .cf-side-navigation--collapsed .cf-side-navigation__expander,
+    .cf-side-navigation--collapsed .cf-side-navigation__sublist {
       display: none;
     }
 
     /* In the rail the children are hidden, so the group that holds the current page shows as selected. */
-    .bx-side-navigation--collapsed .bx-side-navigation__link--has-current {
-      border-inline-start-color: var(--bx-color-state-selected-border);
-      background: var(--bx-color-state-selected);
+    .cf-side-navigation--collapsed .cf-side-navigation__link--has-current {
+      border-inline-start-color: var(--cf-color-state-selected-border);
+      background: var(--cf-color-state-selected);
     }
 
-    .bx-side-navigation--collapsed .bx-side-navigation__icon {
+    .cf-side-navigation--collapsed .cf-side-navigation__icon {
       inline-size: 1.5em;
       block-size: 1.5em;
     }
   }
 
   @media (forced-colors: active) {
-    .bx-side-navigation__link[aria-current="page"] {
+    .cf-side-navigation__link[aria-current="page"] {
       border-inline-start-color: Highlight;
     }
   }

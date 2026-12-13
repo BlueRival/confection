@@ -13,24 +13,24 @@ const FILTERS = '<button slot="filters" id="first">Team</button><button slot="fi
 
 // The bar with these settings and a filter in its slot, and the page that takes a tag off when told to remove one.
 async function bar(settings: Record<string, unknown> = {}, html = FILTERS): Promise<BarHost> {
-  const host = await mountElement<BarHost>('bx-filtering-and-search', settings, html);
-  host.addEventListener('bx-filter-remove', (event) => { host.applied = host.applied.filter((tag) => tag.key !== (event as CustomEvent<{ key: string }>).detail.key); });
-  host.addEventListener('bx-clear-all', () => { host.applied = []; });
+  const host = await mountElement<BarHost>('cf-filtering-and-search', settings, html);
+  host.addEventListener('cf-filter-remove', (event) => { host.applied = host.applied.filter((tag) => tag.key !== (event as CustomEvent<{ key: string }>).detail.key); });
+  host.addEventListener('cf-clear-all', () => { host.applied = []; });
   return host;
 }
 
 const tags = (host: HTMLElement): HTMLElement[] => allInside(host, '[part="tag"]');
 
 describe('filtering-and-search', () => {
-  it('renders bx-filtering-and-search with its defaults', async () => {
-    const host = await mount('<bx-filtering-and-search></bx-filtering-and-search>');
+  it('renders cf-filtering-and-search with its defaults', async () => {
+    const host = await mount('<cf-filtering-and-search></cf-filtering-and-search>');
     expect(host.classList.contains('hydrated')).toBe(true);
   });
 
   it('tells the page the search text on each input, and keeps it in q', async () => {
     const host = await bar();
-    const changes = heard(host, 'bx-search-change');
-    const field = inside(host, '[part="search"] bx-text-input');
+    const changes = heard(host, 'cf-search-change');
+    const field = inside(host, '[part="search"] cf-text-input');
     await enter(field, 'stor');
     await enter(field, 'storefront');
     expect(changes).toEqual([{ value: 'stor' }, { value: 'storefront' }]);
@@ -65,7 +65,7 @@ describe('filtering-and-search', () => {
 
   it('removes a tag, tells the page its key once, and moves the focus to the tag now at its place', async () => {
     const host = await bar({ applied: TAGS });
-    const removed = heard(host, 'bx-filter-remove');
+    const removed = heard(host, 'cf-filter-remove');
     expect(tags(host).map((tag) => tag.getAttribute('aria-label'))).toEqual(TAGS.map((tag) => `Remove filter: ${tag.label}`));
     await click(tags(host)[1] as HTMLElement);
     expect(removed).toEqual([{ key: 'team' }]);
@@ -76,12 +76,12 @@ describe('filtering-and-search', () => {
   });
 
   it('moves no focus when the page keeps the tags, and the focus goes to the search when the last tag is removed', async () => {
-    const host = await mountElement<BarHost>('bx-filtering-and-search', { applied: TAGS.slice(0, 2) });
-    const search = inside(host, '[part="search"] bx-text-input');
+    const host = await mountElement<BarHost>('cf-filtering-and-search', { applied: TAGS.slice(0, 2) });
+    const search = inside(host, '[part="search"] cf-text-input');
     const focus = vi.spyOn(search, 'focus');
     await click(tags(host)[1] as HTMLElement);
     expect([host.shadowRoot?.activeElement, focus.mock.calls.length]).toEqual([null, 0]);
-    host.addEventListener('bx-filter-remove', () => { host.applied = []; });
+    host.addEventListener('cf-filter-remove', () => { host.applied = []; });
     await click(tags(host)[1] as HTMLElement);
     expect(focus).toHaveBeenCalledTimes(1);
   });
@@ -91,8 +91,8 @@ describe('filtering-and-search', () => {
     expect(allInside(host, '[part="clear-all"]')).toEqual([]);
     host.applied = TAGS;
     await rendered();
-    const cleared = heard(host, 'bx-clear-all');
-    const focus = vi.spyOn(inside(host, '[part="search"] bx-text-input'), 'focus');
+    const cleared = heard(host, 'cf-clear-all');
+    const focus = vi.spyOn(inside(host, '[part="search"] cf-text-input'), 'focus');
     await click(inside(host, '[part="clear-all"]'));
     expect([cleared.length, host.applied, allInside(host, '[part="applied"]'), focus.mock.calls.length]).toEqual([1, [], [], 1]);
   });
@@ -110,7 +110,7 @@ describe('filtering-and-search', () => {
 
   it('moves the focus to the search field with focusSearch', async () => {
     const host = await bar();
-    const focus = vi.spyOn(inside(host, '[part="search"] bx-text-input'), 'focus');
+    const focus = vi.spyOn(inside(host, '[part="search"] cf-text-input'), 'focus');
     await host.focusSearch();
     expect(focus).toHaveBeenCalledTimes(1);
   });
@@ -118,5 +118,5 @@ describe('filtering-and-search', () => {
 
 checkContract(import.meta.dirname, samples, {
   settings: ['q', 'searchLabel', 'searchPlaceholder'],
-  classes: ['bx-filtering-and-search__filter'],
+  classes: ['cf-filtering-and-search__filter'],
 });

@@ -3,7 +3,7 @@
 import { Component, Element, Prop, h } from '@stencil/core';
 import { Icon } from '../../../shared/icon/icon';
 
-const ICONS = 'bx-previous-and-next-pager__icon';
+const ICONS = 'cf-previous-and-next-pager__icon';
 
 /**
  * A previous and next pager moves along a sequence of pages. The titles of the target pages are attributes. A side
@@ -18,11 +18,11 @@ const ICONS = 'bx-previous-and-next-pager__icon';
  * @part icon - Each icon it shows.
  */
 @Component({
-  tag: 'bx-previous-and-next-pager',
+  tag: 'cf-previous-and-next-pager',
   styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'previous-and-next-pager.css', 'previous-and-next-pager.host.css'],
   shadow: true,
 })
-export class BxPreviousAndNextPager {
+export class CfPreviousAndNextPager {
   @Element() host!: HTMLElement;
 
   /** The title of the previous page. With no title the previous link is not drawn. */
@@ -39,9 +39,9 @@ export class BxPreviousAndNextPager {
   private renderPrevious() {
     if (!this.previous) return null;
     return (
-      <a part="link previous" class="bx-previous-and-next-pager__link bx-previous-and-next-pager__link--previous" href={this.previousHref || '#'} rel="prev">
-        <span part="direction" class="bx-previous-and-next-pager__direction"><Icon name="arrow-left" class={ICONS} />Previous</span>
-        <span part="title" class="bx-previous-and-next-pager__title">{this.previous}</span>
+      <a part="link previous" class="cf-previous-and-next-pager__link cf-previous-and-next-pager__link--previous" href={this.previousHref || '#'} rel="prev">
+        <span part="direction" class="cf-previous-and-next-pager__direction"><Icon name="arrow-left" class={ICONS} />Previous</span>
+        <span part="title" class="cf-previous-and-next-pager__title">{this.previous}</span>
       </a>
     );
   }
@@ -49,16 +49,16 @@ export class BxPreviousAndNextPager {
   private renderNext() {
     if (!this.next) return null;
     return (
-      <a part="link next" class="bx-previous-and-next-pager__link bx-previous-and-next-pager__link--next" href={this.nextHref || '#'} rel="next">
-        <span part="direction" class="bx-previous-and-next-pager__direction">Next<Icon name="arrow-right" class={ICONS} /></span>
-        <span part="title" class="bx-previous-and-next-pager__title">{this.next}</span>
+      <a part="link next" class="cf-previous-and-next-pager__link cf-previous-and-next-pager__link--next" href={this.nextHref || '#'} rel="next">
+        <span part="direction" class="cf-previous-and-next-pager__direction">Next<Icon name="arrow-right" class={ICONS} /></span>
+        <span part="title" class="cf-previous-and-next-pager__title">{this.next}</span>
       </a>
     );
   }
 
   render() {
     return (
-      <nav part="base" class="bx-previous-and-next-pager" aria-label={this.label}>
+      <nav part="base" class="cf-previous-and-next-pager" aria-label={this.label}>
         {this.renderPrevious()}
         {this.renderNext()}
       </nav>

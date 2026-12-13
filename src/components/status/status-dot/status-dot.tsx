@@ -12,11 +12,11 @@ const TONES = ['neutral', 'success', 'warning', 'error', 'info'];
  * @part detail - The cause or the time, when `detail` is set.
  */
 @Component({
-  tag: 'bx-status-dot',
+  tag: 'cf-status-dot',
   styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'status-dot.css', 'status-dot.host.css'],
   shadow: true,
 })
-export class BxStatusDot {
+export class CfStatusDot {
   @Element() host!: HTMLElement;
 
   /** The state word. */
@@ -28,9 +28,9 @@ export class BxStatusDot {
 
   render() {
     const tone = TONES.includes(this.tone) ? this.tone : 'neutral';
-    const classes = { 'bx-status-dot': true, [`bx-status-dot--${tone}`]: tone !== 'neutral' };
+    const classes = { 'cf-status-dot': true, [`cf-status-dot--${tone}`]: tone !== 'neutral' };
     return (
-      <span part="base" class={classes}><span part="label" class="bx-status-dot__label">{this.label}</span>{this.detail ? <Fragment>{' '}<span part="detail" class="bx-status-dot__detail">{this.detail}</span></Fragment> : null}</span>
+      <span part="base" class={classes}><span part="label" class="cf-status-dot__label">{this.label}</span>{this.detail ? <Fragment>{' '}<span part="detail" class="cf-status-dot__detail">{this.detail}</span></Fragment> : null}</span>
     );
   }
 }

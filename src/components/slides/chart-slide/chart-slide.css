@@ -1,51 +1,51 @@
 /* Implements layouts/chart-slide/spec.md, spec version 0.1.0. */
 /** The chart slide presents one chart under a title that states its finding, with direct labels, an annotation, and a source. */
-@layer bx.elements {
+@layer cf.elements {
   /* 1 column on narrow screens. From the wide range with an annotation: the chart takes 5 of 7 parts and the annotation 2. */
-  .bx-chart-slide__layout {
+  .cf-chart-slide__layout {
     display: grid;
     flex: 1;
     grid-template-columns: minmax(0, 1fr);
     align-content: center;
-    gap: var(--bx-space-300);
+    gap: var(--cf-space-300);
   }
 
-  .bx-chart-slide__figure {
+  .cf-chart-slide__figure {
     min-width: 0;
     margin: 0;
   }
 
-  .bx-chart-slide__annotation {
+  .cf-chart-slide__annotation {
     display: flex;
     flex-direction: column;
-    gap: var(--bx-space-100);
-    padding-inline-start: var(--bx-space-250);
-    border-inline-start: var(--bx-border-width-heavy) solid var(--bx-color-border-brand);
+    gap: var(--cf-space-100);
+    padding-inline-start: var(--cf-space-250);
+    border-inline-start: var(--cf-border-width-heavy) solid var(--cf-color-border-brand);
   }
 
-  .bx-chart-slide__annotation-heading {
+  .cf-chart-slide__annotation-heading {
     margin: 0;
-    color: var(--bx-color-text-brand);
-    font-family: var(--bx-type-eyebrow-font-family);
-    font-weight: var(--bx-type-eyebrow-font-weight);
-    font-size: var(--bx-type-eyebrow-font-size);
-    line-height: var(--bx-type-eyebrow-line-height);
-    letter-spacing: var(--bx-type-eyebrow-letter-spacing);
-    text-transform: var(--bx-type-eyebrow-text-transform);
+    color: var(--cf-color-text-brand);
+    font-family: var(--cf-type-eyebrow-font-family);
+    font-weight: var(--cf-type-eyebrow-font-weight);
+    font-size: var(--cf-type-eyebrow-font-size);
+    line-height: var(--cf-type-eyebrow-line-height);
+    letter-spacing: var(--cf-type-eyebrow-letter-spacing);
+    text-transform: var(--cf-type-eyebrow-text-transform);
   }
 
-  .bx-chart-slide__annotation-text {
+  .cf-chart-slide__annotation-text {
     margin: 0;
     text-wrap: pretty;
   }
 
   @container (min-width: 800px) {
-    .bx-chart-slide__layout--annotated {
+    .cf-chart-slide__layout--annotated {
       grid-template-columns: minmax(0, 5fr) minmax(0, 2fr);
-      gap: var(--bx-space-500);
+      gap: var(--cf-space-500);
     }
 
-    .bx-chart-slide__annotation {
+    .cf-chart-slide__annotation {
       align-self: center;
     }
   }

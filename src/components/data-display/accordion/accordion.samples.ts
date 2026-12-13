@@ -1,6 +1,6 @@
 import type { Sample } from '../../../../spec-support/sample.ts';
 
-const item = (heading: string, body: string, open = false): string => `<bx-accordion-item heading="${heading}"${open ? ' open' : ''}><p>${body}</p></bx-accordion-item>`;
+const item = (heading: string, body: string, open = false): string => `<cf-accordion-item heading="${heading}"${open ? ' open' : ''}><p>${body}</p></cf-accordion-item>`;
 
 const FAQ = [
   item('Who can request a project?', 'Any employee of a tenant can start a request. The request needs an approver from the tenant, usually the chief technology officer or a delegate.', true),
@@ -10,7 +10,7 @@ const FAQ = [
 ].join('');
 
 export const samples: readonly Sample[] = [
-  { name: 'Questions with the first open', tag: 'bx-accordion', settings: { headingLevel: 3 }, html: FAQ },
-  { name: 'One section open at a time, with a button for all', tag: 'bx-accordion', settings: { headingLevel: 2, single: true, showAll: true }, html: FAQ },
-  { name: 'Short list of settings, all open', tag: 'bx-accordion', settings: { headingLevel: 4, showAll: true }, html: [item('Region', 'The project runs in the region you choose when you request it.', true), item('Network', 'The default network has one subnet for each region.', true)].join('') },
+  { name: 'Questions with the first open', tag: 'cf-accordion', settings: { headingLevel: 3 }, html: FAQ },
+  { name: 'One section open at a time, with a button for all', tag: 'cf-accordion', settings: { headingLevel: 2, single: true, showAll: true }, html: FAQ },
+  { name: 'Short list of settings, all open', tag: 'cf-accordion', settings: { headingLevel: 4, showAll: true }, html: [item('Region', 'The project runs in the region you choose when you request it.', true), item('Network', 'The default network has one subnet for each region.', true)].join('') },
 ];

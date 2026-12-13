@@ -14,7 +14,7 @@ const SORTS: SampleValue = [
 ];
 
 export const samples: readonly Sample[] = [
-  { name: 'Cards sorted by name', tag: 'bx-card-collection', settings: { cards: CARDS, sortOptions: SORTS, sort: 'title', noun: 'resources', nounSingular: 'resource', label: 'Project resources' }, html: '' },
-  { name: 'Newest first, server side sorting', tag: 'bx-card-collection', settings: { cards: CARDS, sortOptions: SORTS, sort: 'updated', noun: 'resources', nounSingular: 'resource', serverSide: true, label: 'Recent resources' }, html: '' },
-  { name: 'No cards', tag: 'bx-card-collection', settings: { cards: [], sortOptions: SORTS, sort: 'title', noun: 'resources', nounSingular: 'resource', emptyMessage: 'This project has no resources yet.', label: 'Project resources' }, html: '' },
+  { name: 'Cards sorted by name', tag: 'cf-card-collection', settings: { cards: CARDS, sortOptions: SORTS, sort: 'title', noun: 'resources', nounSingular: 'resource', label: 'Project resources' }, html: '' },
+  { name: 'Newest first, server side sorting', tag: 'cf-card-collection', settings: { cards: CARDS, sortOptions: SORTS, sort: 'updated', noun: 'resources', nounSingular: 'resource', serverSide: true, label: 'Recent resources' }, html: '' },
+  { name: 'No cards', tag: 'cf-card-collection', settings: { cards: [], sortOptions: SORTS, sort: 'title', noun: 'resources', nounSingular: 'resource', emptyMessage: 'This project has no resources yet.', label: 'Project resources' }, html: '' },
 ];

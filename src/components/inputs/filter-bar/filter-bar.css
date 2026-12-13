@@ -1,151 +1,151 @@
 /* Implements components/filter-bar/spec.md, spec version 0.1.0. The row of filters above a list: the search, the
    filters, the applied filter tags, Clear all, and the result count. */
-@layer bx.elements {
-  .bx-filter-bar {
+@layer cf.elements {
+  .cf-filter-bar {
     display: flex;
     flex-direction: column;
-    gap: var(--bx-space-150);
+    gap: var(--cf-space-150);
     min-inline-size: 0;
   }
 
   /* The search and the filters sit in one row, and wrap when the row is full. */
-  .bx-filter-bar__row {
+  .cf-filter-bar__row {
     display: flex;
     flex-wrap: wrap;
     align-items: flex-start;
-    gap: var(--bx-space-200);
+    gap: var(--cf-space-200);
   }
 
-  .bx-filter-bar__search {
+  .cf-filter-bar__search {
     display: flex;
     flex: 1 1 18em;
     min-inline-size: 0;
     max-inline-size: 28em;
   }
 
-  .bx-filter-bar__search::slotted(*) {
+  .cf-filter-bar__search::slotted(*) {
     flex: 1;
     min-inline-size: 0;
   }
 
-  .bx-filter-bar__filters {
+  .cf-filter-bar__filters {
     display: flex;
     flex: 2 1 30em;
     flex-wrap: wrap;
     align-items: flex-start;
-    gap: var(--bx-space-200);
+    gap: var(--cf-space-200);
     min-inline-size: 0;
   }
 
-  .bx-filter-bar__filters::slotted(*) {
+  .cf-filter-bar__filters::slotted(*) {
     flex: 0 1 15em;
     min-inline-size: 11em;
   }
 
   /* Inside the drawer on a narrow container, the filters stack. */
-  .bx-filter-bar__filters--stacked {
+  .cf-filter-bar__filters--stacked {
     flex: none;
     flex-direction: column;
     flex-wrap: nowrap;
     align-items: stretch;
-    gap: var(--bx-space-250);
+    gap: var(--cf-space-250);
   }
 
-  .bx-filter-bar__filters--stacked::slotted(*) {
+  .cf-filter-bar__filters--stacked::slotted(*) {
     flex: none;
     min-inline-size: 0;
   }
 
   /* On a narrow container the search takes the row and the Filters button sits beside it, level with the field. */
-  .bx-filter-bar:not(.bx-filter-bar--wide) .bx-filter-bar__row {
+  .cf-filter-bar:not(.cf-filter-bar--wide) .cf-filter-bar__row {
     align-items: flex-end;
   }
 
-  .bx-filter-bar:not(.bx-filter-bar--wide) .bx-filter-bar__search {
+  .cf-filter-bar:not(.cf-filter-bar--wide) .cf-filter-bar__search {
     max-inline-size: none;
   }
 
-  .bx-filter-bar__summary {
+  .cf-filter-bar__summary {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: var(--bx-space-100) var(--bx-space-200);
+    gap: var(--cf-space-100) var(--cf-space-200);
   }
 
-  .bx-filter-bar__applied {
+  .cf-filter-bar__applied {
     display: flex;
     flex-wrap: wrap;
-    gap: var(--bx-space-100);
+    gap: var(--cf-space-100);
     margin: 0;
     padding: 0;
     list-style: none;
   }
 
   /* An applied filter is a button: choosing it removes the filter. */
-  .bx-filter-bar__tag {
+  .cf-filter-bar__tag {
     display: inline-flex;
     align-items: center;
-    gap: var(--bx-space-050);
-    min-block-size: var(--bx-size-control-compact-md);
+    gap: var(--cf-space-050);
+    min-block-size: var(--cf-size-control-compact-md);
     max-inline-size: 100%;
     margin: 0;
-    padding: 0 var(--bx-space-100) 0 var(--bx-space-150);
-    border: var(--bx-border-width-thin) solid var(--bx-color-border-brand);
-    border-radius: var(--bx-radius-control);
-    background-color: var(--bx-color-background-brand-subtle);
+    padding: 0 var(--cf-space-100) 0 var(--cf-space-150);
+    border: var(--cf-border-width-thin) solid var(--cf-color-border-brand);
+    border-radius: var(--cf-radius-control);
+    background-color: var(--cf-color-background-brand-subtle);
     background-image: linear-gradient(transparent, transparent);
-    color: var(--bx-color-text-brand);
-    font-family: var(--bx-type-label-md-font-family);
-    font-weight: var(--bx-font-weight-medium);
-    font-size: var(--bx-type-label-md-font-size);
-    line-height: var(--bx-type-label-md-line-height);
-    letter-spacing: var(--bx-type-label-md-letter-spacing);
+    color: var(--cf-color-text-brand);
+    font-family: var(--cf-type-label-md-font-family);
+    font-weight: var(--cf-font-weight-medium);
+    font-size: var(--cf-type-label-md-font-size);
+    line-height: var(--cf-type-label-md-line-height);
+    letter-spacing: var(--cf-type-label-md-letter-spacing);
     text-align: start;
     cursor: pointer;
-    transition: background-image var(--bx-motion-duration-fast) var(--bx-motion-easing-standard);
+    transition: background-image var(--cf-motion-duration-fast) var(--cf-motion-easing-standard);
   }
 
   /* Hover and pressed lay a state layer over the tag's own surface. */
-  .bx-filter-bar__tag:hover {
+  .cf-filter-bar__tag:hover {
     background-image: linear-gradient(
-      color-mix(in srgb, currentColor calc(var(--bx-opacity-state-hover) * 100%), transparent),
-      color-mix(in srgb, currentColor calc(var(--bx-opacity-state-hover) * 100%), transparent)
+      color-mix(in srgb, currentColor calc(var(--cf-opacity-state-hover) * 100%), transparent),
+      color-mix(in srgb, currentColor calc(var(--cf-opacity-state-hover) * 100%), transparent)
     );
   }
 
-  .bx-filter-bar__tag:active {
+  .cf-filter-bar__tag:active {
     background-image: linear-gradient(
-      color-mix(in srgb, currentColor calc(var(--bx-opacity-state-pressed) * 100%), transparent),
-      color-mix(in srgb, currentColor calc(var(--bx-opacity-state-pressed) * 100%), transparent)
+      color-mix(in srgb, currentColor calc(var(--cf-opacity-state-pressed) * 100%), transparent),
+      color-mix(in srgb, currentColor calc(var(--cf-opacity-state-pressed) * 100%), transparent)
     );
   }
 
-  .bx-filter-bar__tag:focus-visible {
-    outline: var(--bx-focus-ring-width) solid var(--bx-focus-ring-color);
-    outline-offset: var(--bx-focus-ring-offset);
+  .cf-filter-bar__tag:focus-visible {
+    outline: var(--cf-focus-ring-width) solid var(--cf-focus-ring-color);
+    outline-offset: var(--cf-focus-ring-offset);
   }
 
-  .bx-filter-bar__tag-text {
+  .cf-filter-bar__tag-text {
     min-inline-size: 0;
     overflow-wrap: anywhere;
   }
 
-  .bx-filter-bar__tag-icon {
+  .cf-filter-bar__tag-icon {
     flex: none;
     inline-size: 1em;
     block-size: 1em;
   }
 
-  .bx-filter-bar__count {
-    color: var(--bx-color-text-secondary);
-    font-family: var(--bx-type-body-md-font-family);
-    font-weight: var(--bx-type-body-md-font-weight);
-    font-size: var(--bx-type-body-md-font-size);
-    line-height: var(--bx-type-body-md-line-height);
+  .cf-filter-bar__count {
+    color: var(--cf-color-text-secondary);
+    font-family: var(--cf-type-body-md-font-family);
+    font-weight: var(--cf-type-body-md-font-weight);
+    font-size: var(--cf-type-body-md-font-size);
+    line-height: var(--cf-type-body-md-line-height);
   }
 
   @media (forced-colors: active) {
-    .bx-filter-bar__tag {
+    .cf-filter-bar__tag {
       border-color: ButtonText;
     }
   }

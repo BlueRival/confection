@@ -7,8 +7,8 @@ import { samples } from './page-number.samples.ts';
 const sheet = fs.readFileSync(path.join(import.meta.dirname, 'page-number.css'), 'utf8');
 
 describe('page-number', () => {
-  it('styles the class bx-page-number', () => {
-    expect(sheet).toMatch(/\.bx-page-number(?![a-z0-9-])/);
+  it('styles the class cf-page-number', () => {
+    expect(sheet).toMatch(/\.cf-page-number(?![a-z0-9-])/);
   });
 });
 

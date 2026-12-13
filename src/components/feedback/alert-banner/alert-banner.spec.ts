@@ -7,15 +7,15 @@ import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { click, heard, inside, send } from '../../../../spec-support/user.ts';
 
 describe('alert-banner', () => {
-  it('renders bx-alert-banner with its defaults', async () => {
-    const host = await mount('<bx-alert-banner></bx-alert-banner>');
+  it('renders cf-alert-banner with its defaults', async () => {
+    const host = await mount('<cf-alert-banner></cf-alert-banner>');
     expect(host.classList.contains('hydrated')).toBe(true);
   });
 });
 
 describe('how an alert banner shows its actions', () => {
   it('shows the actions row only when something is in the actions slot', async () => {
-    const host = await mountElement('bx-alert-banner', {}, '<a slot="actions" href="#next">Next</a>');
+    const host = await mountElement('cf-alert-banner', {}, '<a slot="actions" href="#next">Next</a>');
     const row = inside(host, '[part="actions"]');
     expect(row.hidden).toBe(true);
     await send(inside(host, 'slot[name="actions"]'), new Event('slotchange'));
@@ -25,18 +25,18 @@ describe('how an alert banner shows its actions', () => {
 
 describe('how an alert banner is dismissed', () => {
   it('hides itself once and tells the page why, and stays when the page cancels', async () => {
-    const host = await mountElement('bx-alert-banner', { dismissible: true });
-    const closes = heard(host, 'bx-close');
+    const host = await mountElement('cf-alert-banner', { dismissible: true });
+    const closes = heard(host, 'cf-close');
     await click(inside(host, '[part="dismiss"]'));
     expect([closes, host.hidden]).toEqual([[{ reason: 'close-button' }], true]);
     host.hidden = false;
-    host.addEventListener('bx-close', (event) => event.preventDefault());
+    host.addEventListener('cf-close', (event) => event.preventDefault());
     await click(inside(host, '[part="dismiss"]'));
     expect([closes.length, host.hidden]).toEqual([2, false]);
   });
 
   it('shows no dismiss button unless it can be dismissed, and says a status or an alert as set', async () => {
-    const host = await mountElement('bx-alert-banner', { variant: 'error' });
+    const host = await mountElement('cf-alert-banner', { variant: 'error' });
     expect([host.shadowRoot?.querySelector('[part="dismiss"]'), inside(host, '[part="container"]').getAttribute('role')]).toEqual([null, 'status']);
     Reflect.set(host, 'live', true);
     await rendered();

@@ -9,19 +9,19 @@ import { allInside, click, heard, inside } from '../../../../spec-support/user.t
 import { samples } from './accordion.samples.ts';
 
 describe('accordion', () => {
-  it('renders bx-accordion with its defaults', async () => {
-    const host = await mount('<bx-accordion></bx-accordion>');
+  it('renders cf-accordion with its defaults', async () => {
+    const host = await mount('<cf-accordion></cf-accordion>');
     expect(host.classList.contains('hydrated')).toBe(true);
   });
 
   interface ItemHost extends HTMLElement { open: boolean; setOpen(open: boolean, emit?: boolean): Promise<void> }
-  const FOUR = '<bx-accordion-item heading="A"><p>a</p></bx-accordion-item><bx-accordion-item heading="B" open><p>b</p></bx-accordion-item><bx-accordion-item heading="C"><p>c</p></bx-accordion-item>';
-  const itemsOf = (host: HTMLElement): ItemHost[] => [...host.querySelectorAll<ItemHost>('bx-accordion-item')];
+  const FOUR = '<cf-accordion-item heading="A"><p>a</p></cf-accordion-item><cf-accordion-item heading="B" open><p>b</p></cf-accordion-item><cf-accordion-item heading="C"><p>c</p></cf-accordion-item>';
+  const itemsOf = (host: HTMLElement): ItemHost[] => [...host.querySelectorAll<ItemHost>('cf-accordion-item')];
 
   it('opens and closes an item on a click, says it in aria-expanded, and tells the page once each time', async () => {
-    const host = await mountElement('bx-accordion', {}, FOUR);
+    const host = await mountElement('cf-accordion', {}, FOUR);
     const [first] = itemsOf(host);
-    const toggles = heard(host, 'bx-toggle');
+    const toggles = heard(host, 'cf-toggle');
     const trigger = inside(first!, 'button');
     await click(trigger);
     expect([first!.open, trigger.getAttribute('aria-expanded'), toggles]).toEqual([true, 'true', [{ open: true }]]);
@@ -30,9 +30,9 @@ describe('accordion', () => {
   });
 
   it('tells the page only when setOpen is asked to emit and the state changes', async () => {
-    const host = await mountElement('bx-accordion', {}, FOUR);
+    const host = await mountElement('cf-accordion', {}, FOUR);
     const [first] = itemsOf(host);
-    const toggles = heard(host, 'bx-toggle');
+    const toggles = heard(host, 'cf-toggle');
     await first!.setOpen(true);
     expect([first!.open, toggles.length]).toEqual([true, 0]);
     await first!.setOpen(true, true);
@@ -42,12 +42,12 @@ describe('accordion', () => {
   });
 
   it('closes the other items when one opens only with single, and not without it', async () => {
-    const free = await mountElement('bx-accordion', {}, FOUR);
+    const free = await mountElement('cf-accordion', {}, FOUR);
     const [a1] = itemsOf(free);
     await a1!.setOpen(true);
     await rendered();
     expect(itemsOf(free).map((item) => item.open)).toEqual([true, true, false]);
-    const single = await mountElement('bx-accordion', { single: true }, FOUR);
+    const single = await mountElement('cf-accordion', { single: true }, FOUR);
     const [a2, b2, c2] = itemsOf(single);
     expect([a2!.open, b2!.open, c2!.open]).toEqual([false, true, false]);
     await click(inside(c2!, 'button'));
@@ -56,9 +56,9 @@ describe('accordion', () => {
   });
 
   it('takes the heading level of its items from the accordion, and opens or closes all with the show all button', async () => {
-    const host = await mountElement('bx-accordion', { headingLevel: 5, showAll: true }, FOUR);
+    const host = await mountElement('cf-accordion', { headingLevel: 5, showAll: true }, FOUR);
     expect(itemsOf(host).map((item) => inside(item, '[role="heading"]').getAttribute('aria-level'))).toEqual(['5', '5', '5']);
-    const all = inside(host, '.bx-accordion__toggle-all');
+    const all = inside(host, '.cf-accordion__toggle-all');
     expect(all.textContent).toContain('Show all sections');
     await click(all);
     await rendered();
@@ -66,7 +66,7 @@ describe('accordion', () => {
     await click(all);
     await rendered();
     expect(itemsOf(host).map((item) => item.open)).toEqual([false, false, false]);
-    expect(allInside(await mountElement('bx-accordion', { showAll: true, single: true }, FOUR), '.bx-accordion__toggle-all')).toHaveLength(0);
+    expect(allInside(await mountElement('cf-accordion', { showAll: true, single: true }, FOUR), '.cf-accordion__toggle-all')).toHaveLength(0);
   });
 
 });
@@ -74,7 +74,7 @@ describe('accordion', () => {
 checkContract(import.meta.dirname, samples, {
   settings: ['headingLevel', 'single'],
   classes: [
-    'bx-accordion__clip', 'bx-accordion__content', 'bx-accordion__heading', 'bx-accordion__item', 'bx-accordion__item--open',
-    'bx-accordion__panel--collapsible', 'bx-accordion__panel--open', 'bx-accordion__title', 'bx-accordion__trigger',
+    'cf-accordion__clip', 'cf-accordion__content', 'cf-accordion__heading', 'cf-accordion__item', 'cf-accordion__item--open',
+    'cf-accordion__panel--collapsible', 'cf-accordion__panel--open', 'cf-accordion__title', 'cf-accordion__trigger',
   ],
 });

@@ -1,75 +1,75 @@
 /* Implements components/exit-this-page/spec.md, spec version 0.1.0. */
-@layer bx.elements {
+@layer cf.elements {
   /* The block is a transparent strip fixed to the top of the viewport. It is a container, so the bar inside it can
      change form by range. Only the bar takes pointer input, so the strip never blocks the page behind it. */
-  .bx-exit-this-page {
+  .cf-exit-this-page {
     position: fixed;
     inset-inline: 0;
     inset-block-start: 0;
-    z-index: var(--bx-z-overlay);
+    z-index: var(--cf-z-overlay);
     container-type: inline-size;
     pointer-events: none;
   }
 
-  .bx-exit-this-page__bar {
+  .cf-exit-this-page__bar {
     display: flex;
     justify-content: stretch;
     pointer-events: auto;
   }
 
-  .bx-exit-this-page__link {
-    --_exit-background: var(--bx-color-action-primary-background);
-    --_exit-background-end: var(--bx-color-action-primary-background-end, var(--_exit-background));
+  .cf-exit-this-page__link {
+    --_exit-background: var(--cf-color-action-primary-background);
+    --_exit-background-end: var(--cf-color-action-primary-background-end, var(--_exit-background));
 
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: center;
-    column-gap: var(--bx-space-200);
-    row-gap: var(--bx-space-025);
+    column-gap: var(--cf-space-200);
+    row-gap: var(--cf-space-025);
     inline-size: 100%;
-    min-block-size: var(--bx-size-target-comfortable);
-    padding: var(--bx-space-100) var(--bx-space-200);
+    min-block-size: var(--cf-size-target-comfortable);
+    padding: var(--cf-space-100) var(--cf-space-200);
     background: linear-gradient(135deg, var(--_exit-background), var(--_exit-background-end));
-    box-shadow: var(--bx-elevation-2);
-    color: var(--bx-color-action-primary-text);
+    box-shadow: var(--cf-elevation-2);
+    color: var(--cf-color-action-primary-text);
     text-align: center;
     text-decoration: none;
     cursor: pointer;
-    transition: background-color var(--bx-motion-duration-fast) var(--bx-motion-easing-standard);
+    transition: background-color var(--cf-motion-duration-fast) var(--cf-motion-easing-standard);
   }
 
-  .bx-exit-this-page__link:hover {
-    background: var(--bx-color-action-primary-background-hover);
-    color: var(--bx-color-action-primary-text);
+  .cf-exit-this-page__link:hover {
+    background: var(--cf-color-action-primary-background-hover);
+    color: var(--cf-color-action-primary-text);
   }
 
-  .bx-exit-this-page__link:active {
-    background: var(--bx-color-action-primary-background-pressed);
+  .cf-exit-this-page__link:active {
+    background: var(--cf-color-action-primary-background-pressed);
   }
 
   /* The ring is inset because the bar spans the viewport edge. It uses the text color so it shows on the fill. */
-  .bx-exit-this-page__link:focus-visible {
-    outline: var(--bx-focus-ring-width) solid var(--bx-color-action-primary-text);
-    outline-offset: calc(var(--bx-focus-ring-width) * -2);
+  .cf-exit-this-page__link:focus-visible {
+    outline: var(--cf-focus-ring-width) solid var(--cf-color-action-primary-text);
+    outline-offset: calc(var(--cf-focus-ring-width) * -2);
   }
 
-  .bx-exit-this-page__label {
-    font-family: var(--bx-type-label-lg-font-family);
-    font-weight: var(--bx-font-weight-semibold);
-    font-size: var(--bx-type-label-lg-font-size);
-    line-height: var(--bx-type-label-lg-line-height);
+  .cf-exit-this-page__label {
+    font-family: var(--cf-type-label-lg-font-family);
+    font-weight: var(--cf-font-weight-semibold);
+    font-size: var(--cf-type-label-lg-font-size);
+    line-height: var(--cf-type-label-lg-line-height);
   }
 
-  .bx-exit-this-page__hint {
-    font-family: var(--bx-type-body-sm-font-family);
-    font-weight: var(--bx-type-body-sm-font-weight);
-    font-size: var(--bx-type-body-sm-font-size);
-    line-height: var(--bx-type-body-sm-line-height);
+  .cf-exit-this-page__hint {
+    font-family: var(--cf-type-body-sm-font-family);
+    font-weight: var(--cf-type-body-sm-font-weight);
+    font-size: var(--cf-type-body-sm-font-size);
+    line-height: var(--cf-type-body-sm-line-height);
   }
 
   /* The announcement text. It is visually hidden; the visible hint shows the same progress. */
-  .bx-exit-this-page__status:not(:focus):not(:active) {
+  .cf-exit-this-page__status:not(:focus):not(:active) {
     position: absolute;
     inline-size: 1px;
     block-size: 1px;
@@ -82,35 +82,35 @@
   }
 
   /* A spacer in the page flow that reserves the height of the fixed bar, so the page header is not covered. */
-  .bx-exit-this-page__offset {
-    block-size: var(--bx-space-800);
+  .cf-exit-this-page__offset {
+    block-size: var(--cf-space-800);
   }
 
   /* From the default range the bar becomes a compact button that hangs from the top edge at the end of the strip. */
   @container (min-width: 480px) {
-    .bx-exit-this-page__bar {
+    .cf-exit-this-page__bar {
       justify-content: flex-end;
-      padding-inline: var(--bx-space-300);
+      padding-inline: var(--cf-space-300);
     }
 
-    .bx-exit-this-page__link {
+    .cf-exit-this-page__link {
       flex-direction: column;
       flex-wrap: nowrap;
       inline-size: auto;
-      padding: var(--bx-space-100) var(--bx-space-250);
-      border-end-start-radius: var(--bx-radius-control);
-      border-end-end-radius: var(--bx-radius-control);
+      padding: var(--cf-space-100) var(--cf-space-250);
+      border-end-start-radius: var(--cf-radius-control);
+      border-end-end-radius: var(--cf-radius-control);
     }
   }
 
   @media (forced-colors: active) {
-    .bx-exit-this-page__link {
-      border: var(--bx-border-width-thick) solid ButtonText;
+    .cf-exit-this-page__link {
+      border: var(--cf-border-width-thick) solid ButtonText;
     }
   }
 
   @media print {
-    .bx-exit-this-page {
+    .cf-exit-this-page {
       display: none;
     }
   }

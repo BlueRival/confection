@@ -1,4 +1,4 @@
-// One step of a bx-onboarding-tour.
+// One step of a cf-onboarding-tour.
 export interface TourStep {
   /** A CSS selector or an element the step points at. A step without a target is centered. */
   readonly target?: string | Element;

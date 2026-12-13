@@ -7,8 +7,8 @@ import { checkReading } from '../../../../spec-support/chart-reading.ts';
 import { samples } from './burn-up-chart.samples.ts';
 
 describe('burn-up-chart', () => {
-  it('renders bx-burn-up-chart with its defaults', async () => {
-    const host = await mount('<bx-burn-up-chart></bx-burn-up-chart>');
+  it('renders cf-burn-up-chart with its defaults', async () => {
+    const host = await mount('<cf-burn-up-chart></cf-burn-up-chart>');
     expect(host.classList.contains('hydrated')).toBe(true);
   });
 
@@ -23,17 +23,17 @@ describe('the end labels of a burn-up chart', () => {
     ['the completed line ends on the scope line before the last date', rows([0, 3, 5, 8, 11, 11, 11, 15, 18, 20, 24, 27, 27, 27, 30, 34, 36, 38, 40], 40)],
     ['the completed line ends on the ideal line', rows([0, 1, 2, 4], 24)],
   ])('shows both end labels where no line passes through them, when %s', async (_, data) => {
-    const root = await drawChart('bx-burn-up-chart', { data });
+    const root = await drawChart('cf-burn-up-chart', { data });
     const labels = valueLabelBoxes(root);
-    expect([labels.length, boxesStruck(labels, drawnRuns(root, '.bx-burn-up-chart__line'))]).toEqual([2, 0]);
+    expect([labels.length, boxesStruck(labels, drawnRuns(root, '.cf-burn-up-chart__line'))]).toEqual([2, 0]);
   });
 });
 
 checkContract(import.meta.dirname, samples, {
   parts: ['tooltip'],
   classes: [
-    'bx-burn-up-chart__crosshair', 'bx-burn-up-chart__key--ideal', 'bx-burn-up-chart__key--s1',
-    'bx-burn-up-chart__key--s2',
-    'bx-burn-up-chart__tooltip-row',
+    'cf-burn-up-chart__crosshair', 'cf-burn-up-chart__key--ideal', 'cf-burn-up-chart__key--s1',
+    'cf-burn-up-chart__key--s2',
+    'cf-burn-up-chart__tooltip-row',
   ],
 });

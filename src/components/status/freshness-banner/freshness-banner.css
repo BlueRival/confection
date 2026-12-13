@@ -1,72 +1,72 @@
 /* Implements components/freshness-banner/spec.md, spec version 0.1.0. */
-@layer bx.elements {
+@layer cf.elements {
   /* The fresh tone sits in :where() so the stale variant replaces it at any source order. */
-  :where(.bx-freshness-banner) {
-    border-color: var(--bx-color-border-subtle);
-    border-inline-start-color: var(--bx-color-border-strong);
-    background: var(--bx-color-background-surface-subtle);
-    color: var(--bx-color-text-secondary);
-    --_freshness-strong: var(--bx-color-text-primary);
+  :where(.cf-freshness-banner) {
+    border-color: var(--cf-color-border-subtle);
+    border-inline-start-color: var(--cf-color-border-strong);
+    background: var(--cf-color-background-surface-subtle);
+    color: var(--cf-color-text-secondary);
+    --_freshness-strong: var(--cf-color-text-primary);
   }
 
-  .bx-freshness-banner {
+  .cf-freshness-banner {
     display: grid;
     grid-template-columns: auto minmax(0, 1fr);
     align-items: start;
-    gap: var(--bx-space-100) var(--bx-space-150);
-    padding: var(--bx-space-100) var(--bx-space-200);
+    gap: var(--cf-space-100) var(--cf-space-150);
+    padding: var(--cf-space-100) var(--cf-space-200);
     border-style: solid;
-    border-width: var(--bx-border-width-thin);
-    border-inline-start-width: var(--bx-border-width-heavy);
-    border-radius: var(--bx-radius-control);
-    font-family: var(--bx-type-body-sm-font-family);
-    font-size: var(--bx-type-body-sm-font-size);
-    line-height: var(--bx-type-body-sm-line-height);
+    border-width: var(--cf-border-width-thin);
+    border-inline-start-width: var(--cf-border-width-heavy);
+    border-radius: var(--cf-radius-control);
+    font-family: var(--cf-type-body-sm-font-family);
+    font-size: var(--cf-type-body-sm-font-size);
+    line-height: var(--cf-type-body-sm-line-height);
   }
 
-  .bx-freshness-banner--stale {
-    border-color: var(--bx-color-status-warning-border);
-    border-inline-start-color: var(--bx-color-status-warning-icon);
-    background: var(--bx-color-status-warning-background);
-    color: var(--bx-color-status-warning-text);
-    --_freshness-strong: var(--bx-color-status-warning-text);
+  .cf-freshness-banner--stale {
+    border-color: var(--cf-color-status-warning-border);
+    border-inline-start-color: var(--cf-color-status-warning-icon);
+    background: var(--cf-color-status-warning-background);
+    color: var(--cf-color-status-warning-text);
+    --_freshness-strong: var(--cf-color-status-warning-text);
   }
 
-  .bx-freshness-banner__icon {
+  .cf-freshness-banner__icon {
     inline-size: 1.25em;
     block-size: 1.25em;
     margin-block-start: 0.125em;
   }
 
-  .bx-freshness-banner__content {
+  .cf-freshness-banner__content {
     display: flex;
     flex-direction: column;
-    gap: var(--bx-space-025);
+    gap: var(--cf-space-025);
     min-inline-size: 0;
   }
 
-  .bx-freshness-banner__message,
-  .bx-freshness-banner__detail {
+  .cf-freshness-banner__message,
+  .cf-freshness-banner__detail {
     margin: 0;
   }
 
-  .bx-freshness-banner__message time {
+  .cf-freshness-banner__message time {
     color: var(--_freshness-strong);
-    font-weight: var(--bx-font-weight-semibold);
+    font-weight: var(--cf-font-weight-semibold);
   }
 
-  .bx-freshness-banner__action {
+  .cf-freshness-banner__action {
     grid-column: 2;
     justify-self: start;
   }
 
   @container (min-width: 480px) {
-    .bx-freshness-banner {
+    .cf-freshness-banner {
       grid-template-columns: auto minmax(0, 1fr) auto;
       align-items: center;
     }
 
-    .bx-freshness-banner__action {
+    .cf-freshness-banner__action {
       grid-column: auto;
       justify-self: end;
     }

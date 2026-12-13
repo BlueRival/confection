@@ -1,31 +1,31 @@
 /* Implements layouts/timeline-slide/spec.md, spec version 0.1.0. */
 /** The timeline slide shows 3 to 6 milestones along one horizontal time axis, each with a date, a name, and a status. */
-@layer bx.elements {
+@layer cf.elements {
   /* The phase bands group milestones. On narrow screens they are a list above the timeline. */
-  .bx-timeline-slide__phases {
+  .cf-timeline-slide__phases {
     display: flex;
     flex-direction: column;
-    gap: var(--bx-space-100);
-    margin: 0 0 var(--bx-space-200);
+    gap: var(--cf-space-100);
+    margin: 0 0 var(--cf-space-200);
     padding: 0;
     list-style: none;
   }
 
-  .bx-timeline-slide__phase {
-    padding: var(--bx-space-100) var(--bx-space-200);
-    background: var(--bx-color-background-brand-subtle);
-    border-block-end: var(--bx-border-width-heavy) solid var(--bx-color-border-brand);
-    color: var(--bx-color-text-brand);
-    font-family: var(--bx-type-label-lg-font-family);
-    font-weight: var(--bx-font-weight-bold);
-    font-size: var(--bx-type-label-lg-font-size);
-    line-height: var(--bx-type-label-lg-line-height);
-    letter-spacing: var(--bx-type-label-lg-letter-spacing);
+  .cf-timeline-slide__phase {
+    padding: var(--cf-space-100) var(--cf-space-200);
+    background: var(--cf-color-background-brand-subtle);
+    border-block-end: var(--cf-border-width-heavy) solid var(--cf-color-border-brand);
+    color: var(--cf-color-text-brand);
+    font-family: var(--cf-type-label-lg-font-family);
+    font-weight: var(--cf-font-weight-bold);
+    font-size: var(--cf-type-label-lg-font-size);
+    line-height: var(--cf-type-label-lg-line-height);
+    letter-spacing: var(--cf-type-label-lg-letter-spacing);
     text-align: center;
   }
 
   /* Narrow: a vertical timeline. The marker and its line are at the left, the text at the right. */
-  .bx-timeline-slide__track {
+  .cf-timeline-slide__track {
     display: flex;
     flex-direction: column;
     margin: 0;
@@ -34,14 +34,14 @@
     list-style: none;
   }
 
-  .bx-timeline-slide__milestone {
+  .cf-timeline-slide__milestone {
     display: grid;
-    grid-template-columns: var(--bx-space-400) minmax(0, 1fr);
+    grid-template-columns: var(--cf-space-400) minmax(0, 1fr);
     grid-template-rows: auto auto auto auto auto;
-    column-gap: var(--bx-space-200);
+    column-gap: var(--cf-space-200);
   }
 
-  .bx-timeline-slide__marker-row {
+  .cf-timeline-slide__marker-row {
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -49,215 +49,215 @@
     grid-row: 1 / span 5;
   }
 
-  .bx-timeline-slide__marker-row::before,
-  .bx-timeline-slide__marker-row::after {
+  .cf-timeline-slide__marker-row::before,
+  .cf-timeline-slide__marker-row::after {
     content: "";
     flex: 1;
-    min-block-size: var(--bx-space-100);
-    border-inline-start: var(--bx-border-width-thick) solid var(--bx-color-border-strong);
+    min-block-size: var(--cf-space-100);
+    border-inline-start: var(--cf-border-width-thick) solid var(--cf-color-border-strong);
   }
 
-  .bx-timeline-slide__marker-row::before {
+  .cf-timeline-slide__marker-row::before {
     flex: none;
-    block-size: var(--bx-space-100);
+    block-size: var(--cf-space-100);
   }
 
-  .bx-timeline-slide__milestone--first .bx-timeline-slide__marker-row::before,
-  .bx-timeline-slide__milestone--last .bx-timeline-slide__marker-row::after {
+  .cf-timeline-slide__milestone--first .cf-timeline-slide__marker-row::before,
+  .cf-timeline-slide__milestone--last .cf-timeline-slide__marker-row::after {
     visibility: hidden;
   }
 
-  .bx-timeline-slide__marker {
+  .cf-timeline-slide__marker {
     display: flex;
     flex: none;
     align-items: center;
     justify-content: center;
-    inline-size: var(--bx-space-400);
-    block-size: var(--bx-space-400);
-    border: var(--bx-border-width-thick) solid var(--bx-color-border-brand);
-    border-radius: var(--bx-radius-pill);
-    background: var(--bx-color-background-surface);
-    color: var(--bx-color-text-on-brand);
+    inline-size: var(--cf-space-400);
+    block-size: var(--cf-space-400);
+    border: var(--cf-border-width-thick) solid var(--cf-color-border-brand);
+    border-radius: var(--cf-radius-pill);
+    background: var(--cf-color-background-surface);
+    color: var(--cf-color-text-on-brand);
   }
 
-  .bx-timeline-slide__marker--complete {
-    background: var(--bx-color-background-brand);
+  .cf-timeline-slide__marker--complete {
+    background: var(--cf-color-background-brand);
   }
 
-  .bx-timeline-slide__marker--in-progress {
-    background: linear-gradient(to right, var(--bx-color-border-brand) 50%, var(--bx-color-background-surface) 50%);
+  .cf-timeline-slide__marker--in-progress {
+    background: linear-gradient(to right, var(--cf-color-border-brand) 50%, var(--cf-color-background-surface) 50%);
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
 
   /* At risk is a triangle, so the status never depends on color alone. */
-  .bx-timeline-slide__marker--at-risk {
+  .cf-timeline-slide__marker--at-risk {
     border: 0;
     border-radius: 0;
-    background: var(--bx-color-status-warning-icon);
+    background: var(--cf-color-status-warning-icon);
     clip-path: polygon(50% 4%, 100% 94%, 0 94%);
   }
 
-  .bx-timeline-slide__check {
+  .cf-timeline-slide__check {
     inline-size: 70%;
     block-size: 70%;
   }
 
-  .bx-timeline-slide__report {
+  .cf-timeline-slide__report {
     display: flex;
     flex-direction: column;
     text-align: start;
     grid-column: 2;
     grid-row: 1;
     justify-self: start;
-    margin-block-end: var(--bx-space-100);
-    padding-inline-start: var(--bx-space-100);
-    border-inline-start: var(--bx-border-width-heavy) solid var(--bx-color-border-brand);
-    color: var(--bx-color-text-brand);
-    font-family: var(--bx-type-label-lg-font-family);
-    font-weight: var(--bx-font-weight-bold);
-    font-size: var(--bx-type-label-lg-font-size);
-    line-height: var(--bx-type-label-lg-line-height);
-    letter-spacing: var(--bx-type-label-lg-letter-spacing);
+    margin-block-end: var(--cf-space-100);
+    padding-inline-start: var(--cf-space-100);
+    border-inline-start: var(--cf-border-width-heavy) solid var(--cf-color-border-brand);
+    color: var(--cf-color-text-brand);
+    font-family: var(--cf-type-label-lg-font-family);
+    font-weight: var(--cf-font-weight-bold);
+    font-size: var(--cf-type-label-lg-font-size);
+    line-height: var(--cf-type-label-lg-line-height);
+    letter-spacing: var(--cf-type-label-lg-letter-spacing);
   }
 
-  .bx-timeline-slide__date {
+  .cf-timeline-slide__date {
     grid-column: 2;
     grid-row: 2;
     margin: 0;
-    color: var(--bx-color-text-brand);
-    font-family: var(--bx-type-title-lg-font-family);
-    font-weight: var(--bx-font-weight-bold);
-    font-size: var(--bx-type-title-lg-font-size);
-    line-height: var(--bx-type-title-lg-line-height);
-    letter-spacing: var(--bx-type-title-lg-letter-spacing);
+    color: var(--cf-color-text-brand);
+    font-family: var(--cf-type-title-lg-font-family);
+    font-weight: var(--cf-font-weight-bold);
+    font-size: var(--cf-type-title-lg-font-size);
+    line-height: var(--cf-type-title-lg-line-height);
+    letter-spacing: var(--cf-type-title-lg-letter-spacing);
   }
 
-  .bx-timeline-slide__name {
+  .cf-timeline-slide__name {
     grid-column: 2;
     grid-row: 4;
     margin: 0;
     text-wrap: balance;
   }
 
-  .bx-timeline-slide__status {
+  .cf-timeline-slide__status {
     grid-column: 2;
     grid-row: 5;
     margin: 0;
-    padding-block-start: var(--bx-space-050);
-    padding-block-end: var(--bx-space-200);
-    color: var(--bx-color-text-secondary);
-    font-family: var(--bx-type-label-lg-font-family);
-    font-weight: var(--bx-type-label-lg-font-weight);
-    font-size: var(--bx-type-label-lg-font-size);
-    line-height: var(--bx-type-label-lg-line-height);
-    letter-spacing: var(--bx-type-label-lg-letter-spacing);
+    padding-block-start: var(--cf-space-050);
+    padding-block-end: var(--cf-space-200);
+    color: var(--cf-color-text-secondary);
+    font-family: var(--cf-type-label-lg-font-family);
+    font-weight: var(--cf-type-label-lg-font-weight);
+    font-size: var(--cf-type-label-lg-font-size);
+    line-height: var(--cf-type-label-lg-line-height);
+    letter-spacing: var(--cf-type-label-lg-letter-spacing);
   }
 
   /* Wide: a horizontal timeline. The milestones are evenly spaced and their rows line up through a subgrid. */
   @container (min-width: 800px) {
-    .bx-timeline-slide__phases {
+    .cf-timeline-slide__phases {
       display: grid;
       grid-template-columns: repeat(6, minmax(0, 1fr));
-      gap: var(--bx-space-100);
+      gap: var(--cf-space-100);
     }
 
-    .bx-timeline-slide__phases--count-3 {
+    .cf-timeline-slide__phases--count-3 {
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 
-    .bx-timeline-slide__phases--count-4 {
+    .cf-timeline-slide__phases--count-4 {
       grid-template-columns: repeat(4, minmax(0, 1fr));
     }
 
-    .bx-timeline-slide__phases--count-5 {
+    .cf-timeline-slide__phases--count-5 {
       grid-template-columns: repeat(5, minmax(0, 1fr));
     }
 
-    .bx-timeline-slide__phase--span-1 {
+    .cf-timeline-slide__phase--span-1 {
       grid-column: span 1;
     }
 
-    .bx-timeline-slide__phase--span-2 {
+    .cf-timeline-slide__phase--span-2 {
       grid-column: span 2;
     }
 
-    .bx-timeline-slide__phase--span-3 {
+    .cf-timeline-slide__phase--span-3 {
       grid-column: span 3;
     }
 
-    .bx-timeline-slide__phase--span-4 {
+    .cf-timeline-slide__phase--span-4 {
       grid-column: span 4;
     }
 
-    .bx-timeline-slide__phase--span-5 {
+    .cf-timeline-slide__phase--span-5 {
       grid-column: span 5;
     }
 
-    .bx-timeline-slide__track {
+    .cf-timeline-slide__track {
       display: grid;
       grid-template-columns: repeat(6, minmax(0, 1fr));
       grid-template-rows: auto auto auto auto auto;
     }
 
-    .bx-timeline-slide__track--count-3 {
+    .cf-timeline-slide__track--count-3 {
       grid-template-columns: repeat(3, minmax(0, 1fr));
     }
 
-    .bx-timeline-slide__track--count-4 {
+    .cf-timeline-slide__track--count-4 {
       grid-template-columns: repeat(4, minmax(0, 1fr));
     }
 
-    .bx-timeline-slide__track--count-5 {
+    .cf-timeline-slide__track--count-5 {
       grid-template-columns: repeat(5, minmax(0, 1fr));
     }
 
-    .bx-timeline-slide__milestone {
+    .cf-timeline-slide__milestone {
       grid-row: 1 / span 5;
       grid-template-columns: minmax(0, 1fr);
       grid-template-rows: subgrid;
       justify-items: center;
-      padding-inline: var(--bx-space-100);
+      padding-inline: var(--cf-space-100);
       column-gap: 0;
       text-align: center;
     }
 
-    .bx-timeline-slide__marker-row {
+    .cf-timeline-slide__marker-row {
       flex-direction: row;
       align-self: center;
       grid-column: 1;
       grid-row: 3;
-      inline-size: calc(100% + 2 * var(--bx-space-100));
+      inline-size: calc(100% + 2 * var(--cf-space-100));
     }
 
-    .bx-timeline-slide__marker-row::before,
-    .bx-timeline-slide__marker-row::after {
+    .cf-timeline-slide__marker-row::before,
+    .cf-timeline-slide__marker-row::after {
       flex: 1;
       block-size: auto;
       min-block-size: 0;
       border-inline-start: 0;
-      border-block-start: var(--bx-border-width-thick) solid var(--bx-color-border-strong);
+      border-block-start: var(--cf-border-width-thick) solid var(--cf-color-border-strong);
     }
 
-    .bx-timeline-slide__report {
+    .cf-timeline-slide__report {
       grid-column: 1;
       grid-row: 1;
       justify-self: center;
     }
 
-    .bx-timeline-slide__date {
+    .cf-timeline-slide__date {
       grid-column: 1;
       grid-row: 2;
-      padding-block-end: var(--bx-space-150);
+      padding-block-end: var(--cf-space-150);
     }
 
-    .bx-timeline-slide__name {
+    .cf-timeline-slide__name {
       grid-column: 1;
       grid-row: 4;
-      padding-block-start: var(--bx-space-150);
+      padding-block-start: var(--cf-space-150);
     }
 
-    .bx-timeline-slide__status {
+    .cf-timeline-slide__status {
       grid-column: 1;
       grid-row: 5;
       padding-block-end: 0;

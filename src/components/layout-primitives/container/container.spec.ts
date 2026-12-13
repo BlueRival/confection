@@ -7,8 +7,8 @@ import { samples } from './container.samples.ts';
 const sheet = fs.readFileSync(path.join(import.meta.dirname, 'container.css'), 'utf8');
 
 describe('container', () => {
-  it('styles the class bx-container', () => {
-    expect(sheet).toMatch(/\.bx-container(?![a-z0-9-])/);
+  it('styles the class cf-container', () => {
+    expect(sheet).toMatch(/\.cf-container(?![a-z0-9-])/);
   });
 });
 

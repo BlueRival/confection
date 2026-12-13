@@ -7,8 +7,8 @@ import { samples } from './running-header-and-footer.samples.ts';
 const sheet = fs.readFileSync(path.join(import.meta.dirname, 'running-header-and-footer.css'), 'utf8');
 
 describe('running-header-and-footer', () => {
-  it('styles the class bx-running-header-and-footer', () => {
-    expect(sheet).toMatch(/\.bx-running-header-and-footer(?![a-z0-9-])/);
+  it('styles the class cf-running-header-and-footer', () => {
+    expect(sheet).toMatch(/\.cf-running-header-and-footer(?![a-z0-9-])/);
   });
 });
 

@@ -6,10 +6,10 @@ const items = [
 ];
 
 export const samples: readonly Sample[] = [
-  { name: 'Closed', tag: 'bx-speed-dial', settings: { label: 'Add to the project', items }, html: '' },
-  { name: 'Open', tag: 'bx-speed-dial', settings: { label: 'Add to the project', items, open: true }, html: '' },
+  { name: 'Closed', tag: 'cf-speed-dial', settings: { label: 'Add to the project', items }, html: '' },
+  { name: 'Open', tag: 'cf-speed-dial', settings: { label: 'Add to the project', items, open: true }, html: '' },
   {
-    name: 'Another icon, with a link and an action that is not available', tag: 'bx-speed-dial', html: '',
+    name: 'Another icon, with a link and an action that is not available', tag: 'cf-speed-dial', html: '',
     settings: {
       icon: 'share', label: 'Share the report',
       items: [{ label: 'Copy the link', value: 'copy', icon: 'link' }, { label: 'Print', value: 'print', icon: 'print', disabled: true }, { label: 'Download', href: '#download', icon: 'download' }],

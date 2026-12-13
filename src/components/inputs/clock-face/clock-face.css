@@ -1,166 +1,166 @@
-@layer bx.elements {
-  .bx-clock-face {
-    --_dial: calc(var(--bx-size-control-md) * 6.5);
+@layer cf.elements {
+  .cf-clock-face {
+    --_dial: calc(var(--cf-size-control-md) * 6.5);
 
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: var(--bx-space-200);
+    gap: var(--cf-space-200);
     inline-size: fit-content;
     max-inline-size: 100%;
-    padding: var(--bx-space-200);
-    border: var(--bx-border-width-thin) solid var(--bx-color-border-subtle);
-    border-radius: var(--bx-radius-container);
-    background: var(--bx-color-background-surface);
-    color: var(--bx-color-text-primary);
+    padding: var(--cf-space-200);
+    border: var(--cf-border-width-thin) solid var(--cf-color-border-subtle);
+    border-radius: var(--cf-radius-container);
+    background: var(--cf-color-background-surface);
+    color: var(--cf-color-text-primary);
   }
 
   /* Inside a popup or a card that already draws the surface. */
-  .bx-clock-face--plain {
+  .cf-clock-face--plain {
     padding: 0;
     border: 0;
     background: transparent;
   }
 
-  .bx-clock-face__time {
+  .cf-clock-face__time {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: center;
-    gap: var(--bx-space-100) var(--bx-space-050);
+    gap: var(--cf-space-100) var(--cf-space-050);
   }
 
-  .bx-clock-face__unit {
-    min-inline-size: calc(var(--bx-size-control-lg) + var(--bx-space-200));
-    min-block-size: var(--bx-size-control-lg);
+  .cf-clock-face__unit {
+    min-inline-size: calc(var(--cf-size-control-lg) + var(--cf-space-200));
+    min-block-size: var(--cf-size-control-lg);
     margin: 0;
-    padding: 0 var(--bx-space-100);
-    border: var(--bx-border-width-thick) solid transparent;
-    border-radius: var(--bx-radius-control);
-    background: color-mix(in srgb, var(--bx-color-text-primary) 8%, transparent);
-    color: var(--bx-color-text-primary);
-    font-family: var(--bx-type-headline-md-font-family);
-    font-weight: var(--bx-type-headline-md-font-weight);
-    font-size: var(--bx-type-headline-md-font-size);
+    padding: 0 var(--cf-space-100);
+    border: var(--cf-border-width-thick) solid transparent;
+    border-radius: var(--cf-radius-control);
+    background: color-mix(in srgb, var(--cf-color-text-primary) 8%, transparent);
+    color: var(--cf-color-text-primary);
+    font-family: var(--cf-type-headline-md-font-family);
+    font-weight: var(--cf-type-headline-md-font-weight);
+    font-size: var(--cf-type-headline-md-font-size);
     line-height: 1;
     cursor: pointer;
-    transition: background-color var(--bx-motion-duration-fast) var(--bx-motion-easing-standard);
+    transition: background-color var(--cf-motion-duration-fast) var(--cf-motion-easing-standard);
   }
 
   /* The unit whose dial shows has a border. */
-  .bx-clock-face__unit[aria-pressed="true"] {
-    border-color: var(--bx-color-control-selected);
-    background: var(--bx-color-state-selected);
+  .cf-clock-face__unit[aria-pressed="true"] {
+    border-color: var(--cf-color-control-selected);
+    background: var(--cf-color-state-selected);
   }
 
-  .bx-clock-face__unit:hover {
-    background-image: linear-gradient(color-mix(in srgb, currentColor calc(var(--bx-opacity-state-hover) * 100%), transparent) 0 100%);
+  .cf-clock-face__unit:hover {
+    background-image: linear-gradient(color-mix(in srgb, currentColor calc(var(--cf-opacity-state-hover) * 100%), transparent) 0 100%);
   }
 
-  .bx-clock-face__unit:focus-visible {
-    outline: var(--bx-focus-ring-width) solid var(--bx-focus-ring-color);
-    outline-offset: var(--bx-focus-ring-offset);
+  .cf-clock-face__unit:focus-visible {
+    outline: var(--cf-focus-ring-width) solid var(--cf-focus-ring-color);
+    outline-offset: var(--cf-focus-ring-offset);
   }
 
-  .bx-clock-face__colon {
-    font-family: var(--bx-type-headline-md-font-family);
-    font-weight: var(--bx-type-headline-md-font-weight);
-    font-size: var(--bx-type-headline-md-font-size);
+  .cf-clock-face__colon {
+    font-family: var(--cf-type-headline-md-font-family);
+    font-weight: var(--cf-type-headline-md-font-weight);
+    font-size: var(--cf-type-headline-md-font-size);
     line-height: 1;
   }
 
-  .bx-clock-face__half {
-    margin-inline-start: var(--bx-space-100);
+  .cf-clock-face__half {
+    margin-inline-start: var(--cf-space-100);
   }
 
   /* The face is a tint of the text color, so it shows on any surface, with or without the border.
      A clock runs clockwise in every language, so the places on the dial are left and top. */
-  .bx-clock-face__dial {
+  .cf-clock-face__dial {
     position: relative;
     inline-size: var(--_dial);
     max-inline-size: 100%;
     aspect-ratio: 1;
     border-radius: 50%;
-    background: color-mix(in srgb, var(--bx-color-text-primary) 8%, transparent);
+    background: color-mix(in srgb, var(--cf-color-text-primary) 8%, transparent);
   }
 
-  .bx-clock-face__option {
+  .cf-clock-face__option {
     position: absolute;
     left: calc(50% + 40% * sin(var(--_turn)));
     top: calc(50% - 40% * cos(var(--_turn)));
     display: flex;
     align-items: center;
     justify-content: center;
-    inline-size: var(--bx-size-control-md);
-    block-size: var(--bx-size-control-md);
-    border-radius: var(--bx-radius-pill);
+    inline-size: var(--cf-size-control-md);
+    block-size: var(--cf-size-control-md);
+    border-radius: var(--cf-radius-pill);
     transform: translate(-50%, -50%);
-    font-family: var(--bx-type-body-md-font-family);
-    font-weight: var(--bx-type-body-md-font-weight);
-    font-size: var(--bx-type-body-md-font-size);
+    font-family: var(--cf-type-body-md-font-family);
+    font-weight: var(--cf-type-body-md-font-weight);
+    font-size: var(--cf-type-body-md-font-size);
     line-height: 1;
     cursor: pointer;
     user-select: none;
   }
 
-  .bx-clock-face__option:hover {
-    background: color-mix(in srgb, currentColor calc(var(--bx-opacity-state-hover) * 100%), transparent);
+  .cf-clock-face__option:hover {
+    background: color-mix(in srgb, currentColor calc(var(--cf-opacity-state-hover) * 100%), transparent);
   }
 
-  .bx-clock-face__option:focus {
+  .cf-clock-face__option:focus {
     outline: none;
   }
 
-  .bx-clock-face__option:focus-visible {
-    outline: var(--bx-focus-ring-width) solid var(--bx-focus-ring-color);
-    outline-offset: var(--bx-focus-ring-offset);
+  .cf-clock-face__option:focus-visible {
+    outline: var(--cf-focus-ring-width) solid var(--cf-focus-ring-color);
+    outline-offset: var(--cf-focus-ring-offset);
   }
 
-  .bx-clock-face__option[aria-selected="true"] {
-    background: var(--bx-color-control-selected);
-    color: var(--bx-color-control-on-selected);
-    font-weight: var(--bx-font-weight-bold);
+  .cf-clock-face__option[aria-selected="true"] {
+    background: var(--cf-color-control-selected);
+    color: var(--cf-color-control-on-selected);
+    font-weight: var(--cf-font-weight-bold);
   }
 
-  .bx-clock-face__option[aria-selected="true"]:hover {
-    background: var(--bx-color-control-selected-hover);
+  .cf-clock-face__option[aria-selected="true"]:hover {
+    background: var(--cf-color-control-selected-hover);
   }
 
-  .bx-clock-face__option[aria-disabled="true"] {
+  .cf-clock-face__option[aria-disabled="true"] {
     background: transparent;
-    color: var(--bx-color-text-disabled);
+    color: var(--cf-color-text-disabled);
     text-decoration: line-through;
     cursor: not-allowed;
   }
 
-  .bx-clock-face__hand {
+  .cf-clock-face__hand {
     position: absolute;
     inset: 0;
     inline-size: 100%;
     block-size: 100%;
-    fill: var(--bx-color-control-selected);
-    stroke: var(--bx-color-control-selected);
-    stroke-width: var(--bx-border-width-thick);
+    fill: var(--cf-color-control-selected);
+    stroke: var(--cf-color-control-selected);
+    stroke-width: var(--cf-border-width-thick);
     vector-effect: non-scaling-stroke;
     pointer-events: none;
   }
 
   @media (forced-colors: active) {
-    .bx-clock-face__dial {
+    .cf-clock-face__dial {
       border: 1px solid CanvasText;
     }
 
-    .bx-clock-face__option[aria-selected="true"] {
+    .cf-clock-face__option[aria-selected="true"] {
       background: Highlight;
       color: HighlightText;
       forced-color-adjust: none;
     }
 
-    .bx-clock-face__unit[aria-pressed="true"] {
+    .cf-clock-face__unit[aria-pressed="true"] {
       border-color: Highlight;
     }
 
-    .bx-clock-face__hand {
+    .cf-clock-face__hand {
       fill: Highlight;
       stroke: Highlight;
     }

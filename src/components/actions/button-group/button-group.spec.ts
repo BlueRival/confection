@@ -11,7 +11,7 @@ const THREE = '<button id="a">One</button><button id="b" disabled>Two</button><b
 
 // The group of buttons as a toolbar, and the buttons that it holds.
 async function toolbar(settings: Record<string, unknown> = {}, html = THREE): Promise<{ host: HTMLElement; buttons: HTMLElement[] }> {
-  const host = await mountElement('bx-button-group', { label: 'Tools', toolbar: true, ...settings }, html);
+  const host = await mountElement('cf-button-group', { label: 'Tools', toolbar: true, ...settings }, html);
   await rendered();
   await rendered();
   return { host, buttons: [...host.querySelectorAll<HTMLElement>('button')] };
@@ -33,8 +33,8 @@ async function through<Sent extends Event>(button: HTMLElement, event: Sent): Pr
 const stops = (buttons: HTMLElement[]): Array<string | null> => buttons.map((b) => b.getAttribute('tabindex'));
 
 describe('button-group', () => {
-  it('renders bx-button-group with its defaults', async () => {
-    const host = await mount('<bx-button-group></bx-button-group>');
+  it('renders cf-button-group with its defaults', async () => {
+    const host = await mount('<cf-button-group></cf-button-group>');
     expect(host.classList.contains('hydrated')).toBe(true);
   });
 
@@ -66,7 +66,7 @@ describe('button-group', () => {
   });
 
   it('says what it is: a labeled group, or a toolbar with its direction', async () => {
-    const plain = await mountElement('bx-button-group', { label: 'Actions' }, THREE);
+    const plain = await mountElement('cf-button-group', { label: 'Actions' }, THREE);
     const group = inside(plain, '[part="group"]');
     expect([group.getAttribute('role'), group.getAttribute('aria-label'), group.hasAttribute('aria-orientation')]).toEqual(['group', 'Actions', false]);
     const bar = await toolbar({ orientation: 'vertical' });
@@ -118,7 +118,7 @@ describe('button-group', () => {
     try {
       const { host, buttons } = await toolbar({}, '<button id="a">One</button><button id="c">Three</button>');
       const group = inside(host, '[part="group"]');
-      expect([group.classList.contains('bx-button-group--stacked'), group.getAttribute('aria-orientation')]).toEqual([true, 'vertical']);
+      expect([group.classList.contains('cf-button-group--stacked'), group.getAttribute('aria-orientation')]).toEqual([true, 'vertical']);
       await press(buttons[0]!, 'ArrowDown');
       expect(document.activeElement).toBe(buttons[1]);
     } finally {
@@ -132,7 +132,7 @@ describe('button-group', () => {
     const room = vi.spyOn(document.body, 'clientWidth', 'get').mockReturnValue(1400);
     try {
       const { host } = await toolbar();
-      const stacked = (): boolean => inside(host, '[part="group"]').classList.contains('bx-button-group--stacked');
+      const stacked = (): boolean => inside(host, '[part="group"]').classList.contains('cf-button-group--stacked');
       host.parentElement!.style.padding = '0px';
       await resize();
       expect(stacked()).toBe(true);
@@ -164,4 +164,4 @@ describe('button-group', () => {
   });
 });
 
-checkContract(import.meta.dirname, samples, { classes: ['bx-button-group--stack-narrow', 'bx-button-group--stacked', 'bx-button-group__item'] });
+checkContract(import.meta.dirname, samples, { classes: ['cf-button-group--stack-narrow', 'cf-button-group--stacked', 'cf-button-group__item'] });

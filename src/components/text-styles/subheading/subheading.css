@@ -1,13 +1,13 @@
 /* Implements components/subheading/spec.md, spec version 0.1.0. */
 /** A subheading is the heading for a subsection or a card. */
-@layer bx.elements {
-  .bx-subheading {
-    color: var(--bx-color-text-primary);
-    font-family: var(--bx-type-title-lg-font-family);
-    font-weight: var(--bx-type-title-lg-font-weight);
-    font-size: var(--bx-type-title-lg-font-size);
-    line-height: var(--bx-type-title-lg-line-height);
-    letter-spacing: var(--bx-type-title-lg-letter-spacing);
+@layer cf.elements {
+  .cf-subheading {
+    color: var(--cf-color-text-primary);
+    font-family: var(--cf-type-title-lg-font-family);
+    font-weight: var(--cf-type-title-lg-font-weight);
+    font-size: var(--cf-type-title-lg-font-size);
+    line-height: var(--cf-type-title-lg-line-height);
+    letter-spacing: var(--cf-type-title-lg-letter-spacing);
     text-wrap: balance;
   }
 }

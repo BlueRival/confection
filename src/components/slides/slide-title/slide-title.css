@@ -1,103 +1,103 @@
 /* Implements components/slide-title/spec.md, spec version 0.1.0. */
 /** A slide title is the title area of a slide on a 16:9 canvas that shows the brand band, an optional eyebrow, the title, and an optional subtitle. */
-@layer bx.elements {
-  .bx-slide-title {
+@layer cf.elements {
+  .cf-slide-title {
     display: flex;
     flex-direction: column;
     min-width: 0;
-    background: var(--bx-color-background-surface);
+    background: var(--cf-color-background-surface);
   }
 
-  .bx-slide-title--preview {
+  .cf-slide-title--preview {
     container-type: inline-size;
     inline-size: 100%;
     aspect-ratio: 16 / 9;
-    border: var(--bx-border-width-thin) solid var(--bx-color-border-subtle);
-    box-shadow: var(--bx-elevation-2);
+    border: var(--cf-border-width-thin) solid var(--cf-color-border-subtle);
+    box-shadow: var(--cf-elevation-2);
   }
 
-  .bx-slide-title__heading {
+  .cf-slide-title__heading {
     display: flex;
     flex-direction: column;
-    gap: var(--bx-space-150);
-    padding: var(--bx-space-300) var(--bx-space-300) 0;
+    gap: var(--cf-space-150);
+    padding: var(--cf-space-300) var(--cf-space-300) 0;
   }
 
-  .bx-slide-title--title-slide .bx-slide-title__heading {
+  .cf-slide-title--title-slide .cf-slide-title__heading {
     flex: 1;
     justify-content: center;
-    padding-block: var(--bx-space-300);
+    padding-block: var(--cf-space-300);
   }
 
-  .bx-slide-title__eyebrow {
-    color: var(--bx-color-text-brand);
-    font-family: var(--bx-type-eyebrow-font-family);
-    font-weight: var(--bx-type-eyebrow-font-weight);
-    font-size: var(--bx-type-eyebrow-font-size);
-    line-height: var(--bx-type-eyebrow-line-height);
-    letter-spacing: var(--bx-type-eyebrow-letter-spacing);
-    text-transform: var(--bx-type-eyebrow-text-transform);
+  .cf-slide-title__eyebrow {
+    color: var(--cf-color-text-brand);
+    font-family: var(--cf-type-eyebrow-font-family);
+    font-weight: var(--cf-type-eyebrow-font-weight);
+    font-size: var(--cf-type-eyebrow-font-size);
+    line-height: var(--cf-type-eyebrow-line-height);
+    letter-spacing: var(--cf-type-eyebrow-letter-spacing);
+    text-transform: var(--cf-type-eyebrow-text-transform);
   }
 
-  .bx-slide-title__title {
+  .cf-slide-title__title {
     max-inline-size: 28ch;
-    color: var(--bx-color-text-primary);
-    font-family: var(--bx-type-headline-lg-font-family);
-    font-weight: var(--bx-type-headline-lg-font-weight);
-    font-size: var(--bx-type-headline-lg-size-fluid);
-    line-height: var(--bx-type-headline-lg-line-height);
-    letter-spacing: var(--bx-type-headline-lg-letter-spacing);
+    color: var(--cf-color-text-primary);
+    font-family: var(--cf-type-headline-lg-font-family);
+    font-weight: var(--cf-type-headline-lg-font-weight);
+    font-size: var(--cf-type-headline-lg-size-fluid);
+    line-height: var(--cf-type-headline-lg-line-height);
+    letter-spacing: var(--cf-type-headline-lg-letter-spacing);
     text-wrap: balance;
   }
 
-  .bx-slide-title--title-slide .bx-slide-title__title {
-    font-family: var(--bx-type-display-md-font-family);
-    font-weight: var(--bx-type-display-md-font-weight);
-    font-size: var(--bx-type-display-md-size-fluid);
-    line-height: var(--bx-type-display-md-line-height);
-    letter-spacing: var(--bx-type-display-md-letter-spacing);
+  .cf-slide-title--title-slide .cf-slide-title__title {
+    font-family: var(--cf-type-display-md-font-family);
+    font-weight: var(--cf-type-display-md-font-weight);
+    font-size: var(--cf-type-display-md-size-fluid);
+    line-height: var(--cf-type-display-md-line-height);
+    letter-spacing: var(--cf-type-display-md-letter-spacing);
   }
 
-  .bx-slide-title--section-slide .bx-slide-title__title {
-    font-family: var(--bx-type-display-sm-font-family);
-    font-weight: var(--bx-type-display-sm-font-weight);
-    font-size: var(--bx-type-display-sm-size-fluid);
-    line-height: var(--bx-type-display-sm-line-height);
-    letter-spacing: var(--bx-type-display-sm-letter-spacing);
+  .cf-slide-title--section-slide .cf-slide-title__title {
+    font-family: var(--cf-type-display-sm-font-family);
+    font-weight: var(--cf-type-display-sm-font-weight);
+    font-size: var(--cf-type-display-sm-size-fluid);
+    line-height: var(--cf-type-display-sm-line-height);
+    letter-spacing: var(--cf-type-display-sm-letter-spacing);
   }
 
-  .bx-slide-title__subtitle {
+  .cf-slide-title__subtitle {
     max-inline-size: 48ch;
-    color: var(--bx-color-text-secondary);
-    font-family: var(--bx-type-title-lg-font-family);
-    font-weight: var(--bx-type-title-lg-font-weight);
-    font-size: var(--bx-type-title-lg-font-size);
-    line-height: var(--bx-type-title-lg-line-height);
-    letter-spacing: var(--bx-type-title-lg-letter-spacing);
+    color: var(--cf-color-text-secondary);
+    font-family: var(--cf-type-title-lg-font-family);
+    font-weight: var(--cf-type-title-lg-font-weight);
+    font-size: var(--cf-type-title-lg-font-size);
+    line-height: var(--cf-type-title-lg-line-height);
+    letter-spacing: var(--cf-type-title-lg-letter-spacing);
     text-wrap: pretty;
   }
 
-  .bx-slide-title__body {
+  .cf-slide-title__body {
     flex: 1;
     min-block-size: 0;
-    padding: var(--bx-space-300);
+    padding: var(--cf-space-300);
   }
 
   @container (min-width: 480px) {
-    .bx-slide-title__heading {
-      padding: var(--bx-space-500) var(--bx-space-600) 0;
+    .cf-slide-title__heading {
+      padding: var(--cf-space-500) var(--cf-space-600) 0;
     }
 
-    .bx-slide-title--title-slide .bx-slide-title__heading {
-      padding-block: var(--bx-space-500);
+    .cf-slide-title--title-slide .cf-slide-title__heading {
+      padding-block: var(--cf-space-500);
     }
 
-    .bx-slide-title__title {
-      font-size: var(--bx-type-display-sm-font-size);
+    .cf-slide-title__title {
+      font-size: var(--cf-type-display-sm-font-size);
     }
 
-    .bx-slide-title__body {
-      padding: var(--bx-space-400) var(--bx-space-600) var(--bx-space-500);
+    .cf-slide-title__body {
+      padding: var(--cf-space-400) var(--cf-space-600) var(--cf-space-500);
     }
   }
 }

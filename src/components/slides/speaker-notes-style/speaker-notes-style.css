@@ -1,53 +1,53 @@
 /* Implements components/speaker-notes-style/spec.md, spec version 0.1.0. */
 /** The speaker notes style is the text style of the notes that accompany a slide and that the audience does not see. */
-@layer bx.elements {
-  .bx-speaker-notes-style {
+@layer cf.elements {
+  .cf-speaker-notes-style {
     display: flex;
     flex-direction: column;
-    gap: var(--bx-space-150);
+    gap: var(--cf-space-150);
     max-inline-size: 66ch;
     min-width: 0;
-    color: var(--bx-color-text-primary);
-    font-family: var(--bx-type-body-md-font-family);
-    font-weight: var(--bx-type-body-md-font-weight);
-    font-size: var(--bx-type-body-md-font-size);
-    line-height: var(--bx-type-body-md-line-height);
-    letter-spacing: var(--bx-type-body-md-letter-spacing);
+    color: var(--cf-color-text-primary);
+    font-family: var(--cf-type-body-md-font-family);
+    font-weight: var(--cf-type-body-md-font-weight);
+    font-size: var(--cf-type-body-md-font-size);
+    line-height: var(--cf-type-body-md-line-height);
+    letter-spacing: var(--cf-type-body-md-letter-spacing);
   }
 
-  .bx-speaker-notes-style__heading {
+  .cf-speaker-notes-style__heading {
     margin: 0;
-    color: var(--bx-color-text-secondary);
-    font-family: var(--bx-type-eyebrow-font-family);
-    font-weight: var(--bx-type-eyebrow-font-weight);
-    font-size: var(--bx-type-eyebrow-font-size);
-    line-height: var(--bx-type-eyebrow-line-height);
-    letter-spacing: var(--bx-type-eyebrow-letter-spacing);
-    text-transform: var(--bx-type-eyebrow-text-transform);
+    color: var(--cf-color-text-secondary);
+    font-family: var(--cf-type-eyebrow-font-family);
+    font-weight: var(--cf-type-eyebrow-font-weight);
+    font-size: var(--cf-type-eyebrow-font-size);
+    line-height: var(--cf-type-eyebrow-line-height);
+    letter-spacing: var(--cf-type-eyebrow-letter-spacing);
+    text-transform: var(--cf-type-eyebrow-text-transform);
   }
 
-  .bx-speaker-notes-style__paragraph {
+  .cf-speaker-notes-style__paragraph {
     margin: 0;
     text-wrap: pretty;
   }
 
   /* A cue is a short stage direction inside the notes, such as "Pause" or "Next slide". */
-  .bx-speaker-notes-style__cue {
+  .cf-speaker-notes-style__cue {
     display: inline-block;
     margin-inline-end: 0.35em;
-    color: var(--bx-color-text-brand);
-    font-family: var(--bx-type-label-md-font-family);
-    font-weight: var(--bx-type-label-md-font-weight);
-    font-size: var(--bx-type-label-md-font-size);
-    letter-spacing: var(--bx-type-label-md-letter-spacing);
+    color: var(--cf-color-text-brand);
+    font-family: var(--cf-type-label-md-font-family);
+    font-weight: var(--cf-type-label-md-font-weight);
+    font-size: var(--cf-type-label-md-font-size);
+    letter-spacing: var(--cf-type-label-md-letter-spacing);
   }
 
   /* The large variant is for the presenter view, which is read from a distance. */
-  .bx-speaker-notes-style--large {
-    font-family: var(--bx-type-body-lg-font-family);
-    font-weight: var(--bx-type-body-lg-font-weight);
-    font-size: var(--bx-type-body-lg-font-size);
-    line-height: var(--bx-type-body-lg-line-height);
-    letter-spacing: var(--bx-type-body-lg-letter-spacing);
+  .cf-speaker-notes-style--large {
+    font-family: var(--cf-type-body-lg-font-family);
+    font-weight: var(--cf-type-body-lg-font-weight);
+    font-size: var(--cf-type-body-lg-font-size);
+    line-height: var(--cf-type-body-lg-line-height);
+    letter-spacing: var(--cf-type-body-lg-letter-spacing);
   }
 }

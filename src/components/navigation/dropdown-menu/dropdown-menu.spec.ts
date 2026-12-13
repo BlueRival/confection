@@ -9,8 +9,8 @@ import { allInside, click, heard, inside, leave, point, press, send, textsOf } f
 import { samples } from './dropdown-menu.samples.ts';
 
 describe('dropdown-menu', () => {
-  it('renders bx-dropdown-menu with its defaults', async () => {
-    const host = await mount('<bx-dropdown-menu></bx-dropdown-menu>');
+  it('renders cf-dropdown-menu with its defaults', async () => {
+    const host = await mount('<cf-dropdown-menu></cf-dropdown-menu>');
     expect(host.classList.contains('hydrated')).toBe(true);
   });
 });
@@ -24,7 +24,7 @@ interface MenuHost extends HTMLElement { open: boolean; items: unknown[] }
 
 // The menu with its trigger, and the text of the item that has the focus.
 async function menu(settings: Record<string, unknown> = {}): Promise<{ host: MenuHost; trigger: HTMLElement; list: HTMLElement; focused: () => string | undefined }> {
-  const host = await mountElement<MenuHost>('bx-dropdown-menu', { label: 'Actions', items: ITEMS, ...settings });
+  const host = await mountElement<MenuHost>('cf-dropdown-menu', { label: 'Actions', items: ITEMS, ...settings });
   const focused = (): string | undefined => host.shadowRoot?.activeElement?.textContent?.trim();
   return { host, trigger: inside(host, '[part="trigger"]'), list: inside(host, '[role="menu"]'), focused };
 }
@@ -107,7 +107,7 @@ describe('how a person uses a dropdown menu', () => {
 describe('what a dropdown menu tells the page', () => {
   it('tells the page the value of the chosen item once, closes, and puts the focus on the trigger', async () => {
     const { host, trigger, list } = await menu();
-    const chosen = heard(host, 'bx-select');
+    const chosen = heard(host, 'cf-select');
     await click(trigger);
     await click(allInside(list, '[role="menuitem"]')[0]!);
     expect([chosen, host.open, host.shadowRoot?.activeElement === trigger]).toEqual([[{ value: 'rename' }], false, true]);
@@ -119,7 +119,7 @@ describe('what a dropdown menu tells the page', () => {
 
   it('says nothing and stays open when a disabled item is clicked', async () => {
     const { host, trigger, list } = await menu();
-    const chosen = heard(host, 'bx-select');
+    const chosen = heard(host, 'cf-select');
     await click(trigger);
     const disabled = allInside(list, '[role="menuitem"]')[1]!;
     expect(disabled.getAttribute('aria-disabled')).toBe('true');
@@ -129,7 +129,7 @@ describe('what a dropdown menu tells the page', () => {
 
   it('shows an item with a link as a link, and a space on it follows the link', async () => {
     const { host, trigger, list } = await menu();
-    const chosen = heard(host, 'bx-select');
+    const chosen = heard(host, 'cf-select');
     await click(trigger);
     const link = inside(list, 'a[role="menuitem"]');
     expect(link.getAttribute('href')).toBe('#docs');
@@ -159,7 +159,7 @@ describe('the groups and the checked items of a dropdown menu', () => {
 
   it('checks and clears a checkbox, tells the page which, and stays open for the next one', async () => {
     const { host, trigger } = await menu({ items: VIEW });
-    const chosen = heard(host, 'bx-select');
+    const chosen = heard(host, 'cf-select');
     await click(trigger);
     for (const item of allInside(host, '[role="menuitemcheckbox"]')) await click(item);
     expect([chosen, checked(host), host.open]).toEqual([[{ value: 'totals', checked: true }, { value: 'notes', checked: false }], ['Totals', 'Newest', 'Small'], true]);
@@ -168,7 +168,7 @@ describe('the groups and the checked items of a dropdown menu', () => {
 
   it('moves the dot to the chosen radio inside its own group only, and closes', async () => {
     const { host, trigger } = await menu({ items: VIEW });
-    const chosen = heard(host, 'bx-select');
+    const chosen = heard(host, 'cf-select');
     await click(trigger);
     await click(allInside(host, '[role="menuitemradio"]')[1]!);
     expect([chosen, checked(host), host.open]).toEqual([[{ value: 'oldest', checked: true }], ['Notes', 'Oldest', 'Small'], false]);
@@ -209,7 +209,7 @@ describe('the submenus of a dropdown menu', () => {
 
   it('opens by a click, says what a person chose in it, and closes the whole menu', async () => {
     const { host, trigger, focused } = await menu({ items: NESTED });
-    const chosen = heard(host, 'bx-select');
+    const chosen = heard(host, 'cf-select');
     await click(trigger);
     await click(inside(host, '#item-1'));
     expect(focused()).toBe('PDF');
@@ -237,7 +237,7 @@ describe('the submenus of a dropdown menu', () => {
       await press(list, 'ArrowDown');
       await press(list, 'ArrowRight');
       await rendered();
-      expect(inside(host, '#submenu-1').classList.contains('bx-dropdown-menu__submenu--before')).toBe(true);
+      expect(inside(host, '#submenu-1').classList.contains('cf-dropdown-menu__submenu--before')).toBe(true);
     } finally { restore(); }
   });
 
@@ -259,7 +259,7 @@ describe('what a screen reader is told by a dropdown menu', () => {
     expect([host.open, trigger.getAttribute('aria-expanded')]).toEqual([false, 'false']);
     expect([textsOf(host, '[part="trigger"]'), trigger.hasAttribute('aria-label')]).toEqual([['Actions'], false]);
     expect(allInside(host, '[role="separator"]')).toHaveLength(1);
-    expect(inside(host, '.bx-dropdown-menu__item--warning').textContent).toBe('Delete');
+    expect(inside(host, '.cf-dropdown-menu__item--warning').textContent).toBe('Delete');
     const icon = await menu({ iconOnly: true });
     expect([icon.trigger.getAttribute('aria-label'), textsOf(icon.host, '[part="trigger"] span')]).toEqual(['Actions', []]);
   });
@@ -281,7 +281,7 @@ describe('what the settings of a dropdown menu change', () => {
 });
 
 const openMenu = async (): Promise<HTMLElement> => {
-  const host = await mount<HTMLElement & { items: { label: string }[] }>('<bx-dropdown-menu label="Actions" open></bx-dropdown-menu>');
+  const host = await mount<HTMLElement & { items: { label: string }[] }>('<cf-dropdown-menu label="Actions" open></cf-dropdown-menu>');
   host.items = [{ label: 'Rename' }, { label: 'Remove' }];
   return host;
 };
@@ -292,24 +292,24 @@ describe('where a dropdown menu opens', () => {
     { where: 'near the bottom of the window, with more room above', top: 700, above: true },
     { where: 'below the window, where a person sees neither side', top: 5000, above: false },
   ])('opens $where: above is $above', async ({ top, above }) => {
-    expect(await opensAbove(openMenu, top, { surface: 'bx-dropdown-menu__menu', above: 'bx-dropdown-menu--above' })).toBe(above);
+    expect(await opensAbove(openMenu, top, { surface: 'cf-dropdown-menu__menu', above: 'cf-dropdown-menu--above' })).toBe(above);
   });
 
   // A menu near the bottom of the window, drawn below its trigger as it is before the page has moved it. There is room for the menu, but not for the gap too.
-  const AT_THE_BOTTOM = { '.bx-button': [16, 638, 100, 40], '.bx-dropdown-menu__menu': [16, 682, 249, 120], '.bx-dropdown-menu': [16, 638, 100, 40] } as const;
+  const AT_THE_BOTTOM = { '.cf-button': [16, 638, 100, 40], '.cf-dropdown-menu__menu': [16, 682, 249, 120], '.cf-dropdown-menu': [16, 638, 100, 40] } as const;
 
   it('stays above when the window changes size again, before and after the page has drawn it there', async () => {
-    const { places, restore } = placeBoxes({ '.bx-button': [16, 0, 100, 40], '.bx-dropdown-menu__menu': [16, 44, 249, 120] });
+    const { places, restore } = placeBoxes({ '.cf-button': [16, 0, 100, 40], '.cf-dropdown-menu__menu': [16, 44, 249, 120] });
     try {
       const host = await openMenu();
       Object.assign(places, AT_THE_BOTTOM);
       window.dispatchEvent(new Event('resize'));
       window.dispatchEvent(new Event('resize'));
       await rendered();
-      expect(allInside(host, '.bx-dropdown-menu--above')).toHaveLength(1);
-      places['.bx-dropdown-menu__menu'] = [16, 514, 249, 120];
+      expect(allInside(host, '.cf-dropdown-menu--above')).toHaveLength(1);
+      places['.cf-dropdown-menu__menu'] = [16, 514, 249, 120];
       await send(window, new Event('resize'));
-      expect(allInside(host, '.bx-dropdown-menu--above')).toHaveLength(1);
+      expect(allInside(host, '.cf-dropdown-menu--above')).toHaveLength(1);
     } finally {
       restore();
     }
@@ -318,10 +318,10 @@ describe('where a dropdown menu opens', () => {
   it('moves the focus into the menu only once the menu is on its side, so that the page does not scroll to the place it leaves', async () => {
     const { restore } = placeBoxes({ ...AT_THE_BOTTOM });
     try {
-      const host = await mountElement('bx-dropdown-menu', { items: ITEMS });
+      const host = await mountElement('cf-dropdown-menu', { items: ITEMS });
       const sides: number[] = [];
       host.shadowRoot?.addEventListener('focusin', (event) => {
-        if (event.target !== inside(host, '[part="trigger"]')) sides.push(allInside(host, '.bx-dropdown-menu--above').length);
+        if (event.target !== inside(host, '[part="trigger"]')) sides.push(allInside(host, '.cf-dropdown-menu--above').length);
       });
       await click(inside(host, '[part="trigger"]'));
       await rendered();
@@ -333,22 +333,22 @@ describe('where a dropdown menu opens', () => {
 
   it('lines the open menu up again when its size, the size of its trigger or the window changes, and not after it closes', async () => {
     const resized = mockResizes();
-    const { places, restore } = placeBoxes({ '.bx-button': [16, 0, 300, 40], '.bx-dropdown-menu__menu': [16, 44, 249, 120] });
+    const { places, restore } = placeBoxes({ '.cf-button': [16, 0, 300, 40], '.cf-dropdown-menu__menu': [16, 44, 249, 120] });
     try {
       const host = await openMenu();
       Reflect.set(host, 'align', 'end');
       await rendered();
-      const atEnd = (): boolean => allInside(host, '.bx-dropdown-menu--end').length === 1;
+      const atEnd = (): boolean => allInside(host, '.cf-dropdown-menu--end').length === 1;
       expect(atEnd()).toBe(true);
-      places['.bx-button'] = [16, 0, 195, 40];
+      places['.cf-button'] = [16, 0, 195, 40];
       await resized();
       expect(atEnd()).toBe(false);
-      places['.bx-button'] = [400, 0, 195, 40];
+      places['.cf-button'] = [400, 0, 195, 40];
       await send(window, new Event('resize'));
       expect(atEnd()).toBe(true);
       Reflect.set(host, 'open', false);
       await rendered();
-      places['.bx-button'] = [16, 0, 195, 40];
+      places['.cf-button'] = [16, 0, 195, 40];
       await resized();
       await send(window, new Event('resize'));
       expect(atEnd()).toBe(true);
@@ -360,5 +360,5 @@ describe('where a dropdown menu opens', () => {
 });
 
 checkContract(import.meta.dirname, samples, {
-  classes: ['bx-dropdown-menu--above', 'bx-dropdown-menu__submenu--open', 'bx-dropdown-menu__submenu--before', 'bx-dropdown-menu__submenu--inside', 'bx-dropdown-menu__submenu--up'],
+  classes: ['cf-dropdown-menu--above', 'cf-dropdown-menu__submenu--open', 'cf-dropdown-menu__submenu--before', 'cf-dropdown-menu__submenu--inside', 'cf-dropdown-menu__submenu--up'],
 });

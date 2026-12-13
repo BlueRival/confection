@@ -6,7 +6,7 @@ const hours = [12, 8, 5, 4, 6, 14, 38, 82, 140, 162, 171, 158, 133, 149, 155, 14
 export const samples: readonly Sample[] = [
   {
     name: 'Bookings by month',
-    tag: 'bx-radial-bar-chart',
+    tag: 'cf-radial-bar-chart',
     settings: {
       label: 'Bookings by month', categoryLabel: 'Month', valueLabel: 'Bookings',
       data: months.map(([label, value]) => ({ label, value })),
@@ -16,7 +16,7 @@ export const samples: readonly Sample[] = [
   },
   {
     name: 'Calls by hour of the day, large',
-    tag: 'bx-radial-bar-chart',
+    tag: 'cf-radial-bar-chart',
     settings: {
       label: 'Calls by hour of the day', size: 'lg', color: 4, categoryLabel: 'Hour', valueLabel: 'Calls',
       data: hours.map((value, i) => ({ label: `${String(i).padStart(2, '0')}:00`, value })),
@@ -26,7 +26,7 @@ export const samples: readonly Sample[] = [
   },
   {
     name: 'Visits by day of the week, one day with no data, small',
-    tag: 'bx-radial-bar-chart',
+    tag: 'cf-radial-bar-chart',
     settings: {
       label: 'Visits by day of the week', size: 'sm', color: 2, categoryLabel: 'Day', valueLabel: 'Visits',
       data: [

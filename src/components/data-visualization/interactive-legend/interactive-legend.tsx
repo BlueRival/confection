@@ -17,7 +17,7 @@ const DEFAULTS = { items: [] as LegendItem[], hidden: [] as string[] };
  * position. `shape` is square (default), dot, line, triangle, diamond, and `tone="neutral"` draws the neutral color.
  * `hidden` is the list of hidden keys.
  *
- * @fires bx-series-toggle - When an item is switched or Show all is chosen. detail: { key, visible, hidden }.
+ * @fires cf-series-toggle - When an item is switched or Show all is chosen. detail: { key, visible, hidden }.
  * @part legend - The group that holds the items.
  * @part item - One toggle button.
  * @part swatch - The color and shape of the series.
@@ -25,11 +25,11 @@ const DEFAULTS = { items: [] as LegendItem[], hidden: [] as string[] };
  * @part icon - Each icon it shows.
  */
 @Component({
-  tag: 'bx-interactive-legend',
+  tag: 'cf-interactive-legend',
   styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'interactive-legend.css', 'interactive-legend.host.css'],
   shadow: true,
 })
-export class BxInteractiveLegend {
+export class CfInteractiveLegend {
   @Element() host!: HTMLElement;
 
   /** The entries to show, as a list. */
@@ -44,10 +44,10 @@ export class BxInteractiveLegend {
   // The sentence that a screen reader announces after a change.
   @State() note = '';
   /** When an item is switched or Show all is chosen. detail: { key, visible, hidden }. */
-  @Event({ eventName: 'bx-series-toggle', bubbles: true, composed: true, cancelable: false }) bxSeriesToggle!: EventEmitter<SeriesToggleDetail>;
+  @Event({ eventName: 'cf-series-toggle', bubbles: true, composed: true, cancelable: false }) cfSeriesToggle!: EventEmitter<SeriesToggleDetail>;
 
   componentWillRender(): void {
-    applyDefaults<BxInteractiveLegend>(this, DEFAULTS);
+    applyDefaults<CfInteractiveLegend>(this, DEFAULTS);
   }
 
   private get visibleCount(): number { return this.items.filter((i) => !this.hidden.includes(i.key)).length; }
@@ -72,21 +72,21 @@ export class BxInteractiveLegend {
 
   private emit(key: string | null, visible: boolean): void {
     const detail: SeriesToggleDetail = { key, visible, hidden: [...this.hidden] };
-    this.bxSeriesToggle.emit(detail);
+    this.cfSeriesToggle.emit(detail);
   }
 
   private renderItem(item: LegendItem, i: number, atMinimum: boolean): VNode {
     const off = this.hidden.includes(item.key);
     const slot = Math.min(8, Math.max(1, item.slot ?? i + 1));
-    const shape = item.shape && item.shape !== 'square' ? ` bx-interactive-legend__swatch--${item.shape}` : '';
+    const shape = item.shape && item.shape !== 'square' ? ` cf-interactive-legend__swatch--${item.shape}` : '';
     const color = item.tone === 'neutral' ? 'neutral' : slot;
     return (
-      <div class="bx-interactive-legend__item"><button type="button" class="bx-interactive-legend__button" part="item"
+      <div class="cf-interactive-legend__item"><button type="button" class="cf-interactive-legend__button" part="item"
         aria-pressed={off ? 'false' : 'true'} aria-disabled={!off && atMinimum ? 'true' : undefined} onClick={() => this.toggle(item)}>
-        <span class={`bx-interactive-legend__swatch bx-interactive-legend__swatch--${color}${shape}`} part="swatch" aria-hidden="true"></span>
-        <span class="bx-interactive-legend__label">{item.label}</span>
-        {item.value ? <span class="bx-interactive-legend__value">{item.value}</span> : null}
-        {off ? <Icon name="eye-off" class="bx-interactive-legend__state" /> : null}
+        <span class={`cf-interactive-legend__swatch cf-interactive-legend__swatch--${color}${shape}`} part="swatch" aria-hidden="true"></span>
+        <span class="cf-interactive-legend__label">{item.label}</span>
+        {item.value ? <span class="cf-interactive-legend__value">{item.value}</span> : null}
+        {off ? <Icon name="eye-off" class="cf-interactive-legend__state" /> : null}
       </button></div>
     );
   }
@@ -94,11 +94,11 @@ export class BxInteractiveLegend {
   render() {
     const atMinimum = this.visibleCount <= this.minVisible;
     return [
-      <div class="bx-interactive-legend" part="legend" role="group" aria-label={this.label}>
+      <div class="cf-interactive-legend" part="legend" role="group" aria-label={this.label}>
         {this.items.map((item, i) => this.renderItem(item, i, atMinimum))}
-        {this.hidden.length ? <button type="button" class="bx-interactive-legend__reset" part="reset" onClick={this.showAll}>Show all</button> : null}
+        {this.hidden.length ? <button type="button" class="cf-interactive-legend__reset" part="reset" onClick={this.showAll}>Show all</button> : null}
       </div>,
-      <p class="bx-visually-hidden-text" role="status" aria-live="polite">{this.note}</p>,
+      <p class="cf-visually-hidden-text" role="status" aria-live="polite">{this.note}</p>,
     ];
   }
 }

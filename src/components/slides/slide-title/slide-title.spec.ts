@@ -7,8 +7,8 @@ import { samples } from './slide-title.samples.ts';
 const sheet = fs.readFileSync(path.join(import.meta.dirname, 'slide-title.css'), 'utf8');
 
 describe('slide-title', () => {
-  it('styles the class bx-slide-title', () => {
-    expect(sheet).toMatch(/\.bx-slide-title(?![a-z0-9-])/);
+  it('styles the class cf-slide-title', () => {
+    expect(sheet).toMatch(/\.cf-slide-title(?![a-z0-9-])/);
   });
 });
 

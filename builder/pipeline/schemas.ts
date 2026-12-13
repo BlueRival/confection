@@ -22,8 +22,7 @@ export function parsed<Schema extends z.ZodType>(schema: Schema, value: unknown,
 }
 
 /**
- * The value of the JSON text `text`, before any schema has read it. This is the one place of the factory that reads JSON text (the reader of a config,
- * lib/json.mjs, is the other, because it also gives the place of each key). Text that is not JSON is a builder error that names `what` and the problem.
+ * The value of the JSON text `text`, before any schema has read it. This is the one place of the pipeline that reads JSON text. Text that is not JSON is a builder error that names `what` and the problem.
  * Use it only where the value goes to a reader of its own next; everything else takes `parsedJson`.
  */
 export function jsonValue(text: string, what: string) {

@@ -1,48 +1,48 @@
 /* Implements components/waterfall-chart/spec.md, spec version 0.1.0. */
-@layer bx.elements {
-  .bx-waterfall-chart__bar {
-    transition: opacity var(--bx-motion-duration-fast) var(--bx-motion-easing-standard);
+@layer cf.elements {
+  .cf-waterfall-chart__bar {
+    transition: opacity var(--cf-motion-duration-fast) var(--cf-motion-easing-standard);
   }
 
   /* Totals use a neutral color. Increases and decreases use the two ends of the diverging palette, which show
      direction and not good or bad. */
-  .bx-waterfall-chart__bar--total { fill: var(--bx-color-status-neutral-solid); }
-  .bx-waterfall-chart__bar--increase { fill: var(--bx-color-dataviz-diverging-red-blue-8); }
-  .bx-waterfall-chart__bar--decrease { fill: var(--bx-color-dataviz-diverging-red-blue-2); }
+  .cf-waterfall-chart__bar--total { fill: var(--cf-color-status-neutral-solid); }
+  .cf-waterfall-chart__bar--increase { fill: var(--cf-color-dataviz-diverging-red-blue-8); }
+  .cf-waterfall-chart__bar--decrease { fill: var(--cf-color-dataviz-diverging-red-blue-2); }
 
-  .bx-waterfall-chart__bar--active {
+  .cf-waterfall-chart__bar--active {
     opacity: 0.8;
   }
 
-  .bx-waterfall-chart__connector {
-    stroke: var(--bx-color-border-strong);
-    stroke-width: var(--bx-border-width-thin);
+  .cf-waterfall-chart__connector {
+    stroke: var(--cf-color-border-strong);
+    stroke-width: var(--cf-border-width-thin);
     shape-rendering: crispEdges;
   }
 
-  .bx-waterfall-chart__value {
-    stroke: var(--bx-color-background-surface);
-    stroke-width: var(--bx-border-width-heavy);
+  .cf-waterfall-chart__value {
+    stroke: var(--cf-color-background-surface);
+    stroke-width: var(--cf-border-width-heavy);
     stroke-linejoin: round;
     paint-order: stroke;
   }
 
-  .bx-waterfall-chart__key--total { color: var(--bx-color-status-neutral-solid); }
-  .bx-waterfall-chart__key--increase { color: var(--bx-color-dataviz-diverging-red-blue-8); }
-  .bx-waterfall-chart__key--decrease { color: var(--bx-color-dataviz-diverging-red-blue-2); }
+  .cf-waterfall-chart__key--total { color: var(--cf-color-status-neutral-solid); }
+  .cf-waterfall-chart__key--increase { color: var(--cf-color-dataviz-diverging-red-blue-8); }
+  .cf-waterfall-chart__key--decrease { color: var(--cf-color-dataviz-diverging-red-blue-2); }
 
   @media (prefers-reduced-motion: reduce) {
-    .bx-waterfall-chart__bar {
+    .cf-waterfall-chart__bar {
       transition: none;
     }
   }
 
   @media (forced-colors: active) {
-    .bx-waterfall-chart__bar {
+    .cf-waterfall-chart__bar {
       fill: CanvasText;
     }
 
-    .bx-waterfall-chart__bar--increase {
+    .cf-waterfall-chart__bar--increase {
       fill: Highlight;
     }
   }

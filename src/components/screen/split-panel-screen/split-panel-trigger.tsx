@@ -12,17 +12,17 @@ import type { VNode } from '@stencil/core';
  * @part hidden-text - The visually hidden text that says what the button does.
  */
 @Component({
-  tag: 'bx-split-panel-trigger',
+  tag: 'cf-split-panel-trigger',
   styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'split-panel-screen.css', 'split-panel-trigger.host.css'],
   shadow: { delegatesFocus: true },
 })
-export class BxSplitPanelTrigger {
+export class CfSplitPanelTrigger {
   /** Marks the trigger whose record the panel shows. */
   @Prop({ reflect: true }) expanded = false;
   /** The words read after the name of the trigger. */
   @Prop() action = 'Show details';
 
   render(): VNode {
-    return <button part="base" class="bx-split-panel-screen__trigger" type="button" aria-expanded={this.expanded ? 'true' : 'false'}><slot></slot><span part="hidden-text" class="bx-visually-hidden-text">. {this.action}</span></button>;
+    return <button part="base" class="cf-split-panel-screen__trigger" type="button" aria-expanded={this.expanded ? 'true' : 'false'}><slot></slot><span part="hidden-text" class="cf-visually-hidden-text">. {this.action}</span></button>;
   }
 }

@@ -1,9 +1,9 @@
-// One note of a bx-footnote.
+// One note of a cf-footnote.
 import { AttachInternals, Component, Element, Prop, h } from '@stencil/core';
 import { Icon } from '../../../shared/icon/icon';
 
 /**
- * One note of a `bx-footnote`. Give it an `id` that its reference mark points to, and a `reference` that is the `id` of
+ * One note of a `cf-footnote`. Give it an `id` that its reference mark points to, and a `reference` that is the `id` of
  * that reference mark, so the backlink returns the reader to the sentence. The note is the content between the tags.
  *
  * @slot - The text of the note. It may hold links.
@@ -12,11 +12,11 @@ import { Icon } from '../../../shared/icon/icon';
  * @part backlink - The link back to the reference mark. Not drawn when `reference` is empty.
  */
 @Component({
-  tag: 'bx-footnote-item',
+  tag: 'cf-footnote-item',
   styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../../media/icon/icon.css', 'footnote.css', 'footnote-item.host.css'],
   shadow: true,
 })
-export class BxFootnoteItem {
+export class CfFootnoteItem {
   @Element() host!: HTMLElement;
   @AttachInternals() internals!: ElementInternals;
 
@@ -32,10 +32,10 @@ export class BxFootnoteItem {
 
   render() {
     return (
-      <div part="base" class="bx-footnote__item">
-        <p part="text" class="bx-footnote__text"><slot></slot>{this.reference ? (
-          <a part="backlink" class="bx-footnote__backlink" href={`#${this.reference}`}>
-            <Icon name="arrow-up" class="bx-icon" /><span class="bx-visually-hidden-text">Back to reference {this.number || ''}</span>
+      <div part="base" class="cf-footnote__item">
+        <p part="text" class="cf-footnote__text"><slot></slot>{this.reference ? (
+          <a part="backlink" class="cf-footnote__backlink" href={`#${this.reference}`}>
+            <Icon name="arrow-up" class="cf-icon" /><span class="cf-visually-hidden-text">Back to reference {this.number || ''}</span>
           </a>
         ) : null}</p>
       </div>

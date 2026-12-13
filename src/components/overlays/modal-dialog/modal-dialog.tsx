@@ -14,8 +14,8 @@ import type { Size } from '../../../shared/setting-types';
  *
  * @slot - The dialog body.
  * @slot footer - The dialog actions.
- * @fires bx-open - When the dialog has opened and focus has moved inside.
- * @fires bx-close - When the dialog has closed. `detail.reason` is `escape`, `close-button`, `backdrop`, or `method`.
+ * @fires cf-open - When the dialog has opened and focus has moved inside.
+ * @fires cf-close - When the dialog has closed. `detail.reason` is `escape`, `close-button`, `backdrop`, or `method`.
  * @part dialog - The native dialog element.
  * @part surface - The visible window.
  * @part header - The header with the heading and the close button.
@@ -26,11 +26,11 @@ import type { Size } from '../../../shared/setting-types';
  * @part icon - Each icon it shows.
  */
 @Component({
-  tag: 'bx-modal-dialog',
+  tag: 'cf-modal-dialog',
   styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'modal-dialog.css', 'modal-dialog.host.css'],
   shadow: true,
 })
-export class BxModalDialog {
+export class CfModalDialog {
   @Element() host!: HTMLElement;
 
   /** Whether the dialog is open. */
@@ -47,9 +47,9 @@ export class BxModalDialog {
   @State() hasFooter = false;
   @State() scrolls = false;
   /** When the dialog has opened and focus has moved inside. */
-  @Event({ eventName: 'bx-open', bubbles: true, composed: true, cancelable: false }) bxOpen!: EventEmitter<void>;
+  @Event({ eventName: 'cf-open', bubbles: true, composed: true, cancelable: false }) cfOpen!: EventEmitter<void>;
   /** When the dialog has closed. `detail.reason` is `escape`, `close-button`, `backdrop`, or `method`. */
-  @Event({ eventName: 'bx-close', bubbles: true, composed: true, cancelable: false }) bxClose!: EventEmitter<{ reason: string }>;
+  @Event({ eventName: 'cf-close', bubbles: true, composed: true, cancelable: false }) cfClose!: EventEmitter<{ reason: string }>;
 
   private seenOpen: boolean | null = null;
   private shown = false;
@@ -65,7 +65,7 @@ export class BxModalDialog {
     this.open = true;
   }
 
-  /** Closes the dialog. `reason` is `escape`, `close-button`, `backdrop`, or `method`, and is sent with `bx-close`. */
+  /** Closes the dialog. `reason` is `escape`, `close-button`, `backdrop`, or `method`, and is sent with `cf-close`. */
   @Method()
   async close(reason = 'method'): Promise<void> {
     this.closeFor(reason);
@@ -100,7 +100,7 @@ export class BxModalDialog {
   componentDidRender(): void {
     if (!this.resizeObserver) {
       this.resizeObserver = resizeObserver(() => this.measure());
-      const body = this.query('.bx-modal-dialog__body');
+      const body = this.query('.cf-modal-dialog__body');
       if (body) this.resizeObserver.observe(body);
     }
     if (this.seenOpen === this.open) return;
@@ -131,12 +131,12 @@ export class BxModalDialog {
     }
     this.measure();
     await this.moveFocusIn();
-    this.bxOpen.emit();
+    this.cfOpen.emit();
   }
 
   // Focus goes to the first focusable element in the body, or to the heading when the body has none.
   private async moveFocusIn(): Promise<void> {
-    const target = this.focusableIn('slot:not([name])')[0] ?? this.query<HTMLElement>('.bx-modal-dialog__heading');
+    const target = this.focusableIn('slot:not([name])')[0] ?? this.query<HTMLElement>('.cf-modal-dialog__heading');
     if (!target) return;
     await whenDrawn(target);
     target.focus();
@@ -152,8 +152,8 @@ export class BxModalDialog {
   private readonly handleKeydown = (event: KeyboardEvent): void => {
     if (event.key !== 'Tab' || event.defaultPrevented) return;
     const order = [
-      this.query<HTMLElement>('.bx-modal-dialog__close'),
-      ...(this.scrolls ? [this.query<HTMLElement>('.bx-modal-dialog__body')] : []),
+      this.query<HTMLElement>('.cf-modal-dialog__close'),
+      ...(this.scrolls ? [this.query<HTMLElement>('.cf-modal-dialog__body')] : []),
       ...this.focusableIn('slot:not([name])'),
       ...this.focusableIn('slot[name="footer"]'),
     ].filter((item): item is HTMLElement => item !== null);
@@ -169,7 +169,7 @@ export class BxModalDialog {
   };
 
   private measure(): void {
-    const body = this.query('.bx-modal-dialog__body');
+    const body = this.query('.cf-modal-dialog__body');
     if (body) this.scrolls = body.scrollHeight > body.clientHeight;
   }
 
@@ -199,7 +199,7 @@ export class BxModalDialog {
     const opener = this.opener;
     this.opener = null;
     if (opener?.isConnected && opener instanceof HTMLElement) opener.focus();
-    this.bxClose.emit({ reason });
+    this.cfClose.emit({ reason });
   }
 
   private readonly handlePointerDown = (event: PointerEvent): void => {
@@ -220,23 +220,23 @@ export class BxModalDialog {
   };
 
   render() {
-    const classes = { 'bx-modal-dialog': true, [`bx-modal-dialog--${this.size}`]: true };
+    const classes = { 'cf-modal-dialog': true, [`cf-modal-dialog--${this.size}`]: true };
     return (
       <dialog part="dialog" class={classes} role={this.alert ? 'alertdialog' : undefined} aria-labelledby="heading"
         aria-describedby={this.alert ? 'body' : undefined} onCancel={this.handleCancel} onClose={this.handleClose} onKeyDown={this.handleKeydown}>
-        <div class="bx-modal-dialog__frame" onPointerDown={this.handlePointerDown} onClick={this.handleBackdropClick}>
-          <div part="surface" class="bx-modal-dialog__surface">
-            <div part="header" class="bx-modal-dialog__header">
-              <h2 part="heading" class="bx-modal-dialog__heading" id="heading" tabindex="-1">{this.heading}</h2>
-              <button part="close-button" class="bx-modal-dialog__close" type="button" aria-label="Close" onClick={this.handleCloseButton}>
-                <Icon name="close" class="bx-modal-dialog__close-icon" />
+        <div class="cf-modal-dialog__frame" onPointerDown={this.handlePointerDown} onClick={this.handleBackdropClick}>
+          <div part="surface" class="cf-modal-dialog__surface">
+            <div part="header" class="cf-modal-dialog__header">
+              <h2 part="heading" class="cf-modal-dialog__heading" id="heading" tabindex="-1">{this.heading}</h2>
+              <button part="close-button" class="cf-modal-dialog__close" type="button" aria-label="Close" onClick={this.handleCloseButton}>
+                <Icon name="close" class="cf-modal-dialog__close-icon" />
               </button>
             </div>
-            <div part="body" class="bx-modal-dialog__body" id="body" tabindex={this.scrolls ? '0' : undefined}
+            <div part="body" class="cf-modal-dialog__body" id="body" tabindex={this.scrolls ? '0' : undefined}
               role={this.scrolls ? 'region' : undefined} aria-labelledby={this.scrolls ? 'heading' : undefined}>
               <slot></slot>
             </div>
-            <div part="footer" class="bx-modal-dialog__footer" hidden={!this.hasFooter}>
+            <div part="footer" class="cf-modal-dialog__footer" hidden={!this.hasFooter}>
               <slot name="footer" onSlotchange={this.handleFooterSlot}></slot>
             </div>
           </div>

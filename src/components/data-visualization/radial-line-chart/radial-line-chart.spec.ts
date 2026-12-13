@@ -8,7 +8,7 @@ import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { allInside, point, textsOf } from '../../../../spec-support/user.ts';
 import { samples } from './radial-line-chart.samples.ts';
 
-const TAG = 'bx-radial-line-chart';
+const TAG = 'cf-radial-line-chart';
 const CENTER = [300, 180] as const;
 const one = [{ key: 'a', label: 'This year' }];
 const two = [...one, { key: 'b', label: 'Last year' }];
@@ -21,10 +21,10 @@ const placeOf = (x: number, y: number): Place => ({
   turn: Math.round((Math.atan2(y - CENTER[1], x - CENTER[0]) * 180) / Math.PI + 450) % 360,
 });
 // The pieces of the first line of the plot, each a list of places around the center.
-const piecesOf = (root: ParentNode): Place[][] => (root.querySelector('[part="plot"] .bx-radial-line-chart__line')?.getAttribute('d') ?? '').split('M').slice(1)
+const piecesOf = (root: ParentNode): Place[][] => (root.querySelector('[part="plot"] .cf-radial-line-chart__line')?.getAttribute('d') ?? '').split('M').slice(1)
   .map((piece) => piece.split('L').map((pair) => { const [x = 0, y = 0] = pair.split(',').map(Number); return placeOf(x, y); }));
-const ringsOf = (root: ParentNode): number[] => [...root.querySelectorAll('.bx-chart-circle__ring')].map((ring) => Number(ring.getAttribute('r')));
-const dotsOf = (root: ParentNode): Place[] => [...root.querySelectorAll('.bx-radial-line-chart__dot')].map((dot) => placeOf(Number(dot.getAttribute('cx')), Number(dot.getAttribute('cy'))));
+const ringsOf = (root: ParentNode): number[] => [...root.querySelectorAll('.cf-chart-circle__ring')].map((ring) => Number(ring.getAttribute('r')));
+const dotsOf = (root: ParentNode): Place[] => [...root.querySelectorAll('.cf-radial-line-chart__dot')].map((dot) => placeOf(Number(dot.getAttribute('cx')), Number(dot.getAttribute('cy'))));
 
 describe('radial-line-chart', () => {
   checkReading(samples);
@@ -73,7 +73,7 @@ describe('radial-line-chart', () => {
 
   it('starts the axis below zero when a value is below zero, and marks the ring of zero', async () => {
     const root = await draw([-10, 10, 20, 0]);
-    const zero = Number(root.querySelector('.bx-chart-circle__ring--zero')?.getAttribute('r'));
+    const zero = Number(root.querySelector('.cf-chart-circle__ring--zero')?.getAttribute('r'));
     const line = piecesOf(root).flat();
     expect(zero).toBeGreaterThan(Math.min(...ringsOf(root)));
     expect(line.find(({ turn }) => turn === 270)?.radius).toBeCloseTo(zero, 1);
@@ -84,10 +84,10 @@ describe('radial-line-chart', () => {
   it('gives each line a pattern of its own, the same in the plot and in the legend', async () => {
     const series = [...two, { key: 'c', label: 'Target' }];
     const host = await mountElement(TAG, { data: rows([1, 2, 3], [3, 2, 1]), series });
-    const patterns = (where: string): string[] => allInside(host, `${where} .bx-radial-line-chart__line`).map((line) => line.getAttribute('class') ?? '');
+    const patterns = (where: string): string[] => allInside(host, `${where} .cf-radial-line-chart__line`).map((line) => line.getAttribute('class') ?? '');
     expect(new Set(patterns('[part="legend"]')).size).toBe(3);
     expect(patterns('[part="plot"]')).toEqual(patterns('[part="legend"]'));
-    expect(textsOf(host, '.bx-legend__label')).toEqual(['This year', 'Last year', 'Target']);
+    expect(textsOf(host, '.cf-legend__label')).toEqual(['This year', 'Last year', 'Target']);
   });
 
   it('writes the numbers of the rings without the unit, and clear of the names of the categories', async () => {
@@ -98,7 +98,7 @@ describe('radial-line-chart', () => {
       const x0 = Number(text.getAttribute('x')) - ({ middle: width / 2, end: width }[text.getAttribute('text-anchor') ?? ''] ?? 0);
       return { x0, x1: x0 + width, y: Number(text.getAttribute('y')) };
     });
-    const numbers = textsOf(root.host, '.bx-chart-circle__number');
+    const numbers = textsOf(root.host, '.cf-chart-circle__number');
     expect(numbers.length).toBeGreaterThan(1);
     expect(numbers.join(' ')).not.toContain('degrees');
     const touching = boxes.flatMap((a, i) => boxes.slice(i + 1).filter((b) => a.x0 < b.x1 + 4 && b.x0 < a.x1 + 4 && Math.abs(a.y - b.y) < 13 + 4));
@@ -108,11 +108,11 @@ describe('radial-line-chart', () => {
   it('writes the unit once in the corner, and leaves it out where it would touch a name', async () => {
     const data = { data: rows([1, 2, 3, 4, 5, 6, 7, 8]), series: one, unit: 'degrees Celsius' };
     const wide = await drawn(TAG, data, [640, 360]);
-    expect(textsOf(wide.host, '.bx-chart-circle__unit')).toEqual(['degrees Celsius']);
+    expect(textsOf(wide.host, '.cf-chart-circle__unit')).toEqual(['degrees Celsius']);
     const narrow = await drawn(TAG, { ...data, unit: 'degrees Celsius at the surface', size: 'sm' }, [400, 280]);
-    expect(textsOf(narrow.host, '.bx-chart-circle__unit')).toEqual([]);
+    expect(textsOf(narrow.host, '.cf-chart-circle__unit')).toEqual([]);
     const none = await drawn(TAG, { ...data, unit: '' }, [640, 360]);
-    expect(textsOf(none.host, '.bx-chart-circle__unit')).toEqual([]);
+    expect(textsOf(none.host, '.cf-chart-circle__unit')).toEqual([]);
   });
 
   it('has no legend for one line', async () => {
@@ -122,15 +122,15 @@ describe('radial-line-chart', () => {
 
   it('reads the category in the direction of the pointer, with a dot on each line', async () => {
     const root = await draw([10, 20, 30, 40], [40, 30, 20, 10]);
-    const area = root.querySelector('.bx-chart-axis__hit');
+    const area = root.querySelector('.cf-chart-axis__hit');
     if (area) await point(area, 'pointermove', { clientX: 590, clientY: 190 });
     expect(dotsOf(root).map(({ turn }) => turn)).toEqual([90, 90]);
-    expect(textsOf(root.host, '[part="tooltip"] .bx-chart-tooltip__value')).toEqual(['20', '30']);
-    expect(textsOf(root.host, '[part="tooltip"] .bx-chart-tooltip__label')).toEqual(['P2', 'This year', 'Last year']);
+    expect(textsOf(root.host, '[part="tooltip"] .cf-chart-tooltip__value')).toEqual(['20', '30']);
+    expect(textsOf(root.host, '[part="tooltip"] .cf-chart-tooltip__label')).toEqual(['P2', 'This year', 'Last year']);
   });
 });
 
 checkContract(import.meta.dirname, samples, {
   parts: ['tooltip'],
-  classes: ['bx-radial-line-chart__dot', ...[5, 6, 7, 8].map((n) => `bx-radial-line-chart__series--s${n}`), 'bx-radial-line-chart__spoke--active', 'bx-radial-line-chart__tooltip-row'],
+  classes: ['cf-radial-line-chart__dot', ...[5, 6, 7, 8].map((n) => `cf-radial-line-chart__series--s${n}`), 'cf-radial-line-chart__spoke--active', 'cf-radial-line-chart__tooltip-row'],
 });

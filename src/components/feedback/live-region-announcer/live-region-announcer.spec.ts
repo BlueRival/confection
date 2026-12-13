@@ -6,8 +6,8 @@ import { samples } from './live-region-announcer.samples.ts';
 import { heard, textsOf } from '../../../../spec-support/user.ts';
 
 describe('live-region-announcer', () => {
-  it('renders bx-live-region-announcer with its defaults', async () => {
-    const host = await mount('<bx-live-region-announcer></bx-live-region-announcer>');
+  it('renders cf-live-region-announcer with its defaults', async () => {
+    const host = await mount('<cf-live-region-announcer></cf-live-region-announcer>');
     expect(host.classList.contains('hydrated')).toBe(true);
   });
 });
@@ -19,13 +19,13 @@ afterEach(() => { vi.useRealTimers(); });
 describe('how messages reach a screen reader', () => {
   async function announcer(): Promise<{ host: AnnouncerHost; pass: (ms: number) => Promise<unknown>; regions: () => string[] }> {
     vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
-    const host = await mount<AnnouncerHost>('<bx-live-region-announcer></bx-live-region-announcer>');
+    const host = await mount<AnnouncerHost>('<cf-live-region-announcer></cf-live-region-announcer>');
     return { host, pass: (ms) => vi.advanceTimersByTimeAsync(ms), regions: () => textsOf(host, '[part]') };
   }
 
   it('waits until the region is known, writes the queued messages one at a time, and then empties the region', async () => {
     const { host, pass, regions } = await announcer();
-    const said = heard(host, 'bx-announce');
+    const said = heard(host, 'cf-announce');
     await host.announce('Saved');
     await host.announce('Saved');
     await pass(200);
@@ -55,5 +55,5 @@ describe('how messages reach a screen reader', () => {
 });
 
 checkContract(import.meta.dirname, samples, {
-  classes: ['bx-live-region-announcer', 'bx-live-region-announcer__region'],
+  classes: ['cf-live-region-announcer', 'cf-live-region-announcer__region'],
 });

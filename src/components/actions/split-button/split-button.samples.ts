@@ -8,7 +8,7 @@ const ITEMS: SampleValue = [
 ];
 
 export const samples: readonly Sample[] = [
-  { name: 'Primary action with more actions', tag: 'bx-split-button', settings: { items: ITEMS }, html: 'Save request' },
-  { name: 'Secondary, large, with an icon', tag: 'bx-split-button', settings: { items: ITEMS, variant: 'secondary', size: 'lg', iconStart: 'download', menuLabel: 'More ways to save' }, html: 'Save' },
-  { name: 'Open', tag: 'bx-split-button', settings: { items: ITEMS, open: true, size: 'sm' }, html: 'Save request' },
+  { name: 'Primary action with more actions', tag: 'cf-split-button', settings: { items: ITEMS }, html: 'Save request' },
+  { name: 'Secondary, large, with an icon', tag: 'cf-split-button', settings: { items: ITEMS, variant: 'secondary', size: 'lg', iconStart: 'download', menuLabel: 'More ways to save' }, html: 'Save' },
+  { name: 'Open', tag: 'cf-split-button', settings: { items: ITEMS, open: true, size: 'sm' }, html: 'Save request' },
 ];

@@ -8,8 +8,8 @@ import { click, heard, inside, press, textsOf } from '../../../../spec-support/u
 import { samples } from './menu-button.samples.ts';
 
 describe('menu-button', () => {
-  it('renders bx-menu-button with its defaults', async () => {
-    const host = await mount('<bx-menu-button></bx-menu-button>');
+  it('renders cf-menu-button with its defaults', async () => {
+    const host = await mount('<cf-menu-button></cf-menu-button>');
     expect(host.classList.contains('hydrated')).toBe(true);
   });
 });
@@ -26,7 +26,7 @@ const glyph = (host: HTMLElement): string => inside(host, '[part="trigger"] svg'
 
 describe('what a menu button does differently from a dropdown menu', () => {
   it('shows the menu icon with the label Menu, and the close icon while the menu is open', async () => {
-    const host = await mountElement('bx-menu-button', { items: ITEMS });
+    const host = await mountElement('cf-menu-button', { items: ITEMS });
     const trigger = inside(host, '[part="trigger"]');
     expect([textsOf(host, '[part="trigger"]'), glyph(host)]).toEqual([['Menu'], drawn('menu')]);
     await click(trigger);
@@ -36,7 +36,7 @@ describe('what a menu button does differently from a dropdown menu', () => {
   });
 
   it('keeps a leading icon that is not the menu icon while open, and drops the label when only the icon shows', async () => {
-    const host = await mountElement('bx-menu-button', { items: ITEMS, leadingIcon: 'person', open: true });
+    const host = await mountElement('cf-menu-button', { items: ITEMS, leadingIcon: 'person', open: true });
     expect(glyph(host)).toBe(drawn('person'));
     Reflect.set(host, 'iconOnly', true);
     await rendered();
@@ -44,8 +44,8 @@ describe('what a menu button does differently from a dropdown menu', () => {
   });
 
   it('opens by the arrow keys and tells the page the chosen value, as a dropdown menu does', async () => {
-    const host = await mountElement('bx-menu-button', { items: ITEMS });
-    const chosen = heard(host, 'bx-select');
+    const host = await mountElement('cf-menu-button', { items: ITEMS });
+    const chosen = heard(host, 'cf-select');
     await press(inside(host, '[part="trigger"]'), 'ArrowDown');
     await click(inside(host, '[role="menuitem"]'));
     expect(chosen).toEqual([{ value: 'import' }]);
@@ -55,5 +55,5 @@ describe('what a menu button does differently from a dropdown menu', () => {
 // The samples of the dropdown menu show these parts, which come from the same file.
 checkContract(import.meta.dirname, samples, {
   parts: ['heading', 'shortcut', 'mark'],
-  classes: ['bx-menu-button__icon--open'],
+  classes: ['cf-menu-button__icon--open'],
 });

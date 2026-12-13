@@ -7,8 +7,8 @@ import { samples } from './keyboard-key.samples.ts';
 const sheet = fs.readFileSync(path.join(import.meta.dirname, 'keyboard-key.css'), 'utf8');
 
 describe('keyboard-key', () => {
-  it('styles the class bx-keyboard-key', () => {
-    expect(sheet).toMatch(/\.bx-keyboard-key(?![a-z0-9-])/);
+  it('styles the class cf-keyboard-key', () => {
+    expect(sheet).toMatch(/\.cf-keyboard-key(?![a-z0-9-])/);
   });
 });
 

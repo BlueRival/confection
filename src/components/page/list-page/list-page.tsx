@@ -7,12 +7,12 @@ import { SlotWatcher } from '../../../shared/slots';
  * A list page shows a set of records the reader can filter, sort, and page through: a page header with the title and the
  * count, the actions of the page, a row of filters, a live count line, and the results. The eyebrow, the title, and the
  * total are attributes. The actions, the filters, and the results are the content of the slots. The page changes the
- * content of the slots when the reader filters: the results are a `bx-data-table`, and the `empty` slot takes the place of
+ * content of the slots when the reader filters: the results are a `cf-data-table`, and the `empty` slot takes the place of
  * the results when there is nothing to show. A region with nothing in it is not drawn.
  *
- * @slot - The results: normally a `bx-data-table` with a `bx-pagination` in its footer.
+ * @slot - The results: normally a `cf-data-table` with a `cf-pagination` in its footer.
  * @slot actions - The actions of the page: a primary action, then secondary ones.
- * @slot filters - The filter controls: `bx-text-input`, `bx-select`, and a `bx-button` to clear them. A control with `type="search"` grows wider.
+ * @slot filters - The filter controls: `cf-text-input`, `cf-select`, and a `cf-button` to clear them. A control with `type="search"` grows wider.
  * @slot empty - The empty state. It takes the place of the results when it has content.
  * @part base - The page.
  * @part header - The page header.
@@ -23,11 +23,11 @@ import { SlotWatcher } from '../../../shared/slots';
  * @part empty - The region of the empty state.
  */
 @Component({
-  tag: 'bx-list-page',
+  tag: 'cf-list-page',
   styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'list-page.css', 'list-page.host.css'],
   shadow: true,
 })
-export class BxListPage {
+export class CfListPage {
   @Element() host!: HTMLElement;
 
   /** A short line above the heading that names the category. */
@@ -56,8 +56,8 @@ export class BxListPage {
   private renderResults(hasFilters: boolean, hasEmpty: boolean): VNode | null {
     if (!(hasEmpty || this.slots.has())) return null;
     return (
-      <div part="results" class="bx-list-page__results">
-        {hasFilters || this.countText ? <p part="summary" class="bx-list-page__summary" role="status">{this.countText}</p> : null}
+      <div part="results" class="cf-list-page__results">
+        {hasFilters || this.countText ? <p part="summary" class="cf-list-page__summary" role="status">{this.countText}</p> : null}
         {hasEmpty ? <div part="empty"><slot name="empty"></slot></div> : <slot></slot>}
       </div>
     );
@@ -67,11 +67,11 @@ export class BxListPage {
     const hasTotal = this.total !== null && Number.isFinite(Number(this.total));
     const hasFilters = this.slots.has('filters');
     return (
-      <div part="base" class="bx-list-page">
-        <bx-page-header part="header" eyebrow={this.eyebrow || undefined} heading={hasTotal ? `${this.heading} (${this.total})` : this.heading} heading-level={this.headingLevel}>
-          {this.slots.has('actions') ? <div slot="actions" part="actions" class="bx-list-page__actions"><slot name="actions"></slot></div> : null}
-        </bx-page-header>
-        {hasFilters ? <div part="filters" class="bx-list-page__filters" role="search" aria-label={this.filtersLabel}><slot name="filters"></slot></div> : null}
+      <div part="base" class="cf-list-page">
+        <cf-page-header part="header" eyebrow={this.eyebrow || undefined} heading={hasTotal ? `${this.heading} (${this.total})` : this.heading} heading-level={this.headingLevel}>
+          {this.slots.has('actions') ? <div slot="actions" part="actions" class="cf-list-page__actions"><slot name="actions"></slot></div> : null}
+        </cf-page-header>
+        {hasFilters ? <div part="filters" class="cf-list-page__filters" role="search" aria-label={this.filtersLabel}><slot name="filters"></slot></div> : null}
         {this.renderResults(hasFilters, this.slots.has('empty'))}
       </div>
     );

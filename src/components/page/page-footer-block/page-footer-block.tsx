@@ -34,14 +34,14 @@ const IDENTIFIER_LINKS: FooterGroupLink[] = ['Accessibility', 'Privacy', values.
  * @part legal - The legal line.
  */
 @Component({
-  tag: 'bx-page-footer-block',
+  tag: 'cf-page-footer-block',
   styleUrls: [
     '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../../layout-primitives/container/container.css',
     'page-footer-block.css', 'page-footer-block.host.css',
   ],
   shadow: true,
 })
-export class BxPageFooterBlock {
+export class CfPageFooterBlock {
   @Element() host!: HTMLElement;
 
   /** The account name. It feeds the standard site identifier. */
@@ -64,16 +64,16 @@ export class BxPageFooterBlock {
   }
 
   componentWillRender(): void {
-    applyDefaults<BxPageFooterBlock>(this, DEFAULTS);
+    applyDefaults<CfPageFooterBlock>(this, DEFAULTS);
   }
 
   private renderGroup(group: FooterGroup) {
     const Heading = headingTag(this.headingLevel, 2);
     return (
-      <nav part="column" class="bx-page-footer-block__column" aria-label={group.heading}>
-        <Heading part="heading" class="bx-page-footer-block__heading">{group.heading}</Heading>
-        <ul part="list" class="bx-page-footer-block__list">
-          {(group.links ?? []).map((link) => <li><a part="link" class="bx-page-footer-block__link" href={link.href}>{link.label}</a></li>)}
+      <nav part="column" class="cf-page-footer-block__column" aria-label={group.heading}>
+        <Heading part="heading" class="cf-page-footer-block__heading">{group.heading}</Heading>
+        <ul part="list" class="cf-page-footer-block__list">
+          {(group.links ?? []).map((link) => <li><a part="link" class="cf-page-footer-block__link" href={link.href}>{link.label}</a></li>)}
         </ul>
       </nav>
     );
@@ -82,9 +82,9 @@ export class BxPageFooterBlock {
   private renderColumns() {
     if (!this.groups.length) return null;
     return (
-      <div part="links" class="bx-page-footer-block__links">
-        <div class="bx-container">
-          <div part="columns" class="bx-page-footer-block__columns">{this.groups.map((group) => this.renderGroup(group))}</div>
+      <div part="links" class="cf-page-footer-block__links">
+        <div class="cf-container">
+          <div part="columns" class="cf-page-footer-block__columns">{this.groups.map((group) => this.renderGroup(group))}</div>
         </div>
       </div>
     );
@@ -93,14 +93,14 @@ export class BxPageFooterBlock {
   render() {
     const statement = values.brand.officialSite ? spaced('An official', values.brand.officialWebsite) : undefined;
     return (
-      <footer part="base" class="bx-page-footer-block">
+      <footer part="base" class="cf-page-footer-block">
         {this.renderColumns()}
         <slot name="identifier">
-          <bx-site-identifier part="identifier" account={this.account} statement={statement} links={IDENTIFIER_LINKS}></bx-site-identifier>
+          <cf-site-identifier part="identifier" account={this.account} statement={statement} links={IDENTIFIER_LINKS}></cf-site-identifier>
         </slot>
         {this.legal || this.slots.has('legal') ? (
-          <div part="legal" class="bx-page-footer-block__legal">
-            <div class="bx-container"><slot name="legal">{this.legal}</slot></div>
+          <div part="legal" class="cf-page-footer-block__legal">
+            <div class="cf-container"><slot name="legal">{this.legal}</slot></div>
           </div>
         ) : null}
       </footer>
