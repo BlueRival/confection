@@ -2226,6 +2226,11 @@ export namespace Components {
          */
         "filterErrorText": string;
         /**
+          * Puts the label inside the box. It moves to the top of the box when the field has the focus or an answer.
+          * @default false
+         */
+        "floatingLabel": boolean;
+        /**
           * Hides the label visually. It stays available to screen readers.
           * @default false
          */
@@ -2994,6 +2999,11 @@ export namespace Components {
           * @default '07/01/2026'
          */
         "example": string;
+        /**
+          * Puts the label inside the box. It moves to the top of the box when the field has the focus or an answer.
+          * @default false
+         */
+        "floatingLabel": boolean;
         /**
           * Makes the field fill the width of its container.
           * @default false
@@ -6596,6 +6606,11 @@ export namespace Components {
          */
         "filterErrorText": string;
         /**
+          * Puts the label inside the box. It moves to the top of the box when the field has the focus or an answer.
+          * @default false
+         */
+        "floatingLabel": boolean;
+        /**
           * Hides the label visually. It stays available to screen readers.
           * @default false
          */
@@ -6735,6 +6750,11 @@ export namespace Components {
           * @default ''
          */
         "error": string;
+        /**
+          * Puts the label inside the box. It moves to the top of the box when the field has the focus or an answer.
+          * @default false
+         */
+        "floatingLabel": boolean;
         /**
           * Hides the label visually. It stays available to screen readers.
           * @default false
@@ -7107,6 +7127,11 @@ export namespace Components {
           * @default ''
          */
         "error": string;
+        /**
+          * Puts the label inside the box. It moves to the top of the box when the field has the focus or an answer.
+          * @default false
+         */
+        "floatingLabel": boolean;
         /**
           * Hides the label visually. It stays available to screen readers.
           * @default false
@@ -8590,6 +8615,11 @@ export namespace Components {
           * @default ''
          */
         "error": string;
+        /**
+          * Puts the label inside the box. It moves to the top of the box when the field has the focus or an answer.
+          * @default false
+         */
+        "floatingLabel": boolean;
         /**
           * Hides the label visually. It stays available to screen readers.
           * @default false
@@ -10276,6 +10306,11 @@ export namespace Components {
          */
         "error": string;
         /**
+          * Puts the label inside the box. It moves to the top of the box when the field has the focus or an answer.
+          * @default false
+         */
+        "floatingLabel": boolean;
+        /**
           * Hides the label visually. It stays available to screen readers.
           * @default false
          */
@@ -10387,6 +10422,11 @@ export namespace Components {
           * @default ''
          */
         "error": string;
+        /**
+          * Puts the label inside the box. It moves to the top of the box when the field has the focus or an answer.
+          * @default false
+         */
+        "floatingLabel": boolean;
         /**
           * Hides the label visually. It stays available to screen readers.
           * @default false
@@ -10580,6 +10620,11 @@ export namespace Components {
           * @default 'Results could not be loaded. Try again.'
          */
         "filterErrorText": string;
+        /**
+          * Puts the label inside the box. It moves to the top of the box when the field has the focus or an answer.
+          * @default false
+         */
+        "floatingLabel": boolean;
         /**
           * What is wrong with the typed time, in words that state the fix. It is empty when nothing is wrong. It shows nothing and moves no focus.
          */
@@ -17796,6 +17841,11 @@ declare namespace LocalJSX {
          */
         "filterErrorText"?: string;
         /**
+          * Puts the label inside the box. It moves to the top of the box when the field has the focus or an answer.
+          * @default false
+         */
+        "floatingLabel"?: boolean;
+        /**
           * The `id` of a `<form>` element to associate this element with.
          */
         "form"?: string;
@@ -18592,6 +18642,11 @@ declare namespace LocalJSX {
           * @default '07/01/2026'
          */
         "example"?: string;
+        /**
+          * Puts the label inside the box. It moves to the top of the box when the field has the focus or an answer.
+          * @default false
+         */
+        "floatingLabel"?: boolean;
         /**
           * The `id` of a `<form>` element to associate this element with.
          */
@@ -22258,6 +22313,11 @@ declare namespace LocalJSX {
          */
         "filterErrorText"?: string;
         /**
+          * Puts the label inside the box. It moves to the top of the box when the field has the focus or an answer.
+          * @default false
+         */
+        "floatingLabel"?: boolean;
+        /**
           * The `id` of a `<form>` element to associate this element with.
          */
         "form"?: string;
@@ -22409,6 +22469,11 @@ declare namespace LocalJSX {
           * @default ''
          */
         "error"?: string;
+        /**
+          * Puts the label inside the box. It moves to the top of the box when the field has the focus or an answer.
+          * @default false
+         */
+        "floatingLabel"?: boolean;
         /**
           * The `id` of a `<form>` element to associate this element with.
          */
@@ -22781,6 +22846,11 @@ declare namespace LocalJSX {
           * @default ''
          */
         "error"?: string;
+        /**
+          * Puts the label inside the box. It moves to the top of the box when the field has the focus or an answer.
+          * @default false
+         */
+        "floatingLabel"?: boolean;
         /**
           * The `id` of a `<form>` element to associate this element with.
          */
@@ -24312,6 +24382,11 @@ declare namespace LocalJSX {
           * @default ''
          */
         "error"?: string;
+        /**
+          * Puts the label inside the box. It moves to the top of the box when the field has the focus or an answer.
+          * @default false
+         */
+        "floatingLabel"?: boolean;
         /**
           * The `id` of a `<form>` element to associate this element with.
          */
@@ -26026,6 +26101,11 @@ declare namespace LocalJSX {
          */
         "error"?: string;
         /**
+          * Puts the label inside the box. It moves to the top of the box when the field has the focus or an answer.
+          * @default false
+         */
+        "floatingLabel"?: boolean;
+        /**
           * The `id` of a `<form>` element to associate this element with.
          */
         "form"?: string;
@@ -26141,6 +26221,11 @@ declare namespace LocalJSX {
           * @default ''
          */
         "error"?: string;
+        /**
+          * Puts the label inside the box. It moves to the top of the box when the field has the focus or an answer.
+          * @default false
+         */
+        "floatingLabel"?: boolean;
         /**
           * The `id` of a `<form>` element to associate this element with.
          */
@@ -26342,6 +26427,11 @@ declare namespace LocalJSX {
           * @default 'Results could not be loaded. Try again.'
          */
         "filterErrorText"?: string;
+        /**
+          * Puts the label inside the box. It moves to the top of the box when the field has the focus or an answer.
+          * @default false
+         */
+        "floatingLabel"?: boolean;
         /**
           * The `id` of a `<form>` element to associate this element with.
          */
@@ -27309,6 +27399,7 @@ declare namespace LocalJSX {
         "optional": boolean;
         "hideLabel": boolean;
         "value": string;
+        "floatingLabel": boolean;
         "placeholder": string;
         "noResultsText": string;
         "loadingText": string;
@@ -27450,6 +27541,7 @@ declare namespace LocalJSX {
         "optional": boolean;
         "hideLabel": boolean;
         "value": string;
+        "floatingLabel": boolean;
         "min": string;
         "max": string;
         "today": string;
@@ -28111,6 +28203,7 @@ declare namespace LocalJSX {
         "optional": boolean;
         "hideLabel": boolean;
         "value": string;
+        "floatingLabel": boolean;
         "placeholder": string;
         "noResultsText": string;
         "loadingText": string;
@@ -28137,6 +28230,7 @@ declare namespace LocalJSX {
         "optional": boolean;
         "hideLabel": boolean;
         "value": string;
+        "floatingLabel": boolean;
         "min": number;
         "max": number;
         "integer": boolean;
@@ -28207,6 +28301,7 @@ declare namespace LocalJSX {
         "optional": boolean;
         "hideLabel": boolean;
         "value": string;
+        "floatingLabel": boolean;
         "autocomplete": string;
         "minlength": number;
         "maxlength": number;
@@ -28487,6 +28582,7 @@ declare namespace LocalJSX {
         "optional": boolean;
         "hideLabel": boolean;
         "value": string;
+        "floatingLabel": boolean;
         "placeholder": string;
         "size": 'sm' | 'md';
         "autocomplete": string;
@@ -28807,6 +28903,7 @@ declare namespace LocalJSX {
         "optional": boolean;
         "hideLabel": boolean;
         "value": string;
+        "floatingLabel": boolean;
         "type": string;
         "placeholder": string;
         "autocomplete": string;
@@ -28831,6 +28928,7 @@ declare namespace LocalJSX {
         "optional": boolean;
         "hideLabel": boolean;
         "value": string;
+        "floatingLabel": boolean;
         "rows": number;
         "maxlength": number;
         "characterCount": boolean;
@@ -28867,6 +28965,7 @@ declare namespace LocalJSX {
         "optional": boolean;
         "hideLabel": boolean;
         "value": string;
+        "floatingLabel": boolean;
         "placeholder": string;
         "noResultsText": string;
         "loadingText": string;

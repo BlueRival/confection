@@ -1,7 +1,7 @@
 // A single-line field for a number, with an optional prefix and suffix. It renders the form field and text input
 // inside its shadow root.
 import { AttachInternals, Component, Element, Listen, Prop, State, h } from '@stencil/core';
-import { BxFormControl } from '../../../shared/form-control';
+import { BxTextControl } from '../../../shared/text-control';
 import { liveValue } from '../../../shared/live';
 
 // Digits with an optional minus sign, optional groups of thousands separated by commas, and an optional decimal part.
@@ -24,12 +24,13 @@ const format = (n: number): string => n.toLocaleString('en-US', { maximumFractio
   tag: 'bx-number-input',
   styleUrls: [
     '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../form-field/form-field.css',
-    '../../feedback/inline-validation-message/inline-validation-message.css', '../text-input/text-input.css', 'number-input.css', 'number-input.host.css',
+    '../../feedback/inline-validation-message/inline-validation-message.css', '../text-input/text-input.css', 'number-input.css',
+    '../../../shared/floating-label.css', 'number-input.host.css',
   ],
   shadow: { delegatesFocus: true },
   formAssociated: true,
 })
-export class BxNumberInput extends BxFormControl {
+export class BxNumberInput extends BxTextControl {
   @Element() host!: HTMLElement;
   @AttachInternals() internals!: ElementInternals;
 
@@ -127,6 +128,9 @@ export class BxNumberInput extends BxFormControl {
     this.form.requestSubmit();
   };
 
+  // A box of a fixed width is sized for its answer, which is shorter than most labels.
+  protected override get hasRoomForLabel(): boolean { return !this.width; }
+
   private classes(): Record<string, boolean> {
     return {
       'bx-text-input': true,
@@ -152,16 +156,14 @@ export class BxNumberInput extends BxFormControl {
   render() {
     return (
       <div part="field" class={{ 'bx-form-field': true, 'bx-form-field--error': Boolean(this.shownError) }}>
-        {this.renderLabel()}
-        {this.renderHint()}
-        {this.renderError()}
+        {this.renderAbove()}
         {this.prefixText || this.suffixText ? (
           <div class="bx-text-input__wrapper">
             {this.prefixText ? <span class="bx-text-input__prefix" aria-hidden="true">{this.prefixText}</span> : null}
-            {this.input()}
+            {this.renderBox(this.input())}
             {this.suffixText ? <span class="bx-text-input__suffix" aria-hidden="true">{this.suffixText}</span> : null}
           </div>
-        ) : this.input()}
+        ) : this.renderBox(this.input())}
       </div>
     );
   }

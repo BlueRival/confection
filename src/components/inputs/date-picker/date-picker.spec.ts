@@ -146,6 +146,16 @@ describe('date-picker', () => {
   });
 });
 
+// What a floating label does is checked in the text input. This checks when the label of this field rests in its box.
+it('rests a floating label in the box only while the field is empty', async () => {
+  const rests = async (settings: Record<string, unknown>): Promise<boolean> => {
+    const box = inside(await mountElement('bx-date-picker', { label: 'Answer', floatingLabel: true, ...settings }), '.bx-floating-label');
+    expect(box.querySelector('#control')).not.toBeNull();
+    return box.classList.contains('bx-floating-label--resting');
+  };
+  expect([await rests({}), await rests({ value: '2026-03-09' })]).toEqual([true, false]);
+});
+
 checkContract(import.meta.dirname, samples, {
   settings: ['min', 'timeZone', 'today'],
   classes: ['bx-date-picker--above', 'bx-date-picker--end'],

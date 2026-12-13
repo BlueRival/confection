@@ -1,6 +1,6 @@
 // A single-line field for a password. It renders the form field, text input, and password input inside its shadow root.
 import { AttachInternals, Component, Element, Prop, State, h } from '@stencil/core';
-import { BxFormControl } from '../../../shared/form-control';
+import { BxTextControl } from '../../../shared/text-control';
 import { liveValue } from '../../../shared/live';
 
 /**
@@ -19,12 +19,13 @@ import { liveValue } from '../../../shared/live';
   styleUrls: [
     '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../form-field/form-field.css',
     '../../feedback/inline-validation-message/inline-validation-message.css', '../text-input/text-input.css',
-    '../../actions/button/button.css', 'password-input.css', 'password-input.host.css',
+    '../../actions/button/button.css', 'password-input.css',
+    '../../../shared/floating-label.css', 'password-input.host.css',
   ],
   shadow: { delegatesFocus: true },
   formAssociated: true,
 })
-export class BxPasswordInput extends BxFormControl {
+export class BxPasswordInput extends BxTextControl {
   @Element() host!: HTMLElement;
   @AttachInternals() internals!: ElementInternals;
 
@@ -78,11 +79,9 @@ export class BxPasswordInput extends BxFormControl {
   render() {
     return (
       <div part="field" class={{ 'bx-form-field': true, 'bx-form-field--error': Boolean(this.shownError) }}>
-        {this.renderLabel()}
-        {this.renderHint()}
-        {this.renderError()}
+        {this.renderAbove()}
         <div part="group" class="bx-password-input">
-          {this.input()}
+          {this.renderBox(this.input())}
           {this.toggleButton()}
         </div>
         <p class="bx-visually-hidden-text" role="status">{this.announcement}</p>
