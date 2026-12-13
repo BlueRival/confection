@@ -22,7 +22,7 @@ than 5 percent, in either direction, has a theory of its cause. A theory is an i
 | Batch B | B | batch check | 8 | 2026-12-12 21:27 | 2026-12-12 21:28 | 1.4 | -82% | The elements were each looked at as they were built, so the check found no new fault. Most of the time was coverage runs and making the contact sheet of the batch. |
 | Batch C | 8 | floating labels | 11 | 2026-12-12 21:28 | 2026-12-12 21:38 | 9.6 | -13% | One shared class and one shared style sheet cover nine fields, but each field builds its box in its own way, so prefixes, buttons, tags and text areas each needed a look. A click check that ran before the browser had redrawn also took time to explain. |
 | Batch C | 7 | password-strength | 8 | 2026-12-12 21:38 | 2026-12-12 21:42 | 4.0 | -51% | One look and one failed contract check, both small. Following a field already existed in character-count and was moved to a shared file instead of being written again. Two missing checks were found after the commit and added in the first minute of item 5. |
-| Batch C | 5 | rating-input | 9 | | | | | |
+| Batch C | 5 | rating-input | 9 | 2026-12-12 21:42 | 2026-12-12 21:51 | 9.2 | +2% | Copied the shape of radio-group. The time includes about three minutes for item 7: two missing checks, and a mutation run that was started twice by mistake. |
 | Batch C | 6 | transfer-list | 13 | | | | | |
 | Batch C | C | batch check | 8 | | | | | |
 | Batch D | 20 | keyboard-key | 4 | | | | | |
