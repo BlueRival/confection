@@ -54,8 +54,11 @@ describe('the module that registers every component', () => {
     expect(defineNames('export {};')).toEqual([]);
   });
 
-  it('calls every register function', () => {
-    expect(defineAllModule(['defineA', 'defineB'])).toBe("import { defineA, defineB } from './index.js';\nexport function defineAll() {\n  defineA();\n  defineB();\n}\n");
+  it('calls every register function, and then gives each element the values it already had', () => {
+    const lines = defineAllModule(['defineA', 'defineB']).split('\n').map((line) => line.trim());
+    expect(lines[0]).toBe("import { defineA, defineB } from './index.js';");
+    const steps = ['const early = ', 'defineA();', 'defineB();', 'for (const [element, values] of early)'];
+    expect(steps.map((step) => lines.findIndex((line) => line.startsWith(step)))).toEqual([2, 3, 4, 5]);
     expect(DEFINE_ALL_TYPES).toContain('export declare function defineAll(): void;');
   });
 });
