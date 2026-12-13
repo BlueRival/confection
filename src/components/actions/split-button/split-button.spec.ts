@@ -1,10 +1,11 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
-import { opensAbove } from '../../../../spec-support/layout.ts';
-import { mount } from '../../../../spec-support/mount.ts';
+import { opensAbove, placeBoxes } from '../../../../spec-support/layout.ts';
+import { mount, rendered } from '../../../../spec-support/mount.ts';
+import { mockResizes } from '../../../../spec-support/observers.ts';
 import './split-button.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
-import { allInside, click, heard, inside, leave, point, press, textsOf } from '../../../../spec-support/user.ts';
+import { allInside, click, heard, inside, leave, point, press, send, textsOf } from '../../../../spec-support/user.ts';
 import { samples } from './split-button.samples.ts';
 
 describe('split-button', () => {
@@ -189,6 +190,33 @@ describe('where the menu of a split button opens', () => {
     { where: 'below the window, where a person sees neither side', top: 5000, above: false },
   ])('opens $where: above is $above', async ({ top, above }) => {
     expect(await opensAbove(openMenu, top, { surface: 'bx-split-button__menu', above: 'bx-split-button--above' })).toBe(above);
+  });
+
+  it('lines the open menu up again when its size, the size of its button or the window changes, and not after it closes', async () => {
+    const resized = mockResizes();
+    const { places, restore } = placeBoxes({ '.bx-split-button': [16, 0, 300, 40], '.bx-split-button__menu': [16, 44, 249, 120] });
+    try {
+      const host = await openMenu();
+      Reflect.set(host, 'align', 'end');
+      await rendered();
+      const atEnd = (): boolean => allInside(host, '.bx-split-button--end').length === 1;
+      expect(atEnd()).toBe(true);
+      places['.bx-split-button'] = [16, 0, 195, 40];
+      await resized();
+      expect(atEnd()).toBe(false);
+      places['.bx-split-button'] = [400, 0, 195, 40];
+      await send(window, new Event('resize'));
+      expect(atEnd()).toBe(true);
+      Reflect.set(host, 'open', false);
+      await rendered();
+      places['.bx-split-button'] = [16, 0, 195, 40];
+      await resized();
+      await send(window, new Event('resize'));
+      expect(atEnd()).toBe(true);
+    } finally {
+      restore();
+      vi.unstubAllGlobals();
+    }
   });
 });
 

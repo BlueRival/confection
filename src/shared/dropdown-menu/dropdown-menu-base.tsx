@@ -6,6 +6,7 @@ import { applyDefaults } from '../defaults';
 import { Icon } from '../icon/icon';
 import { TYPEAHEAD_MS, typeahead } from '../typeahead';
 import type { DropdownMenuItem } from './dropdown-menu.types';
+import { placementWatch } from '../placement-watch';
 import { opensAbove } from '../popup';
 import type { MenuAlign, MenuButtonVariant, Size } from '../setting-types';
 
@@ -47,16 +48,20 @@ export abstract class BxDropdownMenuBase {
   private focusOnOpen: 'first' | 'last' | null = null;
   private seen: { open: boolean; align: string } | null = null;
 
+  private readonly placement = placementWatch(() => this.place());
+
   private readonly outsidePointer = (event: PointerEvent): void => {
     if (this.open && !event.composedPath().includes(this.host)) this.open = false;
   };
 
   connectedCallback(): void {
     document.addEventListener('pointerdown', this.outsidePointer, true);
+    this.watchPlacement();
   }
 
   disconnectedCallback(): void {
     document.removeEventListener('pointerdown', this.outsidePointer, true);
+    this.placement.stop();
   }
 
   componentWillRender(): void {
@@ -67,6 +72,7 @@ export abstract class BxDropdownMenuBase {
     const before = this.seen;
     this.seen = { open: this.open, align: this.align };
     if (before && before.open === this.open && before.align === this.align) return;
+    this.watchPlacement();
     if (!this.open) return;
     this.place();
     if (this.focusOnOpen === null) return;
@@ -81,6 +87,13 @@ export abstract class BxDropdownMenuBase {
 
   private menuItems(): HTMLElement[] {
     return [...(this.host.shadowRoot?.querySelectorAll<HTMLElement>('[role="menuitem"]') ?? [])];
+  }
+
+  // Runs when the menu opens or closes, and when an element with an open menu joins the page again.
+  private watchPlacement(): void {
+    const parts = [this.trigger(), this.host.shadowRoot?.querySelector('.bx-dropdown-menu__menu')];
+    if (this.open) this.placement.start(parts.filter((part) => part instanceof Element));
+    else this.placement.stop();
   }
 
   // Opens below and at the start edge. Flips above when there is no room below and more room above, for a trigger that is in the window. Aligns to the
