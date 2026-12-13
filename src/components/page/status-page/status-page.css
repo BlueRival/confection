@@ -1,0 +1,207 @@
+/* Implements layouts/status-page/spec.md, spec version 0.2.0. */
+@layer bx.elements {
+  .bx-status-page {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bx-space-600);
+    padding-block: var(--bx-space-300);
+  }
+
+  .bx-status-page__heading {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bx-space-100);
+    min-inline-size: 0;
+  }
+
+  /* The overall status. The tone sits in :where() so each variant replaces it at any source order. */
+  :where(.bx-status-page__overall) {
+    --_overall-text: var(--bx-color-status-neutral-text);
+    border-color: var(--bx-color-status-neutral-border);
+    border-inline-start-color: var(--bx-color-status-neutral-icon);
+    background: var(--bx-color-status-neutral-background);
+  }
+
+  .bx-status-page__overall {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    align-items: center;
+    gap: var(--bx-space-100) var(--bx-space-200);
+    padding: var(--bx-space-300);
+    border-style: solid;
+    border-width: var(--bx-border-width-thin);
+    border-inline-start-width: var(--bx-border-width-heavy);
+    border-radius: var(--bx-radius-container);
+    color: var(--_overall-text);
+  }
+
+  .bx-status-page__overall--success {
+    --_overall-text: var(--bx-color-status-success-text);
+    border-color: var(--bx-color-status-success-border);
+    border-inline-start-color: var(--bx-color-status-success-icon);
+    background: var(--bx-color-status-success-background);
+  }
+
+  .bx-status-page__overall--warning {
+    --_overall-text: var(--bx-color-status-warning-text);
+    border-color: var(--bx-color-status-warning-border);
+    border-inline-start-color: var(--bx-color-status-warning-icon);
+    background: var(--bx-color-status-warning-background);
+  }
+
+  .bx-status-page__overall--error {
+    --_overall-text: var(--bx-color-status-error-text);
+    border-color: var(--bx-color-status-error-border);
+    border-inline-start-color: var(--bx-color-status-error-icon);
+    background: var(--bx-color-status-error-background);
+  }
+
+  .bx-status-page__overall--info {
+    --_overall-text: var(--bx-color-status-info-text);
+    border-color: var(--bx-color-status-info-border);
+    border-inline-start-color: var(--bx-color-status-info-icon);
+    background: var(--bx-color-status-info-background);
+  }
+
+  .bx-status-page__overall-icon {
+    inline-size: var(--bx-space-500);
+    block-size: var(--bx-space-500);
+  }
+
+  .bx-status-page__overall-title {
+    margin: 0;
+    font-family: var(--bx-type-headline-sm-font-family);
+    font-weight: var(--bx-type-headline-sm-font-weight);
+    font-size: var(--bx-type-headline-sm-font-size);
+    line-height: var(--bx-type-headline-sm-line-height);
+  }
+
+  .bx-status-page__overall-text {
+    grid-column: 2;
+    margin: 0;
+    color: var(--bx-color-text-primary);
+    font-family: var(--bx-type-body-md-font-family);
+    font-size: var(--bx-type-body-md-font-size);
+    line-height: var(--bx-type-body-md-line-height);
+  }
+
+  .bx-status-page__section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bx-space-200);
+    min-inline-size: 0;
+  }
+
+  .bx-status-page__columns {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--bx-space-600) var(--bx-space-400);
+  }
+
+  .bx-status-page__notices {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bx-space-200);
+  }
+
+  .bx-status-page__notice {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bx-space-100);
+    padding: var(--bx-space-200);
+    border: var(--bx-border-width-thin) solid var(--bx-color-border-subtle);
+    border-radius: var(--bx-radius-container);
+    background: var(--bx-color-background-surface);
+  }
+
+  .bx-status-page__notice-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--bx-space-100) var(--bx-space-150);
+  }
+
+  .bx-status-page__notice-title {
+    margin: 0;
+    color: var(--bx-color-text-primary);
+    font-family: var(--bx-type-title-sm-font-family);
+    font-weight: var(--bx-type-title-sm-font-weight);
+    font-size: var(--bx-type-title-sm-font-size);
+    line-height: var(--bx-type-title-sm-line-height);
+  }
+
+  .bx-status-page__notice-text,
+  .bx-status-page__none {
+    margin: 0;
+    color: var(--bx-color-text-secondary);
+    font-family: var(--bx-type-body-md-font-family);
+    font-size: var(--bx-type-body-md-font-size);
+    line-height: var(--bx-type-body-md-line-height);
+  }
+
+  .bx-status-page__services {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+    border: var(--bx-border-width-thin) solid var(--bx-color-border-subtle);
+    border-radius: var(--bx-radius-container);
+    background: var(--bx-color-background-surface);
+    list-style: none;
+  }
+
+  .bx-status-page__service {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--bx-space-100) var(--bx-space-200);
+    padding: var(--bx-space-200);
+    border-block-end: var(--bx-border-width-thin) solid var(--bx-color-border-subtle);
+  }
+
+  .bx-status-page__service:last-child {
+    border-block-end: 0;
+  }
+
+  .bx-status-page__service-text {
+    display: flex;
+    flex: 1 1 24ch;
+    flex-direction: column;
+    gap: var(--bx-space-025);
+    min-inline-size: 0;
+  }
+
+  .bx-status-page__service-name {
+    margin: 0;
+    color: var(--bx-color-text-primary);
+    font-family: var(--bx-type-label-lg-font-family);
+    font-weight: var(--bx-type-label-lg-font-weight);
+    font-size: var(--bx-type-label-lg-font-size);
+    line-height: var(--bx-type-label-lg-line-height);
+  }
+
+  .bx-status-page__service-description {
+    margin: 0;
+    color: var(--bx-color-text-secondary);
+    font-family: var(--bx-type-body-md-font-family);
+    font-size: var(--bx-type-body-md-font-size);
+    line-height: var(--bx-type-body-md-line-height);
+  }
+
+  @container (min-width: 800px) {
+    .bx-status-page__columns {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .bx-status-page__overall {
+      padding: var(--bx-space-400);
+    }
+
+    .bx-status-page__overall-title {
+      font-size: var(--bx-type-headline-md-font-size);
+      line-height: var(--bx-type-headline-md-line-height);
+    }
+  }
+}

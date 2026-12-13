@@ -1,0 +1,43 @@
+/* Implements components/step-badge/spec.md, spec version 0.1.0. */
+/** A step badge is a numbered circle on a connector that matches an entry in a numbered flow list. */
+@layer bx.elements {
+  .bx-step-badge {
+    color: var(--bx-color-text-inverse);
+  }
+
+  .bx-step-badge__circle {
+    fill: var(--bx-color-background-inverse);
+    stroke: var(--bx-color-background-canvas);
+    stroke-width: var(--bx-border-width-thick);
+  }
+
+  .bx-step-badge:focus-visible {
+    outline: none;
+  }
+
+  .bx-step-badge:focus-visible .bx-step-badge__circle {
+    stroke: var(--bx-color-border-focus);
+    stroke-width: var(--bx-border-width-heavy);
+  }
+
+  .bx-step-badge__number {
+    font-family: var(--bx-type-label-sm-font-family);
+    font-weight: var(--bx-type-label-sm-font-weight);
+    font-size: var(--bx-type-label-sm-font-size);
+    line-height: var(--bx-type-label-sm-line-height);
+    letter-spacing: var(--bx-type-label-sm-letter-spacing);
+    fill: var(--bx-color-text-inverse);
+    text-anchor: middle;
+    dominant-baseline: central;
+  }
+
+  /* A drawing keeps a readable size. A narrow figure scrolls it sideways, and a wide figure stops it from growing. */
+  .bx-step-badge__canvas {
+    display: block;
+    inline-size: 100%;
+    min-inline-size: 40em;
+    max-inline-size: 64em;
+    margin-inline: auto;
+    block-size: auto;
+  }
+}

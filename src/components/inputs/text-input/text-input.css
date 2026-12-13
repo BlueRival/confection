@@ -1,0 +1,156 @@
+/* Implements components/text-input/spec.md, spec version 0.1.0. */
+@layer bx.elements {
+  .bx-text-input {
+    inline-size: 100%;
+    min-inline-size: 0;
+    min-block-size: var(--bx-size-control-md);
+    margin: 0;
+    padding: 0 var(--bx-space-150);
+    border: var(--bx-border-width-thin) solid var(--bx-color-control-border);
+    border-radius: var(--bx-radius-control);
+    background: var(--bx-color-control-background);
+    color: var(--bx-color-text-primary);
+    font-family: var(--bx-type-body-md-font-family);
+    font-weight: var(--bx-type-body-md-font-weight);
+    font-size: var(--bx-type-body-md-font-size);
+    line-height: var(--bx-type-body-md-line-height);
+    transition:
+      border-color var(--bx-motion-duration-fast) var(--bx-motion-easing-standard),
+      box-shadow var(--bx-motion-duration-fast) var(--bx-motion-easing-standard);
+  }
+
+  .bx-text-input::placeholder {
+    color: var(--bx-color-control-placeholder);
+    opacity: 1;
+  }
+
+  .bx-text-input:hover {
+    border-color: var(--bx-color-control-border-hover);
+  }
+
+  .bx-text-input:focus-visible {
+    border-color: var(--bx-color-border-focus);
+    outline: var(--bx-focus-ring-width) solid var(--bx-focus-ring-color);
+    outline-offset: 0;
+  }
+
+  .bx-text-input[aria-invalid="true"] {
+    border-color: var(--bx-color-border-error);
+    box-shadow: inset 0 0 0 var(--bx-border-width-thin) var(--bx-color-border-error);
+  }
+
+  .bx-text-input[readonly] {
+    background: var(--bx-color-background-surface-subtle);
+  }
+
+  .bx-text-input[disabled] {
+    cursor: not-allowed;
+    border-color: var(--bx-color-control-border-disabled);
+    background: var(--bx-color-control-background-disabled);
+    color: var(--bx-color-text-disabled);
+  }
+
+  .bx-text-input--sm {
+    min-block-size: var(--bx-size-control-sm);
+    padding-inline: var(--bx-space-100);
+    font-size: var(--bx-type-body-sm-font-size);
+  }
+
+  /* Fixed widths for answers of a known length, such as a ZIP code. */
+  .bx-text-input--width-5 {
+    max-inline-size: calc(5ch + var(--bx-space-300) + var(--_icon-room, 0px) + var(--_clear-room, 0px));
+  }
+
+  .bx-text-input--width-10 {
+    max-inline-size: calc(10ch + var(--bx-space-300) + var(--_icon-room, 0px) + var(--_clear-room, 0px));
+  }
+
+  .bx-text-input--width-20 {
+    max-inline-size: calc(20ch + var(--bx-space-300) + var(--_icon-room, 0px) + var(--_clear-room, 0px));
+  }
+
+  .bx-text-input__box {
+    position: relative;
+    display: flex;
+    flex: 1;
+    align-items: center;
+    min-inline-size: 0;
+  }
+
+  /* The room inside the box for the icon and for the clear button. A fixed width grows by it, so the answer still fits. */
+  .bx-text-input--has-icon {
+    --_icon-room: calc(var(--bx-type-body-md-font-size) * 1.25 + var(--bx-space-100));
+    padding-inline-start: calc(var(--bx-space-150) + var(--_icon-room));
+  }
+
+  .bx-text-input--clearable {
+    --_clear-room: var(--bx-size-control-sm);
+    padding-inline-end: calc(var(--bx-space-050) + var(--_clear-room));
+  }
+
+  .bx-text-input__icon {
+    position: absolute;
+    inset-inline-start: var(--bx-space-150);
+    inline-size: calc(var(--bx-type-body-md-font-size) * 1.25);
+    block-size: calc(var(--bx-type-body-md-font-size) * 1.25);
+    color: var(--bx-color-text-secondary);
+    pointer-events: none;
+  }
+
+  .bx-text-input:disabled ~ .bx-text-input__icon {
+    color: var(--bx-color-text-disabled);
+  }
+
+  /* It is pulled back over the end of the input, so it stays inside a box of a fixed width too. */
+  .bx-text-input__clear {
+    flex: none;
+    margin-inline: calc(var(--bx-size-control-sm) * -1 - var(--bx-space-050)) var(--bx-space-050);
+  }
+
+  .bx-text-input__wrapper {
+    display: flex;
+    align-items: stretch;
+    min-inline-size: 0;
+  }
+
+  .bx-text-input__prefix,
+  .bx-text-input__suffix {
+    display: inline-flex;
+    align-items: center;
+    flex: none;
+    padding: 0 var(--bx-space-150);
+    border: var(--bx-border-width-thin) solid var(--bx-color-control-border);
+    background: var(--bx-color-background-surface-subtle);
+    color: var(--bx-color-text-secondary);
+    font-family: var(--bx-type-body-md-font-family);
+    font-size: var(--bx-type-body-md-font-size);
+  }
+
+  .bx-text-input__prefix {
+    border-inline-end: 0;
+    border-start-start-radius: var(--bx-radius-control);
+    border-end-start-radius: var(--bx-radius-control);
+  }
+
+  .bx-text-input__suffix {
+    border-inline-start: 0;
+    border-start-end-radius: var(--bx-radius-control);
+    border-end-end-radius: var(--bx-radius-control);
+  }
+
+  .bx-text-input--has-prefix {
+    border-start-start-radius: 0;
+    border-end-start-radius: 0;
+  }
+
+  .bx-text-input--has-suffix {
+    border-start-end-radius: 0;
+    border-end-end-radius: 0;
+  }
+
+  @media (forced-colors: active) {
+    .bx-text-input[aria-invalid="true"] {
+      border-style: double;
+    }
+  }
+}

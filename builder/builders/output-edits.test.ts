@@ -1,0 +1,88 @@
+// The edits that the build makes to files that the Stencil build wrote: each takes text and gives text.
+import { describe, expect, it } from 'vitest';
+import { namedOutputs } from './angular/outputs.ts';
+import { elementsSheet, isItemStylesheet } from './elements/elements-sheet.ts';
+import { htmlElementTypes } from './react/element-types.ts';
+import { DEFINE_ALL_TYPES, defineAllModule, defineNames } from './register/define-all.ts';
+import { elementInterface, globalElementInterfaces } from './register/element-interface.ts';
+import { infoScaleSheet } from './values/scale-alias.ts';
+
+describe('namedOutputs', () => {
+  it('names each output after its event and drops the list of outputs', () => {
+    const source = "@Component({\n  inputs: ['a'],\n  outputs: ['bx-change', 'bx-open-change'],\n})\nclass A {\n  @Output() bxChange = new EventEmitter();\n  @Output() bxOpenChange = new EventEmitter();\n}\n";
+    const made = namedOutputs(source);
+    expect(made).toContain("@Output('bx-change') bxChange = ");
+    expect(made).toContain("@Output('bx-open-change') bxOpenChange = ");
+    expect(made).not.toContain('outputs: [');
+  });
+
+  it('refuses an output with no event name', () => {
+    expect(() => namedOutputs('  @Output() bxGone = new EventEmitter();')).toThrow('output bxGone with no event name');
+  });
+});
+
+describe('htmlElementTypes', () => {
+  const SOURCE = [
+    "import type { StencilReactComponent, EventName } from '@stencil/react-output-target/runtime';",
+    'export const BxButton: StencilReactComponent<BxButtonElement, BxButtonEvents, Components.BxButton> = /*@__PURE__*/ createComponent<BxButtonElement, BxButtonEvents, Components.BxButton>({',
+    "    tagName: 'bx-button',",
+    '    elementClass: BxButtonElement,',
+    '});',
+    '',
+  ].join('\n');
+
+  it('types the element of each tag as an HTML element with the settings of the tag', () => {
+    const made = htmlElementTypes(SOURCE);
+    expect(made).toContain('export const BxButton: TagComponent<BxButtonEvents, Components.BxButton> = ');
+    expect(made).toContain('createComponent<TagElement<Components.BxButton>, BxButtonEvents, Components.BxButton>');
+    expect(made).toContain('elementClass: BxButtonElement as never,');
+    expect(made).toContain('}) as never;');
+    expect(made).toContain('type TagElement<C> = ');
+  });
+
+  it.each([
+    ['wrappers with no import of the runtime types', 'export const A = 1;', 'do not import the types of the runtime'],
+    ['wrappers with no component', "import type { StencilReactComponent, EventName } from 'x';\n", 'have no component to type'],
+  ])('refuses %s', (_what, source, message) => {
+    expect(() => htmlElementTypes(source)).toThrow(message);
+  });
+});
+
+describe('the module that registers every component', () => {
+  it('finds each register function once, in the order of the names', () => {
+    expect(defineNames('export { defineCustomElementBxTag, defineCustomElementBxButton };\ndeclare const defineCustomElementBxTag: x;')).toEqual(['defineCustomElementBxButton', 'defineCustomElementBxTag']);
+    expect(defineNames('export {};')).toEqual([]);
+  });
+
+  it('calls every register function', () => {
+    expect(defineAllModule(['defineA', 'defineB'])).toBe("import { defineA, defineB } from './index.js';\nexport function defineAll() {\n  defineA();\n  defineB();\n}\n");
+    expect(DEFINE_ALL_TYPES).toContain('export declare function defineAll(): void;');
+  });
+});
+
+describe('the interface of an element', () => {
+  it('puts the settings of the tag after the HTML properties of the same name', () => {
+    expect(elementInterface('interface BxTag extends Components.BxTag, HTMLElement {}')).toBe('interface BxTag extends Omit<Components.BxTag, keyof HTMLElement>, HTMLElement {}');
+    expect(globalElementInterfaces('    interface HTMLBxTagElement extends Components.BxTag, HTMLStencilElement {')).toBe('    interface HTMLBxTagElement extends Omit<Components.BxTag, keyof HTMLStencilElement>, HTMLStencilElement {');
+  });
+});
+
+describe('the stylesheet of the classes', () => {
+  it('starts with the order of the layers, then the tokens, the base, and the items', () => {
+    expect(elementsSheet({ prefix: 'ab', tokens: 'T', base: 'B', items: ['1', '2'] })).toBe('@layer ab.base, ab.elements;\nT\nB\n1\n2');
+  });
+
+  it.each([
+    ['/c/a/a.css', true],
+    ['/c/a/a.host.css', false],
+    ['/c/base/base.css', false],
+    ['/c/a/a.tsx', false],
+  ])('%s is the stylesheet of an item: %s', (file, expected) => {
+    expect(isItemStylesheet(file, '/c/base')).toBe(expected);
+  });
+
+  it('gives the heatmap the classes of the info scale of the config', () => {
+    const sheet = infoScaleSheet({ scales: { info: 'teal' } } as never, 'ab');
+    expect(sheet.match(/\.ab-heatmap__cell--teal-\d \{ fill: var\(--ab-color-dataviz-sequential-teal-\d\); \}/g)).toHaveLength(9);
+  });
+});

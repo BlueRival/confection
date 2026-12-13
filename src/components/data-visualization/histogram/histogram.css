@@ -1,0 +1,39 @@
+/* Implements components/histogram/spec.md, spec version 0.1.0. */
+@layer bx.elements {
+  .bx-histogram__bar {
+    fill: var(--bx-color-dataviz-categorical-1);
+    transition: opacity var(--bx-motion-duration-fast) var(--bx-motion-easing-standard);
+  }
+
+  .bx-histogram__bar--s2 { fill: var(--bx-color-dataviz-categorical-2); }
+  .bx-histogram__bar--s3 { fill: var(--bx-color-dataviz-categorical-3); }
+  .bx-histogram__bar--s4 { fill: var(--bx-color-dataviz-categorical-4); }
+  .bx-histogram__bar--s5 { fill: var(--bx-color-dataviz-categorical-5); }
+  .bx-histogram__bar--s6 { fill: var(--bx-color-dataviz-categorical-6); }
+  .bx-histogram__bar--s7 { fill: var(--bx-color-dataviz-categorical-7); }
+  .bx-histogram__bar--s8 { fill: var(--bx-color-dataviz-categorical-8); }
+
+  .bx-histogram__bar--active {
+    opacity: 0.8;
+  }
+
+  /* A value label that sits across a gridline keeps a halo in the surface color so the line does not strike it. */
+  .bx-histogram__value {
+    stroke: var(--bx-color-background-surface);
+    stroke-width: var(--bx-border-width-heavy);
+    stroke-linejoin: round;
+    paint-order: stroke;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bx-histogram__bar {
+      transition: none;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .bx-histogram__bar {
+      fill: CanvasText;
+    }
+  }
+}

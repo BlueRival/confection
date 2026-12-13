@@ -1,0 +1,23 @@
+@layer bx.elements {
+  .bx-funnel-chart__bar--s1 { fill: var(--bx-color-dataviz-categorical-1); }
+  .bx-funnel-chart__bar--s2 { fill: var(--bx-color-dataviz-categorical-2); }
+  .bx-funnel-chart__bar--s3 { fill: var(--bx-color-dataviz-categorical-3); }
+  .bx-funnel-chart__bar--s4 { fill: var(--bx-color-dataviz-categorical-4); }
+  .bx-funnel-chart__bar--s5 { fill: var(--bx-color-dataviz-categorical-5); }
+  .bx-funnel-chart__bar--s6 { fill: var(--bx-color-dataviz-categorical-6); }
+  .bx-funnel-chart__bar--s7 { fill: var(--bx-color-dataviz-categorical-7); }
+  .bx-funnel-chart__bar--s8 { fill: var(--bx-color-dataviz-categorical-8); }
+
+  /* The slope is not data, so it is a faint form of the color of the bars. */
+  .bx-funnel-chart__slope { opacity: 0.2; }
+
+  @media (forced-colors: active) {
+    .bx-funnel-chart__bar { fill: CanvasText; }
+
+    .bx-funnel-chart__slope {
+      fill: none;
+      stroke: CanvasText;
+      opacity: 1;
+    }
+  }
+}

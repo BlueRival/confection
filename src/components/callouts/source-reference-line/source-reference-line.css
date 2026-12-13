@@ -1,0 +1,47 @@
+/* Implements components/source-reference-line/spec.md, spec version 0.2.0. */
+@layer bx.elements {
+  .bx-source-reference-line {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    gap: var(--bx-space-025) var(--bx-space-100);
+    min-width: 0;
+    margin: 0;
+    color: var(--bx-color-text-secondary);
+    font-family: var(--bx-type-caption-font-family);
+    font-weight: var(--bx-type-caption-font-weight);
+    font-size: var(--bx-type-caption-font-size);
+    line-height: var(--bx-type-caption-line-height);
+    letter-spacing: var(--bx-type-caption-letter-spacing);
+  }
+
+  .bx-source-reference-line__icon {
+    align-self: center;
+    flex: none;
+    inline-size: 1.25em;
+    block-size: 1.25em;
+  }
+
+  .bx-source-reference-line__label {
+    font-weight: var(--bx-font-weight-semibold);
+  }
+
+  .bx-source-reference-line__reference {
+    min-width: 0;
+    font-style: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .bx-source-reference-line__reference a {
+    color: var(--bx-color-text-link);
+  }
+
+  .bx-source-reference-line__reference a:hover {
+    color: var(--bx-color-text-link-hover);
+  }
+
+  .bx-source-reference-line--ruled {
+    padding-block-start: var(--bx-space-100);
+    border-block-start: var(--bx-border-width-thin) solid var(--bx-color-border-default);
+  }
+}

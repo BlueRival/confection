@@ -1,0 +1,299 @@
+/* Implements components/tabs/spec.md, spec version 0.1.0. */
+@layer bx.elements {
+  .bx-tabs {
+    display: block;
+    min-inline-size: 0;
+  }
+
+  /* The header draws the hairline under the whole tab bar. The tab list overlaps it so the indicator sits on it. */
+  .bx-tabs__header {
+    border-block-end: var(--bx-border-width-thin) solid var(--bx-color-border-default);
+  }
+
+  .bx-tabs__list {
+    /* With a unit: the mask subtracts the end one from 100%, and a bare 0 there makes the whole mask invalid, so no fade is drawn. */
+    --_fade-start: 0%;
+    --_fade-end: 0%;
+
+    display: flex;
+    gap: var(--bx-space-050);
+    margin-block-end: calc(var(--bx-border-width-thin) * -1);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: none;
+  }
+
+  .bx-tabs__list::-webkit-scrollbar {
+    display: none;
+  }
+
+  /* A tab list wider than its container fades at the edge where more tabs wait. */
+  .bx-tabs__list--fade-start,
+  .bx-tabs__list--fade-end {
+    mask-image: linear-gradient(
+      to right,
+      transparent 0,
+      currentColor var(--_fade-start),
+      currentColor calc(100% - var(--_fade-end)),
+      transparent 100%
+    );
+  }
+
+  .bx-tabs__list--fade-start:dir(rtl),
+  .bx-tabs__list--fade-end:dir(rtl) {
+    mask-image: linear-gradient(
+      to left,
+      transparent 0,
+      currentColor var(--_fade-start),
+      currentColor calc(100% - var(--_fade-end)),
+      transparent 100%
+    );
+  }
+
+  .bx-tabs__list--fade-start {
+    --_fade-start: var(--bx-space-400);
+  }
+
+  .bx-tabs__list--fade-end {
+    --_fade-end: var(--bx-space-400);
+  }
+
+  .bx-tabs__tab {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    flex: none;
+    gap: var(--bx-space-100);
+    min-block-size: var(--bx-size-control-lg);
+    margin: 0;
+    padding: 0 var(--bx-space-250);
+    border: 0;
+    border-radius: var(--bx-radius-control) var(--bx-radius-control) 0 0;
+    background: transparent;
+    color: var(--bx-color-text-secondary);
+    font-family: var(--bx-type-label-lg-font-family);
+    font-weight: var(--bx-font-weight-medium);
+    font-size: var(--bx-type-label-lg-font-size);
+    line-height: var(--bx-type-label-lg-line-height);
+    letter-spacing: var(--bx-type-label-lg-letter-spacing);
+    white-space: nowrap;
+    cursor: pointer;
+    user-select: none;
+    transition:
+      background-color var(--bx-motion-duration-fast) var(--bx-motion-easing-standard),
+      color var(--bx-motion-duration-fast) var(--bx-motion-easing-standard);
+  }
+
+  /* Hover, pressed, and selected hover use a state layer: a tint of the tab's own text color. */
+  .bx-tabs__tab:hover {
+    background: color-mix(in srgb, currentColor calc(var(--bx-opacity-state-hover) * 100%), transparent);
+    color: var(--bx-color-text-primary);
+  }
+
+  .bx-tabs__tab:active {
+    background: color-mix(in srgb, currentColor calc(var(--bx-opacity-state-pressed) * 100%), transparent);
+  }
+
+  /* The ring sits inside the tab because the list scrolls and would clip a ring drawn outside. */
+  .bx-tabs__tab:focus-visible {
+    outline: var(--bx-focus-ring-width) solid var(--bx-focus-ring-color);
+    outline-offset: calc(var(--bx-focus-ring-width) * -1);
+  }
+
+  /* The selected indicator is 3 px: border.width.thick plus border.width.thin. */
+  .bx-tabs__tab::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: 0;
+    block-size: calc(var(--bx-border-width-thick) + var(--bx-border-width-thin));
+    border-radius: var(--bx-radius-detail) var(--bx-radius-detail) 0 0;
+    background: var(--bx-color-state-selected-border);
+    transform: scaleX(0);
+    transition: transform var(--bx-motion-duration-moderate) var(--bx-motion-easing-standard);
+  }
+
+  .bx-tabs__tab[aria-selected="true"] {
+    color: var(--bx-color-text-primary);
+    font-weight: var(--bx-font-weight-semibold);
+  }
+
+  .bx-tabs__tab[aria-selected="true"]::after {
+    transform: scaleX(1);
+  }
+
+  .bx-tabs__tab[aria-disabled="true"] {
+    color: var(--bx-color-text-disabled);
+    background: transparent;
+    cursor: not-allowed;
+  }
+
+  /* The hidden copy of the label in semibold reserves its width, so selecting a tab does not move the others. */
+  .bx-tabs__label {
+    display: inline-block;
+    text-align: center;
+  }
+
+  .bx-tabs__label::after {
+    content: attr(data-label);
+    display: block;
+    block-size: 0;
+    overflow: hidden;
+    visibility: hidden;
+    font-weight: var(--bx-font-weight-semibold);
+  }
+
+  .bx-tabs__icon {
+    flex: none;
+    inline-size: 1.25em;
+    block-size: 1.25em;
+  }
+
+  .bx-tabs__badge {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-inline-size: 1.75em;
+    block-size: 1.5em;
+    padding-inline: 0.5em;
+    border: var(--bx-border-width-thin) solid var(--bx-color-border-default);
+    border-radius: var(--bx-radius-badge);
+    background: var(--bx-color-background-surface-subtle);
+    color: var(--bx-color-text-secondary);
+    font-family: var(--bx-type-label-sm-font-family);
+    font-weight: var(--bx-font-weight-semibold);
+    font-size: var(--bx-type-label-sm-font-size);
+    line-height: 1;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .bx-tabs__tab[aria-selected="true"] .bx-tabs__badge {
+    border-color: var(--bx-color-state-selected-border);
+    background: var(--bx-color-state-selected);
+    color: var(--bx-color-text-brand);
+  }
+
+  .bx-tabs__panel {
+    padding-block: var(--bx-space-300);
+  }
+
+  /* Bordered panels of a record stack with the same space as on a page without tabs. */
+  .bx-tabs__panel ::slotted(bx-detail-panel:not(:first-child)) {
+    margin-block-start: var(--bx-space-300);
+  }
+
+  /* Contained: the tab bar sits on a card header and the selected tab joins the card body below it. */
+  .bx-tabs--contained .bx-tabs__header {
+    padding: var(--bx-space-100) var(--bx-space-100) 0;
+    border-start-start-radius: var(--bx-radius-container);
+    border-start-end-radius: var(--bx-radius-container);
+    background: var(--bx-color-background-surface-subtle);
+  }
+
+  .bx-tabs--contained .bx-tabs__tab[aria-selected="true"] {
+    background: var(--bx-color-background-surface);
+  }
+
+  .bx-tabs--contained .bx-tabs__tab[aria-selected="true"]:hover {
+    background: color-mix(in srgb, currentColor calc(var(--bx-opacity-state-hover) * 100%), var(--bx-color-background-surface));
+  }
+
+  .bx-tabs__panel--contained {
+    padding: var(--bx-space-300);
+  }
+
+  /* Vertical: the tabs are a column, and the line and the indicator stand between it and the panel. */
+  .bx-tabs--vertical .bx-tabs__list {
+    flex-direction: column;
+    margin-block-end: 0;
+    overflow-x: visible;
+  }
+
+  .bx-tabs--vertical .bx-tabs__tab {
+    justify-content: flex-start;
+    inline-size: 100%;
+    padding-block: var(--bx-space-100);
+    text-align: start;
+    white-space: normal;
+  }
+
+  .bx-tabs--vertical .bx-tabs__label {
+    min-inline-size: 0;
+    text-align: start;
+    overflow-wrap: anywhere;
+  }
+
+  .bx-tabs--vertical .bx-tabs__badge {
+    flex: none;
+    margin-inline-start: auto;
+  }
+
+  .bx-tabs--vertical .bx-tabs__tab::after {
+    inset-block: 0;
+    inset-inline: 0 auto;
+    inline-size: calc(var(--bx-border-width-thick) + var(--bx-border-width-thin));
+    block-size: auto;
+    border-radius: 0;
+    transform: scaleY(0);
+  }
+
+  .bx-tabs--vertical .bx-tabs__tab[aria-selected="true"]::after {
+    transform: scaleY(1);
+  }
+
+  @container (min-width: 480px) {
+    .bx-tabs--vertical {
+      display: flex;
+      align-items: stretch;
+    }
+
+    .bx-tabs--vertical .bx-tabs__header {
+      flex: 0 0 auto;
+      max-inline-size: 40%;
+      border-block-end: 0;
+      border-inline-end: var(--bx-border-width-thin) solid var(--bx-color-border-default);
+    }
+
+    .bx-tabs--vertical .bx-tabs__list {
+      margin-inline-end: calc(var(--bx-border-width-thin) * -1);
+    }
+
+    .bx-tabs--vertical .bx-tabs__tab {
+      border-radius: var(--bx-radius-control) 0 0 var(--bx-radius-control);
+    }
+
+    .bx-tabs--vertical .bx-tabs__tab:dir(rtl) {
+      border-radius: 0 var(--bx-radius-control) var(--bx-radius-control) 0;
+    }
+
+    .bx-tabs--vertical .bx-tabs__tab::after {
+      inset-inline: auto 0;
+    }
+
+    .bx-tabs--vertical ::slotted(bx-tabs-panel) {
+      flex: 1 1 0;
+      min-inline-size: 0;
+      padding-inline-start: var(--bx-space-300);
+    }
+
+    .bx-tabs--vertical.bx-tabs--contained .bx-tabs__header {
+      padding: var(--bx-space-100) 0 var(--bx-space-100) var(--bx-space-100);
+      border-radius: var(--bx-radius-container) 0 0 var(--bx-radius-container);
+    }
+
+    .bx-tabs--vertical.bx-tabs--contained .bx-tabs__header:dir(rtl) {
+      padding: var(--bx-space-100) var(--bx-space-100) var(--bx-space-100) 0;
+      border-radius: 0 var(--bx-radius-container) var(--bx-radius-container) 0;
+    }
+
+    .bx-tabs--vertical.bx-tabs--contained ::slotted(bx-tabs-panel) {
+      padding-inline-start: 0;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .bx-tabs__tab[aria-selected="true"]::after {
+      background: Highlight;
+    }
+  }
+}

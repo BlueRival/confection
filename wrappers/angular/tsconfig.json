@@ -1,0 +1,25 @@
+{
+  "extends": "../../.build/source-maps.tsconfig.json",
+  "compilerOptions": {
+    "target": "es2022",
+    "module": "es2022",
+    "moduleResolution": "bundler",
+    "lib": ["es2022", "dom"],
+    "declaration": true,
+    "experimentalDecorators": true,
+    "strict": true,
+    "skipLibCheck": true,
+    "rootDir": "../../.build/wrappers/angular",
+    "outDir": "../../dist/angular",
+    "typeRoots": ["./node_modules/@types"],
+    "paths": {
+      "design-system-library/dist/components": ["../../dist/components/index.d.ts"],
+      "design-system-library/dist/components/*.js": ["../../dist/components/*.d.ts"],
+      "@angular/core": ["./node_modules/@angular/core"],
+      "rxjs": ["./node_modules/rxjs"],
+      "tslib": ["./node_modules/tslib"]
+    }
+  },
+  "angularCompilerOptions": { "compilationMode": "partial", "strictTemplates": true },
+  "include": ["../../.build/wrappers/angular"]
+}

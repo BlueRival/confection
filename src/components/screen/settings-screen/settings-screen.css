@@ -1,0 +1,184 @@
+/* Implements layouts/settings-screen/spec.md, spec version 0.2.0. */
+@layer bx.elements {
+  /* The screen is a container, so the group navigation follows the width of the main region. */
+  .bx-settings-screen {
+    container-type: inline-size;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--bx-space-300);
+    align-items: start;
+  }
+
+  .bx-settings-screen__nav {
+    min-width: 0;
+  }
+
+  .bx-settings-screen__sections {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bx-space-400);
+    min-width: 0;
+  }
+
+  .bx-settings-screen__section {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bx-space-300);
+    padding: var(--bx-space-250);
+    border: var(--bx-border-width-thin) solid var(--bx-color-border-subtle);
+    border-radius: var(--bx-radius-container);
+    background: var(--bx-color-background-surface);
+  }
+
+  /* A section is a tag in the sections column. An anchor link or a focused heading scrolls below the sticky header. */
+  .bx-settings-screen__sections ::slotted(bx-settings-section) {
+    scroll-margin-block-start: calc(var(--bx-space-1000) * 2);
+  }
+
+  .bx-settings-screen__section-header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bx-space-050);
+  }
+
+  .bx-settings-screen__heading:focus {
+    outline: none;
+  }
+
+  .bx-settings-screen__description {
+    max-inline-size: 72ch;
+    color: var(--bx-color-text-secondary);
+    font-family: var(--bx-type-body-md-font-family);
+    font-size: var(--bx-type-body-md-font-size);
+    line-height: var(--bx-type-body-md-line-height);
+  }
+
+  /* Instant settings: a column of switches, each saved when it changes. A row is a switch or a row tag with an action,
+     and a hairline sits between rows. */
+  .bx-settings-screen__group {
+    min-width: 0;
+  }
+
+  .bx-settings-screen__group ::slotted(bx-switch),
+  .bx-settings-screen__group ::slotted(bx-settings-row) {
+    display: block;
+    padding-block: var(--bx-space-200);
+    border-block-start: var(--bx-border-width-thin) solid var(--bx-color-border-subtle);
+  }
+
+  .bx-settings-screen__group ::slotted(bx-switch) {
+    --_switch-size: 100%;
+  }
+
+  .bx-settings-screen__group ::slotted(bx-switch:first-child),
+  .bx-settings-screen__group ::slotted(bx-settings-row:first-child) {
+    border-block-start: 0;
+    padding-block-start: 0;
+  }
+
+  .bx-settings-screen__group ::slotted(bx-switch:last-child),
+  .bx-settings-screen__group ::slotted(bx-settings-row:last-child) {
+    padding-block-end: 0;
+  }
+
+  /* Grouped settings: a form with its fields and an actions row at the end. The form is the consumer's, so the
+     form takes the layout and the fields keep to a readable width. */
+  .bx-settings-screen__group ::slotted(form) {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bx-space-250);
+    max-inline-size: 60ch;
+  }
+
+  .bx-settings-screen__footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--bx-space-100) var(--bx-space-150);
+    padding-block-start: var(--bx-space-250);
+    border-block-start: var(--bx-border-width-thin) solid var(--bx-color-border-subtle);
+  }
+
+  .bx-settings-screen__status {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--bx-space-050);
+    min-block-size: var(--bx-size-target-min);
+    color: var(--bx-color-text-secondary);
+    font-family: var(--bx-type-body-sm-font-family);
+    font-size: var(--bx-type-body-sm-font-size);
+    line-height: var(--bx-type-body-sm-line-height);
+  }
+
+  .bx-settings-screen__status--saved {
+    color: var(--bx-color-text-success);
+  }
+
+  /* A status line under a list, such as the result of a switch. It takes no space while it is empty. */
+  .bx-settings-screen__status--block {
+    margin-block-start: var(--bx-space-200);
+  }
+
+  .bx-settings-screen__status--block:empty {
+    display: block;
+    min-block-size: 0;
+    margin: 0;
+  }
+
+  .bx-settings-screen__status-icon {
+    inline-size: 1.25em;
+    block-size: 1.25em;
+    flex: none;
+  }
+
+  /* The irreversible actions section is the last section. */
+  .bx-settings-screen__section--irreversible {
+    border-color: var(--bx-color-status-warning-border);
+  }
+
+  .bx-settings-screen__section--irreversible .bx-settings-screen__heading {
+    color: var(--bx-color-text-warning);
+  }
+
+  /* A row with a title, a description, and an action at its end. */
+  .bx-settings-screen__row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--bx-space-150) var(--bx-space-300);
+  }
+
+  .bx-settings-screen__row-text {
+    display: flex;
+    flex: 1 1 calc(var(--bx-space-1200) * 2);
+    flex-direction: column;
+    gap: var(--bx-space-025);
+    min-width: 0;
+  }
+
+  .bx-settings-screen__row-title {
+    font-family: var(--bx-type-label-lg-font-family);
+    font-weight: var(--bx-font-weight-semibold);
+    font-size: var(--bx-type-label-lg-font-size);
+    line-height: var(--bx-type-label-lg-line-height);
+  }
+
+  @container (min-width: 480px) {
+    .bx-settings-screen__section {
+      padding: var(--bx-space-300);
+    }
+  }
+
+  @container (min-width: 800px) {
+    .bx-settings-screen {
+      grid-template-columns: auto minmax(0, 1fr);
+      gap: var(--bx-space-500);
+    }
+
+    .bx-settings-screen__nav {
+      position: sticky;
+      inset-block-start: calc(var(--bx-space-1000) * 2);
+    }
+  }
+}

@@ -1,0 +1,66 @@
+// Implements components/kpi-strip/spec.md, spec version 0.2.0. Renders the css-elements KPI strip inside its shadow root.
+import { Component, Element, Prop, h } from '@stencil/core';
+import type { VNode } from '@stencil/core';
+import { applyDefaults } from '../../../shared/defaults';
+import { statBlockTemplate } from '../../../shared/stat-block/stat-block.helpers';
+import type { StatBlockData } from '../../../shared/stat-block/stat-block.types';
+
+// The defaults of the settings that hold a list: a setting that is not given takes its default (shared/defaults.ts).
+const DEFAULTS = {
+  items: [] as StatBlockData[],
+};
+
+/**
+ * A KPI strip shows 2 to 4 stat blocks in one bordered strip, with the period they share. The stat blocks are
+ * `bx-stat-block` tags between the tags, or the `items` property: [{ label, value, direction, sentiment, delta,
+ * context, href }]. An entry with an `href` has its label as a link that covers the whole item, as in a drill-down.
+ *
+ * @slot - The stat blocks, as `bx-stat-block` tags.
+ * @part base - The strip. It is a container, so its columns follow its own width.
+ * @part period - The period that all items share.
+ * @part items - The list that holds the items.
+ * @part item - One item of the `items` property.
+ * @part context - What the change of an item is compared with.
+ * @part delta - The change of an item, with its direction mark and hidden direction text.
+ * @part footer - The row of an item that holds the change and the context.
+ * @part label - What the number of an item counts or measures. It holds the link when the item has an `href`.
+ * @part link - The link of an item, drawn with its `href`.
+ * @part unit - The unit after the number of an item.
+ * @part value - The number of an item and its unit.
+ */
+@Component({
+  tag: 'bx-kpi-strip',
+  styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'kpi-strip.css', '../stat-block/stat-block.css', '../drill-down/drill-down.css', 'kpi-strip.host.css'],
+  shadow: true,
+})
+export class BxKpiStrip {
+  @Element() host!: HTMLElement;
+
+  /** The period that all items share. It is also the name of the strip for assistive technology. */
+  @Prop() period = '';
+  /** The entries to show, as a list. */
+  @Prop({ mutable: true }) items: StatBlockData[] = [];
+
+  componentWillRender(): void {
+    applyDefaults<BxKpiStrip>(this, DEFAULTS);
+  }
+
+  // A stat block between the tags is a list item for assistive technology.
+  private readonly markItems = (): void => {
+    [...this.host.children].forEach((child) => { if (!child.hasAttribute('role')) child.setAttribute('role', 'listitem'); });
+  };
+
+  render(): VNode {
+    return (
+      <section part="base" class="bx-kpi-strip" aria-label={this.period || 'Key figures'}>
+        {this.period ? <p part="period" class="bx-kpi-strip__period">{this.period}</p> : null}
+        <ul part="items" class="bx-kpi-strip__items" role="list">
+          {this.items.map((item) => (
+            <li part="item" class={{ 'bx-kpi-strip__item': true, 'bx-drill-down__item': Boolean(item.href) }}>{statBlockTemplate(item, false)}</li>
+          ))}
+          <slot onSlotchange={this.markItems}></slot>
+        </ul>
+      </section>
+    );
+  }
+}

@@ -1,0 +1,41 @@
+/* Implements components/chart-tooltip/spec.md, spec version 0.1.0. */
+/** A chart tooltip is a small panel next to the active mark that shows its value and name. */
+@layer bx.elements {
+  .bx-chart-tooltip {
+    position: absolute;
+    z-index: var(--bx-z-tooltip);
+    display: flex;
+    flex-direction: column;
+    gap: var(--bx-space-025);
+    max-inline-size: 32ch;
+    padding: var(--bx-space-100) var(--bx-space-150);
+    border-radius: var(--bx-radius-container);
+    background: var(--bx-color-background-inverse);
+    color: var(--bx-color-text-inverse);
+    box-shadow: var(--bx-elevation-3);
+    pointer-events: none;
+  }
+
+  .bx-chart-tooltip__value {
+    font-family: var(--bx-type-label-lg-font-family);
+    font-weight: var(--bx-font-weight-bold);
+    font-size: var(--bx-type-label-lg-font-size);
+    line-height: var(--bx-type-label-lg-line-height);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .bx-chart-tooltip__label {
+    font-family: var(--bx-type-label-sm-font-family);
+    font-size: var(--bx-type-label-sm-font-size);
+    line-height: var(--bx-type-label-sm-line-height);
+  }
+
+  .bx-chart-tooltip__key {
+    display: inline-block;
+    inline-size: var(--bx-space-150);
+    block-size: var(--bx-border-width-thick);
+    margin-inline-end: var(--bx-space-050);
+    vertical-align: middle;
+    border-radius: var(--bx-radius-pill);
+  }
+}

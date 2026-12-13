@@ -1,0 +1,14 @@
+/* Implements components/helper-text/spec.md, spec version 0.1.0. */
+/** Helper text is muted small text under a heading or a field that explains what to enter or what the content means. */
+@layer bx.elements {
+  .bx-helper-text {
+    max-inline-size: 60ch;
+    color: var(--bx-color-text-secondary);
+    font-family: var(--bx-type-body-sm-font-family);
+    font-weight: var(--bx-type-body-sm-font-weight);
+    font-size: var(--bx-type-body-sm-font-size);
+    line-height: var(--bx-type-body-sm-line-height);
+    letter-spacing: var(--bx-type-body-sm-letter-spacing);
+    text-wrap: pretty;
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "z": {
+    "base": {
+      "$type": "number",
+      "$value": 0,
+      "$description": "Page content."
+    },
+    "raised": {
+      "$type": "number",
+      "$value": 10,
+      "$description": "Raised content, such as a hovered card."
+    },
+    "sticky": {
+      "$type": "number",
+      "$value": 100,
+      "$description": "Sticky headers and sticky table headers."
+    },
+    "dropdown": {
+      "$type": "number",
+      "$value": 1000,
+      "$description": "Menus and dropdown lists."
+    },
+    "overlay": {
+      "$type": "number",
+      "$value": 2000,
+      "$description": "The scrim behind modal content, and screen-wide overlays."
+    },
+    "modal": {
+      "$type": "number",
+      "$value": 3000,
+      "$description": "Dialogs and other modal content."
+    },
+    "toast": {
+      "$type": "number",
+      "$value": 4000,
+      "$description": "Toasts, shown over dialogs."
+    },
+    "tooltip": {
+      "$type": "number",
+      "$value": 5000,
+      "$description": "Tooltips and the skip link, shown above everything else."
+    }
+  }
+}

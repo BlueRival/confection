@@ -1,0 +1,4 @@
+/* The position is that of the floating action button. An open list is above the sticky parts of the page. */
+:host([open]) {
+  z-index: var(--bx-z-dropdown);
+}

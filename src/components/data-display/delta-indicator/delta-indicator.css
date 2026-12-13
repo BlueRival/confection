@@ -1,0 +1,54 @@
+/* Implements components/delta-indicator/spec.md, spec version 0.1.0. */
+@layer bx.elements {
+  .bx-delta-indicator {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--bx-space-050);
+    color: var(--bx-color-text-secondary);
+    font-family: var(--bx-type-label-md-font-family);
+    font-weight: var(--bx-type-label-md-font-weight);
+    font-size: var(--bx-type-label-md-font-size);
+    line-height: var(--bx-type-label-md-line-height);
+    letter-spacing: var(--bx-type-label-md-letter-spacing);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  /* The direction mark: a triangle or bar drawn in the text color. */
+  .bx-delta-indicator::before {
+    content: "";
+    flex: none;
+    inline-size: 0.75em;
+    block-size: 0.75em;
+    background: currentColor;
+    forced-color-adjust: none;
+  }
+
+  .bx-delta-indicator--increase::before {
+    clip-path: polygon(50% 8%, 100% 92%, 0 92%);
+  }
+
+  .bx-delta-indicator--decrease::before {
+    clip-path: polygon(0 8%, 100% 8%, 50% 92%);
+  }
+
+  .bx-delta-indicator--none::before {
+    clip-path: polygon(0 38%, 100% 38%, 100% 62%, 0 62%);
+  }
+
+  .bx-delta-indicator--positive {
+    color: var(--bx-color-text-success);
+  }
+
+  .bx-delta-indicator--negative {
+    color: var(--bx-color-text-error);
+  }
+
+  .bx-delta-indicator--sm {
+    font-family: var(--bx-type-label-sm-font-family);
+    font-weight: var(--bx-type-label-sm-font-weight);
+    font-size: var(--bx-type-label-sm-font-size);
+    line-height: var(--bx-type-label-sm-line-height);
+    letter-spacing: var(--bx-type-label-sm-letter-spacing);
+  }
+}

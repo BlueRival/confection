@@ -1,0 +1,89 @@
+import { describe, expect, it } from 'vitest';
+import { mount, ready, rendered } from '../../../../spec-support/mount.ts';
+import { mountElement } from '../../../../spec-support/mount-sample.ts';
+import { allInside, click, inside } from '../../../../spec-support/user.ts';
+import './key-value-list-row.tsx';
+import './key-value-list.tsx';
+import { checkContract } from '../../../../spec-support/contract.ts';
+import { samples } from './key-value-list.samples.ts';
+
+describe('key-value-list', () => {
+  it('renders bx-key-value-list with its defaults', async () => {
+    const host = await mount('<bx-key-value-list></bx-key-value-list>');
+    expect(host.classList.contains('hydrated')).toBe(true);
+  });
+});
+
+const LIST = 'bx-key-value-list';
+const skeletonRows = (host: HTMLElement): number => allInside(host, '[data-skeleton-row]').length;
+const settle = async (): Promise<void> => { await rendered(); await rendered(); };
+
+describe('skeleton mode, through key-value-list', () => {
+  it('draws the skeleton rows while the flag is set: busy to assistive technology, hidden and inert inside, and back to the data when the flag goes', async () => {
+    const host = await mountElement(LIST, { rows: [{ label: 'Region', value: 'central-1' }] });
+    expect([host.hasAttribute('aria-busy'), skeletonRows(host)]).toEqual([false, 0]);
+    host.setAttribute('skeleton', '');
+    await settle();
+    const drawing = inside(host, '[part="skeleton"]');
+    expect([host.getAttribute('aria-busy'), skeletonRows(host), drawing.getAttribute('aria-hidden'), drawing.hasAttribute('inert')]).toEqual(['true', 5, 'true', true]);
+    host.removeAttribute('skeleton');
+    await settle();
+    expect([host.hasAttribute('aria-busy'), skeletonRows(host), allInside(host, '[part="row"]').length]).toEqual([false, 0, 1]);
+  });
+
+  it('draws the number of rows that skeleton-rows gives, and 5 when it is not a whole number of 0 or more', async () => {
+    const counts: number[] = [];
+    for (const rows of [2, 0, -1, 1.5]) {
+      const host = await mountElement(LIST, { skeletonRows: rows });
+      host.setAttribute('skeleton', '');
+      await settle();
+      counts.push(skeletonRows(host));
+    }
+    expect(counts).toEqual([2, 0, 5, 5]);
+  });
+
+  it('is set by the method: on, cascading, loaded for everything inside, and removed', async () => {
+    const host = await mountElement(LIST);
+    const set = async (...args: unknown[]): Promise<string | null> => {
+      await Reflect.get(host, 'skeleton').call(host, ...args);
+      return host.getAttribute('skeleton');
+    };
+    expect([await set(true), await set(true, { cascade: true }), await set(false, { cascade: true }), await set(false)]).toEqual(['on', 'cascade', 'off', null]);
+  });
+
+  it('reaches a component inside only when the flag cascades, and the nearest flag wins, also for one added later', async () => {
+    const inner = '<bx-key-value-list></bx-key-value-list>';
+    await mount(`<bx-key-value-list skeleton="on">${inner}</bx-key-value-list><bx-key-value-list skeleton="cascade">${inner}</bx-key-value-list>
+      <bx-key-value-list skeleton="cascade"><bx-key-value-list skeleton="off"></bx-key-value-list></bx-key-value-list>`);
+    await Promise.all([...document.body.querySelectorAll(LIST)].map(ready));
+    await settle();
+    const [own, cascading, loaded] = [...document.body.children] as HTMLElement[];
+    const busy = (host: HTMLElement): boolean => host.querySelector(LIST)?.hasAttribute('aria-busy') ?? false;
+    expect([busy(own!), busy(cascading!), busy(loaded!)]).toEqual([false, true, false]);
+    const later = document.createElement(LIST);
+    cascading!.append(later);
+    await ready(later);
+    await settle();
+    expect(later.getAttribute('aria-busy')).toBe('true');
+  });
+
+  it('lets a click reach no listener while it is a skeleton', async () => {
+    const host = await mountElement(LIST);
+    host.setAttribute('skeleton', '');
+    await settle();
+    const clicks: number[] = [];
+    host.addEventListener('click', () => clicks.push(1));
+    const event = await click(inside(host, '[part="skeleton"]'));
+    expect([clicks, event.defaultPrevented]).toEqual([[], true]);
+    host.removeAttribute('skeleton');
+    await settle();
+    await click(host);
+    expect(clicks).toEqual([1]);
+  });
+});
+
+checkContract(import.meta.dirname, samples, {
+  parts: ['skeleton'],
+  slots: [''],
+  settings: ['skeletonRows'],
+});

@@ -1,0 +1,212 @@
+// Implements components/stacked-area-chart/spec.md, spec version 0.1.0. Extends the line chart: the same dates, series,
+// legend, reading, and crosshair, with each series drawn as a band on top of the one before it.
+import { Component, Element, Fragment, h } from '@stencil/core';
+import type { VNode } from '@stencil/core';
+import { formatValue, linearScale, niceTicks, tickFormat } from '../../../shared/chart.helpers';
+import type { ChartReading, ChartRow } from '../../../shared/chart.helpers';
+import { AXIS_GLYPH, FONT as LABEL_FONT, LONG, NAME_SHARE, SHORT, dateAxisLabels, tickColumn, time, wrapOrCut } from '../../../shared/chart-parts/chart-parts';
+import { nth } from '../../../shared/chart-parts/chart-parts.labels';
+import { BxLineChartBase } from '../../../shared/line-chart/line-chart-base';
+import type { LineSeries } from '../../../shared/line-chart/line-chart.types';
+import { bandName } from './stacked-area-chart.parts';
+import { NAME_LINE, spreadNames } from './stacked-area-chart.helpers';
+
+// What renderPlot measures once and the parts of the drawing share.
+interface Stack {
+  w: number;
+  left: number;
+  right: number;
+  top: number;
+  bottom: number;
+  base: number;
+  last: number;
+  xs: number[];
+  y: (v: number) => number;
+  ticks: number[];
+  fmtTick: (v: number) => string;
+  tops: number[][];
+  names: string[][];
+  firsts: number[];
+  ts: number[];
+  x: (t: number) => number;
+}
+
+/**
+ * A chart that shows how parts of a total change over time. Each series is a band stacked on the one before it, the
+ * first series at the bottom. `series` is [{ key, label, slot? }]. `data` is [{ date: '2026-10-01', values: { [key]:
+ * number } }], in date order. A missing value counts as 0.
+ *
+ * @fires bx-point-focus - When a date becomes the active reading, by pointer or keyboard. detail: { index, date, values }.
+ * @part figure - The figure that holds the legend, the plot, the summary, and the data table.
+ * @part legend - The list of series.
+ * @part plot - The focusable plot area.
+ * @part tooltip - The tooltip.
+ * @part table - The data table disclosure.
+ */
+@Component({
+  tag: 'bx-stacked-area-chart',
+  styleUrls: [
+    '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../../data-display/table/table.css', '../../data-display/legend/legend.css',
+    '../chart-axis/chart-axis.css', '../chart-tooltip/chart-tooltip.css', '../chart-data-table/chart-data-table.css',
+    '../reference-line/reference-line.css', '../chart-annotation/chart-annotation.css', '../line-chart/line-chart.css',
+    '../../data-display/legend/legend.css', 'stacked-area-chart.css',
+    '../../media/skeleton-shape/skeleton-shape.css', '../../feedback/skeleton-loader/skeleton-loader.css', 'stacked-area-chart.host.css',
+  ],
+  shadow: true,
+})
+export class BxStackedAreaChart extends BxLineChartBase {
+  @Element() host!: HTMLElement;
+
+  protected override kind = 'Stacked area chart';
+
+  private num(row: ChartRow, s: LineSeries): number {
+    const v = row.values?.[s.key];
+    return Math.max(0, typeof v === 'number' ? v : 0);
+  }
+
+  private total(row: ChartRow): number { return this.series.reduce((sum, s) => sum + this.num(row, s), 0); }
+
+  protected override get tableColumns(): string[] { return [...super.tableColumns, 'Total']; }
+  protected override get tableRows(): string[][] { return super.tableRows.map((row, i) => [...row, formatValue(this.total(this.dates[i] ?? {}), this.fmt)]); }
+
+  protected override reading(i: number = this.active): ChartReading | null {
+    const r = super.reading(i);
+    return r ? { ...r, value: `${r.value}. Total ${formatValue(this.total(this.dates[i] ?? {}), this.fmt)}` } : r;
+  }
+
+  protected override get figureClass(): string { return 'bx-chart-axis'; }
+  protected override get readUnit(): string { return 'value'; }
+
+  protected override renderLegend(): VNode | null {
+    if (this.series.length < 2 || this.hideLegend) return null;
+    return (
+      <ul class="bx-legend" part="legend" role="list" aria-label="Series">
+        {this.series.map((s, i) => (
+          <li class="bx-legend__item">
+            <span class={`bx-legend__swatch bx-legend__swatch--${this.slotOf(s, i)}`} aria-hidden="true"></span>
+            <span class="bx-legend__label">{s.label}</span>
+          </li>
+        ))}
+      </ul>
+    );
+  }
+
+  // The tooltip lists the series in the order of the stack, top band first, then the total.
+  protected override renderTooltip(): VNode | null {
+    const d = this.dates[this.active];
+    if (!d) return null;
+    const rows = this.series.map((s, i) => ({ s, i })).reverse();
+    return (
+      <div class="bx-chart-tooltip" part="tooltip" aria-hidden="true">
+        <span class="bx-chart-tooltip__label">{LONG.format(time(d.date))}</span>
+        <div class="bx-stacked-area-chart__tip">
+          {rows.map(({ s, i }) => (
+            <div class="bx-stacked-area-chart__tip-row">
+              <span class={`bx-stacked-area-chart__key bx-stacked-area-chart__key--s${this.slotOf(s, i)}`}></span>
+              <span>{s.label}</span>
+              <span class="bx-stacked-area-chart__tip-value">{formatValue(this.num(d, s), this.fmt)}</span>
+            </div>
+          ))}
+          <div class="bx-stacked-area-chart__tip-row bx-stacked-area-chart__tip-row--total">
+            <span>Total</span>
+            <span class="bx-stacked-area-chart__tip-value">{formatValue(this.total(d), this.fmt)}</span>
+          </div>
+        </div>
+      </div>
+    );
+  }
+
+  // Measures the drawing: the stack of every date, the margins, and the pixel of every date and value. Null when there is nothing to draw.
+  private measureStack(w: number, plotH: number): Stack | null {
+    const dates = this.dates;
+    const series = this.series;
+    if (!dates.length || !series.length) return null;
+    const ts = dates.map((d) => time(d.date));
+    // tops[s][d] is the upper edge of band s at date d.
+    const tops: number[][] = series.map(() => []);
+    dates.forEach((row) => {
+      let cum = 0;
+      series.forEach((s, i) => { cum += this.num(row, s); tops[i]?.push(cum); });
+    });
+    const ticks = niceTicks(0, Math.max(...dates.map((row) => this.total(row))), Math.max(2, Math.round(plotH / 64)));
+    const fmtTick = tickFormat(ticks, this.fmt);
+    const left = tickColumn(ticks, fmtTick);
+    const last = dates.length - 1;
+    // Every band has its name at the right of its end, wrapped to at most 2 lines. The margin for the names is as wide as the widest line plus 16 px, and at most a third
+    // of the chart. The values of the bands stay in the tooltip and in the table.
+    const glyph = LABEL_FONT * AXIS_GLYPH;
+    const names = series.map((s) => wrapOrCut(s.label, Math.max(4, Math.floor((w * NAME_SHARE - 16) / glyph)), 2));
+    const right = Math.ceil(Math.max(...names.flat().map((line) => line.length)) * glyph) + 16;
+    const top = 16;
+    const bottom = 32;
+    const y = linearScale([0, nth(ticks, -1)], [plotH - bottom, top]);
+    const xMin = nth(ts, 0);
+    const xMax = nth(ts, -1);
+    const x = (t: number): number => left + 8 + ((t - xMin) / (xMax - xMin || 1)) * (w - right - left - 8);
+    const base = y(0);
+    // The middles of the first lines of the names.
+    const lastRow = dates[last] ?? {};
+    const firsts = series.map((s, i) => (y(nth(tops[i] ?? [], last)) + y(nth(tops[i] ?? [], last) - this.num(lastRow, s))) / 2 - (((names[i] ?? []).length - 1) * NAME_LINE) / 2);
+    return { w, left, right, top, bottom, base, last, xs: ts.map(x), y, ticks, fmtTick, tops, names, firsts, ts, x };
+  }
+
+  private renderStackTicks(p: Stack): VNode[] {
+    return p.ticks.map((t) => (
+      <Fragment>
+        <line class={t === 0 ? 'bx-chart-axis__baseline' : 'bx-chart-axis__grid'} x1={p.left} x2={p.w - p.right + 8} y1={Math.round(p.y(t)) + 0.5} y2={Math.round(p.y(t)) + 0.5}></line>
+        <text class="bx-chart-axis__tick" x={p.left - 8} y={p.y(t)} dy="0.32em" text-anchor="end">{p.fmtTick(t)}</text>
+      </Fragment>
+    ));
+  }
+
+  private renderStackDates(p: Stack, plotH: number): VNode[] {
+    const labels = dateAxisLabels({ ts: p.ts, room: p.w - p.right - p.left, x: p.x, text: (t) => SHORT.format(t), start: p.left, y: plotH - p.bottom + 20 });
+    return labels.map(({ text, x: lx, anchor }) => <text class="bx-chart-axis__category" x={lx} y={plotH - p.bottom + 20} text-anchor={anchor}>{text}</text>);
+  }
+
+  // The path of the upper edge of band i, and of the lower edge (the base for the first band).
+  private edge(p: Stack, i: number): string[] { return (p.tops[i] ?? []).map((v, d) => `${nth(p.xs, d).toFixed(1)},${p.y(v).toFixed(1)}`); }
+  private lower(p: Stack, i: number): string[] { return i === 0 ? p.xs.map((px) => `${px.toFixed(1)},${p.base.toFixed(1)}`) : this.edge(p, i - 1); }
+
+  private renderBands(p: Stack): VNode[] {
+    return this.series.map((s, i) => (
+      <path class={`bx-stacked-area-chart__band bx-stacked-area-chart__band--s${this.slotOf(s, i)}`} d={`M${this.edge(p, i).join('L')}L${this.lower(p, i).reverse().join('L')}Z`}></path>
+    ));
+  }
+
+  // The name of a band is centered on the end of the band. Names that would touch are spread apart, each at least a row from the next, and a name moved off its band
+  // is joined to it by a leader.
+  private renderNames(p: Stack): VNode[] {
+    const nameYs = spreadNames(p.firsts, p.names.map((lines) => lines.length), { lo: p.top, hi: p.base });
+    return this.series.flatMap((_, i) => bandName({ x: nth(p.xs, p.last), y: nth(p.firsts, i), labelY: nth(nameYs, i), lines: p.names[i] ?? [] }));
+  }
+
+  private renderStackActive(p: Stack): VNode[] {
+    const cx = nth(p.xs, this.active);
+    return this.series.flatMap((s, i) => [
+      <circle class="bx-line-chart__ring" cx={cx} cy={p.y(nth(p.tops[i] ?? [], this.active))} r="6"></circle>,
+      <circle class={`bx-line-chart__dot bx-line-chart__dot--s${this.slotOf(s, i)}`} cx={cx} cy={p.y(nth(p.tops[i] ?? [], this.active))} r="4"></circle>,
+    ]);
+  }
+
+  protected override renderPlot(w: number, plotH: number): VNode | null {
+    const p = this.measureStack(w, plotH);
+    if (!p) return null;
+    const activeRow = this.active >= 0 ? this.dates[this.active] : undefined;
+    if (activeRow) this.anchor = { x: nth(p.xs, this.active), y: p.top };
+    const hit = Math.round(nth(p.xs, this.active)) + 0.5;
+    return (
+      <Fragment>
+        {this.renderStackTicks(p)}
+        {this.renderStackDates(p, plotH)}
+        {this.renderBands(p)}
+        {activeRow ? <line class="bx-line-chart__crosshair" x1={hit} x2={hit} y1={p.top} y2={p.base}></line> : null}
+        {this.series.map((s, i) => <path class={`bx-line-chart__line bx-line-chart__line--s${this.slotOf(s, i)}`} d={`M${this.edge(p, i).join('L')}`}></path>)}
+        {this.renderNames(p)}
+        {activeRow ? this.renderStackActive(p) : null}
+        <rect class="bx-chart-axis__hit" x={p.left} y={p.top} width={Math.max(0, p.w - p.right - p.left + 8)} height={p.base - p.top}
+          onPointerMove={(e: PointerEvent) => this.pick(e, p.xs)} onPointerDown={(e: PointerEvent) => this.pick(e, p.xs)}></rect>
+      </Fragment>
+    );
+  }
+}

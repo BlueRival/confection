@@ -1,0 +1,67 @@
+/* Implements components/unavailable-connector/spec.md, spec version 0.1.0. */
+/** An unavailable connector is a connector that shows a path that does not carry traffic, in neutral color when it was closed on purpose and in the error color when it broke or is blocked. */
+@layer bx.elements {
+  .bx-unavailable-connector {
+    fill: none;
+  }
+
+  .bx-unavailable-connector__line {
+    fill: none;
+    stroke: var(--bx-color-text-tertiary);
+    stroke-width: var(--bx-border-width-thick);
+    stroke-linejoin: round;
+    stroke-linecap: butt;
+    stroke-dasharray: 12 5 2 5;
+  }
+
+  /* The break mark sits on the line. A route closed on purpose is neutral and carries a bar. A route that broke or is
+     blocked carries the error color and a cross. */
+  .bx-unavailable-connector__break {
+    fill: var(--bx-color-background-surface);
+    stroke: var(--bx-color-text-tertiary);
+    stroke-width: var(--bx-border-width-thick);
+  }
+
+  .bx-unavailable-connector__bar {
+    fill: none;
+    stroke: var(--bx-color-text-secondary);
+    stroke-width: var(--bx-border-width-thick);
+    stroke-linecap: round;
+  }
+
+  .bx-unavailable-connector__cross {
+    fill: none;
+    stroke: var(--bx-color-status-error-icon);
+    stroke-width: var(--bx-border-width-thick);
+    stroke-linecap: round;
+  }
+
+  .bx-unavailable-connector__status {
+    font-family: var(--bx-type-label-sm-font-family);
+    font-weight: var(--bx-type-label-sm-font-weight);
+    font-size: var(--bx-type-label-sm-font-size);
+    line-height: var(--bx-type-label-sm-line-height);
+    letter-spacing: var(--bx-type-label-sm-letter-spacing);
+    fill: var(--bx-color-text-secondary);
+    text-anchor: middle;
+    dominant-baseline: central;
+  }
+
+  .bx-unavailable-connector--blocked .bx-unavailable-connector__break {
+    stroke: var(--bx-color-status-error-icon);
+  }
+
+  .bx-unavailable-connector--blocked .bx-unavailable-connector__status {
+    fill: var(--bx-color-status-error-text);
+  }
+
+  /* A drawing keeps a readable size. A narrow figure scrolls it sideways, and a wide figure stops it from growing. */
+  .bx-unavailable-connector__canvas {
+    display: block;
+    inline-size: 100%;
+    min-inline-size: 40em;
+    max-inline-size: 64em;
+    margin-inline: auto;
+    block-size: auto;
+  }
+}

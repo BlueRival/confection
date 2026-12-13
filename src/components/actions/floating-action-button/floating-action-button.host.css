@@ -1,0 +1,16 @@
+/* A sticky button takes its own room at the end of the page, so it needs no empty space below the content. The margins put it in the corner. */
+:host {
+  position: sticky;
+  inset-block-end: calc(var(--bx-space-200) + env(safe-area-inset-bottom));
+  z-index: var(--bx-z-sticky);
+  display: block;
+  inline-size: fit-content;
+  margin-block-start: auto;
+  margin-inline: auto var(--bx-space-200);
+}
+
+@media print {
+  :host {
+    display: none;
+  }
+}

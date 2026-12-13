@@ -1,0 +1,6 @@
+{
+  "extends": "../tsconfig.json",
+  "compilerOptions": { "noEmit": true, "allowImportingTsExtensions": true, "types": ["node"] },
+  "include": ["../src/**/*.spec.ts", "../src/**/*.test.ts", "../src/**/*.samples.ts", "../builder/**/*.spec.ts", "./*.ts", "../builder/lib/engines/culori.d.ts", "../src/components.d.ts", "../vitest.spec.config.ts", "../stencil.spec.config.ts"],
+  "exclude": []
+}

@@ -1,0 +1,9 @@
+:host {
+  display: inline-flex;
+  vertical-align: middle;
+  max-inline-size: 100%;
+}
+
+:host([hidden]) {
+  display: none;
+}

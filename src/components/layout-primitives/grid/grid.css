@@ -1,0 +1,41 @@
+/* Implements components/grid/spec.md, spec version 0.1.0. */
+/** A grid places its children in equal columns, and reduces the number of columns as its container narrows. */
+@layer bx.elements {
+  .bx-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--bx-space-300);
+  }
+
+  /* Each cell is a container, so items inside a cell respond to the cell width. */
+  .bx-grid > * {
+    container-type: inline-size;
+    min-width: 0;
+  }
+
+  .bx-grid--tight {
+    gap: var(--bx-space-200);
+  }
+
+  .bx-grid--loose {
+    gap: var(--bx-space-400);
+  }
+
+  @container (min-width: 480px) {
+    .bx-grid--cols-2,
+    .bx-grid--cols-3,
+    .bx-grid--cols-4 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @container (min-width: 800px) {
+    .bx-grid--cols-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .bx-grid--cols-4 {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+}

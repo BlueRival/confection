@@ -1,0 +1,193 @@
+{
+  "breakpoint": {
+    "compact": {
+      "$type": "dimension",
+      "$value": {
+        "value": 0,
+        "unit": "px"
+      },
+      "$description": "Layouts for phones and narrow screens."
+    },
+    "medium": {
+      "$type": "dimension",
+      "$value": {
+        "value": 600,
+        "unit": "px"
+      },
+      "$description": "Layouts for tablets."
+    },
+    "expanded": {
+      "$type": "dimension",
+      "$value": {
+        "value": 1024,
+        "unit": "px"
+      },
+      "$description": "Layouts for laptops and narrow desktop windows."
+    },
+    "large": {
+      "$type": "dimension",
+      "$value": {
+        "value": 1440,
+        "unit": "px"
+      },
+      "$description": "Layouts for desktop screens."
+    },
+    "xlarge": {
+      "$type": "dimension",
+      "$value": {
+        "value": 1920,
+        "unit": "px"
+      },
+      "$description": "Layouts for very wide screens and large monitors."
+    }
+  },
+  "grid": {
+    "columns": {
+      "compact": {
+        "$type": "number",
+        "$value": 4,
+        "$description": "Columns that content is placed in, on phones and narrow screens."
+      },
+      "medium": {
+        "$type": "number",
+        "$value": 8,
+        "$description": "Columns that content is placed in, on tablets."
+      },
+      "expanded": {
+        "$type": "number",
+        "$value": 12,
+        "$description": "Columns that content is placed in, on laptops."
+      },
+      "large": {
+        "$type": "number",
+        "$value": 12,
+        "$description": "Columns that content is placed in, on desktop screens."
+      },
+      "xlarge": {
+        "$type": "number",
+        "$value": 16,
+        "$description": "Columns that content is placed in, on very wide screens."
+      }
+    },
+    "margin": {
+      "compact": {
+        "$type": "dimension",
+        "$value": {
+          "value": 16,
+          "unit": "px"
+        },
+        "$description": "Space between the page edge and the content, on phones and narrow screens."
+      },
+      "medium": {
+        "$type": "dimension",
+        "$value": {
+          "value": 24,
+          "unit": "px"
+        },
+        "$description": "Space between the page edge and the content, on tablets."
+      },
+      "expanded": {
+        "$type": "dimension",
+        "$value": {
+          "value": 32,
+          "unit": "px"
+        },
+        "$description": "Space between the page edge and the content, on laptops."
+      },
+      "large": {
+        "$type": "dimension",
+        "$value": {
+          "value": 40,
+          "unit": "px"
+        },
+        "$description": "Space between the page edge and the content, on desktop screens."
+      },
+      "xlarge": {
+        "$type": "dimension",
+        "$value": {
+          "value": 48,
+          "unit": "px"
+        },
+        "$description": "Space between the page edge and the content, on very wide screens."
+      }
+    },
+    "gutter": {
+      "compact": {
+        "$type": "dimension",
+        "$value": {
+          "value": 16,
+          "unit": "px"
+        },
+        "$description": "Space between columns, on phones and narrow screens."
+      },
+      "medium": {
+        "$type": "dimension",
+        "$value": {
+          "value": 24,
+          "unit": "px"
+        },
+        "$description": "Space between columns, on tablets."
+      },
+      "expanded": {
+        "$type": "dimension",
+        "$value": {
+          "value": 24,
+          "unit": "px"
+        },
+        "$description": "Space between columns, on laptops."
+      },
+      "large": {
+        "$type": "dimension",
+        "$value": {
+          "value": 32,
+          "unit": "px"
+        },
+        "$description": "Space between columns, on desktop screens."
+      },
+      "xlarge": {
+        "$type": "dimension",
+        "$value": {
+          "value": 32,
+          "unit": "px"
+        },
+        "$description": "Space between columns, on very wide screens."
+      }
+    }
+  },
+  "content": {
+    "max-width": {
+      "$type": "dimension",
+      "$value": {
+        "value": 1440,
+        "unit": "px"
+      },
+      "$description": "The widest that page content grows, leaving space outside on wider screens."
+    }
+  },
+  "container": {
+    "narrow": {
+      "$type": "dimension",
+      "$value": {
+        "value": 0,
+        "unit": "px"
+      },
+      "$description": "Components in a narrow space."
+    },
+    "default": {
+      "$type": "dimension",
+      "$value": {
+        "value": 480,
+        "unit": "px"
+      },
+      "$description": "Dialogs, drawers, and components in a space of medium width."
+    },
+    "wide": {
+      "$type": "dimension",
+      "$value": {
+        "value": 800,
+        "unit": "px"
+      },
+      "$description": "Wide dialogs and drawers, and components in a wide space."
+    }
+  }
+}

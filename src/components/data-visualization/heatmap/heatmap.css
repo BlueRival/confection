@@ -1,0 +1,99 @@
+/* Implements components/heatmap/spec.md, spec version 0.1.0. */
+@layer bx.elements {
+  .bx-heatmap {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bx-space-150);
+    min-inline-size: 0;
+  }
+
+  .bx-heatmap__cell {
+    fill: var(--bx-color-dataviz-sequential-blue-1);
+    stroke: none;
+    pointer-events: none;
+  }
+
+  .bx-heatmap__cell--blue-1 { fill: var(--bx-color-dataviz-sequential-blue-1); }
+  .bx-heatmap__cell--blue-2 { fill: var(--bx-color-dataviz-sequential-blue-2); }
+  .bx-heatmap__cell--blue-3 { fill: var(--bx-color-dataviz-sequential-blue-3); }
+  .bx-heatmap__cell--blue-4 { fill: var(--bx-color-dataviz-sequential-blue-4); }
+  .bx-heatmap__cell--blue-5 { fill: var(--bx-color-dataviz-sequential-blue-5); }
+  .bx-heatmap__cell--blue-6 { fill: var(--bx-color-dataviz-sequential-blue-6); }
+  .bx-heatmap__cell--blue-7 { fill: var(--bx-color-dataviz-sequential-blue-7); }
+  .bx-heatmap__cell--blue-8 { fill: var(--bx-color-dataviz-sequential-blue-8); }
+  .bx-heatmap__cell--blue-9 { fill: var(--bx-color-dataviz-sequential-blue-9); }
+
+  .bx-heatmap__cell--red-1 { fill: var(--bx-color-dataviz-sequential-red-1); }
+  .bx-heatmap__cell--red-2 { fill: var(--bx-color-dataviz-sequential-red-2); }
+  .bx-heatmap__cell--red-3 { fill: var(--bx-color-dataviz-sequential-red-3); }
+  .bx-heatmap__cell--red-4 { fill: var(--bx-color-dataviz-sequential-red-4); }
+  .bx-heatmap__cell--red-5 { fill: var(--bx-color-dataviz-sequential-red-5); }
+  .bx-heatmap__cell--red-6 { fill: var(--bx-color-dataviz-sequential-red-6); }
+  .bx-heatmap__cell--red-7 { fill: var(--bx-color-dataviz-sequential-red-7); }
+  .bx-heatmap__cell--red-8 { fill: var(--bx-color-dataviz-sequential-red-8); }
+  .bx-heatmap__cell--red-9 { fill: var(--bx-color-dataviz-sequential-red-9); }
+
+  .bx-heatmap__cell--empty {
+    fill: var(--bx-color-background-surface-subtle);
+  }
+
+  .bx-heatmap__cell--active {
+    fill: none;
+    stroke: var(--bx-color-text-primary);
+    stroke-width: var(--bx-border-width-thick);
+  }
+
+  .bx-heatmap__none {
+    stroke: var(--bx-color-text-tertiary);
+    stroke-width: var(--bx-border-width-thick);
+    pointer-events: none;
+  }
+
+  /* The text of a value takes the text color that has 4.5:1 contrast with its cell in both modes. */
+  .bx-heatmap__value {
+    fill: var(--bx-color-text-primary);
+    font-family: var(--bx-type-label-sm-font-family);
+    font-weight: var(--bx-type-label-sm-font-weight);
+    font-size: var(--bx-type-label-sm-font-size);
+    font-variant-numeric: tabular-nums;
+    pointer-events: none;
+  }
+
+  .bx-heatmap__value--mid { fill: var(--bx-color-dataviz-ink-on-pale); }
+  .bx-heatmap__value--high { fill: var(--bx-color-text-inverse); }
+
+  .bx-heatmap__scale {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--bx-space-100);
+    color: var(--bx-color-text-secondary);
+    font-family: var(--bx-type-label-sm-font-family);
+    font-weight: var(--bx-type-label-sm-font-weight);
+    font-size: var(--bx-type-label-sm-font-size);
+    line-height: var(--bx-type-label-sm-line-height);
+  }
+
+  .bx-heatmap__scale-title {
+    margin-inline-end: var(--bx-space-100);
+  }
+
+  .bx-heatmap__scale-value {
+    font-variant-numeric: tabular-nums;
+  }
+
+  .bx-heatmap__scale-svg {
+    flex: none;
+  }
+
+  @media (forced-colors: active) {
+    .bx-heatmap__cell {
+      fill: Canvas;
+      stroke: CanvasText;
+    }
+
+    .bx-heatmap__value {
+      fill: CanvasText;
+    }
+  }
+}

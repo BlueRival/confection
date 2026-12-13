@@ -1,0 +1,34 @@
+/* Implements components/error-callout/spec.md, spec version 0.2.0. */
+@layer bx.elements {
+  /* Structure comes from callout.css. This block sets the error tone: the surface, the borders, and the
+     color that the icon and the title inherit. */
+  .bx-error-callout {
+    background: var(--bx-color-status-error-background);
+    border-color: var(--bx-color-status-error-border);
+    border-inline-start-color: var(--bx-color-status-error-icon);
+    color: var(--bx-color-status-error-text);
+  }
+
+  /* The list of errors, one link per field. */
+  .bx-error-callout__list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bx-space-100);
+    margin: 0;
+    padding-inline-start: var(--bx-space-250);
+    list-style: disc;
+  }
+
+  .bx-error-callout__link {
+    color: var(--bx-color-status-error-text);
+    font-family: var(--bx-type-label-lg-font-family);
+    font-weight: var(--bx-type-label-lg-font-weight);
+    font-size: var(--bx-type-label-lg-font-size);
+    line-height: var(--bx-type-label-lg-line-height);
+    text-decoration-line: underline;
+  }
+
+  .bx-error-callout__link:hover {
+    color: var(--bx-color-status-error-text);
+  }
+}

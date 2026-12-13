@@ -1,0 +1,48 @@
+/* Implements components/status-strip/spec.md, spec version 0.1.0. */
+@layer bx.elements {
+  .bx-status-strip {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bx-space-150);
+    min-inline-size: 0;
+  }
+
+  /* Status is shown by height and color: full height is operational, shorter is degraded, shortest is an outage. */
+  .bx-status-strip__block {
+    stroke: none;
+    pointer-events: none;
+  }
+
+  .bx-status-strip__block--operational { fill: var(--bx-color-dataviz-status-good); }
+  .bx-status-strip__block--degraded { fill: var(--bx-color-dataviz-status-caution); }
+  .bx-status-strip__block--outage { fill: var(--bx-color-dataviz-status-bad); }
+
+  .bx-status-strip__block--nodata {
+    fill: none;
+    stroke: var(--bx-color-dataviz-status-neutral);
+    stroke-width: var(--bx-border-width-thin);
+  }
+
+  .bx-status-strip__active {
+    fill: none;
+    stroke: var(--bx-color-text-primary);
+    stroke-width: var(--bx-border-width-thick);
+    pointer-events: none;
+  }
+
+  .bx-status-strip__key {
+    flex: none;
+  }
+
+  @media (forced-colors: active) {
+    .bx-status-strip__block--operational,
+    .bx-status-strip__block--degraded,
+    .bx-status-strip__block--outage {
+      fill: CanvasText;
+    }
+
+    .bx-status-strip__block--nodata {
+      stroke: CanvasText;
+    }
+  }
+}

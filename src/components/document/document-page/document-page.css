@@ -1,0 +1,226 @@
+/* Implements components/document-page/spec.md, spec version 0.1.0. */
+/** A document page is the frame of one sheet of paper, with its size, margins, running header slot, body region, and running footer slot. */
+@layer bx.elements {
+  /* The canvas is the surface behind one or more sheets. On a phone its edge is thinner, so that the sheet gets the room. */
+  .bx-document-page__canvas {
+    container-type: inline-size;
+    padding: min(var(--bx-space-400), 5%);
+    background: var(--bx-color-background-surface-sunken);
+    border-radius: var(--bx-radius-container);
+  }
+
+  /* One sheet. Letter portrait is 8.5 by 11 in, so 1 em at the body size (16 px, 12 pt) makes the paper 51 em wide.
+     Every offset below is a percentage of the sheet width, taken from the size in inches: 1 in is 11.7647 percent,
+     0.75 in is 8.8235 percent, and 0.5 in is 5.8824 percent. */
+  .bx-document-page {
+    --_margin-inline: 11.7647%;
+    --_header-top: 5.8824%;
+    --_body-top: 11.7647%;
+    --_band-inset-top: 4.5455%;
+    --_band-inset-inline: 5.8824%;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    inline-size: min(100%, 51em);
+    margin-inline: auto;
+    aspect-ratio: 8.5 / 11;
+    background: var(--_surface, var(--bx-color-background-surface));
+    border: var(--bx-border-width-thin) solid var(--bx-color-border-subtle);
+    box-shadow: var(--bx-elevation-2);
+    color: var(--_text, var(--bx-color-text-primary));
+    font-family: var(--bx-type-body-md-font-family);
+    font-weight: var(--bx-type-body-md-font-weight);
+    font-size: var(--bx-type-body-md-font-size);
+    line-height: var(--bx-type-body-md-line-height);
+    letter-spacing: var(--bx-type-body-md-letter-spacing);
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+    page: auto;
+  }
+
+  .bx-document-page--narrow-margins {
+    --_margin-inline: 8.8235%;
+  }
+
+  .bx-document-page--compact-margins {
+    --_margin-inline: 8.8235%;
+    --_header-top: 5.8824%;
+    --_body-top: 8.8235%;
+  }
+
+  /* Tabloid landscape is 17 by 11 in: 1 in is 5.8824 percent of the width, 0.5 in is 2.9412 percent. */
+  .bx-document-page--tabloid {
+    --_margin-inline: 5.8824%;
+    --_header-top: 2.9412%;
+    --_body-top: 5.8824%;
+    --_band-inset-inline: 2.9412%;
+    --_band-inset-top: 4.5455%;
+    inline-size: min(100%, 102em);
+    aspect-ratio: 17 / 11;
+    page: tabloid;
+  }
+
+  .bx-document-page__band {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline: 0;
+  }
+
+  .bx-document-page--inset-band .bx-document-page__band {
+    inset-block-start: var(--_band-inset-top);
+    inset-inline: var(--_band-inset-inline);
+  }
+
+  /* The running header sits 36 pt below the top edge. The row inside draws its own rule. */
+  .bx-document-page__header {
+    margin-block-start: var(--_header-top);
+    padding-inline: var(--_margin-inline);
+  }
+
+  .bx-document-page__body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: var(--bx-space-300);
+    min-width: 0;
+    padding-block: var(--_body-top) var(--_body-bottom, var(--bx-space-200));
+    padding-inline: var(--_margin-inline);
+  }
+
+  .bx-document-page__header + .bx-document-page__body {
+    padding-block-start: var(--bx-space-200);
+  }
+
+  /* The footer ends 36 pt above the bottom edge. */
+  .bx-document-page__footer {
+    margin-block-end: var(--_header-top);
+    padding-inline: var(--_margin-inline);
+  }
+
+  /* The figures strip is one row of 3 or 4 key figures. The text area of a page is narrower than the width at which
+     kpi-strip shows one row, so the page has its own strip. */
+  .bx-document-page__figures {
+    min-width: 0;
+    overflow: hidden;
+    background: var(--bx-color-background-surface);
+    border: var(--bx-border-width-thin) solid var(--bx-color-border-subtle);
+    border-radius: var(--bx-radius-container);
+    break-inside: avoid;
+  }
+
+  .bx-document-page__figures-period {
+    padding: var(--bx-space-100) var(--bx-space-200);
+    background: var(--bx-color-background-surface-subtle);
+    border-block-end: var(--bx-border-width-thin) solid var(--bx-color-border-subtle);
+    color: var(--bx-color-text-secondary);
+    font-family: var(--bx-type-label-md-font-family);
+    font-weight: var(--bx-type-label-md-font-weight);
+    font-size: var(--bx-type-label-md-font-size);
+    line-height: var(--bx-type-label-md-line-height);
+    letter-spacing: var(--bx-type-label-md-letter-spacing);
+  }
+
+  .bx-document-page__figure-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* Each figure is a container, so the stat block inside responds to its own width. */
+  .bx-document-page__figure {
+    container-type: inline-size;
+    min-width: 0;
+    padding: var(--bx-space-150);
+    border-block-start: var(--bx-border-width-thin) solid var(--bx-color-border-subtle);
+  }
+
+  .bx-document-page__figure:nth-child(-n + 2) {
+    border-block-start: 0;
+  }
+
+  .bx-document-page__figure:nth-child(even) {
+    border-inline-start: var(--bx-border-width-thin) solid var(--bx-color-border-subtle);
+  }
+
+  @container (min-width: 480px) {
+    .bx-document-page__figure-list {
+      grid-template-columns: none;
+      grid-auto-flow: column;
+      grid-auto-columns: minmax(0, 1fr);
+    }
+
+    .bx-document-page__figure {
+      border-block-start: 0;
+    }
+
+    .bx-document-page__figure + .bx-document-page__figure {
+      border-inline-start: var(--bx-border-width-thin) solid var(--bx-color-border-subtle);
+    }
+  }
+
+  /* Break rules for the content of the body. They have no effect on a screen. */
+  .bx-document-page__body :where(h1, h2, h3, h4, caption) {
+    break-after: avoid;
+  }
+
+  .bx-document-page__body :where(p, li, dd) {
+    orphans: 2;
+    widows: 2;
+  }
+
+  .bx-document-page__body :where(figure, tr, article, blockquote, [role="note"]) {
+    break-inside: avoid;
+  }
+
+  .bx-document-page__body :where(thead) {
+    display: table-header-group;
+  }
+
+  .bx-document-page__body :where(tfoot) {
+    display: table-footer-group;
+  }
+
+  @media print {
+    .bx-document-page__canvas {
+      padding: 0;
+      background: none;
+      border-radius: 0;
+    }
+
+    .bx-document-page {
+      inline-size: 51em;
+      block-size: 66em;
+      aspect-ratio: auto;
+      border: 0;
+      box-shadow: none;
+      overflow: clip;
+      break-after: page;
+      break-inside: avoid;
+    }
+
+    .bx-document-page--tabloid {
+      inline-size: 102em;
+    }
+
+    .bx-document-page:last-child {
+      break-after: auto;
+    }
+
+    .bx-document-page__body :where(a) {
+      text-decoration-line: underline;
+    }
+  }
+}
+
+/* The page box is the paper: the sheet draws its own margins. */
+@page {
+  size: letter portrait;
+  margin: 0;
+}
+
+@page tabloid {
+  size: ledger landscape;
+  margin: 0;
+}

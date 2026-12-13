@@ -1,0 +1,64 @@
+/* Implements components/actor-node/spec.md, spec version 0.1.0. */
+/** An actor node is a rounded box with a person icon that stands for a person or a group of people who use the system. */
+@layer bx.elements {
+  .bx-actor-node {
+    color: var(--bx-color-text-primary);
+  }
+
+  .bx-actor-node__shape {
+    fill: var(--bx-color-background-surface);
+    stroke: var(--bx-color-border-strong);
+    stroke-width: var(--bx-border-width-thin);
+    rx: min(var(--bx-radius-container), var(--bx-radius-lg));
+    ry: min(var(--bx-radius-container), var(--bx-radius-lg));
+  }
+
+  /* A group of people draws a second outline behind the first. */
+  .bx-actor-node__stack {
+    fill: var(--bx-color-background-surface-subtle);
+    stroke: var(--bx-color-border-strong);
+    stroke-width: var(--bx-border-width-thin);
+    rx: min(var(--bx-radius-container), var(--bx-radius-lg));
+    ry: min(var(--bx-radius-container), var(--bx-radius-lg));
+  }
+
+  .bx-actor-node__icon {
+    color: var(--bx-color-text-secondary);
+    font-size: var(--bx-type-title-md-font-size);
+    width: 1em;
+    height: 1em;
+    overflow: visible;
+  }
+
+  .bx-actor-node__label {
+    font-family: var(--bx-type-label-md-font-family);
+    font-weight: var(--bx-type-label-md-font-weight);
+    font-size: var(--bx-type-label-md-font-size);
+    line-height: var(--bx-type-label-md-line-height);
+    letter-spacing: var(--bx-type-label-md-letter-spacing);
+    fill: var(--bx-color-text-primary);
+    text-anchor: middle;
+    dominant-baseline: central;
+  }
+
+  .bx-actor-node__detail {
+    font-family: var(--bx-type-caption-font-family);
+    font-weight: var(--bx-type-caption-font-weight);
+    font-size: var(--bx-type-caption-font-size);
+    line-height: var(--bx-type-caption-line-height);
+    letter-spacing: var(--bx-type-caption-letter-spacing);
+    fill: var(--bx-color-text-secondary);
+    text-anchor: middle;
+    dominant-baseline: central;
+  }
+
+  /* A drawing keeps a readable size. A narrow figure scrolls it sideways, and a wide figure stops it from growing. */
+  .bx-actor-node__canvas {
+    display: block;
+    inline-size: 100%;
+    min-inline-size: 40em;
+    max-inline-size: 64em;
+    margin-inline: auto;
+    block-size: auto;
+  }
+}

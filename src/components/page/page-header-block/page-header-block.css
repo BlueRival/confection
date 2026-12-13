@@ -1,0 +1,95 @@
+/* Implements components/page-header-block/spec.md, spec version 0.1.0. */
+@layer bx.elements {
+  .bx-page-header-block {
+    display: block;
+    min-width: 0;
+  }
+
+  .bx-page-header-block__bar {
+    padding-block: var(--bx-space-300);
+    background: var(--bx-color-background-brand);
+    color: var(--bx-color-text-on-brand);
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .bx-page-header-block__layout {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bx-space-200);
+  }
+
+  .bx-page-header-block__identity {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bx-space-025);
+    min-width: 0;
+  }
+
+  .bx-page-header-block__site {
+    font-family: var(--bx-type-title-lg-font-family);
+    font-weight: var(--bx-type-title-lg-font-weight);
+    font-size: var(--bx-type-title-lg-font-size);
+    line-height: var(--bx-type-title-lg-line-height);
+    letter-spacing: var(--bx-type-title-lg-letter-spacing);
+    text-wrap: balance;
+  }
+
+  .bx-page-header-block__account {
+    font-family: var(--bx-type-body-sm-font-family);
+    font-weight: var(--bx-type-body-sm-font-weight);
+    font-size: var(--bx-type-body-sm-font-size);
+    line-height: var(--bx-type-body-sm-line-height);
+  }
+
+  .bx-page-header-block__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 var(--bx-space-200);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  /* The links may also be a elements that the consumer puts between the tags. */
+  .bx-page-header-block__link,
+  .bx-page-header-block__links ::slotted(a) {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: var(--bx-size-target-comfortable);
+    border-block-end: var(--bx-border-width-heavy) solid transparent;
+    color: var(--bx-color-text-on-brand);
+    font-family: var(--bx-type-label-md-font-family);
+    font-weight: var(--bx-type-label-md-font-weight);
+    font-size: var(--bx-type-label-md-font-size);
+    line-height: var(--bx-type-label-md-line-height);
+    letter-spacing: var(--bx-type-label-md-letter-spacing);
+    text-decoration: none;
+  }
+
+  .bx-page-header-block__link:hover,
+  .bx-page-header-block__links ::slotted(a:hover) {
+    color: var(--bx-color-text-on-brand);
+    border-block-end-color: color-mix(in srgb, currentColor 60%, transparent);
+  }
+
+  .bx-page-header-block__link[aria-current="page"],
+  .bx-page-header-block__links ::slotted(a[aria-current="page"]) {
+    border-block-end-color: currentColor;
+    font-weight: var(--bx-font-weight-bold);
+  }
+
+  @container (min-width: 480px) {
+    .bx-page-header-block__layout {
+      flex-direction: row;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--bx-space-400);
+    }
+
+    .bx-page-header-block__links {
+      justify-content: flex-end;
+      gap: 0 var(--bx-space-300);
+    }
+  }
+}

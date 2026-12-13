@@ -1,0 +1,7 @@
+:host {
+  display: inline-block;
+  vertical-align: middle;
+  inline-size: 6em;
+  block-size: 1.5em;
+  line-height: 0;
+}

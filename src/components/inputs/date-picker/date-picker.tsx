@@ -1,0 +1,319 @@
+// A text field for a date, with a button that opens a calendar. It renders the form field, text input, button, and date picker inside its shadow root, and the calendar inside its popup.
+import { AttachInternals, Component, Element, Method, Prop, State, Watch, h } from '@stencil/core';
+import type { VNode } from '@stencil/core';
+import { BxTextControl } from '../../../shared/text-control';
+import { blocked, checkText, formatLong, formatUS, isValidISO, todayOf } from '../../../shared/dates';
+import type { CheckTextOptions } from '../../../shared/dates';
+import { Icon } from '../../../shared/icon/icon';
+import { liveValue } from '../../../shared/live';
+import { placePopup } from '../../../shared/popup';
+import type { CalendarElement, CalendarSelectDetail, DateDisabled } from '../calendar/calendar.types';
+
+/**
+ * A text field for a date typed as MM/DD/YYYY, with a button that opens a calendar. Typing is always allowed and
+ * checked. The control submits an ISO date, such as `2026-10-30`. Follows the Date Picker Dialog pattern of the
+ * WAI-ARIA Authoring Practices.
+ *
+ * `isDateDisabled` is a function that takes an ISO date and returns true when the date cannot be chosen.
+ *
+ * @fires input - When the user types, or chooses a date in the calendar.
+ * @fires change - When the user commits a date, by leaving the field or by choosing a date in the calendar.
+ * @part field - The form field around the label, hint, error, and input.
+ * @part input - The native text input.
+ * @part button - The button that opens the calendar.
+ * @part popup - The popup that holds the calendar.
+ * @part calendar - The calendar.
+ * @part icon - Each icon it shows.
+ */
+@Component({
+  tag: 'bx-date-picker',
+  styleUrls: [
+    '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', '../form-field/form-field.css',
+    '../../feedback/inline-validation-message/inline-validation-message.css', '../text-input/text-input.css',
+    '../../actions/button/button.css', 'date-picker.css',
+    '../../../shared/floating-label.css', 'date-picker.host.css',
+  ],
+  shadow: { delegatesFocus: true },
+  formAssociated: true,
+})
+export class BxDatePicker extends BxTextControl {
+  @Element() host!: HTMLElement;
+  @AttachInternals() internals!: ElementInternals;
+
+  /** The earliest date that can be chosen, as an ISO date such as 2026-10-30. */
+  @Prop() min = '';
+  /** The latest date that can be chosen, as an ISO date such as 2026-10-30. */
+  @Prop() max = '';
+  /** The date treated as today, as year-month-day. The default is the current date. */
+  @Prop() today = '';
+  /** The time zone that decides which day is today, as an IANA name. */
+  @Prop() timeZone = '';
+  /** An example of a valid date, shown as a hint. */
+  @Prop() example = '07/01/2026';
+  /** Makes the field fill the width of its container. */
+  @Prop({ reflect: true }) fullWidth = false;
+  /** A function that says whether a date cannot be chosen. */
+  @Prop() isDateDisabled: DateDisabled | null = null;
+  /** Whether the item is open. */
+  @Prop({ reflect: true, mutable: true }) open = false;
+
+  @State() _text = '';
+  @State() _touched = false;
+  @State() _above = false;
+  @State() _end = false;
+
+  private textOf: string | undefined = undefined;
+  private placeWanted = false;
+  private focusWanted = false;
+
+  private readonly outsidePointer = (event: Event): void => {
+    if (this.open && !event.composedPath().includes(this.host)) this.closePopup();
+  };
+
+  override connectedCallback(): void {
+    super.connectedCallback();
+    document.addEventListener('pointerdown', this.outsidePointer, true);
+  }
+
+  disconnectedCallback(): void {
+    document.removeEventListener('pointerdown', this.outsidePointer, true);
+  }
+
+  get limits(): CheckTextOptions {
+    return { min: this.min, max: this.max, isDateDisabled: this.isDateDisabled, example: this.example };
+  }
+
+  get todayDate(): string {
+    return todayOf(this.today, this.timeZone);
+  }
+
+  get calendar(): CalendarElement | null {
+    return this.host.shadowRoot?.querySelector<CalendarElement>('bx-calendar') ?? null;
+  }
+
+  get button(): HTMLElement | null {
+    return this.host.shadowRoot?.querySelector<HTMLElement>('.bx-date-picker__button') ?? null;
+  }
+
+  // A date the consumer sets fills the text. A date the user typed does not rewrite what was typed.
+  componentWillRender(): void {
+    if (this.value === this.textOf) return;
+    this._text = isValidISO(this.value) ? formatUS(this.value) : '';
+    this.textOf = this.value;
+  }
+
+  get problem(): string {
+    return checkText(this._text, this.limits).problem;
+  }
+
+  override get shownError(): string {
+    return this.error || (this._touched ? this.problem : '');
+  }
+
+  override get describedBy(): string {
+    return ['hint', this.shownError ? 'error' : ''].filter(Boolean).join(' ');
+  }
+
+  override renderHint(): VNode {
+    const format = `Use the format MM/DD/YYYY, for example ${this.example}.`;
+    return <p class="bx-form-field__hint" id="hint">{this.hint ? `${this.hint} ` : ''}{format}</p>;
+  }
+
+  override renderError(): VNode | null {
+    const message = this.shownError;
+    return message ? (
+      <p role="paragraph" class="bx-inline-validation-message" id="error">
+        <Icon name="error" class="bx-inline-validation-message__icon" />
+        <span class="bx-visually-hidden-text">Error: </span>{message}
+      </p>
+    ) : null;
+  }
+
+  override syncValidity(): void {
+    const control = this.control;
+    if (!control) return;
+    const problem = this.error || this.problem;
+    if (problem) this.internals.setValidity({ customError: true }, problem, control);
+    else if (this.required && !this.value) this.internals.setValidity({ valueMissing: true }, 'Enter a date', control);
+    else this.internals.setValidity({});
+  }
+
+  @Watch('open')
+  onOpenChange(): void {
+    if (this.open) this.placeWanted = true;
+  }
+
+  override componentDidRender(): void {
+    super.componentDidRender();
+    if (this.placeWanted) {
+      this.placeWanted = false;
+      const popup = this.host.shadowRoot?.querySelector<HTMLElement>('.bx-date-picker__popup');
+      const field = this.host.shadowRoot?.querySelector('.bx-date-picker__field');
+      if (popup && field) ({ above: this._above, end: this._end } = placePopup(popup, field));
+    }
+    if (this.focusWanted) {
+      this.focusWanted = false;
+      void this.calendar?.focusDate();
+    }
+  }
+
+  // A reset also clears text that gave no value, which a change of the value alone would not.
+  override formResetCallback(): void {
+    super.formResetCallback();
+    this.textOf = undefined;
+    this._text = '';
+    this._touched = false;
+  }
+
+  /** What is wrong with the typed date, in words that state the fix. It is empty when nothing is wrong. It shows nothing and moves no focus. */
+  @Method()
+  async getProblem(): Promise<string> {
+    return this.problem;
+  }
+
+  /** Opens the calendar and moves focus into it, unless the field is disabled or the calendar is open. */
+  @Method()
+  async show(): Promise<void> {
+    await this.showPopup();
+  }
+
+  /** Closes the calendar. With `restoreFocus`, focus returns to the button that opened it. */
+  @Method()
+  async close(options: { restoreFocus?: boolean } = {}): Promise<void> {
+    this.closePopup(options);
+  }
+
+  private async showPopup(): Promise<void> {
+    if (this.disabled || this.open) return;
+    await this.calendar?.reveal(this.value || undefined);
+    this.open = true;
+    this.focusWanted = true;
+  }
+
+  private closePopup({ restoreFocus = false }: { restoreFocus?: boolean } = {}): void {
+    if (!this.open) return;
+    this.open = false;
+    if (restoreFocus) this.button?.focus();
+  }
+
+  private readonly handleFieldInput = (event: Event): void => {
+    this._text = (event.target as HTMLInputElement).value;
+    const { value } = checkText(this._text, this.limits);
+    this.value = value;
+    this.textOf = value;
+    this.internals.setFormValue(this.formValue);
+  };
+
+  private readonly handleFieldChange = (): void => {
+    this._touched = true;
+    this.host.dispatchEvent(new Event('change', { bubbles: true }));
+  };
+
+  // Enter submits the form, as it does in a native single-line input. Alt+Arrow Down opens the calendar.
+  private readonly handleInputKeydown = (event: KeyboardEvent): void => {
+    if (event.key === 'ArrowDown' && event.altKey) {
+      event.preventDefault();
+      void this.showPopup();
+    } else if (event.key === 'Enter' && !event.isComposing && this.form) {
+      event.preventDefault();
+      this._touched = true;
+      this.internals.setFormValue(this.formValue);
+      this.form.requestSubmit();
+    }
+  };
+
+  private readonly handleKeydown = (event: KeyboardEvent): void => {
+    if (event.key === 'Escape' && this.open) {
+      event.stopPropagation();
+      this.closePopup({ restoreFocus: true });
+    }
+  };
+
+  // The calendar closes when the focus moves to another element of the page. Focus that goes to nothing, as when a screen reader moves on, leaves it open.
+  private readonly handleFocusout = (event: FocusEvent): void => {
+    const next = event.relatedTarget;
+    if (this.open && next instanceof Node && !this.host.shadowRoot?.contains(next)) this.closePopup();
+  };
+
+  private readonly handleToggle = (): void => {
+    if (this.open) this.closePopup();
+    else void this.showPopup();
+  };
+
+  private readonly handleClose = (): void => {
+    this.closePopup({ restoreFocus: true });
+  };
+
+  private readonly handleSelect = (event: CustomEvent<CalendarSelectDetail>): void => {
+    this.pick(event.detail.value ?? '');
+  };
+
+  private readonly handleToday = (): void => {
+    this.pick(this.todayDate);
+  };
+
+  // The user chose a date in the calendar.
+  private pick(date: string): void {
+    this._text = formatUS(date);
+    this.value = date;
+    this.textOf = date;
+    this._touched = true;
+    this.internals.setFormValue(this.formValue);
+    this.host.dispatchEvent(new Event('input', { bubbles: true, composed: true }));
+    this.host.dispatchEvent(new Event('change', { bubbles: true }));
+    this.closePopup({ restoreFocus: true });
+  }
+
+  protected override get isEmpty(): boolean { return !this._text; }
+
+  private renderField(): VNode {
+    return (
+      <div class="bx-date-picker__field">
+        <input part="input" id="control" class="bx-text-input bx-date-picker__input" type="text" inputMode="numeric"
+          autocomplete="off" name={this.name || undefined} value={this._text} ref={liveValue(this._text)}
+          required={this.required} disabled={this.disabled} aria-invalid={this.shownError ? 'true' : undefined}
+          aria-describedby={this.describedBy} onInput={this.handleFieldInput} onChange={this.handleFieldChange}
+          onKeyDown={this.handleInputKeydown} />
+        <button part="button" type="button" class="bx-date-picker__button" disabled={this.disabled}
+          aria-haspopup="dialog" aria-expanded={this.open ? 'true' : 'false'} aria-controls="popup"
+          aria-label={this.value ? `Change date, ${formatLong(this.value)}` : 'Choose date'} onClick={this.handleToggle}>
+          <Icon name="calendar" class="bx-date-picker__icon" />
+        </button>
+      </div>
+    );
+  }
+
+  private renderPopup(): VNode {
+    return (
+      <div part="popup" id="popup" class="bx-date-picker__popup" role="dialog" aria-label="Choose date" tabindex="-1">
+        <bx-calendar part="calendar" plain value={this.value || undefined} today={this.today || undefined}
+          timeZone={this.timeZone || undefined} min={this.min || undefined} max={this.max || undefined}
+          isDateDisabled={this.isDateDisabled} onBx-select={this.handleSelect}></bx-calendar>
+        <div class="bx-date-picker__footer">
+          <button type="button" class="bx-button bx-button--tertiary bx-button--sm"
+            disabled={blocked(this.todayDate, this.limits)} onClick={this.handleToday}>Today</button>
+          <button type="button" class="bx-button bx-button--tertiary bx-button--sm" onClick={this.handleClose}>Close</button>
+        </div>
+      </div>
+    );
+  }
+
+  render(): VNode {
+    const picker = {
+      'bx-date-picker': true,
+      'bx-date-picker--open': this.open,
+      'bx-date-picker--above': this._above,
+      'bx-date-picker--end': this._end,
+      'bx-date-picker--full-width': this.fullWidth,
+    };
+    return (
+      <div part="field" class={{ 'bx-form-field': true, 'bx-form-field--error': Boolean(this.shownError) }}>
+        {this.renderAbove()}
+        <div class={picker} onKeyDown={this.handleKeydown} onFocusout={this.handleFocusout}>
+          {this.renderBox(this.renderField())}
+          {this.renderPopup()}
+        </div>
+      </div>
+    );
+  }
+}

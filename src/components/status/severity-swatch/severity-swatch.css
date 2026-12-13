@@ -1,0 +1,65 @@
+/* Implements components/severity-swatch/spec.md, spec version 0.1.0. */
+/** A severity swatch places a shape and a color before the word that states a severity level. */
+@layer bx.elements {
+  .bx-severity-swatch {
+    --_swatch: var(--bx-color-severity-low);
+    display: inline-flex;
+    align-items: center;
+    gap: var(--bx-space-100);
+    color: var(--bx-color-text-primary);
+    font-family: var(--bx-type-label-md-font-family);
+    font-weight: var(--bx-type-label-md-font-weight);
+    font-size: var(--bx-type-label-md-font-size);
+    line-height: var(--bx-type-label-md-line-height);
+    letter-spacing: var(--bx-type-label-md-letter-spacing);
+    white-space: nowrap;
+  }
+
+  /* Each level has its own shape, so the level never depends on color. */
+  .bx-severity-swatch::before {
+    content: "";
+    flex: none;
+    inline-size: 0.875em;
+    block-size: 0.875em;
+    background: var(--_swatch);
+    forced-color-adjust: none;
+  }
+
+  .bx-severity-swatch--critical {
+    --_swatch: var(--bx-color-severity-critical);
+  }
+
+  /* Every level is a shade of the error color. Each level has its own shape. The triangle is reserved for warnings. */
+  .bx-severity-swatch--critical::before {
+    clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+  }
+
+  .bx-severity-swatch--high {
+    --_swatch: var(--bx-color-severity-high);
+  }
+
+  .bx-severity-swatch--high::before {
+    inline-size: 0.75em;
+    block-size: 0.75em;
+    border-radius: var(--bx-radius-detail);
+  }
+
+  .bx-severity-swatch--medium {
+    --_swatch: var(--bx-color-severity-medium);
+  }
+
+  .bx-severity-swatch--medium::before {
+    border-radius: var(--bx-radius-pill);
+  }
+
+  .bx-severity-swatch--low {
+    --_swatch: var(--bx-color-severity-low);
+  }
+
+  /* Low is an open circle: a ring in the level color. */
+  .bx-severity-swatch--low::before {
+    background: transparent;
+    border: var(--bx-border-width-thick) solid var(--_swatch);
+    border-radius: var(--bx-radius-pill);
+  }
+}

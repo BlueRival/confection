@@ -1,0 +1,111 @@
+/* Implements layouts/sign-in-page/spec.md, spec version 0.2.0. */
+@layer bx.elements {
+  /* The page is the container, so the layout responds to the width of the page it sits in. */
+  .bx-sign-in-page {
+    container-type: inline-size;
+    display: flex;
+    flex-direction: column;
+    min-inline-size: 0;
+    background: var(--bx-color-background-canvas);
+    color: var(--bx-color-text-primary);
+  }
+
+  /* The main region is the brand canvas. The card sits at its horizontal center. */
+  .bx-sign-in-page__main {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    align-items: stretch;
+    padding: 0;
+    background: var(--bx-color-background-brand-subtle);
+  }
+
+  .bx-sign-in-page__card {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bx-space-300);
+    inline-size: 100%;
+    max-inline-size: 44ch;
+    margin-inline: auto;
+    padding: var(--bx-space-300) var(--bx-grid-margin-compact);
+    background: var(--bx-color-background-surface);
+    min-inline-size: 0;
+  }
+
+  .bx-sign-in-page__heading-group {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bx-space-150);
+  }
+
+  .bx-sign-in-page__art {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    inline-size: var(--bx-space-800);
+    block-size: var(--bx-space-800);
+    border-radius: var(--bx-radius-pill);
+    background: var(--bx-color-background-brand-subtle);
+    color: var(--bx-color-text-brand);
+  }
+
+  .bx-sign-in-page__icon {
+    inline-size: var(--bx-space-400);
+    block-size: var(--bx-space-400);
+  }
+
+  .bx-sign-in-page__title {
+    margin: 0;
+    color: var(--bx-color-text-primary);
+    font-family: var(--bx-type-headline-sm-font-family);
+    font-weight: var(--bx-type-headline-sm-font-weight);
+    font-size: var(--bx-type-headline-sm-size-fluid);
+    line-height: var(--bx-type-headline-sm-line-height);
+    letter-spacing: var(--bx-type-headline-sm-letter-spacing);
+    text-wrap: balance;
+  }
+
+  .bx-sign-in-page__intro {
+    margin: 0;
+    color: var(--bx-color-text-secondary);
+    font-family: var(--bx-type-body-md-font-family);
+    font-weight: var(--bx-type-body-md-font-weight);
+    font-size: var(--bx-type-body-md-font-size);
+    line-height: var(--bx-type-body-md-line-height);
+    text-wrap: pretty;
+  }
+
+  .bx-sign-in-page__note {
+    margin: 0;
+    color: var(--bx-color-text-secondary);
+    font-family: var(--bx-type-body-sm-font-family);
+    font-weight: var(--bx-type-body-sm-font-weight);
+    font-size: var(--bx-type-body-sm-font-size);
+    line-height: var(--bx-type-body-sm-line-height);
+  }
+
+  .bx-sign-in-page__help {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bx-space-100);
+    margin: 0;
+    padding: var(--bx-space-300) 0 0;
+    border-block-start: var(--bx-border-width-thin) solid var(--bx-color-border-subtle);
+    list-style: none;
+  }
+
+  @container (min-width: 480px) {
+    .bx-sign-in-page__main {
+      padding: var(--bx-space-800) var(--bx-grid-margin-medium) var(--bx-space-1000);
+    }
+
+    .bx-sign-in-page__card {
+      gap: var(--bx-space-400);
+      margin-inline: auto;
+      padding: var(--bx-space-400);
+      border: var(--bx-border-width-thin) solid var(--bx-color-border-subtle);
+      border-radius: var(--bx-radius-container);
+      box-shadow: var(--bx-elevation-1);
+    }
+  }
+}

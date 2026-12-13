@@ -1,0 +1,144 @@
+import { describe, expect, it } from 'vitest';
+import { mount } from '../../../../spec-support/mount.ts';
+import './form-step.tsx';
+import './multi-step-form.tsx';
+import { checkContract } from '../../../../spec-support/contract.ts';
+import { mountElement } from '../../../../spec-support/mount-sample.ts';
+import { click, heard, inside, send } from '../../../../spec-support/user.ts';
+import { samples } from './multi-step-form.samples.ts';
+
+interface FormHost extends HTMLElement { step: number; view: string; returning: boolean; errors: Array<{ href: string; message: string }> }
+
+const STEPS = '<bx-form-step heading="One"><input name="a" type="text"><input name="b" type="checkbox"></bx-form-step><bx-form-step heading="Two"><input name="c" type="text"></bx-form-step><bx-form-step heading="Three"><input name="d" type="text"></bx-form-step>';
+const EXTRA = '<div slot="review">Review</div><p slot="saved">Saved text</p><p slot="done">Done text</p>';
+
+// The form of three steps.
+async function steps(settings: Record<string, unknown> = {}): Promise<{ host: FormHost; submit: () => Promise<Event>; back: () => HTMLElement; page: () => HTMLElement }> {
+  const host = await mountElement<FormHost>('bx-multi-step-form', { heading: 'Request', ...settings }, STEPS + EXTRA);
+  return {
+    host,
+    submit: () => send(inside(host, 'form'), new Event('submit', { bubbles: true, cancelable: true })),
+    back: () => inside(host, '.bx-multi-step-form__back'),
+    page: () => inside(host, '[part="page"]'),
+  };
+}
+
+// Presses a key in a slotted field. The DOM here does not send an event through a slot, so the event is sent to the form, with the field as its origin.
+const keyIn = (host: HTMLElement, field: HTMLElement, key: string): Promise<Event> => {
+  const form = inside(host, 'form');
+  const event = new KeyboardEvent('keydown', { bubbles: true, cancelable: true, composed: true, key });
+  Object.defineProperty(event, 'composedPath', { value: () => [field] });
+  return send(form, event);
+};
+
+describe('multi-step-form', () => {
+  it('renders bx-multi-step-form with its defaults', async () => {
+    const host = await mount('<bx-multi-step-form></bx-multi-step-form>');
+    expect(host.classList.contains('hydrated')).toBe(true);
+  });
+});
+
+describe('multi-step form behavior', () => {
+  it('goes to the next step on Continue, tells the page, and shows the review after the last step', async () => {
+    const { host, submit, page } = await steps();
+    const [continues, changes] = [heard(host, 'bx-continue'), heard(host, 'bx-step-change')];
+    expect([Reflect.get(page(), 'eyebrow'), Reflect.get(page(), 'heading')]).toEqual(['Step 1 of 3', 'One']);
+    expect((await submit()).defaultPrevented).toBe(true);
+    expect([host.step, host.view, Reflect.get(page(), 'eyebrow'), Reflect.get(page(), 'heading')]).toEqual([1, 'step', 'Step 2 of 3', 'Two']);
+    await submit();
+    await submit();
+    expect([host.step, host.view]).toEqual([2, 'review']);
+    expect(continues).toEqual([{ step: 0 }, { step: 1 }, { step: 2 }]);
+    expect(changes).toEqual([{ step: 1, view: 'step', returning: false }, { step: 2, view: 'step', returning: false }, { step: 2, view: 'review', returning: false }]);
+  });
+
+  it('stays on the step when the page cancels Continue, and clears the errors when the step changes', async () => {
+    const { host, submit } = await steps({ errors: [{ href: '#a', message: 'Enter a' }] });
+    expect(Reflect.get(inside(host, 'bx-error-summary'), 'errors')).toEqual([{ href: '#a', message: 'Enter a' }]);
+    host.addEventListener('bx-continue', (event) => event.preventDefault(), { once: true });
+    const changes = heard(host, 'bx-step-change');
+    await submit();
+    expect([host.step, changes.length, host.errors.length]).toEqual([0, 0, 1]);
+    await submit();
+    expect([host.step, host.errors]).toEqual([1, []]);
+  });
+
+  it('goes back one step with Back, shows no Back button on the first step, and goes from the review to the last step', async () => {
+    const { host, submit, back } = await steps();
+    expect(host.shadowRoot?.querySelector('.bx-multi-step-form__back')).toBeNull();
+    await submit();
+    await click(back());
+    expect(host.step).toBe(0);
+    await submit();
+    await submit();
+    await submit();
+    expect(host.view).toBe('review');
+    await send(inside(host, 'slot[name="review"]'), new CustomEvent('bx-back', { bubbles: true }));
+    expect([host.view, host.step]).toEqual(['step', 2]);
+  });
+
+  it('shows the progress of the steps, and full progress to a reader who came to change one answer', async () => {
+    const { host, submit } = await steps();
+    const progress = (): unknown[] => [Reflect.get(inside(host, 'bx-progress-bar'), 'value'), Reflect.get(inside(host, 'bx-progress-bar'), 'valueText')];
+    expect(progress()).toEqual([0, '0 percent complete']);
+    await submit();
+    expect(progress()).toEqual([33, '33 percent complete']);
+    host.returning = true;
+    await click(host);
+    expect(progress()).toEqual([100, '100 percent complete']);
+  });
+
+  it('submits with Enter in a text field only, and not in a checkbox or while a letter is typed', async () => {
+    const { host } = await steps();
+    const continues = heard(host, 'bx-continue');
+    const [text, box] = [host.querySelector<HTMLInputElement>('[name="a"]')!, host.querySelector<HTMLInputElement>('[name="b"]')!];
+    await keyIn(host, box, 'Enter');
+    await keyIn(host, text, 'a');
+    expect(continues).toEqual([]);
+    await keyIn(host, text, 'Enter');
+    expect(continues).toEqual([{ step: 0 }]);
+  });
+
+  it('saves for later with the save button, goes to the saved page, and returns to the form with the resume button', async () => {
+    const { host } = await steps({ saveLabel: 'Save for later', resumeLabel: 'Resume' });
+    const [saves, changes] = [heard(host, 'bx-save'), heard(host, 'bx-step-change')];
+    const save = (): HTMLElement => inside(host, 'bx-button[variant="secondary"]');
+    host.addEventListener('bx-save', (event) => event.preventDefault(), { once: true });
+    await click(save());
+    expect([host.view, saves]).toEqual(['step', [{ step: 0 }]]);
+    await click(save());
+    expect([host.view, changes]).toEqual(['saved', [{ step: 0, view: 'saved', returning: false }]]);
+    expect([Reflect.get(inside(host, '[part="page"]'), 'heading'), inside(host, 'slot[name="saved"]').localName]).toEqual(['Your request is saved', 'slot']);
+    await click(inside(host, 'bx-button'));
+    expect(host.view).toBe('step');
+  });
+
+  it('sends the reader to the step of a changed answer, and returns to the review with Continue or Back', async () => {
+    const { host, submit, back } = await steps();
+    for (let step = 0; step < 3; step += 1) await submit();
+    const change = (name: string): Promise<Event> => send(inside(host, 'slot[name="review"]'), new CustomEvent('bx-change', { bubbles: true, detail: { name } }));
+    await change('nothing');
+    expect([host.view, host.returning]).toEqual(['review', false]);
+    await change('c');
+    expect([host.view, host.step, host.returning]).toEqual(['step', 1, true]);
+    expect(document.activeElement).toBe(host.querySelector('[name="c"]'));
+    await submit();
+    expect([host.view, host.returning]).toEqual(['review', false]);
+    await change('a');
+    await click(back());
+    expect([host.view, host.returning]).toEqual(['review', false]);
+  });
+
+  it('shows the done page and the review page from the view setting', async () => {
+    const { host } = await steps({ view: 'done' });
+    expect(inside(host, 'slot[name="done"]')).not.toBeNull();
+    host.view = 'review';
+    await click(host);
+    expect([host.shadowRoot?.querySelector('slot[name="review"]') === null, host.shadowRoot?.querySelector('form')]).toEqual([false, null]);
+  });
+});
+
+checkContract(import.meta.dirname, samples, {
+  slots: ['', 'done', 'saved'],
+  settings: ['backLabel', 'heading', 'progressLabel', 'resumeLabel', 'savedHeading', 'stepLabel'],
+});

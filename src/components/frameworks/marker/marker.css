@@ -1,0 +1,125 @@
+/* Implements components/marker/spec.md, spec version 0.1.0. */
+/** A marker is a disc, a square, or a letter in one participant's color that shows whose a place is. */
+@layer bx.elements {
+  /* The color knob is the only place a variant gets its color from. An application re-points the knob in its own
+     stylesheet and every variant follows. The private properties let a variant change a value without a selector chain. */
+  .bx-marker {
+    --bx-marker-color: var(--bx-color-dataviz-categorical-1);
+    --_edge: var(--bx-border-width-thick);
+    --_radius: var(--bx-radius-pill);
+    box-sizing: border-box;
+    display: grid;
+    place-items: center;
+    inline-size: 100%;
+    aspect-ratio: 1;
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0;
+    border: 0 solid var(--bx-marker-color);
+    border-radius: var(--_radius);
+    background: var(--bx-marker-color);
+    color: var(--bx-marker-color);
+    font-family: var(--bx-type-label-md-font-family);
+    font-weight: var(--bx-type-label-md-font-weight);
+    font-size: var(--bx-type-label-md-font-size);
+    line-height: var(--bx-type-label-md-line-height);
+    letter-spacing: var(--bx-type-label-md-letter-spacing);
+    /* Forced colors would replace the fill with the page color and the marker would vanish. */
+    forced-color-adjust: none;
+  }
+
+  .bx-marker--square {
+    --_radius: var(--bx-radius-control);
+  }
+
+  /* The letter is in the marker color, which reaches 3:1 on the page: enough for large text, so the letter is large. */
+  .bx-marker--glyph {
+    background: none;
+    font-family: var(--bx-type-title-lg-font-family);
+    font-weight: var(--bx-type-title-lg-font-weight);
+    font-size: var(--bx-type-title-lg-font-size);
+    line-height: var(--bx-type-title-lg-line-height);
+    letter-spacing: var(--bx-type-title-lg-letter-spacing);
+  }
+
+  .bx-marker--outlined {
+    border-width: var(--_edge);
+    background: var(--bx-color-background-surface);
+  }
+
+  .bx-marker--ring {
+    border-width: var(--_edge);
+    background: none;
+  }
+
+  .bx-marker--dashed {
+    border-style: dashed;
+  }
+
+  .bx-marker--preview {
+    opacity: var(--bx-opacity-disabled);
+  }
+
+  .bx-marker--inline {
+    --_edge: var(--bx-border-width-thin);
+    display: inline-grid;
+    inline-size: 1em;
+    vertical-align: -0.125em;
+  }
+
+  .bx-marker--participant-1 {
+    --bx-marker-color: var(--bx-color-dataviz-categorical-1);
+  }
+
+  .bx-marker--participant-2 {
+    --bx-marker-color: var(--bx-color-dataviz-categorical-2);
+  }
+
+  .bx-marker--participant-3 {
+    --bx-marker-color: var(--bx-color-dataviz-categorical-3);
+  }
+
+  .bx-marker--participant-4 {
+    --bx-marker-color: var(--bx-color-dataviz-categorical-4);
+  }
+
+  .bx-marker--participant-5 {
+    --bx-marker-color: var(--bx-color-dataviz-categorical-5);
+  }
+
+  .bx-marker--participant-6 {
+    --bx-marker-color: var(--bx-color-dataviz-categorical-6);
+  }
+
+  .bx-marker--participant-7 {
+    --bx-marker-color: var(--bx-color-dataviz-categorical-7);
+  }
+
+  .bx-marker--participant-8 {
+    --bx-marker-color: var(--bx-color-dataviz-categorical-8);
+  }
+
+  /* The ring sits outside the marker. A cell does not clip, so it is visible; the plot clips at its own edge, and
+     the ring is smaller than the plot padding and the gap. */
+  .bx-marker[aria-current="true"] {
+    outline: var(--bx-border-width-thick) solid var(--bx-color-state-selected-border);
+    outline-offset: var(--bx-space-025);
+  }
+
+  .bx-marker--entering {
+    animation: bx-marker-enter var(--bx-motion-duration-moderate) var(--bx-motion-easing-enter) both;
+  }
+
+  @keyframes bx-marker-enter {
+    from {
+      opacity: 0;
+      transform: scale(0.5);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bx-marker--entering {
+      animation: none;
+    }
+  }
+}

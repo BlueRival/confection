@@ -1,0 +1,142 @@
+/* Implements components/restricted-access-notice/spec.md, spec version 0.2.0. */
+@layer bx.elements {
+  /* The notice states a legal limit on the content. It uses the neutral surface with a brand edge, so it does not read
+     as an error or a warning. The lock icon and the label identify it. */
+  .bx-restricted-access-notice {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--bx-space-100);
+    min-width: 0;
+    padding: var(--bx-space-200);
+    border: var(--bx-border-width-thin) solid var(--bx-color-border-default);
+    border-inline-start: var(--bx-border-width-heavy) solid var(--bx-color-border-brand);
+    border-start-end-radius: var(--bx-radius-container);
+    border-end-end-radius: var(--bx-radius-container);
+    background: var(--bx-color-background-surface-subtle);
+    color: var(--bx-color-text-primary);
+  }
+
+  .bx-restricted-access-notice__icon {
+    inline-size: 1.5em;
+    block-size: 1.5em;
+    color: var(--bx-color-text-brand);
+  }
+
+  .bx-restricted-access-notice__content {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bx-space-100);
+    min-width: 0;
+  }
+
+  .bx-restricted-access-notice__label {
+    margin: 0;
+  }
+
+  .bx-restricted-access-notice__statement,
+  .bx-restricted-access-notice__source,
+  .bx-restricted-access-notice__contact {
+    max-inline-size: 64ch;
+    margin: 0;
+    font-family: var(--bx-type-body-md-font-family);
+    font-weight: var(--bx-type-body-md-font-weight);
+    font-size: var(--bx-type-body-md-font-size);
+    line-height: var(--bx-type-body-md-line-height);
+    text-wrap: pretty;
+  }
+
+  .bx-restricted-access-notice__contact {
+    color: var(--bx-color-text-secondary);
+    font-size: var(--bx-type-body-sm-font-size);
+    line-height: var(--bx-type-body-sm-line-height);
+  }
+
+  /* Section: the same form, smaller. */
+  .bx-restricted-access-notice--section {
+    gap: var(--bx-space-100);
+    padding: var(--bx-space-150) var(--bx-space-200);
+  }
+
+  .bx-restricted-access-notice--section .bx-restricted-access-notice__statement,
+  .bx-restricted-access-notice--section .bx-restricted-access-notice__source {
+    font-size: var(--bx-type-body-sm-font-size);
+    line-height: var(--bx-type-body-sm-line-height);
+  }
+
+  .bx-restricted-access-notice--section .bx-restricted-access-notice__icon {
+    inline-size: 1.25em;
+    block-size: 1.25em;
+  }
+
+  /* Export: the notice, the acknowledgment, and the download action in one block. */
+  .bx-restricted-access-notice__acknowledge {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bx-space-150);
+    padding-block-start: var(--bx-space-150);
+    border-block-start: var(--bx-border-width-thin) solid var(--bx-color-border-default);
+  }
+
+  /* The form that the consumer puts in the default slot. */
+  .bx-restricted-access-notice__acknowledge ::slotted(form) {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bx-space-150);
+  }
+
+  /* Marker: the lock and the word "Restricted" beside a resource that the user can see in a list but not open. */
+  .bx-restricted-access-notice__marker {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--bx-space-050);
+    color: var(--bx-color-text-secondary);
+    font-family: var(--bx-type-label-md-font-family);
+    font-weight: var(--bx-type-label-md-font-weight);
+    font-size: var(--bx-type-label-md-font-size);
+    line-height: var(--bx-type-label-md-line-height);
+  }
+
+  .bx-restricted-access-notice__marker-icon {
+    flex: none;
+    inline-size: 1.25em;
+    block-size: 1.25em;
+  }
+
+  /* Document: one line of text with the label, in a running header or on the first page. */
+  .bx-restricted-access-notice--document {
+    display: block;
+    padding: var(--bx-space-050) 0;
+    border: 0;
+    border-block-end: var(--bx-border-width-thin) solid var(--bx-color-border-default);
+    border-radius: 0;
+    background: transparent;
+    font-family: var(--bx-type-body-sm-font-family);
+    font-weight: var(--bx-type-body-sm-font-weight);
+    font-size: var(--bx-type-body-sm-font-size);
+    line-height: var(--bx-type-body-sm-line-height);
+  }
+
+  .bx-restricted-access-notice__document-label {
+    margin-inline-end: var(--bx-space-100);
+    font-weight: var(--bx-font-weight-bold);
+    letter-spacing: var(--bx-type-eyebrow-letter-spacing);
+    text-transform: var(--bx-type-eyebrow-text-transform);
+  }
+
+  @container (min-width: 480px) {
+    .bx-restricted-access-notice {
+      grid-template-columns: auto minmax(0, 1fr);
+      column-gap: var(--bx-space-200);
+      padding: var(--bx-space-250);
+    }
+
+    .bx-restricted-access-notice--section {
+      column-gap: var(--bx-space-150);
+      padding: var(--bx-space-150) var(--bx-space-250) var(--bx-space-150) var(--bx-space-200);
+    }
+
+    .bx-restricted-access-notice--document {
+      padding: var(--bx-space-050) 0;
+    }
+  }
+}

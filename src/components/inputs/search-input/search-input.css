@@ -1,0 +1,40 @@
+/* Implements components/search-input/spec.md, spec version 0.1.0. The input uses the text input classes and the clear
+   button uses the button classes. */
+@layer bx.elements {
+  .bx-search-input {
+    position: relative;
+    display: flex;
+    align-items: center;
+    min-inline-size: 0;
+  }
+
+  /* Room for the search icon at the start and the clear button at the end. */
+  .bx-search-input__input {
+    padding-inline-start: calc(var(--bx-space-150) + 1.25em + var(--bx-space-100));
+    padding-inline-end: calc(var(--bx-size-control-sm) + var(--bx-space-100));
+  }
+
+  /* The browser's own clear control is replaced by the clear button. */
+  .bx-search-input__input::-webkit-search-cancel-button,
+  .bx-search-input__input::-webkit-search-decoration {
+    appearance: none;
+  }
+
+  .bx-search-input__icon {
+    position: absolute;
+    inset-inline-start: var(--bx-space-150);
+    inline-size: 1.25em;
+    block-size: 1.25em;
+    color: var(--bx-color-text-secondary);
+    pointer-events: none;
+  }
+
+  .bx-search-input__clear {
+    position: absolute;
+    inset-inline-end: var(--bx-space-050);
+  }
+
+  .bx-search-input__input:disabled ~ .bx-search-input__icon {
+    color: var(--bx-color-text-disabled);
+  }
+}

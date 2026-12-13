@@ -1,0 +1,68 @@
+/* Defaults inside every component's shadow root. The document's base.css does not reach into shadow roots.
+   Spec: governance/standards/accessibility.md. */
+@layer bx.base {
+  :host {
+    box-sizing: border-box;
+    font-family: var(--bx-type-body-md-font-family);
+    color: var(--bx-color-text-primary);
+  }
+
+  :host([hidden]) {
+    display: none !important;
+  }
+
+  *,
+  *::before,
+  *::after {
+    box-sizing: border-box;
+  }
+
+  :where(h1, h2, h3, h4, h5, h6, p, figure, dl, dd, ol, ul) {
+    margin: 0;
+  }
+
+  /* A time with its zone, an identifier, and each piece of an email address never break inside themselves: an element of the class bx-whole is on one line. */
+  :where(.bx-whole) {
+    white-space: nowrap;
+  }
+
+  :where(button, input, select, textarea) {
+    font: inherit;
+    color: inherit;
+    letter-spacing: inherit;
+  }
+
+  :where(svg) {
+    display: block;
+    flex: none;
+  }
+
+  :where(a) {
+    color: var(--bx-color-text-link);
+  }
+
+  /* The line under a link has one look everywhere: thin, and thicker under the pointer and on focus. A component only turns the line on or off,
+     with text-decoration-line; the shorthand text-decoration would reset the thickness. */
+  :where(a, button, summary) {
+    text-decoration-thickness: 0.0625em;
+    text-underline-offset: 0.2em;
+  }
+
+  :where(a, button, summary):where(:hover, :focus-visible) {
+    text-decoration-thickness: 0.125em;
+  }
+
+  :where(:focus-visible) {
+    outline: var(--bx-focus-ring-width) solid var(--bx-focus-ring-color);
+    outline-offset: var(--bx-focus-ring-offset);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0s !important;
+      transition-duration: 0s !important;
+    }
+  }
+}

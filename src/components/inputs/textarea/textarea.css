@@ -1,0 +1,77 @@
+/* Implements components/textarea/spec.md, spec version 0.1.0. */
+@layer bx.elements {
+  .bx-textarea {
+    display: block;
+    inline-size: 100%;
+    min-inline-size: 0;
+    min-block-size: var(--bx-size-control-md);
+    margin: 0;
+    padding: var(--bx-space-100) var(--bx-space-150);
+    border: var(--bx-border-width-thin) solid var(--bx-color-control-border);
+    border-radius: var(--bx-radius-control);
+    background: var(--bx-color-control-background);
+    color: var(--bx-color-text-primary);
+    font-family: var(--bx-type-body-md-font-family);
+    font-weight: var(--bx-type-body-md-font-weight);
+    font-size: var(--bx-type-body-md-font-size);
+    line-height: var(--bx-type-body-md-line-height);
+    resize: vertical;
+    transition:
+      border-color var(--bx-motion-duration-fast) var(--bx-motion-easing-standard),
+      box-shadow var(--bx-motion-duration-fast) var(--bx-motion-easing-standard);
+  }
+
+  .bx-textarea::placeholder {
+    color: var(--bx-color-control-placeholder);
+    opacity: 1;
+  }
+
+  .bx-textarea:hover {
+    border-color: var(--bx-color-control-border-hover);
+  }
+
+  .bx-textarea:focus-visible {
+    border-color: var(--bx-color-border-focus);
+    outline: var(--bx-focus-ring-width) solid var(--bx-focus-ring-color);
+    outline-offset: 0;
+  }
+
+  .bx-textarea[aria-invalid="true"] {
+    border-color: var(--bx-color-border-error);
+    box-shadow: inset 0 0 0 var(--bx-border-width-thin) var(--bx-color-border-error);
+  }
+
+  .bx-textarea[readonly] {
+    background: var(--bx-color-background-surface-subtle);
+    resize: none;
+  }
+
+  .bx-textarea[disabled] {
+    cursor: not-allowed;
+    border-color: var(--bx-color-control-border-disabled);
+    background: var(--bx-color-control-background-disabled);
+    color: var(--bx-color-text-disabled);
+    resize: none;
+  }
+
+  /* The character count sits under the box, aligned to its end edge. */
+  .bx-textarea__count {
+    margin: 0;
+    color: var(--bx-color-text-secondary);
+    font-family: var(--bx-type-body-sm-font-family);
+    font-weight: var(--bx-type-body-sm-font-weight);
+    font-size: var(--bx-type-body-sm-font-size);
+    line-height: var(--bx-type-body-sm-line-height);
+  }
+
+  .bx-textarea__count--over {
+    color: var(--bx-color-text-error);
+    font-weight: var(--bx-font-weight-semibold);
+  }
+
+  @media (forced-colors: active) {
+    .bx-textarea[aria-invalid="true"] {
+      border-style: double;
+    }
+  }
+}

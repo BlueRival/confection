@@ -1,0 +1,11 @@
+/* Implements components/number-input/spec.md, spec version 0.1.0. The input, prefix, and suffix use the text input
+   classes. This file aligns the digits to the end of the box. */
+@layer bx.elements {
+  .bx-number-input {
+    text-align: end;
+  }
+
+  .bx-number-input::placeholder {
+    text-align: end;
+  }
+}

@@ -1,0 +1,53 @@
+/* Implements components/email-footer-with-legal-text/spec.md, spec version 0.1.0. */
+/** An email footer is the last block of an email: the reason the recipient got it, the account name and address, links, and the legal text. */
+@layer bx.elements {
+  /* An email cell. Only properties that mail clients support appear here. */
+  .bx-email-footer-with-legal-text {
+    padding: var(--bx-space-300) var(--bx-space-400);
+    background-color: var(--bx-color-background-surface-subtle);
+    color: var(--bx-color-text-secondary);
+    font-family: var(--bx-type-caption-font-family);
+    font-weight: var(--bx-type-caption-font-weight);
+    font-size: var(--bx-type-caption-font-size);
+    line-height: var(--bx-type-caption-line-height);
+  }
+
+  .bx-email-footer-with-legal-text__reason {
+    margin: 0 0 var(--bx-space-200);
+    color: var(--bx-color-text-primary);
+    font-family: var(--bx-type-body-sm-font-family);
+    font-size: var(--bx-type-body-sm-font-size);
+    line-height: var(--bx-type-body-sm-line-height);
+  }
+
+  .bx-email-footer-with-legal-text__account {
+    margin: 0;
+    color: var(--bx-color-text-primary);
+    font-weight: var(--bx-font-weight-semibold);
+  }
+
+  .bx-email-footer-with-legal-text__address {
+    margin: 0 0 var(--bx-space-200);
+    font-style: normal;
+  }
+
+  .bx-email-footer-with-legal-text__links {
+    margin: 0 0 var(--bx-space-200);
+  }
+
+  .bx-email-footer-with-legal-text__link {
+    color: var(--bx-color-text-link);
+    text-decoration: underline;
+  }
+
+  .bx-email-footer-with-legal-text__separator {
+    padding: 0 var(--bx-space-100);
+    color: var(--bx-color-border-strong);
+  }
+
+  .bx-email-footer-with-legal-text__legal {
+    margin: 0;
+    padding-top: var(--bx-space-200);
+    border-top: var(--bx-border-width-thin) solid var(--bx-color-border-default);
+  }
+}

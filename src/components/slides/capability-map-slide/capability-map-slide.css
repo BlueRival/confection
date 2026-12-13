@@ -1,0 +1,167 @@
+/* Implements layouts/capability-map-slide/spec.md, spec version 0.1.0. */
+/** The capability map slide groups capabilities into 2 to 4 domains and states the status of each capability with a shape and a word. */
+@layer bx.elements {
+  /* 1 column on narrow screens. From the wide range: one column for each domain. */
+  .bx-capability-map-slide__map {
+    display: grid;
+    flex: 1;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--bx-space-300);
+  }
+
+  .bx-capability-map-slide__domain {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bx-space-150);
+    min-width: 0;
+  }
+
+  .bx-capability-map-slide__domain-header {
+    margin: 0;
+    padding-block-end: var(--bx-space-100);
+    border-block-end: var(--bx-border-width-thick) solid var(--bx-color-border-brand);
+    color: var(--bx-color-text-primary);
+    font-family: var(--bx-type-title-md-font-family);
+    font-weight: var(--bx-font-weight-bold);
+    font-size: var(--bx-type-title-md-font-size);
+    line-height: var(--bx-type-title-md-line-height);
+    letter-spacing: var(--bx-type-title-md-letter-spacing);
+  }
+
+  .bx-capability-map-slide__cells {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: var(--bx-space-100);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .bx-capability-map-slide__cell,
+  .bx-capability-map-slide__swatch {
+    border: var(--bx-border-width-thick) solid var(--bx-color-border-default);
+    border-radius: var(--bx-radius-control);
+  }
+
+  .bx-capability-map-slide__cell {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: var(--bx-space-050);
+    padding: var(--bx-space-100) var(--bx-space-200);
+    background: var(--bx-color-background-surface);
+  }
+
+  .bx-capability-map-slide__name {
+    margin: 0;
+    color: var(--bx-color-text-primary);
+    font-weight: var(--bx-font-weight-semibold);
+    font-size: var(--bx-type-body-lg-font-size);
+    line-height: var(--bx-type-body-lg-line-height);
+  }
+
+  /* The cell border states the status next to the shape and the word: solid strong, solid, dashed, and dotted. */
+  .bx-capability-map-slide__cell--in-production,
+  .bx-capability-map-slide__swatch--in-production {
+    border-style: solid;
+    border-color: var(--bx-color-border-strong);
+  }
+
+  .bx-capability-map-slide__cell--building,
+  .bx-capability-map-slide__swatch--building {
+    border-style: solid;
+    border-color: var(--bx-color-border-default);
+  }
+
+  .bx-capability-map-slide__cell--planned,
+  .bx-capability-map-slide__swatch--planned {
+    border-style: dashed;
+    border-color: var(--bx-color-border-strong);
+  }
+
+  .bx-capability-map-slide__cell--not-planned,
+  .bx-capability-map-slide__swatch--not-planned {
+    border-style: dotted;
+    border-color: var(--bx-color-border-default);
+  }
+
+  /* The status mark is a shape in the text color: filled circle, half circle, open circle, and dash. */
+  .bx-capability-map-slide__status {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--bx-space-100);
+    color: var(--bx-color-text-secondary);
+    font-family: var(--bx-type-label-lg-font-family);
+    font-weight: var(--bx-font-weight-semibold);
+    font-size: var(--bx-type-label-lg-font-size);
+    line-height: var(--bx-type-label-lg-line-height);
+    letter-spacing: var(--bx-type-label-lg-letter-spacing);
+    white-space: nowrap;
+  }
+
+  .bx-capability-map-slide__status::before {
+    content: "";
+    flex: none;
+    inline-size: 0.875em;
+    block-size: 0.875em;
+    border: var(--bx-border-width-thick) solid var(--bx-color-text-secondary);
+    border-radius: var(--bx-radius-pill);
+    box-sizing: border-box;
+  }
+
+  .bx-capability-map-slide__status--in-production::before {
+    background: var(--bx-color-text-secondary);
+  }
+
+  .bx-capability-map-slide__status--building::before {
+    background: linear-gradient(to right, var(--bx-color-text-secondary) 50%, transparent 50%);
+  }
+
+  .bx-capability-map-slide__status--not-planned::before {
+    inline-size: 0.875em;
+    block-size: 0;
+    border-width: var(--bx-border-width-thick) 0 0;
+    border-radius: 0;
+  }
+
+  .bx-capability-map-slide__legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--bx-space-150) var(--bx-space-400);
+    margin: 0;
+    padding: var(--bx-space-150) 0 0;
+    border-block-start: var(--bx-border-width-thin) solid var(--bx-color-border-default);
+    list-style: none;
+  }
+
+  .bx-capability-map-slide__legend-item {
+    display: flex;
+    align-items: center;
+    gap: var(--bx-space-100);
+  }
+
+  .bx-capability-map-slide__swatch {
+    flex: none;
+    inline-size: var(--bx-space-400);
+    block-size: var(--bx-space-250);
+    background: var(--bx-color-background-surface);
+  }
+
+  @container (min-width: 800px) {
+    .bx-capability-map-slide__map--cols-2 {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .bx-capability-map-slide__map--cols-3 {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .bx-capability-map-slide__map--cols-4 {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--bx-space-200);
+    }
+  }
+}

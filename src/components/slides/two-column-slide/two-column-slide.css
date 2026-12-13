@@ -1,0 +1,96 @@
+/* Implements layouts/two-column-slide/spec.md, spec version 0.1.0. */
+/** The two-column slide sets two related groups of content side by side under one title, each with a heading. */
+@layer bx.elements {
+  /* 1 column on narrow screens. From the wide range: 2 equal columns. */
+  .bx-two-column-slide__columns {
+    display: grid;
+    flex: 1;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--bx-space-400);
+  }
+
+  .bx-two-column-slide__column {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bx-space-200);
+    min-width: 0;
+  }
+
+  .bx-two-column-slide__heading {
+    margin: 0;
+    padding-block-end: var(--bx-space-100);
+    border-block-end: var(--bx-border-width-thick) solid var(--bx-color-border-brand);
+    color: var(--bx-color-text-primary);
+    font-family: var(--bx-type-title-lg-font-family);
+    font-weight: var(--bx-font-weight-bold);
+    font-size: var(--bx-type-title-lg-font-size);
+    line-height: var(--bx-type-title-lg-line-height);
+    letter-spacing: var(--bx-type-title-lg-letter-spacing);
+  }
+
+  .bx-two-column-slide__list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bx-space-150);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .bx-two-column-slide__item {
+    position: relative;
+    padding-inline-start: var(--bx-space-300);
+    text-wrap: pretty;
+  }
+
+  .bx-two-column-slide__item::before {
+    content: "";
+    position: absolute;
+    inset-block-start: 0.55em;
+    inset-inline-start: 0;
+    inline-size: 0.5em;
+    block-size: 0.5em;
+    background: var(--bx-color-border-brand);
+  }
+
+  /* A numbered list shows each number in a dark circle, like the step markers of a diagram. */
+  .bx-two-column-slide__list--numbered {
+    counter-reset: step;
+  }
+
+  .bx-two-column-slide__list--numbered .bx-two-column-slide__item {
+    min-block-size: var(--bx-space-400);
+    padding-inline-start: var(--bx-space-600);
+    counter-increment: step;
+  }
+
+  .bx-two-column-slide__list--numbered .bx-two-column-slide__item::before {
+    content: counter(step);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    inset-block-start: 0;
+    inline-size: var(--bx-space-400);
+    block-size: var(--bx-space-400);
+    border-radius: var(--bx-radius-pill);
+    background: var(--bx-color-background-inverse);
+    color: var(--bx-color-text-inverse);
+    font-family: var(--bx-type-label-lg-font-family);
+    font-weight: var(--bx-type-label-lg-font-weight);
+    font-size: var(--bx-type-label-lg-font-size);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* The figure column holds one chart, image, or diagram. */
+  .bx-two-column-slide__figure {
+    min-width: 0;
+    margin: 0;
+  }
+
+  @container (min-width: 800px) {
+    .bx-two-column-slide__columns {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--bx-space-600);
+    }
+  }
+}

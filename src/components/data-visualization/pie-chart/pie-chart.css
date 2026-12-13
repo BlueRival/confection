@@ -1,0 +1,35 @@
+/* Implements components/pie-chart/spec.md, spec version 0.1.0. The wedges, legend, and layout use the donut-chart
+   classes. */
+@layer bx.elements {
+  /* A 2 px stroke in the surface color separates touching wedges: the strokes of 2 neighbors overlap on the shared edge. */
+  .bx-pie-chart__slice {
+    stroke: var(--bx-color-background-surface);
+    stroke-width: var(--bx-border-width-thick);
+    stroke-linejoin: round;
+  }
+
+  .bx-pie-chart__label {
+    fill: var(--bx-color-text-on-brand);
+    font-family: var(--bx-type-label-sm-font-family);
+    font-weight: var(--bx-font-weight-semibold);
+    font-size: var(--bx-type-label-sm-font-size);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* The share on a wedge takes the label color that the palette has for the series color of the wedge, which reaches 4.5:1 on it. */
+  .bx-pie-chart__label--s1 { fill: var(--bx-color-dataviz-on-categorical-1); }
+  .bx-pie-chart__label--s2 { fill: var(--bx-color-dataviz-on-categorical-2); }
+  .bx-pie-chart__label--s3 { fill: var(--bx-color-dataviz-on-categorical-3); }
+  .bx-pie-chart__label--s4 { fill: var(--bx-color-dataviz-on-categorical-4); }
+  .bx-pie-chart__label--s5 { fill: var(--bx-color-dataviz-on-categorical-5); }
+  .bx-pie-chart__label--s6 { fill: var(--bx-color-dataviz-on-categorical-6); }
+  .bx-pie-chart__label--s7 { fill: var(--bx-color-dataviz-on-categorical-7); }
+  .bx-pie-chart__label--s8 { fill: var(--bx-color-dataviz-on-categorical-8); }
+  .bx-pie-chart__label--other { fill: var(--bx-color-dataviz-ink-on-pale); }
+
+  @media (forced-colors: active) {
+    .bx-pie-chart__label {
+      fill: Canvas;
+    }
+  }
+}

@@ -1,0 +1,154 @@
+/* Implements layouts/error-page/spec.md, spec version 0.2.0. */
+@layer bx.elements {
+  .bx-error-page {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--bx-space-500);
+    padding-block: var(--bx-space-400);
+  }
+
+  .bx-error-page__main {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: var(--bx-space-200);
+    min-inline-size: 0;
+    max-inline-size: 64ch;
+  }
+
+  .bx-error-page__code {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--bx-space-100);
+    margin: 0;
+    padding: var(--bx-space-050) var(--bx-space-150);
+    border-radius: var(--bx-radius-pill);
+    background: var(--bx-color-background-brand-subtle);
+    color: var(--bx-color-text-brand);
+    font-family: var(--bx-type-label-lg-font-family);
+    font-weight: var(--bx-type-label-lg-font-weight);
+    font-size: var(--bx-type-label-lg-font-size);
+    line-height: var(--bx-type-label-lg-line-height);
+    letter-spacing: var(--bx-type-label-lg-letter-spacing);
+  }
+
+  .bx-error-page__title {
+    margin: 0;
+    color: var(--bx-color-text-primary);
+    font-family: var(--bx-type-headline-lg-font-family);
+    font-weight: var(--bx-type-headline-lg-font-weight);
+    font-size: var(--bx-type-headline-lg-font-size);
+    line-height: var(--bx-type-headline-lg-line-height);
+    letter-spacing: var(--bx-type-headline-lg-letter-spacing);
+    text-wrap: balance;
+  }
+
+  .bx-error-page__text {
+    margin: 0;
+    color: var(--bx-color-text-secondary);
+    font-family: var(--bx-type-body-lg-font-family);
+    font-size: var(--bx-type-body-lg-font-size);
+    line-height: var(--bx-type-body-lg-line-height);
+  }
+
+  .bx-error-page__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--bx-space-150) var(--bx-space-200);
+    margin-block-start: var(--bx-space-100);
+  }
+
+  .bx-error-page__reference {
+    display: inline-flex;
+    flex-wrap: wrap;
+    gap: var(--bx-space-050) var(--bx-space-100);
+    margin: 0;
+    padding: var(--bx-space-050) var(--bx-space-150);
+    border: var(--bx-border-width-thin) solid var(--bx-color-border-subtle);
+    border-radius: var(--bx-radius-detail);
+    background: var(--bx-color-background-surface-subtle);
+    color: var(--bx-color-text-secondary);
+    font-family: var(--bx-type-body-sm-font-family);
+    font-size: var(--bx-type-body-sm-font-size);
+    line-height: var(--bx-type-body-sm-line-height);
+  }
+
+  /* The reference code is one identifier: it never breaks at a hyphen. */
+  .bx-error-page__reference-code {
+    white-space: nowrap;
+    color: var(--bx-color-text-primary);
+    font-family: var(--bx-type-code-md-font-family);
+    font-size: var(--bx-type-code-md-font-size);
+    font-weight: var(--bx-font-weight-semibold);
+    user-select: all;
+  }
+
+  .bx-error-page__help {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bx-space-150);
+    align-self: start;
+    padding: var(--bx-space-300);
+    border: var(--bx-border-width-thin) solid var(--bx-color-border-subtle);
+    border-radius: var(--bx-radius-container);
+    background: var(--bx-color-background-surface-subtle);
+  }
+
+  .bx-error-page__help-title {
+    margin: 0;
+    color: var(--bx-color-text-primary);
+    font-family: var(--bx-type-title-md-font-family);
+    font-weight: var(--bx-type-title-md-font-weight);
+    font-size: var(--bx-type-title-md-font-size);
+    line-height: var(--bx-type-title-md-line-height);
+  }
+
+  .bx-error-page__help-text {
+    margin: 0;
+    color: var(--bx-color-text-secondary);
+    font-family: var(--bx-type-body-md-font-family);
+    font-size: var(--bx-type-body-md-font-size);
+    line-height: var(--bx-type-body-md-line-height);
+  }
+
+  .bx-error-page__help-list {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bx-space-100);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .bx-error-page__help-item {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--bx-space-150);
+    color: var(--bx-color-text-primary);
+    font-family: var(--bx-type-body-md-font-family);
+    font-size: var(--bx-type-body-md-font-size);
+    line-height: var(--bx-type-body-md-line-height);
+  }
+
+  /* A long address has no place to break, so it may break anywhere and the content never reaches past the item. */
+  .bx-error-page__help-content {
+    min-inline-size: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .bx-error-page__help-icon {
+    flex: none;
+    inline-size: var(--bx-space-250);
+    block-size: var(--bx-space-250);
+    color: var(--bx-color-text-brand);
+  }
+
+  @container (min-width: 800px) {
+    .bx-error-page {
+      grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+      gap: var(--bx-space-800);
+      padding-block: var(--bx-space-800);
+    }
+  }
+}

@@ -1,0 +1,85 @@
+/* Implements components/signature-block/spec.md, spec version 0.1.0. */
+/** A signature block holds the closing, the space for a signature, and the typed name, title, and organization of each signer. */
+@layer bx.elements {
+  .bx-signature-block {
+    container-type: inline-size;
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    color: var(--bx-color-text-primary);
+    font-family: var(--bx-type-body-md-font-family);
+    font-weight: var(--bx-type-body-md-font-weight);
+    font-size: var(--bx-type-body-md-font-size);
+    line-height: var(--bx-type-body-md-line-height);
+    letter-spacing: var(--bx-type-body-md-letter-spacing);
+    break-inside: avoid;
+  }
+
+  .bx-signature-block__closing {
+    margin: 0;
+  }
+
+  .bx-signature-block__signers {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--bx-space-500) var(--bx-space-400);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .bx-signature-block__signer {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    margin: 0;
+  }
+
+  /* The signature space is 54 pt tall, which is 4.5 lines of body text. */
+  .bx-signature-block__space {
+    block-size: 4.5em;
+  }
+
+  .bx-signature-block__name,
+  .bx-signature-block__title,
+  .bx-signature-block__office {
+    margin: 0;
+    overflow-wrap: anywhere;
+  }
+
+  /* The date line is a rule with the word "Date" under it. */
+  .bx-signature-block__date {
+    margin: var(--bx-space-300) 0 0;
+    padding-block-start: var(--bx-space-050);
+    border-block-start: var(--bx-border-width-thin) solid var(--bx-color-border-strong);
+    color: var(--bx-color-text-secondary);
+    font-family: var(--bx-type-label-md-font-family);
+    font-weight: var(--bx-type-label-md-font-weight);
+    font-size: var(--bx-type-label-md-font-size);
+    line-height: var(--bx-type-label-md-line-height);
+    letter-spacing: var(--bx-type-label-md-letter-spacing);
+  }
+
+  /* The approval variant draws a signature line above each name and sets the signers in columns. */
+  .bx-signature-block--approval .bx-signature-block__space {
+    border-block-end: var(--bx-border-width-thin) solid var(--bx-color-border-strong);
+  }
+
+  .bx-signature-block--approval .bx-signature-block__name {
+    margin-block-start: var(--bx-space-050);
+    font-weight: var(--bx-font-weight-semibold);
+  }
+
+  .bx-signature-block--approval .bx-signature-block__title,
+  .bx-signature-block--approval .bx-signature-block__office {
+    color: var(--bx-color-text-secondary);
+    font-size: var(--bx-type-body-sm-font-size);
+    line-height: var(--bx-type-body-sm-line-height);
+  }
+
+  @container (min-width: 480px) {
+    .bx-signature-block__signers {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+}

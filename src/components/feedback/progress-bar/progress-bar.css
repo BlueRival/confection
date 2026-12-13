@@ -1,0 +1,119 @@
+/* Implements components/progress-bar/spec.md, spec version 0.1.0. */
+@layer bx.elements {
+  /* The fill width comes from --progress-bar-value, a number from 0 to 100 set on the fill. */
+  .bx-progress-bar {
+    --_bar-fill: var(--bx-color-control-selected);
+    --_bar-size: var(--bx-space-100);
+    --_bar-value-text: var(--bx-color-text-secondary);
+    display: flex;
+    flex-direction: column;
+    gap: var(--bx-space-100);
+    inline-size: 100%;
+    min-inline-size: 0;
+  }
+
+  .bx-progress-bar--sm {
+    --_bar-size: var(--bx-border-width-heavy);
+  }
+
+  .bx-progress-bar--success {
+    --_bar-fill: var(--bx-color-status-success-solid);
+    --_bar-value-text: var(--bx-color-text-success);
+  }
+
+  .bx-progress-bar--error {
+    --_bar-fill: var(--bx-color-status-error-solid);
+    --_bar-value-text: var(--bx-color-text-error);
+  }
+
+  .bx-progress-bar__header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--bx-space-050) var(--bx-space-200);
+  }
+
+  .bx-progress-bar__label {
+    color: var(--bx-color-text-primary);
+    font-family: var(--bx-type-label-lg-font-family);
+    font-weight: var(--bx-type-label-lg-font-weight);
+    font-size: var(--bx-type-label-lg-font-size);
+    line-height: var(--bx-type-label-lg-line-height);
+    letter-spacing: var(--bx-type-label-lg-letter-spacing);
+  }
+
+  .bx-progress-bar__value-text {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--bx-space-050);
+    color: var(--_bar-value-text);
+    font-family: var(--bx-type-body-md-font-family);
+    font-weight: var(--bx-font-weight-semibold);
+    font-size: var(--bx-type-body-md-font-size);
+    line-height: var(--bx-type-body-md-line-height);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .bx-progress-bar__value-text[hidden] {
+    display: none;
+  }
+
+  .bx-progress-bar__value-icon {
+    inline-size: 1.25em;
+    block-size: 1.25em;
+  }
+
+  .bx-progress-bar__track {
+    position: relative;
+    block-size: var(--_bar-size);
+    overflow: hidden;
+    border-radius: var(--bx-radius-pill);
+    background: var(--bx-color-border-subtle);
+  }
+
+  .bx-progress-bar__fill {
+    block-size: 100%;
+    inline-size: calc(var(--progress-bar-value, 0) * 1%);
+    border-radius: var(--bx-radius-pill);
+    background: var(--_bar-fill);
+    transition: inline-size var(--bx-motion-duration-moderate) var(--bx-motion-easing-standard);
+  }
+
+  /* No value: a segment travels across the track. */
+  .bx-progress-bar--indeterminate .bx-progress-bar__fill {
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: -40%;
+    inline-size: 40%;
+    animation: bx-progress-bar-travel calc(var(--bx-motion-duration-deliberate) * 3) var(--bx-motion-easing-standard) infinite;
+  }
+
+  @keyframes bx-progress-bar-travel {
+    to {
+      inset-inline-start: 100%;
+    }
+  }
+
+  /* With reduced motion the segment holds still as a striped bar, so the bar still reads as unfinished. */
+  @media (prefers-reduced-motion: reduce) {
+    .bx-progress-bar--indeterminate .bx-progress-bar__fill {
+      inset-inline-start: 0;
+      inline-size: 100%;
+      animation: none;
+      background: repeating-linear-gradient(-45deg, var(--_bar-fill) 0 0.5em, transparent 0.5em 1em);
+    }
+  }
+
+  @media (forced-colors: active) {
+    .bx-progress-bar__track {
+      border: 1px solid CanvasText;
+      background: Canvas;
+    }
+
+    .bx-progress-bar__fill {
+      background: Highlight;
+      forced-color-adjust: none;
+    }
+  }
+}

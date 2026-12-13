@@ -1,0 +1,288 @@
+/* Implements layouts/split-panel-screen/spec.md, spec version 0.2.0. */
+@layer bx.elements {
+  /* The block is a container, so its parts follow the width of the region that holds it and not the page. A script sets
+     the private property --_panel-size on the body, as a percent, while the user moves the divider. */
+  .bx-split-panel-screen {
+    container-type: inline-size;
+    min-width: 0;
+  }
+
+  .bx-split-panel-screen[data-dragging] {
+    user-select: none;
+  }
+
+  /* Narrow and default: 1 view at a time. data-panel says which one shows. */
+  .bx-split-panel-screen__body {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--bx-space-300);
+    min-width: 0;
+  }
+
+  .bx-split-panel-screen[data-panel="open"] .bx-split-panel-screen__main,
+  .bx-split-panel-screen[data-panel="closed"] .bx-split-panel-screen__panel,
+  .bx-split-panel-screen__divider {
+    display: none;
+  }
+
+  .bx-split-panel-screen__main {
+    min-width: 0;
+  }
+
+  /* The main content and the panel body are the consumer's content. They shrink inside their regions. */
+  .bx-split-panel-screen__main ::slotted(*),
+  .bx-split-panel-screen__panel-body ::slotted(*) {
+    min-width: 0;
+  }
+
+  .bx-split-panel-screen__panel {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+    min-block-size: 0;
+    overflow: hidden;
+    border: var(--bx-border-width-thin) solid var(--bx-color-border-subtle);
+    border-radius: var(--bx-radius-container);
+    background: var(--bx-color-background-surface);
+  }
+
+  .bx-split-panel-screen__panel-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--bx-space-050) var(--bx-space-200);
+    padding: var(--bx-space-150) var(--bx-space-250);
+    border-block-end: var(--bx-border-width-thin) solid var(--bx-color-border-subtle);
+    background: var(--bx-color-background-surface-subtle);
+  }
+
+  .bx-split-panel-screen__title {
+    flex: 1 1 0;
+    min-width: 0;
+    margin: 0;
+    color: var(--bx-color-text-primary);
+    font-family: var(--bx-type-title-md-font-family);
+    font-weight: var(--bx-type-title-md-font-weight);
+    font-size: var(--bx-type-title-md-font-size);
+    line-height: var(--bx-type-title-md-line-height);
+    letter-spacing: var(--bx-type-title-md-letter-spacing);
+    overflow-wrap: anywhere;
+  }
+
+  .bx-split-panel-screen__title:focus {
+    outline: none;
+  }
+
+  .bx-split-panel-screen__panel-body {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: var(--bx-space-250);
+    min-block-size: 0;
+    padding: var(--bx-space-250);
+  }
+
+  /* The close button shows from wide. Below wide the back control does the same job. */
+  .bx-split-panel-screen__close-button {
+    display: none;
+  }
+
+  /* The back control returns from the panel view to main. It shows only when the panel replaces main. */
+  .bx-split-panel-screen__back {
+    display: inline-flex;
+    flex: 1 1 100%;
+    align-items: center;
+    gap: var(--bx-space-050);
+    align-self: flex-start;
+    justify-content: flex-start;
+    min-block-size: var(--bx-size-target-comfortable);
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--bx-color-text-link);
+    font-family: var(--bx-type-label-lg-font-family);
+    font-weight: var(--bx-font-weight-semibold);
+    font-size: var(--bx-type-label-lg-font-size);
+    line-height: var(--bx-type-label-lg-line-height);
+    text-decoration-line: underline;
+    cursor: pointer;
+  }
+
+  .bx-split-panel-screen__back:hover {
+    color: var(--bx-color-text-link-hover);
+  }
+
+  .bx-split-panel-screen__back-icon {
+    inline-size: 1.25em;
+    block-size: 1.25em;
+  }
+
+  /* The control in main that opens the panel. The open row shows a bar at its start edge and a heavier weight, so the
+     selection does not rely on color. */
+  .bx-split-panel-screen__trigger {
+    display: inline-flex;
+    align-items: center;
+    min-block-size: var(--bx-size-target-min);
+    padding: var(--bx-space-050) var(--bx-space-100);
+    border: 0;
+    border-inline-start: var(--bx-border-width-heavy) solid transparent;
+    border-radius: var(--bx-radius-control);
+    background: transparent;
+    color: var(--bx-color-text-link);
+    font-family: inherit;
+    font-weight: var(--bx-font-weight-semibold);
+    font-size: inherit;
+    line-height: inherit;
+    text-align: start;
+    text-decoration-line: underline;
+    cursor: pointer;
+    overflow-wrap: anywhere;
+  }
+
+  .bx-split-panel-screen__trigger:hover {
+    color: var(--bx-color-text-link-hover);
+  }
+
+  .bx-split-panel-screen__trigger[aria-expanded="true"] {
+    border-inline-start-color: var(--bx-color-state-selected-border);
+    background: var(--bx-color-state-selected);
+    color: var(--bx-color-text-primary);
+    font-weight: var(--bx-font-weight-bold);
+    text-decoration-line: none;
+  }
+
+  /* Wide: main and panel share the width. The divider is a column between them. */
+  @container (min-width: 800px) {
+    .bx-split-panel-screen__body {
+      --_main: minmax(0, 1fr);
+      --_divider: var(--bx-size-target-min);
+      --_panel: var(--_panel-size, 33%);
+
+      grid-template-columns: var(--_main) var(--_divider) var(--_panel);
+      gap: 0;
+      block-size: calc(var(--bx-space-1200) * 7);
+    }
+
+    .bx-split-panel-screen[data-panel="closed"] .bx-split-panel-screen__body {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .bx-split-panel-screen[data-variant="bottom"] .bx-split-panel-screen__body {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-rows: var(--_main) var(--_divider) var(--_panel);
+      block-size: calc(var(--bx-space-1200) * 8);
+    }
+
+    .bx-split-panel-screen[data-variant="bottom"][data-panel="closed"] .bx-split-panel-screen__body {
+      grid-template-rows: minmax(0, 1fr);
+    }
+
+    .bx-split-panel-screen[data-panel="open"] .bx-split-panel-screen__main {
+      display: block;
+    }
+
+    .bx-split-panel-screen[data-panel="closed"] .bx-split-panel-screen__divider {
+      display: none;
+    }
+
+    .bx-split-panel-screen__main {
+      min-block-size: 0;
+      overflow: auto;
+    }
+
+    .bx-split-panel-screen__panel-body {
+      overflow: auto;
+    }
+
+    .bx-split-panel-screen__back {
+      display: none;
+    }
+
+    .bx-split-panel-screen__close-button {
+      display: inline-flex;
+    }
+
+    /* The divider is a separator that the user can move. The hairline sits in the middle of a target of the minimum size. */
+    .bx-split-panel-screen__divider {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      touch-action: none;
+      cursor: col-resize;
+      border-radius: var(--bx-radius-control);
+    }
+
+    .bx-split-panel-screen[data-panel="open"] .bx-split-panel-screen__divider {
+      display: flex;
+    }
+
+    .bx-split-panel-screen__divider::before {
+      content: "";
+      position: absolute;
+      inset-block: 0;
+      inset-inline-start: 50%;
+      inline-size: var(--bx-border-width-thin);
+      translate: -50% 0;
+      background: var(--bx-color-border-default);
+      transition: inline-size var(--bx-motion-duration-fast) var(--bx-motion-easing-standard),
+        background-color var(--bx-motion-duration-fast) var(--bx-motion-easing-standard);
+    }
+
+    /* The handle: a short bar that shows where to grab. */
+    .bx-split-panel-screen__divider::after {
+      content: "";
+      position: relative;
+      inline-size: var(--bx-space-100);
+      block-size: var(--bx-space-400);
+      border: var(--bx-border-width-thin) solid var(--bx-color-border-strong);
+      border-radius: var(--bx-radius-pill);
+      background: var(--bx-color-background-surface);
+    }
+
+    .bx-split-panel-screen__divider:hover::before,
+    .bx-split-panel-screen__divider:focus-visible::before,
+    .bx-split-panel-screen[data-dragging] .bx-split-panel-screen__divider::before {
+      inline-size: var(--bx-border-width-heavy);
+      background: var(--bx-color-border-brand);
+    }
+
+    .bx-split-panel-screen__divider:focus-visible {
+      outline: var(--bx-focus-ring-width) solid var(--bx-focus-ring-color);
+      outline-offset: calc(-1 * var(--bx-focus-ring-width));
+    }
+
+    .bx-split-panel-screen__divider[aria-orientation="horizontal"] {
+      cursor: row-resize;
+    }
+
+    .bx-split-panel-screen__divider[aria-orientation="horizontal"]::before {
+      inset-block: 50% auto;
+      inset-inline: 0;
+      inline-size: auto;
+      block-size: var(--bx-border-width-thin);
+      translate: 0 -50%;
+      transition: block-size var(--bx-motion-duration-fast) var(--bx-motion-easing-standard),
+        background-color var(--bx-motion-duration-fast) var(--bx-motion-easing-standard);
+    }
+
+    .bx-split-panel-screen__divider[aria-orientation="horizontal"]::after {
+      inline-size: var(--bx-space-400);
+      block-size: var(--bx-space-100);
+    }
+
+    .bx-split-panel-screen__divider[aria-orientation="horizontal"]:hover::before,
+    .bx-split-panel-screen__divider[aria-orientation="horizontal"]:focus-visible::before,
+    .bx-split-panel-screen[data-dragging] .bx-split-panel-screen__divider[aria-orientation="horizontal"]::before {
+      inline-size: auto;
+      block-size: var(--bx-border-width-heavy);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .bx-split-panel-screen__divider::before {
+      transition: none;
+    }
+  }
+}

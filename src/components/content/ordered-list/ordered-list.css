@@ -1,0 +1,46 @@
+/* Implements components/ordered-list/spec.md, spec version 0.2.0. */
+@layer bx.elements {
+  .bx-ordered-list {
+    padding-inline-start: var(--bx-space-400);
+    list-style-type: decimal;
+  }
+
+  .bx-ordered-list__item::marker {
+    color: var(--bx-color-text-brand);
+    font-weight: var(--bx-font-weight-semibold);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .bx-ordered-list__item + .bx-ordered-list__item {
+    margin-block-start: var(--bx-space-100);
+  }
+
+  .bx-ordered-list--spaced .bx-ordered-list__item + .bx-ordered-list__item {
+    margin-block-start: var(--bx-space-200);
+  }
+
+  .bx-ordered-list--plain {
+    padding-inline-start: 0;
+    list-style-type: none;
+  }
+
+  .bx-ordered-list--nested {
+    margin-block-start: var(--bx-space-100);
+    list-style-type: lower-alpha;
+  }
+
+  /* The consumer supplies the items, so the item rules also apply to the li elements in the default slot. */
+  ::slotted(li)::marker {
+    color: var(--bx-color-text-brand);
+    font-weight: var(--bx-font-weight-semibold);
+    font-variant-numeric: tabular-nums;
+  }
+
+  ::slotted(li:not(:first-child)) {
+    margin-block-start: var(--bx-space-100);
+  }
+
+  .bx-ordered-list--spaced ::slotted(li:not(:first-child)) {
+    margin-block-start: var(--bx-space-200);
+  }
+}

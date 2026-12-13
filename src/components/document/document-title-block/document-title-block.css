@@ -1,0 +1,113 @@
+/* Implements components/document-title-block/spec.md, spec version 0.1.0. */
+/** A document title block is the title area of a report cover or first page that shows the brand band, the account, the title, the subtitle, and the document facts. */
+@layer bx.elements {
+  .bx-document-title-block {
+    display: flex;
+    flex-direction: column;
+    min-width: 0;
+  }
+
+  .bx-document-title-block--preview {
+    inline-size: min(100%, 72ch);
+    margin-inline: auto;
+    aspect-ratio: 8.5 / 11;
+    container-type: inline-size;
+    border: var(--bx-border-width-thin) solid var(--bx-color-border-subtle);
+    background: var(--bx-color-background-surface);
+    box-shadow: var(--bx-elevation-2);
+  }
+
+  .bx-document-title-block__content {
+    display: flex;
+    flex: 1;
+    flex-direction: column;
+    gap: var(--bx-space-200);
+    padding: var(--bx-space-400) var(--bx-space-300) var(--bx-space-300);
+  }
+
+  .bx-document-title-block__eyebrow {
+    color: var(--bx-color-text-brand);
+    font-family: var(--bx-type-eyebrow-font-family);
+    font-weight: var(--bx-type-eyebrow-font-weight);
+    font-size: var(--bx-type-eyebrow-font-size);
+    line-height: var(--bx-type-eyebrow-line-height);
+    letter-spacing: var(--bx-type-eyebrow-letter-spacing);
+    text-transform: var(--bx-type-eyebrow-text-transform);
+  }
+
+  .bx-document-title-block__title {
+    color: var(--bx-color-text-primary);
+    font-family: var(--bx-type-display-md-font-family);
+    font-weight: var(--bx-type-display-md-font-weight);
+    font-size: var(--bx-type-display-md-size-fluid);
+    line-height: var(--bx-type-display-md-line-height);
+    letter-spacing: var(--bx-type-display-md-letter-spacing);
+    text-wrap: balance;
+    overflow-wrap: anywhere;
+  }
+
+  .bx-document-title-block__subtitle {
+    color: var(--bx-color-text-secondary);
+    font-family: var(--bx-type-title-lg-font-family);
+    font-weight: var(--bx-type-title-lg-font-weight);
+    font-size: var(--bx-type-title-lg-font-size);
+    line-height: var(--bx-type-title-lg-line-height);
+    letter-spacing: var(--bx-type-title-lg-letter-spacing);
+    text-wrap: pretty;
+  }
+
+  .bx-document-title-block__meta {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: var(--bx-space-200);
+    margin: auto 0 0;
+    padding-block-start: var(--bx-space-300);
+    border-block-start: var(--bx-border-width-thin) solid var(--bx-color-border-default);
+  }
+
+  .bx-document-title-block__fact {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bx-space-025);
+    min-width: 0;
+    margin: 0;
+  }
+
+  .bx-document-title-block__label {
+    color: var(--bx-color-text-secondary);
+    font-family: var(--bx-type-label-sm-font-family);
+    font-weight: var(--bx-type-label-sm-font-weight);
+    font-size: var(--bx-type-label-sm-font-size);
+    line-height: var(--bx-type-label-sm-line-height);
+    letter-spacing: var(--bx-type-label-sm-letter-spacing);
+  }
+
+  .bx-document-title-block__value {
+    margin: 0;
+    color: var(--bx-color-text-primary);
+    font-family: var(--bx-type-body-md-font-family);
+    font-weight: var(--bx-type-body-md-font-weight);
+    font-size: var(--bx-type-body-md-font-size);
+    line-height: var(--bx-type-body-md-line-height);
+  }
+
+  @container (min-width: 480px) {
+    .bx-document-title-block__content {
+      padding: var(--bx-space-600) var(--bx-space-500) var(--bx-space-500);
+    }
+
+    .bx-document-title-block__title {
+      font-size: var(--bx-type-display-md-font-size);
+    }
+
+    .bx-document-title-block__meta {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @container (min-width: 800px) {
+    .bx-document-title-block__meta {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+}

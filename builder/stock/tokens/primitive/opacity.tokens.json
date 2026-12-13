@@ -1,0 +1,36 @@
+{
+  "opacity": {
+    "disabled": {
+      "$type": "number",
+      "$value": 0.4,
+      "$description": "Fades the parts of the marker and the cell grid that are off."
+    },
+    "scrim": {
+      "$type": "number",
+      "$value": 0.6,
+      "$description": "The alpha of the backdrop that dims the page behind modal content."
+    },
+    "state": {
+      "hover": {
+        "$type": "number",
+        "$value": 0.08,
+        "$description": "An item under the pointer."
+      },
+      "focus": {
+        "$type": "number",
+        "$value": 0.12,
+        "$description": "An item with keyboard focus."
+      },
+      "pressed": {
+        "$type": "number",
+        "$value": 0.12,
+        "$description": "An item while it is pressed."
+      },
+      "selected": {
+        "$type": "number",
+        "$value": 0.1,
+        "$description": "A selected item."
+      }
+    }
+  }
+}

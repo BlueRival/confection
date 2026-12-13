@@ -1,0 +1,218 @@
+{
+  "color": {
+    "chart": {
+      "light": {
+        "blue": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.12941,
+              0.32157,
+              0.81961
+            ],
+            "hex": "#2152D1"
+          },
+          "$description": "Chart blue for the light theme, categorical slot 1, at 3:1 or more on the light surface."
+        },
+        "orange": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.83529,
+              0.36078,
+              0.07451
+            ],
+            "hex": "#D55C13"
+          },
+          "$description": "Chart orange for the light theme, categorical slot 2, at 3:1 or more on the light surface."
+        },
+        "magenta": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.73725,
+              0.28235,
+              0.56863
+            ],
+            "hex": "#BC4891"
+          },
+          "$description": "Chart magenta for the light theme, categorical slot 3, at 3:1 or more on the light surface."
+        },
+        "gold": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.74118,
+              0.52941,
+              0
+            ],
+            "hex": "#BD8700"
+          },
+          "$description": "Chart gold for the light theme, categorical slot 4, at 3:1 or more on the light surface."
+        },
+        "teal": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0,
+              0.60392,
+              0.60392
+            ],
+            "hex": "#009A9A"
+          },
+          "$description": "Chart teal for the light theme, categorical slot 5, at 3:1 or more on the light surface."
+        },
+        "red": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.78431,
+              0.22353,
+              0.22745
+            ],
+            "hex": "#C8393A"
+          },
+          "$description": "Chart red for the light theme, categorical slot 6, at 3:1 or more on the light surface."
+        },
+        "violet": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.55294,
+              0.45098,
+              0.81961
+            ],
+            "hex": "#8D73D1"
+          },
+          "$description": "Chart violet for the light theme, categorical slot 7, at 3:1 or more on the light surface."
+        },
+        "green": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.07451,
+              0.46667,
+              0.21961
+            ],
+            "hex": "#137738"
+          },
+          "$description": "Chart green for the light theme, categorical slot 8, at 3:1 or more on the light surface."
+        }
+      },
+      "dark": {
+        "blue": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.23137,
+              0.43137,
+              0.9098
+            ],
+            "hex": "#3B6EE8"
+          },
+          "$description": "Chart blue for the dark theme, categorical slot 1, at 3:1 or more on the dark surface."
+        },
+        "orange": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.85098,
+              0.44706,
+              0.18824
+            ],
+            "hex": "#D97230"
+          },
+          "$description": "Chart orange for the dark theme, categorical slot 2, at 3:1 or more on the dark surface."
+        },
+        "magenta": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.75294,
+              0.32157,
+              0.58824
+            ],
+            "hex": "#C05296"
+          },
+          "$description": "Chart magenta for the dark theme, categorical slot 3, at 3:1 or more on the dark surface."
+        },
+        "gold": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.74902,
+              0.5451,
+              0
+            ],
+            "hex": "#BF8B00"
+          },
+          "$description": "Chart gold for the dark theme, categorical slot 4, at 3:1 or more on the dark surface."
+        },
+        "teal": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0,
+              0.60392,
+              0.60392
+            ],
+            "hex": "#009A9A"
+          },
+          "$description": "Chart teal for the dark theme, categorical slot 5, at 3:1 or more on the dark surface."
+        },
+        "red": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.76863,
+              0.24706,
+              0.24314
+            ],
+            "hex": "#C43F3E"
+          },
+          "$description": "Chart red for the dark theme, categorical slot 6, at 3:1 or more on the dark surface."
+        },
+        "violet": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.5098,
+              0.39216,
+              0.78431
+            ],
+            "hex": "#8264C8"
+          },
+          "$description": "Chart violet for the dark theme, categorical slot 7, at 3:1 or more on the dark surface."
+        },
+        "green": {
+          "$type": "color",
+          "$value": {
+            "colorSpace": "srgb",
+            "components": [
+              0.1451,
+              0.51373,
+              0.26275
+            ],
+            "hex": "#258343"
+          },
+          "$description": "Chart green for the dark theme, categorical slot 8, at 3:1 or more on the dark surface."
+        }
+      }
+    }
+  }
+}

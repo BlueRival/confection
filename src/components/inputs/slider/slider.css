@@ -1,0 +1,256 @@
+/* Implements components/slider/spec.md, spec version 0.1.0. The number field uses the text input classes. */
+@layer bx.elements {
+  .bx-slider {
+    --_slider-thumb: var(--bx-size-target-min);
+    --_slider-track: var(--bx-space-100);
+
+    display: flex;
+    flex-direction: column;
+    gap: var(--bx-space-100);
+    min-inline-size: 0;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    container-type: inline-size;
+  }
+
+  .bx-slider--error {
+    padding-inline-start: var(--bx-space-200);
+    border-inline-start: var(--bx-border-width-heavy) solid var(--bx-color-border-error);
+  }
+
+  /* The label sits at the start and the current value at the end. */
+  .bx-slider__header {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--bx-space-200);
+  }
+
+  .bx-slider__value {
+    flex: none;
+    color: var(--bx-color-text-primary);
+    font-family: var(--bx-type-label-lg-font-family);
+    font-weight: var(--bx-font-weight-semibold);
+    font-size: var(--bx-type-label-lg-font-size);
+    line-height: var(--bx-type-label-lg-line-height);
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* The number field sits under the track in the narrow range and beside it from the default range. */
+  .bx-slider__row {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--bx-space-100);
+    min-inline-size: 0;
+  }
+
+  @container (min-width: 480px) {
+    .bx-slider__row {
+      flex-direction: row;
+      align-items: center;
+      gap: var(--bx-space-200);
+    }
+  }
+
+  .bx-slider__control {
+    flex: 1;
+    min-inline-size: 0;
+  }
+
+  .bx-slider__number {
+    flex: none;
+    inline-size: calc(8ch + var(--bx-space-300));
+  }
+
+  .bx-slider__number-wrapper {
+    flex: none;
+    inline-size: calc(8ch + var(--bx-space-300) + 3ch);
+  }
+
+  /* Markup order: rail, fill, input. The rail and fill are drawn under the transparent track of the native input. */
+  .bx-slider__track {
+    position: relative;
+    display: grid;
+    align-items: center;
+    min-block-size: var(--bx-size-target-comfortable);
+  }
+
+  .bx-slider__rail,
+  .bx-slider__fill {
+    position: absolute;
+    block-size: var(--_slider-track);
+    border-radius: var(--bx-radius-pill);
+    pointer-events: none;
+  }
+
+  .bx-slider__rail {
+    inset-inline: 0;
+    background: var(--bx-color-border-default);
+    box-shadow: inset 0 0 0 var(--bx-border-width-thin) var(--bx-color-control-border);
+  }
+
+  /* The first half of a thumb width of the rail is always filled, so the fill has no gap at the start. */
+  .bx-slider__rail::before {
+    content: "";
+    position: absolute;
+    inset-block: 0;
+    inset-inline-start: 0;
+    inline-size: calc(var(--_slider-thumb) / 2 + 1px);
+    border-start-start-radius: var(--bx-radius-pill);
+    border-end-start-radius: var(--bx-radius-pill);
+    background: var(--bx-color-control-selected);
+  }
+
+  .bx-slider__rail--disabled::before {
+    background: var(--bx-color-control-border-disabled);
+  }
+
+  /* The fill ends at the center of the thumb: it spans the distance the thumb center travels. */
+  .bx-slider__fill {
+    inset-inline: calc(var(--_slider-thumb) / 2);
+    inline-size: calc(100% - var(--_slider-thumb));
+    appearance: none;
+    border: 0;
+    background: transparent;
+    overflow: hidden;
+  }
+
+  .bx-slider__fill::-webkit-progress-bar {
+    background: transparent;
+  }
+
+  .bx-slider__fill::-webkit-progress-value {
+    background: var(--bx-color-control-selected);
+  }
+
+  .bx-slider__fill::-moz-progress-bar {
+    background: var(--bx-color-control-selected);
+  }
+
+  .bx-slider__input {
+    position: relative;
+    inline-size: 100%;
+    block-size: var(--bx-size-target-comfortable);
+    margin: 0;
+    padding: 0;
+    appearance: none;
+    background: transparent;
+    cursor: pointer;
+  }
+
+  .bx-slider__input::-webkit-slider-runnable-track {
+    block-size: var(--_slider-track);
+    background: transparent;
+    border: 0;
+  }
+
+  .bx-slider__input::-moz-range-track {
+    block-size: var(--_slider-track);
+    background: transparent;
+    border: 0;
+  }
+
+  .bx-slider__input::-webkit-slider-thumb {
+    appearance: none;
+    inline-size: var(--_slider-thumb);
+    block-size: var(--_slider-thumb);
+    margin-block-start: calc((var(--_slider-track) - var(--_slider-thumb)) / 2);
+    border: var(--bx-border-width-thick) solid var(--bx-color-control-background);
+    border-radius: var(--bx-radius-pill);
+    background: var(--bx-color-control-selected);
+    box-shadow: var(--bx-elevation-1), 0 0 0 var(--bx-border-width-thin) var(--bx-color-control-selected);
+    transition: background-color var(--bx-motion-duration-fast) var(--bx-motion-easing-standard);
+  }
+
+  .bx-slider__input::-moz-range-thumb {
+    inline-size: var(--_slider-thumb);
+    block-size: var(--_slider-thumb);
+    box-sizing: border-box;
+    border: var(--bx-border-width-thick) solid var(--bx-color-control-background);
+    border-radius: var(--bx-radius-pill);
+    background: var(--bx-color-control-selected);
+    box-shadow: var(--bx-elevation-1), 0 0 0 var(--bx-border-width-thin) var(--bx-color-control-selected);
+  }
+
+  .bx-slider__input:hover::-webkit-slider-thumb,
+  .bx-slider__input:active::-webkit-slider-thumb {
+    background: var(--bx-color-control-selected-hover);
+  }
+
+  .bx-slider__input:hover::-moz-range-thumb,
+  .bx-slider__input:active::-moz-range-thumb {
+    background: var(--bx-color-control-selected-hover);
+  }
+
+  .bx-slider__input:focus-visible {
+    outline: none;
+  }
+
+  .bx-slider__input:focus-visible::-webkit-slider-thumb {
+    outline: var(--bx-focus-ring-width) solid var(--bx-focus-ring-color);
+    outline-offset: var(--bx-focus-ring-offset);
+  }
+
+  .bx-slider__input:focus-visible::-moz-range-thumb {
+    outline: var(--bx-focus-ring-width) solid var(--bx-focus-ring-color);
+    outline-offset: var(--bx-focus-ring-offset);
+  }
+
+  .bx-slider__input:disabled {
+    cursor: not-allowed;
+  }
+
+  .bx-slider__input:disabled::-webkit-slider-thumb {
+    background: var(--bx-color-control-border-disabled);
+    box-shadow: none;
+  }
+
+  .bx-slider__input:disabled::-moz-range-thumb {
+    background: var(--bx-color-control-border-disabled);
+    box-shadow: none;
+  }
+
+  .bx-slider__input[aria-invalid="true"]::-webkit-slider-thumb {
+    box-shadow: var(--bx-elevation-1), 0 0 0 var(--bx-border-width-thick) var(--bx-color-border-error);
+  }
+
+  .bx-slider__input[aria-invalid="true"]::-moz-range-thumb {
+    box-shadow: var(--bx-elevation-1), 0 0 0 var(--bx-border-width-thick) var(--bx-color-border-error);
+  }
+
+  .bx-slider__fill--disabled::-webkit-progress-value {
+    background: var(--bx-color-control-border-disabled);
+  }
+
+  .bx-slider__fill--disabled::-moz-progress-bar {
+    background: var(--bx-color-control-border-disabled);
+  }
+
+  .bx-slider__rail--disabled {
+    box-shadow: inset 0 0 0 var(--bx-border-width-thin) var(--bx-color-control-border-disabled);
+  }
+
+  /* The lowest and highest value, under the ends of the track. */
+  .bx-slider__scale {
+    display: flex;
+    justify-content: space-between;
+    gap: var(--bx-space-200);
+    color: var(--bx-color-text-secondary);
+    font-family: var(--bx-type-body-sm-font-family);
+    font-weight: var(--bx-type-body-sm-font-weight);
+    font-size: var(--bx-type-body-sm-font-size);
+    line-height: var(--bx-type-body-sm-line-height);
+  }
+
+  @media (forced-colors: active) {
+    .bx-slider__input::-webkit-slider-thumb {
+      background: Highlight;
+    }
+
+    .bx-slider__input::-moz-range-thumb {
+      background: Highlight;
+    }
+  }
+}

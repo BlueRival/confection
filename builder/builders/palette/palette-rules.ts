@@ -1,0 +1,154 @@
+// What the palette is, decided without a file: which names are offered, the colors each name resolves to in each theme, and the text of
+// palette.css and palette.json. The edge that reads the tokens and writes the files is build-palette.ts.
+//
+// A palette name is "<hue>-<step>". Each name sets 4 custom properties: --<prefix>-palette-background, -foreground, -border, and -icon. In
+// dark mode a name resolves to the mirrored step (5 and 95, 10 and 90, and so on). A name whose background equals a background, border, icon,
+// or solid value of a status color (info, success, warning, or error) in either theme, or the background of a severity color (severity
+// values are error colors), is not offered. Which steps a name may have, which colors are reserved, and which colors an ink may be, the design
+// system says (boundaries/palette-choices.ts).
+import { z } from 'zod';
+import { filled } from '../../boundaries/filled.ts';
+import { paletteChoicesSchema } from '../../boundaries/palette-choices.ts';
+import { BuilderError } from '../../pipeline/builder-error.ts';
+import { functionOf } from '../../pipeline/schemas.ts';
+import type { Mode } from '../../services/token-values.ts';
+import { contrast, luminance } from '../../services/color.ts';
+
+// The luminance at which black and white have the same contrast on a color. A color above it is light, and its border is one step darker.
+const LIGHT_LUMINANCE = 0.179;
+const MODES = ['light', 'dark'] as const;
+const modeSchema = z.enum(MODES);
+
+/** The hex of the color that the token at a path has in one theme, with its aliases followed. */
+export type HexOf = (mode: Mode, path: string) => string;
+
+/** What the palette reads of the system: its colors, the family that the ink comes from, and what the design system decides about the palette. */
+const paletteContextSchema = z.object({ hexOf: functionOf<HexOf>(), neutral: z.string(), choices: paletteChoicesSchema }).readonly();
+export type PaletteContext = z.infer<typeof paletteContextSchema>;
+
+/** The colors that one name resolves to in one theme. */
+const resolvedSchema = z
+  .object({
+    /** The step the name has in this theme: the step itself in light, its mirror in dark. */
+    used: z.number(),
+    background: z.string(),
+    border: z.string(),
+    foreground: z.string(),
+    icon: z.string(),
+    /** The contrast of the text color on the background, and of the icon color. */
+    textRatio: z.number(),
+    iconRatio: z.number(),
+  })
+  .readonly();
+export type Resolved = z.infer<typeof resolvedSchema>;
+
+const excludedSchema = z.object({ name: z.string(), themes: z.array(modeSchema).readonly(), light: z.string(), dark: z.string() }).readonly();
+export type Excluded = z.infer<typeof excludedSchema>;
+
+const ruleSchema = z.object({ name: z.string(), colors: resolvedSchema }).readonly();
+export type Rule = z.infer<typeof ruleSchema>;
+
+const paletteSchema = z
+  .object({ offered: z.array(z.string()).readonly(), excluded: z.array(excludedSchema).readonly(), rules: z.record(modeSchema, z.array(ruleSchema).readonly()).readonly() })
+  .readonly();
+export type Palette = z.infer<typeof paletteSchema>;
+
+/** The step that takes the place of a step in the dark theme: as far from the other end. */
+export const mirror = (step: number): number => 100 - step;
+
+// The step `delta` places from `step` in the list of steps, held at the ends of the list.
+const stepBy = (steps: readonly number[], step: number, delta: number): number => steps[Math.min(steps.length - 1, Math.max(0, steps.indexOf(step) + delta))] ?? step;
+
+/** The hex values, in upper case, of the reserved colors in one theme: the colors of the meanings and of the severities. */
+export const exclusiveValues = (mode: Mode, { hexOf, choices }: Pick<PaletteContext, 'hexOf' | 'choices'>): Set<string> =>
+  new Set(choices.reserved.map((token) => hexOf(mode, token).toUpperCase()));
+
+/**
+ * The ink for a text or an icon on a background: of the candidates of the design system (a dark ink and the darkest ink of the neutral ramp, white,
+ * and the lightest ink of the neutral ramp) the one that has the most contrast, the first of them when two have the same. It fails when even that
+ * one is under the ratio `min`.
+ */
+export function pickInk(background: string, min: number, mode: Mode, { hexOf, neutral, choices }: PaletteContext): { readonly c: string; readonly r: number } {
+  const candidates = choices.ink.map((token) => hexOf(mode, filled(token, { neutral })));
+  const scored = candidates.map((c) => ({ c, r: contrast(c, background) }));
+  const best = scored.reduce((a, b) => (b.r > a.r ? b : a));
+  if (best.r < min) throw new BuilderError(`No ink reaches ${min}:1 on ${background}`);
+  return best;
+}
+
+/** The colors that the name `<hue>-<step>` resolves to in one theme. */
+export function resolve(hue: string, step: number, mode: Mode, context: PaletteContext): Resolved {
+  const used = mode === 'dark' ? mirror(step) : step;
+  const background = context.hexOf(mode, `color.${hue}.${used}`);
+  const light = luminance(background) > LIGHT_LUMINANCE;
+  const border = context.hexOf(mode, `color.${hue}.${stepBy(context.choices.steps, used, light ? 1 : -1)}`);
+  const foreground = pickInk(background, context.choices.textContrast, mode, context);
+  const icon = pickInk(background, context.choices.iconContrast, mode, context);
+  return { used, background, border, foreground: foreground.c, icon: icon.c, textRatio: foreground.r, iconRatio: icon.r };
+}
+
+/**
+ * Chooses the names of the palette: every step of every hue, in the order of the hues and then of the steps, except a name whose background is a
+ * color of a meaning or a severity in either theme. A name that is left out is listed with the themes in which it clashed.
+ */
+export function choosePalette(hues: readonly string[], context: PaletteContext): Palette {
+  const exclusive = { light: exclusiveValues('light', context), dark: exclusiveValues('dark', context) };
+  const offered: string[] = [];
+  const excluded: Excluded[] = [];
+  const rules: Record<Mode, Rule[]> = { light: [], dark: [] };
+  for (const hue of hues) {
+    for (const step of context.choices.steps) {
+      const name = `${hue}-${step}`;
+      const colors = { light: resolve(hue, step, 'light', context), dark: resolve(hue, step, 'dark', context) };
+      const themes = MODES.filter((mode) => exclusive[mode].has(colors[mode].background.toUpperCase()));
+      if (themes.length > 0) {
+        excluded.push({ name, themes, light: colors.light.background, dark: colors.dark.background });
+        continue;
+      }
+      offered.push(name);
+      for (const mode of MODES) rules[mode].push({ name, colors: colors[mode] });
+    }
+  }
+  return { offered, excluded, rules };
+}
+
+/**
+ * The text of css/palette.css: a rule for each name that sets its four properties on the element that has `data-color="<name>"`, and the same
+ * values as one set of custom properties for each name and theme. A shadow root cannot see the theme selectors of the rules, but custom
+ * properties inherit into it, so the components read the second form. `header` is the comment at the top. Dark rules apply on screen only, as in tokens.css: print uses the light values.
+ */
+export function paletteCss({ rules }: Palette, { prefix, header }: { readonly prefix: string; readonly header: string }): string {
+  const body = (mode: Mode, before: string, indent: string): string =>
+    rules[mode]
+      .map(
+        ({ name, colors }) =>
+          `${indent}${before}[data-color="${name}"] {\n${indent}  --${prefix}-palette-background: ${colors.background};\n${indent}  --${prefix}-palette-foreground: ${colors.foreground};\n${indent}  --${prefix}-palette-border: ${colors.border};\n${indent}  --${prefix}-palette-icon: ${colors.icon};\n${indent}}`,
+      )
+      .join('\n');
+  const vars = (mode: Mode, selector: string, indent: string): string =>
+    `${indent}${selector} {\n${rules[mode]
+      .map(({ name, colors }) => (['background', 'foreground', 'border', 'icon'] as const).map((part) => `${indent}  --${prefix}-palette-${name}-${part}: ${colors[part]};`).join('\n'))
+      .join('\n')}\n${indent}}`;
+  return [
+    `/* ${header} */`,
+    body('light', '', ''),
+    vars('light', ':root', ''),
+    '',
+    '@media screen {',
+    body('dark', '[data-theme="dark"] ', '  '),
+    vars('dark', '[data-theme="dark"]', '  '),
+    '}',
+    '',
+    '@media screen and (prefers-color-scheme: dark) {',
+    body('dark', ':root:not([data-theme="light"]) ', '  '),
+    vars('dark', ':root:not([data-theme="light"])', '  '),
+    '}',
+    '',
+  ].join('\n');
+}
+
+/** The text of json/palette.json: the attribute, the offered names, the steps offered for each hue, and the names that were left out. */
+export function paletteJson({ offered, excluded }: Palette, hues: readonly string[]): string {
+  const byHue = Object.fromEntries(hues.map((hue) => [hue, offered.filter((name) => name.startsWith(`${hue}-`)).map((name) => Number(name.split('-')[1]))]));
+  return `${JSON.stringify({ attribute: 'data-color', offered, byHue, excluded }, null, 2)}\n`;
+}

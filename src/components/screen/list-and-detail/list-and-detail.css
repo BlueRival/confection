@@ -1,0 +1,219 @@
+/* Implements layouts/list-and-detail/spec.md, spec version 0.2.0. */
+@layer bx.elements {
+  /* The layout is a container, so the panes follow the width of the main region. On narrow and default, 1 pane shows at a
+     time and data-view says which. From wide, both panes show. */
+  .bx-list-and-detail {
+    container-type: inline-size;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--bx-space-300);
+    align-items: start;
+  }
+
+  .bx-list-and-detail[data-view="list"] .bx-list-and-detail__detail,
+  .bx-list-and-detail[data-view="detail"] .bx-list-and-detail__list-pane {
+    display: none;
+  }
+
+  .bx-list-and-detail__list-pane,
+  .bx-list-and-detail__detail {
+    min-width: 0;
+    border: var(--bx-border-width-thin) solid var(--bx-color-border-subtle);
+    border-radius: var(--bx-radius-container);
+    background: var(--bx-color-background-surface);
+  }
+
+  .bx-list-and-detail__list-pane {
+    overflow: hidden;
+  }
+
+  .bx-list-and-detail__list-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--bx-space-050) var(--bx-space-200);
+    padding: var(--bx-space-200) var(--bx-space-250);
+    border-block-end: var(--bx-border-width-thin) solid var(--bx-color-border-subtle);
+    background: var(--bx-color-background-surface-subtle);
+  }
+
+  .bx-list-and-detail__list {
+    display: flex;
+    flex-direction: column;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .bx-list-and-detail__item {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: start;
+    gap: var(--bx-space-025) var(--bx-space-150);
+    min-block-size: var(--bx-size-target-comfortable);
+    padding: var(--bx-space-150) var(--bx-space-250);
+    border-inline-start: var(--bx-border-width-heavy) solid transparent;
+    border-block-end: var(--bx-border-width-thin) solid var(--bx-color-border-subtle);
+    color: var(--bx-color-text-primary);
+    cursor: pointer;
+    transition: background-color var(--bx-motion-duration-fast) var(--bx-motion-easing-standard);
+  }
+
+  .bx-list-and-detail__item:last-child {
+    border-block-end: 0;
+  }
+
+  .bx-list-and-detail__item:hover {
+    background: color-mix(in srgb, currentColor calc(var(--bx-opacity-state-hover) * 100%), transparent);
+  }
+
+  .bx-list-and-detail__item:active {
+    background: color-mix(in srgb, currentColor calc(var(--bx-opacity-state-pressed) * 100%), transparent);
+  }
+
+  .bx-list-and-detail__item:focus-visible {
+    outline: var(--bx-focus-ring-width) solid var(--bx-focus-ring-color);
+    outline-offset: calc(-1 * var(--bx-focus-ring-width));
+  }
+
+  /* The selected item uses the state tokens and a bar at its start edge, so selection does not rely on color alone. */
+  .bx-list-and-detail__item[aria-selected="true"] {
+    border-inline-start-color: var(--bx-color-state-selected-border);
+    background: var(--bx-color-state-selected);
+  }
+
+  /* The name takes the room of the row and never breaks inside itself. The status moves under it when both do not fit. A name wider than the row ends with an ellipsis. */
+  .bx-list-and-detail__item-title {
+    flex: 1 1 auto;
+    min-width: 0;
+    max-inline-size: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-family: var(--bx-type-label-lg-font-family);
+    font-weight: var(--bx-font-weight-semibold);
+    font-size: var(--bx-type-label-lg-font-size);
+    line-height: var(--bx-type-label-lg-line-height);
+  }
+
+  .bx-list-and-detail__item[aria-selected="true"] .bx-list-and-detail__item-title {
+    font-weight: var(--bx-font-weight-bold);
+  }
+
+  .bx-list-and-detail__item-aside {
+    flex: none;
+  }
+
+  .bx-list-and-detail__item-meta {
+    flex: 1 0 100%;
+    color: var(--bx-color-text-secondary);
+    font-family: var(--bx-type-body-sm-font-family);
+    font-size: var(--bx-type-body-sm-font-size);
+    line-height: var(--bx-type-body-sm-line-height);
+  }
+
+  .bx-list-and-detail__detail {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bx-space-300);
+    padding: var(--bx-space-250);
+  }
+
+  /* The body, the status, and the actions of the detail are the consumer's content. They shrink inside the pane. */
+  .bx-list-and-detail__detail ::slotted(*) {
+    min-width: 0;
+  }
+
+  .bx-list-and-detail__detail-header {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bx-space-100);
+  }
+
+  .bx-list-and-detail__detail-title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--bx-space-100) var(--bx-space-150);
+  }
+
+  /* The name of the detail never breaks inside itself: it keeps the room of the row, the status moves under it when both do not fit, and a name wider than the row ends with an ellipsis. */
+  .bx-list-and-detail__heading {
+    min-inline-size: 0;
+    max-inline-size: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .bx-list-and-detail__detail-title:focus,
+  .bx-list-and-detail__heading:focus {
+    outline: none;
+  }
+
+  .bx-list-and-detail__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--bx-space-100);
+    padding-block-start: var(--bx-space-250);
+    border-block-start: var(--bx-border-width-thin) solid var(--bx-color-border-subtle);
+  }
+
+  /* The back link returns from the detail view to the list. It shows only when the panes show 1 at a time. */
+  .bx-list-and-detail__back {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--bx-space-050);
+    align-self: flex-start;
+    min-block-size: var(--bx-size-target-comfortable);
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: var(--bx-color-text-link);
+    font-family: var(--bx-type-label-lg-font-family);
+    font-weight: var(--bx-font-weight-semibold);
+    font-size: var(--bx-type-label-lg-font-size);
+    line-height: var(--bx-type-label-lg-line-height);
+    text-decoration-line: underline;
+    cursor: pointer;
+  }
+
+  .bx-list-and-detail__back:hover {
+    color: var(--bx-color-text-link-hover);
+  }
+
+  .bx-list-and-detail__back-icon {
+    inline-size: 1.25em;
+    block-size: 1.25em;
+  }
+
+  .bx-list-and-detail__empty {
+    padding: var(--bx-space-600) var(--bx-space-300);
+    color: var(--bx-color-text-secondary);
+    text-align: center;
+  }
+
+  @container (min-width: 800px) {
+    .bx-list-and-detail {
+      grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+    }
+
+    .bx-list-and-detail[data-view] .bx-list-and-detail__list-pane,
+    .bx-list-and-detail[data-view] .bx-list-and-detail__detail {
+      display: block;
+    }
+
+    .bx-list-and-detail[data-view] .bx-list-and-detail__detail {
+      display: flex;
+    }
+
+    .bx-list-and-detail__back {
+      display: none;
+    }
+
+    .bx-list-and-detail__detail {
+      padding: var(--bx-space-300);
+    }
+  }
+}

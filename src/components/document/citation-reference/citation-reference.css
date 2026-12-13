@@ -1,0 +1,114 @@
+/* Implements components/citation-reference/spec.md, spec version 0.1.0. */
+/** A citation reference marks a source in running text and lists the full source in a numbered list of sources. */
+@layer bx.elements {
+  /* The number of a source, such as [1], as the text of the document names it. */
+  @counter-style bx-citation-reference {
+    system: extends decimal;
+    prefix: "[";
+    suffix: "]";
+  }
+
+  .bx-citation-reference {
+    display: flex;
+    flex-direction: column;
+    gap: var(--bx-space-150);
+    min-width: 0;
+  }
+
+  .bx-citation-reference__heading {
+    color: var(--bx-color-text-primary);
+    font-family: var(--bx-type-headline-sm-font-family);
+    font-weight: var(--bx-type-headline-sm-font-weight);
+    font-size: var(--bx-type-headline-sm-size-fluid);
+    line-height: var(--bx-type-headline-sm-line-height);
+    letter-spacing: var(--bx-type-headline-sm-letter-spacing);
+    break-after: avoid;
+  }
+
+  .bx-citation-reference__list {
+    margin: 0;
+    padding-inline-start: var(--bx-space-500);
+  }
+
+  .bx-citation-reference__entry {
+    display: list-item;
+    list-style: bx-citation-reference;
+    padding-inline-start: var(--bx-space-100);
+    color: var(--bx-color-text-primary);
+    font-family: var(--bx-type-body-md-font-family);
+    font-weight: var(--bx-type-body-md-font-weight);
+    font-size: var(--bx-type-body-md-font-size);
+    line-height: var(--bx-type-body-md-line-height);
+    break-inside: avoid;
+  }
+
+  .bx-citation-reference__entry + .bx-citation-reference__entry {
+    margin-block-start: var(--bx-space-150);
+  }
+
+  .bx-citation-reference__entry::marker {
+    color: var(--bx-color-text-secondary);
+    font-weight: var(--bx-font-weight-semibold);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .bx-citation-reference__title {
+    font-weight: var(--bx-font-weight-semibold);
+  }
+
+  .bx-citation-reference__detail {
+    display: block;
+    color: var(--bx-color-text-secondary);
+    font-family: var(--bx-type-body-sm-font-family);
+    font-weight: var(--bx-type-body-sm-font-weight);
+    font-size: var(--bx-type-body-sm-font-size);
+    line-height: var(--bx-type-body-sm-line-height);
+  }
+
+  .bx-citation-reference__url {
+    display: block;
+    font-family: var(--bx-type-body-sm-font-family);
+    font-size: var(--bx-type-body-sm-font-size);
+    line-height: var(--bx-type-body-sm-line-height);
+    overflow-wrap: anywhere;
+  }
+
+  .bx-citation-reference__backlink {
+    display: inline-block;
+    margin-block-start: var(--bx-space-050);
+    font-family: var(--bx-type-label-md-font-family);
+    font-weight: var(--bx-type-label-md-font-weight);
+    font-size: var(--bx-type-label-md-font-size);
+    line-height: var(--bx-type-label-md-line-height);
+  }
+
+  /* The marker is the link in running text that points to a source in the list. */
+  .bx-citation-reference__marker {
+    padding-inline: 0.15em;
+    font-weight: var(--bx-font-weight-semibold);
+    text-decoration-line: none;
+    white-space: nowrap;
+  }
+
+  .bx-citation-reference__marker:hover {
+    text-decoration-line: underline;
+  }
+
+  .bx-citation-reference__marker--raised {
+    font-size: 0.75em;
+    line-height: 0;
+    vertical-align: super;
+  }
+
+  @container (min-width: 480px) {
+    .bx-citation-reference__heading {
+      font-size: var(--bx-type-headline-sm-font-size);
+    }
+  }
+
+  @media print {
+    .bx-citation-reference__backlink {
+      display: none;
+    }
+  }
+}
