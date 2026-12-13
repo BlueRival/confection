@@ -35,6 +35,7 @@ export interface Tokens {
   s300: number;
   s400: number;
   radius: number;
+  panelRadius: number;
   shadow: string;
   layer: string;
   selected: number;

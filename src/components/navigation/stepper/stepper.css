@@ -60,9 +60,9 @@
   }
 
   .bx-stepper__step--done .bx-stepper__marker {
-    border-color: var(--bx-color-background-brand);
-    background: var(--bx-color-background-brand);
-    color: var(--bx-color-text-on-brand);
+    border-color: var(--bx-color-control-selected);
+    background: var(--bx-color-control-selected);
+    color: var(--bx-color-control-on-selected);
   }
 
   .bx-stepper__step--current .bx-stepper__marker {

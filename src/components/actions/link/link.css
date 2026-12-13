@@ -7,7 +7,7 @@
     --_link-focus: var(--bx-focus-ring-color);
 
     color: var(--_link-color);
-    border-radius: var(--bx-radius-sm);
+    border-radius: var(--bx-radius-detail);
     text-decoration-line: underline;
     overflow-wrap: break-word;
     transition:

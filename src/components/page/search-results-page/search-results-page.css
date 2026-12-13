@@ -117,7 +117,7 @@
 
   /* A matched word is bold and has a background, so the match does not rely on color alone. */
   .bx-search-results-page__match {
-    border-radius: var(--bx-radius-sm);
+    border-radius: var(--bx-radius-detail);
     background: var(--bx-color-background-brand-subtle);
     color: inherit;
     font-weight: var(--bx-font-weight-bold);

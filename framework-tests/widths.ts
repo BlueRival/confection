@@ -13,6 +13,7 @@ const HEIGHT = 900;
 
 /** Each element that has had a fault at some width, and what the fault was. */
 const HAD_A_FAULT: Readonly<Record<string, string>> = {
+  'approval-flow': 'a long email address under a stage ran off the card at 700',
   'calendar': 'the days ran off the window at 320',
   'card-collection': 'the cards and the search field ran off the window at 320',
   'column-chooser': 'the open panel ran off the side of the window at 320',
@@ -44,7 +45,7 @@ type Edges = Pick<DOMRect, 'left' | 'right' | 'top' | 'bottom'>;
 function readFaults(): string[] {
   interface Step {
     readonly part: Element;
-    /** Where the part has to stay: its sample, or the window for what is placed outside the flow. Null inside a part that scrolls or cuts. */
+    /** Where the part has to stay: its sample, or the window for what is placed outside the flow. Null inside a part that scrolls. */
     readonly limit: Pick<Edges, 'left' | 'right'> | null;
   }
   const ROUNDING = 1;
@@ -88,7 +89,7 @@ function readFaults(): string[] {
       if (runsOff(part, style, limit)) faults.push(`${section.title}: ${nameOf(part)} runs off`);
       const edges = part.getBoundingClientRect();
       if (edges.width > 40 && edges.height > 24 && hasBorder(style)) boxes.push({ name: nameOf(part), edges });
-      const inside = style.overflowX === 'visible' ? limit : null;
+      const inside = ['auto', 'scroll'].includes(style.overflowX) ? null : limit;
       if (!(part instanceof SVGElement)) left.push(...below(part).map((one) => ({ part: one, limit: inside })));
     }
     const pairs = boxes.flatMap((one, index) => boxes.slice(index + 1).filter((other) => touch(one.edges, other.edges)).map((other) => `${section.title}: ${one.name} touches ${other.name}`));

@@ -6,7 +6,7 @@
     inset-block-start: -0.4em;
     padding-inline: 0 var(--bx-space-050);
     margin-inline-start: var(--bx-space-025);
-    border-radius: var(--bx-radius-sm);
+    border-radius: var(--bx-radius-detail);
     color: var(--bx-color-text-link);
     font-family: var(--bx-type-label-sm-font-family);
     font-weight: var(--bx-type-label-sm-font-weight);
@@ -55,7 +55,7 @@
     column-gap: var(--bx-space-100);
     padding: var(--bx-space-050) var(--bx-space-100);
     margin-inline: calc(var(--bx-space-100) * -1);
-    border-radius: var(--bx-radius-md);
+    border-radius: var(--bx-radius-control);
     counter-increment: bx-footnote;
     scroll-margin-block: var(--bx-space-400);
   }

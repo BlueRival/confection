@@ -57,7 +57,7 @@
     flex: none;
     inline-size: 0.875em;
     block-size: 0.875em;
-    border-radius: var(--bx-radius-sm);
+    border-radius: var(--bx-radius-detail);
     background: currentColor;
     color: var(--bx-color-dataviz-categorical-1);
     forced-color-adjust: none;

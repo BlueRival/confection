@@ -17,7 +17,7 @@
     --_cell-border: var(--bx-cell-grid-edge);
     --_cell-border-width: var(--bx-border-width-thin);
     --_marked-border-width: var(--bx-border-width-thick);
-    --_cell-radius: var(--bx-radius-sm);
+    --_cell-radius: var(--bx-radius-detail);
     /* A marker in a square cell must not touch the cell edge. A round cell needs none: the marker fills the hole. */
     --_cell-padding: var(--bx-space-050);
     --_tint: transparent;

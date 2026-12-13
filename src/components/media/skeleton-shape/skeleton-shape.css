@@ -9,7 +9,7 @@
     /* The height equals one line of body text, so the content replaces the shape with no shift. */
     font-size: var(--bx-type-body-md-font-size);
     block-size: calc(1em * var(--bx-type-body-md-line-height));
-    border-radius: var(--bx-radius-sm);
+    border-radius: var(--bx-radius-detail);
     background-color: color-mix(in srgb, var(--bx-color-text-primary) 8%, transparent);
     background-image: linear-gradient(
       90deg,
@@ -59,7 +59,7 @@
   /* A chart or a detail panel with a fixed height. */
   .bx-skeleton-shape--panel {
     block-size: var(--bx-space-1000);
-    border-radius: var(--bx-radius-md);
+    border-radius: var(--bx-radius-container);
   }
 
   /* A picture, a chart, or a map. */

@@ -79,9 +79,9 @@
   }
 
   .bx-approval-flow__stage--done .bx-approval-flow__marker {
-    border-color: var(--bx-color-background-brand);
-    background: var(--bx-color-background-brand);
-    color: var(--bx-color-text-on-brand);
+    border-color: var(--bx-color-control-selected);
+    background: var(--bx-color-control-selected);
+    color: var(--bx-color-control-on-selected);
   }
 
   .bx-approval-flow__stage--current .bx-approval-flow__marker {
@@ -116,6 +116,7 @@
   }
 
   .bx-approval-flow__stage-detail {
+    overflow-wrap: anywhere;
     color: var(--bx-color-text-secondary);
     font-family: var(--bx-type-body-sm-font-family);
     font-size: var(--bx-type-body-sm-font-size);

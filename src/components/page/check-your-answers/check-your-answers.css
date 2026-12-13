@@ -37,7 +37,7 @@
   }
 
   .bx-check-your-answers__link:focus-visible {
-    border-radius: var(--bx-radius-sm);
+    border-radius: var(--bx-radius-detail);
     outline: var(--bx-focus-ring-width) solid var(--bx-focus-ring-color);
     outline-offset: var(--bx-focus-ring-offset);
   }

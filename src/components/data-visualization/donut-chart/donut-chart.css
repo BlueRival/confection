@@ -57,7 +57,7 @@
 
   .bx-donut-chart__item {
     padding-block: var(--bx-space-050);
-    border-radius: var(--bx-radius-md);
+    border-radius: var(--bx-radius-control);
   }
 
   .bx-donut-chart__item--active {

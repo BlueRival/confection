@@ -41,7 +41,7 @@
   .bx-severity-swatch--high::before {
     inline-size: 0.75em;
     block-size: 0.75em;
-    border-radius: var(--bx-radius-sm);
+    border-radius: var(--bx-radius-detail);
   }
 
   .bx-severity-swatch--medium {

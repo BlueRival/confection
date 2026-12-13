@@ -6,13 +6,15 @@ import type { NormalizedConfig } from './config.ts';
 
 const CORNER_VALUES = [0, 2, 4, 8, 12];
 const RADIUS_STEPS = ['none', 'sm', 'md', 'lg', 'xl'];
+// The step of small parts for each size of corner: about half of it, so a checkbox stays a square and not a circle.
+const DETAIL_STEPS = ['none', 'sm', 'sm', 'md', 'md'];
 
 function radiusToken(step: string, description: string): Token {
   return { $type: 'dimension', $value: `{radius.${step}}`, $description: description };
 }
 
-function radiusStep(index: number): string {
-  const step = RADIUS_STEPS[index];
+function radiusStep(index: number, steps: readonly string[] = RADIUS_STEPS): string {
+  const step = steps[index];
   if (step === undefined) throw new Error(`shape.corners: there is no radius step at position ${index}`);
   return step;
 }
@@ -32,6 +34,7 @@ export function shapeFile(cfg: NormalizedConfig, notes: string[], registry: Regi
       control: radiusToken(control, words.control),
       container: radiusToken(container, words.container),
       badge: radiusToken(badge, words.badge),
+      detail: radiusToken(radiusStep(index, DETAIL_STEPS), words.detail),
     },
   };
 }

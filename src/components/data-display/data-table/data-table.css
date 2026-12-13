@@ -372,7 +372,7 @@
     inline-size: 70%;
     block-size: 1em;
     margin-block: 0.25em;
-    border-radius: var(--bx-radius-sm);
+    border-radius: var(--bx-radius-detail);
     background-color: color-mix(in srgb, var(--bx-color-text-primary) 8%, transparent);
     background-image: linear-gradient(
       90deg,

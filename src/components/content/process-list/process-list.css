@@ -56,9 +56,9 @@
   }
 
   .bx-process-list__step[aria-current="step"]::before {
-    background: var(--bx-color-background-brand);
-    border-color: var(--bx-color-background-brand);
-    color: var(--bx-color-text-on-brand);
+    background: var(--bx-color-control-selected);
+    border-color: var(--bx-color-control-selected);
+    color: var(--bx-color-control-on-selected);
   }
 
   .bx-process-list__content {
