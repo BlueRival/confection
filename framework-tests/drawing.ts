@@ -29,9 +29,17 @@ export function readDrawings(): string {
     const place = [box.left - origin.left, box.top - origin.top, box.width, box.height].map(tenth);
     return [{ name: [one.localName, ...one.classList].join('.'), place, look: [style.color, style.backgroundColor, style.borderTopColor, style.font].join(', ') }];
   };
-  const drawings = [...document.querySelectorAll<HTMLElement>('[data-sheet="sample"]')].map((section): Drawing => {
+  const samples = [...document.querySelectorAll<HTMLElement>('[data-sheet="sample"]')].map((section) => ({ section, elements: within(section) }));
+  // Firefox evens out the columns of a text from where they ended the time before, so their height depends on how often the page was laid out
+  // while it loaded. Text in columns is laid out afresh before it is read, which comes out the same every time.
+  const inColumns = samples.flatMap(({ elements }) => elements).filter((one): one is HTMLElement => one instanceof HTMLElement && getComputedStyle(one).columnCount !== 'auto');
+  const shown = inColumns.map((one) => one.style.display);
+  inColumns.forEach((one) => { one.style.display = 'none'; });
+  document.body.getBoundingClientRect();
+  inColumns.forEach((one, index) => { one.style.display = shown[index] ?? ''; });
+  const drawings = samples.map(({ section, elements }): Drawing => {
     const origin = section.getBoundingClientRect();
-    return { title: section.title, parts: within(section).flatMap((one) => partOf(one, origin)) };
+    return { title: section.title, parts: elements.flatMap((one) => partOf(one, origin)) };
   });
   return JSON.stringify(drawings);
 }

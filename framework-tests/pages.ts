@@ -89,7 +89,8 @@ const makeRoom = () => {
   const sections = everySample ? [...document.querySelectorAll('[data-sheet="sample"]')] : [...changed];
   everySample = false;
   changed.clear();
-  const needs = sections.map((section) => ({ ...roomNeeded(section), height: section.offsetHeight }));
+  // The exact height, because offsetHeight is rounded: a sample that needs a part of a pixel would go back and forth between two heights without end.
+  const needs = sections.map((section) => ({ ...roomNeeded(section), height: section.getBoundingClientRect().height }));
   sections.forEach((section, index) => {
     const { top, bottom, height } = needs[index];
     const margin = getComputedStyle(section);
@@ -98,13 +99,13 @@ const makeRoom = () => {
       section.style.marginTop = grown(margin.marginTop, top + NAME_ROOM);
       section.style.setProperty('--room-above', section.style.marginTop);
     }
-    if (bottom > 0) section.style.minHeight = height + bottom + 'px';
+    if (bottom > 0) section.style.minHeight = Math.ceil(height + bottom) + 'px';
     // What is placed against the middle of its sample moves when the sample grows, so a sample that grew is measured again until it needs no more.
     if (top > 0 || bottom > 0) changed.add(section);
   });
   if (changed.size === 0) return;
-  // An open list is fixed in the window, and a component puts it beside its field again when the page scrolls. The samples moved without a scroll.
-  window.dispatchEvent(new Event('scroll'));
+  // An open list has its place on the page, and a component puts it beside its field again when the window changes. Here the samples moved instead.
+  window.dispatchEvent(new Event('resize'));
   askForRoom();
 };
 // Asks for room in the next frame: for the samples of the nodes given, for every sample when a node is in none, and for the samples that just
