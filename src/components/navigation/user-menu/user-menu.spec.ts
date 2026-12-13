@@ -55,4 +55,5 @@ describe('what a user menu does differently from a dropdown menu', () => {
   });
 });
 
-checkContract(import.meta.dirname, samples);
+// The samples of the dropdown menu show these parts, which come from the same file.
+checkContract(import.meta.dirname, samples, { parts: ['heading', 'shortcut', 'mark'] });

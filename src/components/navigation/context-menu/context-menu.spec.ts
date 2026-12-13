@@ -177,4 +177,14 @@ describe('what a context menu tells a screen reader and what its settings change
   });
 });
 
+describe('the checked items of a context menu', () => {
+  it('checks an item, says so with the context, and stays open', async () => {
+    const { host, row } = await rows({ items: [{ label: 'Pinned', value: 'pinned', type: 'checkbox' }] });
+    const chosen = heard(host, 'bx-select');
+    await rightClick(host, row);
+    await click(inside(host, '[role="menuitemcheckbox"]'));
+    expect([chosen, host.open, textsOf(host, '[aria-checked="true"]')]).toEqual([[{ value: 'pinned', checked: true, context: 'file-1' }], true, ['Pinned']]);
+  });
+});
+
 checkContract(import.meta.dirname, samples);

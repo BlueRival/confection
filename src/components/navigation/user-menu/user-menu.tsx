@@ -22,6 +22,9 @@ const DEFAULT_ITEMS: DropdownMenuItem[] = [
  * @part menu - The list of items.
  * @part item - One menu item.
  * @part divider - A line between groups of items.
+ * @part heading - The words above a group of items.
+ * @part shortcut - The keys at the end of an item.
+ * @part mark - The place of the check or the dot of an item that a person checks.
  * @part icon - Each icon it shows.
  */
 @Component({
@@ -91,7 +94,7 @@ export class BxUserMenu extends BxDropdownMenuBase {
             {this.account ? <span class="bx-user-menu__identity-account">{this.account}</span> : null}
           </div>
           <div part="menu" id={`${this.uid}-menu`} role="menu" aria-labelledby="trigger" onKeyDown={this.handleMenuKeydown}>
-            {this.items.map((item) => this.renderItem(item))}
+            {this.renderItems()}
           </div>
         </div>
       </div>

@@ -52,6 +52,8 @@ describe('what a menu button does differently from a dropdown menu', () => {
   });
 });
 
+// The samples of the dropdown menu show these parts, which come from the same file.
 checkContract(import.meta.dirname, samples, {
+  parts: ['heading', 'shortcut', 'mark'],
   classes: ['bx-menu-button__icon--open'],
 });

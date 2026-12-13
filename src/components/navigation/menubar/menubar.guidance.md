@@ -19,6 +19,7 @@
 5. Put a destructive item last, below a divider. It opens a `confirmation-dialog`.
 6. Keep an item that cannot be used now in its place and set `disabled`, so that people can learn where it is.
 7. `label` names what the commands act on: "Document".
+8. Headings, shortcuts and items that a person checks follow the rules of `dropdown-menu`.
 
 ## Accessibility
 
@@ -29,7 +30,7 @@
 - 2.4.3 Focus order: Tab stops once at the bar, and leaves it from any item. Focus returns to the menu name after a choice and on Escape.
 - 2.4.7 Focus visible: the focus ring sits inside the name or the item and meets 3:1.
 - 2.5.8 Target size (minimum): every name and item is at least 40 px tall.
-- 4.1.2 Name, role, value: the bar has `role="menubar"` and a name. Names and items have `role="menuitem"`, and those that open a menu set `aria-haspopup` and `aria-expanded`. A disabled item sets `aria-disabled`.
+- 4.1.2 Name, role, value: the bar has `role="menubar"` and a name. Names and items have `role="menuitem"`, items that a person checks have `menuitemcheckbox` or `menuitemradio` with `aria-checked`, and those that open a menu set `aria-haspopup` and `aria-expanded`. A disabled item sets `aria-disabled`.
 - ARIA pattern: Menu and Menubar (WAI-ARIA Authoring Practices).
 
 ## Related items

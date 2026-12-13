@@ -11,13 +11,20 @@ import type { IconName } from '../../../shared/icon/icon-paths';
  * Practices and works like `bx-dropdown-menu`. Use it for the menu of a narrow header. Use `bx-dropdown-menu` for a group
  * of actions on a page.
  *
- * Each entry of `items` is `{ label, value, icon, href, warning, disabled, divider }`.
+ * Each entry of `items` is `{ label, value, icon, href, warning, disabled, divider, heading, shortcut, type, checked }`.
+ *
+ * `heading` shows a heading above the
+ * item and names the group of items from there to the next heading or line. `shortcut` is the text of the keys at the end of the item: the page listens for them.
+ * `type` is `checkbox` or `radio`, for an item that shows a mark when it is `checked`. A checkbox leaves the menu open.
  *
  * @fires bx-select - When the user chooses an item. `detail.value` is the item's `value`, or its `label`.
  * @part trigger - The button that opens the menu.
  * @part menu - The raised list of items.
  * @part item - One menu item.
  * @part divider - A line between groups of items.
+ * @part heading - The words above a group of items.
+ * @part shortcut - The keys at the end of an item.
+ * @part mark - The place of the check or the dot of an item that a person checks.
  * @part icon - Each icon it shows.
  */
 @Component({

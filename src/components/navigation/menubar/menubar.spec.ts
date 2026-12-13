@@ -113,6 +113,20 @@ describe('menubar', () => {
     expect([chosen, opened(), allInside(host, '#submenu-2-1')]).toEqual([[], ['Help'], []]);
   });
 
+  it('checks an item of a menu and a radio of a submenu', async () => {
+    const zoom = [{ label: 'Full size', value: 'full', type: 'radio', checked: true }, { label: 'Half size', value: 'half', type: 'radio' }];
+    const menus = [{ label: 'View', items: [{ label: 'Ruler', value: 'ruler', type: 'checkbox' }, { label: 'Zoom', items: zoom }] }];
+    const host = await mountElement('bx-menubar', { menus }, '');
+    const chosen = heard(host, 'bx-select');
+    const checked = (): string[] => textsOf(host, '[aria-checked="true"]');
+    await click(inside(host, '#name-0'));
+    await click(inside(host, '#item-0-0'));
+    expect([checked(), textsOf(host, '[aria-expanded="true"]')]).toEqual([['Ruler', 'Full size'], ['View']]);
+    await click(inside(host, '#item-0-1-1'));
+    expect([checked(), textsOf(host, '[aria-expanded="true"]')]).toEqual([['Ruler', 'Half size'], []]);
+    expect(chosen).toEqual([{ value: 'ruler', checked: true }, { value: 'half', checked: true }]);
+  });
+
   it('opens and closes a menu by a click, and then follows a mouse along the bar but not a finger', async () => {
     const { opened, focused, name } = await bar();
     await point(name('Edit'), 'pointerenter', { pointerType: 'mouse' });

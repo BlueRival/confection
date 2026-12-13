@@ -3,10 +3,11 @@
 import { Component, Element, Event, Prop, h } from '@stencil/core';
 import type { EventEmitter } from '@stencil/core';
 import { applyDefaults } from '../../../shared/defaults';
-import { itemClasses, itemContent, itemDivider } from '../../../shared/dropdown-menu/menu-item';
+import { choiceOf, itemsAfter } from '../../../shared/dropdown-menu/menu-choice';
+import { MENU_ITEMS, itemClasses, itemContent, itemRole, menuItems } from '../../../shared/dropdown-menu/menu-item';
 import { menuTyping, movedIndex, typesLetter } from '../../../shared/dropdown-menu/menu-keys';
 import type { MoveTarget } from '../../../shared/dropdown-menu/menu-keys';
-import type { DropdownMenuItem } from '../../../shared/dropdown-menu/dropdown-menu.types';
+import type { DropdownMenuItem, MenuChoice } from '../../../shared/dropdown-menu/dropdown-menu.types';
 
 let nextId = 0;
 
@@ -20,8 +21,12 @@ type DomElement = NonNullable<ReturnType<Document['elementFromPoint']>>;
  * A menu of actions that opens on a row or item by right click, Shift+F10, or the Menu key. It is a shortcut: every
  * action must also be available from a visible control.
  *
- * Each entry of `items` is `{ label, value, icon, warning, disabled, divider }`. Mark the rows or items that open the
+ * Each entry of `items` is `{ label, value, icon, warning, disabled, divider, heading, shortcut, type, checked }`. Mark the rows or items that open the
  * menu with a `data-context` attribute: its value comes back in `detail.context`.
+ *
+ * `heading` shows a heading above the
+ * item and names the group of items from there to the next heading or line. `shortcut` is the text of the keys at the end of the item: the page listens for them.
+ * `type` is `checkbox` or `radio`, for an item that shows a mark when it is `checked`. A checkbox leaves the menu open.
  *
  * @slot - The content whose rows or items open the menu.
  * @fires bx-context-open - Before the menu opens. Cancelable. `detail.context` is the `data-context` value of the target.
@@ -29,6 +34,9 @@ type DomElement = NonNullable<ReturnType<Document['elementFromPoint']>>;
  * @part menu - The raised list of items.
  * @part item - One menu item.
  * @part divider - A line between groups of items.
+ * @part heading - The words above a group of items.
+ * @part shortcut - The keys at the end of an item.
+ * @part mark - The place of the check or the dot of an item that a person checks.
  * @part icon - Each icon it shows.
  */
 @Component({
@@ -48,7 +56,7 @@ export class BxContextMenu {
   /** Before the menu opens. Cancelable. `detail.context` is the `data-context` value of the target. */
   @Event({ eventName: 'bx-context-open', bubbles: true, composed: true, cancelable: true }) bxContextOpen!: EventEmitter<{ context: string }>;
   /** The user chose an item. `detail.value` is the item's value and `detail.context` is the context. */
-  @Event({ eventName: 'bx-select', bubbles: true, composed: true, cancelable: false }) bxSelect!: EventEmitter<{ value: string; context: string }>;
+  @Event({ eventName: 'bx-select', bubbles: true, composed: true, cancelable: false }) bxSelect!: EventEmitter<MenuChoice & { context: string }>;
 
   private readonly uid = `bx-context-menu-${++nextId}`;
   private origin: DomElement | null = null;
@@ -104,7 +112,7 @@ export class BxContextMenu {
   }
 
   private menuItems(): HTMLElement[] {
-    return [...(this.host.shadowRoot?.querySelectorAll<HTMLElement>('[role="menuitem"]') ?? [])];
+    return [...(this.host.shadowRoot?.querySelectorAll<HTMLElement>(MENU_ITEMS) ?? [])];
   }
 
   private contextOf(target: DomElement | null): string {
@@ -173,18 +181,18 @@ export class BxContextMenu {
 
   private choose(item: DropdownMenuItem): void {
     if (item.disabled) return;
-    this.bxSelect.emit({ value: item.value ?? item.label, context: this.context });
-    this.close(true);
+    this.items = itemsAfter(this.items, item);
+    this.bxSelect.emit({ ...choiceOf(item), context: this.context });
+    // A person may check several items, so a checkbox leaves the menu open.
+    if (item.type !== 'checkbox') this.close(true);
   }
 
   private renderItem(item: DropdownMenuItem) {
-    return [
-      itemDivider(item),
-      <button part="item" role="menuitem" type="button" class={itemClasses(item)} tabindex="-1" aria-disabled={item.disabled ? 'true' : undefined}
-        onClick={() => this.choose(item)}>
+    return (
+      <button part="item" {...itemRole(item)} type="button" class={itemClasses(item)} tabindex="-1" onClick={() => this.choose(item)}>
         {itemContent(item)}
-      </button>,
-    ];
+      </button>
+    );
   }
 
   render() {
@@ -194,7 +202,7 @@ export class BxContextMenu {
         <slot></slot>
         <div part="menu" id={`${this.uid}-menu`} class="bx-dropdown-menu__menu bx-context-menu__menu" role="menu"
           aria-label={this.label} onKeyDown={this.handleMenuKeydown}>
-          {this.items.map((item) => this.renderItem(item))}
+          {menuItems(this.items, (item) => this.renderItem(item))}
         </div>
       </div>
     );
