@@ -1,10 +1,11 @@
 // What every button that opens a menu shares: opening, closing, the keys, the focus, and the side the menu opens at. It is in a file of its own because
 // Stencil reads the settings of a base class only through an import. The look of the button belongs to the component, or to dropdown-menu-base.tsx.
-import { Event, Fragment, Prop, State, h } from '@stencil/core';
+import { Event, Prop, State, h } from '@stencil/core';
 import type { EventEmitter } from '@stencil/core';
 import { applyDefaults } from '../defaults';
-import type { DropdownMenuItem } from './dropdown-menu.types';
-import { itemClasses, itemContent, itemDivider } from './menu-item';
+import type { DropdownMenuItem, MenuChoice } from './dropdown-menu.types';
+import { choiceOf, itemsAfter } from './menu-choice';
+import { MENU_ITEMS, isLink, itemClasses, itemContent, itemRole, menuItems } from './menu-item';
 import { menuTyping, movedIndex, typesLetter } from './menu-keys';
 import type { MoveTarget } from './menu-keys';
 import { placementWatch } from '../placement-watch';
@@ -28,8 +29,8 @@ export abstract class BxMenuBase {
 
   @State() _above = false;
   @State() _end = false;
-  /** When the user chooses an item. `detail.value` is the item's `value`, or its `label` when it has no value. */
-  @Event({ eventName: 'bx-select', bubbles: true, composed: true, cancelable: false }) bxSelect!: EventEmitter<{ value: string }>;
+  /** When the user chooses an item. `detail.value` is the item's `value`, or its `label` when it has no value. `detail.checked` says whether an item with a `type` is now checked. */
+  @Event({ eventName: 'bx-select', bubbles: true, composed: true, cancelable: false }) bxSelect!: EventEmitter<MenuChoice>;
 
   protected readonly uid = `bx-dropdown-menu-${++nextId}`;
   private readonly typing = menuTyping();
@@ -89,7 +90,7 @@ export abstract class BxMenuBase {
   }
 
   private menuItems(): HTMLElement[] {
-    return [...(this.host.shadowRoot?.querySelectorAll<HTMLElement>('[role="menuitem"]') ?? [])];
+    return [...(this.host.shadowRoot?.querySelectorAll<HTMLElement>(MENU_ITEMS) ?? [])];
   }
 
   // Runs when the menu opens or closes, and when an element with an open menu joins the page again.
@@ -183,18 +184,19 @@ export abstract class BxMenuBase {
       event.preventDefault();
       return;
     }
-    this.bxSelect.emit({ value: item.value ?? item.label });
-    this.close(true);
+    this.items = itemsAfter(this.items, item);
+    this.bxSelect.emit(choiceOf(item));
+    // A person may check several items, so a checkbox leaves the menu open.
+    if (item.type !== 'checkbox') this.close(true);
   }
 
-  protected renderItem(item: DropdownMenuItem) {
-    const classes = itemClasses(item);
-    const content = itemContent(item);
-    const entry = item.href && !item.disabled
-      ? <a part="item" role="menuitem" class={classes} href={item.href} tabindex="-1" onClick={(e: MouseEvent) => this.choose(e, item)}>{content}</a>
-      : <button part="item" role="menuitem" type="button" class={classes} tabindex="-1" aria-disabled={item.disabled ? 'true' : undefined}
-        onClick={(e: MouseEvent) => this.choose(e, item)}>{content}</button>;
-    return <Fragment>{itemDivider(item)}{entry}</Fragment>;
+  private renderItem(item: DropdownMenuItem) {
+    const common = { part: 'item', ...itemRole(item), class: itemClasses(item), tabindex: '-1', onClick: (event: MouseEvent) => this.choose(event, item) };
+    return isLink(item) ? <a {...common} href={item.href}>{itemContent(item)}</a> : <button {...common} type="button">{itemContent(item)}</button>;
+  }
+
+  protected renderItems() {
+    return menuItems(this.items, (item) => this.renderItem(item));
   }
 
   protected wrapperClasses(): Record<string, boolean> {
@@ -211,7 +213,7 @@ export abstract class BxMenuBase {
     return (
       <div part="menu" id={`${this.uid}-menu`} class="bx-dropdown-menu__menu" role="menu" aria-labelledby="trigger"
         onKeyDown={this.handleMenuKeydown}>
-        {this.items.map((item) => this.renderItem(item))}
+        {this.renderItems()}
       </div>
     );
   }

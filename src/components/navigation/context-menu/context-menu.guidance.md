@@ -15,6 +15,7 @@
 2. Use sentence case and no final period. Keep the label to 1 to 4 words.
 3. Put the most used items first and destructive items last, below a divider.
 4. Use at most 7 items. A destructive item opens a `confirmation-dialog`.
+5. Headings, shortcuts and items that a person checks follow the rules of `dropdown-menu`.
 
 ## Accessibility
 
@@ -24,7 +25,7 @@
 - 2.4.7 Focus visible: the focus ring sits inside the item and meets 3:1.
 - 2.5.1 Pointer gestures: the right click has an equivalent single-pointer path through the visible control.
 - 2.5.8 Target size (minimum): every item is at least 40 px tall.
-- 4.1.2 Name, role, value: the menu has `role="menu"` and an accessible name. Items have `role="menuitem"`.
+- 4.1.2 Name, role, value: the menu has `role="menu"` and an accessible name. Items have `role="menuitem"`, or `menuitemcheckbox` or `menuitemradio` with `aria-checked`.
 - ARIA pattern: Menu (WAI-ARIA Authoring Practices).
 
 ## Related items

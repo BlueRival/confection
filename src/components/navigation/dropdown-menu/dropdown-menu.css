@@ -134,6 +134,40 @@
     flex: none;
   }
 
+  /* The mark of the radio that is checked: a dot. It is a border, which stays visible in a forced color mode. */
+  .bx-dropdown-menu__mark {
+    display: grid;
+    place-content: center;
+  }
+
+  .bx-dropdown-menu__mark::before {
+    content: "";
+    border: 0.25em solid currentColor;
+    border-radius: 50%;
+  }
+
+  .bx-dropdown-menu__shortcut {
+    margin-inline-start: auto;
+    padding-inline-start: var(--bx-space-200);
+    color: var(--bx-color-text-secondary);
+    font-size: var(--bx-type-body-sm-font-size);
+    white-space: nowrap;
+  }
+
+  .bx-dropdown-menu__item[aria-disabled="true"] .bx-dropdown-menu__shortcut {
+    color: inherit;
+  }
+
+  .bx-dropdown-menu__heading {
+    padding: var(--bx-space-100) var(--bx-space-200) var(--bx-space-050);
+    color: var(--bx-color-text-secondary);
+    font-family: var(--bx-type-label-sm-font-family);
+    font-size: var(--bx-type-label-sm-font-size);
+    font-weight: var(--bx-type-label-sm-font-weight);
+    line-height: var(--bx-type-label-sm-line-height);
+    text-align: start;
+  }
+
   .bx-dropdown-menu__divider {
     block-size: var(--bx-border-width-thin);
     margin-block: var(--bx-space-050);

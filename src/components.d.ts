@@ -30,7 +30,7 @@ import { BarLineSeries } from "./shared/combo-chart/combo-chart.types";
 import { ComboEntry, ComboFilter } from "./shared/combobox/combobox.types";
 import { PaletteCommand } from "./components/navigation/command-palette/command-palette.types";
 import { ConfirmationLink } from "./components/page/confirmation-page/confirmation-page.types";
-import { DropdownMenuItem } from "./shared/dropdown-menu/dropdown-menu.types";
+import { DropdownMenuItem, MenuChoice } from "./shared/dropdown-menu/dropdown-menu.types";
 import { DataColumn, DataRow, SelectedIds, SortDirection } from "./shared/data-table/data-table.types";
 import { RangeEnd } from "./components/inputs/date-range-picker/date-range-picker.types";
 import { DrillChange, DrillFilter, DrillLevel } from "./components/data-display/drill-down/drill-down.types";
@@ -124,7 +124,7 @@ export { BarLineSeries } from "./shared/combo-chart/combo-chart.types";
 export { ComboEntry, ComboFilter } from "./shared/combobox/combobox.types";
 export { PaletteCommand } from "./components/navigation/command-palette/command-palette.types";
 export { ConfirmationLink } from "./components/page/confirmation-page/confirmation-page.types";
-export { DropdownMenuItem } from "./shared/dropdown-menu/dropdown-menu.types";
+export { DropdownMenuItem, MenuChoice } from "./shared/dropdown-menu/dropdown-menu.types";
 export { DataColumn, DataRow, SelectedIds, SortDirection } from "./shared/data-table/data-table.types";
 export { RangeEnd } from "./components/inputs/date-range-picker/date-range-picker.types";
 export { DrillChange, DrillFilter, DrillLevel } from "./components/data-display/drill-down/drill-down.types";
@@ -2685,8 +2685,11 @@ export namespace Components {
     /**
      * A menu of actions that opens on a row or item by right click, Shift+F10, or the Menu key. It is a shortcut: every
      * action must also be available from a visible control.
-     * Each entry of `items` is `{ label, value, icon, warning, disabled, divider }`. Mark the rows or items that open the
+     * Each entry of `items` is `{ label, value, icon, warning, disabled, divider, heading, shortcut, type, checked }`. Mark the rows or items that open the
      * menu with a `data-context` attribute: its value comes back in `detail.context`.
+     * `heading` shows a heading above the
+     * item and names the group of items from there to the next heading or line. `shortcut` is the text of the keys at the end of the item: the page listens for them.
+     * `type` is `checkbox` or `radio`, for an item that shows a mark when it is `checked`. A checkbox leaves the menu open.
      * @fires bx-context-open - Before the menu opens. Cancelable. `detail.context` is the `data-context` value of the target.
      * @fires bx-select - The user chose an item. `detail.value` is the item's value and `detail.context` is the context.
      */
@@ -3871,8 +3874,11 @@ export namespace Components {
     }
     /**
      * A button that opens a list of actions. Follows the Menu Button pattern of the WAI-ARIA Authoring Practices.
-     * Each entry of `items` is `{ label, value, icon, href, warning, disabled, divider }`. `divider: true` draws a line
+     * Each entry of `items` is `{ label, value, icon, href, warning, disabled, divider, heading, shortcut, type, checked }`. `divider: true` draws a line
      * above the item.
+     * `heading` shows a heading above the
+     * item and names the group of items from there to the next heading or line. `shortcut` is the text of the keys at the end of the item: the page listens for them.
+     * `type` is `checkbox` or `radio`, for an item that shows a mark when it is `checked`. A checkbox leaves the menu open.
      * @fires bx-select - When the user chooses an item. `detail.value` is the item's `value`, or its `label` when it has
      * no value.
      */
@@ -6411,7 +6417,10 @@ export namespace Components {
      * A button that opens a menu, with a leading icon. It follows the Menu Button pattern of the WAI-ARIA Authoring
      * Practices and works like `bx-dropdown-menu`. Use it for the menu of a narrow header. Use `bx-dropdown-menu` for a group
      * of actions on a page.
-     * Each entry of `items` is `{ label, value, icon, href, warning, disabled, divider }`.
+     * Each entry of `items` is `{ label, value, icon, href, warning, disabled, divider, heading, shortcut, type, checked }`.
+     * `heading` shows a heading above the
+     * item and names the group of items from there to the next heading or line. `shortcut` is the text of the keys at the end of the item: the page listens for them.
+     * `type` is `checkbox` or `radio`, for an item that shows a mark when it is `checked`. A checkbox leaves the menu open.
      * @fires bx-select - When the user chooses an item. `detail.value` is the item's `value`, or its `label`.
      */
     interface BxMenuButton {
@@ -6464,8 +6473,11 @@ export namespace Components {
     /**
      * A row of menus that stays on the screen and holds the commands of an application, such as File, Edit and View. Follows the Menubar pattern of the WAI-ARIA
      * Authoring Practices.
-     * Each entry of `menus` is `{ label, items }`. Each of its items is `{ label, value, icon, href, warning, disabled, divider, items }`. An item with `items` opens
+     * Each entry of `menus` is `{ label, items }`. Each of its items is `{ label, value, icon, href, warning, disabled, divider, heading, shortcut, type, checked, items }`. An item with `items` opens
      * a submenu. `divider: true` draws a line above the item.
+     * `heading` shows a heading above the
+     * item and names the group of items from there to the next heading or line. `shortcut` is the text of the keys at the end of the item: the page listens for them.
+     * `type` is `checkbox` or `radio`, for an item that shows a mark when it is `checked`. A checkbox leaves the menu open.
      * @fires bx-select - When the user chooses an item. `detail.value` is the item's `value`, or its `label` when it has no value.
      */
     interface BxMenubar {
@@ -13310,13 +13322,16 @@ declare global {
     };
     interface HTMLBxContextMenuElementEventMap {
         "bx-context-open": { context: string };
-        "bx-select": { value: string; context: string };
+        "bx-select": MenuChoice & { context: string };
     }
     /**
      * A menu of actions that opens on a row or item by right click, Shift+F10, or the Menu key. It is a shortcut: every
      * action must also be available from a visible control.
-     * Each entry of `items` is `{ label, value, icon, warning, disabled, divider }`. Mark the rows or items that open the
+     * Each entry of `items` is `{ label, value, icon, warning, disabled, divider, heading, shortcut, type, checked }`. Mark the rows or items that open the
      * menu with a `data-context` attribute: its value comes back in `detail.context`.
+     * `heading` shows a heading above the
+     * item and names the group of items from there to the next heading or line. `shortcut` is the text of the keys at the end of the item: the page listens for them.
+     * `type` is `checkbox` or `radio`, for an item that shows a mark when it is `checked`. A checkbox leaves the menu open.
      * @fires bx-context-open - Before the menu opens. Cancelable. `detail.context` is the `data-context` value of the target.
      * @fires bx-select - The user chose an item. `detail.value` is the item's value and `detail.context` is the context.
      */
@@ -13664,12 +13679,15 @@ declare global {
         new (): HTMLBxDrillDownElement;
     };
     interface HTMLBxDropdownMenuElementEventMap {
-        "bx-select": { value: string };
+        "bx-select": MenuChoice;
     }
     /**
      * A button that opens a list of actions. Follows the Menu Button pattern of the WAI-ARIA Authoring Practices.
-     * Each entry of `items` is `{ label, value, icon, href, warning, disabled, divider }`. `divider: true` draws a line
+     * Each entry of `items` is `{ label, value, icon, href, warning, disabled, divider, heading, shortcut, type, checked }`. `divider: true` draws a line
      * above the item.
+     * `heading` shows a heading above the
+     * item and names the group of items from there to the next heading or line. `shortcut` is the text of the keys at the end of the item: the page listens for them.
+     * `type` is `checkbox` or `radio`, for an item that shows a mark when it is `checked`. A checkbox leaves the menu open.
      * @fires bx-select - When the user chooses an item. `detail.value` is the item's `value`, or its `label` when it has
      * no value.
      */
@@ -14718,13 +14736,16 @@ declare global {
         new (): HTMLBxMatrixGridElement;
     };
     interface HTMLBxMenuButtonElementEventMap {
-        "bx-select": { value: string };
+        "bx-select": MenuChoice;
     }
     /**
      * A button that opens a menu, with a leading icon. It follows the Menu Button pattern of the WAI-ARIA Authoring
      * Practices and works like `bx-dropdown-menu`. Use it for the menu of a narrow header. Use `bx-dropdown-menu` for a group
      * of actions on a page.
-     * Each entry of `items` is `{ label, value, icon, href, warning, disabled, divider }`.
+     * Each entry of `items` is `{ label, value, icon, href, warning, disabled, divider, heading, shortcut, type, checked }`.
+     * `heading` shows a heading above the
+     * item and names the group of items from there to the next heading or line. `shortcut` is the text of the keys at the end of the item: the page listens for them.
+     * `type` is `checkbox` or `radio`, for an item that shows a mark when it is `checked`. A checkbox leaves the menu open.
      * @fires bx-select - When the user chooses an item. `detail.value` is the item's `value`, or its `label`.
      */
     interface HTMLBxMenuButtonElement extends Components.BxMenuButton, HTMLStencilElement {
@@ -14742,13 +14763,16 @@ declare global {
         new (): HTMLBxMenuButtonElement;
     };
     interface HTMLBxMenubarElementEventMap {
-        "bx-select": { value: string };
+        "bx-select": MenuChoice;
     }
     /**
      * A row of menus that stays on the screen and holds the commands of an application, such as File, Edit and View. Follows the Menubar pattern of the WAI-ARIA
      * Authoring Practices.
-     * Each entry of `menus` is `{ label, items }`. Each of its items is `{ label, value, icon, href, warning, disabled, divider, items }`. An item with `items` opens
+     * Each entry of `menus` is `{ label, items }`. Each of its items is `{ label, value, icon, href, warning, disabled, divider, heading, shortcut, type, checked, items }`. An item with `items` opens
      * a submenu. `divider: true` draws a line above the item.
+     * `heading` shows a heading above the
+     * item and names the group of items from there to the next heading or line. `shortcut` is the text of the keys at the end of the item: the page listens for them.
+     * `type` is `checkbox` or `radio`, for an item that shows a mark when it is `checked`. A checkbox leaves the menu open.
      * @fires bx-select - When the user chooses an item. `detail.value` is the item's `value`, or its `label` when it has no value.
      */
     interface HTMLBxMenubarElement extends Components.BxMenubar, HTMLStencilElement {
@@ -15880,7 +15904,7 @@ declare global {
         new (): HTMLBxSparklineElement;
     };
     interface HTMLBxSpeedDialElementEventMap {
-        "bx-select": { value: string };
+        "bx-select": MenuChoice;
     }
     /**
      * A floating button that opens 2 to 5 related actions above it, each with an icon and a name. It stays in the bottom corner of the window like
@@ -16528,7 +16552,7 @@ declare global {
         new (): HTMLBxUnorderedListElement;
     };
     interface HTMLBxUserMenuElementEventMap {
-        "bx-select": { value: string };
+        "bx-select": MenuChoice;
     }
     /**
      * The account button of the app header. It opens a menu with the name and account of the signed-in person and their
@@ -19393,8 +19417,11 @@ declare namespace LocalJSX {
     /**
      * A menu of actions that opens on a row or item by right click, Shift+F10, or the Menu key. It is a shortcut: every
      * action must also be available from a visible control.
-     * Each entry of `items` is `{ label, value, icon, warning, disabled, divider }`. Mark the rows or items that open the
+     * Each entry of `items` is `{ label, value, icon, warning, disabled, divider, heading, shortcut, type, checked }`. Mark the rows or items that open the
      * menu with a `data-context` attribute: its value comes back in `detail.context`.
+     * `heading` shows a heading above the
+     * item and names the group of items from there to the next heading or line. `shortcut` is the text of the keys at the end of the item: the page listens for them.
+     * `type` is `checkbox` or `radio`, for an item that shows a mark when it is `checked`. A checkbox leaves the menu open.
      * @fires bx-context-open - Before the menu opens. Cancelable. `detail.context` is the `data-context` value of the target.
      * @fires bx-select - The user chose an item. `detail.value` is the item's value and `detail.context` is the context.
      */
@@ -19416,7 +19443,7 @@ declare namespace LocalJSX {
         /**
           * The user chose an item. `detail.value` is the item's value and `detail.context` is the context.
          */
-        "onBx-select"?: (event: BxContextMenuCustomEvent<{ value: string; context: string }>) => void;
+        "onBx-select"?: (event: BxContextMenuCustomEvent<MenuChoice & { context: string }>) => void;
         /**
           * Whether the menu is open.
           * @default false
@@ -20599,8 +20626,11 @@ declare namespace LocalJSX {
     }
     /**
      * A button that opens a list of actions. Follows the Menu Button pattern of the WAI-ARIA Authoring Practices.
-     * Each entry of `items` is `{ label, value, icon, href, warning, disabled, divider }`. `divider: true` draws a line
+     * Each entry of `items` is `{ label, value, icon, href, warning, disabled, divider, heading, shortcut, type, checked }`. `divider: true` draws a line
      * above the item.
+     * `heading` shows a heading above the
+     * item and names the group of items from there to the next heading or line. `shortcut` is the text of the keys at the end of the item: the page listens for them.
+     * `type` is `checkbox` or `radio`, for an item that shows a mark when it is `checked`. A checkbox leaves the menu open.
      * @fires bx-select - When the user chooses an item. `detail.value` is the item's `value`, or its `label` when it has
      * no value.
      */
@@ -20631,9 +20661,9 @@ declare namespace LocalJSX {
          */
         "label"?: string;
         /**
-          * When the user chooses an item. `detail.value` is the item's `value`, or its `label` when it has no value.
+          * When the user chooses an item. `detail.value` is the item's `value`, or its `label` when it has no value. `detail.checked` says whether an item with a `type` is now checked.
          */
-        "onBx-select"?: (event: BxDropdownMenuCustomEvent<{ value: string }>) => void;
+        "onBx-select"?: (event: BxDropdownMenuCustomEvent<MenuChoice>) => void;
         /**
           * Whether the menu is open.
           * @default false
@@ -23195,7 +23225,10 @@ declare namespace LocalJSX {
      * A button that opens a menu, with a leading icon. It follows the Menu Button pattern of the WAI-ARIA Authoring
      * Practices and works like `bx-dropdown-menu`. Use it for the menu of a narrow header. Use `bx-dropdown-menu` for a group
      * of actions on a page.
-     * Each entry of `items` is `{ label, value, icon, href, warning, disabled, divider }`.
+     * Each entry of `items` is `{ label, value, icon, href, warning, disabled, divider, heading, shortcut, type, checked }`.
+     * `heading` shows a heading above the
+     * item and names the group of items from there to the next heading or line. `shortcut` is the text of the keys at the end of the item: the page listens for them.
+     * `type` is `checkbox` or `radio`, for an item that shows a mark when it is `checked`. A checkbox leaves the menu open.
      * @fires bx-select - When the user chooses an item. `detail.value` is the item's `value`, or its `label`.
      */
     interface BxMenuButton {
@@ -23230,9 +23263,9 @@ declare namespace LocalJSX {
          */
         "leadingIcon"?: IconName;
         /**
-          * When the user chooses an item. `detail.value` is the item's `value`, or its `label` when it has no value.
+          * When the user chooses an item. `detail.value` is the item's `value`, or its `label` when it has no value. `detail.checked` says whether an item with a `type` is now checked.
          */
-        "onBx-select"?: (event: BxMenuButtonCustomEvent<{ value: string }>) => void;
+        "onBx-select"?: (event: BxMenuButtonCustomEvent<MenuChoice>) => void;
         /**
           * Whether the menu is open.
           * @default false
@@ -23252,8 +23285,11 @@ declare namespace LocalJSX {
     /**
      * A row of menus that stays on the screen and holds the commands of an application, such as File, Edit and View. Follows the Menubar pattern of the WAI-ARIA
      * Authoring Practices.
-     * Each entry of `menus` is `{ label, items }`. Each of its items is `{ label, value, icon, href, warning, disabled, divider, items }`. An item with `items` opens
+     * Each entry of `menus` is `{ label, items }`. Each of its items is `{ label, value, icon, href, warning, disabled, divider, heading, shortcut, type, checked, items }`. An item with `items` opens
      * a submenu. `divider: true` draws a line above the item.
+     * `heading` shows a heading above the
+     * item and names the group of items from there to the next heading or line. `shortcut` is the text of the keys at the end of the item: the page listens for them.
+     * `type` is `checkbox` or `radio`, for an item that shows a mark when it is `checked`. A checkbox leaves the menu open.
      * @fires bx-select - When the user chooses an item. `detail.value` is the item's `value`, or its `label` when it has no value.
      */
     interface BxMenubar {
@@ -23270,7 +23306,7 @@ declare namespace LocalJSX {
         /**
           * When the user chooses an item. `detail.value` is the item's `value`, or its `label` when it has no value.
          */
-        "onBx-select"?: (event: BxMenubarCustomEvent<{ value: string }>) => void;
+        "onBx-select"?: (event: BxMenubarCustomEvent<MenuChoice>) => void;
     }
     /**
      * A chart that shows progress toward a target as a row for each measure: a track, a fill up to the value, and a tick at
@@ -26746,9 +26782,9 @@ declare namespace LocalJSX {
          */
         "label"?: string;
         /**
-          * When the user chooses an item. `detail.value` is the item's `value`, or its `label` when it has no value.
+          * When the user chooses an item. `detail.value` is the item's `value`, or its `label` when it has no value. `detail.checked` says whether an item with a `type` is now checked.
          */
-        "onBx-select"?: (event: BxSpeedDialCustomEvent<{ value: string }>) => void;
+        "onBx-select"?: (event: BxSpeedDialCustomEvent<MenuChoice>) => void;
         /**
           * Whether the menu is open.
           * @default false
@@ -28749,9 +28785,9 @@ declare namespace LocalJSX {
          */
         "name"?: string;
         /**
-          * When the user chooses an item. `detail.value` is the item's `value`, or its `label` when it has no value.
+          * When the user chooses an item. `detail.value` is the item's `value`, or its `label` when it has no value. `detail.checked` says whether an item with a `type` is now checked.
          */
-        "onBx-select"?: (event: BxUserMenuCustomEvent<{ value: string }>) => void;
+        "onBx-select"?: (event: BxUserMenuCustomEvent<MenuChoice>) => void;
         /**
           * Whether the menu is open.
           * @default false
@@ -31720,8 +31756,11 @@ declare module "@stencil/core" {
             /**
              * A menu of actions that opens on a row or item by right click, Shift+F10, or the Menu key. It is a shortcut: every
              * action must also be available from a visible control.
-             * Each entry of `items` is `{ label, value, icon, warning, disabled, divider }`. Mark the rows or items that open the
+             * Each entry of `items` is `{ label, value, icon, warning, disabled, divider, heading, shortcut, type, checked }`. Mark the rows or items that open the
              * menu with a `data-context` attribute: its value comes back in `detail.context`.
+             * `heading` shows a heading above the
+             * item and names the group of items from there to the next heading or line. `shortcut` is the text of the keys at the end of the item: the page listens for them.
+             * `type` is `checkbox` or `radio`, for an item that shows a mark when it is `checked`. A checkbox leaves the menu open.
              * @fires bx-context-open - Before the menu opens. Cancelable. `detail.context` is the `data-context` value of the target.
              * @fires bx-select - The user chose an item. `detail.value` is the item's value and `detail.context` is the context.
              */
@@ -31877,8 +31916,11 @@ declare module "@stencil/core" {
             "bx-drill-down": LocalJSX.IntrinsicElements["bx-drill-down"] & JSXBase.HTMLAttributes<HTMLBxDrillDownElement>;
             /**
              * A button that opens a list of actions. Follows the Menu Button pattern of the WAI-ARIA Authoring Practices.
-             * Each entry of `items` is `{ label, value, icon, href, warning, disabled, divider }`. `divider: true` draws a line
+             * Each entry of `items` is `{ label, value, icon, href, warning, disabled, divider, heading, shortcut, type, checked }`. `divider: true` draws a line
              * above the item.
+             * `heading` shows a heading above the
+             * item and names the group of items from there to the next heading or line. `shortcut` is the text of the keys at the end of the item: the page listens for them.
+             * `type` is `checkbox` or `radio`, for an item that shows a mark when it is `checked`. A checkbox leaves the menu open.
              * @fires bx-select - When the user chooses an item. `detail.value` is the item's `value`, or its `label` when it has
              * no value.
              */
@@ -32318,15 +32360,21 @@ declare module "@stencil/core" {
              * A button that opens a menu, with a leading icon. It follows the Menu Button pattern of the WAI-ARIA Authoring
              * Practices and works like `bx-dropdown-menu`. Use it for the menu of a narrow header. Use `bx-dropdown-menu` for a group
              * of actions on a page.
-             * Each entry of `items` is `{ label, value, icon, href, warning, disabled, divider }`.
+             * Each entry of `items` is `{ label, value, icon, href, warning, disabled, divider, heading, shortcut, type, checked }`.
+             * `heading` shows a heading above the
+             * item and names the group of items from there to the next heading or line. `shortcut` is the text of the keys at the end of the item: the page listens for them.
+             * `type` is `checkbox` or `radio`, for an item that shows a mark when it is `checked`. A checkbox leaves the menu open.
              * @fires bx-select - When the user chooses an item. `detail.value` is the item's `value`, or its `label`.
              */
             "bx-menu-button": LocalJSX.IntrinsicElements["bx-menu-button"] & JSXBase.HTMLAttributes<HTMLBxMenuButtonElement>;
             /**
              * A row of menus that stays on the screen and holds the commands of an application, such as File, Edit and View. Follows the Menubar pattern of the WAI-ARIA
              * Authoring Practices.
-             * Each entry of `menus` is `{ label, items }`. Each of its items is `{ label, value, icon, href, warning, disabled, divider, items }`. An item with `items` opens
+             * Each entry of `menus` is `{ label, items }`. Each of its items is `{ label, value, icon, href, warning, disabled, divider, heading, shortcut, type, checked, items }`. An item with `items` opens
              * a submenu. `divider: true` draws a line above the item.
+             * `heading` shows a heading above the
+             * item and names the group of items from there to the next heading or line. `shortcut` is the text of the keys at the end of the item: the page listens for them.
+             * `type` is `checkbox` or `radio`, for an item that shows a mark when it is `checked`. A checkbox leaves the menu open.
              * @fires bx-select - When the user chooses an item. `detail.value` is the item's `value`, or its `label` when it has no value.
              */
             "bx-menubar": LocalJSX.IntrinsicElements["bx-menubar"] & JSXBase.HTMLAttributes<HTMLBxMenubarElement>;

@@ -134,6 +134,50 @@ describe('what a dropdown menu tells the page', () => {
   });
 });
 
+const VIEW = [
+  { label: 'Print', shortcut: 'Ctrl+P' },
+  { label: 'Totals', value: 'totals', type: 'checkbox', heading: 'Columns' }, { label: 'Notes', value: 'notes', type: 'checkbox', checked: true },
+  { label: 'Newest', value: 'newest', type: 'radio', checked: true, heading: 'Order', divider: true }, { label: 'Oldest', value: 'oldest', type: 'radio' },
+  { label: 'Small', value: 'small', type: 'radio', checked: true, divider: true },
+];
+const checked = (host: HTMLElement): string[] => textsOf(host, '[role^="menuitem"][aria-checked="true"]');
+
+describe('the groups and the checked items of a dropdown menu', () => {
+  it('puts the items from a heading to the next heading or line in a group with that name', async () => {
+    const { host } = await menu({ items: VIEW });
+    const groups = allInside(host, '[role="group"]').map((group) => [group.getAttribute('aria-label'), [...group.querySelectorAll('[role^="menuitem"]')].map((item) => item.textContent)]);
+    expect(groups).toEqual([['Columns', ['Totals', 'Notes']], ['Order', ['Newest', 'Oldest']]]);
+    expect(allInside(host, '[role="separator"]')).toHaveLength(2);
+    expect(inside(host, '[role="menuitem"]').textContent).toBe('Print Ctrl+P');
+  });
+
+  it('checks and clears a checkbox, tells the page which, and stays open for the next one', async () => {
+    const { host, trigger } = await menu({ items: VIEW });
+    const chosen = heard(host, 'bx-select');
+    await click(trigger);
+    for (const item of allInside(host, '[role="menuitemcheckbox"]')) await click(item);
+    expect([chosen, checked(host), host.open]).toEqual([[{ value: 'totals', checked: true }, { value: 'notes', checked: false }], ['Totals', 'Newest', 'Small'], true]);
+    expect(VIEW[1]).not.toHaveProperty('checked');
+  });
+
+  it('moves the dot to the chosen radio inside its own group only, and closes', async () => {
+    const { host, trigger } = await menu({ items: VIEW });
+    const chosen = heard(host, 'bx-select');
+    await click(trigger);
+    await click(allInside(host, '[role="menuitemradio"]')[1]!);
+    expect([chosen, checked(host), host.open]).toEqual([[{ value: 'oldest', checked: true }], ['Notes', 'Oldest', 'Small'], false]);
+  });
+
+  it('leads the keys and the typed letters to the items that a person checks', async () => {
+    const { trigger, list, focused } = await menu({ items: VIEW });
+    await press(trigger, 'ArrowDown');
+    await press(list, 'ArrowDown');
+    expect(focused()).toBe('Totals');
+    await press(list, 'o');
+    expect(focused()).toBe('Oldest');
+  });
+});
+
 describe('what a screen reader is told by a dropdown menu', () => {
   it('says whether the menu is open, which list it controls, and what names it', async () => {
     const { host, trigger, list } = await menu();

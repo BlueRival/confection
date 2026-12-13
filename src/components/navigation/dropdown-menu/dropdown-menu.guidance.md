@@ -19,6 +19,9 @@
 4. Put the most used items first and destructive items last, below a divider.
 5. Use at most 7 items. Use an icon on every item or on none.
 6. A destructive item opens a `confirmation-dialog`. The menu does not delete on its own.
+7. Give each group of more than 2 items a short heading: "Columns", "Order". Keep items that a person checks in a group of their own.
+8. Use `type: 'checkbox'` for settings that go on and off, and `type: 'radio'` for one choice out of a few. Name the setting, not the action: "Show totals".
+9. Show a `shortcut` only when the page listens for those keys. The menu shows the text and does nothing with the keys.
 
 ## Accessibility
 
@@ -29,7 +32,7 @@
 - 2.4.3 Focus order: focus moves into the menu on open and returns to the trigger on Escape and on choosing an item.
 - 2.4.7 Focus visible: the focus ring sits inside the item and meets 3:1.
 - 2.5.8 Target size (minimum): the trigger and every item are at least 40 px tall.
-- 4.1.2 Name, role, value: the trigger sets `aria-haspopup="menu"`, `aria-expanded`, and `aria-controls`. The menu has `role="menu"` and is named by the trigger. Items have `role="menuitem"`. A disabled item sets `aria-disabled`.
+- 4.1.2 Name, role, value: the trigger sets `aria-haspopup="menu"`, `aria-expanded`, and `aria-controls`. The menu has `role="menu"` and is named by the trigger. Items have `role="menuitem"`, or `menuitemcheckbox` or `menuitemradio` with `aria-checked`. A heading names its group. A disabled item sets `aria-disabled`.
 - ARIA pattern: Menu Button (WAI-ARIA Authoring Practices).
 
 ## Related items
