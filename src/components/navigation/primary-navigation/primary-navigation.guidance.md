@@ -17,7 +17,8 @@
 2. Use sentence case, at most 3 words, and no final period.
 3. Use 3 to 6 links. Order them from most to least used.
 4. Give a group 2 to 7 links. Its button only opens the panel, so when the section has a page of its own, make that page the first link.
-5. The nav's accessible name states its purpose, such as "Primary".
+5. Set `overflow` to `more` when the labels can be too long for the row, such as in a translation. The entries that do not fit move into a "More" group. Put the most used entries first, because the last ones move first.
+6. The nav's accessible name states its purpose, such as "Primary".
 
 ## Accessibility
 
@@ -26,6 +27,7 @@
 - 1.4.11 Non-text contrast: the on-brand indicator and focus ring meet 3:1 on the navy bar.
 - 1.4.13 Content on hover or focus: a panel opens on a click, Enter or Space, never on hover.
 - 2.1.1 Keyboard: Tab moves through the buttons, the links and the links of the open panel. Escape closes the panel and returns focus to its button.
+- 2.4.3 Focus order: when the entry that has focus leaves the row, focus moves to the "More" button.
 - 2.4.7 Focus visible: the focus ring is inside the link so that it is never clipped.
 - 2.4.8 Location: `aria-current="page"` marks the current link.
 - 2.5.8 Target size (minimum): links are 44 px tall in the list and 48 px in the row.

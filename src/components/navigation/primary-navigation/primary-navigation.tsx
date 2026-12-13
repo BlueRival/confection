@@ -3,13 +3,14 @@
 import { Component, Element, Prop, State, h } from '@stencil/core';
 import { applyDefaults } from '../../../shared/defaults';
 import { Icon } from '../../../shared/icon/icon';
+import { placementWatch } from '../../../shared/placement-watch';
 import { placePopup } from '../../../shared/popup';
+import { entriesThatFit, holdsCurrent, isGroup } from './primary-navigation.helpers';
 import type { PrimaryNavigationGroup, PrimaryNavigationItem, PrimaryNavigationLink } from './primary-navigation.types';
 
 // The defaults of the settings that hold a list: a setting that is not given takes its default (shared/defaults.ts).
 const DEFAULTS = { items: [] as PrimaryNavigationItem[] };
 
-const isGroup = (item: PrimaryNavigationItem): item is PrimaryNavigationGroup => 'children' in item;
 // In the row the panel floats over the page. In the vertical list it is part of the list. The CSS decides which.
 const floats = (panel: HTMLElement): boolean => getComputedStyle(panel).position === 'absolute';
 
@@ -17,13 +18,15 @@ const floats = (panel: HTMLElement): boolean => getComputedStyle(panel).position
  * The main sections of an application. It is a horizontal row at the wide range and a vertical list below it. It
  * responds to the width of the nearest container, so inside an app header it follows the header. An entry with
  * `children` is a group: a button that opens a panel of links, below the button in the row and in place in the list.
- * It follows the Disclosure Navigation pattern of the WAI-ARIA Authoring Practices.
+ * It follows the Disclosure Navigation pattern of the WAI-ARIA Authoring Practices. With `overflow="more"` the entries
+ * that do not fit in the row move into a group of their own at its end.
  *
  * @part navigation - The native nav element.
  * @part list - The list of links.
  * @part link - One link.
  * @part group - The button of a group.
  * @part panel - The list of links that a group opens.
+ * @part heading - The name of a group in the panel of the entries that do not fit.
  * @part icon - Each icon it shows.
  */
 @Component({
@@ -40,28 +43,83 @@ export class BxPrimaryNavigation {
   @Prop() label = 'Primary';
   /** The look of the navigation: default or on-brand. */
   @Prop({ reflect: true }) variant: 'default' | 'on-brand' = 'default';
+  /** What the row does with entries that do not fit: wrap puts them on a new line, more moves them into a group at the end of the row. */
+  @Prop({ reflect: true }) overflow: 'wrap' | 'more' = 'wrap';
+  /** The label of the group that holds the entries that do not fit. */
+  @Prop() moreLabel = 'More';
 
-  /** The place of the open group in the list, or null. One group is open at a time. */
+  /** The place of the open group in the list, or null. One group is open at a time. The group of the entries that do not fit comes after the last entry. */
   @State() openGroup: number | null = null;
   /** Whether the panel lines up with the end edge of its button. */
   @State() _end = false;
+  /** How many entries the row shows, or null before the first measure, when it shows all of them. */
+  @State() _fitting: number | null = null;
 
   private placed: number | null = null;
+  private focusMoved = false;
+  private watched: readonly PrimaryNavigationItem[] | null = null;
+  private readonly sizes = placementWatch(() => this.fit());
 
   connectedCallback(): void {
     document.addEventListener('pointerdown', this.handlePointer, true);
+    this.watchRow();
   }
 
   disconnectedCallback(): void {
     document.removeEventListener('pointerdown', this.handlePointer, true);
+    this.sizes.stop();
+    this.watched = null;
   }
 
   componentWillRender(): void {
     applyDefaults<BxPrimaryNavigation>(this, DEFAULTS);
   }
 
-  // The panel has a size only once it is open and drawn.
   componentDidRender(): void {
+    this.watchRow();
+    this.placePanel();
+    if (this.focusMoved) this.entries().findLast((_, index) => this.inRow(index))?.querySelector<HTMLElement>('.bx-primary-navigation__link')?.focus();
+    this.focusMoved = false;
+  }
+
+  // The entries change size with the font and with their text, so each one is watched, and the list for the width of the row.
+  private watchRow(): void {
+    const items = this.overflow === 'more' ? this.items : null;
+    const list = this.host.shadowRoot?.querySelector('.bx-primary-navigation__list');
+    if (!list || items === this.watched) return;
+    this.watched = items;
+    if (items) this.sizes.start([list, ...list.children]);
+    else this.sizes.stop();
+    this.fit();
+  }
+
+  private entries(): Element[] {
+    return [...(this.host.shadowRoot?.querySelectorAll('.bx-primary-navigation__entry') ?? [])];
+  }
+
+  // Whether the row shows an entry. The entry after the last one is the group of those that do not fit.
+  private inRow(index: number, fitting = this._fitting): boolean {
+    if (fitting === null) return true;
+    return index === this.items.length ? fitting < this.items.length : index < fitting;
+  }
+
+  // An entry that left the row keeps its size out of sight, so every measure sees the same widths.
+  private fit(): void {
+    const list = this.host.shadowRoot?.querySelector('.bx-primary-navigation__list');
+    if (!list) return;
+    const widths = this.entries().map((entry) => entry.getBoundingClientRect().width);
+    const count = this.items.length;
+    const fitting = entriesThatFit(list.getBoundingClientRect().width, widths.slice(0, count), widths[count] ?? 0);
+    if (fitting === this._fitting) return;
+    // Focus must not stay on an entry that goes out of sight, and an open panel goes with its entry.
+    const focused = this.entries().findIndex((entry) => entry.contains(this.host.shadowRoot?.activeElement ?? null));
+    this.focusMoved = focused >= 0 && !this.inRow(focused, fitting);
+    if (this.openGroup !== null && !this.inRow(this.openGroup, fitting)) this.openGroup = null;
+    this._fitting = fitting;
+  }
+
+  // The panel has a size only once it is open and drawn.
+  private placePanel(): void {
     if (this.placed === this.openGroup) return;
     this.placed = this.openGroup;
     const panel = this.openPanel();
@@ -103,29 +161,48 @@ export class BxPrimaryNavigation {
     if (panel && floats(panel)) this.openGroup = null;
   }
 
+  private entryClass(index: number): Record<string, boolean> {
+    return {
+      'bx-primary-navigation__entry': true,
+      'bx-primary-navigation__entry--more': index === this.items.length,
+      'bx-primary-navigation__entry--out': !this.inRow(index),
+    };
+  }
+
   private renderLink(item: PrimaryNavigationLink, child = false) {
     return (
-      <li><a part="link" class={{ 'bx-primary-navigation__link': true, 'bx-primary-navigation__link--child': child }} href={item.href}
-        aria-current={item.current ? 'page' : undefined} onClick={() => this.closeFloating()}>{item.label}</a></li>
+      <a part="link" class={{ 'bx-primary-navigation__link': true, 'bx-primary-navigation__link--child': child }} href={item.href}
+        aria-current={item.current ? 'page' : undefined} onClick={() => this.closeFloating()}>{item.label}</a>
     );
   }
 
-  private renderGroup(group: PrimaryNavigationGroup, index: number) {
+  private renderGroup(label: string, index: number, held: readonly PrimaryNavigationItem[]) {
     const open = this.openGroup === index;
     const button = {
       'bx-primary-navigation__link': true,
       'bx-primary-navigation__group': true,
-      'bx-primary-navigation__group--has-current': group.children.some((child) => child.current),
+      'bx-primary-navigation__group--has-current': held.some(holdsCurrent),
     };
     const panel = { 'bx-primary-navigation__panel': true, 'bx-primary-navigation__panel--open': open, 'bx-primary-navigation__panel--end': this._end };
     return (
-      <li class="bx-primary-navigation__item" onFocusout={this.handleFocusout}>
+      <li class={this.entryClass(index)} onFocusout={this.handleFocusout}>
         <button part="group" type="button" class={button} aria-expanded={open ? 'true' : 'false'} aria-controls={`panel-${index}`}
           onClick={() => { this.openGroup = open ? null : index; }}>
-          {group.label}
+          {label}
           <Icon name="chevron-down" class="bx-primary-navigation__chevron" />
         </button>
-        <ul part="panel" id={`panel-${index}`} class={panel}>{group.children.map((child) => this.renderLink(child, true))}</ul>
+        <ul part="panel" id={`panel-${index}`} class={panel}>{held.map((item, place) => this.renderHeld(item, place))}</ul>
+      </li>
+    );
+  }
+
+  // One entry of a panel. A group that left the row is its name with its links below it.
+  private renderHeld(item: PrimaryNavigationItem, place: number) {
+    if (!isGroup(item)) return <li>{this.renderLink(item, true)}</li>;
+    return (
+      <li>
+        <span part="heading" class="bx-primary-navigation__heading" id={`heading-${place}`}>{item.label}</span>
+        <ul class="bx-primary-navigation__links" aria-labelledby={`heading-${place}`}>{item.children.map((child) => <li>{this.renderLink(child, true)}</li>)}</ul>
       </li>
     );
   }
@@ -137,7 +214,10 @@ export class BxPrimaryNavigation {
         'bx-primary-navigation--on-brand': this.variant === 'on-brand',
       }} aria-label={this.label} onKeyDown={this.handleKeydown}>
         <ul part="list" class="bx-primary-navigation__list">
-          {this.items.map((item, index) => (isGroup(item) ? this.renderGroup(item, index) : this.renderLink(item)))}
+          {this.items.map((item, index) => (isGroup(item)
+            ? this.renderGroup(item.label, index, item.children)
+            : <li class={this.entryClass(index)}>{this.renderLink(item)}</li>))}
+          {this.overflow === 'more' && this.renderGroup(this.moreLabel, this.items.length, this.items.slice(this._fitting ?? this.items.length))}
         </ul>
       </nav>
     );
