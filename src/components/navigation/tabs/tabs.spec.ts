@@ -94,6 +94,25 @@ describe('tabs', () => {
     expect([one.getAttribute('aria-label'), inside(host, '[role="tablist"]').getAttribute('aria-label')]).toEqual(['Uno', 'Sections']);
   });
 
+  it('moves up and down in a column of tabs, and leaves the side arrows to the page', async () => {
+    const host = await four({ orientation: 'vertical' });
+    const steps: number[] = [];
+    for (const key of ['ArrowDown', 'ArrowDown', 'ArrowDown', 'ArrowUp', 'ArrowRight']) {
+      await press(tabsOf(host)[host.selected]!, key);
+      steps.push(host.selected);
+    }
+    expect([steps, inside(host, '[role="tablist"]').getAttribute('aria-orientation')]).toEqual([[2, 3, 0, 3, 3], 'vertical']);
+  });
+
+  it('draws the icon of a panel on its tab, and redraws it when it changes', async () => {
+    const host = await mountSample(sampleOf([panel('One', ' icon-start="lock"'), panel('Two')]));
+    const icons = (): (string | undefined)[] => tabsOf(host).map((tab) => tab.querySelector('.bx-tabs__icon')?.innerHTML);
+    const [lock, none] = icons();
+    Reflect.set(host.children[0]!, 'iconStart', 'bell');
+    await click(host);
+    expect([none, (lock ?? '').length > 0, icons()[0] !== lock]).toEqual([undefined, true, true]);
+  });
+
   it('gives the look of the tabs to its panels, and shows no tab when it has no panels', async () => {
     const host = await four({ variant: 'contained' });
     expect([...host.children].map((one) => one.getAttribute('variant'))).toEqual(['contained', 'contained', 'contained', 'contained']);

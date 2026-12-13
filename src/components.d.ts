@@ -11000,6 +11000,11 @@ export namespace Components {
          */
         "label"?: string;
         /**
+          * Where the tabs stand: horizontal, in a row above the panel, or vertical, in a column beside it. In a narrow space the column stands above the panel.
+          * @default 'horizontal'
+         */
+        "orientation": 'horizontal' | 'vertical';
+        /**
           * The position of the selected tab, counted from 0.
           * @default 0
          */
@@ -11024,6 +11029,10 @@ export namespace Components {
           * @default false
          */
         "disabled": boolean;
+        /**
+          * An icon before the label of the tab.
+         */
+        "iconStart"?: IconName;
         /**
           * The text of the tab that shows the panel.
          */
@@ -28119,6 +28128,11 @@ declare namespace LocalJSX {
          */
         "onBx-tab-change"?: (event: BxTabsCustomEvent<{ index: number }>) => void;
         /**
+          * Where the tabs stand: horizontal, in a row above the panel, or vertical, in a column beside it. In a narrow space the column stands above the panel.
+          * @default 'horizontal'
+         */
+        "orientation"?: 'horizontal' | 'vertical';
+        /**
           * The position of the selected tab, counted from 0.
           * @default 0
          */
@@ -28143,6 +28157,10 @@ declare namespace LocalJSX {
           * @default false
          */
         "disabled"?: boolean;
+        /**
+          * An icon before the label of the tab.
+         */
+        "iconStart"?: IconName;
         /**
           * The text of the tab that shows the panel.
          */
@@ -31300,11 +31318,13 @@ declare namespace LocalJSX {
     interface BxTabsAttributes {
         "selected": number;
         "variant": 'default' | 'contained';
+        "orientation": 'horizontal' | 'vertical';
         "label": string;
     }
     interface BxTabsPanelAttributes {
         "label": string;
         "badge": string;
+        "iconStart": IconName;
         "disabled": boolean;
         "variant": 'default' | 'contained';
     }
