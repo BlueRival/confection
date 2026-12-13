@@ -38,6 +38,6 @@ than 5 percent, in either direction, has a theory of its cause. A theory is an i
 | Batch E | 24b | pyramid-chart | 6 | 2026-12-12 23:05 | 2026-12-12 23:10 | 4.9 | -19% | Moving the side texts shared with the funnel into one file, and a second look after the values ran past the edge, took the extra time. |
 | Batch E | 25a | radial-bar-chart | 11 | 2026-12-12 23:10 | 2026-12-12 23:15 | 5.1 | -54% | The circle code, its styles and the pointer code were written once for both radial charts, and the radar chart already had the pattern. |
 | Batch E | 25b | radial-line-chart | 8 | 2026-12-12 23:15 | 2026-12-12 23:30 | 14.7 | +84% | The circle code of the radial bar chart was reused. The look found ring numbers on the names and a tooltip far from its point; fixing the shared tooltip order, and a mutation run cut off by its time limit, took the extra time. |
-| Batch E | E | batch check | 8 | | | | | |
+| Batch E | E | batch check | 8 | 2026-12-12 23:30 | 2026-12-12 23:35 | 5.3 | -34% | The full test failed on a test file with the wrong name, and four full runs were needed to show that a slower time came from load on the machine. |
 
 Total estimate: 319 minutes.
