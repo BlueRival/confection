@@ -4,13 +4,11 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { z } from 'zod';
+import { DESCRIPTION_FILE, libraryDescriptionSchema } from '../builder/boundaries/library-description.ts';
 import { sheetSamplesSchema } from './samples.ts';
 import type { SheetSample } from './samples.ts';
 
-/** The list of components that the build writes, as far as the sheet reads it. */
-const docsSchema = z.object({ components: z.array(z.object({ tag: z.string(), slots: z.array(z.object({ name: z.string() })), props: z.array(z.object({ name: z.string(), type: z.string() })) })).min(1) });
-
-// The name of a slot as a page writes it. The docs name a slot of one row as "detail-<id>", and a page puts an id in its place.
+// The name of a slot as a page writes it. The description names a slot of one row as "detail-<id>", and a page puts an id in its place.
 const filledIn = (slot: string): string => slot.replace(/<\w+>/g, '1');
 
 const componentSchema = z.object({ tag: z.string(), slots: z.array(z.string()).readonly(), labelled: z.boolean(), timed: z.boolean() }).readonly();
@@ -44,16 +42,16 @@ function rootProperties(css: string, prefix: string): string[] {
 /** Reads the sheet of the built library in the folder `dist`, with the samples of the elements. */
 export function readSheet(dist: string, samples: readonly SheetSample[]): Sheet {
   const read = (file: string): string => fs.readFileSync(path.join(dist, file), 'utf8');
-  const docs = docsSchema.parse(JSON.parse(read('docs.json')));
-  const prefix = (docs.components[0]?.tag ?? '').split('-')[0] ?? '';
-  const tags = new Set(docs.components.map((component) => component.tag));
+  const { prefix, items } = libraryDescriptionSchema.parse(JSON.parse(read(DESCRIPTION_FILE)));
+  const components = items.flatMap((item) => item.components).sort((one, other) => (one.tag < other.tag ? -1 : 1));
+  const tags = new Set(components.map((component) => component.tag));
   const tokens = rootProperties(read(path.join('components', 'tokens.css')), prefix);
   // A class of the stylesheet that is the class of a whole element: not a part of one, not a variant of one, and not the tag of a component.
   const blocks = [...read(path.join('components', 'elements.css')).matchAll(new RegExp(`\\.(${prefix}-[a-z0-9]+(?:-[a-z0-9]+)*)(?![a-z0-9_-])`, 'g'))].map((found) => found[1] ?? '');
   return sheetSchema.parse({
     prefix,
     tokens,
-    components: docs.components.map((component) => ({ tag: component.tag, slots: component.slots.map((slot) => filledIn(slot.name)), labelled: component.props.some((prop) => prop.name === LABEL), timed: component.props.some((prop) => prop.name === DURATION && prop.type === 'number') })),
+    components: components.map((component) => ({ tag: component.tag, slots: component.slots.map((slot) => filledIn(slot.name)), labelled: component.properties.some((prop) => prop.name === LABEL), timed: component.properties.some((prop) => prop.name === DURATION && prop.type === 'number') })),
     classes: unique(blocks).filter((name) => !tags.has(name)),
     samples,
   });

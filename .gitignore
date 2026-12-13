@@ -166,3 +166,4 @@ src/generated/
 .frameworks/
 .minify/
 .screen-reader/
+builder/compiled/

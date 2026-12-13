@@ -13,6 +13,7 @@ import type { Declarations } from './builders/describe/nested-types.ts';
 import { htmlElementTypes } from './builders/react/element-types.ts';
 import { elementInterface, globalElementInterfaces } from './builders/register/element-interface.ts';
 import { DEFINE_ALL_TYPES, defineAllModule, defineNames } from './builders/register/define-all.ts';
+import { COMPILED_FOLDER, LICENSES_FILE, RUNTIMES_FOLDER } from './pipeline/compiled-folder.ts';
 import { listFiles } from './pipeline/sorted-files.ts';
 
 // The wrappers of the frameworks read the types of the settings of every tag from the entry of the library.
@@ -30,6 +31,10 @@ const minifySchema = z.object({ minify: z.boolean() });
 function rewrite(file: string, change: (text: string) => string): void {
   fs.writeFileSync(file, change(fs.readFileSync(file, 'utf8')));
 }
+
+// The wrappers of a framework with the runtime of the library itself in the place of the package that has it.
+const RUNTIME_PACKAGE = /'@stencil\/(?:react|vue)-output-target\/runtime'/g;
+const ownRuntime = (source: string): string => source.replace(RUNTIME_PACKAGE, "'./runtime.js'");
 
 // The module that registers every component, and the entry of the library with the types of the tags.
 function writeRegister(output: string): void {
@@ -50,6 +55,16 @@ function writeTypes(root: string, output: string): void {
   rewrite(path.join(output, '..', 'types', 'components.d.ts'), globalElementInterfaces);
   // The React wrappers: the element of every tag is typed as an HTML element.
   rewrite(path.join(root, '.build', 'wrappers', 'react', 'components.ts'), htmlElementTypes);
+}
+
+// The runtimes of the React and Vue wrappers, beside the source of the wrappers for the compiler and beside the compiled wrappers for applications.
+function writeRuntimes(root: string): void {
+  const runtimes = path.join(COMPILED_FOLDER, RUNTIMES_FOLDER);
+  for (const framework of fs.readdirSync(runtimes)) {
+    const wrappers = path.join(root, '.build', 'wrappers', framework);
+    for (const to of [wrappers, path.join(root, 'dist', framework)]) fs.cpSync(path.join(runtimes, framework), to, { recursive: true });
+    rewrite(path.join(wrappers, 'components.ts'), ownRuntime);
+  }
 }
 
 // The email module of the package: one file that needs no browser, with its types.
@@ -82,6 +97,8 @@ export async function finishLibrary(root: string): Promise<void> {
   const output = path.join(root, 'dist', 'components');
   writeRegister(output);
   writeTypes(root, output);
+  writeRuntimes(root);
+  fs.copyFileSync(path.join(COMPILED_FOLDER, LICENSES_FILE), path.join(root, 'dist', LICENSES_FILE));
   await writeEmail(root);
   writeDescription(root);
   // The fonts of the package: the stylesheet of the font faces and the font files, as the step before the build wrote them.

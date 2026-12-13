@@ -6,6 +6,6 @@ import { defineConfig } from 'vitest/config';
 export default defineConfig({
   test: {
     include: ['builder/**/*.test.ts'],
-    coverage: { provider: 'v8', include: ['builder/**/*.ts'], exclude: ['builder/**/*.test.ts', 'builder/**/*.spec.ts', 'builder/font-match/measure-fonts.ts'], reporter: ['text-summary', 'json-summary'], thresholds: { lines: 97, functions: 97, statements: 95, branches: 90 } },
+    coverage: { provider: 'v8', include: ['builder/**/*.ts'], exclude: ['builder/**/*.test.ts', 'builder/**/*.spec.ts', 'builder/compiled/**', 'builder/font-match/measure-fonts.ts'], reporter: ['text-summary', 'json-summary'], thresholds: { lines: 97, functions: 97, statements: 95, branches: 90 } },
   },
 });
