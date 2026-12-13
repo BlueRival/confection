@@ -16,7 +16,7 @@ than 5 percent, in either direction, has a theory of its cause. A theory is an i
 | Batch B | 12 | primary-navigation: overflow menu | 13 | 2026-12-12 20:42 | 2026-12-12 20:48 | 6.5 | -50% | Item 27 had already built the panel, the closing rules and the placement, so this item was the measuring of the row and one more kind of panel content. |
 | Batch B | 10 | menubar | 16 | 2026-12-12 20:48 | 2026-12-12 20:57 | 8.9 | -44% | The shared menu code, the item styles and the placement were already there, so only the bar, the submenu and their keys were new. All specs passed on the first run. The estimate assumed a rework round. |
 | Batch B | 9 | command-palette | 13 | 2026-12-12 20:57 | 2026-12-12 21:07 | 9.2 | -29% | The window, the field and the list reuse the styles of modal-dialog and global-search. The minutes include a pause of the session, a focus fault found in the browser, and a sample the framework check rejected. |
-| Batch B | 11 | bottom-navigation | 6 | | | | | |
+| Batch B | 11 | bottom-navigation | 6 | 2026-12-12 21:07 | 2026-12-12 21:10 | 3.8 | -36% | Links only, so no keyboard code, no placement code and no state; the current-page look came from primary-navigation. One pass of fixes to a sample and to the guidance. |
 | Batch B | 13 | floating-action-button | 5 | | | | | |
 | Batch B | 14 | speed-dial | 8 | | | | | |
 | Batch B | B | batch check | 8 | | | | | |

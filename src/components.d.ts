@@ -13,6 +13,7 @@ import { ButtonVariant, CardVariant, ChangeDirection, ChangeSentiment, Confirmat
 import { LineAnnotation, LineSeries } from "./shared/line-chart/line-chart.types";
 import { ChartReference } from "./components/data-visualization/reference-line/reference-line.types";
 import { BarAnnotation } from "./shared/bar-chart/bar-chart.types";
+import { BottomNavigationItem } from "./components/navigation/bottom-navigation/bottom-navigation.types";
 import { BreadcrumbLevel } from "./components/navigation/breadcrumb/breadcrumb.types";
 import { ScatterGroupInput, ScatterNote, ScatterReference } from "./shared/scatter-plot/scatter-plot.types";
 import { ButtonType } from "./components/actions/button/button";
@@ -95,6 +96,7 @@ export { ButtonVariant, CardVariant, ChangeDirection, ChangeSentiment, Confirmat
 export { LineAnnotation, LineSeries } from "./shared/line-chart/line-chart.types";
 export { ChartReference } from "./components/data-visualization/reference-line/reference-line.types";
 export { BarAnnotation } from "./shared/bar-chart/bar-chart.types";
+export { BottomNavigationItem } from "./components/navigation/bottom-navigation/bottom-navigation.types";
 export { BreadcrumbLevel } from "./components/navigation/breadcrumb/breadcrumb.types";
 export { ScatterGroupInput, ScatterNote, ScatterReference } from "./shared/scatter-plot/scatter-plot.types";
 export { ButtonType } from "./components/actions/button/button";
@@ -763,6 +765,23 @@ export namespace Components {
           * @default ''
          */
         "sourceLabel": string;
+    }
+    /**
+     * Links to the 3 to 5 main sections of an application on a phone, each with an icon and a name. The bar stays at the bottom edge of the window while the
+     * page scrolls, and it takes its own room at the end of the page, so it never hides the last lines. Place it last in the page.
+     * Each item is `{ label, href, icon, current }`.
+     */
+    interface BxBottomNavigation {
+        /**
+          * The sections to show, as a list.
+          * @default []
+         */
+        "items": BottomNavigationItem[];
+        /**
+          * The accessible name of the navigation.
+          * @default 'Main'
+         */
+        "label": string;
     }
     /**
      * A breadcrumb is a trail of links from the home page to the current page. Each level is a `bx-breadcrumb-item`
@@ -11719,6 +11738,17 @@ declare global {
         new (): HTMLBxBlockQuoteElement;
     };
     /**
+     * Links to the 3 to 5 main sections of an application on a phone, each with an icon and a name. The bar stays at the bottom edge of the window while the
+     * page scrolls, and it takes its own room at the end of the page, so it never hides the last lines. Place it last in the page.
+     * Each item is `{ label, href, icon, current }`.
+     */
+    interface HTMLBxBottomNavigationElement extends Components.BxBottomNavigation, HTMLStencilElement {
+    }
+    var HTMLBxBottomNavigationElement: {
+        prototype: HTMLBxBottomNavigationElement;
+        new (): HTMLBxBottomNavigationElement;
+    };
+    /**
      * A breadcrumb is a trail of links from the home page to the current page. Each level is a `bx-breadcrumb-item`
      * between the tags. The last item has no `href`: it is the current page. A narrow container shows one link back to the
      * parent page instead of the trail.
@@ -15353,6 +15383,7 @@ declare global {
         "bx-back-link": HTMLBxBackLinkElement;
         "bx-bar-chart": HTMLBxBarChartElement;
         "bx-block-quote": HTMLBxBlockQuoteElement;
+        "bx-bottom-navigation": HTMLBxBottomNavigationElement;
         "bx-breadcrumb": HTMLBxBreadcrumbElement;
         "bx-breadcrumb-item": HTMLBxBreadcrumbItemElement;
         "bx-bubble-chart": HTMLBxBubbleChartElement;
@@ -16186,6 +16217,23 @@ declare namespace LocalJSX {
           * @default ''
          */
         "sourceLabel"?: string;
+    }
+    /**
+     * Links to the 3 to 5 main sections of an application on a phone, each with an icon and a name. The bar stays at the bottom edge of the window while the
+     * page scrolls, and it takes its own room at the end of the page, so it never hides the last lines. Place it last in the page.
+     * Each item is `{ label, href, icon, current }`.
+     */
+    interface BxBottomNavigation {
+        /**
+          * The sections to show, as a list.
+          * @default []
+         */
+        "items"?: BottomNavigationItem[];
+        /**
+          * The accessible name of the navigation.
+          * @default 'Main'
+         */
+        "label"?: string;
     }
     /**
      * A breadcrumb is a trail of links from the home page to the current page. Each level is a `bx-breadcrumb-item`
@@ -26822,6 +26870,9 @@ declare namespace LocalJSX {
         "detail": string;
         "sourceLabel": string;
     }
+    interface BxBottomNavigationAttributes {
+        "label": string;
+    }
     interface BxBreadcrumbAttributes {
         "label": string;
     }
@@ -28766,6 +28817,7 @@ declare namespace LocalJSX {
         "bx-back-link": Omit<BxBackLink, keyof BxBackLinkAttributes> & { [K in keyof BxBackLink & keyof BxBackLinkAttributes]?: BxBackLink[K] } & { [K in keyof BxBackLink & keyof BxBackLinkAttributes as `attr:${K}`]?: BxBackLinkAttributes[K] } & { [K in keyof BxBackLink & keyof BxBackLinkAttributes as `prop:${K}`]?: BxBackLink[K] };
         "bx-bar-chart": Omit<BxBarChart, keyof BxBarChartAttributes> & { [K in keyof BxBarChart & keyof BxBarChartAttributes]?: BxBarChart[K] } & { [K in keyof BxBarChart & keyof BxBarChartAttributes as `attr:${K}`]?: BxBarChartAttributes[K] } & { [K in keyof BxBarChart & keyof BxBarChartAttributes as `prop:${K}`]?: BxBarChart[K] };
         "bx-block-quote": Omit<BxBlockQuote, keyof BxBlockQuoteAttributes> & { [K in keyof BxBlockQuote & keyof BxBlockQuoteAttributes]?: BxBlockQuote[K] } & { [K in keyof BxBlockQuote & keyof BxBlockQuoteAttributes as `attr:${K}`]?: BxBlockQuoteAttributes[K] } & { [K in keyof BxBlockQuote & keyof BxBlockQuoteAttributes as `prop:${K}`]?: BxBlockQuote[K] };
+        "bx-bottom-navigation": Omit<BxBottomNavigation, keyof BxBottomNavigationAttributes> & { [K in keyof BxBottomNavigation & keyof BxBottomNavigationAttributes]?: BxBottomNavigation[K] } & { [K in keyof BxBottomNavigation & keyof BxBottomNavigationAttributes as `attr:${K}`]?: BxBottomNavigationAttributes[K] } & { [K in keyof BxBottomNavigation & keyof BxBottomNavigationAttributes as `prop:${K}`]?: BxBottomNavigation[K] };
         "bx-breadcrumb": Omit<BxBreadcrumb, keyof BxBreadcrumbAttributes> & { [K in keyof BxBreadcrumb & keyof BxBreadcrumbAttributes]?: BxBreadcrumb[K] } & { [K in keyof BxBreadcrumb & keyof BxBreadcrumbAttributes as `attr:${K}`]?: BxBreadcrumbAttributes[K] } & { [K in keyof BxBreadcrumb & keyof BxBreadcrumbAttributes as `prop:${K}`]?: BxBreadcrumb[K] };
         "bx-breadcrumb-item": Omit<BxBreadcrumbItem, keyof BxBreadcrumbItemAttributes> & { [K in keyof BxBreadcrumbItem & keyof BxBreadcrumbItemAttributes]?: BxBreadcrumbItem[K] } & { [K in keyof BxBreadcrumbItem & keyof BxBreadcrumbItemAttributes as `attr:${K}`]?: BxBreadcrumbItemAttributes[K] } & { [K in keyof BxBreadcrumbItem & keyof BxBreadcrumbItemAttributes as `prop:${K}`]?: BxBreadcrumbItem[K] };
         "bx-bubble-chart": Omit<BxBubbleChart, keyof BxBubbleChartAttributes> & { [K in keyof BxBubbleChart & keyof BxBubbleChartAttributes]?: BxBubbleChart[K] } & { [K in keyof BxBubbleChart & keyof BxBubbleChartAttributes as `attr:${K}`]?: BxBubbleChartAttributes[K] } & { [K in keyof BxBubbleChart & keyof BxBubbleChartAttributes as `prop:${K}`]?: BxBubbleChart[K] };
@@ -29103,6 +29155,12 @@ declare module "@stencil/core" {
              * the tags. The name, the detail, and the source label are attributes. A quote with no `name` has no attribution.
              */
             "bx-block-quote": LocalJSX.IntrinsicElements["bx-block-quote"] & JSXBase.HTMLAttributes<HTMLBxBlockQuoteElement>;
+            /**
+             * Links to the 3 to 5 main sections of an application on a phone, each with an icon and a name. The bar stays at the bottom edge of the window while the
+             * page scrolls, and it takes its own room at the end of the page, so it never hides the last lines. Place it last in the page.
+             * Each item is `{ label, href, icon, current }`.
+             */
+            "bx-bottom-navigation": LocalJSX.IntrinsicElements["bx-bottom-navigation"] & JSXBase.HTMLAttributes<HTMLBxBottomNavigationElement>;
             /**
              * A breadcrumb is a trail of links from the home page to the current page. Each level is a `bx-breadcrumb-item`
              * between the tags. The last item has no `href`: it is the current page. A narrow container shows one link back to the
