@@ -1,0 +1,7 @@
+/* A sticky bar takes its own room at the end of the page, so it needs no empty space below the content. */
+:host {
+  position: sticky;
+  inset-block-end: 0;
+  z-index: var(--bx-z-sticky);
+  display: block;
+}
