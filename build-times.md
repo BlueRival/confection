@@ -12,7 +12,7 @@ than 5 percent, in either direction, has a theory of its cause. A theory is an i
 | Batch A | 3 | time-range-picker | 9 | 2026-12-12 14:21 | 2026-12-12 14:25 | 4.0 | -55% | The shared base for a pair of pickers was built in item 2, so this item was one small class, its tests, and its guidance. |
 | Batch A | 4 | clock-face | 15 | 2026-12-12 14:25 | 2026-12-12 14:37 | 11.6 | -23% | Half of the estimate was for dial layout and keyboard use, which worked on the first run. The calendar and the segmented control gave the pattern and the a.m./p.m. part ready made. |
 | Batch A | A | batch check: full run, contact sheet, review | 8 | 2026-12-12 14:37 | 2026-12-12 14:45 | 8.5 | +7% | The full run found two faults that the runs of one element could not: mocks that stayed in a shared worker since Step 0, which failed about one coverage run in three, and a private name that the obfuscated build missed. Finding and proving the first took most of the time (12 runs in a row). The check itself took about 3 minutes. |
-| Batch B | 27 | primary-navigation: dropdown panels | 13 | | | | | |
+| Batch B | 27 | primary-navigation: dropdown panels | 13 | 2026-12-12 20:32 | 2026-12-12 20:42 | 9.8 | -24% | The placement code and the disclosure pattern already existed in the library, so only the panel styles and the closing rules were new. |
 | Batch B | 12 | primary-navigation: overflow menu | 13 | | | | | |
 | Batch B | 10 | menubar | 16 | | | | | |
 | Batch B | 9 | command-palette | 13 | | | | | |

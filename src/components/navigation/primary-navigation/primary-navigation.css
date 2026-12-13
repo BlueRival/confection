@@ -64,28 +64,107 @@
     font-weight: var(--bx-font-weight-bold);
   }
 
+  .bx-primary-navigation__item {
+    position: relative;
+  }
+
+  .bx-primary-navigation__group {
+    justify-content: space-between;
+    gap: var(--bx-space-100);
+    inline-size: 100%;
+    margin: 0;
+    padding-block: 0;
+    background: transparent;
+    text-align: start;
+    cursor: pointer;
+  }
+
+  /* The group that holds the current page has the indicator of a current link, because a closed panel hides that link. */
+  .bx-primary-navigation__group--has-current {
+    border-color: var(--_navigation-indicator);
+    font-weight: var(--bx-font-weight-bold);
+  }
+
+  .bx-primary-navigation__chevron {
+    flex: none;
+    inline-size: 1.25em;
+    block-size: 1.25em;
+    transition: transform var(--bx-motion-duration-fast) var(--bx-motion-easing-standard);
+  }
+
+  .bx-primary-navigation__group[aria-expanded="true"] .bx-primary-navigation__chevron {
+    transform: rotate(0.5turn);
+  }
+
+  .bx-primary-navigation__panel {
+    display: none;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .bx-primary-navigation__panel--open {
+    display: block;
+  }
+
+  .bx-primary-navigation__link--child {
+    padding-inline-start: var(--bx-space-400);
+  }
+
   @container (min-width: 800px) {
     .bx-primary-navigation__list {
       flex-flow: row wrap;
     }
 
-    .bx-primary-navigation__link {
+    .bx-primary-navigation__link:not(.bx-primary-navigation__link--child) {
       min-block-size: var(--bx-size-control-lg);
       border-inline-start-width: 0;
       border-block-end-width: var(--bx-border-width-heavy);
     }
 
-    .bx-primary-navigation__link[aria-current="page"] {
+    .bx-primary-navigation__link[aria-current="page"]:not(.bx-primary-navigation__link--child) {
       background: transparent;
     }
 
-    .bx-primary-navigation__link[aria-current="page"]:hover {
+    .bx-primary-navigation__link[aria-current="page"]:not(.bx-primary-navigation__link--child):hover {
       background: color-mix(in srgb, currentColor calc(var(--bx-opacity-state-hover) * 100%), transparent);
+    }
+
+    /* The panel floats below its button on a surface of its own, so it has the colors of a page on every bar. */
+    .bx-primary-navigation__panel {
+      --_navigation-text: var(--bx-color-text-primary);
+      --_navigation-indicator: var(--bx-color-state-selected-border);
+      --_navigation-focus: var(--bx-color-border-focus);
+      --_navigation-selected: var(--bx-color-state-selected);
+
+      position: absolute;
+      z-index: var(--bx-z-dropdown);
+      inset-block-start: calc(100% + var(--bx-space-050));
+      inset-inline-start: 0;
+      box-sizing: border-box;
+      inline-size: max-content;
+      min-inline-size: max(100%, 24ch);
+      max-inline-size: 40ch;
+      padding-block: var(--bx-space-050);
+      border: var(--bx-border-width-thin) solid var(--bx-color-border-default);
+      border-radius: var(--bx-radius-container);
+      background: var(--bx-color-background-surface-raised);
+      box-shadow: var(--bx-elevation-3);
+    }
+
+    .bx-primary-navigation__panel--end {
+      inset-inline-start: auto;
+      inset-inline-end: 0;
+    }
+
+    .bx-primary-navigation__link--child {
+      padding-inline-start: var(--bx-space-200);
     }
   }
 
   @media (forced-colors: active) {
-    .bx-primary-navigation__link[aria-current="page"] {
+    .bx-primary-navigation__link[aria-current="page"],
+    .bx-primary-navigation__group--has-current {
       border-color: Highlight;
     }
   }
