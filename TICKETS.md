@@ -76,7 +76,7 @@ each spec file.
 | --- | --- |
 | base | [tickets/base/base.md](tickets/base/base.md) |
 
-## Components and layouts (337)
+## Components and layouts (338)
 
 | Element | Ticket |
 | --- | --- |
@@ -145,6 +145,7 @@ each spec file.
 | data-display/table-caption | [tickets/components/data-display/table-caption.md](tickets/components/data-display/table-caption.md) |
 | data-display/table-totals-row | [tickets/components/data-display/table-totals-row.md](tickets/components/data-display/table-totals-row.md) |
 | data-display/task-list | [tickets/components/data-display/task-list.md](tickets/components/data-display/task-list.md) |
+| data-display/timeline | [tickets/components/data-display/timeline.md](tickets/components/data-display/timeline.md) |
 | data-display/tree-view | [tickets/components/data-display/tree-view.md](tickets/components/data-display/tree-view.md) |
 | data-visualization/area-chart | [tickets/components/data-visualization/area-chart.md](tickets/components/data-visualization/area-chart.md) |
 | data-visualization/bar-chart | [tickets/components/data-visualization/bar-chart.md](tickets/components/data-visualization/bar-chart.md) |
