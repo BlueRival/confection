@@ -25,12 +25,10 @@
     font-weight: var(--bx-type-label-lg-font-weight);
     font-size: var(--bx-type-label-lg-font-size);
     line-height: var(--bx-type-label-lg-line-height);
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
+    text-decoration-line: underline;
   }
 
   .bx-error-callout__link:hover {
     color: var(--bx-color-status-error-text);
-    text-decoration-thickness: var(--bx-border-width-thick);
   }
 }

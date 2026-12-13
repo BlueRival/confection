@@ -34,7 +34,6 @@
 
   .bx-source-reference-line__reference a {
     color: var(--bx-color-text-link);
-    text-underline-offset: 0.2em;
   }
 
   .bx-source-reference-line__reference a:hover {

@@ -18,7 +18,7 @@
     border-radius: var(--bx-radius-container);
     background: var(--bx-color-background-surface);
     color: var(--bx-color-text-link);
-    text-decoration: none;
+    text-decoration-line: none;
     transition:
       background-color var(--bx-motion-duration-fast) var(--bx-motion-easing-standard),
       border-color var(--bx-motion-duration-fast) var(--bx-motion-easing-standard);
@@ -77,14 +77,14 @@
     font-size: var(--bx-type-title-sm-font-size);
     line-height: var(--bx-type-title-sm-line-height);
     letter-spacing: var(--bx-type-title-sm-letter-spacing);
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
+    text-decoration-line: underline;
+    text-decoration-thickness: 0.0625em;
     text-underline-offset: 0.2em;
     text-wrap: balance;
   }
 
   .bx-previous-and-next-pager__link:hover .bx-previous-and-next-pager__title {
-    text-decoration-thickness: var(--bx-border-width-thick);
+    text-decoration-thickness: 0.125em;
   }
 
   @container (min-width: 480px) {

@@ -58,12 +58,6 @@
     font-weight: var(--bx-font-weight-semibold);
     font-size: var(--bx-type-body-md-font-size);
     line-height: var(--bx-type-body-md-line-height);
-    text-decoration: underline;
-    text-decoration-thickness: var(--bx-border-width-thin);
-    text-underline-offset: 0.2em;
-  }
-
-  .bx-error-summary__link:hover {
-    text-decoration-thickness: var(--bx-border-width-thick);
+    text-decoration-line: underline;
   }
 }

@@ -8,8 +8,7 @@
     font-family: var(--bx-type-label-md-font-family);
     font-weight: var(--bx-font-weight-semibold);
     font-size: var(--bx-type-label-md-font-size);
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
+    text-decoration-line: underline;
     cursor: pointer;
   }
 

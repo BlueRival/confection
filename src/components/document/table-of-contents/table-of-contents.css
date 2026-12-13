@@ -55,13 +55,12 @@
     align-items: baseline;
     gap: var(--bx-space-100);
     color: inherit;
-    text-decoration: none;
+    text-decoration-line: none;
   }
 
   .bx-table-of-contents__link:hover {
     color: var(--bx-color-text-link-hover);
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
+    text-decoration-line: underline;
   }
 
   .bx-table-of-contents__title {

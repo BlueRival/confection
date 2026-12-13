@@ -3,7 +3,7 @@
   .bx-back-link {
     display: inline-flex;
     align-items: center;
-    gap: var(--bx-space-100);
+    gap: var(--bx-space-050);
     min-block-size: var(--bx-size-control-md);
     padding-inline-end: var(--bx-space-150);
     border-radius: var(--bx-radius-control);
@@ -13,7 +13,7 @@
     font-size: var(--bx-type-label-lg-font-size);
     line-height: var(--bx-type-label-lg-line-height);
     letter-spacing: var(--bx-type-label-lg-letter-spacing);
-    text-decoration: none;
+    text-decoration-line: none;
     transition: background-color var(--bx-motion-duration-fast) var(--bx-motion-easing-standard);
   }
 
@@ -25,9 +25,8 @@
   }
 
   .bx-back-link__text {
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-underline-offset: 0.2em;
+    text-decoration-line: underline;
+    text-decoration-thickness: 0.0625em;
   }
 
   .bx-back-link:hover {
@@ -35,7 +34,7 @@
   }
 
   .bx-back-link:hover .bx-back-link__text {
-    text-decoration-thickness: var(--bx-border-width-thick);
+    text-decoration-thickness: 0.125em;
   }
 
   .bx-back-link:hover .bx-back-link__icon {

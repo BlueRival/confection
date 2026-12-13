@@ -114,8 +114,7 @@
     font-family: var(--bx-type-label-sm-font-family);
     font-weight: var(--bx-type-label-sm-font-weight);
     font-size: var(--bx-type-label-sm-font-size);
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
+    text-decoration-line: underline;
     cursor: pointer;
   }
 

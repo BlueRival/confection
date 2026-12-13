@@ -161,7 +161,7 @@
     font-weight: var(--bx-type-title-md-font-weight);
     font-size: var(--bx-type-title-md-font-size);
     line-height: var(--bx-type-title-md-line-height);
-    text-decoration: none;
+    text-decoration-line: none;
   }
 
   .bx-access-explainer-page__system-link::after {
@@ -172,8 +172,7 @@
 
   .bx-access-explainer-page__system-link:hover {
     color: var(--bx-color-text-link);
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
+    text-decoration-line: underline;
   }
 
   .bx-access-explainer-page__system-link:focus-visible {
