@@ -76,7 +76,7 @@ each spec file.
 | --- | --- |
 | base | [tickets/base/base.md](tickets/base/base.md) |
 
-## Components and layouts (338)
+## Components and layouts (339)
 
 | Element | Ticket |
 | --- | --- |
@@ -339,6 +339,7 @@ each spec file.
 | overlays/confirmation-dialog | [tickets/components/overlays/confirmation-dialog.md](tickets/components/overlays/confirmation-dialog.md) |
 | overlays/destructive-confirmation | [tickets/components/overlays/destructive-confirmation.md](tickets/components/overlays/destructive-confirmation.md) |
 | overlays/drawer | [tickets/components/overlays/drawer.md](tickets/components/overlays/drawer.md) |
+| overlays/hover-card | [tickets/components/overlays/hover-card.md](tickets/components/overlays/hover-card.md) |
 | overlays/modal-dialog | [tickets/components/overlays/modal-dialog.md](tickets/components/overlays/modal-dialog.md) |
 | overlays/onboarding-tour | [tickets/components/overlays/onboarding-tour.md](tickets/components/overlays/onboarding-tour.md) |
 | overlays/popover | [tickets/components/overlays/popover.md](tickets/components/overlays/popover.md) |

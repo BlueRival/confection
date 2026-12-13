@@ -5179,6 +5179,38 @@ export namespace Components {
         "valueLabel": string;
     }
     /**
+     * A card with a preview of what a link leads to. It opens when a mouse rests on the link or the keyboard focus reaches
+     * it, and stays open while the pointer or the focus is on the link or the card. Escape closes it. A touch does not open
+     * it: the touch follows the link. Everything in the card is therefore also on the page that the link leads to.
+     * @fires bx-open - When the card has opened. A page can load the preview then.
+     * @fires bx-close - When the card has closed.
+     */
+    interface BxHoverCard {
+        /**
+          * How long the pointer or the focus must stay on the link, in milliseconds, before the card opens.
+          * @default 500
+         */
+        "delay": number;
+        /**
+          * Closes the card.
+         */
+        "hide": () => Promise<void>;
+        /**
+          * The accessible name of the card, such as "About Dana Ortiz".
+          * @default ''
+         */
+        "label": string;
+        /**
+          * Whether the card is open.
+          * @default false
+         */
+        "open": boolean;
+        /**
+          * Opens the card now, without the delay.
+         */
+        "show": () => Promise<void>;
+    }
+    /**
      * A button that shows only an icon. It needs a `label`: the label is the accessible name and the text of the tooltip
      * that shows on hover and keyboard focus. With `toggle` it keeps an on and off state in `pressed`. With `href` it
      * renders a link that looks like a button.
@@ -11569,6 +11601,10 @@ export interface BxHorizontalBarChartCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLBxHorizontalBarChartElement;
 }
+export interface BxHoverCardCustomEvent<T> extends CustomEvent<T> {
+    detail: T;
+    target: HTMLBxHoverCardElement;
+}
 export interface BxIconButtonCustomEvent<T> extends CustomEvent<T> {
     detail: T;
     target: HTMLBxIconButtonElement;
@@ -13582,6 +13618,31 @@ declare global {
     var HTMLBxHorizontalBarChartElement: {
         prototype: HTMLBxHorizontalBarChartElement;
         new (): HTMLBxHorizontalBarChartElement;
+    };
+    interface HTMLBxHoverCardElementEventMap {
+        "bx-open": void;
+        "bx-close": void;
+    }
+    /**
+     * A card with a preview of what a link leads to. It opens when a mouse rests on the link or the keyboard focus reaches
+     * it, and stays open while the pointer or the focus is on the link or the card. Escape closes it. A touch does not open
+     * it: the touch follows the link. Everything in the card is therefore also on the page that the link leads to.
+     * @fires bx-open - When the card has opened. A page can load the preview then.
+     * @fires bx-close - When the card has closed.
+     */
+    interface HTMLBxHoverCardElement extends Components.BxHoverCard, HTMLStencilElement {
+        addEventListener<K extends keyof HTMLBxHoverCardElementEventMap>(type: K, listener: (this: HTMLBxHoverCardElement, ev: BxHoverCardCustomEvent<HTMLBxHoverCardElementEventMap[K]>) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | AddEventListenerOptions): void;
+        addEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | AddEventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLBxHoverCardElementEventMap>(type: K, listener: (this: HTMLBxHoverCardElement, ev: BxHoverCardCustomEvent<HTMLBxHoverCardElementEventMap[K]>) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof DocumentEventMap>(type: K, listener: (this: Document, ev: DocumentEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener<K extends keyof HTMLElementEventMap>(type: K, listener: (this: HTMLElement, ev: HTMLElementEventMap[K]) => any, options?: boolean | EventListenerOptions): void;
+        removeEventListener(type: string, listener: EventListenerOrEventListenerObject, options?: boolean | EventListenerOptions): void;
+    }
+    var HTMLBxHoverCardElement: {
+        prototype: HTMLBxHoverCardElement;
+        new (): HTMLBxHoverCardElement;
     };
     interface HTMLBxIconButtonElementEventMap {
         "bx-toggle": { pressed: boolean };
@@ -15874,6 +15935,7 @@ declare global {
         "bx-histogram": HTMLBxHistogramElement;
         "bx-home-page": HTMLBxHomePageElement;
         "bx-horizontal-bar-chart": HTMLBxHorizontalBarChartElement;
+        "bx-hover-card": HTMLBxHoverCardElement;
         "bx-icon-button": HTMLBxIconButtonElement;
         "bx-image": HTMLBxImageElement;
         "bx-in-page-navigation": HTMLBxInPageNavigationElement;
@@ -21115,6 +21177,38 @@ declare namespace LocalJSX {
           * @default 'Value'
          */
         "valueLabel"?: string;
+    }
+    /**
+     * A card with a preview of what a link leads to. It opens when a mouse rests on the link or the keyboard focus reaches
+     * it, and stays open while the pointer or the focus is on the link or the card. Escape closes it. A touch does not open
+     * it: the touch follows the link. Everything in the card is therefore also on the page that the link leads to.
+     * @fires bx-open - When the card has opened. A page can load the preview then.
+     * @fires bx-close - When the card has closed.
+     */
+    interface BxHoverCard {
+        /**
+          * How long the pointer or the focus must stay on the link, in milliseconds, before the card opens.
+          * @default 500
+         */
+        "delay"?: number;
+        /**
+          * The accessible name of the card, such as "About Dana Ortiz".
+          * @default ''
+         */
+        "label"?: string;
+        /**
+          * When the card has closed.
+         */
+        "onBx-close"?: (event: BxHoverCardCustomEvent<void>) => void;
+        /**
+          * When the card has opened. A page can load the preview then.
+         */
+        "onBx-open"?: (event: BxHoverCardCustomEvent<void>) => void;
+        /**
+          * Whether the card is open.
+          * @default false
+         */
+        "open"?: boolean;
     }
     /**
      * A button that shows only an icon. It needs a `label`: the label is the accessible name and the text of the tooltip
@@ -28408,6 +28502,11 @@ declare namespace LocalJSX {
         "categoryLabel": string;
         "valueLabel": string;
     }
+    interface BxHoverCardAttributes {
+        "label": string;
+        "delay": number;
+        "open": boolean;
+    }
     interface BxIconButtonAttributes {
         "icon": IconName;
         "label": string;
@@ -29686,6 +29785,7 @@ declare namespace LocalJSX {
         "bx-histogram": Omit<BxHistogram, keyof BxHistogramAttributes> & { [K in keyof BxHistogram & keyof BxHistogramAttributes]?: BxHistogram[K] } & { [K in keyof BxHistogram & keyof BxHistogramAttributes as `attr:${K}`]?: BxHistogramAttributes[K] } & { [K in keyof BxHistogram & keyof BxHistogramAttributes as `prop:${K}`]?: BxHistogram[K] };
         "bx-home-page": Omit<BxHomePage, keyof BxHomePageAttributes> & { [K in keyof BxHomePage & keyof BxHomePageAttributes]?: BxHomePage[K] } & { [K in keyof BxHomePage & keyof BxHomePageAttributes as `attr:${K}`]?: BxHomePageAttributes[K] } & { [K in keyof BxHomePage & keyof BxHomePageAttributes as `prop:${K}`]?: BxHomePage[K] };
         "bx-horizontal-bar-chart": Omit<BxHorizontalBarChart, keyof BxHorizontalBarChartAttributes> & { [K in keyof BxHorizontalBarChart & keyof BxHorizontalBarChartAttributes]?: BxHorizontalBarChart[K] } & { [K in keyof BxHorizontalBarChart & keyof BxHorizontalBarChartAttributes as `attr:${K}`]?: BxHorizontalBarChartAttributes[K] } & { [K in keyof BxHorizontalBarChart & keyof BxHorizontalBarChartAttributes as `prop:${K}`]?: BxHorizontalBarChart[K] };
+        "bx-hover-card": Omit<BxHoverCard, keyof BxHoverCardAttributes> & { [K in keyof BxHoverCard & keyof BxHoverCardAttributes]?: BxHoverCard[K] } & { [K in keyof BxHoverCard & keyof BxHoverCardAttributes as `attr:${K}`]?: BxHoverCardAttributes[K] } & { [K in keyof BxHoverCard & keyof BxHoverCardAttributes as `prop:${K}`]?: BxHoverCard[K] };
         "bx-icon-button": Omit<BxIconButton, keyof BxIconButtonAttributes> & { [K in keyof BxIconButton & keyof BxIconButtonAttributes]?: BxIconButton[K] } & { [K in keyof BxIconButton & keyof BxIconButtonAttributes as `attr:${K}`]?: BxIconButtonAttributes[K] } & { [K in keyof BxIconButton & keyof BxIconButtonAttributes as `prop:${K}`]?: BxIconButton[K] };
         "bx-image": Omit<BxImage, keyof BxImageAttributes> & { [K in keyof BxImage & keyof BxImageAttributes]?: BxImage[K] } & { [K in keyof BxImage & keyof BxImageAttributes as `attr:${K}`]?: BxImageAttributes[K] } & { [K in keyof BxImage & keyof BxImageAttributes as `prop:${K}`]?: BxImage[K] };
         "bx-in-page-navigation": Omit<BxInPageNavigation, keyof BxInPageNavigationAttributes> & { [K in keyof BxInPageNavigation & keyof BxInPageNavigationAttributes]?: BxInPageNavigation[K] } & { [K in keyof BxInPageNavigation & keyof BxInPageNavigationAttributes as `attr:${K}`]?: BxInPageNavigationAttributes[K] } & { [K in keyof BxInPageNavigation & keyof BxInPageNavigationAttributes as `prop:${K}`]?: BxInPageNavigation[K] };
@@ -30592,6 +30692,14 @@ declare module "@stencil/core" {
              * @fires bx-point-focus - When a bar becomes the active reading, by pointer or keyboard. detail: { index, label, value }.
              */
             "bx-horizontal-bar-chart": LocalJSX.IntrinsicElements["bx-horizontal-bar-chart"] & JSXBase.HTMLAttributes<HTMLBxHorizontalBarChartElement>;
+            /**
+             * A card with a preview of what a link leads to. It opens when a mouse rests on the link or the keyboard focus reaches
+             * it, and stays open while the pointer or the focus is on the link or the card. Escape closes it. A touch does not open
+             * it: the touch follows the link. Everything in the card is therefore also on the page that the link leads to.
+             * @fires bx-open - When the card has opened. A page can load the preview then.
+             * @fires bx-close - When the card has closed.
+             */
+            "bx-hover-card": LocalJSX.IntrinsicElements["bx-hover-card"] & JSXBase.HTMLAttributes<HTMLBxHoverCardElement>;
             /**
              * A button that shows only an icon. It needs a `label`: the label is the accessible name and the text of the tooltip
              * that shows on hover and keyboard focus. With `toggle` it keeps an on and off state in `pressed`. With `href` it

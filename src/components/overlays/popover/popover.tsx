@@ -6,7 +6,7 @@ import { whenDrawn } from '../../../shared/drawn';
 import { canFocus, hasBox } from '../../../shared/focus';
 import { toPixels } from './popover.helpers';
 import { resizeObserver } from '../../../shared/observers';
-import { opensAbove } from '../../../shared/popup';
+import { leftInWindow, opensAbove } from '../../../shared/popup';
 
 const MIN_BLOCK = 120;
 
@@ -184,8 +184,7 @@ export class BxPopover {
     const rtl = style.direction === 'rtl';
     const alignLeft = (this.placement === 'start') !== rtl;
     const ideal = this.placement === 'center' ? box.left + (box.width - width) / 2 : alignLeft ? box.left : box.right - width;
-    const clamped = Math.min(Math.max(ideal, edge), Math.max(edge, window.innerWidth - edge - width));
-    panel.style.setProperty('--_shift', `${Math.round(clamped - ideal)}px`);
+    panel.style.setProperty('--_shift', `${Math.round(leftInWindow(ideal, width, edge) - ideal)}px`);
     const below = window.innerHeight - box.bottom - gap - edge;
     const above = box.top - gap - edge;
     this._above = opensAbove(box, height + gap + edge);
