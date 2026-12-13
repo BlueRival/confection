@@ -8,8 +8,8 @@ type Part = z.infer<typeof partSchema>;
 export const drawingSchema = z.object({ title: z.string(), parts: z.array(partSchema).readonly() }).readonly();
 export type Drawing = z.infer<typeof drawingSchema>;
 
-/** Runs in the page once it is drawn, and reads every sample. */
-export function readDrawings(): Drawing[] {
+/** Runs in the page once it is drawn, and reads every sample. The answer is JSON text: one text leaves a page far sooner than 40,000 objects do. */
+export function readDrawings(): string {
   const tenth = (value: number): number => Math.round(value * 10) / 10;
   // The elements below one, in the order they are drawn, with what each component draws inside itself.
   const within = (top: Element): Element[] => {
@@ -29,10 +29,11 @@ export function readDrawings(): Drawing[] {
     const place = [box.left - origin.left, box.top - origin.top, box.width, box.height].map(tenth);
     return [{ name: [one.localName, ...one.classList].join('.'), place, look: [style.color, style.backgroundColor, style.borderTopColor, style.font].join(', ') }];
   };
-  return [...document.querySelectorAll<HTMLElement>('[data-sheet="sample"]')].map((section) => {
+  const drawings = [...document.querySelectorAll<HTMLElement>('[data-sheet="sample"]')].map((section): Drawing => {
     const origin = section.getBoundingClientRect();
     return { title: section.title, parts: within(section).flatMap((one) => partOf(one, origin)) };
   });
+  return JSON.stringify(drawings);
 }
 
 // A browser puts a line of text on a whole pixel of the window, so a part moves by less than a pixel with the place of its sample on the page.

@@ -39,7 +39,7 @@ export const pageReportSchema = z.object({
   textsBelowContrast: z.array(z.string()),
   brokenSentences: z.array(z.string()),
   wordsReadAsOne: z.array(z.string()),
-  /** Every sample as this page draws it. */
+  /** Every sample as this page draws it. Not read in the dark theme, which changes colors only. */
   drawings: z.array(drawingSchema).readonly(),
   /** The background color of the page, which says which theme it shows. */
   background: z.string(),
@@ -281,7 +281,7 @@ export async function loadPage(browser: Browser, at: PageToLoad): Promise<PageRe
     const read: unknown = await page.evaluate(readPage, at.samples);
     const modals = await showModals(page, at);
     const samplesThatLeaveTheirRoom = (await hasRooms(page)) ? [] : z.array(z.string()).parse(await page.evaluate(SAMPLES_OUT_OF_ROOM));
-    const drawings: unknown = await page.evaluate(readDrawings);
+    const drawings: unknown = at.scheme === 'light' ? JSON.parse(await page.evaluate(readDrawings)) : [];
     if (at.watched) await walk(page);
     const contrast = at.alone ? contrastSchema.parse(await page.evaluate(MEASURE_CONTRAST)) : { checked: 0, below: [] };
     const joined: unknown = at.alone ? await page.evaluate(wordsReadAsOne) : [];
