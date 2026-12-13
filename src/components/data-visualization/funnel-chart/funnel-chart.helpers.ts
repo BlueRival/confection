@@ -2,12 +2,8 @@ import type { ChartRow } from '../../../shared/chart.helpers';
 import type { FunnelStage } from './funnel-chart.types';
 
 // The sizes of the drawing of a funnel chart.
-export const LABEL_CHARS = 24;
-export const NAME_SHARE = 0.3;
 export const ROW: { readonly [size: string]: number | undefined; readonly md: number } = { sm: 44, md: 56, lg: 68 };
 export const TOP = 4;
-// The space between the widest bar and the texts at its sides.
-export const SIDE_GAP = 12;
 // The width of the bar of a stage with a very small value, so it can still be seen.
 export const SMALLEST_BAR = 2;
 

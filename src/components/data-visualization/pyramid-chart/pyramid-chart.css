@@ -1,0 +1,21 @@
+@layer bx.elements {
+  .bx-pyramid-chart__level--s1 { fill: var(--bx-color-dataviz-categorical-1); }
+  .bx-pyramid-chart__level--s2 { fill: var(--bx-color-dataviz-categorical-2); }
+  .bx-pyramid-chart__level--s3 { fill: var(--bx-color-dataviz-categorical-3); }
+  .bx-pyramid-chart__level--s4 { fill: var(--bx-color-dataviz-categorical-4); }
+  .bx-pyramid-chart__level--s5 { fill: var(--bx-color-dataviz-categorical-5); }
+  .bx-pyramid-chart__level--s6 { fill: var(--bx-color-dataviz-categorical-6); }
+  .bx-pyramid-chart__level--s7 { fill: var(--bx-color-dataviz-categorical-7); }
+  .bx-pyramid-chart__level--s8 { fill: var(--bx-color-dataviz-categorical-8); }
+
+  .bx-pyramid-chart__level--active {
+    stroke: var(--bx-color-text-primary);
+    stroke-width: var(--bx-border-width-thick);
+  }
+
+  @media (forced-colors: active) {
+    .bx-pyramid-chart__level { fill: CanvasText; }
+
+    .bx-pyramid-chart__level--active { stroke: Highlight; }
+  }
+}
