@@ -2,6 +2,7 @@
 
 - The user switches the view of the same content, such as List, Board, and Calendar.
 - The user switches a period or a scale, such as Day, Week, and Month.
+- The user turns several related things on and off at once, such as Open and Closed items in a list: set `multiple`.
 - There are 2 to 5 short options and the user benefits from seeing all of them at once.
 
 ## When not to use
@@ -20,6 +21,7 @@
 3. Use an icon on every option or on none. Do not use an icon without a label.
 4. The group label names what the options change: "View", "Period". Do not repeat the word "options".
 5. All options show the same content in different ways. The options do not start actions.
+6. With `multiple`, every combination makes sense, and so does no choice at all.
 
 ## Accessibility
 
@@ -29,8 +31,8 @@
 - 2.1.1 Keyboard: the arrow keys, Home, End, Tab, Space, and Enter all work.
 - 2.4.7 Focus visible: the focus ring meets 3:1 against the track in both modes.
 - 2.5.8 Target size (minimum): every segment is 26 px or taller and at least as wide as it is tall, which meets the 24 px minimum.
-- 4.1.2 Name, role, value: the container has `role="radiogroup"` and an accessible label. Each segment has `role="radio"` and `aria-checked`. A segment with an icon and a hidden label keeps its name in `aria-label`. A disabled segment sets `aria-disabled`.
-- ARIA pattern: Radio Group (WAI-ARIA Authoring Practices), with roving `tabindex`.
+- 4.1.2 Name, role, value: the container has `role="radiogroup"` and an accessible label. Each segment has `role="radio"` and `aria-checked`. A segment with an icon and a hidden label keeps its name in `aria-label`. With `multiple` the container has `role="group"` and each segment is a button with `aria-pressed`, reached with Tab. A disabled segment sets `aria-disabled`.
+- ARIA pattern: Radio Group (WAI-ARIA Authoring Practices), with roving `tabindex`. With `multiple`: Button, as toggle buttons.
 
 ## Related items
 

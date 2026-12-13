@@ -9,7 +9,7 @@ import { internalsOf } from '../../../../spec-support/setup.ts';
 import { allInside, click, heard, inside, press } from '../../../../spec-support/user.ts';
 import { samples } from './segmented-control.samples.ts';
 
-interface SegmentedHost extends HTMLElement { value: string }
+interface SegmentedHost extends HTMLElement { value: string; values: string[] }
 
 const OPTIONS = '<bx-segmented-control-option value="day">Day</bx-segmented-control-option><bx-segmented-control-option value="week">Week</bx-segmented-control-option><bx-segmented-control-option value="month" disabled>Month</bx-segmented-control-option>';
 
@@ -72,6 +72,28 @@ describe('segmented-control', () => {
     await click(segments[0]!);
     await press(segments[1]!, 'ArrowRight');
     expect([host.value, changes.length, group.getAttribute('aria-disabled'), segments.map((s) => s.getAttribute('tabindex'))]).toEqual(['week', 0, 'true', ['-1', '-1', '-1']]);
+  });
+
+  it('turns each option on and off with multiple, keeps the order of the segments, and tells the page', async () => {
+    const host = await mountElement<SegmentedHost>('bx-segmented-control', { label: 'Period', multiple: true, name: 'p' }, OPTIONS);
+    const segments = allInside(host, '[part="segment"]');
+    const changes = heard(host, 'change');
+    for (const index of [1, 0, 2, 1]) await click(segments[index]!);
+    expect(changes).toEqual([{ value: 'week', values: ['week'] }, { value: 'day', values: ['day', 'week'] }, { value: 'week', values: ['day'] }]);
+    expect(segments.map((s) => [s.getAttribute('role'), s.getAttribute('aria-pressed'), s.getAttribute('tabindex')])).toEqual([[null, 'true', '0'], [null, 'false', '0'], [null, 'false', '-1']]);
+    expect([inside(host, '[part="container"]').getAttribute('role'), host.value]).toEqual(['group', '']);
+    expect((await press(segments[0]!, 'ArrowRight')).defaultPrevented).toBe(false);
+  });
+
+  it('sends every chosen value with the form, and goes back to the first values on reset', async () => {
+    const host = await mountElement<SegmentedHost>('bx-segmented-control', { label: 'Period', multiple: true, name: 'p', values: ['day', 'week'] }, OPTIONS);
+    const sent = (): unknown => (internalsOf(host).value as FormData).getAll('p');
+    expect(sent()).toEqual(['day', 'week']);
+    await click(allInside(host, '[part="segment"]')[0]!);
+    expect(sent()).toEqual(['week']);
+    Reflect.apply(Reflect.get(host, 'formResetCallback') as () => void, host, []);
+    await rendered();
+    expect([host.values, sent()]).toEqual([['day', 'week'], ['day', 'week']]);
   });
 
   it('takes its options from the setting, with the label as the value', async () => {
