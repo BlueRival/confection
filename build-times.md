@@ -29,7 +29,7 @@ than 5 percent, in either direction, has a theory of its cause. A theory is an i
 | Batch D | 18 | timeline | 6 | 2026-12-12 22:03 | 2026-12-12 22:07 | 4.0 | -34% | The child tag, the slots and the list markup follow process-list, so only the line and the two layouts were new. |
 | Batch D | 19 | hover-card | 9 | 2026-12-12 22:07 | 2026-12-12 22:16 | 8.6 | -4% | The place in the window came from the popover. A first try that shifted the card made the page scroll sideways at 320, which cost about 2 minutes. |
 | Batch D | 17 | masonry | 11 | 2026-12-12 22:16 | 2026-12-12 22:23 | 7.1 | -35% | Four faults found by the looks and the tests (a field name that hid the children of the element, columns that never dropped, sample cards without padding, drawing on a server), each fixed in one round. |
-| Batch D | 16 | image-gallery | 6 | | | | | |
+| Batch D | 16 | image-gallery | 6 | 2026-12-12 22:23 | 2026-12-12 22:30 | 6.6 | +10% | The dialog, its focus and its closing came from modal-dialog, so only the list and the moves were new; the rest is the looks, which found one fault (a small scroll in a low window). |
 | Batch D | 15 | carousel | 13 | | | | | |
 | Batch D | D | batch check | 8 | | | | | |
 | Batch E | 26 | range-bar-chart | 9 | | | | | |

@@ -76,7 +76,7 @@ each spec file.
 | --- | --- |
 | base | [tickets/base/base.md](tickets/base/base.md) |
 
-## Components and layouts (340)
+## Components and layouts (341)
 
 | Element | Ticket |
 | --- | --- |
@@ -314,6 +314,7 @@ each spec file.
 | media/avatar | [tickets/components/media/avatar.md](tickets/components/media/avatar.md) |
 | media/icon | [tickets/components/media/icon.md](tickets/components/media/icon.md) |
 | media/image | [tickets/components/media/image.md](tickets/components/media/image.md) |
+| media/image-gallery | [tickets/components/media/image-gallery.md](tickets/components/media/image-gallery.md) |
 | media/skeleton-shape | [tickets/components/media/skeleton-shape.md](tickets/components/media/skeleton-shape.md) |
 | media/video-embed | [tickets/components/media/video-embed.md](tickets/components/media/video-embed.md) |
 | navigation/app-footer | [tickets/components/navigation/app-footer.md](tickets/components/navigation/app-footer.md) |
