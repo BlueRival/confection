@@ -1,9 +1,9 @@
 // A group of options of which any number are chosen. It renders the checkbox group and the checkboxes inside its shadow root.
-import { AttachInternals, AttrDeserialize, Component, Element, Prop, h } from '@stencil/core';
+import { AttachInternals, Component, Element, Prop, h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { applyDefaults } from '../../../shared/defaults';
-import { BxField } from '../../../shared/field';
 import { Icon } from '../../../shared/icon/icon';
+import { BxListControl } from '../../../shared/list-control';
 import { liveChecked } from '../../../shared/live';
 import type { CheckboxGroupOption } from './checkbox-group.types';
 
@@ -39,12 +39,10 @@ const DEFAULTS = { value: [] as string[], options: [] as CheckboxGroupOption[] }
   shadow: { delegatesFocus: true },
   formAssociated: true,
 })
-export class BxCheckboxGroup extends BxField {
+export class BxCheckboxGroup extends BxListControl {
   @Element() host!: HTMLElement;
   @AttachInternals() internals!: ElementInternals;
 
-  /** The values of the checked options. The attribute is a comma-separated list. */
-  @Prop({ mutable: true }) value: string[] = [];
   /** The checkboxes, each with a value, a label, and optionally a hint and a disabled flag. */
   @Prop() options: CheckboxGroupOption[] = [];
   /** Lays the options out in one row. It applies to short lists without select all. */
@@ -54,17 +52,9 @@ export class BxCheckboxGroup extends BxField {
   /** The label of the checkbox that selects all. */
   @Prop() selectAllLabel = 'Select all';
 
-  private defaultValue: string[] = [];
-
-  // Reads the comma-separated attribute, as the converter of the Lit element did.
-  @AttrDeserialize('value')
-  parseValue(text: string | null): string[] {
-    return text ? text.split(',').map((v) => v.trim()).filter(Boolean) : [];
-  }
-
-  connectedCallback(): void {
+  override connectedCallback(): void {
     applyDefaults<BxCheckboxGroup>(this, DEFAULTS);
-    this.defaultValue = [...this.value];
+    super.connectedCallback();
   }
 
   componentWillRender(): void {
@@ -80,45 +70,13 @@ export class BxCheckboxGroup extends BxField {
     return this.inputs[0] ?? null;
   }
 
-  // Every checked value is submitted under the one name, as a row of native checkboxes with the same name would.
-  override get formValue(): FormData | null {
-    if (!this.name) return null;
-    const data = new FormData();
-    for (const v of this.value) data.append(this.name, v);
-    return data;
-  }
-
-  formResetCallback(): void {
-    this.value = [...this.defaultValue];
-  }
-
-  formStateRestoreCallback(state: FormData | string | null): void {
-    this.value = state instanceof FormData
-      ? state.getAll(this.name).filter((v): v is string => typeof v === 'string')
-      : [];
-  }
-
-  // The native control is a row of checkboxes, so "required" means at least one is checked.
-  override syncValidity(): void {
-    const control = this.control;
-    if (!control) return;
-    if (this.error) {
-      this.internals.setValidity({ customError: true }, this.error, control);
-    } else if (this.required && !this.value.length) {
-      this.internals.setValidity({ valueMissing: true }, 'Select at least one option', control);
-    } else {
-      this.internals.setValidity({});
-    }
-  }
-
   private get enabledOptions(): CheckboxGroupOption[] {
     return (this.options ?? []).filter((o) => !o.disabled);
   }
 
   private toggle(optionValue: string, checked: boolean): void {
     const others = this.value.filter((v) => v !== optionValue);
-    this.value = checked ? [...others, optionValue] : others;
-    this.internals.setFormValue(this.formValue);
+    this.setValue(checked ? [...others, optionValue] : others);
   }
 
   private readonly handleOption = (event: Event): void => {
@@ -132,8 +90,7 @@ export class BxCheckboxGroup extends BxField {
   private readonly handleSelectAll = (event: Event): void => {
     const enabled = this.enabledOptions.map((o) => o.value);
     const kept = this.value.filter((v) => !enabled.includes(v));
-    this.value = (event.target as HTMLInputElement).checked ? [...kept, ...enabled] : kept;
-    this.internals.setFormValue(this.formValue);
+    this.setValue((event.target as HTMLInputElement).checked ? [...kept, ...enabled] : kept);
     this.host.dispatchEvent(new Event('change', { bubbles: true }));
   };
 
