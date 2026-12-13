@@ -1,5 +1,6 @@
 // Implements components/tabs/spec.md, spec version 0.1.0. One panel of the tabs.
 import { Component, Element, Prop, Watch, h } from '@stencil/core';
+import type { IconName } from '../../../shared/icon/icon-paths';
 
 /**
  * One panel of a `bx-tabs`. Its `label` names the tab that shows it. The panel is the tab panel in the
@@ -20,6 +21,8 @@ export class BxTabsPanel {
   @Prop({ reflect: true }) label?: string;
   /** A count after the label of the tab. */
   @Prop({ reflect: true }) badge?: string;
+  /** An icon before the label of the tab. */
+  @Prop() iconStart?: IconName;
   /** Turns the tab off: it cannot be used and the keyboard skips it. */
   @Prop({ reflect: true }) disabled = false;
   /** The look of the panel: default or contained. */
@@ -42,6 +45,7 @@ export class BxTabsPanel {
   }
 
   @Watch('badge')
+  @Watch('iconStart')
   @Watch('disabled')
   tabChanged(): void {
     this.tellTabs();
@@ -52,7 +56,7 @@ export class BxTabsPanel {
     else this.host.removeAttribute('aria-label');
   }
 
-  // The tabs element draws the tab from these 3 settings, so it redraws when one changes.
+  // The tabs element draws the tab from these settings, so it redraws when one changes.
   private tellTabs(): void {
     this.host.dispatchEvent(new CustomEvent('bx-tabs-panel-update', { bubbles: true }));
   }

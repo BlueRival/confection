@@ -19,6 +19,8 @@
 4. A badge holds a count of items that need attention, such as open findings. Show 99+ for larger counts.
 5. Keep the order of the tabs the same on every page of the same kind.
 6. Do not put a form that spans several tabs under tabs. The user cannot see what they have not filled in.
+7. Give every tab of a set an icon or none. The icon goes before the label and never replaces it.
+8. Use vertical tabs when the labels are long or there are more tabs than fit in one row, such as in settings. Keep the row for 2 to 5 short labels.
 
 ## Accessibility
 
@@ -26,11 +28,11 @@
 - 1.4.1 Use of color: the selected tab has semibold text and a bottom indicator as well as color.
 - 1.4.3 Contrast (minimum): tab text meets 4.5:1 on the surface in every state, in both modes.
 - 1.4.11 Non-text contrast: the indicator meets 3:1 against the surface.
-- 2.1.1 Keyboard: the arrow keys, Home, and End move through the tabs.
+- 2.1.1 Keyboard: the left and right arrow keys, Home, and End move through the tabs. In vertical tabs the up and down arrow keys do.
 - 2.4.3 Focus order: Tab goes from the selected tab into its panel.
 - 2.4.7 Focus visible: the focus ring sits inside the tab and meets 3:1.
 - 2.5.8 Target size (minimum): every tab is 48 px tall.
-- 4.1.2 Name, role, value: `aria-selected` reports the selected tab. A disabled tab sets `aria-disabled`.
+- 4.1.2 Name, role, value: `aria-selected` reports the selected tab. A disabled tab sets `aria-disabled`. Vertical tabs set `aria-orientation`.
 - ARIA pattern: Tabs (WAI-ARIA Authoring Practices), automatic activation.
 
 ## Related items

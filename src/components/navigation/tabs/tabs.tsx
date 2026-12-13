@@ -3,6 +3,7 @@ import { Component, Element, Event, Listen, Prop, State, forceUpdate, h } from '
 import type { EventEmitter } from '@stencil/core';
 import { isTabsPanel } from './tabs.helpers';
 import type { TabsPanelElement } from './tabs.types';
+import { Icon } from '../../../shared/icon/icon';
 import { resizeObserver } from '../../../shared/observers';
 
 /**
@@ -14,6 +15,7 @@ import { resizeObserver } from '../../../shared/observers';
  * @part header - The tab bar with its bottom hairline.
  * @part tablist - The scrolling list of tabs.
  * @part tab - One tab.
+ * @part icon - The icon before the text of a tab.
  * @part label - The text of a tab.
  * @part badge - The count on a tab.
  */
@@ -29,6 +31,8 @@ export class BxTabs {
   @Prop({ reflect: true, mutable: true }) selected = 0;
   /** The look of the tabs and their panels: default or contained. */
   @Prop({ reflect: true }) variant: 'default' | 'contained' = 'default';
+  /** Where the tabs stand: horizontal, in a row above the panel, or vertical, in a column beside it. In a narrow space the column stands above the panel. */
+  @Prop({ reflect: true }) orientation: 'horizontal' | 'vertical' = 'horizontal';
   /** The accessible name of the list of tabs. */
   @Prop() label?: string;
 
@@ -137,12 +141,16 @@ export class BxTabs {
     }
   }
 
+  // The keys that move to the tab before and the tab after.
+  private arrows(): readonly [string, string] {
+    if (this.orientation === 'vertical') return ['ArrowUp', 'ArrowDown'];
+    return getComputedStyle(this.host).direction === 'rtl' ? ['ArrowRight', 'ArrowLeft'] : ['ArrowLeft', 'ArrowRight'];
+  }
+
   private readonly handleKeydown = (event: KeyboardEvent): void => {
-    const rtl = getComputedStyle(this.host).direction === 'rtl';
+    const [back, forward] = this.arrows();
     const tab = (event.target as HTMLElement).closest<HTMLElement>('[role="tab"]');
     const current = Math.max(0, tab ? this.tabs().indexOf(tab) : -1);
-    const forward = rtl ? 'ArrowLeft' : 'ArrowRight';
-    const back = rtl ? 'ArrowRight' : 'ArrowLeft';
     let next = -1;
     if (event.key === forward) next = this.step(current, 1);
     else if (event.key === back) next = this.step(current, -1);
@@ -174,6 +182,7 @@ export class BxTabs {
         aria-disabled={panel.disabled ? 'true' : undefined}
         tabindex={i === this.selected ? '0' : '-1'}
         onClick={() => this.select(i)}>
+        {panel.iconStart ? <Icon name={panel.iconStart} class="bx-tabs__icon" /> : null}
         <span part="label" class="bx-tabs__label" data-label={panel.label ?? ''}>{panel.label}</span>
         {panel.badge ? <span part="badge" class="bx-tabs__badge">{panel.badge}</span> : null}
       </button>
@@ -181,10 +190,11 @@ export class BxTabs {
   }
 
   render() {
+    const vertical = this.orientation === 'vertical';
     return (
-      <div part="container" class={{ 'bx-tabs': true, 'bx-tabs--contained': this.variant === 'contained' }}>
+      <div part="container" class={{ 'bx-tabs': true, 'bx-tabs--contained': this.variant === 'contained', 'bx-tabs--vertical': vertical }}>
         <div part="header" class="bx-tabs__header">
-          <div part="tablist" role="tablist" aria-label={this.label || undefined}
+          <div part="tablist" role="tablist" aria-label={this.label || undefined} aria-orientation={vertical ? 'vertical' : undefined}
             class={{ 'bx-tabs__list': true, 'bx-tabs__list--fade-start': this._fadeStart, 'bx-tabs__list--fade-end': this._fadeEnd }}
             onKeyDown={this.handleKeydown} onScroll={this.updateFades}>
             {this._panels.map((panel, i) => this.renderTab(panel, i))}
