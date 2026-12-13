@@ -1,0 +1,67 @@
+/* The window uses the modal-dialog classes, and the field and the list use the global-search classes. */
+@layer bx.elements {
+  /* The window hangs from a fixed line near the top, so the field stays in place while the list gets shorter. */
+  .bx-command-palette__frame {
+    align-items: start;
+  }
+
+  .bx-command-palette__surface {
+    --_dialog-width: calc(var(--bx-container-default) + var(--bx-space-1000));
+  }
+
+  .bx-command-palette__field {
+    display: flex;
+    flex: none;
+    align-items: center;
+    padding: var(--bx-space-100);
+    border-block-end: var(--bx-border-width-thick) solid var(--bx-color-border-default);
+  }
+
+  .bx-command-palette__field:has(input:focus) {
+    border-block-end-color: var(--bx-color-border-focus);
+  }
+
+  .bx-command-palette__list {
+    flex: 0 1 auto;
+    min-block-size: 0;
+    padding-block: var(--bx-space-050);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+  }
+
+  .bx-command-palette__list[hidden] {
+    display: none;
+  }
+
+  .bx-command-palette__option {
+    flex-direction: row;
+    align-items: center;
+    justify-content: flex-start;
+    gap: var(--bx-space-150);
+    /* The first command of a group scrolls into view together with the label of the group. */
+    scroll-margin-block-start: var(--bx-space-500);
+  }
+
+  .bx-command-palette__option-icon {
+    flex: none;
+    inline-size: 1.25em;
+    block-size: 1.25em;
+    color: var(--bx-color-text-secondary);
+  }
+
+  .bx-command-palette__option-text {
+    display: flex;
+    flex-direction: column;
+    min-inline-size: 0;
+  }
+
+  @container (min-width: 480px) {
+    .bx-command-palette__frame {
+      padding-block-start: 12vh;
+    }
+
+    .bx-command-palette__surface {
+      max-block-size: min(100%, 32rem);
+    }
+  }
+}

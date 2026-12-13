@@ -116,6 +116,8 @@
 
   .bx-global-search__group-label {
     padding: var(--bx-space-100) var(--bx-space-200) var(--bx-space-050);
+    /* In line with the text of the options, which have a bar at this edge. */
+    padding-inline-start: calc(var(--bx-space-200) + var(--bx-border-width-heavy));
     color: var(--bx-color-text-secondary);
     font-family: var(--bx-type-label-sm-font-family);
     font-weight: var(--bx-type-label-sm-font-weight);
@@ -177,6 +179,7 @@
 
   .bx-global-search__empty {
     padding: var(--bx-space-150) var(--bx-space-200);
+    padding-inline-start: calc(var(--bx-space-200) + var(--bx-border-width-heavy));
     color: var(--bx-color-text-secondary);
     font-family: var(--bx-type-body-sm-font-family);
     font-size: var(--bx-type-body-sm-font-size);
