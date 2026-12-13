@@ -41,3 +41,15 @@ than 5 percent, in either direction, has a theory of its cause. A theory is an i
 | Batch E | E | batch check | 8 | 2026-12-12 23:30 | 2026-12-12 23:35 | 5.3 | -34% | The full test failed on a test file with the wrong name, and four full runs were needed to show that a slower time came from load on the machine. |
 
 Total estimate: 319 minutes.
+
+## Any brand through four controls
+
+| Batch | id | name | est | start | end | actual | delta | theory |
+|---|---|---|---|---|---|---|---|---|
+| Brand | F1 | line thickness and corners | none | 2026-12-13 06:03 | 2026-12-13 06:14 | 11.2 | | No estimate was made before the start. |
+| Brand | F2 | frameworks compared with each other | 25 | | | | | |
+| Brand | F3 | six brand configs in one framework | 30 | | | | | |
+| Brand | F4 | closest stock font for a raw brand font | 45 | | | | | |
+| Brand | F5 | extreme brand colors | 30 | | | | | |
+| Brand | F6 | chart alignment and timeline slides | 20 | | | | | |
+| Brand | F7 | feature comparison inside shared components | 15 | | | | | |
