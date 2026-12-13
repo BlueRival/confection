@@ -64,7 +64,7 @@ Total estimate: 319 minutes.
 | Feature | P4 | tag: remove button and click | 6 | 2026-12-13 07:38 | 2026-12-13 07:40 | 2.5 | -59% | The estimate assumed new shapes for the two buttons. The remove button of the multiselect and the state layers were there to follow, so only the content and the words were new. |
 | Feature | P5 | slider: range with two thumbs | 10 | 2026-12-13 07:40 | 2026-12-13 07:45 | 4.4 | -56% | It became an element of its own, range-slider, with two values as the date and time ranges have. The number rules moved to a shared module. The press on the track, the one part the browser does not give, was small. |
 | Feature | P6 | data table: rows that open to show detail | 10 | 2026-12-13 07:45 | 2026-12-13 07:51 | 6.7 | -33% | The button column touched five other parts of the table: striping, sticky columns, loading rows, empty row, phone form. The phone header also showed names with nothing to press and was fixed. The clock includes a pause between two stretches of work. |
-| Feature | P7 | combobox: clear button and own values | 9 | | | | | |
+| Feature | P7 | combobox: clear button and own values | 9 | 2026-12-13 07:51 | 2026-12-13 07:57 | 5.7 | -37% | The element was an empty class on a shared base, so both settings fit in one small file. The clock also includes a context reset and a picture blocked by an overlapping sample. |
 | Feature | P8 | text input: icon and clear button | 6 | | | | | |
 | Feature | P9 | tabs: icons and vertical | 8 | | | | | |
 | Feature | P10 | count or dot on an icon button | 5 | | | | | |

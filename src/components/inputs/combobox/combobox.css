@@ -18,6 +18,11 @@
     text-overflow: ellipsis;
   }
 
+  /* The room of two buttons is kept while there is nothing to clear, so the text never moves. */
+  .bx-combobox__input--clearable {
+    padding-inline-end: calc(var(--bx-size-control-md) * 2);
+  }
+
   .bx-combobox__toggle {
     position: absolute;
     inset-block: var(--bx-space-025);
@@ -49,6 +54,15 @@
     background: transparent;
     color: var(--bx-color-text-disabled);
     cursor: not-allowed;
+  }
+
+  .bx-combobox__clear {
+    inset-inline-end: var(--bx-size-control-md);
+  }
+
+  .bx-combobox__clear-icon {
+    inline-size: 1.25em;
+    block-size: 1.25em;
   }
 
   .bx-combobox__toggle-icon {
@@ -195,6 +209,12 @@
   .bx-combobox__mark-icon {
     inline-size: 100%;
     block-size: 100%;
+  }
+
+  /* The typed text itself as a choice: a line keeps it apart from the options above it. */
+  .bx-combobox__option--custom:not(:first-child) {
+    margin-block-start: var(--bx-space-050);
+    border-block-start: var(--bx-border-width-thin) solid var(--bx-color-border-default);
   }
 
   /* The box that marks each option of a multiple choice. */

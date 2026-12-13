@@ -12,7 +12,7 @@ const FRUIT = [
   { value: 'apple', label: 'Apple' }, { value: 'banana', label: 'Banana', disabled: true }, { value: 'cherry', label: 'Cherry' }, { value: 'citron', label: 'Citron' },
 ];
 
-interface ComboHost extends HTMLElement { value: string; open: boolean; filter: ((query: string) => unknown) | null }
+interface ComboHost extends HTMLElement { value: string; open: boolean; options: unknown; filter: ((query: string) => unknown) | null }
 
 // The combobox of four fruits, its input, the option that a screen reader is told is active, and what the status region says.
 async function fruit(settings: Record<string, unknown> = {}): Promise<{ host: ComboHost; input: HTMLInputElement; active: () => string | undefined; said: () => string }> {
@@ -243,6 +243,64 @@ describe('where the list of a combobox opens', () => {
   });
 });
 
+describe('the clear button of a combobox', () => {
+  it('clears the value and the typed text, tells the page once, and keeps the focus in the field', async () => {
+    const { host, input } = await fruit({ clearable: true, value: 'apple' });
+    const changes = heard(host, 'change');
+    const clear = inside(host, '[part="clear"]');
+    expect([clear.getAttribute('aria-label'), (await point(clear, 'mousedown')).defaultPrevented]).toEqual(['Clear Fruit', true]);
+    await click(clear);
+    expect([host.value, input.value, host.open, changes.length, internalsOf(host).value]).toEqual(['', '', false, 1, '']);
+    expect([allInside(host, '[part="clear"]').length, host.shadowRoot!.activeElement]).toEqual([0, input]);
+    await enter(input, 'zz');
+    await click(inside(host, '[part="clear"]'));
+    expect([input.value, host.open, changes.length]).toEqual(['', false, 1]);
+  });
+
+  it('is there only when it is asked for, the field is enabled, and there is something to clear', async () => {
+    const count = async (settings: Record<string, unknown>): Promise<number> => allInside((await fruit(settings)).host, '[part="clear"]').length;
+    expect([await count({ value: 'apple' }), await count({ clearable: true }), await count({ clearable: true, value: 'apple', disabled: true })]).toEqual([0, 0, 0]);
+  });
+});
+
+describe('a combobox that takes values of its user', () => {
+  it('offers the typed text as the last choice, and takes it as the value when it is chosen', async () => {
+    const { host, input } = await fruit({ allowCustom: true });
+    const changes = heard(host, 'change');
+    await enter(input, ' cit ');
+    expect(textsOf(host, '[role="option"]')).toEqual(['Citron', 'Use "cit"']);
+    await press(input, ['ArrowDown', 'Enter']);
+    expect([host.value, input.value, host.open, changes.length, internalsOf(host).value]).toEqual(['cit', 'cit', false, 1, 'cit']);
+  });
+
+  it('takes the typed text when focus leaves, and still chooses the option that the text names by its label or its value', async () => {
+    const { host, input } = await fruit({ allowCustom: true });
+    const left = async (text: string): Promise<string[]> => {
+      await enter(input, text);
+      await leave(input);
+      return [host.value, input.value];
+    };
+    expect(await left('Mango')).toEqual(['Mango', 'Mango']);
+    expect(await left('CHERRY')).toEqual(['cherry', 'Cherry']);
+    host.options = [{ value: 'a1', label: 'Apple' }, { value: 'b1', label: 'Banana', disabled: true }];
+    expect(await left('a1')).toEqual(['a1', 'Apple']);
+    expect(await left('b1')).toEqual(['a1', 'Apple']);
+  });
+
+  it('never takes the name of a disabled option, and does not offer the text that an option names', async () => {
+    const { host, input } = await fruit({ allowCustom: true, value: 'apple' });
+    await enter(input, 'banana');
+    expect(textsOf(host, '[role="option"]')).toEqual(['Banana']);
+    await leave(input);
+    expect([host.value, input.value]).toEqual(['apple', 'Apple']);
+  });
+
+  it('shows a value of its own that the page gives it', async () => {
+    const { input } = await fruit({ allowCustom: true, value: 'Mango' });
+    expect(input.value).toBe('Mango');
+  });
+});
+
 // What a floating label does is checked in the text input. This checks when the label of this field rests in its box.
 it('rests a floating label in the box only while the field is empty', async () => {
   const rests = async (settings: Record<string, unknown>): Promise<boolean> => {
@@ -255,9 +313,9 @@ it('rests a floating label in the box only while the field is empty', async () =
 
 checkContract(import.meta.dirname, samples, {
   parts: ['message'],
-  settings: ['debounce', 'filterErrorText', 'loadingText', 'name', 'noResultsText', 'optional', 'valueLabel'],
+  settings: ['allowCustom', 'customText', 'debounce', 'filterErrorText', 'loadingText', 'name', 'noResultsText', 'optional', 'valueLabel'],
   classes: [
     'bx-combobox--above', 'bx-combobox__checkbox', 'bx-combobox__message', 'bx-combobox__option--active', 'bx-combobox__option--multiple',
-    'bx-combobox__option-hint',
+    'bx-combobox__option-hint', 'bx-combobox__option--custom',
   ],
 });

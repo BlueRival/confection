@@ -75,6 +75,8 @@ export abstract class BxComboboxBase extends BxTextControl {
   protected get hasValue(): boolean { return this.value !== '' && this.value != null; }
   protected override get isEmpty(): boolean { return !this.hasValue && !this._text; }
   protected isSelected(option: ComboOption): boolean { return this.hasValue && option.value === this.value; }
+  // Overridden by the combobox: an option that is the typed text itself and not one of the options.
+  protected isCustom(_option: ComboOption): boolean { return false; }
   protected renderTags(): VNode | null { return null; }
   protected renderSuffix(): VNode | null { return null; }
   protected renderCount(): VNode | null { return null; }
@@ -228,6 +230,11 @@ export abstract class BxComboboxBase extends BxTextControl {
     this._active = next;
   }
 
+  // The option that the typed text names.
+  protected optionFor(text: string): ComboOption | undefined {
+    return this.known.find((o) => !o.disabled && o.label.toLowerCase() === text.toLowerCase());
+  }
+
   private setValue(value: string): void {
     if (value === this.value) return;
     this.value = value;
@@ -256,7 +263,7 @@ export abstract class BxComboboxBase extends BxTextControl {
     if (!this.editing) return;
     this.editing = false;
     const text = this._text.trim();
-    const exact = text ? this.known.find((o) => !o.disabled && o.label.toLowerCase() === text.toLowerCase()) : undefined;
+    const exact = text ? this.optionFor(text) : undefined;
     if (exact) this.pick(exact);
     else if (!text) { this.setValue(''); this._text = ''; }
     else this._text = this.textFor(this.value);
@@ -307,6 +314,14 @@ export abstract class BxComboboxBase extends BxTextControl {
     }
   }
 
+  // Takes away the value and the typed text.
+  protected clear(): void {
+    this.close();
+    this.editing = true;
+    this._text = '';
+    this.commit();
+  }
+
   private keyEscape(event: KeyboardEvent): void {
     if (this.open) {
       event.preventDefault();
@@ -314,9 +329,7 @@ export abstract class BxComboboxBase extends BxTextControl {
       this.close();
     } else if (this._text) {
       event.preventDefault();
-      this.editing = true;
-      this._text = '';
-      this.commit();
+      this.clear();
     }
   }
 
@@ -352,6 +365,7 @@ export abstract class BxComboboxBase extends BxTextControl {
           'bx-combobox__option--active': index === this._active,
           'bx-combobox__option--selected': selected,
           'bx-combobox__option--multiple': this.multiple,
+          'bx-combobox__option--custom': this.isCustom(option),
         }}
         onMouseDown={(e: MouseEvent) => e.preventDefault()} onClick={() => this.choose(option)}
         onMouseMove={() => { if (this._active !== index) this._active = index; }}>
