@@ -8,14 +8,14 @@
 
 - The categories are not a cycle: use `horizontal-bar-chart` or `column-chart`.
 - The reader must compare close values: use `column-chart`. Bars on one straight line are easier to compare than bars around a circle.
-- The data covers more than one cycle, such as several years: use `line-chart`.
-- One cycle is compared with another: use `radial-line-chart`.
+- One cycle is compared with another, such as this year with last year: use `radial-line-chart`.
+- The data covers many cycles, such as ten years: use `line-chart`.
 - A value can be below zero: use `column-chart`. A bar here cannot go inward.
 - The parts add up to a whole, and the shares matter: use `donut-chart`.
 
 ## Content rules
 
-1. Name the chart for the value and the cycle: "Calls by hour of the day".
+1. Name the chart for the value and the cycle: "Calls by hour of the day". When the values have a unit, name it too, as in "Energy use by month, in MWh", because the rings show only numbers.
 2. Write the summary as one sentence that names the main finding: "Most calls come between 08:00 and 16:00."
 3. Give the parts in the order of the cycle, with its usual start first: 00:00, Monday, January. The first one is at the top.
 4. Give every part of the cycle, also one that has no value. Its place stays empty, and it reads "No data".

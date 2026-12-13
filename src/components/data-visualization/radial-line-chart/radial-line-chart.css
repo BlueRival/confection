@@ -1,0 +1,48 @@
+@layer bx.elements {
+  .bx-radial-line-chart__series--s1 { --_series: var(--bx-color-dataviz-categorical-1); }
+  .bx-radial-line-chart__series--s2 { --_series: var(--bx-color-dataviz-categorical-2); }
+  .bx-radial-line-chart__series--s3 { --_series: var(--bx-color-dataviz-categorical-3); }
+  .bx-radial-line-chart__series--s4 { --_series: var(--bx-color-dataviz-categorical-4); }
+  .bx-radial-line-chart__series--s5 { --_series: var(--bx-color-dataviz-categorical-5); }
+  .bx-radial-line-chart__series--s6 { --_series: var(--bx-color-dataviz-categorical-6); }
+  .bx-radial-line-chart__series--s7 { --_series: var(--bx-color-dataviz-categorical-7); }
+  .bx-radial-line-chart__series--s8 { --_series: var(--bx-color-dataviz-categorical-8); }
+
+  .bx-radial-line-chart__line {
+    fill: none;
+    stroke: var(--_series);
+    stroke-width: var(--bx-border-width-thick);
+    stroke-linejoin: round;
+  }
+
+  /* Each line has its own pattern, so the lines differ without color too: in print, in forced colors, and for a reader who sees the colors alike. */
+  .bx-radial-line-chart__line--dashed { stroke-dasharray: 8 4; }
+  .bx-radial-line-chart__line--dotted { stroke-dasharray: 2 4; }
+
+  .bx-radial-line-chart__dot {
+    fill: var(--_series);
+    stroke: var(--bx-color-background-surface);
+    stroke-width: var(--bx-border-width-thick);
+  }
+
+  .bx-radial-line-chart__spoke {
+    stroke: var(--bx-color-border-subtle);
+    stroke-width: var(--bx-border-width-thin);
+  }
+
+  .bx-radial-line-chart__spoke--active { stroke: var(--bx-color-border-strong); }
+
+  .bx-radial-line-chart__key { flex: none; }
+
+  .bx-radial-line-chart__tooltip-row {
+    display: flex;
+    align-items: center;
+    gap: var(--bx-space-100);
+  }
+
+  @media (forced-colors: active) {
+    .bx-radial-line-chart__line { stroke: CanvasText; }
+
+    .bx-radial-line-chart__dot { fill: CanvasText; }
+  }
+}

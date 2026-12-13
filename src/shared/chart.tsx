@@ -117,10 +117,11 @@ export abstract class BxChart extends BxSkeletonElement {
     return { value: formatValue(p.value, this.fmt), label: p.series ? `${p.series}, ${p.label}` : p.label };
   }
 
-  // The boxes of the labels of the drawing, in the pixels of the plot area, that a tooltip keeps clear of.
+  // The boxes of the labels of the drawing, in the pixels of the plot area, that a tooltip keeps clear of. A text with `data-under-tooltip` may be covered:
+  // where it stands, keeping clear of it would put the tooltip far from its mark.
   protected labelBoxes(plot: Element): Box[] {
     const origin = plot.getBoundingClientRect();
-    return [...plot.querySelectorAll('svg text')].map((text) => {
+    return [...plot.querySelectorAll('svg text:not([data-under-tooltip])')].map((text) => {
       const box = text.getBoundingClientRect();
       return { x0: box.left - origin.left, y0: box.top - origin.top, x1: box.right - origin.left, y1: box.bottom - origin.top };
     }).filter((box) => box.x1 > box.x0);
