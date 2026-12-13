@@ -21,7 +21,7 @@ const packageSchema = z.object({ exports: z.record(z.string(), z.union([z.string
 const sourceMapsSchema = z.object({ compilerOptions: z.object({ sourceMap: z.boolean().default(false) }) });
 const mapSchema = z.object({ sources: z.array(z.string()), sourcesContent: z.array(z.string()).default([]), mappings: z.string() });
 /** The modules that the build writes itself, as they are delivered: they are their own source. */
-const WRITTEN_WHOLE = ['define-all.js', 'tokens.js'];
+const WRITTEN_WHOLE = ['define-all.js', 'tokens.js', 'runtime.js'];
 /** A module that only hands on what another module exports has nothing of the source to show, so its map is empty. */
 const handsOn = (script: string): boolean => !/\bclass\b|\bfunction\b|=>/.test(script);
 

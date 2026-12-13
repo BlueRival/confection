@@ -28,50 +28,27 @@
   "engines": {
     "node": ">=26"
   },
-  "devDependencies": {
-    "@stencil/angular-output-target": "1.6.0",
-    "@stencil/core": "4.45.6",
-    "@vitest/coverage-v8": "5.1.2",
-    "happy-dom": "21.0.4",
-    "playwright": "1.65.2",
-    "react": "19.3.1",
-    "react-dom": "19.3.1",
-    "vitest": "5.1.2",
-    "vue": "3.5.47"
+  "bin": {
+    "confection": "builder/compiled/confection.js"
   },
-  "scripts": {
-    "generate": "node builder/build.ts",
-    "build": "npm run -s build:before && stencil build && npm run -s build:after && npm run -s check:guidance",
-    "match:font": "node builder/font-match/match-font.ts",
-    "check": "tsc -p builder",
-    "check:guidance": "node builder/builders/describe/check-guidance.ts",
-    "test": "npm run -s test:builder && npm run -s test:elements && npm run -s build:compile && npm run -s test:packaging && npm run -s test:frameworks && npm run -s test:minify && npm run -s check:guidance",
-    "test:builder": "vitest run",
-    "test:coverage": "vitest run --coverage",
-    "test:packaging": "vitest run --config vitest.library.config.ts",
-    "test:frameworks": "vitest run --config vitest.frameworks.config.ts",
-    "test:frameworks:show": "SHEET_SHOW=1 vitest run --config vitest.frameworks.config.ts",
-    "test:minify": "vitest run --config vitest.minify.config.ts",
-    "test:screen-reader": "vitest run --config vitest.screen-reader.config.ts",
-    "test:elements": "npm run -s build:before && vitest run --config vitest.spec.config.ts",
-    "test:elements:coverage": "npm run -s build:before && vitest run --config vitest.spec.config.ts --coverage",
-    "install:angular-tools": "npm --prefix wrappers/angular ci",
-    "build:all": "npm run -s build:before && npm run -s build:compile",
-    "build:before": "node builder/build.ts",
-    "build:compile": "stencil build --config stencil.hydrate.config.ts && npm run -s build:after",
-    "build:after": "node builder/after-build.ts && tsc -p wrappers.tsconfig.json && wrappers/angular/node_modules/.bin/ngc -p wrappers/angular/tsconfig.json"
-  },
-  "dependencies": {
-    "@stencil/react-output-target": "1.9.0",
-    "@stencil/vue-output-target": "0.15.2",
-    "@types/node": "26.6.6",
-    "culori": "4.0.2",
-    "echarts": "6.1.0",
-    "esbuild": "0.28.2",
-    "style-dictionary": "5.7.1",
-    "typescript": "7.0.2",
-    "zod": "4.6.7"
-  },
+  "files": [
+    "dist",
+    "!dist/docs.json",
+    "!dist/docs.d.ts",
+    "builder/compiled",
+    "builder/stock",
+    "!builder/stock/**/*.spec.ts",
+    "src",
+    "!src/generated",
+    "!src/components.d.ts",
+    "!src/**/*.spec.ts",
+    "!src/**/*.test.ts",
+    "spec-support/sample.ts",
+    "/tsconfig.json",
+    "/tsconfig.build.json",
+    "/wrappers.tsconfig.json",
+    "wrappers/angular/tsconfig.json"
+  ],
   "exports": {
     ".": {
       "types": "./dist/components/index.d.ts",
@@ -124,5 +101,71 @@
   },
   "sideEffects": [
     "*.css"
-  ]
+  ],
+  "dependencies": {
+    "@stencil/core": "4.45.6",
+    "culori": "4.0.2",
+    "echarts": "6.1.0",
+    "esbuild": "0.28.2",
+    "style-dictionary": "5.7.1",
+    "typescript": "7.0.2",
+    "zod": "4.6.7"
+  },
+  "peerDependencies": {
+    "@angular/core": "^22.0.0",
+    "react": "^18.0.0 || ^19.0.0",
+    "rxjs": "^7.0.0",
+    "vue": "^3.4.38"
+  },
+  "peerDependenciesMeta": {
+    "@angular/core": {
+      "optional": true
+    },
+    "react": {
+      "optional": true
+    },
+    "rxjs": {
+      "optional": true
+    },
+    "vue": {
+      "optional": true
+    }
+  },
+  "devDependencies": {
+    "@stencil/angular-output-target": "1.6.0",
+    "@stencil/react-output-target": "1.9.0",
+    "@stencil/vue-output-target": "0.15.2",
+    "@types/node": "26.6.6",
+    "@vitest/coverage-v8": "5.1.2",
+    "happy-dom": "21.0.4",
+    "playwright": "1.65.2",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "vitest": "5.1.2",
+    "vue": "3.5.47"
+  },
+  "scripts": {
+    "generate": "node builder/build.ts",
+    "build": "npm run -s build:before && stencil build && npm run -s build:after && npm run -s check:guidance",
+    "match:font": "node builder/font-match/match-font.ts",
+    "check": "tsc -p builder",
+    "check:guidance": "node builder/builders/describe/check-guidance.ts",
+    "test": "npm run -s test:builder && npm run -s test:elements && npm run -s build:compile && npm run -s test:packaging && npm run -s test:frameworks && npm run -s test:minify && npm run -s check:guidance",
+    "test:builder": "npm run -s compile && vitest run",
+    "test:coverage": "npm run -s compile && vitest run --coverage",
+    "test:packaging": "vitest run --config vitest.library.config.ts",
+    "test:frameworks": "vitest run --config vitest.frameworks.config.ts",
+    "test:frameworks:show": "SHEET_SHOW=1 vitest run --config vitest.frameworks.config.ts",
+    "test:minify": "vitest run --config vitest.minify.config.ts",
+    "test:screen-reader": "vitest run --config vitest.screen-reader.config.ts",
+    "test:elements": "npm run -s build:before && vitest run --config vitest.spec.config.ts",
+    "test:elements:coverage": "npm run -s build:before && vitest run --config vitest.spec.config.ts --coverage",
+    "install:angular-tools": "npm --prefix wrappers/angular ci",
+    "build:all": "npm run -s build:before && npm run -s build:compile",
+    "build:before": "npm run -s compile && node builder/build.ts",
+    "build:compile": "stencil build --config stencil.hydrate.config.ts && npm run -s build:after",
+    "build:after": "node builder/after-build.ts && tsc -p wrappers.tsconfig.json && wrappers/angular/node_modules/.bin/ngc -p wrappers/angular/tsconfig.json",
+    "compile": "node builder/compile/compile.ts",
+    "prepack": "npm run -s build:all"
+  }
 }

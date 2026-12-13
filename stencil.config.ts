@@ -8,8 +8,14 @@ import { angularOutputTarget } from '@stencil/angular-output-target';
 import { reactOutputTarget } from '@stencil/react-output-target';
 import { vueOutputTarget } from '@stencil/vue-output-target';
 
-// The name consumers import the library by, and where the source of the wrappers of each framework is written before it is compiled.
-const PACKAGE = 'confection';
+// The name consumers import the library by, which is the name of the package that is built, and where the source of the wrappers of each framework is
+// written before it is compiled.
+function packageName(): string {
+  const name: unknown = Reflect.get(Object(JSON.parse(fs.readFileSync('package.json', 'utf8'))), 'name');
+  if (typeof name !== 'string') throw new Error('package.json does not name the package');
+  return name;
+}
+const PACKAGE = packageName();
 const WRAPPERS = '.build/wrappers';
 
 // The builder names the source to compile when the config has a prefix other than the one the source is written with: a renamed copy and its

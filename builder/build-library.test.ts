@@ -215,6 +215,7 @@ describe('the step after the Stencil build', () => {
     ['dist/types/components.d.ts', '    interface HTMLEcButtonElement extends Components.EcButton, HTMLStencilElement {\n'],
     ['.build/wrappers/angular/components.ts', "@Component({\n  outputs: ['ec-press'],\n})\nclass A {\n  @Output() ecPress = new EventEmitter();\n}\n"],
     ['.build/wrappers/react/components.ts', REACT],
+    ['.build/wrappers/vue/components.ts', "import { defineContainer } from '@stencil/vue-output-target/runtime';\n"],
   ]);
 
   beforeAll(async () => {
@@ -245,7 +246,14 @@ describe('the step after the Stencil build', () => {
     expect(text('public', 'dist', 'components', 'ec-button.d.ts')).toContain('Omit<Components.EcButton, keyof HTMLElement>');
     expect(text('public', 'dist', 'types', 'components.d.ts')).toContain('Omit<Components.EcButton, keyof HTMLStencilElement>');
     expect(text('public', '.build', 'wrappers', 'react', 'components.ts')).toContain('TagComponent<EcButtonEvents, Components.EcButton>');
+    expect(text('public', '.build', 'wrappers', 'react', 'components.ts')).toContain("from './runtime.js'");
     expect(text('public', '.build', 'wrappers', 'angular', 'components.ts')).toContain("@Output('ec-press') ecPress");
+  });
+
+  it('gives the wrappers the runtimes that are in the library, with their types and licenses', () => {
+    expect(text('public', '.build', 'wrappers', 'vue', 'components.ts')).toBe("import { defineContainer } from './runtime.js';\n");
+    for (const framework of ['react', 'vue']) expect(fs.readdirSync(at('public', 'dist', framework))).toEqual(expect.arrayContaining(['runtime.js', 'runtime.d.ts']));
+    expect(text('public', 'dist', 'THIRD-PARTY-LICENSES.txt')).toContain('@stencil/core');
   });
 
   it('writes an email module that runs with no browser and fills a layout in the words of the config', async () => {
