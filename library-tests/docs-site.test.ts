@@ -86,4 +86,25 @@ describe.concurrent.each(ENGINE_NAMES)('a reader in %s', (engine) => {
     await links.locator('.docs-room a').first().click();
     expect([links.url(), faults]).toEqual([`${ORIGIN}/link.html`, []]);
   });
+
+  it('starts at the heading that the address names, with room for an open list above the code', async ({ expect }) => {
+    const page = await open('combobox.html#when-to-use-it');
+    const heading = await page.locator('#when-to-use-it').boundingBox();
+    expect([await page.evaluate(() => scrollY > 0), heading !== null && heading.y >= 0 && heading.y < 800]).toEqual([true, true]);
+    // The first sample is closed, and the other two show their list.
+    const lists = await page.locator('.docs-room').evaluateAll((rooms) => rooms.map((room) => {
+      const list = room.querySelector('cf-combobox')?.shadowRoot?.querySelector('[role="listbox"]')?.getBoundingClientRect();
+      if (list === undefined || list.height === 0) return 'closed';
+      return list.bottom <= room.getBoundingClientRect().bottom + 1 ? 'has room' : 'covers the code';
+    }));
+    expect(lists).toEqual(['closed', 'has room', 'has room']);
+  });
+
+  it('finds a page with the search', async ({ expect }) => {
+    const page = await open('button.html');
+    await page.getByRole('combobox', { name: 'Search the documentation' }).fill('data tab');
+    await page.getByRole('option', { name: 'Data table', exact: true }).click();
+    await page.waitForURL(`${ORIGIN}/data-table.html`);
+    expect(faults).toEqual([]);
+  });
 });
