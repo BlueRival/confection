@@ -1,9 +1,11 @@
 // The edits that the build makes to files that the Stencil build wrote: each takes text and gives text.
+import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
 import { namedOutputs } from './angular/outputs.ts';
 import { elementsSheet, isItemStylesheet } from './elements/elements-sheet.ts';
 import { htmlElementTypes } from './react/element-types.ts';
 import { DEFINE_ALL_TYPES, defineAllModule, defineNames } from './register/define-all.ts';
+import { keepEarlyValues } from './register/early-values.ts';
 import { elementInterface, globalElementInterfaces } from './register/element-interface.ts';
 import { infoScaleSheet } from './values/scale-alias.ts';
 
@@ -54,12 +56,18 @@ describe('the module that registers every component', () => {
     expect(defineNames('export {};')).toEqual([]);
   });
 
-  it('calls every register function, and then gives each element the values it already had', () => {
-    const lines = defineAllModule(['defineA', 'defineB']).split('\n').map((line) => line.trim());
-    expect(lines[0]).toBe("import { defineA, defineB } from './index.js';");
-    const steps = ['const early = ', 'defineA();', 'defineB();', 'for (const [element, values] of early)'];
-    expect(steps.map((step) => lines.findIndex((line) => line.startsWith(step)))).toEqual([2, 3, 4, 5]);
+  it('calls every register function in one function', () => {
+    expect(defineAllModule(['defineA', 'defineB'])).toBe("import { defineA, defineB } from './index.js';\nexport function defineAll() {\n  defineA();\n  defineB();\n}\n");
     expect(DEFINE_ALL_TYPES).toContain('export declare function defineAll(): void;');
+  });
+});
+
+// library-tests/define-all.test.ts shows in each browser what the edit does.
+describe('the values that an element had before it became a component', () => {
+  it('refuses a runtime of Stencil that no longer has a place it edits', () => {
+    const runtime = readFileSync(new URL('../../node_modules/@stencil/core/internal/client/index.js', import.meta.url), 'utf8');
+    expect(() => keepEarlyValues(runtime)).not.toThrow();
+    for (const part of ['var H = win.HTMLElement', 'registerHost(this, cmpMeta);']) expect(() => keepEarlyValues(runtime.replace(part, ''))).toThrow('The runtime of Stencil has changed');
   });
 });
 

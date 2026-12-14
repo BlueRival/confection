@@ -23,9 +23,16 @@ export async function openLibraryPage(browser: Browser, body: string): Promise<P
   return page;
 }
 
-/** Loads the styles of the library, calls `defineAll`, and waits until each of these elements has drawn itself. */
-export async function registerLibrary(page: Page, elements: readonly string[]): Promise<void> {
+// Loads the styles of the library, runs a script that takes `register` from a module of it, and waits until every one of these elements has drawn itself,
+// those in a shadow root too.
+async function register(page: Page, from: { readonly module: string; readonly name: string }, elements: readonly string[]): Promise<void> {
   for (const file of ['tokens.css', 'elements.css']) await page.addStyleTag({ url: `${ORIGIN}/${file}` });
-  await page.addScriptTag({ type: 'module', content: `import { defineAll } from '${ORIGIN}/define-all.js'; defineAll();` });
-  for (const element of elements) await page.locator(`${element}.hydrated`).waitFor();
+  await page.addScriptTag({ type: 'module', content: `import { ${from.name} as register } from '${ORIGIN}/${from.module}'; register();` });
+  for (const element of elements) await page.locator(`${element}.hydrated`).nth(await page.locator(element).count() - 1).waitFor();
 }
+
+/** Registers every component with `defineAll`, and waits until each of these elements has drawn itself. */
+export const registerLibrary = (page: Page, elements: readonly string[]): Promise<void> => register(page, { module: 'define-all.js', name: 'defineAll' }, elements);
+
+/** Registers one component with the function of its own module, and waits until it has drawn itself. */
+export const registerComponent = (page: Page, element: string): Promise<void> => register(page, { module: `${element}.js`, name: 'defineCustomElement' }, [element]);
