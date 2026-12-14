@@ -25,8 +25,9 @@ const section = (type: SectionKind, name: string): SectionNode => ({ type, name,
 const target = (node: SectionNode): TemplateNode[] => (node.inElse ? node.otherwise : node.children);
 const isRecord = (value: unknown): value is Record<string, unknown> => value !== null && typeof value === 'object';
 
+// The parenthesis after "var" becomes an entity too, so that no words of a message are taken for a token of the template.
 const escapeHtml = (value: unknown): string =>
-  String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  String(value).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;').replace(/'/g, '&#39;').replace(/(var)\(/gi, '$1&#40;');
 
 function openSection(body: string, stack: SectionNode[], top: SectionNode): void {
   const [kind = '', ...rest] = body.split(/\s+/);
