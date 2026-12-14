@@ -1,11 +1,6 @@
-import '@angular/compiler';
 import { Component, provideZonelessChangeDetection, signal } from '@angular/core';
 import { bootstrapApplication } from '@angular/platform-browser';
 import { CfAppHeader, CfAppShell, CfBarChart, CfButton, CfCard, CfCheckbox, CfDataTable, CfMetricCard, CfModalDialog, CfPrimaryNavigation, CfSelect, CfSuccessCallout, CfTextInput } from 'design-system/angular';
-import 'design-system/fonts.css';
-import 'design-system/tokens.css';
-import 'design-system/elements.css';
-import 'design-system/icons.css';
 import { BUDGET, COLUMNS, NAVIGATION, PROJECTS, SPEND, TEAMS } from './data';
 
 @Component({

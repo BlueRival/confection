@@ -60,6 +60,8 @@ import 'design-system/elements.css';
 import 'design-system/icons.css';
 ```
 
+An application of the Angular CLI lists the same four under `styles` in `angular.json`, and does not import them.
+
 React:
 
 ```jsx
@@ -120,7 +122,8 @@ The tests open the library in three browser engines: Chromium (Chrome and Edge),
 The library is written to `dist/`, in the default brand.
 
 `npm run test:trial` packs Confection, installs the package into each application of `trial-apps/`, and uses each one in all three. npm stays offline in
-that test, so the packages of the four applications must be in the npm cache.
+that test, so the packages of the four applications must be in the npm cache. To fill it the first time, run
+`npm_config_offline=false npm run test:trial`.
 
 GitHub runs all of this on every push to `main` and on every pull request, together with the type check and the coverage (`.github/workflows/tests.yml`).
 
