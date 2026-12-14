@@ -146,9 +146,3 @@ export function paletteCss({ rules }: Palette, { prefix, header }: { readonly pr
     '',
   ].join('\n');
 }
-
-/** The text of json/palette.json: the attribute, the offered names, the steps offered for each hue, and the names that were left out. */
-export function paletteJson({ offered, excluded }: Palette, hues: readonly string[]): string {
-  const byHue = Object.fromEntries(hues.map((hue) => [hue, offered.filter((name) => name.startsWith(`${hue}-`)).map((name) => Number(name.split('-')[1]))]));
-  return `${JSON.stringify({ attribute: 'data-color', offered, byHue, excluded }, null, 2)}\n`;
-}

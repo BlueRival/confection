@@ -41,14 +41,6 @@ export const CONTRAST_PAIRS_ROLE = 'engines.contrast-pairs';
 /** The roles of the agent files whose value is one token name: the start of the brand colors, of the chart colors, of the font families, and of the type tokens. */
 export const AGENT_SPEC_ROLES = ['agent-spec.brand-colors', 'agent-spec.chart-colors', 'agent-spec.font-family', 'agent-spec.type'] as const;
 /**
- * The roles of the agent files whose value is a list of token names, in `lists`: the groups of the primitives that the files list, the groups whose description is
- * left out, the groups of colors that are one level deeper than the others, and the groups whose description adds meaning.
- */
-export const AGENT_SPEC_LIST_ROLES = [
-  'agent-spec.primitive-groups', 'agent-spec.undescribed-groups', 'agent-spec.nested-color-groups', 'agent-spec.described-groups',
-] as const;
-
-/**
  * The roles of the explorer's specimens whose value is one token name or the start of a group of tokens: the white, the step of the space scale that the scale leaves out,
  * the start of the weight tokens, the groups of the grid (columns, margins, gutters), the widest content, the type tokens, the durations and the easings of motion, and the chart colors.
  */
