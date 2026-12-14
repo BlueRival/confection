@@ -97,7 +97,7 @@ unknown fault took as long as estimated or longer.
 | Release | R1 | the security warning about `glob` | 10 | 2026-12-14 08:48 | 2026-12-14 08:55 | 7 | -30% | the parser of token files was there already, so the replacement was one small module |
 | Release | R2 | trial applications with the Angular CLI and with Vue files | 30 | | | | | |
 | Release | R3 | the explorer, made from `library.json` | 90 | | | | | |
-| Release | R4 | automatic tests on GitHub | 35 | | | | | |
+| Release | R4 | automatic tests on GitHub | 35 | 2026-12-14 08:54 | 2026-12-14 08:58 | 4 | -89% | a fresh checkout with four processors passed at the first try. The first run on GitHub itself is not in this time |
 | Release | R5 | documentation site | 60 | | | | | |
 | Release | R6 | home page | 25 | | | | | |
 | Release | R7 | release process and npm package | 30 | | | | | |

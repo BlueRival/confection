@@ -122,6 +122,8 @@ The library is written to `dist/`, in the default brand.
 `npm run test:trial` packs Confection, installs the package into each application of `trial-apps/`, and uses each one in all three. npm stays offline in
 that test, so the packages of the four applications must be in the npm cache.
 
+GitHub runs all of this on every push to `main` and on every pull request, together with the type check and the coverage (`.github/workflows/tests.yml`).
+
 Is the font of a brand not in the stock? This finds the closest one that is, and prints the setting for the config:
 
 ```sh
