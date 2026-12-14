@@ -214,6 +214,13 @@ describe('menubar', () => {
       expect([...inside(host, '#menu-0').classList]).toEqual(expect.arrayContaining(['cf-menubar__menu--above', 'cf-menubar__menu--end']));
     } finally { restore(); }
   });
+
+  it('opens a submenu by a click on its item, with the focus on the first entry', async () => {
+    const { host, opened, focused, name } = await bar();
+    await click(name('File'));
+    await click(inside(host, '#item-0-1'));
+    expect([opened(), focused()]).toEqual([['File', 'Export as'], 'PDF']);
+  });
 });
 
 // Every menu of a sample is closed. The tests above open them.

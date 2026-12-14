@@ -159,6 +159,23 @@ describe('toast', () => {
     await vi.waitFor(() => expect(closes[0]).toEqual([{ reason: 'limit' }]));
     expect(closes.slice(1)).toEqual([[], []]);
   });
+
+  it('stays on the page until its exit motion has ended, also when the motion is cancelled', async () => {
+    const ends: readonly ((motion: PromiseWithResolvers<void>) => void)[] = [(motion) => motion.resolve(), (motion) => motion.reject(new Error('cancelled'))];
+    for (const end of ends) {
+      const { host } = await toast();
+      const motion = Promise.withResolvers<void>();
+      const asked = Promise.withResolvers<void>();
+      Object.assign(inside(host, '[part="container"]'), { getAnimations: () => { asked.resolve(); return [{ finished: motion.promise }]; } });
+      const gone = host.dismiss();
+      await asked.promise;
+      await rendered();
+      expect(host.isConnected).toBe(true);
+      end(motion);
+      await gone;
+      expect(host.isConnected).toBe(false);
+    }
+  });
 });
 
 checkContract(import.meta.dirname, samples, {

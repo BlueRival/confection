@@ -1,8 +1,9 @@
-import { describe, expect, it } from 'vitest';
-import { mount } from '../../../../spec-support/mount.ts';
+import { afterEach, describe, expect, it, vi } from 'vitest';
+import { mount, rendered } from '../../../../spec-support/mount.ts';
 import './data-table.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
+import { mockResizes } from '../../../../spec-support/observers.ts';
 import { allInside, click, heard, inside, send, textsOf } from '../../../../spec-support/user.ts';
 import { samples } from './data-table.samples.ts';
 
@@ -26,6 +27,8 @@ async function table(settings: Record<string, unknown> = {}): Promise<{ host: Ta
 const header = (host: HTMLElement, label: string): HTMLElement => allInside(host, 'thead th').find((one) => (one.textContent ?? '').includes(label))!;
 
 describe('data-table', () => {
+  afterEach(() => { vi.unstubAllGlobals(); });
+
   it('renders cf-data-table with its defaults', async () => {
     const host = await mount('<cf-data-table></cf-data-table>');
     expect(host.classList.contains('hydrated')).toBe(true);
@@ -166,6 +169,45 @@ describe('data-table', () => {
     const busy = await table({ expandable: true, loading: true });
     const cells = (one: HTMLElement, query: string): number => inside(one, query).children.length;
     expect([cells(host, 'colgroup'), cells(host, 'thead tr'), cells(host, 'tbody tr'), cells(busy.host, 'tbody tr')]).toEqual([4, 4, 4, 4]);
+  });
+
+  it('shows at each end that there are more columns out of sight, as the table is resized and scrolled', async () => {
+    const resized = mockResizes();
+    const { host } = await table();
+    const scroller = inside(host, '.cf-data-table__scroller');
+    const more = (): string[] => [...inside(host, '.cf-data-table__frame').classList].filter((name) => name.includes('more'));
+    const size = { scrollWidth: 300, clientWidth: 300, scrollLeft: 0 };
+    for (const name of ['scrollWidth', 'clientWidth', 'scrollLeft'] as const) Object.defineProperty(scroller, name, { get: () => size[name] });
+    await resized();
+    expect(more()).toEqual([]);
+    size.clientWidth = 200;
+    await resized();
+    expect(more()).toEqual(['cf-data-table__frame--more-end']);
+    size.scrollLeft = 100;
+    await send(scroller, new Event('scroll'));
+    expect(more()).toEqual(['cf-data-table__frame--more-start']);
+  });
+
+  it('gives the toolbar and the footer room only while the page has put something in them', async () => {
+    const { host } = await table();
+    const empty = (): boolean[] => ['toolbar', 'footer'].map((part) => inside(host, `.cf-data-table__${part}`).classList.contains(`cf-data-table__${part}--empty`));
+    expect(empty()).toEqual([true, true]);
+    for (const name of ['toolbar', 'footer']) {
+      host.insertAdjacentHTML('beforeend', `<p slot="${name}">Text</p>`);
+      await send(inside(host, `slot[name="${name}"]`), new Event('slotchange'));
+    }
+    expect(empty()).toEqual([false, false]);
+    host.replaceChildren();
+    for (const name of ['toolbar', 'footer']) await send(inside(host, `slot[name="${name}"]`), new Event('slotchange'));
+    expect(empty()).toEqual([true, true]);
+  });
+
+  it('draws three columns of shapes as its skeleton when the page has given no columns yet', async () => {
+    const { host } = await table({ columns: [], rows: [] });
+    host.setAttribute('skeleton', 'on');
+    await rendered();
+    await rendered();
+    expect(allInside(host, '[part="skeleton"] thead th .cf-skeleton-shape')).toHaveLength(3);
   });
 });
 

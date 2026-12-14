@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { drawChart, noteBox } from '../../../../spec-support/chart-drawing.ts';
 import { mount } from '../../../../spec-support/mount.ts';
 import './scatter-plot.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
@@ -33,6 +34,15 @@ describe('scatter-plot', () => {
     expect(textsOf(host, '[part="tooltip"] .cf-chart-tooltip__label').at(-1)).toBe('Moved in June');
     expect(textsOf(host, '[aria-live="polite"]').join('')).toContain('Moved in June');
     expect(textsOf(host, 'tbody tr td:last-child')).toEqual(['None', 'Moved in June', 'None']);
+  });
+
+  it('keeps the note of a mark whole and inside the drawing when marks fill the plot and no clear place is left', async () => {
+    const data = Array.from({ length: 600 }, (_, i) => ({ id: String(i), label: `Mark ${i}`, x: i % 30, y: Math.floor(i / 30), group: 'a' }));
+    const root = await drawChart('cf-scatter-plot', { groups: GROUPS, data, annotations: [{ id: '29', text: 'Moved to the new site in June' }] }, 600);
+    const box = noteBox(root);
+    const [, , width, height] = (root.querySelector('svg:has(.cf-chart-annotation__box)')?.getAttribute('viewBox') ?? '').split(' ').map(Number);
+    expect([box.x0 >= 0, box.y0 >= 0, box.x1 <= width!, box.y1 <= height!]).toEqual([true, true, true, true]);
+    expect([...root.querySelectorAll('.cf-chart-annotation__text tspan')].map((line) => line.textContent).join(' ')).toBe('Moved to the new site in June');
   });
 
   checkReading(samples);

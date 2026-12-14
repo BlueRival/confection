@@ -4,7 +4,7 @@ import './character-count.tsx';
 import '../textarea/textarea.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { samples } from './character-count.samples.ts';
-import { enter, textsOf } from '../../../../spec-support/user.ts';
+import { enter, inside, send, textsOf } from '../../../../spec-support/user.ts';
 
 describe('character-count', () => {
   it('renders cf-character-count with its defaults', async () => {
@@ -75,6 +75,15 @@ describe('how the count follows the field', () => {
 
   it('says nothing for a field with no limit', async () => {
     expect(countOf(await counted('<cf-character-count><input value="abc"></cf-character-count>'))).toBe('');
+  });
+
+  it('follows a field that the page puts in later', async () => {
+    const host = await counted('<cf-character-count limit="10"></cf-character-count>');
+    host.innerHTML = '<input value="abcd">';
+    await send(inside(host, 'slot'), new Event('slotchange'));
+    expect(countOf(host)).toBe('6 characters remaining');
+    await enter(host.querySelector('input')!, 'abcde');
+    expect(countOf(host)).toBe('5 characters remaining');
   });
 });
 

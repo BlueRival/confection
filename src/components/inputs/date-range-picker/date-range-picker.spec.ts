@@ -183,6 +183,15 @@ describe('date-range-picker', () => {
     await click(buttons[1]!);
     expect([host.open, buttons[1]!.getAttribute('aria-expanded'), buttons[0]!.getAttribute('aria-expanded')]).toEqual([true, 'true', 'true']);
   });
+
+  it('closes with the Close button, which puts the focus back on the calendar button and changes nothing', async () => {
+    const { host } = await range();
+    await host.show();
+    await rendered();
+    expect(host.open).toBe(true);
+    await click(inside(host, '.cf-date-picker__footer button'));
+    expect([host.open, host.start, host.end, host.shadowRoot?.activeElement?.className]).toEqual([false, '', '', 'cf-date-picker__button']);
+  });
 });
 
 checkContract(import.meta.dirname, samples, {

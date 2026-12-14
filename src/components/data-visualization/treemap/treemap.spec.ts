@@ -4,6 +4,7 @@ import { drawChart } from '../../../../spec-support/chart-drawing.ts';
 import { mount } from '../../../../spec-support/mount.ts';
 import { labelsOffTheirFill, seriesWithoutLabelColor } from '../../../../spec-support/series-labels.ts';
 import { samples } from './treemap.samples.ts';
+import { squarify } from './treemap.helpers.ts';
 import './treemap.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { checkReading } from '../../../../spec-support/chart-reading.ts';
@@ -28,6 +29,12 @@ describe('the labels inside the fills of cf-treemap', () => {
 
   it('take the label color of their series', () => {
     expect(seriesWithoutLabelColor(path.join(import.meta.dirname, 'treemap.css'), 'cf-treemap__label')).toEqual([]);
+  });
+
+  it('gives every part an empty place when all values are zero or there is no room', () => {
+    const empty = { x: 5, y: 6, w: 0, h: 0 };
+    expect(squarify([0, 0], { x: 5, y: 6, w: 100, h: 50 })).toEqual([empty, empty]);
+    expect(squarify([1, 2], { x: 5, y: 6, w: 0, h: 50 })).toEqual([empty, empty]);
   });
 });
 

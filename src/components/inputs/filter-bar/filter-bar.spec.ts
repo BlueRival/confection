@@ -6,6 +6,7 @@ import { allInside, click, enter, heard, inside, send, textsOf } from '../../../
 import { samples } from './filter-bar.samples.ts';
 import './filter-bar.tsx';
 import '../multiselect/multiselect.tsx';
+import '../time-picker/time-picker.tsx';
 
 const FIELDS = `<input slot="search" name="q" aria-label="Search projects">
   <select name="environment" aria-label="Environment"><option value="">All</option><option value="prod">Production</option><option value="test">Test</option></select>
@@ -197,6 +198,11 @@ describe('filter-bar', () => {
     await type(search, 'a');
     await settle(send(search, new Event('change', { bubbles: true })));
     expect(changes).toEqual([]);
+  });
+
+  it('shows the value of a time control in the tag as the control writes it', async () => {
+    const host = await mountElement('cf-filter-bar', {}, '<cf-time-picker name="start" label="Start" value="09:00"></cf-time-picker>');
+    expect(tags(host).join()).toContain('9:00 a.m.');
   });
 });
 

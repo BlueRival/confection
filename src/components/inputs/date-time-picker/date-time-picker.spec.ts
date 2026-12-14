@@ -49,6 +49,18 @@ describe('date-time-picker', () => {
     expect([host.value, changes.length]).toEqual(['2026-10-20T00:30', 2]);
   });
 
+  it('takes back the value that the browser kept when the person returns to the page', async () => {
+    const { host, field } = await moment({ value: '2026-10-30T14:05' });
+    const restore = async (state: string | null): Promise<string[]> => {
+      Reflect.apply(Reflect.get(host, 'formStateRestoreCallback'), host, [state]);
+      await rendered();
+      await rendered();
+      return [field('date').value, field('time').value];
+    };
+    expect(await restore('2026-11-02T09:30')).toEqual(['11/02/2026', '9:30 a.m.']);
+    expect(await restore(null)).toEqual(['', '']);
+  });
+
   it('fills both fields from a value the page sets, also with seconds, and empties them for text that is no date and time', async () => {
     const { host, field } = await moment({ value: '2026-10-30T14:05:00' });
     expect([field('date').value, field('time').value]).toEqual(['10/30/2026', '2:05 p.m.']);

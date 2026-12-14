@@ -30,6 +30,14 @@ describe('the labels of a column chart', () => {
     const tallest = barBoxes(root, '.cf-column-chart__bar').at(-1);
     expect(referenceLabelEnd(root)).toBeLessThan(tallest?.x0 ?? Number.NaN);
   });
+
+  it('writes the label of a reference line in two lines where it fits between two bars only so', async () => {
+    const data = [48, 2, 48].map((value, i) => ({ label: `Week ${i + 1}`, value }));
+    const root = await drawChart('cf-column-chart', { data, references: [{ value: 30, label: 'Target for the week of the first release' }] }, 400);
+    expect([...root.querySelectorAll('.cf-reference-line__label tspan')].map((line) => line.textContent)).toEqual(['Target for the week of', 'the first release, 30']);
+    const [, , last] = barBoxes(root, '.cf-column-chart__bar');
+    expect(referenceLabelEnd(root)).toBeLessThan(last?.x0 ?? Number.NaN);
+  });
 });
 
 checkContract(import.meta.dirname, samples, {

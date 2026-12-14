@@ -164,6 +164,15 @@ describe('global-search', () => {
     expect(await change('suggestions', FOUND.slice(0, 1))).toBe('1 suggestion available');
     expect(await change('open', false)).toBe('');
   });
+
+  it('sends the query by a click on the all results entry', async () => {
+    const { host, input } = await search();
+    const sent = heard(host, 'cf-search');
+    host.addEventListener('cf-search', (event) => event.preventDefault());
+    await enter(input, 'budget');
+    await click(inside(host, '.cf-global-search__all'));
+    expect(sent).toEqual([{ query: 'budget' }]);
+  });
 });
 
 checkContract(import.meta.dirname, samples);
