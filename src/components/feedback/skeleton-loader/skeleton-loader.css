@@ -13,11 +13,6 @@
     min-inline-size: 0;
   }
 
-  /* The skeleton of a list: the rows touch, as the rows of data do. */
-  .cf-skeleton-loader__layout--rows {
-    gap: 0;
-  }
-
   .cf-skeleton-loader__card {
     display: flex;
     flex-direction: column;

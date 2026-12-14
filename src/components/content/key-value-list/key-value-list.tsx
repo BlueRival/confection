@@ -3,7 +3,6 @@ import { Component, Element, Prop, h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { applyDefaults } from '../../../shared/defaults';
 import { CfSkeletonElement, DEFAULT_SKELETON_ROWS, lineShape } from '../../../shared/skeleton';
-import type { SkeletonKind } from '../../../shared/skeleton';
 import { ChildItems, itemText } from '../../../shared/slots';
 import { isIdentifier, marked } from '../../../shared/text-kinds';
 import type { KeyValueRow } from './key-value-list.types';
@@ -44,8 +43,6 @@ export class CfKeyValueList extends CfSkeletonElement {
   @Prop({ mutable: true }) rows: KeyValueRow[] = [];
   /** The number of rows that the skeleton draws while it is a skeleton. The default is 5. */
   @Prop() override skeletonRows = DEFAULT_SKELETON_ROWS;
-
-  protected override skeletonKind: SkeletonKind = 'rows';
 
   private readonly items = new ChildItems(() => this.host, 'cf-key-value-list-row', 'row');
 

@@ -51,5 +51,4 @@ checkContract(import.meta.dirname, samples, {
   parts: ['block', 'circle', 'content'],
   slots: [''],
   settings: ['label', 'loadedLabel'],
-  classes: ['cf-skeleton-loader__layout--rows'],
 });

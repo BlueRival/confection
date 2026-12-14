@@ -264,10 +264,6 @@ export class CfDateRangePicker extends CfField {
     this._touched = false;
   }
 
-  formStateRestoreCallback(): void {
-    // The dates are not restored from the saved state.
-  }
-
   @Watch('open')
   onOpenChange(): void {
     if (this.open) this.placeWanted = true;

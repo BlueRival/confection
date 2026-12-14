@@ -6,7 +6,6 @@ import type { VNode } from '@stencil/core';
 import { applyDefaults } from '../defaults';
 import { Icon } from '../icon/icon';
 import { CfSkeletonElement, DEFAULT_SKELETON_ROWS, lineShape, skeletonColumns, skeletonLabel } from '../skeleton';
-import type { SkeletonKind } from '../skeleton';
 import { marked } from '../text-kinds';
 import { cellClasses, dataTableCheckbox, sortRows, drawnCell } from './data-table.helpers';
 import type { DataColumn, DataRow, SelectedIds, SkeletonColumn, SortDirection } from './data-table.types';
@@ -76,8 +75,6 @@ export abstract class CfDataTableBase extends CfSkeletonElement {
   @State() moreStart = false;
   @State() moreEnd = false;
   @State() status = '';
-
-  protected override skeletonKind: SkeletonKind = 'rows';
 
   private readonly captionId = `caption-${Math.random().toString(36).slice(2, 8)}`;
   private selectionChanged = false;
