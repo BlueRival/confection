@@ -111,5 +111,11 @@ The estimates use the same experience as the section above.
 
 | Batch | id | name | est | start | end | actual | delta | theory |
 |---|---|---|---|---|---|---|---|---|
-| Correct | C1 | the 24 type errors in the tests, and the type check of the tests in `npm test` | 15 | 2026-12-14 13:55 | | | | |
-| Correct | C2 | samples of one item do not share ids | 12 | | | | | |
+| Correct | C1 | the 24 type errors in the tests, and the type check of the tests in `npm test` | 15 | 2026-12-14 13:55 | 13:57 | 2 | -87% | 17 of the 24 errors had one cause, a test helper that asked for a narrower type than it needs, and it was found before the start |
+| Correct | C2 | samples of one item do not share ids | 12 | 2026-12-14 13:57 | 14:03 | 6 | -50% | the rule went into the schema of the samples, so no new test per item was needed; the time went into looking at the pages in three engines |
+| Coverage | C3 | the 52 functions of the elements that no element test runs | 40 | | | | | |
+| Coverage | C4 | the unrun branches of the elements that are behavior, without the fallbacks that only satisfy the type check | 60 | | | | | |
+| Coverage | C5 | the builder: what its tests leave out, and the code that runs in a browser | 30 | | | | | |
+| Correct | C6 | columns in Firefox that are taller than needed | 25 | | | | | |
+| Correct | C7 | `defineAll` with shadow roots and with components that are registered one by one | 20 | | | | | |
+| Correct | C8 | a sticky side menu that is taller than the window | 20 | | | | | |

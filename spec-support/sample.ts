@@ -31,5 +31,16 @@ export const sampleSchema = z
   .readonly();
 export type Sample = z.infer<typeof sampleSchema>;
 
-/** The samples of one element, as its file gives them. */
-export const samplesSchema = z.array(sampleSchema).length(SAMPLES_OF_AN_ELEMENT).readonly();
+const ID = /\sid="([^"]+)"/g;
+const idsIn = (samples: readonly Sample[]): string[] => samples.flatMap(({ html }) => [...html.matchAll(ID)].map(([, id = '']) => id));
+
+/** The samples of one element, as its file gives them. A page shows them together, so no two elements in them have the same id. */
+export const samplesSchema = z
+  .array(sampleSchema)
+  .length(SAMPLES_OF_AN_ELEMENT)
+  .superRefine((samples, context) => {
+    const ids = idsIn(samples);
+    const repeated = new Set(ids.filter((id, index) => ids.indexOf(id) !== index));
+    for (const id of repeated) context.addIssue({ code: 'custom', message: `more than one element of the samples has the id "${id}"` });
+  })
+  .readonly();
