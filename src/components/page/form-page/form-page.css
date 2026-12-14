@@ -151,13 +151,14 @@
 
     .cf-form-page--with-aside .cf-form-page__aside {
       position: sticky;
-      inset-block-start: var(--cf-space-300);
+      /* In the content of an application shell the region stays below the header, which is fixed at the top. The shell gives the height of it. */
+      inset-block-start: calc(var(--_header-size, 0px) + var(--cf-space-300));
     }
 
     /* Longer than the window, it scrolls by itself. On paper it is printed whole. */
     @media screen {
       .cf-form-page--with-aside .cf-form-page__aside {
-        max-block-size: calc(100dvh - var(--cf-space-300) - var(--cf-space-300));
+        max-block-size: calc(100dvh - var(--_header-size, 0px) - var(--cf-space-300) - var(--cf-space-300));
         overflow-y: auto;
         overscroll-behavior: contain;
       }
