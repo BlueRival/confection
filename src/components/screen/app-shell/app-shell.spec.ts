@@ -1,8 +1,9 @@
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { mount } from '../../../../spec-support/mount.ts';
 import './app-shell.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
+import { mockResizes } from '../../../../spec-support/observers.ts';
 import { inside, send } from '../../../../spec-support/user.ts';
 import { samples } from './app-shell.samples.ts';
 
@@ -14,6 +15,8 @@ describe('app-shell', () => {
 });
 
 describe('app shell behavior', () => {
+  afterEach(() => vi.unstubAllGlobals());
+
   it('the skip link moves the focus to the main region and stops the native jump', async () => {
     const host = await mountElement('cf-app-shell', { skipLabel: 'Skip it' }, '<p>Content</p>');
     const main = inside(host, 'main');
@@ -21,6 +24,20 @@ describe('app shell behavior', () => {
     const link = inside(host, '[part="skip-link"]');
     const click = await send(link, new MouseEvent('click', { bubbles: true, cancelable: true, composed: true }));
     expect([link.textContent, click.defaultPrevented, host.shadowRoot?.activeElement === main, vi.mocked(main.scrollIntoView).mock.calls]).toEqual(['Skip it', true, true, [[{ block: 'start' }]]]);
+  });
+
+  it('keeps the navigation below the header, whatever the height of the header is', async () => {
+    const resize = mockResizes();
+    const host = await mountElement('cf-app-shell', {}, '<header slot="header">Top</header><nav slot="nav">Menu</nav>');
+    const size = (): string => inside(host, '[part="base"]').style.getPropertyValue('--_header-size');
+    const header = inside(host, '[part="header"]');
+    const sizes = [size()];
+    for (const height of [70, 124]) {
+      Object.defineProperty(header, 'offsetHeight', { value: height, configurable: true });
+      await resize();
+      sizes.push(size());
+    }
+    expect(sizes).toEqual(['', '70px', '124px']);
   });
 
   it('draws the navigation, banner and pane only when they have content, and sets compact density on the host', async () => {

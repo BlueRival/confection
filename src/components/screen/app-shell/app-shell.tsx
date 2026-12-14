@@ -1,5 +1,6 @@
 // Implements layouts/app-shell/spec.md, spec version 0.2.0. Renders the css-elements app shell inside its shadow root.
 import { Component, Element, Prop, Watch, h } from '@stencil/core';
+import { resizeObserver } from '../../../shared/observers';
 import { SlotWatcher } from '../../../shared/slots';
 
 /**
@@ -45,13 +46,26 @@ export class CfAppShell {
   @Prop() paneLabel = 'Supporting information';
 
   private readonly slots = new SlotWatcher(() => this.host);
+  private header: HTMLElement | undefined;
+  private readonly headerSize = resizeObserver(() => this.measureHeader());
 
   connectedCallback(): void {
     this.slots.connect();
+    if (this.header) this.headerSize.observe(this.header);
   }
 
   disconnectedCallback(): void {
     this.slots.disconnect();
+    this.headerSize.disconnect();
+  }
+
+  componentDidLoad(): void {
+    if (this.header) this.headerSize.observe(this.header);
+  }
+
+  // The header stays at the top of the window, so the navigation and the main region keep below it.
+  private measureHeader(): void {
+    this.header?.parentElement?.style.setProperty('--_header-size', `${this.header.offsetHeight}px`);
   }
 
   componentWillLoad(): void {
@@ -81,7 +95,7 @@ export class CfAppShell {
       <div part="base" class={classes}>
         <a part="skip-link" class="cf-skip-link" href="#main-content" onClick={this.skip}>{this.skipLabel}</a>
         {this.slots.has('banner') ? <div part="banner" class="cf-app-shell__banner"><slot name="banner"></slot></div> : null}
-        <div part="header" class="cf-app-shell__header"><slot name="header"></slot></div>
+        <div part="header" class="cf-app-shell__header" ref={(one) => { this.header = one; }}><slot name="header"></slot></div>
         <div part="body" class="cf-app-shell__body">
           {hasNav ? <div part="nav" class="cf-app-shell__nav"><slot name="nav"></slot></div> : null}
           <div part="work" class="cf-app-shell__work">
