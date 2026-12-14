@@ -115,8 +115,10 @@
     block-size: 1.5em;
   }
 
+  /* The content follows the width of the surface, and not the width of the screen. */
   .cf-modal-dialog__body {
     flex: 1 1 auto;
+    container-type: inline-size;
     min-block-size: 0;
     padding: var(--cf-space-200);
     overflow-y: auto;

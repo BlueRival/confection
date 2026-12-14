@@ -11,6 +11,7 @@ import { textsBelowContrast } from './contrast.ts';
 import { contrastMath } from './contrast-math.ts';
 import { brokenSentences } from './broken-sentences.ts';
 import { wordsReadAsOne } from './joined-words.ts';
+import { slotsWithWrongWidth } from './container-width.ts';
 import { drawingSchema, readDrawings } from './drawing.ts';
 
 const ORIGIN = 'http://localhost';
@@ -39,6 +40,8 @@ export const pageReportSchema = z.object({
   textsBelowContrast: z.array(z.string()),
   brokenSentences: z.array(z.string()),
   wordsReadAsOne: z.array(z.string()),
+  /** How many slots were asked for the width around them, and the ones that see another width. */
+  slotWidths: z.object({ asked: z.number(), wrong: z.array(z.string()) }),
   /** Every sample as this page draws it. Not read in the dark theme, which changes colors only. */
   drawings: z.array(drawingSchema).readonly(),
   /** The background color of the page, which says which theme it shows. */
@@ -319,7 +322,9 @@ export async function loadPage(browser: Browser, at: PageToLoad): Promise<PageRe
     const joined: unknown = at.alone ? await page.evaluate(wordsReadAsOne) : [];
     const broken: unknown = at.alone ? await page.evaluate(brokenSentences) : [];
     const background = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
-    return pageReportSchema.parse({ ...Object(read), ...modals, samplesThatLeaveTheirRoom, textsChecked: contrast.checked, textsBelowContrast: contrast.below, wordsReadAsOne: joined, brokenSentences: broken, drawings, background, errors });
+    // Last, because it puts an element in the slots for a moment, and a component that watches its content draws itself again after that.
+    const slotWidths = at.alone && at.scheme === 'light' ? await page.evaluate(slotsWithWrongWidth) : { asked: 0, wrong: [] };
+    return pageReportSchema.parse({ ...Object(read), ...modals, samplesThatLeaveTheirRoom, textsChecked: contrast.checked, textsBelowContrast: contrast.below, wordsReadAsOne: joined, brokenSentences: broken, slotWidths, drawings, background, errors });
   } finally {
     await context.close();
   }

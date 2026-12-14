@@ -27,7 +27,7 @@ import type { Size } from '../../../shared/setting-types';
  */
 @Component({
   tag: 'cf-modal-dialog',
-  styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'modal-dialog.css', 'modal-dialog.host.css'],
+  styleUrls: ['../../../shared/shadow-base.css', '../../../shared/slotted-container.css', '../../../shared/visually-hidden-text.css', 'modal-dialog.css', 'modal-dialog.host.css'],
   shadow: true,
 })
 export class CfModalDialog {
@@ -232,7 +232,7 @@ export class CfModalDialog {
                 <Icon name="close" class="cf-modal-dialog__close-icon" />
               </button>
             </div>
-            <div part="body" class="cf-modal-dialog__body" id="body" tabindex={this.scrolls ? '0' : undefined}
+            <div part="body" class="cf-modal-dialog__body cf-slotted-container" id="body" tabindex={this.scrolls ? '0' : undefined}
               role={this.scrolls ? 'region' : undefined} aria-labelledby={this.scrolls ? 'heading' : undefined}>
               <slot></slot>
             </div>

@@ -46,7 +46,7 @@ const ERRORS_SLOT = { class: 'cf-create-resource-flow__errors' };
 @Component({
   tag: 'cf-create-resource-flow',
   styleUrls: [
-    '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'create-resource-flow.css',
+    '../../../shared/shadow-base.css', '../../../shared/slotted-container.css', '../../../shared/visually-hidden-text.css', 'create-resource-flow.css',
     '../../text-styles/section-heading/section-heading.css', 'create-resource-flow.host.css',
   ],
   shadow: true,
@@ -232,7 +232,7 @@ export class CfCreateResourceFlow {
   // and to keep focus inside. The footer button submits for the dialog.
   private renderModal(): VNode {
     return (
-      <cf-modal-dialog part="dialog" heading={this.createLabel} size="md" open={this.view === 'form'}
+      <cf-modal-dialog part="dialog" class="cf-slotted-container" heading={this.createLabel} size="md" open={this.view === 'form'}
         onCf-open={this.handleDialogOpen} onCf-close={this.handleDialogClose} onKeyDown={this.handleKeydown}>
         <slot name="errors" {...ERRORS_SLOT}></slot>
         <slot name="fields" {...FIELDS_SLOT}></slot>

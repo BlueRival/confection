@@ -15,7 +15,7 @@ import { placeItems } from './masonry.helpers';
  */
 @Component({
   tag: 'cf-masonry',
-  styleUrls: ['../../../shared/shadow-base.css', 'masonry.css', 'masonry.host.css'],
+  styleUrls: ['../../../shared/shadow-base.css', '../../../shared/slotted-container.css', 'masonry.css', 'masonry.host.css'],
   shadow: true,
 })
 export class CfMasonry {
@@ -75,7 +75,7 @@ export class CfMasonry {
     return (
       <div part="grid" ref={(grid) => { this.grid = grid; }}
         class={{ 'cf-masonry': true, [`cf-masonry--column-${this.columnWidth}`]: this.columnWidth !== 'md', [`cf-masonry--gap-${this.gap}`]: this.gap !== 'default' }}>
-        {children.map((_, index) => <div part="item" class="cf-masonry__item"><slot name={`item-${index}`}></slot></div>)}
+        {children.map((_, index) => <div part="item" class="cf-masonry__item cf-slotted-container"><slot name={`item-${index}`}></slot></div>)}
       </div>
     );
   }

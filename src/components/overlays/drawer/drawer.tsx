@@ -28,7 +28,7 @@ import type { Size } from '../../../shared/setting-types';
  */
 @Component({
   tag: 'cf-drawer',
-  styleUrls: ['../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'drawer.css', 'drawer.host.css'],
+  styleUrls: ['../../../shared/shadow-base.css', '../../../shared/slotted-container.css', '../../../shared/visually-hidden-text.css', 'drawer.css', 'drawer.host.css'],
   shadow: true,
 })
 export class CfDrawer {
@@ -232,7 +232,7 @@ export class CfDrawer {
                 <Icon name="close" class="cf-drawer__close-icon" />
               </button>
             </div>
-            <div part="body" class="cf-drawer__body" id="body" tabindex={this.scrolls ? '0' : undefined}
+            <div part="body" class="cf-drawer__body cf-slotted-container" id="body" tabindex={this.scrolls ? '0' : undefined}
               role={this.scrolls ? 'region' : undefined} aria-labelledby={this.scrolls ? 'heading' : undefined}>
               <slot></slot>
             </div>

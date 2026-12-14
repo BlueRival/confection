@@ -4,5 +4,6 @@
 
 :host([mini]) {
   display: inline-block;
+  container-type: normal !important;
   vertical-align: middle;
 }
