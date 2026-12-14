@@ -97,8 +97,8 @@ unknown fault took as long as estimated or longer.
 | Release | R1 | the security warning about `glob` | 10 | 2026-12-14 08:48 | 2026-12-14 08:55 | 7 | -30% | the parser of token files was there already, so the replacement was one small module |
 | Release | R2 | trial applications with the Angular CLI and with Vue files | 30 | 2026-12-14 08:58 | 2026-12-14 09:20 | 8 | -73% | the applications that were there only needed the usual setup of each framework. The 14 minutes of R8 in between are not counted |
 | Release | R8 | in WebKit, a component in the slot of another component does not respond to its width | 45 | 2026-12-14 09:03 | 2026-12-14 09:17 | 14 | -69% | a probe that asks every slot found all the cases at once, and one rule per kind of case fixed them. The drawers and dialogs were wrong in every engine and are fixed too |
-| Release | R3 | the explorer, made from `library.json` | 90 | | | | | |
+| Release | R3 | the explorer, made from `library.json` | 90 | 2026-12-14 09:16 | 2026-12-14 10:42 | 82 | -9% | the explorer needed no change to show the new items, but reading how it takes its pages from the template took most of the time. The 4 minutes of R2 at the start are not counted, and a pause of the session is |
 | Release | R4 | automatic tests on GitHub | 35 | 2026-12-14 08:54 | 2026-12-14 08:58 | 4 | -89% | a fresh checkout with four processors passed at the first try. The first run on GitHub itself is not in this time |
-| Release | R5 | documentation site | 60 | | | | | |
+| Release | R5 | documentation site | 60 | 2026-12-14 10:43 | | | | |
 | Release | R6 | home page | 25 | | | | | |
 | Release | R7 | release process and npm package | 30 | | | | | |
