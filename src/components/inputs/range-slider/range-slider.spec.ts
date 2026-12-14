@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { mount } from '../../../../spec-support/mount.ts';
 import './range-slider.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
@@ -74,6 +74,22 @@ describe('range slider', () => {
     restore();
     expect(seen).toEqual([['30', '60'], ['35', '60'], ['35', '60'], ['35', '60'], ['35', '90'], ['35', '90'], ['10', '90']]);
     expect([inputs.length, changes.length]).toEqual([4, 2]);
+  });
+
+  it('measures a press from the right on a page that reads from the right, and takes only the main button of the pointer', async () => {
+    const { track, at } = await range({ start: '20', end: '60' });
+    const { restore } = placeBoxes({ '.cf-range-slider__way': [0, 0, 100, 8] });
+    track.setPointerCapture = () => undefined;
+    vi.spyOn(window, 'getComputedStyle').mockReturnValue({ direction: 'rtl', getPropertyValue: () => '' } as unknown as CSSStyleDeclaration);
+    try {
+      await point(track, 'pointerdown', { clientX: 10, button: 2 });
+      expect(at()).toEqual(['20', '60']);
+      await point(track, 'pointerdown', { clientX: 10, button: 0 });
+      expect(at()).toEqual(['20', '90']);
+    } finally {
+      restore();
+      vi.restoreAllMocks();
+    }
   });
 
   it('goes back to the first values when the form is reset, and does not move when disabled', async () => {

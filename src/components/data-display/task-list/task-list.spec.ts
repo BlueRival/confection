@@ -46,6 +46,9 @@ describe('task-list', () => {
     host.sections = [{ heading: 'One', tasks: [{ id: 'a', name: 'A', status: 'Completed' }, { id: 'b', name: 'B', status: 'Not started' }] }];
     await rendered();
     expect(textsOf(host, '[part="submit-text"]')).toEqual(['Complete all 2 tasks to submit. 1 remains.']);
+    host.sections = [{ heading: 'One', tasks: [{ id: 'a', name: 'A', status: 'Not started' }] }];
+    await rendered();
+    expect(textsOf(host, '[part="submit-text"]')).toEqual(['Complete the task to submit.']);
     host.sections = [{ heading: 'One', tasks: [{ id: 'a', name: 'A', status: 'Completed' }] }];
     await rendered();
     expect(textsOf(host, '[part="submit-text"]')).toEqual(['The task is complete.']);

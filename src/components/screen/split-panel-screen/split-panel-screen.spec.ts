@@ -80,6 +80,19 @@ describe('split panel behavior', () => {
     expect(sizes).toEqual([{ size: 50 }]);
   });
 
+  // The body is 200 pixels wide from 16 and 40 pixels high from 0.
+  it.each([
+    ['the side', {}, 'ltr', { clientX: 136 }, 40],
+    ['the side of a right to left page', {}, 'rtl', { clientX: 96 }, 40],
+    ['the bottom', { variant: 'bottom' }, 'ltr', { clientY: 28 }, 30],
+  ])('follows the pointer when the panel is at %s', async (_place, settings, direction, pointer, size) => {
+    const { host, divider } = await panel({ ...settings, size: 25 });
+    host.style.direction = direction;
+    await point(divider, 'pointerdown', { pointerId: 1 });
+    await point(divider, 'pointermove', pointer);
+    expect(host.size).toBeCloseTo(size);
+  });
+
   it('closes with the close button and the back button, tells the page once, and puts the focus back on the control that was used', async () => {
     const { host } = await panel({ loading: true });
     const closes = heard(host, 'cf-close');

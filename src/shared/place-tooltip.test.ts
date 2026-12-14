@@ -18,4 +18,10 @@ describe('placeTooltip', () => {
     const labels = [{ x0: 150, y0: 110, x1: 170, y1: 125 }, { x0: 150, y0: 170, x1: 170, y1: 185 }];
     expect(placeTooltip({ anchor: { x: 200, y: 150 }, size: SIZE, bounds: BOUNDS, labels })).toEqual({ x: 200, y: 100 });
   });
+
+  it('goes above the mark when labels leave no free place, and below it when there is no room above', () => {
+    const labels = [{ x0: 0, y0: 0, x1: 400, y1: 300 }];
+    const at = (y: number): unknown => placeTooltip({ anchor: { x: 200, y }, size: SIZE, bounds: BOUNDS, labels });
+    expect([at(50), at(49)]).toEqual([{ x: 150, y: 0 }, { x: 150, y: 63 }]);
+  });
 });

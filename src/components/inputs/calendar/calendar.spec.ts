@@ -110,6 +110,12 @@ describe('calendar', () => {
     expect(tabStops(host)).toEqual(['2026-10-14']);
   });
 
+  it('starts at a view that is a month or a date, and shows one to three months whatever number is given', async () => {
+    expect([title(await october({ view: '2027-02' })), title(await october({ view: '2027-03-09' }))]).toEqual(['February 2027', 'March 2027']);
+    const shown = async (months: unknown): Promise<number> => textsOf(await october({ months }), '.cf-calendar__title').length;
+    expect([await shown(3), await shown(9), await shown(0), await shown(-2), await shown('many')]).toEqual([3, 3, 1, 1, 1]);
+  });
+
   it('previews the range up to the date under the pointer while the end is not chosen, and drops the preview when the pointer leaves', async () => {
     const host = await october({ range: true });
     const previewed = (): Array<string | undefined> => allInside(host, '.cf-calendar__cell--range-start, .cf-calendar__cell--inside, .cf-calendar__cell--range-end').map((one) => one.dataset.date);

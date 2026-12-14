@@ -164,8 +164,10 @@ describe('onboarding-tour', () => {
     { where: 'at the opposite side when the side asked for has no room', placement: 'end', left: 1100, top: 300, direction: 'ltr', at: ['792px', '220px'] },
     { where: 'above a target at the bottom of the window', placement: 'bottom', left: 500, top: 700, direction: 'ltr', at: ['400px', '492px'] },
     { where: 'inside the window when its target is at the edge', placement: 'bottom', left: 0, top: 300, direction: 'ltr', at: ['8px', '348px'] },
-  ])('puts the panel $where', async ({ placement, left, top, direction, at }) => {
-    const layout = placeBoxes({ '.cf-onboarding-tour': [0, 0, 1280, 800], '.cf-onboarding-tour__panel': [0, 0, 300, 200], '#find': [left, top, 100, 40] });
+    { where: 'above a target that leaves no side enough room, when that is the larger part', placement: 'bottom', left: 0, top: 150, width: 1280, height: 600, direction: 'ltr', at: ['490px', '8px'] },
+    { where: 'below such a target when that is the larger part', placement: 'top', left: 0, top: 50, width: 1280, height: 600, direction: 'ltr', at: ['490px', '592px'] },
+  ])('puts the panel $where', async ({ placement, left, top, width = 100, height = 40, direction, at }) => {
+    const layout = placeBoxes({ '.cf-onboarding-tour': [0, 0, 1280, 800], '.cf-onboarding-tour__panel': [0, 0, 300, 200], '#find': [left, top, width, height] });
     vi.spyOn(window, 'getComputedStyle').mockReturnValue({ direction, fontSize: '16px', getPropertyValue: () => '8px' } as unknown as CSSStyleDeclaration);
     try {
       const { host } = await tour();

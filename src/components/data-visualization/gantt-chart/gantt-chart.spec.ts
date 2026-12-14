@@ -5,7 +5,7 @@ import { checkContract } from '../../../../spec-support/contract.ts';
 import { checkReading, readKeys } from '../../../../spec-support/chart-reading.ts';
 import { samples } from './gantt-chart.samples.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
-import { textsOf } from '../../../../spec-support/user.ts';
+import { allInside, inside, point, textsOf } from '../../../../spec-support/user.ts';
 import { drawChart } from '../../../../spec-support/chart-drawing.ts';
 
 describe('gantt-chart', () => {
@@ -75,6 +75,25 @@ describe('gantt-chart compact layout', () => {
     const legend = root.querySelector('[part="legend"]');
     if (expected === null) expect(legend).toBeNull();
     else expect([...(legend?.querySelectorAll('.cf-legend__label') ?? [])].map((l) => l.textContent)).toEqual(expected);
+  });
+
+  it('reads the task in the row under the pointer, and none above the first row', async () => {
+    const host = (await drawChart('cf-gantt-chart', { tasks: TASKS }, WIDTH)).host as HTMLElement;
+    const hit = inside(host, '.cf-chart-axis__hit');
+    const over = async (clientY: number): Promise<string> => { await point(hit, 'pointermove', { clientX: 50, clientY }); return textsOf(host, '[aria-live="polite"]').join(''); };
+    const names = allInside(host, '.cf-gantt-chart__task-label--outside').map((label) => Number(label.getAttribute('y')));
+    expect([await over(names[1] ?? 0), await over(names[0] ?? 0), await over(1)]).toEqual(['Build: October 6, 2026 to October 20, 2026', 'Design: October 1, 2026 to October 10, 2026', '']);
+  });
+
+  it('marks today with a line in its place, whose label stays in the drawing at both ends, and draws none for a day outside the plan', async () => {
+    const chip = async (today: string): Promise<[number, number] | null> => {
+      const box = (await drawChart('cf-gantt-chart', { tasks: TASKS, today }, WIDTH)).querySelector('.cf-reference-line__chip');
+      return box && [Number(box.getAttribute('x')), Number(box.getAttribute('x')) + Number(box.getAttribute('width'))];
+    };
+    expect([(await chip('2026-10-01'))?.[0], (await chip('2026-10-31'))?.[1], await chip('2026-12-01')]).toEqual([0, WIDTH, null]);
+    const [x0, x1] = await chip('2026-10-16') ?? [0, 0];
+    // The chip stands on a whole pixel.
+    expect(Math.abs((x0 + x1) / 2 - (6 + 15.5 * ((WIDTH - 14) / 31)))).toBeLessThanOrEqual(1);
   });
 });
 

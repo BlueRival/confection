@@ -43,6 +43,18 @@ describe('gauge by a person', () => {
     expect(texts).toEqual(['Current value, in the On track band: 30%']);
     expect(textsOf(host, 'tbody tr')[0]).toBe('Current value30%, On track');
   });
+
+  it('reads its whole range as one band when it has no bands', async () => {
+    const host = await mountElement('cf-gauge', { value: 30, min: 0, max: 100, format: 'percent' });
+    expect((await readKeys(host, ['ArrowRight', 'ArrowRight'])).texts).toEqual(['Current value, in the Range band: 30%', 'Range band: 0% to 100%']);
+  });
+
+  it('writes the edges of the bands beside the dial: to the left on the left side, to the right on the right side, and in the middle at the top and at the ends', async () => {
+    const bands = [0, 20, 50, 80].map((from, i) => ({ from, to: [20, 50, 80, 100][i], label: `Band ${i}`, tone: 'neutral' }));
+    const host = await mountElement('cf-gauge', { value: 30, min: 0, max: 100, format: 'percent', bands });
+    expect(allInside(host, '.cf-chart-axis__tick').map((text) => [text.textContent, text.getAttribute('text-anchor')]))
+      .toEqual([['0%', 'middle'], ['20%', 'end'], ['50%', 'middle'], ['80%', 'start'], ['100%', 'middle']]);
+  });
 });
 
 checkContract(import.meta.dirname, samples, {

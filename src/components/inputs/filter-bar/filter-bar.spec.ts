@@ -169,6 +169,9 @@ describe('filter-bar', () => {
     Reflect.set(host, 'count', 1);
     await send(host, new Event('x'));
     expect(inside(host, '[slot="footer"]').textContent).toBe('Show 1 result');
+    Reflect.set(host, 'count', undefined);
+    await send(host, new Event('x'));
+    expect(inside(host, '[slot="footer"]').textContent).toBe('Show results');
   });
 
   it('names a chosen value by its label also when its options are in groups, and by the value itself when it has no option', async () => {

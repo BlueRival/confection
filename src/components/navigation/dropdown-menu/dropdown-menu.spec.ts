@@ -229,6 +229,16 @@ describe('the submenus of a dropdown menu', () => {
     expect([openSubmenus(host), focused()]).toEqual([['Move to'], 'Export as']);
   });
 
+  it('does not open because a finger passes over its item', async () => {
+    const { host, trigger } = await menu({ items: NESTED });
+    await click(trigger);
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+    await point(inside(host, '#item-1'), 'pointerenter', { pointerType: 'touch' });
+    vi.advanceTimersByTime(250);
+    await rendered();
+    expect(openSubmenus(host)).toEqual([]);
+  });
+
   it('stays open when the mouse crosses another item on its way into it', async () => {
     const { host, trigger } = await menu({ items: NESTED });
     await click(trigger);

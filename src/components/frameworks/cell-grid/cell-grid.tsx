@@ -103,12 +103,11 @@ export class CfCellGrid {
       : [Math.floor((number - 1) / this.columns), (number - 1) % this.columns];
   }
 
-  // The cells between the tags by place, as zero-based row and column.
+  // The cells between the tags by place, as zero-based row and column. One outside the grid is never asked for.
   private describe(): Map<string, CellInfo> {
     const found = new Map<string, CellInfo>();
     this.items.elements.forEach((item, i) => {
       const [r, c] = this.placeOf(item);
-      if (r < 0 || c < 0 || r >= this.rows || c >= this.columns) return;
       found.set(`${r},${c}`, {
         slot: this.items.slotName(i),
         label: itemText(item, 'label'),

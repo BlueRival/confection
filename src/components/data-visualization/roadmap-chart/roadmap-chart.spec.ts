@@ -77,6 +77,18 @@ describe('roadmap-chart compact layout', () => {
     expect(build).toEqual([6, 3 * 98 - 4]);
     expect(ship).toEqual([4 + 3 * 98 + 2, 98 - 4]);
   });
+
+  it('draws a ring around the bar of the initiative being read, and a today line only in the quarters shown', async () => {
+    const settings = { lanes: LANES, initiatives: ITEMS, from: '2026-Q1', to: '2026-Q4' };
+    const root = await drawChart('cf-roadmap-chart', { ...settings, today: '2026-05-01' }, WIDTH);
+    expect([root.querySelectorAll('.cf-roadmap-chart__bar--active').length, root.querySelectorAll('[part="reference-line"]').length]).toEqual([0, 1]);
+    await readKeys(root.host as HTMLElement, ['ArrowRight']);
+    const ring = root.querySelector('.cf-roadmap-chart__bar--active') as Element;
+    const bar = ring.parentElement?.querySelector('.cf-roadmap-chart__bar') as Element;
+    const [x = 0, y = 0, width = 0, height = 0] = numbers(bar, 'x', 'y', 'width', 'height');
+    expect(numbers(ring, 'x', 'y', 'width', 'height')).toEqual([x - 2, y - 2, width + 4, height + 4]);
+    expect((await drawChart('cf-roadmap-chart', { ...settings, today: '2027-05-01' }, WIDTH)).querySelector('[part="reference-line"]')).toBeNull();
+  });
 });
 
 checkContract(import.meta.dirname, samples, {

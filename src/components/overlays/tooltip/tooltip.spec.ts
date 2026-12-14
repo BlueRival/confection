@@ -132,6 +132,7 @@ describe('where a tooltip opens', () => {
     { where: 'from the right edge of a trigger at the right edge', left: 1240, width: 30, page: 1280, direction: 'ltr', align: 'end' },
     { where: 'from the left edge, which is the end of a page that reads from the right', left: 10, width: 40, page: 1280, direction: 'rtl', align: 'end' },
     { where: 'in a window narrower than the bubble, from the side nearer to the trigger', left: 120, width: 20, page: 150, direction: 'ltr', align: 'end' },
+    { where: 'in that window from the left edge of a trigger at the left', left: 20, width: 20, page: 150, direction: 'ltr', align: 'start' },
   ])('opens $where', async ({ left, width, page, direction, align }) => {
     const { restore } = placeBoxes({ '.cf-tooltip': [left, 100, width, 40], '.cf-tooltip__bubble': [0, 0, 200, 30] }, page);
     vi.spyOn(window, 'getComputedStyle').mockReturnValue({ direction, getPropertyValue: () => '' } as unknown as CSSStyleDeclaration);
@@ -176,6 +177,9 @@ describe('where a tooltip opens', () => {
     { where: 'near the bottom of the window, with more room above', placement: 'bottom', top: 700, above: true },
     { where: 'below the window, where a person sees neither side', placement: 'bottom', top: 5000, above: false },
     { where: 'above the window, set to open above', placement: 'top', top: -500, above: true },
+    { where: 'in the middle of the window, set to open above', placement: 'top', top: 400, above: true },
+    { where: 'near the top of the window, set to open above where it just fits', placement: 'top', top: 310, above: true },
+    { where: 'at the top of the window, set to open above where there is no room', placement: 'top', top: 20, above: false },
   ])('opens $where: above is $above', async ({ placement, top, above }) => {
     const open = (): Promise<HTMLElement> => mount(`<cf-tooltip text="Exports the findings" placement="${placement}" open><button>Export</button></cf-tooltip>`);
     expect(await opensAbove(open, top, { surface: 'cf-tooltip__bubble', above: 'cf-tooltip--above' })).toBe(above);

@@ -44,6 +44,9 @@ describe('time-picker', () => {
     expect(textsOf(host, '[role="option"]')).toEqual(['8:00 a.m.', '8:15 a.m.', '8:30 a.m.', '8:45 a.m.', '9:00 a.m.']);
     const odd = await picker({ step: 20, min: '11:30', max: '13:00', open: true });
     expect(textsOf(odd.host, '[role="option"]')).toEqual(['11:30 a.m.', '12:00 p.m.', '12:30 p.m.', '1:00 p.m.']);
+    const whole = await picker({ step: 60, min: '', max: '', open: true });
+    const times = textsOf(whole.host, '[role="option"]');
+    expect([times.length, times[0], times.at(-1)]).toEqual([24, '12:00 a.m.', '11:00 p.m.']);
   });
 
   it('goes back to the time of the page when the form is reset', async () => {

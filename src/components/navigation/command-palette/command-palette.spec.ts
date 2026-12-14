@@ -75,6 +75,13 @@ describe('command-palette', () => {
     expect(active()).toBe('Newest');
   });
 
+  it('chooses nothing with the arrows and Enter when no command is found', async () => {
+    const { input, shown, active, type, isOpen, chosen } = await palette();
+    await type('zebra');
+    await press(input, ['ArrowDown', 'ArrowUp', 'Enter']);
+    expect([shown(), active(), isOpen(), chosen]).toEqual([[], undefined, true, []]);
+  });
+
   it('says which command was chosen by Enter or by a click, and closes', async () => {
     const { host, input, isOpen, closes, chosen } = await palette();
     await press(input, 'Enter');
@@ -138,6 +145,19 @@ describe('command-palette', () => {
     ];
     for (const way of ways) { await host.show(); await rendered(); await way(); }
     expect(closes).toEqual([{ reason: 'escape' }, { reason: 'close-button' }, { reason: 'backdrop' }]);
+    await host.show();
+    await rendered();
+    await host.close();
+    await rendered();
+    expect([isOpen(), closes[3]]).toEqual([false, { reason: 'method' }]);
+    await host.show();
+    await rendered();
+    await send(dialog, new Event('cancel', { cancelable: true }));
+    await host.show();
+    await rendered();
+    host.open = false;
+    await rendered();
+    expect(closes.slice(4)).toEqual([{ reason: 'escape' }, { reason: 'method' }]);
   });
 
   it('keeps the focus in the field when a person presses anything else in the window', async () => {

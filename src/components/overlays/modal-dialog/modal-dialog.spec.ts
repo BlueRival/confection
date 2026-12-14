@@ -72,6 +72,12 @@ describe('modal-dialog', () => {
     await vi.waitFor(() => expect(dialog.open).toBe(true));
     const close = inside(host, '.cf-modal-dialog__close');
     expect((await press(close, 'Tab')).defaultPrevented).toBe(false);
+    // Content of the page that uses Tab itself keeps it.
+    const used = new KeyboardEvent('keydown', { key: 'Tab', shiftKey: true, bubbles: true, cancelable: true });
+    used.preventDefault();
+    const before = document.activeElement;
+    await send(close, used);
+    expect(document.activeElement).toBe(before);
     const shiftTab = await press(close, 'Tab', { shiftKey: true });
     expect([shiftTab.defaultPrevented, document.activeElement]).toEqual([true, host.querySelector('button')]);
     const tab = await sendThroughSlot(host.querySelector('button')!, dialog, new KeyboardEvent('keydown', { key: 'Tab', cancelable: true }));
