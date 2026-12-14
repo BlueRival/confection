@@ -7,6 +7,7 @@ import { transform } from 'esbuild';
 import { angularOutputTarget } from '@stencil/angular-output-target';
 import { reactOutputTarget } from '@stencil/react-output-target';
 import { vueOutputTarget } from '@stencil/vue-output-target';
+import { keepEarlyValues } from './builder/builders/register/early-values';
 
 // The name consumers import the library by, which is the name of the package that is built, and where the source of the wrappers of each framework is
 // written before it is compiled.
@@ -54,6 +55,13 @@ const minifyCss = {
   },
 };
 
+// The part of Stencil that is in the built library.
+const RUNTIME = /@stencil\/core\/internal\/client\/index\.js$/;
+const earlyValues = {
+  name: 'early-values',
+  transform: (sourceText: string, id: string) => (RUNTIME.test(id) ? { code: keepEarlyValues(sourceText), map: null } : null),
+};
+
 export const config: Config = {
   namespace: 'library',
   ...chosenSource(),
@@ -68,6 +76,6 @@ export const config: Config = {
     vueOutputTarget({ componentCorePackage: PACKAGE, proxiesFile: `${WRAPPERS}/vue/components.ts`, includeImportCustomElements: true, customElementsDir: 'dist/components' }),
     angularOutputTarget({ componentCorePackage: PACKAGE, directivesProxyFile: `${WRAPPERS}/angular/components.ts`, outputType: 'standalone', customElementsDir: 'dist/components' }),
   ],
-  plugins: [minifyCss],
+  plugins: [minifyCss, earlyValues],
   extras: { additionalTagTransformers: true },
 };
