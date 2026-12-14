@@ -119,3 +119,4 @@ The estimates use the same experience as the section above.
 | Correct | C6 | columns in Firefox that are taller than needed | 25 | | | | | |
 | Correct | C7 | `defineAll` with shadow roots and with components that are registered one by one | 20 | | | | | |
 | Correct | C8 | a sticky side menu that is taller than the window | 20 | | | | | |
+| Speed | C9 | `npm test` back under 50 seconds, without losing a test | 30 | 2026-12-14 14:03 | | | | |
