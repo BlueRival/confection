@@ -6,7 +6,7 @@ import type { OptionObject, Tokens } from './echart.types';
 
 const T: Tokens = {
   family: 'Sans', categorical: [], sequential: ['#s1', '#s2', '#s3'], text: '#000', textSecondary: '#111', inverse: '#fff', textInverse: '#eee', surface: '#ffffff', sunken: '#ddd', subtle: '#ccc',
-  border: '#bbb', strong: '#222', sizeSm: 12, sizeMd: 14, weightMd: 500, thin: 1, thick: 3, s050: 2, s100: 4, s150: 6, s200: 8, s300: 12, s400: 16, radius: 4, shadow: 'none', layer: '1',
+  border: '#bbb', strong: '#222', sizeSm: 12, sizeMd: 14, weightMd: 500, thin: 1, thick: 3, s050: 2, s100: 4, s150: 6, s200: 8, s300: 12, s400: 16, radius: 4, panelRadius: 8, shadow: 'none', layer: '1',
   selected: 1, hover: 1, duration: 300, durationFast: 100,
 };
 const PALETTE = ['#p1', '#p2', '#p3'];

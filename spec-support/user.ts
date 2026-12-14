@@ -2,20 +2,20 @@
 import { rendered } from './mount.ts';
 
 /** The root an element renders in: its shadow root, or the element itself when it has none. */
-export const rootOf = (host: HTMLElement): HTMLElement | ShadowRoot => host.shadowRoot ?? host;
+export const rootOf = (host: Element): Element | ShadowRoot => host.shadowRoot ?? host;
 
 /** The first element that the selector finds in what the host renders. There must be one. */
-export function inside<Found extends HTMLElement = HTMLElement>(host: HTMLElement, selector: string): Found {
+export function inside<Found extends HTMLElement = HTMLElement>(host: Element, selector: string): Found {
   const found = rootOf(host).querySelector<Found>(selector);
   if (found === null) throw new Error(`<${host.localName}> renders no ${selector}`);
   return found;
 }
 
 /** Every element that the selector finds in what the host renders. */
-export const allInside = (host: HTMLElement, selector: string): HTMLElement[] => [...rootOf(host).querySelectorAll<HTMLElement>(selector)];
+export const allInside = (host: Element, selector: string): HTMLElement[] => [...rootOf(host).querySelectorAll<HTMLElement>(selector)];
 
 /** The text of every element that the selector finds, with each run of white space as one space. */
-export const textsOf = (host: HTMLElement, selector: string): string[] => allInside(host, selector).map((one) => (one.textContent ?? '').replace(/\s+/g, ' ').trim());
+export const textsOf = (host: Element, selector: string): string[] => allInside(host, selector).map((one) => (one.textContent ?? '').replace(/\s+/g, ' ').trim());
 
 /** Sends an event to an element, as a browser does for what a person does, and waits for the render. Gives the event. */
 export async function send<Sent extends Event>(target: EventTarget, event: Sent): Promise<Sent> {

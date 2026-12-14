@@ -150,7 +150,7 @@ describe('toast', () => {
 
   it('removes the oldest toast with the reason limit when a fourth one is shown, and shows an unknown variant as info', async () => {
     document.body.replaceChildren();
-    const shown = ['one', 'two', 'three'].map((message) => showToast({ message, duration: 0, variant: message === 'one' ? 'odd' : 'info' }));
+    const shown = ['one', 'two', 'three'].map((message) => showToast({ message, duration: 0, variant: (message === 'one' ? 'odd' : 'info') as 'info' }));
     await Promise.all(shown.map(ready));
     const closes = shown.map((one) => heard(one, 'cf-close'));
     expect(inside(shown[0] as HTMLElement, '.cf-toast').className).toBe('cf-toast');

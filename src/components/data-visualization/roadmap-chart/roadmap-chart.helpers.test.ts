@@ -1,10 +1,10 @@
 // The places and counts of a roadmap: quarters, lanes, rows, and the Today line.
 import { describe, expect, it } from 'vitest';
 import { drawnInitiatives, laneRowsOf, layoutOf, orderedOf, quarter, quarterLabel, rangeOf, roadmapCounts, statusOf, todayX } from './roadmap-chart.helpers.ts';
-import type { RoadmapInitiative, RoadmapLane } from './roadmap-chart.types.ts';
+import type { RoadmapInitiative, RoadmapLane, RoadmapStatus } from './roadmap-chart.types.ts';
 
 const lanes: RoadmapLane[] = [{ key: 'a', label: 'Alpha' }, { key: 'b', label: 'Beta' }];
-const item = (id: string, lane: string, start: string, end: string, status?: string): RoadmapInitiative => ({ id, label: id, lane, start, end, status });
+const item = (id: string, lane: string, start: string, end: string, status?: string): RoadmapInitiative => ({ id, label: id, lane, start, end, status: status as RoadmapStatus | undefined });
 
 describe('the quarters of a roadmap', () => {
   it('count across the year end and write back the same quarter', () => {
