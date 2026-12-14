@@ -10,6 +10,15 @@
     inset-block-start: var(--cf-space-400);
   }
 
+  /* Longer than the window, it scrolls by itself. On paper it is printed whole. */
+  @media screen {
+    .cf-in-page-navigation--sticky {
+      max-block-size: calc(100dvh - var(--cf-space-400) - var(--cf-space-300));
+      overflow-y: auto;
+      overscroll-behavior: contain;
+    }
+  }
+
   .cf-in-page-navigation__heading {
     margin: 0 0 var(--cf-space-150);
     color: var(--cf-color-text-secondary);

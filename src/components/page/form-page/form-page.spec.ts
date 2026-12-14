@@ -18,12 +18,12 @@ describe('form page behavior', () => {
 
   // Mounts the page with two action buttons, the second one made full width by its author. Gives the page and a way to set its width.
   async function withActions(): Promise<{ host: HTMLElement; buttons: Element[]; resizeTo: (width: number) => Promise<void> }> {
-    let notify: ResizeObserverCallback = () => {};
-    vi.stubGlobal('ResizeObserver', class { constructor(callback: ResizeObserverCallback) { notify = callback; } observe(): void {} unobserve(): void {} disconnect(): void {} });
+    const callbacks: ResizeObserverCallback[] = [];
+    vi.stubGlobal('ResizeObserver', class { constructor(callback: ResizeObserverCallback) { callbacks.push(callback); } observe(): void {} unobserve(): void {} disconnect(): void {} });
     let width = 600;
     const host = await mountElement('cf-form-page', { heading: 'Form' }, '<cf-button slot="actions">Save</cf-button><cf-button slot="actions" full-width>Cancel</cf-button><a slot="actions" href="#x">Link</a>');
     host.getBoundingClientRect = () => ({ width } as DOMRect);
-    return { host, buttons: [...host.querySelectorAll('cf-button')], resizeTo: async (next) => { width = next; notify([], {} as ResizeObserver); await rendered(); } };
+    return { host, buttons: [...host.querySelectorAll('cf-button')], resizeTo: async (next) => { width = next; for (const notify of callbacks) notify([], {} as ResizeObserver); await rendered(); } };
   }
 
   it('makes the action buttons full width below 480 pixels and lets go again when the page is wide, but keeps a width the author gave', async () => {
