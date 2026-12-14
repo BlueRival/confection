@@ -23,7 +23,8 @@ export function valueAxis(all: readonly number[], { min, max, area, height, fmt 
   let ticks = niceTicks(lo, hi, Math.max(2, Math.round(height / 64)));
   // A fixed end is the end of the axis itself; the ticks are the clean numbers between the ends.
   if (fixedLo || fixedHi) ticks = ticks.filter((t) => (!fixedLo || t >= lo) && (!fixedHi || t <= hi));
-  if (!ticks.length) ticks = [lo, hi];
+  // One number alone gives no scale.
+  if (ticks.length < 2) ticks = [lo, hi];
   return { ticks, axisLo: fixedLo ? lo : nth(ticks, 0), axisHi: fixedHi ? hi : nth(ticks, -1), fmtTick: tickFormat(ticks, fmt) };
 }
 
