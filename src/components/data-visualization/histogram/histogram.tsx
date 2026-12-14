@@ -3,7 +3,7 @@
 import { Component, Element, Fragment, Prop, h, Event } from '@stencil/core';
 import type { EventEmitter } from '@stencil/core';
 import type { VNode } from '@stencil/core';
-import { CfChart } from '../../../shared/chart';
+import { CfChartFrame } from '../../../shared/chart-frame';
 import { niceTicks, linearScale, tickFormat, formatValue, barPath, GLYPH } from '../../../shared/chart.helpers';
 import type { ChartReading } from '../../../shared/chart.helpers';
 import { tickColumn } from '../../../shared/chart-parts/chart-parts';
@@ -49,9 +49,11 @@ interface Plot {
   ],
   shadow: true,
 })
-export class CfHistogram extends CfChart {
+export class CfHistogram extends CfChartFrame {
   @Element() host!: HTMLElement;
 
+  /** The numbers to count, in any order. */
+  @Prop() data: number[] = [];
   /** The categorical color of the bars, from 1 to 8. */
   @Prop() color = 1;
   /** The width of a bin, in the unit of the data. 0 lets the chart choose. */
