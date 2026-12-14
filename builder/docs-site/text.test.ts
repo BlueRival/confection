@@ -26,6 +26,10 @@ describe('a text as HTML', () => {
     expect(flat(textHtml('1. a\n  - b\n  - c\n2. d'))).toBe('<ol><li>a<ul><li>b</li><li>c</li></ul></li><li>d</li></ol>');
     expect(flat(textHtml('- a\n  - b\n\nc'))).toBe('<ul><li>a<ul><li>b</li></ul></li></ul><p>c</p>');
   });
+  it('opens the list that comes after a nested list', () => {
+    expect(flat(textHtml('- a\n  - b\n1. c'))).toBe('<ul><li>a<ul><li>b</li></ul></li></ul><ol><li>c</li></ol>');
+    expect(flat(textHtml('  - a\n- b'))).toBe('<ul><li>a</li></ul><ul><li>b</li></ul>');
+  });
   it('keeps code as it is, in the colors of its language', () => {
     expect(textHtml('```sh\n# not a heading\n\n- not a list\n```')).toBe('<cf-code-block language="Shell" syntax="shell" max-lines="24"># not a heading\n\n- not a list</cf-code-block>');
   });

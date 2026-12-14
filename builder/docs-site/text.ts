@@ -122,7 +122,9 @@ export function textHtml(markdown: string, addressOf: AddressOf = NOWHERE): stri
       if (block.kind === 'code') return codeBlock(block.text, block.detail);
       if (kind === null) return `<p>${inlineHtml(block.text, addressOf)}</p>`;
       const before = listKind(blocks[index - 1]);
-      const start = before === null || (kind !== 'nested' && before !== 'nested' && before !== kind) ? `<${LIST[kind]}>` : '';
+      // After a nested list the list around it goes on, when there is one.
+      const open = before === 'nested' ? outer : before;
+      const start = before === null || (kind !== 'nested' && open !== kind) ? `<${LIST[kind]}>` : '';
       if (kind !== 'nested') outer = kind;
       else if (before === null) outer = null;
       return `${start}<li>${inlineHtml(block.text, addressOf)}${afterItem(kind, outer, listKind(blocks[index + 1]))}`;
