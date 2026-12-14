@@ -80,6 +80,14 @@ describe('in-page-navigation', () => {
     expect(changes).toEqual([{ id: 'three' }]);
   });
 
+  it('goes to the section at once for a reader who wants less motion', async () => {
+    const { host, headings } = await page();
+    const scrolled = vi.spyOn(headings[0]!, 'scrollIntoView').mockImplementation(() => {});
+    vi.spyOn(window, 'matchMedia').mockReturnValue({ matches: true } as MediaQueryList);
+    await click(allInside(host, 'a')[0]!);
+    expect(scrolled).toHaveBeenCalledWith({ behavior: 'auto', block: 'start' });
+  });
+
   it('leaves a link alone when the page has no such section', async () => {
     const host = await mountElement<NavHost>('cf-in-page-navigation', { items: [{ id: 'nowhere', label: 'Nowhere' }] });
     const changes = heard(host, 'cf-section-change');

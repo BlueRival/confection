@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { articleFor, sizeText, typeName } from './file-upload.helpers.ts';
+import { articleFor, list, sameFile, sizeText, typeName } from './file-upload.helpers.ts';
 
 const KB = 1024;
 const MB = KB * KB;
@@ -16,5 +16,16 @@ describe('what a file upload says about files', () => {
 
   it('puts an before a name that is said with a vowel first, and a before the others', () => {
     expect(['MP4', 'XLSX', 'image', 'audio', 'PDF', 'DOCX', 'video'].map(articleFor)).toEqual(['an', 'an', 'an', 'an', 'a', 'a', 'a']);
+  });
+
+  it('writes names in one sentence, with a comma before the last of three or more', () => {
+    expect([['PDF'], ['PDF', 'PNG'], ['PDF', 'PNG', 'CSV']].map(list)).toEqual(['PDF', 'PDF or PNG', 'PDF, PNG, or CSV']);
+  });
+
+  it('takes a file for the same one only when its name, its size and its time of change are the same', () => {
+    const file = (name: string, text: string, lastModified: number): File => new File([text], name, { lastModified });
+    const first = file('a.csv', 'one', 1);
+    expect([file('a.csv', 'two', 1), file('b.csv', 'one', 1), file('a.csv', 'three', 1), file('a.csv', 'one', 2)].map((other) => sameFile(first, other)))
+      .toEqual([true, false, false, false]);
   });
 });

@@ -111,6 +111,16 @@ describe('confirmDialog', () => {
       expect(document.body.querySelector('cf-confirmation-dialog')).toBeNull();
     }
   });
+
+  it('passes on the variant and the text that the user has to type', async () => {
+    const answered = confirmDialog({ heading: 'Delete project', variant: 'warning', requireText: 'delete' });
+    const dialog = document.body.querySelector<ConfirmHost>('cf-confirmation-dialog');
+    if (!dialog) throw new Error('no dialog on the page');
+    expect([Reflect.get(dialog, 'variant'), Reflect.get(dialog, 'requireText')]).toEqual(['warning', 'delete']);
+    await vi.waitFor(() => expect(inside(inside(dialog, 'cf-modal-dialog'), 'dialog').hasAttribute('open')).toBe(true));
+    await click(part(dialog, 'cancel-button'));
+    expect(await answered).toBe(false);
+  });
 });
 
 checkContract(import.meta.dirname, samples, {

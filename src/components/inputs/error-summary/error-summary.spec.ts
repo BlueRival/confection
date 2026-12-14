@@ -1,4 +1,4 @@
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { mount } from '../../../../spec-support/mount.ts';
 import './error-summary.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
@@ -21,6 +21,8 @@ async function summary(settings: Record<string, unknown> = {}): Promise<SummaryH
   await vi.waitFor(() => expect(host.classList.contains('hydrated')).toBe(true));
   return host as SummaryHost;
 }
+
+afterEach(() => vi.restoreAllMocks());
 
 describe('error-summary', () => {
   it('renders cf-error-summary with its defaults', async () => {
@@ -58,6 +60,19 @@ describe('error-summary', () => {
     const field = document.getElementById('name');
     const click1 = await click(inside(host, '[part="link"]'));
     expect([events, document.activeElement === field, click1.defaultPrevented]).toEqual([[{ href: '#name', message: 'Enter a name' }], true, true]);
+  });
+
+  it('scrolls to the label of the field, and at once for a reader who wants less motion', async () => {
+    const host = await summary();
+    const field = document.getElementById('name')!;
+    const label = document.createElement('label');
+    label.htmlFor = 'name';
+    document.body.append(label);
+    const scrolled = [field, label].map((one) => vi.spyOn(one, 'scrollIntoView').mockImplementation(() => {}));
+    await click(inside(host, '[part="link"]'));
+    vi.spyOn(window, 'matchMedia').mockReturnValue({ matches: true } as MediaQueryList);
+    await click(inside(host, '[part="link"]'));
+    expect(scrolled.map((one) => one.mock.calls.flat())).toEqual([[], [{ block: 'center', behavior: 'smooth' }, { block: 'center', behavior: 'auto' }]]);
   });
 
   it('leaves the move to the page when the page cancels the event, and does nothing for a link to no field', async () => {

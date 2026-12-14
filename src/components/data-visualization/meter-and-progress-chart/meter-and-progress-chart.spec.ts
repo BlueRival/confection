@@ -43,6 +43,12 @@ describe('meter-and-progress-chart by a person', () => {
     expect(full?.width).toBeCloseTo(track?.width ?? 0, 3);
     expect(zero).toBeNull();
   });
+
+  it('says "on target" for a value at its target, and counts the distance of a percent in points', async () => {
+    const data = [{ label: 'One', value: 80, target: 80 }, { label: 'Two', value: 72.5, target: 80 }];
+    const host = await mountElement('cf-meter-and-progress-chart', { data, max: 100, format: 'percent' });
+    expect((await readKeys(host, ['ArrowRight', 'ArrowRight'])).texts).toEqual(['One, target 80%, on target: 80%', 'Two, target 80%, 7.5 points below target: 72.5%']);
+  });
 });
 
 checkContract(import.meta.dirname, samples, {

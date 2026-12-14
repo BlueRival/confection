@@ -82,6 +82,22 @@ describe('tabs', () => {
     expect([missing.selected, shownPanels(missing)]).toEqual([0, ['One']]);
   });
 
+  it('stays as it is for every key when no tab can be chosen', async () => {
+    const host = await mountSample(sampleOf([panel('One', ' disabled'), panel('Two', ' disabled')])) as TabsHost;
+    const changes = heard(host, 'change');
+    for (const key of ['ArrowRight', 'ArrowLeft', 'Home', 'End']) await press(tabsOf(host)[0]!, key);
+    expect([host.selected, changes]).toEqual([0, []]);
+  });
+
+  it('takes the name of a panel from its label, also when the label is removed, and keeps a tabindex that the page set', async () => {
+    const host = await mountSample(sampleOf([panel('One'), panel('Two', ' tabindex="-1"')]));
+    const [one, two] = [...host.children];
+    expect([one!.getAttribute('aria-label'), one!.getAttribute('tabindex'), two!.getAttribute('tabindex')]).toEqual(['One', '0', '-1']);
+    Reflect.set(one!, 'label', '');
+    await send(host, new Event('x'));
+    expect(one!.hasAttribute('aria-label')).toBe(false);
+  });
+
   it('redraws a tab when its panel changes its count, state or label', async () => {
     const host = await four({ label: 'Sections' });
     const [one, two] = [host.children[0]!, host.children[1]!];

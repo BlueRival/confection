@@ -39,6 +39,17 @@ describe('grouped-bar-chart by a person', () => {
     expect(a2).toBeNull();
     expect(bars).toHaveLength(5);
   });
+
+  it('writes the value on the highest bar, on every bar with room when labels is all, and below a negative bar', async () => {
+    const values = async (settings: object): Promise<(string | null)[]> => [...(await drawn('cf-grouped-bar-chart', { series: SERIES, data: DATA, format: 'number', ...settings }, [600, 300]))
+      .querySelectorAll('.cf-grouped-bar-chart__value')].map((text) => text.textContent);
+    expect(await values({ labels: 'none' })).toEqual([]);
+    expect(await values({ labels: 'auto' })).toEqual(['20']);
+    expect(await values({ labels: 'all' })).toEqual(['10', '5', '0', '-4', '20']);
+    const root = await drawn('cf-grouped-bar-chart', { series: SERIES, data: DATA, format: 'number', labels: 'all' }, [600, 300]);
+    const below = [...root.querySelectorAll('.cf-grouped-bar-chart__value')].find((text) => /^[-\u2212]/.test(text.textContent ?? ''));
+    expect(Number(below?.getAttribute('y'))).toBeGreaterThan(Math.max(...boxesOf(root, '.cf-bar-chart__bar').map((bar) => bar?.y1 ?? 0)));
+  });
 });
 
 checkContract(import.meta.dirname, samples, {

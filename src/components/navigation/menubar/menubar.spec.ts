@@ -69,6 +69,15 @@ describe('menubar', () => {
     expect(focused()).toBe('Export as');
   });
 
+  it('opens the menu of a name found by its letter while another menu is open, and follows a link with Space', async () => {
+    const { name, focused, opened, keys } = await bar();
+    await keys('ArrowDown', 'ArrowRight', 'h');
+    expect([opened(), focused()]).toEqual([['Help'], 'Help']);
+    const clicks = heard(name('Guide'), 'click');
+    await keys('ArrowDown', ' ');
+    expect(clicks).toHaveLength(1);
+  });
+
   it('opens a submenu by Right, and closes only the submenu by Left and by Escape', async () => {
     const { focused, opened, keys } = await bar();
     for (const back of ['ArrowLeft', 'Escape']) {

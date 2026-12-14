@@ -5,6 +5,7 @@ import { checkContract } from '../../../../spec-support/contract.ts';
 import { checkReading } from '../../../../spec-support/chart-reading.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { allInside, heard, inside, point, press, textsOf } from '../../../../spec-support/user.ts';
+import { drawChart } from '../../../../spec-support/chart-drawing.ts';
 import { samples } from './heatmap.samples.ts';
 
 describe('heatmap', () => {
@@ -84,6 +85,13 @@ describe('heatmap', () => {
     await point(area, 'pointerdown', { clientX: 890, clientY: bottom - 5 });
     await point(area, 'pointermove', { clientX: 890, clientY: 2 });
     expect(live(host)).toBe('');
+  });
+
+  it('shortens a column name that has no room to its short name, or to its first letters, and breaks a long row name into two lines', async () => {
+    const columns = [{ key: 'a', label: 'Alexandria harbor north', short: 'AHN' }, { key: 'b', label: 'Barcelona harbor south' }, { key: 'c', label: 'Cork' }];
+    const root = await drawChart('cf-heatmap', { rows: [{ key: 'r', label: 'Containers received on weekdays' }], columns, data: [{ row: 'r', column: 'a', value: 1 }] }, 360);
+    expect([...root.querySelectorAll('svg text[text-anchor="middle"].cf-chart-axis__category')].map((text) => text.textContent)).toEqual(['AHN', 'Bar', 'Cork']);
+    expect([...root.querySelectorAll('tspan')].map((line) => line.getAttribute('dy'))).toEqual(['-0.2em', '1.2em']);
   });
 
   checkReading(samples, { atEnd: 'stays' });

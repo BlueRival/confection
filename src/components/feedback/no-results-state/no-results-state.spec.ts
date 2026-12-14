@@ -25,6 +25,22 @@ describe('how a no results state is used', () => {
     expect(textsOf(host, '[part="clear"]')).toEqual(['Clear filters']);
     expect(textsOf(host, '[part="title"]')).toEqual(['No results match "zzz" with these filters']);
   });
+
+  it('cuts a long search in the title, and says what was searched or which filters are on', async () => {
+    const host = await mountElement('cf-no-results-state', { query: 'x'.repeat(61), searched: 'all projects' });
+    expect([textsOf(host, '[part="query"]'), textsOf(host, '[part="text"]')]).toEqual([[`"${'x'.repeat(60)}..."`], ['We searched all projects.']]);
+    Object.assign(host, { query: 'x'.repeat(60), filters: ['Open', 'Mine'] });
+    await rendered();
+    expect([textsOf(host, '[part="query"]'), textsOf(host, '[part="text"]')]).toEqual([[`"${'x'.repeat(60)}"`], ['Open and Mine.']]);
+  });
+
+  it('shows the suggestions of the page in place of its own', async () => {
+    const host = await mountElement('cf-no-results-state', { query: 'zzz' });
+    expect(textsOf(host, 'li')).toHaveLength(3);
+    Reflect.set(host, 'suggestions', ['Ask an admin']);
+    await rendered();
+    expect(textsOf(host, 'li')).toEqual(['Ask an admin']);
+  });
 });
 
 checkContract(import.meta.dirname, samples, {

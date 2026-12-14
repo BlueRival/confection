@@ -38,6 +38,12 @@ describe('app shell behavior', () => {
       sizes.push(size());
     }
     expect(sizes).toEqual(['', '70px', '124px']);
+    // It still does after the page has moved the shell to another place.
+    const other = document.body.appendChild(document.createElement('div'));
+    other.append(host);
+    Object.defineProperty(header, 'offsetHeight', { value: 50, configurable: true });
+    await resize();
+    expect(size()).toBe('50px');
   });
 
   it('draws the navigation, banner and pane only when they have content, and sets compact density on the host', async () => {

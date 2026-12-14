@@ -65,6 +65,15 @@ describe('button-group', () => {
     expect(document.activeElement).toBe(a);
   });
 
+  it('goes to its last button with End and to its first with Home', async () => {
+    const { buttons } = await toolbar();
+    const [a, , , d] = buttons;
+    await press(a!, 'End');
+    expect([document.activeElement, stops(buttons)]).toEqual([d, ['-1', '-1', '-1', '0']]);
+    await press(d!, 'Home');
+    expect([document.activeElement, stops(buttons)]).toEqual([a, ['0', '-1', '-1', '-1']]);
+  });
+
   it('says what it is: a labeled group, or a toolbar with its direction', async () => {
     const plain = await mountElement('cf-button-group', { label: 'Actions' }, THREE);
     const group = inside(plain, '[part="group"]');
@@ -82,7 +91,12 @@ describe('button-group', () => {
     await rendered();
     await rendered();
     expect(stops(buttons)).toEqual(['0', '-1', '-1', '-1']);
+    Reflect.set(host, 'toolbar', false);
+    await rendered();
+    await rendered();
+    expect(stops(buttons)).toEqual([null, null, null, null]);
   });
+
   it('moves the Tab stop to a button that takes the focus, and ignores focus when it is not a toolbar', async () => {
     const { buttons } = await toolbar();
     await through(buttons[2]!, new FocusEvent('focusin', { bubbles: true, composed: true }));

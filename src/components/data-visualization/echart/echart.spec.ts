@@ -228,6 +228,16 @@ describe('the drawing of an echart', () => {
     expect(sizes()).toEqual(['cf-echart__chart--md']);
   });
 
+  it('warns once, not at every drawing, that it removed the colors of the option', async () => {
+    const warn = vi.spyOn(console, 'warn').mockImplementation(() => undefined);
+    const host = await mountElement('cf-echart', { option: { ...OPTION, color: ['red'] } });
+    Reflect.set(host, 'option', { ...OPTION, color: ['blue'] });
+    await rendered();
+    expect(warn.mock.calls.map(([text]) => String(text).slice(0, 47))).toEqual(['cf-echart: color settings in the option were re']);
+    expect(JSON.stringify(engine.options.at(-1))).not.toContain('blue');
+    warn.mockRestore();
+  });
+
   it('removes the chart when the option is taken away or the element leaves the page', async () => {
     const host = await mountElement('cf-echart', { option: OPTION });
     calls();

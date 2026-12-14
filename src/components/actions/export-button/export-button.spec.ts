@@ -25,13 +25,13 @@ const exporter = (settings: Record<string, unknown> = {}): Promise<ExportHost> =
 
 describe('what an export button does differently from a split button', () => {
   it('asks for the chosen format once, and sends cf-export in place of cf-select, when it has several formats', async () => {
-    const host = await exporter({ formats: ['csv', { value: 'json', label: 'JSON lines' }, 'xls'] });
+    const host = await exporter({ formats: ['csv', { value: 'json', label: 'JSON lines' }, 'xls', { value: 'pdf' }] });
     const [asked, selected, clicks] = [heard(host, 'cf-export'), heard(host, 'cf-select'), heard(host, 'click')];
     const trigger = inside(host, '[part="trigger"]');
     expect([trigger.getAttribute('aria-haspopup'), trigger.getAttribute('aria-expanded'), textsOf(host, '[part="trigger"] span')]).toEqual(['menu', 'false', ['Export']]);
-    expect(textsOf(host, '[role="menuitem"]')).toEqual(['CSV (.csv)', 'JSON lines', 'XLS']);
+    expect(textsOf(host, '[role="menuitem"]')).toEqual(['CSV (.csv)', 'JSON lines', 'XLS', 'PDF (.pdf)']);
     await press(trigger, 'ArrowUp');
-    expect([host.open, host.shadowRoot?.activeElement?.textContent]).toEqual([true, 'XLS']);
+    expect([host.open, host.shadowRoot?.activeElement?.textContent]).toEqual([true, 'PDF (.pdf)']);
     await click(allInside(host, '[role="menuitem"]')[1]!);
     expect([asked, selected, clicks, host.open]).toEqual([[{ format: 'json' }], [], [], false]);
   });

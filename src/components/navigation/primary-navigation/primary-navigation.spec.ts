@@ -159,6 +159,18 @@ describe('primary-navigation', () => {
       } finally { restore(); }
     });
 
+    it('closes an open panel when its entry leaves the row, and keeps it open while its entry stays', async () => {
+      const { host, resize, restore } = await row(400);
+      try {
+        await click(allInside(host, GROUP)[0] as HTMLElement);
+        expect(openLinks(host)).toEqual(['Search', 'Requests']);
+        await resize(399);
+        expect(openLinks(host)).toEqual(['Search', 'Requests']);
+        await resize(280);
+        expect(allInside(host, `${PANEL}--open`)).toEqual([]);
+      } finally { restore(); }
+    });
+
     it('moves focus to the More button when the entry that has it leaves the row', async () => {
       const { host, resize, restore } = await row(400);
       try {

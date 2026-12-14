@@ -39,6 +39,15 @@ describe('segmented-control', () => {
     expect((await press(segments[0]!, 'a')).defaultPrevented).toBe(false);
   });
 
+  it('follows the direction of the page with the left and right arrows', async () => {
+    const { host, segments } = await period({ value: 'day' });
+    host.style.direction = 'rtl';
+    await press(segments[0]!, 'ArrowLeft');
+    expect(host.value).toBe('week');
+    await press(segments[1]!, 'ArrowRight');
+    expect(host.value).toBe('day');
+  });
+
   it('tells the page once for each change with the exact value, and not when the chosen option is chosen again', async () => {
     const { host, segments } = await period();
     const [inputs, changes] = [heard(host, 'input'), heard(host, 'change')];

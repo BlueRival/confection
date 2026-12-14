@@ -34,6 +34,11 @@ describe('horizontal-bar-chart by a person', () => {
     expect(a?.x0).toBe(b?.x0);
     expect([c, d]).toEqual([null, null]);
   });
+
+  it('breaks a long name into lines that sit around the middle of its bar', async () => {
+    const root = await drawn('cf-horizontal-bar-chart', { data: [{ label: 'One', value: 1 }, { label: 'Regional containers received on weekdays', value: 2 }], sort: 'none' }, [360, 300]);
+    expect([...root.querySelectorAll('tspan')].map((line) => line.getAttribute('dy'))).toEqual(['0.32em', '-0.28em', '1.2em']);
+  });
 });
 
 checkContract(import.meta.dirname, samples, {

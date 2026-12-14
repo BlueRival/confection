@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { mount, rendered } from '../../../../spec-support/mount.ts';
 import './date-picker.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
@@ -80,6 +80,16 @@ describe('date-picker', () => {
     await enter(field, '10/20/2026');
     await send(field, new Event('change'));
     expect([changes.length, internalsOf(host).validationMessage]).toEqual([1, '']);
+  });
+
+  it('submits the form when Enter is pressed in the field, but not the Enter that ends a word of an input method', async () => {
+    const form = await mount<HTMLFormElement>('<form><cf-date-picker label="Due"></cf-date-picker></form>');
+    const submit = vi.spyOn(form, 'requestSubmit').mockImplementation(() => undefined);
+    const field = inside<HTMLInputElement>(inside(form, 'cf-date-picker'), 'input');
+    await press(field, 'Enter', { isComposing: true });
+    expect(submit).not.toHaveBeenCalled();
+    await press(field, 'Enter');
+    expect(submit).toHaveBeenCalledTimes(1);
   });
 
   it('opens with Alt+Arrow Down but not with Arrow Down, moves the focus into the calendar, and closes with Escape and focus back on the button', async () => {

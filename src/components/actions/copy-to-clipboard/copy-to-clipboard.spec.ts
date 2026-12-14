@@ -65,7 +65,12 @@ describe('copy-to-clipboard', () => {
     host.value = 'given';
     host.target = '#source';
     await host.copy();
-    expect(written).toEqual(['from field', 'own text', 'given']);
+    const command = Object.assign(document.createElement('pre'), { id: 'command', textContent: ' npm test ' });
+    document.body.append(command);
+    host.value = '';
+    host.target = '#command';
+    await host.copy();
+    expect(written).toEqual(['from field', 'own text', 'given', 'npm test']);
   });
 
   it('says Could not copy, tells the page with the text, and returns to rest when the browser refuses', async () => {

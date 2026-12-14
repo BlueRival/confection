@@ -227,7 +227,11 @@ describe('where the list of a combobox opens', () => {
     const submit = vi.spyOn(form, 'requestSubmit').mockImplementation(() => undefined);
     const input = inside<HTMLInputElement>(host, 'input');
     await enter(input, 'Cherry');
-    await press(input, ['Escape', 'Enter']);
+    await press(input, 'Escape');
+    // The Enter that ends a word of an input method belongs to the input method.
+    await press(input, 'Enter', { isComposing: true });
+    expect(submit).not.toHaveBeenCalled();
+    await press(input, 'Enter');
     expect(submit).toHaveBeenCalledTimes(1);
     expect(internalsOf(host).value).toBe('cherry');
   });
