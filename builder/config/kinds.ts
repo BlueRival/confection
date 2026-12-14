@@ -64,9 +64,6 @@ export function choice<const Values extends readonly [string | number, ...(strin
   return schema;
 }
 
-/** The id of a system or of a product: it is used as the name of a directory. */
-export const identifier = () => pattern(/^[A-Za-z0-9][A-Za-z0-9_-]*$/, 'letters, digits, "-" and "_", starting with a letter or digit');
-
 const SITE_NAME = /^[A-Za-z0-9]([A-Za-z0-9-]*[A-Za-z0-9])?(\.[A-Za-z0-9]([A-Za-z0-9-]*[A-Za-z0-9])?)*$/;
 /** A site, mail domain, or service domain: host names separated by dots, with no scheme, port, or path. */
 export const siteName = () => pattern(SITE_NAME, 'a host name such as example.com');

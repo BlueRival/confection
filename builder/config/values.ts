@@ -70,7 +70,3 @@ export function nearest(word: string, candidates: readonly string[]): string | n
   }
   return best !== null && bestDistance <= limit ? best : null;
 }
-
-// How deep the lists and maps of a config file may nest. The parsers of YAML and JSON read a level with a call, so a text that is deeper than the stack takes
-// would end in a RangeError without a place in the file. A config nests a few levels, so this is far above any real file and far below the stack.
-export const MAX_NESTING = 100;

@@ -1,12 +1,11 @@
 // The design tokens as data, for the description of the library: every name of the `tokens` module with its custom property, its type, what it is for, and
 // its value in each theme with the token that the value points at. Decided here, without a file, from the same tokens that the stylesheet is written from.
 import { z } from 'zod';
-import { customMediaName } from '../../boundaries/breakpoints-file.ts';
 import { describedTokenSchema } from '../../boundaries/token-description.ts';
 import type { DescribedToken } from '../../boundaries/token-description.ts';
 import { BuilderError } from '../../pipeline/builder-error.ts';
 import { aliasTarget, isAlias } from '../../services/token-values.ts';
-import { TYPE_PROPS, entries, index, refName } from './token-css.ts';
+import { TYPE_PROPS, customMediaName, entries, index, refName } from './token-css.ts';
 import type { Token, TokenNames } from './token-css.ts';
 
 const partsSchema = z.record(z.string(), z.unknown());

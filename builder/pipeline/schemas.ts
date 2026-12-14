@@ -11,9 +11,6 @@ import { BuilderError, messageOf } from './builder-error.ts';
  */
 export const functionOf = <Signature extends (...args: never[]) => unknown>() => z.custom<Signature>((value) => typeof value === 'function', 'expected a function');
 
-/** The schema of bytes, for a file's content that is read and written as it is. A value is checked once to be bytes and is passed on as it is. */
-export const bytesSchema = z.custom<Uint8Array>((value) => value instanceof Uint8Array, 'expected bytes');
-
 /** The value as `schema` reads it. A value that does not fit is a builder error: what the value is (a file, or a token of a file), then what is wrong and where. */
 export function parsed<Schema extends z.ZodType>(schema: Schema, value: unknown, what: string): z.infer<Schema> {
   const result = schema.safeParse(value);

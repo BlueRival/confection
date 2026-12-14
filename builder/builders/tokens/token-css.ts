@@ -2,9 +2,7 @@
 // theme, the dark block, and the text of each file of dist/tokens. The edge that reads the token files is build-tokens.ts.
 // The prefix of the system (brand/brand.json) is an argument of every function that writes a name, so the code holds no brand.
 import { z } from 'zod';
-import { parseBreakpointsFile, customMediaName } from '../../boundaries/breakpoints-file.ts';
-import { parseTokenValues } from '../../boundaries/token-values.ts';
-import type { TokenTheme, TokenValues } from '../../boundaries/token-values.ts';
+import type { TokenValues } from '../../boundaries/token-values.ts';
 import { BuilderError } from '../../pipeline/builder-error.ts';
 import { parsed } from '../../pipeline/schemas.ts';
 import { aliasTarget, isAlias } from '../../services/token-values.ts';
@@ -271,18 +269,14 @@ export function tokensCss(names: TokenNames, light: readonly Token[], dark: read
 const breakpointsOf = (light: readonly Token[]): [string, number][] =>
   light.filter((token) => token.path[0] === 'breakpoint').map((token) => [token.path[1] ?? '', valueOf(dimensionSchema, token).value]);
 
+/** The name of the custom media of a size class (`--ec-size-medium`): the one place that makes it, for the custom media file and for the pages that show it. */
+export const customMediaName = (prefix: string, sizeClass: string): string => `--${prefix}-size-${sizeClass}`;
+
 /** The text of css/custom-media.css: one query for each breakpoint token. */
 export const customMediaCss = (prefix: string, light: readonly Token[]): string =>
   `/* ${HEADER} */\n${breakpointsOf(light)
     .map(([name, pixels]) => `@custom-media ${customMediaName(prefix, name)} (min-width: ${pixels}px);`)
     .join('\n')}\n`;
-
-/** The text of json/breakpoints.json: the pixels of each breakpoint by name. It is written as the reader reads it, so text that does not parse with the one definition of the breakpoints is never written. */
-export function breakpointsJson(light: readonly Token[]): string {
-  const text = `${JSON.stringify(Object.fromEntries(breakpointsOf(light)), null, 2)}\n`;
-  parseBreakpointsFile(text);
-  return text;
-}
 
 /** Every member of every token of a theme by its dotted name, with its value and no reference. */
 export function flatOf(names: TokenNames, tokens: readonly Token[]): TokenValues {
@@ -290,13 +284,6 @@ export function flatOf(names: TokenNames, tokens: readonly Token[]): TokenValues
   const out: Record<string, string> = {};
   for (const token of tokens) for (const [segments, value] of entries(names, token, byPath, false)) out[segments.join('.')] = value;
   return out;
-}
-
-/** The text of json/tokens.light.json and json/tokens.dark.json for `theme`. It is written as the readers read it, so text that does not parse with the one definition of the token values is never written. */
-export function flatJson(names: TokenNames, tokens: readonly Token[], theme: TokenTheme): string {
-  const text = `${JSON.stringify(flatOf(names, tokens), null, 2)}\n`;
-  parseTokenValues(text, theme);
-  return text;
 }
 
 /** The text of js/tokens.mjs: both themes by name and as a pair. */
