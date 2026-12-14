@@ -42,7 +42,7 @@ export class CfLiveRegionAnnouncer {
   private readonly draining: Record<Politeness, boolean> = { polite: false, assertive: false };
   private readonly clearTimers: Record<Politeness, number> = { polite: 0, assertive: 0 };
   // Resolved by componentDidLoad: the regions exist from then on.
-  private markLoaded: () => void = () => undefined;
+  private markLoaded!: () => void;
   private readonly loaded = new Promise<void>((resolve) => { this.markLoaded = resolve; });
   private ready: Promise<void> = this.loaded.then(() => sleep(PRIME_DELAY));
 

@@ -46,9 +46,7 @@ export abstract class CfMenuBase {
   };
 
   /** The edge of the button that the menu lines up with. */
-  protected edge(): MenuAlign {
-    return 'start';
-  }
+  protected abstract edge(): MenuAlign;
 
   /** Whether the menu cannot open now. */
   protected blocked(): boolean {

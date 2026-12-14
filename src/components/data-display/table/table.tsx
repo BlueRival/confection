@@ -4,7 +4,6 @@ import { Component, Element, Prop, h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { applyDefaults } from '../../../shared/defaults';
 import { CfSkeletonElement, DEFAULT_SKELETON_ROWS, lineShape, skeletonColumns, skeletonLabel } from '../../../shared/skeleton';
-import type { SkeletonKind } from '../../../shared/skeleton';
 import { cellContent } from './table.helpers';
 import type { TableCell, TableColumn } from './table.types';
 
@@ -83,8 +82,6 @@ export class CfTable extends CfSkeletonElement {
   @Prop({ mutable: true }) totals: TableCell[] = [];
   /** The number of rows that the skeleton draws while it is a skeleton. The default is 5. */
   @Prop() override skeletonRows = DEFAULT_SKELETON_ROWS;
-
-  protected override skeletonKind: SkeletonKind = 'rows';
 
   componentWillRender(): void {
     applyDefaults<CfTable>(this, DEFAULTS);

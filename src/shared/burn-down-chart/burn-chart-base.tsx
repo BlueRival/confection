@@ -21,9 +21,9 @@ export abstract class CfBurnChartBase extends CfChart {
   @Event({ eventName: 'cf-point-focus', bubbles: true, composed: true, cancelable: false }) cfPointFocus!: EventEmitter<{ index: number; date: string | undefined; values: Record<string, number | null | undefined> }>;
 
   // The prefix of the CSS classes of the marks.
-  protected get prefix(): string { return 'cf-burn-down-chart'; }
+  protected abstract get prefix(): string;
   protected get dates(): ChartRow[] { return this.data ?? []; }
-  protected get lines(): BurnLine[] { return []; }
+  protected abstract get lines(): BurnLine[];
 
   // An ideal line moves in equal steps on each weekday and stays level on Saturday and Sunday.
   protected ideal(from: number, to: number): number[] { return idealValues(this.dates.map((d) => time(d.date)), from, to); }

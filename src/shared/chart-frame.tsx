@@ -79,7 +79,7 @@ export abstract class CfChartFrame extends CfSkeletonElement {
   // The height of the drawing, from `size`.
   get height(): number { return HEIGHTS[this.size] ?? HEIGHTS.md; }
   protected get fmt(): FormatOptions { return { format: this.format, unit: this.unit }; }
-  protected get points(): ChartPoint[] { return []; }
+  protected abstract get points(): ChartPoint[];
   protected abstract get tableColumns(): string[];
   protected abstract get tableRows(): string[][];
 

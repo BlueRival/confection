@@ -71,7 +71,7 @@ export function skeletonStateOf(element: Element): boolean {
 // `@Prop() skeletonRows = DEFAULT_SKELETON_ROWS;`.
 export const DEFAULT_SKELETON_ROWS = 5;
 
-export type SkeletonKind = 'area' | 'rows' | 'lines' | 'line';
+export type SkeletonKind = 'area' | 'lines' | 'line';
 
 const shapeClass = (variant: string): string => (variant ? `cf-skeleton-shape cf-skeleton-shape--${variant}` : 'cf-skeleton-shape');
 
@@ -89,23 +89,20 @@ const area = (height: unknown): VNode => (typeof height === 'number' && height >
   ? <span class="cf-skeleton-shape cf-skeleton-shape--panel" style={{ blockSize: `${height}px` }}></span>
   : shape('block'));
 // The drawings, by what the component shows when its data is there.
-const DRAWINGS: Record<SkeletonKind, (height: unknown, rows: number) => VNode | VNode[]> = {
+const DRAWINGS: Record<SkeletonKind, (height: unknown) => VNode | VNode[]> = {
   // A chart, a map, or a grid of cells: one area.
   area,
-  // A table or a list: as many rows as the component says, each the height of a row of data.
-  rows: (_height, rows) => Array.from({ length: rows }, () => <div class="cf-skeleton-loader__row">{shape()}</div>),
   // Lines of text: a heading and three lines.
   lines: () => [shape('title'), shape(), shape(), shape('medium')],
   // A small chart that sits in a line of text or in a cell.
   line: () => shape(),
 };
 
-// The skeleton of a component: `kind` is area, rows, lines, or line, `height` is the height that the component states, if
-// it states one, and `rows` is the number of rows of a list. It is hidden from assistive technology, because the component
-// itself says that it is busy.
-export const skeletonOf = (kind: SkeletonKind, height: unknown, rows: number): VNode => (
-  <div part="skeleton" class={kind === 'rows' ? 'cf-skeleton-loader__layout cf-skeleton-loader__layout--rows' : 'cf-skeleton-loader__layout'} aria-hidden="true">
-    {DRAWINGS[kind](height, rows)}
+// The skeleton of a component: `kind` is area, lines, or line, and `height` is the height that the component states, if it
+// states one. It is hidden from assistive technology, because the component itself says that it is busy.
+export const skeletonOf = (kind: SkeletonKind, height?: unknown): VNode => (
+  <div part="skeleton" class="cf-skeleton-loader__layout" aria-hidden="true">
+    {DRAWINGS[kind](height)}
   </div>
 );
 
@@ -133,7 +130,7 @@ export abstract class CfSkeletonElement {
   renderSkeleton?(rows: number): VNode;
   abstract renderLoaded(): VNode | VNode[] | null;
 
-  // Which skeleton the component draws: area, rows, lines, or line.
+  // Which skeleton a component without its own renderSkeleton draws: area, lines, or line.
   protected skeletonKind: SkeletonKind = 'lines';
 
   /** True while this component shows its skeleton, by its own flag or by one above it. The component sets it. */
@@ -188,7 +185,6 @@ export abstract class CfSkeletonElement {
 
   render(): VNode | VNode[] | null {
     if (!this.skeletonActive) return this.renderLoaded();
-    const rows = rowCount(this.skeletonRows);
-    return this.renderSkeleton ? this.renderSkeleton(rows) : skeletonOf(this.skeletonKind, this.statedHeight, rows);
+    return this.renderSkeleton ? this.renderSkeleton(rowCount(this.skeletonRows)) : skeletonOf(this.skeletonKind, this.statedHeight);
   }
 }

@@ -78,7 +78,6 @@ export class CfTimePicker extends CfComboboxBase {
   }
 
   protected override get listed(): ComboOption[] { return this.times; }
-  protected override get known(): ComboOption[] { return this.times; }
   protected override labelOf(value: string): string { return formatTime(value); }
   protected override textFor(value: string): string { return formatTime(value); }
 

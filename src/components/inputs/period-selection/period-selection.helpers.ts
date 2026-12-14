@@ -28,8 +28,6 @@ const presetRanges = (today: string): { last30: PeriodRange } & Record<string, P
   };
 };
 
-export const resolvePeriod = (period: string, today: string): PeriodRange | null => presetRanges(today)[period] ?? null;
-
 // The period a preset names on the given day. A name that is not a preset gives the default period.
 export const appliedFor = (period: string, today: string): AppliedPeriod => {
   const ranges = presetRanges(today);

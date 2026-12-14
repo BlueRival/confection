@@ -4,7 +4,6 @@ import type { VNode } from '@stencil/core';
 import { headingTag } from '../../../shared/heading';
 import { Icon } from '../../../shared/icon/icon';
 import { CfSkeletonElement, DEFAULT_SKELETON_ROWS, lineShape } from '../../../shared/skeleton';
-import type { SkeletonKind } from '../../../shared/skeleton';
 import type { SummaryRow } from './summary-card.types';
 import type { CardVariant } from '../../../shared/setting-types';
 
@@ -52,8 +51,6 @@ export class CfSummaryCard extends CfSkeletonElement {
   @Prop() href = '';
   /** The number of rows that the skeleton draws while it is a skeleton. The default is 5. */
   @Prop() override skeletonRows = DEFAULT_SKELETON_ROWS;
-
-  protected override skeletonKind: SkeletonKind = 'rows';
 
   // The eyebrow and the title, which the page gives the card before its data arrives. The skeleton draws them too.
   private renderHeader(): VNode | null {

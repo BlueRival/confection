@@ -67,7 +67,7 @@ export class CfCard extends CfSkeletonElement {
   }
 
   private renderHeader(): VNode | null {
-    if (this.skeletonActive) return <header class="cf-card__header">{skeletonOf('lines', undefined, 0)}</header>;
+    if (this.skeletonActive) return <header class="cf-card__header">{skeletonOf('lines')}</header>;
     if (!(this.eyebrow || this.heading || this.meta)) return null;
     const Heading = headingTag(this.headingLevel);
     return (
