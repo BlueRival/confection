@@ -1,5 +1,5 @@
 // Implements layouts/form-page/spec.md, spec version 0.2.0. Renders the css-elements form page inside its shadow root.
-import { Component, Element, Method, Prop, h } from '@stencil/core';
+import { Component, Element, Method, Prop, State, h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { headingTag } from '../../../shared/heading';
 import { isSlot, SlotWatcher } from '../../../shared/slots';
@@ -59,10 +59,21 @@ export class CfFormPage {
   /** The heading of the side section. */
   @Prop() asideHeading = 'Get help';
 
+  // Help text may hold no link, so the help region takes the focus while it scrolls, and the keyboard can scroll it.
+  @State() asideScrolls = false;
+
   private readonly slots = new SlotWatcher(() => this.host);
   // The action buttons that this page made full width, so it can take the attribute off again.
   private readonly widened = new WeakSet<Element>();
   private readonly resize = resizeObserver(() => this.fitActions());
+  private aside?: HTMLElement;
+  private readonly asideResize = resizeObserver(() => { this.asideScrolls = this.aside !== undefined && this.aside.scrollHeight > this.aside.clientHeight; });
+  private readonly takeAside = (aside?: HTMLElement): void => {
+    if (aside === this.aside) return;
+    this.asideResize.disconnect();
+    this.aside = aside;
+    if (aside) this.asideResize.observe(aside);
+  };
   private readonly onActionsChange = (): void => this.fitActions();
 
   connectedCallback(): void {
@@ -73,6 +84,7 @@ export class CfFormPage {
   disconnectedCallback(): void {
     this.slots.disconnect();
     this.resize.disconnect();
+    this.asideResize.disconnect();
   }
 
   componentDidRender(): void {
@@ -118,7 +130,8 @@ export class CfFormPage {
 
   private renderAside(): VNode {
     return (
-      <aside part="aside" class="cf-form-page__aside" aria-labelledby={this.asideHeading ? 'aside-title' : undefined} aria-label={this.asideHeading ? undefined : 'Help'}>
+      <aside part="aside" class="cf-form-page__aside" ref={this.takeAside} tabindex={this.asideScrolls ? '0' : undefined}
+        aria-labelledby={this.asideHeading ? 'aside-title' : undefined} aria-label={this.asideHeading ? undefined : 'Help'}>
         {this.asideHeading ? <h2 part="aside-title" class="cf-form-page__aside-title" id="aside-title">{this.asideHeading}</h2> : null}
         <slot name="aside"></slot>
       </aside>

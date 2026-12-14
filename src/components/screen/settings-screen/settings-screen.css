@@ -180,5 +180,14 @@
       position: sticky;
       inset-block-start: calc(var(--cf-space-1000) * 2);
     }
+
+    /* Longer than the window, it scrolls by itself. On paper it is printed whole. */
+    @media screen {
+      .cf-settings-screen__nav {
+        max-block-size: calc(100dvh - var(--cf-space-1000) * 2 - var(--cf-space-300));
+        overflow-y: auto;
+        overscroll-behavior: contain;
+      }
+    }
   }
 }

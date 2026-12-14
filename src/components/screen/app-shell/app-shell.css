@@ -141,5 +141,20 @@
       inset-block-start: calc(var(--_header-size) + var(--cf-space-500));
       align-self: start;
     }
+
+    /* Longer than the window, it scrolls by itself. On paper it is printed whole. */
+    @media screen {
+      .cf-app-shell__nav {
+        /* A region that scrolls cuts off what is drawn outside it, so it has room for the focus ring of a link at its edge. */
+        --_ring: calc(var(--cf-focus-ring-width) + var(--cf-focus-ring-offset));
+
+        inset-block-start: calc(var(--_header-size) + var(--cf-space-500) - var(--_ring));
+        max-block-size: calc(100dvh - var(--_header-size) - var(--cf-space-500) - var(--cf-space-300));
+        margin: calc(var(--_ring) * -1);
+        padding: var(--_ring);
+        overflow-y: auto;
+        overscroll-behavior: contain;
+      }
+    }
   }
 }

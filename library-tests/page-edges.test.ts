@@ -31,8 +31,10 @@ describe.each(ENGINE_NAMES)('a page in %s', (engine) => {
     await page.setViewportSize({ width: 1280, height: 800 });
     const read = (): Promise<number[]> => page.evaluate((start) => {
       const box = (element: string, part: string): DOMRect => document.querySelector(`${start}-${element}`)?.shadowRoot?.querySelector(`[part="${part}"]`)?.getBoundingClientRect() ?? new DOMRect();
+      const nav = document.querySelector(`${start}-app-shell`)?.shadowRoot?.querySelector('[part="nav"]');
+      const room = nav ? Number.parseFloat(getComputedStyle(nav).paddingTop) : Number.NaN;
       const [bar, name] = [box('app-header', 'bar'), box('app-header', 'identity')];
-      return [box('app-shell', 'nav').top - box('app-shell', 'main').top, name.top - bar.top - (bar.bottom - name.bottom)].map(Math.round);
+      return [box('app-shell', 'nav').top + room - box('app-shell', 'main').top, name.top - bar.top - (bar.bottom - name.bottom)].map(Math.round);
     }, prefix);
     // A size is reported to the component after a frame, so the test waits for the result.
     await expect.poll(read).toEqual([0, 0]);
