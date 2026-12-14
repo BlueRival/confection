@@ -2,7 +2,7 @@
 
 Web components for React, Vue, Angular and plain HTML, built to match any brand from one config.
 
-Home page: https://bluerival.com/confection
+Home page: https://bluerival.com/oss/confection
 
 You describe a brand once: its colors, fonts, corners and line thickness. Confection builds a component library that fits it. No component needs
 styling of its own.

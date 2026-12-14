@@ -6,7 +6,7 @@ import { escaped, outsideLink } from './text.ts';
 export const LIBRARY = 'library';
 const SHEETS = ['fonts/fonts.css', 'components/tokens.css', 'components/elements.css', 'components/icons.css'].map((sheet) => `${LIBRARY}/${sheet}`);
 const REPOSITORY = 'https://github.com/BlueRival/confection';
-const HOME_PAGE = 'https://bluerival.com/confection';
+const HOME_PAGE = 'https://bluerival.com/oss/confection';
 
 export interface Page {
   /** The name of the file, which is also its address: every page is in the one folder of the site. */

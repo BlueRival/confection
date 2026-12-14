@@ -16,7 +16,7 @@
     "angular",
     "stencil"
   ],
-  "homepage": "https://bluerival.com/confection",
+  "homepage": "https://bluerival.com/oss/confection",
   "repository": {
     "type": "git",
     "url": "git+https://github.com/BlueRival/confection.git"
