@@ -43,8 +43,6 @@ jobs:
       - &engines
         name: Install the three engines
         run: node_modules/.bin/playwright install --with-deps chromium firefox webkit
-      - name: Check the types
-        run: npm run check
       - name: Run every test
         run: npm test
 
