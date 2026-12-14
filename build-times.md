@@ -103,3 +103,4 @@ unknown fault took as long as estimated or longer.
 | Release | R9 | the app header and the app shell leave the right space: a header without navigation, and a side menu under a low header | 12 | 2026-12-14 11:08 | 2026-12-14 11:10 | 2 | -83% | the cause of both faults was read in the styles before the estimate, and the test of the edges of a page already had the page to measure |
 | Release | R6 | home page | 25 | 2026-12-14 11:28 | 2026-12-14 11:31 | 4 | -84% | The website already had a page for tools and the side view of the animal, so the work was the text, an example of two files, and a tool that has no count of downloads yet |
 | Release | R7 | release process and npm package | 30 | 2026-12-14 11:31 | | | | |
+| Release | R10 | tests for the page of an item with several components, so the covered branches are back above 91.57% | 6 | 2026-12-14 11:43 | | | | |
