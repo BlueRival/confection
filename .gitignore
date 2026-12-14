@@ -166,6 +166,7 @@ src/generated/
 .frameworks/
 .minify/
 .trial/
+.docs/
 trial-apps/*/design-system/
 trial-apps/*/.angular/
 .screen-reader/

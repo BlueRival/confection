@@ -1,0 +1,89 @@
+// The documentation site of the built library, as a reader uses it. The site is read from its folder, with no server.
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import type { Browser, BrowserContext, Page } from 'playwright';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import { writeSite } from '../builder/docs-site/write-site.ts';
+import { removeInside } from '../builder/pipeline/remove-tree.ts';
+import { launch, ENGINE_NAMES } from './engines.ts';
+
+const ROOT = path.resolve(import.meta.dirname, '..');
+const ORIGIN = 'https://docs.test';
+const TYPES: Readonly<Record<string, string>> = { '.html': 'text/html', '.js': 'text/javascript', '.css': 'text/css', '.json': 'application/json', '.woff2': 'font/woff2' };
+let site: string;
+
+beforeAll(async () => {
+  site = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'docs-site-')));
+  await writeSite({ dist: path.join(ROOT, 'dist'), readme: path.join(ROOT, 'README.md'), out: site });
+});
+afterAll(() => removeInside(os.tmpdir(), site));
+
+it('has no link to a page or a heading that is not there', () => {
+  const pages = new Map(fs.readdirSync(site).filter((file) => file.endsWith('.html')).map((file) => [file, fs.readFileSync(path.join(site, file), 'utf8')]));
+  // The samples have links of their own, to addresses that are made up.
+  const outside = (html: string): string => html.replaceAll(/<div class="docs-room">.*?<cf-tabs class="docs-code"/gs, '');
+  const dead = [...pages].flatMap(([page, html]) => [...outside(html).matchAll(/ href="([^":]*)"/g)]
+    .map(([, link = '']) => link.split('#'))
+    .filter(([file = '', id]) => !file.endsWith('.css') && (id === undefined ? !pages.has(file) : !pages.get(file || page)?.includes(` id="${id}"`)))
+    .map((link) => `${page}: ${link.join('#')}`));
+  expect(dead).toEqual([]);
+});
+
+// The engines do not wait for each other, so each test has an `expect` of its own.
+describe.concurrent.each(ENGINE_NAMES)('a reader in %s', (engine) => {
+  let browser: Browser;
+  let context: BrowserContext;
+  const faults: string[] = [];
+
+  beforeAll(async () => {
+    browser = await launch(engine);
+    context = await browser.newContext({ viewport: { width: 1280, height: 800 }, reducedMotion: 'reduce' });
+    await context.route(`${ORIGIN}/**`, (route) => {
+      const file = path.join(site, new URL(route.request().url()).pathname);
+      return route.fulfill({ contentType: TYPES[path.extname(file)] ?? 'text/plain', body: fs.readFileSync(file) });
+    });
+    context.on('console', (message) => { if (['error', 'warning'].includes(message.type())) faults.push(message.text()); });
+    context.on('weberror', (error) => faults.push(error.error().message));
+  });
+  afterAll(() => browser.close());
+
+  const open = async (file: string): Promise<Page> => {
+    const page = await context.newPage();
+    await page.goto(`${ORIGIN}/${file}`);
+    await page.locator('html[data-ready]').waitFor();
+    return page;
+  };
+
+  it('sees the samples with their settings, with the page marked in the menu', async ({ expect }) => {
+    const page = await open('data-table.html');
+    const current = page.getByRole('navigation', { name: 'Documentation' }).locator('[aria-current="page"]');
+    expect([await current.innerText(), await page.locator('.docs-room').first().locator('tbody tr').count() > 1]).toEqual(['Data table', true]);
+    expect(faults).toEqual([]);
+  });
+
+  it('starts at the top of a page whose samples take the focus', async ({ expect }) => {
+    const page = await open('error-summary.html');
+    expect(await page.evaluate(() => [scrollY, document.activeElement?.localName])).toEqual([0, 'body']);
+  });
+
+  it('chooses a framework once, for every sample and every page', async ({ expect }) => {
+    const shown = (page: Page): Promise<string[]> => page.locator('.docs-code').getByRole('tab', { selected: true }).allInnerTexts();
+    const first = await open('button.html');
+    await first.locator('.docs-code').first().getByRole('tab', { name: 'Vue' }).click();
+    await expect.poll(() => shown(first)).toEqual(['Vue', 'Vue', 'Vue']);
+    const second = await open('badge.html');
+    await expect.poll(() => shown(second)).toEqual(['Vue', 'Vue', 'Vue']);
+    expect(faults).toEqual([]);
+  });
+
+  it('opens a window with a button, and a link of a sample goes nowhere', async ({ expect }) => {
+    const page = await open('modal-dialog.html');
+    expect(await page.getByRole('dialog').count()).toBe(0);
+    await page.getByRole('button', { name: 'Open the sample' }).first().click();
+    await page.getByRole('dialog').waitFor();
+    const links = await open('link.html');
+    await links.locator('.docs-room a').first().click();
+    expect([links.url(), faults]).toEqual([`${ORIGIN}/link.html`, []]);
+  });
+});

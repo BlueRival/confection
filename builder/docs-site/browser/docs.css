@@ -1,0 +1,44 @@
+/* The styles of the documentation site itself. Every value comes from a token of the library, so the site follows the brand it is built with. */
+html { scroll-padding-block-start: calc(var(--cf-space-1000) * 1.5); }
+body { margin: 0; background: var(--cf-color-background-canvas); color: var(--cf-color-text-primary); font-family: var(--cf-type-body-md-font-family); font-size: var(--cf-type-body-md-font-size); line-height: var(--cf-type-body-md-line-height); }
+
+.docs-page { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--cf-space-300); max-inline-size: 72rem; padding-block-end: var(--cf-space-800); }
+.docs-page > section, .docs-sample { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--cf-space-200); }
+.docs-page > section { margin-block-start: var(--cf-space-300); }
+.docs-page p, .docs-page ul, .docs-page ol, .docs-page :is(h1, h2, h3) { margin-block: 0; }
+.docs-page > p, .docs-page > ul, .docs-page > ol, .docs-page > section > :is(p, ul, ol), .docs-lead { max-inline-size: 46rem; }
+.docs-page > :is(ul, ol), .docs-page > section > :is(ul, ol):not([class]) { display: grid; gap: var(--cf-space-100); padding-inline-start: var(--cf-space-300); }
+.docs-page a:not([class]) { color: var(--cf-color-text-link); }
+.docs-page > h2 { margin-block-start: var(--cf-space-300); }
+
+.docs-head { display: grid; gap: var(--cf-space-150); }
+.docs-head .cf-eyebrow-label a { color: inherit; }
+
+.docs-sample + .docs-sample { margin-block-start: var(--cf-space-400); }
+/* A sample is a room of its own: what it fixes to the window stays inside it, and its components measure their width against it. */
+.docs-room { position: relative; box-sizing: border-box; container-type: inline-size; contain: layout; margin-block: 0; min-inline-size: 0; }
+/* A list that a reader opens is drawn over the code below the sample. */
+.docs-room:focus-within { z-index: 1; }
+.docs-open { justify-self: start; }
+.docs-sample:has(.docs-open) .docs-room { block-size: 0; }
+
+.docs-table { overflow-x: auto; overflow-y: hidden; border: var(--cf-border-width-thin) solid var(--cf-color-border-subtle); border-radius: var(--cf-radius-container); background: var(--cf-color-background-surface); }
+.docs-table:focus-visible { outline: var(--cf-focus-ring-width) solid var(--cf-focus-ring-color); outline-offset: var(--cf-focus-ring-offset); }
+.docs-table table { inline-size: 100%; border-collapse: collapse; }
+.docs-table :is(th, td) { padding: var(--cf-space-100) var(--cf-space-150); text-align: start; vertical-align: top; font-weight: inherit; }
+.docs-table thead th { background: var(--cf-color-background-surface-subtle); font-weight: var(--cf-font-weight-semibold); white-space: nowrap; }
+.docs-table tbody tr { border-block-start: var(--cf-border-width-thin) solid var(--cf-color-border-subtle); }
+.docs-table td:last-child { min-inline-size: 16rem; }
+
+.docs-names, .docs-list, .docs-icons { display: grid; gap: var(--cf-space-150) var(--cf-space-300); padding: 0; list-style: none; }
+.docs-names { grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr)); }
+.docs-list { grid-template-columns: repeat(auto-fill, minmax(min(100%, 18rem), 1fr)); gap: var(--cf-space-250) var(--cf-space-400); }
+.docs-list a { font-weight: var(--cf-font-weight-semibold); }
+.docs-list p { color: var(--cf-color-text-secondary); }
+.docs-icons { grid-template-columns: repeat(auto-fill, minmax(min(100%, 14rem), 1fr)); }
+.docs-icons li { display: flex; align-items: center; gap: var(--cf-space-100); min-inline-size: 0; }
+.docs-swatch { display: inline-block; inline-size: 1em; block-size: 1em; margin-inline-end: var(--cf-space-100); border: var(--cf-border-width-thin) solid var(--cf-color-border-default); border-radius: var(--cf-radius-control); vertical-align: middle; }
+
+.docs-footer { padding: var(--cf-space-300) var(--cf-space-400); border-block-start: var(--cf-border-width-thin) solid var(--cf-color-border-subtle); color: var(--cf-color-text-secondary); }
+.docs-footer p { margin: 0; }
+.docs-footer a { margin-inline-start: var(--cf-space-200); color: var(--cf-color-text-link); }
