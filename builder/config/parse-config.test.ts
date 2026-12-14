@@ -44,6 +44,7 @@ describe('a wrong config', () => {
     ['a choice that is close to one offered', { color: { harmony: 'triadc' } }, 'got "triadc". Did you mean "triadic"?'],
     ['a number that is not offered', { shape: { corners: 3 } }, 'shape.corners: must be one of 0, 2, 4, 8, 12, 16, 24; got 3'],
     ['a month that is misspelled', { fiscal: { startMonth: 'Janury' } }, 'fiscal.startMonth: "Janury" is not valid: use a full English month name, such as July'],
+    ['a font role with neither a category nor a family', { type: { text: {} } }, 'type.text: needs a category, a family, or both'],
     ['a color that is not a hex color', { color: { seeds: { from: 'keys', keys: [{ hex: 'red' }] } } }, 'color.seeds.keys.0.hex: expected a hex color such as "#2E6FD8", got "red".'],
     ['a key color with no hex', { color: { seeds: { from: 'keys', keys: [{ name: 'red' }] } } }, 'color.seeds.keys.0: missing required key "hex" in color.seeds.keys.0'],
     ['both ways to give colors', { color: { brand: [{ name: 'red', hex: '#AD2F22' }], seeds: { from: 'keys', keys: [{ hex: '#2D6A4F' }] } } }, 'color.seeds: color uses both the explicit lists (brand, families) and seeds.'],

@@ -31,6 +31,13 @@ describe('the closest font', () => {
     ]);
   });
 
+  it('is called similar when it is a little further than close', () => {
+    const points = (filled: number) => Array.from({ length: 100 }, (_, index) => (index < filled ? 255 : 0));
+    const own = { ...SANS, pictures: [points(100)] };
+    const stock = [50, 43, 40].map((filled) => ({ family: `${filled}`, measurement: { ...SANS, pictures: [points(filled)] } }));
+    expect(rankFonts(own, stock).map(({ likeness }) => likeness)).toEqual(['close', 'similar', 'different']);
+  });
+
   it('takes the same room, and has strokes of the same contrast, when the letters are alike', () => {
     expect(rankFonts(SANS, [font('Wide', { width: 1.3 }), font('Level', { width: 1.1 })]).map(({ family }) => family)).toEqual(['Level', 'Wide']);
     expect(rankFonts(SANS, [font('Hairline', { contrast: 6 }), font('Even', { contrast: 1.3 })]).map(({ family }) => family)).toEqual(['Even', 'Hairline']);

@@ -42,6 +42,11 @@ describe('seedsFromLogo', () => {
     expect(colors.map((color) => color.share)).toEqual([0.25, 0.25, 0.5]);
   });
 
+  it('takes two close shades for one color, nearer to the one there is more of', () => {
+    const paths = ['#2D6A4F', '#2D6A4F', '#2D6A4F', '#3A7D5E', '#AD2F22'].map((color) => `<path fill="${color}"/>`).join('');
+    expect(seedsFromLogo(Buffer.from(`<svg>${paths}</svg>`))).toEqual([{ hex: '#306F53', share: 0.8 }, { hex: '#AD2F22', share: 0.2 }]);
+  });
+
   it('reads the colored and solid pixels of a PNG, whatever filter a row has', () => {
     const none = [0, ...GREEN, ...GREEN, ...CLEAR, ...GRAY];
     const sub = [1, ...GREEN, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0];
