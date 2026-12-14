@@ -133,6 +133,11 @@ it('has a space between two words on a line that look apart, so a screen reader 
   expect(reportOf(ALONE).wordsReadAsOne).toEqual([]);
 });
 
+it('lays out what is in a slot for the width that is there, and not for the width of the page', () => {
+  expect(reportOf(ALONE).slotWidths.asked).toBeGreaterThan(0);
+  expect(reportOf(ALONE).slotWidths.wrong).toEqual([]);
+});
+
 describe.each(FRAMEWORKS)('the samples drawn with %s', (target) => {
   it('look the same as on the plain page', () => {
     expect(differences(reportOf(ALONE).drawings, reportOf(target).drawings)).toEqual([]);

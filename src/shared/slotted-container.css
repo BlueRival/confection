@@ -1,0 +1,8 @@
+/* WebKit looks for the container of a slotted element among the parents it has on the page, and passes over the containers inside the component that it is
+   slotted into. So a part that is narrower than its component makes each slotted element a container of the same width as the part.
+   Elements that are as wide as their content are left out, because a container has no width of its own. An inline component refuses it in its host styles. */
+@layer cf.elements {
+  .cf-slotted-container ::slotted(:not(a, span, label, img, picture, svg, video, audio, canvas, iframe, object, button, input, select, textarea, meter, progress)) {
+    container-type: inline-size;
+  }
+}

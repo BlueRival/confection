@@ -46,7 +46,7 @@ const RESULTS: Record<string, ResultLook> = {
 @Component({
   tag: 'cf-review-decision',
   styleUrls: [
-    '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css',
+    '../../../shared/shadow-base.css', '../../../shared/slotted-container.css', '../../../shared/visually-hidden-text.css',
     '../../layout-primitives/stack/stack.css', '../../layout-primitives/cluster/cluster.css',
     '../../text-styles/section-heading/section-heading.css', '../../status/status-pill/status-pill.css',
     '../../actions/link/link.css', '../../media/icon/icon.css', 'review-decision.css', 'review-decision.host.css',
@@ -128,7 +128,7 @@ export class CfReviewDecision {
     return (
       <div part="main" class="cf-review-decision__main">
         {this.slots.has('summary') ? (
-          <div part="summary" class="cf-stack">
+          <div part="summary" class="cf-stack cf-slotted-container">
             <Heading part="summary-heading" class="cf-section-heading">{this.summaryHeading}</Heading>
             <slot name="summary"></slot>
           </div>

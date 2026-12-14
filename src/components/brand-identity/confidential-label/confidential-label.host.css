@@ -1,5 +1,6 @@
 :host {
   display: inline-flex;
+  container-type: normal !important;
   max-inline-size: 100%;
 }
 :host([block]) {

@@ -1,1 +1,1 @@
-:host { display: inline-block; vertical-align: top; }
+:host { display: inline-block; container-type: normal !important; vertical-align: top; }

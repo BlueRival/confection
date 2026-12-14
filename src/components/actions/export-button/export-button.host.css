@@ -1,4 +1,5 @@
 :host {
   display: inline-flex;
+  container-type: normal !important;
   vertical-align: middle;
 }

@@ -29,7 +29,7 @@ import { SlotWatcher } from '../../../shared/slots';
 @Component({
   tag: 'cf-app-shell',
   styleUrls: [
-    '../../../shared/shadow-base.css', '../../../shared/visually-hidden-text.css', 'app-shell.css',
+    '../../../shared/shadow-base.css', '../../../shared/slotted-container.css', '../../../shared/visually-hidden-text.css', 'app-shell.css',
     '../../actions/skip-link/skip-link.css', 'app-shell.host.css',
   ],
   shadow: true,
@@ -86,9 +86,9 @@ export class CfAppShell {
           {hasNav ? <div part="nav" class="cf-app-shell__nav"><slot name="nav"></slot></div> : null}
           <div part="work" class="cf-app-shell__work">
             <main part="main" class="cf-app-shell__main" id="main-content" tabindex={-1}>
-              <div class="cf-app-shell__content"><slot></slot></div>
+              <div class="cf-app-shell__content cf-slotted-container"><slot></slot></div>
             </main>
-            {this.slots.has('pane') ? <aside part="pane" class="cf-app-shell__pane" aria-label={this.paneLabel}><slot name="pane"></slot></aside> : null}
+            {this.slots.has('pane') ? <aside part="pane" class="cf-app-shell__pane cf-slotted-container" aria-label={this.paneLabel}><slot name="pane"></slot></aside> : null}
           </div>
         </div>
         <div part="footer" class="cf-app-shell__footer"><slot name="footer"></slot></div>

@@ -1,1 +1,1 @@
-:host { display: inline-flex; flex: none; vertical-align: middle; }
+:host { display: inline-flex; container-type: normal !important; flex: none; vertical-align: middle; }
