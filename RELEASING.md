@@ -27,7 +27,7 @@ fix.
    `npm stage reject <id>`.
 8. Install it from npm in an empty folder and build a brand with it: `npm install confection@<version>`, then `npx confection build brand.json`.
 9. Make the GitHub release: `gh release create v<version> --verify-tag`, with the entry of `CHANGELOG.md` as its text.
-10. Publish the home page, https://bluerival.com/confection, with the new version and date.
+10. Publish the home page, https://bluerival.com/oss/confection, with the new version and date.
 
 A fault in a published version is fixed in a new version. `npm deprecate confection@<version> "<what is wrong, and the version to use>"` warns everybody who
 installs the old one.

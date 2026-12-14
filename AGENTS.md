@@ -1,7 +1,7 @@
 # Rules of Confection
 
 Confection is an open source web component library and the builder that makes it from one config. It is published on npm as `confection`. Its home page
-is https://bluerival.com/confection.
+is https://bluerival.com/oss/confection.
 
 ## Core rule: any brand, through the global config alone
 
