@@ -1,0 +1,86 @@
+# The tests, on every push to main and on every pull request. Each job starts from a clean machine with the locked versions of the packages.
+# The actions are pinned to a commit, because a tag can be moved. Nothing here can write to the repository.
+name: Tests
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# A newer push to the same pull request ends the run before it. Every push to main is tested to the end.
+concurrency:
+  group: tests-${{ github.event.pull_request.number || github.run_id }}
+  cancel-in-progress: true
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  test:
+    name: All tests in three engines
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - &checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - &node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: package.json
+          cache: npm
+          cache-dependency-path: '**/package-lock.json'
+      - &install
+        name: Install the locked packages
+        run: npm ci && npm run install:angular-tools
+      - &engines
+        name: Install the three engines
+        run: node_modules/.bin/playwright install --with-deps chromium firefox webkit
+      - name: Check the types
+        run: npm run check
+      - name: Run every test
+        run: npm test
+
+  coverage:
+    name: Coverage
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - *checkout
+      - *node
+      - *install
+      - name: Measure the builder against its floors
+        run: npm run test:coverage
+      - name: Measure the elements against their floors
+        run: npm run test:elements:coverage
+
+  applications:
+    name: Trial applications
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - *checkout
+      - *node
+      - *install
+      - *engines
+      - name: Build the library
+        run: npm run build:all
+      - name: Install, build and use each application
+        run: npm run test:trial
+        env:
+          npm_config_offline: 'false'
+      - name: Keep the pictures of a failed run
+        if: failure()
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: trial-pictures
+          path: .trial
+          include-hidden-files: true
+          if-no-files-found: ignore
+          retention-days: 7

@@ -4,7 +4,7 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "library": "confection build brand.json && npm install --offline --no-audit --no-fund ./design-system",
+    "library": "confection build brand.json && npm install --no-audit --no-fund ./design-system",
     "build": "ngc && vite build"
   },
   "dependencies": {

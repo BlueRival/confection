@@ -1,6 +1,7 @@
 // Makes one trial application the way a user does, from the file that npm would publish: install it, build the library of the brand with the command,
 // install that library, and build the application. Each application is made in a folder outside this repository, so nothing it uses can come from here
-// by accident. npm is told to stay offline: a package that is not on this machine yet ends the trial with an error, and nothing is downloaded.
+// by accident. npm stays offline: a package that is not on this machine yet ends the trial with an error, and nothing is downloaded. A machine that
+// starts empty sets npm_config_offline to false.
 import { execFile } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -17,9 +18,11 @@ export type Application = (typeof APPLICATIONS)[number];
 const packedSchema = z.array(z.object({ filename: z.string().min(1) })).length(1);
 const failureSchema = z.object({ stdout: z.string(), stderr: z.string() });
 
+const environment = { npm_config_offline: 'true', ...process.env };
+
 async function npm(folder: string, args: readonly string[]): Promise<string> {
   try {
-    return (await run('npm', [...args], { cwd: folder, maxBuffer: OUTPUT })).stdout;
+    return (await run('npm', [...args], { cwd: folder, maxBuffer: OUTPUT, env: environment })).stdout;
   } catch (error) {
     const said = failureSchema.safeParse(error);
     throw new Error(`npm ${args.join(' ')} failed in ${folder}\n${said.success ? said.data.stdout + said.data.stderr : String(error)}`, { cause: error });
@@ -37,7 +40,7 @@ export async function packLibrary(into: string): Promise<string> {
 export async function installApp(name: Application, packed: string, into: string): Promise<string> {
   const folder = path.join(into, name);
   fs.cpSync(path.join(import.meta.dirname, name), folder, { recursive: true });
-  await npm(folder, ['install', '--offline', '--no-audit', '--no-fund', '--save-dev', packed]);
+  await npm(folder, ['install', '--no-audit', '--no-fund', '--save-dev', packed]);
   await npm(folder, ['run', 'library']);
   await npm(folder, ['run', 'build', '--if-present']);
   const bundled = path.join(folder, 'dist');
