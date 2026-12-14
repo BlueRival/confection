@@ -104,3 +104,12 @@ unknown fault took as long as estimated or longer.
 | Release | R6 | home page | 25 | 2026-12-14 11:28 | 2026-12-14 11:31 | 4 | -84% | The website already had a page for tools and the side view of the animal, so the work was the text, an example of two files, and a tool that has no count of downloads yet |
 | Release | R7 | release process and npm package | 30 | 2026-12-14 11:31 | 2026-12-14 11:43 | 9 | -70% | npm can hold an uploaded version for approval, so the process needed one workflow, one check and the written steps. The 3 minutes of R10 are not counted. The upload itself ran only as a dry run |
 | Release | R10 | tests for the page of an item with several components, so the covered branches are back above 91.57% | 6 | 2026-12-14 11:39 | 2026-12-14 11:42 | 3 | -50% | one item with two components reached all the missing branches. They went from 91.32% to 91.71%. The final runs are in this time |
+
+## Correct, with proper coverage
+
+The estimates use the same experience as the section above.
+
+| Batch | id | name | est | start | end | actual | delta | theory |
+|---|---|---|---|---|---|---|---|---|
+| Correct | C1 | the 24 type errors in the tests, and the type check of the tests in `npm test` | 15 | 2026-12-14 13:55 | | | | |
+| Correct | C2 | samples of one item do not share ids | 12 | | | | | |
