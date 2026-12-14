@@ -1,5 +1,5 @@
-// What the token step writes, decided without a file or Style Dictionary: the CSS form of every kind of token, the custom properties of a
-// theme, the dark block, and the text of each file of dist/tokens. The edge that reads the token files and writes the files is build-tokens.ts.
+// What the token step writes, decided without a file: the CSS form of every kind of token, the custom properties of a
+// theme, the dark block, and the text of each file of dist/tokens. The edge that reads the token files is build-tokens.ts.
 // The prefix of the system (brand/brand.json) is an argument of every function that writes a name, so the code holds no brand.
 import { z } from 'zod';
 import { parseBreakpointsFile, customMediaName } from '../../boundaries/breakpoints-file.ts';
@@ -9,7 +9,7 @@ import { BuilderError } from '../../pipeline/builder-error.ts';
 import { parsed } from '../../pipeline/schemas.ts';
 import { aliasTarget, isAlias } from '../../services/token-values.ts';
 
-/** A token as Style Dictionary gives it after its transforms, with what this step reads of it. */
+/** A token of one theme, with what this step reads of it. read-tokens.ts makes it from the token files. */
 export const tokenSchema = z
   .object({
     /** The names of its groups and its own. */
@@ -17,7 +17,7 @@ export const tokenSchema = z
     $type: z.string(),
     /** What the token is for. */
     $description: z.string(),
-    /** The value with its aliases followed. */
+    /** The value, or the value that its alias points at. The parts of a typography stay aliases. */
     $value: z.unknown(),
     /** The extensions of the token by name: the system's own are under its prefix. */
     $extensions: z.record(z.string(), z.unknown()).readonly().optional(),
@@ -132,8 +132,8 @@ export function scalarCss({ prefix, space }: TokenNames, token: Token): string {
   }
 }
 
-// The clamp() of a fluid size: the size grows with the viewport between the two viewports. Style Dictionary has already resolved the aliases
-// inside the extensions, so the sizes are dimensions in rem.
+// The clamp() of a fluid size: the size grows with the viewport between the two viewports. read-tokens.ts has already followed the
+// aliases of the two ends, so the sizes are dimensions in rem.
 function fluidCss(fluid: Fluid): string {
   const px = (dimension: Dimension): number => dimension.value * 16;
   const min = px(fluid.min);
