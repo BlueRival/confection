@@ -116,7 +116,7 @@ The estimates use the same experience as the section above.
 | Coverage | C3 | the 52 functions of the elements that no element test runs | 40 | | | | | |
 | Coverage | C4 | the unrun branches of the elements that are behavior, without the fallbacks that only satisfy the type check | 60 | | | | | |
 | Coverage | C5 | the builder: what its tests leave out, and the code that runs in a browser | 30 | | | | | |
-| Correct | C6 | columns in Firefox that are taller than needed | 25 | 2026-12-14 14:12 | | | | |
-| Correct | C7 | `defineAll` with shadow roots and with components that are registered one by one | 20 | | | | | |
+| Correct | C6 | columns in Firefox that are taller than needed | 25 | 2026-12-14 14:12 | 14:15 | 3 | -88% | not a fault of the library, so nothing was built: a page of plain CSS columns with no part of the library changes its height in Firefox by up to 12 px after its width or its font has changed, measured against a fresh layout. Chromium and WebKit always come back to the same height |
+| Correct | C7 | `defineAll` with shadow roots and with components that are registered one by one | 20 | 2026-12-14 14:15 | | | | |
 | Correct | C8 | a sticky side menu that is taller than the window | 20 | | | | | |
 | Speed | C9 | `npm test` back under 50 seconds, without losing a test | 30 | 2026-12-14 14:03 | 14:12 | 9 | -70% | no test had to change: the checks and the closest font test need no build, and the packaging and framework tests do not need each other, so they now run side by side (57.8 s before, 49.8 and 49.4 s after, measured twice while the machine was busy) |
