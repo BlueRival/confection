@@ -58,17 +58,27 @@ export function checkReading(samples: readonly Sample[], { plot = '[part="plot"]
     expect(reading()).toBe('');
   });
 
-  it('reads the value under the pointer until the pointer leaves', async () => {
+  it('reads the value under the pointer until the pointer leaves, and the value that a finger touches', async () => {
     const [sample] = samples;
     if (sample === undefined) throw new Error('The chart has no sample');
     const host = await mountSample(sample);
     const reading = (): string => textsOf(host, '[aria-live="polite"]').join('');
+    const found: ReturnType<typeof placesIn> = [];
     for (const { mark, clientX, clientY } of placesIn(host, plot)) {
-      for (const name of ['pointerenter', 'pointermove']) if (reading() === '') await point(mark, name, { clientX, clientY });
+      for (const name of ['pointerenter', 'pointermove']) {
+        if (reading() !== '') continue;
+        await point(mark, name, { clientX, clientY });
+        if (reading() !== '') found.push({ mark, clientX, clientY });
+      }
     }
-    expect(reading()).not.toBe('');
+    const [place] = found;
+    if (place === undefined) throw new Error('No place of the chart gives a reading');
+    const read = reading();
     await point(inside(host, plot), 'pointerleave');
     expect(reading()).toBe('');
+    // A finger enters and goes down in one place, and sends no move.
+    for (const name of ['pointerenter', 'pointerdown']) await point(place.mark, name, place);
+    expect(reading()).toBe(read);
   });
 
   it('draws data with a missing, zero or negative value, and a single row', async () => {

@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest';
 import { mount, rendered } from '../../../../spec-support/mount.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { mockResizes } from '../../../../spec-support/observers.ts';
-import { click, inside, rootOf } from '../../../../spec-support/user.ts';
+import { click, inside, rootOf, send } from '../../../../spec-support/user.ts';
 import './code-block.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { ELLIPSIS, dedent, shortenStart } from './code-block.helpers.ts';
@@ -97,6 +97,19 @@ describe('a code block', () => {
     expect(shortenStart('folder/settings.json', fits)).toBe(`${ELLIPSIS}gs.json`);
     expect(shortenStart('folder/settings.json', () => false)).toBe(`${ELLIPSIS}n`);
     expect(dedent('\n\n')).toBe('');
+  });
+
+  it('cuts the file name again when the fonts of the page have loaded, because the new font may be wider', async () => {
+    const fonts = new EventTarget();
+    Object.defineProperty(document, 'fonts', { configurable: true, value: fonts });
+    try {
+      const host = await mountElement('cf-code-block', { fileName: 'folder/settings.json' }, 'a');
+      const file = inside(host, '[part="file"]');
+      Object.defineProperty(file, 'clientWidth', { value: 10 });
+      Object.defineProperty(file, 'scrollWidth', { get: () => file.textContent.length });
+      await send(fonts, new Event('loadingdone'));
+      expect(file.textContent).toBe(`${ELLIPSIS}gs.json`);
+    } finally { Reflect.deleteProperty(document, 'fonts'); }
   });
 });
 

@@ -4,7 +4,7 @@ import './date-picker.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { internalsOf } from '../../../../spec-support/setup.ts';
-import { click, enter, heard, inside, leave, point, press, send, textsOf } from '../../../../spec-support/user.ts';
+import { allInside, click, enter, heard, inside, leave, point, press, send, textsOf } from '../../../../spec-support/user.ts';
 import { samples } from './date-picker.samples.ts';
 
 interface PickerHost extends HTMLElement { value: string; open: boolean; show(): Promise<void>; close(options?: { restoreFocus?: boolean }): Promise<void> }
@@ -154,6 +154,13 @@ it('rests a floating label in the box only while the field is empty', async () =
     return box.classList.contains('cf-floating-label--resting');
   };
   expect([await rests({}), await rests({ value: '2026-03-09' })]).toEqual([true, false]);
+});
+
+it('closes with the Close button, which puts the focus back on the calendar button and changes nothing', async () => {
+  const { host, button } = await picker();
+  await click(button);
+  await click(allInside(host, '.cf-date-picker__footer button').at(-1)!);
+  expect([host.open, host.value, host.shadowRoot?.activeElement]).toEqual([false, '', button]);
 });
 
 checkContract(import.meta.dirname, samples, {

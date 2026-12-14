@@ -4,7 +4,7 @@ import './multiselect.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { internalsOf } from '../../../../spec-support/setup.ts';
-import { allInside, click, enter, heard, inside, leave, press, textsOf } from '../../../../spec-support/user.ts';
+import { allInside, click, enter, heard, inside, leave, press, send, textsOf } from '../../../../spec-support/user.ts';
 import { samples } from './multiselect.samples.ts';
 
 const FRUIT = [
@@ -139,6 +139,12 @@ it('rests a floating label in the box only while the field is empty', async () =
     return box.classList.contains('cf-floating-label--resting');
   };
   expect([await rests({ options: [{ value: 'a', label: 'Apple' }] }), await rests({ values: ['a'], options: [{ value: 'a', label: 'Apple' }] })]).toEqual([true, false]);
+});
+
+it('keeps the focus in the field when the mouse goes down on the remove button of a tag', async () => {
+  const { host } = await fruit({ values: ['cherry'] });
+  const event = await send(inside(host, '[aria-label="Remove Cherry"]'), new MouseEvent('mousedown', { bubbles: true, cancelable: true }));
+  expect(event.defaultPrevented).toBe(true);
 });
 
 checkContract(import.meta.dirname, samples, {

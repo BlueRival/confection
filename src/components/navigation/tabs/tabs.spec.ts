@@ -1,11 +1,12 @@
-import { describe, expect, it } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import { mount } from '../../../../spec-support/mount.ts';
 import './tabs-panel.tsx';
 import './tabs.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { mountSample } from '../../../../spec-support/mount-sample.ts';
+import { mockResizes } from '../../../../spec-support/observers.ts';
 import type { Sample, SampleValue } from '../../../../spec-support/sample.ts';
-import { allInside, click, heard, inside, press, textsOf } from '../../../../spec-support/user.ts';
+import { allInside, click, heard, inside, press, send, textsOf } from '../../../../spec-support/user.ts';
 import { samples } from './tabs.samples.ts';
 
 const panel = (label: string, settings = ''): string => `<cf-tabs-panel label="${label}"${settings}>Text of ${label}</cf-tabs-panel>`;
@@ -20,6 +21,8 @@ const tabsOf = (host: HTMLElement): HTMLElement[] => allInside(host, '[role="tab
 const shownPanels = (host: HTMLElement): string[] => [...host.children].filter((one) => !(one as HTMLElement).hidden).map((one) => one.getAttribute('label') ?? '');
 
 describe('tabs', () => {
+  afterEach(() => { vi.unstubAllGlobals(); });
+
   it('renders cf-tabs with its defaults', async () => {
     const host = await mount('<cf-tabs></cf-tabs>');
     expect(host.classList.contains('hydrated')).toBe(true);
@@ -118,6 +121,26 @@ describe('tabs', () => {
     expect([...host.children].map((one) => one.getAttribute('variant'))).toEqual(['contained', 'contained', 'contained', 'contained']);
     const empty = await mountSample(sampleOf([])) as TabsHost;
     expect(tabsOf(empty)).toHaveLength(0);
+  });
+
+  it('fades the end of the row where tabs are out of sight, as the row is resized and scrolled', async () => {
+    const resized = mockResizes();
+    const host = await four();
+    const list = inside(host, '.cf-tabs__list');
+    const faded = (): string[] => [...list.classList].filter((name) => name.includes('fade'));
+    const size = { scrollWidth: 300, clientWidth: 300, scrollLeft: 0 };
+    for (const name of ['scrollWidth', 'clientWidth', 'scrollLeft'] as const) Object.defineProperty(list, name, { get: () => size[name] });
+    await resized();
+    expect(faded()).toEqual([]);
+    size.clientWidth = 200;
+    await resized();
+    expect(faded()).toEqual(['cf-tabs__list--fade-end']);
+    size.scrollLeft = 50;
+    await send(list, new Event('scroll'));
+    expect(faded().toSorted()).toEqual(['cf-tabs__list--fade-end', 'cf-tabs__list--fade-start']);
+    size.scrollLeft = 100;
+    await send(list, new Event('scroll'));
+    expect(faded()).toEqual(['cf-tabs__list--fade-start']);
   });
 });
 

@@ -1,7 +1,7 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { mount, rendered } from '../../../../spec-support/mount.ts';
 import { checkContract } from '../../../../spec-support/contract.ts';
-import { allInside, enter, textsOf } from '../../../../spec-support/user.ts';
+import { allInside, enter, inside, send, textsOf } from '../../../../spec-support/user.ts';
 import '../password-input/password-input.tsx';
 import './password-strength.tsx';
 import type { PasswordRule } from './password-strength.types.ts';
@@ -105,5 +105,14 @@ describe('password-strength', () => {
 
   it('shows no heading when there are no rules', async () => {
     expect(allInside(await following('<cf-password-strength><input></cf-password-strength>', []), '[part="heading"]')).toEqual([]);
+  });
+
+  it('follows a field that the page puts in later', async () => {
+    const host = await following('<cf-password-strength></cf-password-strength>');
+    host.innerHTML = '<input type="password" value="abcd">';
+    await send(inside(host, 'slot'), new Event('slotchange'));
+    expect(metOf(host)).toEqual([true, false]);
+    await enter(host.querySelector('input')!, 'abc4');
+    expect(metOf(host)).toEqual([true, true]);
   });
 });

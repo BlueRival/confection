@@ -3,7 +3,7 @@ import { mount, rendered } from '../../../../spec-support/mount.ts';
 import './form-page.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
-import { inside } from '../../../../spec-support/user.ts';
+import { inside, send } from '../../../../spec-support/user.ts';
 import { samples } from './form-page.samples.ts';
 
 describe('form-page', () => {
@@ -43,6 +43,20 @@ describe('form page behavior', () => {
     expect([host.shadowRoot?.activeElement === inside(host, '[part="title"]'), inside(host, '[part="aside"]').getAttribute('aria-label')]).toEqual([true, 'Help']);
     const bare = await mountElement('cf-form-page', { heading: 'Form' });
     expect(bare.shadowRoot?.querySelector('[part="aside"]')).toBeNull();
+  });
+
+  // The page sits in another component that forwards its own slot into the actions, so nothing changes among the children of the page itself.
+  it('makes an action button full width too when it arrives through the slot of a component around the page', async () => {
+    const { host, resizeTo } = await withActions();
+    const around = document.createElement('div');
+    document.body.append(around);
+    around.attachShadow({ mode: 'open' }).append(host);
+    host.insertAdjacentHTML('beforeend', '<slot slot="actions"></slot>');
+    await rendered();
+    await resizeTo(400);
+    around.innerHTML = '<cf-button>Delete</cf-button>';
+    await send(inside(host, 'slot[name="actions"]'), new Event('slotchange'));
+    expect(around.firstElementChild?.hasAttribute('full-width')).toBe(true);
   });
 });
 

@@ -23,6 +23,15 @@ describe('the end label of a burn-down chart', () => {
     const labels = valueLabelBoxes(root);
     expect([labels.length, boxesStruck(labels, drawnRuns(root, '.cf-burn-down-chart__line'))]).toEqual([1, 0]);
   });
+
+  it('starts the ideal line at the first known value when it has no total', async () => {
+    const data = [null, 30, 20, null].map((remaining, i) => ({ date: `2026-10-0${i + 5}`, remaining }));
+    const root = await drawChart('cf-burn-down-chart', { data });
+    const ideal = root.querySelector('.cf-burn-down-chart__line--ideal')?.getAttribute('d');
+    const told = await drawChart('cf-burn-down-chart', { data, total: 30 });
+    expect(ideal).toBeTruthy();
+    expect(ideal).toBe(told.querySelector('.cf-burn-down-chart__line--ideal')?.getAttribute('d'));
+  });
 });
 
 checkContract(import.meta.dirname, samples, {

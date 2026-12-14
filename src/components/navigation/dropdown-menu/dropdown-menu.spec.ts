@@ -229,6 +229,18 @@ describe('the submenus of a dropdown menu', () => {
     expect([openSubmenus(host), focused()]).toEqual([['Move to'], 'Export as']);
   });
 
+  it('stays open when the mouse crosses another item on its way into it', async () => {
+    const { host, trigger } = await menu({ items: NESTED });
+    await click(trigger);
+    await click(inside(host, '#item-1'));
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+    await point(inside(host, '#item-2'), 'pointerenter', { pointerType: 'mouse' });
+    await point(inside(host, '#submenu-1'), 'pointerenter', { pointerType: 'mouse' });
+    vi.advanceTimersByTime(250);
+    await rendered();
+    expect(openSubmenus(host)).toEqual(['Export as']);
+  });
+
   it('opens on the side that has room', async () => {
     const { restore } = placeBoxes({ '#item-1': [600, 100, 200, 40], '#submenu-1': [0, 0, 250, 120] }, 820);
     try {

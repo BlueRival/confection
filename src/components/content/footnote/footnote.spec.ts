@@ -34,6 +34,12 @@ describe('footnote', () => {
     expect(inside(host, 'section').getAttribute('aria-labelledby')).toBe('title');
   });
 
+  it('names a reference by its number again when the page changes the number', async () => {
+    const ref = await mountElement('cf-footnote-ref', { note: 'note-2' }, '2');
+    ref.textContent = ' 3 ';
+    await send(inside(ref, 'slot'), new Event('slotchange'));
+    expect(inside(ref, 'a').getAttribute('aria-label')).toBe('Footnote 3');
+  });
 });
 
 checkContract(import.meta.dirname, samples, {

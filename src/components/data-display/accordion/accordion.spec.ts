@@ -4,8 +4,8 @@ import './accordion-item.tsx';
 import './accordion.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
-import { rendered } from '../../../../spec-support/mount.ts';
-import { allInside, click, heard, inside } from '../../../../spec-support/user.ts';
+import { ready, rendered } from '../../../../spec-support/mount.ts';
+import { allInside, click, heard, inside, send } from '../../../../spec-support/user.ts';
 import { samples } from './accordion.samples.ts';
 
 describe('accordion', () => {
@@ -69,6 +69,20 @@ describe('accordion', () => {
     expect(allInside(await mountElement('cf-accordion', { showAll: true, single: true }, FOUR), '.cf-accordion__toggle-all')).toHaveLength(0);
   });
 
+  it('takes in the items that the page adds later', async () => {
+    const NEW = '<cf-accordion-item heading="D" open><p>d</p></cf-accordion-item>';
+    const added = async (settings: Record<string, unknown>, html: string): Promise<HTMLElement> => {
+      const host = await mountElement('cf-accordion', settings, html);
+      host.insertAdjacentHTML('beforeend', NEW);
+      await ready(itemsOf(host).at(-1)!);
+      await send(inside(host, '.cf-accordion slot'), new Event('slotchange'));
+      return host;
+    };
+    const single = await added({ single: true }, FOUR);
+    expect(itemsOf(single).map((item) => item.open)).toEqual([false, true, false, false]);
+    const all = await added({ showAll: true, headingLevel: 5 }, '');
+    expect([inside(all, '[part="toggle-all"]').textContent, inside(itemsOf(all)[0]!, '[role="heading"]').getAttribute('aria-level')]).toEqual(['Hide all sections', '5']);
+  });
 });
 
 checkContract(import.meta.dirname, samples, {

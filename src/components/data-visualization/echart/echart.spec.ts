@@ -254,6 +254,23 @@ describe('the drawing of an echart', () => {
     await rendered();
     expect(calls()).toEqual(['init', 'setOption']);
   });
+
+  it('takes the colors of the new theme when the system changes between light and dark, and keeps the zoom', async () => {
+    const scheme = Object.assign(new EventTarget(), { matches: false });
+    vi.spyOn(window, 'matchMedia').mockReturnValue(scheme as unknown as MediaQueryList);
+    const host = await mountElement('cf-echart', { option: OPTION });
+    expect(calls()).toEqual(['init', 'setOption']);
+    host.style.setProperty('--cf-color-dataviz-categorical-1', '#123456');
+    engine.zoom = [{ start: 10, end: 40 }];
+    scheme.dispatchEvent(new Event('change'));
+    expect(calls()).toEqual(['setTheme', 'setOption']);
+    expect(engine.themes.at(-1)?.color?.[0]).toBe('#123456');
+    expect(engine.options.at(-1)?.dataZoom).toMatchObject([{ start: 10, end: 40 }]);
+    host.remove();
+    calls();
+    scheme.dispatchEvent(new Event('change'));
+    expect(calls()).toEqual([]);
+  });
 });
 
 checkContract(import.meta.dirname, samples, {

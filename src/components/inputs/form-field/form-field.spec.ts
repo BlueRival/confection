@@ -3,7 +3,7 @@ import { mount, rendered } from '../../../../spec-support/mount.ts';
 import './form-field.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { samples } from './form-field.samples.ts';
-import { click, inside } from '../../../../spec-support/user.ts';
+import { click, inside, send } from '../../../../spec-support/user.ts';
 
 describe('form-field', () => {
   it('renders cf-form-field with its defaults', async () => {
@@ -47,6 +47,17 @@ describe('what a form field tells a screen reader about the control between its 
       await click(inside(box, '[part="label"]'));
       expect(box.querySelector('input')!.checked).toBe(true);
     }
+  });
+
+  it('names a control that the page puts in later, and leaves the controls alone once it is a group', async () => {
+    const host = await mount('<cf-form-field label="Plate" error="Enter a plate"></cf-form-field>');
+    host.innerHTML = '<input>';
+    await send(inside(host, 'slot'), new Event('slotchange'));
+    const control = host.querySelector('input')!;
+    expect(told(control)).toEqual(['Plate', 'Error: Enter a plate', 'true']);
+    Reflect.set(host, 'group', true);
+    await rendered();
+    expect(told(control)).toEqual([null, null, null]);
   });
 });
 

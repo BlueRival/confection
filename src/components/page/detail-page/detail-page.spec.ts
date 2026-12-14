@@ -41,6 +41,13 @@ describe('detail page behavior', () => {
     const odd = await mountElement('cf-detail-page', { heading: 'Detail', status: 'Active', statusVariant: 'purple' });
     expect(inside(odd, '[part="status"]').className).toBe('cf-status-pill');
   });
+
+  it('passes its tab to tabs that the page puts in later', async () => {
+    const host = await mountElement('cf-detail-page', { heading: 'Detail', tab: 2 });
+    host.innerHTML = '<cf-tabs></cf-tabs>';
+    await send(inside(host, '[part="content"] slot'), new Event('slotchange'));
+    expect(Reflect.get(host.querySelector('cf-tabs')!, 'selected')).toBe(2);
+  });
 });
 
 checkContract(import.meta.dirname, samples, {
