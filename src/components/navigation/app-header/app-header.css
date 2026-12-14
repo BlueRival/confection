@@ -262,9 +262,13 @@
 
   @container (min-width: 800px) {
     .cf-app-header__inner {
-      padding-block-end: 0;
       padding-inline: var(--cf-grid-margin-expanded);
       row-gap: var(--cf-space-150);
+    }
+
+    /* The row of the navigation ends at the edge of the bar. */
+    .cf-app-header--collapsible .cf-app-header__inner {
+      padding-block-end: 0;
     }
 
     .cf-app-header__search {

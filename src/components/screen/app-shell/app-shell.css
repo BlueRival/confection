@@ -2,6 +2,9 @@
 @layer cf.elements {
   /* The shell is the container for the header, the footer, and the arrangement of the regions. */
   .cf-app-shell {
+    /* The component measures its header. Markup with no JavaScript has room for a header with a row of navigation. */
+    --_header-size: calc(var(--cf-space-1000) * 2 - var(--cf-space-500));
+
     container-type: inline-size;
     display: flex;
     flex-direction: column;
@@ -50,7 +53,7 @@
     container-type: inline-size;
     flex: 999 1 calc(var(--cf-space-1200) * 5);
     min-width: 0;
-    scroll-margin-block-start: calc(var(--cf-space-1000) * 2);
+    scroll-margin-block-start: calc(var(--_header-size) + var(--cf-space-500));
   }
 
   .cf-app-shell__main:focus {
@@ -135,7 +138,7 @@
 
     .cf-app-shell__nav {
       position: sticky;
-      inset-block-start: calc(var(--cf-space-1000) * 2);
+      inset-block-start: calc(var(--_header-size) + var(--cf-space-500));
       align-self: start;
     }
   }

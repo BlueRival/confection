@@ -100,6 +100,6 @@ unknown fault took as long as estimated or longer.
 | Release | R3 | the explorer, made from `library.json` | 90 | 2026-12-14 09:16 | 2026-12-14 10:42 | 82 | -9% | the explorer needed no change to show the new items, but reading how it takes its pages from the template took most of the time. The 4 minutes of R2 at the start are not counted, and a pause of the session is |
 | Release | R4 | automatic tests on GitHub | 35 | 2026-12-14 08:54 | 2026-12-14 08:58 | 4 | -89% | a fresh checkout with four processors passed at the first try. The first run on GitHub itself is not in this time |
 | Release | R5 | documentation site | 60 | 2026-12-14 10:43 | | | | |
-| Release | R9 | the app header and the app shell leave the right space: a header without navigation, and a side menu under a low header | 12 | 2026-12-14 11:09 | | | | |
+| Release | R9 | the app header and the app shell leave the right space: a header without navigation, and a side menu under a low header | 12 | 2026-12-14 11:08 | 2026-12-14 11:10 | 2 | -83% | the cause of both faults was read in the styles before the estimate, and the test of the edges of a page already had the page to measure |
 | Release | R6 | home page | 25 | | | | | |
 | Release | R7 | release process and npm package | 30 | | | | | |
