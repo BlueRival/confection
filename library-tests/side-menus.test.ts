@@ -25,7 +25,11 @@ const REGIONS = [
   { element: 'in-page-navigation', part: 'host', draw: () => `<div style="display: flex"><${prefix}-in-page-navigation sticky></${prefix}-in-page-navigation>${TALL}</div>` },
 ] as const;
 
-type Region = (typeof REGIONS)[number];
+interface Region {
+  readonly element: string;
+  readonly part: string;
+  readonly draw: (count: number) => string;
+}
 
 describe.each(ENGINE_NAMES)('a side region that stays in view in %s', (engine) => {
   let browser: Browser;
@@ -71,5 +75,19 @@ describe.each(ENGINE_NAMES)('a side region that stays in view in %s', (engine) =
     await page.emulateMedia({ media: 'screen' });
     await show(region, SHORT);
     await expect.poll(() => readEnd(region)).toEqual({ scrolled: false, endInView: true, focusable: false });
+  });
+
+  it.each(REGIONS.filter(({ element }) => element !== 'app-shell'))('keeps the $part of $element below the header of an application shell', async (region) => {
+    const shell = `<${prefix}-app-shell><div slot="header" style="block-size: 90px">Header</div>`;
+    await show({ ...region, draw: (count) => `${shell}${region.draw(count)}${TALL}</${prefix}-app-shell>` }, LONG);
+    const readGap = (): Promise<number> => page.evaluate(([start, tag, name]) => {
+      window.scrollTo(0, 1000);
+      const host = document.querySelector(tag);
+      const box = (name === 'host' ? host : host?.shadowRoot?.querySelector(`[part="${name}"]`))?.getBoundingClientRect();
+      const header = document.querySelector(`${start}-app-shell`)?.shadowRoot?.querySelector('[part="header"]')?.getBoundingClientRect();
+      return box && header ? box.top - header.bottom : Number.NaN;
+    }, [prefix, `${prefix}-${region.element}`, region.part] as const);
+    await expect.poll(readGap).toBeGreaterThan(0);
+    expect((await readEnd(region)).endInView).toBe(true);
   });
 });
