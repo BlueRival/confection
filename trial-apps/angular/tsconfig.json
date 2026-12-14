@@ -7,10 +7,7 @@
     "strict": true,
     "skipLibCheck": false,
     "experimentalDecorators": true,
-    "useDefineForClassFields": false,
-    "rootDir": "src",
-    "outDir": "compiled",
-    "types": ["vite/client"]
+    "types": []
   },
   "angularCompilerOptions": {
     "strictTemplates": true
