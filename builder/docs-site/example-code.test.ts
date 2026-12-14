@@ -33,6 +33,24 @@ describe('the code of a sample', () => {
     expect(code).toContain("const dataTable2 = document.querySelector('#data-table-2');\ndataTable2.rows = [{ id: 'b' }];");
   });
 
+  it('in HTML finds a tag by the id that the sample gives it', () => {
+    const html = '<cf-data-table id="first" data-inner="one"></cf-data-table><cf-data-table data-inner="two"></cf-data-table>';
+    const code = codeOf({ ...TWO_TABLES, html }, 'HTML');
+    expect(code).toContain('<cf-data-table id="first"></cf-data-table>');
+    expect(code).toContain("document.querySelector('#first');\ndataTable1.rows = [{ id: 'a' }];");
+  });
+
+  it('in React holds the data in a constant, and returns one element as it is', () => {
+    const code = codeOf(TABLE, 'React');
+    expect(code).toContain("const rows = [{ id: 'a' }];");
+    expect(code).toMatch(/return \(\n {4}<CfDataTable [^\n]*rows=\{rows\} page=\{null\}><\/CfDataTable>\n {2}\);/);
+  });
+
+  it('in React puts a text that has no element around it in a fragment, and keeps the names with aria- and data-', () => {
+    expect(codeOf({ html: 'Go <b aria-label="Now" data-place="top">now</b>' }, 'React')).toMatch(/<>\n\s*Go <b aria-label="Now" data-place="top">now<\/b>\n\s*<\/>/);
+    expect(codeOf({ html: 'Go' }, 'React')).toMatch(/<>\n\s*Go\n\s*<\/>/);
+  });
+
   it('in React names everything as React does', () => {
     const html = '<p class="lead" style="--gap: 4px; background-color: rgb(0 0 0)">Use {name}<br></p><cf-button icon-only label="Go" max-lines="2" slot="actions"></cf-button>';
     expect(codeOf({ html }, 'React')).toBe([

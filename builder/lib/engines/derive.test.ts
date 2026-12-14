@@ -46,6 +46,11 @@ describe('deriveExplicit from one key color', () => {
   });
 });
 
+it('numbers the key colors that have the same name', () => {
+  const result = derive([{ hex: '#2557D6' }, { hex: '#3B6FE0' }, { hex: '#1D4FB8' }, { hex: '#4A7BE8' }]);
+  expect(result.color.brand?.slice(0, 4).map((color) => color.name)).toEqual(['blue', 'azure', 'blue2', 'blue3']);
+});
+
 const SEVERAL_KEYS = [{ hex: '#E8E060', name: 'lemon' }, { hex: '#AA2222' }, { hex: '#222222', name: 'ink' }, { hex: '#7E6BD0' }];
 const several = derive(SEVERAL_KEYS, { fit: 'snap', harmony: 'triadic', neutral: { hue: 'warm', tint: 'medium' }, roles: { error: 'seed:2', accent: 'seed:4' } });
 

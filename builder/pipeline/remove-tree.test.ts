@@ -28,6 +28,7 @@ describe('removeInside', () => {
 
   it('does nothing for a path that is not there', () => {
     expect(() => removeInside(base, at('missing'))).not.toThrow();
+    expect(() => removeInside(at('no-base'), at('no-base', 'x'))).not.toThrow();
     expect(() => removeInside(base, at('missing', 'deeper'))).not.toThrow();
     expect(() => removeInside(at('no-base'), at('no-base', 'x'))).not.toThrow();
   });
@@ -40,6 +41,8 @@ describe('removeInside', () => {
     ['an empty path', () => removeInside(base, ''), 'the path to remove is empty'],
     ['an empty base', () => removeInside('', at('x')), 'is empty'],
     ['a base at the top of the disk', () => removeInside(path.sep, at('x')), 'levels below the root'],
+    // The folder the link points at is one that is on no machine, and the call stops before it looks for anything in it.
+    ['a base that is a link to the top of the disk', () => { fs.symlinkSync(path.sep, at('top')); removeInside(at('top'), at('top', 'no-such-folder')); }, 'which is not at least'],
     ['a base that is a file', () => removeInside(path.join(make('a'), 'file.txt'), at('a', 'file.txt', 'x')), 'is not a folder'],
   ])('refuses %s', (_what, act, message) => {
     expect(act).toThrow(message);
