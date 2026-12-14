@@ -101,5 +101,5 @@ unknown fault took as long as estimated or longer.
 | Release | R4 | automatic tests on GitHub | 35 | 2026-12-14 08:54 | 2026-12-14 08:58 | 4 | -89% | a fresh checkout with four processors passed at the first try. The first run on GitHub itself is not in this time |
 | Release | R5 | documentation site | 60 | 2026-12-14 10:43 | 2026-12-14 11:27 | 42 | -30% | the description of the library already held every text, setting and sample, so the pages only had to be laid out. The 2 minutes of R9 are not counted. The full test went from 51.8 to 55.6 seconds: its new tests first took it to 62.9, and running the engines side by side, and the tests of the builder beside the build, brought it back |
 | Release | R9 | the app header and the app shell leave the right space: a header without navigation, and a side menu under a low header | 12 | 2026-12-14 11:08 | 2026-12-14 11:10 | 2 | -83% | the cause of both faults was read in the styles before the estimate, and the test of the edges of a page already had the page to measure |
-| Release | R6 | home page | 25 | | | | | |
-| Release | R7 | release process and npm package | 30 | | | | | |
+| Release | R6 | home page | 25 | 2026-12-14 11:28 | 2026-12-14 11:31 | 4 | -84% | The website already had a page for tools and the side view of the animal, so the work was the text, an example of two files, and a tool that has no count of downloads yet |
+| Release | R7 | release process and npm package | 30 | 2026-12-14 11:31 | | | | |
