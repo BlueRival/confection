@@ -1,4 +1,4 @@
-# The tests, on every push to main and on every pull request. Each job starts from a clean machine with the locked versions of the packages.
+# The tests, on every push to main, on every pull request and in every release. Each job starts from a clean machine with the locked versions of the packages.
 # The actions are pinned to a commit, because a tag can be moved. Nothing here can write to the repository.
 name: Tests
 
@@ -6,6 +6,7 @@ on:
   push:
     branches: [main]
   pull_request:
+  workflow_call:
   workflow_dispatch:
 
 permissions:

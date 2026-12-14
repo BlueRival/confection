@@ -1,0 +1,62 @@
+# A version tag tests that version and uploads it to npm, which holds it until a maintainer approves it (RELEASING.md). npm trusts this workflow by its
+# file name, so no npm token is stored anywhere.
+name: Release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: read
+
+# One release at a time. A running one is never ended by the next.
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+  ready:
+    name: The commit is ready for a release
+    runs-on: ubuntu-24.04
+    timeout-minutes: 10
+    steps:
+      - &checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - &node
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: package.json
+          registry-url: https://registry.npmjs.org
+          package-manager-cache: false
+      - name: Install the locked packages
+        run: npm ci
+      - name: Check the version, the list of changes and the README
+        run: npm run check:release -- "$GITHUB_REF_NAME"
+
+  tests:
+    name: Tests
+    needs: ready
+    uses: ./.github/workflows/tests.yml
+
+  upload:
+    name: Upload to npm, for approval
+    needs: tests
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+      id-token: write # proves to npm which workflow uploads the package
+    steps:
+      - *checkout
+      - *node
+      - name: Install the locked packages
+        run: npm ci && npm run install:angular-tools
+      # npm builds the library first (the script "prepack").
+      - name: Upload the package
+        run: npm stage publish

@@ -148,6 +148,7 @@
     "build": "npm run -s build:before && stencil build && npm run -s build:after && npm run -s check:guidance",
     "match:font": "node builder/font-match/match-font.ts",
     "check": "tsc -p builder",
+    "check:release": "node spec-support/release-check.ts",
     "check:guidance": "node builder/builders/describe/check-guidance.ts",
     "test": "npm run -s build:before && node spec-support/side-by-side.ts build:compile test:units test:specs test:minify && npm run -s test:packaging && npm run -s test:frameworks && npm run -s check:guidance",
     "test:builder": "npm run -s compile && npm run -s test:units",
