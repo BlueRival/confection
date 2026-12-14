@@ -103,7 +103,7 @@ const guidanceHtml = ({ guidance }: Item, addressOf: AddressOf): string => {
   if (guidance === undefined) return '';
   const { whenToUse, whenNotToUse, contentRules, accessibility, relatedItems } = guidance;
   const parts = [['When to use it', whenToUse], ['When not to use it', whenNotToUse], ['Writing the text', contentRules], ['Accessibility', accessibility], ['Related', relatedItems]] as const;
-  return parts.map(([title, text]) => section(title, text === '' ? '' : textHtml(text, addressOf))).join('\n');
+  return parts.map(([title, text]) => section(title, textHtml(text, addressOf))).join('\n');
 };
 
 /** The name of a category, as a person reads it: `data-display` is Data display. */
