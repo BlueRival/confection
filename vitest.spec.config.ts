@@ -22,7 +22,7 @@ export default defineConfig({
       reporter: ['text-summary', 'json-summary', 'json'],
       reportsDirectory: 'coverage/elements',
       // The floors only go up: when the coverage improves, the floor moves with it.
-      thresholds: { statements: 98.8, branches: 91, functions: 99.4, lines: 99.6 },
+      thresholds: { statements: 98.9, branches: 91.7, functions: 99.4, lines: 99.7 },
     },
     projects: [
       { plugins: [stencilSource()], test: { name: 'source', include: ['src/**/*.spec.ts'], environment: 'happy-dom', setupFiles: ['spec-support/setup.ts'] } },
