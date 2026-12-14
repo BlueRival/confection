@@ -52,7 +52,7 @@ function foldersOf(root: string) {
     root,
     source,
     components,
-    // The token files of the last build, which Style Dictionary reads. Not part of the library.
+    // The token files of the last build, which the token step reads. Not part of the library.
     work,
     // What the components import.
     generated: path.join(source, 'generated'),

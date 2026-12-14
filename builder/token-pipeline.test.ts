@@ -34,9 +34,9 @@ const runOf = (name: string): TokenRun => {
   return run;
 };
 
-beforeAll(async () => {
+beforeAll(() => {
   base = fs.mkdtempSync(path.join(os.tmpdir(), 'token-pipeline-'));
-  for (const one of CASES) runs.set(one.name, await runTokens(fixtureConfig(one.fixture), path.join(base, one.prefix)));
+  for (const one of CASES) runs.set(one.name, runTokens(fixtureConfig(one.fixture), path.join(base, one.prefix)));
 });
 afterAll(() => {
   fs.rmSync(base, { recursive: true });

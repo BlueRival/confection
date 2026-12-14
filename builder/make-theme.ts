@@ -59,7 +59,7 @@ export async function makeTheme(config: Config, at: ThemePlace): Promise<Theme> 
   const tokenRoles = parseTokenRoles(registry.text('token-roles.json'));
   const { data, files, report } = generateTokens(config, { templatePrefix: SOURCE_PREFIX, registry, tokenRoles });
   const tokenFiles = writeAll(at.work, files).filter((file) => file.endsWith('.tokens.json'));
-  const outputs = await buildTokens(tokenFiles, { prefix, space: tokenOf(tokenRoles, 'tokens.space') });
+  const outputs = buildTokens(tokenFiles, { prefix, space: tokenOf(tokenRoles, 'tokens.space') });
   const palette = buildPalette(data, { prefix, choicesText: registry.text(PALETTE_CHOICES_FILE) });
   // The colors of code are made from the palette, the values of the tokens, and the surface that the stylesheet of the code block names.
   const codeColors: CodeColorsSource = {

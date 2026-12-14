@@ -24,7 +24,7 @@ export interface TokenRun {
 }
 
 /** What the engines and the token step make for a config, with the token files written under `folder`. */
-export async function runTokens(config: Config, folder: string): Promise<TokenRun> {
+export function runTokens(config: Config, folder: string): TokenRun {
   const registry = registryOf(STOCK_FOLDER);
   const tokenRoles = parseTokenRoles(registry.text('token-roles.json'));
   const tokens = generateTokens(config, { templatePrefix: 'cf', registry, tokenRoles });
@@ -34,6 +34,6 @@ export async function runTokens(config: Config, folder: string): Promise<TokenRu
     fs.writeFileSync(file, text);
     return file;
   });
-  const outputs = await buildTokens(files.filter((file) => file.endsWith('.tokens.json')), { prefix: config.prefix, space: tokenOf(tokenRoles, 'tokens.space') });
+  const outputs = buildTokens(files.filter((file) => file.endsWith('.tokens.json')), { prefix: config.prefix, space: tokenOf(tokenRoles, 'tokens.space') });
   return { config, data: tokens.data, report: tokens.report, outputs };
 }
