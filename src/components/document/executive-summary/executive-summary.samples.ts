@@ -71,8 +71,8 @@ export const samples: readonly Sample[] = [
     name: "Summary with a short decision",
     html: `<div class="cf-document-page__canvas"><section class="cf-document-page" aria-label="Page 3 of 26">
   <div class="cf-document-page__header"><div class="cf-running-header-and-footer__header"><p class="cf-running-header-and-footer__start">Quarterly platform report</p><p class="cf-running-header-and-footer__end">Executive summary</p></div></div>
-  <div class="cf-document-page__body"><section class="cf-executive-summary" aria-labelledby="exec-summary-decision">
-  <h1 class="cf-executive-summary__heading" id="exec-summary-decision">Executive summary</h1>
+  <div class="cf-document-page__body"><section class="cf-executive-summary" aria-labelledby="exec-summary-decision-3">
+  <h1 class="cf-executive-summary__heading" id="exec-summary-decision-3">Executive summary</h1>
   <p class="cf-executive-summary__conclusion">Platform spend was $1,284,600 in the third quarter of 2026, which is 8.0 percent more than the second quarter and $34,600 under the approved budget. The platform team asks the Chief Technology Officer to decide by November 20, 2026 whether to commit to 12 months of virtual machine capacity.</p>
   <div class="cf-executive-summary__figures"><section class="cf-document-page__figures" aria-label="Key figures">
   <p class="cf-document-page__figures-period">Third quarter of 2026, compared with earlier periods</p>
@@ -88,9 +88,9 @@ export const samples: readonly Sample[] = [
     <li class="cf-executive-summary__point">Critical findings fell from 5 to 3, and 1 of the 3 is past its 7-day target (Section 4).</li>
     <li class="cf-executive-summary__point">Four actions close 2 Critical and 10 High findings by January 15, 2027 (Section 5).</li>
   </ul>
-  <div class="cf-executive-summary__decision"><section class="cf-decision-request" aria-labelledby="decision-question-short">
+  <div class="cf-executive-summary__decision"><section class="cf-decision-request" aria-labelledby="decision-question-short-3">
   <p class="cf-decision-request__eyebrow">Decision needed</p>
-  <h2 class="cf-decision-request__question" id="decision-question-short">Do you approve a 12-month virtual machine commitment of $18,500 per month?</h2>
+  <h2 class="cf-decision-request__question" id="decision-question-short-3">Do you approve a 12-month virtual machine commitment of $18,500 per month?</h2>
   <dl class="cf-decision-request__facts">
     <div class="cf-decision-request__fact"><dt class="cf-decision-request__label">Decision needed by</dt><dd class="cf-decision-request__value">November 20, 2026</dd></div>
     <div class="cf-decision-request__fact"><dt class="cf-decision-request__label">Decision maker</dt><dd class="cf-decision-request__value">Chief Technology Officer</dd></div>
