@@ -130,6 +130,8 @@ that test, so the packages of the four applications must be in the npm cache. To
 
 GitHub runs all of this on every push to `main` and on every pull request, together with the type check and the coverage (`.github/workflows/tests.yml`).
 
+`RELEASING.md` says how a version gets to npm, and `CHANGELOG.md` what changed in each.
+
 Is the font of a brand not in the stock? This finds the closest one that is, and prints the setting for the config:
 
 ```sh
