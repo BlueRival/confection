@@ -37,6 +37,13 @@ describe('the emails', () => {
     expect(text).toContain('Too many?\nStop: https://example.com/a?b=1&c=2\nChoose: /choose\n');
   });
 
+  it('keep a reference to a token that a person wrote in the message as words', () => {
+    const impact = 'Use var(--cf-space-1) or var(--mine), not VAR(x).';
+    const { html, text } = renderEmail('alert-email', { ...message, impact });
+    expect(text).toContain(impact);
+    expect(findUnresolved(html)).toEqual([]);
+  });
+
   it('leave out the parts that a message does not have', () => {
     const { text } = renderEmail('alert-email', { ...message, steps: [], button: undefined, unsubscribe: undefined });
     expect(text).toContain('No action is required.');
