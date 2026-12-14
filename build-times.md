@@ -94,7 +94,7 @@ unknown fault took as long as estimated or longer.
 
 | Batch | id | name | est | start | end | actual | delta | theory |
 |---|---|---|---|---|---|---|---|---|
-| Release | R1 | the security warning about `glob` | 10 | | | | | |
+| Release | R1 | the security warning about `glob` | 10 | 2026-12-14 08:48 | 2026-12-14 08:55 | 7 | -30% | the parser of token files was there already, so the replacement was one small module |
 | Release | R2 | trial applications with the Angular CLI and with Vue files | 30 | | | | | |
 | Release | R3 | the explorer, made from `library.json` | 90 | | | | | |
 | Release | R4 | automatic tests on GitHub | 35 | | | | | |
