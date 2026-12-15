@@ -190,10 +190,10 @@ describe('the items that the step before the build hands on', () => {
     expect(names('source', 'drill-down').map((token) => token.replaceAll('.', '-'))).toEqual(expect.arrayContaining(read));
   });
 
-  it('carry their guidance in the words of the config, and none when the source has none', () => {
+  it('carry their guidance in the words of the config, every one of them', () => {
     expect(itemOf('public', 'app-footer')?.guidance?.relatedItems).toContain('`county-identifier`');
     expect(itemOf('source', 'app-footer')?.guidance?.relatedItems).toContain('`site-identifier`');
-    expect(itemOf('source', 'dashboard')).not.toHaveProperty('guidance');
+    expect(itemsOf('source').items.filter((item) => item.guidance === undefined).map((item) => item.id)).toEqual([]);
   });
 
   it('carry the words of the config in their id and in the settings of their samples', () => {
