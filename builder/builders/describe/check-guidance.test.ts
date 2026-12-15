@@ -19,6 +19,9 @@ function write(id: string, text: string): void {
 write('accordion', GOOD.replace('## Related items', '## Related'));
 write('button', GOOD);
 write('tabs', GOOD.replace('## Accessibility\n\n- A line.', '## Accessibility\n'));
+fs.writeFileSync(path.join(components, 'button', 'button.samples.ts'), '');
+fs.mkdirSync(path.join(components, 'card'));
+fs.writeFileSync(path.join(components, 'card', 'card.samples.ts'), '');
 
 it('prints the problems of every file, each with the place of its file, and ends with 1', () => {
   const lines: string[] = [];
@@ -26,6 +29,7 @@ it('prints the problems of every file, each with the place of its file, and ends
   expect(lines).toEqual([
     'accordion/accordion.guidance.md: the section "Related" is not a section of guidance',
     'accordion/accordion.guidance.md: the section "Related items" is missing',
+    'card/card.samples.ts: the element has no guidance',
     'tabs/tabs.guidance.md: the section "Accessibility" is empty',
   ]);
 });
