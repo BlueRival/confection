@@ -146,8 +146,11 @@ export class CfFileUpload extends CfFormControl {
     this.announcement = '';
   }
 
-  override formStateRestoreCallback(): void {
-    // The chosen files are not restored from the saved state.
+  // The files that the browser kept, which are the ones that had no error.
+  override formStateRestoreCallback(state: unknown): void {
+    if (!(state instanceof FormData)) return;
+    const files = [...state.values()].filter((entry): entry is File => entry instanceof File);
+    this.entries = files.map((file) => ({ id: this.nextId++, file, error: this.problem(file) }));
   }
 
   override syncValidity(): void {

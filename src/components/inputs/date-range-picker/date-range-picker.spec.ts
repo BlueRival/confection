@@ -4,6 +4,7 @@ import './date-range-picker.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { internalsOf } from '../../../../spec-support/setup.ts';
+import { restoreForm } from '../../../../spec-support/restore-form.ts';
 import { allInside, click, enter, heard, inside, leave, point, press, send, textsOf } from '../../../../spec-support/user.ts';
 import { samples } from './date-range-picker.samples.ts';
 
@@ -152,6 +153,16 @@ describe('date-range-picker', () => {
     const changes = heard(host, 'change');
     await send(start, new Event('change', { bubbles: true }));
     expect(changes).toHaveLength(1);
+  });
+
+  it('takes back its dates when the browser restores the form, and keeps them when the state holds no dates', async () => {
+    const saved = await range({ name: 'stay', start: '2026-10-20', end: '2026-10-25' });
+    const { host, start, end } = await range({ name: 'stay', start: '2026-11-02', end: '2026-11-20' });
+    await restoreForm(host, saved.host);
+    const sent = [...(internalsOf(host).value as FormData).entries()];
+    expect([host.start, host.end, start.value, end.value, sent]).toEqual(['2026-10-20', '2026-10-25', '10/20/2026', '10/25/2026', [['stay-start', '2026-10-20'], ['stay-end', '2026-10-25']]]);
+    await restoreForm(host, '2026-11-02');
+    expect([host.start, host.end]).toEqual(['2026-10-20', '2026-10-25']);
   });
 
   it('closes when a press lands outside, and when the button that opened it is clicked again', async () => {

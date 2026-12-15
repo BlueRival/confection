@@ -12,9 +12,11 @@ export interface InternalsMock {
   role: string | null;
   readonly form: HTMLFormElement | null;
   value: unknown;
+  /** What a browser would give back to the element when it restores the form: the state, or the value when no state was given. */
+  state: unknown;
   validity: Readonly<Record<string, boolean>>;
   validationMessage: string;
-  setFormValue(value: unknown): void;
+  setFormValue(value: unknown, state?: unknown): void;
   setValidity(flags?: Readonly<Record<string, boolean>>, message?: string): void;
 }
 
@@ -27,10 +29,12 @@ function mockOf(host: HTMLElement): InternalsMock {
       return host.closest('form');
     },
     value: null,
+    state: null,
     validity: {},
     validationMessage: '',
-    setFormValue(value) {
+    setFormValue(value, state) {
       this.value = value;
+      this.state = state === undefined ? value : state;
     },
     setValidity(flags = {}, message = '') {
       this.validity = flags;

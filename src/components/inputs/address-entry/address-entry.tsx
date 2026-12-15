@@ -4,6 +4,7 @@ import { AttachInternals, Component, Element, Method, Prop, State, Watch, Event,
 import type { EventEmitter } from '@stencil/core';
 import { DEFAULT_STATE, FIELDS, STATES } from './address-entry.helpers';
 import type { AddressErrors, AddressField, AddressValues } from './address-entry.types';
+import { savedEntries } from '../../../shared/form-state';
 
 /**
  * The fields that collect one United States postal address: street, unit, city, state, and ZIP code, in a group named
@@ -99,6 +100,11 @@ export class CfAddressEntry {
   formResetCallback(): void {
     this.values = {};
     this.show({});
+  }
+
+  formStateRestoreCallback(state: unknown): void {
+    const saved = savedEntries(state);
+    if (saved?.length === FIELDS.length) this.values = Object.fromEntries(FIELDS.map((field, index) => [field.name, saved[index]]));
   }
 
   formDisabledCallback(disabled: boolean): void {

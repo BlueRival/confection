@@ -4,6 +4,7 @@ import './multiselect.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { internalsOf } from '../../../../spec-support/setup.ts';
+import { restoreForm } from '../../../../spec-support/restore-form.ts';
 import { allInside, click, enter, heard, inside, leave, press, send, textsOf } from '../../../../spec-support/user.ts';
 import { samples } from './multiselect.samples.ts';
 
@@ -123,11 +124,13 @@ describe('multiselect', () => {
     expect([host.values, sent()]).toEqual([['apple', 'cherry'], ['apple', 'cherry']]);
   });
 
-  it('keeps its choices when the browser gives back the saved state of the form', async () => {
-    const { host, sent } = await fruit({ values: ['apple'] });
-    Reflect.apply(Reflect.get(host, 'formStateRestoreCallback'), host, ['cherry']);
-    await rendered();
-    expect([host.value, host.values, sent()]).toEqual(['', ['apple'], ['apple']]);
+  it('takes back its choices when the browser restores the form, and keeps them when the state holds no list', async () => {
+    const saved = await fruit({ values: ['cherry', 'apple'] });
+    const { host, sent } = await fruit({ values: ['banana'] });
+    await restoreForm(host, saved.host);
+    expect([host.values, sent(), textsOf(host, '.cf-multiselect__tag-label')]).toEqual([['cherry', 'apple'], ['cherry', 'apple'], ['Cherry', 'Apple']]);
+    await restoreForm(host, 'banana');
+    expect(host.values).toEqual(['cherry', 'apple']);
   });
 });
 

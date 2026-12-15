@@ -5,6 +5,7 @@ import { checkContract } from '../../../../spec-support/contract.ts';
 import { placeBoxes } from '../../../../spec-support/layout.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { internalsOf } from '../../../../spec-support/setup.ts';
+import { restoreForm } from '../../../../spec-support/restore-form.ts';
 import { enter, heard, inside, point, send, textsOf } from '../../../../spec-support/user.ts';
 import { samples } from './range-slider.samples.ts';
 
@@ -90,6 +91,15 @@ describe('range slider', () => {
       restore();
       vi.restoreAllMocks();
     }
+  });
+
+  it('takes back its numbers when the browser restores the form, and keeps them when the state holds no numbers', async () => {
+    const saved = await range({ start: '20', end: '70' });
+    const { host, at, sent } = await range();
+    await restoreForm(host, saved.host);
+    expect([at(), sent()]).toEqual([['20', '70'], [['price-start', '20'], ['price-end', '70']]]);
+    await restoreForm(host, '40');
+    expect(at()).toEqual(['20', '70']);
   });
 
   it('goes back to the first values when the form is reset, and does not move when disabled', async () => {

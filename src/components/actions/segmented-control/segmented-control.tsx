@@ -5,6 +5,7 @@ import { isIconName, segmentsOf, stepIndex } from './segmented-control.helpers';
 import type { Segment, SegmentOption } from './segmented-control.types';
 import { mutationObserver } from '../../../shared/observers';
 import type { Size } from '../../../shared/setting-types';
+import { savedEntries } from '../../../shared/form-state';
 
 /**
  * A set of mutually exclusive options shown as joined segments, for switching a view or a mode, such as List, Board, and
@@ -77,6 +78,12 @@ export class CfSegmentedControl {
   formResetCallback(): void {
     this.value = this.initialValue;
     this.values = this.initialValues;
+  }
+
+  formStateRestoreCallback(state: unknown): void {
+    const values = savedEntries(state);
+    if (values) this.values = values;
+    else if (typeof state === 'string') this.value = state;
   }
 
   componentWillLoad(): void {

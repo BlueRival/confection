@@ -4,6 +4,7 @@ import type { VNode } from '@stencil/core';
 import { CfFieldPair } from '../../../shared/field-pair';
 import type { PairProblem } from '../../../shared/field-pair';
 import { formatTime } from '../../../shared/times';
+import { savedEntries } from '../../../shared/form-state';
 
 /**
  * A start and an end time on one day, in one group, such as opening hours or a room booking. Both fields accept typing,
@@ -90,6 +91,16 @@ export class CfTimeRangePicker extends CfFieldPair {
     super.formResetCallback();
     this.start = this.defaults.start;
     this.end = this.defaults.end;
+  }
+
+  formStateRestoreCallback(state: unknown): void {
+    const [start, end] = savedEntries(state) ?? [];
+    if (start === undefined || end === undefined) return;
+    super.formResetCallback();
+    this.start = start;
+    this.end = end;
+    // The render that would send the times waits for the pickers inside, so they are sent now.
+    this.internals.setFormValue(this.formValue);
   }
 
   private renderPicker(which: 'start' | 'end', min: string): VNode {

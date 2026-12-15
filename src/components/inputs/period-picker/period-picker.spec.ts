@@ -4,6 +4,7 @@ import './period-picker.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { internalsOf } from '../../../../spec-support/setup.ts';
+import { restoreForm } from '../../../../spec-support/restore-form.ts';
 import { click, enter, heard, inside, send, textsOf } from '../../../../spec-support/user.ts';
 import { samples } from './period-picker.samples.ts';
 
@@ -63,11 +64,19 @@ describe('period-picker', () => {
     expect([host.preset, host.start, host.end, inside<HTMLSelectElement>(host, 'select').value]).toEqual(['last-month', '2026-09-01', '2026-09-30', 'last-month']);
   });
 
-  it('keeps its period when the browser gives back the saved state of the form', async () => {
-    const host = await period({ preset: 'last-month' });
-    Reflect.apply(Reflect.get(host, 'formStateRestoreCallback'), host, ['last-7-days']);
-    await rendered();
-    expect([Reflect.get(host, 'value'), host.preset, host.start, host.end]).toEqual(['', 'last-month', '2026-09-01', '2026-09-30']);
+  it('takes back its preset and its dates when the browser restores the form, and keeps them when the state is not its own', async () => {
+    const saved = await period({ name: 'span' });
+    await choosePreset(saved, 'custom');
+    await applyRange(saved, '10/01/2026', '10/05/2026');
+    const host = await period({ name: 'span', preset: 'last-month' });
+    await restoreForm(host, saved);
+    const sent = [...(internalsOf(host).value as FormData).entries()];
+    expect([host.preset, host.start, host.end, sent, statement(host)]).toEqual(['custom', '2026-10-01', '2026-10-05', [['span-start', '2026-10-01'], ['span-end', '2026-10-05']], statement(saved)]);
+    const month = await period({ preset: 'this-month' });
+    await restoreForm(host, month);
+    expect([host.preset, inside<HTMLSelectElement>(host, 'select').value]).toEqual(['this-month', 'this-month']);
+    await restoreForm(host, 'last-7-days');
+    expect(host.preset).toBe('this-month');
   });
 
   it('shows the custom range only for the custom preset, and applies nothing until "Apply period" is chosen', async () => {

@@ -11,6 +11,7 @@ import { placePopup } from '../../../shared/popup';
 import type { CalendarElement, CalendarSelectDetail, DateDisabled } from '../calendar/calendar.types';
 
 import type { RangeEnd } from './date-range-picker.types';
+import { savedEntries } from '../../../shared/form-state';
 
 interface Problems {
   start: string;
@@ -258,10 +259,22 @@ export class CfDateRangePicker extends CfField {
   }
 
   formResetCallback(): void {
-    this.start = this.defaults.start;
-    this.end = this.defaults.end;
-    for (const which of ['start', 'end'] as const) this.setText(which, isValidISO(this.date(which)) ? formatUS(this.date(which)) : '');
+    this.showDates(this.defaults.start, this.defaults.end);
     this._touched = false;
+  }
+
+  formStateRestoreCallback(state: unknown): void {
+    const [start, end] = savedEntries(state) ?? [];
+    if (start === undefined || end === undefined) return;
+    this.showDates(start, end);
+    // The render that would send the dates waits for the calendar inside, so they are sent now.
+    this.internals.setFormValue(this.formValue);
+  }
+
+  private showDates(start: string, end: string): void {
+    this.start = start;
+    this.end = end;
+    for (const which of ['start', 'end'] as const) this.setText(which, isValidISO(this.date(which)) ? formatUS(this.date(which)) : '');
   }
 
   @Watch('open')
