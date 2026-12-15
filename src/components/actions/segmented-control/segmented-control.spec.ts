@@ -6,6 +6,7 @@ import { checkContract } from '../../../../spec-support/contract.ts';
 import { rendered } from '../../../../spec-support/mount.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { internalsOf } from '../../../../spec-support/setup.ts';
+import { restoreForm } from '../../../../spec-support/restore-form.ts';
 import { allInside, click, heard, inside, press } from '../../../../spec-support/user.ts';
 import { samples } from './segmented-control.samples.ts';
 
@@ -103,6 +104,17 @@ describe('segmented-control', () => {
     Reflect.apply(Reflect.get(host, 'formResetCallback') as () => void, host, []);
     await rendered();
     expect([host.values, sent()]).toEqual([['day', 'week'], ['day', 'week']]);
+  });
+
+  it('takes back its choice, or its choices with multiple, when the browser restores the form', async () => {
+    const single = await period({ name: 'p', value: 'week' });
+    const { host } = await period({ name: 'p', value: 'day' });
+    await restoreForm(host, single.host);
+    expect([host.value, internalsOf(host).value]).toEqual(['week', 'week']);
+    const many = await mountElement<SegmentedHost>('cf-segmented-control', { label: 'Period', multiple: true, name: 'p', values: ['day', 'month'] }, OPTIONS);
+    const restored = await mountElement<SegmentedHost>('cf-segmented-control', { label: 'Period', multiple: true, name: 'p', values: ['week'] }, OPTIONS);
+    await restoreForm(restored, many);
+    expect([restored.values, (internalsOf(restored).value as FormData).getAll('p')]).toEqual([['day', 'month'], ['day', 'month']]);
   });
 
   it('takes its options from the setting, with the label as the value', async () => {

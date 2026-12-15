@@ -5,6 +5,7 @@ import { checkContract } from '../../../../spec-support/contract.ts';
 import { rendered } from '../../../../spec-support/mount.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { internalsOf } from '../../../../spec-support/setup.ts';
+import { restoreForm } from '../../../../spec-support/restore-form.ts';
 import { allInside, click, heard, inside, send, textsOf } from '../../../../spec-support/user.ts';
 import { samples } from './file-upload.samples.ts';
 
@@ -162,12 +163,16 @@ describe('file-upload', () => {
     expect([names(host), said(host), allInside(host, '[part="file"]').length]).toEqual([[], '', 0]);
   });
 
-  it('keeps its files when the browser gives back the saved state of the form', async () => {
+  it('takes back its files when the browser restores the form, and keeps them when the state holds no files', async () => {
+    const saved = await upload({ multiple: true });
+    await add(saved, [report, notes]);
     const host = await upload({ multiple: true });
-    await add(host, [report]);
-    Reflect.apply(Reflect.get(host, 'formStateRestoreCallback'), host, ['photo.png']);
-    await rendered();
-    expect([Reflect.get(host, 'value'), names(host)]).toEqual(['', ['report.pdf']]);
+    await add(host, [photo]);
+    await restoreForm(host, saved);
+    const sent = (internalsOf(host).value as FormData).getAll('docs').map((one) => (one as File).name);
+    expect([names(host), sent, allInside(host, '[part="file"]').length]).toEqual([['report.pdf', 'notes.txt'], ['report.pdf', 'notes.txt'], 2]);
+    await restoreForm(host, 'photo.png');
+    expect(names(host)).toEqual(['report.pdf', 'notes.txt']);
   });
 });
 

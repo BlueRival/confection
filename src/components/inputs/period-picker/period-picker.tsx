@@ -9,6 +9,7 @@ import { spaced } from '../../../shared/words';
 import { values } from '../../../generated/values';
 import { DEFAULT_PRESET, PRESETS, presetNamed, presetNote, resolvePreset } from './period-picker.helpers';
 import type { PeriodPickerPreset } from './period-picker.helpers';
+import { savedEntries } from '../../../shared/form-state';
 
 /**
  * The reporting period control of the period selection pattern. The user picks a preset (Last 7 days, Last 30
@@ -121,10 +122,27 @@ export class CfPeriodPicker extends CfFormControl {
     this.preset = this.defaultPreset;
   }
 
-  override formStateRestoreCallback(): void {}
+  // The preset is saved with the dates, so a period such as "this month" stays that preset when the browser gives it back.
+  override formStateRestoreCallback(state: unknown): void {
+    const [preset, start, end] = savedEntries(state) ?? [];
+    if (preset === undefined || start === undefined || end === undefined) return;
+    this.start = start;
+    this.end = end;
+    this.preset = presetNamed(preset);
+    this.applied = this.preset;
+    // The render that would save the period waits for the date range inside, so it is saved now.
+    this.saveForm();
+  }
+
+  private saveForm(): void {
+    const state = new FormData();
+    for (const entry of [this.preset, this.start, this.end]) state.append('period', entry);
+    this.internals.setFormValue(this.formValue, state);
+  }
 
   override componentDidRender(): void {
     super.componentDidRender();
+    this.saveForm();
     const select = this.control;
     if (select && select.value !== this.preset) select.value = this.preset;
   }
@@ -145,7 +163,7 @@ export class CfPeriodPicker extends CfFormControl {
     this.applied = this.preset;
     const label = this.statement();
     this.announcement = `Showing ${label}`;
-    this.internals.setFormValue(this.formValue);
+    this.saveForm();
     this.cfPeriodChange.emit({ start: this.start, end: this.end, label, preset: this.preset });
   }
 

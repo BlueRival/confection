@@ -5,6 +5,7 @@ import { CfField } from '../../../shared/field';
 import { liveValue } from '../../../shared/live';
 import { numberText } from '../../../shared/number-text';
 import { numberOf, onTrack, withUnit } from '../../../shared/slider/track';
+import { savedEntries } from '../../../shared/form-state';
 
 type End = 'start' | 'end';
 
@@ -86,6 +87,13 @@ export class CfRangeSlider extends CfField {
   formResetCallback(): void {
     this.start = this.defaults.start;
     this.end = this.defaults.end;
+  }
+
+  formStateRestoreCallback(state: unknown): void {
+    const [start, end] = savedEntries(state) ?? [];
+    if (start === undefined || end === undefined) return;
+    this.start = start;
+    this.end = end;
   }
 
   // Moves a thumb, up to the other one. Gives the number it rests on.

@@ -5,6 +5,7 @@ import { checkContract } from '../../../../spec-support/contract.ts';
 import { values } from '../../../generated/values';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { internalsOf } from '../../../../spec-support/setup.ts';
+import { restoreForm } from '../../../../spec-support/restore-form.ts';
 import { allInside, heard, inside, send } from '../../../../spec-support/user.ts';
 import { samples } from './address-entry.samples.ts';
 
@@ -128,6 +129,18 @@ describe('address-entry', () => {
     (host as unknown as { formResetCallback(): void }).formResetCallback();
     await send(host, new Event('x'));
     expect([host.values, errorsShown(host), Reflect.get(field(host, 'street'), 'value')]).toEqual([{}, {}, '']);
+  });
+
+  it('takes back the address when the browser restores the form, and keeps it when the state is not a whole address', async () => {
+    const saved = await address({ name: 'billing', values: FULL });
+    const host = await address({ name: 'billing' });
+    await restoreForm(host, saved);
+    const shown = ['street', 'city', 'zip'].map((name) => Reflect.get(field(host, name), 'value'));
+    expect([host.values, shown]).toEqual([{ street: '120 Main Street', unit: '', city: 'Springfield', state: 'CO', zip: '80104' }, ['120 Main Street', 'Springfield', '80104']]);
+    const half = new FormData();
+    half.append('billing-street', '1 Elm Street');
+    await restoreForm(host, half);
+    expect(host.values.street).toBe('120 Main Street');
   });
 
   it('turns every field off when it is disabled, and on again when its form enables it', async () => {

@@ -5,6 +5,7 @@ import './time-range-picker.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { internalsOf } from '../../../../spec-support/setup.ts';
+import { restoreForm } from '../../../../spec-support/restore-form.ts';
 import { enter, heard, inside, leave, press, textsOf } from '../../../../spec-support/user.ts';
 import { samples } from './time-range-picker.samples.ts';
 
@@ -102,6 +103,15 @@ describe('time-range-picker', () => {
     await rendered();
     await rendered();
     expect([host.start, host.end, ...texts()]).toEqual(['09:00', '10:00', '9:00 a.m.', '10:00 a.m.']);
+  });
+
+  it('takes back its times when the browser restores the form, and keeps them when the state holds no times', async () => {
+    const saved = await range({ start: '09:30', end: '17:00' });
+    const { host, field, sent } = await range({ start: '08:00', end: '12:00' });
+    await restoreForm(host, saved.host);
+    expect([host.start, host.end, field('start').value, field('end').value, sent()]).toEqual(['09:30', '17:00', '9:30 a.m.', '5:00 p.m.', [['hours-start', '09:30'], ['hours-end', '17:00']]]);
+    await restoreForm(host, '08:00');
+    expect([host.start, host.end]).toEqual(['09:30', '17:00']);
   });
 
   it('chooses a time from a list with the keyboard', async () => {
