@@ -1,6 +1,7 @@
 // Implements components/spinner/spec.md, spec version 0.1.0. Renders the css-elements spinner inside its shadow root.
 import { Component, Element, Prop, h } from '@stencil/core';
 import type { Size } from '../../../shared/setting-types';
+import { textOf } from '../../../shared/language/language';
 
 /**
  * A turning ring that shows work in progress in a button-sized or small region. The host has `role="status"`.
@@ -17,8 +18,8 @@ import type { Size } from '../../../shared/setting-types';
 export class CfSpinner {
   @Element() host!: HTMLElement;
 
-  /** The text that names what is loading. */
-  @Prop() label = 'Loading';
+  /** The text that names what is loading. Without it, the text `loading` of the language of the page: "Loading" in English. */
+  @Prop() label?: string;
   /** The size of the ring: sm, md, or lg. */
   @Prop({ reflect: true }) size: Size = 'md';
   /** Shows the label beside the ring. */
@@ -32,7 +33,7 @@ export class CfSpinner {
     return (
       <span part="container" class={{ 'cf-spinner': true, 'cf-spinner--sm': this.size === 'sm', 'cf-spinner--lg': this.size === 'lg' }}>
         <span part="ring" class="cf-spinner__ring" aria-hidden="true"></span>
-        <span part="label" class={{ 'cf-spinner__label': true, 'cf-spinner__label--hidden': !this.showLabel }}>{this.label}</span>
+        <span part="label" class={{ 'cf-spinner__label': true, 'cf-spinner__label--hidden': !this.showLabel }}>{this.label ?? textOf(this.host, 'loading')}</span>
       </span>
     );
   }
