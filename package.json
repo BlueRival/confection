@@ -147,6 +147,7 @@
     "generate": "node builder/build.ts",
     "build": "npm run -s build:before && stencil build && npm run -s build:after && npm run -s check:guidance",
     "match:font": "node builder/font-match/match-font.ts",
+    "sizes:write": "node library-tests/write-download-sizes.ts",
     "check": "tsc -p builder && tsc -p spec-support",
     "check:release": "node spec-support/release-check.ts",
     "check:guidance": "node builder/builders/describe/check-guidance.ts",
