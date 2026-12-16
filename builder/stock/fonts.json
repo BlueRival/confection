@@ -276,6 +276,84 @@
       ],
       "tested": true
     },
+    "Jost": {
+      "category": "sans-geometric",
+      "weights": [
+        400,
+        500,
+        600,
+        700,
+        800
+      ],
+      "italics": true,
+      "license": "OFL-1.1",
+      "css2": "Jost:ital,wght@0,400..800;1,400..800",
+      "fallback": [
+        "Futura",
+        "Century Gothic",
+        "Avenir Next",
+        "system-ui",
+        "sans-serif"
+      ],
+      "tested": true
+    },
+    "Bodoni Moda": {
+      "category": "serif-transitional",
+      "weights": [
+        400,
+        500,
+        600,
+        700,
+        800
+      ],
+      "italics": true,
+      "license": "OFL-1.1",
+      "css2": "Bodoni+Moda:ital,opsz,wght@0,6..96,400..800;1,6..96,400..800",
+      "fallback": [
+        "Bodoni 72",
+        "Didot",
+        "Bodoni MT",
+        "Georgia",
+        "serif"
+      ],
+      "tested": true
+    },
+    "Archivo Narrow": {
+      "category": "sans-grotesque",
+      "weights": [
+        400,
+        500,
+        600,
+        700
+      ],
+      "italics": true,
+      "license": "OFL-1.1",
+      "css2": "Archivo+Narrow:ital,wght@0,400..700;1,400..700",
+      "fallback": [
+        "Arial Narrow",
+        "Roboto Condensed",
+        "Helvetica Neue",
+        "system-ui",
+        "sans-serif"
+      ],
+      "tested": true
+    },
+    "Courier Prime": {
+      "category": "mono",
+      "weights": [
+        400,
+        700
+      ],
+      "italics": true,
+      "license": "OFL-1.1",
+      "css2": "Courier+Prime:ital,wght@0,400;0,700;1,400;1,700",
+      "fallback": [
+        "Courier New",
+        "Courier",
+        "monospace"
+      ],
+      "tested": true
+    },
     "System UI": {
       "category": "sans-grotesque",
       "system": true,

@@ -6,7 +6,7 @@ import path from 'node:path';
 import { beforeAll, describe, expect, inject, it } from 'vitest';
 import { removeInside } from '../builder/pipeline/remove-tree.ts';
 import { launch } from '../library-tests/engines.ts';
-import { BRAND_NAMES, writeBrands } from './brands.ts';
+import { BRAND_NAMES, familiesOf, writeBrands } from './brands.ts';
 import type { Brand } from './brands.ts';
 import { loadBrandPage } from './load-page.ts';
 import type { BrandReport, PageFolders } from './load-page.ts';
@@ -63,12 +63,21 @@ describe.each(BRAND_NAMES)('the library in the look of the brand %s', (brand) =>
   });
 
   if (READS_COLORS) {
+    it('draws its code in the code font of the brand, on the page of every sample', () => {
+      expect(reportOf(brand).colors[0]?.fonts).toContain(familiesOf(brand).mono);
+    });
+
     it.each(SCHEMES)('draws every text that is meant to be read with enough contrast in the %s theme', (scheme) => {
       const report = reportOf(brand).colors[SCHEMES.indexOf(scheme)];
       expect(report?.checked).toBeGreaterThan(0);
       expect(report?.below).toEqual([]);
     });
   }
+
+  it('draws its headings and its text in the font families of the brand', () => {
+    const { display, text } = familiesOf(brand);
+    expect(reportOf(brand).widths.fonts).toEqual(expect.arrayContaining([display, text]));
+  });
 
   it.each(WIDTHS)('runs nothing off the window and lets no two boxes touch at %i pixels', (width) => {
     expect(reportOf(brand).widths.faults[String(width)]).toEqual([]);

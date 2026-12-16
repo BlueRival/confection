@@ -3,7 +3,7 @@
 // The page is loaded wide and then made narrower, because some faults show only when the window changes while the page is open.
 import type { Browser, Page } from 'playwright';
 import { z } from 'zod';
-import { openPage } from './load-page.ts';
+import { openPage, readFonts } from './load-page.ts';
 import type { PageFolders } from './load-page.ts';
 import type { SheetSample } from './samples.ts';
 
@@ -38,9 +38,10 @@ export function samplesWithFaults(samples: readonly SheetSample[]): readonly She
 }
 
 const faultsSchema = z.array(z.string());
-/** What the page came to: its errors, and for each width what ran off the window or touched. An empty list is a pass. */
+/** What the page came to: its errors, the font families it drew text in, and for each width what ran off the window or touched. An empty list is a pass. */
 export interface WidthReport {
   readonly errors: readonly string[];
+  readonly fonts: readonly string[];
   readonly faults: Readonly<Record<string, readonly string[]>>;
 }
 
@@ -125,7 +126,7 @@ export async function loadNarrowPage(browser: Browser, at: PageFolders): Promise
       await setWidth(page, width);
       faults[String(width)] = faultsSchema.parse(await page.evaluate(readFaults));
     }
-    return { errors, faults };
+    return { errors, fonts: await readFonts(page), faults };
   } finally {
     await context.close();
   }

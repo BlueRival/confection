@@ -271,7 +271,7 @@ describe('normalizeConfig type', () => {
   });
 
   it.each([
-    ['a family that is not in the registry', withType({ text: { family: 'Nowhere' } }), 'config.type.text.family: "Nowhere" is not in the font registry. Families: Cardo, Inter, Fira Code, Aleo, Atkinson Hyperlegible Next, Atkinson Hyperlegible Mono, Manrope, Work Sans, Source Serif 4, JetBrains Mono, Montserrat, Poppins, DM Sans, System UI, System Mono'],
+    ['a family that is not in the registry', withType({ text: { family: 'Nowhere' } }), 'config.type.text.family: "Nowhere" is not in the font registry. Families: Cardo, Inter, Fira Code, Aleo, Atkinson Hyperlegible Next, Atkinson Hyperlegible Mono, Manrope, Work Sans, Source Serif 4, JetBrains Mono, Montserrat, Poppins, DM Sans, Jost, Bodoni Moda, Archivo Narrow, Courier Prime, System UI, System Mono'],
     ['a category that is not the one of the family', withType({ display: { family: 'Inter', category: 'mono' } }), 'config.type.display.category: Inter is sans-grotesque, not mono'],
     ['a mono role with a family that is not mono', withType({ mono: { family: 'Inter' } }), 'config.type.mono: the mono role needs a mono family. Inter is sans-grotesque'],
     ['a text role with a mono family', withType({ text: { family: 'Fira Code' } }), 'config.type.text: Fira Code is a mono family and cannot serve the text role'],

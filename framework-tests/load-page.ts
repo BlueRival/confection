@@ -291,16 +291,24 @@ const readContrast = async (page: Page): Promise<z.infer<typeof contrastSchema>>
 /** What a page in the look of a brand came to: its errors, how many kinds of text were measured, and the texts drawn with too little contrast. */
 export interface BrandReport {
   readonly errors: readonly string[];
+  /** The font families the page drew text in. */
+  readonly fonts: readonly string[];
   readonly checked: number;
   readonly below: readonly string[];
 }
+
+// Runs in the page: the families of which a face loaded. The browser loads a face only for text that is drawn in it.
+const loadedFamilies = (): string[] => [...new Set([...document.fonts].filter((face) => face.status === 'loaded').map((face) => face.family.replace(/^"|"$/g, '')))].sort();
+
+/** The font families that the page drew text in. */
+export const readFonts = async (page: Page): Promise<readonly string[]> => z.array(z.string()).parse(await page.evaluate(loadedFamilies));
 
 /** Loads the page in the look of its brand, in a tab of its own, and reads the contrast of its texts. */
 export async function loadBrandPage(browser: Browser, at: PageFolders, scheme: 'light' | 'dark'): Promise<BrandReport> {
   const context = await browser.newContext({ reducedMotion: 'reduce', colorScheme: scheme });
   try {
     const { page, errors } = await openPage(context, at);
-    return { ...(await readContrast(page)), errors };
+    return { ...(await readContrast(page)), errors, fonts: await readFonts(page) };
   } finally {
     await context.close();
   }
