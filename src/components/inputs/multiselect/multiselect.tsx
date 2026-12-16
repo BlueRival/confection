@@ -6,6 +6,7 @@ import { Icon } from '../../../shared/icon/icon';
 import { CfComboboxBase } from '../../../shared/combobox/combobox-base';
 import type { ComboOption } from '../../../shared/combobox/combobox.types';
 import { savedEntries } from '../../../shared/form-state';
+import { textOf } from '../../../shared/language/language';
 
 // The defaults of the settings that hold a list: a setting that is not given takes its default (shared/defaults.ts).
 const DEFAULTS = { values: [] as string[] };
@@ -120,7 +121,7 @@ export class CfMultiselect extends CfComboboxBase {
   private get countText(): string {
     const n = this.values.length;
     const noun = n === 1 ? this.nounOne : this.noun;
-    return n ? `${n} ${noun ? `${noun} ` : ''}selected` : '';
+    return n ? textOf(this.host, noun ? 'countSelected' : 'numberSelected', { count: n, noun }) : '';
   }
 
   private announceChange(message: string): void {
@@ -138,7 +139,7 @@ export class CfMultiselect extends CfComboboxBase {
     this.editing = false;
     this._text = '';
     this._query = '';
-    this.announceChange(`${option.label} ${had ? 'removed' : 'selected'}.`);
+    this.announceChange(textOf(this.host, had ? 'optionRemoved' : 'optionSelected', { option: option.label }));
     this._active = this.listed.findIndex((o) => o.value === option.value);
   }
 
@@ -196,7 +197,7 @@ export class CfMultiselect extends CfComboboxBase {
       <li part="tag" class="cf-multiselect__tag">
         <span class="cf-multiselect__tag-label">{label}</span>
         <button part="tag-remove" type="button" tabindex="-1" class="cf-multiselect__remove" disabled={this.disabled}
-          aria-label={`Remove ${label}`} onMouseDown={(e: MouseEvent) => e.preventDefault()}
+          aria-label={textOf(this.host, 'removeItem', { name: label })} onMouseDown={(e: MouseEvent) => e.preventDefault()}
           onClick={() => { this.removeValue(value); this.control?.focus(); }}
           onKeyDown={(e: KeyboardEvent) => this.handleTagKeydown(e, index)}>
           <Icon name="close" class="cf-multiselect__remove-icon" />

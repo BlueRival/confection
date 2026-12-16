@@ -5,13 +5,14 @@ import type { VNode } from '@stencil/core';
 import { applyDefaults } from '../../../shared/defaults';
 import { headingTag } from '../../../shared/heading';
 import type { TaskItem, TaskSection } from './task-list.types';
+import { textOf } from '../../../shared/language/language';
 
 const TONE: Record<string, string> = { 'Not started': 'neutral', 'In progress': 'info', Completed: 'success' };
 
 /** What the submit part says: what is left to do, or that everything is done. */
-function submitText(total: number, remaining: number): string {
-  if (total === 1) return remaining ? 'Complete the task to submit.' : 'The task is complete.';
-  return remaining ? `Complete all ${total} tasks to submit. ${remaining} ${remaining === 1 ? 'remains' : 'remain'}.` : `All ${total} tasks are complete.`;
+function submitText(host: HTMLElement, total: number, remaining: number): string {
+  if (total === 1) return textOf(host, remaining ? 'completeTheTask' : 'taskComplete');
+  return remaining ? `${textOf(host, 'completeAllTasks', { count: total })} ${textOf(host, 'tasksRemain', { count: remaining })}` : textOf(host, 'allTasksComplete', { count: total });
 }
 
 // The defaults of the settings that hold a list: a setting that is not given takes its default (shared/defaults.ts).
@@ -140,7 +141,7 @@ export class CfTaskList {
     return (
       <section part="submit" class="cf-task-list__submit" aria-labelledby={this.submitHeading ? 'submit' : undefined}>
         {this.submitHeading ? <Heading part="submit-heading" class="cf-section-heading" id="submit">{this.submitHeading}</Heading> : null}
-        <p part="submit-text" class="cf-task-list__submit-text">{submitText(total, remaining)}</p>
+        <p part="submit-text" class="cf-task-list__submit-text">{submitText(this.host, total, remaining)}</p>
         <cf-button part="submit-button" disabled={remaining > 0} onClick={this.handleSubmit}>{this.submitLabel}</cf-button>
       </section>
     );
@@ -151,7 +152,7 @@ export class CfTaskList {
     const done = tasks.filter((task) => task.status === 'Completed').length;
     return (
       <div part="base" class="cf-task-list">
-        <p part="progress" class="cf-task-list__progress" role="status">You have completed {done} of {tasks.length} {tasks.length === 1 ? 'task' : 'tasks'}.</p>
+        <p part="progress" class="cf-task-list__progress" role="status">{textOf(this.host, 'tasksCompleted', { done, count: tasks.length })}</p>
         {this.sections.map((section, index) => this.renderSection(section, index))}
         {this.submitLabel ? this.renderSubmit(tasks.length, tasks.length - done) : null}
       </div>

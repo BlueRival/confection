@@ -4,6 +4,7 @@ import { CfFormControl } from '../../../shared/form-control';
 import { liveValue } from '../../../shared/live';
 import { codeIn, codeLength } from './one-time-code-input.helpers';
 import type { CodeCharacters } from './one-time-code-input.helpers';
+import { textOf } from '../../../shared/language/language';
 
 /**
  * A field for a security code that is sent to a person, with one box for each character. It is one native input, so a phone can fill it from a
@@ -65,10 +66,10 @@ export class CfOneTimeCodeInput extends CfFormControl {
   override syncValidity(): void {
     const control = this.control;
     if (!control) return;
-    const kind = this.characters === 'letters-and-digits' ? 'character' : 'digit';
+    const letters = this.characters === 'letters-and-digits';
     if (this.error) this.internals.setValidity({ customError: true }, this.error, control);
-    else if (this.required && !this.value) this.internals.setValidity({ valueMissing: true }, `Enter the ${this.boxes} ${kind} code`, control);
-    else if (this.value && this.value.length < this.boxes) this.internals.setValidity({ tooShort: true }, `Enter all ${this.boxes} ${kind}s of the code`, control);
+    else if (this.required && !this.value) this.internals.setValidity({ valueMissing: true }, textOf(this.host, letters ? 'enterCharacterCode' : 'enterDigitCode', { count: this.boxes }), control);
+    else if (this.value && this.value.length < this.boxes) this.internals.setValidity({ tooShort: true }, textOf(this.host, letters ? 'enterAllCharacters' : 'enterAllDigits', { count: this.boxes }), control);
     else this.internals.setValidity({});
   }
 

@@ -144,6 +144,11 @@ describe('filter-bar', () => {
     expect(inside(host, '[part="count"]').getAttribute('role')).toBe('status');
   });
 
+  it('counts results when the page names nothing it counts', async () => {
+    const { host } = await bar({ total: 36, count: 12 });
+    expect(textsOf(host, '[part="count"]')).toEqual(['12 of 36 results']);
+  });
+
   it('puts the filters in a drawer behind a Filters button on a narrow container, with the number of tags', async () => {
     let resize: ResizeObserverCallback = () => {};
     vi.stubGlobal('ResizeObserver', class { constructor(callback: ResizeObserverCallback) { resize = callback; } observe(): void {} unobserve(): void {} disconnect(): void {} });

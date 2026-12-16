@@ -3,6 +3,7 @@
 import { AttachInternals, Component, Element, Listen, Prop, State, h } from '@stencil/core';
 import { CfTextControl } from '../../../shared/text-control';
 import { liveValue } from '../../../shared/live';
+import { textOf } from '../../../shared/language/language';
 
 // Digits with an optional minus sign, optional groups of thousands separated by commas, and an optional decimal part.
 const PLAIN = /^-?(\d+\.?\d*|\.\d+)$/;
@@ -73,12 +74,12 @@ export class CfNumberInput extends CfTextControl {
   // The first problem with the text, or an empty string. Empty text is a problem only when the field is required.
   get problem(): string {
     const text = (this.value ?? '').trim();
-    if (!text) return this.required ? 'Enter a number' : '';
+    if (!text) return this.required ? textOf(this.host, 'enterNumber') : '';
     const n = this.valueAsNumber;
     if (Number.isNaN(n)) return this.integer ? 'Enter a whole number using digits, such as 1,250' : 'Enter a number using digits, such as 1,250 or 12.5';
-    if (this.integer && !Number.isInteger(n)) return 'Enter a whole number with no decimal part';
-    if (this.min !== undefined && !Number.isNaN(this.min) && n < this.min) return `Enter a number that is ${format(this.min)} or more`;
-    if (this.max !== undefined && !Number.isNaN(this.max) && n > this.max) return `Enter a number that is ${format(this.max)} or less`;
+    if (this.integer && !Number.isInteger(n)) return textOf(this.host, 'enterWholeNumber');
+    if (this.min !== undefined && !Number.isNaN(this.min) && n < this.min) return textOf(this.host, 'enterAtLeast', { min: format(this.min) });
+    if (this.max !== undefined && !Number.isNaN(this.max) && n > this.max) return textOf(this.host, 'enterAtMost', { max: format(this.max) });
     return '';
   }
 

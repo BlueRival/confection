@@ -169,7 +169,7 @@ export abstract class CfDataTableBase extends CfSkeletonElement {
 
   private toggleAll(checked: boolean): void {
     const ids = checked ? this.rows.map((row) => row.id) : [];
-    this.setSelection(ids, checked ? `All ${ids.length} rows selected` : 'Selection cleared');
+    this.setSelection(ids, textOf(this.host, checked ? 'allRowsSelected' : 'selectionCleared', { count: ids.length }));
   }
 
   /** Clears the selection, fires `cf-selection-change`, and moves focus to the select all checkbox. */
@@ -179,7 +179,7 @@ export abstract class CfDataTableBase extends CfSkeletonElement {
   }
 
   private applyClearSelection(): void {
-    this.setSelection([], 'Selection cleared');
+    this.setSelection([], textOf(this.host, 'selectionCleared'));
     this.host.shadowRoot?.querySelector<HTMLElement>('.cf-data-table__select-head .cf-checkbox__input')?.focus();
   }
 
@@ -203,7 +203,7 @@ export abstract class CfDataTableBase extends CfSkeletonElement {
     const direction = next[current] ?? 'ascending';
     this.sortKey = column.key;
     this.sortDirection = direction;
-    this.status = direction === 'none' ? `Sort removed from ${column.label}` : `Sorted by ${column.label}, ${direction}`;
+    this.status = textOf(this.host, direction === 'none' ? 'sortRemoved' : direction === 'ascending' ? 'sortedAscending' : 'sortedDescending', { column: column.label });
     this.cfSort.emit({ key: column.key, direction });
   }
 
@@ -226,7 +226,7 @@ export abstract class CfDataTableBase extends CfSkeletonElement {
     return (
       <th scope="col" class="cf-table__header-cell cf-data-table__select-head">
         <label class="cf-data-table__select-label">
-          {dataTableCheckbox({ label: 'Select all rows', checked: all, indeterminate: some,
+          {dataTableCheckbox({ label: textOf(this.host, 'selectAllRows'), checked: all, indeterminate: some,
             disabled: this.loading || this.rows.length === 0, onChange: (e) => this.toggleAll((e.target as HTMLInputElement).checked) })}
         </label>
       </th>
@@ -273,7 +273,7 @@ export abstract class CfDataTableBase extends CfSkeletonElement {
     return (
       <td class="cf-table__cell cf-data-table__cell cf-data-table__cell--lead cf-data-table__select-cell">
         <label class="cf-data-table__select-label">
-          {dataTableCheckbox({ label: `Select ${name}`, checked: selected,
+          {dataTableCheckbox({ label: textOf(this.host, 'selectRow', { name }), checked: selected,
             onChange: (e) => this.toggleRow(row.id, (e.target as HTMLInputElement).checked) })}
         </label>
       </td>
@@ -396,7 +396,7 @@ export abstract class CfDataTableBase extends CfSkeletonElement {
         <span class="cf-data-table__bulk-count">{count} selected</span>
         <div class="cf-data-table__bulk-actions"><slot name="bulk-actions"></slot></div>
         <button type="button" class="cf-button cf-button--tertiary cf-button--sm cf-data-table__bulk-clear"
-          onClick={this.handleClear}>Clear selection</button>
+          onClick={this.handleClear}>{textOf(this.host, 'clearSelection')}</button>
       </div>
     );
   }
@@ -444,7 +444,7 @@ export abstract class CfDataTableBase extends CfSkeletonElement {
         <div key="frame" class={frameClasses} part="frame">
           <div class="cf-data-table__scroller" part="scroller" role="region" tabindex={0}
             aria-labelledby={this.caption ? this.captionId : undefined}
-            aria-label={this.caption ? undefined : 'Data table'}
+            aria-label={this.caption ? undefined : textOf(this.host, 'dataTable')}
             onScroll={this.measure}>
             {this.renderTable(compact)}
           </div>

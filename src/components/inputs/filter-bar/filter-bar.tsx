@@ -5,6 +5,7 @@ import { Icon } from '../../../shared/icon/icon';
 import type { ActiveFilter, FilterDetail } from './filter-bar.types';
 import { FIELD_DRAWN } from '../../../shared/drawn';
 import { resizeObserver } from '../../../shared/observers';
+import { textOf } from '../../../shared/language/language';
 
 // The container width, in pixels, from which the filters sit in the bar. This is the `container.wide` token value.
 const WIDE = 800;
@@ -206,11 +207,12 @@ export class CfFilterBar {
 
   // "12 of 36 projects", "36 projects", or "No projects match".
   get countText(): string {
-    const { count, total, noun } = this;
+    const { count, total } = this;
+    const noun = this.noun ?? textOf(this.host, 'results');
     if (total === undefined && count === undefined) return '';
-    if (count === 0 && this._filters.length) return `No ${noun} match`;
-    if (count === undefined || total === undefined || count === total) return `${count ?? total} ${noun}`;
-    return `${count} of ${total} ${noun}`;
+    if (count === 0 && this._filters.length) return textOf(this.host, 'noneMatch', { noun });
+    if (count === undefined || total === undefined || count === total) return textOf(this.host, 'countOfNoun', { count: count ?? total ?? 0, noun });
+    return textOf(this.host, 'countOfTotal', { count: count ?? 0, total, noun });
   }
 
   // The number on the Filters button is the number of tags the bar shows: the search counts as one.
@@ -226,7 +228,7 @@ export class CfFilterBar {
         <ul part="applied" class="cf-filter-bar__applied" aria-label="Applied filters">
           {this._filters.map((f, i) => (
             <li>
-              <button part="tag" type="button" class="cf-filter-bar__tag" aria-label={`Remove filter: ${f.text}`}
+              <button part="tag" type="button" class="cf-filter-bar__tag" aria-label={textOf(this.host, 'removeFilter', { filter: f.text })}
                 onClick={() => this.removeFilter(i)}>
                 <span class="cf-filter-bar__tag-text">{f.text}</span>
                 <Icon name="close" class="cf-filter-bar__tag-icon" />
@@ -235,7 +237,7 @@ export class CfFilterBar {
           ))}
         </ul>
         {showClear ? <button part="clear-all" type="button" class="cf-button cf-button--tertiary cf-button--sm"
-          onClick={() => this.clearAll()}>Clear all</button> : null}
+          onClick={() => this.clearAll()}>{textOf(this.host, 'clearAll')}</button> : null}
       </div>
     );
   }
@@ -247,7 +249,7 @@ export class CfFilterBar {
       : (
         <button part="filters-button" type="button" class="cf-button cf-button--secondary" aria-haspopup="dialog"
           aria-expanded={this._open ? 'true' : 'false'} onClick={() => { this._open = true; }}>
-          <Icon name="filter" class="cf-button__icon" /><span>{n ? `Filters (${n})` : 'Filters'}</span>
+          <Icon name="filter" class="cf-button__icon" /><span>{n ? textOf(this.host, 'filtersCount', { count: n }) : textOf(this.host, 'filters')}</span>
         </button>
       );
   }
@@ -255,7 +257,7 @@ export class CfFilterBar {
   private renderDrawer() {
     if (this._wide) return null;
     const count = this.count;
-    const results = count === undefined ? 'Show results' : `Show ${count} ${count === 1 ? 'result' : 'results'}`;
+    const results = count === undefined ? textOf(this.host, 'showResults') : textOf(this.host, 'showCountResults', { count });
     return (
       <cf-drawer part="drawer" heading="Filters" open={this._open} onCf-close={() => { this._open = false; }}>
         <slot {...STACKED_SLOT} onSlotchange={this.refresh}></slot>

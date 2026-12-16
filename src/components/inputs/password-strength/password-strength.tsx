@@ -88,7 +88,7 @@ export class CfPasswordStrength {
 
   private get summary(): string {
     const count = this.met.filter(Boolean).length;
-    return count === this.met.length ? 'The password meets every rule' : `The password meets ${count} of ${this.met.length} rules`;
+    return textOf(this.host, count === this.met.length ? 'passwordMeetsAll' : 'passwordMeetsSome', { met: count, count: this.met.length });
   }
 
   private readonly handleSlotChange = (): void => {
