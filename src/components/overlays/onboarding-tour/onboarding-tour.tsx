@@ -6,6 +6,7 @@ import { applyDefaults } from '../../../shared/defaults';
 import { deepActiveElement, toPixels, within } from './onboarding-tour.helpers';
 import type { Box } from './onboarding-tour.helpers';
 import type { TourStep } from './onboarding-tour.types';
+import { textOf } from '../../../shared/language/language';
 
 let nextId = 0;
 
@@ -316,12 +317,12 @@ export class CfOnboardingTour {
         <div part="ring" class="cf-onboarding-tour__ring" aria-hidden="true" hidden={this._centered}></div>
         <div part="panel" class={{ 'cf-onboarding-tour__panel': true, 'cf-onboarding-tour__panel--centered': this._centered }}
           role="dialog" tabindex="-1" aria-labelledby={`${this.uid}-heading`} aria-describedby={`${this.uid}-body`}>
-          <p part="count" class="cf-onboarding-tour__count" aria-live="polite">{`Step ${this.index + 1} of ${count}`}</p>
+          <p part="count" class="cf-onboarding-tour__count" aria-live="polite">{textOf(this.host, 'stepOf', { step: this.index + 1, count })}</p>
           <h2 part="heading" class="cf-onboarding-tour__heading" id={`${this.uid}-heading`}>{step.heading}</h2>
           <p part="body" class="cf-onboarding-tour__body" id={`${this.uid}-body`}>{step.body}</p>
           <div part="actions" class="cf-onboarding-tour__actions">
             <button part="skip" type="button" class="cf-button cf-button--tertiary cf-button--sm cf-onboarding-tour__skip"
-              onClick={this.handleSkip}>Skip tour</button>
+              onClick={this.handleSkip}>{textOf(this.host, 'skipTour')}</button>
             {this.index > 0 ? (
               <button part="back" type="button" class="cf-button cf-button--secondary cf-button--sm" onClick={this.handleBack}>Back</button>
             ) : null}

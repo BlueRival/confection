@@ -7,6 +7,7 @@ import { mutationObserver, resizeObserver } from '../../../shared/observers';
 import { nameSlots } from '../../../shared/slots';
 import { moveFrom, rangeAt } from './carousel.helpers';
 import type { Measures, Range } from './carousel.helpers';
+import { textOf } from '../../../shared/language/language';
 
 const isRightToLeft = (element: Element): boolean => getComputedStyle(element).direction === 'rtl';
 
@@ -118,7 +119,7 @@ export class CfCarousel {
   }
 
   private describe({ first, last }: Range, count: number): string {
-    return first === last ? `${first} of ${count}` : `${first} to ${last} of ${count}`;
+    return textOf(this.host, first === last ? 'positionOf' : 'rangeOf', { first, last, count });
   }
 
   // A button with nowhere to go stays focusable, so a person who presses it to the end does not lose their place.

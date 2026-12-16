@@ -6,6 +6,7 @@ import { applyDefaults } from '../../../shared/defaults';
 import { CfSkeletonElement, DEFAULT_SKELETON_ROWS, lineShape, skeletonColumns, skeletonLabel } from '../../../shared/skeleton';
 import { cellContent } from './table.helpers';
 import type { TableCell, TableColumn } from './table.types';
+import { textOf } from '../../../shared/language/language';
 
 // The defaults of the settings that hold a list: a setting that is not given takes its default (shared/defaults.ts).
 const DEFAULTS = {
@@ -163,7 +164,7 @@ export class CfTable extends CfSkeletonElement {
     const hasTotals = Boolean(this.totalsLabel) || this.totals.length > 0;
     return (
       <div part="wrapper" class="cf-table__wrapper" tabindex={0} role="region"
-        aria-label={this.label || (this.caption ? `${this.caption}, scrollable` : 'Table, scrollable')}>
+        aria-label={this.label || textOf(this.host, this.caption ? 'captionScrollable' : 'tableScrollable', { caption: this.caption })}>
         <table part="table" class={this.tableClasses()} role="table">
           {this.renderCaption()}
           <thead part="head" class="cf-table__head" role="rowgroup">

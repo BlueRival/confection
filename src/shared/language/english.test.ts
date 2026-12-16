@@ -6,8 +6,10 @@ import { describe, expect, it } from 'vitest';
 import { english } from './english.ts';
 
 const SOURCE = path.resolve(import.meta.dirname, '..', '..');
-// A call that reads a text of the library: textOf(where, 'key'), under any name it is imported as.
-const ASKED = /\b(?:textOf|textIn)\([^,()]*(?:\([^()]*\))?, '(\w+)'/g;
+// A call that reads a text of the library, under any name it is imported as: textOf(where, 'key'), or a choice of keys such as
+// textOf(where, count ? 'some' : 'none').
+const ASKED = /\b(?:textOf|textIn)\([^,()]*(?:\([^()]*\))?, ([^,()]*'\w+'[^,()]*)/g;
+const KEY = /'(\w+)'/g;
 
 const sources = (): string[] =>
   fs.readdirSync(SOURCE, { recursive: true, encoding: 'utf8' })
@@ -15,7 +17,7 @@ const sources = (): string[] =>
     .map((file) => fs.readFileSync(path.join(SOURCE, file), 'utf8'));
 
 describe('the English texts', () => {
-  const asked = new Set(sources().flatMap((text) => [...text.matchAll(ASKED)].map((found) => found[1] ?? '')));
+  const asked = new Set(sources().flatMap((text) => [...text.matchAll(ASKED)].flatMap((found) => [...(found[1] ?? '').matchAll(KEY)].map((key) => key[1] ?? ''))));
 
   it('have every key a component asks for', () => {
     expect([...asked].filter((key) => !(key in english))).toEqual([]);

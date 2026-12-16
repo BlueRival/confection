@@ -5,6 +5,7 @@ import { Icon } from '../../../shared/icon/icon';
 import { syntaxPieces } from '../../../shared/syntax';
 import { dedent, isWritten, shortenStart } from './code-block.helpers';
 import { mutationObserver, resizeObserver } from '../../../shared/observers';
+import { textOf } from '../../../shared/language/language';
 
 const COPIED_MS = 2000;
 
@@ -116,8 +117,8 @@ export class CfCodeBlock {
 
   // The name of the box for assistive technology: the file when there is one, else the language.
   private codeLabel(): string {
-    if (this.fileName) return `Code of ${this.fileName}`;
-    return this.bare || !this.language ? 'Code' : `${this.language} code`;
+    if (this.fileName) return textOf(this.host, 'codeOfFile', { file: this.fileName });
+    return this.bare || !this.language ? textOf(this.host, 'code') : textOf(this.host, 'codeOfLanguage', { language: this.language });
   }
 
   // The code as pieces: a span with the class of its kind for a piece that has a color, and the text itself for the rest. The text of `code` stays the code.
@@ -136,7 +137,7 @@ export class CfCodeBlock {
     return (
       <div part="more" class="cf-code-block__more">
         <button part="toggle" type="button" class="cf-button cf-button--tertiary cf-button--sm cf-code-block__toggle" aria-expanded={this.open ? 'true' : 'false'}
-          aria-controls="code" onClick={this.handleToggle}>{this.open ? 'Show fewer lines' : `Show all ${count} lines`}
+          aria-controls="code" onClick={this.handleToggle}>{this.open ? textOf(this.host, 'showFewerLines') : textOf(this.host, 'showAllLines', { count })}
           <Icon name={this.open ? 'chevron-up' : 'chevron-down'} class="cf-button__icon" /></button>
       </div>
     );

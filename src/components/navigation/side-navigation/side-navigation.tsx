@@ -116,7 +116,7 @@ export class CfSideNavigation {
         <div class="cf-side-navigation__row">
           {this.renderLink(item, { parent: true })}
           <button part="expander" class="cf-side-navigation__expander" type="button" aria-expanded={open ? 'true' : 'false'}
-            aria-controls={id} aria-label={`${item.label} pages`} onClick={() => this.toggleGroup(index)}>
+            aria-controls={id} aria-label={textOf(this.host, 'groupPages', { name: item.label })} onClick={() => this.toggleGroup(index)}>
             <Icon name={open ? 'chevron-up' : 'chevron-down'} class="cf-side-navigation__icon" />
           </button>
         </div>

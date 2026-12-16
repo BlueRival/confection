@@ -5,6 +5,7 @@ import { applyDefaults } from '../../../shared/defaults';
 import { Icon } from '../../../shared/icon/icon';
 import type { Size } from '../../../shared/setting-types';
 import type { GalleryPicture } from './image-gallery.types';
+import { textOf } from '../../../shared/language/language';
 
 // The defaults of the settings that hold a list: a setting that is not given takes its default (shared/defaults.ts).
 const DEFAULTS = { pictures: [] as GalleryPicture[] };
@@ -52,7 +53,7 @@ export class CfImageGallery {
   }
 
   private position(): string {
-    return `Picture ${this.current} of ${this.pictures.length}`;
+    return textOf(this.host, 'pictureOf', { current: this.current, count: this.pictures.length });
   }
 
   private change(current: number): void {

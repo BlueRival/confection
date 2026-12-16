@@ -3,6 +3,7 @@
 import { Component, Element, Prop, h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { CfDataTableBase } from '../../../shared/data-table/data-table-base';
+import { textOf } from '../../../shared/language/language';
 
 /**
  * A data table with a checkbox on each row and a summary of how many rows are selected. It is a `cf-data-table` with row
@@ -50,14 +51,14 @@ export class CfSelectableTable extends CfDataTableBase {
 
   /** Adds a checkbox to each row, a checkbox for all rows, and the bar of actions. On by default for this table. */
   @Prop({ reflect: true }) override selectable = true;
-  /** The word for the rows in the summary, such as "projects". */
-  @Prop() itemName = 'rows';
+  /** The word for the rows in the summary, such as "projects". Without it, the text `rows` of the language of the page: "rows" in English. */
+  @Prop() itemName?: string;
 
   override renderLoaded(): VNode {
     return (
       <div class="cf-selectable-table">
         {super.renderLoaded()}
-        <p part="summary" class="cf-selectable-table__summary">{this.selectedIds.length} of {this.rows.length} {this.itemName} selected</p>
+        <p part="summary" class="cf-selectable-table__summary">{this.selectedIds.length} of {this.rows.length} {this.itemName ?? textOf(this.host, 'rows')} selected</p>
       </div>
     );
   }

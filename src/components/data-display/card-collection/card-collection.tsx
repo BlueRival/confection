@@ -61,8 +61,8 @@ export class CfCardCollection {
   @Prop({ mutable: true }) sortOptions: SortOption[] = [];
   /** The value of the chosen sort option. */
   @Prop({ mutable: true, reflect: true }) sort = '';
-  /** The word for the cards, used in the count. */
-  @Prop() noun = 'items';
+  /** The word for the cards, used in the count. Without it, the text `items` of the language of the page: "items" in English. */
+  @Prop() noun?: string;
   /** The word for one card, used when the count is 1. */
   @Prop() nounSingular = '';
   /** The text shown when there are no cards. Without it, the text `nothingToShow` of the language of the page: "Nothing to show." in English. */
@@ -90,8 +90,8 @@ export class CfCardCollection {
 
   private countText(): string {
     const n = this.cards.length;
-    const singular = this.nounSingular || this.noun.replace(/s$/, '');
-    return `${n} ${n === 1 ? singular : this.noun}`;
+    const singular = this.nounSingular || (this.noun ?? textOf(this.host, 'items')).replace(/s$/, '');
+    return `${n} ${n === 1 ? singular : (this.noun ?? textOf(this.host, 'items'))}`;
   }
 
   private readonly handleSort = (event: Event): void => {

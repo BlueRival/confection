@@ -88,8 +88,8 @@ export class CfFilterBar {
   @Prop() count?: number;
   /** The number of results there are without a filter. */
   @Prop() total?: number;
-  /** What the results are, in the plural, such as projects. */
-  @Prop() noun = 'results';
+  /** What the results are, in the plural, such as projects. Without it, the text `results` of the language of the page: "results" in English. */
+  @Prop() noun?: string;
   /** How long to wait after typing before searching, in milliseconds. */
   @Prop() debounce = 0;
 

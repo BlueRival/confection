@@ -113,7 +113,7 @@ export class CfConfirmationDialog {
   private renderConfirmText() {
     return (
       <cf-text-input part="confirm-text" class="cf-confirmation-dialog__confirm-text" label={`Type ${this.requireText} to confirm`}
-        hint={`The ${this.confirmLabel ?? textOf(this.host, 'confirm')} button turns on when the text matches exactly.`} autocomplete="off" spellcheck="false"
+        hint={textOf(this.host, 'typeToConfirm', { button: this.confirmLabel ?? textOf(this.host, 'confirm') })} autocomplete="off" spellcheck="false"
         value={this.typed} onInput={this.handleTyped} onKeyDown={this.handleKeydown}></cf-text-input>
     );
   }
