@@ -70,6 +70,12 @@ export class CfGauge extends CfChart {
     return list.map((b) => ({ ...b, tone: toneNamed(b.tone) }));
   }
 
+  // Whether the page gave bands. Without them the dial is one range, and the text names no band.
+  private get banded(): boolean { return (this.bands ?? []).length > 0; }
+
+  // The name of a band in the text, or of the whole range when there are no bands.
+  private nameOf(b: GaugeBand): string { return this.banded ? `${b.label} band` : b.label; }
+
   // The band that holds the value. A value on the edge of two bands belongs to the higher one.
   private get current(): GaugeBand {
     const r = this.ranges;
@@ -80,19 +86,20 @@ export class CfGauge extends CfChart {
 
   // The value first, then each band from low to high.
   protected override get points(): ChartPoint[] {
-    return [{ label: 'Current value', value: this.value }, ...this.ranges.map((b) => ({ label: `${b.label} band`, value: b.from }))];
+    return [{ label: 'Current value', value: this.value }, ...this.ranges.map((b) => ({ label: this.nameOf(b), value: b.from }))];
   }
 
   protected override get tableColumns(): string[] { return ['Item', 'Value']; }
   protected override get tableRows(): string[][] {
-    return [['Current value', `${formatValue(this.value, this.fmt)}, ${this.current.label}`], ...this.ranges.map((b) => [`${b.label} band`, this.rangeText(b)])];
+    const value = formatValue(this.value, this.fmt);
+    return [['Current value', this.banded ? `${value}, ${this.current.label}` : value], ...this.ranges.map((b) => [this.nameOf(b), this.rangeText(b)])];
   }
 
   protected override reading(i: number = this.active): ChartReading | null {
     if (i < 0 || i >= this.points.length) return null;
-    if (i === 0) return { value: formatValue(this.value, this.fmt), label: `Current value, in the ${this.current.label} band` };
+    if (i === 0) return { value: formatValue(this.value, this.fmt), label: this.banded ? `Current value, in the ${this.current.label} band` : 'Current value' };
     const b = this.ranges[i - 1];
-    return b ? { value: this.rangeText(b), label: `${b.label} band` } : null;
+    return b ? { value: this.rangeText(b), label: this.nameOf(b) } : null;
   }
 
   override componentDidRender(): void {
@@ -145,8 +152,8 @@ export class CfGauge extends CfChart {
       <Fragment>
         {ranges.map((b, i) => this.renderBand(d, ranges, b, i))}
         {edges.map((v) => this.renderEdge(d, v))}
-        <text class="cf-gauge__reading" x={d.cx} y={d.cy - 26} text-anchor="middle" pointer-events="none">{this.text(this.value)}</text>
-        <text class="cf-gauge__band-name" x={d.cx} y={d.cy - 4} text-anchor="middle" pointer-events="none">{this.current.label}</text>
+        <text class="cf-gauge__reading" x={d.cx} y={d.cy - (this.banded ? 26 : 4)} text-anchor="middle" pointer-events="none">{this.text(this.value)}</text>
+        {this.banded && <text class="cf-gauge__band-name" x={d.cx} y={d.cy - 4} text-anchor="middle" pointer-events="none">{this.current.label}</text>}
         <circle class="cf-gauge__marker-ring" cx={mx} cy={my} r="8" onPointerEnter={() => { this.active = 0; }}></circle>
         <circle class="cf-gauge__marker" cx={mx} cy={my} r="6" pointer-events="none"></circle>
       </Fragment>
