@@ -1,0 +1,133 @@
+// @vitest-environment happy-dom
+import { afterEach, describe, expect, it, vi } from 'vitest';
+
+// Each test starts from a fresh module, so no language one test defines is seen by another.
+const fresh = async (): Promise<typeof import('./language.ts') & typeof import('./define-language.ts')> => {
+  vi.resetModules();
+  return { ...(await import('./language.ts')), ...(await import('./define-language.ts')) };
+};
+
+const put = (html: string): HTMLElement => {
+  document.body.innerHTML = html;
+  const found = document.querySelector<HTMLElement>('[data-it]');
+  if (found === null) throw new Error('The markup has no element marked data-it');
+  return found;
+};
+
+afterEach(() => {
+  document.documentElement.removeAttribute('lang');
+  document.body.innerHTML = '';
+});
+
+describe('the language of an element', () => {
+  it('is the lang of the nearest element that has one, then the page, then English', async () => {
+    const { languageOf } = await fresh();
+    expect(languageOf(put('<div lang="es"><p><b data-it></b></p></div>'))).toBe('es');
+    document.documentElement.lang = 'ar';
+    expect(languageOf(put('<b data-it></b>'))).toBe('ar');
+    document.documentElement.removeAttribute('lang');
+    expect(languageOf(put('<b data-it></b>'))).toBe('en');
+  });
+
+  it('crosses the shadow root of a component to the lang outside it', async () => {
+    const { languageOf } = await fresh();
+    const host = put('<section lang="ja"><div data-it></div></section>');
+    const inner = document.createElement('span');
+    host.attachShadow({ mode: 'open' }).append(inner);
+    expect(languageOf(inner)).toBe('ja');
+  });
+
+  it('is written in the standard form, and is English when the lang is empty or not a language', async () => {
+    const { languageOf } = await fresh();
+    expect(languageOf(put('<b lang="es-mx" data-it></b>'))).toBe('es-MX');
+    expect(languageOf(put('<b lang="" data-it></b>'))).toBe('en');
+    expect(languageOf(put('<b lang="not a language" data-it></b>'))).toBe('en');
+  });
+});
+
+describe('a text', () => {
+  it('is English when the language has no text for the key', async () => {
+    const { textOf } = await fresh();
+    expect(textOf('fr', 'close')).toBe('Close');
+  });
+
+  it('comes from the region, then the language, then English', async () => {
+    const { defineLanguage, textOf } = await fresh();
+    defineLanguage('es', { close: 'Cerrar', open: 'Abrir' });
+    defineLanguage('es-MX', { close: 'Cerrar ya' });
+    expect([textOf('es-MX', 'close'), textOf('es-MX', 'open'), textOf('es-MX', 'clear')]).toEqual(['Cerrar ya', 'Abrir', 'Clear']);
+  });
+
+  it('is changed, or added to, by defining a language again, and English can be changed too', async () => {
+    const { defineLanguage, textOf } = await fresh();
+    defineLanguage('es', { close: 'Cerrar', open: 'Abrir' });
+    defineLanguage('es', { close: 'Cerrar ventana' });
+    defineLanguage('en', { close: 'Dismiss' });
+    expect([textOf('es', 'close'), textOf('es', 'open'), textOf('en', 'close')]).toEqual(['Cerrar ventana', 'Abrir', 'Dismiss']);
+  });
+
+  it('may have a key of the application, found in its language like any other', async () => {
+    const { defineLanguage, textOf } = await fresh();
+    defineLanguage('en', { greeting: 'Hello, {name}' });
+    defineLanguage('ja', { greeting: 'こんにちは、{name}さん' });
+    expect([textOf('ja', 'greeting', { name: '山田' }), textOf('de', 'greeting', { name: 'Ada' })]).toEqual(['こんにちは、山田さん', 'Hello, Ada']);
+  });
+
+  it('is the key itself when no language has it, so a missing text shows and breaks nothing', async () => {
+    const { textOf } = await fresh();
+    expect(textOf('en', 'nowhere')).toBe('nowhere');
+  });
+
+  it('writes a number in its value in the way of the language', async () => {
+    const { defineLanguage, textOf } = await fresh();
+    defineLanguage('en', { total: '{count} in all' });
+    defineLanguage('de', { total: '{count} insgesamt' });
+    expect([textOf('en', 'total', { count: 1234.5 }), textOf('de', 'total', { count: 1234.5 })]).toEqual(['1,234.5 in all', '1.234,5 insgesamt']);
+  });
+
+  it('takes the plural form of the language for the count', async () => {
+    const { defineLanguage, textOf } = await fresh();
+    defineLanguage('en', { rows: { one: '{count} row', other: '{count} rows' } });
+    defineLanguage('ar', { rows: { zero: 'لا صفوف', one: 'صف واحد', two: 'صفان', few: '{count} صفوف', many: '{count} صفًا', other: '{count} صف' } });
+    expect([textOf('en', 'rows', { count: 1 }), textOf('en', 'rows', { count: 3 })]).toEqual(['1 row', '3 rows']);
+    // Which digits Arabic is written in depends on the version of the language data of the engine, so the numbers are written by the engine.
+    const n = (count: number): string => new Intl.NumberFormat('ar').format(count);
+    expect([0, 1, 2, 3, 11, 100].map((count) => textOf('ar', 'rows', { count }))).toEqual(['لا صفوف', 'صف واحد', 'صفان', `${n(3)} صفوف`, `${n(11)} صفًا`, `${n(100)} صف`]);
+  });
+
+  it('leaves a part with no value as it is written', async () => {
+    const { defineLanguage, textOf } = await fresh();
+    defineLanguage('en', { greeting: 'Hello, {name}' });
+    expect(textOf('en', 'greeting')).toBe('Hello, {name}');
+  });
+});
+
+describe('defining a language', () => {
+  it('refuses a code that is not a language, and a text that is not a text, and says which', async () => {
+    const { defineLanguage } = await fresh();
+    expect(() => defineLanguage('not a language', { close: 'x' })).toThrow('"not a language" is not a language code');
+    expect(() => defineLanguage('es', { close: 5 } as never)).toThrow('The text "close" of the language es');
+    expect(() => defineLanguage('es', { rows: { one: 'x' } } as never)).toThrow('The text "rows" of the language es');
+    expect(() => defineLanguage('es', { rows: { other: 'x', several: 'y' } } as never)).toThrow('The text "rows" of the language es');
+    expect(() => defineLanguage('es', { rows: ['x'] } as never)).toThrow('The text "rows" of the language es');
+    expect(() => defineLanguage('es', { rows: null } as never)).toThrow('The text "rows" of the language es');
+  });
+
+  it('draws again every component that shows a text, and does so when a lang changes', async () => {
+    // The second drawing comes from an observer of the page, so the test waits for that call itself, not for time to pass.
+    let drawnAgain = (): void => undefined;
+    const second = new Promise<void>((resolve) => { drawnAgain = resolve; });
+    const draw = vi.fn(() => { if (draw.mock.calls.length === 2) drawnAgain(); });
+    vi.doMock('@stencil/core', () => ({ forceUpdate: draw }));
+    const { defineLanguage, textOf } = await fresh();
+    const shown = put('<b data-it></b>');
+    textOf(shown, 'close');
+    textOf(shown, 'close');
+    defineLanguage('es', { close: 'Cerrar' });
+    expect(draw.mock.calls).toEqual([[shown]]);
+    document.body.lang = 'es';
+    await second;
+    expect(draw.mock.calls).toEqual([[shown], [shown]]);
+    vi.doUnmock('@stencil/core');
+  });
+});
