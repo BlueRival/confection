@@ -126,7 +126,7 @@ export class CfCarousel {
   private renderButton(direction: 'next' | 'previous', atEnd: boolean) {
     const next = direction === 'next';
     return (
-      <button part={`${direction}-button`} class="cf-button cf-button--secondary cf-button--icon-only" type="button" aria-label={next ? 'Next' : 'Previous'}
+      <button part={`${direction}-button`} class="cf-button cf-button--secondary cf-button--icon-only" type="button" aria-label={textOf(this.host, next ? 'next' : 'previous')}
         aria-disabled={atEnd ? 'true' : undefined} onClick={() => this.move(direction)}>
         <Icon name={next ? 'chevron-right' : 'chevron-left'} class="cf-button__icon cf-carousel__arrow" />
       </button>
@@ -149,7 +149,7 @@ export class CfCarousel {
     nameSlots(children, (index) => `item-${index}`);
     const scrolls = this.range !== null && (this.range.first > 1 || this.range.last < children.length);
     return (
-      <div part="base" role="group" aria-roledescription="carousel" aria-label={this.heading || this.label || undefined}
+      <div part="base" role="group" aria-roledescription={textOf(this.host, 'carousel')} aria-label={this.heading || this.label || undefined}
         class={{ 'cf-carousel': true, [`cf-carousel--${this.itemWidth}`]: this.itemWidth !== 'md' }}>
         {this.heading || scrolls ? (
           <div class="cf-carousel__bar">

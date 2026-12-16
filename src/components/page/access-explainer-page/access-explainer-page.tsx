@@ -1,3 +1,4 @@
+import { textAround } from '../../../shared/language/language';
 // Implements layouts/access-explainer-page/spec.md, spec version 0.2.0. Renders the css-elements access explainer page inside its shadow root.
 import { Component, Element, Prop, h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
@@ -85,7 +86,7 @@ export class CfAccessExplainerPage {
         {this.slots.has('actions') || this.reviewed ? (
           <div part="actions" class="cf-access-explainer-page__actions">
             <slot name="actions"></slot>
-            {this.reviewed ? <p part="reviewed" class="cf-caption-text">Rules last reviewed <time dateTime={date || undefined}>{this.reviewed}</time></p> : null}
+            {this.reviewed ? <p part="reviewed" class="cf-caption-text">{textAround(this.host, 'rulesLastReviewed', { time: <time dateTime={date || undefined}>{this.reviewed}</time> })}</p> : null}
           </div>
         ) : null}
       </header>

@@ -12,6 +12,7 @@ import { FONT, LABEL_CHARS, ROW, TOP, AXIS_BAND, FEW_BARS, signed, leftBarPath }
 import type { DivergingPlot } from './diverging-bar-chart.types';
 import type { NumberFormat } from '../../../shared/setting-types';
 import { textOf } from '../../../shared/language/language';
+import type { TextKey } from '../../../shared/language/english';
 
 /**
  * A chart that compares a change across categories as horizontal bars that run right (increase) or left (decrease) from
@@ -53,7 +54,7 @@ export class CfDivergingBarChart extends CfChart {
   /** When a bar becomes the active reading, by pointer or keyboard. detail: { index, label, value }. */
   @Event({ eventName: 'cf-point-focus', bubbles: true, composed: true, cancelable: false }) cfPointFocus!: EventEmitter<{ index: number; label: string; value: number | null | undefined }>;
 
-  protected override kind = 'Diverging bar chart';
+  protected override kind: TextKey = 'divergingBarChart';
 
   // The bars in display order: largest increase first, largest decrease last, unless sort is "none".
   protected override get points(): ChartPoint[] {
@@ -84,7 +85,7 @@ export class CfDivergingBarChart extends CfChart {
 
   protected override renderLegend(): VNode {
     return (
-      <ul class="cf-legend" part="legend" role="list" aria-label="Key">
+      <ul class="cf-legend" part="legend" role="list" aria-label={textOf(this.host, 'legendKey')}>
         <li class="cf-legend__item"><span class="cf-legend__swatch cf-diverging-bar-chart__key--negative" aria-hidden="true"></span><span class="cf-legend__label">{this.negativeLabel ?? textOf(this.host, 'decrease')}</span></li>
         <li class="cf-legend__item"><span class="cf-legend__swatch cf-diverging-bar-chart__key--positive" aria-hidden="true"></span><span class="cf-legend__label">{this.positiveLabel ?? textOf(this.host, 'increase')}</span></li>
       </ul>

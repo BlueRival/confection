@@ -11,6 +11,7 @@ import { nth } from '../../../shared/chart-parts/chart-parts.labels';
 import { FONT, LABEL_CHARS, ROW, TOP, AXIS_BAND } from './horizontal-bar-chart.helpers';
 import type { HorizontalBarPlot, HorizontalBarPointFocus } from './horizontal-bar-chart.types';
 import { textOf } from '../../../shared/language/language';
+import type { TextKey } from '../../../shared/language/english';
 
 /**
  * A chart that compares one value across categories as horizontal bars, with the category names at the left.
@@ -45,7 +46,7 @@ export class CfHorizontalBarChart extends CfChart {
   /** When a bar becomes the active reading, by pointer or keyboard. detail: { index, label, value }. */
   @Event({ eventName: 'cf-point-focus', bubbles: true, composed: true, cancelable: false }) cfPointFocus!: EventEmitter<HorizontalBarPointFocus>;
 
-  protected override kind = 'Horizontal bar chart';
+  protected override kind: TextKey = 'horizontalBarChart';
 
   // The bars in display order: largest first unless sort is "none".
   protected override get points(): ChartPoint[] {

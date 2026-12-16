@@ -1,3 +1,4 @@
+import { textOf } from '../../../shared/language/language';
 import { Fragment, h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { MONTH, DAY, time } from '../../../shared/chart-parts/chart-parts';
@@ -5,12 +6,12 @@ import { NAME_LINE, barEnd, connectorPath, endOf, isYearStart, monthText, yearOf
 import type { GanttFrame, GanttRow, GanttTask } from './gantt-chart.types';
 
 // The legend: a swatch for each phase (when there are 2 or more) and one for milestones.
-export function legendOf(phases: readonly { slot: number; label: string }[], hasMilestones: boolean): VNode | null {
+export function legendOf(phases: readonly { slot: number; label: string }[], hasMilestones: boolean, host: Element): VNode | null {
   if (!phases.length && !hasMilestones) return null;
   return (
-    <ul class="cf-legend" part="legend" role="list" aria-label="Phases">
+    <ul class="cf-legend" part="legend" role="list" aria-label={textOf(host, 'phases')}>
       {phases.map((p) => <li class="cf-legend__item"><span class={`cf-legend__swatch cf-legend__swatch--${p.slot}`} aria-hidden="true"></span><span class="cf-legend__label">{p.label}</span></li>)}
-      {hasMilestones ? <li class="cf-legend__item"><span class="cf-legend__swatch cf-gantt-chart__swatch--diamond cf-gantt-chart__swatch--neutral" aria-hidden="true"></span><span class="cf-legend__label">Milestone</span></li> : null}
+      {hasMilestones ? <li class="cf-legend__item"><span class="cf-legend__swatch cf-gantt-chart__swatch--diamond cf-gantt-chart__swatch--neutral" aria-hidden="true"></span><span class="cf-legend__label">{textOf(host, 'milestone')}</span></li> : null}
     </ul>
   );
 }

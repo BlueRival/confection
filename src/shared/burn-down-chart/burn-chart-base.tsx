@@ -73,7 +73,7 @@ export abstract class CfBurnChartBase extends CfChart {
   protected override renderLegend(): VNode {
     const p = this.prefix;
     return (
-      <ul class="cf-legend" part="legend" role="list" aria-label="Lines">
+      <ul class="cf-legend" part="legend" role="list" aria-label={textOf(this.host, 'lines')}>
         {this.lines.map((l) => (
           <li class="cf-legend__item">
             <span class={`cf-legend__swatch cf-legend__swatch--line ${l.type === 'ideal' ? `${p}__swatch--ideal` : `cf-legend__swatch--${l.slot}`}`} aria-hidden="true"></span>

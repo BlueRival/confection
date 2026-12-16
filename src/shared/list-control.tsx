@@ -2,6 +2,7 @@
 // its own because Stencil reads the settings of a base class only through an import (see form-control.tsx).
 import { AttrDeserialize, Prop } from '@stencil/core';
 import { CfField } from './field';
+import { textOf } from './language/language';
 
 export abstract class CfListControl extends CfField {
   /** The chosen values. The attribute is a comma-separated list. */
@@ -44,7 +45,7 @@ export abstract class CfListControl extends CfField {
     if (this.error) {
       this.internals.setValidity({ customError: true }, this.error, control);
     } else if (this.required && !this.value.length) {
-      this.internals.setValidity({ valueMissing: true }, 'Select at least one option', control);
+      this.internals.setValidity({ valueMissing: true }, textOf(this.host, 'selectAtLeastOne'), control);
     } else {
       this.internals.setValidity({});
     }

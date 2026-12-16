@@ -10,6 +10,8 @@ import { CfLineChartBase } from '../../../shared/line-chart/line-chart-base';
 import type { LineSeries } from '../../../shared/line-chart/line-chart.types';
 import { bandName } from './stacked-area-chart.parts';
 import { NAME_LINE, spreadNames } from './stacked-area-chart.helpers';
+import type { TextKey } from '../../../shared/language/english';
+import { textOf } from '../../../shared/language/language';
 
 // What renderPlot measures once and the parts of the drawing share.
 interface Stack {
@@ -57,7 +59,7 @@ interface Stack {
 export class CfStackedAreaChart extends CfLineChartBase {
   @Element() host!: HTMLElement;
 
-  protected override kind = 'Stacked area chart';
+  protected override kind: TextKey = 'stackedAreaChart';
 
   private num(row: ChartRow, s: LineSeries): number {
     const v = row.values?.[s.key];
@@ -75,12 +77,12 @@ export class CfStackedAreaChart extends CfLineChartBase {
   }
 
   protected override get figureClass(): string { return 'cf-chart-axis'; }
-  protected override get readUnit(): string { return 'value'; }
+  protected override get readUnit(): TextKey { return 'unitValue'; }
 
   protected override renderLegend(): VNode | null {
     if (this.series.length < 2 || this.hideLegend) return null;
     return (
-      <ul class="cf-legend" part="legend" role="list" aria-label="Series">
+      <ul class="cf-legend" part="legend" role="list" aria-label={textOf(this.host, 'series')}>
         {this.series.map((s, i) => (
           <li class="cf-legend__item">
             <span class={`cf-legend__swatch cf-legend__swatch--${this.slotOf(s, i)}`} aria-hidden="true"></span>
@@ -108,7 +110,7 @@ export class CfStackedAreaChart extends CfLineChartBase {
             </div>
           ))}
           <div class="cf-stacked-area-chart__tip-row cf-stacked-area-chart__tip-row--total">
-            <span>Total</span>
+            <span>{textOf(this.host, 'total')}</span>
             <span class="cf-stacked-area-chart__tip-value">{formatValue(this.total(d), this.fmt)}</span>
           </div>
         </div>

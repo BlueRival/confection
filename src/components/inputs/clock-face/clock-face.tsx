@@ -193,7 +193,7 @@ export class CfClockFace {
         {this.renderUnit('hour', hour === null ? '' : String(hour % 12 || 12))}
         <span class="cf-clock-face__colon" aria-hidden="true">:</span>
         {this.renderUnit('minute', time === null ? '' : pad(time % 60))}
-        <cf-segmented-control part="half" class="cf-clock-face__half" label="a.m. or p.m." value={this.late ? 'pm' : 'am'}
+        <cf-segmented-control part="half" class="cf-clock-face__half" label={textIn(this.host, 'amOrPm')} value={this.late ? 'pm' : 'am'}
           options={[{ value: 'am', label: 'a.m.', disabled: !this.hasTimes(false) }, { value: 'pm', label: 'p.m.', disabled: !this.hasTimes(true) }]}
           onInput={this.handleHalf}></cf-segmented-control>
       </div>
@@ -219,7 +219,7 @@ export class CfClockFace {
     const { options } = this;
     const { tabStop } = this;
     return (
-      <div part="dial" class="cf-clock-face__dial" role="listbox" aria-label={this.view === 'hour' ? 'Hours' : 'Minutes'}
+      <div part="dial" class="cf-clock-face__dial" role="listbox" aria-label={textIn(this.host, this.view === 'hour' ? 'hours' : 'minutes')}
         onClick={this.handleClick} onKeyDown={this.handleKeydown}>
         {this.renderHand()}
         {options.map((option, i) => (

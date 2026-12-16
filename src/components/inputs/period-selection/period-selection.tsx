@@ -145,16 +145,16 @@ export class CfPeriodSelection {
     return (
       <div part="range-fields" class="cf-period-selection__range">
         <div class="cf-period-selection__field">
-          <cf-text-input id="period-from" label="From" hint="For example, 07/01/2026" width="20" inputmode="numeric"
+          <cf-text-input id="period-from" label={textOf(this.host, 'from')} hint="For example, 07/01/2026" width="20" inputmode="numeric"
             autocomplete="off" value={this.from} error={this.fieldError('from')}
             onInput={(event: Event) => { this.from = (event.target as HTMLInputElement).value; }}></cf-text-input>
         </div>
         <div class="cf-period-selection__field">
-          <cf-text-input id="period-to" label="To" hint="For example, 10/30/2026" width="20" inputmode="numeric"
+          <cf-text-input id="period-to" label={textOf(this.host, 'to')} hint="For example, 10/30/2026" width="20" inputmode="numeric"
             autocomplete="off" value={this.to} error={this.fieldError('to')}
             onInput={(event: Event) => { this.to = (event.target as HTMLInputElement).value; }}></cf-text-input>
         </div>
-        <div class="cf-period-selection__actions"><cf-button part="apply" type="submit">Apply period</cf-button></div>
+        <div class="cf-period-selection__actions"><cf-button part="apply" type="submit">{textOf(this.host, 'applyPeriod')}</cf-button></div>
       </div>
     );
   }
@@ -169,7 +169,7 @@ export class CfPeriodSelection {
           errors={this.errors}></cf-error-summary> : null}
         <div class="cf-period-selection__controls">
           <div class="cf-period-selection__field cf-period-selection__field--select">
-            <cf-select part="select" id="period-select" label="Period" hint={hint}
+            <cf-select part="select" id="period-select" label={textOf(this.host, 'period')} hint={hint}
               options={this.presets} value={this.period} onChange={this.handlePeriod}></cf-select>
           </div>
           {this.period === 'custom' ? this.renderRange() : null}

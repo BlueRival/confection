@@ -108,6 +108,18 @@ describe('a text', () => {
     defineLanguage('en', { greeting: 'Hello, {name}' });
     expect(textOf('en', 'greeting')).toBe('Hello, {name}');
   });
+
+  it('splits where an element of the page goes, in the order of the language, and is whole when the text has no such place', async () => {
+    const { defineLanguage, textAround } = await fresh();
+    defineLanguage('ja', { asOf: '{time}時点のデータ' });
+    const time = { tag: 'time' };
+    const link = { tag: 'a' };
+    defineLanguage('en', { asOf: 'Data as of {time}, {count} rows', ask: 'To ask, {link} by {time}.' });
+    expect(textAround('en', 'asOf', { time, count: 2 })).toEqual(['Data as of ', time, ', 2 rows']);
+    expect(textAround('ja', 'asOf', { time })).toEqual([time, '時点のデータ']);
+    expect(textAround('en', 'ask', { link, time })).toEqual(['To ask, ', link, ' by ', time, '.']);
+    expect(textAround('en', 'nowhere', { time })).toEqual(['nowhere']);
+  });
 });
 
 describe('defining a language', () => {

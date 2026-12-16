@@ -172,7 +172,7 @@ export class CfPagination {
     const sizes = options.includes(size) ? options : [...options, size].sort((a, b) => a - b);
     return (
       <div class="cf-pagination__page-size">
-        <label class="cf-pagination__page-size-label" htmlFor={`${this.uid}-size`}>Rows per page</label>
+        <label class="cf-pagination__page-size-label" htmlFor={`${this.uid}-size`}>{textOf(this.host, 'rowsPerPage')}</label>
         <div class="cf-pagination__select-wrapper">
           <select part="page-size" id={`${this.uid}-size`} class="cf-pagination__select" onChange={this.handleSize}>
             {sizes.map((option) => <option value={option} selected={option === size}>{option}</option>)}

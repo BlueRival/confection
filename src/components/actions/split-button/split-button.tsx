@@ -48,7 +48,7 @@ export class CfSplitButton extends CfMenuButtonBase {
     const start = this.loading
       ? <span class="cf-button__spinner" aria-hidden="true"></span>
       : this.iconStart && <Icon name={this.iconStart} class="cf-button__icon" />;
-    return [start, <slot></slot>, this.loading && <span class="cf-visually-hidden-text">Loading</span>];
+    return [start, <slot></slot>, this.loading && <span class="cf-visually-hidden-text">{textOf(this.host, 'loading')}</span>];
   }
 
   render() {

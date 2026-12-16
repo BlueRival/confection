@@ -4,6 +4,7 @@ import type { EventEmitter } from '@stencil/core';
 import { headingTag } from '../../../shared/heading';
 import { Icon } from '../../../shared/icon/icon';
 import { SlotWatcher } from '../../../shared/slots';
+import { textOf } from '../../../shared/language/language';
 
 /**
  * An error state tells the user that content failed to load, whether their data is safe, and how to try again or get
@@ -69,7 +70,7 @@ export class CfErrorState {
   private renderReference() {
     return (
       <p part="reference" class="cf-error-state__reference">
-        <span>Reference code</span>{' '}<span part="code" class="cf-error-state__code">{this.reference}</span>
+        <span>{textOf(this.host, 'referenceCode')}</span>{' '}<span part="code" class="cf-error-state__code">{this.reference}</span>
         {this.time ? <Fragment>{' '}<span>at {this.time}</span></Fragment> : null}
       </p>
     );
@@ -85,8 +86,8 @@ export class CfErrorState {
         {this.heading ? <Heading part="title" class="cf-empty-state__title" id="title">{this.heading}</Heading> : null}
         {this.slots.has() ? <p part="text" class="cf-empty-state__text"><slot></slot></p> : null}
         <div part="actions" class="cf-empty-state__actions">
-          <cf-button part="retry" loading={this.retrying} onClick={this.handleRetry}>Try again</cf-button>
-          <cf-button part="status" variant="tertiary" href={this.statusHref}>Check service status</cf-button>
+          <cf-button part="retry" loading={this.retrying} onClick={this.handleRetry}>{textOf(this.host, 'tryAgain')}</cf-button>
+          <cf-button part="status" variant="tertiary" href={this.statusHref}>{textOf(this.host, 'checkServiceStatus')}</cf-button>
         </div>
         {this.reference ? this.renderReference() : null}
       </section>

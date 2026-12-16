@@ -175,7 +175,7 @@ export class CfTransferList extends CfListControl {
       <button part={add ? 'add' : 'remove'} class="cf-button cf-button--secondary cf-transfer-list__button" type="button"
         disabled={this.disabled} aria-disabled={idle ? 'true' : undefined} onClick={() => { this.move(from); }}>
         {add ? null : <Icon name="arrow-left" class="cf-transfer-list__arrow" />}
-        {add ? 'Add' : 'Remove'}
+        {textOf(this.host, add ? 'add' : 'remove')}
         {add ? <Icon name="arrow-right" class="cf-transfer-list__arrow" /> : null}
       </button>
     );

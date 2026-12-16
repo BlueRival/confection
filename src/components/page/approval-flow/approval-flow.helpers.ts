@@ -1,3 +1,4 @@
+import type { TextKey } from '../../../shared/language/english';
 import type { IconName } from '../../../shared/icon/icon-paths';
 import type { ApprovalAction, ApprovalState, StageMark } from './approval-flow.types';
 
@@ -14,15 +15,15 @@ export const MARKS: Readonly<Record<string, readonly StageMark[]>> = {
   Rejected: ['done', 'done', 'rejected', 'done'],
 };
 export const MARKER_ICON: Readonly<Partial<Record<StageMark, IconName>>> = { done: 'check', returned: 'warning', rejected: 'error' };
-export const MARKER_WORD: Readonly<Record<StageMark, string>> = { done: 'Completed', current: 'Current', upcoming: 'Not started', returned: 'Returned', rejected: 'Rejected' };
+export const MARKER_WORD: Readonly<Record<StageMark, TextKey>> = { done: 'completed', current: 'current', upcoming: 'notStarted', returned: 'returned', rejected: 'rejected' };
 
 // The actions the requester may take in each state.
 export const ACTIONS: Readonly<Record<string, readonly ApprovalAction[]>> = {
-  Draft: [['primary', 'Submit for approval', 'submit'], ['tertiary', 'Delete draft', 'delete']],
-  Submitted: [['tertiary', 'Withdraw request', 'withdraw']],
-  'In review': [['tertiary', 'Withdraw request', 'withdraw']],
-  Returned: [['primary', 'Edit and resubmit', 'resubmit']],
-  Rejected: [['secondary', 'Start a new request', 'restart']],
+  Draft: [['primary', 'submitForApproval', 'submit'], ['tertiary', 'deleteDraft', 'delete']],
+  Submitted: [['tertiary', 'withdrawRequest', 'withdraw']],
+  'In review': [['tertiary', 'withdrawRequest', 'withdraw']],
+  Returned: [['primary', 'editAndResubmit', 'resubmit']],
+  Rejected: [['secondary', 'startNewRequest', 'restart']],
 };
 
 // The state that an action leads to. Delete changes nothing in the flow, and withdraw asks first.

@@ -1,3 +1,4 @@
+import { textOf } from '../../../shared/language/language';
 import { Fragment, h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { COMPACT_LANE, HEADER, NAME_LINE, PAD, STATUS, isYearQuarter } from './roadmap-chart.helpers';
@@ -25,9 +26,9 @@ export function glyph(status: string, cx: number, cy: number): VNode {
 }
 
 // The key of the 3 statuses.
-export function statusKey(): VNode {
+export function statusKey(host: Element): VNode {
   return (
-    <ul class="cf-legend" part="legend" role="list" aria-label="Status">
+    <ul class="cf-legend" part="legend" role="list" aria-label={textOf(host, 'status')}>
       {Object.entries(STATUS).map(([key, label]) => (
         <li class="cf-legend__item">
           <svg class="cf-roadmap-chart__key" width="38" height="18" viewBox="0 0 38 18" aria-hidden="true">

@@ -9,6 +9,7 @@ import type { Circle } from '../../../shared/chart-parts/chart-parts.circle';
 import { linePath, patternOf, standsAlone } from './radial-line-chart.helpers';
 import type { RadialLinePointFocus, RadialLineSeries } from './radial-line-chart.types';
 import { textOf } from '../../../shared/language/language';
+import type { TextKey } from '../../../shared/language/english';
 
 // The defaults of the settings that hold a list: a setting that is not given takes its default (shared/defaults.ts).
 const DEFAULTS = { series: [] as RadialLineSeries[] };
@@ -47,7 +48,7 @@ export class CfRadialLineChart extends CfChart {
   /** When a category becomes the active reading, by pointer or keyboard. detail: { index, label, values }. */
   @Event({ eventName: 'cf-point-focus', bubbles: true, composed: true, cancelable: false }) cfPointFocus!: EventEmitter<RadialLinePointFocus>;
 
-  protected override kind = 'Radial line chart';
+  protected override kind: TextKey = 'radialLineChart';
 
   override componentWillRender(): void {
     applyDefaults<CfRadialLineChart>(this, DEFAULTS);
@@ -90,7 +91,7 @@ export class CfRadialLineChart extends CfChart {
 
   protected override renderLegend(): VNode | null {
     return this.series.length < 2 ? null : (
-      <ul class="cf-legend" part="legend" role="list" aria-label="Series">
+      <ul class="cf-legend" part="legend" role="list" aria-label={textOf(this.host, 'series')}>
         {this.series.map((one, place) => <li class="cf-legend__item">{this.renderKey(one, place)}<span class="cf-legend__label">{one.label}</span></li>)}
       </ul>
     );

@@ -15,6 +15,7 @@ import { valueAxis, lastValuesOf, endRoom, clampedScale, pathsOf, pathFor } from
 import type { LastValue } from './line-chart.helpers';
 import type { LineSeries, LineAnnotation } from './line-chart.types';
 import { textOf } from '../language/language';
+import type { TextKey } from '../language/english';
 
 // The defaults of the settings that hold a list: a setting that is not given takes its default (shared/defaults.ts).
 const DEFAULTS = { series: [] as LineSeries[] };
@@ -61,7 +62,7 @@ export abstract class CfLineChartBase extends CfChart {
   /** When a date becomes the active reading, by pointer or keyboard. detail: { index, date, values }. */
   @Event({ eventName: 'cf-point-focus', bubbles: true, composed: true, cancelable: false }) cfPointFocus!: EventEmitter<{ index: number; date: string | undefined; values: Readonly<Record<string, number | null | undefined>> | undefined }>;
 
-  protected override kind = 'Line chart';
+  protected override kind: TextKey = 'lineChart';
 
   override componentWillRender(): void {
     applyDefaults<CfLineChartBase>(this, DEFAULTS);
@@ -117,7 +118,7 @@ export abstract class CfLineChartBase extends CfChart {
   protected override renderLegend(): VNode | null {
     if (this.series.length < 2 || this.hideLegend) return null;
     return (
-      <ul class="cf-legend" part="legend" role="list" aria-label="Series">
+      <ul class="cf-legend" part="legend" role="list" aria-label={textOf(this.host, 'series')}>
         {this.series.map((s, i) => (
           <li class="cf-legend__item">
             <span class={`cf-legend__swatch cf-legend__swatch--line cf-legend__swatch--${this.slotOf(s, i)}`} aria-hidden="true"></span>
@@ -129,7 +130,7 @@ export abstract class CfLineChartBase extends CfChart {
   }
 
   protected override get figureClass(): string { return 'cf-chart-axis cf-line-chart'; }
-  protected override get readUnit(): string { return 'date'; }
+  protected override get readUnit(): TextKey { return 'unitDate'; }
 
   protected override renderTooltip(): VNode | null {
     const d = this.dates[this.active];

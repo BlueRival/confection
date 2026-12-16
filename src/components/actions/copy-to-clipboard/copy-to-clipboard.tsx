@@ -9,8 +9,6 @@ import { announce } from '../../../shared/live-region-announcer/live-region-anno
 import type { Size } from '../../../shared/setting-types';
 import { textOf } from '../../../shared/language/language';
 
-const COPIED = 'Copied';
-const FAILED = 'Could not copy';
 const STATE_ICONS: Readonly<Record<string, IconName>> = { idle: 'copy', copied: 'check', failed: 'error' };
 
 // Stencil does not accept `hidden` as a setting of a slot element, so the attribute is set on the element itself.
@@ -134,11 +132,11 @@ export class CfCopyToClipboard {
     clearTimeout(this.resetTimer);
     if (copied) {
       this.state = 'copied';
-      announce(COPIED);
+      announce(textOf(this.host, 'copied'));
       this.cfCopy.emit({ value: text });
     } else {
       this.state = 'failed';
-      announce(FAILED, { politeness: 'assertive' });
+      announce(textOf(this.host, 'couldNotCopy'), { politeness: 'assertive' });
       this.cfCopyError.emit({ value: text });
     }
     this.resetTimer = window.setTimeout(() => { this.state = 'idle'; }, this.duration);
@@ -160,7 +158,7 @@ export class CfCopyToClipboard {
       'cf-copy-to-clipboard__button--failed': this.state === 'failed',
     };
     const iconName = STATE_ICONS[this.state] ?? 'copy';
-    const text = { idle: this.label ?? textOf(this.host, 'copy'), copied: COPIED, failed: FAILED }[this.state] ?? this.label ?? textOf(this.host, 'copy');
+    const text = { idle: this.label ?? textOf(this.host, 'copy'), copied: textOf(this.host, 'copied'), failed: textOf(this.host, 'couldNotCopy') }[this.state] ?? this.label ?? textOf(this.host, 'copy');
     return (
       <button part="button" type="button" class={classes} disabled={this.disabled}
         aria-label={this.iconOnly ? this.label ?? textOf(this.host, 'copy') : undefined} onClick={this.handleClick}>

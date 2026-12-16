@@ -4,6 +4,7 @@ import { Component, Element, Prop } from '@stencil/core';
 import { CfBurnChartBase } from '../../../shared/burn-down-chart/burn-chart-base';
 import type { BurnLine } from '../../../shared/burn-down-chart/burn-chart.types';
 import { textOf } from '../../../shared/language/language';
+import type { TextKey } from '../../../shared/language/english';
 
 /**
  * A chart that shows the work remaining each day of a sprint or project against the ideal line. `data` is
@@ -35,7 +36,7 @@ export class CfBurnDownChart extends CfBurnChartBase {
   /** The name of the series of remaining work. Without it, the text `remaining` of the language of the page: "Remaining" in English. */
   @Prop() remainingLabel?: string;
 
-  protected override kind = 'Burn-down chart';
+  protected override kind: TextKey = 'burnDownChart';
 
   protected override get prefix(): string { return 'cf-burn-down-chart'; }
 

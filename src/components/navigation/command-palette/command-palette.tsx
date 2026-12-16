@@ -213,7 +213,7 @@ export class CfCommandPalette {
         <input part="input" id="input" class="cf-global-search__input" type="text" value={this._query} placeholder={this.placeholder ?? textOf(this.host, 'searchCommands')} autocomplete="off"
           aria-label={this.label ?? textOf(this.host, 'commands')} role="combobox" aria-expanded={count > 0 ? 'true' : 'false'} aria-controls="list" aria-autocomplete="list"
           aria-activedescendant={count > 0 ? `option-${this._active}` : undefined} onInput={this.handleInput} onKeyDown={this.handleInputKeydown} />
-        <button part="close-button" id="close" class="cf-modal-dialog__close" type="button" aria-label="Close" onClick={() => this.closeFor('close-button')}>
+        <button part="close-button" id="close" class="cf-modal-dialog__close" type="button" aria-label={textOf(this.host, 'close')} onClick={() => this.closeFor('close-button')}>
           <Icon name="close" class="cf-modal-dialog__close-icon" />
         </button>
       </div>

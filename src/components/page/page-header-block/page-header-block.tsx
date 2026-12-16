@@ -1,3 +1,4 @@
+import { textOf } from '../../../shared/language/language';
 // Implements components/page-header-block/spec.md, spec version 0.2.0. Renders the css-elements page header block, with its brand band and page margins, inside its shadow root.
 import { Component, Element, Prop, h } from '@stencil/core';
 import { applyDefaults } from '../../../shared/defaults';
@@ -84,7 +85,7 @@ export class CfPageHeaderBlock {
                 <p part="site" class="cf-page-header-block__site">{this.site}</p>
                 <p part="account" class="cf-page-header-block__account">{this.account}</p>
               </div>
-              {this.links.length || this.slots.has() ? <nav part="nav" class="cf-page-header-block__nav" aria-label="Site">{this.renderLinks()}</nav> : null}
+              {this.links.length || this.slots.has() ? <nav part="nav" class="cf-page-header-block__nav" aria-label={textOf(this.host, 'site')}>{this.renderLinks()}</nav> : null}
             </div>
           </div>
         </div>

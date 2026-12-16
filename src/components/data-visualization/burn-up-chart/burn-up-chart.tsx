@@ -4,6 +4,7 @@ import { Component, Element, Prop } from '@stencil/core';
 import { CfBurnChartBase } from '../../../shared/burn-down-chart/burn-chart-base';
 import type { BurnLine } from '../../../shared/burn-down-chart/burn-chart.types';
 import { textOf } from '../../../shared/language/language';
+import type { TextKey } from '../../../shared/language/english';
 
 /**
  * A chart that shows the work completed each day against the total scope and the ideal line. `data` is
@@ -34,7 +35,7 @@ export class CfBurnUpChart extends CfBurnChartBase {
   /** The name of the completed series. Without it, the text `completed` of the language of the page: "Completed" in English. */
   @Prop() doneLabel?: string;
 
-  protected override kind = 'Burn-up chart';
+  protected override kind: TextKey = 'burnUpChart';
 
   protected override get prefix(): string { return 'cf-burn-up-chart'; }
 

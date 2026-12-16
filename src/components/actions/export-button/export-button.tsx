@@ -62,7 +62,7 @@ export class CfExportButton extends CfMenuButtonBase {
     super.componentDidRender();
     const before = this.wasLoading;
     this.wasLoading = this.loading;
-    if (this.loading && before === false) announce('Preparing export');
+    if (this.loading && before === false) announce(textOf(this.host, 'preparingExport'));
   }
 
   protected override entries(): MenuItem[] {
@@ -116,7 +116,7 @@ export class CfExportButton extends CfMenuButtonBase {
           {this.loading ? <span class="cf-button__spinner" aria-hidden="true"></span> : <Icon name="download" class="cf-button__icon" />}
           <span>{text}</span>
           {multiple ? <Icon name="chevron-down" class="cf-button__icon cf-export-button__chevron" /> : null}
-          {this.loading ? <span class="cf-visually-hidden-text">Preparing export</span> : null}
+          {this.loading ? <span class="cf-visually-hidden-text">{textOf(this.host, 'preparingExport')}</span> : null}
         </button>
         {multiple ? this.renderMenu() : null}
       </div>

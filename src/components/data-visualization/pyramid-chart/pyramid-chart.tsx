@@ -7,6 +7,7 @@ import { SIDE_GAP, shareText, sideColumns, sideName, sideValue, spreadLabels, te
 import { ROW, TOP, WIDEST, levelShapes, pyramidLevels } from './pyramid-chart.helpers';
 import type { LevelShape, PyramidLevel, PyramidPlot, PyramidPointFocus } from './pyramid-chart.types';
 import { textOf } from '../../../shared/language/language';
+import type { TextKey } from '../../../shared/language/english';
 
 /**
  * A chart that shows the levels of an order as a pyramid, with the top level first. The area of each level follows its value. `data` is
@@ -40,10 +41,10 @@ export class CfPyramidChart extends CfChart {
   /** When a level becomes the active reading, by pointer or keyboard. detail: { index, label, value }. */
   @Event({ eventName: 'cf-point-focus', bubbles: true, composed: true, cancelable: false }) cfPointFocus!: EventEmitter<PyramidPointFocus>;
 
-  protected override kind = 'Pyramid chart';
+  protected override kind: TextKey = 'pyramidChart';
 
   private get levels(): PyramidLevel[] { return pyramidLevels(this.data); }
-  protected override get readUnit(): string { return 'level'; }
+  protected override get readUnit(): TextKey { return 'unitLevel'; }
   protected override get points(): ChartPoint[] { return this.levels.map(({ label, value }) => ({ label, value })); }
   protected override get tableColumns(): string[] { return [this.categoryLabel ?? textOf(this.host, 'level'), this.valueLabel ?? textOf(this.host, 'value'), 'Share of the total']; }
   protected override get tableRows(): string[][] {
@@ -57,7 +58,7 @@ export class CfPyramidChart extends CfChart {
     const level = this.levels[i];
     if (!level) return null;
     const value = formatValue(level.value, this.fmt);
-    return { label: level.label, value: level.share === null ? value : `${value}, ${shareText(level.share)} of the total` };
+    return { label: level.label, value: level.share === null ? value : textOf(this.host, 'ofTotal', { value, share: shareText(level.share) }) };
   }
 
   protected override renderTooltip(): VNode | null {

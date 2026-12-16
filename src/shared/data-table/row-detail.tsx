@@ -3,6 +3,7 @@ import { h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { Icon } from '../icon/icon';
 import type { DataRow } from './data-table.types';
+import { textOf } from '../language/language';
 
 /** What the button of one row needs: the row, the name a screen reader says, whether it is open, and what a press does. */
 interface RowToggle {
@@ -16,8 +17,8 @@ interface RowToggle {
 const detailId = (id: DataRow['id']): string => `detail-${id}`;
 
 /** The header of the column of buttons. Only a screen reader gets its text. */
-export const toggleHead = (): VNode => (
-  <th scope="col" class="cf-table__header-cell cf-data-table__toggle-head"><span class="cf-visually-hidden-text">Details</span></th>
+export const toggleHead = (host: Element): VNode => (
+  <th scope="col" class="cf-table__header-cell cf-data-table__toggle-head"><span class="cf-visually-hidden-text">{textOf(host, 'details')}</span></th>
 );
 
 /** The cell with the button that opens and closes the detail of a row. */

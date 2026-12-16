@@ -1,3 +1,4 @@
+import { textOf } from '../../../shared/language/language';
 // Implements components/progress-bar/spec.md, spec version 0.1.0. Renders the css-elements progress bar inside its
 // shadow root.
 import { Component, Element, Prop, h } from '@stencil/core';
@@ -52,8 +53,8 @@ export class CfProgressBar {
   }
 
   private marker() {
-    if (this.variant === 'success') return <Icon name="success" class="cf-progress-bar__value-icon" label="Complete" />;
-    if (this.variant === 'error') return <Icon name="error" class="cf-progress-bar__value-icon" label="Failed" />;
+    if (this.variant === 'success') return <Icon name="success" class="cf-progress-bar__value-icon" label={textOf(this.host, 'complete')} />;
+    if (this.variant === 'error') return <Icon name="error" class="cf-progress-bar__value-icon" label={textOf(this.host, 'failed')} />;
     return null;
   }
 

@@ -258,7 +258,7 @@ export class CfPopover {
       <div part="header" class="cf-popover__header">
         <h2 part="heading" class="cf-popover__heading" id={`${this.uid}-heading`}>{this.heading}</h2>
         {this.closable ? (
-          <button part="close-button" class="cf-popover__close" type="button" aria-label="Close" onClick={this.handleCloseClick}>
+          <button part="close-button" class="cf-popover__close" type="button" aria-label={textOf(this.host, 'close')} onClick={this.handleCloseClick}>
             <Icon name="close" class="cf-popover__close-icon" />
           </button>
         ) : null}

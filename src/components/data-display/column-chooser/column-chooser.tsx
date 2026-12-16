@@ -139,7 +139,7 @@ export class CfColumnChooser {
         <Icon name="check" class="cf-checkbox__icon cf-checkbox__icon--check" />
         <Icon name="minus" class="cf-checkbox__icon cf-checkbox__icon--minus" />
         <span class="cf-checkbox__label">{column.label}</span>
-        {locked ? <span class="cf-checkbox__hint">Always shown</span> : null}
+        {locked ? <span class="cf-checkbox__hint">{textOf(this.host, 'alwaysShown')}</span> : null}
       </label>
     );
   }
@@ -163,11 +163,11 @@ export class CfColumnChooser {
       <div class={wrapper} onKeyDown={this.handleKeydown} onFocusout={this.handleFocusout}>
         {this.renderTrigger()}
         <fieldset part="panel" id={`${this.uid}-panel`} class="cf-column-chooser__panel">
-          <legend class="cf-column-chooser__legend">Show columns</legend>
+          <legend class="cf-column-chooser__legend">{textOf(this.host, 'showColumns')}</legend>
           <div class="cf-column-chooser__list">{this.columns.map((c) => this.renderOption(c, visible.length))}</div>
           <div class="cf-column-chooser__footer">
             <span part="status" class="cf-column-chooser__status" role="status" aria-live="polite">{visible.length} of {this.columns.length} columns shown</span>
-            <button part="reset" type="button" class="cf-button cf-button--tertiary cf-button--sm" disabled={same} onClick={this.reset}>Reset to default</button>
+            <button part="reset" type="button" class="cf-button cf-button--tertiary cf-button--sm" disabled={same} onClick={this.reset}>{textOf(this.host, 'resetToDefault')}</button>
           </div>
         </fieldset>
       </div>

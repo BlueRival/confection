@@ -3,6 +3,7 @@ import { Component, Element, Prop, State, Watch, forceUpdate, h } from '@stencil
 import type { VNode } from '@stencil/core';
 import { Icon } from '../../../shared/icon/icon';
 import { mutationObserver } from '../../../shared/observers';
+import { textOf } from '../../../shared/language/language';
 
 // The item element as this accordion uses it: its open state and its method.
 interface ItemElement extends HTMLElement {
@@ -104,7 +105,7 @@ export class CfAccordion {
       <div class="cf-accordion__controls" part="controls">
         <button type="button" class="cf-accordion__toggle-all" part="toggle-all"
           aria-expanded={this.allOpen ? 'true' : 'false'} onClick={this.handleToggleAll}>
-          {this.allOpen ? 'Hide all sections' : 'Show all sections'}
+          {textOf(this.host, this.allOpen ? 'hideAllSections' : 'showAllSections')}
           <Icon name={this.allOpen ? 'chevron-up' : 'chevron-down'} class="cf-accordion__icon" />
         </button>
       </div>

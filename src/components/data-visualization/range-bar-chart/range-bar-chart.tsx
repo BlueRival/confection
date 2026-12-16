@@ -8,6 +8,7 @@ import { nth } from '../../../shared/chart-parts/chart-parts.labels';
 import { AXIS_BAND, FONT, LABEL_CHARS, NAME_SHARE, ROW, SMALLEST_BAR, TOP, VALUE_GAP, rangeRows } from './range-bar-chart.helpers';
 import type { RangeBarPlot, RangePointFocus, RangeRow } from './range-bar-chart.types';
 import { textOf } from '../../../shared/language/language';
+import type { TextKey } from '../../../shared/language/english';
 
 /**
  * A chart that shows a low and a high value for each category, as a bar that runs from one to the other. `data` is
@@ -43,10 +44,10 @@ export class CfRangeBarChart extends CfChart {
   /** When a bar becomes the active reading, by pointer or keyboard. detail: { index, label, from, to }. */
   @Event({ eventName: 'cf-point-focus', bubbles: true, composed: true, cancelable: false }) cfPointFocus!: EventEmitter<RangePointFocus>;
 
-  protected override kind = 'Range bar chart';
+  protected override kind: TextKey = 'rangeBarChart';
 
   private get rows(): RangeRow[] { return rangeRows(this.data); }
-  protected override get readUnit(): string { return 'range'; }
+  protected override get readUnit(): TextKey { return 'unitRange'; }
   protected override get points(): ChartPoint[] { return this.rows.map(({ label, range }) => ({ label, value: range?.[1] ?? null })); }
   protected override get tableColumns(): string[] { return [this.categoryLabel ?? textOf(this.host, 'category'), this.lowLabel ?? textOf(this.host, 'low'), this.highLabel ?? textOf(this.host, 'high')]; }
   protected override get tableRows(): string[][] {

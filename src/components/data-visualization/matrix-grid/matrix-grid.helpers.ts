@@ -10,10 +10,11 @@ export const ROW = 44;
 export const HALF = 9;
 
 // The statuses of a compliance matrix. `shape` is circle, triangle, square, or dash, and `tone` is good, caution, bad, or
-// neutral. A consumer replaces the list with the `statuses` property.
+// neutral. A consumer replaces the list with the `statuses` property. The label and the short form here are keys of the language
+// table; the element writes them in the language of the page when it loads.
 export const DEFAULT_STATUSES: readonly MatrixStatus[] = [
-  { key: 'met', label: 'Implemented', short: 'Met', tone: 'good', shape: 'circle' },
-  { key: 'partial', label: 'Partly implemented', short: 'Partial', tone: 'caution', shape: 'triangle' },
-  { key: 'unmet', label: 'Not implemented', short: 'Not met', tone: 'bad', shape: 'square' },
-  { key: 'na', label: 'Not applicable', short: 'N/A', tone: 'neutral', shape: 'dash' },
+  { key: 'met', label: 'implemented', short: 'met', tone: 'good', shape: 'circle' },
+  { key: 'partial', label: 'partlyImplemented', short: 'partial', tone: 'caution', shape: 'triangle' },
+  { key: 'unmet', label: 'notImplemented', short: 'notMet', tone: 'bad', shape: 'square' },
+  { key: 'na', label: 'notApplicable', short: 'notApplicableShort', tone: 'neutral', shape: 'dash' },
 ];

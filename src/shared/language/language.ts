@@ -111,6 +111,26 @@ export function textOf(where: Element | string, key: string, values: TextValues 
   return text === undefined ? key : words(text, code, values);
 }
 
+// A character no text holds, put where the element goes so the text can be split there.
+const PLACE = '\u0001';
+
+/**
+ * A text with elements of the page inside it, such as a time or a link, as the parts in the order of the language. Each value that is
+ * not a string or a number is such an element; the other values go into the words as in textOf.
+ */
+export function textAround<T extends object>(where: Element | string, key: string, values: Record<string, string | number | T>): (string | T)[] {
+  const nodes: T[] = [];
+  const words: Record<string, string | number> = {};
+  for (const [name, value] of Object.entries(values)) {
+    if (typeof value === 'object') {
+      words[name] = `${PLACE}${nodes.length}${PLACE}`;
+      nodes.push(value);
+    } else words[name] = value;
+  }
+  const parts = textOf(where, key, words).split(PLACE);
+  return parts.map((part, index) => (index % 2 ? (nodes[Number(part)] as T) : part)).filter((part) => part !== '');
+}
+
 /** Puts texts into a language, over the texts of the same keys, and draws the components of every copy again. The texts are checked by defineLanguage. */
 export function addTexts(code: string, texts: Texts): void {
   page.languages.set(code, { ...page.languages.get(code), ...texts });

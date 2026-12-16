@@ -132,7 +132,7 @@ export class CfCardCollection {
     if (this.sortOptions.length <= 1) return null;
     return (
       <div class="cf-card-collection__sort">
-        <label class="cf-card-collection__sort-label" htmlFor="sort">Sort by</label>
+        <label class="cf-card-collection__sort-label" htmlFor="sort">{textOf(this.host, 'sortBy')}</label>
         <div class="cf-select cf-card-collection__sort-field">
           <select part="sort" id="sort" class="cf-select__control cf-select__control--sm" onChange={this.handleSort}>
             {this.sortOptions.map((o) => <option class="cf-select__option" value={o.value} selected={o.value === this.sort}>{o.label}</option>)}

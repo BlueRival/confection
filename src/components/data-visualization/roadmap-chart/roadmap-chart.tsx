@@ -12,6 +12,7 @@ import {
 import { barOf, laneHead, quarterGrid, quarterLabels, statusKey } from './roadmap-chart.parts';
 import type { RoadmapInitiative, RoadmapLane, RoadmapLayout, RoadmapPointFocus } from './roadmap-chart.types';
 import { textOf } from '../../../shared/language/language';
+import type { TextKey } from '../../../shared/language/english';
 
 // The distance in px within which a bar is picked by the pointer.
 const REACH = 24;
@@ -60,7 +61,7 @@ export class CfRoadmapChart extends CfChart {
   /** When an initiative becomes the active reading, by pointer or keyboard. detail: { index, ...initiative }. */
   @Event({ eventName: 'cf-point-focus', bubbles: true, composed: true, cancelable: false }) cfPointFocus!: EventEmitter<RoadmapPointFocus>;
 
-  protected override kind = 'Roadmap chart';
+  protected override kind: TextKey = 'roadmapChart';
 
   private readonly onPick = (event: PointerEvent): void => this.pick(event);
 
@@ -116,7 +117,7 @@ export class CfRoadmapChart extends CfChart {
   }
 
   protected override renderLegend(): VNode | null {
-    return this.hasData ? statusKey() : null;
+    return this.hasData ? statusKey(this.host) : null;
   }
 
   override renderLoaded(): VNode {

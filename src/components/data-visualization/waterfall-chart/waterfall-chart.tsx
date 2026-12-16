@@ -11,6 +11,7 @@ import { nth } from '../../../shared/chart-parts/chart-parts.labels';
 import { LABEL_LINE, signed, waterfallSteps } from './waterfall-chart.helpers';
 import type { WaterfallPlace, WaterfallPlot, WaterfallStep } from './waterfall-chart.types';
 import { textOf } from '../../../shared/language/language';
+import type { TextKey } from '../../../shared/language/english';
 
 /**
  * A chart that shows how a starting value changes to an ending value through increases and decreases. `data` is
@@ -42,7 +43,7 @@ export class CfWaterfallChart extends CfChart {
   /** When a bar becomes the active reading, by pointer or keyboard. detail: { index, label, value, total }. */
   @Event({ eventName: 'cf-point-focus', bubbles: true, composed: true, cancelable: false }) cfPointFocus!: EventEmitter<{ index: number; label: string; value: number; total: number }>;
 
-  protected override kind = 'Waterfall chart';
+  protected override kind: TextKey = 'waterfallChart';
 
   // Each bar with its start level, end level, and kind.
   private get steps(): WaterfallStep[] { return waterfallSteps(this.data); }
@@ -59,8 +60,8 @@ export class CfWaterfallChart extends CfChart {
   protected override reading(i: number = this.active): ChartReading | null {
     const s = this.steps[i];
     if (!s) return null;
-    if (s.kind === 'total') return { value: formatValue(s.end, this.fmt), label: `${s.label}, total` };
-    return { value: signed(s.change, this.fmt), label: `${s.label}, ${s.kind}. Running total ${formatValue(s.end, this.fmt)}` };
+    if (s.kind === 'total') return { value: formatValue(s.end, this.fmt), label: textOf(this.host, 'labelTotal', { label: s.label }) };
+    return { value: signed(s.change, this.fmt), label: textOf(this.host, s.kind === 'decrease' ? 'stepDecrease' : 'stepIncrease', { label: s.label, total: formatValue(s.end, this.fmt) }) };
   }
 
   override componentDidRender(): void {
@@ -73,7 +74,7 @@ export class CfWaterfallChart extends CfChart {
 
   protected override renderLegend(): VNode {
     return (
-      <ul class="cf-legend" part="legend" role="list" aria-label="Key">
+      <ul class="cf-legend" part="legend" role="list" aria-label={textOf(this.host, 'legendKey')}>
         {['total', 'increase', 'decrease'].map((k) => (
           <li class="cf-legend__item">
             <span class={`cf-legend__swatch cf-waterfall-chart__key--${k}`} aria-hidden="true"></span>

@@ -1,4 +1,5 @@
 // Implements components/no-results-state/spec.md, spec version 0.2.0. Renders the css-elements no results state inside its shadow root.
+import type { TextKey } from '../../../shared/language/english';
 import { Component, Element, Fragment, Prop, Event, h } from '@stencil/core';
 import type { EventEmitter } from '@stencil/core';
 import { applyDefaults } from '../../../shared/defaults';
@@ -8,8 +9,8 @@ import { textOf } from '../../../shared/language/language';
 
 // The suggestions the tag shows when the page gives none: fixes for the search text first, then for the filters.
 const SUGGESTIONS = {
-  query: ['Check the spelling', 'Search for a shorter term', 'Search for a different word'],
-  filters: ['Remove a filter', 'Choose a wider value for a filter', 'Check that you have access to what you are looking for'],
+  query: ['checkSpelling', 'shorterTerm', 'differentWord'] as TextKey[],
+  filters: ['removeAFilter', 'widerFilter', 'checkAccess'] as TextKey[],
 };
 
 // The defaults of the settings that hold a list: a setting that is not given takes its default (shared/defaults.ts).
@@ -72,7 +73,7 @@ export class CfNoResultsState {
     return [
       ...(this.query ? SUGGESTIONS.query.slice(0, filters ? 1 : 3) : []),
       ...(filters ? SUGGESTIONS.filters.slice(0, this.query ? 1 : 3) : []),
-    ].slice(0, 3);
+    ].slice(0, 3).map((key) => textOf(this.host, key));
   }
 
   private renderTitle() {
@@ -94,7 +95,7 @@ export class CfNoResultsState {
         {text ? <p part="text" class="cf-empty-state__text">{text}</p> : null}
         {fixes.length ? <ul part="suggestions" class="cf-no-results-state__suggestions">{fixes.map((fix) => <li>{fix}</li>)}</ul> : null}
         <div part="actions" class="cf-empty-state__actions">
-          <cf-button part="clear" variant={searchOnly ? 'secondary' : 'primary'} onClick={this.handleClear}>{searchOnly ? 'Clear search' : 'Clear filters'}</cf-button>
+          <cf-button part="clear" variant={searchOnly ? 'secondary' : 'primary'} onClick={this.handleClear}>{textOf(this.host, searchOnly ? 'clearSearch' : 'clearFilters')}</cf-button>
           <slot name="actions"></slot>
         </div>
       </section>

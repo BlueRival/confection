@@ -57,17 +57,17 @@ export class CfInteractiveLegend {
     const isHidden = this.hidden.includes(item.key);
     // The last visible series stays on, so the chart is never empty.
     if (!isHidden && this.visibleCount <= this.minVisible) {
-      this.note = `${item.label} stays on. A chart needs at least ${this.minVisible} series showing.`;
+      this.note = textOf(this.host, 'seriesStaysOn', { label: item.label, count: this.minVisible });
       return;
     }
     this.hidden = isHidden ? this.hidden.filter((k) => k !== item.key) : [...this.hidden, item.key];
-    this.note = `${item.label} ${isHidden ? 'shown' : 'hidden'}. ${this.visibleCount} of ${this.items.length} series showing.`;
+    this.note = textOf(this.host, isHidden ? 'seriesShown' : 'seriesHidden', { label: item.label, visible: this.visibleCount, total: this.items.length });
     this.emit(item.key, isHidden);
   }
 
   private readonly showAll = (): void => {
     this.hidden = [];
-    this.note = `All ${this.items.length} series showing.`;
+    this.note = textOf(this.host, 'allSeriesShowing', { count: this.items.length });
     this.emit(null, true);
   };
 
@@ -97,7 +97,7 @@ export class CfInteractiveLegend {
     return [
       <div class="cf-interactive-legend" part="legend" role="group" aria-label={this.label ?? textOf(this.host, 'series')}>
         {this.items.map((item, i) => this.renderItem(item, i, atMinimum))}
-        {this.hidden.length ? <button type="button" class="cf-interactive-legend__reset" part="reset" onClick={this.showAll}>Show all</button> : null}
+        {this.hidden.length ? <button type="button" class="cf-interactive-legend__reset" part="reset" onClick={this.showAll}>{textOf(this.host, 'showAll')}</button> : null}
       </div>,
       <p class="cf-visually-hidden-text" role="status" aria-live="polite">{this.note}</p>,
     ];

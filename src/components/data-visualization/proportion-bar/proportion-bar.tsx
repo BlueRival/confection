@@ -9,6 +9,7 @@ import type { ChartReading } from '../../../shared/chart.helpers';
 import { MAX_PARTS, GAP, FONT, TALL, THIN, DENSE, MIN_TARGET, pct, block } from './proportion-bar.helpers';
 import type { ProportionPart } from './proportion-bar.types';
 import { textOf } from '../../../shared/language/language';
+import type { TextKey } from '../../../shared/language/english';
 
 /**
  * One bar split into parts that add up to a whole. The thin form sits beside figures and prints no text. The tall form
@@ -47,7 +48,7 @@ export class CfProportionBar extends CfChart {
   /** When a part becomes the active reading, by pointer or keyboard. detail: { index, label, value, share }. */
   @Event({ eventName: 'cf-point-focus', bubbles: true, composed: true, cancelable: false }) cfPointFocus!: EventEmitter<{ index: number; label: string; value: number; share: number }>;
 
-  protected override kind = 'Proportion bar';
+  protected override kind: TextKey = 'proportionBar';
 
   private get thin(): boolean { return this.form === 'thin'; }
   private get barHeight(): number { return this.thin ? (this.dense ? DENSE : THIN) : TALL; }
@@ -98,7 +99,7 @@ export class CfProportionBar extends CfChart {
     const pts = this.points;
     if (pts.length < 2 || this.hideLegend) return null;
     return (
-      <ul class="cf-legend" part="legend" role="list" aria-label="Parts of the whole">
+      <ul class="cf-legend" part="legend" role="list" aria-label={textOf(this.host, 'partsOfWhole')}>
         {pts.map((p) => <li class="cf-legend__item"><span class={`cf-legend__swatch ${p.other ? 'cf-proportion-bar__swatch--other' : `cf-legend__swatch--${swatchClass(p.color ?? 1)}`}`} aria-hidden="true"></span><span class="cf-legend__label">{p.label}</span></li>)}
       </ul>
     );

@@ -7,6 +7,7 @@ import { Icon } from '../../../shared/icon/icon';
 import { inWindow, opensAbove } from '../../../shared/popup';
 import { entriesOf, matchIndex, nearestEnabled } from './select.helpers';
 import type { SelectEntry, SelectItem } from './select.types';
+import { textOf } from '../../../shared/language/language';
 
 // Characters typed one after the other within this many milliseconds make one search text, as in the pattern.
 const TYPING_WINDOW = 500;
@@ -114,7 +115,7 @@ export class CfSelect extends CfTextControl {
     const control = this.control;
     if (!control) return;
     if (this.error) this.internals.setValidity({ customError: true }, this.error, control);
-    else if (this.required && !this.value) this.internals.setValidity({ valueMissing: true }, 'Choose an option', control);
+    else if (this.required && !this.value) this.internals.setValidity({ valueMissing: true }, textOf(this.host, 'chooseAnOption'), control);
     else this.internals.setValidity({});
   }
 

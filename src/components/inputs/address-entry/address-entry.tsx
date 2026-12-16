@@ -6,6 +6,7 @@ import { DEFAULT_STATE, FIELDS, STATES } from './address-entry.helpers';
 import type { AddressErrors, AddressField, AddressValues } from './address-entry.types';
 import { savedEntries } from '../../../shared/form-state';
 import { textOf } from '../../../shared/language/language';
+import { values } from '../../../generated/values';
 
 /**
  * The fields that collect one United States postal address: street, unit, city, state, and ZIP code, in a group named
@@ -120,13 +121,19 @@ export class CfAddressEntry {
 
   // Checks the five fields. With `optional-address`, an address that the user has not started has no errors. Returns
   // true when the address is fine.
+  // The error message for the value of a field, in the language of the page, or an empty string.
+  private problem(field: AddressField, value: string): string {
+    const key = field.check(value);
+    return key ? textOf(this.host, key, { example: values.place.postalCode }) : '';
+  }
+
   private check(): boolean {
     const errors: AddressErrors = {};
     const current = this.current();
     const started = FIELDS.some((field) => field.name !== 'state' && String(current[field.name] ?? '').trim());
     if (started || !this.optionalAddress) {
       for (const field of FIELDS) {
-        const message = field.check(String(current[field.name] ?? ''));
+        const message = this.problem(field, String(current[field.name] ?? ''));
         if (message) errors[field.name] = message;
       }
     }
@@ -156,7 +163,7 @@ export class CfAddressEntry {
     if (!field) return;
     this.values = { ...this.current(), [field.name]: target.value };
     if (!this.shownErrors[field.name]) return;
-    this.shownErrors = { ...this.shownErrors, [field.name]: field.check(target.value) };
+    this.shownErrors = { ...this.shownErrors, [field.name]: this.problem(field, target.value) };
     if (!FIELDS.some((candidate) => this.shownErrors[candidate.name])) this.summary = [];
   };
 
@@ -171,9 +178,9 @@ export class CfAddressEntry {
     const error = this.shownErrors[field.name] ?? '';
     const classes = error ? 'cf-address-entry__field--error' : '';
     return field.control === 'select'
-      ? <cf-select part={field.name} class={classes} id={`f-${field.name}`} name={field.name} label={field.label} error={error}
+      ? <cf-select part={field.name} class={classes} id={`f-${field.name}`} name={field.name} label={textOf(this.host, field.label)} error={error}
           autocomplete={field.autocomplete} options={STATES} value={value} disabled={this.disabled}></cf-select>
-      : <cf-text-input part={field.name} class={classes} id={`f-${field.name}`} name={field.name} label={field.label} error={error}
+      : <cf-text-input part={field.name} class={classes} id={`f-${field.name}`} name={field.name} label={textOf(this.host, field.label)} error={error}
           optional={Boolean(field.optional)} autocomplete={field.autocomplete} inputmode={field.inputmode ?? ''} width={field.width ?? ''}
           value={value} disabled={this.disabled}></cf-text-input>;
   }

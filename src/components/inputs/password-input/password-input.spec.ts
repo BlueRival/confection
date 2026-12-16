@@ -18,9 +18,9 @@ describe('how a person shows and hides a password', () => {
   it('shows the characters and hides them again, says so, and puts the focus back in the field', async () => {
     const host = await mountElement('cf-password-input', { label: 'Password' });
     const [field, toggle] = [inside<HTMLInputElement>(host, 'input'), inside(host, '[part="toggle"]')];
-    expect([field.type, toggle.textContent]).toEqual(['password', 'Show password']);
+    expect([field.type, toggle.textContent, toggle.getAttribute('aria-label')]).toEqual(['password', 'Show', 'Show password']);
     await click(toggle);
-    expect([field.type, toggle.textContent, textsOf(host, '[role="status"]')]).toEqual(['text', 'Hide password', ['Password shown']]);
+    expect([field.type, toggle.getAttribute('aria-label'), textsOf(host, '[role="status"]')]).toEqual(['text', 'Hide password', ['Password shown']]);
     expect(host.shadowRoot?.activeElement).toBe(field);
     await click(toggle);
     expect([field.type, textsOf(host, '[role="status"]')]).toEqual(['password', ['Password hidden']]);

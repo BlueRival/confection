@@ -8,6 +8,7 @@ import { nth } from '../../../shared/chart-parts/chart-parts.labels';
 import { LABEL_LINE, LINE, MOVES, SMALLEST_BODY, TOP, candlesOf, moveOf } from './candlestick-chart.helpers';
 import type { Candle, CandlePointFocus, CandlestickPlot, Prices } from './candlestick-chart.types';
 import { textOf } from '../../../shared/language/language';
+import type { TextKey } from '../../../shared/language/english';
 
 /**
  * A chart that shows the first, highest, lowest, and last value of each period. `data` is [{ label, open, high, low, close }],
@@ -47,10 +48,10 @@ export class CfCandlestickChart extends CfChart {
   /** When a candle becomes the active reading, by pointer or keyboard. detail: { index, label, open, high, low, close }. */
   @Event({ eventName: 'cf-point-focus', bubbles: true, composed: true, cancelable: false }) cfPointFocus!: EventEmitter<CandlePointFocus>;
 
-  protected override kind = 'Candlestick chart';
+  protected override kind: TextKey = 'candlestickChart';
 
   private get candles(): Candle[] { return candlesOf(this.data); }
-  protected override get readUnit(): string { return 'period'; }
+  protected override get readUnit(): TextKey { return 'unitPeriod'; }
   protected override get points(): ChartPoint[] { return this.candles.map(({ label, prices }) => ({ label, value: prices?.close ?? null })); }
   protected override get tableColumns(): string[] { return [this.categoryLabel ?? textOf(this.host, 'period'), this.openLabel ?? textOf(this.host, 'openingPrice'), this.highLabel ?? textOf(this.host, 'high'), this.lowLabel ?? textOf(this.host, 'low'), this.closeLabel ?? textOf(this.host, 'closingPrice')]; }
   protected override get tableRows(): string[][] {
@@ -85,7 +86,7 @@ export class CfCandlestickChart extends CfChart {
     const shown = MOVES.filter(([move]) => has.has(move));
     if (!shown.length) return null;
     return (
-      <ul class="cf-legend" part="legend" role="list" aria-label="Key">
+      <ul class="cf-legend" part="legend" role="list" aria-label={textOf(this.host, 'legendKey')}>
         {shown.map(([move, name]) => (
           <li class="cf-legend__item">
             <span class={`cf-legend__swatch cf-candlestick-chart__key cf-candlestick-chart__key--${move}`} aria-hidden="true"></span>

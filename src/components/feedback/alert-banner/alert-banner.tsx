@@ -1,3 +1,4 @@
+import { textOf } from '../../../shared/language/language';
 // Implements components/alert-banner/spec.md, spec version 0.1.0. Renders the css-elements alert banner inside its
 // shadow root.
 import { Component, Element, Event, Prop, State, h } from '@stencil/core';
@@ -80,7 +81,7 @@ export class CfAlertBanner {
           </div>
         </div>
         {this.dismissible ? (
-          <button part="dismiss" class="cf-alert-banner__dismiss" type="button" aria-label="Dismiss" onClick={this.dismiss}>
+          <button part="dismiss" class="cf-alert-banner__dismiss" type="button" aria-label={textOf(this.host, 'dismiss')} onClick={this.dismiss}>
             <Icon name="close" class="cf-alert-banner__dismiss-icon" />
           </button>
         ) : null}

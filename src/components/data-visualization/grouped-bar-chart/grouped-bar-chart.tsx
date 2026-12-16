@@ -12,6 +12,7 @@ import { barFrame } from '../../../shared/bar-chart/bar-chart.helpers';
 import type { BarFrame } from '../../../shared/bar-chart/bar-chart.helpers';
 import type { BarPart, BarSeries, GroupPoint } from './grouped-bar-chart.types';
 import { textOf } from '../../../shared/language/language';
+import type { TextKey } from '../../../shared/language/english';
 
 const FONT = 12;
 const GAP = 2;
@@ -50,7 +51,7 @@ export class CfGroupedBarChart extends CfBarChartBase {
   /** The series to draw, each with its name and values. */
   @Prop() series: BarSeries[] = [];
 
-  protected override kind = 'Grouped bar chart';
+  protected override kind: TextKey = 'groupedBarChart';
 
   // Each series keeps the color slot it names, or the slot of its position when it names none.
   private get parts(): BarPart[] {
@@ -84,7 +85,7 @@ export class CfGroupedBarChart extends CfBarChartBase {
     const parts = this.parts;
     if (parts.length < 2) return null;
     return (
-      <ul class="cf-legend" part="legend" role="list" aria-label="Series">
+      <ul class="cf-legend" part="legend" role="list" aria-label={textOf(this.host, 'series')}>
         {parts.map((p) => (
           <li class="cf-legend__item">
             <span class={`cf-legend__swatch cf-legend__swatch--${p.color}`} aria-hidden="true"></span>

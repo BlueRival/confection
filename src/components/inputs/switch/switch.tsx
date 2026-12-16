@@ -2,6 +2,7 @@
 import { AttachInternals, Component, Element, Prop, h } from '@stencil/core';
 import { CfFormControl } from '../../../shared/form-control';
 import { Icon } from '../../../shared/icon/icon';
+import { textOf } from '../../../shared/language/language';
 
 /**
  * A setting that is on or off and takes effect at once. The label sits to the left of the track, with an optional
@@ -86,7 +87,7 @@ export class CfSwitch extends CfFormControl {
             onInput={this.handleSwitchInput} onChange={this.handleSwitchChange} />
           <label part="label" class={{ 'cf-switch__label': true, 'cf-visually-hidden-text': this.hideLabel }} htmlFor="control">{this.label}</label>
           {this.hint ? <p part="hint" class="cf-switch__hint" id="hint">{this.hint}</p> : null}
-          {this.showState ? <span part="state" class="cf-switch__state" aria-hidden="true">{this.checked ? 'On' : 'Off'}</span> : null}
+          {this.showState ? <span part="state" class="cf-switch__state" aria-hidden="true">{textOf(this.host, this.checked ? 'on' : 'off')}</span> : null}
           <span part="track" class="cf-switch__track" aria-hidden="true"></span>
           <span part="thumb" class="cf-switch__thumb" aria-hidden="true"></span>
           <Icon name="check" class="cf-switch__icon" />

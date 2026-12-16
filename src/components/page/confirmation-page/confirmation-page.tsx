@@ -122,7 +122,7 @@ export class CfConfirmationPage {
     const hasBanner = this.slots.has('banner');
     const hasHeader = this.slots.has('header');
     return [
-      hasBanner || hasHeader ? <a part="skip-link" class="cf-skip-link" href="#main-content" onClick={this.skip}>Skip to main content</a> : null,
+      hasBanner || hasHeader ? <a part="skip-link" class="cf-skip-link" href="#main-content" onClick={this.skip}>{textOf(this.host, 'skipToContent')}</a> : null,
       hasBanner ? <div part="banner"><slot name="banner"></slot></div> : null,
       hasHeader ? <div part="header"><slot name="header"></slot></div> : null,
       <main part="base" class="cf-confirmation-page" id="main-content" tabindex={-1}>

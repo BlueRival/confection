@@ -9,6 +9,7 @@ import { endMarks, lineMarks, sparkSvg } from './sparkline.parts';
 import type { SparkValue } from './sparkline.types';
 import { resizeObserver } from '../observers';
 import type { NumberFormat } from '../setting-types';
+import { textOf } from '../language/language';
 
 export abstract class CfSparklineBase extends CfSkeletonElement {
   protected override skeletonKind = 'line' as const;
@@ -51,7 +52,7 @@ export abstract class CfSparklineBase extends CfSkeletonElement {
   // "Spend, last 30 days: from $1,210 to $1,980, low $1,050, high $2,140"
   protected get accessibleName(): string {
     const values = numbersOf(this.data ?? []);
-    if (!values.length) return this.label ? `${this.label}: no data` : 'No data';
+    if (!values.length) return this.label ? textOf(this.host, 'labelNoData', { label: this.label }) : textOf(this.host, 'noData');
     const f = (v: number): string => formatValue(v, { format: this.format, unit: this.unit });
     const text = `from ${f(values[0] ?? 0)} to ${f(values.at(-1) ?? 0)}, low ${f(Math.min(...values))}, high ${f(Math.max(...values))}`;
     return this.label ? `${this.label}: ${text}` : text;

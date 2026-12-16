@@ -110,10 +110,10 @@ export class CfApprovalFlow {
     this.cfAction.emit({ action });
     if (action === 'withdraw') {
       const confirmed = await confirmDialog({
-        heading: 'Withdraw this request?',
-        message: `${this.number || 'This request'} returns to Draft. The reviewer stops work on it and your history stays.`,
-        confirmLabel: 'Withdraw request',
-        cancelLabel: 'Keep request',
+        heading: textOf(this.host, 'withdrawHeading'),
+        message: textOf(this.host, 'withdrawMessage', { request: this.number || textOf(this.host, 'thisRequest') }),
+        confirmLabel: textOf(this.host, 'withdrawRequest'),
+        cancelLabel: textOf(this.host, 'keepRequest'),
         variant: 'default',
       });
       if (confirmed) this.change('Draft', action);
@@ -126,7 +126,7 @@ export class CfApprovalFlow {
   private change(state: ApprovalState, action: string): void {
     const previous = this.state;
     this.state = state;
-    this.announcement = `Request status: ${state}.`;
+    this.announcement = textOf(this.host, 'requestStatus', { state });
     this.cfStateChange.emit({ state, previous, action });
   }
 
@@ -136,7 +136,7 @@ export class CfApprovalFlow {
       <li part="stage" class={{ 'cf-approval-flow__stage': true, [`cf-approval-flow__stage--${mark}`]: true }}
         aria-current={mark === 'current' || mark === 'returned' || mark === 'rejected' ? 'step' : undefined}>
         <span part="marker" class="cf-approval-flow__marker" aria-hidden="true">{glyph ? <Icon name={glyph} class="cf-approval-flow__marker-icon" /> : index + 1}</span>
-        <span part="stage-name" class="cf-approval-flow__stage-name">{itemText(stage, 'name')}<span class="cf-visually-hidden-text">: {MARKER_WORD[mark]}</span></span>
+        <span part="stage-name" class="cf-approval-flow__stage-name">{itemText(stage, 'name')}<span class="cf-visually-hidden-text">: {textOf(this.host, MARKER_WORD[mark])}</span></span>
         <span part="stage-detail" class="cf-approval-flow__stage-detail">{itemText(stage, 'detail')}</span>
       </li>
     );
@@ -144,7 +144,7 @@ export class CfApprovalFlow {
 
   private renderTracker(stages: Element[], marks: readonly StageMark[]): VNode {
     return (
-      <ol part="tracker" class="cf-approval-flow__tracker" aria-label="Request progress">
+      <ol part="tracker" class="cf-approval-flow__tracker" aria-label={textOf(this.host, 'requestProgress')}>
         {stages.map((stage, index) => this.renderStage(stage, index, marks[index] ?? 'upcoming'))}
       </ol>
     );
@@ -155,7 +155,7 @@ export class CfApprovalFlow {
       <div part="next" class={{ 'cf-approval-flow__next': true, 'cf-approval-flow__next--closed': closed }}>
         <Icon name={closed ? 'check' : 'clock'} class="cf-approval-flow__next-icon" />
         <div class="cf-approval-flow__next-body">
-          <p class="cf-approval-flow__next-label">Next step</p>
+          <p class="cf-approval-flow__next-label">{textOf(this.host, 'nextStep')}</p>
           {this.nextWho ? <p part="next-who" class="cf-approval-flow__next-who">{this.nextWho}</p> : null}
           {this.nextWhen ? <p part="next-when" class="cf-approval-flow__next-when">{this.nextWhen}</p> : null}
         </div>
@@ -185,7 +185,7 @@ export class CfApprovalFlow {
     if (!actions.length) return null;
     return (
       <div part="actions" class="cf-approval-flow__actions">
-        {actions.map(([variant, label, key]) => <cf-button part="action" variant={variant} onClick={() => void this.act(key)}>{label}</cf-button>)}
+        {actions.map(([variant, label, key]) => <cf-button part="action" variant={variant} onClick={() => void this.act(key)}>{textOf(this.host, label)}</cf-button>)}
       </div>
     );
   }
@@ -193,7 +193,7 @@ export class CfApprovalFlow {
   private renderFlow(stages: Element[]): VNode {
     const tone = TONES[this.state] ?? '';
     return (
-      <section part="flow" class="cf-approval-flow" aria-label="Approval status">
+      <section part="flow" class="cf-approval-flow" aria-label={textOf(this.host, 'approvalStatus')}>
         <div part="header" class="cf-approval-flow__header">
           {this.number ? <span part="number" class="cf-approval-flow__number">{this.number}</span> : null}
           <span part="status-pill" class={{ 'cf-status-pill': true, [`cf-status-pill--${tone}`]: Boolean(tone) }}>{this.state}</span>

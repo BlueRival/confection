@@ -1,3 +1,4 @@
+import { textOf } from '../../../shared/language/language';
 // Implements components/drawer/spec.md, spec version 0.1.0. Renders the css-elements drawer inside its shadow root,
 // on the native dialog element.
 import { Component, Element, Event, Method, Prop, State, h } from '@stencil/core';
@@ -228,7 +229,7 @@ export class CfDrawer {
           <div part="surface" class="cf-drawer__surface">
             <div part="header" class="cf-drawer__header">
               <h2 part="heading" class="cf-drawer__heading" id="heading" tabindex="-1">{this.heading}</h2>
-              <button part="close-button" class="cf-drawer__close" type="button" aria-label="Close" onClick={this.handleCloseButton}>
+              <button part="close-button" class="cf-drawer__close" type="button" aria-label={textOf(this.host, 'close')} onClick={this.handleCloseButton}>
                 <Icon name="close" class="cf-drawer__close-icon" />
               </button>
             </div>

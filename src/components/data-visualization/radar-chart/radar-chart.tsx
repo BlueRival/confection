@@ -13,6 +13,7 @@ import type { Box } from '../../../shared/chart-parts/chart-parts.labels';
 import { MAX_AXES, MAX_SERIES, MIN_RADIUS, FONT, LINE } from './radar-chart.helpers';
 import type { RadarLabelPlace, RadarPlot, RadarSeries } from './radar-chart.types';
 import { textOf } from '../../../shared/language/language';
+import type { TextKey } from '../../../shared/language/english';
 
 // The defaults of the settings that hold a list: a setting that is not given takes its default (shared/defaults.ts).
 const DEFAULTS = { series: [] as RadarSeries[] };
@@ -56,7 +57,7 @@ export class CfRadarChart extends CfChart {
   /** When an axis becomes the active reading, by pointer or keyboard. detail: { index, label, values }. */
   @Event({ eventName: 'cf-point-focus', bubbles: true, composed: true, cancelable: false }) cfPointFocus!: EventEmitter<{ index: number; label: string | undefined; values: Readonly<Record<string, number | null | undefined>> | undefined }>;
 
-  protected override kind = 'Radar chart';
+  protected override kind: TextKey = 'radarChart';
 
   override componentWillRender(): void {
     applyDefaults<CfRadarChart>(this, DEFAULTS);
@@ -90,7 +91,7 @@ export class CfRadarChart extends CfChart {
   protected override renderLegend(): VNode | null {
     if (this.series.length < 2) return null;
     return (
-      <ul class="cf-legend" part="legend" role="list" aria-label="Series">
+      <ul class="cf-legend" part="legend" role="list" aria-label={textOf(this.host, 'series')}>
         {this.series.map((s, i) => (
           <li class="cf-legend__item">
             <span class={`cf-legend__swatch cf-legend__swatch--${this.slotOf(s, i)}`} aria-hidden="true"></span>

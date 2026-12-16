@@ -188,7 +188,7 @@ export class CfSplitPanelScreen {
 
   private renderDivider(size: number): VNode {
     return (
-      <div part="divider" class="cf-split-panel-screen__divider" role="separator" tabindex="0" aria-label="Resize panel"
+      <div part="divider" class="cf-split-panel-screen__divider" role="separator" tabindex="0" aria-label={textOf(this.host, 'resizePanel')}
         aria-orientation={this.horizontal ? 'horizontal' : 'vertical'} aria-controls="panel"
         aria-valuenow={size} aria-valuemin={MIN} aria-valuemax={MAX} aria-valuetext={textOf(this.host, 'panelPercent', { size })}
         onKeyDown={this.handleDividerKey} onPointerDown={this.handlePointerDown} onPointerMove={this.handlePointerMove} onPointerUp={this.handlePointerUp}

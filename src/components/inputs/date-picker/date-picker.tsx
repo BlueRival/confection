@@ -1,3 +1,4 @@
+import { textOf } from '../../../shared/language/language';
 // A text field for a date, with a button that opens a calendar. It renders the form field, text input, button, and date picker inside its shadow root, and the calendar inside its popup.
 import { AttachInternals, Component, Element, Method, Prop, State, Watch, h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
@@ -285,14 +286,14 @@ export class CfDatePicker extends CfTextControl {
 
   private renderPopup(): VNode {
     return (
-      <div part="popup" id="popup" class="cf-date-picker__popup" role="dialog" aria-label="Choose date" tabindex="-1">
+      <div part="popup" id="popup" class="cf-date-picker__popup" role="dialog" aria-label={textOf(this.host, 'chooseDate')} tabindex="-1">
         <cf-calendar part="calendar" plain value={this.value || undefined} today={this.today || undefined}
           timeZone={this.timeZone || undefined} min={this.min || undefined} max={this.max || undefined}
           isDateDisabled={this.isDateDisabled} onCf-select={this.handleSelect}></cf-calendar>
         <div class="cf-date-picker__footer">
           <button type="button" class="cf-button cf-button--tertiary cf-button--sm"
-            disabled={blocked(this.todayDate, this.limits)} onClick={this.handleToday}>Today</button>
-          <button type="button" class="cf-button cf-button--tertiary cf-button--sm" onClick={this.handleClose}>Close</button>
+            disabled={blocked(this.todayDate, this.limits)} onClick={this.handleToday}>{textOf(this.host, 'today')}</button>
+          <button type="button" class="cf-button cf-button--tertiary cf-button--sm" onClick={this.handleClose}>{textOf(this.host, 'close')}</button>
         </div>
       </div>
     );

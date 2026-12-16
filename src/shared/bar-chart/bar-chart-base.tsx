@@ -14,6 +14,7 @@ import { barFrame } from './bar-chart.helpers';
 import type { BarFrame } from './bar-chart.helpers';
 import type { BarAnnotation } from './bar-chart.types';
 import { textOf } from '../language/language';
+import type { TextKey } from '../language/english';
 
 interface BarFrameWithValues extends BarFrame {
   values: number[];
@@ -37,7 +38,7 @@ export abstract class CfBarChartBase extends CfChart {
   /** When a bar becomes the active reading, by pointer or keyboard. detail: { index, label, value }. */
   @Event({ eventName: 'cf-point-focus', bubbles: true, composed: true, cancelable: false }) cfPointFocus!: EventEmitter<Record<string, unknown>>;
 
-  protected override kind = 'Bar chart';
+  protected override kind: TextKey = 'barChart';
 
   protected override get points(): ChartPoint[] { return (this.data ?? []).map((d) => ({ label: d.label ?? '', value: d.value })); }
   protected override get tableColumns(): string[] { return [this.categoryLabel ?? textOf(getElement(this), 'category'), this.valueLabel ?? textOf(getElement(this), 'value')]; }
