@@ -67,31 +67,9 @@
     "engines.dataviz": "color.dataviz",
     "engines.band": "color.signature.band",
     "engines.font-weight": "font.weight",
-    "agent-spec.brand-colors": "color.brand",
-    "agent-spec.chart-colors": "color.chart",
-    "agent-spec.font-family": "font.family",
-    "agent-spec.type": "type",
-    "specimen.white": "color.white",
-    "specimen.space-zero": "space.0",
-    "specimen.font-weight": "font.weight",
-    "specimen.grid-columns": "grid.columns",
-    "specimen.grid-margin": "grid.margin",
-    "specimen.grid-gutter": "grid.gutter",
-    "specimen.content-max-width": "content.max-width",
-    "specimen.type": "type",
-    "specimen.motion-duration": "motion.duration",
-    "specimen.motion-easing": "motion.easing",
-    "specimen.dataviz": "color.dataviz",
     "tokens.space": "space"
   },
   "lists": {
-    "agent-spec.primitive-groups": [
-      "color.brand", "color.chart", "font.family", "font.weight", "font.size", "font.line-height", "font.letter-spacing",
-      "space", "size", "radius", "border", "opacity", "motion", "z", "breakpoint", "grid", "content", "container"
-    ],
-    "agent-spec.undescribed-groups": ["color.dataviz", "color.status", "color.severity", "color.signature"],
-    "agent-spec.nested-color-groups": ["color.status", "color.dataviz"],
-    "agent-spec.described-groups": ["color.brand", "font.family"],
     "engines.contrast-pairs": [
       { "fg": "color.text.primary", "bg": "color.background.canvas", "min": 4.5 },
       { "fg": "color.text.primary", "bg": "color.background.surface", "min": 4.5 },

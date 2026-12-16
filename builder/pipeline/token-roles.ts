@@ -38,29 +38,15 @@ export const ENGINE_ROLES = [
 /** The one role of the engines whose value is a list, in `lists`: the pairs of tokens whose contrast the engines check. */
 export const CONTRAST_PAIRS_ROLE = 'engines.contrast-pairs';
 
-/** The roles of the agent files whose value is one token name: the start of the brand colors, of the chart colors, of the font families, and of the type tokens. */
-export const AGENT_SPEC_ROLES = ['agent-spec.brand-colors', 'agent-spec.chart-colors', 'agent-spec.font-family', 'agent-spec.type'] as const;
-/**
- * The roles of the explorer's specimens whose value is one token name or the start of a group of tokens: the white, the step of the space scale that the scale leaves out,
- * the start of the weight tokens, the groups of the grid (columns, margins, gutters), the widest content, the type tokens, the durations and the easings of motion, and the chart colors.
- */
-export const SPECIMEN_ROLES = [
-  'specimen.white', 'specimen.space-zero', 'specimen.font-weight',
-  'specimen.grid-columns', 'specimen.grid-margin', 'specimen.grid-gutter', 'specimen.content-max-width',
-  'specimen.type', 'specimen.motion-duration', 'specimen.motion-easing', 'specimen.dataviz',
-] as const;
-
 /** The role of the token files whose value is the start of a group of tokens: the group whose dimensions are written in rem. */
 export const TOKENS_ROLES = ['tokens.space'] as const;
 
 /** The roles whose value is one token name. */
-export const TOKEN_ROLE_NAMES = [...OFFICE_ROLES, ...ENGINE_ROLES, ...AGENT_SPEC_ROLES, ...SPECIMEN_ROLES, ...TOKENS_ROLES] as const;
+export const TOKEN_ROLE_NAMES = [...OFFICE_ROLES, ...ENGINE_ROLES, ...TOKENS_ROLES] as const;
 export type TokenRoleName = (typeof TOKEN_ROLE_NAMES)[number];
 
 /** The name of a token, or the start of the names of a group of tokens (it ends with a dot): lower case letters, digits, dots, and hyphens. */
 const tokenNameSchema = z.string().regex(/^[a-z0-9][a-z0-9.-]*$/, 'a token name: lower case letters, digits, "." and "-"');
-
-const tokenNameListSchema = z.array(tokenNameSchema).readonly();
 
 /** A pair of tokens whose contrast is checked: the text token, the token it sits on, the least ratio, and whether a system may lack both (the pair is then left out). */
 const contrastPairSchema = z.strictObject({ fg: tokenNameSchema, bg: tokenNameSchema, min: z.number().positive(), optional: z.boolean().optional() }).readonly();
@@ -76,10 +62,6 @@ export const tokenRolesSchema = z
     lists: z
       .strictObject({
         [CONTRAST_PAIRS_ROLE]: z.array(contrastPairSchema).readonly(),
-        'agent-spec.primitive-groups': tokenNameListSchema,
-        'agent-spec.undescribed-groups': tokenNameListSchema,
-        'agent-spec.nested-color-groups': tokenNameListSchema,
-        'agent-spec.described-groups': tokenNameListSchema,
       })
       .readonly(),
   })
