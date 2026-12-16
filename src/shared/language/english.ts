@@ -5,6 +5,7 @@
 export const english = {
   clear: 'Clear',
   close: 'Close',
+  loading: 'Loading',
   open: 'Open',
 } as const;
 

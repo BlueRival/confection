@@ -1,10 +1,18 @@
 // @vitest-environment happy-dom
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
-// Each test starts from a fresh module, so no language one test defines is seen by another.
-const fresh = async (): Promise<typeof import('./language.ts') & typeof import('./define-language.ts')> => {
+type Library = typeof import('./language.ts') & typeof import('./define-language.ts');
+
+// Another copy of the library on the same page, as a part of an application built apart would load.
+const copy = async (): Promise<Library> => {
   vi.resetModules();
   return { ...(await import('./language.ts')), ...(await import('./define-language.ts')) };
+};
+
+// Each test starts from a fresh page and a fresh module, so no language one test defines is seen by another.
+const fresh = async (): Promise<Library> => {
+  delete (globalThis as Record<symbol, unknown>)[Symbol.for('confection.languages')];
+  return copy();
 };
 
 const put = (html: string): HTMLElement => {
@@ -129,5 +137,25 @@ describe('defining a language', () => {
     await second;
     expect(draw.mock.calls).toEqual([[shown], [shown]]);
     vi.doUnmock('@stencil/core');
+  });
+
+  it('are shared by every copy of the library on the page, and each copy draws its own components again', async () => {
+    const draw = vi.fn();
+    vi.doMock('@stencil/core', () => ({ forceUpdate: draw }));
+    const first = await fresh();
+    const second = await copy();
+    const shown = put('<b data-it lang="es"></b>');
+    expect(second.textOf(shown, 'close')).toBe('Close');
+    first.defineLanguage('es', { close: 'Cerrar' });
+    expect(second.textOf(shown, 'close')).toBe('Cerrar');
+    expect(draw.mock.calls).toEqual([[shown]]);
+    vi.doUnmock('@stencil/core');
+  });
+
+  it('are given on a server, which has no observer of the page', async () => {
+    vi.stubGlobal('MutationObserver', undefined);
+    const { textOf } = await fresh();
+    expect(textOf(put('<b data-it lang="en"></b>'), 'close')).toBe('Close');
+    vi.unstubAllGlobals();
   });
 });

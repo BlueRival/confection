@@ -5,8 +5,10 @@
 // application adds a language, adds texts to one, or changes texts of one, with defineLanguage (define-language.ts); the components on the page
 // are then drawn again. They are also drawn again when a lang on the page changes. A lang inside the shadow root of a component is not watched.
 //
-// The languages live in this module, not in a value the application holds: a component is made by the browser from its tag, and has no other way
-// to reach them. defineLanguage is the one way to change them.
+// The texts an application defines live in one table of the page, not in a value the application holds: a component is made by the browser from its
+// tag, and has no other way to reach them. The table is shared by every copy of the library on the page, such as two parts of an application built
+// apart, so each copy shows the texts the application gave. Each copy keeps its own English, the texts of its own version, as the last place a text
+// is looked for. defineLanguage is the one way to change the table.
 import { forceUpdate } from '@stencil/core';
 import { english } from './english';
 
@@ -21,7 +23,14 @@ export type Texts = Readonly<Record<string, Text>>;
 export type TextValues = Readonly<Record<string, string | number>>;
 
 const ENGLISH = 'en';
-const languages = new Map<string, Texts>([[ENGLISH, english]]);
+
+// The table of the page: the texts the application defined, by language, and how each copy of the library draws its components again.
+interface Page {
+  readonly languages: Map<string, Texts>;
+  readonly redraws: Set<() => void>;
+}
+const PAGE = Symbol.for('confection.languages');
+const page = ((globalThis as { [PAGE]?: Page })[PAGE] ??= { languages: new Map(), redraws: new Set() });
 
 // The standard form of a language code (es-mx is es-MX), or null when the code is not one.
 const standard = (code: string): string | null => {
@@ -66,7 +75,9 @@ const drawAgain = (): void => {
 const remember = (element: Element): void => {
   if (!watching) {
     watching = true;
-    new MutationObserver(drawAgain).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'], subtree: true });
+    page.redraws.add(drawAgain);
+    // A server that draws the page has no observer, and its page does not change after it is drawn.
+    if (typeof MutationObserver !== 'undefined') new MutationObserver(drawAgain).observe(document.documentElement, { attributes: true, attributeFilter: ['lang'], subtree: true });
   }
   if (known.has(element)) return;
   known.add(element);
@@ -93,16 +104,17 @@ export function textOf(where: Element | string, key: string, values: TextValues 
   const code = typeof where === 'string' ? (standard(where) ?? ENGLISH) : languageOf(where);
   if (typeof where !== 'string') remember(where);
   for (const tag of lookups(code)) {
-    const text = languages.get(tag)?.[key];
+    const text = page.languages.get(tag)?.[key];
     if (text !== undefined) return words(text, code, values);
   }
-  return key;
+  const text: Text | undefined = (english as Texts)[key];
+  return text === undefined ? key : words(text, code, values);
 }
 
-/** Puts texts into a language, over the texts of the same keys, and draws the components again. The texts are checked by defineLanguage. */
+/** Puts texts into a language, over the texts of the same keys, and draws the components of every copy again. The texts are checked by defineLanguage. */
 export function addTexts(code: string, texts: Texts): void {
-  languages.set(code, { ...languages.get(code), ...texts });
-  drawAgain();
+  page.languages.set(code, { ...page.languages.get(code), ...texts });
+  for (const redraw of page.redraws) redraw();
 }
 
 export { standard as standardCode };
