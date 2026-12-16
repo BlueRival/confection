@@ -98,7 +98,7 @@ export class CfTransferList extends CfListControl {
     this.setValue(from === 'available' ? [...this.value, ...moving] : this.value.filter((value) => !moving.includes(value)));
     this.check(moving, false);
     const to: Side = from === 'available' ? 'chosen' : 'available';
-    this.announcement = `${moving.length} moved to ${this.headingOf(to)}. ${this.headingOf(to)} now has ${this.lists[to].length}.`;
+    this.announcement = textOf(this.host, 'movedTo', { count: moving.length, list: this.headingOf(to), total: this.lists[to].length });
     this.host.dispatchEvent(new Event('input', { bubbles: true, composed: true }));
     this.host.dispatchEvent(new Event('change', { bubbles: true }));
   }
@@ -145,7 +145,7 @@ export class CfTransferList extends CfListControl {
         <input part="input" id={id} class="cf-checkbox__input" type="checkbox" checked={all} ref={liveChecked(all)} data-some={String(count > 0 && !all)}
           disabled={this.disabled || movable.length === 0} onInput={this.keepInside} onChange={() => { this.check(movable, !all); }} />
         {this.renderBox()}
-        <label part="label" class="cf-checkbox__label" htmlFor={id}>Select all</label>
+        <label part="label" class="cf-checkbox__label" htmlFor={id}>{textOf(this.host, 'selectAll')}</label>
       </div>
     );
   }
@@ -161,7 +161,7 @@ export class CfTransferList extends CfListControl {
         {this.renderSelectAll(side)}
         <div part="list" class="cf-transfer-list__list">
           {list.map((item) => this.renderItem(item, `item-${this.items.indexOf(item)}`))}
-          {list.length === 0 ? <p part="empty" class="cf-transfer-list__empty">No items</p> : null}
+          {list.length === 0 ? <p part="empty" class="cf-transfer-list__empty">{textOf(this.host, 'emptyList')}</p> : null}
         </div>
       </div>
     );

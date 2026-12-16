@@ -4,6 +4,7 @@ import { AttachInternals, Component, Element, Prop, State, h } from '@stencil/co
 import { CfFormControl } from '../../../shared/form-control';
 import { liveValue } from '../../../shared/live';
 import { numberOf, onTrack, withUnit } from '../../../shared/slider/track';
+import { textOf } from '../../../shared/language/language';
 
 /**
  * A control that picks a number on a track between a lowest and a highest value. It shows the chosen value and can
@@ -105,7 +106,7 @@ export class CfSlider extends CfFormControl {
     if (!this.showInput) return null;
     const input = (
       <input part="number" class={{ 'cf-text-input': true, 'cf-slider__number': !this.unit, 'cf-text-input--has-suffix': Boolean(this.unit) }}
-        type="text" inputMode="decimal" autocomplete="off" aria-label={`${this.label}, exact value`}
+        type="text" inputMode="decimal" autocomplete="off" aria-label={textOf(this.host, 'exactValue', { field: this.label })}
         value={this.draft ?? String(this.number)} ref={liveValue(this.draft ?? String(this.number))} disabled={this.disabled}
         aria-invalid={this.shownError ? 'true' : undefined}
         onInput={this.handleNumberInput} onChange={this.handleNumberChange} />

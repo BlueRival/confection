@@ -4,6 +4,7 @@ import { Icon } from '../../../shared/icon/icon';
 import type { IconName } from '../../../shared/icon/icon-paths';
 import { CfTextControl } from '../../../shared/text-control';
 import { liveValue } from '../../../shared/live';
+import { textOf } from '../../../shared/language/language';
 
 /**
  * A single-line field for typed text, with its label, hint, and error message.
@@ -98,7 +99,7 @@ export class CfTextInput extends CfTextControl {
     if (!this.clearable || !this.value || this.disabled || this.readonly) return null;
     return (
       <button part="clear" type="button" class="cf-button cf-button--tertiary cf-button--sm cf-button--icon-only cf-text-input__clear"
-        aria-label={`Clear ${this.label}`} onClick={this.clear}>
+        aria-label={textOf(this.host, 'clearField', { field: this.label })} onClick={this.clear}>
         <Icon name="close" class="cf-button__icon" />
       </button>
     );

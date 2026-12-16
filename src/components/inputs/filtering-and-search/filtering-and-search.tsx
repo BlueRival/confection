@@ -162,7 +162,7 @@ export class CfFilteringAndSearch {
           <button part="filters-button" type="button" class="cf-button cf-button--secondary cf-filtering-and-search__filters-button"
             aria-expanded={this.open ? 'true' : 'false'} aria-controls="filters-panel" onClick={this.handleToggle}>
             <Icon name="filter" class="cf-button__icon" />
-            {filterCount ? `Filters (${filterCount})` : 'Filters'}
+            {filterCount ? textOf(this.host, 'filtersCount', { count: filterCount }) : textOf(this.host, 'filters')}
           </button>
         ) : null}
       </div>
@@ -183,7 +183,7 @@ export class CfFilteringAndSearch {
       <ul part="applied" class="cf-filtering-and-search__applied" aria-label="Applied filters">
         {applied.map((tag, index) => (
           <li key={tag.key}>
-            <button part="tag" type="button" class="cf-filtering-and-search__tag" aria-label={`Remove filter: ${tag.label}`}
+            <button part="tag" type="button" class="cf-filtering-and-search__tag" aria-label={textOf(this.host, 'removeFilter', { filter: tag.label })}
               onClick={() => this.removeTag(tag.key, index)}>
               <span class="cf-filtering-and-search__tag-label">{tag.label}</span>
               <Icon name="close" class="cf-filtering-and-search__tag-icon" />
@@ -191,7 +191,7 @@ export class CfFilteringAndSearch {
           </li>
         ))}
         {applied.length > 1 ? (
-          <li><cf-button part="clear-all" variant="tertiary" size="sm" onClick={this.handleClearAll}>Clear all</cf-button></li>
+          <li><cf-button part="clear-all" variant="tertiary" size="sm" onClick={this.handleClearAll}>{textOf(this.host, 'clearAll')}</cf-button></li>
         ) : null}
       </ul>
     );

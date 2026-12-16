@@ -4,6 +4,7 @@ import { applyDefaults } from '../../../shared/defaults';
 import { CfFormControl } from '../../../shared/form-control';
 import { Icon } from '../../../shared/icon/icon';
 import { fillOf, ratingOf, starsOf } from './rating-input.helpers';
+import { textOf as textIn } from '../../../shared/language/language';
 
 // The defaults of the settings that hold a list: a setting that is not given takes its default (shared/defaults.ts).
 const DEFAULTS = { words: [] as string[] };
@@ -64,7 +65,7 @@ export class CfRatingInput extends CfFormControl {
 
   private textOf(rating: number): string {
     const word = this.words[rating - 1];
-    return `${rating} out of ${this.stars.length}${word ? `, ${word}` : ''}`;
+    return textIn(this.host, word ? 'ratingWithWord' : 'rating', { rating, count: this.stars.length, word: word ?? '' });
   }
 
   // The button goes away with the rating, so focus moves to the stars first.
@@ -102,7 +103,7 @@ export class CfRatingInput extends CfFormControl {
         {this.label ? <p class={`cf-form-field__label${this.hideLabel ? ' cf-visually-hidden-text' : ''}`}>{this.label}</p> : null}
         <div class="cf-rating-input__row">
           <span part="stars" class="cf-rating-input__stars" aria-hidden="true">{this.stars.map((star) => this.renderShownStar(star, rating ?? 0))}</span>
-          <span part="text" class="cf-rating-input__text">{rating === null ? 'Not rated yet' : this.textOf(rating)}</span>
+          <span part="text" class="cf-rating-input__text">{rating === null ? textIn(this.host, 'notRated') : this.textOf(rating)}</span>
         </div>
       </div>
     );
@@ -122,7 +123,7 @@ export class CfRatingInput extends CfFormControl {
             <span part="stars" class="cf-rating-input__stars">{this.stars.map((star) => this.renderStar(star, rating ?? 0))}</span>
             {rating ? <span part="text" class="cf-rating-input__text" aria-hidden="true">{this.textOf(rating)}</span> : null}
             {rating && !this.required && !this.disabled ? (
-              <button part="clear" class="cf-button cf-button--tertiary cf-button--sm" type="button" onClick={this.clear}>Clear rating</button>
+              <button part="clear" class="cf-button cf-button--tertiary cf-button--sm" type="button" onClick={this.clear}>{textIn(this.host, 'clearRating')}</button>
             ) : null}
           </div>
         </div>

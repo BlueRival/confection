@@ -2,6 +2,7 @@
 import { Component, Element, Method, Prop, State, Watch, Event, h } from '@stencil/core';
 import type { EventEmitter } from '@stencil/core';
 import { headingTag } from '../../../shared/heading';
+import { textOf } from '../../../shared/language/language';
 
 const CLASS: Record<string, string> = { 'table-cell': 'cell', 'key-value-row': 'row', heading: 'heading' };
 
@@ -125,7 +126,7 @@ export class CfInlineEdit {
   private openEditor(): void {
     if (!this.canEdit || this.editing) return;
     if (active && active !== this && active.dirty) {
-      active.error = `Save or cancel the change to ${active.fieldLabel.toLowerCase()} before you edit another value`;
+      active.error = textOf(this.host, 'saveOrCancelFirst', { field: active.fieldLabel.toLowerCase() });
       return;
     }
     this.editing = true;
@@ -168,7 +169,7 @@ export class CfInlineEdit {
   private syncEditor(): void {
     const editor = this.editor;
     if (!editor) return;
-    Reflect.set(editor, 'label', this.fieldLabel && this.rowName ? `${this.fieldLabel} for ${this.rowName}` : this.fieldLabel);
+    Reflect.set(editor, 'label', this.fieldLabel && this.rowName ? textOf(this.host, 'fieldFor', { field: this.fieldLabel, row: this.rowName }) : this.fieldLabel);
     Reflect.set(editor, 'hideLabel', true);
     Reflect.set(editor, 'error', this.error);
     if (Reflect.has(editor, 'readonly')) Reflect.set(editor, 'readonly', this.saving);
@@ -262,7 +263,7 @@ export class CfInlineEdit {
   private renderBody() {
     if (!this.canEdit) return [this.renderValue(), <p part="note" class="cf-inline-edit__note">{this.note}</p>];
     if (this.editing) return this.renderForm();
-    const label = `Edit ${this.fieldLabel.toLowerCase()}${this.rowName ? ` for ${this.rowName}` : ''}`;
+    const label = textOf(this.host, this.rowName ? 'editFieldFor' : 'editField', { field: this.fieldLabel.toLowerCase(), row: this.rowName });
     return [
       this.renderValue(),
       <cf-button part="edit-action" class="cf-inline-edit__edit-action" variant="tertiary" size="sm" iconStart="edit"

@@ -121,7 +121,7 @@ export abstract class CfComboboxBase extends CfTextControl {
     const control = this.control;
     if (!control) return;
     if (this.error) this.internals.setValidity({ customError: true }, this.error, control);
-    else if (this.required && !this.hasValue) this.internals.setValidity({ valueMissing: true }, 'Choose an option', control);
+    else if (this.required && !this.hasValue) this.internals.setValidity({ valueMissing: true }, textOf(getElement(this), 'chooseOption'), control);
     else this.internals.setValidity({});
   }
 
@@ -191,7 +191,7 @@ export abstract class CfComboboxBase extends CfTextControl {
     if (this.editing) this._active = this.firstEnabled();
     if (this.open && this.editing) {
       const count = this.listed.length;
-      this._announce = count ? `${count} ${count === 1 ? 'result' : 'results'} available` : this.noResultsText ?? textOf(getElement(this), 'noResults');
+      this._announce = count ? textOf(getElement(this), 'resultsAvailable', { count }) : this.noResultsText ?? textOf(getElement(this), 'noResults');
     }
   }
 
@@ -444,7 +444,7 @@ export abstract class CfComboboxBase extends CfTextControl {
               {this.renderInput()}
               {this.renderSuffix()}
               <button part="toggle" type="button" tabindex="-1" class="cf-combobox__toggle" disabled={this.disabled}
-                aria-label="Show options" aria-expanded={this.open ? 'true' : 'false'} aria-controls="listbox"
+                aria-label={textOf(getElement(this), 'showOptions')} aria-expanded={this.open ? 'true' : 'false'} aria-controls="listbox"
                 onMouseDown={(e: MouseEvent) => e.preventDefault()} onClick={() => this.toggle()}>
                 {this.renderToggleIcon()}
               </button>

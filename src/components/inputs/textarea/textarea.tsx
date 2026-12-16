@@ -2,6 +2,7 @@
 import { AttachInternals, Component, Element, Prop, State, h } from '@stencil/core';
 import { CfTextControl } from '../../../shared/text-control';
 import { liveValue } from '../../../shared/live';
+import { textOf } from '../../../shared/language/language';
 
 // A screen reader hears the remaining count only when this many characters or fewer remain.
 const ANNOUNCE_AT = 20;
@@ -62,8 +63,7 @@ export class CfTextarea extends CfTextControl {
     const left = this.remaining;
     if (left === null) return '';
     const n = Math.abs(left);
-    const noun = n === 1 ? 'character' : 'characters';
-    return left >= 0 ? `${n} ${noun} remaining` : `${n} ${noun} too many`;
+    return textOf(this.host, left >= 0 ? 'charactersRemaining' : 'charactersTooMany', { count: n });
   }
 
   private readonly handleTextInput = (event: Event): void => {

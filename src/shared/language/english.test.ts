@@ -9,7 +9,8 @@ const SOURCE = path.resolve(import.meta.dirname, '..', '..');
 // A call that reads a text of the library, under any name it is imported as: textOf(where, 'key'), or a choice of keys such as
 // textOf(where, count ? 'some' : 'none').
 const ASKED = /\b(?:textOf|textIn)\([^,()]*(?:\([^()]*\))?, ([^,()]*'\w+'[^,()]*)/g;
-const KEY = /'(\w+)'/g;
+// A quoted word that a value is compared with, such as direction === 'none', is not a key.
+const KEY = /(?<![=!]==\s)'(\w+)'/g;
 
 const sources = (): string[] =>
   fs.readdirSync(SOURCE, { recursive: true, encoding: 'utf8' })
