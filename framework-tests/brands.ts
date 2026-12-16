@@ -13,7 +13,7 @@ import { parseConfig } from '../builder/config/parse-config.ts';
 import { STOCK_FOLDER } from '../builder/pipeline/stock-folder.ts';
 
 const keys = (...colors: readonly string[]): object => ({ seeds: { from: 'keys', keys: colors.map((hex) => ({ hex })) } });
-const fonts = (display: string, text: string, mono: string): object => ({ display: { family: display }, text: { family: text }, mono: { family: mono } });
+const fonts = (display: string, text: string, mono: string) => ({ display: { family: display }, text: { family: text }, mono: { family: mono } }) as const;
 
 /**
  * The brands. The first two hold the ends of every control at once: no corners, the finest lines, no shadow, a black brand, and a narrow old-style
@@ -29,6 +29,11 @@ export const BRANDS = {
   software: { color: keys('#5B3DF5', '#14B8A6'), type: fonts('Poppins', 'Inter', 'JetBrains Mono'), shape: { corners: 8, elevation: 'layered' } },
 } as const;
 export type Brand = keyof typeof BRANDS;
+/** The font families of a brand: for headings, for text and for code. */
+export const familiesOf = (name: Brand): { readonly display: string; readonly text: string; readonly mono: string } => {
+  const { display, text, mono } = BRANDS[name].type;
+  return { display: display.family, text: text.family, mono: mono.family };
+};
 export const BRAND_NAMES: readonly Brand[] = z.array(z.enum(['sharp', 'round', 'bank', 'clinic', 'shop', 'software'])).parse(Object.keys(BRANDS));
 
 // The stylesheet of a brand in the names of the built library. A brand names its color families after its own colors (its primary family may be

@@ -51,13 +51,17 @@ each spec file.
 | Element | Ticket |
 | --- | --- |
 | aleo | [tickets/fonts/aleo.md](tickets/fonts/aleo.md) |
+| archivo-narrow | [tickets/fonts/archivo-narrow.md](tickets/fonts/archivo-narrow.md) |
 | atkinson-hyperlegible-mono | [tickets/fonts/atkinson-hyperlegible-mono.md](tickets/fonts/atkinson-hyperlegible-mono.md) |
 | atkinson-hyperlegible-next | [tickets/fonts/atkinson-hyperlegible-next.md](tickets/fonts/atkinson-hyperlegible-next.md) |
+| bodoni-moda | [tickets/fonts/bodoni-moda.md](tickets/fonts/bodoni-moda.md) |
 | cardo | [tickets/fonts/cardo.md](tickets/fonts/cardo.md) |
+| courier-prime | [tickets/fonts/courier-prime.md](tickets/fonts/courier-prime.md) |
 | dm-sans | [tickets/fonts/dm-sans.md](tickets/fonts/dm-sans.md) |
 | fira-code | [tickets/fonts/fira-code.md](tickets/fonts/fira-code.md) |
 | inter | [tickets/fonts/inter.md](tickets/fonts/inter.md) |
 | jetbrains-mono | [tickets/fonts/jetbrains-mono.md](tickets/fonts/jetbrains-mono.md) |
+| jost | [tickets/fonts/jost.md](tickets/fonts/jost.md) |
 | manrope | [tickets/fonts/manrope.md](tickets/fonts/manrope.md) |
 | montserrat | [tickets/fonts/montserrat.md](tickets/fonts/montserrat.md) |
 | poppins | [tickets/fonts/poppins.md](tickets/fonts/poppins.md) |
