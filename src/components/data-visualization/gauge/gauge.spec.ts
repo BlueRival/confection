@@ -44,9 +44,11 @@ describe('gauge by a person', () => {
     expect(textsOf(host, 'tbody tr')[0]).toBe('Current value30%, On track');
   });
 
-  it('reads its whole range as one band when it has no bands', async () => {
+  it('reads the value and then the whole range, and names no band, when it has no bands', async () => {
     const host = await mountElement('cf-gauge', { value: 30, min: 0, max: 100, format: 'percent' });
-    expect((await readKeys(host, ['ArrowRight', 'ArrowRight'])).texts).toEqual(['Current value, in the Range band: 30%', 'Range band: 0% to 100%']);
+    expect((await readKeys(host, ['ArrowRight', 'ArrowRight'])).texts).toEqual(['Current value: 30%', 'Range: 0% to 100%']);
+    expect(textsOf(host, 'tbody tr')).toEqual(['Current value30%', 'Range0% to 100%']);
+    expect(allInside(host, '.cf-gauge__band-name')).toEqual([]);
   });
 
   it('writes the edges of the bands beside the dial: to the left on the left side, to the right on the right side, and in the middle at the top and at the ends', async () => {
