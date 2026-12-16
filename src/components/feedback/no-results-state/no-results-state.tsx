@@ -4,6 +4,7 @@ import type { EventEmitter } from '@stencil/core';
 import { applyDefaults } from '../../../shared/defaults';
 import { headingTag } from '../../../shared/heading';
 import { Icon } from '../../../shared/icon/icon';
+import { textOf } from '../../../shared/language/language';
 
 // The suggestions the tag shows when the page gives none: fixes for the search text first, then for the filters.
 const SUGGESTIONS = {
@@ -42,8 +43,8 @@ const DEFAULTS = { filters: [] as string[], suggestions: [] as string[] };
 export class CfNoResultsState {
   @Element() host!: HTMLElement;
 
-  /** The name of the things that were not found, such as results or orders. */
-  @Prop() noun = 'results';
+  /** The name of the things that were not found, such as results or orders. Without it, the text `results` of the language of the page: "results" in English. */
+  @Prop() noun?: string;
   /** The text that was searched for. */
   @Prop() query = '';
   /** What was searched, shown when no filters are set. */
@@ -77,14 +78,14 @@ export class CfNoResultsState {
   private renderTitle() {
     const shown = this.query.length > 60 ? `${this.query.slice(0, 60)}...` : this.query;
     const query = <span part="query" class="cf-no-results-state__query">"{shown}"</span>;
-    if (this.query && this.filters.length) return <Fragment>No {this.noun} match {query} with these filters</Fragment>;
-    return this.query ? <Fragment>No {this.noun} match {query}</Fragment> : <Fragment>No {this.noun} match these filters</Fragment>;
+    const [before, after] = textOf(this.host, !this.query ? 'noneMatchFilters' : this.filters.length ? 'noneMatchQueryAndFilters' : 'noneMatchQuery', { noun: this.noun ?? textOf(this.host, 'results') }).split('{query}');
+    return <Fragment>{before}{this.query ? query : null}{after}</Fragment>;
   }
 
   render() {
     const Heading = headingTag(this.headingLevel, 2);
     const searchOnly = this.query && !this.filters.length;
-    const text = this.filters.length ? `${this.filters.join(' and ')}.` : this.searched ? `We searched ${this.searched}.` : '';
+    const text = this.filters.length ? `${this.filters.join(' and ')}.` : this.searched ? textOf(this.host, 'weSearched', { place: this.searched }) : '';
     const fixes = this.fixes();
     return (
       <section part="base" class="cf-empty-state cf-empty-state--bordered" aria-labelledby="title">

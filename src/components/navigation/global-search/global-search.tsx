@@ -84,7 +84,7 @@ export class CfGlobalSearch {
 
   // The options in order, ending with the "See all results" option.
   private get options(): SearchOption[] {
-    return [...this.shown, { all: true, label: `See all results for "${this.value.trim()}"` }];
+    return [...this.shown, { all: true, label: textOf(this.host, 'seeAllResults', { text: this.value.trim() }) }];
   }
 
   private get canOpen(): boolean {
@@ -94,7 +94,7 @@ export class CfGlobalSearch {
   // What a screen reader hears about the list: how many suggestions it shows, and nothing while it is closed.
   private status(count: number): string {
     if (!this.open) return '';
-    return count ? `${count} ${count === 1 ? 'suggestion' : 'suggestions'} available` : 'No suggestions';
+    return textOf(this.host, count ? 'suggestionsAvailable' : 'noSuggestions', { count });
   }
 
   // The same position in another list is another option, so none stays active.
@@ -220,7 +220,7 @@ export class CfGlobalSearch {
   }
 
   private renderGroups(shown: SearchSuggestion[]) {
-    if (!shown.length) return <div class="cf-global-search__empty">No suggestions. Press Enter to search all results.</div>;
+    if (!shown.length) return <div class="cf-global-search__empty">{textOf(this.host, 'noSuggestionsHint')}</div>;
     const types = [...new Set(shown.map((s) => s.type ?? ''))];
     let index = -1;
     return types.map((type, g) => (

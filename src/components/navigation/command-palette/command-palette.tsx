@@ -223,7 +223,7 @@ export class CfCommandPalette {
   render() {
     const groups = matchingGroups(this.commands, this._query);
     const count = groups.reduce((total, group) => total + group.commands.length, 0);
-    const status = count > 0 ? `${count} ${count === 1 ? 'command' : 'commands'} available` : this.noResultsText ?? textOf(this.host, 'noCommands');
+    const status = count > 0 ? textOf(this.host, 'commandsAvailable', { count }) : this.noResultsText ?? textOf(this.host, 'noCommands');
     return (
       <dialog part="dialog" class="cf-modal-dialog cf-command-palette" aria-label={this.label ?? textOf(this.host, 'commands')} onCancel={this.handleCancel} onKeyDown={this.handleKeydown}>
         <div class="cf-modal-dialog__frame cf-command-palette__frame" onPointerDown={this.handleBackdrop}>

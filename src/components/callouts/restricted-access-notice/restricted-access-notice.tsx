@@ -2,6 +2,7 @@
 import { Component, Element, Fragment, Prop, h } from '@stencil/core';
 import { Icon } from '../../../shared/icon/icon';
 import { SlotWatcher } from '../../../shared/slots';
+import { textOf } from '../../../shared/language/language';
 
 const VARIANTS = ['page', 'section', 'export', 'document', 'marker'];
 
@@ -83,7 +84,7 @@ export class CfRestrictedAccessNotice {
     return (
       <p part="contact" class="cf-restricted-access-notice__contact">
         {this.request ? <Fragment>{'To ask for access, '}<a class="cf-link" href="#access">read who can get access</a>{'. '}</Fragment> : null}
-        {this.contact ? `Questions go to ${this.contact}.` : null}
+        {this.contact ? textOf(this.host, 'questionsTo', { contact: this.contact }) : null}
       </p>
     );
   }

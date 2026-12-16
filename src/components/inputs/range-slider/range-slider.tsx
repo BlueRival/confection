@@ -6,6 +6,7 @@ import { liveValue } from '../../../shared/live';
 import { numberText } from '../../../shared/number-text';
 import { numberOf, onTrack, withUnit } from '../../../shared/slider/track';
 import { savedEntries } from '../../../shared/form-state';
+import { textOf } from '../../../shared/language/language';
 
 type End = 'start' | 'end';
 
@@ -40,10 +41,10 @@ export class CfRangeSlider extends CfField {
   @Prop({ mutable: true }) start = '';
   /** The highest value that is chosen. With no value it is the end of the track. */
   @Prop({ mutable: true }) end = '';
-  /** What a screen reader says for the first thumb, after the label. */
-  @Prop() startLabel = 'lowest';
-  /** What a screen reader says for the second thumb, after the label. */
-  @Prop() endLabel = 'highest';
+  /** What a screen reader says for the first thumb, after the label. Without it, the text `lowest` of the language of the page: "lowest" in English. */
+  @Prop() startLabel?: string;
+  /** What a screen reader says for the second thumb, after the label. Without it, the text `highest` of the language of the page: "highest" in English. */
+  @Prop() endLabel?: string;
   /** The name the lowest value is sent under with a form. The default is the name followed by "-start". */
   @Prop() startName = '';
   /** The name the highest value is sent under with a form. The default is the name followed by "-end". */
@@ -161,7 +162,7 @@ export class CfRangeSlider extends CfField {
       <input part={which} id={which === 'start' ? 'control' : 'end'} type="range"
         class={{ 'cf-slider__input': true, 'cf-range-slider__input': true, 'cf-range-slider__input--front': front }}
         min={this.min} max={this.max} step={this.step} value={String(n)} ref={liveValue(String(n))} disabled={this.disabled}
-        aria-label={`${this.label}, ${which === 'start' ? this.startLabel : this.endLabel}`} aria-valuetext={withUnit(n, this.unit)}
+        aria-label={`${this.label}, ${which === 'start' ? (this.startLabel ?? textOf(this.host, 'lowest')) : (this.endLabel ?? textOf(this.host, 'highest'))}`} aria-valuetext={withUnit(n, this.unit)}
         aria-invalid={this.shownError ? 'true' : undefined}
         onInput={(event: Event) => this.handleInput(which, event)} onChange={this.tellChange} />
     );

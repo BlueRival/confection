@@ -49,8 +49,8 @@ export class CfPagination {
   @Prop() hrefTemplate?: string;
   /** The accessible name of the navigation. Without it, the text `pagination` of the language of the page: "Pagination" in English. */
   @Prop() label?: string;
-  /** The word for the items in the summary text, such as results. */
-  @Prop() noun = 'results';
+  /** The word for the items in the summary text, such as results. Without it, the text `results` of the language of the page: "results" in English. */
+  @Prop() noun?: string;
   /** The number of pages, kept up to date by the component. */
   @Prop({ mutable: true }) pages = 1;
   /** The current page, kept inside 1 and the number of pages. Kept up to date by the component. */
@@ -113,13 +113,13 @@ export class CfPagination {
   private renderControl(kind: 'previous' | 'next', targetPage: number) {
     const disabled = targetPage < 1 || targetPage > this.pageCount();
     const isPrevious = kind === 'previous';
-    const text = isPrevious ? 'Previous' : 'Next';
+    const text = textOf(this.host, isPrevious ? 'previous' : 'next');
     const content = [
       isPrevious ? <Icon name="chevron-left" class="cf-pagination__icon" /> : null,
       <span>{text}</span>,
       isPrevious ? null : <Icon name="chevron-right" class="cf-pagination__icon" />,
     ];
-    const name = `${text} page`;
+    const name = textOf(this.host, isPrevious ? 'previousPage' : 'nextPage');
     if (this.hrefTemplate) {
       return (
         <a part={kind} class="cf-pagination__control" data-key={kind} aria-label={name}
@@ -136,7 +136,7 @@ export class CfPagination {
 
   private renderPage(n: number) {
     const isCurrent = n === this.currentPage();
-    const label = isCurrent ? `Page ${n}, current page` : `Page ${n}`;
+    const label = textOf(this.host, isCurrent ? 'currentPage' : 'page', { page: n });
     if (this.hrefTemplate) {
       return (
         <a part={isCurrent ? 'page current' : 'page'} class="cf-pagination__page" data-key={`p${n}`} href={this.href(n)}
@@ -161,7 +161,7 @@ export class CfPagination {
     const current = this.currentPage();
     const from = total === 0 ? 0 : (current - 1) * size + 1;
     const to = Math.min(current * size, total);
-    const text = total === 0 ? `No ${this.noun}` : `Showing ${from} to ${to} of ${total} ${this.noun}`;
+    const text = textOf(this.host, total === 0 ? 'noneOf' : 'showingRange', { from, to, count: total, noun: this.noun ?? textOf(this.host, 'results') });
     return <p part="summary" class="cf-pagination__summary" aria-live={this.hrefTemplate ? undefined : 'polite'}>{text}</p>;
   }
 
