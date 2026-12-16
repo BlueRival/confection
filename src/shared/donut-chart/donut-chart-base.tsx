@@ -1,6 +1,6 @@
 // What the donut chart and the pie chart share. It is in a file of its own because Stencil reads the settings of a base class only
 // through an import. Renders the css-elements chart axis, tooltip, data table, legend, and donut chart classes inside the shadow root.
-import { Fragment, Prop, h, Event } from '@stencil/core';
+import { Fragment, Prop, h, Event, getElement } from '@stencil/core';
 import type { EventEmitter } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { CfChart } from '../chart';
@@ -8,14 +8,15 @@ import { formatValue } from '../chart.helpers';
 import type { ChartReading } from '../chart.helpers';
 import { GAP, LABEL_LINE, MAX_PARTS, RING, TOTAL_LINE, fullRing, partsOf, pct, point, sector, spansOf } from './donut-chart.helpers';
 import type { DonutPart, Span } from './donut-chart.types';
+import { textOf } from '../language/language';
 
 export abstract class CfDonutChartBase extends CfChart {
-  /** The text in the middle, when the chart is drawn as a ring. */
-  @Prop() centerLabel = 'Total';
-  /** The name of the category column in the table of the data. */
-  @Prop() categoryLabel = 'Category';
-  /** The name of the value column in the table of the data. */
-  @Prop() valueLabel = 'Value';
+  /** The text in the middle, when the chart is drawn as a ring. Without it, the text `total` of the language of the page: "Total" in English. */
+  @Prop() centerLabel?: string;
+  /** The name of the category column in the table of the data. Without it, the text `category` of the language of the page: "Category" in English. */
+  @Prop() categoryLabel?: string;
+  /** The name of the value column in the table of the data. Without it, the text `value` of the language of the page: "Value" in English. */
+  @Prop() valueLabel?: string;
 
   /** When a part becomes the active reading, by pointer or keyboard. detail: { index, label, value, share }. */
   @Event({ eventName: 'cf-point-focus', bubbles: true, composed: true, cancelable: false }) cfPointFocus!: EventEmitter<{ index: number; label: string | undefined; value: number | undefined; share: number | undefined }>;
@@ -27,7 +28,7 @@ export abstract class CfDonutChartBase extends CfChart {
   // The parts, largest first. Past 6 parts the rest become one "Other" part, last, in the neutral color.
   protected override get points(): DonutPart[] { return partsOf(this.data ?? [], MAX_PARTS, MAX_PARTS); }
 
-  protected override get tableColumns(): string[] { return [this.categoryLabel, this.valueLabel, 'Share']; }
+  protected override get tableColumns(): string[] { return [this.categoryLabel ?? textOf(getElement(this), 'category'), this.valueLabel ?? textOf(getElement(this), 'value'), 'Share']; }
   protected override get tableRows(): string[][] { return this.points.map((p) => [p.label, formatValue(p.value, this.fmt), pct(p.share)]); }
 
   // The ring is as tall as the chart's height, or as wide as the container when that is narrower. Before the width is known it is the height: the
@@ -78,7 +79,7 @@ export abstract class CfDonutChartBase extends CfChart {
       <Fragment>
         {pts.map((p, i) => this.renderSegment(p, i, spans[i] ?? { a0: 0, a1: 0 }, d, visible))}
         <text class="cf-donut-chart__total" x={cx} y={cx - TOTAL_LINE} text-anchor="middle">{this.fmtTotal()}</text>
-        <text class="cf-donut-chart__center-label" x={cx} y={cx + LABEL_LINE} text-anchor="middle">{this.centerLabel}</text>
+        <text class="cf-donut-chart__center-label" x={cx} y={cx + LABEL_LINE} text-anchor="middle">{this.centerLabel ?? textOf(getElement(this), 'total')}</text>
       </Fragment>
     );
   }

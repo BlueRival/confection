@@ -5,6 +5,7 @@ import type { EventEmitter } from '@stencil/core';
 import { Icon } from '../../../shared/icon/icon';
 import { THEME_OPTIONS, applyTheme, isStored, storedOrNull, themeNamed } from '../../../shared/theme-toggle/theme-toggle.helpers';
 import type { ThemeChoice } from '../../../shared/theme-toggle/theme-toggle.helpers';
+import { textOf } from '../../../shared/language/language';
 
 /**
  * A group of 3 choices that sets the page theme: light, dark, or the setting of the device. It sets `data-theme` on
@@ -28,8 +29,8 @@ export class CfThemeToggle {
 
   /** The chosen theme: light, dark, or system. */
   @Prop({ reflect: true, mutable: true }) value: '' | ThemeChoice = '';
-  /** The text of the legend. */
-  @Prop() label = 'Theme';
+  /** The text of the legend. Without it, the text `theme` of the language of the page: "Theme" in English. */
+  @Prop() label?: string;
   /** Hides the legend and draws the options closer together. */
   @Prop({ reflect: true }) compact = false;
   /** The key under which the choice is kept in the browser. */
@@ -76,7 +77,7 @@ export class CfThemeToggle {
   render() {
     return (
       <fieldset part="group" class={{ 'cf-theme-toggle': true, 'cf-theme-toggle--compact': this.compact }}>
-        <legend part="legend" class={this.compact ? 'cf-visually-hidden-text' : 'cf-theme-toggle__legend'}>{this.label}</legend>
+        <legend part="legend" class={this.compact ? 'cf-visually-hidden-text' : 'cf-theme-toggle__legend'}>{this.label ?? textOf(this.host, 'theme')}</legend>
         <div class="cf-theme-toggle__options">
           {THEME_OPTIONS.map((option) => this.renderOption(option))}
         </div>

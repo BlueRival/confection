@@ -12,6 +12,7 @@ import type { SubmenuPlace } from '../../../shared/dropdown-menu/submenu';
 import { placementWatch } from '../../../shared/placement-watch';
 import { placePopup } from '../../../shared/popup';
 import type { MenubarMenu } from './menubar.types';
+import { textOf } from '../../../shared/language/language';
 
 // The defaults of the settings that hold a list: a setting that is not given takes its default (shared/defaults.ts).
 const DEFAULTS = { menus: [] as MenubarMenu[] };
@@ -54,8 +55,8 @@ interface Focused {
 export class CfMenubar {
   @Element() host!: HTMLElement;
 
-  /** The accessible name of the bar. */
-  @Prop() label = 'Commands';
+  /** The accessible name of the bar. Without it, the text `commands` of the language of the page: "Commands" in English. */
+  @Prop() label?: string;
   /** The menus to show, as a list. */
   @Prop({ mutable: true }) menus: MenubarMenu[] = [];
   /** The open menu and the item of it whose submenu is open, or -1 for none. */
@@ -301,7 +302,7 @@ export class CfMenubar {
 
   render() {
     return (
-      <div part="bar" id="bar" class="cf-menubar" role="menubar" aria-label={this.label} onKeyDown={this.handleKeydown} onFocusout={this.handleFocusout}>
+      <div part="bar" id="bar" class="cf-menubar" role="menubar" aria-label={this.label ?? textOf(this.host, 'commands')} onKeyDown={this.handleKeydown} onFocusout={this.handleFocusout}>
         {this.menus.map((menu, index) => this.renderMenu(menu, index))}
       </div>
     );

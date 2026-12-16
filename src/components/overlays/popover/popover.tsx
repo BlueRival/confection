@@ -7,6 +7,7 @@ import { canFocus, hasBox } from '../../../shared/focus';
 import { toPixels } from './popover.helpers';
 import { resizeObserver } from '../../../shared/observers';
 import { leftInWindow, opensAbove } from '../../../shared/popup';
+import { textOf } from '../../../shared/language/language';
 
 const MIN_BLOCK = 120;
 
@@ -49,8 +50,8 @@ export class CfPopover {
   @Prop({ reflect: true }) placement: 'start' | 'center' | 'end' = 'start';
   /** Shows a close button in the header. */
   @Prop({ reflect: true }) closable = false;
-  /** The text of the default trigger button. */
-  @Prop() triggerLabel = 'Open';
+  /** The text of the default trigger button. Without it, the text `open` of the language of the page: "Open" in English. */
+  @Prop() triggerLabel?: string;
 
   @State() _above = false;
   @State() _hasFooter = false;
@@ -278,7 +279,7 @@ export class CfPopover {
       <div class={classes} onFocusout={this.handleFocusout}>
         <div class="cf-popover__trigger" onClick={this.handleTriggerClick}>
           <slot name="trigger">
-            <button part="trigger" type="button" class="cf-button cf-button--secondary cf-popover__default-trigger">{this.triggerLabel}</button>
+            <button part="trigger" type="button" class="cf-button cf-button--secondary cf-popover__default-trigger">{this.triggerLabel ?? textOf(this.host, 'open')}</button>
           </slot>
         </div>
         <div part="panel" id={`${this.uid}-panel`} class="cf-popover__panel" role="dialog" tabindex="-1"

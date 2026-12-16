@@ -7,6 +7,7 @@ import { applyDefaults } from '../../../shared/defaults';
 import { Icon } from '../../../shared/icon/icon';
 import type { CollectionCard, SortOption } from './card-collection.types';
 import type { SortOrder } from '../../../shared/setting-types';
+import { textOf } from '../../../shared/language/language';
 
 const collator = new Intl.Collator(undefined, { numeric: true, sensitivity: 'base' });
 
@@ -64,8 +65,8 @@ export class CfCardCollection {
   @Prop() noun = 'items';
   /** The word for one card, used when the count is 1. */
   @Prop() nounSingular = '';
-  /** The text shown when there are no cards. */
-  @Prop() emptyMessage = 'Nothing to show.';
+  /** The text shown when there are no cards. Without it, the text `nothingToShow` of the language of the page: "Nothing to show." in English. */
+  @Prop() emptyMessage?: string;
   /** Leaves sorting and filtering to the server and only announces what the reader asked for. */
   @Prop({ reflect: true }) serverSide = false;
   /** The accessible name of the list of cards. */
@@ -152,7 +153,7 @@ export class CfCardCollection {
         </div>
         {cards.length
           ? <ul part="list" class="cf-card-collection__list" aria-label={this.label || undefined}>{cards.map((c) => this.renderCard(c))}</ul>
-          : <p part="empty" class="cf-card-collection__empty">{this.emptyMessage}</p>}
+          : <p part="empty" class="cf-card-collection__empty">{this.emptyMessage ?? textOf(this.host, 'nothingToShow')}</p>}
       </div>
     );
   }

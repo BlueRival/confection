@@ -5,6 +5,7 @@ import type { EventEmitter } from '@stencil/core';
 import { whenDrawn } from '../../../shared/drawn';
 import { Icon } from '../../../shared/icon/icon';
 import type { ConfirmationVariant } from '../../../shared/setting-types';
+import { textOf } from '../../../shared/language/language';
 
 /**
  * A dialog that asks the user to confirm an action. `confirmDialog(options)` opens one and returns a Promise of true
@@ -34,10 +35,10 @@ export class CfConfirmationDialog {
   @Prop() heading = '';
   /** The question or the warning the user confirms. */
   @Prop() message = '';
-  /** The text of the confirm button. */
-  @Prop() confirmLabel = 'Confirm';
-  /** The text of the cancel button. */
-  @Prop() cancelLabel = 'Cancel';
+  /** The text of the confirm button. Without it, the text `confirm` of the language of the page: "Confirm" in English. */
+  @Prop() confirmLabel?: string;
+  /** The text of the cancel button. Without it, the text `cancel` of the language of the page: "Cancel" in English. */
+  @Prop() cancelLabel?: string;
   /** The look of the dialog: default, or warning, which adds a warning icon and a warning confirm button. */
   @Prop({ reflect: true }) variant: ConfirmationVariant = 'default';
   /** Text the user must type before the confirm button turns on. Empty for no typing. */
@@ -112,7 +113,7 @@ export class CfConfirmationDialog {
   private renderConfirmText() {
     return (
       <cf-text-input part="confirm-text" class="cf-confirmation-dialog__confirm-text" label={`Type ${this.requireText} to confirm`}
-        hint={`The ${this.confirmLabel} button turns on when the text matches exactly.`} autocomplete="off" spellcheck="false"
+        hint={`The ${this.confirmLabel ?? textOf(this.host, 'confirm')} button turns on when the text matches exactly.`} autocomplete="off" spellcheck="false"
         value={this.typed} onInput={this.handleTyped} onKeyDown={this.handleKeydown}></cf-text-input>
     );
   }
@@ -129,9 +130,9 @@ export class CfConfirmationDialog {
           </div>
           {this.requireText ? this.renderConfirmText() : null}
         </div>
-        <cf-button slot="footer" part="cancel-button" variant="secondary" onClick={this.handleCancel}>{this.cancelLabel}</cf-button>
+        <cf-button slot="footer" part="cancel-button" variant="secondary" onClick={this.handleCancel}>{this.cancelLabel ?? textOf(this.host, 'cancel')}</cf-button>
         <cf-button slot="footer" part="confirm-button" variant={warning ? 'warning' : 'primary'} disabled={!this.canConfirm()}
-          onClick={this.handleConfirm}>{this.confirmLabel}</cf-button>
+          onClick={this.handleConfirm}>{this.confirmLabel ?? textOf(this.host, 'confirm')}</cf-button>
       </cf-modal-dialog>
     );
   }

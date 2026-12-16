@@ -46,7 +46,7 @@ const wordsFor = (control: Element, value: unknown): string => {
 };
 
 // The text of a setting of a control, or an empty string when it has none.
-const textOf = (control: Element, name: string): string => {
+const attributeOf = (control: Element, name: string): string => {
   const value: unknown = Reflect.get(control, name);
   return typeof value === 'string' ? value : '';
 };
@@ -137,8 +137,8 @@ export class CfFilterBar {
   }
 
   private entryFor(control: Element, search: boolean, value: unknown, text: string, key: string): ActiveFilter {
-    const name = textOf(control, 'name') || (control.getAttribute('name') ?? '');
-    const label = search ? 'Search' : textOf(control, 'label') || control.getAttribute('aria-label') || name;
+    const name = attributeOf(control, 'name') || (control.getAttribute('name') ?? '');
+    const label = search ? 'Search' : attributeOf(control, 'label') || control.getAttribute('aria-label') || name;
     return { name, label, value, text: `${label}: ${text}`, search, control, key };
   }
 
@@ -148,7 +148,7 @@ export class CfFilterBar {
     for (const { control, search } of this.controls) {
       const values: unknown = Reflect.get(control, 'values');
       const value: unknown = Reflect.get(control, 'value');
-      const name = textOf(control, 'name') || (control.getAttribute('name') ?? '');
+      const name = attributeOf(control, 'name') || (control.getAttribute('name') ?? '');
       if (Array.isArray(values)) {
         const list: unknown[] = values;
         for (const v of list) filters.push(this.entryFor(control, search, v, wordsFor(control, v), `${name}:${String(v)}`));

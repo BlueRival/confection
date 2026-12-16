@@ -7,6 +7,7 @@ import { Icon } from '../../../shared/icon/icon';
 import { ChildItems, SlotWatcher, itemText } from '../../../shared/slots';
 import { splitByQuery, targetValue } from './search-results-page.helpers';
 import type { SearchType } from './search-results-page.types';
+import { textOf } from '../../../shared/language/language';
 
 // The defaults of the settings that hold a list: a setting that is not given takes its default (shared/defaults.ts).
 const DEFAULTS = {
@@ -69,16 +70,16 @@ export class CfSearchResultsPage {
   @Prop({ reflect: true }) headingLevel = 1;
   /** The search, shown in the field and marked in the results. */
   @Prop() query = '';
-  /** The label of the search field. */
-  @Prop() searchLabel = 'Search';
+  /** The label of the search field. Without it, the text `search` of the language of the page: "Search" in English. */
+  @Prop() searchLabel?: string;
   /** The chosen type filter. The default is all. */
   @Prop({ reflect: true, mutable: true }) type = 'all';
   /** The choices of the type filter, each with a value and a label. Include the option for all types. */
   @Prop({ mutable: true }) types: SearchType[] = [];
-  /** The label of the type field on a narrow page. */
-  @Prop() selectLabel = 'Show';
-  /** The label of the filter. */
-  @Prop() filterLabel = 'Filter by type';
+  /** The label of the type field on a narrow page. Without it, the text `show` of the language of the page: "Show" in English. */
+  @Prop() selectLabel?: string;
+  /** The label of the filter. Without it, the text `filterByType` of the language of the page: "Filter by type" in English. */
+  @Prop() filterLabel?: string;
   /** The text that states how many results there are. */
   @Prop() countText = '';
   /** The number of the first result in the list. */
@@ -167,10 +168,10 @@ export class CfSearchResultsPage {
   private renderFilters(): VNode[] {
     return [
       <div part="filter-select" class="cf-search-results-page__filter-select">
-        <cf-select label={this.selectLabel} options={this.types} value={this.type} onChange={this.handleFilter}></cf-select>
+        <cf-select label={this.selectLabel ?? textOf(this.host, 'show')} options={this.types} value={this.type} onChange={this.handleFilter}></cf-select>
       </div>,
       <div part="filters" class="cf-search-results-page__filters">
-        <cf-radio-group label={this.filterLabel} options={this.types} value={this.type} onChange={this.handleFilter}></cf-radio-group>
+        <cf-radio-group label={this.filterLabel ?? textOf(this.host, 'filterByType')} options={this.types} value={this.type} onChange={this.handleFilter}></cf-radio-group>
       </div>,
     ];
   }
@@ -195,9 +196,9 @@ export class CfSearchResultsPage {
     return (
       <div part="base" class="cf-search-results-page">
         <cf-page-header part="header" eyebrow={this.eyebrow || undefined} heading={this.heading} heading-level={this.headingLevel}></cf-page-header>
-        <form part="search" class="cf-search-results-page__search" role="search" aria-label={this.searchLabel} onSubmit={this.handleSearch}>
+        <form part="search" class="cf-search-results-page__search" role="search" aria-label={this.searchLabel ?? textOf(this.host, 'search')} onSubmit={this.handleSearch}>
           <div part="field" class="cf-search-results-page__field">
-            <cf-text-input label={this.searchLabel} type="search" value={this.draft} onInput={this.handleInput} onKeyDown={this.handleKeydown}></cf-text-input>
+            <cf-text-input label={this.searchLabel ?? textOf(this.host, 'search')} type="search" value={this.draft} onInput={this.handleInput} onKeyDown={this.handleKeydown}></cf-text-input>
           </div>
           <cf-button iconStart="search" onClick={this.handleSearch}>Search</cf-button>
         </form>

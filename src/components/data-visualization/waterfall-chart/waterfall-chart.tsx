@@ -10,6 +10,7 @@ import { categoryAxis, categoryText, tickColumn, keepInside, keepValuesClear } f
 import { nth } from '../../../shared/chart-parts/chart-parts.labels';
 import { LABEL_LINE, signed, waterfallSteps } from './waterfall-chart.helpers';
 import type { WaterfallPlace, WaterfallPlot, WaterfallStep } from './waterfall-chart.types';
+import { textOf } from '../../../shared/language/language';
 
 /**
  * A chart that shows how a starting value changes to an ending value through increases and decreases. `data` is
@@ -36,8 +37,8 @@ import type { WaterfallPlace, WaterfallPlot, WaterfallStep } from './waterfall-c
 export class CfWaterfallChart extends CfChart {
   @Element() host!: HTMLElement;
 
-  /** The name of the category column in the table of the data. */
-  @Prop() categoryLabel = 'Step';
+  /** The name of the category column in the table of the data. Without it, the text `step` of the language of the page: "Step" in English. */
+  @Prop() categoryLabel?: string;
   /** When a bar becomes the active reading, by pointer or keyboard. detail: { index, label, value, total }. */
   @Event({ eventName: 'cf-point-focus', bubbles: true, composed: true, cancelable: false }) cfPointFocus!: EventEmitter<{ index: number; label: string; value: number; total: number }>;
 
@@ -50,7 +51,7 @@ export class CfWaterfallChart extends CfChart {
     return this.steps.map((s) => ({ label: s.label, value: s.kind === 'total' ? s.end : s.change }));
   }
 
-  protected override get tableColumns(): string[] { return [this.categoryLabel, 'Change', 'Running total']; }
+  protected override get tableColumns(): string[] { return [this.categoryLabel ?? textOf(this.host, 'step'), 'Change', 'Running total']; }
   protected override get tableRows(): string[][] {
     return this.steps.map((s) => [s.label, s.kind === 'total' ? 'Total' : signed(s.change, this.fmt), formatValue(s.end, this.fmt)]);
   }

@@ -6,6 +6,7 @@ import { Icon } from '../../../shared/icon/icon';
 import { ChildItems, SlotWatcher, itemText } from '../../../shared/slots';
 import { isMoveKey, targetValue } from './list-and-detail.helpers';
 import type { ListAndDetailView } from './list-and-detail.types';
+import { textOf } from '../../../shared/language/language';
 
 /**
  * A list and a detail side by side: a list of records on one side and the selected record on the other. Below the wide
@@ -64,12 +65,12 @@ export class CfListAndDetail {
   @Prop({ reflect: true, mutable: true }) selected = '';
   /** The pane shown below the wide range: list or detail. */
   @Prop({ reflect: true, mutable: true }) view: ListAndDetailView = 'list';
-  /** The text of the link that goes back. */
-  @Prop() backLabel = 'Back to the list';
+  /** The text of the link that goes back. Without it, the text `backToList` of the language of the page: "Back to the list" in English. */
+  @Prop() backLabel?: string;
   /** A short line above the heading of the detail pane. */
   @Prop() detailEyebrow = '';
-  /** The text shown when there is nothing to show. */
-  @Prop() emptyText = 'Select an item to see its details.';
+  /** The text shown when there is nothing to show. Without it, the text `selectItem` of the language of the page: "Select an item to see its details." in English. */
+  @Prop() emptyText?: string;
   /** A message announced to screen readers politely, such as the result of an action on a record. */
   @Prop() status = '';
 
@@ -196,12 +197,12 @@ export class CfListAndDetail {
   }
 
   private renderDetail(found: Element | undefined): VNode | (VNode | null)[] {
-    if (!found) return <p part="empty" class="cf-list-and-detail__empty" id="detail-title">{this.emptyText}</p>;
+    if (!found) return <p part="empty" class="cf-list-and-detail__empty" id="detail-title">{this.emptyText ?? textOf(this.host, 'selectItem')}</p>;
     const Title = headingTag(this.headingLevel, 2);
     const heading = itemText(found, 'heading');
     return [
         <button part="back" class="cf-list-and-detail__back" type="button" onClick={this.handleBack}>
-          <Icon name="arrow-left" class="cf-list-and-detail__back-icon" />{this.backLabel}
+          <Icon name="arrow-left" class="cf-list-and-detail__back-icon" />{this.backLabel ?? textOf(this.host, 'backToList')}
         </button>,
         <header part="detail-header" class="cf-list-and-detail__detail-header">
           {this.detailEyebrow ? <p part="eyebrow" class="cf-eyebrow-label">{this.detailEyebrow}</p> : null}

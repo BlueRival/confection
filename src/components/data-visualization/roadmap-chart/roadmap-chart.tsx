@@ -11,6 +11,7 @@ import {
 } from './roadmap-chart.helpers';
 import { barOf, laneHead, quarterGrid, quarterLabels, statusKey } from './roadmap-chart.parts';
 import type { RoadmapInitiative, RoadmapLane, RoadmapLayout, RoadmapPointFocus } from './roadmap-chart.types';
+import { textOf } from '../../../shared/language/language';
 
 // The distance in px within which a bar is picked by the pointer.
 const REACH = 24;
@@ -52,8 +53,8 @@ export class CfRoadmapChart extends CfChart {
   @Prop() to = '';
   /** The date that Today marks, as YYYY-MM-DD. The default is the current date. */
   @Prop() today = '';
-  /** The heading shown when there is nothing to show. */
-  @Prop() emptyHeading = 'No initiatives on the roadmap';
+  /** The heading shown when there is nothing to show. Without it, the text `noInitiatives` of the language of the page: "No initiatives on the roadmap" in English. */
+  @Prop() emptyHeading?: string;
   /** The text shown when there is nothing to show. */
   @Prop() emptyText = '';
   /** When an initiative becomes the active reading, by pointer or keyboard. detail: { index, ...initiative }. */
@@ -120,7 +121,7 @@ export class CfRoadmapChart extends CfChart {
 
   override renderLoaded(): VNode {
     if (!this.hasData) {
-      return <cf-chart-empty-state size={this.size} heading={this.emptyHeading} text={this.emptyText} icon="calendar"></cf-chart-empty-state>;
+      return <cf-chart-empty-state size={this.size} heading={this.emptyHeading ?? textOf(this.host, 'noInitiatives')} text={this.emptyText} icon="calendar"></cf-chart-empty-state>;
     }
     return super.renderLoaded();
   }

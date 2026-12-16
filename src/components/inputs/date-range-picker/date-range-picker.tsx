@@ -12,6 +12,7 @@ import type { CalendarElement, CalendarSelectDetail, DateDisabled } from '../cal
 
 import type { RangeEnd } from './date-range-picker.types';
 import { savedEntries } from '../../../shared/form-state';
+import { textOf } from '../../../shared/language/language';
 
 interface Problems {
   start: string;
@@ -56,10 +57,10 @@ export class CfDateRangePicker extends CfField {
   @Prop({ reflect: true, mutable: true }) start = '';
   /** The last date of the range, as an ISO date such as 2026-10-30. */
   @Prop({ reflect: true, mutable: true }) end = '';
-  /** The label of the start date field. */
-  @Prop() startLabel = 'Start date';
-  /** The label of the end date field. */
-  @Prop() endLabel = 'End date';
+  /** The label of the start date field. Without it, the text `startDate` of the language of the page: "Start date" in English. */
+  @Prop() startLabel?: string;
+  /** The label of the end date field. Without it, the text `endDate` of the language of the page: "End date" in English. */
+  @Prop() endLabel?: string;
   /** The name the start date is sent under with a form. */
   @Prop() startName = '';
   /** The name the end date is sent under with a form. */
@@ -447,8 +448,8 @@ export class CfDateRangePicker extends CfField {
           {this.renderError()}
           <div class={wrapper} onKeyDown={this.handleKeydown} onFocusout={this.handleFocusout}>
             <div part="fields" class="cf-date-range-picker__fields">
-              {this.renderField('start', this.startLabel)}
-              {this.renderField('end', this.endLabel)}
+              {this.renderField('start', this.startLabel ?? textOf(this.host, 'startDate'))}
+              {this.renderField('end', this.endLabel ?? textOf(this.host, 'endDate'))}
             </div>
             {this.renderPopup()}
           </div>

@@ -2,6 +2,7 @@
 import { Component, Element, Prop, h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { ChildItems, SlotWatcher, itemText } from '../../../shared/slots';
+import { textOf } from '../../../shared/language/language';
 
 const range = (n: number): number[] => Array.from({ length: Math.max(0, Math.floor(n) || 0) }, (_, i) => i);
 const flag = (element: Element, name: string): boolean => Reflect.get(element, name) === true || element.hasAttribute(name);
@@ -70,10 +71,10 @@ export class CfCellGrid {
   @Prop() scrim = '';
   /** The accessible name of the grid as an image. Used with the small form only. */
   @Prop() label = '';
-  /** The word before the number in the accessible name of a cell. */
-  @Prop() cellName = 'Cell';
-  /** The word before the number in the accessible name of a column. */
-  @Prop() columnName = 'Column';
+  /** The word before the number in the accessible name of a cell. Without it, the text `cell` of the language of the page: "Cell" in English. */
+  @Prop() cellName?: string;
+  /** The word before the number in the accessible name of a column. Without it, the text `column` of the language of the page: "Column" in English. */
+  @Prop() columnName?: string;
 
   private readonly slots = new SlotWatcher(() => this.host);
   private readonly items = new ChildItems(() => this.host, 'cf-cell-grid-cell', 'cell');
@@ -134,7 +135,7 @@ export class CfCellGrid {
     if (data?.label) return <div part="cell" class={classes} role="img" aria-label={data.label} aria-current={current}>{content}</div>;
     if (this.available === 'columns') return <span part="cell" class={classes} aria-current={current}>{content}</span>;
     if (this.available === 'cells' && content === null) {
-      return <button part="cell" type="button" class={classes} aria-current={current} aria-label={`${this.cellName} ${this.numberOf(r, c)}`} disabled={this.locked}></button>;
+      return <button part="cell" type="button" class={classes} aria-current={current} aria-label={`${this.cellName ?? textOf(this.host, 'cell')} ${this.numberOf(r, c)}`} disabled={this.locked}></button>;
     }
     return <div part="cell" class={classes} aria-current={current}>{content}</div>;
   }
@@ -142,7 +143,7 @@ export class CfCellGrid {
   private column(found: Map<string, CellInfo>, rows: number[], c: number): VNode {
     const cells = rows.map((r) => this.cell(found, r, c));
     return this.available === 'columns'
-      ? <button part="column" type="button" class="cf-cell-grid__column" aria-label={`${this.columnName} ${c + 1}`} disabled={this.locked}>{cells}</button>
+      ? <button part="column" type="button" class="cf-cell-grid__column" aria-label={`${this.columnName ?? textOf(this.host, 'column')} ${c + 1}`} disabled={this.locked}>{cells}</button>
       : <div part="column" class="cf-cell-grid__column">{cells}</div>;
   }
 

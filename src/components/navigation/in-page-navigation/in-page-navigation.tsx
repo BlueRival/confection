@@ -6,6 +6,7 @@ import { applyDefaults } from '../../../shared/defaults';
 import type { InPageItem } from './in-page-navigation.types';
 import { intersectionObserver } from '../../../shared/observers';
 import type { IntersectionWatch } from '../../../shared/observers';
+import { textOf } from '../../../shared/language/language';
 
 // The defaults of the settings that hold a list: a setting that is not given takes its default (shared/defaults.ts).
 const DEFAULTS = { items: [] as InPageItem[] };
@@ -33,8 +34,8 @@ export class CfInPageNavigation {
 
   /** The entries to show, as a list. */
   @Prop({ mutable: true }) items: InPageItem[] = [];
-  /** The text of the heading. */
-  @Prop() heading = 'On this page';
+  /** The text of the heading. Without it, the text `onThisPage` of the language of the page: "On this page" in English. */
+  @Prop() heading?: string;
   /** The accessible name of the navigation. When empty, the heading is used. */
   @Prop() label = '';
   /** Keeps the list at the top of its column while the page scrolls. */
@@ -134,8 +135,8 @@ export class CfInPageNavigation {
 
   render() {
     return (
-      <nav part="nav" class={{ 'cf-in-page-navigation': true }} aria-label={this.label || this.heading}>
-        <p part="heading" class="cf-in-page-navigation__heading">{this.heading}</p>
+      <nav part="nav" class={{ 'cf-in-page-navigation': true }} aria-label={this.label || (this.heading ?? textOf(this.host, 'onThisPage'))}>
+        <p part="heading" class="cf-in-page-navigation__heading">{this.heading ?? textOf(this.host, 'onThisPage')}</p>
         <ul part="list" class="cf-in-page-navigation__list">
           {this.items.map((item) => this.renderItem(item))}
         </ul>

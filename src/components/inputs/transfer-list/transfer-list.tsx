@@ -8,6 +8,7 @@ import { liveChecked } from '../../../shared/live';
 import { checkedIn, listsOf } from './transfer-list.helpers';
 import type { Lists, Side } from './transfer-list.helpers';
 import type { TransferItem } from './transfer-list.types';
+import { textOf } from '../../../shared/language/language';
 
 // The defaults of the settings that hold a list: a setting that is not given takes its default (shared/defaults.ts).
 const DEFAULTS = { value: [] as string[], items: [] as TransferItem[] };
@@ -50,10 +51,10 @@ export class CfTransferList extends CfListControl {
 
   /** Every item, each with a value, a label, and optionally a disabled flag that keeps it in its list. */
   @Prop({ mutable: true }) items: TransferItem[] = [];
-  /** The heading of the list to choose from. */
-  @Prop() availableLabel = 'Available';
-  /** The heading of the list of chosen items. */
-  @Prop() chosenLabel = 'Chosen';
+  /** The heading of the list to choose from. Without it, the text `available` of the language of the page: "Available" in English. */
+  @Prop() availableLabel?: string;
+  /** The heading of the list of chosen items. Without it, the text `chosen` of the language of the page: "Chosen" in English. */
+  @Prop() chosenLabel?: string;
 
   @State() checked: readonly string[] = [];
   @State() announcement = '';
@@ -103,7 +104,7 @@ export class CfTransferList extends CfListControl {
   }
 
   private headingOf(side: Side): string {
-    return side === 'available' ? this.availableLabel : this.chosenLabel;
+    return side === 'available' ? this.availableLabel ?? textOf(this.host, 'available') : this.chosenLabel ?? textOf(this.host, 'chosen');
   }
 
   // The native indeterminate state is a property only, so it is set after each drawing.

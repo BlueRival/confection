@@ -2,6 +2,7 @@
 // inside its shadow root.
 import { Component, Element, Method, Prop, State, h, Event } from '@stencil/core';
 import type { EventEmitter } from '@stencil/core';
+import { textOf } from '../../../shared/language/language';
 
 const PRESSES = 3;
 const WINDOW_MS = 1000;
@@ -32,10 +33,10 @@ export class CfExitThisPage {
 
   /** The address of the neutral site that replaces the page. */
   @Prop() href = 'https://www.google.com';
-  /** The text of the control. */
-  @Prop() label = 'Exit this page';
-  /** The hint under the label. */
-  @Prop() hint = 'Press Shift 3 times';
+  /** The text of the control. Without it, the text `exitPage` of the language of the page: "Exit this page" in English. */
+  @Prop() label?: string;
+  /** The hint under the label. Without it, the text `exitPageHint` of the language of the page: "Press Shift 3 times" in English. */
+  @Prop() hint?: string;
 
   /** Before the page is replaced. Cancelable. `detail.reason` is `click`, `keyboard`, or `method`. */
   @Event({ eventName: 'cf-exit', bubbles: true, composed: true, cancelable: true }) cfExit!: EventEmitter<{ reason: string }>;
@@ -116,8 +117,8 @@ export class CfExitThisPage {
       <div part="container" class="cf-exit-this-page">
         <div part="bar" class="cf-exit-this-page__bar">
           <a part="link" class="cf-exit-this-page__link" href={this.href} onClick={this.handleClick}>
-            <span part="label" class="cf-exit-this-page__label">{this.label}</span>
-            <span part="hint" class="cf-exit-this-page__hint" aria-hidden="true">{this.shown || this.hint}</span>
+            <span part="label" class="cf-exit-this-page__label">{this.label ?? textOf(this.host, 'exitPage')}</span>
+            <span part="hint" class="cf-exit-this-page__hint" aria-hidden="true">{this.shown || (this.hint ?? textOf(this.host, 'exitPageHint'))}</span>
           </a>
         </div>
         <p part="status" class="cf-exit-this-page__status" role="status">{this.announcement}</p>

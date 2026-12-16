@@ -56,14 +56,14 @@ describe('the language of an element', () => {
 describe('a text', () => {
   it('is English when the language has no text for the key', async () => {
     const { textOf } = await fresh();
-    expect(textOf('fr', 'close')).toBe('Close');
+    expect(textOf('fr', 'cancel')).toBe('Cancel');
   });
 
   it('comes from the region, then the language, then English', async () => {
     const { defineLanguage, textOf } = await fresh();
     defineLanguage('es', { close: 'Cerrar', open: 'Abrir' });
     defineLanguage('es-MX', { close: 'Cerrar ya' });
-    expect([textOf('es-MX', 'close'), textOf('es-MX', 'open'), textOf('es-MX', 'clear')]).toEqual(['Cerrar ya', 'Abrir', 'Clear']);
+    expect([textOf('es-MX', 'close'), textOf('es-MX', 'open'), textOf('es-MX', 'cancel')]).toEqual(['Cerrar ya', 'Abrir', 'Cancel']);
   });
 
   it('is changed, or added to, by defining a language again, and English can be changed too', async () => {
@@ -145,7 +145,7 @@ describe('defining a language', () => {
     const first = await fresh();
     const second = await copy();
     const shown = put('<b data-it lang="es"></b>');
-    expect(second.textOf(shown, 'close')).toBe('Close');
+    expect(second.textOf(shown, 'cancel')).toBe('Cancel');
     first.defineLanguage('es', { close: 'Cerrar' });
     expect(second.textOf(shown, 'close')).toBe('Cerrar');
     expect(draw.mock.calls).toEqual([[shown]]);
@@ -155,7 +155,7 @@ describe('defining a language', () => {
   it('are given on a server, which has no observer of the page', async () => {
     vi.stubGlobal('MutationObserver', undefined);
     const { textOf } = await fresh();
-    expect(textOf(put('<b data-it lang="en"></b>'), 'close')).toBe('Close');
+    expect(textOf(put('<b data-it lang="en"></b>'), 'cancel')).toBe('Cancel');
     vi.unstubAllGlobals();
   });
 });

@@ -6,6 +6,7 @@ import { applyDefaults } from '../../../shared/defaults';
 import { MenuList, NO_SUBMENU } from '../../../shared/dropdown-menu/menu-list';
 import type { OpenSubmenu } from '../../../shared/dropdown-menu/menu-list';
 import type { DropdownMenuItem, MenuChoice } from '../../../shared/dropdown-menu/dropdown-menu.types';
+import { textOf } from '../../../shared/language/language';
 
 let nextId = 0;
 
@@ -46,8 +47,8 @@ export class CfContextMenu {
 
   /** The entries to show, as a list. */
   @Prop({ mutable: true }) items: DropdownMenuItem[] = [];
-  /** The accessible name of the menu. */
-  @Prop() label = 'Actions';
+  /** The accessible name of the menu. Without it, the text `actions` of the language of the page: "Actions" in English. */
+  @Prop() label?: string;
   /** Whether the menu is open. */
   @Prop({ reflect: true, mutable: true }) open = false;
   @State() _submenu: OpenSubmenu = NO_SUBMENU;
@@ -156,7 +157,7 @@ export class CfContextMenu {
         onContextMenu={this.handleContextMenu} onKeyDown={this.handleKeydown}>
         <slot></slot>
         <div part="menu" id={`${this.uid}-menu`} class="cf-dropdown-menu__menu cf-context-menu__menu" role="menu"
-          aria-label={this.label} onKeyDown={this.list.handleKeydown}>
+          aria-label={this.label ?? textOf(this.host, 'actions')} onKeyDown={this.list.handleKeydown}>
           {this.list.render()}
         </div>
       </div>

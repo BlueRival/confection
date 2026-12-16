@@ -6,6 +6,7 @@ import type { ChartPoint, ChartReading } from '../../../shared/chart.helpers';
 import { SIDE_GAP, shareText, sideColumns, sideName, sideValue } from '../../../shared/chart-parts/chart-parts';
 import { ROW, SMALLEST_BAR, TOP, funnelStages } from './funnel-chart.helpers';
 import type { FunnelPlot, FunnelPointFocus, FunnelStage } from './funnel-chart.types';
+import { textOf } from '../../../shared/language/language';
 
 /**
  * A chart that shows how many remain at each stage of a process, as centered bars whose widths follow the values. `data` is
@@ -33,10 +34,10 @@ export class CfFunnelChart extends CfChart {
 
   /** The categorical color of the bars, from 1 to 8. */
   @Prop() color = 1;
-  /** The name of the column of stages in the table of the data. */
-  @Prop() categoryLabel = 'Stage';
-  /** The name of the column of values in the table of the data. */
-  @Prop() valueLabel = 'Value';
+  /** The name of the column of stages in the table of the data. Without it, the text `stage` of the language of the page: "Stage" in English. */
+  @Prop() categoryLabel?: string;
+  /** The name of the column of values in the table of the data. Without it, the text `value` of the language of the page: "Value" in English. */
+  @Prop() valueLabel?: string;
   /** When a stage becomes the active reading, by pointer or keyboard. detail: { index, label, value }. */
   @Event({ eventName: 'cf-point-focus', bubbles: true, composed: true, cancelable: false }) cfPointFocus!: EventEmitter<FunnelPointFocus>;
 
@@ -45,7 +46,7 @@ export class CfFunnelChart extends CfChart {
   private get stages(): FunnelStage[] { return funnelStages(this.data); }
   protected override get readUnit(): string { return 'stage'; }
   protected override get points(): ChartPoint[] { return this.stages.map(({ label, value }) => ({ label, value })); }
-  protected override get tableColumns(): string[] { return [this.categoryLabel, this.valueLabel, 'Share of the first stage', 'Share of the stage before']; }
+  protected override get tableColumns(): string[] { return [this.categoryLabel ?? textOf(this.host, 'stage'), this.valueLabel ?? textOf(this.host, 'value'), 'Share of the first stage', 'Share of the stage before']; }
   protected override get tableRows(): string[][] {
     const share = (stage: FunnelStage, i: number, part: 'ofFirst' | 'ofBefore'): string => (i ? shareText(stage[part]) : '');
     return this.stages.map((stage, i) => [stage.label, formatValue(stage.value, this.fmt), share(stage, i, 'ofFirst'), share(stage, i, 'ofBefore')]);

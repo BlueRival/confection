@@ -6,6 +6,7 @@ import { applyDefaults } from '../../../shared/defaults';
 import { Icon } from '../../../shared/icon/icon';
 import { isStored, storedOrNull } from '../../../shared/theme-toggle/theme-toggle.helpers';
 import type { Language } from './language-selector.types';
+import { textOf } from '../../../shared/language/language';
 
 // The defaults of the settings that hold a list: a setting that is not given takes its default (shared/defaults.ts).
 const DEFAULTS = { languages: [{ code: 'en', label: 'English' }, { code: 'es', label: 'Espanol' }] as Language[] };
@@ -36,8 +37,8 @@ export class CfLanguageSelector {
   @Prop({ mutable: true }) languages: Language[] = structuredClone(DEFAULTS.languages);
   /** The code of the chosen language, such as en. */
   @Prop({ reflect: true, mutable: true }) value = '';
-  /** The text of the label. */
-  @Prop() label = 'Language';
+  /** The text of the label. Without it, the text `language` of the language of the page: "Language" in English. */
+  @Prop() label?: string;
   /** Hides the label and draws a smaller select. */
   @Prop({ reflect: true }) compact = false;
   /** The key under which the choice is kept in the browser. An empty key keeps nothing. */
@@ -73,7 +74,7 @@ export class CfLanguageSelector {
   render() {
     return (
       <div class="cf-language-selector">
-        <label part="label" htmlFor="control" class={{ 'cf-language-selector__label': !this.compact, 'cf-visually-hidden-text': this.compact }}>{this.label}</label>
+        <label part="label" htmlFor="control" class={{ 'cf-language-selector__label': !this.compact, 'cf-visually-hidden-text': this.compact }}>{this.label ?? textOf(this.host, 'language')}</label>
         <div class="cf-select">
           <select part="select" id="control" class={{ 'cf-select__control': true, 'cf-select__control--sm': this.compact }} onChange={this.handleChange}>
             {this.languages.map((l) => <option class="cf-select__option" lang={l.code} value={l.code} selected={l.code === this.value}>{l.label}</option>)}

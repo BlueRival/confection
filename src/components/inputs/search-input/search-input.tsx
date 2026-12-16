@@ -4,6 +4,7 @@ import type { EventEmitter } from '@stencil/core';
 import { CfFormControl } from '../../../shared/form-control';
 import { Icon } from '../../../shared/icon/icon';
 import { liveValue } from '../../../shared/live';
+import { textOf } from '../../../shared/language/language';
 
 /**
  * A single-line field for a search query, with a search icon and a button that clears the text. Enter runs the search.
@@ -36,8 +37,8 @@ export class CfSearchInput extends CfFormControl {
   @Prop() placeholder?: string;
   /** What the browser may fill in, as an autocomplete token. */
   @Prop() autocomplete?: string;
-  /** The accessible name of the button that clears the text. */
-  @Prop() clearLabel = 'Clear search';
+  /** The accessible name of the button that clears the text. Without it, the text `clearSearch` of the language of the page: "Clear search" in English. */
+  @Prop() clearLabel?: string;
   /** The height of the input: sm or md. */
   @Prop() size: 'sm' | 'md' = 'md';
   /** When the user presses Enter. The detail is `{ value }`. Cancel it to stop the form submitting. */
@@ -92,7 +93,7 @@ export class CfSearchInput extends CfFormControl {
     if (!this.value || this.disabled) return null;
     return (
       <button part="clear" type="button" class="cf-button cf-button--tertiary cf-button--sm cf-button--icon-only cf-search-input__clear"
-        aria-label={this.clearLabel} onClick={this.clear}>
+        aria-label={this.clearLabel ?? textOf(this.host, 'clearSearch')} onClick={this.clear}>
         <Icon name="close" class="cf-button__icon" />
       </button>
     );

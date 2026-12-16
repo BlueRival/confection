@@ -1,6 +1,7 @@
 // Implements components/loading-state/spec.md, spec version 0.2.0. Renders the css-elements loading state inside its shadow root.
-import { Component, Prop, h } from '@stencil/core';
+import { Component, Prop, h, getElement } from '@stencil/core';
 import type { VNode } from '@stencil/core';
+import { textOf } from '../../../shared/language/language';
 
 const bar = (modifier = ''): VNode => <span class={modifier ? `cf-skeleton-shape ${modifier}` : 'cf-skeleton-shape'}></span>;
 
@@ -67,15 +68,15 @@ export class CfLoadingState {
   @Prop({ reflect: true }) shape: 'cards' | 'table' | 'detail' = 'cards';
   /** Shows the placeholder shapes in place of the content. Set it while the request runs. */
   @Prop({ reflect: true }) loading = false;
-  /** What is loading, as a message for screen readers. */
-  @Prop() label = 'Loading content';
+  /** What is loading, as a message for screen readers. Without it, the text `loadingContent` of the language of the page: "Loading content" in English. */
+  @Prop() label?: string;
 
   render() {
     const placeholder = SHAPES[this.shape] ?? cardsSkeleton;
     return (
       <div part="base" class="cf-loading-state cf-stack" aria-busy={this.loading ? 'true' : 'false'}>
         {this.loading ? <div part="skeleton" aria-hidden="true">{placeholder()}</div> : <slot></slot>}
-        <p part="status" class="cf-visually-hidden-text" role="status">{this.loading ? this.label : ''}</p>
+        <p part="status" class="cf-visually-hidden-text" role="status">{this.loading ? this.label ?? textOf(getElement(this), 'loadingContent') : ''}</p>
       </div>
     );
   }

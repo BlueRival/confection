@@ -3,6 +3,7 @@
 import { Component, Element, Prop, h, Event } from '@stencil/core';
 import type { EventEmitter } from '@stencil/core';
 import { Icon } from '../../../shared/icon/icon';
+import { textOf } from '../../../shared/language/language';
 
 /**
  * A button that opens the browser print dialog. It does not print itself. The page needs a print stylesheet.
@@ -20,8 +21,8 @@ import { Icon } from '../../../shared/icon/icon';
 export class CfPrintThisPage {
   @Element() host!: HTMLElement;
 
-  /** The text of the button. */
-  @Prop() label = 'Print this page';
+  /** The text of the button. Without it, the text `printPage` of the language of the page: "Print this page" in English. */
+  @Prop() label?: string;
 
   /** When the button is pressed, before the print dialog opens. Cancelable. */
   @Event({ eventName: 'cf-print', bubbles: true, composed: true, cancelable: true }) cfPrint!: EventEmitter<void>;
@@ -40,7 +41,7 @@ export class CfPrintThisPage {
     return (
       <button part="button" class="cf-print-this-page" type="button" onClick={this.handleClick}>
         <Icon name="printer" class="cf-print-this-page__icon" />
-        <span part="label" class="cf-print-this-page__label">{this.label}</span>
+        <span part="label" class="cf-print-this-page__label">{this.label ?? textOf(this.host, 'printPage')}</span>
       </button>
     );
   }

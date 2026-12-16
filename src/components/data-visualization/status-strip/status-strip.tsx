@@ -8,6 +8,7 @@ import type { ChartPoint, ChartReading, ChartRow } from '../../../shared/chart.h
 import { time, LONG, SHORT } from '../../../shared/chart-parts/chart-parts';
 import { BLOCK, GAP, PITCH, STRIDE, STATUS, statusOf, statusLabel } from './status-strip.helpers';
 import type { StripLayout } from './status-strip.types';
+import { textOf } from '../../../shared/language/language';
 
 /**
  * A row of small blocks, one for each day, that shows the status of a service over time, such as 90 days of uptime.
@@ -34,8 +35,8 @@ import type { StripLayout } from './status-strip.types';
 export class CfStatusStrip extends CfChart {
   @Element() host!: HTMLElement;
 
-  /** The heading shown when there is nothing to show. */
-  @Prop() emptyHeading = 'No status history yet';
+  /** The heading shown when there is nothing to show. Without it, the text `noStatusHistory` of the language of the page: "No status history yet" in English. */
+  @Prop() emptyHeading?: string;
   /** The text shown when there is nothing to show. */
   @Prop() emptyText = '';
   /** When a day becomes the active reading, by pointer or keyboard. detail: { index, date, status, note }. */
@@ -120,7 +121,7 @@ export class CfStatusStrip extends CfChart {
 
   override renderLoaded(): VNode {
     if (!this.days.length) {
-      return <cf-chart-empty-state size="sm" heading={this.emptyHeading} text={this.emptyText} icon="clock"></cf-chart-empty-state>;
+      return <cf-chart-empty-state size="sm" heading={this.emptyHeading ?? textOf(this.host, 'noStatusHistory')} text={this.emptyText} icon="clock"></cf-chart-empty-state>;
     }
     return super.renderLoaded();
   }

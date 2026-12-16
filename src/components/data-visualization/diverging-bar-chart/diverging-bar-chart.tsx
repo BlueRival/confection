@@ -11,6 +11,7 @@ import { nth } from '../../../shared/chart-parts/chart-parts.labels';
 import { FONT, LABEL_CHARS, ROW, TOP, AXIS_BAND, FEW_BARS, signed, leftBarPath } from './diverging-bar-chart.helpers';
 import type { DivergingPlot } from './diverging-bar-chart.types';
 import type { NumberFormat } from '../../../shared/setting-types';
+import { textOf } from '../../../shared/language/language';
 
 /**
  * A chart that compares a change across categories as horizontal bars that run right (increase) or left (decrease) from
@@ -40,14 +41,14 @@ export class CfDivergingBarChart extends CfChart {
   @Prop() override format: NumberFormat = 'percent';
   /** The order of the bars: value (largest increase first) or none (the order of the data). */
   @Prop() sort: 'value' | 'none' = 'value';
-  /** The name of the category column in the table of the data. */
-  @Prop() categoryLabel = 'Category';
-  /** The name of the value column in the table of the data. */
-  @Prop() valueLabel = 'Change';
-  /** The name of the bars above zero. */
-  @Prop() positiveLabel = 'Increase';
-  /** The name of the bars below zero. */
-  @Prop() negativeLabel = 'Decrease';
+  /** The name of the category column in the table of the data. Without it, the text `category` of the language of the page: "Category" in English. */
+  @Prop() categoryLabel?: string;
+  /** The name of the value column in the table of the data. Without it, the text `change` of the language of the page: "Change" in English. */
+  @Prop() valueLabel?: string;
+  /** The name of the bars above zero. Without it, the text `increase` of the language of the page: "Increase" in English. */
+  @Prop() positiveLabel?: string;
+  /** The name of the bars below zero. Without it, the text `decrease` of the language of the page: "Decrease" in English. */
+  @Prop() negativeLabel?: string;
 
   /** When a bar becomes the active reading, by pointer or keyboard. detail: { index, label, value }. */
   @Event({ eventName: 'cf-point-focus', bubbles: true, composed: true, cancelable: false }) cfPointFocus!: EventEmitter<{ index: number; label: string; value: number | null | undefined }>;
@@ -60,7 +61,7 @@ export class CfDivergingBarChart extends CfChart {
     return this.sort === 'none' ? rows : rows.sort((a, b) => (b.value ?? 0) - (a.value ?? 0));
   }
 
-  protected override get tableColumns(): string[] { return [this.categoryLabel, this.valueLabel]; }
+  protected override get tableColumns(): string[] { return [this.categoryLabel ?? textOf(this.host, 'category'), this.valueLabel ?? textOf(this.host, 'change')]; }
   protected override get tableRows(): string[][] { return this.points.map((p) => [p.label, signed(p.value, this.fmt)]); }
 
   override get height(): number { return TOP + this.points.length * (ROW[this.size] ?? ROW.md) + AXIS_BAND; }
@@ -69,7 +70,7 @@ export class CfDivergingBarChart extends CfChart {
     const p = this.points[i];
     if (!p) return null;
     const v = p.value ?? 0;
-    const side = v > 0 ? this.positiveLabel : v < 0 ? this.negativeLabel : 'No change';
+    const side = v > 0 ? this.positiveLabel ?? textOf(this.host, 'increase') : v < 0 ? this.negativeLabel ?? textOf(this.host, 'decrease') : 'No change';
     return { value: signed(p.value, this.fmt), label: `${p.label}, ${side.toLowerCase()}` };
   }
 
@@ -84,8 +85,8 @@ export class CfDivergingBarChart extends CfChart {
   protected override renderLegend(): VNode {
     return (
       <ul class="cf-legend" part="legend" role="list" aria-label="Key">
-        <li class="cf-legend__item"><span class="cf-legend__swatch cf-diverging-bar-chart__key--negative" aria-hidden="true"></span><span class="cf-legend__label">{this.negativeLabel}</span></li>
-        <li class="cf-legend__item"><span class="cf-legend__swatch cf-diverging-bar-chart__key--positive" aria-hidden="true"></span><span class="cf-legend__label">{this.positiveLabel}</span></li>
+        <li class="cf-legend__item"><span class="cf-legend__swatch cf-diverging-bar-chart__key--negative" aria-hidden="true"></span><span class="cf-legend__label">{this.negativeLabel ?? textOf(this.host, 'decrease')}</span></li>
+        <li class="cf-legend__item"><span class="cf-legend__swatch cf-diverging-bar-chart__key--positive" aria-hidden="true"></span><span class="cf-legend__label">{this.positiveLabel ?? textOf(this.host, 'increase')}</span></li>
       </ul>
     );
   }

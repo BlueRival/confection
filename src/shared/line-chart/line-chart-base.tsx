@@ -1,6 +1,6 @@
 // What the line chart and the charts built on it share. It is in a file of its own because Stencil reads the settings of a base class only
 // through an import. Renders the chart axis, tooltip, data table, legend, and line chart classes inside the shadow root.
-import { Fragment, Prop, h, Event } from '@stencil/core';
+import { Fragment, Prop, h, Event, getElement } from '@stencil/core';
 import type { EventEmitter } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { CfChart } from '../chart';
@@ -14,6 +14,7 @@ import type { ChartReference } from '../../components/data-visualization/referen
 import { valueAxis, lastValuesOf, endRoom, clampedScale, pathsOf, pathFor } from './line-chart.helpers';
 import type { LastValue } from './line-chart.helpers';
 import type { LineSeries, LineAnnotation } from './line-chart.types';
+import { textOf } from '../language/language';
 
 // The defaults of the settings that hold a list: a setting that is not given takes its default (shared/defaults.ts).
 const DEFAULTS = { series: [] as LineSeries[] };
@@ -55,8 +56,8 @@ export abstract class CfLineChartBase extends CfChart {
   @Prop() max?: number;
   /** Leaves out the legend. */
   @Prop() hideLegend = false;
-  /** The name of the date column in the table of the data. */
-  @Prop() dateLabel = 'Date';
+  /** The name of the date column in the table of the data. Without it, the text `date` of the language of the page: "Date" in English. */
+  @Prop() dateLabel?: string;
   /** When a date becomes the active reading, by pointer or keyboard. detail: { index, date, values }. */
   @Event({ eventName: 'cf-point-focus', bubbles: true, composed: true, cancelable: false }) cfPointFocus!: EventEmitter<{ index: number; date: string | undefined; values: Readonly<Record<string, number | null | undefined>> | undefined }>;
 
@@ -72,7 +73,7 @@ export abstract class CfLineChartBase extends CfChart {
 
   // One reading per date. The value text lists every series at that date, so the live announcement reads them all.
   protected override get points(): ChartPoint[] { return this.dates.map((d) => ({ label: LONG.format(time(d.date)), value: null, date: d.date })); }
-  protected override get tableColumns(): string[] { return [this.dateLabel, ...this.series.map((s) => s.label)]; }
+  protected override get tableColumns(): string[] { return [this.dateLabel ?? textOf(getElement(this), 'date'), ...this.series.map((s) => s.label)]; }
   protected override get tableRows(): string[][] {
     return this.dates.map((d) => [LONG.format(time(d.date)), ...this.series.map((s) => formatValue(d.values?.[s.key] ?? null, this.fmt))]);
   }

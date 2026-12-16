@@ -6,6 +6,7 @@ import { Icon } from '../../../shared/icon/icon';
 import { values } from '../../../generated/values';
 import { spaced } from '../../../shared/words';
 import type { SearchOption, SearchSuggestion } from './global-search.types';
+import { textOf } from '../../../shared/language/language';
 
 const MAX_SUGGESTIONS = 8;
 let nextId = 0;
@@ -50,8 +51,8 @@ export class CfGlobalSearch {
   @Prop({ mutable: true }) value = '';
   /** The accessible name of the item, read by a screen reader. */
   @Prop() label = spaced('Search', values.brand.name, values.brand.serviceName);
-  /** Example text shown while the field is empty. */
-  @Prop() placeholder = 'Projects, budgets';
+  /** Example text shown while the field is empty. Without it, the text `searchPlaceholder` of the language of the page: "Projects, budgets" in English. */
+  @Prop() placeholder?: string;
   /** The address of the results page. The search is sent to it. */
   @Prop() action = '';
   /** The name the value is sent under with a form. */
@@ -241,7 +242,7 @@ export class CfGlobalSearch {
         <div part="field" class="cf-global-search__field">
           <Icon name="search" class="cf-global-search__icon" />
           <input part="input" id="input" class="cf-global-search__input" type="text" name={this.name} value={this.value}
-            placeholder={this.placeholder} autocomplete="off" disabled={this.disabled}
+            placeholder={this.placeholder ?? textOf(this.host, 'searchPlaceholder')} autocomplete="off" disabled={this.disabled}
             role="combobox" aria-expanded={this.open ? 'true' : 'false'} aria-controls={`${this.uid}-popup`}
             aria-autocomplete="list" aria-activedescendant={activeId}
             onInput={this.handleInput} onKeyDown={this.handleKeydown} />

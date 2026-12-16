@@ -9,6 +9,7 @@ import { gridIndex, textWidth, thinEvery, LABEL_GAP, AXIS_GLYPH } from '../../..
 import { FONT, GAP, HEADER, ROW, scaleNameOf, stepOf } from './heatmap.helpers';
 import type { HeatLayout, HeatLine, HeatPoint } from './heatmap.types';
 import type { InfoScale } from '../../../generated/values';
+import { textOf } from '../../../shared/language/language';
 
 /**
  * A grid whose cells are tinted by value, such as spend for each account in each month. `rows` and `columns` are
@@ -46,12 +47,12 @@ export class CfHeatmap extends CfChart {
   @Prop() min?: number;
   /** The highest value. */
   @Prop() max?: number;
-  /** The name of the value column in the table of the data. */
-  @Prop() valueLabel = 'Value';
-  /** The name of the row column in the table of the data. */
-  @Prop() rowLabel = 'Row';
-  /** The heading shown when there is nothing to show. */
-  @Prop() emptyHeading = 'No data for this period';
+  /** The name of the value column in the table of the data. Without it, the text `value` of the language of the page: "Value" in English. */
+  @Prop() valueLabel?: string;
+  /** The name of the row column in the table of the data. Without it, the text `row` of the language of the page: "Row" in English. */
+  @Prop() rowLabel?: string;
+  /** The heading shown when there is nothing to show. Without it, the text `noDataForPeriod` of the language of the page: "No data for this period" in English. */
+  @Prop() emptyHeading?: string;
   /** The text shown when there is nothing to show. */
   @Prop() emptyText = '';
 
@@ -84,7 +85,7 @@ export class CfHeatmap extends CfChart {
     return this.rowList.flatMap((row, r) => this.columnList.map((col, c) => ({ label: col.label, series: row.label, value: this.valueAt(r, c), row: row.key, column: col.key })));
   }
 
-  protected override get tableColumns(): string[] { return [this.rowLabel, ...this.columnList.map((c) => c.label)]; }
+  protected override get tableColumns(): string[] { return [this.rowLabel ?? textOf(this.host, 'row'), ...this.columnList.map((c) => c.label)]; }
   protected override get tableRows(): string[][] { return this.rowList.map((row, r) => [row.label, ...this.columnList.map((_, c) => formatValue(this.valueAt(r, c), this.fmt))]); }
 
   protected override handleKey(event: KeyboardEvent): void {
@@ -132,7 +133,7 @@ export class CfHeatmap extends CfChart {
     return (
       <div class="cf-heatmap__scale" part="legend" role="img"
         aria-label={`Color scale from the lowest value, ${text(lo)}, to the highest value, ${text(hi)}.`}>
-        <span class="cf-heatmap__scale-title">{this.valueLabel}</span>
+        <span class="cf-heatmap__scale-title">{this.valueLabel ?? textOf(this.host, 'value')}</span>
         <span class="cf-heatmap__scale-value">{text(lo)}</span>
         <svg class="cf-heatmap__scale-svg" width="198" height="14" viewBox="0 0 198 14" aria-hidden="true">
           {Array.from({ length: 9 }, (_, i) => <rect class={`cf-heatmap__cell cf-heatmap__cell--${this.scaleClass()}-${i + 1}`} x={i * 22} y="0" width="22" height="14"></rect>)}
@@ -144,7 +145,7 @@ export class CfHeatmap extends CfChart {
 
   override renderLoaded(): VNode {
     if (!this.hasData) {
-      return <cf-chart-empty-state size={this.size} heading={this.emptyHeading} text={this.emptyText} icon="chart"></cf-chart-empty-state>;
+      return <cf-chart-empty-state size={this.size} heading={this.emptyHeading ?? textOf(this.host, 'noDataForPeriod')} text={this.emptyText} icon="chart"></cf-chart-empty-state>;
     }
     return super.renderLoaded();
   }

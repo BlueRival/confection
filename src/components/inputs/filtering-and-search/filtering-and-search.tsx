@@ -4,6 +4,7 @@ import type { EventEmitter, VNode } from '@stencil/core';
 import { Icon } from '../../../shared/icon/icon';
 import { SlotWatcher } from '../../../shared/slots';
 import type { AppliedFilter } from './filtering-and-search.types';
+import { textOf } from '../../../shared/language/language';
 
 // The typing of a slot element in JSX allows no `class`, so it is given as a spread.
 const FILTERS_SLOT = { class: 'cf-filtering-and-search__filters' };
@@ -59,14 +60,14 @@ export class CfFilteringAndSearch {
 
   /** The search text. */
   @Prop({ mutable: true }) q = '';
-  /** The label of the search field. */
-  @Prop() searchLabel = 'Search';
+  /** The label of the search field. Without it, the text `search` of the language of the page: "Search" in English. */
+  @Prop() searchLabel?: string;
   /** Text shown in the empty search field. */
   @Prop() searchPlaceholder = '';
   /** The text that states how many results there are. */
   @Prop() countText = '';
-  /** The text of the button that closes the filters on a narrow page. */
-  @Prop() doneLabel = 'Close filters';
+  /** The text of the button that closes the filters on a narrow page. Without it, the text `closeFilters` of the language of the page: "Close filters" in English. */
+  @Prop() doneLabel?: string;
   /** Whether the filters panel is open. */
   @Prop({ reflect: true, mutable: true }) open = false;
   /** The filters in use, each with a key and a label. */
@@ -155,7 +156,7 @@ export class CfFilteringAndSearch {
   private renderSearch(hasFilters: boolean, filterCount: number): VNode {
     return (
       <div part="search" class="cf-filtering-and-search__search" role="search">
-        <cf-text-input class="cf-filtering-and-search__search-field" label={this.searchLabel} type="search"
+        <cf-text-input class="cf-filtering-and-search__search-field" label={this.searchLabel ?? textOf(this.host, 'search')} type="search"
           placeholder={this.searchPlaceholder || undefined} value={this.q} onInput={this.handleSearch}></cf-text-input>
         {hasFilters ? (
           <button part="filters-button" type="button" class="cf-button cf-button--secondary cf-filtering-and-search__filters-button"
@@ -172,7 +173,7 @@ export class CfFilteringAndSearch {
     return (
       <div part="panel" class="cf-filtering-and-search__panel" id="filters-panel" onKeyDown={this.handlePanelKeydown}>
         <slot name="filters" {...FILTERS_SLOT}></slot>
-        <cf-button part="done" class="cf-filtering-and-search__panel-done" onClick={this.handleDone}>{this.doneLabel}</cf-button>
+        <cf-button part="done" class="cf-filtering-and-search__panel-done" onClick={this.handleDone}>{this.doneLabel ?? textOf(this.host, 'closeFilters')}</cf-button>
       </div>
     );
   }

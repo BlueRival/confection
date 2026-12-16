@@ -3,6 +3,7 @@ import { Component, Element, Prop, State, Watch, h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { headingTag } from '../../../shared/heading';
 import { SlotWatcher } from '../../../shared/slots';
+import { textOf } from '../../../shared/language/language';
 
 /**
  * A chart page shows several charts of one subject under shared filters. The eyebrow, the title, and the lead text
@@ -37,8 +38,8 @@ export class CfChartPage {
   @Prop() lead = '';
   /** The heading under the title that states the period and the scope of the charts. */
   @Prop() statement = '';
-  /** The label of the filter. */
-  @Prop() filterLabel = 'Filters';
+  /** The label of the filter. Without it, the text `filters` of the language of the page: "Filters" in English. */
+  @Prop() filterLabel?: string;
 
   @State() announcement = '';
 
@@ -69,7 +70,7 @@ export class CfChartPage {
       <div part="base" class="cf-chart-page">
         {this.heading ? <cf-page-header part="header" eyebrow={this.eyebrow || undefined} heading={this.heading} heading-level={level} lead={this.lead || undefined}></cf-page-header> : null}
         {this.slots.has('filters') ? (
-          <form part="filters" class="cf-chart-page__filters" aria-label={this.filterLabel} onSubmit={this.preventSubmit}><slot name="filters"></slot></form>
+          <form part="filters" class="cf-chart-page__filters" aria-label={this.filterLabel ?? textOf(this.host, 'filters')} onSubmit={this.preventSubmit}><slot name="filters"></slot></form>
         ) : null}
         {this.statement ? <Statement part="statement" class="cf-chart-page__statement">{this.statement}</Statement> : null}
         <div part="grid" class="cf-chart-page__grid"><slot></slot></div>

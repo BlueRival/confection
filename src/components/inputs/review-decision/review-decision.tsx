@@ -5,6 +5,7 @@ import { headingTag } from '../../../shared/heading';
 import type { HeadingTag } from '../../../shared/heading';
 import { SlotWatcher } from '../../../shared/slots';
 import type { ReviewCheck } from './review-decision.types';
+import { textOf } from '../../../shared/language/language';
 
 // The status pill tone of each evidence result word.
 const TONES: Record<string, string> = { Passed: 'success', Attached: 'success', 'Needs attention': 'warning', Failed: 'error', Missing: 'error' };
@@ -56,12 +57,12 @@ const RESULTS: Record<string, ResultLook> = {
 export class CfReviewDecision {
   @Element() host!: HTMLElement;
 
-  /** The heading above the summary of the request. */
-  @Prop() summaryHeading = 'Summary';
-  /** The heading above the evidence. */
-  @Prop() evidenceHeading = 'Evidence';
-  /** The heading above the decision. */
-  @Prop() decisionHeading = 'Decision';
+  /** The heading above the summary of the request. Without it, the text `summary` of the language of the page: "Summary" in English. */
+  @Prop() summaryHeading?: string;
+  /** The heading above the evidence. Without it, the text `evidence` of the language of the page: "Evidence" in English. */
+  @Prop() evidenceHeading?: string;
+  /** The heading above the decision. Without it, the text `decision` of the language of the page: "Decision" in English. */
+  @Prop() decisionHeading?: string;
   /** The level of the heading, from 1 to 6, that fits the outline of the page. */
   @Prop({ reflect: true }) headingLevel = 2;
   /** The decision that was recorded: approved, returned, or rejected. When set, it replaces the decision panel. */
@@ -129,13 +130,13 @@ export class CfReviewDecision {
       <div part="main" class="cf-review-decision__main">
         {this.slots.has('summary') ? (
           <div part="summary" class="cf-stack cf-slotted-container">
-            <Heading part="summary-heading" class="cf-section-heading">{this.summaryHeading}</Heading>
+            <Heading part="summary-heading" class="cf-section-heading">{this.summaryHeading ?? textOf(this.host, 'summary')}</Heading>
             <slot name="summary"></slot>
           </div>
         ) : null}
         {checks.length ? (
           <div part="evidence" class="cf-stack">
-            <Heading part="evidence-heading" class="cf-section-heading">{this.evidenceHeading}</Heading>
+            <Heading part="evidence-heading" class="cf-section-heading">{this.evidenceHeading ?? textOf(this.host, 'evidence')}</Heading>
             <ul part="evidence-list" class="cf-review-decision__evidence">{checks.map((check) => this.renderCheck(check))}</ul>
           </div>
         ) : null}
@@ -147,7 +148,7 @@ export class CfReviewDecision {
     if (this.result) return this.renderResult(Heading);
     return this.slots.has('decision') ? (
       <div part="decision" class="cf-review-decision__decision">
-        <Heading part="decision-heading" class="cf-section-heading">{this.decisionHeading}</Heading>
+        <Heading part="decision-heading" class="cf-section-heading">{this.decisionHeading ?? textOf(this.host, 'decision')}</Heading>
         <slot name="decision"></slot>
       </div>
     ) : null;

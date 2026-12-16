@@ -5,6 +5,7 @@ import type { VNode } from '@stencil/core';
 import { applyDefaults } from '../../../shared/defaults';
 import { Icon } from '../../../shared/icon/icon';
 import type { LegendItem, SeriesToggleDetail } from './interactive-legend.types';
+import { textOf } from '../../../shared/language/language';
 
 // The defaults of the settings that hold a list: a setting that is not given takes its default (shared/defaults.ts).
 const DEFAULTS = { items: [] as LegendItem[], hidden: [] as string[] };
@@ -36,8 +37,8 @@ export class CfInteractiveLegend {
   @Prop({ mutable: true }) items: LegendItem[] = [];
   /** The keys of the series that are switched off. */
   @Prop({ mutable: true }) hidden: string[] = [];
-  /** The accessible name of the legend. */
-  @Prop() label = 'Series';
+  /** The accessible name of the legend. Without it, the text `series` of the language of the page: "Series" in English. */
+  @Prop() label?: string;
   /** The fewest series that must stay on. */
   @Prop() minVisible = 1;
 
@@ -94,7 +95,7 @@ export class CfInteractiveLegend {
   render() {
     const atMinimum = this.visibleCount <= this.minVisible;
     return [
-      <div class="cf-interactive-legend" part="legend" role="group" aria-label={this.label}>
+      <div class="cf-interactive-legend" part="legend" role="group" aria-label={this.label ?? textOf(this.host, 'series')}>
         {this.items.map((item, i) => this.renderItem(item, i, atMinimum))}
         {this.hidden.length ? <button type="button" class="cf-interactive-legend__reset" part="reset" onClick={this.showAll}>Show all</button> : null}
       </div>,

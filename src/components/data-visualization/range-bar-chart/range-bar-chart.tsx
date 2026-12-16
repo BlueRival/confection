@@ -7,6 +7,7 @@ import { fitTicks } from '../../../shared/chart-parts/chart-parts';
 import { nth } from '../../../shared/chart-parts/chart-parts.labels';
 import { AXIS_BAND, FONT, LABEL_CHARS, NAME_SHARE, ROW, SMALLEST_BAR, TOP, VALUE_GAP, rangeRows } from './range-bar-chart.helpers';
 import type { RangeBarPlot, RangePointFocus, RangeRow } from './range-bar-chart.types';
+import { textOf } from '../../../shared/language/language';
 
 /**
  * A chart that shows a low and a high value for each category, as a bar that runs from one to the other. `data` is
@@ -33,12 +34,12 @@ export class CfRangeBarChart extends CfChart {
 
   /** The categorical color of the bars, from 1 to 8. */
   @Prop() color = 1;
-  /** The name of the category column in the table of the data. */
-  @Prop() categoryLabel = 'Category';
-  /** The name of the column of low values in the table of the data. */
-  @Prop() lowLabel = 'Low';
-  /** The name of the column of high values in the table of the data. */
-  @Prop() highLabel = 'High';
+  /** The name of the category column in the table of the data. Without it, the text `category` of the language of the page: "Category" in English. */
+  @Prop() categoryLabel?: string;
+  /** The name of the column of low values in the table of the data. Without it, the text `low` of the language of the page: "Low" in English. */
+  @Prop() lowLabel?: string;
+  /** The name of the column of high values in the table of the data. Without it, the text `high` of the language of the page: "High" in English. */
+  @Prop() highLabel?: string;
   /** When a bar becomes the active reading, by pointer or keyboard. detail: { index, label, from, to }. */
   @Event({ eventName: 'cf-point-focus', bubbles: true, composed: true, cancelable: false }) cfPointFocus!: EventEmitter<RangePointFocus>;
 
@@ -47,7 +48,7 @@ export class CfRangeBarChart extends CfChart {
   private get rows(): RangeRow[] { return rangeRows(this.data); }
   protected override get readUnit(): string { return 'range'; }
   protected override get points(): ChartPoint[] { return this.rows.map(({ label, range }) => ({ label, value: range?.[1] ?? null })); }
-  protected override get tableColumns(): string[] { return [this.categoryLabel, this.lowLabel, this.highLabel]; }
+  protected override get tableColumns(): string[] { return [this.categoryLabel ?? textOf(this.host, 'category'), this.lowLabel ?? textOf(this.host, 'low'), this.highLabel ?? textOf(this.host, 'high')]; }
   protected override get tableRows(): string[][] {
     return this.rows.map(({ label, range }) => [label, formatValue(range?.[0], this.fmt), formatValue(range?.[1], this.fmt)]);
   }

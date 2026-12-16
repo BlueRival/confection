@@ -2,7 +2,7 @@
 // of a base class only through an import. A subclass sets `prefix` (its CSS class prefix), `kind`, and `lines`: [{ key, label, type: 'actual' | 'ideal',
 // slot, values }], with `values` aligned to `data` and `null` where a date has no value yet. Renders the css-elements chart axis, tooltip, data table,
 // legend, and burn chart classes inside the shadow root.
-import { Fragment, Prop, h, Event } from '@stencil/core';
+import { Fragment, Prop, h, Event, getElement } from '@stencil/core';
 import type { EventEmitter } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { CfChart } from '../chart';
@@ -12,10 +12,11 @@ import { LONG, SHORT, dateAxisLabels, tickColumn, time } from '../chart-parts/ch
 import { nth } from '../chart-parts/chart-parts.labels';
 import { FONT, burnPath, burnRuns, idealValues, labelEnds, lastEnd } from './burn-chart.helpers';
 import type { BurnFrame, BurnLine } from './burn-chart.types';
+import { textOf } from '../language/language';
 
 export abstract class CfBurnChartBase extends CfChart {
-  /** The name of the date column in the table of the data. */
-  @Prop() dateLabel = 'Date';
+  /** The name of the date column in the table of the data. Without it, the text `date` of the language of the page: "Date" in English. */
+  @Prop() dateLabel?: string;
 
   /** When a date becomes the active reading, by pointer or keyboard. detail: { index, date, values }. */
   @Event({ eventName: 'cf-point-focus', bubbles: true, composed: true, cancelable: false }) cfPointFocus!: EventEmitter<{ index: number; date: string | undefined; values: Record<string, number | null | undefined> }>;
@@ -29,7 +30,7 @@ export abstract class CfBurnChartBase extends CfChart {
   protected ideal(from: number, to: number): number[] { return idealValues(this.dates.map((d) => time(d.date)), from, to); }
 
   protected override get points(): ChartPoint[] { return this.dates.map((d) => ({ label: LONG.format(time(d.date)), value: null })); }
-  protected override get tableColumns(): string[] { return [this.dateLabel, ...this.lines.map((l) => l.label)]; }
+  protected override get tableColumns(): string[] { return [this.dateLabel ?? textOf(getElement(this), 'date'), ...this.lines.map((l) => l.label)]; }
   protected override get tableRows(): string[][] {
     return this.dates.map((d, i) => [LONG.format(time(d.date)), ...this.lines.map((l) => formatValue(l.values[i], this.fmt))]);
   }

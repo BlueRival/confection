@@ -12,6 +12,7 @@ import {
 } from './gantt-chart.helpers';
 import { dependency, groupRow, headerCells, headerLabels, legendOf, taskRow } from './gantt-chart.parts';
 import type { GanttFrame, GanttLayout, GanttPhase, GanttPhaseSlot, GanttRow, GanttRowKind, GanttTask, GanttPointFocus } from './gantt-chart.types';
+import { textOf } from '../../../shared/language/language';
 
 /**
  * A chart that shows tasks as horizontal bars on a date axis, grouped by phase, with today marked. `tasks` is
@@ -48,8 +49,8 @@ export class CfGanttChart extends CfChart {
   @Prop() today = '';
   /** Draws the connectors between a task and the tasks it depends on. */
   @Prop() dependencies = true;
-  /** The heading shown when there is nothing to show. */
-  @Prop() emptyHeading = 'No tasks in this plan';
+  /** The heading shown when there is nothing to show. Without it, the text `noTasks` of the language of the page: "No tasks in this plan" in English. */
+  @Prop() emptyHeading?: string;
   /** The text shown when there is nothing to show. */
   @Prop() emptyText = '';
 
@@ -108,7 +109,7 @@ export class CfGanttChart extends CfChart {
 
   override renderLoaded(): VNode {
     if (!this.hasData) {
-      return <cf-chart-empty-state size={this.size} heading={this.emptyHeading} text={this.emptyText} icon="calendar"></cf-chart-empty-state>;
+      return <cf-chart-empty-state size={this.size} heading={this.emptyHeading ?? textOf(this.host, 'noTasks')} text={this.emptyText} icon="calendar"></cf-chart-empty-state>;
     }
     return super.renderLoaded();
   }

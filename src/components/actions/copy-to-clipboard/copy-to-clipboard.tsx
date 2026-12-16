@@ -7,6 +7,7 @@ import type { IconName } from '../../../shared/icon/icon-paths';
 import { marked } from '../../../shared/text-kinds';
 import { announce } from '../../../shared/live-region-announcer/live-region-announcer.helpers';
 import type { Size } from '../../../shared/setting-types';
+import { textOf } from '../../../shared/language/language';
 
 const COPIED = 'Copied';
 const FAILED = 'Could not copy';
@@ -55,8 +56,8 @@ export class CfCopyToClipboard {
   @Prop() value = '';
   /** A CSS selector of the element whose text is copied, when no value is set. */
   @Prop() target = '';
-  /** The text of the button while it is at rest. */
-  @Prop() label = 'Copy';
+  /** The text of the button while it is at rest. Without it, the text `copy` of the language of the page: "Copy" in English. */
+  @Prop() label?: string;
   /** How much the button stands out. */
   @Prop({ reflect: true }) variant: 'secondary' | 'tertiary' = 'secondary';
   /** The height of the button. */
@@ -159,10 +160,10 @@ export class CfCopyToClipboard {
       'cf-copy-to-clipboard__button--failed': this.state === 'failed',
     };
     const iconName = STATE_ICONS[this.state] ?? 'copy';
-    const text = { idle: this.label, copied: COPIED, failed: FAILED }[this.state] ?? this.label;
+    const text = { idle: this.label ?? textOf(this.host, 'copy'), copied: COPIED, failed: FAILED }[this.state] ?? this.label ?? textOf(this.host, 'copy');
     return (
       <button part="button" type="button" class={classes} disabled={this.disabled}
-        aria-label={this.iconOnly ? this.label : undefined} onClick={this.handleClick}>
+        aria-label={this.iconOnly ? this.label ?? textOf(this.host, 'copy') : undefined} onClick={this.handleClick}>
         <Icon name={iconName} class="cf-button__icon" />
         {this.iconOnly ? null : <span>{text}</span>}
       </button>

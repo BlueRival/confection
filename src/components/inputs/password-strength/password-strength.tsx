@@ -4,6 +4,7 @@ import { applyDefaults } from '../../../shared/defaults';
 import { FollowedField } from '../../../shared/followed-field';
 import { Icon } from '../../../shared/icon/icon';
 import type { PasswordRule } from './password-strength.types';
+import { textOf } from '../../../shared/language/language';
 
 // The defaults of the settings that hold a list: a setting that is not given takes its default (shared/defaults.ts).
 const DEFAULTS = { rules: [] as PasswordRule[] };
@@ -40,8 +41,8 @@ export class CfPasswordStrength {
 
   /** The id of the password field. */
   @Prop() for?: string;
-  /** The line above the rules. */
-  @Prop() heading = 'Your password must have:';
+  /** The line above the rules. Without it, the text `passwordRules` of the language of the page: "Your password must have:" in English. */
+  @Prop() heading?: string;
   /** The rules, in the order they are shown. */
   @Prop({ mutable: true }) rules: PasswordRule[] = [];
 
@@ -109,7 +110,7 @@ export class CfPasswordStrength {
         <slot onSlotchange={this.handleSlotChange}></slot>
         {this.rules.length > 0 ? (
           <div>
-            <p part="heading" id="heading" class="cf-password-strength__heading">{this.heading}</p>
+            <p part="heading" id="heading" class="cf-password-strength__heading">{this.heading ?? textOf(this.host, 'passwordRules')}</p>
             <ul part="list" class="cf-password-strength__rules" role="list" aria-labelledby="heading">
               {this.rules.map((rule, i) => this.renderRule(rule, this.met[i] ?? false))}
             </ul>

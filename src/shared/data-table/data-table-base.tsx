@@ -1,6 +1,6 @@
 // What the data table and the selectable table share. It is in a file of its own because Stencil reads the settings of a
 // base class only through an import. The two components extend it and add what is theirs.
-import { Method, Prop, State, h, Watch, Event } from '@stencil/core';
+import { Method, Prop, State, h, Watch, Event, getElement } from '@stencil/core';
 import type { EventEmitter } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { applyDefaults } from '../defaults';
@@ -11,6 +11,7 @@ import { cellClasses, dataTableCheckbox, sortRows, drawnCell } from './data-tabl
 import type { DataColumn, DataRow, SelectedIds, SkeletonColumn, SortDirection } from './data-table.types';
 import { detailRow, toggleCell, toggleHead } from './row-detail';
 import { resizeObserver } from '../observers';
+import { textOf } from '../language/language';
 
 const SKELETON_WIDTHS = ['', 'medium', 'short'];
 // The defaults of the settings that hold a list: a setting that is not given takes its default (shared/defaults.ts).
@@ -48,8 +49,8 @@ export abstract class CfDataTableBase extends CfSkeletonElement {
   @Prop() override skeletonRows = DEFAULT_SKELETON_ROWS;
   /** How much space a row takes: comfortable or compact. */
   @Prop({ reflect: true }) density: 'comfortable' | 'compact' = 'comfortable';
-  /** The text shown when there are no rows. */
-  @Prop() emptyMessage = 'No items to show.';
+  /** The text shown when there are no rows. Without it, the text `noItems` of the language of the page: "No items to show." in English. */
+  @Prop() emptyMessage?: string;
   /** Leaves sorting and filtering to the server and only announces what the reader asked for. */
   @Prop({ reflect: true }) serverSide = false;
   /** The key of the column the rows are sorted by. */
@@ -374,7 +375,7 @@ export abstract class CfDataTableBase extends CfSkeletonElement {
         <td colSpan={this.columnCount()} part="empty" class="cf-table__cell cf-data-table__empty">
           <div class="cf-data-table__empty-content">
             <Icon name="document" class="cf-data-table__empty-icon" />
-            <p class="cf-data-table__empty-message">{this.emptyMessage}</p>
+            <p class="cf-data-table__empty-message">{this.emptyMessage ?? textOf(getElement(this), 'noItems')}</p>
           </div>
         </td>
       </tr>

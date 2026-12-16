@@ -5,6 +5,7 @@ import { CfFieldPair } from '../../../shared/field-pair';
 import type { PairProblem } from '../../../shared/field-pair';
 import { formatTime } from '../../../shared/times';
 import { savedEntries } from '../../../shared/form-state';
+import { textOf } from '../../../shared/language/language';
 
 /**
  * A start and an end time on one day, in one group, such as opening hours or a room booking. Both fields accept typing,
@@ -37,10 +38,10 @@ export class CfTimeRangePicker extends CfFieldPair {
   @Prop({ mutable: true }) start = '';
   /** The end time, as hh:mm in 24 hours, such as 17:00. */
   @Prop({ mutable: true }) end = '';
-  /** The label of the start field. */
-  @Prop() startLabel = 'Start';
-  /** The label of the end field. */
-  @Prop() endLabel = 'End';
+  /** The label of the start field. Without it, the text `start` of the language of the page: "Start" in English. */
+  @Prop() startLabel?: string;
+  /** The label of the end field. Without it, the text `end` of the language of the page: "End" in English. */
+  @Prop() endLabel?: string;
   /** The name the start time is sent under with a form. The default is the name followed by "-start". */
   @Prop() startName = '';
   /** The name the end time is sent under with a form. The default is the name followed by "-end". */
@@ -105,7 +106,7 @@ export class CfTimeRangePicker extends CfFieldPair {
 
   private renderPicker(which: 'start' | 'end', min: string): VNode {
     return (
-      <cf-time-picker key={`${which}-${this._resets}`} part={which} class="cf-field-pair__field" label={which === 'start' ? this.startLabel : this.endLabel}
+      <cf-time-picker key={`${which}-${this._resets}`} part={which} class="cf-field-pair__field" label={which === 'start' ? this.startLabel ?? textOf(this.host, 'start') : this.endLabel ?? textOf(this.host, 'end')}
         value={this[which]} min={min} max={this.max} step={this.step} zone={this.zone} zoneName={this.zoneName}
         required={this.required} disabled={this.disabled} onInput={this.handlePickerInput} onChange={this.handlePickerChange}></cf-time-picker>
     );

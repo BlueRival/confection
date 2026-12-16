@@ -3,6 +3,7 @@ import { Component, Element, Event, Method, Prop, h } from '@stencil/core';
 import type { EventEmitter, VNode } from '@stencil/core';
 import { ChildItems } from '../../../shared/slots';
 import { focusSectionHeading, linkOf, sectionName } from './settings-screen.helpers';
+import { textOf } from '../../../shared/language/language';
 
 /**
  * A settings screen groups the settings of one subject into sections, with a navigation of the sections beside them.
@@ -29,8 +30,8 @@ export class CfSettingsScreen {
 
   /** The name of the section that is shown. */
   @Prop({ reflect: true, mutable: true }) group = '';
-  /** The accessible name of the navigation of sections. */
-  @Prop() navLabel = 'Settings groups';
+  /** The accessible name of the navigation of sections. Without it, the text `settingsGroups` of the language of the page: "Settings groups" in English. */
+  @Prop() navLabel?: string;
 
   private readonly items = new ChildItems(() => this.host, 'cf-settings-section', 'section');
 
@@ -69,7 +70,7 @@ export class CfSettingsScreen {
     return (
       <div part="base" class="cf-settings-screen">
         <div part="nav" class="cf-settings-screen__nav" onClick={this.handleNav}>
-          <cf-side-navigation label={this.navLabel} toggle-label={this.navLabel} items={sections.map((section) => linkOf(section, this.group))}></cf-side-navigation>
+          <cf-side-navigation label={this.navLabel ?? textOf(this.host, 'settingsGroups')} toggle-label={this.navLabel ?? textOf(this.host, 'settingsGroups')} items={sections.map((section) => linkOf(section, this.group))}></cf-side-navigation>
         </div>
         <div part="sections" class="cf-settings-screen__sections">
           {sections.map((_, index) => <slot name={this.items.slotName(index)}></slot>)}

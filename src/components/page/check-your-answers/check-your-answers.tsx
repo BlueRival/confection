@@ -4,6 +4,7 @@ import type { EventEmitter, VNode } from '@stencil/core';
 import { whenDrawn } from '../../../shared/drawn';
 import { SlotWatcher } from '../../../shared/slots';
 import { targetChecked } from './check-your-answers.helpers';
+import { textOf } from '../../../shared/language/language';
 
 /**
  * Check your answers shows every answer the reader gave, grouped in sections, with a way to change each one before the
@@ -42,16 +43,16 @@ export class CfCheckYourAnswers {
   @Prop({ reflect: true }) headingLevel = 1;
   /** How much of the request is complete, as a percent from 0 to 100. A progress bar shows when it is above 0. */
   @Prop() progress = 0;
-  /** The accessible name of the progress indicator. */
-  @Prop() progressLabel = 'Progress';
+  /** The accessible name of the progress indicator. Without it, the text `progress` of the language of the page: "Progress" in English. */
+  @Prop() progressLabel?: string;
   /** The text of the link that goes back. */
   @Prop() backLabel = '';
   /** The label of the declaration checkbox. Without it no declaration is shown. */
   @Prop() declarationLabel = '';
-  /** The error shown when the request is submitted without the declaration. */
-  @Prop() declarationError = 'Select the box to confirm your request';
-  /** The text of the button that submits the request. */
-  @Prop() submitLabel = 'Submit request';
+  /** The error shown when the request is submitted without the declaration. Without it, the text `confirmRequestError` of the language of the page: "Select the box to confirm your request" in English. */
+  @Prop() declarationError?: string;
+  /** The text of the button that submits the request. Without it, the text `submitRequest` of the language of the page: "Submit request" in English. */
+  @Prop() submitLabel?: string;
   /** Shows the error of the declaration. */
   @Prop({ reflect: true, mutable: true }) showError = false;
   /** Whether the declaration is checked. */
@@ -103,26 +104,26 @@ export class CfCheckYourAnswers {
     if (!this.declarationLabel) return null;
     return (
       <div part="declaration" class="cf-check-your-answers__declaration">
-        <cf-checkbox id="f-declaration" name="declaration" label={this.declarationLabel} error={this.showError ? this.declarationError : ''}
+        <cf-checkbox id="f-declaration" name="declaration" label={this.declarationLabel} error={this.showError ? this.declarationError ?? textOf(this.host, 'confirmRequestError') : ''}
           checked={this.declared} onChange={this.handleDeclare}></cf-checkbox>
       </div>
     );
   }
 
   render(): VNode {
-    const errors = this.showError && this.declarationLabel ? [{ href: '#f-declaration', message: this.declarationError }] : [];
+    const errors = this.showError && this.declarationLabel ? [{ href: '#f-declaration', message: (this.declarationError ?? textOf(this.host, 'confirmRequestError')) }] : [];
     return (
       <form noValidate onSubmit={this.handleSubmit}>
         <cf-form-page part="page" eyebrow={this.eyebrow || undefined} heading={this.heading} heading-level={this.headingLevel}>
           {this.backLabel ? <cf-button slot="nav" class="cf-multi-step-form__back" variant="tertiary" iconStart="arrow-left" onClick={this.handleBack}>{this.backLabel}</cf-button> : null}
           <cf-error-summary slot="errors" errors={errors}></cf-error-summary>
-          {this.progress > 0 ? <cf-progress-bar slot="progress" size="sm" label={this.progressLabel} value={this.progress} valueText={`${this.progress} percent complete`}></cf-progress-bar> : null}
+          {this.progress > 0 ? <cf-progress-bar slot="progress" size="sm" label={this.progressLabel ?? textOf(this.host, 'progress')} value={this.progress} valueText={`${this.progress} percent complete`}></cf-progress-bar> : null}
           {this.slots.has('status') ? <div slot="status"><slot name="status"></slot></div> : null}
           <div part="content" class="cf-check-your-answers">
             <slot></slot>
             {this.renderDeclaration()}
           </div>
-          <cf-button slot="actions" type="submit" loading={this.busy}>{this.submitLabel}</cf-button>
+          <cf-button slot="actions" type="submit" loading={this.busy}>{this.submitLabel ?? textOf(this.host, 'submitRequest')}</cf-button>
         </cf-form-page>
       </form>
     );

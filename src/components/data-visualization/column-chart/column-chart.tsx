@@ -10,6 +10,7 @@ import { nth } from '../../../shared/chart-parts/chart-parts.labels';
 import type { ChartReference } from '../reference-line/reference-line.types';
 import { FONT, short, long } from '../../../shared/column-chart/column-chart.helpers';
 import type { ColumnAnnotation, ColumnPlot, ColumnPoint } from './column-chart.types';
+import { textOf } from '../../../shared/language/language';
 
 /**
  * A chart that shows one value for each date or period as vertical columns. It holds many columns, such as 30 days.
@@ -43,10 +44,10 @@ export class CfColumnChart extends CfChart {
   @Prop() references: ChartReference[] = [];
   /** Notes to place on the chart, each at a data point. */
   @Prop() annotations: ColumnAnnotation[] = [];
-  /** The name of the category column in the table of the data. */
-  @Prop() categoryLabel = 'Date';
-  /** The name of the value column in the table of the data. */
-  @Prop() valueLabel = 'Value';
+  /** The name of the category column in the table of the data. Without it, the text `date` of the language of the page: "Date" in English. */
+  @Prop() categoryLabel?: string;
+  /** The name of the value column in the table of the data. Without it, the text `value` of the language of the page: "Value" in English. */
+  @Prop() valueLabel?: string;
 
   /** When a column becomes the active reading, by pointer or keyboard. detail: { index, label, value }. */
   @Event({ eventName: 'cf-point-focus', bubbles: true, composed: true, cancelable: false }) cfPointFocus!: EventEmitter<{ index: number; label: string; value: number | null | undefined }>;
@@ -54,7 +55,7 @@ export class CfColumnChart extends CfChart {
   protected override kind = 'Column chart';
 
   protected override get points(): ColumnPoint[] { return (this.data ?? []).map((d) => ({ label: long(d.label), axis: short(d.label), value: d.value })); }
-  protected override get tableColumns(): string[] { return [this.categoryLabel, this.valueLabel]; }
+  protected override get tableColumns(): string[] { return [this.categoryLabel ?? textOf(this.host, 'date'), this.valueLabel ?? textOf(this.host, 'value')]; }
   protected override get tableRows(): string[][] { return this.points.map((p) => [p.label, formatValue(p.value, this.fmt)]); }
 
   override componentDidRender(): void {

@@ -2,6 +2,7 @@
 import { Component, Element, Prop, Watch, h } from '@stencil/core';
 import { resizeObserver } from '../../../shared/observers';
 import { SlotWatcher } from '../../../shared/slots';
+import { textOf } from '../../../shared/language/language';
 
 /**
  * The app shell is the frame of an application screen: the skip link, a banner, the app header, the side
@@ -40,10 +41,10 @@ export class CfAppShell {
 
   /** How much space a row takes. */
   @Prop({ reflect: true }) density: 'default' | 'compact' = 'default';
-  /** The text of the link that skips to the main content. */
-  @Prop() skipLabel = 'Skip to main content';
-  /** The accessible name of the supporting pane. */
-  @Prop() paneLabel = 'Supporting information';
+  /** The text of the link that skips to the main content. Without it, the text `skipToContent` of the language of the page: "Skip to main content" in English. */
+  @Prop() skipLabel?: string;
+  /** The accessible name of the supporting pane. Without it, the text `supportingInformation` of the language of the page: "Supporting information" in English. */
+  @Prop() paneLabel?: string;
 
   private readonly slots = new SlotWatcher(() => this.host);
   private header: HTMLElement | undefined;
@@ -93,7 +94,7 @@ export class CfAppShell {
     const classes = { 'cf-app-shell': true, 'cf-app-shell--no-nav': !hasNav };
     return (
       <div part="base" class={classes}>
-        <a part="skip-link" class="cf-skip-link" href="#main-content" onClick={this.skip}>{this.skipLabel}</a>
+        <a part="skip-link" class="cf-skip-link" href="#main-content" onClick={this.skip}>{this.skipLabel ?? textOf(this.host, 'skipToContent')}</a>
         {this.slots.has('banner') ? <div part="banner" class="cf-app-shell__banner"><slot name="banner"></slot></div> : null}
         <div part="header" class="cf-app-shell__header" ref={(one) => { this.header = one; }}><slot name="header"></slot></div>
         <div part="body" class="cf-app-shell__body">
@@ -102,7 +103,7 @@ export class CfAppShell {
             <main part="main" class="cf-app-shell__main" id="main-content" tabindex={-1}>
               <div class="cf-app-shell__content cf-slotted-container"><slot></slot></div>
             </main>
-            {this.slots.has('pane') ? <aside part="pane" class="cf-app-shell__pane cf-slotted-container" aria-label={this.paneLabel}><slot name="pane"></slot></aside> : null}
+            {this.slots.has('pane') ? <aside part="pane" class="cf-app-shell__pane cf-slotted-container" aria-label={this.paneLabel ?? textOf(this.host, 'supportingInformation')}><slot name="pane"></slot></aside> : null}
           </div>
         </div>
         <div part="footer" class="cf-app-shell__footer"><slot name="footer"></slot></div>

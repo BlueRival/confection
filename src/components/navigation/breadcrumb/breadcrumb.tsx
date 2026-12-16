@@ -3,6 +3,7 @@ import { Component, Element, Prop, forceUpdate, h } from '@stencil/core';
 import { Icon } from '../../../shared/icon/icon';
 import type { BreadcrumbLevel } from './breadcrumb.types';
 import { mutationObserver } from '../../../shared/observers';
+import { textOf } from '../../../shared/language/language';
 
 /**
  * A breadcrumb is a trail of links from the home page to the current page. Each level is a `cf-breadcrumb-item`
@@ -26,8 +27,8 @@ import { mutationObserver } from '../../../shared/observers';
 export class CfBreadcrumb {
   @Element() host!: HTMLElement;
 
-  /** The accessible name of the breadcrumb, read by a screen reader. */
-  @Prop() label = 'Breadcrumb';
+  /** The accessible name of the breadcrumb, read by a screen reader. Without it, the text `breadcrumb` of the language of the page: "Breadcrumb" in English. */
+  @Prop() label?: string;
   /** Set this array of { text, href } instead of the child tags. The last entry has no href. */
   @Prop({ mutable: true }) trail: BreadcrumbLevel[] = [];
 
@@ -62,7 +63,7 @@ export class CfBreadcrumb {
     const levels = this.levels();
     const parent = levels.length > 1 ? levels[levels.length - 2] : null;
     return (
-      <nav part="base" class="cf-breadcrumb" aria-label={this.label || 'Breadcrumb'}>
+      <nav part="base" class="cf-breadcrumb" aria-label={(this.label ?? textOf(this.host, 'breadcrumb')) || 'Breadcrumb'}>
         {parent ? <a part="back" class="cf-breadcrumb__back" href={parent.href || '#'}><Icon name="arrow-left" class="cf-breadcrumb__icon" />Back to {parent.text}</a> : null}
         <ol part="list" class="cf-breadcrumb__list">
           {levels.map((level) => this.renderLevel(level))}

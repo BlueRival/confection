@@ -9,6 +9,7 @@ import type { ChartReading } from '../../../shared/chart.helpers';
 import { fitLines } from '../../../shared/chart-parts/chart-parts';
 import { FONT, HEIGHTS, GROUP_GAP, LEAF_GAP, PAD, LINE, NAME_LINES, squarify, treemapGroups } from './treemap.helpers';
 import type { Rect, TreemapGroup, TreemapPoint } from './treemap.types';
+import { textOf } from '../../../shared/language/language';
 
 /**
  * A chart that shows parts of a whole as nested rectangles, with area in proportion to value. `data` is a list of
@@ -35,10 +36,10 @@ import type { Rect, TreemapGroup, TreemapPoint } from './treemap.types';
 export class CfTreemap extends CfChart {
   @Element() host!: HTMLElement;
 
-  /** The name of the item column in the table of the data. */
-  @Prop() itemLabel = 'Item';
-  /** The name of the value column in the table of the data. */
-  @Prop() valueLabel = 'Value';
+  /** The name of the item column in the table of the data. Without it, the text `item` of the language of the page: "Item" in English. */
+  @Prop() itemLabel?: string;
+  /** The name of the value column in the table of the data. Without it, the text `value` of the language of the page: "Value" in English. */
+  @Prop() valueLabel?: string;
   /** When a tile becomes the active reading, by pointer or keyboard. detail: { index, label, group, value, share }. */
   @Event({ eventName: 'cf-point-focus', bubbles: true, composed: true, cancelable: false }) cfPointFocus!: EventEmitter<{ index: number; label: string; group: string | undefined; value: number; share: number }>;
 
@@ -62,7 +63,7 @@ export class CfTreemap extends CfChart {
     })));
   }
 
-  protected override get tableColumns(): string[] { return [this.itemLabel, this.valueLabel, 'Share of total']; }
+  protected override get tableColumns(): string[] { return [this.itemLabel ?? textOf(this.host, 'item'), this.valueLabel ?? textOf(this.host, 'value'), 'Share of total']; }
   protected override get tableRows(): string[][] { return this.points.map((p) => [p.label, formatValue(p.value, this.fmt), formatValue(p.share, { format: 'percent' })]); }
 
   protected override reading(i: number = this.active): ChartReading | null {

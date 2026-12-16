@@ -1,6 +1,6 @@
 // What the stacked bar chart and the stacked column chart share. It is in a file of its own because Stencil reads the settings of a base class only
 // through an import. Renders the css-elements chart axis, tooltip, data table, legend, and stacked bar chart classes inside the shadow root.
-import { Fragment, Prop, h, Event } from '@stencil/core';
+import { Fragment, Prop, h, Event, getElement } from '@stencil/core';
 import type { EventEmitter } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { CfChart } from '../chart';
@@ -10,6 +10,7 @@ import { fitTicks, nameChars } from '../chart-parts/chart-parts';
 import { nth } from '../chart-parts/chart-parts.labels';
 import { AXIS_BAND, FONT, GAP, ROW, SEGMENT_PADDING, TOP, partsOf, spansOf, stackPoints } from './stacked-bar-chart.helpers';
 import type { StackPart, StackPoint, StackReading, StackSeries, StackSpan } from './stacked-bar-chart.types';
+import { textOf } from '../language/language';
 
 // What renderPlot measures once and the parts of the drawing share.
 interface BarPlot {
@@ -29,8 +30,8 @@ export abstract class CfStackedBarChartBase extends CfChart {
   @Prop() series: StackSeries[] = [];
   /** The order of the bars: total (largest first) or none (the order of the data). */
   @Prop() sort: 'total' | 'none' = 'total';
-  /** The name of the category column in the table of the data. */
-  @Prop() categoryLabel = 'Category';
+  /** The name of the category column in the table of the data. Without it, the text `category` of the language of the page: "Category" in English. */
+  @Prop() categoryLabel?: string;
   /** When a bar becomes the active reading, by pointer or keyboard. detail: { index, label, value, values }. */
   @Event({ eventName: 'cf-point-focus', bubbles: true, composed: true, cancelable: false }) cfPointFocus!: EventEmitter<{ index: number; label: string | undefined; value: number | null | undefined; values: Record<string, number | null | undefined> }>;
 
@@ -42,7 +43,7 @@ export abstract class CfStackedBarChartBase extends CfChart {
   // The bars in display order, largest total first unless sort is "none".
   protected override get points(): StackPoint[] { return stackPoints(this.data ?? [], this.parts, this.sort); }
 
-  protected override get tableColumns(): string[] { return [this.categoryLabel, ...this.parts.map((p) => p.label), 'Total']; }
+  protected override get tableColumns(): string[] { return [this.categoryLabel ?? textOf(getElement(this), 'category'), ...this.parts.map((p) => p.label), 'Total']; }
   protected override get tableRows(): string[][] {
     return this.points.map((p) => [p.label, ...p.segments.map((s) => formatValue(s.value, this.fmt)), formatValue(p.value, this.fmt)]);
   }

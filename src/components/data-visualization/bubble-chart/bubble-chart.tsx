@@ -8,6 +8,7 @@ import { CfScatterPlotBase } from '../../../shared/scatter-plot/scatter-plot-bas
 import type { ScatterItem } from '../../../shared/scatter-plot/scatter-plot.types';
 import { LARGEST, bubbleKey } from './bubble-chart.parts';
 import type { NumberFormat } from '../../../shared/setting-types';
+import { textOf } from '../../../shared/language/language';
 
 /**
  * A chart that plots each item by two numbers and sizes it by a third. `data` is [{ id, label, x, y, size, group }].
@@ -36,8 +37,8 @@ import type { NumberFormat } from '../../../shared/setting-types';
 export class CfBubbleChart extends CfScatterPlotBase {
   @Element() host!: HTMLElement;
 
-  /** The name of what the area of a bubble shows. */
-  @Prop() sizeLabel = 'Size';
+  /** The name of what the area of a bubble shows. Without it, the text `size` of the language of the page: "Size" in English. */
+  @Prop() sizeLabel?: string;
   /** How a size value is written: as a number, an amount of money, or a percent. */
   @Prop() sizeFormat: NumberFormat = 'number';
   /** The unit written after a size value. */
@@ -52,7 +53,7 @@ export class CfBubbleChart extends CfScatterPlotBase {
 
   protected override radius(p?: ScatterItem): number { return this.largest * Math.sqrt(Math.max(0, (p?.size ?? 0) / this.sizeMax)); }
 
-  protected override extras(p: ScatterItem | null): [string, string][] { return p ? [[this.sizeLabel, formatValue(p.size, this.sizeFmt)]] : [[this.sizeLabel, '']]; }
+  protected override extras(p: ScatterItem | null): [string, string][] { return p ? [[this.sizeLabel ?? textOf(this.host, 'size'), formatValue(p.size, this.sizeFmt)]] : [[this.sizeLabel ?? textOf(this.host, 'size'), '']]; }
   protected override drawOrder(items: { p: ScatterItem; i: number }[]): { p: ScatterItem; i: number }[] { return [...items].sort((a, b) => (b.p.size ?? 0) - (a.p.size ?? 0)); }
 
   protected override mark(p: ScatterItem, x: number, y: number): VNode {
@@ -61,6 +62,6 @@ export class CfBubbleChart extends CfScatterPlotBase {
   }
 
   protected override renderSizeKey(): VNode {
-    return bubbleKey({ max: this.sizeMax, largest: this.largest, label: this.sizeLabel, format: this.sizeFormat, fmt: this.sizeFmt });
+    return bubbleKey({ max: this.sizeMax, largest: this.largest, label: this.sizeLabel ?? textOf(this.host, 'size'), format: this.sizeFormat, fmt: this.sizeFmt });
   }
 }

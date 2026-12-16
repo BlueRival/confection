@@ -4,6 +4,7 @@ import type { VNode } from '@stencil/core';
 import { CfComboboxBase } from '../../../shared/combobox/combobox-base';
 import type { ComboOption } from '../../../shared/combobox/combobox.types';
 import { Icon } from '../../../shared/icon/icon';
+import { textOf } from '../../../shared/language/language';
 
 /**
  * An editable combobox with a list of suggestions. The user types, the list narrows to the matching options, and the
@@ -52,8 +53,8 @@ export class CfCombobox extends CfComboboxBase {
   @Prop() clearable = false;
   /** Whether the typed text may be the value when it names no option. */
   @Prop() allowCustom = false;
-  /** With `allow-custom`, the choice that takes the typed text. `{text}` stands for the text. */
-  @Prop() customText = 'Use "{text}"';
+  /** With `allow-custom`, the choice that takes the typed text. `{text}` stands for the text. Without it, the text `useText` of the language of the page: "Use "{text}"" in English. */
+  @Prop() customText?: string;
 
   protected override get inputClasses(): Record<string, boolean> {
     return { ...super.inputClasses, 'cf-combobox__input--clearable': this.clearable };
@@ -76,7 +77,7 @@ export class CfCombobox extends CfComboboxBase {
     const list = super.listed;
     const text = this._query.trim();
     const own = text ? this.optionFor(text) : undefined;
-    return own && this.isCustom(own) ? [...list, { ...own, label: this.customText.replace('{text}', () => text) }] : list;
+    return own && this.isCustom(own) ? [...list, { ...own, label: (this.customText ?? textOf(this.host, 'useText')).replace('{text}', () => text) }] : list;
   }
 
   protected override pick(option: ComboOption): void {

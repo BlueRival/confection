@@ -5,6 +5,7 @@ import type { EventEmitter } from '@stencil/core';
 import { applyDefaults } from '../../../shared/defaults';
 import { Icon } from '../../../shared/icon/icon';
 import type { SideNavigationItem } from './side-navigation.types';
+import { textOf } from '../../../shared/language/language';
 
 // The defaults of the settings that hold a list: a setting that is not given takes its default (shared/defaults.ts).
 const DEFAULTS = { items: [] as SideNavigationItem[] };
@@ -37,10 +38,10 @@ export class CfSideNavigation {
 
   /** The entries to show, as a list. */
   @Prop({ mutable: true }) items: SideNavigationItem[] = [];
-  /** The accessible name of the navigation. */
-  @Prop() label = 'Section';
-  /** The text of the button that opens the list in the narrow range. */
-  @Prop() toggleLabel = 'In this section';
+  /** The accessible name of the navigation. Without it, the text `section` of the language of the page: "Section" in English. */
+  @Prop() label?: string;
+  /** The text of the button that opens the list in the narrow range. Without it, the text `inThisSection` of the language of the page: "In this section" in English. */
+  @Prop() toggleLabel?: string;
   /** Draws a rail of icons in place of the list of fixed width. */
   @Prop({ reflect: true }) collapsed = false;
   /** Whether the list is open in the narrow range. */
@@ -141,10 +142,10 @@ export class CfSideNavigation {
       'cf-side-navigation--open': this.open,
     };
     return (
-      <nav part="navigation" class={classes} aria-label={this.label} onKeyDown={this.handleKeydown}>
+      <nav part="navigation" class={classes} aria-label={this.label ?? textOf(this.host, 'section')} onKeyDown={this.handleKeydown}>
         <button part="toggle" class="cf-side-navigation__toggle" type="button" aria-expanded={this.open ? 'true' : 'false'}
           aria-controls="list" onClick={() => this.setOpen(!this.open)}>
-          <span>{this.toggleLabel}</span>
+          <span>{this.toggleLabel ?? textOf(this.host, 'inThisSection')}</span>
           <Icon name={this.open ? 'chevron-up' : 'chevron-down'} class="cf-side-navigation__icon" />
         </button>
         <ul part="list" class="cf-side-navigation__list" id="list">

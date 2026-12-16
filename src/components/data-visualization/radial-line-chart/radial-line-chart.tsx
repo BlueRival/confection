@@ -8,6 +8,7 @@ import { CIRCLE_HEIGHTS, circleOf, circleRings, circleTexts, spokeUnder } from '
 import type { Circle } from '../../../shared/chart-parts/chart-parts.circle';
 import { linePath, patternOf, standsAlone } from './radial-line-chart.helpers';
 import type { RadialLinePointFocus, RadialLineSeries } from './radial-line-chart.types';
+import { textOf } from '../../../shared/language/language';
 
 // The defaults of the settings that hold a list: a setting that is not given takes its default (shared/defaults.ts).
 const DEFAULTS = { series: [] as RadialLineSeries[] };
@@ -41,8 +42,8 @@ export class CfRadialLineChart extends CfChart {
 
   /** The lines to draw, each with its name and the key of its values in each row. */
   @Prop({ mutable: true }) series: RadialLineSeries[] = [];
-  /** The name of the column of categories in the table of the data. */
-  @Prop() categoryLabel = 'Category';
+  /** The name of the column of categories in the table of the data. Without it, the text `category` of the language of the page: "Category" in English. */
+  @Prop() categoryLabel?: string;
   /** When a category becomes the active reading, by pointer or keyboard. detail: { index, label, values }. */
   @Event({ eventName: 'cf-point-focus', bubbles: true, composed: true, cancelable: false }) cfPointFocus!: EventEmitter<RadialLinePointFocus>;
 
@@ -62,7 +63,7 @@ export class CfRadialLineChart extends CfChart {
   private cellText(row: ChartRow, one: RadialLineSeries): string { return formatValue(this.cellOf(row, one), this.fmt); }
 
   protected override get points(): ChartPoint[] { return this.rows.map(({ label }) => ({ label: label ?? '', value: null })); }
-  protected override get tableColumns(): string[] { return [this.categoryLabel, ...this.series.map(({ label }) => label)]; }
+  protected override get tableColumns(): string[] { return [this.categoryLabel ?? textOf(this.host, 'category'), ...this.series.map(({ label }) => label)]; }
   protected override get tableRows(): string[][] { return this.rows.map((row) => [row.label ?? '', ...this.series.map((one) => this.cellText(row, one))]); }
 
   protected override reading(i: number = this.active): ChartReading | null {

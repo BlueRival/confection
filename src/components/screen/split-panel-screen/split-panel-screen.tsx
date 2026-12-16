@@ -4,6 +4,7 @@ import type { EventEmitter, VNode } from '@stencil/core';
 import { headingTag } from '../../../shared/heading';
 import { Icon } from '../../../shared/icon/icon';
 import { DEFAULT, MAX, MIN, clamp, openerOf, tokenPx } from './split-panel-screen.helpers';
+import { textOf } from '../../../shared/language/language';
 
 /**
  * A split panel screen shows a panel beside the main content, so a reader works in the main content while the panel
@@ -55,12 +56,12 @@ export class CfSplitPanelScreen {
   @Prop() panelHeading = '';
   /** The level of the heading, from 1 to 6, that fits the outline of the page. */
   @Prop({ reflect: true }) headingLevel = 2;
-  /** The text of the button that closes the panel. */
-  @Prop() closeLabel = 'Close panel';
-  /** The text of the link that goes back. */
-  @Prop() backLabel = 'Back';
-  /** What is loading in the panel, as a message for screen readers. */
-  @Prop() loadingLabel = 'Loading the panel';
+  /** The text of the button that closes the panel. Without it, the text `closePanel` of the language of the page: "Close panel" in English. */
+  @Prop() closeLabel?: string;
+  /** The text of the link that goes back. Without it, the text `back` of the language of the page: "Back" in English. */
+  @Prop() backLabel?: string;
+  /** What is loading in the panel, as a message for screen readers. Without it, the text `loadingPanel` of the language of the page: "Loading the panel" in English. */
+  @Prop() loadingLabel?: string;
   /** The accessible name of the layout. */
   @Prop() label = '';
   /** A message announced to screen readers politely, such as "Showing the details of the project". */
@@ -201,13 +202,13 @@ export class CfSplitPanelScreen {
       <aside part="panel" class="cf-split-panel-screen__panel" id="panel" aria-labelledby="title" onKeyDown={this.handlePanelKey}>
         <div part="panel-header" class="cf-split-panel-screen__panel-header">
           <button part="back" class="cf-split-panel-screen__back" type="button" onClick={this.handleClose}>
-            <Icon name="arrow-left" class="cf-split-panel-screen__back-icon" />{this.backLabel}
+            <Icon name="arrow-left" class="cf-split-panel-screen__back-icon" />{this.backLabel ?? textOf(this.host, 'back')}
           </button>
           <Title part="title" class="cf-split-panel-screen__title" id="title" tabindex="-1">{this.panelHeading}</Title>
-          <cf-button part="close-button" class="cf-split-panel-screen__close-button" variant="tertiary" size="sm" iconStart="close" onClick={this.handleClose}>{this.closeLabel}</cf-button>
+          <cf-button part="close-button" class="cf-split-panel-screen__close-button" variant="tertiary" size="sm" iconStart="close" onClick={this.handleClose}>{this.closeLabel ?? textOf(this.host, 'closePanel')}</cf-button>
         </div>
         <div part="panel-body" class="cf-split-panel-screen__panel-body">
-          {this.loading ? <cf-skeleton-loader loading preset="text" label={this.loadingLabel}></cf-skeleton-loader> : <slot name="panel"></slot>}
+          {this.loading ? <cf-skeleton-loader loading preset="text" label={this.loadingLabel ?? textOf(this.host, 'loadingPanel')}></cf-skeleton-loader> : <slot name="panel"></slot>}
         </div>
       </aside>
     );

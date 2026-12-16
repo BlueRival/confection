@@ -8,6 +8,7 @@ import { colorClass, swatchClass, isSeverity, formatValue, GLYPH } from '../../.
 import type { ChartReading } from '../../../shared/chart.helpers';
 import { MAX_PARTS, GAP, FONT, TALL, THIN, DENSE, MIN_TARGET, pct, block } from './proportion-bar.helpers';
 import type { ProportionPart } from './proportion-bar.types';
+import { textOf } from '../../../shared/language/language';
 
 /**
  * One bar split into parts that add up to a whole. The thin form sits beside figures and prints no text. The tall form
@@ -39,10 +40,10 @@ export class CfProportionBar extends CfChart {
   @Prop({ reflect: true }) dense = false;
   /** Leaves out the legend. */
   @Prop() hideLegend = false;
-  /** The name of the category column in the table of the data. */
-  @Prop() categoryLabel = 'Part';
-  /** The name of the value column in the table of the data. */
-  @Prop() valueLabel = 'Value';
+  /** The name of the category column in the table of the data. Without it, the text `part` of the language of the page: "Part" in English. */
+  @Prop() categoryLabel?: string;
+  /** The name of the value column in the table of the data. Without it, the text `value` of the language of the page: "Value" in English. */
+  @Prop() valueLabel?: string;
   /** When a part becomes the active reading, by pointer or keyboard. detail: { index, label, value, share }. */
   @Event({ eventName: 'cf-point-focus', bubbles: true, composed: true, cancelable: false }) cfPointFocus!: EventEmitter<{ index: number; label: string; value: number; share: number }>;
 
@@ -68,7 +69,7 @@ export class CfProportionBar extends CfChart {
   }
 
   private get total(): number { return this.points.reduce((sum, p) => sum + p.value, 0); }
-  protected override get tableColumns(): string[] { return [this.categoryLabel, this.valueLabel, 'Share']; }
+  protected override get tableColumns(): string[] { return [this.categoryLabel ?? textOf(this.host, 'part'), this.valueLabel ?? textOf(this.host, 'value'), 'Share']; }
   protected override get tableRows(): string[][] { return this.points.map((p) => [p.label, formatValue(p.value, this.fmt), pct(p.share)]); }
 
   protected override reading(i: number = this.active): ChartReading | null {
