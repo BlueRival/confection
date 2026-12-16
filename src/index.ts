@@ -8,3 +8,8 @@ export type * from './shared/confirmation-dialog/confirmation-dialog.types';
 // What a page needs to draw the cells of a table itself: the function that makes markup, and the types of a column.
 export { h } from '@stencil/core';
 export type * from './shared/data-table/data-table.types';
+// The texts of the components in the language of the page: add a language, add texts to one or change them, and read a text by its key.
+export { defineLanguage } from './shared/language/define-language';
+export { languageOf, textOf } from './shared/language/language';
+export type { Text, Texts, TextValues } from './shared/language/language';
+export type { TextKey } from './shared/language/english';
