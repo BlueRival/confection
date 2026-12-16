@@ -8,6 +8,7 @@ import { formatValue, niceTicks, tickFormat } from '../../../shared/chart.helper
 import type { ChartReading } from '../../../shared/chart.helpers';
 import { BY_NAME, COLS, MAX_BINS, MAX_CELL, READING, ROWS, STEPS } from './choropleth-map.helpers';
 import type { StatePoint, StateTile, ValueClasses } from './choropleth-map.types';
+import { textOf } from '../../../shared/language/language';
 
 /**
  * A tile map of the 50 US states: one equal square tile for each state, placed on a grid that approximates its
@@ -34,8 +35,8 @@ import type { StatePoint, StateTile, ValueClasses } from './choropleth-map.types
 export class CfChoroplethMap extends CfChart {
   @Element() host!: HTMLElement;
 
-  /** The name of the value column in the table of the data. */
-  @Prop() valueLabel = 'Value';
+  /** The name of the value column in the table of the data. Without it, the text `value` of the language of the page: "Value" in English. */
+  @Prop() valueLabel?: string;
 
   /** When a state becomes the active reading, by pointer or keyboard. detail: { index, state, value }. */
   @Event({ eventName: 'cf-point-focus', bubbles: true, composed: true, cancelable: false }) cfPointFocus!: EventEmitter<{ index: number; state: string; value: number | null | undefined }>;
@@ -79,7 +80,7 @@ export class CfChoroplethMap extends CfChart {
     return READING.map((c) => ({ label: c.name, value: byState.get(c.name) ?? null, state: c }));
   }
 
-  protected override get tableColumns(): string[] { return ['State', this.valueLabel]; }
+  protected override get tableColumns(): string[] { return ['State', this.valueLabel ?? textOf(this.host, 'value')]; }
   protected override get tableRows(): string[][] {
     const byState = this.valueByState;
     return BY_NAME.map((c) => [c.name, formatValue(byState.get(c.name) ?? null, this.fmt)]);

@@ -6,6 +6,7 @@ import { headingTag } from '../../../shared/heading';
 import { SlotWatcher } from '../../../shared/slots';
 import type { BreadcrumbLevel } from '../../navigation/breadcrumb/breadcrumb.types';
 import { LIST_HREF, callMethod, isListLink, submitsOnEnter } from './create-resource-flow.helpers';
+import { textOf } from '../../../shared/language/language';
 
 // The class of a slot element. The typing of a slot element has no `class`, so it is passed as a spread.
 const FIELDS_SLOT = { class: 'cf-create-resource-flow__fields' };
@@ -73,10 +74,10 @@ export class CfCreateResourceFlow {
   @Prop() eyebrow = '';
   /** The opening sentence under the title. */
   @Prop() lead = '';
-  /** The text of the button that creates the item, and the title of the form. */
-  @Prop() createLabel = 'Create';
-  /** The text of the button that cancels the form. */
-  @Prop() cancelLabel = 'Cancel';
+  /** The text of the button that creates the item, and the title of the form. Without it, the text `create` of the language of the page: "Create" in English. */
+  @Prop() createLabel?: string;
+  /** The text of the button that cancels the form. Without it, the text `cancel` of the language of the page: "Cancel" in English. */
+  @Prop() cancelLabel?: string;
   /** The name of the list in the breadcrumb of the form page. */
   @Prop() listLabel = '';
   /** The text that states how many results there are. */
@@ -204,7 +205,7 @@ export class CfCreateResourceFlow {
     const CountTitle = headingTag(Math.min(6, Number(this.headingLevel) + 1), 2);
     return [
       <cf-page-header part="header" eyebrow={this.eyebrow || undefined} heading={this.heading} heading-level={this.headingLevel} lead={this.lead || undefined}>
-        <cf-button slot="actions" part="primary-button" iconStart="plus" onClick={this.handleOpen}>{this.createLabel}</cf-button>
+        <cf-button slot="actions" part="primary-button" iconStart="plus" onClick={this.handleOpen}>{this.createLabel ?? textOf(this.host, 'create')}</cf-button>
       </cf-page-header>,
       this.countText ? <CountTitle part="count" class="cf-section-heading">{this.countText}</CountTitle> : null,
       this.slots.has() ? <div part="list" class="cf-create-resource-flow__list"><slot></slot></div> : null,
@@ -213,16 +214,16 @@ export class CfCreateResourceFlow {
 
   private renderPageForm(): VNode[] {
     // The last level has no address. The breadcrumb takes an empty one for none.
-    const trail: BreadcrumbLevel[] = [...(this.trail ?? []), { text: this.listLabel || this.heading, href: LIST_HREF }, { text: this.createLabel }];
+    const trail: BreadcrumbLevel[] = [...(this.trail ?? []), { text: this.listLabel || this.heading, href: LIST_HREF }, { text: (this.createLabel ?? textOf(this.host, 'create')) }];
     return [
       <cf-breadcrumb part="breadcrumb" trail={trail} onClick={this.handleBreadcrumbClick}></cf-breadcrumb>,
-      <cf-page-header part="form-header" eyebrow={this.eyebrow || undefined} heading={this.createLabel} heading-level={this.headingLevel}></cf-page-header>,
+      <cf-page-header part="form-header" eyebrow={this.eyebrow || undefined} heading={this.createLabel ?? textOf(this.host, 'create')} heading-level={this.headingLevel}></cf-page-header>,
       <form part="form" class="cf-create-resource-flow__form" noValidate onSubmit={this.handleSubmit} onKeyDown={this.handleKeydown}>
         <slot name="errors"></slot>
         <slot name="fields" {...FIELDS_SLOT}></slot>
         <div part="actions" class="cf-create-resource-flow__actions">
-          <cf-button part="cancel-button" variant="tertiary" onClick={this.handleCancel}>{this.cancelLabel}</cf-button>
-          <cf-button part="submit-button" type="submit" loading={this.busy}>{this.createLabel}</cf-button>
+          <cf-button part="cancel-button" variant="tertiary" onClick={this.handleCancel}>{this.cancelLabel ?? textOf(this.host, 'cancel')}</cf-button>
+          <cf-button part="submit-button" type="submit" loading={this.busy}>{this.createLabel ?? textOf(this.host, 'create')}</cf-button>
         </div>
       </form>,
     ];
@@ -232,12 +233,12 @@ export class CfCreateResourceFlow {
   // and to keep focus inside. The footer button submits for the dialog.
   private renderModal(): VNode {
     return (
-      <cf-modal-dialog part="dialog" class="cf-slotted-container" heading={this.createLabel} size="md" open={this.view === 'form'}
+      <cf-modal-dialog part="dialog" class="cf-slotted-container" heading={this.createLabel ?? textOf(this.host, 'create')} size="md" open={this.view === 'form'}
         onCf-open={this.handleDialogOpen} onCf-close={this.handleDialogClose} onKeyDown={this.handleKeydown}>
         <slot name="errors" {...ERRORS_SLOT}></slot>
         <slot name="fields" {...FIELDS_SLOT}></slot>
-        <cf-button slot="footer" part="cancel-button" variant="tertiary" onClick={this.handleCancel}>{this.cancelLabel}</cf-button>
-        <cf-button slot="footer" part="submit-button" loading={this.busy} onClick={this.handleSubmitClick}>{this.createLabel}</cf-button>
+        <cf-button slot="footer" part="cancel-button" variant="tertiary" onClick={this.handleCancel}>{this.cancelLabel ?? textOf(this.host, 'cancel')}</cf-button>
+        <cf-button slot="footer" part="submit-button" loading={this.busy} onClick={this.handleSubmitClick}>{this.createLabel ?? textOf(this.host, 'create')}</cf-button>
       </cf-modal-dialog>
     );
   }

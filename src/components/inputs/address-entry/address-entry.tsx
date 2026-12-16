@@ -5,6 +5,7 @@ import type { EventEmitter } from '@stencil/core';
 import { DEFAULT_STATE, FIELDS, STATES } from './address-entry.helpers';
 import type { AddressErrors, AddressField, AddressValues } from './address-entry.types';
 import { savedEntries } from '../../../shared/form-state';
+import { textOf } from '../../../shared/language/language';
 
 /**
  * The fields that collect one United States postal address: street, unit, city, state, and ZIP code, in a group named
@@ -41,8 +42,8 @@ export class CfAddressEntry {
   @Element() host!: HTMLElement;
   @AttachInternals() internals!: ElementInternals;
 
-  /** The text of the legend of the group. */
-  @Prop() legend = 'Mailing address';
+  /** The text of the legend of the group. Without it, the text `mailingAddress` of the language of the page: "Mailing address" in English. */
+  @Prop() legend?: string;
   /** Lets the address stay empty. An address the user has not started has no errors. */
   @Prop({ reflect: true }) optionalAddress = false;
   /** The name the value is sent under with a form. */
@@ -182,7 +183,7 @@ export class CfAddressEntry {
       <div part="base" class="cf-address-entry">
         <cf-error-summary part="error-summary" errors={this.summary}></cf-error-summary>
         <fieldset part="group" class="cf-form-field" disabled={this.disabled} onInput={this.handleField} onChange={this.handleChange}>
-          <legend part="legend" class="cf-form-field__label cf-address-entry__legend">{this.legend}{this.optionalAddress
+          <legend part="legend" class="cf-form-field__label cf-address-entry__legend">{this.legend ?? textOf(this.host, 'mailingAddress')}{this.optionalAddress
             ? [' ', <span class="cf-form-field__optional">(optional)</span>] : null}</legend>
           <div class="cf-address-entry__fields">
             {FIELDS.map((field) => this.renderField(field))}

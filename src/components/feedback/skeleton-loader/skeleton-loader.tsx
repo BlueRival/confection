@@ -2,6 +2,7 @@
 // its shadow root.
 import { Component, Element, Prop, State, Watch, h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
+import { textOf } from '../../../shared/language/language';
 
 const CLEAR_MS = 2000;
 // Every placeholder shape is a cf-skeleton-shape. The part names stay text, heading, block, and circle.
@@ -79,10 +80,10 @@ export class CfSkeletonLoader {
   @Prop({ reflect: true }) loading = false;
   /** The built-in layout: text, card, list, or table-rows. */
   @Prop({ reflect: true }) preset: 'text' | 'card' | 'list' | 'table-rows' = 'text';
-  /** The message announced when loading starts. */
-  @Prop() label = 'Loading';
-  /** The message announced when loading ends. */
-  @Prop() loadedLabel = 'Loaded';
+  /** The message announced when loading starts. Without it, the text `loading` of the language of the page: "Loading" in English. */
+  @Prop() label?: string;
+  /** The message announced when loading ends. Without it, the text `loaded` of the language of the page: "Loaded" in English. */
+  @Prop() loadedLabel?: string;
 
   @State() announcement = '';
 
@@ -97,7 +98,7 @@ export class CfSkeletonLoader {
   @Watch('loading')
   onLoadingChange(): void {
     if (!this.ready) return;
-    this.announcement = this.loading ? this.label : this.loadedLabel;
+    this.announcement = this.loading ? this.label ?? textOf(this.host, 'loading') : this.loadedLabel ?? textOf(this.host, 'loaded');
     clearTimeout(this.clearTimer);
     this.clearTimer = window.setTimeout(() => { this.announcement = ''; }, CLEAR_MS);
   }

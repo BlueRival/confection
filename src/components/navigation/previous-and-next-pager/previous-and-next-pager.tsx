@@ -2,6 +2,7 @@
 // shadow root.
 import { Component, Element, Prop, h } from '@stencil/core';
 import { Icon } from '../../../shared/icon/icon';
+import { textOf } from '../../../shared/language/language';
 
 const ICONS = 'cf-previous-and-next-pager__icon';
 
@@ -33,8 +34,8 @@ export class CfPreviousAndNextPager {
   @Prop() previousHref = '#';
   /** The address of the link to the next page. */
   @Prop() nextHref = '#';
-  /** The accessible name of the pager. */
-  @Prop() label = 'Previous and next pages';
+  /** The accessible name of the pager. Without it, the text `previousAndNext` of the language of the page: "Previous and next pages" in English. */
+  @Prop() label?: string;
 
   private renderPrevious() {
     if (!this.previous) return null;
@@ -58,7 +59,7 @@ export class CfPreviousAndNextPager {
 
   render() {
     return (
-      <nav part="base" class="cf-previous-and-next-pager" aria-label={this.label}>
+      <nav part="base" class="cf-previous-and-next-pager" aria-label={this.label ?? textOf(this.host, 'previousAndNext')}>
         {this.renderPrevious()}
         {this.renderNext()}
       </nav>

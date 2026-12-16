@@ -12,6 +12,7 @@ import { nth } from '../../../shared/chart-parts/chart-parts.labels';
 import type { Box } from '../../../shared/chart-parts/chart-parts.labels';
 import { MAX_AXES, MAX_SERIES, MIN_RADIUS, FONT, LINE } from './radar-chart.helpers';
 import type { RadarLabelPlace, RadarPlot, RadarSeries } from './radar-chart.types';
+import { textOf } from '../../../shared/language/language';
 
 // The defaults of the settings that hold a list: a setting that is not given takes its default (shared/defaults.ts).
 const DEFAULTS = { series: [] as RadarSeries[] };
@@ -50,8 +51,8 @@ export class CfRadarChart extends CfChart {
   @Prop({ mutable: true }) series: RadarSeries[] = [];
   /** The highest value, the outer ring. Left out, the next clean number above the highest value. */
   @Prop() max?: number;
-  /** The name of the category column in the table of the data. */
-  @Prop() categoryLabel = 'Measure';
+  /** The name of the category column in the table of the data. Without it, the text `measure` of the language of the page: "Measure" in English. */
+  @Prop() categoryLabel?: string;
   /** When an axis becomes the active reading, by pointer or keyboard. detail: { index, label, values }. */
   @Event({ eventName: 'cf-point-focus', bubbles: true, composed: true, cancelable: false }) cfPointFocus!: EventEmitter<{ index: number; label: string | undefined; values: Readonly<Record<string, number | null | undefined>> | undefined }>;
 
@@ -69,7 +70,7 @@ export class CfRadarChart extends CfChart {
   private cellOf(r: ChartRow, s: RadarSeries): number | null { return r.values?.[s.key] ?? null; }
 
   protected override get points(): ChartPoint[] { return this.axes.map((r) => ({ label: r.label ?? '', value: null })); }
-  protected override get tableColumns(): string[] { return [this.categoryLabel, ...this.series.map((s) => s.label)]; }
+  protected override get tableColumns(): string[] { return [this.categoryLabel ?? textOf(this.host, 'measure'), ...this.series.map((s) => s.label)]; }
   protected override get tableRows(): string[][] { return this.axes.map((r) => [r.label ?? '', ...this.series.map((s) => formatValue(this.cellOf(r, s), this.fmt))]); }
 
   protected override reading(i: number = this.active): ChartReading | null {

@@ -5,6 +5,7 @@ import type { FormatOptions } from '../../../shared/chart.helpers';
 import { CfBarLineChartBase } from '../../../shared/combo-chart/bar-line-chart-base';
 import type { BarLinePart, BarLineRow } from '../../../shared/combo-chart/combo-chart.types';
 import { axisText, longText, throughputRows, throughputSeries } from './throughput-chart.helpers';
+import { textOf } from '../../../shared/language/language';
 
 /**
  * A chart that shows the items completed in each week as columns, with a rolling average line on the same scale.
@@ -34,8 +35,8 @@ export class CfThroughputChart extends CfBarLineChartBase {
 
   /** How many weeks the rolling average covers. */
   @Prop() averageWeeks = 4;
-  /** The name of the item column in the table of the data. */
-  @Prop() itemLabel = 'Items completed';
+  /** The name of the item column in the table of the data. Without it, the text `itemsCompleted` of the language of the page: "Items completed" in English. */
+  @Prop() itemLabel?: string;
   /** The name of the week column in the table of the data. */
   @Prop() override categoryLabel = 'Week';
 
@@ -46,7 +47,7 @@ export class CfThroughputChart extends CfBarLineChartBase {
   // The average can have a decimal place; whole counts stay whole.
   protected override get fmt(): FormatOptions { return { format: this.format, unit: this.unit, digits: 1 }; }
 
-  protected override get seriesList(): BarLinePart[] { return throughputSeries(this.itemLabel, this.averageWeeks); }
+  protected override get seriesList(): BarLinePart[] { return throughputSeries(this.itemLabel ?? textOf(this.host, 'itemsCompleted'), this.averageWeeks); }
   protected override get rows(): BarLineRow[] { return throughputRows(this.data ?? [], this.averageWeeks); }
   protected override axisText(label: unknown): string { return axisText(label); }
   protected override longText(label: unknown): string { return longText(label); }

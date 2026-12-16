@@ -1,10 +1,11 @@
 // What the dropdown menu and the menu button share: a button of the usual kinds and sizes that opens a menu. The two components extend it; the menu
 // button changes only what the button holds.
-import { Prop, h } from '@stencil/core';
+import { Prop, h, getElement } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { Icon } from '../icon/icon';
 import type { MenuAlign, MenuButtonVariant, Size } from '../setting-types';
 import { CfMenuBase } from './menu-base';
+import { textOf } from '../language/language';
 
 export abstract class CfDropdownMenuBase extends CfMenuBase {
   /** The look of the button that opens the menu: primary, secondary, or tertiary. */
@@ -29,7 +30,7 @@ export abstract class CfDropdownMenuBase extends CfMenuBase {
   // What the trigger button holds. The menu button replaces it.
   protected renderTriggerContent(): VNode | VNode[] {
     if (this.iconOnly) return <Icon name="more-horizontal" class="cf-button__icon cf-dropdown-menu__dots" />;
-    return [<span>{this.label}</span>, <Icon name="chevron-down" class="cf-button__icon cf-dropdown-menu__chevron" />];
+    return [<span>{this.label ?? textOf(getElement(this), 'actions')}</span>, <Icon name="chevron-down" class="cf-button__icon cf-dropdown-menu__chevron" />];
   }
 
   render() {
@@ -44,7 +45,7 @@ export abstract class CfDropdownMenuBase extends CfMenuBase {
       <div class={this.wrapperClasses()} onFocusout={this.handleFocusout}>
         <button part="trigger" id="trigger" type="button" class={buttonClasses} disabled={this.disabled}
           aria-haspopup="menu" aria-expanded={this.open ? 'true' : 'false'} aria-controls={`${this.uid}-menu`}
-          aria-label={this.iconOnly ? this.label : undefined}
+          aria-label={this.iconOnly ? this.label ?? textOf(getElement(this), 'actions') : undefined}
           onClick={this.handleTriggerClick} onKeyDown={this.handleTriggerKeydown}>
           {this.renderTriggerContent()}
         </button>

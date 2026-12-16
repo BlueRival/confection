@@ -1,6 +1,7 @@
 // Implements components/legend/spec.md, spec version 0.2.0. Renders the css-elements legend inside its shadow root.
 import { Component, Element, Prop, h } from '@stencil/core';
 import type { LegendItem } from './legend.types';
+import { textOf } from '../../../shared/language/language';
 
 const LAST_SLOT = 8;
 
@@ -30,8 +31,8 @@ export class CfLegend {
   @Prop({ reflect: true }) shape: 'square' | 'line' | 'dot' = 'square';
   /** Shows the value of each entry after its label. */
   @Prop({ reflect: true }) showValues = false;
-  /** The accessible name of the legend, read by a screen reader. */
-  @Prop() label = 'Chart legend';
+  /** The accessible name of the legend, read by a screen reader. Without it, the text `chartLegend` of the language of the page: "Chart legend" in English. */
+  @Prop() label?: string;
   /** The entries to show, as a list. */
   @Prop() items: LegendItem[] = [];
 
@@ -49,7 +50,7 @@ export class CfLegend {
   render() {
     const shape = this.shape === 'line' || this.shape === 'dot' ? this.shape : 'square';
     return (
-      <ul part="base" class={{ 'cf-legend': true, 'cf-legend--vertical': this.layout === 'vertical' }} role="list" aria-label={this.label || 'Chart legend'}>
+      <ul part="base" class={{ 'cf-legend': true, 'cf-legend--vertical': this.layout === 'vertical' }} role="list" aria-label={(this.label ?? textOf(this.host, 'chartLegend')) || 'Chart legend'}>
         {(this.items ?? []).map((item, index) => this.renderItem(item, index, shape))}
       </ul>
     );

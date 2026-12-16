@@ -6,6 +6,7 @@ import type { ChartPoint, ChartReading } from '../../../shared/chart.helpers';
 import { SIDE_GAP, shareText, sideColumns, sideName, sideValue, spreadLabels, textWidth } from '../../../shared/chart-parts/chart-parts';
 import { ROW, TOP, WIDEST, levelShapes, pyramidLevels } from './pyramid-chart.helpers';
 import type { LevelShape, PyramidLevel, PyramidPlot, PyramidPointFocus } from './pyramid-chart.types';
+import { textOf } from '../../../shared/language/language';
 
 /**
  * A chart that shows the levels of an order as a pyramid, with the top level first. The area of each level follows its value. `data` is
@@ -32,10 +33,10 @@ export class CfPyramidChart extends CfChart {
 
   /** The categorical color of the levels, from 1 to 8. */
   @Prop() color = 1;
-  /** The name of the column of levels in the table of the data. */
-  @Prop() categoryLabel = 'Level';
-  /** The name of the column of values in the table of the data. */
-  @Prop() valueLabel = 'Value';
+  /** The name of the column of levels in the table of the data. Without it, the text `level` of the language of the page: "Level" in English. */
+  @Prop() categoryLabel?: string;
+  /** The name of the column of values in the table of the data. Without it, the text `value` of the language of the page: "Value" in English. */
+  @Prop() valueLabel?: string;
   /** When a level becomes the active reading, by pointer or keyboard. detail: { index, label, value }. */
   @Event({ eventName: 'cf-point-focus', bubbles: true, composed: true, cancelable: false }) cfPointFocus!: EventEmitter<PyramidPointFocus>;
 
@@ -44,7 +45,7 @@ export class CfPyramidChart extends CfChart {
   private get levels(): PyramidLevel[] { return pyramidLevels(this.data); }
   protected override get readUnit(): string { return 'level'; }
   protected override get points(): ChartPoint[] { return this.levels.map(({ label, value }) => ({ label, value })); }
-  protected override get tableColumns(): string[] { return [this.categoryLabel, this.valueLabel, 'Share of the total']; }
+  protected override get tableColumns(): string[] { return [this.categoryLabel ?? textOf(this.host, 'level'), this.valueLabel ?? textOf(this.host, 'value'), 'Share of the total']; }
   protected override get tableRows(): string[][] {
     return this.levels.map(({ label, value, share }) => [label, formatValue(value, this.fmt), share === null ? '' : shareText(share)]);
   }

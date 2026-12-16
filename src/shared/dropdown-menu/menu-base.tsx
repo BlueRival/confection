@@ -18,8 +18,8 @@ const DEFAULTS = { items: [] as DropdownMenuItem[] };
 export abstract class CfMenuBase {
   abstract host: HTMLElement;
 
-  /** The text of the button that opens the menu. */
-  @Prop() label = 'Actions';
+  /** The text of the button that opens the menu. Without it, the text `actions` of the language of the page: "Actions" in English. */
+  @Prop() label?: string;
   /** Whether the menu is open. */
   @Prop({ reflect: true, mutable: true }) open = false;
   /** The entries to show, as a list. */

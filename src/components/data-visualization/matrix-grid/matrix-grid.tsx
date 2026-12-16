@@ -9,6 +9,7 @@ import { gridIndex, textWidth, fitLines, wrapOrCut, thinEvery, AXIS_GLYPH } from
 import { FONT, GAP, HEADER, LABEL_FONT, ROW, HALF, DEFAULT_STATUSES } from './matrix-grid.helpers';
 import { symbol } from './matrix-grid.symbol';
 import type { MatrixHeaders, MatrixLayout, MatrixLine, MatrixPoint, MatrixStatus } from './matrix-grid.types';
+import { textOf } from '../../../shared/language/language';
 
 /**
  * A grid of rows and columns with a symbol and a status name in each cell, such as the state of each compliance control
@@ -42,10 +43,10 @@ export class CfMatrixGrid extends CfChart {
   @Prop() columns: MatrixLine[] = [];
   /** The statuses a cell can have, each with a key, a label, a short form, a tone, and a shape. */
   @Prop() statuses: MatrixStatus[] = [...DEFAULT_STATUSES];
-  /** The name of the row column in the table of the data. */
-  @Prop() rowLabel = 'Row';
-  /** The heading shown when there is nothing to show. */
-  @Prop() emptyHeading = 'Nothing to compare yet';
+  /** The name of the row column in the table of the data. Without it, the text `row` of the language of the page: "Row" in English. */
+  @Prop() rowLabel?: string;
+  /** The heading shown when there is nothing to show. Without it, the text `nothingToCompare` of the language of the page: "Nothing to compare yet" in English. */
+  @Prop() emptyHeading?: string;
   /** The text shown when there is nothing to show. */
   @Prop() emptyText = '';
   /** When a cell becomes the active reading, by pointer or keyboard. detail: { index, row, column, status, note }. */
@@ -94,7 +95,7 @@ export class CfMatrixGrid extends CfChart {
     return { value: `${s?.label ?? 'No status'}${item?.note ? `. ${String(item.note)}` : ''}`, label: `${p.series}, ${p.label}` };
   }
 
-  protected override get tableColumns(): string[] { return [this.rowLabel, ...this.columnList.map((c) => c.label)]; }
+  protected override get tableColumns(): string[] { return [this.rowLabel ?? textOf(this.host, 'row'), ...this.columnList.map((c) => c.label)]; }
   protected override get tableRows(): string[][] { return this.rowList.map((row, r) => [row.label, ...this.columnList.map((_, c) => this.statusOf(r, c)?.label ?? 'No status')]); }
 
   protected override handleKey(event: KeyboardEvent): void {
@@ -147,7 +148,7 @@ export class CfMatrixGrid extends CfChart {
 
   override renderLoaded(): VNode {
     if (!this.hasData) {
-      return <cf-chart-empty-state size={this.size} heading={this.emptyHeading} text={this.emptyText} icon="shield"></cf-chart-empty-state>;
+      return <cf-chart-empty-state size={this.size} heading={this.emptyHeading ?? textOf(this.host, 'nothingToCompare')} text={this.emptyText} icon="shield"></cf-chart-empty-state>;
     }
     return super.renderLoaded();
   }

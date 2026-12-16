@@ -6,6 +6,7 @@ import { headingTag } from '../../../shared/heading';
 import { Icon } from '../../../shared/icon/icon';
 import { SlotWatcher } from '../../../shared/slots';
 import type { ConfirmationLink } from './confirmation-page.types';
+import { textOf } from '../../../shared/language/language';
 
 // The defaults of the settings that hold a list: a setting that is not given takes its default (shared/defaults.ts).
 const DEFAULTS = { links: [] as ConfirmationLink[] };
@@ -56,12 +57,12 @@ export class CfConfirmationPage {
   @Prop({ reflect: true }) headingLevel = 1;
   /** A reference the reader can quote, such as a request number. */
   @Prop() reference = '';
-  /** The word before the reference number. */
-  @Prop() referenceLabel = 'Request';
+  /** The word before the reference number. Without it, the text `request` of the language of the page: "Request" in English. */
+  @Prop() referenceLabel?: string;
   /** The address the confirmation was sent to. Without it the line is left out. */
   @Prop() email = '';
-  /** The heading above the next steps. */
-  @Prop() nextHeading = 'What happens next';
+  /** The heading above the next steps. Without it, the text `whatHappensNext` of the language of the page: "What happens next" in English. */
+  @Prop() nextHeading?: string;
   /** The links onward: [{ label, href }]. */
   @Prop({ mutable: true }) links: ConfirmationLink[] = [];
 
@@ -94,7 +95,7 @@ export class CfConfirmationPage {
       <div part="panel" class="cf-confirmation-page__panel">
         <Icon name="success" class="cf-confirmation-page__icon" />
         <Title part="title" class="cf-confirmation-page__title">{this.heading}</Title>
-        {this.reference ? <p part="reference" class="cf-confirmation-page__reference">{this.referenceLabel} <span part="reference-number" class="cf-confirmation-page__reference-number">{this.reference}</span></p> : null}
+        {this.reference ? <p part="reference" class="cf-confirmation-page__reference">{this.referenceLabel ?? textOf(this.host, 'request')} <span part="reference-number" class="cf-confirmation-page__reference-number">{this.reference}</span></p> : null}
       </div>
     );
   }
@@ -103,7 +104,7 @@ export class CfConfirmationPage {
     const NextTitle = headingTag(Math.min(6, (Number(this.headingLevel) || 1) + 1), 2);
     return (
       <section part="next" class="cf-confirmation-page__next" aria-labelledby="next-title">
-        <NextTitle part="next-title" class="cf-section-heading" id="next-title">{this.nextHeading}</NextTitle>
+        <NextTitle part="next-title" class="cf-section-heading" id="next-title">{this.nextHeading ?? textOf(this.host, 'whatHappensNext')}</NextTitle>
         <slot></slot>
       </section>
     );

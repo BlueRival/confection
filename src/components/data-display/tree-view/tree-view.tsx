@@ -7,6 +7,7 @@ import { applyDefaults } from '../../../shared/defaults';
 import { Icon } from '../../../shared/icon/icon';
 import { buildRows, indexNodes, visibleNodes } from './tree-view.helpers';
 import type { TreeEntry, TreeNode } from './tree-view.types';
+import { textOf } from '../../../shared/language/language';
 
 let nextId = 0;
 
@@ -43,8 +44,8 @@ export class CfTreeView {
   @Prop({ mutable: true }) expanded: string[] = [...DEFAULTS.expanded];
   /** The id of the selected node. */
   @Prop({ mutable: true, reflect: true }) selected = '';
-  /** The accessible name of the tree. */
-  @Prop() label = 'Hierarchy';
+  /** The accessible name of the tree. Without it, the text `hierarchy` of the language of the page: "Hierarchy" in English. */
+  @Prop() label?: string;
 
   /** The user selected a node. `detail.id` is its id and `detail.node` is the node. */
   @Event({ eventName: 'cf-select', bubbles: true, composed: true, cancelable: false }) cfSelect!: EventEmitter<{ id: string; node: TreeNode }>;
@@ -193,6 +194,6 @@ export class CfTreeView {
   render() {
     const tabStop = this.tabStop();
     const rows = buildRows<VNode>(this.nodes, this.expanded, (entry) => this.renderRow(entry, tabStop));
-    return <ul part="tree" class="cf-tree-view" role="tree" aria-label={this.label}>{rows}</ul>;
+    return <ul part="tree" class="cf-tree-view" role="tree" aria-label={this.label ?? textOf(this.host, 'hierarchy')}>{rows}</ul>;
   }
 }

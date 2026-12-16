@@ -8,6 +8,7 @@ import { Icon } from '../../../shared/icon/icon';
 import { placePopup } from '../../../shared/popup';
 import type { ChooserColumn } from './column-chooser.types';
 import type { MenuAlign } from '../../../shared/setting-types';
+import { textOf } from '../../../shared/language/language';
 
 let nextId = 0;
 
@@ -49,8 +50,8 @@ export class CfColumnChooser {
   @Prop({ mutable: true }) hidden: string[] = [];
   /** The keys of the columns that are hidden after a reset. */
   @Prop({ mutable: true }) defaultHidden: string[] = [];
-  /** The text of the button that opens the list. The accessible name when only the icon shows. */
-  @Prop() label = 'Columns';
+  /** The text of the button that opens the list. The accessible name when only the icon shows. Without it, the text `columns` of the language of the page: "Columns" in English. */
+  @Prop() label?: string;
   /** Which edge of the button the panel lines up with: start or end. It takes the other edge when the panel would run past the side of the window. */
   @Prop({ reflect: true }) align: MenuAlign = 'start';
   /** Shows only the icon on the button. */
@@ -147,9 +148,9 @@ export class CfColumnChooser {
     const classes = { 'cf-button': true, 'cf-button--secondary': true, 'cf-button--sm': true, 'cf-button--icon-only': this.iconOnly };
     return (
       <button part="trigger" type="button" class={classes} aria-expanded={this.open ? 'true' : 'false'}
-        aria-controls={`${this.uid}-panel`} aria-label={this.iconOnly ? this.label : undefined} onClick={this.handleTrigger}>
+        aria-controls={`${this.uid}-panel`} aria-label={this.iconOnly ? this.label ?? textOf(this.host, 'columns') : undefined} onClick={this.handleTrigger}>
         <Icon name="eye" class="cf-button__icon" />
-        {this.iconOnly ? null : [<span>{this.label}</span>, <Icon name="chevron-down" class="cf-button__icon cf-column-chooser__chevron" />]}
+        {this.iconOnly ? null : [<span>{this.label ?? textOf(this.host, 'columns')}</span>, <Icon name="chevron-down" class="cf-button__icon cf-column-chooser__chevron" />]}
       </button>
     );
   }

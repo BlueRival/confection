@@ -1,7 +1,7 @@
 // What the combo chart and the throughput chart share: bars and lines on one value scale. It is in a file of its own because Stencil reads the
 // settings of a base class only through an import. A subclass sets `prefix` (its CSS class prefix), `kind`, and may replace `seriesList`, `rows`,
 // `axisText`, and `longText`. Renders the css-elements chart axis, tooltip, data table, legend, and combo chart classes inside the shadow root.
-import { Fragment, Prop, h, Event } from '@stencil/core';
+import { Fragment, Prop, h, Event, getElement } from '@stencil/core';
 import type { EventEmitter } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { CfChart } from '../chart';
@@ -10,12 +10,13 @@ import type { ChartPoint, ChartReading } from '../chart.helpers';
 import { AXIS_GLYPH, endLabel, keepClear, labelBox, spreadLabels, textWidth, thinEvery, tickColumn, valueBox, valueRow } from '../chart-parts/chart-parts';
 import { BAR_GAP, FEW_BARS, FONT, lastOf, partsOf, pathText, pathsOf, valueOf } from './combo-chart.helpers';
 import type { BarLineFrame, BarLinePart, BarLineRow, BarLineSeries } from './combo-chart.types';
+import { textOf } from '../language/language';
 
 export abstract class CfBarLineChartBase extends CfChart {
   /** The series to draw, each with its name and values. */
   @Prop() series: BarLineSeries[] = [];
-  /** The name of the category column in the table of the data. */
-  @Prop() categoryLabel = 'Period';
+  /** The name of the category column in the table of the data. Without it, the text `period` of the language of the page: "Period" in English. */
+  @Prop() categoryLabel?: string;
 
   /** When a category becomes the active reading, by pointer or keyboard. detail: { index, label, values }. */
   @Event({ eventName: 'cf-point-focus', bubbles: true, composed: true, cancelable: false }) cfPointFocus!: EventEmitter<{ index: number; label: string | undefined; values: Readonly<Record<string, number | null | undefined>> | undefined }>;
@@ -30,7 +31,7 @@ export abstract class CfBarLineChartBase extends CfChart {
   protected longText(label: unknown): string { return String(label); }
 
   protected override get points(): ChartPoint[] { return this.rows.map((r) => ({ label: this.longText(r.label), value: null })); }
-  protected override get tableColumns(): string[] { return [this.categoryLabel, ...this.seriesList.map((s) => s.label)]; }
+  protected override get tableColumns(): string[] { return [this.categoryLabel ?? textOf(getElement(this), 'period'), ...this.seriesList.map((s) => s.label)]; }
   protected override get tableRows(): string[][] {
     return this.rows.map((r) => [this.longText(r.label), ...this.seriesList.map((s) => formatValue(r.values?.[s.key] ?? null, this.fmt))]);
   }

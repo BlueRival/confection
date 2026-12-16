@@ -9,6 +9,7 @@ import { CfMenuButtonBase } from '../../../shared/split-button/split-button-base
 import type { MenuItem } from '../../../shared/split-button/split-button.types';
 import type { ExportFormat } from './export-button.types';
 import type { MenuButtonVariant } from '../../../shared/setting-types';
+import { textOf } from '../../../shared/language/language';
 
 const LABELS: Readonly<Record<string, string>> = { csv: 'CSV (.csv)', xlsx: 'Spreadsheet (.xlsx)', pdf: 'PDF (.pdf)' };
 const labelOf = (format: string | undefined): string => LABELS[String(format)] ?? String(format).toUpperCase();
@@ -43,8 +44,8 @@ export class CfExportButton extends CfMenuButtonBase {
   @Prop({ reflect: true }) override variant: MenuButtonVariant = 'secondary';
   /** The file formats offered, such as csv, xlsx, or pdf. With one format the button has no menu. */
   @Prop({ mutable: true }) formats: ExportFormat[] = [...DEFAULTS.formats];
-  /** The text of the button. */
-  @Prop() label = 'Export';
+  /** The text of the button. Without it, the text `export` of the language of the page: "Export" in English. */
+  @Prop() label?: string;
 
   /** When the user chooses a format. `detail.format` is the format, such as `csv`. */
   @Event({ eventName: 'cf-export', bubbles: true, composed: true, cancelable: false }) cfExport!: EventEmitter<{ format: string | undefined }>;
@@ -104,7 +105,7 @@ export class CfExportButton extends CfMenuButtonBase {
       'cf-split-button--above': this._above,
       'cf-split-button--end': this._end,
     };
-    const text = multiple || !single ? this.label : `${this.label} ${labelOf(single.value).replace(/ \(.*\)$/, '')}`;
+    const text = multiple || !single ? this.label ?? textOf(this.host, 'export') : `${this.label ?? textOf(this.host, 'export')} ${labelOf(single.value).replace(/ \(.*\)$/, '')}`;
     return (
       <div part="container" class={wrapper} onFocusout={this.handleFocusout}>
         <button part="trigger" id="toggle" type="button" class={classes} disabled={this.disabled}

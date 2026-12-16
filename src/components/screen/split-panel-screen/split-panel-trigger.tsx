@@ -1,5 +1,6 @@
-import { Component, Prop, h } from '@stencil/core';
+import { Component, Prop, h, getElement } from '@stencil/core';
 import type { VNode } from '@stencil/core';
+import { textOf } from '../../../shared/language/language';
 
 /**
  * The control in the main content of a split panel screen that opens the panel, such as a project name in a table. It
@@ -19,10 +20,10 @@ import type { VNode } from '@stencil/core';
 export class CfSplitPanelTrigger {
   /** Marks the trigger whose record the panel shows. */
   @Prop({ reflect: true }) expanded = false;
-  /** The words read after the name of the trigger. */
-  @Prop() action = 'Show details';
+  /** The words read after the name of the trigger. Without it, the text `showDetails` of the language of the page: "Show details" in English. */
+  @Prop() action?: string;
 
   render(): VNode {
-    return <button part="base" class="cf-split-panel-screen__trigger" type="button" aria-expanded={this.expanded ? 'true' : 'false'}><slot></slot><span part="hidden-text" class="cf-visually-hidden-text">. {this.action}</span></button>;
+    return <button part="base" class="cf-split-panel-screen__trigger" type="button" aria-expanded={this.expanded ? 'true' : 'false'}><slot></slot><span part="hidden-text" class="cf-visually-hidden-text">. {this.action ?? textOf(getElement(this), 'showDetails')}</span></button>;
   }
 }

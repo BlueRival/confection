@@ -7,6 +7,7 @@ import { CIRCLE_HEIGHTS, circleOf, circleRings, circleTexts, spokeUnder } from '
 import type { Circle } from '../../../shared/chart-parts/chart-parts.circle';
 import { barWidth, hasBar, turnOf } from './radial-bar-chart.helpers';
 import type { RadialBarPoint, RadialBarPointFocus } from './radial-bar-chart.types';
+import { textOf } from '../../../shared/language/language';
 
 /**
  * A chart of one value for each part of a cycle, such as the hours of a day or the months of a year, with bars that go outward from an inner circle.
@@ -34,10 +35,10 @@ export class CfRadialBarChart extends CfChart {
 
   /** The categorical color of the bars, from 1 to 8. */
   @Prop() color = 1;
-  /** The name of the column of categories in the table of the data. */
-  @Prop() categoryLabel = 'Category';
-  /** The name of the column of values in the table of the data. */
-  @Prop() valueLabel = 'Value';
+  /** The name of the column of categories in the table of the data. Without it, the text `category` of the language of the page: "Category" in English. */
+  @Prop() categoryLabel?: string;
+  /** The name of the column of values in the table of the data. Without it, the text `value` of the language of the page: "Value" in English. */
+  @Prop() valueLabel?: string;
   /** When a category becomes the active reading, by pointer or keyboard. detail: { index, label, value }. */
   @Event({ eventName: 'cf-point-focus', bubbles: true, composed: true, cancelable: false }) cfPointFocus!: EventEmitter<RadialBarPointFocus>;
 
@@ -48,7 +49,7 @@ export class CfRadialBarChart extends CfChart {
     return (this.data ?? []).map(({ label, value }) => ({ label: label ?? '', value: typeof value === 'number' && Number.isFinite(value) ? value : null }));
   }
   protected override get points(): ChartPoint[] { return this.categories.map(({ label, value }) => ({ label, value })); }
-  protected override get tableColumns(): string[] { return [this.categoryLabel, this.valueLabel]; }
+  protected override get tableColumns(): string[] { return [this.categoryLabel ?? textOf(this.host, 'category'), this.valueLabel ?? textOf(this.host, 'value')]; }
   protected override get tableRows(): string[][] { return this.categories.map(({ label, value }) => [label, formatValue(value, this.fmt)]); }
 
   protected override reading(i: number = this.active): ChartReading | null {

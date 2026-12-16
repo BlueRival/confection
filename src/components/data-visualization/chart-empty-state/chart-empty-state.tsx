@@ -3,6 +3,7 @@ import { Component, Element, Prop, h } from '@stencil/core';
 import { Icon } from '../../../shared/icon/icon';
 import type { IconName } from '../../../shared/icon/icon-paths';
 import type { Size } from '../../../shared/setting-types';
+import { textOf } from '../../../shared/language/language';
 
 /**
  * The message a chart shows in its own place when it has no data. It states the fact, says why the chart is empty, and
@@ -27,8 +28,8 @@ import type { Size } from '../../../shared/setting-types';
 export class CfChartEmptyState {
   @Element() host!: HTMLElement;
 
-  /** The sentence that states the fact, shown as the heading. */
-  @Prop() heading = 'No data for this period';
+  /** The sentence that states the fact, shown as the heading. Without it, the text `noDataForPeriod` of the language of the page: "No data for this period" in English. */
+  @Prop() heading?: string;
   /** The explanation of why the chart is empty. */
   @Prop() text = '';
   /** The name of the icon in the circle. */
@@ -44,7 +45,7 @@ export class CfChartEmptyState {
         <span class="cf-empty-state__art cf-chart-empty-state__art" part="art" aria-hidden="true">
           <Icon name={this.icon} class="cf-empty-state__icon cf-chart-empty-state__icon" />
         </span>
-        <div class="cf-empty-state__title cf-chart-empty-state__title" id="title" part="title" role="heading" aria-level={this.level}>{this.heading}</div>
+        <div class="cf-empty-state__title cf-chart-empty-state__title" id="title" part="title" role="heading" aria-level={this.level}>{this.heading ?? textOf(this.host, 'noDataForPeriod')}</div>
         {this.text ? <p class="cf-empty-state__text" part="text">{this.text}</p> : null}
         <div class="cf-empty-state__actions cf-chart-empty-state__actions" part="actions"><slot name="actions"></slot></div>
       </section>

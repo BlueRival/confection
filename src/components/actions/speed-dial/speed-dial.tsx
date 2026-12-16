@@ -4,6 +4,7 @@ import { CfMenuBase } from '../../../shared/dropdown-menu/menu-base';
 import { Icon } from '../../../shared/icon/icon';
 import type { IconName } from '../../../shared/icon/icon-paths';
 import type { MenuAlign } from '../../../shared/setting-types';
+import { textOf } from '../../../shared/language/language';
 
 /**
  * A floating button that opens 2 to 5 related actions above it, each with an icon and a name. It stays in the bottom corner of the window like
@@ -39,7 +40,7 @@ export class CfSpeedDial extends CfMenuBase {
 
   override componentWillRender(): void {
     super.componentWillRender();
-    if (this.label || this.warned) return;
+    if ((this.label ?? textOf(this.host, 'actions')) || this.warned) return;
     this.warned = true;
     console.warn('cf-speed-dial needs a label: it is the accessible name of the button.', this.host);
   }
@@ -52,9 +53,9 @@ export class CfSpeedDial extends CfMenuBase {
   render() {
     return (
       <div class={{ ...this.wrapperClasses(), 'cf-speed-dial': true }} onFocusout={this.handleFocusout}>
-        <cf-tooltip text={this.label} placement="top" decorative disabled={this.open}>
+        <cf-tooltip text={this.label ?? textOf(this.host, 'actions')} placement="top" decorative disabled={this.open}>
           <button part="trigger" id="trigger" type="button" class="cf-button cf-button--primary cf-floating-action-button"
-            aria-label={this.label || undefined} aria-haspopup="menu" aria-expanded={this.open ? 'true' : 'false'} aria-controls={`${this.uid}-menu`}
+            aria-label={(this.label ?? textOf(this.host, 'actions')) || undefined} aria-haspopup="menu" aria-expanded={this.open ? 'true' : 'false'} aria-controls={`${this.uid}-menu`}
             onClick={this.handleTriggerClick} onKeyDown={this.handleTriggerKeydown}>
             <Icon name={this.open ? 'close' : this.icon} class="cf-floating-action-button__icon" />
           </button>

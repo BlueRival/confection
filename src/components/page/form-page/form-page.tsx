@@ -4,6 +4,7 @@ import type { VNode } from '@stencil/core';
 import { headingTag } from '../../../shared/heading';
 import { isSlot, SlotWatcher } from '../../../shared/slots';
 import { resizeObserver } from '../../../shared/observers';
+import { textOf } from '../../../shared/language/language';
 
 // The width of the page, in CSS pixels, below which the action buttons fill the width of the column.
 const NARROW = 480;
@@ -56,8 +57,8 @@ export class CfFormPage {
   @Prop({ reflect: true }) headingLevel = 1;
   /** The opening sentence under the title. */
   @Prop() lead = '';
-  /** The heading of the side section. */
-  @Prop() asideHeading = 'Get help';
+  /** The heading of the side section. Without it, the text `getHelp` of the language of the page: "Get help" in English. */
+  @Prop() asideHeading?: string;
 
   // Help text may hold no link, so the help region takes the focus while it scrolls, and the keyboard can scroll it.
   @State() asideScrolls = false;
@@ -131,8 +132,8 @@ export class CfFormPage {
   private renderAside(): VNode {
     return (
       <aside part="aside" class="cf-form-page__aside" ref={this.takeAside} tabindex={this.asideScrolls ? '0' : undefined}
-        aria-labelledby={this.asideHeading ? 'aside-title' : undefined} aria-label={this.asideHeading ? undefined : 'Help'}>
-        {this.asideHeading ? <h2 part="aside-title" class="cf-form-page__aside-title" id="aside-title">{this.asideHeading}</h2> : null}
+        aria-labelledby={(this.asideHeading ?? textOf(this.host, 'getHelp')) ? 'aside-title' : undefined} aria-label={(this.asideHeading ?? textOf(this.host, 'getHelp')) ? undefined : 'Help'}>
+        {(this.asideHeading ?? textOf(this.host, 'getHelp')) ? <h2 part="aside-title" class="cf-form-page__aside-title" id="aside-title">{this.asideHeading ?? textOf(this.host, 'getHelp')}</h2> : null}
         <slot name="aside"></slot>
       </aside>
     );

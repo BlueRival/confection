@@ -1,7 +1,7 @@
 // What the scatter plot and the bubble chart share. It is in a file of its own because Stencil reads the settings of a base class only
 // through an import. Renders the css-elements chart axis, tooltip, data table, legend, reference line, chart annotation, and scatter plot
 // classes inside the shadow root.
-import { Fragment, Prop, h, Event } from '@stencil/core';
+import { Fragment, Prop, h, Event, getElement } from '@stencil/core';
 import type { EventEmitter } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { CfChart } from '../chart';
@@ -14,6 +14,7 @@ import { MARK_REACH, groupFor, groupListOf, itemsOf, legendItemsOf, nearestMark 
 import { groupLegend, scatterMark } from './scatter-plot.parts';
 import type { MarkAt, ScatterFrame, ScatterGroup, ScatterGroupInput, ScatterItem, ScatterNote, ScatterReference } from './scatter-plot.types';
 import type { NumberFormat } from '../setting-types';
+import { textOf } from '../language/language';
 
 // The defaults of the settings that hold a list: a setting that is not given takes its default (shared/defaults.ts).
 const DEFAULTS = { groups: [] as ScatterGroupInput[], references: [] as ScatterReference[], annotations: [] as ScatterNote[], hidden: [] as string[] };
@@ -27,22 +28,22 @@ export abstract class CfScatterPlotBase extends CfChart {
   @Prop({ mutable: true }) annotations: ScatterNote[] = [];
   /** The keys of the groups that are switched off. */
   @Prop({ mutable: true }) hidden: string[] = [];
-  /** The name of the horizontal axis. */
-  @Prop() xLabel = 'X';
-  /** The name of the vertical axis. */
-  @Prop() yLabel = 'Y';
+  /** The name of the horizontal axis. Without it, the text `xAxis` of the language of the page: "X" in English. */
+  @Prop() xLabel?: string;
+  /** The name of the vertical axis. Without it, the text `yAxis` of the language of the page: "Y" in English. */
+  @Prop() yLabel?: string;
   /** How a value of the horizontal axis is written. */
   @Prop() xFormat: NumberFormat = 'number';
   /** The unit written after a value of the horizontal axis. */
   @Prop() xUnit = '';
-  /** The name of the column of point names in the table of the data. */
-  @Prop() nameLabel = 'Name';
-  /** The name of the group column in the table of the data. */
-  @Prop() groupLabel = 'Group';
+  /** The name of the column of point names in the table of the data. Without it, the text `name` of the language of the page: "Name" in English. */
+  @Prop() nameLabel?: string;
+  /** The name of the group column in the table of the data. Without it, the text `group` of the language of the page: "Group" in English. */
+  @Prop() groupLabel?: string;
   /** Lets the reader show and hide groups through the legend. */
   @Prop() interactiveLegend = false;
-  /** The heading shown when there is nothing to show. */
-  @Prop() emptyHeading = 'No data for this period';
+  /** The heading shown when there is nothing to show. Without it, the text `noDataForPeriod` of the language of the page: "No data for this period" in English. */
+  @Prop() emptyHeading?: string;
   /** The text shown when there is nothing to show. */
   @Prop() emptyText = '';
   /** When a mark becomes the active reading, by pointer or keyboard. detail: { index, ...item }, the data item with its index. */
@@ -61,7 +62,7 @@ export abstract class CfScatterPlotBase extends CfChart {
 
   protected get xFmt(): FormatOptions { return { format: this.xFormat, unit: this.xUnit }; }
 
-  protected get groupList(): ScatterGroup[] { return groupListOf(this.groups ?? [], this.groupLabel); }
+  protected get groupList(): ScatterGroup[] { return groupListOf(this.groups ?? [], this.groupLabel ?? textOf(getElement(this), 'group')); }
   protected groupOf(p: ScatterItem): ScatterGroup { return groupFor(this.groupList, p.group); }
 
   protected get visible(): ScatterItem[] {
@@ -76,7 +77,7 @@ export abstract class CfScatterPlotBase extends CfChart {
   protected override get points(): ChartPoint[] { return this.visible.map((p) => ({ label: p.label, value: p.y, series: this.groupOf(p).label })); }
   protected override get tableColumns(): string[] {
     const notes = (this.annotations ?? []).length > 0;
-    return [this.nameLabel, this.groupLabel, this.xLabel, this.yLabel, ...this.extras(null).map(([l]) => l), ...(notes ? ['Note'] : [])];
+    return [this.nameLabel ?? textOf(getElement(this), 'name'), this.groupLabel ?? textOf(getElement(this), 'group'), this.xLabel ?? textOf(getElement(this), 'xAxis'), this.yLabel ?? textOf(getElement(this), 'yAxis'), ...this.extras(null).map(([l]) => l), ...(notes ? ['Note'] : [])];
   }
   protected override get tableRows(): string[][] {
     const notes = (this.annotations ?? []).length > 0;
@@ -87,7 +88,7 @@ export abstract class CfScatterPlotBase extends CfChart {
   protected override reading(i: number = this.active): ChartReading | null {
     const p = this.visible[i];
     if (!p) return null;
-    const parts = [`${this.xLabel} ${formatValue(p.x, this.xFmt)}`, `${this.yLabel} ${formatValue(p.y, this.fmt)}`, ...this.extras(p).map(([l, v]) => `${l} ${v}`)];
+    const parts = [`${this.xLabel ?? textOf(getElement(this), 'xAxis')} ${formatValue(p.x, this.xFmt)}`, `${this.yLabel ?? textOf(getElement(this), 'yAxis')} ${formatValue(p.y, this.fmt)}`, ...this.extras(p).map(([l, v]) => `${l} ${v}`)];
     const note = this.noteOf(p);
     return { value: parts.join(', ') + (note ? `. ${note}` : ''), label: `${p.label}, ${this.groupOf(p).label}` };
   }
@@ -125,17 +126,17 @@ export abstract class CfScatterPlotBase extends CfChart {
       const hiddenGroups: Record<string, unknown> = { hidden: this.hidden };
       return (
         <div class="cf-scatter-plot__legend" part="legend">
-          <cf-interactive-legend label={`${this.groupLabel}s`} items={legendItemsOf(groups)} {...hiddenGroups} onCf-series-toggle={this.onToggleGroup}></cf-interactive-legend>
+          <cf-interactive-legend label={`${this.groupLabel ?? textOf(getElement(this), 'group')}s`} items={legendItemsOf(groups)} {...hiddenGroups} onCf-series-toggle={this.onToggleGroup}></cf-interactive-legend>
           {key}
         </div>
       );
     }
-    return groupLegend(groups, `${this.groupLabel}s`, key);
+    return groupLegend(groups, `${this.groupLabel ?? textOf(getElement(this), 'group')}s`, key);
   }
 
   override renderLoaded(): VNode {
     if (!this.hasData) {
-      return <cf-chart-empty-state size={this.size} heading={this.emptyHeading} text={this.emptyText} icon="chart"></cf-chart-empty-state>;
+      return <cf-chart-empty-state size={this.size} heading={this.emptyHeading ?? textOf(getElement(this), 'noDataForPeriod')} text={this.emptyText} icon="chart"></cf-chart-empty-state>;
     }
     return super.renderLoaded();
   }
@@ -149,8 +150,8 @@ export abstract class CfScatterPlotBase extends CfChart {
       <div class="cf-chart-tooltip" part="tooltip" aria-hidden="true">
         <span class="cf-chart-tooltip__value">{p.label}</span>
         <span class="cf-chart-tooltip__label">{g.single ? '' : g.label}</span>
-        <span class="cf-chart-tooltip__label">{this.xLabel}: {formatValue(p.x, this.xFmt)}</span>
-        <span class="cf-chart-tooltip__label">{this.yLabel}: {formatValue(p.y, this.fmt)}</span>
+        <span class="cf-chart-tooltip__label">{this.xLabel ?? textOf(getElement(this), 'xAxis')}: {formatValue(p.x, this.xFmt)}</span>
+        <span class="cf-chart-tooltip__label">{this.yLabel ?? textOf(getElement(this), 'yAxis')}: {formatValue(p.y, this.fmt)}</span>
         {this.extras(p).map(([l, v]) => <span class="cf-chart-tooltip__label">{l}: {v}</span>)}
         {note ? <span class="cf-chart-tooltip__label">{note}</span> : null}
       </div>
@@ -194,7 +195,7 @@ export abstract class CfScatterPlotBase extends CfChart {
   private renderAxes(f: ScatterFrame): VNode {
     return (
       <Fragment>
-        <text class="cf-scatter-plot__axis-title" x="0" y="12">{this.yLabel}{this.unit ? ` (${this.unit})` : ''}</text>
+        <text class="cf-scatter-plot__axis-title" x="0" y="12">{this.yLabel ?? textOf(getElement(this), 'yAxis')}{this.unit ? ` (${this.unit})` : ''}</text>
         {f.yTicks.map((t) => (
           <Fragment>
             <line class="cf-chart-axis__grid" x1={f.left} x2={f.w - f.right} y1={Math.round(f.y(t)) + 0.5} y2={Math.round(f.y(t)) + 0.5}></line>
@@ -208,7 +209,7 @@ export abstract class CfScatterPlotBase extends CfChart {
           </Fragment>
         ))}
         <line class="cf-chart-axis__baseline" x1={f.left} x2={f.w - f.right} y1={Math.round(f.base) + 0.5} y2={Math.round(f.base) + 0.5}></line>
-        <text class="cf-scatter-plot__axis-title" x={(f.left + f.w - f.right) / 2} y={f.plotH - 8} text-anchor="middle">{this.xLabel}{this.xUnit ? ` (${this.xUnit})` : ''}</text>
+        <text class="cf-scatter-plot__axis-title" x={(f.left + f.w - f.right) / 2} y={f.plotH - 8} text-anchor="middle">{this.xLabel ?? textOf(getElement(this), 'xAxis')}{this.xUnit ? ` (${this.xUnit})` : ''}</text>
       </Fragment>
     );
   }

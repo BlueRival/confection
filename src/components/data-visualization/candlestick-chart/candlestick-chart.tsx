@@ -7,6 +7,7 @@ import { categoryAxis, categoryText, tickColumn } from '../../../shared/chart-pa
 import { nth } from '../../../shared/chart-parts/chart-parts.labels';
 import { LABEL_LINE, LINE, MOVES, SMALLEST_BODY, TOP, candlesOf, moveOf } from './candlestick-chart.helpers';
 import type { Candle, CandlePointFocus, CandlestickPlot, Prices } from './candlestick-chart.types';
+import { textOf } from '../../../shared/language/language';
 
 /**
  * A chart that shows the first, highest, lowest, and last value of each period. `data` is [{ label, open, high, low, close }],
@@ -33,16 +34,16 @@ import type { Candle, CandlePointFocus, CandlestickPlot, Prices } from './candle
 export class CfCandlestickChart extends CfChart {
   @Element() host!: HTMLElement;
 
-  /** The name of the column of periods in the table of the data. */
-  @Prop() categoryLabel = 'Period';
-  /** The name of the first value of a period. */
-  @Prop() openLabel = 'Open';
-  /** The name of the highest value of a period. */
-  @Prop() highLabel = 'High';
-  /** The name of the lowest value of a period. */
-  @Prop() lowLabel = 'Low';
-  /** The name of the last value of a period. */
-  @Prop() closeLabel = 'Close';
+  /** The name of the column of periods in the table of the data. Without it, the text `period` of the language of the page: "Period" in English. */
+  @Prop() categoryLabel?: string;
+  /** The name of the first value of a period. Without it, the text `openingPrice` of the language of the page: "Open" in English. */
+  @Prop() openLabel?: string;
+  /** The name of the highest value of a period. Without it, the text `high` of the language of the page: "High" in English. */
+  @Prop() highLabel?: string;
+  /** The name of the lowest value of a period. Without it, the text `low` of the language of the page: "Low" in English. */
+  @Prop() lowLabel?: string;
+  /** The name of the last value of a period. Without it, the text `closingPrice` of the language of the page: "Close" in English. */
+  @Prop() closeLabel?: string;
   /** When a candle becomes the active reading, by pointer or keyboard. detail: { index, label, open, high, low, close }. */
   @Event({ eventName: 'cf-point-focus', bubbles: true, composed: true, cancelable: false }) cfPointFocus!: EventEmitter<CandlePointFocus>;
 
@@ -51,7 +52,7 @@ export class CfCandlestickChart extends CfChart {
   private get candles(): Candle[] { return candlesOf(this.data); }
   protected override get readUnit(): string { return 'period'; }
   protected override get points(): ChartPoint[] { return this.candles.map(({ label, prices }) => ({ label, value: prices?.close ?? null })); }
-  protected override get tableColumns(): string[] { return [this.categoryLabel, this.openLabel, this.highLabel, this.lowLabel, this.closeLabel]; }
+  protected override get tableColumns(): string[] { return [this.categoryLabel ?? textOf(this.host, 'period'), this.openLabel ?? textOf(this.host, 'openingPrice'), this.highLabel ?? textOf(this.host, 'high'), this.lowLabel ?? textOf(this.host, 'low'), this.closeLabel ?? textOf(this.host, 'closingPrice')]; }
   protected override get tableRows(): string[][] {
     return this.candles.map(({ label, prices }) => [label, ...this.named(prices).map(([, text]) => text)]);
   }
@@ -59,7 +60,7 @@ export class CfCandlestickChart extends CfChart {
   // The four values of a period in reading order, each with its name.
   private named(prices: Prices | null): Array<[string, string]> {
     const text = (v: number | undefined): string => formatValue(v, this.fmt);
-    return [[this.openLabel, text(prices?.open)], [this.highLabel, text(prices?.high)], [this.lowLabel, text(prices?.low)], [this.closeLabel, text(prices?.close)]];
+    return [[this.openLabel ?? textOf(this.host, 'openingPrice'), text(prices?.open)], [this.highLabel ?? textOf(this.host, 'high'), text(prices?.high)], [this.lowLabel ?? textOf(this.host, 'low'), text(prices?.low)], [this.closeLabel ?? textOf(this.host, 'closingPrice'), text(prices?.close)]];
   }
 
   protected override reading(i: number = this.active): ChartReading | null {

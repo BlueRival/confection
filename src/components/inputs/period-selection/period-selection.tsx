@@ -9,6 +9,7 @@ import { spaced } from '../../../shared/words';
 import { values } from '../../../generated/values';
 import { PRESETS, appliedFor, checkRange, words } from './period-selection.helpers';
 import type { AppliedPeriod, PeriodPreset, RangeError } from './period-selection.types';
+import { textOf } from '../../../shared/language/language';
 
 const DEFAULT_PERIOD = 'last30';
 
@@ -54,8 +55,8 @@ export class CfPeriodSelection {
   @Prop({ mutable: true }) from = '';
   /** The end of a custom range, as typed text such as 10/30/2026. */
   @Prop({ mutable: true }) to = '';
-  /** The accessible name of the period controls. */
-  @Prop() label = 'Reporting period';
+  /** The accessible name of the period controls. Without it, the text `reportingPeriod` of the language of the page: "Reporting period" in English. */
+  @Prop() label?: string;
   /** The level of the heading, from 1 to 6, that fits the outline of the page. */
   @Prop({ reflect: true }) headingLevel = 2;
   /** The choices of the period field, each with a value and a label. */
@@ -162,7 +163,7 @@ export class CfPeriodSelection {
     const problems = this.errors.length;
     const hint = spaced('The', values.brand.adjective, 'fiscal year starts', `${values.fiscal.startMonth}\u00a01.`);
     return (
-      <form part="controls" class="cf-period-selection" noValidate aria-label={this.label} onSubmit={this.handleSubmit}>
+      <form part="controls" class="cf-period-selection" noValidate aria-label={this.label ?? textOf(this.host, 'reportingPeriod')} onSubmit={this.handleSubmit}>
         {problems ? <cf-error-summary part="error-summary"
           heading={`Fix ${problems} ${problems === 1 ? 'problem' : 'problems'} before you apply the period`}
           errors={this.errors}></cf-error-summary> : null}

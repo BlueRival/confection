@@ -6,6 +6,7 @@ import { headingTag } from '../../../shared/heading';
 import { Icon } from '../../../shared/icon/icon';
 import { SlotWatcher } from '../../../shared/slots';
 import type { SignInHelpLink } from './sign-in-page.types';
+import { textOf } from '../../../shared/language/language';
 
 // The defaults of the settings that hold a list: a setting that is not given takes its default (shared/defaults.ts).
 const DEFAULTS = { help: [] as SignInHelpLink[] };
@@ -57,14 +58,14 @@ export class CfSignInPage {
   @Prop() heading = '';
   /** The level of the heading, from 1 to 6, that fits the outline of the page. */
   @Prop({ reflect: true }) headingLevel = 1;
-  /** The text of the button that signs in. */
-  @Prop() buttonLabel = 'Sign in';
+  /** The text of the button that signs in. Without it, the text `signIn` of the language of the page: "Sign in" in English. */
+  @Prop() buttonLabel?: string;
   /** Shows that the reader is being sent to the sign-in service. */
   @Prop({ reflect: true }) redirecting = false;
-  /** The message for screen readers while the reader is being sent on. */
-  @Prop() redirectingText = 'Taking you to the sign-in service';
-  /** The text of the link that skips to the main content. */
-  @Prop() skipLabel = 'Skip to main content';
+  /** The message for screen readers while the reader is being sent on. Without it, the text `goingToSignIn` of the language of the page: "Taking you to the sign-in service" in English. */
+  @Prop() redirectingText?: string;
+  /** The text of the link that skips to the main content. Without it, the text `skipToContent` of the language of the page: "Skip to main content" in English. */
+  @Prop() skipLabel?: string;
   /** The help links under the button, each with a label and an address. */
   @Prop({ mutable: true }) help: SignInHelpLink[] = [];
   /** The user selected the sign-in button. The page that holds this tag sets `redirecting` while the browser goes to the identity provider. */
@@ -120,15 +121,15 @@ export class CfSignInPage {
   render() {
     return (
       <div part="base" class="cf-sign-in-page">
-        {this.slots.has('header') ? <a part="skip-link" class="cf-skip-link" href="#main-content" onClick={this.skip}>{this.skipLabel}</a> : null}
+        {this.slots.has('header') ? <a part="skip-link" class="cf-skip-link" href="#main-content" onClick={this.skip}>{this.skipLabel ?? textOf(this.host, 'skipToContent')}</a> : null}
         <slot name="banner"></slot>
         <slot name="header"></slot>
         <main part="main" class="cf-sign-in-page__main" id="main-content" tabindex={-1}>
           <div part="card" class="cf-sign-in-page__card">
             <slot name="notice"></slot>
             {this.headingGroup()}
-            <cf-button part="button" fullWidth loading={this.redirecting} iconEnd={this.redirecting ? undefined : 'arrow-right'} onClick={this.signIn}>{this.buttonLabel}</cf-button>
-            <p part="status" class="cf-visually-hidden-text" role="status">{this.redirecting ? this.redirectingText : ''}</p>
+            <cf-button part="button" fullWidth loading={this.redirecting} iconEnd={this.redirecting ? undefined : 'arrow-right'} onClick={this.signIn}>{this.buttonLabel ?? textOf(this.host, 'signIn')}</cf-button>
+            <p part="status" class="cf-visually-hidden-text" role="status">{this.redirecting ? this.redirectingText ?? textOf(this.host, 'goingToSignIn') : ''}</p>
             {this.help.length ? this.helpLinks() : null}
           </div>
         </main>

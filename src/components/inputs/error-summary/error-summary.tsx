@@ -2,6 +2,7 @@
 import { Component, Element, Method, Prop, Watch, Event, h } from '@stencil/core';
 import type { EventEmitter } from '@stencil/core';
 import { Icon } from '../../../shared/icon/icon';
+import { textOf } from '../../../shared/language/language';
 
 /**
  * A box at the top of a form that lists every error, each as a link to its field. It takes focus when errors
@@ -23,8 +24,8 @@ import { Icon } from '../../../shared/icon/icon';
 export class CfErrorSummary {
   @Element() host!: HTMLElement;
 
-  /** The text of the heading. */
-  @Prop() heading = 'There is a problem';
+  /** The text of the heading. Without it, the text `problem` of the language of the page: "There is a problem" in English. */
+  @Prop() heading?: string;
   /** The errors to list. Each has the href of its field and the message. Set as a property, not an attribute. */
   @Prop() errors: Array<{ href: string; message: string }> = [];
   /** When the user activates an error link. Cancelable. Detail: `{ href, message }`. Cancel it to handle the move to the field yourself. */
@@ -94,7 +95,7 @@ export class CfErrorSummary {
       <div part="summary" class="cf-error-summary" role="alert" tabindex={-1} aria-labelledby="heading">
         <div class="cf-error-summary__header">
           <Icon name="error" class="cf-error-summary__icon" />
-          <h2 part="heading" class="cf-error-summary__heading" id="heading">{this.heading}</h2>
+          <h2 part="heading" class="cf-error-summary__heading" id="heading">{this.heading ?? textOf(this.host, 'problem')}</h2>
         </div>
         <ul part="list" class="cf-error-summary__list" role="list">
           {this.errors.map((error) => (

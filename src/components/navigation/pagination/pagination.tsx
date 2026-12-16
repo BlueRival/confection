@@ -5,6 +5,7 @@ import type { EventEmitter } from '@stencil/core';
 import { Icon } from '../../../shared/icon/icon';
 import { pageEntries, pageSizeList } from './pagination.helpers';
 import type { PageEntry } from './pagination.helpers';
+import { textOf } from '../../../shared/language/language';
 
 let nextId = 0;
 
@@ -46,8 +47,8 @@ export class CfPagination {
   @Prop() pageSizeOptions?: string | number[];
   /** The address of a page, with {page} where the page number goes. With it the controls are links. */
   @Prop() hrefTemplate?: string;
-  /** The accessible name of the navigation. */
-  @Prop() label = 'Pagination';
+  /** The accessible name of the navigation. Without it, the text `pagination` of the language of the page: "Pagination" in English. */
+  @Prop() label?: string;
   /** The word for the items in the summary text, such as results. */
   @Prop() noun = 'results';
   /** The number of pages, kept up to date by the component. */
@@ -190,7 +191,7 @@ export class CfPagination {
       <div class="cf-pagination">
         <div class="cf-pagination__bar">
           {summary === null && pageSize === null ? null : <div class="cf-pagination__info">{summary}{pageSize}</div>}
-          <nav part="nav" class="cf-pagination__nav" aria-label={this.label}>
+          <nav part="nav" class="cf-pagination__nav" aria-label={this.label ?? textOf(this.host, 'pagination')}>
             <ul class="cf-pagination__list">
               <li class="cf-pagination__item">{this.renderControl('previous', current - 1)}</li>
               {pageEntries(pages, current).map((entry) => this.renderEntry(entry))}

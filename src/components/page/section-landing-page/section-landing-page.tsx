@@ -9,6 +9,7 @@ import { SlotWatcher } from '../../../shared/slots';
 import { setsOf } from './section-landing-page.helpers';
 import type { LandingCard, LandingGroup } from './section-landing-page.types';
 import { mutationObserver } from '../../../shared/observers';
+import { textOf } from '../../../shared/language/language';
 
 // The defaults of the settings that hold a list: a setting that is not given takes its default (shared/defaults.ts).
 const DEFAULTS = {
@@ -66,8 +67,8 @@ export class CfSectionLandingPage {
   @Prop({ reflect: true }) headingLevel = 1;
   /** The opening sentence under the title. */
   @Prop() lead = '';
-  /** The accessible name of the list of cards. */
-  @Prop() label = 'Pages in this section';
+  /** The accessible name of the list of cards. Without it, the text `pagesInSection` of the language of the page: "Pages in this section" in English. */
+  @Prop() label?: string;
   /** The cards to show, as a list. */
   @Prop({ mutable: true }) cards: LandingCard[] = [];
   /** The sets of cards, each with a heading and its cards. */
@@ -117,7 +118,7 @@ export class CfSectionLandingPage {
     if (grouped) return list.map((group, index) => this.renderGroup(group, index, GroupTitle, CardTitle));
     const cards = list[0]?.cards ?? [];
     if (!cards.length) return null;
-    return <section aria-label={this.label}><div part="grid" class="cf-grid cf-grid--cols-3">{cards.map((card) => this.renderCard(CardTitle, card))}</div></section>;
+    return <section aria-label={this.label ?? textOf(this.host, 'pagesInSection')}><div part="grid" class="cf-grid cf-grid--cols-3">{cards.map((card) => this.renderCard(CardTitle, card))}</div></section>;
   }
 
   render(): VNode {

@@ -9,6 +9,7 @@ import type { ChartReading } from '../../../shared/chart.helpers';
 import { nth } from '../../../shared/chart-parts/chart-parts.labels';
 import { FONT, LABEL_CHARS, ROW, MARK, TOP, TICK_OVERHANG } from './meter-and-progress-chart.helpers';
 import type { MeterPlot, MeterPoint } from './meter-and-progress-chart.types';
+import { textOf } from '../../../shared/language/language';
 
 /**
  * A chart that shows progress toward a target as a row for each measure: a track, a fill up to the value, and a tick at
@@ -38,10 +39,10 @@ export class CfMeterAndProgressChart extends CfChart {
   @Prop() max = 0;
   /** The categorical color of the fills, from 1 to 8. A row may set its own. */
   @Prop() color = 1;
-  /** The name of the category column in the table of the data. */
-  @Prop() categoryLabel = 'Measure';
-  /** The name of the value column in the table of the data. */
-  @Prop() valueLabel = 'Value';
+  /** The name of the category column in the table of the data. Without it, the text `measure` of the language of the page: "Measure" in English. */
+  @Prop() categoryLabel?: string;
+  /** The name of the value column in the table of the data. Without it, the text `value` of the language of the page: "Value" in English. */
+  @Prop() valueLabel?: string;
   /** When a row becomes the active reading, by pointer or keyboard. detail: { index, label, value, target }. */
   @Event({ eventName: 'cf-point-focus', bubbles: true, composed: true, cancelable: false }) cfPointFocus!: EventEmitter<{ index: number; label: string; value: number; target: number }>;
 
@@ -69,7 +70,7 @@ export class CfMeterAndProgressChart extends CfChart {
     return `${amount} ${p.value > p.target ? 'above' : 'below'} target`;
   }
 
-  protected override get tableColumns(): string[] { return [this.categoryLabel, this.valueLabel, 'Target', 'Share of target']; }
+  protected override get tableColumns(): string[] { return [this.categoryLabel ?? textOf(this.host, 'measure'), this.valueLabel ?? textOf(this.host, 'value'), 'Target', 'Share of target']; }
   protected override get tableRows(): string[][] {
     return this.points.map((p) => [p.label, formatValue(p.value, this.fmt),
       ...(p.target ? [formatValue(p.target, this.fmt), formatValue((p.value / p.target) * 100, { format: 'percent', digits: 0 })] : ['No target', 'No target'])]);

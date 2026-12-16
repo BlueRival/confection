@@ -6,6 +6,7 @@ import { Icon } from '../../../shared/icon/icon';
 import { CfListControl } from '../../../shared/list-control';
 import { liveChecked } from '../../../shared/live';
 import type { CheckboxGroupOption } from './checkbox-group.types';
+import { textOf } from '../../../shared/language/language';
 
 // The inline layout is meant for short lists: more options than this stack.
 const INLINE_MAX = 3;
@@ -49,8 +50,8 @@ export class CfCheckboxGroup extends CfListControl {
   @Prop({ reflect: true }) inline = false;
   /** Adds a checkbox that checks every enabled option, and unchecks them all when they are all checked. */
   @Prop({ reflect: true }) selectAll = false;
-  /** The label of the checkbox that selects all. */
-  @Prop() selectAllLabel = 'Select all';
+  /** The label of the checkbox that selects all. Without it, the text `selectAll` of the language of the page: "Select all" in English. */
+  @Prop() selectAllLabel?: string;
 
   override connectedCallback(): void {
     applyDefaults<CfCheckboxGroup>(this, DEFAULTS);
@@ -138,7 +139,7 @@ export class CfCheckboxGroup extends CfListControl {
           <input part="input" id="select-all" class="cf-checkbox__input" type="checkbox" checked={checked}
             ref={liveChecked(checked)} disabled={this.disabled || !enabled.length} onChange={this.handleSelectAll} />
           {this.renderBox()}
-          <label part="label" class="cf-checkbox__label" htmlFor="select-all">{this.selectAllLabel}</label>
+          <label part="label" class="cf-checkbox__label" htmlFor="select-all">{this.selectAllLabel ?? textOf(this.host, 'selectAll')}</label>
         </div>
       </div>
     );

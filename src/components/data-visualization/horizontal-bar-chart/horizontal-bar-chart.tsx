@@ -10,6 +10,7 @@ import { fitTicks } from '../../../shared/chart-parts/chart-parts';
 import { nth } from '../../../shared/chart-parts/chart-parts.labels';
 import { FONT, LABEL_CHARS, ROW, TOP, AXIS_BAND } from './horizontal-bar-chart.helpers';
 import type { HorizontalBarPlot, HorizontalBarPointFocus } from './horizontal-bar-chart.types';
+import { textOf } from '../../../shared/language/language';
 
 /**
  * A chart that compares one value across categories as horizontal bars, with the category names at the left.
@@ -37,10 +38,10 @@ export class CfHorizontalBarChart extends CfChart {
   @Prop() color = 1;
   /** The order of the bars: value (largest first) or none (the order of the data). */
   @Prop() sort: 'value' | 'none' = 'value';
-  /** The name of the category column in the table of the data. */
-  @Prop() categoryLabel = 'Category';
-  /** The name of the value column in the table of the data. */
-  @Prop() valueLabel = 'Value';
+  /** The name of the category column in the table of the data. Without it, the text `category` of the language of the page: "Category" in English. */
+  @Prop() categoryLabel?: string;
+  /** The name of the value column in the table of the data. Without it, the text `value` of the language of the page: "Value" in English. */
+  @Prop() valueLabel?: string;
   /** When a bar becomes the active reading, by pointer or keyboard. detail: { index, label, value }. */
   @Event({ eventName: 'cf-point-focus', bubbles: true, composed: true, cancelable: false }) cfPointFocus!: EventEmitter<HorizontalBarPointFocus>;
 
@@ -51,7 +52,7 @@ export class CfHorizontalBarChart extends CfChart {
     const rows = (this.data ?? []).map((d) => ({ label: d.label ?? '', value: d.value }));
     return this.sort === 'none' ? rows : rows.sort((a, b) => (b.value ?? 0) - (a.value ?? 0));
   }
-  protected override get tableColumns(): string[] { return [this.categoryLabel, this.valueLabel]; }
+  protected override get tableColumns(): string[] { return [this.categoryLabel ?? textOf(this.host, 'category'), this.valueLabel ?? textOf(this.host, 'value')]; }
   protected override get tableRows(): string[][] { return this.points.map((p) => [p.label, formatValue(p.value, this.fmt)]); }
 
   // The labels need the chart's rows, so the height follows the number of bars.

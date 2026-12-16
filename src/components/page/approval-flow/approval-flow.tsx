@@ -8,6 +8,7 @@ import { ChildItems, SlotWatcher, itemText } from '../../../shared/slots';
 import { confirmDialog } from '../../../shared/confirmation-dialog/confirmation-dialog.helpers';
 import { ACTIONS, MARKER_ICON, MARKER_WORD, MARKS, RESULT, TONES } from './approval-flow.helpers';
 import type { ApprovalEvent, ApprovalState, StageMark } from './approval-flow.types';
+import { textOf } from '../../../shared/language/language';
 
 // The defaults of the settings that hold a list: a setting that is not given takes its default (shared/defaults.ts).
 const DEFAULTS = {
@@ -78,8 +79,8 @@ export class CfApprovalFlow {
   @Prop() nextWho = '';
   /** When the next step happens. */
   @Prop() nextWhen = '';
-  /** The heading above the list of events. */
-  @Prop() activityHeading = 'Activity';
+  /** The heading above the list of events. Without it, the text `activity` of the language of the page: "Activity" in English. */
+  @Prop() activityHeading?: string;
   /** The level of the heading, from 1 to 6, that fits the outline of the page. */
   @Prop({ reflect: true }) headingLevel = 2;
   /** The events of the request, newest first, each with a date and a text. */
@@ -166,7 +167,7 @@ export class CfApprovalFlow {
     const Title = headingTag(this.headingLevel, 2);
     return (
       <div part="activity" class="cf-stack">
-        <Title part="activity-title" class="cf-section-heading">{this.activityHeading}</Title>
+        <Title part="activity-title" class="cf-section-heading">{this.activityHeading ?? textOf(this.host, 'activity')}</Title>
         <ol part="events" class="cf-approval-flow__activity">
           {this.events.map(({ date, text }) => (
             <li part="event" class="cf-approval-flow__event">

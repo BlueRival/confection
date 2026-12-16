@@ -3,6 +3,7 @@
 import { Component, Element, Method, Prop, State, forceUpdate, Event, h } from '@stencil/core';
 import type { EventEmitter } from '@stencil/core';
 import { Icon } from '../../../shared/icon/icon';
+import { textOf } from '../../../shared/language/language';
 
 const HINT = 'Do not include personal information such as your password or payment card number.';
 
@@ -30,8 +31,8 @@ const HINT = 'Do not include personal information such as your password or payme
 export class CfFeedbackWidget {
   @Element() host!: HTMLElement;
 
-  /** The question the widget asks. */
-  @Prop() question = 'Was this page helpful?';
+  /** The question the widget asks. Without it, the text `pageHelpful` of the language of the page: "Was this page helpful?" in English. */
+  @Prop() question?: string;
   /** Which answers lead to a comment field: no, both, or none. */
   @Prop() commentOn: 'no' | 'both' | 'none' = 'no';
   /** The most characters the comment accepts. */
@@ -106,7 +107,7 @@ export class CfFeedbackWidget {
   private renderGroup() {
     return [
       <fieldset class="cf-feedback-widget__group">
-        <legend part="question" class="cf-feedback-widget__question">{this.question}</legend>
+        <legend part="question" class="cf-feedback-widget__question">{this.question ?? textOf(this.host, 'pageHelpful')}</legend>
         <div class="cf-feedback-widget__choices">
           {this.renderChoice('yes', 'Yes')}{this.renderChoice('no', 'No')}
         </div>

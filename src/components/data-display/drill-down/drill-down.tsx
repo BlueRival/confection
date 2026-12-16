@@ -5,6 +5,7 @@ import type { VNode } from '@stencil/core';
 import { applyDefaults } from '../../../shared/defaults';
 import { headingTag } from '../../../shared/heading';
 import type { DrillChange, DrillFilter, DrillLevel } from './drill-down.types';
+import { textOf } from '../../../shared/language/language';
 
 // The defaults of the settings that hold a list: a setting that is not given takes its default (shared/defaults.ts).
 const DEFAULTS = {
@@ -56,8 +57,8 @@ export class CfDrillDown {
   @Prop() period = '';
   /** The id of the level that is shown. */
   @Prop({ mutable: true, reflect: true }) level = '';
-  /** The label of the filter. */
-  @Prop() filterLabel = 'Filter';
+  /** The label of the filter. Without it, the text `filter` of the language of the page: "Filter" in English. */
+  @Prop() filterLabel?: string;
   /** The value of the chosen filter. */
   @Prop({ mutable: true, reflect: true }) filter = '';
   /** Shows the filter as text only, without the field to change it. */
@@ -166,7 +167,7 @@ export class CfDrillDown {
         <p class="cf-drill-down__context-text"><strong>{this.period}</strong>{chosen ? `, ${chosen.text ?? chosen.label}` : null}</p>
         {this.filters.length && !this.fixedFilter ? (
           <div part="filter" class="cf-drill-down__filter">
-            <cf-select label={this.filterLabel} options={this.filters} value={this.filter} onChange={this.handleFilterChange}></cf-select>
+            <cf-select label={this.filterLabel ?? textOf(this.host, 'filter')} options={this.filters} value={this.filter} onChange={this.handleFilterChange}></cf-select>
           </div>
         ) : null}
       </div>

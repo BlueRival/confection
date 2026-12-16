@@ -1,6 +1,6 @@
 // What the combobox, the multiselect, and the time picker share. It is in a file of its own because Stencil reads the
 // settings of a base class only through an import. The three components extend it and add what is theirs.
-import { Prop, State, Event, h } from '@stencil/core';
+import { Prop, State, Event, h, getElement } from '@stencil/core';
 import type { EventEmitter } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { CfTextControl } from '../text-control';
@@ -9,6 +9,7 @@ import { liveValue } from '../live';
 import { placePopup } from '../popup';
 import { flatten, gather } from './combobox.helpers';
 import type { ActiveStart, ComboEntry, ComboFilter, ComboOption } from './combobox.types';
+import { textOf } from '../language/language';
 
 export abstract class CfComboboxBase extends CfTextControl {
   /** The choices, as a list. */
@@ -17,12 +18,12 @@ export abstract class CfComboboxBase extends CfTextControl {
   @Prop() filter: ComboFilter | null = null;
   /** Text shown in the empty field. */
   @Prop() placeholder = '';
-  /** The text shown when a search finds nothing. */
-  @Prop() noResultsText = 'No results found';
-  /** The text shown while results load. */
-  @Prop() loadingText = 'Loading results';
-  /** The text shown when the filter function fails. */
-  @Prop() filterErrorText = 'Results could not be loaded. Try again.';
+  /** The text shown when a search finds nothing. Without it, the text `noResults` of the language of the page: "No results found" in English. */
+  @Prop() noResultsText?: string;
+  /** The text shown while results load. Without it, the text `loadingResults` of the language of the page: "Loading results" in English. */
+  @Prop() loadingText?: string;
+  /** The text shown when the filter function fails. Without it, the text `resultsFailed` of the language of the page: "Results could not be loaded. Try again." in English. */
+  @Prop() filterErrorText?: string;
   /** The name of the value column in the table of the data. */
   @Prop() valueLabel = '';
   /** How long to wait after typing before searching, in milliseconds. */
@@ -181,8 +182,8 @@ export abstract class CfComboboxBase extends CfTextControl {
   private fail(error: unknown): void {
     this._failed = true;
     this._active = -1;
-    this._announce = this.filterErrorText;
-    this.cfFilterError.emit({ text: this.filterErrorText, error });
+    this._announce = this.filterErrorText ?? textOf(getElement(this), 'resultsFailed');
+    this.cfFilterError.emit({ text: this.filterErrorText ?? textOf(getElement(this), 'resultsFailed'), error });
   }
 
   // Runs after the list changed: highlights the first match while the user types, and announces the count.
@@ -190,7 +191,7 @@ export abstract class CfComboboxBase extends CfTextControl {
     if (this.editing) this._active = this.firstEnabled();
     if (this.open && this.editing) {
       const count = this.listed.length;
-      this._announce = count ? `${count} ${count === 1 ? 'result' : 'results'} available` : this.noResultsText;
+      this._announce = count ? `${count} ${count === 1 ? 'result' : 'results'} available` : this.noResultsText ?? textOf(getElement(this), 'noResults');
     }
   }
 
@@ -394,9 +395,9 @@ export abstract class CfComboboxBase extends CfTextControl {
 
   // Loading comes first, then a failure, then an empty list.
   private messageText(list: readonly ComboOption[]): string {
-    if (this._loading) return this.loadingText;
-    if (this._failed) return this.filterErrorText;
-    return list.length === 0 ? this.noResultsText : '';
+    if (this._loading) return this.loadingText ?? textOf(getElement(this), 'loadingResults');
+    if (this._failed) return this.filterErrorText ?? textOf(getElement(this), 'resultsFailed');
+    return list.length === 0 ? this.noResultsText ?? textOf(getElement(this), 'noResults') : '';
   }
 
   private renderInput(): VNode {

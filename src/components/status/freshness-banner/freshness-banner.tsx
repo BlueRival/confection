@@ -2,6 +2,7 @@
 import { Component, Element, Prop, h } from '@stencil/core';
 import { Icon } from '../../../shared/icon/icon';
 import { SlotWatcher } from '../../../shared/slots';
+import { textOf } from '../../../shared/language/language';
 
 /**
  * A freshness banner states when the data on a page was last updated, and warns the user when the data is later than
@@ -33,8 +34,8 @@ export class CfFreshnessBanner {
   @Prop() label = '';
   /** The sentence shown after the date when the data is fresh, such as how often it updates. */
   @Prop() interval = '';
-  /** The sentence shown after the date when the data is late. */
-  @Prop() late = 'The update is late.';
+  /** The sentence shown after the date when the data is late. Without it, the text `updateLate` of the language of the page: "The update is late." in English. */
+  @Prop() late?: string;
   /** What is late and what the user should do. Shown for the stale banner only. */
   @Prop() detail = '';
 
@@ -53,7 +54,7 @@ export class CfFreshnessBanner {
       <div part="base" class={{ 'cf-freshness-banner': true, 'cf-freshness-banner--stale': this.stale }} role={this.stale ? 'status' : undefined}>
         <Icon name={this.stale ? 'warning' : 'clock'} class="cf-freshness-banner__icon" />
         <div part="content" class="cf-freshness-banner__content">
-          <p part="message" class="cf-freshness-banner__message">Data as of <time dateTime={this.datetime || undefined}>{this.label}</time>. {this.stale ? this.late : this.interval}</p>
+          <p part="message" class="cf-freshness-banner__message">Data as of <time dateTime={this.datetime || undefined}>{this.label}</time>. {this.stale ? this.late ?? textOf(this.host, 'updateLate') : this.interval}</p>
           {this.stale && this.detail ? <p part="detail" class="cf-freshness-banner__detail">{this.detail}</p> : null}
         </div>
         {this.slots.has('action') ? <div part="action" class="cf-freshness-banner__action"><slot name="action"></slot></div> : null}

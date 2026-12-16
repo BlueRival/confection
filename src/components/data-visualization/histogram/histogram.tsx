@@ -10,6 +10,7 @@ import { tickColumn } from '../../../shared/chart-parts/chart-parts';
 import { nth } from '../../../shared/chart-parts/chart-parts.labels';
 import { FONT, GAP, histogramBins } from './histogram.helpers';
 import type { HistogramBin, HistogramPoint } from './histogram.types';
+import { textOf } from '../../../shared/language/language';
 
 // What renderPlot measures once and the parts of the drawing share.
 interface Plot {
@@ -64,10 +65,10 @@ export class CfHistogram extends CfChartFrame {
   @Prop() min?: number;
   /** The highest value, the end of the last bin. Left out, the highest value of the data. */
   @Prop() max?: number;
-  /** The name of the count column in the table of the data. */
-  @Prop() countLabel = 'Count';
-  /** The name of the range column in the table of the data. */
-  @Prop() rangeLabel = 'Range';
+  /** The name of the count column in the table of the data. Without it, the text `count` of the language of the page: "Count" in English. */
+  @Prop() countLabel?: string;
+  /** The name of the range column in the table of the data. Without it, the text `range` of the language of the page: "Range" in English. */
+  @Prop() rangeLabel?: string;
 
   /** When a bin becomes the active reading, by pointer or keyboard. detail: { index, from, to, count }. */
   @Event({ eventName: 'cf-point-focus', bubbles: true, composed: true, cancelable: false }) cfPointFocus!: EventEmitter<{ index: number; from: number; to: number; count: number }>;
@@ -85,12 +86,12 @@ export class CfHistogram extends CfChartFrame {
   }
 
   protected override get points(): HistogramPoint[] { return this.bins.map((b) => ({ label: this.range(b), ...b, value: b.count })); }
-  protected override get tableColumns(): string[] { return [this.rangeLabel, this.countLabel]; }
+  protected override get tableColumns(): string[] { return [this.rangeLabel ?? textOf(this.host, 'range'), this.countLabel ?? textOf(this.host, 'count')]; }
   protected override get tableRows(): string[][] { return this.points.map((p) => [p.label, formatValue(p.value)]); }
 
   protected override reading(i: number = this.active): ChartReading | null {
     const p = this.points[i];
-    return p ? { value: formatValue(p.value), label: `${this.countLabel}, ${p.label}` } : null;
+    return p ? { value: formatValue(p.value), label: `${this.countLabel ?? textOf(this.host, 'count')}, ${p.label}` } : null;
   }
 
   override componentDidRender(): void {

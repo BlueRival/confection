@@ -5,6 +5,7 @@ import { CfFieldPair } from '../../../shared/field-pair';
 import type { PairProblem } from '../../../shared/field-pair';
 import type { DateDisabled } from '../calendar/calendar.types';
 import { formatDateTime, joinDateTime, splitDateTime } from './date-time-picker.helpers';
+import { textOf } from '../../../shared/language/language';
 
 /**
  * A date picker and a time picker in one group, for one moment such as the start of a maintenance window. Both accept
@@ -39,10 +40,10 @@ export class CfDateTimePicker extends CfFieldPair {
   @Prop() min = '';
   /** The latest date and time that can be chosen, such as 2026-12-18T17:00. */
   @Prop() max = '';
-  /** The label of the date field. */
-  @Prop() dateLabel = 'Date';
-  /** The label of the time field. */
-  @Prop() timeLabel = 'Time';
+  /** The label of the date field. Without it, the text `date` of the language of the page: "Date" in English. */
+  @Prop() dateLabel?: string;
+  /** The label of the time field. Without it, the text `time` of the language of the page: "Time" in English. */
+  @Prop() timeLabel?: string;
   /** The minutes between the times in the list: 15, 30, or 60. */
   @Prop() step = 30;
   /** The short label of the time zone, shown in the time field, such as "UTC". */
@@ -117,13 +118,13 @@ export class CfDateTimePicker extends CfFieldPair {
   render(): VNode {
     const [min, max] = [splitDateTime(this.min), splitDateTime(this.max)];
     const date = (
-      <cf-date-picker key={`date-${this._resets}`} part="date" class="cf-field-pair__field" label={this.dateLabel} value={this._date}
+      <cf-date-picker key={`date-${this._resets}`} part="date" class="cf-field-pair__field" label={this.dateLabel ?? textOf(this.host, 'date')} value={this._date}
         min={min.date} max={max.date} today={this.today} timeZone={this.timeZone} isDateDisabled={this.isDateDisabled}
         required={this.required} disabled={this.disabled} onInput={this.handlePickerInput} onChange={this.handlePickerChange}></cf-date-picker>
     );
     // The limits of the time apply only on the first and the last day.
     const time = (
-      <cf-time-picker key={`time-${this._resets}`} part="time" class="cf-field-pair__field" label={this.timeLabel} value={this._time}
+      <cf-time-picker key={`time-${this._resets}`} part="time" class="cf-field-pair__field" label={this.timeLabel ?? textOf(this.host, 'time')} value={this._time}
         step={this.step} min={(this._date === min.date && min.time) || '00:00'} max={(this._date === max.date && max.time) || '23:59'}
         zone={this.zone} zoneName={this.zoneName} required={this.required} disabled={this.disabled}
         onInput={this.handlePickerInput} onChange={this.handlePickerChange}></cf-time-picker>

@@ -5,6 +5,7 @@ import { checkContract } from '../../../../spec-support/contract.ts';
 import { samples } from './loading-state.samples.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { allInside, inside, textsOf } from '../../../../spec-support/user.ts';
+import { defineLanguage } from '../../../shared/language/define-language.ts';
 
 describe('loading-state', () => {
   it('renders cf-loading-state with its defaults', async () => {
@@ -21,6 +22,12 @@ describe('how a loading state shows loading', () => {
     Reflect.set(host, 'loading', false);
     await rendered();
     expect([inside(host, '[part="base"]').getAttribute('aria-busy'), host.shadowRoot?.querySelector('[part="skeleton"]'), textsOf(host, '[part="status"]')]).toEqual(['false', null, ['']]);
+  });
+
+  it('names what loads in the language of the page, without its label', async () => {
+    defineLanguage('ja', { loadingContent: '\u8aad\u307f\u8fbc\u307f\u4e2d' });
+    const page = await mount('<div lang="ja"><cf-loading-state loading></cf-loading-state></div>');
+    expect(textsOf(page.children[0] as HTMLElement, '[part="status"]')).toEqual(['\u8aad\u307f\u8fbc\u307f\u4e2d']);
   });
 
   it('draws the detail layout, and cards for a shape it does not know', async () => {

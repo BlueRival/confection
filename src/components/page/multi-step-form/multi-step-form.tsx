@@ -5,6 +5,7 @@ import { whenDrawn } from '../../../shared/drawn';
 import { ChildItems, itemText } from '../../../shared/slots';
 import { callMethod, changedName, focusIn, submitsOnEnter } from './multi-step-form.helpers';
 import type { FormView, StepError } from './multi-step-form.types';
+import { textOf } from '../../../shared/language/language';
 
 /**
  * A multi-step form splits a long request into short steps with a visible position, a way back, and a final review. The
@@ -51,20 +52,20 @@ export class CfMultiStepForm {
   @Prop({ reflect: true, mutable: true }) returning = false;
   /** The problems to show, as a list: `[{ href, message }]`, for the error summary. The page sets them. */
   @Prop({ mutable: true }) errors: StepError[] = [];
-  /** The word before the position of the step, as in "Step 2 of 5". */
-  @Prop() stepLabel = 'Step';
-  /** The accessible name of the progress indicator. */
-  @Prop() progressLabel = 'Progress';
-  /** The text of the link that goes back. */
-  @Prop() backLabel = 'Back';
-  /** The text of the button that goes to the next step. */
-  @Prop() continueLabel = 'Continue';
+  /** The word before the position of the step, as in "Step 2 of 5". Without it, the text `step` of the language of the page: "Step" in English. */
+  @Prop() stepLabel?: string;
+  /** The accessible name of the progress indicator. Without it, the text `progress` of the language of the page: "Progress" in English. */
+  @Prop() progressLabel?: string;
+  /** The text of the link that goes back. Without it, the text `back` of the language of the page: "Back" in English. */
+  @Prop() backLabel?: string;
+  /** The text of the button that goes to the next step. Without it, the text `continue` of the language of the page: "Continue" in English. */
+  @Prop() continueLabel?: string;
   /** The text of the button that saves for later. Without it no such button is shown. */
   @Prop() saveLabel = '';
-  /** The text of the button on the saved page that returns to the form. */
-  @Prop() resumeLabel = 'Continue';
-  /** The heading of the saved page. */
-  @Prop() savedHeading = 'Your request is saved';
+  /** The text of the button on the saved page that returns to the form. Without it, the text `continue` of the language of the page: "Continue" in English. */
+  @Prop() resumeLabel?: string;
+  /** The heading of the saved page. Without it, the text `requestSaved` of the language of the page: "Your request is saved" in English. */
+  @Prop() savedHeading?: string;
 
   private readonly steps = new ChildItems(() => this.host, 'cf-form-step', 'step');
   private focusName = '';
@@ -170,13 +171,13 @@ export class CfMultiStepForm {
     const percent = this.returning ? 100 : Math.round((this.step / Math.max(1, steps.length)) * 100);
     return (
       <form noValidate onSubmit={this.handleContinue} onKeyDown={this.handleKeydown}>
-        <cf-form-page part="page" eyebrow={`${this.stepLabel} ${this.step + 1} of ${steps.length}`} heading={current ? itemText(current, 'heading') : ''}
+        <cf-form-page part="page" eyebrow={`${this.stepLabel ?? textOf(this.host, 'step')} ${this.step + 1} of ${steps.length}`} heading={current ? itemText(current, 'heading') : ''}
           heading-level={this.headingLevel}>
-          {this.step > 0 || this.returning ? <cf-button slot="nav" class="cf-multi-step-form__back" variant="tertiary" iconStart="arrow-left" onClick={this.handleBack}>{this.backLabel}</cf-button> : null}
+          {this.step > 0 || this.returning ? <cf-button slot="nav" class="cf-multi-step-form__back" variant="tertiary" iconStart="arrow-left" onClick={this.handleBack}>{this.backLabel ?? textOf(this.host, 'back')}</cf-button> : null}
           <cf-error-summary slot="errors" errors={this.errors}></cf-error-summary>
-          <cf-progress-bar slot="progress" size="sm" label={this.progressLabel} value={percent} valueText={`${percent} percent complete`}></cf-progress-bar>
+          <cf-progress-bar slot="progress" size="sm" label={this.progressLabel ?? textOf(this.host, 'progress')} value={percent} valueText={`${percent} percent complete`}></cf-progress-bar>
           <slot name={this.steps.slotName(this.step)}></slot>
-          <cf-button slot="actions" type="submit">{this.continueLabel}</cf-button>
+          <cf-button slot="actions" type="submit">{this.continueLabel ?? textOf(this.host, 'continue')}</cf-button>
           {this.saveLabel ? <cf-button slot="actions" variant="secondary" onClick={this.handleSave}>{this.saveLabel}</cf-button> : null}
         </cf-form-page>
       </form>
@@ -185,9 +186,9 @@ export class CfMultiStepForm {
 
   private renderSaved(): VNode {
     return (
-      <cf-form-page part="page" eyebrow={this.heading || undefined} heading={this.savedHeading} heading-level={this.headingLevel}>
+      <cf-form-page part="page" eyebrow={this.heading || undefined} heading={this.savedHeading ?? textOf(this.host, 'requestSaved')} heading-level={this.headingLevel}>
         <div slot="status" role="status"><cf-success-callout><slot name="saved"></slot></cf-success-callout></div>
-        <cf-button slot="actions" onClick={this.handleResume}>{this.resumeLabel}</cf-button>
+        <cf-button slot="actions" onClick={this.handleResume}>{this.resumeLabel ?? textOf(this.host, 'continue')}</cf-button>
       </cf-form-page>
     );
   }

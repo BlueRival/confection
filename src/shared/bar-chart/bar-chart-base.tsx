@@ -1,7 +1,7 @@
 // What the bar chart and the charts built on it share. It is in a file of its own because Stencil reads the settings of a base class only
 // through an import. Renders the css-elements chart axis, tooltip, data
 // table, and bar classes inside its shadow root.
-import { Fragment, Prop, h, Event } from '@stencil/core';
+import { Fragment, Prop, h, Event, getElement } from '@stencil/core';
 import type { EventEmitter } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { CfChart } from '../chart';
@@ -13,6 +13,7 @@ import type { ChartReference } from '../../components/data-visualization/referen
 import { barFrame } from './bar-chart.helpers';
 import type { BarFrame } from './bar-chart.helpers';
 import type { BarAnnotation } from './bar-chart.types';
+import { textOf } from '../language/language';
 
 interface BarFrameWithValues extends BarFrame {
   values: number[];
@@ -28,10 +29,10 @@ export abstract class CfBarChartBase extends CfChart {
   @Prop() references: ChartReference[] = [];
   /** Notes to place on the chart, each at a data point. */
   @Prop() annotations: BarAnnotation[] = [];
-  /** The name of the category column in the table of the data. */
-  @Prop() categoryLabel = 'Category';
-  /** The name of the value column in the table of the data. */
-  @Prop() valueLabel = 'Value';
+  /** The name of the category column in the table of the data. Without it, the text `category` of the language of the page: "Category" in English. */
+  @Prop() categoryLabel?: string;
+  /** The name of the value column in the table of the data. Without it, the text `value` of the language of the page: "Value" in English. */
+  @Prop() valueLabel?: string;
 
   /** When a bar becomes the active reading, by pointer or keyboard. detail: { index, label, value }. */
   @Event({ eventName: 'cf-point-focus', bubbles: true, composed: true, cancelable: false }) cfPointFocus!: EventEmitter<Record<string, unknown>>;
@@ -39,7 +40,7 @@ export abstract class CfBarChartBase extends CfChart {
   protected override kind = 'Bar chart';
 
   protected override get points(): ChartPoint[] { return (this.data ?? []).map((d) => ({ label: d.label ?? '', value: d.value })); }
-  protected override get tableColumns(): string[] { return [this.categoryLabel, this.valueLabel]; }
+  protected override get tableColumns(): string[] { return [this.categoryLabel ?? textOf(getElement(this), 'category'), this.valueLabel ?? textOf(getElement(this), 'value')]; }
   protected override get tableRows(): string[][] { return this.points.map((p) => [p.label, formatValue(p.value, this.fmt)]); }
 
   override componentDidRender(): void {

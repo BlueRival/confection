@@ -5,6 +5,7 @@ import type { VNode } from '@stencil/core';
 import { formatTime, pad } from '../../../shared/times';
 import { HALF_DAY, hourOptions, minuteOptions, nearest, readTime, textOf, timesIn } from './clock-face.helpers';
 import type { ClockFaceSelectDetail, ClockOption, ClockView, MinuteStep, TimeLimits } from './clock-face.types';
+import { textOf as textIn } from '../../../shared/language/language';
 
 /**
  * A clock for choosing a time of day. The person chooses the hour on the dial, then the minute. The numbers are a
@@ -32,8 +33,8 @@ export class CfClockFace {
 
   /** The chosen time, as hh:mm in 24 hours. Empty when no time is chosen. */
   @Prop({ reflect: true, mutable: true }) value = '';
-  /** The accessible name of the clock. */
-  @Prop() label = 'Time';
+  /** The accessible name of the clock. Without it, the text `time` of the language of the page: "Time" in English. */
+  @Prop() label?: string;
   /** The earliest time that can be chosen, as hh:mm in 24 hours. */
   @Prop() min = '00:00';
   /** The latest time that can be chosen, as hh:mm in 24 hours. */
@@ -234,7 +235,7 @@ export class CfClockFace {
     const chosen = formatTime(this.time === null ? '' : this.value);
     return (
       <div part="clock" class={{ 'cf-clock-face': true, 'cf-clock-face--plain': this.plain }} role="group"
-        aria-label={chosen ? `${this.label}, ${chosen}` : this.label}>
+        aria-label={chosen ? `${this.label ?? textIn(this.host, 'time')}, ${chosen}` : this.label ?? textIn(this.host, 'time')}>
         {this.renderTime()}
         {this.renderDial()}
       </div>

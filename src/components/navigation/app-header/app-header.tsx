@@ -4,6 +4,7 @@ import { Component, Element, Event, Prop, h } from '@stencil/core';
 import type { EventEmitter } from '@stencil/core';
 import { Icon } from '../../../shared/icon/icon';
 import { SlotWatcher } from '../../../shared/slots';
+import { textOf } from '../../../shared/language/language';
 
 /**
  * The top of an application: the brand band, the account and service name, navigation, search, and actions.
@@ -43,8 +44,8 @@ export class CfAppHeader {
   @Prop({ reflect: true }) variant: 'default' | 'light' = 'default';
   /** Hides the brand band along the top edge. */
   @Prop({ reflect: true }) hideBrandBand = false;
-  /** The accessible name of the menu. */
-  @Prop() menuLabel = 'Menu';
+  /** The accessible name of the menu. Without it, the text `menu` of the language of the page: "Menu" in English. */
+  @Prop() menuLabel?: string;
   /** Whether the navigation panel is open. */
   @Prop({ reflect: true, mutable: true }) menuOpen = false;
   /** When the navigation panel opens or closes. The detail holds `open`. */
@@ -107,7 +108,7 @@ export class CfAppHeader {
   private renderMenuButton() {
     return (
       <button part="menu-button" class="cf-app-header__menu-button" type="button" aria-controls="navigation"
-        aria-expanded={this.menuOpen ? 'true' : 'false'} aria-label={this.menuLabel}
+        aria-expanded={this.menuOpen ? 'true' : 'false'} aria-label={this.menuLabel ?? textOf(this.host, 'menu')}
         onClick={() => this.setMenu(!this.menuOpen)}>
         <Icon name={this.menuOpen ? 'close' : 'menu'} class="cf-app-header__icon" />
       </button>

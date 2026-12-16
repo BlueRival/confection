@@ -2,6 +2,7 @@
 import { Component, Element, Prop, h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { SlotWatcher } from '../../../shared/slots';
+import { textOf } from '../../../shared/language/language';
 
 /**
  * A list page shows a set of records the reader can filter, sort, and page through: a page header with the title and the
@@ -40,8 +41,8 @@ export class CfListPage {
   @Prop() total: number | null = null;
   /** The text that states how many results there are. */
   @Prop() countText = '';
-  /** The accessible name of the region that holds the filters. */
-  @Prop() filtersLabel = 'Filters';
+  /** The accessible name of the region that holds the filters. Without it, the text `filters` of the language of the page: "Filters" in English. */
+  @Prop() filtersLabel?: string;
 
   private readonly slots = new SlotWatcher(() => this.host);
 
@@ -71,7 +72,7 @@ export class CfListPage {
         <cf-page-header part="header" eyebrow={this.eyebrow || undefined} heading={hasTotal ? `${this.heading} (${this.total})` : this.heading} heading-level={this.headingLevel}>
           {this.slots.has('actions') ? <div slot="actions" part="actions" class="cf-list-page__actions"><slot name="actions"></slot></div> : null}
         </cf-page-header>
-        {hasFilters ? <div part="filters" class="cf-list-page__filters" role="search" aria-label={this.filtersLabel}><slot name="filters"></slot></div> : null}
+        {hasFilters ? <div part="filters" class="cf-list-page__filters" role="search" aria-label={this.filtersLabel ?? textOf(this.host, 'filters')}><slot name="filters"></slot></div> : null}
         {this.renderResults(hasFilters, this.slots.has('empty'))}
       </div>
     );

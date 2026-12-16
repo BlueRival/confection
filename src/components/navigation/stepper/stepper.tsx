@@ -3,6 +3,7 @@ import { Component, Element, Prop, forceUpdate, h } from '@stencil/core';
 import { Icon } from '../../../shared/icon/icon';
 import type { StepperStep } from './stepper.types';
 import { mutationObserver } from '../../../shared/observers';
+import { textOf } from '../../../shared/language/language';
 
 const STATUS: Readonly<Record<string, string>> = { done: 'Completed', current: 'Current step', upcoming: 'Not started', error: 'Has errors' };
 
@@ -28,8 +29,8 @@ const STATUS: Readonly<Record<string, string>> = { done: 'Completed', current: '
 export class CfStepper {
   @Element() host!: HTMLElement;
 
-  /** The accessible name of the stepper. */
-  @Prop() label = 'Progress';
+  /** The accessible name of the stepper. Without it, the text `progress` of the language of the page: "Progress" in English. */
+  @Prop() label?: string;
   /** The position of the current step, counted from 1. */
   @Prop() current = 1;
   /** The position of the step that has errors, counted from 1. 0 means no step has errors. */
@@ -84,7 +85,7 @@ export class CfStepper {
 
   render() {
     return (
-      <ol part="base" class={{ 'cf-stepper': true, 'cf-stepper--vertical': this.vertical }} aria-label={this.label || 'Progress'}>
+      <ol part="base" class={{ 'cf-stepper': true, 'cf-stepper--vertical': this.vertical }} aria-label={(this.label ?? textOf(this.host, 'progress')) || 'Progress'}>
         {this.levels().map((step, i) => this.renderStep(step, i))}
       </ol>
     );

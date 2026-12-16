@@ -8,6 +8,7 @@ import { Icon } from '../../../shared/icon/icon';
 import { SlotWatcher } from '../../../shared/slots';
 import { marked } from '../../../shared/text-kinds';
 import type { HomeNewsItem, HomeTask } from './home-page.types';
+import { textOf } from '../../../shared/language/language';
 
 // The defaults of the settings that hold a list: a setting that is not given takes its default (shared/defaults.ts).
 const DEFAULTS = { tasks: [] as HomeTask[], news: [] as HomeNewsItem[] };
@@ -82,20 +83,20 @@ export class CfHomePage {
   @Prop() asideLinkLabel = '';
   /** The address of the link of the side section. */
   @Prop() asideLinkHref = '#';
-  /** The heading above the top tasks. */
-  @Prop() tasksHeading = 'What do you want to do?';
+  /** The heading above the top tasks. Without it, the text `whatToDo` of the language of the page: "What do you want to do?" in English. */
+  @Prop() tasksHeading?: string;
   /** The tasks to show, as a list. */
   @Prop({ mutable: true }) tasks: HomeTask[] = [];
-  /** The heading above the news. */
-  @Prop() newsHeading = 'Updates';
-  /** The text of the link to all news. */
-  @Prop() newsLinkLabel = 'All updates';
+  /** The heading above the news. Without it, the text `updates` of the language of the page: "Updates" in English. */
+  @Prop() newsHeading?: string;
+  /** The text of the link to all news. Without it, the text `allUpdates` of the language of the page: "All updates" in English. */
+  @Prop() newsLinkLabel?: string;
   /** The address of the link to all news. */
   @Prop() newsLinkHref = '#all-news';
   /** The news items, each with a date, an address, a heading, and a text. An empty list shows no section. */
   @Prop({ mutable: true }) news: HomeNewsItem[] = [];
-  /** The heading of the help section. */
-  @Prop() helpHeading = 'Get help';
+  /** The heading of the help section. Without it, the text `getHelp` of the language of the page: "Get help" in English. */
+  @Prop() helpHeading?: string;
 
   private readonly slots = new SlotWatcher(() => this.host);
 
@@ -136,7 +137,7 @@ export class CfHomePage {
     const Task = headingTag(this.headingLevel + 2);
     return (
       <section part="top-tasks" class="cf-home-page__section" aria-labelledby="home-tasks">
-        <Section part="top-tasks-title" class="cf-section-heading" id="home-tasks">{this.tasksHeading}</Section>
+        <Section part="top-tasks-title" class="cf-section-heading" id="home-tasks">{this.tasksHeading ?? textOf(this.host, 'whatToDo')}</Section>
         <div class="cf-grid cf-grid--cols-3">
           {this.tasks.map((task) => (
             <article part="task" class="cf-card cf-home-page__task"><div class="cf-home-page__task-content">
@@ -156,8 +157,8 @@ export class CfHomePage {
     return (
       <section part="updates" class="cf-home-page__section" aria-labelledby="home-news">
         <div class="cf-home-page__section-header">
-          <Section part="updates-title" class="cf-section-heading" id="home-news">{this.newsHeading}</Section>
-          {this.newsLinkLabel ? <a part="updates-link" href={this.newsLinkHref}>{this.newsLinkLabel}</a> : null}
+          <Section part="updates-title" class="cf-section-heading" id="home-news">{this.newsHeading ?? textOf(this.host, 'updates')}</Section>
+          {(this.newsLinkLabel ?? textOf(this.host, 'allUpdates')) ? <a part="updates-link" href={this.newsLinkHref}>{this.newsLinkLabel ?? textOf(this.host, 'allUpdates')}</a> : null}
         </div>
         <ul class="cf-home-page__news" role="list">
           {this.news.map((item) => (
@@ -176,7 +177,7 @@ export class CfHomePage {
     const Section = headingTag(this.headingLevel + 1);
     return (
       <section part="help" class="cf-home-page__section" aria-labelledby="home-help">
-        <Section part="help-title" class="cf-section-heading" id="home-help">{this.helpHeading}</Section>
+        <Section part="help-title" class="cf-section-heading" id="home-help">{this.helpHeading ?? textOf(this.host, 'getHelp')}</Section>
         <div part="help-panel" class="cf-card cf-card--subtle"><div class="cf-card__content cf-home-page__help"><slot name="help"></slot></div></div>
       </section>
     );

@@ -3,6 +3,7 @@
 import { Component, Element, Prop } from '@stencil/core';
 import { CfBurnChartBase } from '../../../shared/burn-down-chart/burn-chart-base';
 import type { BurnLine } from '../../../shared/burn-down-chart/burn-chart.types';
+import { textOf } from '../../../shared/language/language';
 
 /**
  * A chart that shows the work completed each day against the total scope and the ideal line. `data` is
@@ -30,8 +31,8 @@ import type { BurnLine } from '../../../shared/burn-down-chart/burn-chart.types'
 export class CfBurnUpChart extends CfBurnChartBase {
   @Element() host!: HTMLElement;
 
-  /** The name of the completed series. */
-  @Prop() doneLabel = 'Completed';
+  /** The name of the completed series. Without it, the text `completed` of the language of the page: "Completed" in English. */
+  @Prop() doneLabel?: string;
 
   protected override kind = 'Burn-up chart';
 
@@ -42,7 +43,7 @@ export class CfBurnUpChart extends CfBurnChartBase {
     const scopes = this.dates.map((d) => { if (typeof d.scope === 'number') scope = d.scope; return scope; });
     const done = this.dates.map((d) => (typeof d.done === 'number' ? d.done : null));
     return [
-      { key: 'done', label: this.doneLabel, type: 'actual', slot: 1, values: done },
+      { key: 'done', label: this.doneLabel ?? textOf(this.host, 'completed'), type: 'actual', slot: 1, values: done },
       { key: 'scope', label: 'Scope', type: 'actual', slot: 2, values: scopes },
       { key: 'ideal', label: 'Ideal', type: 'ideal', slot: 0, values: this.ideal(0, scopes.at(-1) ?? 0) },
     ];

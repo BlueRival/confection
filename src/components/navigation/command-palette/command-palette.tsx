@@ -5,6 +5,7 @@ import { applyDefaults } from '../../../shared/defaults';
 import { Icon } from '../../../shared/icon/icon';
 import { matchingGroups, showOverPage } from './command-palette.helpers';
 import type { PaletteCommand, PaletteGroup } from './command-palette.types';
+import { textOf } from '../../../shared/language/language';
 
 // The defaults of the settings that hold a list: a setting that is not given takes its default (shared/defaults.ts).
 const DEFAULTS = { commands: [] as PaletteCommand[] };
@@ -39,12 +40,12 @@ export class CfCommandPalette {
   @Prop({ reflect: true, mutable: true }) open = false;
   /** The commands to find, as a list. */
   @Prop({ mutable: true }) commands: PaletteCommand[] = [];
-  /** The accessible name of the window and of its field. */
-  @Prop() label = 'Commands';
-  /** Example text shown while the field is empty. */
-  @Prop() placeholder = 'Search commands';
-  /** The text shown when no command matches. */
-  @Prop() noResultsText = 'No commands found. Try another word.';
+  /** The accessible name of the window and of its field. Without it, the text `commands` of the language of the page: "Commands" in English. */
+  @Prop() label?: string;
+  /** Example text shown while the field is empty. Without it, the text `searchCommands` of the language of the page: "Search commands" in English. */
+  @Prop() placeholder?: string;
+  /** The text shown when no command matches. Without it, the text `noCommands` of the language of the page: "No commands found. Try another word." in English. */
+  @Prop() noResultsText?: string;
   /** A letter that opens and closes the palette together with Ctrl, or Command on a Mac: `k`. Empty means the page opens it. */
   @Prop() hotkey = '';
 
@@ -209,8 +210,8 @@ export class CfCommandPalette {
     return (
       <div class="cf-command-palette__field">
         <Icon name="search" class="cf-global-search__icon" />
-        <input part="input" id="input" class="cf-global-search__input" type="text" value={this._query} placeholder={this.placeholder} autocomplete="off"
-          aria-label={this.label} role="combobox" aria-expanded={count > 0 ? 'true' : 'false'} aria-controls="list" aria-autocomplete="list"
+        <input part="input" id="input" class="cf-global-search__input" type="text" value={this._query} placeholder={this.placeholder ?? textOf(this.host, 'searchCommands')} autocomplete="off"
+          aria-label={this.label ?? textOf(this.host, 'commands')} role="combobox" aria-expanded={count > 0 ? 'true' : 'false'} aria-controls="list" aria-autocomplete="list"
           aria-activedescendant={count > 0 ? `option-${this._active}` : undefined} onInput={this.handleInput} onKeyDown={this.handleInputKeydown} />
         <button part="close-button" id="close" class="cf-modal-dialog__close" type="button" aria-label="Close" onClick={() => this.closeFor('close-button')}>
           <Icon name="close" class="cf-modal-dialog__close-icon" />
@@ -222,14 +223,14 @@ export class CfCommandPalette {
   render() {
     const groups = matchingGroups(this.commands, this._query);
     const count = groups.reduce((total, group) => total + group.commands.length, 0);
-    const status = count > 0 ? `${count} ${count === 1 ? 'command' : 'commands'} available` : this.noResultsText;
+    const status = count > 0 ? `${count} ${count === 1 ? 'command' : 'commands'} available` : this.noResultsText ?? textOf(this.host, 'noCommands');
     return (
-      <dialog part="dialog" class="cf-modal-dialog cf-command-palette" aria-label={this.label} onCancel={this.handleCancel} onKeyDown={this.handleKeydown}>
+      <dialog part="dialog" class="cf-modal-dialog cf-command-palette" aria-label={this.label ?? textOf(this.host, 'commands')} onCancel={this.handleCancel} onKeyDown={this.handleKeydown}>
         <div class="cf-modal-dialog__frame cf-command-palette__frame" onPointerDown={this.handleBackdrop}>
           <div part="surface" class="cf-modal-dialog__surface cf-command-palette__surface" onMouseDown={this.keepFocus}>
             {this.renderField(count)}
-            <div part="list" id="list" class="cf-command-palette__list" role="listbox" aria-label={this.label} hidden={count === 0}>{groups.map((group) => this.renderGroup(group))}</div>
-            {count > 0 ? null : <p class="cf-global-search__empty">{this.noResultsText}</p>}
+            <div part="list" id="list" class="cf-command-palette__list" role="listbox" aria-label={this.label ?? textOf(this.host, 'commands')} hidden={count === 0}>{groups.map((group) => this.renderGroup(group))}</div>
+            {count > 0 ? null : <p class="cf-global-search__empty">{this.noResultsText ?? textOf(this.host, 'noCommands')}</p>}
             <div class="cf-visually-hidden-text" role="status">{this.open ? status : ''}</div>
           </div>
         </div>

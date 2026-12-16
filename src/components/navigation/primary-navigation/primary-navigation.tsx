@@ -7,6 +7,7 @@ import { placementWatch } from '../../../shared/placement-watch';
 import { placePopup } from '../../../shared/popup';
 import { entriesThatFit, holdsCurrent, isGroup } from './primary-navigation.helpers';
 import type { PrimaryNavigationGroup, PrimaryNavigationItem, PrimaryNavigationLink } from './primary-navigation.types';
+import { textOf } from '../../../shared/language/language';
 
 // The defaults of the settings that hold a list: a setting that is not given takes its default (shared/defaults.ts).
 const DEFAULTS = { items: [] as PrimaryNavigationItem[] };
@@ -39,14 +40,14 @@ export class CfPrimaryNavigation {
 
   /** The entries to show, as a list. An entry with `children` is a group that opens a panel of links. */
   @Prop({ mutable: true }) items: PrimaryNavigationItem[] = [];
-  /** The accessible name of the navigation. */
-  @Prop() label = 'Primary';
+  /** The accessible name of the navigation. Without it, the text `primary` of the language of the page: "Primary" in English. */
+  @Prop() label?: string;
   /** The look of the navigation: default or on-brand. */
   @Prop({ reflect: true }) variant: 'default' | 'on-brand' = 'default';
   /** What the row does with entries that do not fit: wrap puts them on a new line, more moves them into a group at the end of the row. */
   @Prop({ reflect: true }) overflow: 'wrap' | 'more' = 'wrap';
-  /** The label of the group that holds the entries that do not fit. */
-  @Prop() moreLabel = 'More';
+  /** The label of the group that holds the entries that do not fit. Without it, the text `more` of the language of the page: "More" in English. */
+  @Prop() moreLabel?: string;
 
   /** The place of the open group in the list, or null. One group is open at a time. The group of the entries that do not fit comes after the last entry. */
   @State() openGroup: number | null = null;
@@ -212,12 +213,12 @@ export class CfPrimaryNavigation {
       <nav part="navigation" class={{
         'cf-primary-navigation': true,
         'cf-primary-navigation--on-brand': this.variant === 'on-brand',
-      }} aria-label={this.label} onKeyDown={this.handleKeydown}>
+      }} aria-label={this.label ?? textOf(this.host, 'primary')} onKeyDown={this.handleKeydown}>
         <ul part="list" class="cf-primary-navigation__list">
           {this.items.map((item, index) => (isGroup(item)
             ? this.renderGroup(item.label, index, item.children)
             : <li class={this.entryClass(index)}>{this.renderLink(item)}</li>))}
-          {this.overflow === 'more' && this.renderGroup(this.moreLabel, this.items.length, this.items.slice(this._fitting ?? this.items.length))}
+          {this.overflow === 'more' && this.renderGroup(this.moreLabel ?? textOf(this.host, 'more'), this.items.length, this.items.slice(this._fitting ?? this.items.length))}
         </ul>
       </nav>
     );

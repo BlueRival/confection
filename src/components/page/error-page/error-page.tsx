@@ -5,6 +5,7 @@ import { headingTag } from '../../../shared/heading';
 import { Icon } from '../../../shared/icon/icon';
 import { ChildItems, SlotWatcher, itemText } from '../../../shared/slots';
 import { helpIcon } from './error-page.helpers';
+import { textOf } from '../../../shared/language/language';
 
 /**
  * An error page tells the user what went wrong at the level of a whole page and where to go next. The code, the title,
@@ -49,8 +50,8 @@ export class CfErrorPage {
   @Prop() reference = '';
   /** The time of the failure, as the text to show. */
   @Prop() time = '';
-  /** The heading of the help section. */
-  @Prop() helpHeading = 'Get help';
+  /** The heading of the help section. Without it, the text `getHelp` of the language of the page: "Get help" in English. */
+  @Prop() helpHeading?: string;
   /** The paragraph under the heading of the help section. */
   @Prop() helpText = '';
 
@@ -94,7 +95,7 @@ export class CfErrorPage {
     const HelpTitle = headingTag(Math.min(6, (Number(this.headingLevel) || 1) + 1), 2);
     return (
       <aside part="help" class="cf-error-page__help" aria-labelledby="help-title">
-        <HelpTitle part="help-title" class="cf-error-page__help-title" id="help-title">{this.helpHeading}</HelpTitle>
+        <HelpTitle part="help-title" class="cf-error-page__help-title" id="help-title">{this.helpHeading ?? textOf(this.host, 'getHelp')}</HelpTitle>
         {this.helpText ? <p part="help-text" class="cf-error-page__help-text">{this.helpText}</p> : null}
         <ul part="help-list" class="cf-error-page__help-list">
           {items.map((item, i) => (

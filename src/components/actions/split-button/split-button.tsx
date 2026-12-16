@@ -3,6 +3,7 @@ import { Component, Element, Prop, h } from '@stencil/core';
 import { Icon } from '../../../shared/icon/icon';
 import type { IconName } from '../../../shared/icon/icon-paths';
 import { CfMenuButtonBase } from '../../../shared/split-button/split-button-base';
+import { textOf } from '../../../shared/language/language';
 
 /**
  * A primary action joined to a menu of related actions. The main button fires the native `click` event on the host.
@@ -33,8 +34,8 @@ export class CfSplitButton extends CfMenuButtonBase {
 
   /** The icon before the label of the main button. */
   @Prop() iconStart?: IconName;
-  /** The accessible name of the menu. */
-  @Prop() menuLabel = 'More actions';
+  /** The accessible name of the menu. Without it, the text `moreActions` of the language of the page: "More actions" in English. */
+  @Prop() menuLabel?: string;
 
   private readonly handleMainClick = (event: MouseEvent): void => {
     if (this.disabled || this.loading) {
@@ -71,7 +72,7 @@ export class CfSplitButton extends CfMenuButtonBase {
             onClick={this.handleMainClick}>{this.mainContent()}</button>
           <button part="toggle" id="toggle" type="button" class={`${base} cf-split-button__toggle ${size}`} disabled={inert}
             aria-haspopup="menu" aria-expanded={this.open ? 'true' : 'false'} aria-controls={this.menuId()}
-            aria-label={this.menuLabel} onClick={this.onTriggerClick} onKeyDown={this.onTriggerKeydown}>
+            aria-label={this.menuLabel ?? textOf(this.host, 'moreActions')} onClick={this.onTriggerClick} onKeyDown={this.onTriggerKeydown}>
             <Icon name="chevron-down" class="cf-button__icon cf-split-button__chevron" />
           </button>
         </div>

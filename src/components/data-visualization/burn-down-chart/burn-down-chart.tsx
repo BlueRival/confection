@@ -3,6 +3,7 @@
 import { Component, Element, Prop } from '@stencil/core';
 import { CfBurnChartBase } from '../../../shared/burn-down-chart/burn-chart-base';
 import type { BurnLine } from '../../../shared/burn-down-chart/burn-chart.types';
+import { textOf } from '../../../shared/language/language';
 
 /**
  * A chart that shows the work remaining each day of a sprint or project against the ideal line. `data` is
@@ -31,8 +32,8 @@ export class CfBurnDownChart extends CfBurnChartBase {
 
   /** The work that remains at the start. The default is the first value. */
   @Prop() total?: number;
-  /** The name of the series of remaining work. */
-  @Prop() remainingLabel = 'Remaining';
+  /** The name of the series of remaining work. Without it, the text `remaining` of the language of the page: "Remaining" in English. */
+  @Prop() remainingLabel?: string;
 
   protected override kind = 'Burn-down chart';
 
@@ -42,7 +43,7 @@ export class CfBurnDownChart extends CfBurnChartBase {
     const values = this.dates.map((d) => (typeof d.remaining === 'number' ? d.remaining : null));
     const start = this.total ?? values.find((v) => v !== null) ?? 0;
     return [
-      { key: 'remaining', label: this.remainingLabel, type: 'actual', slot: 1, values },
+      { key: 'remaining', label: this.remainingLabel ?? textOf(this.host, 'remaining'), type: 'actual', slot: 1, values },
       { key: 'ideal', label: 'Ideal', type: 'ideal', slot: 0, values: this.ideal(start, 0) },
     ];
   }
