@@ -10,6 +10,7 @@ import type { BarsLayout } from './mini-bars.marks';
 import type { MiniBarInput } from './mini-bars.types';
 import { resizeObserver } from '../../../shared/observers';
 import type { NumberFormat } from '../../../shared/setting-types';
+import { textOf } from '../../../shared/language/language';
 
 /**
  * A tiny bar series with no axes, for a table cell or a tile. Its size comes from its container: the height is 1.5em of
@@ -71,7 +72,7 @@ export class CfMiniBars extends CfSkeletonElement {
     const bars = barsOf(this.data);
     const f = (v: number | null): string => formatValue(v, { format: this.format, unit: this.unit });
     const list = bars.map((b) => (b.label ? `${b.label} ${f(b.value)}` : f(b.value))).join(', ');
-    if (!bars.length) return this.label ? `${this.label}: no data` : 'No data';
+    if (!bars.length) return this.label ? textOf(this.host, 'labelNoData', { label: this.label }) : textOf(this.host, 'noData');
     return this.label ? `${this.label}: ${list}` : list;
   }
 

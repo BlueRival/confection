@@ -15,6 +15,7 @@ import { groupLegend, scatterMark } from './scatter-plot.parts';
 import type { MarkAt, ScatterFrame, ScatterGroup, ScatterGroupInput, ScatterItem, ScatterNote, ScatterReference } from './scatter-plot.types';
 import type { NumberFormat } from '../setting-types';
 import { textOf } from '../language/language';
+import type { TextKey } from '../language/english';
 
 // The defaults of the settings that hold a list: a setting that is not given takes its default (shared/defaults.ts).
 const DEFAULTS = { groups: [] as ScatterGroupInput[], references: [] as ScatterReference[], annotations: [] as ScatterNote[], hidden: [] as string[] };
@@ -49,7 +50,7 @@ export abstract class CfScatterPlotBase extends CfChart {
   /** When a mark becomes the active reading, by pointer or keyboard. detail: { index, ...item }, the data item with its index. */
   @Event({ eventName: 'cf-point-focus', bubbles: true, composed: true, cancelable: false }) cfPointFocus!: EventEmitter<Record<string, unknown>>;
 
-  protected override kind = 'Scatter plot';
+  protected override kind: TextKey = 'scatterPlot';
 
   // The pixel place and radius of every mark of the last drawing, for the pointer.
   private marks: MarkAt[] = [];

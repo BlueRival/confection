@@ -180,7 +180,7 @@ export class CfFilteringAndSearch {
 
   private renderApplied(applied: AppliedFilter[]): VNode {
     return (
-      <ul part="applied" class="cf-filtering-and-search__applied" aria-label="Applied filters">
+      <ul part="applied" class="cf-filtering-and-search__applied" aria-label={textOf(this.host, 'appliedFilters')}>
         {applied.map((tag, index) => (
           <li key={tag.key}>
             <button part="tag" type="button" class="cf-filtering-and-search__tag" aria-label={textOf(this.host, 'removeFilter', { filter: tag.label })}

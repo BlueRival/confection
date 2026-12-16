@@ -2,7 +2,7 @@
 import { Component, Element, Fragment, Prop, h } from '@stencil/core';
 import { Icon } from '../../../shared/icon/icon';
 import { SlotWatcher } from '../../../shared/slots';
-import { textOf } from '../../../shared/language/language';
+import { textAround, textOf } from '../../../shared/language/language';
 
 const VARIANTS = ['page', 'section', 'export', 'document', 'marker'];
 
@@ -68,7 +68,7 @@ export class CfRestrictedAccessNotice {
 
   private renderMarker() {
     return (
-      <span part="marker" class="cf-restricted-access-notice__marker"><Icon name="lock" class="cf-restricted-access-notice__marker-icon" />Restricted</span>
+      <span part="marker" class="cf-restricted-access-notice__marker"><Icon name="lock" class="cf-restricted-access-notice__marker-icon" />{textOf(this.host, 'restricted')}</span>
     );
   }
 
@@ -83,7 +83,7 @@ export class CfRestrictedAccessNotice {
   private renderContact() {
     return (
       <p part="contact" class="cf-restricted-access-notice__contact">
-        {this.request ? <Fragment>{'To ask for access, '}<a class="cf-link" href="#access">read who can get access</a>{'. '}</Fragment> : null}
+        {this.request ? <Fragment>{textAround(this.host, 'toAskForAccess', { link: <a class="cf-link" href="#access">{textOf(this.host, 'readWhoCanGetAccess')}</a> })}{' '}</Fragment> : null}
         {this.contact ? textOf(this.host, 'questionsTo', { contact: this.contact }) : null}
       </p>
     );

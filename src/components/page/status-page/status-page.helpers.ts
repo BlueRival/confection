@@ -3,10 +3,10 @@ import type { OverallStatus } from './status-page.types';
 
 // The overall status is the most severe status of any service. The order here is the order of severity.
 const OVERALL: readonly (readonly [string, OverallStatus])[] = [
-  ['Outage', { tone: 'error', icon: 'error', title: 'Some services are down' }],
-  ['Degraded', { tone: 'warning', icon: 'warning', title: 'Some services are degraded' }],
-  ['Maintenance', { tone: 'info', icon: 'info', title: 'Planned maintenance is in progress' }],
-  ['Operational', { tone: 'success', icon: 'success', title: 'All systems are operational' }],
+  ['Outage', { tone: 'error', icon: 'error', title: 'someServicesDown' }],
+  ['Degraded', { tone: 'warning', icon: 'warning', title: 'someServicesDegraded' }],
+  ['Maintenance', { tone: 'info', icon: 'info', title: 'maintenanceInProgress' }],
+  ['Operational', { tone: 'success', icon: 'success', title: 'allOperational' }],
 ];
 export const SERVICE_TONE: Readonly<Record<string, string>> = { Operational: 'success', Degraded: 'warning', Outage: 'error', Maintenance: 'info' };
 export const STAGE_TONE: Readonly<Record<string, string>> = { Investigating: 'error', Identified: 'warning', Monitoring: 'warning', Resolved: 'success', 'In progress': 'info' };

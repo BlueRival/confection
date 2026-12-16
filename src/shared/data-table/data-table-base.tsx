@@ -238,7 +238,7 @@ export abstract class CfDataTableBase extends CfSkeletonElement {
       <thead class="cf-table__head" part="head">
         <tr class="cf-table__row">
           {this.renderSelectHead()}
-          {this.expandable ? toggleHead() : null}
+          {this.expandable ? toggleHead(this.host) : null}
           {this.columns.map((column, index) => this.renderHeaderCell(column, index))}
         </tr>
       </thead>
@@ -330,7 +330,7 @@ export abstract class CfDataTableBase extends CfSkeletonElement {
               {this.caption && !this.hideCaption ? <caption class="cf-table__caption">{this.caption}</caption> : null}
               <thead class="cf-table__head"><tr class="cf-table__row">
                 {this.selectable ? <th scope="col" class="cf-table__header-cell cf-data-table__select-head"></th> : null}
-                {this.expandable ? toggleHead() : null}
+                {this.expandable ? toggleHead(this.host) : null}
                 {columns.map((column, index) => <th scope="col" class={{
                   'cf-table__header-cell': true,
                   'cf-data-table__head-cell': true,

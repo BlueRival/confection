@@ -9,6 +9,7 @@ import type { ChartReading } from '../chart.helpers';
 import { GAP, LABEL_LINE, MAX_PARTS, RING, TOTAL_LINE, fullRing, partsOf, pct, point, sector, spansOf } from './donut-chart.helpers';
 import type { DonutPart, Span } from './donut-chart.types';
 import { textOf } from '../language/language';
+import type { TextKey } from '../language/english';
 
 export abstract class CfDonutChartBase extends CfChart {
   /** The text in the middle, when the chart is drawn as a ring. Without it, the text `total` of the language of the page: "Total" in English. */
@@ -21,7 +22,7 @@ export abstract class CfDonutChartBase extends CfChart {
   /** When a part becomes the active reading, by pointer or keyboard. detail: { index, label, value, share }. */
   @Event({ eventName: 'cf-point-focus', bubbles: true, composed: true, cancelable: false }) cfPointFocus!: EventEmitter<{ index: number; label: string | undefined; value: number | undefined; share: number | undefined }>;
 
-  protected override kind = 'Donut chart';
+  protected override kind: TextKey = 'donutChart';
 
   protected get total(): number { return this.points.reduce((sum, p) => sum + p.value, 0); }
 
@@ -86,7 +87,7 @@ export abstract class CfDonutChartBase extends CfChart {
 
   protected override renderLegend(): VNode {
     return (
-      <ul class="cf-legend cf-legend--vertical cf-donut-chart__legend" part="legend" role="list" aria-label="Parts of the whole"
+      <ul class="cf-legend cf-legend--vertical cf-donut-chart__legend" part="legend" role="list" aria-label={textOf(this.host, 'partsOfWhole')}
         onPointerLeave={() => { this.active = -1; }}>
         {this.points.map((p, i) => (
           <li class={`cf-legend__item cf-donut-chart__item ${i === this.active ? 'cf-donut-chart__item--active' : ''}`} onPointerEnter={() => { this.active = i; }}>
@@ -102,7 +103,7 @@ export abstract class CfDonutChartBase extends CfChart {
 
   protected override get figureClass(): string { return 'cf-chart-axis cf-donut-chart'; }
   protected override get plotClass(): string { return 'cf-chart-axis__plot cf-donut-chart__plot'; }
-  protected override get readUnit(): string { return 'part'; }
+  protected override get readUnit(): TextKey { return 'unitPart'; }
   protected override get plotSize(): [number, number] { const d = this.ringSize; return [d, d]; }
 
   protected override renderPlot(d: number): VNode | null { return this.renderRing(d); }

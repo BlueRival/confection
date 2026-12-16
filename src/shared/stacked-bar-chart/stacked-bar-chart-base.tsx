@@ -11,6 +11,7 @@ import { nth } from '../chart-parts/chart-parts.labels';
 import { AXIS_BAND, FONT, GAP, ROW, SEGMENT_PADDING, TOP, partsOf, spansOf, stackPoints } from './stacked-bar-chart.helpers';
 import type { StackPart, StackPoint, StackReading, StackSeries, StackSpan } from './stacked-bar-chart.types';
 import { textOf } from '../language/language';
+import type { TextKey } from '../language/english';
 
 // What renderPlot measures once and the parts of the drawing share.
 interface BarPlot {
@@ -35,7 +36,7 @@ export abstract class CfStackedBarChartBase extends CfChart {
   /** When a bar becomes the active reading, by pointer or keyboard. detail: { index, label, value, values }. */
   @Event({ eventName: 'cf-point-focus', bubbles: true, composed: true, cancelable: false }) cfPointFocus!: EventEmitter<{ index: number; label: string | undefined; value: number | null | undefined; values: Record<string, number | null | undefined> }>;
 
-  protected override kind = 'Stacked bar chart';
+  protected override kind: TextKey = 'stackedBarChart';
 
   // Each series keeps the color slot it names, or the slot of its position when it names none.
   protected get parts(): StackPart[] { return partsOf(this.series ?? []); }
@@ -92,7 +93,7 @@ export abstract class CfStackedBarChartBase extends CfChart {
     const parts = this.parts;
     if (parts.length < 2) return null;
     return (
-      <ul class="cf-legend" part="legend" role="list" aria-label="Series">
+      <ul class="cf-legend" part="legend" role="list" aria-label={textOf(this.host, 'series')}>
         {parts.map((p) => (
           <li class="cf-legend__item">
             <span class={`cf-legend__swatch cf-legend__swatch--${swatchClass(p.color)}`} aria-hidden="true"></span>
@@ -103,7 +104,7 @@ export abstract class CfStackedBarChartBase extends CfChart {
     );
   }
 
-  protected override get readUnit(): string { return 'bar'; }
+  protected override get readUnit(): TextKey { return 'unitBar'; }
 
   // Measures the drawing: the room for the names and the totals, the ticks, and the scales.
   private measureBars(w: number, pts: readonly StackPoint[]): BarPlot {

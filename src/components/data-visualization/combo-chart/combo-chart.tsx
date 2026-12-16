@@ -2,6 +2,7 @@
 // table, legend, and combo chart classes inside its shadow root.
 import { Component, Element } from '@stencil/core';
 import { CfBarLineChartBase } from '../../../shared/combo-chart/bar-line-chart-base';
+import type { TextKey } from '../../../shared/language/english';
 
 /**
  * A chart that shows bars and lines on one value scale, such as monthly spend as bars and the budget as a line. It has
@@ -28,5 +29,5 @@ import { CfBarLineChartBase } from '../../../shared/combo-chart/bar-line-chart-b
 export class CfComboChart extends CfBarLineChartBase {
   @Element() host!: HTMLElement;
 
-  protected override kind = 'Combo chart';
+  protected override kind: TextKey = 'comboChart';
 }

@@ -247,9 +247,9 @@ export class CfGlobalSearch {
             aria-autocomplete="list" aria-activedescendant={activeId}
             onInput={this.handleInput} onKeyDown={this.handleKeydown} />
           <button part="submit" type="submit" class="cf-button cf-button--primary cf-button--icon-only cf-global-search__submit"
-            aria-label="Search" disabled={this.disabled}><Icon name="search" class="cf-button__icon" /></button>
+            aria-label={textOf(this.host, 'search')} disabled={this.disabled}><Icon name="search" class="cf-button__icon" /></button>
         </div>
-        <div part="popup" id={`${this.uid}-popup`} class="cf-global-search__popup" role="listbox" aria-label="Suggestions">
+        <div part="popup" id={`${this.uid}-popup`} class="cf-global-search__popup" role="listbox" aria-label={textOf(this.host, 'suggestions')}>
           {this.renderGroups(shown)}
           {all ? this.renderOption(all, shown.length) : null}
         </div>

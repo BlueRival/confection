@@ -2,6 +2,7 @@
 import { AttachInternals, Component, Element, Prop, State, h } from '@stencil/core';
 import { CfTextControl } from '../../../shared/text-control';
 import { liveValue } from '../../../shared/live';
+import { textOf } from '../../../shared/language/language';
 
 /**
  * A single-line field for a password. It hides the typed characters, and a Show button reveals them.
@@ -51,7 +52,7 @@ export class CfPasswordInput extends CfTextControl {
 
   private readonly toggle = (): void => {
     this.shown = !this.shown;
-    this.announcement = this.shown ? 'Password shown' : 'Password hidden';
+    this.announcement = textOf(this.host, this.shown ? 'passwordShown' : 'passwordHidden');
     this.control?.focus();
   };
 
@@ -70,8 +71,8 @@ export class CfPasswordInput extends CfTextControl {
   private toggleButton() {
     return (
       <button part="toggle" type="button" class="cf-button cf-button--secondary cf-password-input__toggle"
-        aria-controls="control" disabled={this.disabled} onClick={this.toggle}>
-        <span>{this.shown ? 'Hide' : 'Show'}<span class="cf-visually-hidden-text"> password</span></span>
+        aria-controls="control" aria-label={textOf(this.host, this.shown ? 'hidePassword' : 'showPassword')} disabled={this.disabled} onClick={this.toggle}>
+        <span>{textOf(this.host, this.shown ? 'hide' : 'show')}</span>
       </button>
     );
   }

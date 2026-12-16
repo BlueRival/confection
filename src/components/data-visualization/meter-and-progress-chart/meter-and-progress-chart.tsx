@@ -10,6 +10,7 @@ import { nth } from '../../../shared/chart-parts/chart-parts.labels';
 import { FONT, LABEL_CHARS, ROW, MARK, TOP, TICK_OVERHANG } from './meter-and-progress-chart.helpers';
 import type { MeterPlot, MeterPoint } from './meter-and-progress-chart.types';
 import { textOf } from '../../../shared/language/language';
+import type { TextKey } from '../../../shared/language/english';
 
 /**
  * A chart that shows progress toward a target as a row for each measure: a track, a fill up to the value, and a tick at
@@ -46,7 +47,7 @@ export class CfMeterAndProgressChart extends CfChart {
   /** When a row becomes the active reading, by pointer or keyboard. detail: { index, label, value, target }. */
   @Event({ eventName: 'cf-point-focus', bubbles: true, composed: true, cancelable: false }) cfPointFocus!: EventEmitter<{ index: number; label: string; value: number; target: number }>;
 
-  protected override kind = 'Progress chart';
+  protected override kind: TextKey = 'progressChart';
 
   protected override get points(): MeterPoint[] {
     return (this.data ?? []).map((d) => ({ label: d.label ?? '', value: Math.max(0, d.value ?? 0), target: Math.max(0, Number(d.target ?? 0)), color: Number(d.color ?? this.color) }));
@@ -65,15 +66,15 @@ export class CfMeterAndProgressChart extends CfChart {
   // "On target" or how far below or above, in the unit of the value. A percent measure counts in points.
   private status(p: MeterPoint): string {
     const gap = Math.abs(p.value - p.target);
-    if (gap === 0) return 'On target';
-    const amount = this.format === 'percent' ? `${formatValue(gap, { format: 'number', digits: 1 })} points` : formatValue(gap, this.fmt);
-    return `${amount} ${p.value > p.target ? 'above' : 'below'} target`;
+    if (gap === 0) return textOf(this.host, 'onTarget');
+    const amount = this.format === 'percent' ? textOf(this.host, 'points', { amount: formatValue(gap, { format: 'number', digits: 1 }) }) : formatValue(gap, this.fmt);
+    return textOf(this.host, p.value > p.target ? 'aboveTarget' : 'belowTarget', { amount });
   }
 
-  protected override get tableColumns(): string[] { return [this.categoryLabel ?? textOf(this.host, 'measure'), this.valueLabel ?? textOf(this.host, 'value'), 'Target', 'Share of target']; }
+  protected override get tableColumns(): string[] { return [this.categoryLabel ?? textOf(this.host, 'measure'), this.valueLabel ?? textOf(this.host, 'value'), textOf(this.host, 'target'), textOf(this.host, 'shareOfTarget')]; }
   protected override get tableRows(): string[][] {
     return this.points.map((p) => [p.label, formatValue(p.value, this.fmt),
-      ...(p.target ? [formatValue(p.target, this.fmt), formatValue((p.value / p.target) * 100, { format: 'percent', digits: 0 })] : ['No target', 'No target'])]);
+      ...(p.target ? [formatValue(p.target, this.fmt), formatValue((p.value / p.target) * 100, { format: 'percent', digits: 0 })] : [textOf(this.host, 'noTarget'), textOf(this.host, 'noTarget')])]);
   }
 
   protected override reading(i: number = this.active): ChartReading | null {

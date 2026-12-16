@@ -10,6 +10,7 @@ import { fitLines } from '../../../shared/chart-parts/chart-parts';
 import { FONT, HEIGHTS, GROUP_GAP, LEAF_GAP, PAD, LINE, NAME_LINES, squarify, treemapGroups } from './treemap.helpers';
 import type { Rect, TreemapGroup, TreemapPoint } from './treemap.types';
 import { textOf } from '../../../shared/language/language';
+import type { TextKey } from '../../../shared/language/english';
 
 /**
  * A chart that shows parts of a whole as nested rectangles, with area in proportion to value. `data` is a list of
@@ -43,7 +44,7 @@ export class CfTreemap extends CfChart {
   /** When a tile becomes the active reading, by pointer or keyboard. detail: { index, label, group, value, share }. */
   @Event({ eventName: 'cf-point-focus', bubbles: true, composed: true, cancelable: false }) cfPointFocus!: EventEmitter<{ index: number; label: string; group: string | undefined; value: number; share: number }>;
 
-  protected override kind = 'Treemap';
+  protected override kind: TextKey = 'treemap';
 
   override get height(): number { return HEIGHTS[this.size] ?? HEIGHTS.md; }
 
@@ -84,7 +85,7 @@ export class CfTreemap extends CfChart {
     const groups = this.groups;
     if (groups.length < 2 || groups.every((g) => g.flat)) return null;
     return (
-      <ul class="cf-legend" part="legend" role="list" aria-label="Groups">
+      <ul class="cf-legend" part="legend" role="list" aria-label={textOf(this.host, 'groups')}>
         {groups.map((g) => (
           <li class="cf-legend__item">
             <span class={`cf-legend__swatch ${g.slot === 'other' ? 'cf-treemap__key--other' : `cf-legend__swatch--${g.slot}`}`} aria-hidden="true"></span>

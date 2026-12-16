@@ -324,9 +324,9 @@ export class CfOnboardingTour {
             <button part="skip" type="button" class="cf-button cf-button--tertiary cf-button--sm cf-onboarding-tour__skip"
               onClick={this.handleSkip}>{textOf(this.host, 'skipTour')}</button>
             {this.index > 0 ? (
-              <button part="back" type="button" class="cf-button cf-button--secondary cf-button--sm" onClick={this.handleBack}>Back</button>
+              <button part="back" type="button" class="cf-button cf-button--secondary cf-button--sm" onClick={this.handleBack}>{textOf(this.host, 'back')}</button>
             ) : null}
-            <button part="next" type="button" class="cf-button cf-button--primary cf-button--sm" onClick={this.handleNext}>{last ? 'Done' : 'Next'}</button>
+            <button part="next" type="button" class="cf-button cf-button--primary cf-button--sm" onClick={this.handleNext}>{textOf(this.host, last ? 'done' : 'next')}</button>
           </div>
         </div>
       </div>

@@ -1,14 +1,17 @@
 // Implements components/user-menu/spec.md, spec version 0.1.0. Extends cf-dropdown-menu with an avatar trigger and an
 // identity block above the list of account actions.
+import type { TextKey } from '../../../shared/language/english';
 import { Component, Element, Prop, h } from '@stencil/core';
 import { CfDropdownMenuBase } from '../../../shared/dropdown-menu/dropdown-menu-base';
 import { Icon } from '../../../shared/icon/icon';
 import type { DropdownMenuItem } from '../../../shared/dropdown-menu/dropdown-menu.types';
 import type { MenuAlign, MenuButtonVariant } from '../../../shared/setting-types';
+import { textOf } from '../../../shared/language/language';
 
+// The labels are keys of the language table. The element writes them in the language of the page when it loads.
 const DEFAULT_ITEMS: DropdownMenuItem[] = [
-  { label: 'Settings', value: 'settings' },
-  { label: 'Sign out', value: 'sign-out', divider: true },
+  { label: 'settings', value: 'settings' },
+  { label: 'signOut', value: 'sign-out', divider: true },
 ];
 
 /**
@@ -50,6 +53,10 @@ export class CfUserMenu extends CfDropdownMenuBase {
   @Prop() account = '';
   /** Hides the name beside the avatar. The name stays as the accessible name. */
   @Prop({ reflect: true }) avatarOnly = false;
+
+  componentWillLoad(): void {
+    if (this.items === DEFAULT_ITEMS) this.items = DEFAULT_ITEMS.map((item) => ({ ...item, label: textOf(this.host, item.label as TextKey) }));
+  }
 
   private initials(): string {
     const words = this.name.trim().split(/\s+/).filter(Boolean);

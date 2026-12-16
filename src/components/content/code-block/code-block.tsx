@@ -147,7 +147,7 @@ export class CfCodeBlock {
     if (this.noCopy) return null;
     return (
       <cf-button part="copy" class="cf-code-block__copy" variant="tertiary" size="sm" iconStart={this.copied ? 'check' : 'copy'}
-        label={this.copied ? 'Copied' : 'Copy'} data-copied={this.copied} onClick={this.handleCopy}></cf-button>
+        label={textOf(this.host, this.copied ? 'copied' : 'copy')} data-copied={this.copied} onClick={this.handleCopy}></cf-button>
     );
   }
 
@@ -172,7 +172,7 @@ export class CfCodeBlock {
         <pre part="pre" id="code" class="cf-code-block__pre" tabIndex={0} role="region" aria-label={this.codeLabel()}><code part="code" class="cf-code-block__code">{this.pieces(shown.join('\n'))}</code></pre>
         {this.bare ? copyButton : null}
         {this.more(lines.length)}
-        <p part="status" class="cf-code-block__status" role="status">{this.copied ? 'Copied' : ''}</p>
+        <p part="status" class="cf-code-block__status" role="status">{this.copied ? textOf(this.host, 'copied') : ''}</p>
       </figure>
     );
   }

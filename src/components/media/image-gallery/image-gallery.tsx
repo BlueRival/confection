@@ -106,10 +106,10 @@ export class CfImageGallery {
     return (
       <div slot="footer" class="cf-image-gallery__buttons">
         <button part="previous-button" class={classes} type="button" aria-disabled={this.current <= 1 ? 'true' : undefined} onClick={() => this.goTo(this.current - 1)}>
-          <Icon name="chevron-left" class="cf-button__icon cf-image-gallery__arrow" />Previous
+          <Icon name="chevron-left" class="cf-button__icon cf-image-gallery__arrow" />{textOf(this.host, 'previous')}
         </button>
         <button part="next-button" class={classes} type="button" aria-disabled={this.current >= this.pictures.length ? 'true' : undefined} onClick={() => this.goTo(this.current + 1)}>
-          Next<Icon name="chevron-right" class="cf-button__icon cf-image-gallery__arrow" />
+          {textOf(this.host, 'next')}<Icon name="chevron-right" class="cf-button__icon cf-image-gallery__arrow" />
         </button>
       </div>
     );

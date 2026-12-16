@@ -8,6 +8,7 @@ import type { Circle } from '../../../shared/chart-parts/chart-parts.circle';
 import { barWidth, hasBar, turnOf } from './radial-bar-chart.helpers';
 import type { RadialBarPoint, RadialBarPointFocus } from './radial-bar-chart.types';
 import { textOf } from '../../../shared/language/language';
+import type { TextKey } from '../../../shared/language/english';
 
 /**
  * A chart of one value for each part of a cycle, such as the hours of a day or the months of a year, with bars that go outward from an inner circle.
@@ -42,7 +43,7 @@ export class CfRadialBarChart extends CfChart {
   /** When a category becomes the active reading, by pointer or keyboard. detail: { index, label, value }. */
   @Event({ eventName: 'cf-point-focus', bubbles: true, composed: true, cancelable: false }) cfPointFocus!: EventEmitter<RadialBarPointFocus>;
 
-  protected override kind = 'Radial bar chart';
+  protected override kind: TextKey = 'radialBarChart';
 
   override get height(): number { return CIRCLE_HEIGHTS[this.size] ?? CIRCLE_HEIGHTS.md; }
   private get categories(): RadialBarPoint[] {

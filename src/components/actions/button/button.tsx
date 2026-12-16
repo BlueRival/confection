@@ -3,6 +3,7 @@ import { AttachInternals, Component, Element, Prop, h } from '@stencil/core';
 import { Icon } from '../../../shared/icon/icon';
 import type { IconName } from '../../../shared/icon/icon-paths';
 import type { ButtonVariant, Size } from '../../../shared/setting-types';
+import { textOf } from '../../../shared/language/language';
 
 export type ButtonType = 'button' | 'submit' | 'reset';
 
@@ -90,7 +91,7 @@ export class CfButton {
     return [
       start,
       <slot></slot>,
-      this.loading && <span class="cf-visually-hidden-text">Loading</span>,
+      this.loading && <span class="cf-visually-hidden-text">{textOf(this.host, 'loading')}</span>,
       this.iconEnd && !this.loading && <Icon name={this.iconEnd} class="cf-button__icon" />,
     ];
   }

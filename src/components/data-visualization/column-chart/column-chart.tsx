@@ -11,6 +11,7 @@ import type { ChartReference } from '../reference-line/reference-line.types';
 import { FONT, short, long } from '../../../shared/column-chart/column-chart.helpers';
 import type { ColumnAnnotation, ColumnPlot, ColumnPoint } from './column-chart.types';
 import { textOf } from '../../../shared/language/language';
+import type { TextKey } from '../../../shared/language/english';
 
 /**
  * A chart that shows one value for each date or period as vertical columns. It holds many columns, such as 30 days.
@@ -52,7 +53,7 @@ export class CfColumnChart extends CfChart {
   /** When a column becomes the active reading, by pointer or keyboard. detail: { index, label, value }. */
   @Event({ eventName: 'cf-point-focus', bubbles: true, composed: true, cancelable: false }) cfPointFocus!: EventEmitter<{ index: number; label: string; value: number | null | undefined }>;
 
-  protected override kind = 'Column chart';
+  protected override kind: TextKey = 'columnChart';
 
   protected override get points(): ColumnPoint[] { return (this.data ?? []).map((d) => ({ label: long(d.label), axis: short(d.label), value: d.value })); }
   protected override get tableColumns(): string[] { return [this.categoryLabel ?? textOf(this.host, 'date'), this.valueLabel ?? textOf(this.host, 'value')]; }

@@ -200,7 +200,7 @@ export class CfSearchResultsPage {
           <div part="field" class="cf-search-results-page__field">
             <cf-text-input label={this.searchLabel ?? textOf(this.host, 'search')} type="search" value={this.draft} onInput={this.handleInput} onKeyDown={this.handleKeydown}></cf-text-input>
           </div>
-          <cf-button iconStart="search" onClick={this.handleSearch}>Search</cf-button>
+          <cf-button iconStart="search" onClick={this.handleSearch}>{textOf(this.host, 'search')}</cf-button>
         </form>
         <div part="layout" class="cf-search-results-page__layout">
           {filtered ? this.renderFilters() : null}

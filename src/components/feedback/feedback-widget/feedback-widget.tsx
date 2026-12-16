@@ -5,7 +5,6 @@ import type { EventEmitter } from '@stencil/core';
 import { Icon } from '../../../shared/icon/icon';
 import { textOf } from '../../../shared/language/language';
 
-const HINT = 'Do not include personal information such as your password or payment card number.';
 
 /**
  * Asks "Was this page helpful?" with Yes and No buttons, then collects an optional comment. It fires `cf-feedback` and
@@ -97,9 +96,9 @@ export class CfFeedbackWidget {
     return (
       <div class="cf-feedback-widget__follow-up">
         <cf-textarea part="comment" class="cf-feedback-widget__field" optional characterCount rows={4} maxlength={this.maxlength}
-          label={yes ? 'What did you find helpful?' : 'How can we improve this page?'} hint={HINT}
+          label={textOf(this.host, yes ? 'whatHelped' : 'howImprove')} hint={textOf(this.host, 'privacyHint')}
           value={this.comment} onInput={(e: Event) => { this.comment = (e.target as HTMLInputElement).value; }}></cf-textarea>
-        <button part="send" type="button" class="cf-button cf-button--primary" onClick={() => this.send(true)}>Send feedback</button>
+        <button part="send" type="button" class="cf-button cf-button--primary" onClick={() => this.send(true)}>{textOf(this.host, 'sendFeedback')}</button>
       </div>
     );
   }
@@ -123,7 +122,7 @@ export class CfFeedbackWidget {
         {sent ? null : this.renderGroup()}
         <div role="status" class="cf-feedback-widget__status">{sent ? (
           <p part="thanks" class="cf-feedback-widget__thanks" tabindex="-1">
-            <Icon name="success" class="cf-feedback-widget__thanks-icon" /><span>Thank you for your feedback.</span>
+            <Icon name="success" class="cf-feedback-widget__thanks-icon" /><span>{textOf(this.host, 'thanksForFeedback')}</span>
           </p>
         ) : null}</div>
       </div>

@@ -41,7 +41,7 @@ export class CfPreviousAndNextPager {
     if (!this.previous) return null;
     return (
       <a part="link previous" class="cf-previous-and-next-pager__link cf-previous-and-next-pager__link--previous" href={this.previousHref || '#'} rel="prev">
-        <span part="direction" class="cf-previous-and-next-pager__direction"><Icon name="arrow-left" class={ICONS} />Previous</span>
+        <span part="direction" class="cf-previous-and-next-pager__direction"><Icon name="arrow-left" class={ICONS} />{textOf(this.host, 'previous')}</span>
         <span part="title" class="cf-previous-and-next-pager__title">{this.previous}</span>
       </a>
     );
@@ -51,7 +51,7 @@ export class CfPreviousAndNextPager {
     if (!this.next) return null;
     return (
       <a part="link next" class="cf-previous-and-next-pager__link cf-previous-and-next-pager__link--next" href={this.nextHref || '#'} rel="next">
-        <span part="direction" class="cf-previous-and-next-pager__direction">Next<Icon name="arrow-right" class={ICONS} /></span>
+        <span part="direction" class="cf-previous-and-next-pager__direction">{textOf(this.host, 'next')}<Icon name="arrow-right" class={ICONS} /></span>
         <span part="title" class="cf-previous-and-next-pager__title">{this.next}</span>
       </a>
     );

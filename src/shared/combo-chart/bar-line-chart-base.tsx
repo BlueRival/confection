@@ -53,7 +53,7 @@ export abstract class CfBarLineChartBase extends CfChart {
   protected override renderLegend(): VNode | null {
     if (this.seriesList.length < 2) return null;
     return (
-      <ul class="cf-legend" part="legend" role="list" aria-label="Series">
+      <ul class="cf-legend" part="legend" role="list" aria-label={textOf(this.host, 'series')}>
         {this.seriesList.map((s) => (
           <li class="cf-legend__item">
             <span class={`cf-legend__swatch ${s.type === 'line' ? 'cf-legend__swatch--line' : ''} cf-legend__swatch--${s.slot}`} aria-hidden="true"></span>

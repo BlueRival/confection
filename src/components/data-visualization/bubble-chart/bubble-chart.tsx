@@ -9,6 +9,7 @@ import type { ScatterItem } from '../../../shared/scatter-plot/scatter-plot.type
 import { LARGEST, bubbleKey } from './bubble-chart.parts';
 import type { NumberFormat } from '../../../shared/setting-types';
 import { textOf } from '../../../shared/language/language';
+import type { TextKey } from '../../../shared/language/english';
 
 /**
  * A chart that plots each item by two numbers and sizes it by a third. `data` is [{ id, label, x, y, size, group }].
@@ -44,7 +45,7 @@ export class CfBubbleChart extends CfScatterPlotBase {
   /** The unit written after a size value. */
   @Prop() sizeUnit = '';
 
-  protected override kind = 'Bubble chart';
+  protected override kind: TextKey = 'bubbleChart';
 
   private get sizeFmt(): FormatOptions { return { format: this.sizeFormat, unit: this.sizeUnit }; }
   // The scale uses every item, so a bubble keeps its size when a group is hidden.
@@ -62,6 +63,6 @@ export class CfBubbleChart extends CfScatterPlotBase {
   }
 
   protected override renderSizeKey(): VNode {
-    return bubbleKey({ max: this.sizeMax, largest: this.largest, label: this.sizeLabel ?? textOf(this.host, 'size'), format: this.sizeFormat, fmt: this.sizeFmt });
+    return bubbleKey({ host: this.host, max: this.sizeMax, largest: this.largest, label: this.sizeLabel ?? textOf(this.host, 'size'), format: this.sizeFormat, fmt: this.sizeFmt });
   }
 }

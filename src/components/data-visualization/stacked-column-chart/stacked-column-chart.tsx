@@ -10,6 +10,7 @@ import { CfStackedBarChartBase } from '../../../shared/stacked-bar-chart/stacked
 import { GAP, spansOf } from '../../../shared/stacked-bar-chart/stacked-bar-chart.helpers';
 import type { StackPoint, StackSpan } from '../../../shared/stacked-bar-chart/stacked-bar-chart.types';
 import type { ColumnStack } from './stacked-column-chart.types';
+import type { TextKey } from '../../../shared/language/english';
 
 const FONT = 12;
 
@@ -42,11 +43,11 @@ export class CfStackedColumnChart extends CfStackedBarChartBase {
   /** The name of the date column in the table of the data. */
   @Prop() override categoryLabel = 'Date';
 
-  protected override kind = 'Stacked column chart';
+  protected override kind: TextKey = 'stackedColumnChart';
 
   protected override get points(): StackPoint[] { return super.points.map((p) => ({ ...p, axis: short(p.label), label: long(p.label) })); }
   override get height(): number { return HEIGHTS[this.size] ?? HEIGHTS.md; }
-  protected override get readUnit(): string { return 'value'; }
+  protected override get readUnit(): TextKey { return 'unitValue'; }
 
   // One part of a column. A 2 px surface gap sits between touching segments: each inner edge gives up 1 px.
   private renderPart(span: StackSpan, c: ColumnStack, active: boolean, i: number): VNode {

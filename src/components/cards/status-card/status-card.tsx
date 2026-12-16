@@ -1,3 +1,4 @@
+import { textAround } from '../../../shared/language/language';
 // Implements components/status-card/spec.md, spec version 0.2.0. Renders the css-elements status card inside its shadow root.
 import { Component, Element, Prop, h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
@@ -92,7 +93,7 @@ export class CfStatusCard {
       <footer part="footer" class="cf-card__footer">
         <p part="freshness" class={{ 'cf-status-card__freshness': true, 'cf-status-card__freshness--stale': this.stale }}>
           <Icon name={this.stale ? 'warning' : 'clock'} class="cf-status-card__icon" />
-          <span>{this.stale ? 'Stale. Last checked ' : 'Checked '}<time dateTime={this.datetime || undefined}>{this.freshness}</time></span>
+          <span>{textAround(this.host, this.stale ? 'staleLastChecked' : 'checkedAt', { time: <time dateTime={this.datetime || undefined}>{this.freshness}</time> })}</span>
         </p>
       </footer>
     );

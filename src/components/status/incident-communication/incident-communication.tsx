@@ -6,6 +6,7 @@ import { headingTag } from '../../../shared/heading';
 import type { HeadingTag } from '../../../shared/heading';
 import { SlotWatcher } from '../../../shared/slots';
 import type { AffectedService, IncidentUpdate } from './incident-communication.types';
+import { textAround, textOf } from '../../../shared/language/language';
 
 // The pill tone of each stage and of each service status. A word that is not listed gets the neutral pill.
 const STAGE_TONES: Readonly<Record<string, string>> = { investigating: 'error', identified: 'warning', monitoring: 'warning', resolved: 'success' };
@@ -89,7 +90,7 @@ export class CfIncidentCommunication {
   private renderUpdates(Label: HeadingTag): VNode {
     return (
       <section class="cf-stack cf-stack--tight" aria-labelledby="updates-heading">
-        <Label class="cf-incident-communication__label" id="updates-heading">Updates, newest first</Label>
+        <Label class="cf-incident-communication__label" id="updates-heading">{textOf(this.host, 'updatesNewestFirst')}</Label>
         <ol part="updates" class="cf-incident-communication__updates">
           {this.updates.map((update, index) => {
             const tone = STAGE_TONES[String(update.stage).toLowerCase()] ?? '';
@@ -112,7 +113,7 @@ export class CfIncidentCommunication {
   private renderAffected(Label: HeadingTag): VNode {
     return (
       <section class="cf-stack cf-stack--tight" aria-labelledby="affected-heading">
-        <Label class="cf-incident-communication__label" id="affected-heading">Affected services</Label>
+        <Label class="cf-incident-communication__label" id="affected-heading">{textOf(this.host, 'affectedServices')}</Label>
         <ul part="affected" class="cf-incident-communication__affected">
           {this.affected.map((service) => (
             <li class="cf-incident-communication__service"><span>{service.name}</span>{pill(STATUS_TONES[String(service.status).toLowerCase()] ?? '', service.status)}</li>
@@ -125,7 +126,7 @@ export class CfIncidentCommunication {
   private renderAction(Label: HeadingTag): VNode {
     return (
       <div part="action" class="cf-incident-communication__action">
-        <Label class="cf-incident-communication__action-title">What to do now</Label>
+        <Label class="cf-incident-communication__action-title">{textOf(this.host, 'whatToDoNow')}</Label>
         <p class="cf-incident-communication__action-text">{this.action}</p>
       </div>
     );
@@ -150,7 +151,7 @@ export class CfIncidentCommunication {
           </div>
           <aside part="side" class="cf-incident-communication__side">
             {this.affected.length ? this.renderAffected(Inner) : null}
-            {this.nextUpdate ? <p part="next" class="cf-incident-communication__next">Next update by <time dateTime={this.nextUpdateDatetime || undefined}>{this.nextUpdate}</time></p> : null}
+            {this.nextUpdate ? <p part="next" class="cf-incident-communication__next">{textAround(this.host, 'nextUpdateBy', { time: <time dateTime={this.nextUpdateDatetime || undefined}>{this.nextUpdate}</time> })}</p> : null}
             {this.slots.has() ? <div part="links"><slot></slot></div> : null}
           </aside>
         </div>

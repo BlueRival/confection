@@ -13,6 +13,7 @@ import {
 import { dependency, groupRow, headerCells, headerLabels, legendOf, taskRow } from './gantt-chart.parts';
 import type { GanttFrame, GanttLayout, GanttPhase, GanttPhaseSlot, GanttRow, GanttRowKind, GanttTask, GanttPointFocus } from './gantt-chart.types';
 import { textOf } from '../../../shared/language/language';
+import type { TextKey } from '../../../shared/language/english';
 
 /**
  * A chart that shows tasks as horizontal bars on a date axis, grouped by phase, with today marked. `tasks` is
@@ -57,7 +58,7 @@ export class CfGanttChart extends CfChart {
   /** When a task becomes the active reading, by pointer or keyboard. detail: { index, ...task }. */
   @Event({ eventName: 'cf-point-focus', bubbles: true, composed: true, cancelable: false }) cfPointFocus!: EventEmitter<GanttPointFocus>;
 
-  protected override kind = 'Gantt chart';
+  protected override kind: TextKey = 'ganttChart';
 
   private readonly onPick = (event: PointerEvent): void => this.pick(event);
 
@@ -73,10 +74,10 @@ export class CfGanttChart extends CfChart {
   override get height(): number { return this.hasData ? this.layout(this.width).end + 8 : 0; }
 
   protected override get points(): ChartPoint[] { return this.ordered.map((t) => ({ label: t.label, value: null })); }
-  protected override get tableColumns(): string[] { return ['Task', 'Phase', 'Start', 'End', 'Complete', 'Depends on']; }
+  protected override get tableColumns(): string[] { return (['task', 'phase', 'start', 'end', 'complete', 'dependsOn'] as const).map((key) => textOf(this.host, key)); }
   protected override get tableRows(): string[][] {
     return this.ordered.map((t) => [t.label, this.phaseFor(t).label || 'None', LONG.format(time(t.start)), t.milestone ? 'Milestone' : LONG.format(time(endOf(t))),
-      t.milestone || t.progress == null ? 'None' : formatValue(t.progress, { format: 'percent' }), (t.dependsOn ?? []).map((id) => this.nameOf(id)).join(', ') || 'None']);
+      t.milestone || t.progress == null ? textOf(this.host, 'none') : formatValue(t.progress, { format: 'percent' }), (t.dependsOn ?? []).map((id) => this.nameOf(id)).join(', ') || textOf(this.host, 'none')]);
   }
 
   protected override reading(i: number = this.active): ChartReading | null {
@@ -104,7 +105,7 @@ export class CfGanttChart extends CfChart {
 
   protected override renderLegend(): VNode | null {
     const phases = (this.phases ?? []).length > 1 ? this.phaseSlots : [];
-    return legendOf(phases, this.taskList.some((t) => t.milestone));
+    return legendOf(phases, this.taskList.some((t) => t.milestone), this.host);
   }
 
   override renderLoaded(): VNode {

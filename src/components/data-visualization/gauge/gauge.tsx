@@ -9,6 +9,8 @@ import type { ChartPoint, ChartReading } from '../../../shared/chart.helpers';
 import { applyDefaults } from '../../../shared/defaults';
 import { RADIUS, THICKNESS, SIDE, TOP, BELOW, GAP, toneNamed } from './gauge.helpers';
 import type { GaugeBand, GaugeDial } from './gauge.types';
+import type { TextKey } from '../../../shared/language/english';
+import { textOf } from '../../../shared/language/language';
 
 // The defaults of the settings that hold a list: a setting that is not given takes its default (shared/defaults.ts).
 const DEFAULTS = { bands: [] as GaugeBand[] };
@@ -50,7 +52,7 @@ export class CfGauge extends CfChart {
   /** When the value or a band becomes the active reading, by pointer or keyboard. detail: { index, label, value }. */
   @Event({ eventName: 'cf-point-focus', bubbles: true, composed: true, cancelable: false }) cfPointFocus!: EventEmitter<{ index: number; label: string | undefined; value: number | undefined }>;
 
-  protected override kind = 'Gauge';
+  protected override kind: TextKey = 'gauge';
 
   override componentWillRender(): void {
     applyDefaults<CfGauge>(this, DEFAULTS);
@@ -82,22 +84,22 @@ export class CfGauge extends CfChart {
     return r.findLast((b) => this.value >= b.from) ?? r[0] ?? { from: this.min, to: this.max, label: 'Range', tone: 'neutral' };
   }
 
-  private rangeText(b: GaugeBand): string { return `${formatValue(b.from, this.fmt)} to ${formatValue(b.to, this.fmt)}`; }
+  private rangeText(b: GaugeBand): string { return textOf(this.host, 'fromTo', { from: formatValue(b.from, this.fmt), to: formatValue(b.to, this.fmt) }); }
 
   // The value first, then each band from low to high.
   protected override get points(): ChartPoint[] {
-    return [{ label: 'Current value', value: this.value }, ...this.ranges.map((b) => ({ label: this.nameOf(b), value: b.from }))];
+    return [{ label: textOf(this.host, 'currentValue'), value: this.value }, ...this.ranges.map((b) => ({ label: this.nameOf(b), value: b.from }))];
   }
 
-  protected override get tableColumns(): string[] { return ['Item', 'Value']; }
+  protected override get tableColumns(): string[] { return [textOf(this.host, 'item'), textOf(this.host, 'value')]; }
   protected override get tableRows(): string[][] {
     const value = formatValue(this.value, this.fmt);
-    return [['Current value', this.banded ? `${value}, ${this.current.label}` : value], ...this.ranges.map((b) => [this.nameOf(b), this.rangeText(b)])];
+    return [[textOf(this.host, 'currentValue'), this.banded ? `${value}, ${this.current.label}` : value], ...this.ranges.map((b) => [this.nameOf(b), this.rangeText(b)])];
   }
 
   protected override reading(i: number = this.active): ChartReading | null {
     if (i < 0 || i >= this.points.length) return null;
-    if (i === 0) return { value: formatValue(this.value, this.fmt), label: this.banded ? `Current value, in the ${this.current.label} band` : 'Current value' };
+    if (i === 0) return { value: formatValue(this.value, this.fmt), label: this.banded ? textOf(this.host, 'currentValueInBand', { band: this.current.label }) : textOf(this.host, 'currentValue') };
     const b = this.ranges[i - 1];
     return b ? { value: this.rangeText(b), label: this.nameOf(b) } : null;
   }
@@ -115,7 +117,7 @@ export class CfGauge extends CfChart {
     const r = this.ranges;
     if (r.length < 2) return null;
     return (
-      <ul class="cf-legend" part="legend" role="list" aria-label="Bands">
+      <ul class="cf-legend" part="legend" role="list" aria-label={textOf(this.host, 'bands')}>
         {r.map((b) => (
           <li class="cf-legend__item">
             <span class={`cf-legend__swatch cf-gauge__key--${b.tone}`} aria-hidden="true"></span>

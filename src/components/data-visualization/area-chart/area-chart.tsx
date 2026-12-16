@@ -2,6 +2,7 @@
 // the area under it filled, on an axis that starts at zero.
 import { Component, Element, Prop } from '@stencil/core';
 import { CfLineChartBase } from '../../../shared/line-chart/line-chart-base';
+import type { TextKey } from '../../../shared/language/english';
 
 /**
  * A chart that shows the size of one series over time as a filled area. `series` is [{ key, label }] and holds one
@@ -31,7 +32,7 @@ export class CfAreaChart extends CfLineChartBase {
   /** Fills the area under the line. The area chart always fills it. */
   @Prop({ mutable: true }) override area = true;
 
-  protected override kind = 'Area chart';
+  protected override kind: TextKey = 'areaChart';
 
   override componentWillRender(): void {
     super.componentWillRender();

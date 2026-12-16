@@ -1,3 +1,4 @@
+import { textOf } from '../../../shared/language/language';
 // Implements components/period-picker/spec.md, spec version 0.1.0. Renders the css-elements form field, select, button,
 // and period picker inside its shadow root, with the date range picker for the custom range.
 import { AttachInternals, Component, Element, Prop, State, Watch, Event, h } from '@stencil/core';
@@ -194,12 +195,12 @@ export class CfPeriodPicker extends CfFormControl {
     const today = this.todayDate();
     return (
       <div class="cf-period-picker__custom">
-        <cf-date-range-picker part="range" label="Custom range" hideLabel startLabel="From" endLabel="To" required
+        <cf-date-range-picker part="range" label={textOf(this.host, 'customRange')} hideLabel startLabel="From" endLabel="To" required
           start={this.start || undefined} end={this.end || undefined} max={today} today={this.today || undefined}
           timeZone={this.timeZone || undefined} maxDays={366}
           maxMessage={`The end date cannot be after today, ${formatLong(today)}`}></cf-date-range-picker>
         <div>
-          <button part="apply" type="button" class="cf-button cf-button--primary" onClick={this.handleApply}>Apply period</button>
+          <button part="apply" type="button" class="cf-button cf-button--primary" onClick={this.handleApply}>{textOf(this.host, 'applyPeriod')}</button>
         </div>
       </div>
     );

@@ -9,6 +9,7 @@ import type { ChartReading } from '../../../shared/chart.helpers';
 import { BY_NAME, COLS, MAX_BINS, MAX_CELL, READING, ROWS, STEPS } from './choropleth-map.helpers';
 import type { StatePoint, StateTile, ValueClasses } from './choropleth-map.types';
 import { textOf } from '../../../shared/language/language';
+import type { TextKey } from '../../../shared/language/english';
 
 /**
  * A tile map of the 50 US states: one equal square tile for each state, placed on a grid that approximates its
@@ -41,7 +42,7 @@ export class CfChoroplethMap extends CfChart {
   /** When a state becomes the active reading, by pointer or keyboard. detail: { index, state, value }. */
   @Event({ eventName: 'cf-point-focus', bubbles: true, composed: true, cancelable: false }) cfPointFocus!: EventEmitter<{ index: number; state: string; value: number | null | undefined }>;
 
-  protected override kind = 'Tile map of US states';
+  protected override kind: TextKey = 'tileMapStates';
 
   // Before the width is known the cell is the largest it can be, so the plot area reserves the tallest map from the first render.
   private get cell(): number { return this.width ? Math.max(0, Math.min(MAX_CELL, Math.floor(this.width / COLS))) : MAX_CELL; }
@@ -133,12 +134,12 @@ export class CfChoroplethMap extends CfChart {
     const edgeText = tickFormat(edges, this.fmt);
     const range = (k: number): string => `${edgeText(edges[k] ?? Number.NaN)} to ${edgeText(edges[k + 1] ?? Number.NaN)}`;
     return (
-      <ul class="cf-legend" part="legend" role="list" aria-label="Value classes">
+      <ul class="cf-legend" part="legend" role="list" aria-label={textOf(this.host, 'valueClasses')}>
         {steps.map((step, k) => <li class="cf-legend__item">
           <span class={`cf-legend__swatch cf-choropleth-map__key--b${step}`} aria-hidden="true"></span>
           <span class="cf-legend__label">{range(k)}</span>
         </li>)}
-        {missing ? <li class="cf-legend__item"><span class="cf-legend__swatch cf-choropleth-map__key--empty" aria-hidden="true"></span><span class="cf-legend__label">No data</span></li> : null}
+        {missing ? <li class="cf-legend__item"><span class="cf-legend__swatch cf-choropleth-map__key--empty" aria-hidden="true"></span><span class="cf-legend__label">{textOf(this.host, 'noData')}</span></li> : null}
       </ul>
     );
   }

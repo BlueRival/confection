@@ -1,3 +1,4 @@
+import { textOf } from '../../../shared/language/language';
 // Implements components/toast/spec.md, spec version 0.1.0. Renders the css-elements toast inside its shadow root.
 import { Component, Element, Method, Prop, Watch, Event, h } from '@stencil/core';
 import type { EventEmitter } from '@stencil/core';
@@ -170,7 +171,7 @@ export class CfToast {
           <p part="message" class="cf-toast__message"><span class="cf-visually-hidden-text">{`${LABELS[variant]}: `}</span><slot></slot></p>
           {this.actionLabel ? <button part="action" class="cf-toast__action" type="button" onClick={this.handleAction}>{this.actionLabel}</button> : null}
         </div>
-        <button part="close" class="cf-toast__close" type="button" aria-label="Close" onClick={this.handleClose}>
+        <button part="close" class="cf-toast__close" type="button" aria-label={textOf(this.host, 'close')} onClick={this.handleClose}>
           <Icon name="close" class="cf-toast__close-icon" />
         </button>
       </div>

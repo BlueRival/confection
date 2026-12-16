@@ -1,11 +1,12 @@
 // Implements components/stepper/spec.md, spec version 0.2.0. Renders the css-elements stepper inside its shadow root.
+import type { TextKey } from '../../../shared/language/english';
 import { Component, Element, Prop, forceUpdate, h } from '@stencil/core';
 import { Icon } from '../../../shared/icon/icon';
 import type { StepperStep } from './stepper.types';
 import { mutationObserver } from '../../../shared/observers';
 import { textOf } from '../../../shared/language/language';
 
-const STATUS: Readonly<Record<string, string>> = { done: 'Completed', current: 'Current step', upcoming: 'Not started', error: 'Has errors' };
+const STATUS: Readonly<Record<string, TextKey>> = { done: 'completed', current: 'currentStep', upcoming: 'notStarted', error: 'hasErrors' };
 
 /**
  * A stepper shows the steps of a process and where the user is. Each step is a `cf-stepper-step` between the tags. The
@@ -78,7 +79,7 @@ export class CfStepper {
       <li part="step" class={`cf-stepper__step cf-stepper__step--${state}`} aria-current={state === 'current' ? 'step' : undefined}>
         <span part="marker" class="cf-stepper__marker" aria-hidden="true">{this.marker(state, n)}</span>
         <span part="label" class="cf-stepper__label">{linked ? <a part="link" class="cf-stepper__link" href={href}>{label}</a> : label}</span>
-        <span part="status" class="cf-stepper__status">{STATUS[state]}</span>
+        <span part="status" class="cf-stepper__status">{textOf(this.host, STATUS[state] ?? 'notStarted')}</span>
       </li>
     );
   }

@@ -10,6 +10,7 @@ import { FONT, GAP, HEADER, ROW, scaleNameOf, stepOf } from './heatmap.helpers';
 import type { HeatLayout, HeatLine, HeatPoint } from './heatmap.types';
 import type { InfoScale } from '../../../generated/values';
 import { textOf } from '../../../shared/language/language';
+import type { TextKey } from '../../../shared/language/english';
 
 /**
  * A grid whose cells are tinted by value, such as spend for each account in each month. `rows` and `columns` are
@@ -59,7 +60,7 @@ export class CfHeatmap extends CfChart {
   /** When a cell becomes the active reading, by pointer or keyboard. detail: { index, row, column, value }. */
   @Event({ eventName: 'cf-point-focus', bubbles: true, composed: true, cancelable: false }) cfPointFocus!: EventEmitter<{ index: number; row: string; column: string; value: number | null | undefined }>;
 
-  protected override kind = 'Heatmap';
+  protected override kind: TextKey = 'heatmap';
 
   private get rowList(): HeatLine[] { return this.rows ?? []; }
   private get columnList(): HeatLine[] { return this.columns ?? []; }
@@ -132,7 +133,7 @@ export class CfHeatmap extends CfChart {
     const text = (v: number): string => formatValue(v, { ...this.fmt, compact: Math.abs(v) >= 10000 });
     return (
       <div class="cf-heatmap__scale" part="legend" role="img"
-        aria-label={`Color scale from the lowest value, ${text(lo)}, to the highest value, ${text(hi)}.`}>
+        aria-label={textOf(this.host, 'colorScale', { lo: text(lo), hi: text(hi) })}>
         <span class="cf-heatmap__scale-title">{this.valueLabel ?? textOf(this.host, 'value')}</span>
         <span class="cf-heatmap__scale-value">{text(lo)}</span>
         <svg class="cf-heatmap__scale-svg" width="198" height="14" viewBox="0 0 198 14" aria-hidden="true">

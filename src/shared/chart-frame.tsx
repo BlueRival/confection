@@ -13,6 +13,8 @@ import { HEIGHTS, NUMERIC_CELL, formatValue } from './chart.helpers';
 import type { ChartPoint, ChartReading, FormatOptions } from './chart.helpers';
 import { resizeObserver } from './observers';
 import type { NumberFormat, Size } from './setting-types';
+import { textOf } from './language/language';
+import type { TextKey } from './language/english';
 
 /**
  * Base class of every chart. A subclass has the setting `data`, sets `kind` (for the keyboard hint), implements `points` (the readable values,
@@ -40,7 +42,7 @@ export abstract class CfChartFrame extends CfSkeletonElement {
   @State() width = 0;
 
   // The words of the keyboard hint of the plot: "Bar chart. Use the arrow keys to read each bar."
-  protected kind = 'chart';
+  protected kind: TextKey = 'chart';
   // Where the tooltip goes: a subclass sets { x, y } while rendering the mark that is active.
   protected anchor: TooltipAnchor | null = null;
 
@@ -158,7 +160,7 @@ export abstract class CfChartFrame extends CfSkeletonElement {
     const end = (i: number): Record<string, boolean> => ({ 'cf-chart-data-table__number': numeric[i] === true });
     return (
       <details class="cf-chart-data-table" part="table">
-        <summary class="cf-chart-data-table__toggle">Show the data as a table</summary>
+        <summary class="cf-chart-data-table__toggle">{textOf(this.host, 'showDataAsTable')}</summary>
         <div class="cf-table__wrapper cf-chart-data-table__scroll">
           <table class="cf-table cf-table--compact cf-chart-data-table__table">
             <caption class="cf-visually-hidden-text">{this.label}</caption>
@@ -184,7 +186,7 @@ export abstract class CfChartFrame extends CfSkeletonElement {
   // Extra classes on the focusable plot area.
   protected get plotClass(): string { return 'cf-chart-axis__plot'; }
   // What one arrow key press reads, for the plot's accessible name: "each value", "each date", "each bar".
-  protected get readUnit(): string { return 'value'; }
+  protected get readUnit(): TextKey { return 'unitValue'; }
   // The width and height of the drawing handed to renderPlot(). A chart whose drawing is not the full width returns its own.
   protected get plotSize(): [number, number] { return [this.width, this.height]; }
 
@@ -199,7 +201,7 @@ export abstract class CfChartFrame extends CfSkeletonElement {
     const [pw, ph] = this.plotSize;
     return (
       <div class={this.plotClass} part="plot" tabindex="0" role="group" style={{ '--chart-axis-plot-block-size': `${ph}px` }}
-        aria-label={`${this.label}. ${this.kind}. Use the arrow keys to read each ${this.readUnit}.`}
+        aria-label={textOf(this.host, 'chartHint', { label: this.label, kind: textOf(this.host, this.kind), unit: textOf(this.host, this.readUnit) })}
         aria-describedby={this.summary ? 'summary' : undefined}
         onKeyDown={this.onKey} onBlur={this.clearActive} onPointerLeave={this.clearActive}>
         {this.width ? <svg class="cf-chart-axis__svg" width={pw} height={ph} viewBox={`0 0 ${pw} ${ph}`} aria-hidden="true">{this.renderPlot(pw, ph)}</svg> : null}

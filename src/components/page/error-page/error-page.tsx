@@ -72,7 +72,7 @@ export class CfErrorPage {
     if (!this.reference) return null;
     return (
       <p part="reference" class="cf-error-page__reference">
-        <span>Reference code</span> <span part="reference-code" class="cf-error-page__reference-code">{this.reference}</span>{this.time ? [' ', <span>at {this.time}</span>] : null}
+        <span>{textOf(this.host, 'referenceCode')}</span> <span part="reference-code" class="cf-error-page__reference-code">{this.reference}</span>{this.time ? [' ', <span>{textOf(this.host, 'atTime', { time: this.time })}</span>] : null}
       </p>
     );
   }

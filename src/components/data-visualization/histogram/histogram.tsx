@@ -11,6 +11,7 @@ import { nth } from '../../../shared/chart-parts/chart-parts.labels';
 import { FONT, GAP, histogramBins } from './histogram.helpers';
 import type { HistogramBin, HistogramPoint } from './histogram.types';
 import { textOf } from '../../../shared/language/language';
+import type { TextKey } from '../../../shared/language/english';
 
 // What renderPlot measures once and the parts of the drawing share.
 interface Plot {
@@ -73,7 +74,7 @@ export class CfHistogram extends CfChartFrame {
   /** When a bin becomes the active reading, by pointer or keyboard. detail: { index, from, to, count }. */
   @Event({ eventName: 'cf-point-focus', bubbles: true, composed: true, cancelable: false }) cfPointFocus!: EventEmitter<{ index: number; from: number; to: number; count: number }>;
 
-  protected override kind = 'Histogram';
+  protected override kind: TextKey = 'histogram';
 
   // The bins from the data.
   private get bins(): HistogramBin[] {

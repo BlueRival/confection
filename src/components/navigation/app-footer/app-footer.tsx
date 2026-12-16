@@ -1,3 +1,4 @@
+import { textOf } from '../../../shared/language/language';
 // Implements components/app-footer/spec.md, spec version 0.1.0. Renders the css-elements app footer, brand band, and
 // site identifier inside its shadow root.
 import { Component, Element, Prop, h } from '@stencil/core';
@@ -91,7 +92,7 @@ export class CfAppFooter {
   private renderIdentifier() {
     return (
       <div part="identifier" class="cf-app-footer__identifier">
-        <section class="cf-site-identifier" aria-label="Site identifier">
+        <section class="cf-site-identifier" aria-label={textOf(this.host, 'siteIdentifier')}>
           <div class="cf-container">
             <div class="cf-site-identifier__inner">
               <div class="cf-site-identifier__identity">

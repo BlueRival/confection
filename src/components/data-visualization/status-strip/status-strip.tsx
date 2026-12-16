@@ -9,6 +9,7 @@ import { time, LONG, SHORT } from '../../../shared/chart-parts/chart-parts';
 import { BLOCK, GAP, PITCH, STRIDE, STATUS, statusOf, statusLabel } from './status-strip.helpers';
 import type { StripLayout } from './status-strip.types';
 import { textOf } from '../../../shared/language/language';
+import type { TextKey } from '../../../shared/language/english';
 
 /**
  * A row of small blocks, one for each day, that shows the status of a service over time, such as 90 days of uptime.
@@ -42,7 +43,7 @@ export class CfStatusStrip extends CfChart {
   /** When a day becomes the active reading, by pointer or keyboard. detail: { index, date, status, note }. */
   @Event({ eventName: 'cf-point-focus', bubbles: true, composed: true, cancelable: false }) cfPointFocus!: EventEmitter<Record<string, unknown>>;
 
-  protected override kind = 'Status strip';
+  protected override kind: TextKey = 'statusStrip';
 
   private get days(): ChartRow[] { return this.data ?? []; }
 
@@ -60,17 +61,16 @@ export class CfStatusStrip extends CfChart {
 
   protected override get points(): ChartPoint[] { return this.days.map((d) => ({ label: LONG.format(time(d.date)), value: null })); }
   protected override get tableColumns(): string[] { return ['Date', 'Status', 'Note']; }
-  protected override get tableRows(): string[][] { return this.days.map((d) => [LONG.format(time(d.date)), statusLabel(d), String(d.note || 'None')]); }
+  protected override get tableRows(): string[][] { return this.days.map((d) => [LONG.format(time(d.date)), textOf(this.host, statusLabel(d)), String(d.note || textOf(this.host, 'none'))]); }
 
   protected override reading(i: number = this.active): ChartReading | null {
     const d = this.days[i];
     if (!d) return null;
-    return { value: `${statusLabel(d)}${d.note ? `. ${String(d.note)}` : ''}`, label: LONG.format(time(d.date)) };
+    return { value: `${textOf(this.host, statusLabel(d))}${d.note ? `. ${String(d.note)}` : ''}`, label: LONG.format(time(d.date)) };
   }
 
   protected override handleKey(event: KeyboardEvent): void {
     const n = this.days.length;
-    if (!n) return;
     const { perRow } = this.layout;
     const at = this.active < 0 ? 0 : this.active;
     const moves = new Map([['ArrowRight', 1], ['ArrowLeft', -1], ['ArrowDown', perRow], ['ArrowUp', -perRow]]);
@@ -105,15 +105,14 @@ export class CfStatusStrip extends CfChart {
   }
 
   protected override renderLegend(): VNode | null {
-    if (!this.days.length) return null;
     const present = Object.keys(STATUS).filter((s) => s !== 'nodata' || this.days.some((d) => d.status === 'nodata'));
     return (
-      <ul class="cf-legend" part="legend" role="list" aria-label="Status">
+      <ul class="cf-legend" part="legend" role="list" aria-label={textOf(this.host, 'status')}>
         {present.map((s) => (
           <li class="cf-legend__item">
             <svg class="cf-status-strip__key" width="10" height="16" viewBox="0 0 10 16" aria-hidden="true">
               <rect class={`cf-status-strip__block cf-status-strip__block--${s}`} x="1" y="3" width="8" height="10" rx="1"></rect></svg>
-            <span class="cf-legend__label">{STATUS[s]?.label}</span>
+            <span class="cf-legend__label">{textOf(this.host, STATUS[s]?.label ?? 'noData')}</span>
           </li>))}
       </ul>
     );
@@ -131,7 +130,7 @@ export class CfStatusStrip extends CfChart {
     if (!d) return null;
     return (
       <div class="cf-chart-tooltip" part="tooltip" aria-hidden="true">
-        <span class="cf-chart-tooltip__value">{statusLabel(d)}</span>
+        <span class="cf-chart-tooltip__value">{textOf(this.host, statusLabel(d))}</span>
         <span class="cf-chart-tooltip__label">{LONG.format(time(d.date))}</span>
         {d.note ? <span class="cf-chart-tooltip__label">{String(d.note)}</span> : null}
       </div>

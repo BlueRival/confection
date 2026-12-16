@@ -252,10 +252,10 @@ export class CfInlineEdit {
     return (
       <form part="form" class="cf-inline-edit__form" noValidate onSubmit={this.handleSubmit} onKeyDownCapture={this.handleKey}>
         <div part="editor" class="cf-inline-edit__editor"><slot name="editor"></slot></div>
-        <cf-button part="save" class="cf-inline-edit__save" type="submit" size="sm" iconStart="check" label="Save" title="Save"
+        <cf-button part="save" class="cf-inline-edit__save" type="submit" size="sm" iconStart="check" label={textOf(this.host, 'save')} title={textOf(this.host, 'save')}
           loading={this.saving}></cf-button>
-        <cf-button part="cancel" class="cf-inline-edit__cancel" variant="secondary" size="sm" iconStart="close" label="Cancel"
-          title="Cancel" disabled={this.saving} onClick={() => this.cancelEditor()}></cf-button>
+        <cf-button part="cancel" class="cf-inline-edit__cancel" variant="secondary" size="sm" iconStart="close" label={textOf(this.host, 'cancel')}
+          title={textOf(this.host, 'cancel')} disabled={this.saving} onClick={() => this.cancelEditor()}></cf-button>
       </form>
     );
   }

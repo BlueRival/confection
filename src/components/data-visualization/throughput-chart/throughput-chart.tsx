@@ -6,6 +6,7 @@ import { CfBarLineChartBase } from '../../../shared/combo-chart/bar-line-chart-b
 import type { BarLinePart, BarLineRow } from '../../../shared/combo-chart/combo-chart.types';
 import { axisText, longText, throughputRows, throughputSeries } from './throughput-chart.helpers';
 import { textOf } from '../../../shared/language/language';
+import type { TextKey } from '../../../shared/language/english';
 
 /**
  * A chart that shows the items completed in each week as columns, with a rolling average line on the same scale.
@@ -40,7 +41,7 @@ export class CfThroughputChart extends CfBarLineChartBase {
   /** The name of the week column in the table of the data. */
   @Prop() override categoryLabel = 'Week';
 
-  protected override kind = 'Throughput chart';
+  protected override kind: TextKey = 'throughputChart';
 
   protected override get prefix(): string { return 'cf-throughput-chart'; }
 

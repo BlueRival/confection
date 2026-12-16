@@ -1,4 +1,5 @@
 // The types of the address entry.
+import type { TextKey } from '../../../shared/language/english';
 
 /** One choice of the state select. */
 export interface StateOption {
@@ -12,14 +13,14 @@ export type AddressValues = Partial<Record<'street' | 'unit' | 'city' | 'state' 
 /** The problems to show, as messages by field name. */
 export type AddressErrors = Partial<Record<'street' | 'unit' | 'city' | 'state' | 'zip', string>>;
 
-/** One field of the address. `check` returns the error message for a value, or an empty string. */
+/** One field of the address. `label` is a key of the language table. `check` returns the key of the error message for a value, or an empty string. */
 export interface AddressField {
   name: 'street' | 'unit' | 'city' | 'state' | 'zip';
-  label: string;
+  label: TextKey;
   optional?: boolean;
   control?: 'select';
   autocomplete: string;
   inputmode?: string;
   width?: string;
-  check: (value: string) => string;
+  check: (value: string) => TextKey | '';
 }

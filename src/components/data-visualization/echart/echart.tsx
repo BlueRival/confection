@@ -19,6 +19,7 @@ import { buildTheme, paletteOf, readTokens } from './echart.theme';
 import type { EchartTable, OptionObject } from './echart.types';
 import { mutationObserver, resizeObserver } from '../../../shared/observers';
 import type { Size } from '../../../shared/setting-types';
+import { textOf } from '../../../shared/language/language';
 
 use([
   LineChart, BarChart, SankeyChart, HeatmapChart, GraphChart,
@@ -235,7 +236,7 @@ export class CfEchart {
     const show = (cell: string | number | undefined): string | number | undefined => (typeof cell === 'number' ? cell.toLocaleString('en-US') : cell);
     return (
       <details class="cf-chart-data-table cf-echart__table" part="table">
-        <summary class="cf-chart-data-table__toggle">Show the data as a table</summary>
+        <summary class="cf-chart-data-table__toggle">{textOf(this.host, 'showDataAsTable')}</summary>
         <div class="cf-table__wrapper cf-chart-data-table__scroll cf-echart__scroll">
           <table class="cf-table cf-table--compact cf-chart-data-table__table">
             <caption class="cf-visually-hidden-text">{this.heading}</caption>

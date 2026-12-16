@@ -418,13 +418,13 @@ export class CfDateRangePicker extends CfField {
 
   private renderPopup(): VNode {
     return (
-      <div part="popup" id="popup" class="cf-date-picker__popup" role="dialog" aria-label="Choose dates" tabindex="-1">
+      <div part="popup" id="popup" class="cf-date-picker__popup" role="dialog" aria-label={textOf(this.host, 'chooseDates')} tabindex="-1">
         <cf-calendar part="calendar" plain range months={2} start={this.start || undefined} end={this.end || undefined}
           today={this.today || undefined} timeZone={this.timeZone || undefined} min={this.min || undefined}
           max={this.max || undefined} isDateDisabled={this.isDateDisabled} onCf-select={this.handleSelect}></cf-calendar>
         <div class="cf-date-picker__footer">
           <span class="cf-date-range-picker__status" role="status">{this.open ? this.calendarStatus : ''}</span>
-          <button type="button" class="cf-button cf-button--tertiary cf-button--sm" onClick={this.handleClose}>Close</button>
+          <button type="button" class="cf-button cf-button--tertiary cf-button--sm" onClick={this.handleClose}>{textOf(this.host, 'close')}</button>
         </div>
       </div>
     );

@@ -1,3 +1,4 @@
+import { textOf } from '../../../shared/language/language';
 // Implements components/site-identifier/spec.md, spec version 0.2.0. Renders the css-elements site identifier inside its shadow root.
 import { Component, Element, Prop, h } from '@stencil/core';
 import { SlotWatcher } from '../../../shared/slots';
@@ -68,7 +69,7 @@ export class CfSiteIdentifier {
 
   render() {
     return (
-      <section part="base" class="cf-site-identifier" aria-label="Site identifier">
+      <section part="base" class="cf-site-identifier" aria-label={textOf(this.host, 'siteIdentifier')}>
         <div class="cf-container">
           <div part="inner" class="cf-site-identifier__inner">
             <div part="identity" class="cf-site-identifier__identity">

@@ -10,6 +10,10 @@ import { FONT, GAP, HEADER, LABEL_FONT, ROW, HALF, DEFAULT_STATUSES } from './ma
 import { symbol } from './matrix-grid.symbol';
 import type { MatrixHeaders, MatrixLayout, MatrixLine, MatrixPoint, MatrixStatus } from './matrix-grid.types';
 import { textOf } from '../../../shared/language/language';
+import type { TextKey } from '../../../shared/language/english';
+
+// The default list. The element replaces it with the statuses in the language of the page when it loads.
+const DEFAULT_LIST: MatrixStatus[] = [...DEFAULT_STATUSES];
 
 /**
  * A grid of rows and columns with a symbol and a status name in each cell, such as the state of each compliance control
@@ -42,7 +46,7 @@ export class CfMatrixGrid extends CfChart {
   /** The columns to show, as a list of { key, label }. */
   @Prop() columns: MatrixLine[] = [];
   /** The statuses a cell can have, each with a key, a label, a short form, a tone, and a shape. */
-  @Prop() statuses: MatrixStatus[] = [...DEFAULT_STATUSES];
+  @Prop({ mutable: true }) statuses: MatrixStatus[] = DEFAULT_LIST;
   /** The name of the row column in the table of the data. Without it, the text `row` of the language of the page: "Row" in English. */
   @Prop() rowLabel?: string;
   /** The heading shown when there is nothing to show. Without it, the text `nothingToCompare` of the language of the page: "Nothing to compare yet" in English. */
@@ -52,11 +56,20 @@ export class CfMatrixGrid extends CfChart {
   /** When a cell becomes the active reading, by pointer or keyboard. detail: { index, row, column, status, note }. */
   @Event({ eventName: 'cf-point-focus', bubbles: true, composed: true, cancelable: false }) cfPointFocus!: EventEmitter<{ index: number; row: string | undefined; column: string | undefined; status: unknown; note: unknown }>;
 
-  protected override kind = 'Matrix grid';
+  protected override kind: TextKey = 'matrixGrid';
 
   private get rowList(): MatrixLine[] { return this.rows ?? []; }
   private get columnList(): MatrixLine[] { return this.columns ?? []; }
-  private get statusList(): readonly MatrixStatus[] { return this.statuses?.length ? this.statuses : DEFAULT_STATUSES; }
+  componentWillLoad(): void {
+    if (this.statuses === DEFAULT_LIST) this.statuses = this.defaults();
+  }
+
+  // The default statuses in the language of the page.
+  private defaults(): MatrixStatus[] {
+    return DEFAULT_STATUSES.map((s) => ({ ...s, label: textOf(this.host, s.label as TextKey), short: textOf(this.host, s.short as TextKey) }));
+  }
+
+  private get statusList(): readonly MatrixStatus[] { return this.statuses?.length ? this.statuses : this.defaults(); }
   private get hasData(): boolean { return this.rowList.length > 0 && this.columnList.length > 0; }
 
   // The heads of the columns when the grid is `w` px wide: wrapped into up to 2 lines when every one fits whole in its column, else turned to read upward.
@@ -92,11 +105,11 @@ export class CfMatrixGrid extends CfChart {
     if (!p) return null;
     const item = this.itemAt(p.r, p.c);
     const s = this.statusOf(p.r, p.c);
-    return { value: `${s?.label ?? 'No status'}${item?.note ? `. ${String(item.note)}` : ''}`, label: `${p.series}, ${p.label}` };
+    return { value: `${s?.label ?? textOf(this.host, 'noStatus')}${item?.note ? `. ${String(item.note)}` : ''}`, label: `${p.series}, ${p.label}` };
   }
 
   protected override get tableColumns(): string[] { return [this.rowLabel ?? textOf(this.host, 'row'), ...this.columnList.map((c) => c.label)]; }
-  protected override get tableRows(): string[][] { return this.rowList.map((row, r) => [row.label, ...this.columnList.map((_, c) => this.statusOf(r, c)?.label ?? 'No status')]); }
+  protected override get tableRows(): string[][] { return this.rowList.map((row, r) => [row.label, ...this.columnList.map((_, c) => this.statusOf(r, c)?.label ?? textOf(this.host, 'noStatus'))]); }
 
   protected override handleKey(event: KeyboardEvent): void {
     const i = gridIndex(event, this.active, this.rowList.length, this.columnList.length);
@@ -136,7 +149,7 @@ export class CfMatrixGrid extends CfChart {
   protected override renderLegend(): VNode | null {
     if (!this.hasData) return null;
     return (
-      <ul class="cf-legend" part="legend" role="list" aria-label="Status">
+      <ul class="cf-legend" part="legend" role="list" aria-label={textOf(this.host, 'status')}>
         {this.statusList.map((s) => (
           <li class="cf-legend__item">
             <svg class="cf-matrix-grid__key" width="22" height="22" viewBox="0 0 22 22" aria-hidden="true">{symbol(s, 11, 11)}</svg>

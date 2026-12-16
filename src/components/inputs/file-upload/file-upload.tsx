@@ -5,6 +5,7 @@ import { CfFormControl } from '../../../shared/form-control';
 import { Icon } from '../../../shared/icon/icon';
 import { MB, articleFor, list, sameFile, sizeText, typeName } from './file-upload.helpers';
 import type { FileEntry } from './file-upload.types';
+import { textOf } from '../../../shared/language/language';
 
 /**
  * A control that attaches one or more files. A drop zone holds the native file button. Each chosen file is listed with
@@ -84,10 +85,10 @@ export class CfFileUpload extends CfFormControl {
   private problem(file: File): string {
     if (!this.accepts(file)) {
       const names = this.typeNames;
-      return `This file type is not accepted. Choose ${articleFor(names[0] ?? '')} ${list(names)} file.`;
+      return textOf(this.host, 'typeNotAccepted', { article: articleFor(names[0] ?? ''), types: list(names) });
     }
     if (this.maxSize && file.size > this.maxSize * MB) {
-      return `This file is ${sizeText(file.size)}. The limit is ${this.maxSize} MB.`;
+      return textOf(this.host, 'fileTooLarge', { size: sizeText(file.size), limit: this.maxSize });
     }
     return '';
   }
@@ -112,7 +113,7 @@ export class CfFileUpload extends CfFormControl {
       if (entries.some((e) => sameFile(e.file, file))) continue;
       const error = this.problem(file);
       entries.push({ id: this.nextId++, file, error });
-      notes.push(error ? `${file.name} added with an error. ${error}` : `${file.name} added.`);
+      notes.push(error ? textOf(this.host, 'fileAddedWithError', { name: file.name, error }) : textOf(this.host, 'fileAdded', { name: file.name }));
     }
     this.entries = entries;
     // Each note is whole sentences, with its period.
@@ -159,9 +160,9 @@ export class CfFileUpload extends CfFormControl {
     if (this.error) {
       this.internals.setValidity({ customError: true }, this.error, control);
     } else if (this.entries.some((e) => e.error)) {
-      this.internals.setValidity({ customError: true }, 'Remove the files that have errors', control);
+      this.internals.setValidity({ customError: true }, textOf(this.host, 'removeFilesWithErrors'), control);
     } else if (this.required && !this.entries.length) {
-      this.internals.setValidity({ valueMissing: true }, this.multiple ? 'Choose at least one file' : 'Choose a file', control);
+      this.internals.setValidity({ valueMissing: true }, textOf(this.host, this.multiple ? 'chooseAtLeastOneFile' : 'chooseAFile'), control);
     } else {
       this.internals.setValidity({});
     }
@@ -209,7 +210,7 @@ export class CfFileUpload extends CfFormControl {
         </div>
         <button part="remove" type="button" class="cf-button cf-button--tertiary cf-button--sm cf-file-upload__remove"
           disabled={this.disabled} onClick={() => this.removeFile(entry)}>
-          <span>Remove<span class="cf-visually-hidden-text"> {name}</span></span>
+          <span>{textOf(this.host, 'remove')}<span class="cf-visually-hidden-text"> {name}</span></span>
         </button>
         {entry.error ? (
           <p role="paragraph" class="cf-inline-validation-message cf-file-upload__file-error">
@@ -253,7 +254,7 @@ export class CfFileUpload extends CfFormControl {
         <div class="cf-file-upload">
           {this.renderZone()}
           {this.entries.length ? (
-            <ul part="list" class="cf-file-upload__list" aria-label="Chosen files">
+            <ul part="list" class="cf-file-upload__list" aria-label={textOf(this.host, 'chosenFiles')}>
               {this.entries.map((e) => this.renderFile(e))}
             </ul>
           ) : null}

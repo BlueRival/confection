@@ -20,15 +20,15 @@ export const DEFAULT_STATE = values.place.region;
 
 // The five fields, in order. The messages are the ones in the content rules of the specification.
 export const FIELDS: AddressField[] = [
-  { name: 'street', label: 'Street address', autocomplete: 'address-line1', check: (v) => (v.trim() ? '' : 'Enter a street address') },
-  { name: 'unit', label: 'Apartment, suite, or unit', optional: true, autocomplete: 'address-line2', check: () => '' },
-  { name: 'city', label: 'City', autocomplete: 'address-level2', check: (v) => (v.trim() ? '' : 'Enter a city') },
-  { name: 'state', label: 'State', control: 'select', autocomplete: 'address-level1', check: () => '' },
+  { name: 'street', label: 'streetAddress', autocomplete: 'address-line1', check: (v) => (v.trim() ? '' : 'enterStreet') },
+  { name: 'unit', label: 'unitLine', optional: true, autocomplete: 'address-line2', check: () => '' },
+  { name: 'city', label: 'city', autocomplete: 'address-level2', check: (v) => (v.trim() ? '' : 'enterCity') },
+  { name: 'state', label: 'state', control: 'select', autocomplete: 'address-level1', check: () => '' },
   {
-    name: 'zip', label: 'ZIP code', width: '10', inputmode: 'numeric', autocomplete: 'postal-code',
+    name: 'zip', label: 'zipCode', width: '10', inputmode: 'numeric', autocomplete: 'postal-code',
     check: (v) => {
-      if (!v.trim()) return 'Enter a ZIP code';
-      return /^\d{5}(-\d{4})?$/.test(v.trim()) ? '' : `Enter a ZIP code with 5 digits, such as ${values.place.postalCode}`;
+      if (!v.trim()) return 'enterZip';
+      return /^\d{5}(-\d{4})?$/.test(v.trim()) ? '' : 'enterZipDigits';
     },
   },
 ];

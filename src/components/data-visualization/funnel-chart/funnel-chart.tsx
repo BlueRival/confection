@@ -7,6 +7,7 @@ import { SIDE_GAP, shareText, sideColumns, sideName, sideValue } from '../../../
 import { ROW, SMALLEST_BAR, TOP, funnelStages } from './funnel-chart.helpers';
 import type { FunnelPlot, FunnelPointFocus, FunnelStage } from './funnel-chart.types';
 import { textOf } from '../../../shared/language/language';
+import type { TextKey } from '../../../shared/language/english';
 
 /**
  * A chart that shows how many remain at each stage of a process, as centered bars whose widths follow the values. `data` is
@@ -41,10 +42,10 @@ export class CfFunnelChart extends CfChart {
   /** When a stage becomes the active reading, by pointer or keyboard. detail: { index, label, value }. */
   @Event({ eventName: 'cf-point-focus', bubbles: true, composed: true, cancelable: false }) cfPointFocus!: EventEmitter<FunnelPointFocus>;
 
-  protected override kind = 'Funnel chart';
+  protected override kind: TextKey = 'funnelChart';
 
   private get stages(): FunnelStage[] { return funnelStages(this.data); }
-  protected override get readUnit(): string { return 'stage'; }
+  protected override get readUnit(): TextKey { return 'unitStage'; }
   protected override get points(): ChartPoint[] { return this.stages.map(({ label, value }) => ({ label, value })); }
   protected override get tableColumns(): string[] { return [this.categoryLabel ?? textOf(this.host, 'stage'), this.valueLabel ?? textOf(this.host, 'value'), 'Share of the first stage', 'Share of the stage before']; }
   protected override get tableRows(): string[][] {
@@ -58,8 +59,8 @@ export class CfFunnelChart extends CfChart {
   // The shares of a stage in words, or null when it has none. The second stage has only one, because the stage before it is the first.
   private shares({ ofFirst, ofBefore }: FunnelStage, i: number): string | null {
     if (ofFirst === null) return null;
-    const first = `${shareText(ofFirst)} of the first stage`;
-    return i > 1 && ofBefore !== null ? `${first}, ${shareText(ofBefore)} of the stage before` : first;
+    const first = textOf(this.host, 'ofFirstStage', { share: shareText(ofFirst) });
+    return i > 1 && ofBefore !== null ? textOf(this.host, 'ofStageBefore', { first, share: shareText(ofBefore) }) : first;
   }
 
   protected override reading(i: number = this.active): ChartReading | null {

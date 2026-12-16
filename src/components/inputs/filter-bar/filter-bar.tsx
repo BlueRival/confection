@@ -225,7 +225,7 @@ export class CfFilterBar {
     const showClear = this._filters.length >= 2 || this._filters.some((f) => f.search);
     return (
       <div class="cf-filter-bar__summary">
-        <ul part="applied" class="cf-filter-bar__applied" aria-label="Applied filters">
+        <ul part="applied" class="cf-filter-bar__applied" aria-label={textOf(this.host, 'appliedFilters')}>
           {this._filters.map((f, i) => (
             <li>
               <button part="tag" type="button" class="cf-filter-bar__tag" aria-label={textOf(this.host, 'removeFilter', { filter: f.text })}
@@ -259,7 +259,7 @@ export class CfFilterBar {
     const count = this.count;
     const results = count === undefined ? textOf(this.host, 'showResults') : textOf(this.host, 'showCountResults', { count });
     return (
-      <cf-drawer part="drawer" heading="Filters" open={this._open} onCf-close={() => { this._open = false; }}>
+      <cf-drawer part="drawer" heading={textOf(this.host, 'filters')} open={this._open} onCf-close={() => { this._open = false; }}>
         <slot {...STACKED_SLOT} onSlotchange={this.refresh}></slot>
         <button slot="footer" type="button" class="cf-button cf-button--primary" onClick={() => { this._open = false; }}>{results}</button>
       </cf-drawer>
