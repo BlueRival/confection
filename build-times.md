@@ -143,5 +143,5 @@ The estimates use the same experience as the section above.
 | Portability | P1 | the builder tests that fail on Linux: temporary folders in /tmp refused by the removal guard, and a hook that timed out | 30 | 2026-12-16 20:34 | 20:37 | 4 | -87% | The cause was clear from the log of the Linux run, and setting TMPDIR=/tmp reproduced it on the Mac in one command. The estimate assumed a Linux container would be needed to reproduce it. |
 | Frameworks | P2 | run the Angular, React, Vue and HTML trial apps and fix what fails | 30 | 2026-12-16 20:44 | 2026-12-16 20:45 | 2 | -93% | Every app passed on the first run: nothing to fix. The estimate assumed faults since the language work. |
 | Packaging | P3 | a test that installs the packed package in an empty folder and builds a brand with it | 30 | 2026-12-16 20:46 | | | | |
-| Languages | L6 | every arrow points the right way in right to left pages, with a test | 60 | | | | | |
+| Languages | L6 | every arrow points the right way in right to left pages, with a test | 60 | 2026-12-16 20:51 | | | | |
 | Languages | L7 | the first day of the week, the 24-hour clock and decimal commas by language | 60 | | | | | |
