@@ -46,7 +46,7 @@ export class CfPyramidChart extends CfChart {
   private get levels(): PyramidLevel[] { return pyramidLevels(this.data); }
   protected override get readUnit(): TextKey { return 'unitLevel'; }
   protected override get points(): ChartPoint[] { return this.levels.map(({ label, value }) => ({ label, value })); }
-  protected override get tableColumns(): string[] { return [this.categoryLabel ?? textOf(this.host, 'level'), this.valueLabel ?? textOf(this.host, 'value'), 'Share of the total']; }
+  protected override get tableColumns(): string[] { return [this.categoryLabel ?? textOf(this.host, 'level'), this.valueLabel ?? textOf(this.host, 'value'), textOf(this.host, 'shareOfTheTotal')]; }
   protected override get tableRows(): string[][] {
     return this.levels.map(({ label, value, share }) => [label, formatValue(value, this.fmt), share === null ? '' : shareText(share)]);
   }

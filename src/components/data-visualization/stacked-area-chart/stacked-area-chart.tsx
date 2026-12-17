@@ -68,7 +68,7 @@ export class CfStackedAreaChart extends CfLineChartBase {
 
   private total(row: ChartRow): number { return this.series.reduce((sum, s) => sum + this.num(row, s), 0); }
 
-  protected override get tableColumns(): string[] { return [...super.tableColumns, 'Total']; }
+  protected override get tableColumns(): string[] { return [...super.tableColumns, textOf(this.host, 'total')]; }
   protected override get tableRows(): string[][] { return super.tableRows.map((row, i) => [...row, formatValue(this.total(this.dates[i] ?? {}), this.fmt)]); }
 
   protected override reading(i: number = this.active): ChartReading | null {

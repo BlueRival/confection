@@ -64,12 +64,12 @@ export class CfThemeToggle {
     this.cfThemeChange.emit({ value, resolved: this.resolved() });
   }
 
-  private renderOption([value, text]: readonly [ThemeChoice, string]) {
+  private renderOption(value: ThemeChoice) {
     return (
       <label part="option" class={{ 'cf-theme-toggle__option': true, 'cf-theme-toggle__option--selected': this.value === value }}>
         <input part="input" class="cf-theme-toggle__input" type="radio" name={this.uid} value={value}
           checked={this.value === value} onChange={() => this.choose(value)} />
-        <span class="cf-theme-toggle__face"><Icon name="check" class="cf-theme-toggle__check" />{text}</span>
+        <span class="cf-theme-toggle__face"><Icon name="check" class="cf-theme-toggle__check" />{textOf(this.host, value)}</span>
       </label>
     );
   }

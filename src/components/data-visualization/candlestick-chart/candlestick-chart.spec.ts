@@ -24,7 +24,7 @@ describe('candlestick-chart', () => {
   it('reads the direction and the four values of a period, and tells the page once for each move', async () => {
     const host = await mountElement(TAG, { data: [RISE, FALL, SAME, { label: 'D', open: 1 }] });
     const { texts, told } = await readKeys(host, ['ArrowRight', 'ArrowRight', 'ArrowRight', 'ArrowRight']);
-    expect(texts).toEqual(['A, rise: Open 20, High 40, Low 10, Close 30', 'B, fall: Open 30, High 40, Low 10, Close 20', 'C, unchanged: Open 20, High 40, Low 10, Close 20', 'D: No data']);
+    expect(texts).toEqual(['A, Rise: Open 20, High 40, Low 10, Close 30', 'B, Fall: Open 30, High 40, Low 10, Close 20', 'C, Unchanged: Open 20, High 40, Low 10, Close 20', 'D: No data']);
     Reflect.set(host, 'size', 'lg');
     await rendered();
     expect(told).toEqual([{ index: 0, ...RISE }, { index: 1, ...FALL }, { index: 2, ...SAME }, { index: 3, label: 'D', open: null, high: null, low: null, close: null }]);

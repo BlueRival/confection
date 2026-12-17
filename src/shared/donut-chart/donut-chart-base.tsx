@@ -27,9 +27,9 @@ export abstract class CfDonutChartBase extends CfChart {
   protected get total(): number { return this.points.reduce((sum, p) => sum + p.value, 0); }
 
   // The parts, largest first. Past 6 parts the rest become one "Other" part, last, in the neutral color.
-  protected override get points(): DonutPart[] { return partsOf(this.data ?? [], MAX_PARTS, MAX_PARTS); }
+  protected override get points(): DonutPart[] { return partsOf(this.data ?? [], { limit: MAX_PARTS, keep: MAX_PARTS, other: textOf(getElement(this), 'other') }); }
 
-  protected override get tableColumns(): string[] { return [this.categoryLabel ?? textOf(getElement(this), 'category'), this.valueLabel ?? textOf(getElement(this), 'value'), 'Share']; }
+  protected override get tableColumns(): string[] { return [this.categoryLabel ?? textOf(getElement(this), 'category'), this.valueLabel ?? textOf(getElement(this), 'value'), textOf(getElement(this), 'share')]; }
   protected override get tableRows(): string[][] { return this.points.map((p) => [p.label, formatValue(p.value, this.fmt), pct(p.share)]); }
 
   // The ring is as tall as the chart's height, or as wide as the container when that is narrower. Before the width is known it is the height: the

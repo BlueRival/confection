@@ -7,7 +7,7 @@ import type { IconName } from '../../../shared/icon/icon-paths';
 import type { ToastVariant } from '../../../shared/setting-types';
 
 const ICONS: Readonly<Record<string, IconName>> = { info: 'info', success: 'success', warning: 'warning', error: 'error' };
-const LABELS: Readonly<Record<string, string>> = { info: 'Information', success: 'Success', warning: 'Warning', error: 'Error' };
+const LABELS: Readonly<Record<string, string>> = { info: 'information', success: 'success', warning: 'warning', error: 'error' };
 const DEFAULT_DURATION = 6000;
 
 /**
@@ -168,7 +168,7 @@ export class CfToast {
       <div part="container" class={{ 'cf-toast': true, [`cf-toast--${variant}`]: variant !== 'info', 'cf-toast--leaving': this.leaving }}>
         <Icon name={ICONS[variant] ?? 'info'} class="cf-toast__icon" />
         <div class="cf-toast__body">
-          <p part="message" class="cf-toast__message"><span class="cf-visually-hidden-text">{`${LABELS[variant]}: `}</span><slot></slot></p>
+          <p part="message" class="cf-toast__message"><span class="cf-visually-hidden-text">{`${textOf(this.host, LABELS[variant] ?? 'information')}: `}</span><slot></slot></p>
           {this.actionLabel ? <button part="action" class="cf-toast__action" type="button" onClick={this.handleAction}>{this.actionLabel}</button> : null}
         </div>
         <button part="close" class="cf-toast__close" type="button" aria-label={textOf(this.host, 'close')} onClick={this.handleClose}>

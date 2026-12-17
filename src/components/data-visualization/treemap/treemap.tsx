@@ -48,7 +48,7 @@ export class CfTreemap extends CfChart {
 
   override get height(): number { return HEIGHTS[this.size] ?? HEIGHTS.md; }
 
-  private get groups(): TreemapGroup[] { return treemapGroups(this.data ?? []); }
+  private get groups(): TreemapGroup[] { return treemapGroups(this.data ?? [], textOf(this.host, 'other')); }
   private get total(): number { return this.groups.reduce((sum, g) => sum + g.total, 0); }
 
   // Every tile in reading order: group by group, largest first.
@@ -64,7 +64,7 @@ export class CfTreemap extends CfChart {
     })));
   }
 
-  protected override get tableColumns(): string[] { return [this.itemLabel ?? textOf(this.host, 'item'), this.valueLabel ?? textOf(this.host, 'value'), 'Share of total']; }
+  protected override get tableColumns(): string[] { return [this.itemLabel ?? textOf(this.host, 'item'), this.valueLabel ?? textOf(this.host, 'value'), textOf(this.host, 'shareOfTotal')]; }
   protected override get tableRows(): string[][] { return this.points.map((p) => [p.label, formatValue(p.value, this.fmt), formatValue(p.share, { format: 'percent' })]); }
 
   protected override reading(i: number = this.active): ChartReading | null {

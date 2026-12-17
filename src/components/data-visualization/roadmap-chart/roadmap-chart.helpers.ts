@@ -1,7 +1,7 @@
 import { GLYPH } from '../../../shared/chart.helpers';
 import type { Box } from '../../../shared/label-boxes';
 import { AXIS_GLYPH, labelBox, time, todayString, wrapOrCut } from '../../../shared/chart-parts/chart-parts';
-import type { RoadmapBar, RoadmapBlock, RoadmapInitiative, RoadmapLane, RoadmapLaneRows, RoadmapLayout, RoadmapStatus } from './roadmap-chart.types';
+import type { RoadmapBar, RoadmapBlock, RoadmapInitiative, RoadmapLane, RoadmapLaneRows, RoadmapLayout, RoadmapStatus, RoadmapWords } from './roadmap-chart.types';
 
 export const FONT = 13;
 export const HEADER = 64;
@@ -10,10 +10,11 @@ export const PAD = 8;
 const COMPACT = 560;
 const COMPACT_ROW = 56;
 export const COMPACT_LANE = 32;
-export const STATUS: Readonly<Record<string, string | undefined>> = {
-  planned: 'Planned',
-  'in-progress': 'In progress',
-  done: 'Done',
+// Each status and the key of its word in the language table.
+export const STATUS: Readonly<Record<RoadmapStatus, string>> = {
+  planned: 'planned',
+  'in-progress': 'inProgress',
+  done: 'done',
 };
 // The line height of the names of initiatives, in px.
 export const NAME_LINE = 16;
@@ -31,7 +32,7 @@ export const quarterLabel = (n: number): string => `Q${(n % 4) + 1} ${Math.floor
 export const drawnInitiatives = (lanes: readonly RoadmapLane[] | null | undefined, initiatives: readonly RoadmapInitiative[] | null | undefined): RoadmapInitiative[] =>
   (initiatives ?? []).filter((i) => (lanes ?? []).some((l) => l.key === i.lane));
 // The status an initiative is drawn with: one that is not known is planned.
-export const statusOf = (item: RoadmapInitiative): RoadmapStatus => (item.status && STATUS[item.status] ? item.status : 'planned');
+export const statusOf = (item: RoadmapInitiative): RoadmapStatus => (item.status && Object.hasOwn(STATUS, item.status) ? item.status : 'planned');
 // How many of the drawn initiatives have each status, as { done, 'in-progress', planned }.
 export const roadmapCounts = (lanes: readonly RoadmapLane[] | null | undefined, initiatives: readonly RoadmapInitiative[] | null | undefined): Record<string, number> => {
   const counts: Record<string, number> = { done: 0, 'in-progress': 0, planned: 0 };
@@ -64,17 +65,20 @@ export function rangeOf(initiatives: readonly RoadmapInitiative[], from: string,
   return [from ? quarter(from) : Math.min(...all), to ? quarter(to) : Math.max(...all)];
 }
 
-// The lines of the name of an initiative in a compact chart `w` px wide: 2 at most, in the room the status word leaves, so a name is cut only after 2 lines.
-export function compactName(item: RoadmapInitiative, w: number): string[] {
-  const room = w - 24 - (STATUS[statusOf(item)] ?? '').length * STATUS_CHAR;
+// The lines of the name of an initiative in a compact chart `w` px wide: 2 at most, in the room its status `word` leaves, so a name is cut only after 2 lines.
+export function compactName(item: RoadmapInitiative, w: number, word: string): string[] {
+  const room = w - 24 - word.length * STATUS_CHAR;
   return wrapOrCut(item.label, Math.max(6, Math.floor(room / (FONT * GLYPH))), 2);
 }
 
 // The height of the row of an initiative in a compact chart: the bar, the status, and the lines of the name.
-export const compactRow = (item: RoadmapInitiative, w: number): number => COMPACT_ROW + (compactName(item, w).length - 1) * NAME_LINE;
+export const compactRow = (item: RoadmapInitiative, w: number, word: string): number => COMPACT_ROW + (compactName(item, w, word).length - 1) * NAME_LINE;
+
+// What every lane and bar is laid out with: the width, whether the chart is compact, the width of the lane names, and the status words.
+interface Frame { readonly w: number; readonly compact: boolean; readonly laneW: number; readonly words: RoadmapWords }
 
 // The lanes laid out from the top of the first one (HEADER), and the bottom of the last.
-function blocksOf(laneRows: readonly RoadmapLaneRows[], w: number, compact: boolean, laneW: number): { blocks: RoadmapBlock[]; top: number } {
+function blocksOf(laneRows: readonly RoadmapLaneRows[], { w, compact, laneW, words }: Frame): { blocks: RoadmapBlock[]; top: number } {
   let top = HEADER;
   const blocks = laneRows.map(({ lane, rows }): RoadmapBlock => {
     const laneTop = top;
@@ -82,7 +86,7 @@ function blocksOf(laneRows: readonly RoadmapLaneRows[], w: number, compact: bool
     if (compact) {
       top += COMPACT_LANE;
       for (const item of rows.flatMap((r) => r.items)) {
-        const rowH = compactRow(item, w);
+        const rowH = compactRow(item, w, words[statusOf(item)]);
         items.push({ item, y: top, h: rowH });
         top += rowH;
       }
@@ -100,21 +104,25 @@ function blocksOf(laneRows: readonly RoadmapLaneRows[], w: number, compact: bool
 }
 
 // One bar placed in its row.
-function placeBar(item: RoadmapInitiative, y: number, rowH: number, i: number, ctx: { w: number; compact: boolean; x: (q: number) => number }): RoadmapBar {
+function placeBar(item: RoadmapInitiative, at: { readonly y: number; readonly rowH: number; readonly i: number }, ctx: Frame & { readonly x: (q: number) => number }): RoadmapBar {
+  const { y, rowH, i } = at;
+  const status = statusOf(item);
+  const word = ctx.words[status];
   const boxX = ctx.x(quarter(item.start)) + 2;
   const bw = ctx.x(quarter(item.end) + 1) - ctx.x(quarter(item.start)) - 4;
   const by = ctx.compact ? y + rowH - 26 : y;
   const bh = ctx.compact ? 18 : rowH;
   const avail = bw - 40;
-  const lines = ctx.compact ? compactName(item, ctx.w) : wrapOrCut(item.label, Math.max(6, Math.floor(avail / (FONT * GLYPH))), 2);
+  const lines = ctx.compact ? compactName(item, ctx.w, word) : wrapOrCut(item.label, Math.max(6, Math.floor(avail / (FONT * GLYPH))), 2);
   const showStatus = !ctx.compact && avail >= 90;
   // In a bar, the name and the status word are centered as one block of text.
   const blockH = lines.length * NAME_LINE + (showStatus ? 18 : 0);
-  return { item, boxX, bw, by, bh, y, i, status: statusOf(item), lines, showStatus, textTop: by + (bh - blockH) / 2 + 8 };
+  return { item, boxX, bw, by, bh, y, i, status, word, lines, showStatus, textTop: by + (bh - blockH) / 2 + 8 };
 }
 
-// The drawing `w` px wide: the lanes, the bars, and the scale of the quarters. The pointer and the height read it as well, so the one place decides every size.
-export function layoutOf(lanes: readonly RoadmapLane[], initiatives: readonly RoadmapInitiative[], range: readonly [number, number], w: number): RoadmapLayout {
+// The drawing `w` px wide over the quarters of `range`, with the status `words`: the lanes, the bars, and the scale of the quarters. The pointer and the height read it as well, so the one place decides every size.
+export function layoutOf(lanes: readonly RoadmapLane[], initiatives: readonly RoadmapInitiative[], view: { readonly range: readonly [number, number]; readonly w: number; readonly words: RoadmapWords }): RoadmapLayout {
+  const { range, w, words } = view;
   const compact = w < COMPACT;
   const [q0, q1] = range;
   const count = q1 - q0 + 1;
@@ -124,8 +132,9 @@ export function layoutOf(lanes: readonly RoadmapLane[], initiatives: readonly Ro
   const colW = (x1 - x0) / count;
   const x = (q: number): number => x0 + (q - q0) * colW;
   const ordered = orderedOf(lanes, initiatives);
-  const { blocks, top } = blocksOf(laneRowsOf(lanes, ordered), w, compact, laneW);
-  const bars = blocks.flatMap((b) => b.items.map(({ item, y, h: rowH }) => placeBar(item, y, rowH, ordered.indexOf(item), { w, compact, x })));
+  const frame = { w, compact, laneW, words };
+  const { blocks, top } = blocksOf(laneRowsOf(lanes, ordered), frame);
+  const bars = blocks.flatMap((b) => b.items.map(({ item, y, h: rowH }) => placeBar(item, { y, rowH, i: ordered.indexOf(item) }, { ...frame, x })));
   return { w, compact, q0, count, x0, x1, colW, x, blocks, bars, bottom: top + 4 };
 }
 
@@ -152,8 +161,7 @@ export function textBoxes(layout: RoadmapLayout): Box[] {
     ...(isYearQuarter(q0 + n, n) ? [at(String(Math.floor((q0 + n) / 4)), x(q0 + n) + 4, 36)] : []),
     at(`Q${((q0 + n) % 4) + 1}`, x(q0 + n) + colW / 2, 52, 'middle'),
   ]).flat();
-  const barBoxes = layout.bars.flatMap(({ lines, showStatus, status, boxX, textTop, y }) => {
-    const word = STATUS[status] ?? '';
+  const barBoxes = layout.bars.flatMap(({ lines, showStatus, word, boxX, textTop, y }) => {
     return compact
       ? [...lines.map((line, n) => at(line, 8, y + 18 + n * NAME_LINE)), at(word, w - 8, y + 18, 'end')]
       : [...lines.map((line, n) => at(line, boxX + 34, textTop + n * NAME_LINE, 'start', 0.32 * FONT)), ...(showStatus ? [at(word, boxX + 34, textTop + lines.length * NAME_LINE + 2, 'start', 0.32 * FONT)] : [])];

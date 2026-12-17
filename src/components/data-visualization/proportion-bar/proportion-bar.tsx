@@ -63,14 +63,14 @@ export class CfProportionBar extends CfChart {
     if (rows.length > MAX_PARTS) {
       const keep = new Set([...rows].sort((a, b) => b.value - a.value).slice(0, MAX_PARTS - 1));
       const rest = rows.filter((r) => !keep.has(r));
-      rows = [...rows.filter((r) => keep.has(r)), { label: 'Other', value: rest.reduce((sum, r) => sum + r.value, 0), other: true }];
+      rows = [...rows.filter((r) => keep.has(r)), { label: textOf(this.host, 'other'), value: rest.reduce((sum, r) => sum + r.value, 0), other: true }];
     }
     const total = rows.reduce((sum, r) => sum + r.value, 0);
     return rows.map((r) => ({ ...r, share: total ? (r.value / total) * 100 : 0 }));
   }
 
   private get total(): number { return this.points.reduce((sum, p) => sum + p.value, 0); }
-  protected override get tableColumns(): string[] { return [this.categoryLabel ?? textOf(this.host, 'part'), this.valueLabel ?? textOf(this.host, 'value'), 'Share']; }
+  protected override get tableColumns(): string[] { return [this.categoryLabel ?? textOf(this.host, 'part'), this.valueLabel ?? textOf(this.host, 'value'), textOf(this.host, 'share')]; }
   protected override get tableRows(): string[][] { return this.points.map((p) => [p.label, formatValue(p.value, this.fmt), pct(p.share)]); }
 
   protected override reading(i: number = this.active): ChartReading | null {

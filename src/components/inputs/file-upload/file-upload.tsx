@@ -68,7 +68,7 @@ export class CfFileUpload extends CfFormControl {
     const parts: string[] = [];
     const names = this.typeNames;
     if (names.length) parts.push(list(names));
-    if (this.maxSize) parts.push(`Up to ${this.maxSize} MB${this.multiple ? ' each' : ''}`);
+    if (this.maxSize) parts.push(textOf(this.host, this.multiple ? 'upToSizeEach' : 'upToSize', { size: this.maxSize }));
     return parts.join('. ') + (parts.length ? '.' : '');
   }
 
@@ -235,7 +235,7 @@ export class CfFileUpload extends CfFormControl {
       <div part="zone" class={zone} onDragEnter={this.handleDragEnter} onDragOver={this.handleDragOver}
         onDragLeave={this.handleDragLeave} onDrop={this.handleDrop}>
         <Icon name="upload" class="cf-file-upload__icon" />
-        <p class="cf-file-upload__prompt">{this.dragging ? 'Drop to add the files' : multiple}</p>
+        <p class="cf-file-upload__prompt">{this.dragging ? textOf(this.host, 'dropFiles') : multiple}</p>
         <input part="input" id="control" class="cf-file-upload__input" type="file" multiple={this.multiple}
           accept={this.accept || undefined} disabled={this.disabled}
           aria-invalid={this.shownError ? 'true' : undefined} aria-describedby={this.describedBy}

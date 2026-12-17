@@ -179,10 +179,10 @@ export class CfClockFace {
   };
 
   private renderUnit(view: ClockView, text: string): VNode {
-    const name = view === 'hour' ? 'Hour' : 'Minute';
+    const name = textIn(this.host, view);
     return (
       <button part="unit" type="button" class="cf-clock-face__unit" aria-pressed={this.view === view ? 'true' : 'false'}
-        aria-label={`${name}, ${text || 'not chosen'}`} onClick={() => this.show(view)}>{text || '--'}</button>
+        aria-label={`${name}, ${text || textIn(this.host, 'notChosen')}`} onClick={() => this.show(view)}>{text || '--'}</button>
     );
   }
 

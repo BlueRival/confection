@@ -7,6 +7,7 @@ import type { HeadingTag } from '../../../shared/heading';
 import { SlotWatcher } from '../../../shared/slots';
 import type { AffectedService, IncidentUpdate } from './incident-communication.types';
 import { textAround, textOf } from '../../../shared/language/language';
+import { stateWord } from '../../../shared/language/state-words';
 
 // The pill tone of each stage and of each service status. A word that is not listed gets the neutral pill.
 const STAGE_TONES: Readonly<Record<string, string>> = { investigating: 'error', identified: 'warning', monitoring: 'warning', resolved: 'success' };
@@ -98,7 +99,7 @@ export class CfIncidentCommunication {
             return (
               <li part="update" class={`cf-incident-communication__update${tone ? ` cf-incident-communication__update--${tone}` : ''}${current}`}>
                 <div class="cf-incident-communication__update-head">
-                  {pill(tone, update.stage)}
+                  {pill(tone, stateWord(this.host, String(update.stage)))}
                   <span class="cf-incident-communication__time"><time dateTime={update.datetime || undefined}>{update.at}</time></span>
                 </div>
                 <p class="cf-incident-communication__text">{update.text}</p>
@@ -116,7 +117,7 @@ export class CfIncidentCommunication {
         <Label class="cf-incident-communication__label" id="affected-heading">{textOf(this.host, 'affectedServices')}</Label>
         <ul part="affected" class="cf-incident-communication__affected">
           {this.affected.map((service) => (
-            <li class="cf-incident-communication__service"><span>{service.name}</span>{pill(STATUS_TONES[String(service.status).toLowerCase()] ?? '', service.status)}</li>
+            <li class="cf-incident-communication__service"><span>{service.name}</span>{pill(STATUS_TONES[String(service.status).toLowerCase()] ?? '', stateWord(this.host, String(service.status)))}</li>
           ))}
         </ul>
       </section>
@@ -142,7 +143,7 @@ export class CfIncidentCommunication {
             {this.eyebrow ? <p part="eyebrow" class="cf-eyebrow-label">{this.eyebrow}</p> : null}
             <Title part="title" class="cf-incident-communication__title" id="title">{this.heading}</Title>
           </div>
-          {this.stage ? pill(STAGE_TONES[this.stage.toLowerCase()] ?? '', this.stage) : null}
+          {this.stage ? pill(STAGE_TONES[this.stage.toLowerCase()] ?? '', stateWord(this.host, this.stage)) : null}
         </header>
         <div class="cf-incident-communication__layout">
           <div part="main" class="cf-incident-communication__main">

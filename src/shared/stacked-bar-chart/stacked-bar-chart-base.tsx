@@ -44,7 +44,10 @@ export abstract class CfStackedBarChartBase extends CfChart {
   // The bars in display order, largest total first unless sort is "none".
   protected override get points(): StackPoint[] { return stackPoints(this.data ?? [], this.parts, this.sort); }
 
-  protected override get tableColumns(): string[] { return [this.categoryLabel ?? textOf(getElement(this), 'category'), ...this.parts.map((p) => p.label), textOf(getElement(this), 'total')]; }
+  /** The header of the first column when `categoryLabel` is not set. */
+  protected get categoryWord(): string { return textOf(getElement(this), 'category'); }
+
+  protected override get tableColumns(): string[] { return [this.categoryLabel ?? this.categoryWord, ...this.parts.map((p) => p.label), textOf(getElement(this), 'total')]; }
   protected override get tableRows(): string[][] {
     return this.points.map((p) => [p.label, ...p.segments.map((s) => formatValue(s.value, this.fmt)), formatValue(p.value, this.fmt)]);
   }

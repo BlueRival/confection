@@ -8,6 +8,7 @@ import { partsOf, point, spansOf } from '../../../shared/donut-chart/donut-chart
 import type { DonutPart, Span } from '../../../shared/donut-chart/donut-chart.types';
 import { FONT, LABEL_AT, MAX_PARTS, fullWedge, wedge } from './pie-chart.helpers';
 import type { TextKey } from '../../../shared/language/english';
+import { textOf } from '../../../shared/language/language';
 
 /**
  * A chart that shows parts of a whole as wedges of a circle, with the share printed on each wedge that has room and a
@@ -38,7 +39,7 @@ export class CfPieChart extends CfDonutChartBase {
   protected override kind: TextKey = 'pieChart';
 
   // The parts, largest first. Past 5 parts the rest become one "Other" part, last, in the neutral color.
-  protected override get points(): DonutPart[] { return partsOf(this.data ?? [], MAX_PARTS, MAX_PARTS - 1); }
+  protected override get points(): DonutPart[] { return partsOf(this.data ?? [], { limit: MAX_PARTS, keep: MAX_PARTS - 1, other: textOf(this.host, 'other') }); }
 
   private renderWedge(p: DonutPart, i: number, span: Span, d: number, visible: number): VNode | null {
     if (p.value <= 0) return null;

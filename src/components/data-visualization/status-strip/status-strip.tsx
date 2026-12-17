@@ -60,7 +60,7 @@ export class CfStatusStrip extends CfChart {
   override get height(): number { return this.days.length ? this.layout.rows * STRIDE - 10 : 0; }
 
   protected override get points(): ChartPoint[] { return this.days.map((d) => ({ label: LONG.format(time(d.date)), value: null })); }
-  protected override get tableColumns(): string[] { return ['Date', 'Status', 'Note']; }
+  protected override get tableColumns(): string[] { return [textOf(this.host, 'date'), textOf(this.host, 'status'), textOf(this.host, 'note')]; }
   protected override get tableRows(): string[][] { return this.days.map((d) => [LONG.format(time(d.date)), textOf(this.host, statusLabel(d)), String(d.note || textOf(this.host, 'none'))]); }
 
   protected override reading(i: number = this.active): ChartReading | null {

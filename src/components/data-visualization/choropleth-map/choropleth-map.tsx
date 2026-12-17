@@ -81,7 +81,7 @@ export class CfChoroplethMap extends CfChart {
     return READING.map((c) => ({ label: c.name, value: byState.get(c.name) ?? null, state: c }));
   }
 
-  protected override get tableColumns(): string[] { return ['State', this.valueLabel ?? textOf(this.host, 'value')]; }
+  protected override get tableColumns(): string[] { return [textOf(this.host, 'state'), this.valueLabel ?? textOf(this.host, 'value')]; }
   protected override get tableRows(): string[][] {
     const byState = this.valueByState;
     return BY_NAME.map((c) => [c.name, formatValue(byState.get(c.name) ?? null, this.fmt)]);

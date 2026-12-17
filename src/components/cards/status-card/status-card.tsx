@@ -1,4 +1,5 @@
 import { textAround } from '../../../shared/language/language';
+import { stateWord } from '../../../shared/language/state-words';
 // Implements components/status-card/spec.md, spec version 0.2.0. Renders the css-elements status card inside its shadow root.
 import { Component, Element, Prop, h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
@@ -81,7 +82,7 @@ export class CfStatusCard {
     const tone = TONES[this.state] ?? 'neutral';
     return (
       <div part="status" class="cf-status-card__status">
-        <span part="pill" class={{ 'cf-status-pill': true, [`cf-status-pill--${tone}`]: tone !== 'neutral' }}>{this.state}</span>
+        <span part="pill" class={{ 'cf-status-pill': true, [`cf-status-pill--${tone}`]: tone !== 'neutral' }}>{stateWord(this.host, this.state)}</span>
         {this.detail ? <span part="detail" class="cf-status-card__detail">{this.detail}</span> : null}
       </div>
     );

@@ -63,8 +63,8 @@ export class CfBreadcrumb {
     const levels = this.levels();
     const parent = levels.length > 1 ? levels[levels.length - 2] : null;
     return (
-      <nav part="base" class="cf-breadcrumb" aria-label={(this.label ?? textOf(this.host, 'breadcrumb')) || 'Breadcrumb'}>
-        {parent ? <a part="back" class="cf-breadcrumb__back" href={parent.href || '#'}><Icon name="arrow-left" class="cf-breadcrumb__icon" />Back to {parent.text}</a> : null}
+      <nav part="base" class="cf-breadcrumb" aria-label={this.label || textOf(this.host, 'breadcrumb')}>
+        {parent ? <a part="back" class="cf-breadcrumb__back" href={parent.href || '#'}><Icon name="arrow-left" class="cf-breadcrumb__icon" />{textOf(this.host, 'backTo', { page: parent.text })}</a> : null}
         <ol part="list" class="cf-breadcrumb__list">
           {levels.map((level) => this.renderLevel(level))}
         </ol>

@@ -108,7 +108,7 @@ export class CfFeedbackWidget {
       <fieldset class="cf-feedback-widget__group">
         <legend part="question" class="cf-feedback-widget__question">{this.question ?? textOf(this.host, 'pageHelpful')}</legend>
         <div class="cf-feedback-widget__choices">
-          {this.renderChoice('yes', 'Yes')}{this.renderChoice('no', 'No')}
+          {this.renderChoice('yes', textOf(this.host, 'yes'))}{this.renderChoice('no', textOf(this.host, 'no'))}
         </div>
       </fieldset>,
       this.state === 'comment' ? this.renderFollowUp() : null,

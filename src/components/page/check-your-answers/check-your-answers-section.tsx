@@ -2,6 +2,7 @@ import { Component, Element, Event, Prop, h } from '@stencil/core';
 import type { EventEmitter, VNode } from '@stencil/core';
 import { headingTag } from '../../../shared/heading';
 import { ChildItems, itemText } from '../../../shared/slots';
+import { textOf } from '../../../shared/language/language';
 
 /**
  * One group of answers in `cf-check-your-answers`, such as the answers of one step. It holds a heading and the
@@ -53,11 +54,11 @@ export class CfCheckYourAnswersSection {
   private renderRow(row: Element): VNode {
     const label = itemText(row, 'label');
     const value = itemText(row, 'value');
-    const text = value ? itemText(row, 'change-label') || 'Change' : itemText(row, 'add-label') || 'Add';
+    const text = value ? itemText(row, 'change-label') || textOf(this.host, 'change') : itemText(row, 'add-label') || textOf(this.host, 'add');
     return (
       <div part="row" class="cf-key-value-list__row cf-check-your-answers__row">
         <dt class="cf-key-value-list__key">{label}</dt>
-        <dd class="cf-key-value-list__value">{value || <span class="cf-check-your-answers__empty">{itemText(row, 'empty-text') || 'Not provided'}</span>}</dd>
+        <dd class="cf-key-value-list__value">{value || <span class="cf-check-your-answers__empty">{itemText(row, 'empty-text') || textOf(this.host, 'notProvided')}</span>}</dd>
         <dd part="action" class="cf-check-your-answers__action">
           <a part="link" class="cf-check-your-answers__link" href={itemText(row, 'change-href') || '#'} onClick={(event: Event) => this.change(event, row)}>{text}<span class="cf-visually-hidden-text"> {label.toLowerCase()}</span></a>
         </dd>

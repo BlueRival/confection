@@ -3,6 +3,7 @@ import { Component, Element, Prop, h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { applyDefaults } from '../../../shared/defaults';
 import type { RankedBarItem } from './ranked-bar-list.types';
+import { textOf } from '../../../shared/language/language';
 
 // The defaults of the settings that hold a list: a setting that is not given takes its default (shared/defaults.ts).
 const DEFAULTS = {
@@ -56,7 +57,7 @@ export class CfRankedBarList {
       'cf-ranked-bar-list--sm': this.size === 'small',
     };
     return (
-      <ol part="base" class={classes} aria-label={this.label || 'Ranked list'}>
+      <ol part="base" class={classes} aria-label={this.label || textOf(this.host, 'rankedList')}>
         {this.items.map((item) => (
           <li part="item" class="cf-ranked-bar-list__item">
             <span part="label" class="cf-ranked-bar-list__label">{item.label}</span>

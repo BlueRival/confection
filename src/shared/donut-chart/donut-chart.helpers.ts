@@ -45,12 +45,15 @@ const colorOf = (color: unknown): number | string | undefined => (typeof color =
  * The parts, largest first. Past `limit` parts the rest, from the `keep`th on, become one "Other" part, last, in the neutral color.
  * A part takes the color its row names, or the slot of its position.
  */
-export function partsOf(data: readonly ChartRow[], limit: number, keep: number): DonutPart[] {
+/** How the smallest parts fold into one: past `limit` parts, the first `keep` stay and the rest become one part named `other`. */
+export interface Fold { readonly limit: number; readonly keep: number; readonly other: string }
+
+export function partsOf(data: readonly ChartRow[], { limit, keep, other }: Fold): DonutPart[] {
   const rows = data.map((d) => ({ label: d.label ?? '', value: Math.max(0, d.value ?? 0), color: colorOf(d.color), other: false }))
     .sort((a, b) => b.value - a.value);
   const folded = rows.length > limit;
   const kept = folded ? rows.slice(0, keep) : rows;
-  if (folded) kept.push({ label: 'Other', value: rows.slice(keep).reduce((sum, r) => sum + r.value, 0), color: undefined, other: true });
+  if (folded) kept.push({ label: other, value: rows.slice(keep).reduce((sum, r) => sum + r.value, 0), color: undefined, other: true });
   const total = kept.reduce((sum, r) => sum + r.value, 0);
   return kept.map((r, i) => ({ ...r, color: r.color ?? i + 1, share: total ? (r.value / total) * 100 : 0 }));
 }

@@ -71,7 +71,7 @@ export class CfDivergingBarChart extends CfChart {
     const p = this.points[i];
     if (!p) return null;
     const v = p.value ?? 0;
-    const side = v > 0 ? this.positiveLabel ?? textOf(this.host, 'increase') : v < 0 ? this.negativeLabel ?? textOf(this.host, 'decrease') : 'No change';
+    const side = v > 0 ? this.positiveLabel ?? textOf(this.host, 'increase') : v < 0 ? this.negativeLabel ?? textOf(this.host, 'decrease') : textOf(this.host, 'noChange');
     return { value: signed(p.value, this.fmt), label: `${p.label}, ${side.toLowerCase()}` };
   }
 

@@ -1,5 +1,6 @@
 // A reference mark that points to a note of a cf-footnote.
 import { Component, Element, Prop, forceUpdate, h } from '@stencil/core';
+import { textOf } from '../../../shared/language/language';
 
 /**
  * A reference mark in the running text. It is a raised number that links to its note. The number is the content between
@@ -27,7 +28,7 @@ export class CfFootnoteRef {
   render() {
     return (
       <sup part="base">
-        <a part="link" class="cf-footnote__ref" href={`#${this.note}`} aria-label={`Footnote ${(this.host.textContent ?? '').trim()}`}>
+        <a part="link" class="cf-footnote__ref" href={`#${this.note}`} aria-label={textOf(this.host, 'footnoteNumber', { n: (this.host.textContent ?? '').trim() })}>
           <slot onSlotchange={this.handleSlotChange}></slot>
         </a>
       </sup>

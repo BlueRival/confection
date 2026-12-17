@@ -86,7 +86,7 @@ export class CfStepper {
 
   render() {
     return (
-      <ol part="base" class={{ 'cf-stepper': true, 'cf-stepper--vertical': this.vertical }} aria-label={(this.label ?? textOf(this.host, 'progress')) || 'Progress'}>
+      <ol part="base" class={{ 'cf-stepper': true, 'cf-stepper--vertical': this.vertical }} aria-label={this.label || textOf(this.host, 'progress')}>
         {this.levels().map((step, i) => this.renderStep(step, i))}
       </ol>
     );

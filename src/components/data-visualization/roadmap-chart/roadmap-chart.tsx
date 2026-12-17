@@ -7,9 +7,9 @@ import { CfChart } from '../../../shared/chart';
 import type { ChartPoint, ChartReading } from '../../../shared/chart.helpers';
 import { referenceLine } from '../../../shared/chart-parts/chart-parts';
 import {
-  HEADER, STATUS, layoutOf, orderedOf, quarter, quarterLabel, rangeOf, textBoxes, todayX,
+  HEADER, layoutOf, orderedOf, quarter, quarterLabel, rangeOf, statusOf, textBoxes, todayX,
 } from './roadmap-chart.helpers';
-import { barOf, laneHead, quarterGrid, quarterLabels, statusKey } from './roadmap-chart.parts';
+import { barOf, laneHead, quarterGrid, quarterLabels, statusKey, statusWords } from './roadmap-chart.parts';
 import type { RoadmapInitiative, RoadmapLane, RoadmapLayout, RoadmapPointFocus } from './roadmap-chart.types';
 import { textOf } from '../../../shared/language/language';
 import type { TextKey } from '../../../shared/language/english';
@@ -70,7 +70,7 @@ export class CfRoadmapChart extends CfChart {
   // Initiatives in reading order: by lane, then by start.
   private get ordered(): RoadmapInitiative[] { return orderedOf(this.laneList, this.initiatives ?? []); }
   private layout(w: number): RoadmapLayout {
-    return layoutOf(this.laneList, this.initiatives ?? [], rangeOf(this.initiatives ?? [], this.from, this.to), w);
+    return layoutOf(this.laneList, this.initiatives ?? [], { range: rangeOf(this.initiatives ?? [], this.from, this.to), w, words: statusWords(this.host) });
   }
 
   override get height(): number {
@@ -79,10 +79,10 @@ export class CfRoadmapChart extends CfChart {
   }
 
   protected override get points(): ChartPoint[] { return this.ordered.map((i) => ({ label: i.label, value: null })); }
-  protected override get tableColumns(): string[] { return ['Initiative', 'Lane', 'Start', 'End', 'Status']; }
+  protected override get tableColumns(): string[] { return ['initiative', 'lane', 'start', 'end', 'status'].map((key) => textOf(this.host, key)); }
   protected override get tableRows(): string[][] {
     const lane = (key: string): string => this.laneList.find((l) => l.key === key)?.label ?? key;
-    return this.ordered.map((i) => [i.label, lane(i.lane), quarterLabel(quarter(i.start)), quarterLabel(quarter(i.end)), (i.status ? STATUS[i.status] : undefined) ?? 'Planned']);
+    return this.ordered.map((i) => [i.label, lane(i.lane), quarterLabel(quarter(i.start)), quarterLabel(quarter(i.end)), statusWords(this.host)[statusOf(i)]]);
   }
 
   protected override reading(i: number = this.active): ChartReading | null {
@@ -90,7 +90,7 @@ export class CfRoadmapChart extends CfChart {
     if (!item) return null;
     const lane = this.laneList.find((l) => l.key === item.lane)?.label ?? '';
     const span = quarter(item.start) === quarter(item.end) ? quarterLabel(quarter(item.start)) : `${quarterLabel(quarter(item.start))} to ${quarterLabel(quarter(item.end))}`;
-    return { value: `${(item.status ? STATUS[item.status] : undefined) ?? 'Planned'}, ${span}`, label: `${item.label}, ${lane}` };
+    return { value: `${statusWords(this.host)[statusOf(item)]}, ${span}`, label: `${item.label}, ${lane}` };
   }
 
   override componentDidRender(): void {
@@ -129,7 +129,7 @@ export class CfRoadmapChart extends CfChart {
 
   private renderToday(l: RoadmapLayout): VNode | null {
     const at = todayX(this.today, l);
-    return at === null ? null : referenceLine({ axis: 'x', at, from: 24, to: l.bottom, label: 'Today', variant: 'today', bounds: [0, l.w], taken: textBoxes(l) });
+    return at === null ? null : referenceLine({ axis: 'x', at, from: 24, to: l.bottom, label: textOf(this.host, 'today'), variant: 'today', bounds: [0, l.w], taken: textBoxes(l) });
   }
 
   protected override renderPlot(w: number): VNode {

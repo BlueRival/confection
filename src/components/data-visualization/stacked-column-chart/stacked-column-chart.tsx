@@ -11,6 +11,7 @@ import { GAP, spansOf } from '../../../shared/stacked-bar-chart/stacked-bar-char
 import type { StackPoint, StackSpan } from '../../../shared/stacked-bar-chart/stacked-bar-chart.types';
 import type { ColumnStack } from './stacked-column-chart.types';
 import type { TextKey } from '../../../shared/language/english';
+import { textOf } from '../../../shared/language/language';
 
 const FONT = 12;
 
@@ -41,7 +42,7 @@ export class CfStackedColumnChart extends CfStackedBarChartBase {
   /** The order of the columns: total (largest first) or none (the order of the data). */
   @Prop() override sort: 'total' | 'none' = 'none';
   /** The name of the date column in the table of the data. */
-  @Prop() override categoryLabel = 'Date';
+  protected override get categoryWord(): string { return textOf(this.host, 'date'); }
 
   protected override kind: TextKey = 'stackedColumnChart';
 

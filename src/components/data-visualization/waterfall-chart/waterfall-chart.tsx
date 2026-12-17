@@ -52,9 +52,9 @@ export class CfWaterfallChart extends CfChart {
     return this.steps.map((s) => ({ label: s.label, value: s.kind === 'total' ? s.end : s.change }));
   }
 
-  protected override get tableColumns(): string[] { return [this.categoryLabel ?? textOf(this.host, 'step'), 'Change', 'Running total']; }
+  protected override get tableColumns(): string[] { return [this.categoryLabel ?? textOf(this.host, 'step'), textOf(this.host, 'change'), textOf(this.host, 'runningTotal')]; }
   protected override get tableRows(): string[][] {
-    return this.steps.map((s) => [s.label, s.kind === 'total' ? 'Total' : signed(s.change, this.fmt), formatValue(s.end, this.fmt)]);
+    return this.steps.map((s) => [s.label, s.kind === 'total' ? textOf(this.host, 'total') : signed(s.change, this.fmt), formatValue(s.end, this.fmt)]);
   }
 
   protected override reading(i: number = this.active): ChartReading | null {

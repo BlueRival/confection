@@ -1,6 +1,7 @@
 // One note of a cf-footnote.
 import { AttachInternals, Component, Element, Prop, h } from '@stencil/core';
 import { Icon } from '../../../shared/icon/icon';
+import { textOf } from '../../../shared/language/language';
 
 /**
  * One note of a `cf-footnote`. Give it an `id` that its reference mark points to, and a `reference` that is the `id` of
@@ -35,7 +36,7 @@ export class CfFootnoteItem {
       <div part="base" class="cf-footnote__item">
         <p part="text" class="cf-footnote__text"><slot></slot>{this.reference ? (
           <a part="backlink" class="cf-footnote__backlink" href={`#${this.reference}`}>
-            <Icon name="arrow-up" class="cf-icon" /><span class="cf-visually-hidden-text">Back to reference {this.number || ''}</span>
+            <Icon name="arrow-up" class="cf-icon" /><span class="cf-visually-hidden-text">{textOf(this.host, 'backToReference', { n: this.number || '' })}</span>
           </a>
         ) : null}</p>
       </div>

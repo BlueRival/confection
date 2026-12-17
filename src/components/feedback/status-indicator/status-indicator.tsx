@@ -1,6 +1,7 @@
 // Implements components/status-indicator/spec.md, spec version 0.1.0. Renders the css-elements status indicator inside
 // its shadow root.
-import { Component, Prop, State, Watch, h } from '@stencil/core';
+import { Component, Element, Prop, State, Watch, h } from '@stencil/core';
+import { stateWord } from '../../../shared/language/state-words';
 import { Icon } from '../../../shared/icon/icon';
 import type { IconName } from '../../../shared/icon/icon-paths';
 
@@ -38,6 +39,8 @@ const PULSE_MS = 1100;
   shadow: true,
 })
 export class CfStatusIndicator {
+  @Element() host!: HTMLElement;
+
   /** The state: operational, degraded, outage, maintenance, or unknown. */
   @Prop({ reflect: true }) status: 'operational' | 'degraded' | 'outage' | 'maintenance' | 'unknown' = 'unknown';
   /** The name of the service or item. */
@@ -58,7 +61,7 @@ export class CfStatusIndicator {
   }
 
   private word(): string {
-    return this.label || this.entry().word;
+    return this.label || stateWord(this.host, this.entry().word);
   }
 
   componentDidLoad(): void {

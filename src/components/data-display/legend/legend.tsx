@@ -50,7 +50,7 @@ export class CfLegend {
   render() {
     const shape = this.shape === 'line' || this.shape === 'dot' ? this.shape : 'square';
     return (
-      <ul part="base" class={{ 'cf-legend': true, 'cf-legend--vertical': this.layout === 'vertical' }} role="list" aria-label={(this.label ?? textOf(this.host, 'chartLegend')) || 'Chart legend'}>
+      <ul part="base" class={{ 'cf-legend': true, 'cf-legend--vertical': this.layout === 'vertical' }} role="list" aria-label={this.label || textOf(this.host, 'chartLegend')}>
         {(this.items ?? []).map((item, index) => this.renderItem(item, index, shape))}
       </ul>
     );

@@ -10,7 +10,7 @@ import { marked } from '../../../shared/text-kinds';
 type Variant = CfAlertBanner['variant'];
 
 const ICONS: Record<Variant, IconName> = { info: 'info', success: 'success', warning: 'warning', error: 'error', emergency: 'emergency' };
-const LABELS: Record<Variant, string> = { info: 'Information', success: 'Success', warning: 'Warning', error: 'Error', emergency: 'Emergency' };
+const LABELS: Record<Variant, string> = { info: 'information', success: 'success', warning: 'warning', error: 'error', emergency: 'emergency' };
 
 const isVariant = (value: string): value is Variant => Object.hasOwn(ICONS, value);
 
@@ -59,7 +59,7 @@ export class CfAlertBanner {
   };
 
   private message(variant: Variant) {
-    const label = <span class="cf-visually-hidden-text">{LABELS[variant]}: </span>;
+    const label = <span class="cf-visually-hidden-text">{textOf(this.host, LABELS[variant])}: </span>;
     return (
       <div class="cf-alert-banner__message">
         {this.heading ? <p part="heading" class="cf-alert-banner__title">{label}{marked(this.heading)}</p> : label}

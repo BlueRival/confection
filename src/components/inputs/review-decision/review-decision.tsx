@@ -6,6 +6,7 @@ import type { HeadingTag } from '../../../shared/heading';
 import { SlotWatcher } from '../../../shared/slots';
 import type { ReviewCheck } from './review-decision.types';
 import { textOf } from '../../../shared/language/language';
+import { stateWord } from '../../../shared/language/state-words';
 
 // The status pill tone of each evidence result word.
 const TONES: Record<string, string> = { Passed: 'success', Attached: 'success', 'Needs attention': 'warning', Failed: 'error', Missing: 'error' };
@@ -103,7 +104,7 @@ export class CfReviewDecision {
       <li part="check" class="cf-review-decision__check">
         <span class="cf-review-decision__check-name">{check.name}</span>
         <p class="cf-review-decision__check-detail">{check.detail}{check.link ? ' ' : null}{check.link ? <a class="cf-link" href={check.href ?? '#'}>{check.link}</a> : null}</p>
-        <span class="cf-review-decision__check-result"><span class={{ 'cf-status-pill': true, [`cf-status-pill--${tone}`]: Boolean(tone) }}>{check.result}</span></span>
+        <span class="cf-review-decision__check-result"><span class={{ 'cf-status-pill': true, [`cf-status-pill--${tone}`]: Boolean(tone) }}>{stateWord(this.host, check.result)}</span></span>
       </li>
     );
   }
@@ -115,7 +116,7 @@ export class CfReviewDecision {
       <section part="result" class={classes} aria-labelledby="result-title">
         <div class="cf-cluster cf-cluster--tight">
           <Icon name={iconName} class="cf-icon" />
-          <span class={`cf-status-pill cf-status-pill--${tone}`}>{word}</span>
+          <span class={`cf-status-pill cf-status-pill--${tone}`}>{stateWord(this.host, word)}</span>
         </div>
         <Heading part="result-title" class="cf-review-decision__result-title" id="result-title" tabIndex={-1}>{this.resultHeading}</Heading>
         {this.resultText ? <p part="result-text" class="cf-review-decision__result-text">{this.resultText}</p> : null}

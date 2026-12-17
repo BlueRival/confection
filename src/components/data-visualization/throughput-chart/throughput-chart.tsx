@@ -39,7 +39,7 @@ export class CfThroughputChart extends CfBarLineChartBase {
   /** The name of the item column in the table of the data. Without it, the text `itemsCompleted` of the language of the page: "Items completed" in English. */
   @Prop() itemLabel?: string;
   /** The name of the week column in the table of the data. */
-  @Prop() override categoryLabel = 'Week';
+  protected override get categoryWord(): string { return textOf(this.host, 'week'); }
 
   protected override kind: TextKey = 'throughputChart';
 

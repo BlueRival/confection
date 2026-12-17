@@ -76,7 +76,7 @@ export class CfGanttChart extends CfChart {
   protected override get points(): ChartPoint[] { return this.ordered.map((t) => ({ label: t.label, value: null })); }
   protected override get tableColumns(): string[] { return (['task', 'phase', 'start', 'end', 'complete', 'dependsOn'] as const).map((key) => textOf(this.host, key)); }
   protected override get tableRows(): string[][] {
-    return this.ordered.map((t) => [t.label, this.phaseFor(t).label || 'None', LONG.format(time(t.start)), t.milestone ? 'Milestone' : LONG.format(time(endOf(t))),
+    return this.ordered.map((t) => [t.label, this.phaseFor(t).label || textOf(this.host, 'none'), LONG.format(time(t.start)), t.milestone ? textOf(this.host, 'milestone') : LONG.format(time(endOf(t))),
       t.milestone || t.progress == null ? textOf(this.host, 'none') : formatValue(t.progress, { format: 'percent' }), (t.dependsOn ?? []).map((id) => this.nameOf(id)).join(', ') || textOf(this.host, 'none')]);
   }
 
@@ -138,7 +138,7 @@ export class CfGanttChart extends CfChart {
   private renderToday(f: GanttFrame): VNode | null {
     const todayTime = time(this.today || todayString());
     if (!(todayTime >= f.line.first && todayTime < f.line.last)) return null;
-    return referenceLine({ axis: 'x', at: f.line.x(todayTime + DAY / 2), from: 24, to: f.bottom, label: 'Today', variant: 'today', bounds: [0, f.w], taken: [...f.boxes, ...headerBoxes(f.line, MONTH)] });
+    return referenceLine({ axis: 'x', at: f.line.x(todayTime + DAY / 2), from: 24, to: f.bottom, label: textOf(this.host, 'today'), variant: 'today', bounds: [0, f.w], taken: [...f.boxes, ...headerBoxes(f.line, MONTH)] });
   }
 
   private renderRow(g: GanttRow, f: GanttFrame): VNode {
