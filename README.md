@@ -107,6 +107,33 @@ Plain HTML, with no bundler:
 
 `trial-apps/` holds a small complete application for each of the four.
 
+## Languages
+
+Each element writes its words, dates, times and numbers in the language of the page: the `lang` of the element or of the nearest element above it
+that has one. English is built in. The library also comes with Spanish, Mandarin Chinese, Hindi and Arabic. Add each one the application shows,
+once, where the application starts:
+
+```js
+import { arabic, defineLanguage, spanish } from 'design-system';
+
+defineLanguage('es', spanish);
+defineLanguage('ar', arabic);
+```
+
+A page in Arabic also sets `dir="rtl"`.
+
+The same call adds any other language, from a table of your own with the keys of the English texts. A key the table leaves out is shown in
+English. It also changes texts of a language, or adds them for one region:
+
+```js
+defineLanguage('ja', { save: '保存', cancel: 'キャンセル' });
+defineLanguage('en-GB', { zipCode: 'Postcode' });
+```
+
+A text that depends on a number gives words for each plural rule of the language, with `other` among them:
+`{ one: '{count} file', other: '{count} files' }`. `textOf(element, key, values)` reads a text in the language of an element, for words of your
+own that sit beside the elements.
+
 ## Work on Confection itself
 
 ```sh

@@ -30,6 +30,8 @@ const BETWEEN = /\} ([a-z]{2,}(?: [a-z]+)*)[ .,:]*(?:\$\{|`)|`([a-z]{2,}(?: [a-z
 const THROWN = /new \w*Error\((?:[^()]|\([^()]*\))*\)/g;
 // Quoted capitalized words that are not text: names of keys of the keyboard and of a kind of dragged data, which no person reads.
 const NOT_TEXT = new Set(['Escape', 'Enter', 'Home', 'End', 'Tab', 'Shift', 'Backspace', 'Delete', 'Space', 'PageUp', 'PageDown', 'Files']);
+// The tables of texts, English and the languages the library comes with, are the words themselves, not code that writes words.
+const TABLE = /language[\\/](english|spanish|chinese|hindi|arabic)\.ts$/;
 // Names written in their own language in every language: the states of the United States, as an address or a map names them, and each language as a language selector names it.
 const OWN_NAME_FILES = /((address-entry|choropleth-map)\.helpers|language-selector)\.tsx?$/;
 // Comments are not written on a page.
@@ -37,7 +39,7 @@ const COMMENT = /\/\*[\s\S]*?\*\/|^\s*\/\/.*$/gm;
 
 const files = (): string[] =>
   fs.readdirSync(SOURCE, { recursive: true, encoding: 'utf8' })
-    .filter((file) => /\.tsx?$/.test(file) && !/\.(spec|test|samples)\.ts$/.test(file) && !file.endsWith(`language${path.sep}english.ts`));
+    .filter((file) => /\.tsx?$/.test(file) && !/\.(spec|test|samples)\.ts$/.test(file) && !TABLE.test(file));
 const sources = (): string[] => files().map((file) => fs.readFileSync(path.join(SOURCE, file), 'utf8'));
 
 describe('the English texts', () => {
