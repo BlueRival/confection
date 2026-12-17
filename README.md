@@ -157,6 +157,10 @@ that test, so the packages of the four applications must be in the npm cache. To
 
 GitHub runs all of this on every push to `main` and on every pull request, together with the type check and the coverage (`.github/workflows/tests.yml`).
 
+`npm run -s test:screen-reader:report` builds the library and has Orca, the screen reader of Linux, read every sample aloud in Docker containers. It takes
+minutes, so it is not part of `npm test`; run it on demand or on a schedule. It prints a short report and writes it to `.screen-reader/reports/`, and it
+ends with a failure status when a test fails.
+
 `RELEASING.md` says how a version gets to npm, and `CHANGELOG.md` what changed in each.
 
 Is the font of a brand not in the stock? This finds the closest one that is, and prints the setting for the config:
