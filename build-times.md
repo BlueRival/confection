@@ -140,3 +140,8 @@ The estimates use the same experience as the section above.
 | Screen readers | O1 | a script that runs the Orca tests in the container on demand, for a periodic run, with a short report | 30 | 2026-12-16 18:46 | 18:49 | 3 | -90% | The container, the image and the tests already existed; the work was one function that writes the report from the JSON reporter of Vitest, its tests, and a script of 30 lines. The estimate assumed work on the container itself. The first run found 2 failing tests, now a work item of their own. |
 | Speed | C20 | the full test timed on a quiet machine | 2 | 2026-12-16 18:49 | 18:56 | 7 | +250% | The machine was busy, and waiting 5 minutes for it to go quiet was not in the estimate; the run itself took 52.5 seconds. Quiet or busy at the start makes no difference (52.0 busy), because the test itself loads the machine to about 70. |
 | Screen readers | O2 | the 26 things the first periodic Orca run found: names Orca did not say in clock-face, password-strength and transfer-list, and images of image-gallery not said as images | 45 | | | | | |
+| Portability | P1 | the builder tests that fail on Linux: temporary folders in /tmp refused by the removal guard, and a hook that timed out | 30 | | | | | |
+| Frameworks | P2 | run the Angular, React, Vue and HTML trial apps and fix what fails | 30 | | | | | |
+| Packaging | P3 | a test that installs the packed package in an empty folder and builds a brand with it | 30 | | | | | |
+| Languages | L6 | every arrow points the right way in right to left pages, with a test | 60 | | | | | |
+| Languages | L7 | the first day of the week, the 24-hour clock and decimal commas by language | 60 | | | | | |
