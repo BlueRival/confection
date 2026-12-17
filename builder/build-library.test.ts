@@ -5,6 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { buildLibrary } from './build-library.ts';
+import { removeWhole } from './pipeline/remove-tree.ts';
 import { finishLibrary } from './finish-library.ts';
 import { libraryDescriptionSchema, sourceItemsSchema } from './boundaries/library-description.ts';
 import { stencilDocsSchema } from './boundaries/stencil-docs.ts';
@@ -35,16 +36,21 @@ async function build(name: string, config: ReturnType<typeof parseConfig>): Prom
 // A config with the names of the source: nothing in it asks for a copy of the source.
 const IN_SOURCE_NAMES = { color: { seeds: { from: 'keys', keys: [{ hex: '#2557D6', name: 'blue' }, { hex: '#C2255C', name: 'pink' }] } }, brand: { officialSite: true, site: 'example.gov' } };
 
+// The four builds share nothing, so they run at the same time. Four builds take about 3 seconds here, more on a small, busy machine, so the
+// setup has a budget of its own above the default of 10 seconds.
+const SETUP_BUDGET = 60_000;
+
 beforeAll(async () => {
   base = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'build-library-')));
-  await build('source', parseConfig(IN_SOURCE_NAMES));
-  await build('lean', { ...fixtureConfig('lean'), sourceMaps: false });
-  await build('hidden', parseConfig({ ...IN_SOURCE_NAMES, obfuscate: true, sourceMaps: false }));
-  await build('public', parseConfig({ minify: false, ...JSON.parse(fs.readFileSync(path.join(import.meta.dirname, 'fixtures', 'public.json'), 'utf8')), brand: { officialSite: false } }));
-});
-afterAll(() => {
-  fs.rmSync(base, { recursive: true });
-});
+  const publicConfig = { minify: false, ...JSON.parse(fs.readFileSync(path.join(import.meta.dirname, 'fixtures', 'public.json'), 'utf8')), brand: { officialSite: false } };
+  await Promise.all([
+    build('source', parseConfig(IN_SOURCE_NAMES)),
+    build('lean', { ...fixtureConfig('lean'), sourceMaps: false }),
+    build('hidden', parseConfig({ ...IN_SOURCE_NAMES, obfuscate: true, sourceMaps: false })),
+    build('public', parseConfig(publicConfig)),
+  ]);
+}, SETUP_BUDGET);
+afterAll(() => removeWhole(base));
 
 describe.each(['source', 'lean', 'public'])('the build of the config %s', (name) => {
   it('writes what the components import, and nothing else there', () => {

@@ -5,7 +5,7 @@ import os from 'node:os';
 import path from 'node:path';
 import zlib from 'node:zlib';
 import { afterAll, describe, expect, it } from 'vitest';
-import { removeInside } from '../builder/pipeline/remove-tree.ts';
+import { removeWhole } from '../builder/pipeline/remove-tree.ts';
 import { downloadSizesSchema, measureDownloads } from './download-size.ts';
 
 const recorded = downloadSizesSchema.parse(JSON.parse(fs.readFileSync(path.join(import.meta.dirname, 'download-sizes.json'), 'utf8')));
@@ -23,7 +23,7 @@ describe('the download size, in KB compressed with gzip', () => {
 
 describe('measuring a download', () => {
   const base = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'download-size-')));
-  afterAll(() => removeInside(os.tmpdir(), base));
+  afterAll(() => removeWhole(base));
   // Text that gzip cannot shrink, so each file has a size in KB that is known before it is compressed.
   const noise = (kilobytes: number, seed: number): string => Array.from({ length: kilobytes * 1024 }, (_, i) => String.fromCharCode(97 + ((i * 7919 + seed * 104729) % 9973) % 26)).join('');
   const write = (files: Record<string, string>): void => Object.entries(files).forEach(([name, text]) => fs.writeFileSync(path.join(base, name), text));

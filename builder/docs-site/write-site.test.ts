@@ -6,7 +6,7 @@ import path from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import type { Component, Item, LibraryDescription } from '../boundaries/library-description.ts';
 import type { Sample } from '../../spec-support/sample.ts';
-import { removeInside } from '../pipeline/remove-tree.ts';
+import { removeWhole } from '../pipeline/remove-tree.ts';
 import { writeSite } from './write-site.ts';
 
 const NO_CLASSES = { blocks: [], elements: [], variants: [] };
@@ -61,7 +61,7 @@ describe('the documentation site', () => {
     put('site/removed-item.html', 'from an earlier build');
     count = await writeSite({ dist: path.join(base, 'dist'), readme: path.join(base, 'README.md'), out: path.join(base, 'site') });
   });
-  afterAll(() => removeInside(os.tmpdir(), base));
+  afterAll(() => removeWhole(base));
 
   it('has the general pages and one for each item, and nothing of an earlier build', () => {
     const pages = fs.readdirSync(path.join(base, 'site')).filter((file) => file.endsWith('.html')).toSorted();

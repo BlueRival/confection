@@ -2,12 +2,12 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { afterAll, expect, it } from 'vitest';
-import { removeInside } from '../../pipeline/remove-tree.ts';
+import { removeWhole } from '../../pipeline/remove-tree.ts';
 import { reportGuidance } from './check-guidance.ts';
 
 const BASE = fs.realpathSync(os.tmpdir());
 const components = fs.mkdtempSync(path.join(BASE, 'guidance-'));
-afterAll(() => removeInside(BASE, components));
+afterAll(() => removeWhole(components));
 
 const GOOD = ['When to use', 'When not to use', 'Content rules', 'Accessibility', 'Related items'].map((heading) => `## ${heading}\n\n- A line.\n`).join('\n');
 

@@ -5,7 +5,7 @@ import path from 'node:path';
 import type { Browser, BrowserContext, Page } from 'playwright';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import { writeSite } from '../builder/docs-site/write-site.ts';
-import { removeInside } from '../builder/pipeline/remove-tree.ts';
+import { removeWhole } from '../builder/pipeline/remove-tree.ts';
 import { launch, ENGINE_NAMES } from './engines.ts';
 
 const ROOT = path.resolve(import.meta.dirname, '..');
@@ -17,7 +17,7 @@ beforeAll(async () => {
   site = fs.realpathSync(fs.mkdtempSync(path.join(os.tmpdir(), 'docs-site-')));
   await writeSite({ dist: path.join(ROOT, 'dist'), readme: path.join(ROOT, 'README.md'), out: site });
 });
-afterAll(() => removeInside(os.tmpdir(), site));
+afterAll(() => removeWhole(site));
 
 it('has no link to a page or a heading that is not there', () => {
   const pages = new Map(fs.readdirSync(site).filter((file) => file.endsWith('.html')).map((file) => [file, fs.readFileSync(path.join(site, file), 'utf8')]));

@@ -3,4 +3,6 @@
 // busy machine slows down.
 import { defineConfig } from 'vitest/config';
 
-export default defineConfig({ test: { include: ['library-tests/**/*.test.ts'], hookTimeout: 60_000, testTimeout: 60_000 } });
+// Temporary folders go in /tmp, as on Linux, where it is only 1 level below the root. A test that names the temporary folder itself as the base of a
+// removal then fails here too, not only on Linux.
+export default defineConfig({ test: { include: ['library-tests/**/*.test.ts'], env: { TMPDIR: '/tmp' }, hookTimeout: 60_000, testTimeout: 60_000 } });
