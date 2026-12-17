@@ -60,10 +60,6 @@
     white-space: nowrap;
   }
 
-  .cf-carousel__arrow:dir(rtl) {
-    scale: -1 1;
-  }
-
   /* Position relative keeps hidden text inside an item from widening the page. */
   .cf-carousel__row {
     position: relative;

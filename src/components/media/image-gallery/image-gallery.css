@@ -105,10 +105,6 @@
     gap: var(--cf-space-150);
   }
 
-  .cf-image-gallery__arrow:dir(rtl) {
-    scale: -1 1;
-  }
-
   @media (prefers-reduced-motion: reduce) {
     .cf-image-gallery__thumbnail {
       transition: none;

@@ -25,8 +25,11 @@ const shapes = (name: IconName) => (element?: SVGElement): void => {
 /** Keeps an icon on the line of the last word before it. It has no width, so a line under the text ends with the text; the distance is the margin of the icon. */
 export const ICON_JOINER = '\u2060';
 
+// An arrow to the left or right means back or forward in the reading order, so it is mirrored in a language written right to left (shadow-base.css).
+const MIRRORED: ReadonlySet<string> = new Set(['arrow-left', 'arrow-right', 'chevron-left', 'chevron-right']);
+
 export const Icon: FunctionalComponent<IconProps> = ({ name, class: className = 'cf-icon', label = '' }) => (
   <svg class={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" style={STROKE}
     role={label ? 'img' : 'presentation'} aria-label={label || undefined} aria-hidden={label ? 'false' : 'true'}
-    focusable="false" part="icon" ref={shapes(name)} />
+    focusable="false" part="icon" data-icon={name} data-mirror={MIRRORED.has(name) ? '' : undefined} ref={shapes(name)} />
 );

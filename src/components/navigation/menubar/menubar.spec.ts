@@ -184,21 +184,28 @@ describe('menubar', () => {
     expect(inside(host, '#menu-0').classList.contains('cf-menubar__menu--open')).toBe(false);
   });
 
-  const sides: readonly (readonly [string, string[], number, Place])[] = [
+  // In a page written right to left, after its item is to the left of it.
+  const sides: readonly (readonly [string, string[], number, Place, string?])[] = [
     ['after its item', [], 1280, [100, 100, 200, 40]],
     ['before its item when the window ends', ['before'], 1280, [1000, 100, 200, 40]],
     ['inside the menu when neither side has room', ['inside'], 400, [100, 100, 200, 40]],
     ['upward from its item at the bottom of the window', ['up'], 1280, [100, 700, 200, 40]],
+    ['after its item, to the left, in a page written right to left', [], 1280, [1000, 100, 200, 40], 'rtl'],
+    ['before its item when the window ends on the left, in a page written right to left', ['before'], 1280, [100, 100, 200, 40], 'rtl'],
   ];
-  it.each(sides)('opens a submenu %s', async (_, classes, width, item) => {
+  it.for(sides)('opens a submenu %s', async ([_, classes, width, item, direction = '']) => {
     const { restore } = placeBoxes({ '#item-0-1': item, '#submenu-0-1': [0, 0, 200, 120], '#menu-0': [0, 0, 200, 120], '#name-0': [100, 60, 60, 40] }, width);
+    document.documentElement.style.direction = direction;
     try {
       const { host, keys } = await bar();
       await keys('ArrowDown', 'ArrowDown', 'ArrowRight');
       await rendered();
       const found = [...inside(host, '#submenu-0-1').classList].filter((one) => /__submenu--(?!open)/.test(one)).map((one) => one.split('--')[1]);
       expect(found).toEqual(classes);
-    } finally { restore(); }
+    } finally {
+      document.documentElement.style.direction = '';
+      restore();
+    }
   });
 
   // A submenu inside its menu is narrower than one at the side. Placed again by that size, it would go back and forth.

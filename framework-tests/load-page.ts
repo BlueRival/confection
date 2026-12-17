@@ -11,6 +11,7 @@ import { textsBelowContrast } from './contrast.ts';
 import { contrastMath } from './contrast-math.ts';
 import { brokenSentences } from './broken-sentences.ts';
 import { wordsReadAsOne } from './joined-words.ts';
+import { arrowsNotTurned } from './arrows.ts';
 import { slotsWithWrongWidth } from './container-width.ts';
 import { drawingSchema, readDrawings } from './drawing.ts';
 
@@ -42,6 +43,8 @@ export const pageReportSchema = z.object({
   wordsReadAsOne: z.array(z.string()),
   /** How many slots were asked for the width around them, and the ones that see another width. */
   slotWidths: z.object({ asked: z.number(), wrong: z.array(z.string()) }),
+  /** How many arrows to the left or right were read, and the ones that point the same way when the page is written right to left. */
+  arrows: z.object({ checked: z.number(), notTurned: z.array(z.string()) }),
   /** Every sample as this page draws it. Not read in the dark theme, which changes colors only. */
   drawings: z.array(drawingSchema).readonly(),
   /** The background color of the page, which says which theme it shows. */
@@ -332,7 +335,9 @@ export async function loadPage(browser: Browser, at: PageToLoad): Promise<PageRe
     const background = await page.evaluate(() => getComputedStyle(document.body).backgroundColor);
     // Last, because it puts an element in the slots for a moment, and a component that watches its content draws itself again after that.
     const slotWidths = at.alone && at.scheme === 'light' ? await page.evaluate(slotsWithWrongWidth) : { asked: 0, wrong: [] };
-    return pageReportSchema.parse({ ...Object(read), ...modals, samplesThatLeaveTheirRoom, textsChecked: contrast.checked, textsBelowContrast: contrast.below, wordsReadAsOne: joined, brokenSentences: broken, slotWidths, drawings, background, errors });
+    // After the rest, because it turns the page right to left for a moment.
+    const arrows = at.alone && at.scheme === 'light' ? await page.evaluate(arrowsNotTurned) : { checked: 0, notTurned: [] };
+    return pageReportSchema.parse({ ...Object(read), ...modals, samplesThatLeaveTheirRoom, textsChecked: contrast.checked, textsBelowContrast: contrast.below, wordsReadAsOne: joined, brokenSentences: broken, slotWidths, arrows, drawings, background, errors });
   } finally {
     await context.close();
   }

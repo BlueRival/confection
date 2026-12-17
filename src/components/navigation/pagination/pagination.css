@@ -215,11 +215,6 @@
     flex: none;
   }
 
-  /* In a language written right to left, Previous points to the right and Next to the left. */
-  .cf-pagination__icon:dir(rtl) {
-    transform: scaleX(-1);
-  }
-
   /* A row with no room for Previous and Next with their words shows their icons only. The controls keep their accessible names. */
   @container (width < 480px) {
     .cf-pagination__control > :not(.cf-pagination__icon) {

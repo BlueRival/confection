@@ -137,7 +137,7 @@ export class CfMenubar {
     const [entry, submenu] = [this.byId(`item-${this._menu}-${this._item}`), this.byId(`submenu-${this._menu}-${this._item}`)];
     // A submenu inside its menu takes the width of the menu, so its size no longer says whether it fits at the side. It stays inside until it closes.
     if (!entry || !submenu || this._side === 'inside') return;
-    const { side, up } = placeSubmenu(entry.getBoundingClientRect(), submenu.offsetWidth, submenu.offsetHeight);
+    const { side, up } = placeSubmenu(entry.getBoundingClientRect(), submenu);
     this._side = side;
     this._up = up;
   }

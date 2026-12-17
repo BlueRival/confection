@@ -18,11 +18,14 @@ export const REST_MS = 200;
 
 export const opensSubmenu = (item: DropdownMenuItem | undefined): boolean => Boolean(item && !item.disabled && item.items?.length);
 
-/** The place of a submenu of this size beside its item. */
-export function placeSubmenu(item: DOMRect, width: number, height: number): SubmenuPlace {
+/** The place of the submenu beside its item. After the item is to its right, and to its left in a language written right to left. */
+export function placeSubmenu(item: DOMRect, submenu: HTMLElement): SubmenuPlace {
+  const [width, height] = [submenu.offsetWidth, submenu.offsetHeight];
   const up = item.top + height > window.innerHeight && item.bottom - height >= 0;
-  if (item.right + width <= window.innerWidth) return { side: 'after', up };
-  if (item.left - width >= 0) return { side: 'before', up };
+  const [right, left] = [item.right + width <= window.innerWidth, item.left - width >= 0];
+  const [after, before] = getComputedStyle(submenu).direction === 'rtl' ? [left, right] : [right, left];
+  if (after) return { side: 'after', up };
+  if (before) return { side: 'before', up };
   return { side: 'inside', up: false };
 }
 

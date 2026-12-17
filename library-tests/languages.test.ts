@@ -48,7 +48,7 @@ async function read(page: Page): Promise<Record<Language, Shown>> {
       navName: shadow?.querySelector('nav')?.getAttribute('aria-label') ?? '',
       previousWidth: shadow?.querySelector('[part="previous"] span')?.getBoundingClientRect().width ?? 0,
       nextLeftOfPrevious: box('[part="next"]').left < box('[part="previous"]').left,
-      previousIcon: getComputedStyle(shadow?.querySelector('[part="previous"] .cf-pagination__icon') ?? document.body).transform,
+      previousIcon: getComputedStyle(shadow?.querySelector('[part="previous"] .cf-pagination__icon') ?? document.body).scale,
       overflows: host ? host.scrollWidth > host.clientWidth : true,
       dateFields: fields.map((label) => label.textContent.trim()),
     }];
@@ -90,7 +90,7 @@ describe.concurrent.each(ENGINE_NAMES)('the library in other languages in %s', (
   it('writes Arabic, mirrors the row of pages, and turns the arrow of Previous to point at the start of the line', () => {
     expect([shown.ar.status, shown.ar.previous, shown.ar.navName]).toEqual(['الصفحة 2 من 5', 'السابق', 'ترقيم الصفحات']);
     expect([shown.ar.nextLeftOfPrevious, shown.es.nextLeftOfPrevious]).toEqual([true, false]);
-    expect(shown.ar.previousIcon).toBe('matrix(-1, 0, 0, 1, 0, 0)');
+    expect(shown.ar.previousIcon).toBe('-1 1');
   });
 
   it('fits the row of pages in a narrow block written right to left', () => {

@@ -133,6 +133,11 @@ it('has a space between two words on a line that look apart, so a screen reader 
   expect(reportOf(ALONE).wordsReadAsOne).toEqual([]);
 });
 
+it('turns every arrow to the left or right around in a page written right to left', () => {
+  expect(reportOf(ALONE).arrows.checked).toBeGreaterThan(0);
+  expect(reportOf(ALONE).arrows.notTurned).toEqual([]);
+});
+
 it('lays out what is in a slot for the width that is there, and not for the width of the page', () => {
   expect(reportOf(ALONE).slotWidths.asked).toBeGreaterThan(0);
   expect(reportOf(ALONE).slotWidths.wrong).toEqual([]);

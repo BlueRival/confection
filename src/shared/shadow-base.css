@@ -21,6 +21,11 @@
     margin: 0;
   }
 
+  /* An arrow to the left or right means back or forward in the reading order, so it turns around in a language written right to left. */
+  [data-mirror]:dir(rtl) {
+    scale: -1 1;
+  }
+
   /* A time with its zone, an identifier, and each piece of an email address never break inside themselves: an element of the class cf-whole is on one line. */
   :where(.cf-whole) {
     white-space: nowrap;

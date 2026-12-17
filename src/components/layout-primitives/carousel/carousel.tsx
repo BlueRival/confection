@@ -128,7 +128,7 @@ export class CfCarousel {
     return (
       <button part={`${direction}-button`} class="cf-button cf-button--secondary cf-button--icon-only" type="button" aria-label={textOf(this.host, next ? 'next' : 'previous')}
         aria-disabled={atEnd ? 'true' : undefined} onClick={() => this.move(direction)}>
-        <Icon name={next ? 'chevron-right' : 'chevron-left'} class="cf-button__icon cf-carousel__arrow" />
+        <Icon name={next ? 'chevron-right' : 'chevron-left'} class="cf-button__icon" />
       </button>
     );
   }
