@@ -1,6 +1,7 @@
 // Implements components/chart-card/spec.md, spec version 0.1.0. Renders the css-elements card and chart card classes
 // inside its shadow root.
 import { Component, Element, Prop, h } from '@stencil/core';
+import { textOf } from '../../../shared/language/language';
 
 /**
  * A card that holds one chart, with its title, a one-sentence takeaway, a legend, the date of the data, and actions.
@@ -41,7 +42,7 @@ export class CfChartCard {
 
   private renderFreshness() {
     if (!this.asOf) return null;
-    return <p class="cf-card__footer cf-chart-card__freshness" part="freshness">Data as of {this.asOf}{this.source ? `. Source: ${this.source}.` : null}</p>;
+    return <p class="cf-card__footer cf-chart-card__freshness" part="freshness">{textOf(this.host, 'dataAsOf', { time: this.asOf })}{this.source ? [' ', textOf(this.host, 'sourceIs', { source: this.source })] : null}</p>;
   }
 
   render() {

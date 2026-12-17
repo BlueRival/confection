@@ -129,7 +129,7 @@ export class CfConfirmationPage {
         <div class="cf-confirmation-page__body">
           <div part="column" class="cf-confirmation-page__column">
             {this.panel()}
-            {this.email ? <p part="receipt" class="cf-confirmation-page__receipt">We sent a confirmation to {this.email}.</p> : null}
+            {this.email ? <p part="receipt" class="cf-confirmation-page__receipt">{textOf(this.host, 'sentConfirmationTo', { email: this.email })}</p> : null}
             {this.slots.has() ? this.next() : null}
             {this.links.length ? this.linkList() : null}
           </div>

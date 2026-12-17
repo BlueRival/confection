@@ -1,6 +1,7 @@
 // Implements components/summary-card/spec.md, spec version 0.2.0. Renders the css-elements summary card inside its shadow root.
 import { Component, Element, Prop, h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
+import { textOf } from '../../../shared/language/language';
 import { headingTag } from '../../../shared/heading';
 import { Icon } from '../../../shared/icon/icon';
 import { CfSkeletonElement, DEFAULT_SKELETON_ROWS, lineShape } from '../../../shared/skeleton';
@@ -107,7 +108,7 @@ export class CfSummaryCard extends CfSkeletonElement {
     return (
       <div part="footer" class="cf-summary-card__footer">
         <a part="link" class="cf-summary-card__link" href={this.href || undefined}>
-          {this.linkText}{this.heading ? <span class="cf-visually-hidden-text"> for {this.heading}</span> : null}
+          {this.linkText}{this.heading ? <span class="cf-visually-hidden-text">{' '}{textOf(this.host, 'forItem', { name: this.heading })}</span> : null}
           <Icon name="arrow-right" class="cf-summary-card__icon" />
         </a>
       </div>

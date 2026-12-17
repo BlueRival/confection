@@ -1,7 +1,8 @@
-import { Component, Prop, h } from '@stencil/core';
+import { Component, Element, Prop, h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { headingTag } from '../../../shared/heading';
 import { Icon } from '../../../shared/icon/icon';
+import { textOf } from '../../../shared/language/language';
 
 /**
  * One card of a dashboard. It holds a title, a line that says how fresh the data is and where it comes from, the one
@@ -28,6 +29,8 @@ import { Icon } from '../../../shared/icon/icon';
   shadow: true,
 })
 export class CfDashboardCard {
+  @Element() host!: HTMLElement;
+
   /** How many of the 12 columns of the page the card spans: 4, 6, 8, or 12. */
   @Prop({ reflect: true }) span: '4' | '6' | '8' | '12' = '12';
   /** The text of the heading. */
@@ -49,7 +52,7 @@ export class CfDashboardCard {
     if (!this.linkLabel) return null;
     return (
       <div part="footer" class="cf-dashboard__card-footer">
-        <a part="link" class="cf-summary-card__link" href={this.linkHref}>{this.linkLabel}<span class="cf-visually-hidden-text"> for {this.heading}</span><Icon name="arrow-right" class="cf-summary-card__icon" /></a>
+        <a part="link" class="cf-summary-card__link" href={this.linkHref}>{this.linkLabel}<span class="cf-visually-hidden-text">{' '}{textOf(this.host, 'forItem', { name: this.heading })}</span><Icon name="arrow-right" class="cf-summary-card__icon" /></a>
       </div>
     );
   }

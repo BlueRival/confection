@@ -20,6 +20,7 @@ const WRITTEN = new RegExp([
   /(?<!=)>\s*(\(?[A-Za-z][A-Za-z ,.!?':]*[A-Za-z.!?:)])\s*</.source,
   /\{'([A-Za-z][^']*)'\}/.source,
   /\? '([A-Z][a-z][^']*)' : '([A-Z][a-z][^']*)'\}/.source,
+  /(?<!=)>\s*([A-Za-z][A-Za-z ,.!?':]*[A-Za-z])\s+\{/.source,
 ].join('|'), 'g');
 // A capitalized word or phrase in quotes anywhere in the code, which reaches a page however it travels: a column name, a fallback, a word of a state.
 // A sentence that starts a template, such as `Showing ${name}`, is caught the same way.
