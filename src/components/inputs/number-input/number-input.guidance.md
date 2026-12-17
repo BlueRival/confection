@@ -15,7 +15,7 @@
 
 1. The label names the answer with its unit: "Monthly budget, in dollars".
 2. The hint gives an example in the exact format: "For example, 12,500."
-3. The error states the problem and the fix. The built-in messages are "Enter a number using digits, such as 1,250 or 12.5", "Enter a whole number with no decimal part", "Enter a number that is 100 or more", and "Enter a number that is 500,000 or less".
+3. The error states the problem and the fix. The field reads a number with the group and decimal marks of the language of the page, so "1.250,5" in Spanish is 1250.5, and its examples are written in those marks. The built-in messages are "Enter a number using digits, such as 1,250 or 12.5", "Enter a whole number with no decimal part", "Enter a number that is 100 or more", and "Enter a number that is 500,000 or less".
 4. Say the limits in plain words in the hint when they are not obvious: "Between 30 and 3,650 days."
 5. Mark optional fields with "(optional)". Do not mark required fields with an asterisk.
 

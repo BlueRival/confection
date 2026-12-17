@@ -137,3 +137,50 @@ export function timeText(language: string, value: string | null | undefined, sty
   return format.formatToParts(Date.UTC(1970, 0, 1, hour, Number(m[2])))
     .map((p) => (p.type === 'dayPeriod' ? half : p.value)).join('').replace(NARROW_SPACE, ' ');
 }
+
+// The marks a language writes in a number: the decimal mark, and the mark between groups of thousands.
+interface NumberMarks {
+  readonly decimal: string;
+  readonly group: string;
+}
+
+const marksOf = (language: string): NumberMarks => {
+  const parts = numberFormat(language).formatToParts(12345.6);
+  return { decimal: parts.find((p) => p.type === 'decimal')?.value ?? '.', group: parts.find((p) => p.type === 'group')?.value ?? ',' };
+};
+
+const escaped = (mark: string): string => mark.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+const SPACE = '[\\s\\u00a0\\u202f]';
+
+// The pattern of a number typed in a language, and the patterns of its group mark and its decimal mark. A language that groups
+// with a space takes any space; a point is read as the decimal mark where the language does not group with one.
+function numberPattern({ decimal, group }: NumberMarks): { whole: RegExp; group: RegExp; decimal: RegExp } {
+  const g = new RegExp(SPACE).test(group) ? SPACE : escaped(group);
+  const d = decimal !== '.' && group !== '.' ? `(?:${escaped(decimal)}|\\.)` : escaped(decimal);
+  return {
+    whole: new RegExp(`^[-\\u2212]?(?:(?:\\d+|\\d{1,3}(?:${g}\\d{3})+)(?:${d}\\d*)?|${d}\\d+)$`),
+    group: new RegExp(g, 'g'),
+    decimal: new RegExp(d),
+  };
+}
+
+/** The number a text typed in a language means, or NaN when it is not one: "1.250,75" is 1250.75 in Spanish. Digits of any numbering system
+ * are read, and groups of thousands must hold three digits. */
+export function readNumber(language: string, text: string): number {
+  const plain = plainDigits(text).trim();
+  const pattern = numberPattern(marksOf(language));
+  if (!pattern.whole.test(plain)) return Number.NaN;
+  return Number(plain.replace(pattern.group, '').replace(pattern.decimal, '.').replace('−', '-'));
+}
+
+// Intl.Locale.prototype.getWeekInfo is in every engine the library runs in, but not yet in the TypeScript library files.
+interface WeekInfo {
+  readonly firstDay: number;
+}
+type LocaleWithWeek = Intl.Locale & { getWeekInfo?: () => WeekInfo };
+
+/** The day a week starts on in a language and region, counted from Sunday as 0: 1, Monday, in Spanish. */
+export function firstDayOfWeek(language: string): number {
+  const locale = new Intl.Locale(localesOf(language)[0] ?? ENGLISH) as LocaleWithWeek;
+  return (locale.getWeekInfo?.().firstDay ?? 7) % 7;
+}

@@ -3,12 +3,8 @@
 import { AttachInternals, Component, Element, Listen, Prop, State, h } from '@stencil/core';
 import { CfTextControl } from '../../../shared/text-control';
 import { liveValue } from '../../../shared/live';
-import { numberFormat } from '../../../shared/language/formats';
+import { numberFormat, readNumber } from '../../../shared/language/formats';
 import { languageOf, textOf } from '../../../shared/language/language';
-
-// Digits with an optional minus sign, optional groups of thousands separated by commas, and an optional decimal part.
-const PLAIN = /^-?(\d+\.?\d*|\.\d+)$/;
-const GROUPED = /^-?\d{1,3}(,\d{3})+(\.\d*)?$/;
 
 const format = (n: number, language: string): string => numberFormat(language, { maximumFractionDigits: 20 }).format(n);
 
@@ -65,22 +61,21 @@ export class CfNumberInput extends CfTextControl {
     this.touched = true;
   }
 
-  // The number the text means, or NaN when the text is not a number.
+  // The number the text means in the language of the page, or NaN when the text is not a number.
   get valueAsNumber(): number {
-    const text = (this.value ?? '').trim();
-    if (!PLAIN.test(text) && !GROUPED.test(text)) return NaN;
-    return Number(text.replaceAll(',', ''));
+    return readNumber(languageOf(this.host), this.value ?? '');
   }
 
   // The first problem with the text, or an empty string. Empty text is a problem only when the field is required.
   get problem(): string {
     const text = (this.value ?? '').trim();
     if (!text) return this.required ? textOf(this.host, 'enterNumber') : '';
-    const n = this.valueAsNumber;
-    if (Number.isNaN(n)) return this.integer ? 'Enter a whole number using digits, such as 1,250' : 'Enter a number using digits, such as 1,250 or 12.5';
+    const [n, language] = [this.valueAsNumber, languageOf(this.host)];
+    const examples = { whole: format(1250, language), decimal: format(12.5, language) };
+    if (Number.isNaN(n)) return textOf(this.host, this.integer ? 'enterWholeNumberDigits' : 'enterNumberDigits', examples);
     if (this.integer && !Number.isInteger(n)) return textOf(this.host, 'enterWholeNumber');
-    if (this.min !== undefined && !Number.isNaN(this.min) && n < this.min) return textOf(this.host, 'enterAtLeast', { min: format(this.min, languageOf(this.host)) });
-    if (this.max !== undefined && !Number.isNaN(this.max) && n > this.max) return textOf(this.host, 'enterAtMost', { max: format(this.max, languageOf(this.host)) });
+    if (this.min !== undefined && !Number.isNaN(this.min) && n < this.min) return textOf(this.host, 'enterAtLeast', { min: format(this.min, language) });
+    if (this.max !== undefined && !Number.isNaN(this.max) && n > this.max) return textOf(this.host, 'enterAtMost', { max: format(this.max, language) });
     return '';
   }
 

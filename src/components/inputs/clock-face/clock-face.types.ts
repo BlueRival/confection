@@ -16,12 +16,13 @@ export interface TimeLimits {
   readonly step: number;
 }
 
-/** One number on a dial. `turn` is its place on the circle in degrees, clockwise from the top. */
+/** One number on a dial. `turn` is its place on the circle in degrees, clockwise from the top, and `inner` puts it on the inner ring. */
 export interface ClockOption {
   readonly value: number;
   readonly text: string;
   readonly name: string;
   readonly turn: number;
+  readonly inner: boolean;
   readonly selected: boolean;
   readonly blocked: boolean;
 }

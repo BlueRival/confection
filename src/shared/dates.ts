@@ -66,9 +66,10 @@ export const addMonths = (iso: string, months: number): string => {
 
 export const startOfMonth = (iso: string): string => { const [y, m] = partsOf(iso); return toISO(y, m, 1); };
 export const endOfMonth = (iso: string): string => { const [y, m] = partsOf(iso); return toISO(y, m, daysInMonth(y, m)); };
-export const weekday = (iso: string): number => toUTC(iso).getUTCDay();
-export const startOfWeek = (iso: string): string => addDays(iso, -weekday(iso));
-export const endOfWeek = (iso: string): string => addDays(iso, 6 - weekday(iso));
+// The place of a day in its week, from 0, for a week that starts on firstDay (Sunday is 0).
+export const weekday = (iso: string, firstDay = 0): number => (toUTC(iso).getUTCDay() - firstDay + 7) % 7;
+export const startOfWeek = (iso: string, firstDay = 0): string => addDays(iso, -weekday(iso, firstDay));
+export const endOfWeek = (iso: string, firstDay = 0): string => addDays(iso, 6 - weekday(iso, firstDay));
 export const daysBetween = (a: string, b: string): number => Math.round((toUTC(b).getTime() - toUTC(a).getTime()) / 86400000);
 
 // ISO dates compare as text.

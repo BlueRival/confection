@@ -1,6 +1,6 @@
 // Calendar math, the current date in a time zone, and the reading of typed dates.
 import { describe, expect, it } from 'vitest';
-import { addDays, addMonths, checkText, daysBetween, formatFull, isValidISO, parseTyped, periodWords, startOfWeek, todayIn, todayOf } from './dates.ts';
+import { addDays, addMonths, checkText, daysBetween, endOfWeek, formatFull, isValidISO, parseTyped, periodWords, startOfWeek, todayIn, todayOf, weekday } from './dates.ts';
 
 const read = (language: string) => (text: string | null): string => parseTyped(text, language);
 
@@ -13,6 +13,7 @@ describe('calendar math', () => {
   it('counts each day once across a daylight saving change, and starts the week on Sunday', () => {
     expect([daysBetween('2026-03-07', '2026-03-09'), daysBetween('2026-11-02', '2026-10-31')]).toEqual([2, -2]);
     expect([startOfWeek('2026-10-30'), startOfWeek('2026-11-01')]).toEqual(['2026-10-25', '2026-11-01']);
+    expect([startOfWeek('2026-11-01', 1), endOfWeek('2026-10-30', 1), weekday('2026-11-01', 1), startOfWeek('2026-10-30', 6)]).toEqual(['2026-10-26', '2026-11-01', 6, '2026-10-24']);
   });
 
   it('refuses text that is not an ISO date', () => {

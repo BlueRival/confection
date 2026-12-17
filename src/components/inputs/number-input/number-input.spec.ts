@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { mount } from '../../../../spec-support/mount.ts';
+import { defineLanguage } from '../../../shared/language/define-language.ts';
+import { spanish } from '../../../shared/language/spanish.ts';
 import './number-input.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
@@ -33,6 +35,20 @@ describe('number-input', () => {
     await enter(input, '12abc');
     expect(internalsOf(host).value).toBe('12abc');
     expect(input.value).toBe('12abc');
+  });
+
+  it('reads a number with the marks of the language, and gives examples written in them', async () => {
+    defineLanguage('es', spanish);
+    const { host, input } = await field({ lang: 'es', min: 10 });
+    await enter(input, '1.250,5');
+    expect(internalsOf(host).value).toBe('1250.5');
+    const messages: string[] = [];
+    for (const text of ['1,250.5', '5,5']) {
+      await enter(input, text);
+      await blur(input);
+      messages.push(shown(host));
+    }
+    expect(messages).toEqual(['Error: Ingrese un número con dígitos, como 1250 o 12,5', 'Error: Ingrese un número igual o mayor que 10']);
   });
 
   it('checks the entry when the person leaves the field, and says what to fix', async () => {

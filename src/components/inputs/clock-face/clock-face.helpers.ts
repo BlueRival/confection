@@ -1,5 +1,5 @@
 // The times of a clock face, as minutes since midnight. Nothing here draws.
-import { timeText } from '../../../shared/language/formats';
+import { timeText, usesHalfDays } from '../../../shared/language/formats';
 import { formatTime, pad, toMinutes } from '../../../shared/times';
 import type { ClockOption, TimeLimits } from './clock-face.types';
 
@@ -37,23 +37,34 @@ export const nearest = (wanted: number, from: number, length: number, limits: Ti
   return times.length > 0 ? times.reduce((best, time) => (Math.abs(time - wanted) < Math.abs(best - wanted) ? time : best)) : null;
 };
 
-/** The twelve hours of the morning or the afternoon, from 12 at the top. `value` is the hour in 24 hours. */
-export const hourOptions = (late: boolean, chosen: number | null, { limits, language }: { limits: TimeLimits; language: string }): ClockOption[] =>
-  Array.from({ length: 12 }, (_, i) => {
-    const value = i + (late ? 12 : 0);
-    return {
-      value,
-      text: String(i || 12),
-      name: timeText(language, textOf(value * 60), 'hour'),
-      turn: i * 30,
-      selected: value === chosen,
-      blocked: timesIn(value * 60, 60, limits).length === 0,
-    };
-  });
+interface DialContext {
+  readonly limits: TimeLimits;
+  readonly language: string;
+}
+
+// One hour of the dial. `value` is the hour in 24 hours.
+const hourOption = (value: number, text: string, chosen: number | null, { limits, language }: DialContext): ClockOption => ({
+  value,
+  text,
+  name: timeText(language, textOf(value * 60), 'hour'),
+  turn: (value % 12) * 30,
+  inner: false,
+  selected: value === chosen,
+  blocked: timesIn(value * 60, 60, limits).length === 0,
+});
+
+/** The hours of the dial. In a language that writes a.m. and p.m., the twelve hours of the morning or the afternoon, from 12 at the top. In
+ * a language that counts 24 hours, all of them: 0 to 11 on the outer ring and 12 to 23 on the inner ring, each from the top. */
+export const hourOptions = (late: boolean, chosen: number | null, context: DialContext): ClockOption[] => {
+  if (!usesHalfDays(context.language)) {
+    return Array.from({ length: 24 }, (_, value) => ({ ...hourOption(value, String(value), chosen, context), inner: value >= 12 }));
+  }
+  return Array.from({ length: 12 }, (_, i) => hourOption(i + (late ? 12 : 0), String(i || 12), chosen, context));
+};
 
 /** The minutes of one hour. `chosen` is the whole time, which need not be one of them. */
 export const minuteOptions = (hour: number, chosen: number | null, { limits, language }: { limits: TimeLimits; language: string }): ClockOption[] =>
   minutesOf(limits.step).map((value) => {
     const time = hour * 60 + value;
-    return { value, text: pad(value), name: formatTime(textOf(time), language), turn: value * 6, selected: time === chosen, blocked: !isInside(time, limits) };
+    return { value, text: pad(value), name: formatTime(textOf(time), language), turn: value * 6, inner: false, selected: time === chosen, blocked: !isInside(time, limits) };
   });
