@@ -3,6 +3,7 @@
 import { Component, Element, Prop, h } from '@stencil/core';
 import { Icon } from '../../../shared/icon/icon';
 import type { NativeControl } from '../../../shared/form-control';
+import { textOf } from '../../../shared/language/language';
 
 const CONTROLS = 'input, select, textarea';
 
@@ -110,7 +111,7 @@ export class CfFormField {
     return this.error ? (
       <p part="error" role="paragraph" class="cf-inline-validation-message" id="error">
         <Icon name="error" class="cf-inline-validation-message__icon" />
-        <span class="cf-visually-hidden-text">Error: </span>{this.error}
+        <span class="cf-visually-hidden-text">{textOf(this.host, 'errorBefore')}</span>{this.error}
       </p>
     ) : null;
   }
@@ -122,7 +123,7 @@ export class CfFormField {
         role={this.group ? 'group' : undefined} aria-labelledby={this.group ? 'label' : undefined}
         aria-describedby={this.group && describedBy ? describedBy : undefined}>
         <div part="label" class="cf-form-field__label" id="label" onClick={this.focusControl}>
-          {this.label}{this.optional ? [' ', <span part="optional" class="cf-form-field__optional">(optional)</span>] : null}
+          {this.label}{this.optional ? [' ', <span part="optional" class="cf-form-field__optional">{textOf(this.host, 'optionalMark')}</span>] : null}
         </div>
         {this.hint ? <p part="hint" class="cf-form-field__hint" id="hint">{this.hint}</p> : null}
         {this.renderError()}

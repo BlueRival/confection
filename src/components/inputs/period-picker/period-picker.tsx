@@ -1,13 +1,11 @@
-import { textOf } from '../../../shared/language/language';
+import { languageOf, textOf } from '../../../shared/language/language';
 // Implements components/period-picker/spec.md, spec version 0.1.0. Renders the css-elements form field, select, button,
 // and period picker inside its shadow root, with the date range picker for the custom range.
 import { AttachInternals, Component, Element, Prop, State, Watch, Event, h } from '@stencil/core';
 import type { EventEmitter } from '@stencil/core';
-import { endOfMonth, fiscalYearOf, formatLong, formatMonth, isValidISO, startOfMonth, todayOf } from '../../../shared/dates';
+import { fiscalStartHint, fiscalYearOf, formatLong, isValidISO, periodWords, todayOf } from '../../../shared/dates';
 import { CfFormControl } from '../../../shared/form-control';
 import { Icon } from '../../../shared/icon/icon';
-import { spaced } from '../../../shared/words';
-import { values } from '../../../generated/values';
 import { DEFAULT_PRESET, PRESETS, presetNamed, presetNote, resolvePreset } from './period-picker.helpers';
 import type { PeriodPickerPreset } from './period-picker.helpers';
 import { savedEntries } from '../../../shared/form-state';
@@ -46,10 +44,10 @@ export class CfPeriodPicker extends CfFormControl {
   @Element() host!: HTMLElement;
   @AttachInternals() internals!: ElementInternals;
 
-  /** The text of the label. */
-  @Prop() override label = 'Period';
-  /** Help text under the label. */
-  @Prop() override hint = spaced('The', values.brand.adjective, 'fiscal year starts', `${values.fiscal.startMonth} 1.`);
+  /** The text of the label. Empty means "Period" in the language of the page. */
+  @Prop() override label = '';
+  /** Help text under the label. Empty means the day the fiscal year starts, in the language of the page. */
+  @Prop() override hint = '';
   /** The chosen preset: last-7-days, last-30-days, this-month, last-month, this-fiscal-year, last-fiscal-year, or custom. */
   @Prop({ reflect: true, mutable: true }) preset: PeriodPickerPreset = DEFAULT_PRESET;
   /** The start date of the period, as year-month-day. */
@@ -148,14 +146,22 @@ export class CfPeriodPicker extends CfFormControl {
     if (select && select.value !== this.preset) select.value = this.preset;
   }
 
+  protected override get shownLabel(): string {
+    return this.label || textOf(this.host, 'period');
+  }
+
+  protected override get shownHint(): string {
+    return this.hint || fiscalStartHint(languageOf(this.host));
+  }
+
   // The period in words: "October 1, 2026 to October 30, 2026 (this month)". A whole calendar month reads "September 2026". A start or end that
   // is not a real date (a typo, or no date) states no period.
   private statement(): string {
     const { start, end } = this;
     if (!isValidISO(start) || !isValidISO(end)) return '';
-    const whole = start === startOfMonth(start) && end === endOfMonth(start);
-    const words = whole ? formatMonth(start) : `${formatLong(start)} to ${formatLong(end)}`;
-    const note = presetNote(this.applied, fiscalYearOf(end));
+    const language = languageOf(this.host);
+    const words = periodWords(start, end, language);
+    const note = presetNote(this.applied, fiscalYearOf(end), language);
     return note ? `${words} (${note})` : words;
   }
 
@@ -163,7 +169,7 @@ export class CfPeriodPicker extends CfFormControl {
   private apply(): void {
     this.applied = this.preset;
     const label = this.statement();
-    this.announcement = `Showing ${label}`;
+    this.announcement = textOf(this.host, 'showingPeriod', { period: label });
     this.saveForm();
     this.cfPeriodChange.emit({ start: this.start, end: this.end, label, preset: this.preset });
   }
@@ -195,10 +201,10 @@ export class CfPeriodPicker extends CfFormControl {
     const today = this.todayDate();
     return (
       <div class="cf-period-picker__custom">
-        <cf-date-range-picker part="range" label={textOf(this.host, 'customRange')} hideLabel startLabel="From" endLabel="To" required
+        <cf-date-range-picker part="range" label={textOf(this.host, 'customRange')} hideLabel startLabel={textOf(this.host, 'from')} endLabel={textOf(this.host, 'to')} required
           start={this.start || undefined} end={this.end || undefined} max={today} today={this.today || undefined}
           timeZone={this.timeZone || undefined} maxDays={366}
-          maxMessage={`The end date cannot be after today, ${formatLong(today)}`}></cf-date-range-picker>
+          maxMessage={textOf(this.host, 'endAfterToday', { date: formatLong(today, languageOf(this.host)) })}></cf-date-range-picker>
         <div>
           <button part="apply" type="button" class="cf-button cf-button--primary" onClick={this.handleApply}>{textOf(this.host, 'applyPeriod')}</button>
         </div>
@@ -217,7 +223,7 @@ export class CfPeriodPicker extends CfFormControl {
           <div class="cf-select cf-period-picker__select">
             <select part="select" id="control" class="cf-select__control" disabled={this.disabled}
               aria-describedby={this.describedBy} onChange={this.handleSelect}>
-              {PRESETS.map((p) => <option class="cf-select__option" value={p.id} selected={p.id === this.preset}>{p.label}</option>)}
+              {PRESETS.map((p) => <option class="cf-select__option" value={p.id} selected={p.id === this.preset}>{textOf(this.host, p.label)}</option>)}
             </select>
             <Icon name="chevron-down" class="cf-select__icon" />
           </div>

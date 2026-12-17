@@ -9,11 +9,11 @@ import { marked } from './text-kinds';
 import { placeTooltip } from './place-tooltip';
 import type { TooltipAnchor } from './place-tooltip';
 import type { Box } from './label-boxes';
-import { HEIGHTS, NUMERIC_CELL, formatValue } from './chart.helpers';
+import { HEIGHTS, formatValue, isNumberCell } from './chart.helpers';
 import type { ChartPoint, ChartReading, FormatOptions } from './chart.helpers';
 import { resizeObserver } from './observers';
 import type { NumberFormat, Size } from './setting-types';
-import { textOf } from './language/language';
+import { languageOf, textOf } from './language/language';
 import type { TextKey } from './language/english';
 
 /**
@@ -80,7 +80,9 @@ export abstract class CfChartFrame extends CfSkeletonElement {
 
   // The height of the drawing, from `size`.
   get height(): number { return HEIGHTS[this.size] ?? HEIGHTS.md; }
-  protected get fmt(): FormatOptions { return { format: this.format, unit: this.unit }; }
+  // The language of the page, which dates and numbers are written in.
+  protected get language(): string { return languageOf(this.host); }
+  protected get fmt(): FormatOptions { return { format: this.format, unit: this.unit, language: this.language }; }
   protected abstract get points(): ChartPoint[];
   protected abstract get tableColumns(): string[];
   protected abstract get tableRows(): string[][];
@@ -90,9 +92,10 @@ export abstract class CfChartFrame extends CfSkeletonElement {
   // percent, or "No data". The first column is the row header and aligns to the start.
   protected get tableNumeric(): boolean[] {
     const rows = this.tableRows;
+    const noData = textOf(this.host, 'noData');
     return this.tableColumns.map((_, i) => i > 0 && rows.every((row) => {
       const cell = String(row[i] ?? '').trim();
-      return cell === '' || NUMERIC_CELL.test(cell);
+      return cell === '' || isNumberCell(cell, noData);
     }));
   }
 

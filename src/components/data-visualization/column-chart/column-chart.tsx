@@ -55,7 +55,7 @@ export class CfColumnChart extends CfChart {
 
   protected override kind: TextKey = 'columnChart';
 
-  protected override get points(): ColumnPoint[] { return (this.data ?? []).map((d) => ({ label: long(d.label), axis: short(d.label), value: d.value })); }
+  protected override get points(): ColumnPoint[] { return (this.data ?? []).map((d) => ({ label: long(d.label, this.language), axis: short(d.label, this.language), value: d.value })); }
   protected override get tableColumns(): string[] { return [this.categoryLabel ?? textOf(this.host, 'date'), this.valueLabel ?? textOf(this.host, 'value')]; }
   protected override get tableRows(): string[][] { return this.points.map((p) => [p.label, formatValue(p.value, this.fmt)]); }
 

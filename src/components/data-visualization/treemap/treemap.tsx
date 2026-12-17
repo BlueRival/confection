@@ -70,7 +70,7 @@ export class CfTreemap extends CfChart {
   protected override reading(i: number = this.active): ChartReading | null {
     const p = this.points[i];
     if (!p) return null;
-    return { value: formatValue(p.value, this.fmt), label: `${p.label}. ${formatValue(p.share, { format: 'percent' })} of total` };
+    return { value: formatValue(p.value, this.fmt), label: textOf(this.host, 'shareOfAll', { label: p.label, share: formatValue(p.share, { format: 'percent' }) }) };
   }
 
   override componentDidRender(): void {

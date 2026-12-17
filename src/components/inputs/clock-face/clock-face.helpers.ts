@@ -1,4 +1,5 @@
 // The times of a clock face, as minutes since midnight. Nothing here draws.
+import { timeText } from '../../../shared/language/formats';
 import { formatTime, pad, toMinutes } from '../../../shared/times';
 import type { ClockOption, TimeLimits } from './clock-face.types';
 
@@ -37,13 +38,13 @@ export const nearest = (wanted: number, from: number, length: number, limits: Ti
 };
 
 /** The twelve hours of the morning or the afternoon, from 12 at the top. `value` is the hour in 24 hours. */
-export const hourOptions = (late: boolean, chosen: number | null, limits: TimeLimits): ClockOption[] =>
+export const hourOptions = (late: boolean, chosen: number | null, { limits, language }: { limits: TimeLimits; language: string }): ClockOption[] =>
   Array.from({ length: 12 }, (_, i) => {
     const value = i + (late ? 12 : 0);
     return {
       value,
       text: String(i || 12),
-      name: formatTime(textOf(value * 60)).replace(':00', ''),
+      name: timeText(language, textOf(value * 60), 'hour'),
       turn: i * 30,
       selected: value === chosen,
       blocked: timesIn(value * 60, 60, limits).length === 0,
@@ -51,8 +52,8 @@ export const hourOptions = (late: boolean, chosen: number | null, limits: TimeLi
   });
 
 /** The minutes of one hour. `chosen` is the whole time, which need not be one of them. */
-export const minuteOptions = (hour: number, chosen: number | null, limits: TimeLimits): ClockOption[] =>
+export const minuteOptions = (hour: number, chosen: number | null, { limits, language }: { limits: TimeLimits; language: string }): ClockOption[] =>
   minutesOf(limits.step).map((value) => {
     const time = hour * 60 + value;
-    return { value, text: pad(value), name: formatTime(textOf(time)), turn: value * 6, selected: time === chosen, blocked: !isInside(time, limits) };
+    return { value, text: pad(value), name: formatTime(textOf(time), language), turn: value * 6, selected: time === chosen, blocked: !isInside(time, limits) };
   });

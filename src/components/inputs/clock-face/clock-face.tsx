@@ -5,7 +5,7 @@ import type { VNode } from '@stencil/core';
 import { formatTime, pad } from '../../../shared/times';
 import { HALF_DAY, hourOptions, minuteOptions, nearest, readTime, textOf, timesIn } from './clock-face.helpers';
 import type { ClockFaceSelectDetail, ClockOption, ClockView, MinuteStep, TimeLimits } from './clock-face.types';
-import { textOf as textIn } from '../../../shared/language/language';
+import { languageOf, textOf as textIn } from '../../../shared/language/language';
 
 /**
  * A clock for choosing a time of day. The person chooses the hour on the dial, then the minute. The numbers are a
@@ -80,8 +80,8 @@ export class CfClockFace {
 
   private get options(): ClockOption[] {
     return this.view === 'hour'
-      ? hourOptions(this.late, this.hour, this.limits)
-      : minuteOptions(this.hour ?? (this.late ? 12 : 0), this.time, this.limits);
+      ? hourOptions(this.late, this.hour, { limits: this.limits, language: languageOf(this.host) })
+      : minuteOptions(this.hour ?? (this.late ? 12 : 0), this.time, { limits: this.limits, language: languageOf(this.host) });
   }
 
   // The index of the number in the Tab order: the one with focus, else the chosen one, else the first that can be chosen.
@@ -194,7 +194,7 @@ export class CfClockFace {
         <span class="cf-clock-face__colon" aria-hidden="true">:</span>
         {this.renderUnit('minute', time === null ? '' : pad(time % 60))}
         <cf-segmented-control part="half" class="cf-clock-face__half" label={textIn(this.host, 'amOrPm')} value={this.late ? 'pm' : 'am'}
-          options={[{ value: 'am', label: 'a.m.', disabled: !this.hasTimes(false) }, { value: 'pm', label: 'p.m.', disabled: !this.hasTimes(true) }]}
+          options={[{ value: 'am', label: textIn(this.host, 'am'), disabled: !this.hasTimes(false) }, { value: 'pm', label: textIn(this.host, 'pm'), disabled: !this.hasTimes(true) }]}
           onInput={this.handleHalf}></cf-segmented-control>
       </div>
     );
@@ -232,7 +232,7 @@ export class CfClockFace {
   }
 
   render(): VNode {
-    const chosen = formatTime(this.time === null ? '' : this.value);
+    const chosen = formatTime(this.time === null ? '' : this.value, languageOf(this.host));
     return (
       <div part="clock" class={{ 'cf-clock-face': true, 'cf-clock-face--plain': this.plain }} role="group"
         aria-label={chosen ? `${this.label ?? textIn(this.host, 'time')}, ${chosen}` : this.label ?? textIn(this.host, 'time')}>

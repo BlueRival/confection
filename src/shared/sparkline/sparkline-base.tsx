@@ -54,8 +54,8 @@ export abstract class CfSparklineBase extends CfSkeletonElement {
     const values = numbersOf(this.data ?? []);
     if (!values.length) return this.label ? textOf(this.host, 'labelNoData', { label: this.label }) : textOf(this.host, 'noData');
     const f = (v: number): string => formatValue(v, { format: this.format, unit: this.unit });
-    const text = `from ${f(values[0] ?? 0)} to ${f(values.at(-1) ?? 0)}, low ${f(Math.min(...values))}, high ${f(Math.max(...values))}`;
-    return this.label ? `${this.label}: ${text}` : text;
+    const text = textOf(this.host, 'trend', { first: f(values[0] ?? 0), last: f(values.at(-1) ?? 0), low: f(Math.min(...values)), high: f(Math.max(...values)) });
+    return this.label ? textOf(this.host, 'labelText', { label: this.label, text }) : text;
   }
 
   // The marks inside the drawing, `w` by `plotH` px, for the values with at least 2 numbers.

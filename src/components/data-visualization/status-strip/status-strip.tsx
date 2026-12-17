@@ -5,7 +5,8 @@ import type { EventEmitter } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { CfChart } from '../../../shared/chart';
 import type { ChartPoint, ChartReading, ChartRow } from '../../../shared/chart.helpers';
-import { time, LONG, SHORT } from '../../../shared/chart-parts/chart-parts';
+import { time } from '../../../shared/chart-parts/chart-parts';
+import { dateFormat } from '../../../shared/language/formats';
 import { BLOCK, GAP, PITCH, STRIDE, STATUS, statusOf, statusLabel } from './status-strip.helpers';
 import type { StripLayout } from './status-strip.types';
 import { textOf } from '../../../shared/language/language';
@@ -59,14 +60,14 @@ export class CfStatusStrip extends CfChart {
 
   override get height(): number { return this.days.length ? this.layout.rows * STRIDE - 10 : 0; }
 
-  protected override get points(): ChartPoint[] { return this.days.map((d) => ({ label: LONG.format(time(d.date)), value: null })); }
+  protected override get points(): ChartPoint[] { return this.days.map((d) => ({ label: dateFormat(this.language, 'long').format(time(d.date)), value: null })); }
   protected override get tableColumns(): string[] { return [textOf(this.host, 'date'), textOf(this.host, 'status'), textOf(this.host, 'note')]; }
-  protected override get tableRows(): string[][] { return this.days.map((d) => [LONG.format(time(d.date)), textOf(this.host, statusLabel(d)), String(d.note || textOf(this.host, 'none'))]); }
+  protected override get tableRows(): string[][] { return this.days.map((d) => [dateFormat(this.language, 'long').format(time(d.date)), textOf(this.host, statusLabel(d)), String(d.note || textOf(this.host, 'none'))]); }
 
   protected override reading(i: number = this.active): ChartReading | null {
     const d = this.days[i];
     if (!d) return null;
-    return { value: `${textOf(this.host, statusLabel(d))}${d.note ? `. ${String(d.note)}` : ''}`, label: LONG.format(time(d.date)) };
+    return { value: `${textOf(this.host, statusLabel(d))}${d.note ? `. ${String(d.note)}` : ''}`, label: dateFormat(this.language, 'long').format(time(d.date)) };
   }
 
   protected override handleKey(event: KeyboardEvent): void {
@@ -131,7 +132,7 @@ export class CfStatusStrip extends CfChart {
     return (
       <div class="cf-chart-tooltip" part="tooltip" aria-hidden="true">
         <span class="cf-chart-tooltip__value">{textOf(this.host, statusLabel(d))}</span>
-        <span class="cf-chart-tooltip__label">{LONG.format(time(d.date))}</span>
+        <span class="cf-chart-tooltip__label">{dateFormat(this.language, 'long').format(time(d.date))}</span>
         {d.note ? <span class="cf-chart-tooltip__label">{String(d.note)}</span> : null}
       </div>
     );
@@ -171,8 +172,8 @@ export class CfStatusStrip extends CfChart {
     const last = days[Math.min(days.length, (r + 1) * perRow) - 1];
     return (
       <Fragment>
-        <text class="cf-chart-axis__category" x="0" y={r * STRIDE + BLOCK + 20}>{SHORT.format(time(first?.date))}</text>
-        <text class="cf-chart-axis__category" x={Math.min(w, Math.min(days.length - r * perRow, perRow) * pitch - GAP)} y={r * STRIDE + BLOCK + 20} text-anchor="end">{SHORT.format(time(last?.date))}</text>
+        <text class="cf-chart-axis__category" x="0" y={r * STRIDE + BLOCK + 20}>{dateFormat(this.language, 'short').format(time(first?.date))}</text>
+        <text class="cf-chart-axis__category" x={Math.min(w, Math.min(days.length - r * perRow, perRow) * pitch - GAP)} y={r * STRIDE + BLOCK + 20} text-anchor="end">{dateFormat(this.language, 'short').format(time(last?.date))}</text>
       </Fragment>
     );
   }

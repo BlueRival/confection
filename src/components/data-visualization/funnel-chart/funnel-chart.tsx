@@ -106,7 +106,7 @@ export class CfFunnelChart extends CfChart {
     return { stages, lines, left, right, text, width, center: (left + right) / 2, band: bandScale(stages.length, [TOP, this.height - TOP], { padding: 0.36, maxMark: 48 }) };
   }
 
-  private ofFirstText(share: number | null): string { return share === null ? '' : `${shareText(share)} of first`; }
+  private ofFirstText(share: number | null): string { return share === null ? '' : textOf(this.host, 'shareOfFirst', { share: shareText(share) }); }
 
   protected override renderPlot(w: number): VNode | null {
     if (!this.stages.length) return null;

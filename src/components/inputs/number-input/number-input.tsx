@@ -3,13 +3,14 @@
 import { AttachInternals, Component, Element, Listen, Prop, State, h } from '@stencil/core';
 import { CfTextControl } from '../../../shared/text-control';
 import { liveValue } from '../../../shared/live';
-import { textOf } from '../../../shared/language/language';
+import { numberFormat } from '../../../shared/language/formats';
+import { languageOf, textOf } from '../../../shared/language/language';
 
 // Digits with an optional minus sign, optional groups of thousands separated by commas, and an optional decimal part.
 const PLAIN = /^-?(\d+\.?\d*|\.\d+)$/;
 const GROUPED = /^-?\d{1,3}(,\d{3})+(\.\d*)?$/;
 
-const format = (n: number): string => n.toLocaleString('en-US', { maximumFractionDigits: 20 });
+const format = (n: number, language: string): string => numberFormat(language, { maximumFractionDigits: 20 }).format(n);
 
 /**
  * A single-line field for a number, with an optional prefix and suffix. It is a text field with a numeric keyboard
@@ -78,8 +79,8 @@ export class CfNumberInput extends CfTextControl {
     const n = this.valueAsNumber;
     if (Number.isNaN(n)) return this.integer ? 'Enter a whole number using digits, such as 1,250' : 'Enter a number using digits, such as 1,250 or 12.5';
     if (this.integer && !Number.isInteger(n)) return textOf(this.host, 'enterWholeNumber');
-    if (this.min !== undefined && !Number.isNaN(this.min) && n < this.min) return textOf(this.host, 'enterAtLeast', { min: format(this.min) });
-    if (this.max !== undefined && !Number.isNaN(this.max) && n > this.max) return textOf(this.host, 'enterAtMost', { max: format(this.max) });
+    if (this.min !== undefined && !Number.isNaN(this.min) && n < this.min) return textOf(this.host, 'enterAtLeast', { min: format(this.min, languageOf(this.host)) });
+    if (this.max !== undefined && !Number.isNaN(this.max) && n > this.max) return textOf(this.host, 'enterAtMost', { max: format(this.max, languageOf(this.host)) });
     return '';
   }
 

@@ -89,7 +89,7 @@ export class CfRoadmapChart extends CfChart {
     const item = this.ordered[i];
     if (!item) return null;
     const lane = this.laneList.find((l) => l.key === item.lane)?.label ?? '';
-    const span = quarter(item.start) === quarter(item.end) ? quarterLabel(quarter(item.start)) : `${quarterLabel(quarter(item.start))} to ${quarterLabel(quarter(item.end))}`;
+    const span = quarter(item.start) === quarter(item.end) ? quarterLabel(quarter(item.start)) : textOf(this.host, 'fromTo', { from: quarterLabel(quarter(item.start)), to: quarterLabel(quarter(item.end)) });
     return { value: `${statusWords(this.host)[statusOf(item)]}, ${span}`, label: `${item.label}, ${lane}` };
   }
 

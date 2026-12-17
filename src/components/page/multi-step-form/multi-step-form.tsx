@@ -171,11 +171,11 @@ export class CfMultiStepForm {
     const percent = this.returning ? 100 : Math.round((this.step / Math.max(1, steps.length)) * 100);
     return (
       <form noValidate onSubmit={this.handleContinue} onKeyDown={this.handleKeydown}>
-        <cf-form-page part="page" eyebrow={`${this.stepLabel ?? textOf(this.host, 'step')} ${this.step + 1} of ${steps.length}`} heading={current ? itemText(current, 'heading') : ''}
+        <cf-form-page part="page" eyebrow={textOf(this.host, 'namedStepOf', { label: this.stepLabel ?? textOf(this.host, 'step'), step: this.step + 1, count: steps.length })} heading={current ? itemText(current, 'heading') : ''}
           heading-level={this.headingLevel}>
           {this.step > 0 || this.returning ? <cf-button slot="nav" class="cf-multi-step-form__back" variant="tertiary" iconStart="arrow-left" onClick={this.handleBack}>{this.backLabel ?? textOf(this.host, 'back')}</cf-button> : null}
           <cf-error-summary slot="errors" errors={this.errors}></cf-error-summary>
-          <cf-progress-bar slot="progress" size="sm" label={this.progressLabel ?? textOf(this.host, 'progress')} value={percent} valueText={`${percent} percent complete`}></cf-progress-bar>
+          <cf-progress-bar slot="progress" size="sm" label={this.progressLabel ?? textOf(this.host, 'progress')} value={percent} valueText={textOf(this.host, 'percentDone', { percent })}></cf-progress-bar>
           <slot name={this.steps.slotName(this.step)}></slot>
           <cf-button slot="actions" type="submit">{this.continueLabel ?? textOf(this.host, 'continue')}</cf-button>
           {this.saveLabel ? <cf-button slot="actions" variant="secondary" onClick={this.handleSave}>{this.saveLabel}</cf-button> : null}

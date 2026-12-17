@@ -164,7 +164,7 @@ export abstract class CfDataTableBase extends CfSkeletonElement {
 
   private toggleRow(id: string | number, checked: boolean): void {
     const next = checked ? [...this.selectedIds, id] : this.selectedIds.filter((x) => x !== id);
-    this.setSelection(next, `${next.length} selected`);
+    this.setSelection(next, textOf(this.host, 'numberSelected', { count: next.length }));
   }
 
   private toggleAll(checked: boolean): void {

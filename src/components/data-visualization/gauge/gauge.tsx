@@ -76,7 +76,7 @@ export class CfGauge extends CfChart {
   private get banded(): boolean { return (this.bands ?? []).length > 0; }
 
   // The name of a band in the text, or of the whole range when there are no bands.
-  private nameOf(b: GaugeBand): string { return this.banded ? `${b.label} band` : b.label; }
+  private nameOf(b: GaugeBand): string { return this.banded ? textOf(this.host, 'namedBand', { label: b.label }) : b.label; }
 
   // The band that holds the value. A value on the edge of two bands belongs to the higher one.
   private get current(): GaugeBand {

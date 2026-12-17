@@ -9,9 +9,11 @@ import {
 import type { DateLimits } from '../../../shared/dates';
 import { Icon } from '../../../shared/icon/icon';
 import type { CalendarSelectDetail, DateDisabled } from './calendar.types';
+import { dateText } from '../../../shared/language/formats';
+import { languageOf, textOf } from '../../../shared/language/language';
 
-const SHORT_DAYS = ['Su', 'Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa'];
-const LONG_DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
+// The days of one week from Sunday, January 4, 2026, which name the columns in the language of the page.
+const WEEK = Array.from({ length: 7 }, (_, i) => `2026-01-0${i + 4}`);
 
 interface DayState {
   selected: boolean;
@@ -260,6 +262,7 @@ export class CfCalendar {
   }
 
   private renderDay(date: string, tabDate: string): VNode {
+    const language = languageOf(this.host);
     const [, , day] = parts(date) ?? [0, 0, 0];
     const s = this.dayState(date);
     const off = blocked(date, this.limits);
@@ -277,14 +280,14 @@ export class CfCalendar {
       <td part="day" role="gridcell" class={classes} data-date={date} tabindex={date === tabDate ? '0' : '-1'}
         aria-selected={selectedLike ? 'true' : 'false'}
         aria-disabled={off ? 'true' : undefined} aria-current={isToday ? 'date' : undefined}
-        aria-label={`${formatFull(date)}${isToday ? ', today' : ''}`}>
+        aria-label={isToday ? textOf(this.host, 'dayIsToday', { date: formatFull(date, language) }) : formatFull(date, language)}>
         <span class="cf-calendar__day" aria-hidden="true">{day}</span>
       </td>
     );
   }
 
   private renderNav(direction: 'prev' | 'next', blockedNav: boolean): VNode {
-    const label = direction === 'prev' ? 'Previous month' : 'Next month';
+    const label = textOf(this.host, direction === 'prev' ? 'previousMonth' : 'nextMonth');
     const step = (): void => this.shiftMonth(direction === 'prev' ? -1 : 1);
     return (
       <button part="nav-button" type="button" class="cf-calendar__nav" aria-label={label} disabled={blockedNav} onClick={step}>
@@ -319,7 +322,7 @@ export class CfCalendar {
       <div part="month" class="cf-calendar__month">
         <div part="header" class="cf-calendar__header">
           {index === 0 ? this.renderNav('prev', prevBlocked) : <span class="cf-calendar__nav-space"></span>}
-          <div part="title" class="cf-calendar__title" id={titleId} aria-live="polite">{formatMonth(first)}</div>
+          <div part="title" class="cf-calendar__title" id={titleId} aria-live="polite">{formatMonth(first, languageOf(this.host))}</div>
           {index === count - 1 ? this.renderNav('next', nextBlocked) : <span class="cf-calendar__nav-space"></span>}
         </div>
         <table part="grid" class="cf-calendar__grid" role="grid" aria-labelledby={titleId}
@@ -327,7 +330,7 @@ export class CfCalendar {
           onPointerLeave={this.handleLeave}>
           <thead>
             <tr role="row">
-              {SHORT_DAYS.map((d, i) => <th part="weekday" scope="col" class="cf-calendar__weekday" abbr={LONG_DAYS[i]}>{d}</th>)}
+              {WEEK.map((day) => <th part="weekday" scope="col" class="cf-calendar__weekday" abbr={dateText(languageOf(this.host), day, 'weekdayLong')}>{dateText(languageOf(this.host), day, 'weekdayShort')}</th>)}
             </tr>
           </thead>
           <tbody>

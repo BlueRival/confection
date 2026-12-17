@@ -117,7 +117,7 @@ export class CfCheckYourAnswers {
         <cf-form-page part="page" eyebrow={this.eyebrow || undefined} heading={this.heading} heading-level={this.headingLevel}>
           {this.backLabel ? <cf-button slot="nav" class="cf-multi-step-form__back" variant="tertiary" iconStart="arrow-left" onClick={this.handleBack}>{this.backLabel}</cf-button> : null}
           <cf-error-summary slot="errors" errors={errors}></cf-error-summary>
-          {this.progress > 0 ? <cf-progress-bar slot="progress" size="sm" label={this.progressLabel ?? textOf(this.host, 'progress')} value={this.progress} valueText={`${this.progress} percent complete`}></cf-progress-bar> : null}
+          {this.progress > 0 ? <cf-progress-bar slot="progress" size="sm" label={this.progressLabel ?? textOf(this.host, 'progress')} value={this.progress} valueText={textOf(this.host, 'percentDone', { percent: this.progress })}></cf-progress-bar> : null}
           {this.slots.has('status') ? <div slot="status"><slot name="status"></slot></div> : null}
           <div part="content" class="cf-check-your-answers">
             <slot></slot>

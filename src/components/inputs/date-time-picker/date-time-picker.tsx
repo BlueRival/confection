@@ -5,7 +5,7 @@ import { CfFieldPair } from '../../../shared/field-pair';
 import type { PairProblem } from '../../../shared/field-pair';
 import type { DateDisabled } from '../calendar/calendar.types';
 import { formatDateTime, joinDateTime, splitDateTime } from './date-time-picker.helpers';
-import { textOf } from '../../../shared/language/language';
+import { languageOf, textOf } from '../../../shared/language/language';
 
 /**
  * A date picker and a time picker in one group, for one moment such as the start of a maintenance window. Both accept
@@ -84,8 +84,9 @@ export class CfDateTimePicker extends CfFieldPair {
   private get limitProblem(): string {
     const chosen = joinDateTime({ date: this._date, time: this._time });
     if (!chosen) return '';
-    if (this.min && chosen < this.min) return `Enter a date and time on or after ${formatDateTime(splitDateTime(this.min))}`;
-    if (this.max && chosen > this.max) return `Enter a date and time on or before ${formatDateTime(splitDateTime(this.max))}`;
+    const language = languageOf(this.host);
+    if (this.min && chosen < this.min) return textOf(language, 'dateTimeTooEarly', { date: formatDateTime(splitDateTime(this.min), language) });
+    if (this.max && chosen > this.max) return textOf(language, 'dateTimeTooLate', { date: formatDateTime(splitDateTime(this.max), language) });
     return '';
   }
 
@@ -93,9 +94,9 @@ export class CfDateTimePicker extends CfFieldPair {
   protected override get pairProblem(): PairProblem | null {
     if (this.limitProblem) return { text: this.limitProblem, at: this._date === splitDateTime(this.min || this.max).date ? 1 : 0, missing: false };
     const [noDate, noTime] = [!this._date && !this._own[0], !this._time && !this._own[1]];
-    if (noDate && noTime) return this.required ? { text: 'Enter a date and a time', at: 0, missing: true } : null;
-    if (noDate) return { text: 'Enter a date to go with the time', at: 0, missing: true };
-    return noTime ? { text: 'Enter a time to go with the date', at: 1, missing: true } : null;
+    if (noDate && noTime) return this.required ? { text: textOf(this.host, 'enterDateAndTime'), at: 0, missing: true } : null;
+    if (noDate) return { text: textOf(this.host, 'enterDateWithTime'), at: 0, missing: true };
+    return noTime ? { text: textOf(this.host, 'enterTimeWithDate'), at: 1, missing: true } : null;
   }
 
   protected override readPickers(date: HTMLCfDatePickerElement, time: HTMLCfTimePickerElement): void {

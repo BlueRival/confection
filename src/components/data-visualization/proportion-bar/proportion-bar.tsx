@@ -76,7 +76,7 @@ export class CfProportionBar extends CfChart {
   protected override reading(i: number = this.active): ChartReading | null {
     const p = this.points[i];
     if (!p) return null;
-    return { value: formatValue(p.value, this.fmt), label: `${p.label}, ${pct(p.share)} of ${formatValue(this.total, this.fmt)}` };
+    return { value: formatValue(p.value, this.fmt), label: textOf(this.host, 'shareOfWhole', { label: p.label, share: pct(p.share), total: formatValue(this.total, this.fmt) }) };
   }
 
   // The tooltip opens under the bar, because the bar is too thin to hold it above. The base class placement is not used.

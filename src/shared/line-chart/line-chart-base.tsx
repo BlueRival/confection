@@ -7,7 +7,8 @@ import { CfChart } from '../chart';
 import { formatValue } from '../chart.helpers';
 import type { ChartPoint, ChartReading, ChartRow } from '../chart.helpers';
 import { applyDefaults } from '../defaults';
-import { referenceLine, chartAnnotation, spreadLabels, valueRow, endLabel, labelBox, dateAxisLabels, AXIS_GLYPH, FONT as LABEL_FONT, tickColumn, LONG, SHORT, time } from '../chart-parts/chart-parts';
+import { referenceLine, chartAnnotation, spreadLabels, valueRow, endLabel, labelBox, dateAxisLabels, AXIS_GLYPH, FONT as LABEL_FONT, tickColumn, time } from '../chart-parts/chart-parts';
+import { dateFormat } from '../language/formats';
 import { nth } from '../chart-parts/chart-parts.labels';
 import type { Path } from '../chart-parts/chart-parts.labels';
 import type { ChartReference } from '../../components/data-visualization/reference-line/reference-line.types';
@@ -73,17 +74,17 @@ export abstract class CfLineChartBase extends CfChart {
   protected slotOf(s: LineSeries, i: number): number { return Math.min(8, Math.max(1, s.slot ?? i + 1)); }
 
   // One reading per date. The value text lists every series at that date, so the live announcement reads them all.
-  protected override get points(): ChartPoint[] { return this.dates.map((d) => ({ label: LONG.format(time(d.date)), value: null, date: d.date })); }
+  protected override get points(): ChartPoint[] { return this.dates.map((d) => ({ label: dateFormat(this.language, 'long').format(time(d.date)), value: null, date: d.date })); }
   protected override get tableColumns(): string[] { return [this.dateLabel ?? textOf(getElement(this), 'date'), ...this.series.map((s) => s.label)]; }
   protected override get tableRows(): string[][] {
-    return this.dates.map((d) => [LONG.format(time(d.date)), ...this.series.map((s) => formatValue(d.values?.[s.key] ?? null, this.fmt))]);
+    return this.dates.map((d) => [dateFormat(this.language, 'long').format(time(d.date)), ...this.series.map((s) => formatValue(d.values?.[s.key] ?? null, this.fmt))]);
   }
 
   protected override reading(i: number = this.active): ChartReading | null {
     const d = this.dates[i];
     if (!d) return null;
     const text = this.series.map((s) => `${s.label} ${formatValue(d.values?.[s.key] ?? null, this.fmt)}`).join(', ');
-    return { value: text, label: LONG.format(time(d.date)) };
+    return { value: text, label: dateFormat(this.language, 'long').format(time(d.date)) };
   }
 
   override componentDidRender(): void {
@@ -137,7 +138,7 @@ export abstract class CfLineChartBase extends CfChart {
     if (!d) return null;
     return (
       <div class="cf-chart-tooltip" part="tooltip" aria-hidden="true">
-        <span class="cf-chart-tooltip__label">{LONG.format(time(d.date))}</span>
+        <span class="cf-chart-tooltip__label">{dateFormat(this.language, 'long').format(time(d.date))}</span>
         {this.series.map((s, i) => (
           <div class="cf-line-chart__tooltip-row">
             <span class={`cf-chart-tooltip__key cf-line-chart__key--s${this.slotOf(s, i)}`}></span>
@@ -185,7 +186,7 @@ export abstract class CfLineChartBase extends CfChart {
   // The date labels: an ordered axis keeps its first and last label, and leaves out the ones between that would touch them.
   private renderDateLabels(p: Plot, plotH: number): VNode[] {
     const y = plotH - p.bottom + 20;
-    const labels = dateAxisLabels({ ts: p.ts, room: p.w - p.right - p.left, x: p.x, text: (t) => SHORT.format(t), start: p.left, y, size: LABEL_FONT });
+    const labels = dateAxisLabels({ ts: p.ts, room: p.w - p.right - p.left, x: p.x, text: (t) => dateFormat(this.language, 'short').format(t), start: p.left, y, size: LABEL_FONT });
     return labels.map(({ text, x: lx, anchor }) => <text class="cf-chart-axis__category" x={lx} y={y} text-anchor={anchor}>{text}</text>);
   }
 

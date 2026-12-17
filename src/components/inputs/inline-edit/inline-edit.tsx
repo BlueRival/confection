@@ -215,7 +215,7 @@ export class CfInlineEdit {
 
   private endEditing(): void {
     if (active === this) active = null;
-    if (!this.cancelled) this.announcement = `${this.fieldLabel} updated`;
+    if (!this.cancelled) this.announcement = textOf(this.host, 'fieldUpdated', { field: this.fieldLabel });
   }
 
   componentWillLoad(): void {

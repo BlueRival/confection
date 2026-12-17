@@ -2,11 +2,21 @@
 import { AttachInternals, Component, Element, Prop, State, h } from '@stencil/core';
 import { CfFormControl } from '../../../shared/form-control';
 import type { NativeControl } from '../../../shared/form-control';
-import { compare, formatUS, isReal, parts, toISO } from '../../../shared/dates';
+import { compare, formatNumeric, isReal, parts, toISO } from '../../../shared/dates';
+import { dateOrder } from '../../../shared/language/formats';
+import type { TextKey } from '../../../shared/language/english';
+import { languageOf, textOf } from '../../../shared/language/language';
 import { liveValue } from '../../../shared/live';
 
 type FieldName = 'month' | 'day' | 'year';
 const FIELD_NAMES: FieldName[] = ['month', 'day', 'year'];
+// The sentence for the fields left empty, named in the order of FIELD_NAMES.
+const NEEDS: Readonly<Record<string, TextKey>> = {
+  month: 'dateNeedsMonth', day: 'dateNeedsDay', year: 'dateNeedsYear',
+  'month day': 'dateNeedsMonthAndDay', 'month year': 'dateNeedsMonthAndYear', 'day year': 'dateNeedsDayAndYear',
+};
+// An example of the 3 fields filled in.
+const EXAMPLE: Readonly<Record<FieldName, string>> = { month: '4', day: '27', year: '1984' };
 
 const digits = (text: string | null | undefined): string => String(text ?? '').replace(/\D/g, '');
 
@@ -81,10 +91,14 @@ export class CfDateInput extends CfFormControl {
   get problem(): string {
     const missing = FIELD_NAMES.filter((name) => !this.fieldText(name));
     if (missing.length === 3) return '';
-    if (missing.length) return `The date must include a ${missing.join(' and a ')}`;
-    if (!this.fieldDate) return this._year.length !== 4 ? 'Enter a year with 4 digits, for example 1984' : 'Enter a real date, for example 4 27 1984';
-    if (this.min && compare(this.fieldDate, this.min) < 0) return `Enter a date on or after ${formatUS(this.min)}`;
-    if (this.max && compare(this.fieldDate, this.max) > 0) return `Enter a date on or before ${formatUS(this.max)}`;
+    const language = languageOf(this.host);
+    if (missing.length) return textOf(language, NEEDS[missing.join(' ')] ?? 'enterDate');
+    if (!this.fieldDate) {
+      return this._year.length !== 4 ? textOf(language, 'yearNeedsFourDigits', { year: EXAMPLE.year })
+        : textOf(language, 'dateNotRealFields', { example: dateOrder(language).order.map((part) => EXAMPLE[part]).join(' ') });
+    }
+    if (this.min && compare(this.fieldDate, this.min) < 0) return textOf(language, 'dateTooEarly', { date: formatNumeric(this.min, language) });
+    if (this.max && compare(this.fieldDate, this.max) > 0) return textOf(language, 'dateTooLate', { date: formatNumeric(this.max, language) });
     return '';
   }
 
@@ -98,7 +112,7 @@ export class CfDateInput extends CfFormControl {
     if (!control) return;
     const problem = this.error || this.problem;
     if (problem) this.internals.setValidity({ customError: true }, problem, control);
-    else if (this.required && !this.fieldDate) this.internals.setValidity({ valueMissing: true }, 'Enter a date', control);
+    else if (this.required && !this.fieldDate) this.internals.setValidity({ valueMissing: true }, textOf(this.host, 'enterDate'), control);
     else this.internals.setValidity({});
   }
 
@@ -158,9 +172,7 @@ export class CfDateInput extends CfFormControl {
           {this.renderHint()}
           {this.renderError()}
           <div part="fields" class="cf-date-input__fields">
-            {this.renderField('month', 'Month', 2)}
-            {this.renderField('day', 'Day', 2)}
-            {this.renderField('year', 'Year', 4)}
+            {dateOrder(languageOf(this.host)).order.map((part) => this.renderField(part, textOf(this.host, part), part === 'year' ? 4 : 2))}
           </div>
         </div>
       </fieldset>

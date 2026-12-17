@@ -17,29 +17,21 @@ const KEY = /(?<![=!]==\s)'(\w+)'/g;
 // tag, or a quoted sentence or choice of words inside braces of the markup.
 const WRITTEN = new RegExp([
   /\b(?:aria-label|aria-description|aria-roledescription|label|heading|title|placeholder|alt)="([A-Za-z][^"{]*)"/.source,
-  /(?<!=)>\s*([A-Za-z][A-Za-z ,.!?']*[A-Za-z.!?])\s*</.source,
+  /(?<!=)>\s*(\(?[A-Za-z][A-Za-z ,.!?':]*[A-Za-z.!?:)])\s*</.source,
   /\{'([A-Za-z][^']*)'\}/.source,
   /\? '([A-Z][a-z][^']*)' : '([A-Z][a-z][^']*)'\}/.source,
 ].join('|'), 'g');
 // A capitalized word or phrase in quotes anywhere in the code, which reaches a page however it travels: a column name, a fallback, a word of a state.
 // A sentence that starts a template, such as `Showing ${name}`, is caught the same way.
 const PHRASE = /'([A-Z][a-z]+(?: [A-Za-z]+)*\.?)'|`([A-Z][a-z]+ [^`$]*)/g;
+// Lowercase words between the values of a template, such as `${count} selected` or `${from} to ${to}`, are a sentence in English as well.
+const BETWEEN = /\} ([a-z]{2,}(?: [a-z]+)*)[ .,:]*(?:\$\{|`)|`([a-z]{2,}(?: [a-z]+)*) \$\{/g;
 // An error a function throws is read by the developer who called it wrongly, in English, the language of the code.
 const THROWN = /new \w*Error\((?:[^()]|\([^()]*\))*\)/g;
 // Quoted capitalized words that are not text: names of keys of the keyboard and of a kind of dragged data, which no person reads.
 const NOT_TEXT = new Set(['Escape', 'Enter', 'Home', 'End', 'Tab', 'Shift', 'Backspace', 'Delete', 'Space', 'PageUp', 'PageDown', 'Files']);
 // Names written in their own language in every language: the states of the United States, as an address or a map names them, and each language as a language selector names it.
 const OWN_NAME_FILES = /((address-entry|choropleth-map)\.helpers|language-selector)\.tsx?$/;
-// Files that still write dates, times and numbers in English. They move to the language of the page next; this list only gets shorter.
-const DATE_FILES_LEFT = new Set([
-  'components/data-visualization/throughput-chart/throughput-chart.helpers.ts', 'components/inputs/calendar/calendar.tsx',
-  'components/inputs/date-input/date-input.tsx', 'components/inputs/date-picker/date-picker.tsx', 'components/inputs/date-range-picker/date-range-picker.tsx',
-  'components/inputs/date-time-picker/date-time-picker.tsx', 'components/inputs/period-picker/period-picker.helpers.ts',
-  'components/inputs/period-picker/period-picker.tsx', 'components/inputs/period-selection/period-selection.helpers.ts',
-  'components/inputs/period-selection/period-selection.tsx', 'components/inputs/time-picker/time-picker.tsx',
-  'components/inputs/time-range-picker/time-range-picker.tsx', 'shared/chart.helpers.ts', 'shared/column-chart/column-chart.helpers.ts',
-  'shared/dates.ts', 'shared/times.ts',
-].map((file) => file.split('/').join(path.sep)));
 // Comments are not written on a page.
 const COMMENT = /\/\*[\s\S]*?\*\/|^\s*\/\/.*$/gm;
 
@@ -69,9 +61,15 @@ describe('the English texts', () => {
   });
 
   it('leave no capitalized phrase in the code but the state words a setting takes as its value', () => {
-    const stray = files().filter((file) => !OWN_NAME_FILES.test(file) && !DATE_FILES_LEFT.has(file) && !file.endsWith(`language${path.sep}state-words.ts`)).flatMap((file) =>
+    const stray = files().filter((file) => !OWN_NAME_FILES.test(file) && !file.endsWith(`language${path.sep}state-words.ts`)).flatMap((file) =>
       [...fs.readFileSync(path.join(SOURCE, file), 'utf8').replace(COMMENT, '').replace(THROWN, '').matchAll(PHRASE)].map((found) => found[1] ?? found[2] ?? '')
         .filter((phrase) => !NOT_TEXT.has(phrase) && !phrase.startsWith('Arrow') && !(phrase.toLowerCase() in STATE_WORDS)).map((phrase) => `${file}: ${phrase}`));
     expect(stray).toEqual([]);
+  });
+
+  it('leave no sentence built of values and English words in a template', () => {
+    const built = files().filter((file) => !file.endsWith('components.d.ts')).flatMap((file) =>
+      [...fs.readFileSync(path.join(SOURCE, file), 'utf8').replace(COMMENT, '').replace(THROWN, '').matchAll(BETWEEN)].map((found) => `${file}: ${found[1] ?? found[2] ?? ''}`));
+    expect(built).toEqual([]);
   });
 });

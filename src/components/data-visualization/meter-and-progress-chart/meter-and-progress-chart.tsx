@@ -80,8 +80,10 @@ export class CfMeterAndProgressChart extends CfChart {
   protected override reading(i: number = this.active): ChartReading | null {
     const p = this.points[i];
     if (!p) return null;
-    const target = p.target ? `target ${formatValue(p.target, this.fmt)}, ${this.status(p).replace(/^On/, 'on')}` : 'no target';
-    return { value: formatValue(p.value, this.fmt), label: `${p.label}, ${target}` };
+    const label = p.target
+      ? textOf(this.host, 'targetReading', { label: p.label, target: formatValue(p.target, this.fmt), status: this.status(p).replace(/^On/, 'on') })
+      : textOf(this.host, 'noTargetReading', { label: p.label });
+    return { value: formatValue(p.value, this.fmt), label };
   }
 
   // The tooltip opens under the row, because the rows are too close to the top of the plot to hold it above. The base class placement is not used.

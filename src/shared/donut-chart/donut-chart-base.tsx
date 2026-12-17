@@ -40,7 +40,7 @@ export abstract class CfDonutChartBase extends CfChart {
   protected override reading(i: number = this.active): ChartReading | null {
     const p = this.points[i];
     if (!p) return null;
-    return { value: formatValue(p.value, this.fmt), label: `${p.label}, ${pct(p.share)} of ${this.fmtTotal()}` };
+    return { value: formatValue(p.value, this.fmt), label: textOf(this.host, 'shareOfWhole', { label: p.label, share: pct(p.share), total: this.fmtTotal() }) };
   }
 
   override componentDidRender(): void {

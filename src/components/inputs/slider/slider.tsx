@@ -4,7 +4,7 @@ import { AttachInternals, Component, Element, Prop, State, h } from '@stencil/co
 import { CfFormControl } from '../../../shared/form-control';
 import { liveValue } from '../../../shared/live';
 import { numberOf, onTrack, withUnit } from '../../../shared/slider/track';
-import { textOf } from '../../../shared/language/language';
+import { languageOf, textOf } from '../../../shared/language/language';
 
 /**
  * A control that picks a number on a track between a lowest and a highest value. It shows the chosen value and can
@@ -66,7 +66,7 @@ export class CfSlider extends CfFormControl {
   }
 
   private text(n: number): string {
-    return withUnit(n, this.unit ?? '');
+    return withUnit(n, this.unit ?? '', languageOf(this.host));
   }
 
   override formResetCallback(): void {

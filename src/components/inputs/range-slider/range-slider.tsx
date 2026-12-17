@@ -6,7 +6,7 @@ import { liveValue } from '../../../shared/live';
 import { numberText } from '../../../shared/number-text';
 import { numberOf, onTrack, withUnit } from '../../../shared/slider/track';
 import { savedEntries } from '../../../shared/form-state';
-import { textOf } from '../../../shared/language/language';
+import { languageOf, textOf } from '../../../shared/language/language';
 
 type End = 'start' | 'end';
 
@@ -162,7 +162,7 @@ export class CfRangeSlider extends CfField {
       <input part={which} id={which === 'start' ? 'control' : 'end'} type="range"
         class={{ 'cf-slider__input': true, 'cf-range-slider__input': true, 'cf-range-slider__input--front': front }}
         min={this.min} max={this.max} step={this.step} value={String(n)} ref={liveValue(String(n))} disabled={this.disabled}
-        aria-label={`${this.label}, ${which === 'start' ? (this.startLabel ?? textOf(this.host, 'lowest')) : (this.endLabel ?? textOf(this.host, 'highest'))}`} aria-valuetext={withUnit(n, this.unit)}
+        aria-label={`${this.label}, ${which === 'start' ? (this.startLabel ?? textOf(this.host, 'lowest')) : (this.endLabel ?? textOf(this.host, 'highest'))}`} aria-valuetext={withUnit(n, this.unit, languageOf(this.host))}
         aria-invalid={this.shownError ? 'true' : undefined}
         onInput={(event: Event) => this.handleInput(which, event)} onChange={this.tellChange} />
     );
@@ -191,7 +191,7 @@ export class CfRangeSlider extends CfField {
         class={{ 'cf-slider': true, 'cf-slider--error': Boolean(this.error) }}>
         <div class="cf-slider__header">
           {this.renderLabel()}
-          <output part="value" class="cf-slider__value" htmlFor="control end">{`${numberText(numbers.start)} to ${withUnit(numbers.end, this.unit)}`}</output>
+          <output part="value" class="cf-slider__value" htmlFor="control end">{textOf(this.host, 'fromTo', { from: numberText(numbers.start, languageOf(this.host)), to: withUnit(numbers.end, this.unit, languageOf(this.host)) })}</output>
         </div>
         {this.renderHint()}
         {this.renderError()}
@@ -199,7 +199,7 @@ export class CfRangeSlider extends CfField {
           {this.renderTrack(numbers)}
           {this.hideScale ? null : (
             <div part="scale" class="cf-slider__scale" aria-hidden="true">
-              <span>{withUnit(this.min, this.unit)}</span><span>{withUnit(this.max, this.unit)}</span>
+              <span>{withUnit(this.min, this.unit, languageOf(this.host))}</span><span>{withUnit(this.max, this.unit, languageOf(this.host))}</span>
             </div>
           )}
         </div>

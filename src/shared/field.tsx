@@ -9,6 +9,7 @@ import { Prop, h } from '@stencil/core';
 import type { VNode } from '@stencil/core';
 import { FIELD_DRAWN } from './drawn';
 import { Icon } from './icon/icon';
+import { textOf } from './language/language';
 
 export type NativeControl = HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement;
 
@@ -77,20 +78,29 @@ export abstract class CfField {
 
   // Ids of the hint and error, for aria-describedby on the native control.
   get describedBy(): string | undefined {
-    return [this.hint ? 'hint' : '', this.shownError ? 'error' : ''].filter(Boolean).join(' ') || undefined;
+    return [this.shownHint ? 'hint' : '', this.shownError ? 'error' : ''].filter(Boolean).join(' ') || undefined;
+  }
+
+  // The label and the hint as shown. A control whose default label or hint is in the language of the page names it here.
+  protected get shownLabel(): string {
+    return this.label;
+  }
+
+  protected get shownHint(): string {
+    return this.hint;
   }
 
   // The label, hint, and error that sit above every control, in the form-field structure.
   renderLabel(tag: 'label' | 'legend' = 'label'): VNode {
-    const optional = this.optional && !this.required ? [' ', <span class="cf-form-field__optional">(optional)</span>] : null;
+    const optional = this.optional && !this.required ? [' ', <span class="cf-form-field__optional">{textOf(this.host, 'optionalMark')}</span>] : null;
     const classes = `cf-form-field__label${this.hideLabel ? ' cf-visually-hidden-text' : ''}`;
     return tag === 'legend'
-      ? <legend class={classes}>{this.label}{optional}</legend>
-      : <label class={classes} id="label" htmlFor="control">{this.label}{optional}</label>;
+      ? <legend class={classes}>{this.shownLabel}{optional}</legend>
+      : <label class={classes} id="label" htmlFor="control">{this.shownLabel}{optional}</label>;
   }
 
   renderHint(): VNode | null {
-    return this.hint ? <p class="cf-form-field__hint" id="hint">{this.hint}</p> : null;
+    return this.shownHint ? <p class="cf-form-field__hint" id="hint">{this.shownHint}</p> : null;
   }
 
   // Chromium takes the role of paragraph away from a `p` that is a flex box. Without the role a screen reader leaves the error out when it reads the group.
@@ -98,7 +108,7 @@ export abstract class CfField {
     return this.shownError ? (
       <p role="paragraph" class="cf-inline-validation-message" id="error">
         <Icon name="error" class="cf-inline-validation-message__icon" />
-        <span class="cf-visually-hidden-text">Error: </span>{this.shownError}
+        <span class="cf-visually-hidden-text">{textOf(this.host, 'errorBefore')}</span>{this.shownError}
       </p>
     ) : null;
   }

@@ -1,6 +1,8 @@
 // Calendar math, the current date in a time zone, and the reading of typed dates.
 import { describe, expect, it } from 'vitest';
-import { addDays, addMonths, checkText, daysBetween, formatFull, isValidISO, parseUS, startOfWeek, todayIn, todayOf } from './dates.ts';
+import { addDays, addMonths, checkText, daysBetween, formatFull, isValidISO, parseTyped, periodWords, startOfWeek, todayIn, todayOf } from './dates.ts';
+
+const read = (language: string) => (text: string | null): string => parseTyped(text, language);
 
 describe('calendar math', () => {
   it('crosses the end of a month, a year, and February in a leap year, and keeps the last day of a shorter month', () => {
@@ -34,12 +36,17 @@ describe('the current date', () => {
 
 describe('a typed date', () => {
   it('is read with one-digit parts, with "-" or "." between them, and as an ISO date, and is empty when it is not a real date', () => {
-    expect(['10/30/2026', '7/4/2026', ' 7-4-2026 ', '7.4.2026', '2026-10-30'].map(parseUS)).toEqual(['2026-10-30', '2026-07-04', '2026-07-04', '2026-07-04', '2026-10-30']);
-    expect(['02/30/2026', '13/01/2026', 'tomorrow', '10/30/26', '', null].map(parseUS)).toEqual(['', '', '', '', '', '']);
+    expect(['10/30/2026', '7/4/2026', ' 7-4-2026 ', '7.4.2026', '2026-10-30'].map(read('en'))).toEqual(['2026-10-30', '2026-07-04', '2026-07-04', '2026-07-04', '2026-10-30']);
+    expect(['02/30/2026', '13/01/2026', 'tomorrow', '10/30/26', '', null].map(read('en'))).toEqual(['', '', '', '', '', '']);
+  });
+
+  it('is read in the order of the language, and in its own digits', () => {
+    expect([read('es')('30/10/2026'), read('es')('10/30/2026'), read('ja')('2026/10/30'), read('ar')('\u0663\u0660/\u0661\u0660/\u0662\u0660\u0662\u0666')])
+      .toEqual(['2026-10-30', '', '2026-10-30', '2026-10-30']);
   });
 
   it('gets the message for its own problem, accepts both limits themselves, and has no problem when it is empty', () => {
-    const limits = { min: '2026-10-05', max: '2026-10-30', isDateDisabled: (iso: string) => iso === '2026-10-12' };
+    const limits = { min: '2026-10-05', max: '2026-10-30', isDateDisabled: (iso: string) => iso === '2026-10-12', language: 'en' };
     const problem = (text: string): string => checkText(text, limits).problem;
     expect(problem('10/04/2026')).toBe('Enter a date on or after 10/05/2026');
     expect(problem('10/31/2026')).toBe('Enter a date on or before 10/30/2026');
@@ -48,7 +55,17 @@ describe('a typed date', () => {
     expect([checkText('10/05/2026', limits), checkText('10/30/2026', limits), checkText(' ', limits)]).toEqual([{ value: '2026-10-05', problem: '' }, { value: '2026-10-30', problem: '' }, { value: '', problem: '' }]);
   });
 
+  it('states its problem in the format of the language', () => {
+    expect(checkText('soon', { language: 'es' }).problem).toContain('DD/MM/YYYY');
+  });
+
   it('is written in words with its weekday, and as nothing when it is no date', () => {
-    expect([formatFull('2026-10-30'), formatFull('soon'), formatFull(null)]).toEqual(['Friday, October 30, 2026', '', '']);
+    expect([formatFull('2026-10-30', 'en'), formatFull('soon', 'en'), formatFull(null, 'en')]).toEqual(['Friday, October 30, 2026', '', '']);
+  });
+});
+
+describe('a period', () => {
+  it('writes a whole calendar month as the month, and any other period from its first to its last day', () => {
+    expect([periodWords('2026-02-01', '2026-02-28', 'en'), periodWords('2026-02-01', '2026-02-27', 'en')]).toEqual(['February 2026', 'February 1, 2026 to February 27, 2026']);
   });
 });

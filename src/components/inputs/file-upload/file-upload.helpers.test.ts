@@ -6,8 +6,12 @@ const MB = KB * KB;
 
 describe('what a file upload says about files', () => {
   it('writes a size in the largest unit that it fills, and never 1024 of a unit', () => {
-    expect([0, 1023, KB, 1536, MB - KB, MB - 1, MB, 2.5 * MB, 12.4 * MB].map(sizeText)).toEqual(
-      ['0 bytes', '1023 bytes', '1 KB', '2 KB', '1023 KB', '1.0 MB', '1.0 MB', '2.5 MB', '12 MB']);
+    expect([0, 1023, KB, 1536, MB - KB, MB - 1, MB, 2.5 * MB, 12.4 * MB].map((n) => sizeText(n, 'en'))).toEqual(
+      ['0 bytes', '1,023 bytes', '1 KB', '2 KB', '1,023 KB', '1.0 MB', '1.0 MB', '2.5 MB', '12 MB']);
+  });
+
+  it('writes a size in the language of the page', () => {
+    expect([1, 1023, 2.5 * MB].map((n) => sizeText(n, 'es'))).toEqual(['1 byte', '1023 bytes', '2,5 MB']);
   });
 
   it('names a type that has no name of its own by its extension, its kind, or its group', () => {
@@ -19,7 +23,8 @@ describe('what a file upload says about files', () => {
   });
 
   it('writes names in one sentence, with a comma before the last of three or more', () => {
-    expect([['PDF'], ['PDF', 'PNG'], ['PDF', 'PNG', 'CSV']].map(list)).toEqual(['PDF', 'PDF or PNG', 'PDF, PNG, or CSV']);
+    expect([['PDF'], ['PDF', 'PNG'], ['PDF', 'PNG', 'CSV']].map((names) => list(names, 'en'))).toEqual(['PDF', 'PDF or PNG', 'PDF, PNG, or CSV']);
+    expect(list(['PDF', 'PNG'], 'es')).toBe('PDF o PNG');
   });
 
   it('takes a file for the same one only when its name, its size and its time of change are the same', () => {

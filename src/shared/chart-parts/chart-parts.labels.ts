@@ -14,10 +14,6 @@ export type Anchor = 'start' | 'middle' | 'end';
 
 export const DAY = 86400000;
 export const FONT = 13;
-export const SHORT = new Intl.DateTimeFormat('en-US', { month: 'short', day: 'numeric', timeZone: 'UTC' });
-export const LONG = new Intl.DateTimeFormat('en-US', { month: 'long', day: 'numeric', year: 'numeric', timeZone: 'UTC' });
-export const MONTH = new Intl.DateTimeFormat('en-US', { month: 'short', timeZone: 'UTC' });
-export const MONTH_YEAR = new Intl.DateTimeFormat('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' });
 
 // The item of a list at an index (negative counts from the end), or NaN when there is none: a missing number makes a drawing wrong, never a failure.
 export const nth = (list: readonly number[], index: number): number => list.at(index) ?? Number.NaN;

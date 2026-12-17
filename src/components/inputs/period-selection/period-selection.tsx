@@ -2,14 +2,12 @@
 // shadow root.
 import { Component, Element, Prop, State, Watch, Event, h } from '@stencil/core';
 import type { EventEmitter } from '@stencil/core';
-import { formatLong, todayOf } from '../../../shared/dates';
+import { fiscalStartHint, formatNumeric, periodWords, todayOf } from '../../../shared/dates';
 import { headingTag } from '../../../shared/heading';
 import { SlotWatcher } from '../../../shared/slots';
-import { spaced } from '../../../shared/words';
-import { values } from '../../../generated/values';
-import { PRESETS, appliedFor, checkRange, words } from './period-selection.helpers';
+import { EXAMPLES, appliedFor, checkRange, presetsIn } from './period-selection.helpers';
 import type { AppliedPeriod, PeriodPreset, RangeError } from './period-selection.types';
-import { textOf } from '../../../shared/language/language';
+import { languageOf, textOf } from '../../../shared/language/language';
 
 const DEFAULT_PERIOD = 'last30';
 
@@ -60,7 +58,7 @@ export class CfPeriodSelection {
   /** The level of the heading, from 1 to 6, that fits the outline of the page. */
   @Prop({ reflect: true }) headingLevel = 2;
   /** The choices of the period field, each with a value and a label. */
-  @Prop() presets: PeriodPreset[] = PRESETS;
+  @Prop() presets?: PeriodPreset[];
 
   @State() applied: AppliedPeriod = { start: '', end: '', note: '', preset: DEFAULT_PERIOD };
   @State() errors: RangeError[] = [];
@@ -78,7 +76,11 @@ export class CfPeriodSelection {
   // The period in words, with the name of the preset in parentheses.
   private statement(): string {
     const { start, end, note } = this.applied;
-    return `${words(start, end)}${note ? ` (${note})` : ''}`;
+    return `${periodWords(start, end, this.language)}${note ? ` (${note})` : ''}`;
+  }
+
+  private get language(): string {
+    return languageOf(this.host);
   }
 
   connectedCallback(): void {
@@ -90,7 +92,7 @@ export class CfPeriodSelection {
   }
 
   componentWillLoad(): void {
-    this.applied = appliedFor(DEFAULT_PERIOD, this.todayDate());
+    this.applied = appliedFor(DEFAULT_PERIOD, this.todayDate(), this.language);
     // A custom range that is set in the markup is checked at once, so an invalid one shows its errors.
     if (this.period === 'custom' && (this.from || this.to)) this.submit();
     this.recompute();
@@ -101,7 +103,7 @@ export class CfPeriodSelection {
   @Watch('timeZone')
   recompute(): void {
     if (this.period === 'custom') return;
-    this.applied = appliedFor(this.period, this.todayDate());
+    this.applied = appliedFor(this.period, this.todayDate(), this.language);
     this.errors = [];
   }
 
@@ -115,7 +117,7 @@ export class CfPeriodSelection {
 
   // Applies the custom range, or keeps the previous period and lists the problems. Returns true when it applied.
   private submit(): boolean {
-    const { errors, start, end } = checkRange(this.from, this.to, this.todayDate());
+    const { errors, start, end } = checkRange({ from: this.from, to: this.to }, this.todayDate(), this.language);
     this.errors = errors;
     if (errors.length) return false;
     this.applied = { start, end, note: '', preset: 'custom' };
@@ -124,7 +126,7 @@ export class CfPeriodSelection {
 
   private readonly handleSubmit = (event: Event): void => {
     event.preventDefault();
-    if (this.submit()) this.announcement = `Showing ${this.statement()}`;
+    if (this.submit()) this.announcement = textOf(this.host, 'showingPeriod', { period: this.statement() });
   };
 
   // A preset applies at once and clears the custom dates. "Custom range" keeps the previous period until Apply.
@@ -134,7 +136,7 @@ export class CfPeriodSelection {
     if (this.period === 'custom') return;
     this.from = '';
     this.to = '';
-    this.announcement = `Showing ${this.statement()}`;
+    this.announcement = textOf(this.host, 'showingPeriod', { period: this.statement() });
   };
 
   private fieldError(id: string): string {
@@ -145,12 +147,12 @@ export class CfPeriodSelection {
     return (
       <div part="range-fields" class="cf-period-selection__range">
         <div class="cf-period-selection__field">
-          <cf-text-input id="period-from" label={textOf(this.host, 'from')} hint="For example, 07/01/2026" width="20" inputmode="numeric"
+          <cf-text-input id="period-from" label={textOf(this.host, 'from')} hint={textOf(this.host, 'forExample', { example: formatNumeric(EXAMPLES.from, this.language) })} width="20" inputmode="numeric"
             autocomplete="off" value={this.from} error={this.fieldError('from')}
             onInput={(event: Event) => { this.from = (event.target as HTMLInputElement).value; }}></cf-text-input>
         </div>
         <div class="cf-period-selection__field">
-          <cf-text-input id="period-to" label={textOf(this.host, 'to')} hint="For example, 10/30/2026" width="20" inputmode="numeric"
+          <cf-text-input id="period-to" label={textOf(this.host, 'to')} hint={textOf(this.host, 'forExample', { example: formatNumeric(EXAMPLES.to, this.language) })} width="20" inputmode="numeric"
             autocomplete="off" value={this.to} error={this.fieldError('to')}
             onInput={(event: Event) => { this.to = (event.target as HTMLInputElement).value; }}></cf-text-input>
         </div>
@@ -161,16 +163,16 @@ export class CfPeriodSelection {
 
   private renderControls() {
     const problems = this.errors.length;
-    const hint = spaced('The', values.brand.adjective, 'fiscal year starts', `${values.fiscal.startMonth}\u00a01.`);
+    const hint = fiscalStartHint(this.language);
     return (
       <form part="controls" class="cf-period-selection" noValidate aria-label={this.label ?? textOf(this.host, 'reportingPeriod')} onSubmit={this.handleSubmit}>
         {problems ? <cf-error-summary part="error-summary"
-          heading={`Fix ${problems} ${problems === 1 ? 'problem' : 'problems'} before you apply the period`}
+          heading={textOf(this.host, 'fixProblemsBeforePeriod', { count: problems })}
           errors={this.errors}></cf-error-summary> : null}
         <div class="cf-period-selection__controls">
           <div class="cf-period-selection__field cf-period-selection__field--select">
             <cf-select part="select" id="period-select" label={textOf(this.host, 'period')} hint={hint}
-              options={this.presets} value={this.period} onChange={this.handlePeriod}></cf-select>
+              options={this.presets ?? presetsIn(this.language)} value={this.period} onChange={this.handlePeriod}></cf-select>
           </div>
           {this.period === 'custom' ? this.renderRange() : null}
         </div>
@@ -185,7 +187,7 @@ export class CfPeriodSelection {
       <div part="base" class="cf-stack">
         {this.renderControls()}
         <div class="cf-stack cf-stack--tight">
-          <Heading part="statement" class="cf-period-selection__statement" id="statement">{words(start, end)}{note
+          <Heading part="statement" class="cf-period-selection__statement" id="statement">{periodWords(start, end, this.language)}{note
             ? [' ', <span class="cf-period-selection__detail">({note})</span>] : null}</Heading>
           {this.slots.has() ? <div part="data" class="cf-period-selection__data"><slot></slot></div> : null}
         </div>

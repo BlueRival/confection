@@ -3,6 +3,7 @@ import { Component, Element, Prop, Watch, h } from '@stencil/core';
 import { Icon } from '../../../shared/icon/icon';
 import { headingTag } from '../../../shared/heading';
 import { SlotWatcher } from '../../../shared/slots';
+import { textOf } from '../../../shared/language/language';
 
 type Disableable = Element & { disabled: boolean };
 
@@ -97,7 +98,7 @@ export class CfFieldset {
     return this.error ? (
       <p part="error" role="paragraph" class="cf-inline-validation-message" id="error">
         <Icon name="error" class="cf-inline-validation-message__icon" />
-        <span class="cf-visually-hidden-text">Error: </span>{this.error}
+        <span class="cf-visually-hidden-text">{textOf(this.host, 'errorBefore')}</span>{this.error}
       </p>
     ) : null;
   }
