@@ -42,3 +42,24 @@ The library achieves compatibility with as many valid, polished corporate brands
 - The tests of brands, frameworks and the built library run in Chromium, Firefox and WebKit. A fault in one engine is a fault of the library.
 - `build-times.md` holds the estimate and the actual time of each piece of work. No work starts before its estimate is committed there, fixes and test
   work included. The actual time is added in the commit that ends the work.
+
+## Build, test and pull requests
+
+- Commands: `npm ci`, `npm run build:all`, `npm run -s check` (type check), `npm test` (every test), `npm run test:trial` (the trial applications).
+  `CONTRIBUTING.md` says what each needs.
+- Every change has an issue and its own branch, and one pull request closes one issue with `Closes #<number>`.
+- The pull request fills in the template: `## Change log` lists what a user would notice (`Internal:` for a change with nothing for users), and
+  `## Change scope` holds one line, `change_scope: revision`, `minor` or `major`. Never set the version, a tag, `CHANGELOG.md` or
+  `site/pages/overview/history.md` by hand: the release queue writes them (`RELEASING.md`).
+- Run `npm run -s sizes:write` before committing a change to the library, so the recorded download sizes match it.
+
+## Procedures
+
+Read the procedure in `.agents/` before doing that work:
+
+| Read | When |
+| --- | --- |
+| `.agents/add-element.md` | Adding a component, layout, token group, font or icon to the library. |
+| `.agents/fix-bug.md` | Fixing a fault in the library, the builder or the tests. |
+| `.agents/add-node-line.md` | Node.js releases a new line, or a line reaches its end of life. |
+| `.agents/release.md` | Releasing a version, or changing how releases work. |
