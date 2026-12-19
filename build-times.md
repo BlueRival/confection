@@ -157,8 +157,8 @@ The estimates use the same experience as the section above.
 | Issues | #17 | Dependabot for npm and GitHub Actions | 10 | 2026-12-19 16:36 | 2026-12-19 16:36 | 1 | -90% | No reference project had a dependabot.yml, but the release rules already handled Dependabot pull requests, so only the file itself was new. |
 | Issues | #18 | CodeQL, dependency review, npm audit, Scorecard, rerun, from daemonix | 30 | 2026-12-19 16:36 | 2026-12-19 16:38 | 2 | -93% | The workflows, the rerun script and its tests already existed in a sibling project and needed only the names of this project's workflows and lock files. |
 | Issues | #15 | security policy, contributing guide, code of conduct, issue templates, editorconfig | 25 | 2026-12-19 16:38 | 2026-12-19 16:40 | 2 | -92% | The issue named every file and its content; only the code of conduct and the templates were new text, and the formatting was measured, not chosen. |
-| Issues | #16 | the pull request process in AGENTS.md, and .agents/ | 30 | 2026-12-19 16:40 | 2026-12-19 16:42 | 1 | -97% | TICKETS.md, RELEASING.md and CONTRIBUTING.md already held the facts; the procedures only point to them in order. |
-| Issues | #22 | one metrics file, written by one command, checked in CI | 60 | 2026-12-19 16:42 | | | | |
-| Issues | #11 | the trial applications compile the snippets of the usage page | 60 | | | | | |
+| Issues | #16 | the pull request process in AGENTS.md, and .agents/ | 30 | 2026-12-19 16:40 | 2026-12-19 16:42 | 2 | -93% | TICKETS.md, RELEASING.md and CONTRIBUTING.md already held the facts; the procedures only point to them in order. |
+| Issues | #22 | one metrics file, written by one command, checked in CI | 60 | 2026-12-19 16:42 | 2026-12-19 16:48 | 6 | -90% | the test time files came from asc unchanged; the metrics file follows the pattern of the download sizes |
+| Issues | #11 | the trial applications compile the snippets of the usage page | 60 | 2026-12-19 16:48 | | | | |
 | Issues | #24 | the badge row, with every badge whose source exists | 15 | | | | | |
 | Issues | #23 | every maintained Node.js line and the listed platforms in CI | 120 | | | | | |

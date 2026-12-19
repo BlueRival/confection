@@ -43,6 +43,11 @@ seconds. A fault in one engine is a fault of the library.
 
 New code comes with its tests, written first. A test that passes only some of the time is a bug.
 
+`metrics.json` holds the health numbers of the project: the coverage floors, the tests of each suite, and the open vulnerabilities. Each number only
+holds or improves. After `npm run test:coverage` and `npm run test:elements:coverage`, `npm run -s metrics:write` records the new numbers and fails
+when one got worse; the "Coverage" check of a pull request does the same without writing. `.github/test-time.json` holds the limit of a whole CI run in
+minutes, and the "Test time" check warns when a run takes longer.
+
 ## Open a pull request
 
 1. Work on a branch of its own, made from `main`.

@@ -1,0 +1,33 @@
+{
+  "coverage": {
+    "builder": {
+      "lines": 99.27,
+      "functions": 99.37,
+      "statements": 97.97,
+      "branches": 92.79
+    },
+    "elements": {
+      "lines": 99.78,
+      "functions": 99.44,
+      "statements": 99.01,
+      "branches": 91.85
+    }
+  },
+  "testDefinitions": {
+    "test:units": 642,
+    "test:specs": 1704,
+    "test:minify": 4,
+    "test:match-font": 4,
+    "test:packaging": 53,
+    "test:frameworks": 81
+  },
+  "vulnerabilities": 0,
+  "elsewhere": {
+    "downloadSizes": "library-tests/download-sizes.json",
+    "testTime": ".github/test-time.json",
+    "lintWarnings": "not measured: there is no linter yet (issue #20); the type check allows no error",
+    "scorecardScore": "not measured: the Scorecard workflow publishes it once the repository is public",
+    "bestPracticesLevel": "not measured: the project has no OpenSSF Best Practices badge yet",
+    "releaseTime": "not measured: no release has run yet"
+  }
+}

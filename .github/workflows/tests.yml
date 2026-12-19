@@ -58,6 +58,9 @@ jobs:
         run: npm run test:coverage
       - name: Measure the elements against their floors
         run: npm run test:elements:coverage
+      # The floors of the coverage are in metrics.json. This fails when a number there got worse, such as the open vulnerabilities.
+      - name: Check the health numbers against metrics.json
+        run: npm run -s metrics:check
 
   applications:
     name: Trial applications
@@ -83,3 +86,39 @@ jobs:
           include-hidden-files: true
           if-no-files-found: ignore
           retention-days: 7
+
+  # How long this run took, against the limit of .github/test-time.json. Over the limit is a warning, never a failure: the wait for runners depends
+  # on GitHub, not on the code.
+  time:
+    name: Test time
+    needs: [test, coverage, applications]
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
+      actions: read # the times of the jobs of this run
+    steps:
+      - *checkout
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version-file: package.json
+      # Only zod is installed, from the lock file of .github/scripts: no development package, and no script of a package runs.
+      - name: Install what the scripts need
+        run: npm ci --prefix .github/scripts --ignore-scripts
+      - name: Measure
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          RUN: ${{ github.run_id }}
+          ATTEMPT: ${{ github.run_attempt }}
+        # A failed call to the GitHub API leaves the run unmeasured: a warning, never a failure.
+        run: |
+          if ! FOUND="$(gh api "repos/$REPO/actions/runs/$RUN/attempts/$ATTEMPT/jobs" --paginate \
+            --jq '.jobs[] | select(.completed_at != null) | {name, createdAt: .created_at, startedAt: .started_at, completedAt: .completed_at}')"; then
+            echo "::warning::Test time not measured: the GitHub API did not return the jobs of this run."
+            exit 0
+          fi
+          JOBS="$(printf '%s' "$FOUND" | jq -sc .)"
+          export JOBS
+          node .github/scripts/test-time.mts
