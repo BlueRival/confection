@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "name": "Orchard",
+  "color": {
+    "seeds": { "from": "keys", "keys": [{ "hex": "#2E7D32" }, { "hex": "#EF6C00" }] }
+  },
+  "type": {
+    "display": { "family": "Poppins" },
+    "text": { "family": "DM Sans" },
+    "mono": { "family": "Atkinson Hyperlegible Mono" }
+  },
+  "shape": { "corners": 24, "lines": "regular" }
+}

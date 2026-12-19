@@ -172,6 +172,7 @@
     "build:compile": "stencil build --config stencil.hydrate.config.ts && npm run -s build:after",
     "build:after": "node builder/after-build.ts && tsc -p wrappers.tsconfig.json && wrappers/angular/node_modules/.bin/ngc -p wrappers/angular/tsconfig.json",
     "build:docs": "node builder/docs-site/build-docs.ts",
+    "build:site-demo": "node builder/site-demo/build-site-demo.ts",
     "compile": "node builder/compile/compile.ts",
     "prepack": "npm run -s build:all"
   }

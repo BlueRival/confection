@@ -149,7 +149,7 @@ The estimates use the same experience as the section above.
 | Settings | #1, #8 | repository settings through the API: merge methods, the rulesets `main` and `main review`, topics, Dependabot, secret scanning, vulnerability reporting, token, wiki | 15 | 2026-12-19 14:31 | 2026-12-19 14:36 | 5 | -67% | Written after the work, so it is not a true estimate. Each setting is one documented call and a read back. The one that did not work, the role of the team `owners`, is left to an admin. |
 | Process | #3 | put the 23 commits on `main` through a pull request | 15 | 2026-12-19 14:37 | | | | |
 | Process | #1 | `CODEOWNERS` through a pull request | 10 | | | | | |
-| Site | #2 | `site/` from the website's copy, a test that runs its examples, the deploy job | 60 | 2026-12-19 14:37 | | | | |
+| Site | #2 | `site/` from the website's copy, a test that runs its examples, the deploy job | 60 | 2026-12-19 14:37 | 2026-12-19 14:47 | 10 | -83% | The page, its examples and its brands already existed in the website's copy and moved over unchanged; only the demo script and the test were new. |
 | Release | #4 | the release queue of the line 0, from asc, and the first release | 240 | | | | | |
 | Packaging | #5 | the exports check in the trial applications | 10 | | | | | |
 | Process | audit | compare the project with the open-source checklist and open an issue for each gap | 30 | | | | | |

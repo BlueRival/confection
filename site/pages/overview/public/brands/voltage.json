@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "name": "Voltage",
+  "color": {
+    "seeds": { "from": "keys", "keys": [{ "hex": "#7A1FA2" }, { "hex": "#D81B60" }] }
+  },
+  "type": {
+    "display": { "family": "Montserrat" },
+    "text": { "family": "Work Sans" },
+    "mono": { "family": "JetBrains Mono" }
+  },
+  "shape": { "corners": 0, "lines": "strong" }
+}

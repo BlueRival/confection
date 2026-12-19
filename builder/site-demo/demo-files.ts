@@ -1,0 +1,31 @@
+// Which files of a built library a demo page needs. The page loads components/<tag>.js for each element it names, and each of those loads shared
+// files of the same folder. The demo carries only these, so the website does not serve the whole library three times.
+
+const IMPORT = /(?:\bfrom\s*|\bimport\s*\(?\s*)["']([^"']+)["']/gu;
+
+/** The elements with the prefix that a page names, the ones in templates included, each once, in order of name. */
+export function elementsOf(page: string, prefix: string): string[] {
+  const tag = new RegExp(`<(${prefix}-[a-z0-9-]+)[\\s>/]`, 'gu');
+  return [...new Set(Array.from(page.matchAll(tag), (match) => match[1] ?? ''))].sort();
+}
+
+/** The files of the same folder that a script imports. An import from anywhere else throws: the demo serves one folder. */
+export function importsOf(code: string): string[] {
+  return Array.from(code.matchAll(IMPORT), (match) => {
+    const specifier = match[1] ?? '';
+    if (!/^\.\/[^/]+$/u.test(specifier)) throw new Error(`A demo serves one folder, and a script imports ${specifier}.`);
+    return specifier.slice(2);
+  });
+}
+
+/** Every file that the elements load, each once, in order of name. `read` gives the code of a file of the folder, and throws for a file not there. */
+export function filesNeeded(elements: readonly string[], read: (name: string) => string): string[] {
+  const found = new Set<string>();
+  const waiting = elements.map((element) => `${element}.js`);
+  for (let name = waiting.pop(); name !== undefined; name = waiting.pop()) {
+    if (found.has(name)) continue;
+    found.add(name);
+    waiting.push(...importsOf(read(name)));
+  }
+  return [...found].sort();
+}

@@ -1,0 +1,26 @@
+## Try it {#try}
+
+This small app is made of confection components. Pick a brand to see the same app built from another brand file. Then try the controls: turn on dark mode, change the period, and fill in the form and save it.
+
+<div class="confection-theme-bar"><button type="button" class="confection-theme" aria-pressed="false" hidden>Dark mode</button></div>
+
+```oss-demo
+choice: Brand
+prefix: brand
+items:
+  - name: Harbor
+    page: demo/harbor
+    title: An app built with confection, brand Harbor
+    says: Navy and gold, a serif font for headings, corners of 4 pixels and fine lines.
+    file: brands/harbor.json
+  - name: Orchard
+    page: demo/orchard
+    title: An app built with confection, brand Orchard
+    says: Green and orange, Poppins for headings, corners of 24 pixels and regular lines.
+    file: brands/orchard.json
+  - name: Voltage
+    page: demo/voltage
+    title: An app built with confection, brand Voltage
+    says: Purple and pink, Montserrat for headings, square corners and strong lines.
+    file: brands/voltage.json
+```
