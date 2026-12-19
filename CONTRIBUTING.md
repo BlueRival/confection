@@ -13,15 +13,33 @@ Thank you for helping. This page says how to build and test Confection and how a
 
 Use the Node.js version in `.nvmrc` (`nvm use`), then:
 
-| Command               | What it does                                                                                     |
-| --------------------- | ------------------------------------------------------------------------------------------------ |
-| `npm ci`              | Installs the locked versions of the packages.                                                    |
-| `npm run build:all`   | Builds the library into `dist/`.                                                                 |
-| `npm run -s check`    | Type checks the builder and the tests.                                                           |
-| `npm test`            | Builds and runs every test, in Chromium, Firefox and WebKit. It stays under 60 seconds.          |
-| `npm run test:trial`  | Makes four small applications (plain HTML, Angular, React, Vue) from the file npm would publish, and uses each in every engine. Run `npm run build:all` first; it takes about a minute. |
+```sh
+npm ci
+npm run install:angular-tools
+npx playwright install chromium firefox webkit
+npm run build:all
+npm test
+```
 
-The browser tests need Playwright's Chromium, Firefox and WebKit. A fault in one engine is a fault of the library.
+The tests open the library in three browser engines: Chromium (Chrome and Edge), Firefox, and WebKit (Safari). Playwright downloads them once.
+
+The library is written to `dist/`, in the default brand.
+
+`npm run build:docs` writes the documentation site to `.docs/`: every component with its samples, its settings and its code for each framework. Open
+`.docs/index.html` in a browser. It needs no server.
+
+`npm run test:trial` packs Confection, installs the package into each application of `trial-apps/`, and uses each one in all three. npm stays offline in
+that test, so the packages of the four applications must be in the npm cache. To fill it the first time, run
+`npm_config_offline=false npm run test:trial`.
+
+GitHub runs all of this on every push to `main` and on every pull request, together with the type check and the coverage (`.github/workflows/tests.yml`).
+
+`npm run -s test:screen-reader:report` builds the library and has Orca, the screen reader of Linux, read every sample aloud in Docker containers. It takes
+minutes, so it is not part of `npm test`; run it on demand or on a schedule. It prints a short report and writes it to `.screen-reader/reports/`, and it
+ends with a failure status when a test fails.
+
+`npm run -s check` type checks the builder and the tests. `npm test` builds and runs every test, in Chromium, Firefox and WebKit, and stays under 60
+seconds. A fault in one engine is a fault of the library.
 
 New code comes with its tests, written first. A test that passes only some of the time is a bug.
 
