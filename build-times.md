@@ -152,4 +152,4 @@ The estimates use the same experience as the section above.
 | Site | #2 | `site/` from the website's copy, a test that runs its examples, the deploy job | 60 | 2026-12-19 14:37 | 2026-12-19 14:47 | 10 | -83% | The page, its examples and its brands already existed in the website's copy and moved over unchanged; only the demo script and the test were new. |
 | Release | #4 | the release queue of the line 0, from asc, and the first release | 240 | | | | | |
 | Packaging | #5 | the exports check in the trial applications | 10 | 2026-12-19 14:48 | 2026-12-19 14:49 | 1 | -90% | npm pack already lists the files it packs, so the check needed no new install, only a reader of `exports`. |
-| Process | audit | compare the project with the open-source checklist and open an issue for each gap | 30 | | | | | |
+| Process | audit | compare the project with the open-source checklist and open an issue for each gap | 30 | 2026-12-19 14:49 | | | | |
