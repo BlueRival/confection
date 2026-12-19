@@ -17,7 +17,8 @@ styling of its own.
 
 ## Status
 
-Confection is not published in this form yet. The `confection` versions on npm up to 0.1.1 are an earlier, unrelated tool.
+Confection is in pre-release. Every version before 1.0.0 is a beta, and a version that raises the second number, as in 0.2.0 to 0.3.0, may need a
+change in your application; `CHANGELOG.md` says which. The `confection` versions on npm up to 0.1.1 are an earlier, unrelated tool.
 
 ## Use it with your brand
 

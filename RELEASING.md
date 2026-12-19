@@ -1,33 +1,42 @@
 # How a version is released
 
-GitHub tests and uploads a version. npm then holds it, and nobody can install it until a maintainer approves it with two-factor login.
+Every merge into `main` is a release. Nobody sets a version or a tag by hand, and nobody publishes from a laptop.
 
-The version follows the change: the first number rises when a user of the library has to change something, the second for something new, the third for a
-fix.
+## The path of a change
+
+1. Open a pull request from its own branch. Its description fills in the template: `## Change log` lists what a user would notice, one item each (a change
+   with nothing for users has one entry that starts with `Internal:`), and `## Change scope` holds one line, `change_scope: revision`, `minor` or `major`.
+   The checks "Change scope" and "Change log" read both and show the version the pull request would get now.
+2. An admin of the repository approves the current head commit. For a pull request an admin opened, which GitHub does not let its author approve, the admin
+   adds the label `release`. A push after the approval needs a new approval. A `major` change needs the maintainer's own approval.
+3. The release queue (`release-queue.yml`) takes one pull request at a time. It puts the branch on top of `main`, adds one commit that sets the version and
+   writes the change log entries into `CHANGELOG.md` and `site/pages/overview/history.md`, waits for every required check, and merges.
+4. `main.yml` tags the merge `v<version>`.
+5. `release.yml` runs every test on the tag, checks that the version below it is on npm, publishes the package to npm with its build provenance, creates
+   the GitHub release with the change log entries, and asks bluerival.com to deploy the home page.
+
+## Versions
+
+Every version before 1.0.0 is a pre-release, and its GitHub release is marked as one. On this line `major` raises the second number (0.2.0 to 0.3.0), and
+`minor` and `revision` raise the third (0.2.0 to 0.2.1). Leaving this line for 1.0.0 is a change to the version rule in
+`.github/scripts/release-rules.mts`, made only by the maintainer.
+
+The `confection` versions on npm up to 0.1.1 are an unrelated tool from 2012. `package.json` starts at 0.1.1, so the first release is 0.2.0: its pull
+request has `change_scope: major`.
 
 ## Once, before the first release
 
-1. The npm account of the maintainer has two-factor login.
-2. In the settings of the package on npmjs.com, under "Trusted Publisher", add GitHub Actions with the organization `BlueRival`, the repository
-   `confection` and the workflow file `release.yml`. Allow only `npm stage publish`. Do this on the day of the release: npm drops the setting when
-   nothing is published with it within two days.
-3. Under "Publishing access", choose "Require two-factor authentication and disallow tokens".
-4. Remove `"private": true` from `package.json`, and the section "Status" from `README.md`.
+1. In the settings of the package on npmjs.com, under "Trusted Publisher", add GitHub Actions with the organization `BlueRival`, the repository
+   `confection` and the workflow file `release.yml`.
+2. Under "Publishing access", choose "Require two-factor authentication and disallow tokens".
+3. The rule set of `main` requires the check "Version", which only the release queue sets.
+4. The release bot is installed on the repository, with the Actions variable `RELEASE_BOT_CLIENT_ID` and the secret `RELEASE_BOT_PRIVATE_KEY`, and it can
+   bypass the rule set "main review".
 
-## Every release
+## Once, after the first release
 
-1. Set the version in `package.json` and `package-lock.json`: `npm version <version> --no-git-tag-version`.
-2. Give the version an entry in `CHANGELOG.md`, with the date: `## 1.0.0, 2026-01-31`. A change that breaks a user says how to upgrade.
-3. Check the commit: `npm run -s check:release -- v<version>`. It prints what is missing, and nothing when the commit is ready.
-4. Commit, push to `main`, and wait until the workflow "Tests" has passed.
-5. Tag that commit and push the tag: `git tag v<version>`, then `git push origin v<version>`. The workflow "Release" runs every test again and uploads the
-   package to npm.
-6. Look at what npm holds. `npm stage list confection` gives its id, and `npm stage download <id>` the file.
-7. Approve it: `npm stage approve <id>`. From here on everybody can install the version, and its number can never be used again. To turn it down:
-   `npm stage reject <id>`.
-8. Install it from npm in an empty folder and build a brand with it: `npm install confection@<version>`, then `npx confection build brand.json`.
-9. Make the GitHub release: `gh release create v<version> --verify-tag`, with the entry of `CHANGELOG.md` as its text.
-10. Publish the home page, https://bluerival.com/oss/confection, with the new version and date.
+Set `released: true` in `site/project.yaml`, so the home page shows the releases of `site/pages/overview/history.md`.
 
-A fault in a published version is fixed in a new version. `npm deprecate confection@<version> "<what is wrong, and the version to use>"` warns everybody who
-installs the old one.
+## A fault in a published version
+
+It is fixed in a new version. `npm deprecate confection@<version> "<what is wrong, and the version to use>"` warns everybody who installs the old one.
