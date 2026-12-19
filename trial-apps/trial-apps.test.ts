@@ -9,7 +9,8 @@ import { z } from 'zod';
 import { removeInside, removeWhole } from '../builder/pipeline/remove-tree.ts';
 import { ENGINE_NAMES, launch } from '../library-tests/engines.ts';
 import type { Engine } from '../library-tests/engines.ts';
-import { APPLICATIONS, installApp, packLibrary } from './install-app.ts';
+import { APPLICATIONS, installApp, missingExports, packLibrary } from './install-app.ts';
+import type { Packed } from './install-app.ts';
 import { useApp } from './use-app.ts';
 import type { Visit } from './use-app.ts';
 
@@ -20,7 +21,7 @@ const brandSchema = z.object({ type: z.object({ display: family, text: family, m
 
 let browsers: readonly (readonly [Engine, Browser])[] = [];
 let work = '';
-let packed = '';
+let packed: Packed = { file: '', paths: [] };
 
 beforeAll(async () => {
   removeInside(ROOT, PICTURES);
@@ -35,11 +36,16 @@ afterAll(async () => {
   removeWhole(work);
 });
 
+it('packs every file that exports names', () => {
+  const { exports } = z.object({ exports: z.unknown() }).parse(JSON.parse(fs.readFileSync(path.join(ROOT, 'package.json'), 'utf8')));
+  expect(missingExports(exports, packed.paths)).toEqual([]);
+});
+
 describe.concurrent.each(APPLICATIONS)('the %s application', (name) => {
   const visits = new Map<Engine, Visit>();
   const visitIn = (engine: Engine): Visit => visits.get(engine) ?? expect.fail(`${name} was not used in ${engine}`);
   beforeAll(async () => {
-    const folder = await installApp(name, packed, work);
+    const folder = await installApp(name, packed.file, work);
     await Promise.all(browsers.map(async ([engine, browser]) => { visits.set(engine, await useApp(browser, folder, path.join(PICTURES, `${name}-${engine}`))); }));
   });
 
