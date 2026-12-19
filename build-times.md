@@ -154,8 +154,8 @@ The estimates use the same experience as the section above.
 | Packaging | #5 | the exports check in the trial applications | 10 | 2026-12-19 14:48 | 2026-12-19 14:49 | 1 | -90% | npm pack already lists the files it packs, so the check needed no new install, only a reader of `exports`. |
 | Process | audit | compare the project with the open-source checklist and open an issue for each gap | 30 | 2026-12-19 14:49 | 2026-12-19 14:52 | 3 | -90% | Most repository settings were already done under #1 and #8, so the audit was mostly files and workflows, read in one pass; the gaps were grouped into 11 issues by what fixes them together. |
 | Issues | #6 | test time: three timed runs, and speed-ups if over 60 s | 10 | 2026-12-19 16:29 | 2026-12-19 16:36 | 7 | -30% | Stopped, not finished: the machine was under load from outside the project (89 to 128), so the three quiet runs could not be made. The numbers are on the issue. |
-| Issues | #17 | Dependabot for npm and GitHub Actions | 10 | 2026-12-19 16:36 | | | | |
-| Issues | #18 | CodeQL, dependency review, npm audit, Scorecard, rerun, from daemonix | 30 | | | | | |
+| Issues | #17 | Dependabot for npm and GitHub Actions | 10 | 2026-12-19 16:36 | 2026-12-19 16:36 | 1 | -90% | No reference project had a dependabot.yml, but the release rules already handled Dependabot pull requests, so only the file itself was new. |
+| Issues | #18 | CodeQL, dependency review, npm audit, Scorecard, rerun, from daemonix | 30 | 2026-12-19 16:36 | | | | |
 | Issues | #15 | security policy, contributing guide, code of conduct, issue templates, editorconfig | 25 | | | | | |
 | Issues | #16 | the pull request process in AGENTS.md, and .agents/ | 30 | | | | | |
 | Issues | #22 | one metrics file, written by one command, checked in CI | 60 | | | | | |
