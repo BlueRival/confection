@@ -32,6 +32,8 @@ request has `change_scope: major`.
 3. The rule set of `main` requires the check "Version", which only the release queue sets.
 4. The release bot is installed on the repository, with the Actions variable `RELEASE_BOT_CLIENT_ID` and the secret `RELEASE_BOT_PRIVATE_KEY`, and it can
    bypass the rule set "main review".
+5. The rule set "release tags" blocks creating, moving and deleting `v*` tags, and only the release bot may bypass it. `release.yml` also stops unless
+   the tagged commit is on `main`.
 
 ## Once, after the first release
 
