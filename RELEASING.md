@@ -39,6 +39,9 @@ request has `change_scope: major`.
 
 Set `released: true` in `site/project.yaml`, so the home page shows the releases of `site/pages/overview/history.md`.
 
+The summary of each release run says how long the release took, from its merge to npm, against the limit in `.github/release-time.json`. The limit
+starts at 20 minutes, a guess. When the summary says the limit can come down, lower it to that number in a pull request.
+
 ## A fault in a published version
 
 It is fixed in a new version. `npm deprecate confection@<version> "<what is wrong, and the version to use>"` warns everybody who installs the old one.

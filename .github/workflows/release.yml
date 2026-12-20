@@ -175,6 +175,16 @@ jobs:
           gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag \
             --title "$GITHUB_REF_NAME" --notes-file "$RUNNER_TEMP/notes.md" "${kind[@]}" \
             confection-*.tgz confection-*.tgz.sigstore.json confection-*.tgz.intoto.jsonl
+      # How long the release took, from the merge commit (the tagged commit) to the time npm
+      # gives for the version, against the limit in .github/release-time.json. It only reports:
+      # the package is published, so nothing here may fail the release.
+      - name: Release time
+        continue-on-error: true
+        run: |
+          npm ci --prefix .github/scripts --ignore-scripts
+          MERGED_AT="$(git log -1 --format=%cI)" VERSION="${GITHUB_REF_NAME#v}" \
+            TIMES="$(npm view confection time --json --prefer-online)" \
+            node .github/scripts/release-time.mts
 
   # The release is on npm. Ask bluerival.com to deploy, so its pages show this version now and
   # not at the next daily deploy. Only a signal is sent: the website reads site/ itself.

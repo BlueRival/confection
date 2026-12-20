@@ -166,4 +166,4 @@ The estimates use the same experience as the section above.
 | Issues | #39 | the framework pages load in CI on Linux | 60 | 2026-12-19 17:41 | | | | |
 | Issues | #29 | the release workflow publishes only the merge commit of a pull request into main | 40 | 2026-12-19 17:43 | 2026-12-19 17:46 | 3 | -93% | the issue held the full design and the five cases; a real call on another repository proved the positive case at once |
 | Issues | #44 | the release scripts load only what their own install holds | 30 | 2026-12-19 17:49 | 2026-12-19 17:50 | 5 | -83% | the CI log named the file and the package; the only zod use was an option no caller passed |
-| Issues | #46 | each release reports its time from the merge to npm against a limit | 45 | 2026-12-19 17:52 | | | | |
+| Issues | #46 | each release reports its time from the merge to npm against a limit | 45 | 2026-12-19 17:52 | 2026-12-19 17:55 | 3 | -93% | doublescore #40 had the design; the rule fit in an existing pattern (ratchet, commands test) |
