@@ -32,6 +32,7 @@
     "../minify-tests/**/*.ts",
     "../trial-apps/*.ts",
     "../.github/scripts/*.mts",
-    "../release-tests/*.mts"
+    "../release-tests/*.mts",
+    "../lint/*.mts"
   ]
 }
