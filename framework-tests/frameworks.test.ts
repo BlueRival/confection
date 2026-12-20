@@ -55,15 +55,26 @@ beforeAll(async () => {
     const samples = sheet.samples.map((sample) => ({ settings: sample.settings, inner: sample.inner }));
     const load = (target: Target, scheme: 'light' | 'dark' = 'light'): Promise<PageReport> =>
       loadPage(browser, { page: path.join(PAGES, target), dist: DIST, samples, watched: show.watched, alone: target === ALONE, scheme });
-    for (const target of TARGETS) reports.set(target, await load(target));
-    dark = await load(ALONE, 'dark');
-    widths = await loadNarrowPage(browser, { page: narrow, dist: DIST });
+    if (show.watched) {
+      for (const target of TARGETS) reports.set(target, await load(target));
+      dark = await load(ALONE, 'dark');
+      widths = await loadNarrowPage(browser, { page: narrow, dist: DIST });
+    } else {
+      const [light, darkPage, narrowPage] = await Promise.all([Promise.all(TARGETS.map((target) => load(target))), load(ALONE, 'dark'), loadNarrowPage(browser, { page: narrow, dist: DIST })]);
+      light.forEach((report, index) => reports.set(given(TARGETS[index]), report));
+      dark = darkPage;
+      widths = narrowPage;
+    }
   } finally {
     await browser.close();
     removeInside(ROOT, PAGES);
   }
 });
 
+const given = (target: Target | undefined): Target => {
+  if (target === undefined) throw new Error('A report has no page');
+  return target;
+};
 
 describe.each(TARGETS)('the contact sheet loaded with %s', (target) => {
   it('has no error of any kind', () => {

@@ -1,11 +1,15 @@
 // Loads one page of the contact sheet in a browser and reports what happened: every error of any kind, and what each thing on the sheet came to.
 // The page has an address of its own that no server answers: each request is answered here, from the folder of the page or from the built library.
 import fs from 'node:fs';
+import { availableParallelism } from 'node:os';
 import path from 'node:path';
 import { errors as playwrightErrors } from 'playwright';
-import type { Browser, BrowserContext, Page, Route } from 'playwright';
+import type { Browser, BrowserContext, BrowserContextOptions, Page, Route } from 'playwright';
 import { z } from 'zod';
 import { PACKAGE_PATH } from './pages.ts';
+import { atOnce, pagesAtOnce } from './at-once.ts';
+import { readShow } from './show.ts';
+import { ENGINE_NAMES } from '../library-tests/engines.ts';
 import { SAMPLES_OUT_OF_ROOM } from './room.ts';
 import { textsBelowContrast } from './contrast.ts';
 import { contrastMath } from './contrast-math.ts';
@@ -294,27 +298,63 @@ export interface PageToLoad extends PageFolders {
   readonly scheme: 'light' | 'dark';
 }
 
-/** Opens the page of the folder `at.page` in the tab of a context, waits until it is drawn, and gives the tab and the list its errors go to. */
-export async function openPage(context: BrowserContext, at: PageFolders): Promise<{ readonly page: Page; readonly errors: readonly string[] }> {
+// One page at a time for each share of the processors, in every file that loads pages: the two files of pages, in each of the engines.
+const FILES_OF_PAGES = 2;
+const pageSlot = atOnce(pagesAtOnce({ processors: availableParallelism(), files: FILES_OF_PAGES * ENGINE_NAMES.length }));
+
+// The limit on one page, from its tab opening to the last thing read from it. It ends a page that hangs; a page takes a few seconds. There is
+// none while a person watches, who ends the page.
+const PAGE_LIMIT_MS = readShow(process.env).watched ? 0 : 60_000;
+
+// Opens the page of the folder `at.page` in the tab of a context, waits until it is drawn, and gives the tab and the list its errors go to.
+async function openPage(context: BrowserContext, at: PageFolders): Promise<{ readonly page: Page; readonly errors: readonly string[] }> {
   const errors: string[] = [];
   await context.route(`${ORIGIN}/**`, answer(at, errors));
   const page = await context.newPage();
   collectErrors(page, errors);
   const open = openRequests(page);
-  let count = 0;
-  page.on('requestfinished', () => { count += 1; });
-  const started = Date.now();
   try {
-    await page.goto(`${ORIGIN}/`, { waitUntil: 'load', timeout: 240_000 });
+    await page.goto(`${ORIGIN}/`, { waitUntil: 'load', timeout: PAGE_LIMIT_MS });
   } catch (error) {
     if (!(error instanceof playwrightErrors.TimeoutError)) throw error;
-    const state = await page.evaluate(() => `${document.readyState} at ${location.href}, rounds of room ${String(Reflect.get(window, 'roomRounds'))}, last ${String(Reflect.get(window, 'roomLast'))}`).catch((reason: unknown) => String(reason));
+    const state = await page.evaluate(() => `${document.readyState} at ${location.href}`).catch((reason: unknown) => String(reason));
     throw new Error(`The page ${path.basename(at.page)} did not load (${state}). Requests not finished: ${[...open].join(', ') || 'none'}. Errors: ${errors.join('; ') || 'none'}`, { cause: error });
   }
-  const loaded = Date.now();
   await page.evaluate(drawn);
-  console.log('LOADED', path.basename(at.page), loaded - started, 'ms to load,', Date.now() - loaded, 'ms to draw,', count, 'requests');
   return { page, errors };
+}
+
+// Rejects when the limit on a page passes before `work` ends.
+async function inTime<T>(work: Promise<T>, name: string): Promise<T> {
+  if (PAGE_LIMIT_MS === 0) return work;
+  let timer: NodeJS.Timeout | undefined;
+  const late = new Promise<never>((_, reject) => {
+    timer = setTimeout(() => reject(new Error(`The page ${name} took more than ${PAGE_LIMIT_MS / 1000} s`)), PAGE_LIMIT_MS);
+  });
+  try {
+    return await Promise.race([work, late]);
+  } finally {
+    clearTimeout(timer);
+  }
+}
+
+/** Where a page is and how its tab is set: the motion is always reduced. */
+export interface PageInTab {
+  readonly folders: PageFolders;
+  readonly tab: BrowserContextOptions;
+}
+
+/** Opens a page in a tab of its own when a place is free, gives the tab and its errors to `read`, and closes the tab when `read` ends. */
+export async function inTab<T>(browser: Browser, { folders, tab }: PageInTab, read: (page: Page, errors: readonly string[]) => Promise<T>): Promise<T> {
+  return pageSlot(async () => {
+    const context = await browser.newContext({ ...tab, reducedMotion: 'reduce' });
+    try {
+      const work = openPage(context, folders).then(({ page, errors }) => read(page, errors));
+      return await inTime(work, path.basename(folders.page));
+    } finally {
+      await context.close();
+    }
+  });
 }
 
 const readContrast = async (page: Page): Promise<z.infer<typeof contrastSchema>> => contrastSchema.parse(await page.evaluate(MEASURE_CONTRAST));
@@ -335,23 +375,14 @@ const loadedFamilies = (): string[] => [...new Set([...document.fonts].filter((f
 export const readFonts = async (page: Page): Promise<readonly string[]> => z.array(z.string()).parse(await page.evaluate(loadedFamilies));
 
 /** Loads the page in the look of its brand, in a tab of its own, and reads the contrast of its texts. */
-export async function loadBrandPage(browser: Browser, at: PageFolders, scheme: 'light' | 'dark'): Promise<BrandReport> {
-  const context = await browser.newContext({ reducedMotion: 'reduce', colorScheme: scheme });
-  try {
-    const { page, errors } = await openPage(context, at);
-    return { ...(await readContrast(page)), errors, fonts: await readFonts(page) };
-  } finally {
-    await context.close();
-  }
-}
+export const loadBrandPage = (browser: Browser, at: PageFolders, scheme: 'light' | 'dark'): Promise<BrandReport> =>
+  inTab(browser, { folders: at, tab: { colorScheme: scheme } }, async (page, errors) => ({ ...(await readContrast(page)), errors, fonts: await readFonts(page) }));
 
 /** Loads the page in a tab of its own and reports what it came to. */
-export async function loadPage(browser: Browser, at: PageToLoad): Promise<PageReport> {
+export function loadPage(browser: Browser, at: PageToLoad): Promise<PageReport> {
   // A part that turns or slides is in a new place in every frame, and so is how far it reaches. The page is read with motion reduced, which
   // every component honors by standing still, so what is measured does not depend on the frame it is measured in.
-  const context = await browser.newContext({ reducedMotion: 'reduce', colorScheme: at.scheme });
-  try {
-    const { page, errors } = await openPage(context, at);
+  return inTab(browser, { folders: at, tab: { colorScheme: at.scheme } }, async (page, errors) => {
     const read: unknown = await page.evaluate(readPage, at.samples);
     const modals = await showModals(page, at);
     const samplesThatLeaveTheirRoom = (await hasRooms(page)) ? [] : z.array(z.string()).parse(await page.evaluate(SAMPLES_OUT_OF_ROOM));
@@ -366,7 +397,5 @@ export async function loadPage(browser: Browser, at: PageToLoad): Promise<PageRe
     // After the rest, because it turns the page right to left for a moment.
     const arrows = at.alone && at.scheme === 'light' ? await page.evaluate(arrowsNotTurned) : { checked: 0, notTurned: [] };
     return pageReportSchema.parse({ ...Object(read), ...modals, samplesThatLeaveTheirRoom, textsChecked: contrast.checked, textsBelowContrast: contrast.below, wordsReadAsOne: joined, brokenSentences: broken, slotWidths, arrows, drawings, background, errors });
-  } finally {
-    await context.close();
-  }
+  });
 }

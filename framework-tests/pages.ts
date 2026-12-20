@@ -103,8 +103,6 @@ const makeRoom = () => {
     // What is placed against the middle of its sample moves when the sample grows, so a sample that grew is measured again until it needs no more.
     if (top > 0 || bottom > 0) changed.add(section);
   });
-  window.roomRounds = (window.roomRounds || 0) + 1;
-  window.roomLast = [...changed].slice(0, 5).map((one) => one.title + ' ' + one.style.minHeight + ' ' + one.style.marginTop);
   if (changed.size === 0) return;
   // An open list has its place on the page, and a component puts it beside its field again when the window changes. Here the samples moved instead.
   window.dispatchEvent(new Event('resize'));

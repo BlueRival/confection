@@ -43,12 +43,8 @@ jobs:
       - &engines
         name: Install the three engines
         run: node_modules/.bin/playwright install --with-deps chromium firefox webkit
-      - name: Diagnose (temporary)
-        run: |
-          nproc; free -m
-          npm run -s build:before
-          npm run -s build:compile
-          time node_modules/.bin/vitest run --config vitest.frameworks.config.ts --project chromium --silent=false || true
+      - name: Run every test
+        run: npm test
 
   coverage:
     name: Coverage
