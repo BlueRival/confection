@@ -47,7 +47,8 @@ New code comes with its tests, written first. A test that passes only some of th
 `metrics.json` holds the health numbers of the project: the coverage floors, the tests of each suite, and the open vulnerabilities. Each number only
 holds or improves. After `npm run test:coverage` and `npm run test:elements:coverage`, `npm run -s metrics:write` records the new numbers and fails
 when one got worse; the "Coverage" check of a pull request does the same without writing. `.github/test-time.json` holds the limit of a whole CI run in
-minutes, and the "Test time" check warns when a run takes longer.
+minutes, and the "Test time" check warns when a run takes longer. `.github/release-time.json` holds the limit of a release, from its merge to
+npm, and the last step of the release says how long it took against it.
 
 ## Open a pull request
 

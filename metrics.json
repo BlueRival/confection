@@ -4,7 +4,7 @@
       "lines": 99.28,
       "functions": 99.37,
       "statements": 97.99,
-      "branches": 92.91
+      "branches": 92.93
     },
     "elements": {
       "lines": 99.78,
@@ -14,7 +14,7 @@
     }
   },
   "testDefinitions": {
-    "test:units": 652,
+    "test:units": 660,
     "test:specs": 1714,
     "test:minify": 4,
     "test:match-font": 4,
@@ -28,6 +28,6 @@
     "lintWarnings": "not measured: there is no linter yet (issue #20); the type check allows no error",
     "scorecardScore": "not measured: the Scorecard workflow publishes it once the repository is public",
     "bestPracticesLevel": "not measured: the project has no OpenSSF Best Practices badge yet",
-    "releaseTime": "not measured: no release has run yet"
+    "releaseTime": "each release reports it against the limit in .github/release-time.json (issue #46)"
   }
 }
