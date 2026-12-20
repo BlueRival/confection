@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { tokenSchema, tokensCss } from './token-css.ts';
+import { flatOf, tokenSchema, tokensCss } from './token-css.ts';
 import type { Token } from './token-css.ts';
 import type { JsonValue } from '../../pipeline/schemas.ts';
 
@@ -26,5 +26,14 @@ describe('the custom properties of the tokens', () => {
     ['a text style that is empty', [tokenOf('type.body', 'typography', null)], [], 'type.body: fontFamily must be a token reference'],
   ])('stops at %s', (_what, light, dark, message) => {
     expect(() => tokensCss(NAMES, light, dark)).toThrow(message);
+  });
+});
+
+describe('the flat values of a theme', () => {
+  it('stops at a text style whose reference names no token', () => {
+    const refs = { fontFamily: '{font.body}', fontWeight: '{font.w}', fontSize: '{font.s}', letterSpacing: '{font.l}', lineHeight: '{font.h}' };
+    expect(() => flatOf(NAMES, [tokenOf('type.body', 'typography', refs)])).toThrow(
+      'type.body: fontFamily refers to font.body, which is not a token',
+    );
   });
 });

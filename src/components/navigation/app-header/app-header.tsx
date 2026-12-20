@@ -91,10 +91,8 @@ export class CfAppHeader {
     }
   };
 
+  // Every caller asks for the state the element is not in.
   private setMenu(open: boolean): void {
-    if (open === this.menuOpen) {
-      return;
-    }
     this.menuOpen = open;
     this.cfToggle.emit({ open });
   }

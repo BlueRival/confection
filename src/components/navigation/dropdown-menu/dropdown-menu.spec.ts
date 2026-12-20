@@ -272,6 +272,30 @@ describe('the submenus of a dropdown menu', () => {
     expect([openSubmenus(host), focused()]).toEqual([['Move to'], 'Export as']);
   });
 
+  it('keeps a submenu open when the mouse rests on the item that already opened it', async () => {
+    const { host, trigger } = await menu({ items: NESTED });
+    await click(trigger);
+    await click(inside(host, '#item-1'));
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+    await point(inside(host, '#item-1'), 'pointerenter', { pointerType: 'mouse' });
+    vi.advanceTimersByTime(250);
+    await rendered();
+    expect(openSubmenus(host)).toEqual(['Export as']);
+  });
+
+  it('moves the focus into a submenu that the mouse opened when Right is pressed on its item', async () => {
+    const { host, trigger, list, focused } = await menu({ items: NESTED });
+    await press(trigger, 'ArrowDown');
+    await press(list, 'ArrowDown');
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+    await point(inside(host, '#item-1'), 'pointerenter', { pointerType: 'mouse' });
+    vi.advanceTimersByTime(250);
+    await rendered();
+    expect([openSubmenus(host), focused()]).toEqual([['Export as'], 'Export as']);
+    await press(list, 'ArrowRight');
+    expect(focused()).toBe('PDF');
+  });
+
   it('does not open because a finger passes over its item', async () => {
     const { host, trigger } = await menu({ items: NESTED });
     await click(trigger);

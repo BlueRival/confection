@@ -558,3 +558,19 @@ describe('a role table with a variant that names no option', () => {
     ]);
   });
 });
+
+const ramps = (extra: Record<string, JsonValue>) =>
+  buildRamps(normalizeConfig(make([{ name: 'other', hex: '#2557D6' }], extra), { templatePrefix: 'tp' }, registry));
+
+describe('the ramps of the families', () => {
+  it('are refused for a family that has neither an anchor nor a brand color of its name', () => {
+    const families = FAMILIES.map((f) => (f.name === 'green' ? { name: 'green' } : f));
+    expect(() => ramps({ families })).toThrow('config.color.families: family green has no anchor and no brand color of that name');
+  });
+
+  it('are refused when the neutral family takes its hue from itself', () => {
+    expect(() => ramps({ neutral: { ...NEUTRAL, hueFrom: 'slate' } })).toThrow(
+      'config.color.neutral.hueFrom: the neutral family cannot take its hue from itself',
+    );
+  });
+});

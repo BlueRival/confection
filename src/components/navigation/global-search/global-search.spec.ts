@@ -197,4 +197,12 @@ describe('global-search', () => {
   });
 });
 
+describe('global-search keys before the query is long enough', () => {
+  it('keeps the list closed on the arrow keys until the query has enough characters', async () => {
+    const { host, input } = await search({ value: 'b' });
+    await press(input, 'ArrowDown');
+    expect([host.open, input.getAttribute('aria-expanded')]).toEqual([false, 'false']);
+  });
+});
+
 checkContract(import.meta.dirname, samples);

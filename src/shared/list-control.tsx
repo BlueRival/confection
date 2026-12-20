@@ -3,6 +3,7 @@
 import { AttrDeserialize, Prop } from '@stencil/core';
 import { CfField } from './field';
 import { textOf } from './language/language';
+import type { NativeControl } from './field';
 
 export abstract class CfListControl extends CfField {
   /** The chosen values. The attribute is a comma-separated list. */
@@ -46,11 +47,7 @@ export abstract class CfListControl extends CfField {
   }
 
   // The native control is a row of checkboxes, so "required" means that at least one value is chosen.
-  override syncValidity(): void {
-    const control = this.control;
-    if (!control) {
-      return;
-    }
+  protected override copyValidity(control: NativeControl): void {
     if (this.error) {
       this.internals.setValidity({ customError: true }, this.error, control);
     } else if (this.required && !this.value.length) {

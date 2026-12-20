@@ -58,6 +58,13 @@ describe('using a popover', () => {
     expect(host.shadowRoot?.activeElement ?? document.activeElement).toBe(host.querySelector('a'));
   });
 
+  it('stays open when the focus leaves to nothing, as when the window loses it', async () => {
+    const { host, closes } = await closed();
+    await host.show();
+    await leave(inside(host, '[role="dialog"]'), null);
+    expect([host.open, closes]).toEqual([true, []]);
+  });
+
   it('closes with Escape and gives the focus back to the trigger, and says why', async () => {
     const { host, trigger, closes } = await closed();
     await click(trigger);

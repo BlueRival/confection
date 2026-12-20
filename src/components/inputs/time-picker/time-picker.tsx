@@ -6,6 +6,7 @@ import { CfComboboxBase } from '../../../shared/combobox/combobox-base';
 import type { ActiveStart, ComboOption } from '../../../shared/combobox/combobox.types';
 import { formatTime, pad, parseTime, toMinutes } from '../../../shared/times';
 import { languageOf, textOf } from '../../../shared/language/language';
+import type { NativeControl } from '../../../shared/field';
 
 /**
  * A text field for a time of day, with a list of times every 15, 30, or 60 minutes. The user types a time such as
@@ -155,11 +156,7 @@ export class CfTimePicker extends CfComboboxBase {
     ) : null;
   }
 
-  override syncValidity(): void {
-    const control = this.control;
-    if (!control) {
-      return;
-    }
+  protected override copyValidity(control: NativeControl): void {
     const problem = this.error || this._problem || this.currentProblem;
     if (problem) {
       this.internals.setValidity({ customError: true }, problem, control);
@@ -200,7 +197,7 @@ export class CfTimePicker extends CfComboboxBase {
     if (active !== 'none') {
       this._active = this.nearest(this.value);
     }
-    if (active === 'first' || (active === 'selected' && this._active < 0)) {
+    if (active === 'selected' && this._active < 0) {
       this._active = 0;
     }
     if (active === 'last') {

@@ -1,9 +1,10 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { drawChart } from '../../../../spec-support/chart-drawing.ts';
 import { placeBoxes } from '../../../../spec-support/layout.ts';
 import { mount } from '../../../../spec-support/mount.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
-import { inside, press } from '../../../../spec-support/user.ts';
+import { mockResizes } from '../../../../spec-support/observers.ts';
+import { allInside, inside, point, press, textsOf } from '../../../../spec-support/user.ts';
 import './line-chart.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { checkReading } from '../../../../spec-support/chart-reading.ts';
@@ -47,6 +48,29 @@ describe('what a line chart shows beside its lines', () => {
     expect([...drawn.querySelectorAll('.cf-reference-line__label')].map((one) => one.textContent)).toEqual(['Goal, 11', 'Limit, 12']);
     expect(drawn.querySelectorAll('.cf-chart-annotation__box')).toHaveLength(1);
     expect((await note('2026-11-30')).querySelectorAll('.cf-chart-annotation__box')).toHaveLength(0);
+  });
+});
+
+describe('a line chart that loses its width', () => {
+  it('ignores a pointer move that arrives after the drawing was taken away because the chart has no width', async () => {
+    const resize = mockResizes();
+    try {
+      const host = await mountElement('cf-line-chart', {
+        data: [
+          { date: '2026-10-01', values: { a: 10 } },
+          { date: '2026-10-02', values: { a: 12 } },
+        ],
+        series: [{ key: 'a', label: 'A' }],
+      });
+      await resize(900);
+      const area = inside(host, '.cf-chart-axis__hit');
+      await resize(0);
+      expect(allInside(host, '.cf-chart-axis__svg')).toHaveLength(0);
+      await point(area, 'pointermove', { clientX: 500, clientY: 50 });
+      expect(textsOf(host, '[aria-live="polite"]').join('')).toBe('');
+    } finally {
+      vi.unstubAllGlobals();
+    }
   });
 });
 

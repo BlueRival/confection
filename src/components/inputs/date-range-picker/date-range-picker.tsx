@@ -288,11 +288,7 @@ export class CfDateRangePicker extends CfField {
     return this.message('error', this.error);
   }
 
-  override syncValidity(): void {
-    const control = this.control;
-    if (!control) {
-      return;
-    }
+  protected override copyValidity(control: NativeControl): void {
     const { start, end } = this.problems;
     const problem = this.error || start || end;
     if (problem) {

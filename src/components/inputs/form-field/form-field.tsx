@@ -60,10 +60,8 @@ export class CfFormField {
   // The native controls between the tags.
   get controls(): NativeControl[] {
     const slot = this.host.shadowRoot?.querySelector('slot');
-    if (!slot) {
-      return [];
-    }
-    return slot.assignedElements({ flatten: true }).flatMap((el) => (isControl(el) ? [el] : [...el.querySelectorAll<NativeControl>(CONTROLS)]));
+    const assigned = slot ? slot.assignedElements({ flatten: true }) : [];
+    return assigned.flatMap((el) => (isControl(el) ? [el] : [...el.querySelectorAll<NativeControl>(CONTROLS)]));
   }
 
   componentDidRender(): void {

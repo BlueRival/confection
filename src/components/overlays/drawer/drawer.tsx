@@ -122,15 +122,14 @@ export class CfDrawer {
   // Brings the native dialog to the state of `open`.
   private syncDialog(): void {
     const dialog = this.dialog();
-    if (!dialog) {
-      return;
-    }
-    if (this.open && !dialog.open) {
-      void this.openDialog(dialog);
-    } else if (!this.open && dialog.open) {
-      dialog.close();
-      // The native close event is not reliable after an earlier Escape close, so closing finishes here as well.
-      this.finishClose();
+    if (dialog) {
+      if (this.open && !dialog.open) {
+        void this.openDialog(dialog);
+      } else if (!this.open && dialog.open) {
+        dialog.close();
+        // The native close event is not reliable after an earlier Escape close, so closing finishes here as well.
+        this.finishClose();
+      }
     }
   }
 
@@ -150,11 +149,10 @@ export class CfDrawer {
   // Focus goes to the first focusable element in the body, or to the heading when the body has none.
   private async moveFocusIn(): Promise<void> {
     const target = this.focusableIn('slot:not([name])')[0] ?? this.query<HTMLElement>('.cf-drawer__heading');
-    if (!target) {
-      return;
+    if (target) {
+      await whenDrawn(target);
+      target.focus();
     }
-    await whenDrawn(target);
-    target.focus();
   }
 
   // The focusable elements assigned to a slot, in document order.

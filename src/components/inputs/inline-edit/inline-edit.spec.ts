@@ -82,6 +82,17 @@ describe('inline-edit', () => {
     expect([host.editing, editor.value, cancelled.length]).toEqual([false, '60', 2]);
   });
 
+  it('shows the note and no edit button when the editor closes in the same turn in which the person loses the right to edit', async () => {
+    const { host } = await budget({ editing: true, note: 'Ask an owner' });
+    Object.assign(host, { editing: false, canEdit: false });
+    await settled();
+    expect([host.editing, host.shadowRoot?.querySelector('[part="edit-action"]'), textsOf(host, '[part="note"]')]).toEqual([
+      false,
+      null,
+      ['Ask an owner'],
+    ]);
+  });
+
   it('saves with Enter in the editor, and not while a person composes a letter or on a button', async () => {
     const { host, editor } = await budget({ editing: true });
     const saved = heard(host, 'cf-save');

@@ -144,6 +144,16 @@ describe('tree-view', () => {
     const { host } = await tree({ selected: 'b' });
     expect(allInside(host, '[tabindex="0"]').map((one) => one.dataset.id)).toEqual(['b']);
   });
+
+  it('leaves a key that does nothing there alone: the page keeps the key, and the tree does not change', async () => {
+    const { host, row, focused } = await tree({ expanded: ['a'] });
+    const selects = heard(host, 'cf-select');
+    const toggles = heard(host, 'cf-toggle');
+    const plain = await press(row('a'), 'Escape');
+    const shortcut = await press(row('a'), 'a', { ctrlKey: true });
+    expect([plain.defaultPrevented, shortcut.defaultPrevented]).toEqual([false, false]);
+    expect([focused(), host.expanded, host.selected, selects.length, toggles.length]).toEqual([undefined, ['a'], '', 0, 0]);
+  });
 });
 
 checkContract(import.meta.dirname, samples);

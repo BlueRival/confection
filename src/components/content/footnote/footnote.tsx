@@ -29,15 +29,14 @@ export class CfFootnote {
   // Each note knows its number, which its backlink names for assistive technology.
   private readonly numberNotes = (event: Event): void => {
     const slot = event.target;
-    if (!isSlot(slot)) {
-      return;
+    if (isSlot(slot)) {
+      slot
+        .assignedElements()
+        .filter((note) => 'number' in note)
+        .forEach((note, index) => {
+          Reflect.set(note, 'number', index + 1);
+        });
     }
-    slot
-      .assignedElements()
-      .filter((note) => 'number' in note)
-      .forEach((note, index) => {
-        Reflect.set(note, 'number', index + 1);
-      });
   };
 
   render() {

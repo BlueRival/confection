@@ -1,8 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { mount } from '../../../../spec-support/mount.ts';
+import { mount, rendered } from '../../../../spec-support/mount.ts';
 import './multi-series-line-chart.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { samples } from './multi-series-line-chart.samples.ts';
+import { present } from '../../../../spec-support/present.ts';
 import { drawn } from '../../../../spec-support/drawn.ts';
 import { textsOf } from '../../../../spec-support/user.ts';
 
@@ -35,6 +36,15 @@ describe('multi-series-line-chart by a person', () => {
       'Series 5, Patched',
     ]);
     expect(textsOf(many.host as HTMLElement, '[part="title"]')).toEqual(['Series 1', 'Series 2', 'Series 3', 'Series 4', 'Series 5']);
+  });
+
+  it('makes the chart that it drew inside itself follow its skeleton flag, also when the flag does not cascade', async () => {
+    const root = await drawn('cf-multi-series-line-chart', { label: 'Patched', series: series(2), data }, [600, 300]);
+    const [chart] = charts(root, 'cf-line-chart');
+    expect(Reflect.get(present(chart), 'skeletonActive')).toBe(false);
+    present(root.host).setAttribute('skeleton', 'on');
+    await rendered();
+    expect(Reflect.get(present(chart), 'skeletonActive')).toBe(true);
   });
 
   it('gives every small chart the same value range, from the lowest to the highest of all series, unless min and max are set', async () => {

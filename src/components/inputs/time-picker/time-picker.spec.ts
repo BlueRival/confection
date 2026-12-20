@@ -94,6 +94,15 @@ describe('time-picker', () => {
     expect(changes).toHaveLength(1);
   });
 
+  it('closes on Alt and ArrowUp without a change when the user has typed nothing', async () => {
+    const { host, input } = await picker({ value: '09:00' });
+    const changes = heard(host, 'change');
+    await press(input, 'ArrowDown');
+    expect(host.open).toBe(true);
+    await press(input, 'ArrowUp', { altKey: true });
+    expect([host.open, host.value, input.value, changes.length]).toEqual([false, '09:00', '9:00 a.m.', 0]);
+  });
+
   it.each([
     { typed: '9:30 a.m.', value: '09:30', shown: '9:30 a.m.' },
     { typed: '930p', value: '21:30', shown: '9:30 p.m.' },

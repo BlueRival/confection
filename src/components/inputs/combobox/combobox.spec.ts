@@ -168,6 +168,32 @@ describe('combobox', () => {
     expect([textsOf(host, '[role="option"]'), textsOf(host, '.cf-combobox__message')]).toEqual([['Cherry'], []]);
   });
 
+  it('asks the filter function for the options when the arrow key opens the list without typing', async () => {
+    const asked: string[] = [];
+    const filter = (query: string): Promise<SettingValue> => {
+      asked.push(query);
+      return Promise.resolve([{ value: 'cherry', label: 'Cherry' }]);
+    };
+    const { host, input } = await fruit({ filter, options: [] });
+    await press(input, 'ArrowDown');
+    await rendered();
+    expect([asked, textsOf(host, '[role="option"]')]).toEqual([[''], ['Cherry']]);
+  });
+
+  it('does not ask a filter function that was taken away while the delay ran', async () => {
+    vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
+    const asked: string[] = [];
+    const filter = (query: string): Promise<SettingValue> => {
+      asked.push(query);
+      return Promise.resolve([]);
+    };
+    const { host, input } = await fruit({ filter, options: [], debounce: 100 });
+    await enter(input, 'a');
+    host.filter = null;
+    await vi.advanceTimersByTimeAsync(100);
+    expect(asked).toEqual([]);
+  });
+
   it('shows the failure text, tells the page with cf-filter-error, and tries again on the next key', async () => {
     vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout'] });
     const error = new Error('offline');
@@ -228,6 +254,12 @@ describe('where the list of a combobox opens', () => {
     for (const target of pressed) {
       expect((await point(target, 'mousedown')).defaultPrevented).toBe(true);
     }
+  });
+
+  it('keeps the only enabled option active when the arrow key has nowhere else to go', async () => {
+    const { input, active } = await fruit({ options: FRUIT.map((one) => ({ ...one, disabled: one.value !== 'cherry' })) });
+    await press(input, ['ArrowDown', 'ArrowDown']);
+    expect(active()).toBe('Cherry');
   });
 
   it('makes no option active when every option is disabled', async () => {

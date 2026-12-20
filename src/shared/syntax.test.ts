@@ -168,6 +168,7 @@ describe('the colors of code', () => {
   });
 
   it('paint the script between double braces in the text of a page, and leave braces that are never closed as text', () => {
+    expect(painted('<p>{{ y.run( {{ z.go(</p>', 'html')).toEqual(['tag p', 'tag p']);
     expect(painted('<p>{{ x.go() }} {{ y.run(</p>', 'html')).toEqual(['tag p', 'function go', 'tag p']);
   });
 

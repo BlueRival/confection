@@ -8,6 +8,7 @@ import { inWindow, opensAbove } from '../../../shared/popup';
 import { entriesOf, matchIndex, nearestEnabled } from './select.helpers';
 import type { SelectEntry, SelectItem } from './select.types';
 import { textOf } from '../../../shared/language/language';
+import type { NativeControl } from '../../../shared/field';
 
 // Characters typed one after the other within this many milliseconds make one search text, as in the pattern.
 const TYPING_WINDOW = 500;
@@ -123,11 +124,7 @@ export class CfSelect extends CfTextControl {
   }
 
   // A required select with nothing chosen is invalid. The control is a div, so the validity is the element's own.
-  override syncValidity(): void {
-    const control = this.control;
-    if (!control) {
-      return;
-    }
+  protected override copyValidity(control: NativeControl): void {
     if (this.error) {
       this.internals.setValidity({ customError: true }, this.error, control);
     } else if (this.required && !this.value) {
@@ -167,15 +164,14 @@ export class CfSelect extends CfTextControl {
 
   private togglePopover(): void {
     const listbox = this.listbox;
-    if (!listbox) {
-      return;
-    }
-    if (this.open) {
-      listbox.showPopover?.();
-      this.place();
-      this.scrollToActive();
-    } else {
-      listbox.hidePopover?.();
+    if (listbox) {
+      if (this.open) {
+        listbox.showPopover?.();
+        this.place();
+        this.scrollToActive();
+      } else {
+        listbox.hidePopover?.();
+      }
     }
   }
 

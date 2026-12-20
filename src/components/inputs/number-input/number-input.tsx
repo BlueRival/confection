@@ -5,6 +5,7 @@ import { CfTextControl } from '../../../shared/text-control';
 import { liveValue } from '../../../shared/live';
 import { numberFormat, readNumber } from '../../../shared/language/formats';
 import { languageOf, textOf } from '../../../shared/language/language';
+import type { NativeControl } from '../../../shared/field';
 
 const format = (n: number, language: string): string => numberFormat(language, { maximumFractionDigits: 20 }).format(n);
 
@@ -104,11 +105,7 @@ export class CfNumberInput extends CfTextControl {
     return Number.isNaN(n) ? this.value : String(n);
   }
 
-  override syncValidity(): void {
-    const control = this.control;
-    if (!control) {
-      return;
-    }
+  protected override copyValidity(control: NativeControl): void {
     const problem = this.error || this.problem;
     if (problem) {
       const flags = this.error ? { customError: true } : (this.value ?? '').trim() ? { customError: true } : { valueMissing: true };

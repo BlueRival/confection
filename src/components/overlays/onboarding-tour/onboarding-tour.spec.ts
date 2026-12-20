@@ -53,6 +53,16 @@ describe('onboarding-tour', () => {
     expect(host.classList.contains('hydrated')).toBe(true);
   });
 
+  it('draws nothing and does not fail when the window changes after the page removed every step', async () => {
+    const { host } = await tour();
+    await host.start();
+    await rendered();
+    host.steps = [];
+    await rendered();
+    await send(window, new Event('resize'));
+    expect(allInside(host, '[part="panel"]')).toEqual([]);
+  });
+
   it('starts at a step, tells the page the step, and puts the focus on the panel', async () => {
     const { host, steps } = await tour();
     await host.start();

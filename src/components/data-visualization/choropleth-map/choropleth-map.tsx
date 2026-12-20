@@ -154,11 +154,8 @@ export class CfChoroplethMap extends CfChart {
 
   override componentDidRender(): void {
     super.componentDidRender();
-    if (this.activeChanged() && this.active >= 0) {
-      const p = this.points[this.active];
-      if (!p) {
-        return;
-      }
+    const p = this.activeChanged() ? this.points[this.active] : undefined;
+    if (p) {
       this.cfPointFocus.emit({ index: this.active, state: p.state.name, value: p.value });
     }
   }

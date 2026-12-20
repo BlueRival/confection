@@ -110,6 +110,13 @@ describe('toast', () => {
     expect([closes, error.closes]).toEqual([[{ reason: 'timeout' }], []]);
   });
 
+  it('stays open when the pointer enters a toast that has no time to run', async () => {
+    const { host, closes } = await toast();
+    await point(host, 'mouseenter');
+    await point(host, 'mouseleave');
+    expect([closes, host.leaving]).toEqual([[], false]);
+  });
+
   it('stops its time while the pointer is over it, and goes on with what was left', async () => {
     const { host, closes } = await toast();
     vi.useFakeTimers({ toFake: ['setTimeout', 'clearTimeout', 'Date'] });

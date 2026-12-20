@@ -93,11 +93,9 @@ export class CfWaterfallChart extends CfChart {
 
   override componentDidRender(): void {
     super.componentDidRender();
-    if (this.activeChanged() && this.active >= 0) {
-      const s = this.steps[this.active];
-      if (s) {
-        this.cfPointFocus.emit({ index: this.active, label: s.label, value: s.change, total: s.end });
-      }
+    const s = this.activeChanged() ? this.steps[this.active] : undefined;
+    if (s) {
+      this.cfPointFocus.emit({ index: this.active, label: s.label, value: s.change, total: s.end });
     }
   }
 

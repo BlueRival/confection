@@ -203,6 +203,17 @@ describe('calendar', () => {
   });
 });
 
+describe('calendar outside the days', () => {
+  it('chooses nothing when a weekday heading is clicked or a key is pressed on it', async () => {
+    const host = await october();
+    const picks = heard(host, 'cf-select');
+    const heading = inside(host, '[part="weekday"]');
+    await click(heading);
+    await press(heading, 'ArrowRight');
+    expect([picks, tabStops(host)]).toEqual([[], ['2026-10-14']]);
+  });
+});
+
 checkContract(import.meta.dirname, samples, {
   classes: ['cf-calendar__cell--preview'],
 });
