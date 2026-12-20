@@ -9,14 +9,8 @@
 import fs from 'node:fs';
 import fsp from 'node:fs/promises';
 import path from 'node:path';
-import { z } from 'zod';
 
 const LEVELS = 2;
-
-/** How often and how long apart a removal is tried again when a file is busy, as `fs.rm` takes it. */
-const retrySchema = z.object({ maxRetries: z.number().int().nonnegative(), retryDelay: z.number().int().nonnegative() }).readonly();
-type Retry = z.infer<typeof retrySchema>;
-const ONCE: Retry = { maxRetries: 0, retryDelay: 0 };
 
 const levelsOf = (resolved: string): number => resolved.split(path.sep).filter((part) => part !== '').length;
 
@@ -57,9 +51,9 @@ function wholeOf(folder: string): string | null {
 }
 
 /** Removes `target`, a file or a folder with all that is in it, when it is inside the folder `base`. Stops, and removes nothing, when it is not. */
-export function removeInside(base: string, target: string, retry: Retry = ONCE): void {
+export function removeInside(base: string, target: string): void {
   const resolved = targetOf(base, target);
-  if (resolved !== null) fs.rmSync(resolved, { recursive: true, force: true, ...retrySchema.parse(retry) });
+  if (resolved !== null) fs.rmSync(resolved, { recursive: true, force: true });
 }
 
 /** `removeInside` that does not hold the process up while it removes. */
@@ -69,10 +63,10 @@ export async function removeInsideAsync(base: string, target: string): Promise<v
 }
 
 /** Removes a folder that the caller made for itself, with all that is in it. Stops, and removes nothing, when it is a file, a link, or not at least 2 levels below the root. */
-export function removeWhole(folder: string, retry: Retry = ONCE): void {
+export function removeWhole(folder: string): void {
   const real = wholeOf(folder);
   if (real === null) return;
-  for (const name of fs.readdirSync(real)) removeInside(real, path.join(real, name), retry);
+  for (const name of fs.readdirSync(real)) removeInside(real, path.join(real, name));
   fs.rmdirSync(real);
 }
 

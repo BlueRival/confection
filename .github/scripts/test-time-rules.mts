@@ -1,11 +1,8 @@
-// The test time ratchet. CI measures how long its own run took, from the first job created to
-// the last job completed, and compares that with the limit in .github/test-time.json. The
-// limit only comes down: when the tests take a whole minute less than it, the report says
-// how far. Over the limit is a warning and never a failure: how long a run waits for runners
-// depends on GitHub and on the other runs of the account, not on the code, and a clock may
-// only end a step that hangs.
-
-const SECONDS_PER_MINUTE = 60;
+// The test time. CI measures how long its own run took, from the first job created to the
+// last job completed, and ratchet.mts compares that with the limit in .github/test-time.json.
+// Over the limit is a warning and never a failure: how long a run waits for runners depends on
+// GitHub and on the other runs of the account, not on the code, and a clock may only end a
+// step that hangs.
 
 /** The file that holds the limit, named in every report. */
 export const LIMIT_FILE = '.github/test-time.json';
@@ -25,11 +22,6 @@ export interface TestTime {
   readonly runnerSeconds: number;
   /** The job that ran longest. */
   readonly longest: { readonly name: string; readonly seconds: number };
-}
-
-export interface RatchetReport {
-  readonly level: 'warning' | 'notice';
-  readonly text: string;
 }
 
 const seconds = (from: string, to: string): number =>
@@ -55,34 +47,5 @@ export function testTime(jobs: readonly TimedJob[]): TestTime {
     wallSeconds: (last - first) / 1000,
     runnerSeconds: ran.reduce((sum, job) => sum + job.seconds, 0),
     longest,
-  };
-}
-
-const minutes = (value: number): string =>
-  (value / SECONDS_PER_MINUTE).toFixed(1);
-
-/** What the run says about its time against the limit, in minutes. */
-export function ratchetReport(
-  time: TestTime,
-  limitMinutes: number,
-): RatchetReport {
-  const took = `The tests took ${minutes(time.wallSeconds)} minutes`;
-  const limitSeconds = limitMinutes * SECONDS_PER_MINUTE;
-  if (time.wallSeconds > limitSeconds) {
-    return {
-      level: 'warning',
-      text: `${took}, over the limit of ${String(limitMinutes)} minutes in ${LIMIT_FILE}.`,
-    };
-  }
-  const lower = Math.ceil(time.wallSeconds / SECONDS_PER_MINUTE);
-  if (lower < limitMinutes) {
-    return {
-      level: 'notice',
-      text: `${took}. The limit in ${LIMIT_FILE} can come down from ${String(limitMinutes)} to ${String(lower)} minutes.`,
-    };
-  }
-  return {
-    level: 'notice',
-    text: `${took}, within the limit of ${String(limitMinutes)} minutes in ${LIMIT_FILE}.`,
   };
 }

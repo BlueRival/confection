@@ -28,8 +28,9 @@ The library is written to `dist/`, in the default brand.
 `npm run build:docs` writes the documentation site to `.docs/`: every component with its samples, its settings and its code for each framework. Open
 `.docs/index.html` in a browser. It needs no server.
 
-`npm run test:trial` packs Confection, installs the package into each application of `trial-apps/`, and uses each one in all three. npm stays offline in
-that test, so the packages of the four applications must be in the npm cache. To fill it the first time, run
+`npm run test:trial` packs Confection, installs the package into each application of `trial-apps/`, and uses each one in all three. Each application also builds
+and runs the example of the project page (`site/pages/overview/public`) as the page shows it.
+npm stays offline in that test, so the packages of the four applications must be in the npm cache. To fill it the first time, run
 `npm_config_offline=false npm run test:trial`.
 
 GitHub runs all of this on every push to `main` and on every pull request, together with the type check and the coverage (`.github/workflows/tests.yml`).
@@ -46,7 +47,8 @@ New code comes with its tests, written first. A test that passes only some of th
 `metrics.json` holds the health numbers of the project: the coverage floors, the tests of each suite, and the open vulnerabilities. Each number only
 holds or improves. After `npm run test:coverage` and `npm run test:elements:coverage`, `npm run -s metrics:write` records the new numbers and fails
 when one got worse; the "Coverage" check of a pull request does the same without writing. `.github/test-time.json` holds the limit of a whole CI run in
-minutes, and the "Test time" check warns when a run takes longer.
+minutes, and the "Test time" check warns when a run takes longer. `.github/release-time.json` holds the limit of a release, from its merge to
+npm, and the last step of the release says how long it took against it.
 
 ## Open a pull request
 

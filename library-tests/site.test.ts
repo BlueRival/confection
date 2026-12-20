@@ -28,7 +28,7 @@ describe('what the page says', () => {
     expect(project).toContain(`\nname: ${own.name}\n`);
     expect(project).toContain(`\nlicense: ${own.license}\n`);
     expect(project).toContain(`\nrepository: ${own.repository.url.replace(/^git\+/, '').replace(/\.git$/, '')}\n`);
-    expect(project).toContain(`\n  Node.js: ${own.engines.node.replace(/^>=(\d+)$/, '$1 or newer')}\n`);
+    expect(project).toContain(`\n  Node.js: ${own.engines.node.replace(/^>=([\d.]+)$/, '$1 or newer')}\n`);
   });
 
   it('counts the components and layouts of the library', () => {
