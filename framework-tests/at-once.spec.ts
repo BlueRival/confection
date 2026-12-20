@@ -1,5 +1,5 @@
-import { describe, expect, it } from 'vitest';
-import { atOnce, pagesAtOnce } from './at-once.ts';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { atOnce, inTime, pagesAtOnce } from './at-once.ts';
 
 // A step that ends only when the test says so, and says when it started.
 const held = (): { readonly step: () => Promise<string>; readonly started: Promise<void>; readonly end: () => void } => {
@@ -61,5 +61,28 @@ describe('the number of pages a test file loads at once', () => {
 
   it('is one when there are fewer processors than files', () => {
     expect(pagesAtOnce({ processors: 4, files: 6 })).toBe(1);
+  });
+});
+
+describe('the limit on the time of one page', () => {
+  beforeEach(() => { vi.useFakeTimers(); });
+  afterEach(() => { vi.useRealTimers(); });
+
+  it('ends work that runs past the limit, and names the page and the step it was in', async () => {
+    const late = inTime((step) => { step('opening'); step('reading the modals'); return new Promise<never>(() => undefined); }, { limitMs: 1000, name: 'plain' });
+    const failed = expect(late).rejects.toThrow('The page plain took more than 1 s, in the step reading the modals');
+    await vi.advanceTimersByTimeAsync(1000);
+    await failed;
+  });
+
+  it('gives the result of work that ends in time, and leaves no timer behind', async () => {
+    await expect(inTime(() => Promise.resolve('read'), { limitMs: 1000, name: 'plain' })).resolves.toBe('read');
+    expect(vi.getTimerCount()).toBe(0);
+  });
+
+  it('sets no limit when the limit is 0', async () => {
+    const work = inTime(() => Promise.resolve('read'), { limitMs: 0, name: 'plain' });
+    expect(vi.getTimerCount()).toBe(0);
+    await expect(work).resolves.toBe('read');
   });
 });
