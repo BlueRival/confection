@@ -95,6 +95,36 @@ describe('a release script that reads no repository, run as a command', () => {
     assert.match(ran.stderr, /^JOBS is not a list of jobs:\n /u);
   });
 
+  it('queue-head prints wait while GitHub gives the head from before the push', () => {
+    const ran = run('queue-head.mts', [], {
+      cwd: ANYWHERE,
+      environment: {
+        READ: 'a'.repeat(64),
+        PUSHED: 'b'.repeat(64),
+        BEFORE: 'a'.repeat(64),
+        SEEN: 'false',
+      },
+    });
+
+    assert.deepEqual(ran, { status: 0, stdout: 'wait\n', stderr: '' });
+  });
+
+  it('queue-head fails, and says why, when a commit is not a commit id', () => {
+    const ran = run('queue-head.mts', [], {
+      cwd: ANYWHERE,
+      environment: {
+        READ: 'main',
+        PUSHED: 'b'.repeat(40),
+        BEFORE: 'a'.repeat(40),
+        SEEN: 'true',
+      },
+    });
+
+    assert.equal(ran.status, 1);
+    assert.equal(ran.stdout, '');
+    assert.match(ran.stderr, /^READ, PUSHED, BEFORE or SEEN is not valid:\n /u);
+  });
+
   it('publish-tag prints latest for a version above the latest on npm', () => {
     const ran = run('publish-tag.mts', [], {
       cwd: ANYWHERE,

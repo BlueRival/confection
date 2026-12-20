@@ -3,8 +3,8 @@
     "builder": {
       "lines": 99.28,
       "functions": 99.37,
-      "statements": 97.99,
-      "branches": 92.93
+      "statements": 98,
+      "branches": 92.94
     },
     "elements": {
       "lines": 99.82,
@@ -14,7 +14,7 @@
     }
   },
   "testDefinitions": {
-    "test:units": 667,
+    "test:units": 675,
     "test:specs": 1727,
     "test:minify": 4,
     "test:match-font": 4,
