@@ -6,7 +6,7 @@ import { Icon } from '../../../shared/icon/icon';
 import { placementWatch } from '../../../shared/placement-watch';
 import { placePopup } from '../../../shared/popup';
 import { entriesThatFit, holdsCurrent, isGroup } from './primary-navigation.helpers';
-import type { PrimaryNavigationGroup, PrimaryNavigationItem, PrimaryNavigationLink } from './primary-navigation.types';
+import type { PrimaryNavigationItem, PrimaryNavigationLink } from './primary-navigation.types';
 import { textOf } from '../../../shared/language/language';
 
 // The defaults of the settings that hold a list: a setting that is not given takes its default (shared/defaults.ts).

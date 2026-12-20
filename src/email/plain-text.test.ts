@@ -42,4 +42,8 @@ describe('the plain text of an email', () => {
   it('leaves out what is only for the HTML part, and keeps the lines of what is only for the text part', () => {
     expect(toPlainText('<p>A</p><!--text:skip--><p>No</p><!--/text:skip--><!-- no --><!--text:only\nOne: 1\nTwo: 2\n--><p>B</p>')).toBe('A\n\nOne: 1\nTwo: 2\nB\n');
   });
+
+  it('leaves out a comment or a script that removing another one puts together', () => {
+    expect(toPlainText('<p>A<!<!---->-- no -->B</p><scr<script></script>ipt>no</script><p>C</p>')).toBe('AB\n\nC\n');
+  });
 });

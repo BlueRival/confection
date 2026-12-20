@@ -77,3 +77,5 @@ describe('app-header', () => {
     expect([host.menuOpen, toggles]).toEqual([false, [{ open: false }, { open: true }, { open: false }]]);
   });
 });
+
+checkContract(import.meta.dirname, samples, { classes: ['cf-app-header__action'] });

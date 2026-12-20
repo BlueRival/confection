@@ -128,7 +128,7 @@ export class CfTooltip {
     this._above = this.placement === 'top' ? !inWindow(box) || room.above >= height || room.above > room.below : opensAbove(box, height);
     const viewport = document.documentElement.clientWidth;
     const centered = box.left + box.width / 2 - width / 2;
-    let align = 'center';
+    let align: string;
     if (centered >= 0 && centered + width <= viewport) align = 'center';
     else if (box.left + width <= viewport) align = 'start';
     else if (box.right - width >= 0) align = 'end';
