@@ -1,0 +1,5 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Report a vulnerability
+    url: https://github.com/BlueRival/confection/security/advisories/new
+    about: Report a security problem privately. Never in a public issue.
