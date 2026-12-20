@@ -141,6 +141,22 @@ describe('drill-down', () => {
     const { host } = await drill({ headingLevel: 3 });
     expect(inside(host, '[part="title"]').tagName).toBe('H3');
   });
+
+  it('does nothing when a click is on the breadcrumb but not on a link to a level', async () => {
+    const { host } = await drill({ trail: [{ id: 'top', title: 'Top', filter: 'all' }] });
+    const backs = heard(host, 'cf-drill-back');
+    const event = await click(inside(host, 'cf-breadcrumb'));
+    expect([event.defaultPrevented, backs.length, host.level, host.trail.length]).toEqual([false, 0, 'teams', 1]);
+  });
+
+  it('does nothing when the level of a link on the breadcrumb is gone from the trail before the click', async () => {
+    const { host } = await drill({ trail: [{ id: 'top', title: 'Top', filter: 'all' }] });
+    const backs = heard(host, 'cf-drill-back');
+    const crumb = inside(inside(host, 'cf-breadcrumb'), 'a[href="#level-0"]');
+    host.trail = [];
+    await click(crumb);
+    expect([backs.length, host.level, host.heading]).toEqual([0, 'teams', 'Spend']);
+  });
 });
 
 checkContract(import.meta.dirname, samples, {

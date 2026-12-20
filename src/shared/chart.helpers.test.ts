@@ -1,12 +1,24 @@
 // The numbers of every chart: the ticks of an axis, the text of a value, and the shape of a bar.
 import { describe, expect, it } from 'vitest';
-import { barPath, formatValue, linearScale, niceTicks, tickFormat, wrapLabel } from './chart.helpers.ts';
+import { bandScale, barPath, formatValue, linearScale, niceTicks, tickFormat, wrapLabel } from './chart.helpers.ts';
 import type { FormatOptions } from './chart.helpers.ts';
 
 const axis = (min: number, max: number, options?: FormatOptions): string[] => {
   const ticks = niceTicks(min, max);
   return ticks.map(tickFormat(ticks, options));
 };
+
+describe('the bands of a category axis', () => {
+  it('gives each category an equal slot, a mark narrower than the slot, and a centered mark, with defaults when no options are given', () => {
+    const scale = bandScale(4, [0, 100]);
+    expect([scale.band, scale.mark, scale.start(1), scale.center(1)]).toEqual([25, 17.5, 25, 37.5]);
+    expect(bandScale(1, [0, 400], { padding: 0, maxMark: 50 }).mark).toBe(50);
+  });
+
+  it('has one slot for no categories', () => {
+    expect(bandScale(0, [0, 100]).band).toBe(100);
+  });
+});
 
 describe('the ticks of an axis', () => {
   it('covers the values in clean steps, with a zero when they cross it, and still has a range when every value is the same', () => {

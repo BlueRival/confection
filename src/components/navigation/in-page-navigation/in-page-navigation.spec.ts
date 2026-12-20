@@ -167,6 +167,20 @@ describe('in-page-navigation', () => {
   });
 });
 
+describe('in-page-navigation without items', () => {
+  it('marks no section when the page reaches its end and the list is empty', async () => {
+    const { host } = await page();
+    host.items = [];
+    await send(host, new Event('x'));
+    vi.spyOn(window, 'innerHeight', 'get').mockReturnValue(600);
+    vi.spyOn(document.documentElement, 'scrollHeight', 'get').mockReturnValue(2000);
+    vi.spyOn(window, 'scrollY', 'get').mockReturnValue(1400);
+    latest().see([]);
+    await send(host, new Event('x'));
+    expect(host.current).toBe('');
+  });
+});
+
 checkContract(import.meta.dirname, samples, {
   settings: ['sticky'],
   classes: ['cf-in-page-navigation--sticky', 'cf-in-page-navigation__aside', 'cf-in-page-navigation__content', 'cf-in-page-navigation__layout'],

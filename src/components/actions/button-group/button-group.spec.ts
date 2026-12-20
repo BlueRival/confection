@@ -193,6 +193,20 @@ describe('button-group', () => {
     const event = await press(present(buttons[0]), 'Home');
     expect([event.defaultPrevented, stops(buttons)]).toEqual([true, ['-1', '-1']]);
   });
+
+  it('does nothing and does not fail when the page reports a size before the group has drawn', async () => {
+    const resize = mockResizes();
+    try {
+      const host = document.createElement('cf-button-group');
+      host.innerHTML = '<button id="a">One</button>';
+      document.body.replaceChildren(host);
+      await resize();
+      await rendered();
+      expect(inside(host, '[part="group"]').classList.contains('cf-button-group--stacked')).toBe(false);
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
 });
 
 // The DOM of the spec run does not report delegatesFocus of a shadow root, so the roots say it themselves.

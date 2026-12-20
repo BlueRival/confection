@@ -62,4 +62,18 @@ describe('what a form field tells a screen reader about the control between its 
   });
 });
 
+describe('a click on the label of a form field', () => {
+  it('moves the focus into the control, and does nothing when there is no control or the field is a group', async () => {
+    const host = await mount('<cf-form-field label="Plate"><input></cf-form-field>');
+    await click(inside(host, '[part="label"]'));
+    expect(document.activeElement).toBe(host.querySelector('input'));
+    const empty = await mount('<cf-form-field label="Plate"></cf-form-field>');
+    await click(inside(empty, '[part="label"]'));
+    expect(document.activeElement).toBe(document.body);
+    const group = await mount('<cf-form-field group label="Contact"><input></cf-form-field>');
+    await click(inside(group, '[part="label"]'));
+    expect(document.activeElement).toBe(document.body);
+  });
+});
+
 checkContract(import.meta.dirname, samples);

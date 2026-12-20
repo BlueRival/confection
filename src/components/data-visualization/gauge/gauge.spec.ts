@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { mount } from '../../../../spec-support/mount.ts';
+import { mount, rendered } from '../../../../spec-support/mount.ts';
 import './gauge.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { checkReading, readKeys } from '../../../../spec-support/chart-reading.ts';
@@ -70,6 +70,22 @@ describe('gauge by a person', () => {
       ['80%', 'start'],
       ['100%', 'middle'],
     ]);
+  });
+});
+
+describe('gauge when its bands change under the reader', () => {
+  it('reads nothing and shows no tooltip when the band the reader was on is gone', async () => {
+    const bands = [
+      { from: 0, to: 70, label: 'On track', tone: 'good' },
+      { from: 70, to: 100, label: 'Watch', tone: 'caution' },
+    ];
+    const host = await mountElement('cf-gauge', { value: 82, min: 0, max: 100, bands });
+    const { texts } = await readKeys(host, ['ArrowRight', 'ArrowRight', 'ArrowRight']);
+    expect(texts.at(-1)).toBe('Watch band: 70 to 100');
+    Reflect.set(host, 'bands', bands.slice(0, 1));
+    await rendered();
+    expect(textsOf(host, '[aria-live="polite"]').join('')).toBe('');
+    expect(allInside(host, '.cf-gauge__band')).toHaveLength(1);
   });
 });
 

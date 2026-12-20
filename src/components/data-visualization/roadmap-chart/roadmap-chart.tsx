@@ -89,10 +89,8 @@ export class CfRoadmapChart extends CfChart {
     });
   }
 
+  // Read only while the plot draws, which renderLoaded reaches only with data.
   override get height(): number {
-    if (!this.hasData) {
-      return 0;
-    }
     return this.layout(this.width).bottom + 4;
   }
 

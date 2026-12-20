@@ -223,11 +223,10 @@ export class CfGauge extends CfChart {
       this.anchor = { x: mx, y: my - 8 };
     } else if (this.active > 0) {
       const b = ranges[this.active - 1];
-      if (!b) {
-        return;
+      if (b) {
+        const [boxX, by] = d.at(d.radius, (d.angle(b.from) + d.angle(b.to)) / 2);
+        this.anchor = { x: boxX, y: by };
       }
-      const [boxX, by] = d.at(d.radius, (d.angle(b.from) + d.angle(b.to)) / 2);
-      this.anchor = { x: boxX, y: by };
     }
   }
 

@@ -1,5 +1,5 @@
 {
-  "total": 1130,
+  "total": 1129,
   "components": {
     "cf-access-explainer-page": 27,
     "cf-access-explainer-section": 13,
@@ -13,7 +13,7 @@
     "cf-app-shell": 24,
     "cf-approval-flow": 51,
     "cf-approval-stage": 13,
-    "cf-area-chart": 41,
+    "cf-area-chart": 40,
     "cf-avatar-group": 30,
     "cf-avatar": 21,
     "cf-back-link": 27,
@@ -128,7 +128,7 @@
     "cf-kpi-strip": 23,
     "cf-language-selector": 29,
     "cf-legend": 23,
-    "cf-line-chart": 41,
+    "cf-line-chart": 40,
     "cf-link-card": 21,
     "cf-link-list-item": 13,
     "cf-link-list": 21,

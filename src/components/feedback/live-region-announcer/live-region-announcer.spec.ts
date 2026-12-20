@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
+import { announce } from '../../../shared/live-region-announcer/live-region-announcer.helpers.ts';
 import { mount } from '../../../../spec-support/mount.ts';
 import './live-region-announcer.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
@@ -59,6 +60,14 @@ describe('how messages reach a screen reader', () => {
     await host.announce('Back online', 'loud');
     await pass(400);
     expect(regions()).toEqual(['Back online', 'Connection lost']);
+  });
+
+  it('places no announcer on the page for a message with no words', async () => {
+    const { host } = await announcer();
+    host.remove();
+    announce('   ');
+    announce(null);
+    expect(document.querySelector('cf-live-region-announcer')).toBeNull();
   });
 });
 

@@ -320,6 +320,51 @@ describe('the drawing of an echart', () => {
     warn.mockRestore();
   });
 
+  it('keeps its chart and does nothing when its box loses its width, and resizes again when the width is back', async () => {
+    await mountElement('cf-echart', { option: OPTION });
+    calls();
+    width = 0;
+    resized();
+    expect(calls()).toEqual([]);
+    width = 600;
+    resized();
+    expect(calls()).toEqual(['resize']);
+  });
+
+  it('draws nothing for a theme change while its box has no width, and draws when the width comes', async () => {
+    width = 0;
+    await mountElement('cf-echart', { option: OPTION });
+    document.documentElement.setAttribute('data-theme', 'dark');
+    await rendered();
+    expect(calls()).toEqual([]);
+    width = 600;
+    resized();
+    expect(calls()).toEqual(['init', 'setOption']);
+  });
+
+  it('draws nothing when its box lost its width while its fonts loaded, and draws when the width comes', async () => {
+    const fonts = mockFonts(false);
+    await mountElement('cf-echart', { option: OPTION });
+    width = 0;
+    await fonts.done();
+    expect(calls()).toEqual([]);
+    width = 600;
+    resized();
+    await vi.waitFor(() => expect(engine.calls).toEqual(['init', 'setOption']));
+  });
+
+  it('asks for the fonts of plain latin text when the option cannot be written as text', async () => {
+    const fonts = mockFonts(false);
+    const unwritable = {
+      ...OPTION,
+      get note(): string {
+        throw new Error('The note cannot be written as text');
+      },
+    };
+    await mountElement('cf-echart', { option: unwritable });
+    expect(fonts.asked[0]).toMatch(/Brand.* A$/);
+  });
+
   it('removes the chart when the option is taken away or the element leaves the page', async () => {
     const host = await mountElement('cf-echart', { option: OPTION });
     calls();

@@ -209,22 +209,21 @@ export class CfPeriodPicker extends CfFormControl {
 
   private readonly handleApply = async (): Promise<void> => {
     const range = this.host.shadowRoot?.querySelector('cf-date-range-picker');
-    if (!range) {
-      return;
+    if (range) {
+      if (!(await range.validate())) {
+        const { start, end } = await range.getProblems();
+        const errors = [
+          { field: 'start', message: start },
+          { field: 'end', message: end },
+        ].filter((e) => e.message);
+        this.cfPeriodInvalid.emit({ errors });
+        return;
+      }
+      this.start = range.start;
+      this.end = range.end;
+      this.preset = 'custom';
+      this.apply();
     }
-    if (!(await range.validate())) {
-      const { start, end } = await range.getProblems();
-      const errors = [
-        { field: 'start', message: start },
-        { field: 'end', message: end },
-      ].filter((e) => e.message);
-      this.cfPeriodInvalid.emit({ errors });
-      return;
-    }
-    this.start = range.start;
-    this.end = range.end;
-    this.preset = 'custom';
-    this.apply();
   };
 
   private renderCustom() {

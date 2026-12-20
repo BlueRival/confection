@@ -109,14 +109,18 @@ const dateIn = (timeZone: string | undefined, now: Date): string => {
 
 // The current date in `timeZone`, an IANA name such as "Europe/Paris". With no name, or a name that is no time zone, it is the current
 // date in the reader's own time zone. `now` is the instant, so a test can name one.
-export const todayIn = (timeZone?: string | null, now: Date = new Date()): string => {
+export const todayIn = (timeZone?: string | null, now: Date = new Date()): string => dateIn(knownZone(timeZone), now);
+
+// The time zone of `timeZone` as Intl names it, or undefined for the reader's own when there is no name or Intl refuses it, which it
+// does only for a name that is no time zone.
+const knownZone = (timeZone?: string | null): string | undefined => {
+  if (!timeZone) {
+    return undefined;
+  }
   try {
-    return dateIn(timeZone || undefined, now);
-  } catch (error) {
-    if (error instanceof RangeError) {
-      return dateIn(undefined, now);
-    }
-    throw error;
+    return new Intl.DateTimeFormat('en-US', { timeZone }).resolvedOptions().timeZone;
+  } catch {
+    return undefined;
   }
 };
 

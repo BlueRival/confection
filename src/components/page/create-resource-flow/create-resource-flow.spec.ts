@@ -60,6 +60,13 @@ describe('create resource flow behavior', () => {
     expect(Reflect.get(inside(page.host, '[part="form-header"]'), 'heading')).toBe('Create alert');
   });
 
+  it('closes the form page again before its heading is drawn, and shows the list', async () => {
+    const { host, part } = await flow({ form: 'page' });
+    await host.open();
+    await host.close();
+    expect([host.view, part('primary-button') === host.shadowRoot?.activeElement]).toEqual(['list', true]);
+  });
+
   it('closes with close(), tells the page once, shows the list again, and moves the focus to the create button', async () => {
     const { host, part } = await flow({ form: 'page' });
     const closes = heard(host, 'cf-close');

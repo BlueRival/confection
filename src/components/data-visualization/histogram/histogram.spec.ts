@@ -7,6 +7,7 @@ import { samples } from './histogram.samples.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { boxesOf } from '../../../../spec-support/mark-box.ts';
 import { drawn } from '../../../../spec-support/drawn.ts';
+import { inside, press, textsOf } from '../../../../spec-support/user.ts';
 
 describe('histogram', () => {
   it('renders cf-histogram with its defaults', async () => {
@@ -25,6 +26,15 @@ describe('histogram by a person', () => {
     const { texts, told } = await readKeys(host, ['ArrowRight', 'ArrowRight', 'ArrowRight', 'End', 'Home']);
     expect(texts).toEqual(['Count, 0 to 2: 1', 'Count, 2 to 4: 5', 'Count, 4 to 6: 0', 'Count, 8 to 10: 1', 'Count, 0 to 2: 1']);
     expect(told[1]).toEqual({ index: 1, from: 2, to: 4, count: 5 });
+  });
+
+  it('keeps the reading on a key that it has no use for, and leaves that key to the browser', async () => {
+    const host = await mountElement('cf-histogram', SETTINGS);
+    const plot = inside(host, '[part="plot"]');
+    await press(plot, 'ArrowRight');
+    const before = textsOf(host, '[aria-live="polite"]');
+    const typed = await press(plot, 'a');
+    expect([typed.defaultPrevented, textsOf(host, '[aria-live="polite"]')]).toEqual([false, before]);
   });
 
   it('draws bars as tall as their counts: 5 against 1 is 5 times taller, and an empty range has no bar', async () => {

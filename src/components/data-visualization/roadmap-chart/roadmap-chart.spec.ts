@@ -1,11 +1,12 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { mount } from '../../../../spec-support/mount.ts';
 import './roadmap-chart.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { checkReading, readKeys } from '../../../../spec-support/chart-reading.ts';
 import { samples } from './roadmap-chart.samples.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
-import { textsOf } from '../../../../spec-support/user.ts';
+import { mockResizes } from '../../../../spec-support/observers.ts';
+import { allInside, inside, point, textsOf } from '../../../../spec-support/user.ts';
 import { drawChart } from '../../../../spec-support/chart-drawing.ts';
 
 describe('roadmap-chart', () => {
@@ -99,6 +100,26 @@ describe('roadmap-chart compact layout', () => {
     const [x = 0, y = 0, width = 0, height = 0] = numbers(bar, 'x', 'y', 'width', 'height');
     expect(numbers(ring, 'x', 'y', 'width', 'height')).toEqual([x - 2, y - 2, width + 4, height + 4]);
     expect((await drawChart('cf-roadmap-chart', { ...settings, today: '2027-05-01' }, WIDTH)).querySelector('[part="reference-line"]')).toBeNull();
+  });
+});
+
+describe('a roadmap chart that loses its width', () => {
+  const LANES = [{ key: 'l', label: 'Lane' }];
+  const ITEMS = [{ id: 'i1', label: 'First', lane: 'l', start: '2026-Q3', end: '2026-Q4' }];
+
+  it('ignores a pointer move that arrives after the drawing was taken away because the chart has no width', async () => {
+    const resize = mockResizes();
+    try {
+      const host = await mountElement('cf-roadmap-chart', { lanes: LANES, initiatives: ITEMS });
+      await resize(600);
+      const area = inside(host, '.cf-chart-axis__hit');
+      await resize(0);
+      expect(allInside(host, '.cf-chart-axis__svg')).toHaveLength(0);
+      await point(area, 'pointermove', { clientX: 300, clientY: 80 });
+      expect(textsOf(host, '[aria-live="polite"]').join('')).toBe('');
+    } finally {
+      vi.unstubAllGlobals();
+    }
   });
 });
 

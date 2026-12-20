@@ -6,7 +6,7 @@ import { mockResizes } from '../../../../spec-support/observers.ts';
 import './tooltip.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
-import { inside, point, press, sendThroughSlot } from '../../../../spec-support/user.ts';
+import { inside, point, press, send, sendThroughSlot } from '../../../../spec-support/user.ts';
 import { present } from '../../../../spec-support/present.ts';
 import { samples } from './tooltip.samples.ts';
 import { resolveTarget } from './tooltip.helpers.ts';
@@ -123,6 +123,16 @@ describe('using a tooltip', () => {
     await rendered();
     expect(plain.button.hasAttribute('aria-description')).toBe(false);
     host.remove();
+    expect(button.hasAttribute('aria-description')).toBe(false);
+  });
+
+  it('moves the description to a new trigger when the page replaces the old one', async () => {
+    const { host, button } = await around();
+    await rendered();
+    const replacement = document.createElement('button');
+    button.replaceWith(replacement);
+    await send(inside(host, 'slot'), new Event('slotchange'));
+    await vi.waitFor(() => expect(replacement.getAttribute('aria-description')).toBe('Exports the findings'));
     expect(button.hasAttribute('aria-description')).toBe(false);
   });
 

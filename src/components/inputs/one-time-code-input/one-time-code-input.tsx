@@ -5,6 +5,7 @@ import { liveValue } from '../../../shared/live';
 import { codeIn, codeLength } from './one-time-code-input.helpers';
 import type { CodeCharacters } from './one-time-code-input.helpers';
 import { textOf } from '../../../shared/language/language';
+import type { NativeControl } from '../../../shared/field';
 
 /**
  * A field for a security code that is sent to a person, with one box for each character. It is one native input, so a phone can fill it from a
@@ -69,11 +70,7 @@ export class CfOneTimeCodeInput extends CfFormControl {
     this.host.dispatchEvent(new CustomEvent('cf-complete', { detail: { value: code }, bubbles: true, composed: true }));
   }
 
-  override syncValidity(): void {
-    const control = this.control;
-    if (!control) {
-      return;
-    }
+  protected override copyValidity(control: NativeControl): void {
     const letters = this.characters === 'letters-and-digits';
     if (this.error) {
       this.internals.setValidity({ customError: true }, this.error, control);

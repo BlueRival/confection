@@ -10,6 +10,7 @@ import { placePopup } from '../popup';
 import { flatten, gather } from './combobox.helpers';
 import type { ActiveStart, ComboEntry, ComboFilter, ComboOption } from './combobox.types';
 import { textOf } from '../language/language';
+import type { NativeControl } from '../field';
 
 export abstract class CfComboboxBase extends CfTextControl {
   /** The choices, as a list. */
@@ -150,11 +151,7 @@ export abstract class CfComboboxBase extends CfTextControl {
     this.seenValueLabel = this.valueLabel;
   }
 
-  override syncValidity(): void {
-    const control = this.control;
-    if (!control) {
-      return;
-    }
+  protected override copyValidity(control: NativeControl): void {
     if (this.error) {
       this.internals.setValidity({ customError: true }, this.error, control);
     } else if (this.required && !this.hasValue) {
@@ -181,10 +178,9 @@ export abstract class CfComboboxBase extends CfTextControl {
   private placeList(): void {
     const popup = this.popup;
     const anchor = this.host.shadowRoot?.querySelector('.cf-combobox__control');
-    if (!popup || !anchor) {
-      return;
+    if (popup && anchor) {
+      ({ above: this._above, end: this._end } = placePopup(popup, anchor));
     }
-    ({ above: this._above, end: this._end } = placePopup(popup, anchor));
   }
 
   // The list is the part that scrolls. An option's place is counted from the popup, as the place of the list is. A list that
@@ -254,7 +250,7 @@ export abstract class CfComboboxBase extends CfTextControl {
     }
   }
 
-  // Opens the list. `active` is the option to highlight: 'selected', 'first', 'last', or nothing.
+  // Opens the list. `active` is the option to highlight: 'selected', 'last', or nothing.
   protected show(active: ActiveStart = 'selected'): void {
     if (this.disabled) {
       return;
@@ -269,9 +265,7 @@ export abstract class CfComboboxBase extends CfTextControl {
       }
     }
     const list = this.listed;
-    if (active === 'first') {
-      this._active = this.firstEnabled();
-    } else if (active === 'last') {
+    if (active === 'last') {
       this._active = list.findLastIndex((o) => !o.disabled);
     } else if (active === 'selected') {
       this._active = list.findIndex((o) => this.isSelected(o));

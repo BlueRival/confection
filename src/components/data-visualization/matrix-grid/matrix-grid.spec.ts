@@ -1,4 +1,4 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { mount } from '../../../../spec-support/mount.ts';
 import './matrix-grid.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
@@ -7,6 +7,7 @@ import { drawChart } from '../../../../spec-support/chart-drawing.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { allInside, heard, inside, point, press, textsOf } from '../../../../spec-support/user.ts';
 import { samples } from './matrix-grid.samples.ts';
+import { mockResizes } from '../../../../spec-support/observers.ts';
 
 const live = (host: HTMLElement): string => textsOf(host, '[aria-live="polite"]').join('');
 
@@ -125,6 +126,21 @@ describe('matrix-grid', () => {
   });
 
   checkReading(samples, { atEnd: 'stays', keepsPlaces: true });
+
+  it('ignores a pointer move that arrives after the drawing was taken away because the chart has no width', async () => {
+    const resize = mockResizes();
+    try {
+      const host = await mountElement('cf-matrix-grid', { ...LINES, data: DATA });
+      await resize(600);
+      const area = inside(host, '.cf-chart-axis__hit');
+      await resize(0);
+      expect(allInside(host, '.cf-chart-axis__svg')).toHaveLength(0);
+      await point(area, 'pointermove', { clientX: 500, clientY: 50 });
+      expect(live(host)).toBe('');
+    } finally {
+      vi.unstubAllGlobals();
+    }
+  });
 });
 
 checkContract(import.meta.dirname, samples, {

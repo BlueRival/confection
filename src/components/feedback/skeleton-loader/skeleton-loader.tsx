@@ -113,14 +113,13 @@ export class CfSkeletonLoader {
   // The status speaks only when `loading` changes after the first render.
   @Watch('loading')
   onLoadingChange(): void {
-    if (!this.ready) {
-      return;
+    if (this.ready) {
+      this.announcement = this.loading ? (this.label ?? textOf(this.host, 'loading')) : (this.loadedLabel ?? textOf(this.host, 'loaded'));
+      clearTimeout(this.clearTimer);
+      this.clearTimer = window.setTimeout(() => {
+        this.announcement = '';
+      }, CLEAR_MS);
     }
-    this.announcement = this.loading ? (this.label ?? textOf(this.host, 'loading')) : (this.loadedLabel ?? textOf(this.host, 'loaded'));
-    clearTimeout(this.clearTimer);
-    this.clearTimer = window.setTimeout(() => {
-      this.announcement = '';
-    }, CLEAR_MS);
   }
 
   disconnectedCallback(): void {

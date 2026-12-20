@@ -133,11 +133,7 @@ export class CfDateInput extends CfFormControl {
     return this.error || (this._touched ? this.problem : '');
   }
 
-  override syncValidity(): void {
-    const control = this.control;
-    if (!control) {
-      return;
-    }
+  protected override copyValidity(control: NativeControl): void {
     const problem = this.error || this.problem;
     if (problem) {
       this.internals.setValidity({ customError: true }, problem, control);

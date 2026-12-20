@@ -1,8 +1,9 @@
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 import { mount } from '../../../../spec-support/mount.ts';
 import './choropleth-map.tsx';
 import { checkContract } from '../../../../spec-support/contract.ts';
 import { checkReading } from '../../../../spec-support/chart-reading.ts';
+import { mockResizes } from '../../../../spec-support/observers.ts';
 import { mountElement } from '../../../../spec-support/mount-sample.ts';
 import { allInside, heard, inside, press, textsOf } from '../../../../spec-support/user.ts';
 import { samples } from './choropleth-map.samples.ts';
@@ -129,6 +130,25 @@ describe('choropleth-map', () => {
     expect(textsOf(host, 'tbody tr').every((row) => row.endsWith('No data'))).toBe(true);
     await press(inside(host, '[part="plot"]'), 'End');
     expect(live(host)).toBe('Florida: No data');
+  });
+
+  it('starts at the first state when the first key is Up or Down', async () => {
+    const host = await mountElement('cf-choropleth-map', { data: DATA });
+    const told = heard(host, 'cf-point-focus');
+    await press(inside(host, '[part="plot"]'), 'ArrowDown');
+    expect([live(host), told]).toEqual(['Alaska: 10', [{ index: 0, state: 'Alaska', value: 10 }]]);
+  });
+
+  it('draws no states when the page is narrower than its columns', async () => {
+    const resize = mockResizes();
+    try {
+      const host = await mountElement('cf-choropleth-map', { data: DATA });
+      await resize(5);
+      expect(allInside(host, '[part="plot"] rect')).toHaveLength(0);
+      expect(textsOf(host, 'tbody tr')).toHaveLength(50);
+    } finally {
+      vi.unstubAllGlobals();
+    }
   });
 
   checkReading(samples, { keepsPlaces: true });

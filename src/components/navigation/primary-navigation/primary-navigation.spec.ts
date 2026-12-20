@@ -207,6 +207,27 @@ describe('primary-navigation', () => {
       }
     });
 
+    it('keeps the row as it is when it is resized but the same entries still fit', async () => {
+      const { host, resize, restore } = await row(280);
+      try {
+        await resize(300);
+        expect(inRow(host)).toEqual(['Home', 'Reports', 'More']);
+      } finally {
+        restore();
+      }
+    });
+
+    it('shows every entry again when the page turns the More button off, and ignores later resizes', async () => {
+      const { host, resize, restore } = await row(280);
+      try {
+        Reflect.set(host, 'overflow', 'wrap');
+        await resize(100);
+        expect(inRow(host)).toEqual(['Home', 'Reports', 'Records', 'Help']);
+      } finally {
+        restore();
+      }
+    });
+
     it('wraps the row when overflow is not set, and has no More button', async () => {
       const { host, restore } = await row(100, {});
       try {

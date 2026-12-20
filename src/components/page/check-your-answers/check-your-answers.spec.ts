@@ -122,6 +122,12 @@ describe('check your answers behavior', () => {
 });
 
 describe('the focus of check your answers', () => {
+  it('does nothing when the focus is asked for before the page has drawn its form', async () => {
+    const host = document.createElement('cf-check-your-answers');
+    document.body.replaceChildren(host);
+    await expect(Reflect.get(host, 'focusHeading').call(host)).resolves.toBeUndefined();
+  });
+
   it('waits until the page inside has drawn before it moves to the heading', async () => {
     const { host } = await answers();
     const page = inside(host, 'cf-form-page');

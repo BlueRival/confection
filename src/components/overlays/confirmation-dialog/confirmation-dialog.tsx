@@ -98,11 +98,10 @@ export class CfConfirmationDialog {
       return;
     }
     const cancel = this.host.shadowRoot?.querySelector<HTMLElement>('[part="cancel-button"]');
-    if (!cancel) {
-      return;
+    if (cancel) {
+      await whenDrawn(cancel);
+      cancel.focus();
     }
-    await whenDrawn(cancel);
-    cancel.focus();
   };
 
   private readonly handleClose = (): void => {

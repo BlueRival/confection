@@ -119,22 +119,21 @@ export class CfPrimaryNavigation {
   // An entry that left the row keeps its size out of sight, so every measure sees the same widths.
   private fit(): void {
     const list = this.host.shadowRoot?.querySelector('.cf-primary-navigation__list');
-    if (!list) {
-      return;
+    if (list) {
+      const widths = this.entries().map((entry) => entry.getBoundingClientRect().width);
+      const count = this.items.length;
+      const fitting = entriesThatFit(list.getBoundingClientRect().width, widths.slice(0, count), widths[count] ?? 0);
+      if (fitting === this._fitting) {
+        return;
+      }
+      // Focus must not stay on an entry that goes out of sight, and an open panel goes with its entry.
+      const focused = this.entries().findIndex((entry) => entry.contains(this.host.shadowRoot?.activeElement ?? null));
+      this.focusMoved = focused >= 0 && !this.inRow(focused, fitting);
+      if (this.openGroup !== null && !this.inRow(this.openGroup, fitting)) {
+        this.openGroup = null;
+      }
+      this._fitting = fitting;
     }
-    const widths = this.entries().map((entry) => entry.getBoundingClientRect().width);
-    const count = this.items.length;
-    const fitting = entriesThatFit(list.getBoundingClientRect().width, widths.slice(0, count), widths[count] ?? 0);
-    if (fitting === this._fitting) {
-      return;
-    }
-    // Focus must not stay on an entry that goes out of sight, and an open panel goes with its entry.
-    const focused = this.entries().findIndex((entry) => entry.contains(this.host.shadowRoot?.activeElement ?? null));
-    this.focusMoved = focused >= 0 && !this.inRow(focused, fitting);
-    if (this.openGroup !== null && !this.inRow(this.openGroup, fitting)) {
-      this.openGroup = null;
-    }
-    this._fitting = fitting;
   }
 
   // The panel has a size only once it is open and drawn.

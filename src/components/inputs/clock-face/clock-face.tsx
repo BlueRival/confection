@@ -115,11 +115,10 @@ export class CfClockFace {
   }
 
   private setTime(time: number | null): void {
-    if (time === null) {
-      return;
+    if (time !== null) {
+      this.value = textOf(time);
+      this.cfSelect.emit({ value: this.value });
     }
-    this.value = textOf(time);
-    this.cfSelect.emit({ value: this.value });
   }
 
   private choose(option: ClockOption | undefined): void {
