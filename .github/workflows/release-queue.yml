@@ -9,7 +9,7 @@ name: Release queue
 # A pull request enters the queue when an admin of the repository:
 #   - approves its current head commit (approval.yml rings this workflow),
 #   - adds the label "release", for a pull request an admin opened, which GitHub does
-#     not let its author approve, or
+#     not let its author approve (release-label.yml rings this workflow), or
 #   - runs it by hand: Actions, Release queue, Run workflow, or
 #       gh workflow run release-queue.yml -f pull_request=<number>
 # A push after the approval needs a new approval.
@@ -22,10 +22,8 @@ name: Release queue
 # is in reach.
 on:
   workflow_run:
-    workflows: [Approval]
+    workflows: [Approval, Release label]
     types: [completed]
-  pull_request_target:
-    types: [labeled]
   workflow_dispatch:
     inputs:
       pull_request:
@@ -41,7 +39,6 @@ jobs:
     name: Release queue
     if: >-
       (github.event_name == 'workflow_run' && github.event.workflow_run.conclusion == 'success') ||
-      (github.event_name == 'pull_request_target' && github.event.label.name == 'release') ||
       github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
     # Waits for the required checks of one pull request. They take about 15 minutes.
@@ -66,20 +63,18 @@ jobs:
           client-id: ${{ vars.RELEASE_BOT_CLIENT_ID }}
           private-key: ${{ secrets.RELEASE_BOT_PRIVATE_KEY }}
       # Which pull request rang, and the commit that was approved. An approval rings with the
-      # head commit it was given on; a label with the head commit it was added on.
+      # head commit it was given on; a label with the head commit it was added on. Both ring
+      # through a workflow run, whose head commit is that commit.
       - name: Which pull request
         id: which
         env:
           GH_TOKEN: ${{ github.token }}
           EVENT: ${{ github.event_name }}
           DISPATCHED: ${{ inputs.pull_request }}
-          LABELED: ${{ github.event.pull_request.number }}
-          LABELED_ON: ${{ github.event.pull_request.head.sha }}
           REVIEWED_ON: ${{ github.event.workflow_run.head_sha }}
         run: |
           case "$EVENT" in
             workflow_dispatch) number="$DISPATCHED" approved_on="" ;;
-            pull_request_target) number="$LABELED" approved_on="$LABELED_ON" ;;
             workflow_run)
               approved_on="$REVIEWED_ON"
               number="$(gh api "repos/$REPO/commits/$REVIEWED_ON/pulls" \
@@ -126,7 +121,9 @@ jobs:
           PULL_REQUEST: ${{ steps.which.outputs.number }}
           APPROVED_ON: ${{ steps.which.outputs.approved_on }}
           HEAD: ${{ steps.pr.outputs.old }}
-          SENDER: ${{ github.event.sender.login }}
+          RUNG_BY: ${{ github.event.workflow_run.name }}
+          # The one who added the label, or who ran the ringing workflow again.
+          LABELED_BY: ${{ github.event.workflow_run.triggering_actor.login }}
           ACTOR: ${{ github.actor }}
           BOT_NAME: ${{ steps.bot.outputs.app-slug }}[bot]
         run: |
@@ -138,14 +135,15 @@ jobs:
           by=""
           case "$EVENT" in
             workflow_dispatch) maintainer "$ACTOR" && by="$ACTOR" ;;
-            pull_request_target)
-              if [ "$APPROVED_ON" = "$HEAD" ] && maintainer "$SENDER"; then by="$SENDER"; fi
-              ;;
             workflow_run)
-              for user in $(gh api "repos/$REPO/pulls/$PULL_REQUEST/reviews" --paginate \
-                --jq ".[] | select(.state == \"APPROVED\" and .commit_id == \"$HEAD\") | .user.login" | sort -u); do
-                if maintainer "$user"; then by="$user"; break; fi
-              done
+              if [ "$RUNG_BY" = "Release label" ]; then
+                if [ "$APPROVED_ON" = "$HEAD" ] && maintainer "$LABELED_BY"; then by="$LABELED_BY"; fi
+              else
+                for user in $(gh api "repos/$REPO/pulls/$PULL_REQUEST/reviews" --paginate \
+                  --jq ".[] | select(.state == \"APPROVED\" and .commit_id == \"$HEAD\") | .user.login" | sort -u); do
+                  if maintainer "$user"; then by="$user"; break; fi
+                done
+              fi
               ;;
           esac
           if [ -z "$by" ]; then
@@ -301,8 +299,8 @@ jobs:
             -f description="Left the release queue without a merge. It needs a new approval."
       # A label lets one head commit in, once. The next turn needs the label added again.
       - name: Take the label off
-        if: always() && github.event_name == 'pull_request_target'
+        if: always() && github.event.workflow_run.name == 'Release label' && steps.which.outputs.number
         env:
           GH_TOKEN: ${{ steps.bot.outputs.token }}
-          PULL_REQUEST: ${{ github.event.pull_request.number }}
+          PULL_REQUEST: ${{ steps.which.outputs.number }}
         run: gh pr edit "$PULL_REQUEST" --repo "$REPO" --remove-label release

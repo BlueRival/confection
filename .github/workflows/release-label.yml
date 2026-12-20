@@ -1,0 +1,21 @@
+name: Release label
+
+# Rings the release queue when someone adds the label "release" to a pull request, as
+# approval.yml does for an approval. It holds no token and runs no code: the release queue
+# (release-queue.yml) runs from main, checks that the one who added the label is an admin,
+# and takes the head commit the label was added on. It uses pull_request, not
+# pull_request_target, which GitHub restricts on public repositories by default.
+on:
+  pull_request:
+    types: [labeled]
+
+permissions: {}
+
+jobs:
+  labeled:
+    name: Labeled release
+    if: github.event.label.name == 'release'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Ring the release queue
+        run: echo "Labeled release. The release queue checks who added the label, and on which commit."
