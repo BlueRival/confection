@@ -48,8 +48,9 @@ jobs:
           nproc; free -m
           npm run -s build:before
           npm run -s build:compile
-          time npm run test:frameworks || true
-          time npm run test:packaging || true
+          time node_modules/.bin/vitest run --config vitest.frameworks.config.ts --project chromium || true
+          time node_modules/.bin/vitest run --config vitest.frameworks.config.ts --project firefox --project webkit || true
+          time node_modules/.bin/vitest run --config vitest.frameworks.config.ts --project chromium framework-tests/brands.test.ts --maxWorkers 1 || true
 
   coverage:
     name: Coverage
