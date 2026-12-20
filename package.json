@@ -1,6 +1,6 @@
 {
   "name": "confection",
-  "version": "0.2.0",
+  "version": "0.2.1",
   "description": "Web components for React, Vue, Angular and plain HTML, built to match any brand from one config.",
   "keywords": [
     "web-components",
