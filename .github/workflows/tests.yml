@@ -5,7 +5,9 @@ name: Tests
 on:
   push:
     branches: [main]
+  # A draft runs the Node.js lines on Linux only; marking it ready runs them on every platform.
   pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
   workflow_call:
   workflow_dispatch:
 
@@ -115,7 +117,11 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-24.04, ubuntu-24.04-arm, macos-26, macos-26-intel]
+        # The macOS runners are few and shared, so a draft pull request leaves them to the ones being released.
+        os: >-
+          ${{ fromJSON(github.event.pull_request.draft
+          && '["ubuntu-24.04", "ubuntu-24.04-arm"]'
+          || '["ubuntu-24.04", "ubuntu-24.04-arm", "macos-26", "macos-26-intel"]') }}
         node: ['22.18.0', '22', '24.0.0', '24', '26.0.0', '26']
     runs-on: ${{ matrix.os }}
     timeout-minutes: 15
